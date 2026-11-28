@@ -1,0 +1,55 @@
+{
+ "agent": "research",
+ "day": "2026-11-29",
+ "startedAt": "2026-11-28T19:08:49Z",
+ "finishedAt": "2026-11-28T19:14:49Z",
+ "summary": "How Tech Works, Sunday teardown of Badream and ElectroMind: added a Dyson brushless-motor topic (new category), a trial 'fix-by-fix' story shape with a first-second challenger for invention Shorts, and rejected two crowded topics.",
+ "decision": "acted",
+ "why": "Badream tells inventions as chains of failures and fixes (typewriter 6.6M on 19.8K, 333x) while our invention_story runs 0.68x the median (56% viewed) against machine_works 1.00x (66%). ElectroMind gets 145-205x its 1.9K subscribers with one motor per 20 s Short, and the brushless lane is open (1 title in 3,924 scanned). The bicycle and digital-camera topics are crowded per saturation.json (30 in 30 days, 14 in 7 days).",
+ "findings": [
+  {
+   "title": "Badream: invention told fix by fix",
+   "detail": "How You Accidentally Invented the Mechanical Typewriter 6.6M on 19.8K subscribers (333x); piano 507K, film camera 293K in 4 days. All 118-164 s. Queued tech-fix-by-fix (real inventors' versions, never 'you').",
+   "link": "https://youtube.com/shorts/ZDhDxu5eNig"
+  },
+  {
+   "title": "ElectroMind: one motor, 21 seconds, 145x its channel",
+   "detail": "Brushed vs Brushless DC Motor 276K in 11 days on 1.9K subscribers; DC motor 390K (205x). Basis for the new Dyson brushless topic (score 7.94).",
+   "link": "https://youtube.com/shorts/vTrM26IWhxc"
+  },
+  {
+   "title": "No long-video event worth it",
+   "detail": "Microsoft 365 outage, SpaceX ship catch, Vulcan loss of 40 Amazon Leo satellites: no YouTube counts readable tonight to pass the 100K-in-7-days proof.",
+   "link": "https://technologyreview.com/2026/11/13/1148551/the-download-silicon-valley-midterms-nvidia-chip-tracking"
+  },
+  {
+   "title": "Claude Code still 2.1.332, no new models",
+   "detail": "Nothing changes our routines.",
+   "link": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md"
+  }
+ ],
+ "changes": [
+  {
+   "title": "Topic: Dyson brushless motor",
+   "detail": "2026-11-29-dyson-brushless-motor, machine_works, 5 Dyson facts, payoff 2,083 turns a second by code",
+   "branch": "agent/research/2026-11-29/how-tech-and-ai-actually-work-chips-ai-p"
+  },
+  {
+   "title": "Shape fix-by-fix (trial) and challenger tech-fix-by-fix",
+   "detail": "shapes.json and cycle/backlog.json, first-second, metric stayed",
+   "branch": "agent/research/2026-11-29/how-tech-and-ai-actually-work-chips-ai-p"
+  },
+  {
+   "title": "Rejected 2 crowded topics",
+   "detail": "first bicycle (30 in 30 days), first digital camera (14 in 7 days)",
+   "branch": "agent/research/2026-11-29/how-tech-and-ai-actually-work-chips-ai-p"
+  }
+ ],
+ "nextCheck": "2026-11-30",
+ "links": [
+  {
+   "label": "Report",
+   "url": "channels/how-tech-and-ai-actually-work-chips-ai-p/research/2026-11-29.md"
+  }
+ ]
+}

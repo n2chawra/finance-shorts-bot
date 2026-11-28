@@ -1302,7 +1302,8 @@
    ],
    "found": "2026-11-19",
    "expires": "2027-02-17",
-   "status": "new"
+   "status": "rejected",
+   "reason": "crowded (saturation.json 29 Nov: bicycle 30 Shorts in 30 days, digital camera 14 in 7 days); check-plan blocks it anyway"
   },
   {
    "id": "2026-11-19-first-mobile-phone",
@@ -1795,7 +1796,8 @@
    ],
    "found": "2026-11-20",
    "expires": "2027-02-18",
-   "status": "new"
+   "status": "rejected",
+   "reason": "crowded (saturation.json 29 Nov: bicycle 30 Shorts in 30 days, digital camera 14 in 7 days); check-plan blocks it anyway"
   },
   {
    "id": "2026-11-20-phone-listening-study",
@@ -2950,6 +2952,106 @@
     "https://youtube.com/shorts/2VAAn60GeZ0",
     "https://youtube.com/shorts/TLr10fAQeEM",
     "https://youtube.com/shorts/A11PbPta3Yk"
+   ]
+  },
+  {
+   "id": "2026-11-29-dyson-brushless-motor",
+   "format": "short",
+   "kind": "evergreen",
+   "priority": "normal",
+   "currency": "USD",
+   "reach": "global",
+   "templates": [
+    "any"
+   ],
+   "found": "2026-11-29",
+   "expires": "2027-02-27",
+   "status": "new",
+   "title": "How a motor with no brushes spins 125,000 times a minute inside a Dyson vacuum",
+   "category": "gadgets",
+   "stories": [
+    "machine_works"
+   ],
+   "subject": [
+    "Dyson",
+    "brushless"
+   ],
+   "demand": {
+    "title": "Brushed vs Brushless DC Motor ⚡ How Do They Work?",
+    "views": 276210,
+    "url": "https://youtube.com/shorts/vTrM26IWhxc",
+    "channel": "ElectroMind",
+    "channelSubs": 1900,
+    "outlier": 145.4
+   },
+   "hook": "This motor weighs about as much as an apple, and it has no brushes at all.",
+   "angle": "Frame 0: the vacuum's handle cut open, the motor lit inside it. First the old way, shown working: in a brushed motor, carbon brushes rub on the spinning commutator to flip the current, and they wear and spark. Then the brushless one: the magnet is on the spinning shaft, the coils stay still around it, and a chip switches the current from coil to coil, each coil pulling the magnet round in turn (show the coils lighting in order and the magnet chasing them). Payoff by code: 125,000 turns a minute is about 2,083 turns every second. Then scale: the first one, the X020, was made in Singapore in 2004; the 100 millionth came off the line there, one motor every two seconds. Loop back to the handle. Say it is the V10's motor, a 3D illustration, not to scale.",
+   "why_now": "Competitor teardown (29 Nov): ElectroMind, 1,900 subscribers, gets 276K on 'Brushed vs Brushless' in 11 days (145x, 25K views a day) and 390K on 'How Does a DC Motor Work?' (205x), both 21 s single-mechanism Shorts. Open lane: in the 18 Nov niche scan's 3,924 videos, one title mentions brushless and none tells a Dyson motor's inside. machine_works is our best story (1.00x vs invention 0.68x). Category gadgets is new to the channel.",
+   "facts": [
+    {
+     "label": "Weight of the Dyson V10 vacuum's motor, in grams",
+     "value": 125,
+     "unit": "count",
+     "as_of": "2018-03-01",
+     "source": "Dyson Singapore newsroom",
+     "url": "https://www.dyson.com.sg/newsroom/100m-hyperdymium-motors",
+     "fixed": true
+    },
+    {
+     "label": "Speed of the Dyson V10 motor, revolutions a minute",
+     "value": 125000,
+     "unit": "count",
+     "as_of": "2018-03-01",
+     "source": "Dyson Singapore newsroom",
+     "url": "https://www.dyson.com.sg/newsroom/100m-hyperdymium-motors",
+     "fixed": true
+    },
+    {
+     "label": "Year the first Dyson digital motor, the X020, was made in Singapore",
+     "value": 2004,
+     "unit": "count",
+     "as_of": "2004-01-01",
+     "source": "Dyson Singapore newsroom",
+     "url": "https://www.dyson.com.sg/newsroom/100m-hyperdymium-motors",
+     "fixed": true
+    },
+    {
+     "label": "Dyson motors made in Singapore at the milestone",
+     "value": 100,
+     "unit": "count_million",
+     "as_of": "2025-01-01",
+     "source": "Dyson Singapore newsroom",
+     "url": "https://www.dyson.com.sg/newsroom/100m-hyperdymium-motors",
+     "latest": true,
+     "checked": "2026-11-29"
+    },
+    {
+     "label": "Seconds between motors coming off the Singapore lines",
+     "value": 2,
+     "unit": "count",
+     "as_of": "2025-01-01",
+     "source": "Dyson Singapore newsroom",
+     "url": "https://www.dyson.com.sg/newsroom/100m-hyperdymium-motors",
+     "latest": true,
+     "checked": "2026-11-29"
+    }
+   ],
+   "verify": [
+    "Dyson Singapore (100m Hyperdymium motors): 'the first generation of the Dyson Hyperdymium motor, the X020, was manufactured here in Singapore in 2004'; '100 millionth Dyson Hyperdymium motor produced'; eight lines, one motor every two seconds; the V10 motor weighs 125 grams and spins at 125,000 rpm. dyson.com blocks automated reads (403), so confirm by web search on Dyson's own result",
+    "Date of the 100-million milestone (2025 per Fortune's Singapore article); if the page gives another year, change as_of",
+    "Dyson UK says Hyperdymium motors run 'up to 125,000rpm' and newer Gen5 motors up to 135,000 rpm: say 'the V10's motor' and 'up to'",
+    "2,083 turns a second is computed by code (125,000 / 60)",
+    "Brushed vs brushless mechanism (brushes and commutator vs electronic switching of stationary coils): standard, but no claim of Dyson's coil count or magnet poles unless a Dyson page gives it",
+    "No 'five times faster than a jet engine' or 'F1 engine' comparison: it is Dyson marketing; leave out",
+    "No Dyson logo unless a free Wikimedia Commons file; never a product review or buying advice"
+   ],
+   "sources": [
+    "https://www.dyson.com.sg/newsroom/100m-hyperdymium-motors",
+    "https://www.dyson.co.uk/vacuum-cleaners/cordless/hyperdymium-motor",
+    "https://www.dyson.com/discover/news/latest/100m-digital-motors",
+    "https://view.ceros.com/fortune-magazine/singapore-article3",
+    "https://youtube.com/shorts/vTrM26IWhxc",
+    "https://youtube.com/shorts/DC1dQD03ubs"
    ]
   }
  ]
