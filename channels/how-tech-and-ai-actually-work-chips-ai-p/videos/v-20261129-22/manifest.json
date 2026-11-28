@@ -1,0 +1,400 @@
+{
+  "id": "v-20261129-22",
+  "createdAt": "2026-11-28T22:29:44.373689+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "How Apple's Face ID reads your face: the dot projector, the infrared camera and the chip that turns dots into a map",
+    "category": "chips",
+    "reach": "global",
+    "feed_id": "2026-11-18-zoom-face-id-dots"
+  },
+  "title": "Why Your iPhone Fires Invisible Dots at Your Face",
+  "description": "Why does your iPhone fire invisible dots at your face every time you look at it?\nApple's Face ID taken apart: the dot projector, the infrared camera and the chip that turns the dots into a map of your face.\nSources: Apple Newsroom, Apple Support (Nov 2026).\nAnimations are simplified illustrations, not exact to scale.\n\nLogo: Original: Rob Janoff, Public domain, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Apple_logo_grey.svg)",
+  "hashtags": [
+    "#Shorts",
+    "#FaceID",
+    "#iPhone",
+    "#HowItWorks",
+    "#Apple"
+  ],
+  "hookStyle": "myth",
+  "cta": "Camera or fingerprint reader: which should we open next?",
+  "seed": 38461,
+  "style": {
+    "palette": "forest",
+    "genre": "datahall",
+    "key": "C",
+    "bpm": 62,
+    "look": {
+      "stage": "office",
+      "header": "ribbon",
+      "holder": "phone",
+      "entrance": "slide"
+    },
+    "voice": "am_michael",
+    "arms": {
+      "length": "45-60",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "28"
+    }
+  },
+  "voice": {
+    "name": "am_michael",
+    "base_speed": 1.0,
+    "cast": {
+      "narrator": "am_michael",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "Apple's iPhone fires invisible dots at your face.",
+        "start": 0.3,
+        "seconds": 3.65,
+        "window": 4.07,
+        "fill": 0.897
+      },
+      {
+        "scene": "notch",
+        "text": "In the notch, a dot projector sprays them, while a flood light washes your face in infrared you can't see.",
+        "start": 4.37,
+        "seconds": 6.84,
+        "window": 7.33,
+        "fill": 0.933
+      },
+      {
+        "scene": "camera",
+        "text": "An infrared camera photographs the dots, and where each one lands shows how close that patch of skin is.",
+        "start": 11.7,
+        "seconds": 6.72,
+        "window": 7.23,
+        "fill": 0.929
+      },
+      {
+        "scene": "chip",
+        "text": "So how does it know it's you? The dots become a depth map, and the chip's neural engine turns it and an infrared photo into a math model of your face.",
+        "start": 18.93,
+        "seconds": 9.92,
+        "window": 10.47,
+        "fill": 0.947
+      },
+      {
+        "scene": "speed",
+        "text": "On the first Face ID iPhone, it could run up to 600B operations a second.",
+        "start": 29.4,
+        "seconds": 6.34,
+        "window": 6.77,
+        "fill": 0.936
+      },
+      {
+        "scene": "check",
+        "text": "Then it checks that model against the one it saved when you set it up.",
+        "start": 36.17,
+        "seconds": 4.03,
+        "window": 4.43,
+        "fill": 0.91
+      },
+      {
+        "scene": "odds",
+        "text": "Could a random stranger fool it? The odds are less than one in 1,000,000.",
+        "start": 40.6,
+        "seconds": 5.11,
+        "window": 5.43,
+        "fill": 0.941
+      },
+      {
+        "scene": "payoff",
+        "text": "On iPhone X, Apple says that takes more than 30,000 dots, every time you glance down.",
+        "start": 46.03,
+        "seconds": 6.72,
+        "window": 7.23,
+        "fill": 0.929
+      },
+      {
+        "scene": "loop",
+        "text": "Camera or fingerprint reader next? Now look at your iPhone.",
+        "start": 53.27,
+        "seconds": 4.24,
+        "window": 4.6,
+        "fill": 0.922
+      }
+    ]
+  },
+  "durationSec": 58,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.6,
+    "lufs": -15.0,
+    "music_under_voice_db": 26.1
+  },
+  "experiments": {},
+  "heard": {
+    "hookVoice": "am_michael",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-review: chip/check now match Apple Support 102381 (dots -> depth map; neural engine turns depth map + IR image into a mathematical model, compared with enrolled data); payoff scoped to iPhone X per Apple Newsroom 2017 (>30,000 dots); 600B ops (Newsroom) and <1 in 1,000,000 (Support 102381) confirmed on source pages; Apple logo is Commons public domain (credited, trademarked); disclaimer ends description."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Re-review after fixes: 15s now shows the infrared camera's viewfinder with its label, 20s chip beat opens on a 3/4 side view (no longer the same picture), 30s speed beat is a distinct close on the cores, 45s odds caption reads before its figure; hook names Apple/iPhone, line 2 shows the notch by 4.4s, sourced payoff, pick-one CTA, loop matches first frame; layout/craft clean, 58s, audio -1/-16.6 dB, disclaimer in description.",
+        "fingerprint: 3f4e59904bd5d5ef.41d155b03076ec65"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-11-28T20:58:44.031805+00:00",
+      "finishedAt": "2026-11-28T20:58:44.031805+00:00",
+      "notes": [
+        "shape 'reveal' is 2 of the last 10 videos: at most 25%"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-11-28T20:58:50.709401+00:00",
+      "finishedAt": "2026-11-28T20:58:50.709401+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-11-28T21:00:37.823065+00:00",
+      "finishedAt": "2026-11-28T21:00:37.823065+00:00",
+      "notes": [
+        "beat 'chip'.params.things[4] contains a typed number; use a placeholder: '3D face mesh'",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-11-28T21:00:48.400209+00:00",
+      "finishedAt": "2026-11-28T21:00:48.400209+00:00",
+      "notes": [
+        "beat 'chip'.params.shows contains a typed number; use a placeholder: \"the dot stream flows into the chip's neural engine, its cores flicker, and a 3D wire mesh of the face rises out of it\""
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-11-28T21:00:53.014142+00:00",
+      "finishedAt": "2026-11-28T21:00:53.014142+00:00",
+      "notes": [
+        "beat 'speed'.params.moments[0].what contains a typed number; use a placeholder: 'a tag writes on the chip: iPhone X, 2017'"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-28T21:00:57.292330+00:00",
+      "finishedAt": "2026-11-28T21:00:57.292330+00:00",
+      "notes": [
+        "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-11-28T21:01:46.059473+00:00",
+      "finishedAt": "2026-11-28T21:01:46.059473+00:00",
+      "notes": [
+        "Beat 'chip' (say + params): 'The chip's neural engine turns those dots into a depth map of your face' contradicts Apple Support 102381: the TrueDepth camera projects and analyses the dots to create the depth map (plus an infrared image); a portion of the neural engine inside the Secure Enclave then transforms the depth map and infrared image into a mathematical representation. Rewrite e.g. 'The dots become a depth map, and the chip's neural engine turns it, with an infrared photo, into a mathematical model of your face' and redraw the mesh-rising-out-of-chip moment to match.",
+        "Beat 'check': 'checks that map against the one it saved' - per Apple Support 102381 it compares the mathematical representation with your enrolled face data, not the depth map; say 'checks that model against the one it saved when you set it up' (the 'now'/'saved' meshes can stay as an illustration)."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-11-28T21:02:24.463994+00:00",
+      "finishedAt": "2026-11-28T21:02:24.463994+00:00",
+      "notes": [
+        "beat 'check': moment at 'map' is not one of this beat's events (name the word in `events` first)"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-28T21:02:31.324516+00:00",
+      "finishedAt": "2026-11-28T21:02:31.324516+00:00",
+      "notes": [
+        "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-11-28T21:02:44.287198+00:00",
+      "finishedAt": "2026-11-28T21:02:44.287198+00:00",
+      "notes": [
+        "Re-review: chip/check now match Apple Support 102381 (dots -> depth map; neural engine turns depth map + IR image into a mathematical model, compared with enrolled data); payoff scoped to iPhone X per Apple Newsroom 2017 (>30,000 dots); 600B ops (Newsroom) and <1 in 1,000,000 (Support 102381) confirmed on source pages; Apple logo is Commons public domain (credited, trademarked); disclaimer ends description."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-11-28T21:06:26.964881+00:00",
+      "finishedAt": "2026-11-28T21:09:26.784102+00:00",
+      "notes": [
+        "fingerprint: 1c6d8338042f6b72.86c76393b0a5ef3d",
+        "1.8 s with nothing new on screen in beat 'chip' (at most 1.8 s): add an action on the phrase being said there",
+        "3 of 13 stills are mostly empty background (at 0 s, 15 s, 58 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: the first figure appears at 29.1 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-11-28T21:10:54.725585+00:00",
+      "finishedAt": "2026-11-28T21:13:32.604094+00:00",
+      "notes": [
+        "fingerprint: 83a7c31068db6fde.aff57259a9b5761e",
+        "1.8 s with nothing new on screen in beat 'chip' (at most 1.8 s): add an action on the phrase being said there",
+        "2 of 13 stills are mostly empty background (at 55 s, 58 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: the first figure appears at 29.1 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-28T21:15:02.767269+00:00",
+      "finishedAt": "2026-11-28T21:17:44.170236+00:00",
+      "notes": [
+        "fingerprint: 4d4b816cdda78096.010f5445484742f8",
+        "58 s, forest/datahall (preview only)",
+        "note: the first figure appears at 29.1 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-11-28T21:19:00.471352+00:00",
+      "finishedAt": "2026-11-28T21:21:40.074004+00:00",
+      "notes": [
+        "fingerprint: 3f4e59904bd5d5ef.951037865475e1ac",
+        "2 of 13 stills are mostly empty background (at 5 s, 58 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: the first figure appears at 29.1 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-28T21:22:49.375143+00:00",
+      "finishedAt": "2026-11-28T21:25:31.475839+00:00",
+      "notes": [
+        "fingerprint: 3f4e59904bd5d5ef.14d2a4d43b93b27a",
+        "58 s, forest/datahall (preview only)",
+        "note: the first figure appears at 29.1 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-28T21:26:40.855236+00:00",
+      "finishedAt": "2026-11-28T21:29:27.897090+00:00",
+      "notes": [
+        "fingerprint: 3f4e59904bd5d5ef.9b24f9db9562d3cd",
+        "58 s, forest/datahall (preview only)",
+        "note: the first figure appears at 29.1 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-11-28T21:30:45.967900+00:00",
+      "finishedAt": "2026-11-28T21:30:45.967900+00:00",
+      "notes": [
+        "[script] 15.0s (camera beat) and 20.0s (chip beat): two beats in a row show the same picture, the clay head front-on covered in uniform pink dots. At 15.0s, mid-line 'An infrared camera photographs the dots', no camera, viewfinder or label is in frame: the 'infrared camera's view' Label3D in Camera.tsx sits above the head, outside the close push. On mute, nothing says a camera took this photo or that the dots measure depth (params.shows: the camera's view, then a side view with dots coloured by distance). Frame the camera's view as a photo with its label in shot, or open the chip beat on a different shot (the side view or the depth map lifting off).",
+        "[script] 25.0s (chip beat, 'engine turns it') and 30.0s (speed beat opening, 'On the first Face'): the same chip-on-board shot from the same angle and size, so two beats look like one picture. Open Speed.tsx on its own shot (extreme close on the cores, or the 'iPhone X, the first with Face ID' tag writing on), not the chip beat's framing.",
+        "[script] 45.0s odds plate reads in the wrong order: '1,000,000' above the caption 'a stranger's odds: under one in'. Put the caption first or write it as '1 in 1,000,000' so it reads on mute."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-11-28T21:32:13.873615+00:00",
+      "finishedAt": "2026-11-28T21:35:01.114381+00:00",
+      "notes": [
+        "fingerprint: 3f4e59904bd5d5ef.372b918c8c50f6b1",
+        "2 of 13 stills are mostly empty background (at 20 s, 58 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: the first figure appears at 29.1 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-28T21:35:41.640923+00:00",
+      "finishedAt": "2026-11-28T21:38:25.568495+00:00",
+      "notes": [
+        "fingerprint: 3f4e59904bd5d5ef.41d155b03076ec65",
+        "58 s, forest/datahall (preview only)",
+        "note: the first figure appears at 29.1 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-11-28T21:38:42.400355+00:00",
+      "finishedAt": "2026-11-28T21:38:42.400355+00:00",
+      "notes": [
+        "Re-review after fixes: 15s now shows the infrared camera's viewfinder with its label, 20s chip beat opens on a 3/4 side view (no longer the same picture), 30s speed beat is a distinct close on the cores, 45s odds caption reads before its figure; hook names Apple/iPhone, line 2 shows the notch by 4.4s, sourced payoff, pick-one CTA, loop matches first frame; layout/craft clean, 58s, audio -1/-16.6 dB, disclaimer in description.",
+        "fingerprint: 3f4e59904bd5d5ef.41d155b03076ec65"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-28T21:38:50.618621+00:00",
+      "finishedAt": "2026-11-28T22:29:28.400896+00:00",
+      "notes": [
+        "58 s, forest/datahall, peak -1.0 dB, mean -16.6 dB",
+        "note: the first figure appears at 29.1 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-11-28T22:29:44.374006+00:00",
+      "finishedAt": "2026-11-28T22:29:44.374006+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261129-22",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261129-22"
+  }
+}
