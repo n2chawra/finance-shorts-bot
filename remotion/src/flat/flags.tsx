@@ -364,6 +364,47 @@ const FLAGS: Record<string, Draw> = {
       <line x1={x} y1={y + hh} x2={x + w} y2={y} stroke={K} strokeWidth={hh * 0.3} />
     </g>
   ),
+  // Central Asia and the Alps (v-20261129-11, the doubly landlocked countries)
+  Mongolia: both(v(["#c4272f", "#015197", "#c4272f"]), ({ x, y, w, h: hh }) => (
+    <g fill="#f9cf02">
+      <circle cx={x + w / 6} cy={y + hh * 0.3} r={hh * 0.07} />
+      <rect x={x + w / 6 - hh * 0.09} y={y + hh * 0.42} width={hh * 0.18} height={hh * 0.32} />
+    </g>
+  )),
+  Liechtenstein: both(h(["#002b7f", "#ce1126"]), ({ x, y, w, h: hh }) => {
+    const cx = x + w * 0.25, cy = y + hh * 0.25, s = hh * 0.14;
+    return (
+      <g fill="#ffd83d" stroke="#1d1a2b" strokeWidth={Math.max(1, s * 0.08)} strokeLinejoin="round">
+        <path d={`M${cx - s * 1.1},${cy + s * 0.6} L${cx - s * 1.2},${cy - s * 0.5} L${cx - s * 0.55},${cy} L${cx},${cy - s * 0.85} L${cx + s * 0.55},${cy} L${cx + s * 1.2},${cy - s * 0.5} L${cx + s * 1.1},${cy + s * 0.6} Z`} />
+        <circle cx={cx} cy={cy - s * 1.05} r={s * 0.22} />
+      </g>
+    );
+  }),
+  Uzbekistan: both(h(["#0099b5", "#ce1126", W, "#ce1126", "#1eb53a"], [10, 0.6, 8.8, 0.6, 10]), ({ x, y, w, h: hh }) => {
+    const cx = x + w * 0.15, cy = y + hh * 0.17, r = hh * 0.12;
+    return (
+      <g>
+        <circle cx={cx} cy={cy} r={r} fill={W} />
+        <circle cx={cx + r * 0.38} cy={cy} r={r * 0.85} fill="#0099b5" />
+        {Array.from({ length: 6 }, (_, i) => star(x + w * (0.28 + (i % 3) * 0.07), y + hh * (0.09 + Math.floor(i / 3) * 0.12), hh * 0.035, W, i))}
+      </g>
+    );
+  }),
+  Kazakhstan: both(h(["#00afca"]), ({ x, y, w, h: hh }) => (
+    <g>
+      <circle cx={x + w / 2} cy={y + hh * 0.45} r={hh * 0.17} fill="#fec50c" />
+      <rect x={x + w * 0.05} y={y} width={w * 0.05} height={hh} fill="#fec50c" opacity={0.85} />
+    </g>
+  )),
+  Kyrgyzstan: both(h(["#e8112d"]), ({ x, y, w, h: hh }) => (
+    <g>
+      <circle cx={x + w / 2} cy={y + hh / 2} r={hh * 0.3} fill="#ffef00" />
+      <circle cx={x + w / 2} cy={y + hh / 2} r={hh * 0.16} fill="#e8112d" />
+    </g>
+  )),
+  Tajikistan: both(h(["#cc0000", W, "#006600"], [2, 3, 2]), ({ x, y, w, h: hh }) => (
+    <path d={`M${x + w * 0.44},${y + hh * 0.56} L${x + w * 0.44},${y + hh * 0.46} L${x + w * 0.47},${y + hh * 0.5} L${x + w * 0.5},${y + hh * 0.43} L${x + w * 0.53},${y + hh * 0.5} L${x + w * 0.56},${y + hh * 0.46} L${x + w * 0.56},${y + hh * 0.56} Z`} fill="#f8c300" />
+  )),
   Chile: ({ x, y, w, h: hh }) => (
     <g>
       <rect x={x} y={y} width={w} height={hh / 2} fill={W} />
