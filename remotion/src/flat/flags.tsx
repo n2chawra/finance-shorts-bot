@@ -364,6 +364,19 @@ const FLAGS: Record<string, Draw> = {
       <line x1={x} y1={y + hh} x2={x + w} y2={y} stroke={K} strokeWidth={hh * 0.3} />
     </g>
   ),
+  // the Mekong (v-20261129-12)
+  Laos: both(h(["#ce1126", "#002868", "#ce1126"], [1, 2, 1]), ({ x, y, w, h: hh }) => <circle cx={x + w / 2} cy={y + hh / 2} r={hh * 0.2} fill={W} />),
+  Cambodia: both(h(["#032ea1", "#e00025", "#032ea1"], [1, 2, 1]), ({ x, y, w, h: hh }) => {
+    const cx = x + w / 2, by = y + hh * 0.66, s = hh * 0.16;
+    return (
+      <g fill={W} stroke={K} strokeWidth={Math.max(0.5, s * 0.06)}>
+        <rect x={cx - s * 1.9} y={by - s * 0.5} width={s * 3.8} height={s * 0.5} />
+        <path d={`M${cx - s * 1.5},${by - s * 0.5} L${cx - s * 1.3},${by - s * 1.4} L${cx - s * 1.1},${by - s * 0.5} Z`} />
+        <path d={`M${cx - s * 0.4},${by - s * 0.5} L${cx},${by - s * 2.1} L${cx + s * 0.4},${by - s * 0.5} Z`} />
+        <path d={`M${cx + s * 1.1},${by - s * 0.5} L${cx + s * 1.3},${by - s * 1.4} L${cx + s * 1.5},${by - s * 0.5} Z`} />
+      </g>
+    );
+  }),
   // Central Asia and the Alps (v-20261129-11, the doubly landlocked countries)
   Mongolia: both(v(["#c4272f", "#015197", "#c4272f"]), ({ x, y, w, h: hh }) => (
     <g fill="#f9cf02">
