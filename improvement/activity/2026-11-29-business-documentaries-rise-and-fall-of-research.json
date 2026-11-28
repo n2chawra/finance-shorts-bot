@@ -1,0 +1,56 @@
+{
+  "agent": "research",
+  "channel": "business-documentaries-rise-and-fall-of",
+  "day": "2026-11-29",
+  "startedAt": "2026-11-28T19:33:29Z",
+  "finishedAt": "2026-11-28T19:39:43Z",
+  "summary": "I tore down Weird History Food and Fortune & Fall and added one uncrowded topic (the Horn & Hardart Automat). I rejected three crowded feed topics and added evidence to two long-title tests.",
+  "decision": "acted",
+  "why": "In both channels, the wins are one named consumer brand plus 'what happened' (Weird History Food: 213K median vs 93K). Labubu is the niche's biggest outlier (2.28M on 6.5K subscribers) but has had 20+ videos in 30 days, so it's crowded. Our newest Shorts got 7-24 views on crowded stories even in the stronger slot.",
+  "findings": [
+    {
+      "title": "Weird History Food: one named brand beats food history",
+      "detail": "The 4 'What Happened To X?' films have a median of 213K against 93K for the rest; the compilations flop at 20-25K.",
+      "link": "https://youtube.com/watch?v=oeICOPNscio"
+    },
+    {
+      "title": "Fortune & Fall: Labubu has 2.28M views on 6.5K subscribers, but the story is crowded",
+      "detail": "20+ Labubu rise-and-fall videos in the last 30 days, so not added.",
+      "link": "https://youtube.com/watch?v=V6-3wqQoxT0"
+    },
+    {
+      "title": "The slot gap didn't hold",
+      "detail": "The three newest 17:47 IST Shorts (FedEx, Adidas and Puma, Crocs) got 19, 7 and 24 views. A crowded story hurts at least as much as the hour.",
+      "link": "channels/business-documentaries-rise-and-fall-of/metrics/videos.json"
+    },
+    {
+      "title": "Clearly Canadian: sourced but no usable demand",
+      "detail": "$155.2M sales in FY1992, then $90.9M. Its only big video is on a channel with more subscribers than views.",
+      "link": "https://www.encyclopedia.com/books/politics-and-business-magazines/clearly-canadian-beverage-corporation"
+    }
+  ],
+  "changes": [
+    {
+      "title": "Topic: the Automat's nickel coffee (product_craze_short)",
+      "detail": "800,000 people a day, 90M cups a year, last one closed in 1991 (Smithsonian, History.com). Score 6.39.",
+      "branch": "agent/research/2026-11-29/business-documentaries-rise-and-fall-of"
+    },
+    {
+      "title": "Rejected crowded topics: Sears, Toys R Us, Yahoo",
+      "detail": "saturation.json marks them crowded, so check-plan would refuse them anyway.",
+      "branch": "agent/research/2026-11-29/business-documentaries-rise-and-fall-of"
+    },
+    {
+      "title": "Evidence added: doc-title-what-happened, long-title-verdict, slot-story-confound",
+      "detail": "No new challengers.",
+      "branch": "agent/research/2026-11-29/business-documentaries-rise-and-fall-of"
+    }
+  ],
+  "nextCheck": "2026-11-30",
+  "links": [
+    {
+      "label": "Report",
+      "url": "channels/business-documentaries-rise-and-fall-of/research/2026-11-29.md"
+    }
+  ]
+}
