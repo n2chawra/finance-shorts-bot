@@ -132,6 +132,15 @@
    "from": "research 2026-11-24",
    "test": "Check why the owner's pace fix (voice speed 0.92 -> 1.0, 'about 164 words a minute', commit 8cae8f7) lands at 140-148 words a minute in the three Shorts made since (timeline.json words over duration: transistor 148, Crossrail 140, mobile phone 148; microwave at 0.92 was 130). The gap is likely the beat pads and pauses between beats (channel.json beatPad, TEMPOS short 1.2). If the owner's note meant the spoken pace, close it (shorter pads, not a faster voice); if a pace change beyond that is wanted, it is a weekly-loop test on TEMPOS.",
    "why": "The owner's addressed pace note actually delivered; 5 of 16 reference Shorts in our sheets are 'fast' narrators"
+  },
+  {
+   "id": "tech-fix-by-fix",
+   "kind": "first-second",
+   "area": "story",
+   "metric": "stayed",
+   "from": "research 2026-11-29",
+   "test": "invention Shorts told as the fix-by-fix shape (shapes.json: each real version fails on screen and the next real part fixes it, opening on the problem, not the inventor) against the champion invention Short",
+   "why": "Badream (19.8K subscribers) tells every invention as a chain of failures and fixes: typewriter 6.6M (333x), piano 507K (26x), film camera 293K (15x), steam engine 106K, clock 43K, all 118-164 s. Our invention_story runs 0.68x the median (n=4, 56% viewed) against machine_works 1.00x (66%); our worst three open on a person or an object before the mechanism. Placed after the other story tests: one channel, the 'you invented' framing is not allowed on a true-story channel, and their length is 2.5x ours, so confidence is low."
   }
  ],
  "running": null,
