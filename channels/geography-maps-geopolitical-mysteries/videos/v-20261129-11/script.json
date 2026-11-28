@@ -1,0 +1,1168 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 40917,
+ "story": "why_shaped",
+ "shape": "the-double-lock",
+ "currency": "USD",
+ "style": {
+  "palette": "paper",
+  "genre": "explorer",
+  "key": "C",
+  "bpm": 76,
+  "look": {
+   "stage": "field",
+   "header": "ribbon",
+   "holder": "sign",
+   "entrance": "pop"
+  }
+ },
+ "arms": {
+  "length": "60-80",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "secret",
+ "cta": "Liechtenstein or Uzbekistan: which is harder to get out of? Comment",
+ "feed_id": "2026-11-21-doubly-landlocked",
+ "facts": [
+  {
+   "label": "Landlocked countries in the world",
+   "value": 44,
+   "unit": "count",
+   "as_of": "2026-11-21",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Landlocked_country",
+   "latest": true,
+   "checked": "2026-11-21"
+  },
+  {
+   "label": "Countries that are doubly landlocked",
+   "value": 2,
+   "unit": "count",
+   "as_of": "2026-11-21",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Landlocked_country",
+   "latest": true,
+   "checked": "2026-11-21"
+  },
+  {
+   "label": "Year Austria-Hungary dissolved, leaving Austria without a coast",
+   "value": 1918,
+   "unit": "year",
+   "as_of": "2026-11-21",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Landlocked_country",
+   "fixed": true
+  },
+  {
+   "label": "Year Uzbekistan became independent and the second doubly landlocked country",
+   "value": 1991,
+   "unit": "year",
+   "as_of": "2026-11-21",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Landlocked_country",
+   "fixed": true
+  },
+  {
+   "label": "Uzbekistan's landlocked neighbours (Afghanistan, Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan)",
+   "value": 5,
+   "unit": "count",
+   "as_of": "2026-11-21",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Landlocked_country",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.5,
+  "words": "Locked in *twice*",
+  "tag": "Liechtenstein",
+  "angle": "claim",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "CbOsnWF5JDw",
+    "views": 2450502,
+    "what": "the plan's demand video: one state lit on a plain map with rings of landlocked neighbours round it and a few big words"
+   }
+  ],
+  "pattern": "one small country lit on a plain map with the rings round it and two or three big words; ours lights Liechtenstein in its flag inside two padlocked rings on our vintage map"
+ },
+ "narrator": "bm_george",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Liechtenstein is one of only two countries locked in twice from the sea.",
+   "events": {
+    "liechtenstein": {
+     "word": "Liechtenstein"
+    },
+    "only": {
+     "word": "only"
+    },
+    "locked": {
+     "word": "locked"
+    },
+    "twice": {
+     "word": "twice"
+    },
+    "sea": {
+     "word": "sea"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "on the map: Liechtenstein, a sliver in the Alps between Switzerland and Austria, the seas far off at the edges",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "locked",
+      "size": "medium"
+     },
+     {
+      "at": "twice",
+      "size": "medium"
+     },
+     {
+      "at": "sea",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "liechtenstein",
+      "what": "Liechtenstein's border traces round in its flag, its name on it"
+     },
+     {
+      "at": "only",
+      "what": "a padlocked ring starts round its two neighbours"
+     },
+     {
+      "at": "locked",
+      "what": "the padlock on the first ring snaps shut"
+     },
+     {
+      "at": "twice",
+      "what": "a second, wider ring closes round the countries beyond"
+     },
+     {
+      "at": "sea",
+      "what": "the camera pulls back and the distant coasts glow blue"
+     }
+    ],
+    "things": [
+     "liechtenstein's flag",
+     "first ring",
+     "second ring",
+     "padlocks",
+     "distant coasts"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "liechtenstein"
+    },
+    {
+     "kind": "thud",
+     "at": "locked"
+    }
+   ]
+  },
+  {
+   "id": "ring",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "Both its neighbours, Switzerland and Austria, have no coast of their own.",
+   "events": {
+    "both": {
+     "word": "Both"
+    },
+    "neighbours": {
+     "word": "neighbours"
+    },
+    "switzerland": {
+     "word": "Switzerland"
+    },
+    "austria": {
+     "word": "Austria"
+    },
+    "coast": {
+     "word": "coast"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Ring",
+    "place": "on the map: the Alps, Switzerland to the west and Austria to the east of Liechtenstein",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "switzerland",
+      "size": "close"
+     },
+     {
+      "at": "coast",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "both",
+      "what": "Liechtenstein glows between its two neighbours"
+     },
+     {
+      "at": "switzerland",
+      "what": "Switzerland paints in with its flag and its name"
+     },
+     {
+      "at": "austria",
+      "what": "Austria paints in with its flag and its name"
+     },
+     {
+      "at": "coast",
+      "what": "NO COAST signs drop onto both, the far seas flashing out of reach"
+     }
+    ],
+    "things": [
+     "swiss flag",
+     "austrian flag",
+     "no coast signs",
+     "alps"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "coast"
+    }
+   ]
+  },
+  {
+   "id": "count",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "The world has {fact1} countries with no coast at all.",
+   "events": {
+    "world": {
+     "word": "world"
+    },
+    "countries": {
+     "word": "countries"
+    },
+    "coast": {
+     "word": "coast"
+    },
+    "all": {
+     "word": "all"
+    }
+   },
+   "transition": "zoom-through",
+   "params": {
+    "component": "Count",
+    "place": "on the world map: every country with no coast lit among the coastal ones",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "countries",
+      "size": "wide"
+     },
+     {
+      "at": "all",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "world",
+      "what": "the camera flies out to the whole world map"
+     },
+     {
+      "at": "countries",
+      "what": "the landlocked countries light up one after another"
+     },
+     {
+      "at": "coast",
+      "what": "a counter sign over the Atlantic counts up the landlocked countries"
+     },
+     {
+      "at": "all",
+      "what": "the camera pushes in a little and the lit countries pulse"
+     }
+    ],
+    "things": [
+     "world map",
+     "landlocked countries",
+     "counter sign"
+    ],
+    "fig": {
+     "count": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "countries"
+    }
+   ]
+  },
+  {
+   "id": "single",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "From almost every one of them, a single border crossing takes you to a coast.",
+   "events": {
+    "almost": {
+     "word": "almost"
+    },
+    "one": {
+     "word": "one"
+    },
+    "single": {
+     "word": "single"
+    },
+    "border": {
+     "word": "border"
+    },
+    "coast": {
+     "word": "coast"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Single",
+    "place": "on the map: Bolivia high in the Andes, its one border with Chile and the Pacific coast at Arica",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "single",
+      "size": "medium"
+     },
+     {
+      "at": "border",
+      "size": "close"
+     },
+     {
+      "at": "coast",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "almost",
+      "what": "Bolivia lights up in its flag as the camera dives in from the world"
+     },
+     {
+      "at": "one",
+      "what": "a car pulls out of La Paz"
+     },
+     {
+      "at": "single",
+      "what": "the road draws west toward the border"
+     },
+     {
+      "at": "border",
+      "what": "a single border gate on the Chilean border lifts as the car passes"
+     },
+     {
+      "at": "coast",
+      "what": "the car reaches Arica, the coast glows and waves roll in under a THE SEA sign"
+     }
+    ],
+    "things": [
+     "bolivian flag",
+     "car",
+     "border gate",
+     "road",
+     "arica coast",
+     "sea sign"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "paper",
+     "at": "single"
+    },
+    {
+     "kind": "chime",
+     "at": "coast"
+    }
+   ]
+  },
+  {
+   "id": "roads",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Drive out of Liechtenstein, and you cross Austria, then a second border into Italy, and only then do the waves of the Adriatic come into sight.",
+   "events": {
+    "drive": {
+     "word": "Drive"
+    },
+    "liechtenstein": {
+     "word": "Liechtenstein"
+    },
+    "austria": {
+     "word": "Austria"
+    },
+    "second": {
+     "word": "second"
+    },
+    "italy": {
+     "word": "Italy"
+    },
+    "waves": {
+     "word": "waves"
+    },
+    "adriatic": {
+     "word": "Adriatic"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Roads",
+    "place": "on the map: the road from Vaduz east through Austria and over the Brenner Pass into Italy, down to the Adriatic at Venice",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "austria",
+      "size": "medium"
+     },
+     {
+      "at": "second",
+      "size": "wide"
+     },
+     {
+      "at": "adriatic",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "drive",
+      "what": "a small car pulls out of Vaduz"
+     },
+     {
+      "at": "liechtenstein",
+      "what": "the road draws east from Liechtenstein"
+     },
+     {
+      "at": "austria",
+      "what": "the car passes the first border gate into Austria, the gate lifting"
+     },
+     {
+      "at": "second",
+      "what": "a second border gate on the Brenner Pass lifts"
+     },
+     {
+      "at": "italy",
+      "what": "Italy paints in with its flag"
+     },
+     {
+      "at": "waves",
+      "what": "the car reaches the beach at Venice and the waves roll in"
+     },
+     {
+      "at": "adriatic",
+      "what": "ADRIATIC writes on the sea"
+     }
+    ],
+    "things": [
+     "car",
+     "road",
+     "border gates",
+     "venice beach",
+     "italian flag"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "paper",
+     "at": "drive"
+    },
+    {
+     "kind": "thud",
+     "at": "second"
+    }
+   ]
+  },
+  {
+   "id": "other",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "And where is the other one? Far to the east, right in the middle of Asia: Uzbekistan.",
+   "events": {
+    "where": {
+     "word": "where"
+    },
+    "other": {
+     "word": "other"
+    },
+    "east": {
+     "word": "east"
+    },
+    "middle": {
+     "word": "middle"
+    },
+    "asia": {
+     "word": "Asia"
+    },
+    "uzbekistan": {
+     "word": "Uzbekistan"
+    }
+   },
+   "transition": "whip",
+   "params": {
+    "component": "Other",
+    "place": "on the map of Asia: the camera dives from the whole continent onto Uzbekistan in Central Asia",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "asia",
+      "size": "medium"
+     },
+     {
+      "at": "uzbekistan",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "where",
+      "what": "the map slides east across Europe"
+     },
+     {
+      "at": "other",
+      "what": "Asia comes into view"
+     },
+     {
+      "at": "east",
+      "what": "the camera keeps sliding east"
+     },
+     {
+      "at": "middle",
+      "what": "a pin drops in the heart of the continent"
+     },
+     {
+      "at": "asia",
+      "what": "ASIA writes on and the coasts glow far away on every side"
+     },
+     {
+      "at": "uzbekistan",
+      "what": "Uzbekistan's border traces round and its flag fills it, UZBEKISTAN writing on"
+     }
+    ],
+    "things": [
+     "map of asia",
+     "pin",
+     "uzbek flag",
+     "distant coasts"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "uzbekistan"
+    }
+   ]
+  },
+  {
+   "id": "five",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "All {fact5} of its neighbours are landlocked too: Kazakhstan, Kyrgyzstan, Tajikistan, Afghanistan and Turkmenistan.",
+   "events": {
+    "neighbours": {
+     "word": "neighbours"
+    },
+    "landlocked": {
+     "word": "landlocked"
+    },
+    "kazakhstan": {
+     "word": "Kazakhstan"
+    },
+    "kyrgyzstan": {
+     "word": "Kyrgyzstan"
+    },
+    "tajikistan": {
+     "word": "Tajikistan"
+    },
+    "afghanistan": {
+     "word": "Afghanistan"
+    },
+    "turkmenistan": {
+     "word": "Turkmenistan"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Five",
+    "place": "on the map: Uzbekistan ringed by its five neighbours in Central Asia",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "landlocked",
+      "size": "wide"
+     },
+     {
+      "at": "turkmenistan",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "neighbours",
+      "what": "a counter sign over Uzbekistan counts its neighbours"
+     },
+     {
+      "at": "landlocked",
+      "what": "the camera pulls back to show the ring of neighbours"
+     },
+     {
+      "at": "kazakhstan",
+      "what": "Kazakhstan paints in to the north"
+     },
+     {
+      "at": "kyrgyzstan",
+      "what": "Kyrgyzstan paints in to the east"
+     },
+     {
+      "at": "tajikistan",
+      "what": "Tajikistan paints in to the south-east"
+     },
+     {
+      "at": "afghanistan",
+      "what": "Afghanistan paints in to the south"
+     },
+     {
+      "at": "turkmenistan",
+      "what": "Turkmenistan paints in to the south-west and the ring closes"
+     }
+    ],
+    "things": [
+     "neighbour counter",
+     "five neighbours",
+     "ring of borders"
+    ],
+    "fig": {
+     "n": "{fact5}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "kazakhstan"
+    },
+    {
+     "kind": "thud",
+     "at": "turkmenistan"
+    }
+   ]
+  },
+  {
+   "id": "soviet",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Uzbekistan got that second lock in {fact4}, when the Soviet Union, with its long coasts, broke apart.",
+   "events": {
+    "uzbekistan": {
+     "word": "Uzbekistan"
+    },
+    "second": {
+     "word": "second"
+    },
+    "lock": {
+     "word": "lock"
+    },
+    "soviet": {
+     "word": "Soviet"
+    },
+    "coasts": {
+     "word": "coasts"
+    },
+    "apart": {
+     "word": "apart"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Soviet",
+    "place": "on the map: the Soviet Union in one red from the Baltic to the Pacific, then splitting into its republics",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "soviet",
+      "size": "wide"
+     },
+     {
+      "at": "apart",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "uzbekistan",
+      "what": "Uzbekistan glows in the middle"
+     },
+     {
+      "at": "lock",
+      "what": "a year sign stamps onto Uzbekistan"
+     },
+     {
+      "at": "soviet",
+      "what": "the whole Soviet Union fills red around it"
+     },
+     {
+      "at": "coasts",
+      "what": "its long coasts glow along the Arctic, the Pacific and the Black Sea"
+     },
+     {
+      "at": "apart",
+      "what": "the red cracks along the republics' borders and drains away"
+     }
+    ],
+    "things": [
+     "soviet red",
+     "year sign",
+     "glowing coasts",
+     "cracking borders"
+    ],
+    "fig": {
+     "year": "{fact4}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "lock"
+    },
+    {
+     "kind": "thud",
+     "at": "apart"
+    }
+   ]
+  },
+  {
+   "id": "caspian",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "There is one catch to the west: the Caspian, on the shores of Kazakhstan and Turkmenistan. Count it as a lake, since it reaches no ocean, and the lock holds.",
+   "events": {
+    "catch": {
+     "word": "catch"
+    },
+    "west": {
+     "word": "west"
+    },
+    "caspian": {
+     "word": "Caspian"
+    },
+    "kazakhstan": {
+     "word": "Kazakhstan"
+    },
+    "turkmenistan": {
+     "word": "Turkmenistan"
+    },
+    "lake": {
+     "word": "lake"
+    },
+    "ocean": {
+     "word": "ocean"
+    },
+    "holds": {
+     "word": "holds"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Caspian",
+    "place": "on the map: the Caspian Sea west of Uzbekistan, Kazakhstan and Turkmenistan on its shore",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "caspian",
+      "size": "close"
+     },
+     {
+      "at": "ocean",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "catch",
+      "what": "the camera pans west over Turkmenistan"
+     },
+     {
+      "at": "west",
+      "what": "the Caspian's waves ripple"
+     },
+     {
+      "at": "caspian",
+      "what": "CASPIAN writes on the water"
+     },
+     {
+      "at": "kazakhstan",
+      "what": "Kazakhstan's shore on the north-east lights up"
+     },
+     {
+      "at": "turkmenistan",
+      "what": "Turkmenistan's shore on the east lights up"
+     },
+     {
+      "at": "lake",
+      "what": "a LAKE sign drops onto the water"
+     },
+     {
+      "at": "ocean",
+      "what": "a dashed route from the Caspian toward the ocean is blocked at the shore"
+     },
+     {
+      "at": "holds",
+      "what": "the padlock round Uzbekistan's ring snaps shut"
+     }
+    ],
+    "things": [
+     "caspian waves",
+     "lake sign",
+     "blocked route",
+     "padlock"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "lake"
+    },
+    {
+     "kind": "thud",
+     "at": "holds"
+    }
+   ]
+  },
+  {
+   "id": "question",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "But how did tiny Liechtenstein end up locked in twice, without losing an inch of its own land?",
+   "events": {
+    "how": {
+     "word": "how"
+    },
+    "tiny": {
+     "word": "tiny"
+    },
+    "liechtenstein": {
+     "word": "Liechtenstein"
+    },
+    "twice": {
+     "word": "twice"
+    },
+    "inch": {
+     "word": "inch"
+    },
+    "land": {
+     "word": "land"
+    }
+   },
+   "transition": "whip",
+   "params": {
+    "component": "Question",
+    "place": "on the map: back in the Alps, Liechtenstein small between Switzerland and Austria",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "tiny",
+      "size": "close"
+     },
+     {
+      "at": "land",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "how",
+      "what": "the map whips back west to the Alps"
+     },
+     {
+      "at": "tiny",
+      "what": "a question mark pops over Liechtenstein"
+     },
+     {
+      "at": "liechtenstein",
+      "what": "its border traces round"
+     },
+     {
+      "at": "twice",
+      "what": "the two rings pulse round it"
+     },
+     {
+      "at": "inch",
+      "what": "a ruler lays along its border"
+     },
+     {
+      "at": "land",
+      "what": "the question mark bounces"
+     }
+    ],
+    "things": [
+     "question mark",
+     "liechtenstein",
+     "two rings",
+     "ruler"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "tiny"
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "In {fact3}, the empire next door, Austria-Hungary, broke apart, Austria lost its coast on the Adriatic, and the second lock closed.",
+   "events": {
+    "empire": {
+     "word": "empire"
+    },
+    "next": {
+     "word": "next"
+    },
+    "austriahungary": {
+     "word": "Austria-Hungary"
+    },
+    "apart": {
+     "word": "apart"
+    },
+    "coast": {
+     "word": "coast"
+    },
+    "adriatic": {
+     "word": "Adriatic"
+    },
+    "closed": {
+     "word": "closed"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Payoff",
+    "place": "on the map: Austria-Hungary in one colour down to the Adriatic, splitting, Austria left without its coast",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "apart",
+      "size": "medium"
+     },
+     {
+      "at": "adriatic",
+      "size": "close"
+     },
+     {
+      "at": "closed",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "empire",
+      "what": "the old empire paints in as one, down to the Adriatic, a year sign stamping on it"
+     },
+     {
+      "at": "austriahungary",
+      "what": "AUSTRIA-HUNGARY writes across it"
+     },
+     {
+      "at": "apart",
+      "what": "it cracks into Austria, Hungary, Czechoslovakia and the south"
+     },
+     {
+      "at": "next",
+      "what": "Liechtenstein glows next door"
+     },
+     {
+      "at": "coast",
+      "what": "Austria's coast lights up and slides away from it"
+     },
+     {
+      "at": "adriatic",
+      "what": "ADRIATIC writes on the sea, now out of reach"
+     },
+     {
+      "at": "closed",
+      "what": "the second ring's padlock snaps shut round Liechtenstein"
+     }
+    ],
+    "things": [
+     "austria-hungary",
+     "year sign",
+     "adriatic coast",
+     "padlock"
+    ],
+    "fig": {
+     "year": "{fact3}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "apart"
+    },
+    {
+     "kind": "thud",
+     "at": "closed"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "Liechtenstein or Uzbekistan: which one is harder to get out of? Tiny Liechtenstein never had a coast to lose, and still it's locked in, and",
+   "events": {
+    "liechtenstein": {
+     "word": "Liechtenstein"
+    },
+    "uzbekistan": {
+     "word": "Uzbekistan"
+    },
+    "harder": {
+     "word": "harder"
+    },
+    "out": {
+     "word": "out"
+    },
+    "tiny": {
+     "word": "Tiny"
+    },
+    "coast": {
+     "word": "coast"
+    },
+    "lose": {
+     "word": "lose"
+    },
+    "still": {
+     "word": "still"
+    },
+    "locked": {
+     "word": "locked"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Loop",
+    "place": "on the map: Liechtenstein in the Alps again, as the hook opens",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "coast",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "liechtenstein",
+      "what": "Liechtenstein's sign pops up with its flag"
+     },
+     {
+      "at": "uzbekistan",
+      "what": "Uzbekistan's sign pops up beside it"
+     },
+     {
+      "at": "harder",
+      "what": "a pointer swings between them"
+     },
+     {
+      "at": "out",
+      "what": "the pointer taps each sign"
+     },
+     {
+      "at": "tiny",
+      "what": "the signs fold away"
+     },
+     {
+      "at": "coast",
+      "what": "the map settles back on Liechtenstein, its border tracing"
+     },
+     {
+      "at": "lose",
+      "what": "the far seas glow out of reach"
+     },
+     {
+      "at": "still",
+      "what": "both rings glow round it"
+     },
+     {
+      "at": "locked",
+      "what": "the padlocks flash, as in the first frame"
+     }
+    ],
+    "things": [
+     "liechtenstein flag",
+     "uzbek flag",
+     "pointer",
+     "two rings"
+    ]
+   }
+  }
+ ]
+}
