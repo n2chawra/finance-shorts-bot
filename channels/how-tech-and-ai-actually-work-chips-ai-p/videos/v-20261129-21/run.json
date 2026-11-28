@@ -1,0 +1,260 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-11-28T20:10:51.747350+00:00",
+    "finishedAt": "2026-11-28T20:10:51.747350+00:00",
+    "notes": [
+      "style.bpm must be 60–66 for datahall",
+      "plan.arms must be this channel's own {\"length\": \"45-60\", \"title\": \"figure_or_name\", \"style\": \"shot\", \"category\": \"28\"} (from `improvement.arms assign`)"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-11-28T20:10:56.126991+00:00",
+    "finishedAt": "2026-11-28T20:10:56.126991+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-11-28T20:11:07.988592+00:00",
+    "finishedAt": "2026-11-28T20:11:07.988592+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-11-28T20:11:42.334768+00:00",
+    "finishedAt": "2026-11-28T20:11:42.334768+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-11-28T20:13:17.777436+00:00",
+    "finishedAt": "2026-11-28T20:13:17.777436+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-11-28T20:14:03.013950+00:00",
+    "finishedAt": "2026-11-28T20:14:03.013950+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "the hook's first sentence names no famous person or company and no figure (got 'The light that prints the newest phone chips comes from a drop of molten tin, hit by a laser twice.'): the subject, or the price the viewer pays, is said first, as in \"Costco sells you a hot dog for {price}. So how does it make any money?\"",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: 1 questions in about 58 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-11-28T20:14:20.314242+00:00",
+    "finishedAt": "2026-11-28T20:14:20.314242+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-11-28T20:14:57.277340+00:00",
+    "finishedAt": "2026-11-28T20:14:57.277340+00:00",
+    "notes": [
+      "All 4 sourced facts confirmed on the ASML light-and-lasers page itself (13.5 nm; ~25 micron droplets; 70 m/s; 50,000 times a second), as are the weak pre-pulse to pancake and main pulse to plasma steps; collector mirror, reflective mask and mirrors shrinking the pattern onto the wafer are correct general EUV optics; no topic verify list; evergreen, nothing newer replaces it; description ends with the disclaimer; no advice, hype or wrong claims"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-11-28T20:20:21.854319+00:00",
+    "finishedAt": "2026-11-28T20:20:21.854319+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-11-28T20:21:01.011975+00:00",
+    "finishedAt": "2026-11-28T20:21:01.011975+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-11-28T20:21:55.176403+00:00",
+    "finishedAt": "2026-11-28T20:21:55.176403+00:00",
+    "notes": [
+      "Re-review after script edits: new hook (ASML's machines print the newest chips with light from molten tin) and nozzle line (a laser hits each drop twice) match the ASML light-and-lasers page (pre-pulse flattens the drop, main pulse vaporises it into EUV-emitting plasma); the 'Why twice?' setup, mirrors beat, title and description are accurate; the 4 sourced facts are unchanged and confirmed earlier on the same ASML page (13.5 nm, ~25 microns, 70 m/s, 50,000/s); disclaimer ends the description"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-11-28T20:21:40.358225+00:00",
+    "finishedAt": "2026-11-28T20:24:48.043134+00:00",
+    "notes": [
+      "fingerprint: 47164a2353a6e83c.ac72ce607d2b15fc",
+      "text 'NOT TO SCALE' at 16.4 s is 26 px, below the 44 px minimum",
+      "text 'ILLUSTRATION' at 39.4 s is 26 px, below the 44 px minimum",
+      "2.4 s with nothing new on screen in beat 'wave' (at most 1.8 s): add an action on the phrase being said there",
+      "4 of 14 stills are mostly empty background (at 5 s, 20 s, 45 s, 50 s): fill the frame (a set, the cast big, money as a thing)",
+      "length 63 s is outside 45–60 s: cut about 9 spoken words",
+      "the Short runs 63.3 s but its assigned length (arms.length) is 45-60 s: cut or add a beat",
+      "the cover looks like v-20261126-21's: pick another frame (`thumbnail.at`) or layout, so the channel page doesn't show the same picture twice",
+      "note: the first figure appears at 12.0 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-11-28T20:26:28.536775+00:00",
+    "finishedAt": "2026-11-28T20:26:28.536775+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: beat 'mirrors' opens like a line in one of the last scripts ('how does it'): new words"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-11-28T20:27:35.506907+00:00",
+    "finishedAt": "2026-11-28T20:30:18.879645+00:00",
+    "notes": [
+      "fingerprint: aa1484473dc35996.d1ce973f0f57734f",
+      "2.4 s with nothing new on screen in beat 'wave' (at most 1.8 s): add an action on the phrase being said there",
+      "6 of 13 stills are mostly empty background (at 10 s, 15 s, 20 s, 25 s, 40 s, 45 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: the first figure appears at 11.8 s; one by 9 s",
+      "note: the turn starts at 49% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-11-28T20:32:09.975706+00:00",
+    "finishedAt": "2026-11-28T20:34:28.349313+00:00",
+    "notes": [
+      "fingerprint: 43e14add4e1ae93e.f983808a60c9d380",
+      "2.4 s with nothing new on screen in beat 'wave' (at most 1.8 s): add an action on the phrase being said there",
+      "note: the first figure appears at 11.8 s; one by 9 s",
+      "note: the turn starts at 49% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-11-28T20:35:43.247864+00:00",
+    "finishedAt": "2026-11-28T20:37:56.835440+00:00",
+    "notes": [
+      "fingerprint: e1cc53f9863b55d0.9030a10ac1088720",
+      "2 of 13 stills are mostly empty background (at 15 s, 35 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: the first figure appears at 11.8 s; one by 9 s",
+      "note: the turn starts at 49% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-28T20:39:10.772400+00:00",
+    "finishedAt": "2026-11-28T20:41:31.316931+00:00",
+    "notes": [
+      "fingerprint: e1cc53f9863b55d0.c522eeeed2d28958",
+      "59 s, mint/datahall (preview only)",
+      "note: the first figure appears at 11.8 s; one by 9 s",
+      "note: the turn starts at 49% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-11-28T20:41:50.950888+00:00",
+    "finishedAt": "2026-11-28T20:41:50.950888+00:00",
+    "notes": [
+      "Re-review after length cuts: all 9 current lines checked against the ASML light-and-lasers page (laser hits each drop twice; weak pre-pulse flattens it to a pancake; stronger main pulse turns it into plasma that emits EUV; 13.5 nm, 25 microns, 70 m/s, 50,000 times a second, facts unchanged, figures from placeholders); mirrors and wafer optics correct; title and description accurate, disclaimer last. Style note: ASML says 'around 25 microns', so 'about 25 microns' would be more exact"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-11-28T20:43:03.178862+00:00",
+    "finishedAt": "2026-11-28T20:43:03.178862+00:00",
+    "notes": [
+      "[script] 0.0s (hook): first frame is an unlabelled chip on a pedestal under a floating bowl; nothing on screen names ASML or the EUV machine until the 'ASML EUV scanner' label at ~5s (check 6, lesson 2; the reference v-20261122-21 opens with its 'Crossrail tunnel machine' tag in frame 1). Put an ASML / EUV light source tag (and ASML's mark per lesson 9, a Commons logo if available) on the chamber from frame 0.",
+      "[script] 55.0s (loop, Loop.tsx): the wafer saw (x=-3.6) and chip tester (x=4.4) and their labels sit outside the 9:16 frame; the still shows only the chamber and pedestal while the line says 'Wafer saw or chip tester next?', so neither choice is seen. Move them inside the frame (about |x|<1.8 at that camera distance) or frame them.",
+      "[script] 25.0s (plasma): the main pulse's white glowing column sits right behind the captions; 'blasts the pancake' turns white on white and is unreadable. Frame the beam off-centre or above the caption band at this moment.",
+      "[script] 30.0s, 40.0s, 50.0s (wave, mirrors, payoff openings, and 25s plasma): the same picture - a glowing violet ball in the grid-walled chamber over the bowl, medium shot - repeats across four beats; the mirrors beat opens on it instead of the collector mirror/mirror row, and the payoff's counter is the only change at 50s. Give each beat its own opening place/size (e.g. mirrors open wide on the collector bowl and mirror row, payoff on the wall counter).",
+      "[script] 45.0s (mirrors): half the frame is black void with a huge cropped flat purple disc at left and an unlabelled tile at top; no mirror row, mask or wafer reads, so on mute the 'mirrors shrink the pattern onto a wafer' step is not shown. Frame the mirror chain, mask and wafer together with labels."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-28T20:45:31.215350+00:00",
+    "finishedAt": "2026-11-28T20:47:48.365838+00:00",
+    "notes": [
+      "fingerprint: eb4410e73a7fa11e.850611c3d59de1ea",
+      "59 s, mint/datahall (preview only)",
+      "note: the first figure appears at 11.8 s; one by 9 s",
+      "note: the turn starts at 49% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-28T20:48:58.953154+00:00",
+    "finishedAt": "2026-11-28T20:51:20.219819+00:00",
+    "notes": [
+      "fingerprint: eb4410e73a7fa11e.cd6c952c04f3c823",
+      "59 s, mint/datahall (preview only)",
+      "note: the first figure appears at 11.8 s; one by 9 s",
+      "note: the turn starts at 49% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-11-28T20:52:03.119529+00:00",
+    "finishedAt": "2026-11-28T20:52:03.119529+00:00",
+    "notes": [
+      "[script] 50.0s (payoff, at 'turned to light 50,000'): the still is the wall counter on a big flat lavender panel with dark grid below; no drops pouring into the beam, no flashes, no glow - only the result (a number) appears while the line says a drop is turned to light (rule D 'shows', rule 11 flat background). Keep the counter but frame it with the chamber centre where drops are hit and flash (params.shows).",
+      "[script] 40.0s (mirrors opening, 'Then how does it reach a chip?'): top two-thirds is black void with one lone floating mirror disc; the mask is cut off at the top-right edge and no 'collector mirror'/'mirrors'/'mask' label is on screen; the collector bowl is only a sliver at the bottom-left. Frame the bowl, mirror row and whole mask together with a label from the beat's start.",
+      "[script] 45.0s (mirrors): the mirror chain to the mask reads, but neither the 'mirrors' nor the 'mask: the chip's pattern' label is visible while 'a chip's pattern' is spoken, and the lower half is empty black; on mute the step is not labelled. Bring the labels in on 'mirror'/'pattern' and tighten the framing.",
+      "[script] 55.0s (loop): saw and tester are now in frame (fixed), but the object labelled 'wafer saw' reads as a glowing dome on a block, not a saw blade; turn the blade to face the camera so it reads as a spinning disc."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-28T20:53:39.880189+00:00",
+    "finishedAt": "2026-11-28T20:56:01.402257+00:00",
+    "notes": [
+      "fingerprint: 7a315f13b48a6b47.68d346b6ded194ff",
+      "59 s, mint/datahall (preview only)",
+      "note: the first figure appears at 11.8 s; one by 9 s",
+      "note: the turn starts at 49% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-11-28T20:56:37.108854+00:00",
+    "finishedAt": "2026-11-28T20:56:37.108854+00:00",
+    "notes": [
+      "[script] 50.0s (payoff, Payoff.tsx): the plasma flash's white core sits exactly in the caption band behind 'to light 50,000'; 'light' is on the white core and turns white-on-white (unreadable) when spoken, and the payoff figure 50,000 sits on the glow's edge. Same fault as round 1's plasma beat: frame the hit point above the caption band (e.g. camera looks down or the centre sits at mid-frame under the counter). Everything else from rounds 1-2 is fixed: ASML logo and labels at 0s, red beam at 25s, mirrors beat framed with mask/mirrors labels at 40-45s, counter now with the flashing hit point at 50s, saw blade and tester in frame at 55s."
+    ]
+  }
+]

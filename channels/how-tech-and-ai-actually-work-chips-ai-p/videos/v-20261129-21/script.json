@@ -1,0 +1,1007 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 52917,
+ "story": "zoom_inside",
+ "shape": "one-cycle-then-the-rate",
+ "currency": "USD",
+ "style": {
+  "palette": "mint",
+  "genre": "datahall",
+  "key": "A",
+  "bpm": 64,
+  "look": {
+   "stage": "space",
+   "header": "neon",
+   "holder": "box",
+   "entrance": "pop"
+  }
+ },
+ "arms": {
+  "length": "45-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "question",
+ "cta": "Which chip machine should we open up next?",
+ "feed_id": "2026-11-18-zoom-euv-tin-drop",
+ "facts": [
+  {
+   "label": "Wavelength of EUV light, in nanometres",
+   "value": 13.5,
+   "unit": "count",
+   "as_of": "2026-11-18",
+   "source": "ASML",
+   "url": "https://www.asml.com/en/technology/lithography-principles/light-and-lasers"
+  },
+  {
+   "label": "Times every second a tin droplet is hit and turned into light-making plasma",
+   "value": 50000,
+   "unit": "count",
+   "as_of": "2026-11-18",
+   "source": "ASML",
+   "url": "https://www.asml.com/en/technology/lithography-principles/light-and-lasers"
+  },
+  {
+   "label": "Diameter of each molten tin droplet, in microns (about)",
+   "value": 25,
+   "unit": "count",
+   "as_of": "2026-11-18",
+   "source": "ASML",
+   "url": "https://www.asml.com/en/technology/lithography-principles/light-and-lasers"
+  },
+  {
+   "label": "Speed the droplets leave the generator, in metres per second",
+   "value": 70,
+   "unit": "count",
+   "as_of": "2026-11-18",
+   "source": "ASML",
+   "url": "https://www.asml.com/en/technology/lithography-principles/light-and-lasers"
+  }
+ ],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "mirrors",
+  "sec": 5.5,
+  "words": "Light from *tin*?",
+  "figure": "",
+  "tag": "EUV light source",
+  "angle": "question",
+  "who": "none",
+  "unique": "no market search or comparable cover set for this topic in the repo (renderer.thumbs refs found none); the playbook's 'object cut open with its inside lit' pattern: the plasma bursting in the cut-open chamber"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "ASML's machines print the newest chips with light from molten tin.",
+   "events": {
+    "asml's": {
+     "word": "ASML's"
+    },
+    "machines": {
+     "word": "machines"
+    },
+    "print": {
+     "word": "print"
+    },
+    "chips": {
+     "word": "chips"
+    },
+    "light": {
+     "word": "light"
+    },
+    "molten": {
+     "word": "molten"
+    },
+    "tin": {
+     "word": "tin"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": [
+     "a dark studio stage, a phone's chip lit on a pedestal in front of the EUV light source's vacuum chamber, cut open"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "light",
+      "size": "medium"
+     },
+     {
+      "at": "molten",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "asml's",
+      "what": "ASML's logo over the cut-open EUV light source, a violet bar of light sweeping across the labelled phone chip in front"
+     },
+     {
+      "at": "print",
+      "what": "the chip's circuits light up under the sweep"
+     },
+     {
+      "at": "chips",
+      "what": "the chip is labelled 'phone chip'"
+     },
+     {
+      "at": "light",
+      "what": "the violet light pulses from the chamber behind the chip"
+     },
+     {
+      "at": "molten",
+      "what": "the camera pulls back past the chip to the open vacuum chamber, a stream of molten tin drops crossing it"
+     },
+     {
+      "at": "tin",
+      "what": "the drops are labelled 'molten tin'"
+     }
+    ],
+    "things": [
+     "phone chip on a pedestal",
+     "vacuum chamber cutaway",
+     "molten tin drop",
+     "laser pulses",
+     "violet flash",
+     "ASML logo"
+    ],
+    "shows": "a violet bar of light from the chamber sweeps across the phone chip, lighting its circuits, while tin drops cross the chamber behind",
+    "fig": {}
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "nozzle",
+   "role": "promise",
+   "say": "Inside, a nozzle fires tiny tin drops across a vacuum chamber, and a laser hits each twice.",
+   "events": {
+    "inside": {
+     "word": "Inside"
+    },
+    "nozzle": {
+     "word": "nozzle"
+    },
+    "fires": {
+     "word": "fires"
+    },
+    "tiny": {
+     "word": "tiny"
+    },
+    "drops": {
+     "word": "drops"
+    },
+    "vacuum": {
+     "word": "vacuum"
+    },
+    "chamber": {
+     "word": "chamber"
+    },
+    "laser": {
+     "word": "laser"
+    },
+    "hits": {
+     "word": "hits"
+    },
+    "twice": {
+     "word": "twice"
+    }
+   },
+   "params": {
+    "component": "Nozzle",
+    "place": [
+     "ASML's EUV machine, a long white cabinet with its light source cut open",
+     "the droplet nozzle on the chamber's wall"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "nozzle",
+      "size": "close"
+     },
+     {
+      "at": "chamber",
+      "size": "medium"
+     },
+     {
+      "at": "laser",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "inside",
+      "what": "the camera glides along ASML's long white scanner to the light source's round chamber, cut open"
+     },
+     {
+      "at": "nozzle",
+      "what": "close on the nozzle on the chamber wall, labelled"
+     },
+     {
+      "at": "fires",
+      "what": "a stream of silver drops shoots out of the nozzle"
+     },
+     {
+      "at": "tiny",
+      "what": "the drops fly out as tiny silver dots"
+     },
+     {
+      "at": "vacuum",
+      "what": "a 'vacuum' label writes on as the drops cross the empty chamber"
+     },
+     {
+      "at": "chamber",
+      "what": "the camera pulls back to the whole chamber, the stream crossing into the catcher"
+     },
+     {
+      "at": "laser",
+      "what": "a red laser pulse races up from the floor into the drop at the centre"
+     },
+     {
+      "at": "twice",
+      "what": "a second, brighter pulse bursts it into violet light"
+     }
+    ],
+    "things": [
+     "EUV scanner cabinet",
+     "light source chamber",
+     "droplet nozzle",
+     "stream of tin drops",
+     "drop catcher",
+     "laser pulses"
+    ],
+    "shows": "drops leave the nozzle, cross the chamber, and at the centre one is hit by a red pulse, then a brighter one that turns it to violet light",
+    "fig": {}
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "drop",
+   "role": "build",
+   "say": "Each drop is {fact3} microns wide and flies at {fact4} metres a second.",
+   "events": {
+    "each": {
+     "word": "Each"
+    },
+    "drop": {
+     "word": "drop"
+    },
+    "microns": {
+     "word": "microns"
+    },
+    "wide": {
+     "word": "wide"
+    },
+    "flies": {
+     "word": "flies"
+    },
+    "metres": {
+     "word": "metres"
+    },
+    "second": {
+     "word": "second"
+    }
+   },
+   "params": {
+    "component": "Drop",
+    "place": [
+     "the drops' flight path at the chamber's centre, slowed right down"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "wide",
+      "size": "extreme"
+     },
+     {
+      "at": "flies",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "each",
+      "what": "one drop drifts into the middle in slow motion, its surface rippling"
+     },
+     {
+      "at": "drop",
+      "what": "a dimension bracket draws across it"
+     },
+     {
+      "at": "microns",
+      "what": "the width figure lands on the bracket"
+     },
+     {
+      "at": "flies",
+      "what": "time speeds up: the drops streak past in a line"
+     },
+     {
+      "at": "metres",
+      "what": "a speed plate beside the path counts up to the figure"
+     },
+     {
+      "at": "second",
+      "what": "the next drop streaks into the centre"
+     }
+    ],
+    "things": [
+     "one tin drop",
+     "dimension bracket",
+     "speed plate",
+     "streaking drops"
+    ],
+    "fig": {
+     "width": "{fact3}",
+     "speed": "{fact4}"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "flatten",
+   "role": "build",
+   "say": "Why twice? First, a weak pulse squashes the drop flat, like a pancake.",
+   "events": {
+    "why": {
+     "word": "Why"
+    },
+    "twice": {
+     "word": "twice"
+    },
+    "first": {
+     "word": "First"
+    },
+    "weak": {
+     "word": "weak"
+    },
+    "pulse": {
+     "word": "pulse"
+    },
+    "squashes": {
+     "word": "squashes"
+    },
+    "drop": {
+     "word": "drop"
+    },
+    "flat": {
+     "word": "flat"
+    },
+    "pancake": {
+     "word": "pancake"
+    }
+   },
+   "params": {
+    "component": "Flatten",
+    "place": [
+     "the laser window in the chamber's floor, a red beam pointing up at the drop"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "squashes",
+      "size": "close"
+     },
+     {
+      "at": "pancake",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "why",
+      "what": "the drop drifts toward the dark laser window"
+     },
+     {
+      "at": "first",
+      "what": "the laser window in the chamber floor glows"
+     },
+     {
+      "at": "weak",
+      "what": "a thin, dim red pulse is labelled 'pre-pulse'"
+     },
+     {
+      "at": "pulse",
+      "what": "the red pulse travels up the beam line toward the drop"
+     },
+     {
+      "at": "squashes",
+      "what": "the pulse strikes the drop with a small flash and it spreads sideways"
+     },
+     {
+      "at": "flat",
+      "what": "it flattens into a thin disc"
+     },
+     {
+      "at": "pancake",
+      "what": "the disc is labelled 'pancake', still flying"
+     }
+    ],
+    "things": [
+     "laser window",
+     "pre-pulse beam",
+     "tin drop",
+     "flattened disc"
+    ],
+    "shows": "a red pulse travels up into the round drop and the drop spreads out into a flat disc",
+    "fig": {}
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "plasma",
+   "role": "build",
+   "say": "Then a far stronger pulse blasts the pancake into plasma, a glowing cloud of tin.",
+   "events": {
+    "then": {
+     "word": "Then"
+    },
+    "stronger": {
+     "word": "stronger"
+    },
+    "pulse": {
+     "word": "pulse"
+    },
+    "blasts": {
+     "word": "blasts"
+    },
+    "pancake": {
+     "word": "pancake"
+    },
+    "plasma": {
+     "word": "plasma"
+    },
+    "glowing": {
+     "word": "glowing"
+    },
+    "cloud": {
+     "word": "cloud"
+    },
+    "tin": {
+     "word": "tin"
+    }
+   },
+   "params": {
+    "component": "Plasma",
+    "place": [
+     "the same chamber centre, the main laser's thick beam lined up on the disc"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "blasts",
+      "size": "medium"
+     },
+     {
+      "at": "cloud",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "then",
+      "what": "a thick beam line lights up below the disc"
+     },
+     {
+      "at": "stronger",
+      "what": "it is labelled 'main pulse'"
+     },
+     {
+      "at": "pulse",
+      "what": "the bright main pulse races up the beam"
+     },
+     {
+      "at": "blasts",
+      "what": "it hits the disc and the disc bursts with a flash and a shake"
+     },
+     {
+      "at": "plasma",
+      "what": "a ball of violet-white plasma swells where the disc was"
+     },
+     {
+      "at": "glowing",
+      "what": "the plasma glows brighter, labelled"
+     },
+     {
+      "at": "tin",
+      "what": "sparks of tin fly outward from it"
+     }
+    ],
+    "things": [
+     "main pulse beam",
+     "flattened disc",
+     "plasma ball",
+     "tin sparks"
+    ],
+    "shows": "a thick bright pulse hits the flat disc and turns it into a swelling ball of glowing plasma",
+    "fig": {}
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "wave",
+   "role": "turn",
+   "say": "That plasma shines extreme ultraviolet light, waves just {fact1} nanometres long: fine enough for a chip's tiniest lines.",
+   "events": {
+    "that": {
+     "word": "That"
+    },
+    "plasma": {
+     "word": "plasma"
+    },
+    "shines": {
+     "word": "shines"
+    },
+    "extreme": {
+     "word": "extreme"
+    },
+    "ultraviolet": {
+     "word": "ultraviolet"
+    },
+    "light": {
+     "word": "light"
+    },
+    "waves": {
+     "word": "waves"
+    },
+    "nanometres": {
+     "word": "nanometres"
+    },
+    "long": {
+     "word": "long"
+    },
+    "fine": {
+     "word": "fine"
+    },
+    "chip's": {
+     "word": "chip's"
+    },
+    "tiniest": {
+     "word": "tiniest"
+    },
+    "lines": {
+     "word": "lines"
+    },
+    "just": {
+     "word": "just"
+    },
+    "enough": {
+     "word": "enough"
+    }
+   },
+   "params": {
+    "component": "Wave",
+    "place": [
+     "the glowing plasma with its light spreading out",
+     "a ruler laid along one light wave"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "waves",
+      "size": "close"
+     },
+     {
+      "sec": 4.6,
+      "size": "close"
+     },
+     {
+      "at": "chip's",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "that",
+      "what": "the plasma pulses at the centre"
+     },
+     {
+      "at": "plasma",
+      "what": "the plasma flares brighter"
+     },
+     {
+      "at": "shines",
+      "what": "rings of violet light spread out from it"
+     },
+     {
+      "at": "extreme",
+      "what": "a label writes on: extreme ultraviolet, illustration"
+     },
+     {
+      "at": "ultraviolet",
+      "what": "the light rings keep spreading through the chamber"
+     },
+     {
+      "at": "light",
+      "what": "the rings brighten"
+     },
+     {
+      "at": "waves",
+      "what": "close on one light wave rippling along a ruler"
+     },
+     {
+      "at": "just",
+      "what": "the wave's crests light one by one along the ruler"
+     },
+     {
+      "at": "nanometres",
+      "what": "the wavelength plate pops onto the ruler"
+     },
+     {
+      "at": "long",
+      "what": "the ruler's ticks light up gold along the wave"
+     },
+     {
+      "at": "fine",
+      "what": "the wave squeezes tighter"
+     },
+     {
+      "at": "enough",
+      "what": "the silicon strip slides in under the ruler"
+     },
+     {
+      "at": "chip's",
+      "what": "a glowing pen of that light starts drawing fine lines on a strip of silicon"
+     },
+     {
+      "at": "tiniest",
+      "what": "the pen races along, line after line"
+     },
+     {
+      "at": "lines",
+      "what": "the lines pack tightly side by side, labelled"
+     }
+    ],
+    "things": [
+     "plasma",
+     "light rings",
+     "wave ruler",
+     "wavelength plate",
+     "silicon strip with fine lines"
+    ],
+    "shows": "light rings spread from the plasma, one wave runs along a ruler and draws tight fine lines on silicon",
+    "fig": {
+     "wave": "{fact1}"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "mirrors",
+   "role": "build",
+   "say": "Then how does it reach a chip? A curved mirror gathers it, and more mirrors shrink a chip's pattern onto a wafer.",
+   "events": {
+    "how": {
+     "word": "How"
+    },
+    "reach": {
+     "word": "reach"
+    },
+    "curved": {
+     "word": "curved"
+    },
+    "mirror": {
+     "word": "mirror"
+    },
+    "gathers": {
+     "word": "gathers"
+    },
+    "more": {
+     "word": "more"
+    },
+    "mirrors": {
+     "word": "mirrors"
+    },
+    "shrink": {
+     "word": "shrink"
+    },
+    "pattern": {
+     "word": "pattern"
+    },
+    "wafer": {
+     "word": "wafer"
+    }
+   },
+   "params": {
+    "component": "Mirrors",
+    "place": [
+     "the collector mirror, a wide shining bowl behind the plasma",
+     "the wafer stage at the far end of the machine"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "more",
+      "size": "medium"
+     },
+     {
+      "at": "wafer",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "reach",
+      "what": "the plasma's light spills toward the dark bowl behind it"
+     },
+     {
+      "at": "curved",
+      "what": "the big bowl mirror behind the plasma shines, labelled 'collector mirror'"
+     },
+     {
+      "at": "gathers",
+      "what": "rays from the plasma hit the bowl and bend to one bright point"
+     },
+     {
+      "at": "more",
+      "what": "the beam bounces down a row of mirrors"
+     },
+     {
+      "at": "pattern",
+      "what": "it bounces off a mask with a chip's pattern on it"
+     },
+     {
+      "at": "shrink",
+      "what": "the pattern's light narrows through the last mirrors"
+     },
+     {
+      "at": "wafer",
+      "what": "the pattern prints, shrunk, onto one die of the wafer, which lights up"
+     },
+     {
+      "at": "how",
+      "what": "the plasma glows in its bowl, the row of mirrors and the mask waiting above"
+     }
+    ],
+    "things": [
+     "collector mirror",
+     "light rays",
+     "row of mirrors",
+     "patterned mask",
+     "silicon wafer"
+    ],
+    "shows": "rays from the plasma hit the bowl mirror, gather to a point, bounce down a row of mirrors off the mask and land shrunk on the wafer",
+    "fig": {}
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "And it never stops: a fresh drop is turned to light {fact2} times every second.",
+   "events": {
+    "and": {
+     "word": "And"
+    },
+    "it": {
+     "word": "it"
+    },
+    "never": {
+     "word": "never"
+    },
+    "stops": {
+     "word": "stops"
+    },
+    "fresh": {
+     "word": "fresh"
+    },
+    "drop": {
+     "word": "drop"
+    },
+    "is": {
+     "word": "is"
+    },
+    "turned": {
+     "word": "turned"
+    },
+    "light": {
+     "word": "light"
+    },
+    "times": {
+     "word": "times"
+    },
+    "every": {
+     "word": "every"
+    },
+    "second": {
+     "word": "second"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": [
+     "the chamber's centre at real speed, a counter on the chamber wall"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "turned",
+      "size": "wide"
+     },
+     {
+      "at": "second",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "never",
+      "what": "drops pour through the beam at real speed, each one flashing as it is hit, the counter on the wall behind"
+     },
+     {
+      "at": "stops",
+      "what": "the counter on the chamber wall lights and starts climbing"
+     },
+     {
+      "at": "fresh",
+      "what": "a new drop slides into the beam"
+     },
+     {
+      "at": "is",
+      "what": "pulse after pulse fires, a flash for each drop"
+     },
+     {
+      "at": "turned",
+      "what": "the flashes blur into one steady violet glow as the camera pulls back"
+     },
+     {
+      "at": "every",
+      "what": "the counter counts up to the figure"
+     },
+     {
+      "at": "second",
+      "what": "the counter's 'every second' line lights"
+     },
+     {
+      "at": "and",
+      "what": "the drops speed up"
+     },
+     {
+      "at": "drop",
+      "what": "the new drop flashes white as it is hit"
+     },
+     {
+      "at": "light",
+      "what": "the violet glow swells"
+     },
+     {
+      "at": "times",
+      "what": "the counter's last digits flicker"
+     }
+    ],
+    "things": [
+     "drops at real speed",
+     "laser flashes",
+     "shots counter",
+     "chamber wall"
+    ],
+    "shows": "drops pour into the beam, each hit flashes, and the wall counter climbs with the flashes",
+    "fig": {
+     "rate": "{fact2}"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "say": "Wafer saw or chip tester next? Now you know where the light comes from.",
+   "events": {
+    "wafer": {
+     "word": "Wafer"
+    },
+    "saw": {
+     "word": "saw"
+    },
+    "tester": {
+     "word": "tester"
+    },
+    "next": {
+     "word": "next"
+    },
+    "now": {
+     "word": "Now"
+    },
+    "know": {
+     "word": "know"
+    },
+    "light": {
+     "word": "light"
+    },
+    "comes": {
+     "word": "comes"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": [
+     "the dark studio stage, the phone's chip on its pedestal in front of the chamber"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "now",
+      "size": "medium"
+     },
+     {
+      "at": "comes",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "wafer",
+      "what": "a wafer saw's blade spins in the dark to the left"
+     },
+     {
+      "at": "tester",
+      "what": "a chip tester's probe arm taps down on the right"
+     },
+     {
+      "at": "next",
+      "what": "both fade as the camera glides back to the chip"
+     },
+     {
+      "at": "now",
+      "what": "the chip on its pedestal lights up"
+     },
+     {
+      "at": "light",
+      "what": "a violet beam sweeps across the chip, as in the first frame"
+     },
+     {
+      "at": "comes",
+      "what": "a drop crosses the chamber behind it"
+     }
+    ],
+    "things": [
+     "wafer saw",
+     "chip tester",
+     "phone chip on a pedestal",
+     "vacuum chamber"
+    ],
+    "fig": {}
+   },
+   "scene": "directed",
+   "transition": "cut"
+  }
+ ],
+ "narrator": "am_michael"
+}
