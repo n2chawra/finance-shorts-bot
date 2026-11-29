@@ -5,6 +5,11 @@ Each entry is a technique Gemini saw in a video the owner chose, measured agains
 technique in your own words, cast and pictures: never their words, characters, art or story beat
 for beat. A lesson in `lessons.md` or a hard rule wins over anything here.
 
+## 2026-11-29 · Oklahoma Panhandle 🇺🇸 Why Does Oklahoma Have It and Not Texas? 🤔 (GeoGlobeTales)
+- Uses clear animated map graphics with color-coded boundaries to simplify complex historical border changes.
+- Starts with an intriguing geographical anomaly question to immediately hook curious viewers.
+- Maintains fast pacing with clean textual and iconic graphic overlays every few seconds.
+
 ## 2026-11-29 · How to Survive a Superintelligence! (Callam Ingram)
 - Step-by-step numbered framework creates a clear structure that keeps viewer hooked till the end.
 - High-stakes apocalyptic survival scenario taps into intense curiosity and fear.
