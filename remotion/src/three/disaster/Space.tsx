@@ -96,7 +96,7 @@ const MARS = { base: "#8e3f1f", dark: "#4a2010", light: "#b8683a" };
 export const Planet: React.FC<PlanetProps> = ({ at = [0, 0, 0], radius, spin = 0, tilt = 0.25, seed = "mars", colors = MARS, cap = true }) => {
   const material = useMemo(() => {
     const map = surfaceTexture(seed, colors.base, colors.dark, colors.light, cap);
-    return new THREE.MeshStandardMaterial({ map, roughness: 0.95, metalness: 0, bumpMap: map, bumpScale: 0.6 });
+    return new THREE.MeshStandardMaterial({ map, roughness: 1, metalness: 0, bumpMap: map, bumpScale: 0.3, envMapIntensity: 0 });
   }, [seed, colors.base, colors.dark, colors.light, cap]);
   return (
     <group position={at} rotation-z={tilt}>
