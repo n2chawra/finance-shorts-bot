@@ -105,6 +105,11 @@ D. **Not directed** (owner, 2026-11-13: every new video is directed shots, `gene
     line names at that moment, big enough to recognise, cut out cleanly (no rectangle, no leftover
     background, no face cut through), with a white sticker edge. A wrong person or a bad cut-out
     is `[script]` (re-cut with `python -m generator.images cut <name> --face ...`).
+14. **Faces and the opening** (owner, 2026-11-29, on v-20261129-22: "the face animation is very bad ...
+    till 20 seconds"): a person's head drawn as an egg, a ball with a cone nose or without eyes, nose and
+    mouth (on the 3D kit it is `Bust3D`); square particles; or, in the stills of the first 20 seconds, a
+    named thing seen edge-on, from behind or as a blank slab, or a close-up where you can't tell what the
+    part belongs to. Tag it `[script]` (director.md rule 14).
 
 Confetti passing in front of text for a moment is acceptable. Judge the frames you can see; do
 not guess about frames you cannot.

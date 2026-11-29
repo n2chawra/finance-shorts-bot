@@ -147,6 +147,23 @@ every video look the same: one skyline, floating cards, a header of text. Never 
    (`generator/story.py` `mechanism_problems`). Draw only steps the fact reviewer can check: a step you
    can't show truthfully is left out, not invented.
 
+14. **A face is a face, and the opening is recognisable** (owner, 2026-11-29, on How Tech Works' Short
+   v-20261129-22, Face ID: "The face animation is very bad ... till 20 seconds very bad, only after it starts
+   explaining the comparison of dots it becomes nice"). The stills showed an egg with a cone for a nose and
+   no eyes, the iPhone seen edge-on from behind in the hook, then a close-up of grey boxes under square
+   confetti. So:
+   - A person's head on the 3D kit is `Bust3D` (`remotion/src/three/Face3D.tsx`: sculpted eyes, nose, lips,
+     chin, hair, blinking eyes, shoulders), never a sphere with a cone or bare eye blobs. Anything that lands
+     on a face (dots, a scan line, a depth map, a highlight) goes inside it as children, on its real skin:
+     `bustDots()` with their depth, `FaceMap3D`, `bustSkin(u, v)`. On the flat kit a person is a `Char`.
+   - Dots, sparks and particles are round (`Dots3D`, or a sprite with `glowTexture()`), never the squares a
+     bare `pointsMaterial` draws.
+   - In the first beats every thing the line names is shown from the side that says what it is: a phone by
+     its screen or its camera bump, a face from the front or three-quarters, a car from the side; never an
+     edge, a back or a blank slab. A close-up on a part keeps what it belongs to in frame (the phone's
+     corner and the face beyond the notch), so a viewer always knows where they are. The opening beats get
+     the most care, not the least: they decide who stays.
+
 ## Step 1: the shot list (in `script.json`)
 
 Every beat becomes `"scene": "directed"` with these `params` (the build rejects a beat without them):
