@@ -857,3 +857,21 @@ test("growth loop shows a cycle the owner adopted as adopted and kept, not as ru
   await expect(row.getByText("Running", { exact: true })).toHaveCount(0);
   await expect(page.getByText("2 of 3 tests kept")).toBeVisible();
 });
+
+test("media route finds a thumbnail in every channel's folder, newly launched ones too", async ({ page }) => {
+  const { existsSync, readFileSync, readdirSync } = await import("node:fs");
+  const root = `${process.cwd()}/../../`; // playwright runs from apps/dashboard
+  const ids = Object.keys((JSON.parse(readFileSync(`${root}config/channels.json`, "utf8")) as { channels: Record<string, unknown> }).channels);
+  const probes = ids.flatMap((c) => {
+    const dir = `${root}channels/${c}/videos`;
+    const v = existsSync(dir) ? readdirSync(dir).filter((d) => /^(v|L)-\d{8}-\d{2,}$/.test(d)).find((d) => existsSync(`${dir}/${d}/thumbnail.png`)) : undefined;
+    return v ? [[c, v] as const] : [];
+  });
+  test.skip(probes.length === 0, "no channel has a local thumbnail");
+  await signIn(page);
+  for (const [c, v] of probes) {
+    const res = await page.request.get(`/api/media/${v}/thumbnail`);
+    expect(res.status(), `${c} ${v}`).toBe(200);
+    expect(res.headers()["content-type"]).toBe("image/png");
+  }
+});
