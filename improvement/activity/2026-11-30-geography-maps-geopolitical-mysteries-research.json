@@ -1,0 +1,51 @@
+{
+  "agent": "research",
+  "day": "2026-11-30",
+  "channel": "geography-maps-geopolitical-mysteries",
+  "startedAt": "2026-11-29T18:43:52Z",
+  "finishedAt": "2026-11-29T18:50:48Z",
+  "summary": "Geography channel, hooks night: found that every Short loses most viewers at 5-7 s (beat 2), more when that line speaks a figure, and queued a challenger that holds the figure back to beat 3. Added one open topic (every country's sea zone turned into land).",
+  "decision": "acted",
+  "why": "17 Shorts with drop points: beat 2 costs 16.3 points on average; 18.4 when it speaks a figure vs 14.0 without. 11 of 12 studied Shorts show no figure before 7 s. Seven other topic ideas were crowded (5+ Shorts this week) or had too little demand.",
+  "findings": [
+    {
+      "title": "The 5-7 s drop is our only big loss",
+      "detail": "All 17 Shorts with drop points lose most at beat 2 (16.3 points); 15-50 s is almost flat, so a mid-video re-hook would not help.",
+      "link": "channels/geography-maps-geopolitical-mysteries/research/2026-11-30.md"
+    },
+    {
+      "title": "A figure in beat 2 costs about 4 more points",
+      "detail": "9 Shorts with a figure in beat 2 fell 18.4 points there, 8 without fell 14.0. Studied Shorts use a promise line instead (Spain 47M: far more neighbours than you'd expect).",
+      "link": "https://youtube.com/shorts/f3DnZlduEoE"
+    },
+    {
+      "title": "Sea zones as land: an open idea",
+      "detail": "199K-view reference (2.1x its channel), no Short this week or month; Kiribati's 811 km² of land gets a sea zone bigger than Kazakhstan.",
+      "link": "https://youtube.com/shorts/hH5g7P5Djso"
+    },
+    {
+      "title": "The feed is narrowing",
+      "detail": "Saturation blocks 8 of the 16 offered topics as crowded; tonight Caprivi, shortest border, Point Roberts, northern hemisphere, sized-by-population and Brasília were all crowded too.",
+      "link": "channels/geography-maps-geopolitical-mysteries/research/saturation.json"
+    }
+  ],
+  "changes": [
+    {
+      "title": "Challenger geo-second-line-promise queued",
+      "detail": "First-second test: beat 2 speaks no figure, the first figure moves to beat 3 (8-10 s). Placed above geo-title-names-the-oddity; must run in a different cycle from geo-second-beat-close.",
+      "branch": "agent/research/2026-11-30/geography-maps-geopolitical-mysteries"
+    },
+    {
+      "title": "Topic 2026-11-30-what-if-sea-became-land added",
+      "detail": "what_if_world, global, evergreen, 6 sourced facts, score 6.61.",
+      "branch": "agent/research/2026-11-30/geography-maps-geopolitical-mysteries"
+    }
+  ],
+  "nextCheck": "2026-12-01",
+  "links": [
+    {
+      "label": "Report",
+      "url": "channels/geography-maps-geopolitical-mysteries/research/2026-11-30.md"
+    }
+  ]
+}
