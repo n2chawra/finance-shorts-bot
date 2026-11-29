@@ -84,6 +84,35 @@ def frame_problems(stills: list[Path], fps: int = 30) -> list[str]:
     return out
 
 
+MAX_CUTS_ONE_SET = 4    # hard changes in a build-up Short (the references: ~4 in 39-47 s)
+MAX_WHIPS_ONE_SET = 1
+
+
+def _one_set() -> bool:
+    """Kaise Chalta Hai (owner, 2026-11-29): one place and one hero machine built up a part at a time, the
+    camera flowing between beats (`match`); its videos are never told to move to another set."""
+    try:
+        from generator import pack
+        return bool((pack.load().get("look") or {}).get("oneSet"))
+    except Exception:
+        return False
+
+
+def _cut_problems(shots: list[dict]) -> list[str]:
+    """Hard changes between beats on a one-set channel: cuts only for a change of place or scale, a whip at most
+    once ("whooshes every 3 seconds make the viewer lose concentration", owner 2026-11-29)."""
+    kinds = [b.get("transition") or "cut" for b in shots[1:]]
+    hard = sum(1 for k in kinds if k != "match")
+    whips = sum(1 for k in kinds if k in ("whip", "zoom-through"))
+    out = []
+    if hard > MAX_CUTS_ONE_SET:
+        out.append(note(f"{hard} hard changes between beats (at most {MAX_CUTS_ONE_SET} on a one-set channel): give beats on the "
+                        f"same set `transition: \"match\"` and keep the camera flowing"))
+    if whips > MAX_WHIPS_ONE_SET:
+        out.append(note(f"{whips} whips (at most {MAX_WHIPS_ONE_SET}, only for a big jump into the machine)"))
+    return out
+
+
 def shot_problems(tl: dict) -> list[str]:
     """Shot-system rules on a timeline."""
     fmt, fps, beats = tl["format"], tl["fps"], tl["beats"]
@@ -127,6 +156,8 @@ def shot_problems(tl: dict) -> list[str]:
         out.append(note(f"{gap:.0f} s without a close or extreme shot (at most {CLOSE_EVERY:.0f} s): emotion lives in close-ups"))
     # a build world stays and fills up phrase by phrase (The Curious Plot's way): only shots rotate sets;
     # a directed beat's set is the place its line happens in (one per place when it cuts between them)
+    if _one_set():   # a build-up channel (channel.json look.oneSet): one place, few cuts, the camera flows
+        return out + _cut_problems(shots)
     sets = [x for b in shots for x in (places(b) if b["scene"] in ("directed", "doc") else [b["params"].get("set", "flat")] if b["scene"] == "shot" else [])]
     run = 1
     for a, b in zip(sets, sets[1:]):

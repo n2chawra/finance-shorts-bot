@@ -119,9 +119,7 @@ def sound_design(mix: audio.Mixer, timing: list[dict], total: float) -> None:
     rng = mix.rng
     by = {tm["id"]: tm for tm in timing}
     # whips: at every view change
-    whips = [tm["from"] for tm in timing[1:] if tm["id"] not in ("D2", "D3")] + [c for tm in timing for c in tm["cuts"]]
-    for w in whips:
-        mix.place_out(audio.sfx_whoosh(rng, 0.4), w / FPS - 0.2, 0.6)
+    # no whooshes (owner, 2026-11-29): the camera flows inside a place and the story cuts plainly where it moves
     # outdoors (village, well, the surface in the cut-away): wind and the odd bird
     for sid in ("A", "B", "C", "E"):
         tm = by[sid]

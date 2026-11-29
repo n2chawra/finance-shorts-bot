@@ -199,3 +199,15 @@ def test_a_long_video_zooming_in_and_out_all_the_time_fails():
     assert craft.camera_problems(calm) == []
     # Shorts are the weekly loop's to change; this gate reads long videos only
     assert craft.camera_problems({**churn, "format": "short"}) == []
+
+
+def test_one_set_channel_counts_hard_changes_and_whips():
+    """Kaise Chalta Hai (owner, 2026-11-29): a build-up channel's beats flow (`match`); more than 4 hard
+    changes or more than 1 whip is noted."""
+    from renderer.craft import _cut_problems
+    beats = [{"transition": "cut"}] + [{"transition": "match"}] * 6
+    assert _cut_problems(beats) == []
+    many = [{"transition": "cut"}] * 7
+    assert any("hard changes" in p for p in _cut_problems(many))
+    whips = [{"transition": "cut"}, {"transition": "whip"}, {"transition": "match"}, {"transition": "zoom-through"}]
+    assert any("whips" in p for p in _cut_problems(whips))

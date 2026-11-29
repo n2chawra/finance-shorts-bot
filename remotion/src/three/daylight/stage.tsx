@@ -138,9 +138,35 @@ export const DayStage: React.FC<{
 export type Shot = { from: number; to: number; pos: [V3, V3]; look: [V3, V3]; fov?: [number, number]; /** a lens focus on the look point */ dof?: boolean };
 
 /** the focus point for this frame, when its shot asks for one */
-export function lensFocus(shots: Shot[], f: number): V3 | null {
+export function lensFocus(shots: Shot[], f: number, flow = false): V3 | null {
   const s = shots.find((x) => f >= x.from && f < x.to);
-  return s?.dof ? shotPose(shots, f).look : null;
+  return s?.dof ? (flow ? flowPose(shots, f) : shotPose(shots, f)).look : null;
+}
+
+const cr = (p0: number, p1: number, p2: number, p3: number, t: number) =>
+  0.5 * (2 * p1 + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t * t * t);
+
+/** The flowing camera (owner, 2026-11-29: "whooshes every 3 seconds make the viewer lose concentration"): a
+ * scene's shots as ONE continuous path. Each shot makes its own move for the first 70% of its length, then
+ * glides into the next shot's opening framing, so the view never jumps inside a place. Cut between scenes
+ * (Sequences) only when the story changes place or scale. */
+export function flowPose(shots: Shot[], f: number): { pos: V3; look: V3; fov: number } {
+  type K = { f: number; pos: V3; look: V3; fov: number };
+  const keys: K[] = [];
+  shots.forEach((s, i) => {
+    const fov = s.fov ?? [38, 38];
+    keys.push({ f: s.from, pos: s.pos[0], look: s.look[0], fov: fov[0] });
+    const last = i === shots.length - 1;
+    keys.push({ f: last ? s.to : s.from + (s.to - s.from) * 0.7, pos: s.pos[1], look: s.look[1], fov: fov[1] });
+  });
+  let i = keys.findIndex((k, j) => j < keys.length - 1 && f >= k.f && f < keys[j + 1]!.f);
+  if (i < 0) i = f < keys[0]!.f ? 0 : keys.length - 2;
+  const k0 = keys[Math.max(0, i - 1)]!, k1 = keys[i]!, k2 = keys[i + 1]!, k3 = keys[Math.min(keys.length - 1, i + 2)]!;
+  const t = Math.min(1, Math.max(0, (f - k1.f) / Math.max(1, k2.f - k1.f)));
+  const v = (sel: (k: K) => V3): V3 => [0, 1, 2].map((c) => cr(sel(k0)[c]!, sel(k1)[c]!, sel(k2)[c]!, sel(k3)[c]!, t)) as V3;
+  const sway = (j: number) => Math.sin(f * 0.045 + j * 1.7) * 0.012 + Math.sin(f * 0.11 + j) * 0.005;
+  const p = v((k) => k.pos);
+  return { pos: [p[0] + sway(1), p[1] + sway(2), p[2] + sway(3)], look: v((k) => k.look), fov: k1.fov + (k2.fov - k1.fov) * ease(t) };
 }
 
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -161,11 +187,11 @@ export function shotPose(shots: Shot[], f: number): { pos: V3; look: V3; fov: nu
 }
 
 /** `frame`: the choreography frame (a scene stretched to its line passes its own); default the Sequence's */
-export const ShotCamera: React.FC<{ shots: Shot[]; frame?: number }> = ({ shots, frame }) => {
+export const ShotCamera: React.FC<{ shots: Shot[]; frame?: number; flow?: boolean }> = ({ shots, frame, flow = false }) => {
   const own = useCurrentFrame();
   const f = frame ?? own;
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
-  const pose = shotPose(shots, f);
+  const pose = flow ? flowPose(shots, f) : shotPose(shots, f);
   useLayoutEffect(() => {
     camera.position.set(...pose.pos);
     camera.up.set(0, 1, 0);

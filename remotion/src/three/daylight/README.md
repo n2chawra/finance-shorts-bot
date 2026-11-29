@@ -53,8 +53,11 @@ The variety rules (`generator/variety.py`) and the craft gates (`renderer/craft.
 4. **Cause and effect together**: the hand/handle/switch and its effect in one frame (an inset, a split,
    or a camera move that carries one to the other).
 5. **The payoff** back in the real place, ending on the first frame's view (loop).
-6. **Pace**: a new view every 2–3 s, a whip pan (sideways smear + zoom) and a whoosh on every change,
-   no captions on screen (the voice carries it), 35–50 s.
+6. **Pace** (owner, 2026-11-29): the camera flows while the story stays in a place (`match` between beats,
+   one continuous move per idea); a plain cut, on a word, only when the story changes place or scale (2–4
+   in a Short); a whip at most once and only if a jump needs it; no whoosh on cuts or moves. No captions.
+7. Tools the niche's hits use well, to choose by story (never a template): a failure shown before its fix,
+   a machine built up part by part, a small part lifted onto a stand for a close look.
 
 ## Render
 

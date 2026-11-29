@@ -19,9 +19,19 @@ grammar, `CutTube`, `Person`, the flow simulator. Never re-dress the hand pump o
 4. **Cause and effect in one frame** (the hand and the part it moves).
 5. **The payoff back in the place**, ending on the first frame's view (loop).
 
-## Picture and pace
-- A new view every 2–3 s; a whip pan (sideways smear + zoom) and a whoosh on every change.
-- Camera always moving (dolly, orbit, crane, follow); close-ups get a lens focus.
+Learned from the niche's hits (2026-11-29), used where they fit the story, never copied as a template:
+show a failure before its fix when the story has one; build a machine up part by part when that is the
+clearest way in; lift a small part onto a stand when it needs a close look.
+
+## Picture and pace (owner, 2026-11-29: "whooshes every 3 seconds make the viewer lose concentration")
+- **The camera flows while the story stays in one place**: one continuous move carries the eye from one
+  thing to the next (orbit, crane, push, follow the moving part); beats on the same set use
+  `transition: "match"`.
+- **Cut when the story changes place or scale**, plainly, on a word: that is usually 2–4 cuts in a Short.
+  Choose each one: a cut must mean "now we are somewhere else".
+- **A whip pan only if a jump really needs one** (at most one), never as decoration. **No whoosh on cuts or
+  camera moves.**
+- Something changes on screen every 2–3 s (a part moves, opens, arrives), so a flowing shot never stands still.
 - Realistic daylight, soft shadows, real materials; no neon, no dark void, no floating labels or cards.
 - **No captions** and **no music**: the voice and the machine's own sounds (clanks, valves, water, air).
 

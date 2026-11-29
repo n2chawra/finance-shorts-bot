@@ -12,7 +12,7 @@ import * as THREE from "three";
 import { AbsoluteFill, Audio, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { BARREL, Cutaway, DEPTH, HandPump, Pumper, pumping, PUMP, rodLift, Village, Well, Yard } from "../../three/daylight/models";
 import { simulate } from "../../three/daylight/flow";
-import { DayStage, lensFocus, ShotCamera, shotPose, SkyDome, type Shot } from "../../three/daylight/stage";
+import { DayStage, flowPose, lensFocus, ShotCamera, SkyDome, type Shot } from "../../three/daylight/stage";
 import timing from "./timing.json";
 
 type SceneTiming = { id: string; from: number; frames: number; seg: [number, number]; cuts: number[] };
@@ -37,8 +37,8 @@ const SceneA: React.FC<{ s: SceneTiming }> = ({ s }) => {
   const t = useT(s);
   const { a } = pumping(t, 34);
   return (
-    <DayStage shadowBox={5} focus={lensFocus(shotsA, t)}>
-      <ShotCamera shots={shotsA} frame={t} />
+    <DayStage shadowBox={5} focus={lensFocus(shotsA, t, true)}>
+      <ShotCamera shots={shotsA} frame={t} flow />
       <Village />
       <HandPump a={a} flow={1} f={t} bucket={Math.min(0.85, 0.25 + t / 400)} />
       <Pumper a={a} />
@@ -56,7 +56,7 @@ const SceneB: React.FC<{ s: SceneTiming }> = ({ s }) => {
   const t = useT(s);
   return (
     <DayStage shadowBox={5} fog={t >= 75 ? { near: 2.6, far: 10 } : { near: 25, far: 90 }} fogColor={t >= 75 ? "#17120e" : undefined}>
-      <ShotCamera shots={shotsB} frame={t} />
+      <ShotCamera shots={shotsB} frame={t} flow />
       <Village hole={0.84} />
       <Well f={t} />
     </DayStage>
@@ -98,7 +98,7 @@ const InsetCam: React.FC = () => (
     ref={(c: THREE.PerspectiveCamera | null) => { if (c) { c.lookAt(-0.95, 1.08, 0); c.updateProjectionMatrix(); c.updateMatrixWorld(); } }} />
 );
 const InsetScreen: React.FC<{ shots: Shot[]; t: number; a: number; at?: [number, number]; radius?: number }> = ({ shots, t, a, at = [270, 360], radius = 235 }) => {
-  const pose = shotPose(shots, t);
+  const pose = flowPose(shots, t);
   const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(new THREE.Vector3(...pose.pos), new THREE.Vector3(...pose.look), new THREE.Vector3(0, 1, 0)));
   const d = 0.3;
   const halfH = d * Math.tan((pose.fov * Math.PI) / 360);
@@ -139,7 +139,7 @@ const SceneC: React.FC<{ s: SceneTiming }> = ({ s }) => {
   const { a } = pumping(t, 40);
   return (
     <DayStage shadowBox={8} shadowAt={[0, -4, 0]} fog={{ near: 30, far: 120 }} ao={0.8}>
-      <ShotCamera shots={shotsC} frame={t} />
+      <ShotCamera shots={shotsC} frame={t} flow />
       <Cutaway f={t} level={1.9} pistonY={0.3 + (rodLift(a) / 0.2) * 0.8} foot={0} pv={0} flowUp={0.3} />
       <group position={[0, -PUMP.slabTop + 0.001, 0]}>
         <HandPump a={a} f={t} cut slab />
@@ -152,7 +152,7 @@ const SceneC: React.FC<{ s: SceneTiming }> = ({ s }) => {
 const PB = BARREL.bottom;
 const shotsD: Shot[] = [
   // D1 push: the whole barrel, then in on the foot valve opening
-  { from: 0, to: 45, pos: [[1.2, PB + 1.7, 3.2], [0.9, PB + 1.4, 2.8]], look: [[0, PB + 0.9, 0], [0, PB + 0.8, 0]], fov: [40, 39], dof: true },
+  { from: 0, to: 45, pos: [[0.9, -11.2, 3.0], [0.9, PB + 1.4, 2.8]], look: [[0, -12.6, 0], [0, PB + 0.8, 0]], fov: [40, 39], dof: true },
   { from: 45, to: 90, pos: [[0.75, PB + 0.55, 1.5], [0.5, PB + 0.4, 1.15]], look: [[0, PB + 0.15, 0], [0, PB + 0.12, 0]], fov: [38, 36], dof: true },
   // D2 lift: in on the piston's flaps, then the other side, wider
   { from: 90, to: 135, pos: [[-0.6, PB + 1.25, 1.4], [-0.42, PB + 1.05, 1.1]], look: [[0, PB + 0.75, 0], [0, PB + 0.6, 0]], fov: [38, 36], dof: true },
@@ -168,8 +168,8 @@ const SceneD: React.FC<{ s: SceneTiming }> = ({ s }) => {
   const level = levelRel(t);
   const inHead = clamp01((level - SURFACE_LEVEL - 0.15) / 0.9);
   return (
-    <DayStage shadowBox={6} shadowAt={[0, -6, 0]} fog={{ near: 30, far: 120 }} ao={0.8} focus={t < 180 ? null : lensFocus(shotsD, t)}>
-      <ShotCamera shots={shotsD} frame={t} />
+    <DayStage shadowBox={6} shadowAt={[0, -6, 0]} fog={{ near: 30, far: 120 }} ao={0.8} focus={t < 180 ? null : lensFocus(shotsD, t, true)}>
+      <ShotCamera shots={shotsD} frame={t} flow />
       {t < 180 && <InsetScreen shots={shotsD} t={t} a={a} />}
       <Cutaway f={t} level={Math.min(level, SURFACE_LEVEL + 0.15)} pistonY={flow.pistonY - BARREL.bottom} foot={flow.foot} pv={flow.pv} flowUp={0} flow={flow} />
       <group position={[0, -PUMP.slabTop + 0.001, 0]}>
@@ -190,8 +190,8 @@ const SceneE: React.FC<{ s: SceneTiming }> = ({ s }) => {
   const t = useT(s);
   const { a } = pumping(t, 34, 17);
   return (
-    <DayStage shadowBox={5} focus={lensFocus(shotsE, t)}>
-      <ShotCamera shots={shotsE} frame={t} />
+    <DayStage shadowBox={5} focus={lensFocus(shotsE, t, true)}>
+      <ShotCamera shots={shotsE} frame={t} flow />
       <Village />
       <HandPump a={a} flow={Math.min(1, t / 10)} f={t} bucket={Math.min(0.92, 0.05 + t / 160)} />
       <Pumper a={a} />
@@ -204,10 +204,9 @@ const BY_ID: Record<string, React.FC<{ s: SceneTiming }>> = { A: SceneA, B: Scen
 // ---- whip pans: the frame slides and smears sideways across every change --------------------------
 
 /** every view change: scene starts (D2 and D3 continue the same view) and the cuts inside scenes */
-const WHIPS = [
-  ...SCENES.slice(1).filter((s) => s.id !== "D2" && s.id !== "D3").map((s) => s.from),
-  ...SCENES.flatMap((s) => s.cuts),
-].sort((x, y) => x - y);
+// no whips (owner, 2026-11-29): the camera flows inside a place (ShotCamera flow) and the story cuts plainly,
+// on a word, where it changes place (village → well → the pump cut open)
+const WHIPS: number[] = [];
 const HALF = 5; // frames each side of the change
 
 function whipAt(f: number): { x: number; blur: number; scale: number } {
