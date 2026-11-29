@@ -1,0 +1,51 @@
+{
+ "agent": "auditor",
+ "day": "2026-11-30",
+ "startedAt": "2026-11-29T16:33:44Z",
+ "finishedAt": "2026-11-29T16:44:20Z",
+ "summary": "Fixed a ship bug that dropped an urgent long video's queue priority during the early-morning run, fixed a chart crash, and rewrote the analyses lost with last night's blocked branch: 23 video entries, five channel reviews and five picture tallies with four new look challengers.",
+ "decision": "acted",
+ "why": "Main is green again (pytest, workers, dashboard), so code fixes can merge. Last night's branch was blocked by its own test edits and deleted, losing its analyses. The data audit had no errors; its one warning is the new Kaise Chalta Hai channel whose first Short wasn't public yet.",
+ "findings": [
+  {
+   "title": "Last night's auditor branch was blocked and lost",
+   "detail": "Its workers test named an upload-schedule setting key (guard) and failed the typecheck; the analyses are rewritten tonight."
+  },
+  {
+   "title": "How Tech Works: a stale critical alert",
+   "detail": "Health still says main's tests fail; every check passes. Owner notification stale-tests-fail-critical."
+  },
+  {
+   "title": "Why Atlas: the second beat keeps losing viewers",
+   "detail": "Medium shots with a figure on a thing lost 15.2 points a drop (15 drops in 12 Shorts); already under test as geo-second-beat-close."
+  },
+  {
+   "title": "Craze & Crash: founder bets and shock-number hooks lose viewers",
+   "detail": "Founder-bet Shorts 34.8% stayed (6), shock-number hooks 30.7% (4), against 45.7% for conflict hooks (4)."
+  }
+ ],
+ "changes": [
+  {
+   "title": "Urgent long videos keep their queue priority at ship",
+   "detail": "generator/topics.py urgency uses the IST day, not the cloud's UTC date (gen-011), with a test.",
+   "branch": "agent/auditor/2026-11-30"
+  },
+  {
+   "title": "All-zero charts no longer crash",
+   "detail": "renderer/engine/formatting.py nice_axis returns one zero tick (ren-008), with a test.",
+   "branch": "agent/auditor/2026-11-30"
+  },
+  {
+   "title": "Analytics analysis for five channels",
+   "detail": "15 new and 8 refreshed video entries, Monday channel reviews, picture tallies and four look challengers.",
+   "branch": "agent/auditor/2026-11-30"
+  }
+ ],
+ "nextCheck": "2026-12-01",
+ "links": [
+  {
+   "label": "Report",
+   "url": "improvement/auditor/2026-11-30.md"
+  }
+ ]
+}

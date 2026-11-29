@@ -289,6 +289,34 @@ def test_a_long_event_topic_jumps_only_with_proof(root: Path) -> None:
     assert topics.event_problems(topic("s", "trending"), TODAY) == []
 
 
+def test_urgency_judges_an_event_on_the_ist_day(root: Path, monkeypatch) -> None:
+    # 04:07 IST on 16 Oct is still 15 Oct in UTC (the cloud clock): an event of 16 Oct IST must stay urgent at ship
+    import datetime as dt
+    facts = [{"label": f"f{i}", "value": i} for i in range(3)]
+    feed(root, {**topic("event", "trending", category="a"), "format": "long", "facts": facts,
+                "opportunity": _event(event_date="2026-10-16")})
+    plan = make_plan(topic={"title": "x", "category": "a", "feed_id": "event"})
+    assert topics.urgency(plan, root, today="2026-10-16") == {"level": "trending", "until": "2026-10-30"}
+
+    class Clock(dt.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return dt.datetime(2026, 10, 15, 22, 37, tzinfo=dt.timezone.utc).astimezone(tz)
+
+        @classmethod
+        def today(cls):
+            return dt.datetime(2026, 10, 15, 22, 37)
+
+    class Day(dt.date):
+        @classmethod
+        def today(cls):
+            return dt.date(2026, 10, 15)
+
+    monkeypatch.setattr(topics, "datetime", Clock, raising=False)
+    monkeypatch.setattr(topics, "date", Day)
+    assert topics.urgency(plan, root) == {"level": "trending", "until": "2026-10-30"}
+
+
 def _metrics(root: Path, *videos: dict) -> None:
     (root / "metrics").mkdir(exist_ok=True)
     (root / "metrics" / "videos.json").write_text(json.dumps({"videos": list(videos)}), encoding="utf-8")

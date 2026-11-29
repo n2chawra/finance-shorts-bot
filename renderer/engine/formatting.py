@@ -203,7 +203,9 @@ def times(ratio: float) -> str:
 
 
 def nice_axis(vmax: float, max_ticks: int = 5) -> list[float]:
-    """Round chart tick values from 0 to just above vmax."""
+    """Round chart tick values from 0 to just above vmax (just [0] for an empty or all-zero chart)."""
+    if not vmax > 0:
+        return [0.0]
     mag = 10**math.floor(math.log10(vmax))
     for m in (0.1, 0.2, 0.25, 0.5, 1, 2, 2.5, 5, 10):
         step = m*mag

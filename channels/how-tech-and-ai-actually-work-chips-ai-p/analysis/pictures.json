@@ -1,23 +1,55 @@
 {
-  "writtenAt": "2026-11-23T17:20:00Z",
+  "writtenAt": "2026-11-29T17:30:00Z",
   "lossByPicture": [
     {
-      "kind": "3D scene with a figure on a thing",
-      "drops": 4,
-      "shorts": 3,
-      "avgDrop": 16.2
+      "kind": "wide shot, a figure on a thing",
+      "drops": 6,
+      "shorts": 4,
+      "avgDrop": 17.6
     },
     {
-      "kind": "3D scene without a figure",
-      "drops": 5,
+      "kind": "medium shot, a figure on a thing",
+      "drops": 4,
       "shorts": 3,
-      "avgDrop": 12.3
+      "avgDrop": 14.1
+    },
+    {
+      "kind": "medium shot, no figure",
+      "drops": 5,
+      "shorts": 4,
+      "avgDrop": 9.3
+    },
+    {
+      "kind": "wide shot, no figure (the hook)",
+      "drops": 4,
+      "shorts": 4,
+      "avgDrop": 10.6
     }
   ],
-  "options": [],
-  "worst": "Too few Shorts: 3 with held-after-hook, so no option has the 4 Shorts needed. The two kinds of picture are 3.9 points apart on 3 Shorts each, within noise; the second beat (6 to 8 s) is the biggest loss in every Short (18.5 to 29.6 points), which tech-mechanism-by-6s already tests.",
+  "options": [
+    {
+      "by": "genre",
+      "value": "circuit",
+      "n": 4,
+      "heldAfterHook": 25.8
+    },
+    {
+      "by": "look",
+      "value": "sign holder",
+      "n": 4,
+      "heldAfterHook": 25.8
+    },
+    {
+      "by": "genre",
+      "value": "datahall",
+      "n": 5,
+      "heldAfterHook": 22.5
+    }
+  ],
+  "worst": "None retired: three options have 4+ Shorts (circuit 25.8%, sign holder 25.8%, datahall 22.5%), within 4 points. The biggest loss is a wide shot with the figure on a thing: 6 drops in 4 Shorts, 17.6 points each.",
   "reference": [
-    "v-20261121-21",
-    "v-20261120-01"
+    "v-20261122-21",
+    "v-20261124-21",
+    "v-20261125-21"
   ]
 }
