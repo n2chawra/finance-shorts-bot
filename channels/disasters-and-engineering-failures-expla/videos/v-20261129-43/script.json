@@ -1,0 +1,671 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 71534,
+ "story": "promo_failure_moment",
+ "shape": "the-open-door",
+ "currency": "USD",
+ "style": {
+  "recipe": "instrument-panel",
+  "palette": "ocean",
+  "genre": "undertow",
+  "key": "G",
+  "bpm": 58
+ },
+ "arms": {
+  "length": "30-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "conflict",
+ "cta": "The sleeping crewman or the missing light: which mattered more? Comment",
+ "feed_id": "2026-11-20-herald-of-free-enterprise",
+ "facts": [
+  {
+   "label": "Year of the capsize",
+   "value": 1987,
+   "unit": "year",
+   "as_of": "1987-03-06",
+   "source": "UK P&I Club",
+   "url": "https://ukpandi.com/news-and-resources/articles/2022/the-capsizing-of-the-herald-of-free-enterprise",
+   "fixed": true
+  },
+  {
+   "label": "Lives lost",
+   "value": 193,
+   "unit": "count",
+   "as_of": "1987-03-06",
+   "source": "MAIB",
+   "url": "https://gov.uk/maib-reports/flooding-and-subsequent-capsize-of-ro-ro-passenger-ferry-herald-of-free-enterprise-off-the-port-of-zeebrugge-belgium-with-loss-of-193-lives",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "narrator": "bm_lewis",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "water",
+  "sec": 1.8,
+  "words": "Doors *open*",
+  "tag": "Herald of Free Enterprise",
+  "angle": "question"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Three crew could have stopped the Herald of Free Enterprise.",
+   "events": {
+    "three": {
+     "word": "Three"
+    },
+    "stopped": {
+     "word": "stopped"
+    },
+    "herald": {
+     "word": "Herald"
+    },
+    "enterprise": {
+     "word": "Enterprise"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": [
+     "high over the harbour mouth at Zeebrugge at dusk, the ferry pulling out"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "herald",
+      "size": "medium"
+     },
+     {
+      "at": "enterprise",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "three",
+      "what": "three amber rings glow on the ferry: the bow, the car deck, the bridge"
+     },
+     {
+      "at": "stopped",
+      "what": "the camera drifts down toward the ship"
+     },
+     {
+      "at": "herald",
+      "what": "HERALD OF FREE ENTERPRISE and the dated caption type on"
+     },
+     {
+      "at": "enterprise",
+      "what": "push in on the bow: its two big doors swung wide open, foam at the sill"
+     }
+    ],
+    "things": [
+     "ferry",
+     "open bow doors",
+     "harbour lights",
+     "three rings",
+     "date caption"
+    ],
+    "fig": {
+     "year": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "rush",
+     "at": "doors"
+    }
+   ]
+  },
+  {
+   "id": "water",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "None of them did. Its bow doors were open, and the sea poured onto its car deck.",
+   "events": {
+    "none": {
+     "word": "None"
+    },
+    "open": {
+     "word": "open"
+    },
+    "sea": {
+     "word": "sea"
+    },
+    "poured": {
+     "word": "poured"
+    },
+    "deck": {
+     "word": "deck"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Water",
+    "place": "the ferry's open bow at sea level, the lit car deck inside the opening",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "sea",
+      "size": "close"
+     },
+     {
+      "at": "deck",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "none",
+      "what": "the three rings blink out one by one"
+     },
+     {
+      "at": "open",
+      "what": "the bow wave climbs up the open sill as it speeds up"
+     },
+     {
+      "at": "sea",
+      "what": "push in on the open bow: the lit deck inside, the sea climbing the sill"
+     },
+     {
+      "at": "poured",
+      "what": "water pours over the sill into the opening in a foaming sheet"
+     },
+     {
+      "at": "deck",
+      "what": "the sheet runs on into the lit deck between the parked cars"
+     }
+    ],
+    "things": [
+     "open bow",
+     "bow wave",
+     "lit car deck",
+     "water pouring in"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "rush",
+     "at": "poured"
+    }
+   ]
+  },
+  {
+   "id": "bosun",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "The man whose job was to close them was asleep.",
+   "events": {
+    "man": {
+     "word": "man"
+    },
+    "job": {
+     "word": "job"
+    },
+    "close": {
+     "word": "close"
+    },
+    "asleep": {
+     "word": "asleep"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Bosun",
+    "place": "the assistant bosun's small cabin below decks, lamp off",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "close",
+      "size": "close"
+     },
+     {
+      "at": "asleep",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "man",
+      "what": "the cabin door sign ASSISTANT BOSUN types on"
+     },
+     {
+      "at": "job",
+      "what": "a DOORS duty tag on the hook by the door lights amber"
+     },
+     {
+      "at": "close",
+      "what": "push in on the bunk, the blanket rising and falling"
+     },
+     {
+      "at": "asleep",
+      "what": "push in close on the sleeper's face, eyes shut, the porthole's dusk light on him"
+     }
+    ],
+    "things": [
+     "cabin door",
+     "name plate",
+     "duty tag",
+     "bunk",
+     "sleeper"
+    ]
+   }
+  },
+  {
+   "id": "officer",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "The officer meant to check left, sure someone would shut them.",
+   "events": {
+    "officer": {
+     "word": "officer"
+    },
+    "check": {
+     "word": "check"
+    },
+    "left": {
+     "word": "left"
+    },
+    "shut": {
+     "word": "shut"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Officer",
+    "place": "the car deck at the bow, the officer's post by the doors",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "check",
+      "size": "close"
+     },
+     {
+      "at": "shut",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "officer",
+      "what": "the officer walks away up the car deck from the bow, toward the camera"
+     },
+     {
+      "at": "check",
+      "what": "the plate on the post by the doors reads CHECK and blinks"
+     },
+     {
+      "at": "left",
+      "what": "he walks on past it; the plate turns to SHUT, his assumption"
+     },
+     {
+      "at": "shut",
+      "what": "the camera turns: the doors stand open on the sea, DOORS OPEN"
+     }
+    ],
+    "things": [
+     "officer",
+     "car deck",
+     "bow doors",
+     "check post",
+     "tick box"
+    ]
+   }
+  },
+  {
+   "id": "bridge",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "And the captain? He had no light on the bridge to tell him.",
+   "events": {
+    "bridge": {
+     "word": "bridge"
+    },
+    "captain": {
+     "word": "captain"
+    },
+    "light": {
+     "word": "light"
+    },
+    "tell": {
+     "word": "tell"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Bridge",
+    "place": "the ferry's bridge at dusk, the captain at the console",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "light",
+      "size": "close"
+     },
+     {
+      "at": "tell",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bridge",
+      "what": "the bridge windows and the dark harbour mouth beyond"
+     },
+     {
+      "at": "captain",
+      "what": "the captain stands at the console looking ahead"
+     },
+     {
+      "at": "light",
+      "what": "push in on the console's lights: every system lit, but no lamp for the bow doors"
+     },
+     {
+      "at": "tell",
+      "what": "an empty slot labelled BOW DOORS? blinks red"
+     }
+    ],
+    "things": [
+     "bridge windows",
+     "captain",
+     "console",
+     "indicator lights",
+     "empty slot"
+    ]
+   }
+  },
+  {
+   "id": "deck",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "Its car deck had no walls across it, so the water ran to one side.",
+   "events": {
+    "walls": {
+     "word": "walls"
+    },
+    "water": {
+     "word": "water"
+    },
+    "ran": {
+     "word": "ran"
+    },
+    "side": {
+     "word": "side"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Deck",
+    "place": "the ferry cut across, the long open car deck in section",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "water",
+      "size": "close"
+     },
+     {
+      "at": "side",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "walls",
+      "what": "the cross-section draws: hull, car deck, no walls across it"
+     },
+     {
+      "at": "water",
+      "what": "a layer of water appears on the deck"
+     },
+     {
+      "at": "ran",
+      "what": "the water slides to one side"
+     },
+     {
+      "at": "side",
+      "what": "the hull leans after it, the list angle climbs on its gauge"
+     }
+    ],
+    "things": [
+     "ferry cross-section",
+     "car deck",
+     "water layer",
+     "list gauge"
+    ],
+    "shows": "water on the open deck slides to the low side, its weight pulls the hull over further, and the list gauge climbs"
+   },
+   "sfx": [
+    {
+     "kind": "groan",
+     "at": "side"
+    }
+   ]
+  },
+  {
+   "id": "roll",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Then it rolled over.",
+   "events": {
+    "then": {
+     "word": "Then"
+    },
+    "rolled": {
+     "word": "rolled"
+    },
+    "over": {
+     "word": "over"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Roll",
+    "place": "just outside the harbour, the ferry seen from the sea",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "rolled",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "then",
+      "what": "silence; the ferry leans hard to port"
+     },
+     {
+      "at": "rolled",
+      "what": "it goes over onto its side, sub-boom, spray"
+     },
+     {
+      "at": "over",
+      "what": "it settles on its side in the shallow water, lights flickering"
+     }
+    ],
+    "things": [
+     "ferry",
+     "sea",
+     "spray",
+     "harbour lights"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "subboom",
+     "at": "rolled"
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "{fact2} people died. After it, ferries got a light on the bridge for the doors. The sleeping crewman or the missing light: which mattered more?",
+   "events": {
+    "people": {
+     "word": "people"
+    },
+    "died": {
+     "word": "died"
+    },
+    "after": {
+     "word": "After"
+    },
+    "light": {
+     "word": "light"
+    },
+    "doors": {
+     "word": "doors"
+    },
+    "sleeping": {
+     "word": "sleeping"
+    },
+    "missing": {
+     "word": "missing"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Payoff",
+    "place": [
+     "the capsized ferry on its side at night, rescuers on the hull with lamps",
+     "a door-status panel on a ferry built after it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "after",
+      "size": "close"
+     },
+     {
+      "at": "sleeping",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "people",
+      "what": "rescuers with head lamps walk along the side of the capsized hull"
+     },
+     {
+      "at": "died",
+      "what": "the toll is painted large on the hull's flat side, rescuers standing either side of it, and holds"
+     },
+     {
+      "at": "after",
+      "what": "cut to a door-status panel: BOW DOORS, its red OPEN lamp lit, a camera screen of the doors"
+     },
+     {
+      "at": "light",
+      "what": "the doors on the screen swing shut and the green CLOSED lamp switches on"
+     },
+     {
+      "at": "sleeping",
+      "what": "a bunk with a sleeper and a lamp with no light slide in either side of a red question mark"
+     }
+    ],
+    "things": [
+     "capsized hull",
+     "rescuers",
+     "toll on the hull",
+     "door-status panel",
+     "green CLOSED lamp",
+     "camera screen"
+    ],
+    "fig": {
+     "toll": "{fact2}"
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "One slept. Two assumed. And so,",
+   "events": {
+    "one": {
+     "word": "One"
+    },
+    "slept": {
+     "word": "slept"
+    },
+    "assumed": {
+     "word": "assumed"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": "high over the harbour mouth again, the ferry pulling out",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "assumed",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "one",
+      "what": "the ferry pulls out of the harbour again, upright, its doors open"
+     },
+     {
+      "at": "slept",
+      "what": "the first amber ring fades on at the bow"
+     },
+     {
+      "at": "assumed",
+      "what": "the other two rings fade on, and the camera settles on the hook's first framing"
+     }
+    ],
+    "things": [
+     "ferry",
+     "harbour",
+     "three rings"
+    ]
+   }
+  }
+ ]
+}
