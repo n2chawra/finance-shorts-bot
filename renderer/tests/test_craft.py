@@ -219,3 +219,15 @@ def test_effects_must_sit_under_the_voice():
     assert sound_problems({"audio": {"sfx_under_voice_db": 14.2}}) == []
     assert sound_problems({"audio": {"sfx_under_voice_db": 9.0}})
     assert sound_problems({"audio": {}}) == []
+
+
+def test_a_channel_caps_its_line_length(monkeypatch):
+    """Kaise Chalta Hai (owner, 2026-11-29): lines over pace.maxLineSec made the picture wait; they are named."""
+    from generator import pack
+    from renderer.craft import _pace_problems
+    monkeypatch.setattr(pack, "load", lambda *a, **k: {"pace": {"maxLineSec": 4.5}})
+    beat = lambda i, e: {"id": i, "say": "x", "frames": 300, "voice": {"words": [{"w": "a", "s": 0.1, "e": 0.5}, {"w": "b", "s": 0.6, "e": e}]}}
+    assert _pace_problems({"fps": 30, "beats": [beat("a", 4.0)]}) == []
+    assert "b 7.4 s" in _pace_problems({"fps": 30, "beats": [beat("a", 4.0), beat("b", 7.5)]})[0]
+    monkeypatch.setattr(pack, "load", lambda *a, **k: {})
+    assert _pace_problems({"fps": 30, "beats": [beat("b", 7.5)]}) == []

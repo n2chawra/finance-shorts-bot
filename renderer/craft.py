@@ -113,6 +113,23 @@ def _cut_problems(shots: list[dict]) -> list[str]:
     return out
 
 
+def _pace_problems(tl: dict) -> list[str]:
+    """A channel's longest spoken line (channel.json pace.maxLineSec; Kaise Chalta Hai 4.5 s, owner 2026-11-29: long
+    lines made the picture wait and the Short feel slow). Each beat whose line runs longer is named."""
+    try:
+        from generator import pack
+        most = float(((pack.load().get("pace") or {}).get("maxLineSec")) or 0)
+    except Exception:
+        return []
+    if not most:
+        return []
+    def spoken(b: dict) -> float:
+        words = (b.get("voice") or {}).get("words") or []
+        return words[-1]["e"] - words[0]["s"] if words else 0.0
+    long = [f"{b['id']} {spoken(b):.1f} s" for b in tl["beats"] if b.get("say") and spoken(b) > most]
+    return [f"lines over {most:g} s: {', '.join(long)}: split each into two lines, one idea each, each with its own event"] if long else []
+
+
 def shot_problems(tl: dict) -> list[str]:
     """Shot-system rules on a timeline."""
     fmt, fps, beats = tl["format"], tl["fps"], tl["beats"]
@@ -156,6 +173,7 @@ def shot_problems(tl: dict) -> list[str]:
         out.append(note(f"{gap:.0f} s without a close or extreme shot (at most {CLOSE_EVERY:.0f} s): emotion lives in close-ups"))
     # a build world stays and fills up phrase by phrase (The Curious Plot's way): only shots rotate sets;
     # a directed beat's set is the place its line happens in (one per place when it cuts between them)
+    out += _pace_problems(tl)
     if _one_set():   # a build-up channel (channel.json look.oneSet): one place, few cuts, the camera flows
         return out + _cut_problems(shots)
     sets = [x for b in shots for x in (places(b) if b["scene"] in ("directed", "doc") else [b["params"].get("set", "flat")] if b["scene"] == "shot" else [])]
