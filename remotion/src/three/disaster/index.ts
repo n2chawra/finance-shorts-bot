@@ -9,3 +9,4 @@ export * from "./HonestyTag";
 export * from "./People";
 export * from "./Rotorcraft";
 export * from "./Suspension";
+export * from "./Space";

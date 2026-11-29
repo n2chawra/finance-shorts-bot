@@ -106,6 +106,7 @@ For `channels/disasters-and-engineering-failures-expla/` (build spec: its
   coloured by `v` on the ramp, a drop curtain to the ground, a dashed ground trace, `events` as Label3D
   callouts that write on as the head passes, a `marker` (a Jet) carried along with `bank`, and a `gap`
   so the tube doesn't run through it. `buildPath` + `pathPose(path, t)` put a camera or model on it.
+- **Space** (`Space.tsx`, 2026-11-29, for v-20261129-41): `Planet` (a lit sphere with a seeded surface painted once per seed: rust plains, dark highlands, craters, a canyon, a polar cap; Mars by default, `colors` for another; `spin`, `tilt`), `Atmosphere` (a fresnel haze shell, additive; `thickness` share of the radius, `k` brightness), `Starfield` (seeded stars on a far sphere, a few twinkling with `t`) and `Orbiter` (a Mars-orbiter-shaped probe about 1 unit tall: gold-foil bus, one long solar wing along +x, high-gain dish, main engine bell under it; `fire[i]` puffs the four `ORBITER_THRUSTERS`, `engine` lights the bell, `heat` walks wing and bus along the ramp, `breakup` tears the wing off with foil and sparks).
 - **Atmos3D** (`Atmos3D.tsx`): `CloudDeck` (noise sheet + soft sprite puffs lit from above, drifting), `Ocean` (faceted
   vertex-shader waves; `oceanHeight` / `oceanTilt` give the same surface in JS so a ship floats and
   rolls on it), `Smoke` (sprites on a fixed life cycle, optional fire-light `glow` at the base), `Rain`.
