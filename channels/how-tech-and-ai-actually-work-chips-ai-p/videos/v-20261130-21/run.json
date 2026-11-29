@@ -1,0 +1,265 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-11-29T20:10:42.693194+00:00",
+    "finishedAt": "2026-11-29T20:10:42.693194+00:00",
+    "notes": [
+      "add a hashtag for the subject 'JR Central' (\"#JRCentral\")"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-11-29T20:10:49.378092+00:00",
+    "finishedAt": "2026-11-29T20:10:49.378092+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-11-29T20:14:07.479573+00:00",
+    "finishedAt": "2026-11-29T20:14:07.479573+00:00",
+    "notes": [
+      "beat 'magnets'.events.super: no word 'Super' in this beat's spoken line",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: 1 questions in about 59 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-11-29T20:14:21.149688+00:00",
+    "finishedAt": "2026-11-29T20:14:21.149688+00:00",
+    "notes": [
+      "beat 'record'.say contains a typed number; use a placeholder: \"On Japan's test line in 2015, one hit {fact1} kilometres an hour, a world record, and held nearly that for {fact2} seconds, across {fact3} kilometres.\"",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-11-29T20:14:28.310300+00:00",
+    "finishedAt": "2026-11-29T20:14:28.310300+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-11-29T20:15:31.924392+00:00",
+    "finishedAt": "2026-11-29T20:15:31.924392+00:00",
+    "notes": [
+      "Confirmed on source pages: 603 km/h, Series L0 (A07), 21 Apr 2015, Yamanashi line (Guinness page); >600 km/h held 10.8 s over 1.8 km, prior record 581 km/h MLX01 Dec 2003 (Railway Gazette page). Mechanism checked by search: superconducting magnets on bogie sides, figure-eight levitation coils and separate LSM propulsion coils in the sidewalls, rubber tyres until about 150 km/h then wheels retract (SCMaglev references, Japan News, govt Tomodachi feature says ~160). No opening date stated (verify item). Description ends with disclaimer; no advice or hype. Note: 'pulls it along' simplifies the LSM's push-and-pull; 'held nearly that' fairly describes >600 for 10.8 s."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-11-29T20:35:20.130711+00:00",
+    "finishedAt": "2026-11-29T20:39:19.043993+00:00",
+    "notes": [
+      "fingerprint: 2226c0df031b0bfe.ce6089b25eac1ae6",
+      "2.1 s with nothing new on screen in beat 'record' (at most 1.8 s): add an action on the phrase being said there",
+      "7 of 14 stills are mostly empty background (at 0 s, 5 s, 15 s, 25 s, 30 s, 60 s): fill the frame (a set, the cast big, money as a thing)",
+      "length 64 s is outside 45–60 s: cut about 12 spoken words",
+      "the Short runs 63.6 s but its assigned length (arms.length) is 45-60 s: cut or add a beat",
+      "note: the first figure appears at 46.1 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-11-29T20:41:48.558091+00:00",
+    "finishedAt": "2026-11-29T20:41:48.558091+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-11-29T20:42:54.628706+00:00",
+    "finishedAt": "2026-11-29T20:42:54.628706+00:00",
+    "notes": [
+      "Re-review of shortened lines (hook, new ask beat, magnets, pull, coils, lift, record): meaning unchanged and still accurate. fact1 603 km/h (Guinness page) and fact2 10.8 s above 600 km/h (Railway Gazette page) re-confirmed; fact3 dropped from facts, record beat's fig and moments no longer show a distance. No opening date stated; description ends with disclaimer. Note: 'one hit' reads as one maglev train; 'pulls it along' simplifies LSM push-pull."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-11-29T20:42:43.717146+00:00",
+    "finishedAt": "2026-11-29T20:46:12.247080+00:00",
+    "notes": [
+      "fingerprint: 7a9275c7e176f880.38813355c18799ef",
+      "2.0 s with nothing new on screen in beat 'coils' (at most 1.8 s): add an action on the phrase being said there",
+      "5 of 13 stills are mostly empty background (at 5 s, 10 s, 20 s, 30 s, 56 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: the first figure appears at 42.1 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-11-29T20:49:01.045478+00:00",
+    "finishedAt": "2026-11-29T20:52:15.211634+00:00",
+    "notes": [
+      "fingerprint: dd5d74859fe4cc65.271d93d7c461c2b9",
+      "3 of 13 stills are mostly empty background (at 0 s, 30 s, 56 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: the first figure appears at 42.1 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-11-29T20:54:07.888255+00:00",
+    "finishedAt": "2026-11-29T20:57:33.895563+00:00",
+    "notes": [
+      "fingerprint: dd5d74859fe4cc65.fb895bae46c41a37",
+      "3 of 13 stills are mostly empty background (at 0 s, 55 s, 56 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: the first figure appears at 42.1 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-11-29T20:58:40.921313+00:00",
+    "finishedAt": "2026-11-29T21:02:06.142354+00:00",
+    "notes": [
+      "fingerprint: dd5d74859fe4cc65.3d325198236f89eb",
+      "3 of 13 stills are mostly empty background (at 0 s, 55 s, 56 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: the first figure appears at 42.1 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-11-29T21:03:15.932253+00:00",
+    "finishedAt": "2026-11-29T21:03:15.946810+00:00",
+    "notes": [
+      "the video's own code: Parts.tsx: import 'three' is not allowed (only the studio kit, cast, fx, design, fmt, remotion and this folder)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T21:04:09.727957+00:00",
+    "finishedAt": "2026-11-29T21:07:35.331115+00:00",
+    "notes": [
+      "fingerprint: dd5d74859fe4cc65.0d4e79b741580037",
+      "56 s, sky/circuit (preview only)",
+      "note: the first figure appears at 42.1 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T21:07:46.426007+00:00",
+    "finishedAt": "2026-11-29T21:10:59.668200+00:00",
+    "notes": [
+      "fingerprint: dd5d74859fe4cc65.a16922b7e044c5c5",
+      "56 s, sky/circuit (preview only)",
+      "note: the first figure appears at 42.1 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-11-29T21:15:55.043379+00:00",
+    "finishedAt": "2026-11-29T21:15:55.043379+00:00",
+    "notes": [
+      "[script] 7.5-12.5 s (beat magnets): the cut-open train reads as grey and dark slabs. No train body, bogie or frost can be seen, so you can't tell the 'super-cold magnet' belongs to a train in its guideway (qa rule 14, first 20 s; rule D). Show the train's body cut end-on around the bogie, with the frosted magnets clearly on its sides facing the coil walls, at a medium size before pushing in.",
+      "[script] 19-26 s (beat pull): params.shows isn't on screen (director rule 13). The coils stay beige rings, no red N or blue S colours them, and no band runs ahead of the train's magnet. 'north' is only a text tag. The train's magnet is a dark slab that fills the lower half at 20-22.5 s, so on mute nothing pulls anything. Light the coils red and blue in sequence with a visible band ahead of the magnet, and keep the train recognisable in shot.",
+      "[script] 27.5 s (beat coils): three beige rings on a flat grey wall, with no magnet, train or place visible. It's a templated, mostly flat-background still and much emptier than our best (v-20261127-21 at the same point shows the glowing fibre in its cable). Keep the train's magnet sweeping past in frame from the beat's first word.",
+      "[scene] 47.5 s (beat record, Record component): the 'world record' stamp writes on under the 'Data: Guinness World Records' source chip, text over text at the top. The 603 board at 45-47.5 s is also a floating black card that fills the frame, like a headline. Put the figure on a trackside speed board on a post beside the guideway, and keep the stamp clear of the source chip.",
+      "OK: hook names Japan's maglev on a recognisable train in a guideway, one question then the answer by 6.5 s (same pattern as v-20261127-21). Tyres 13-19 s, lift 34-42 s, loop and thumbnail are fine. Audio peak -1.0, mean -16.7. Disclaimer is in the description, layout_problems and craft_problems are empty."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-11-29T21:19:14.380852+00:00",
+    "finishedAt": "2026-11-29T21:22:51.205594+00:00",
+    "notes": [
+      "fingerprint: dd5d74859fe4cc65.420fc4720a655bbc",
+      "2 of 13 stills are mostly empty background (at 10 s, 56 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: the first figure appears at 42.1 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T21:23:49.063608+00:00",
+    "finishedAt": "2026-11-29T21:27:20.993274+00:00",
+    "notes": [
+      "fingerprint: dd5d74859fe4cc65.5a194559d2fb81c1",
+      "56 s, sky/circuit (preview only)",
+      "note: the first figure appears at 42.1 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T21:28:18.261671+00:00",
+    "finishedAt": "2026-11-29T21:31:43.718181+00:00",
+    "notes": [
+      "fingerprint: dd5d74859fe4cc65.cf6d9f0104b89bf6",
+      "56 s, sky/circuit (preview only)",
+      "note: the first figure appears at 42.1 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T21:32:02.992998+00:00",
+    "finishedAt": "2026-11-29T21:35:17.863256+00:00",
+    "notes": [
+      "fingerprint: dd5d74859fe4cc65.c9172458926e7af7",
+      "56 s, sky/circuit (preview only)",
+      "note: the first figure appears at 42.1 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T21:35:26.653273+00:00",
+    "finishedAt": "2026-11-29T21:38:40.627422+00:00",
+    "notes": [
+      "fingerprint: dd5d74859fe4cc65.65b989ed649ad8bc",
+      "56 s, sky/circuit (preview only)",
+      "note: the first figure appears at 42.1 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-11-29T21:42:31.674133+00:00",
+    "finishedAt": "2026-11-29T21:42:31.674133+00:00",
+    "notes": [
+      "Re-review after fixes: magnets beat now shows the train body (windows, stripe) with its glowing side magnet labelled, pull beat lights a red/blue coil row ahead of the magnets under an x-ray train shell, coils beat keeps the train and magnet passing the glowing coil, record board sits on posts by the guideway with the world-record tag clear of the source chip; hook names Japan's maglev, one question then answer by 6.5 s, loop and thumbnail fine; layout/craft empty, audio -1.0/-16.7 dB, disclaimer in description.",
+      "fingerprint: dd5d74859fe4cc65.65b989ed649ad8bc"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T22:22:49.923494+00:00",
+    "finishedAt": "2026-11-29T23:28:33.603015+00:00",
+    "notes": [
+      "56 s, sky/circuit, peak -1.0 dB, mean -16.7 dB",
+      "note: the first figure appears at 42.1 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-11-29T23:28:42.453558+00:00",
+    "finishedAt": "2026-11-29T23:28:42.453558+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
