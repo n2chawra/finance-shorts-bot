@@ -90,7 +90,7 @@ export type PlanetProps = {
   cap?: boolean;
 };
 
-const MARS = { base: "#b4532a", dark: "#5e2a17", light: "#d98a55" };
+const MARS = { base: "#8e3f1f", dark: "#4a2010", light: "#b8683a" };
 
 /** A lit planet: Mars by default. */
 export const Planet: React.FC<PlanetProps> = ({ at = [0, 0, 0], radius, spin = 0, tilt = 0.25, seed = "mars", colors = MARS, cap = true }) => {
@@ -117,8 +117,8 @@ function atmosphereMaterial(color: string, k: number): THREE.Material {
       vertexShader: `varying vec3 vN; varying vec3 vV;
         void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
       fragmentShader: `uniform vec3 uColor; uniform float uK; varying vec3 vN; varying vec3 vV;
-        void main(){ float f = pow(1.0 - abs(dot(vN, vV)), 2.6); gl_FragColor = vec4(uColor * (0.6 + 1.4 * uK), f * (0.55 + 0.45 * uK)); }`,
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.FrontSide,
+        void main(){ float f = pow(1.0 - abs(dot(vN, vV)), 2.6); gl_FragColor = vec4(uColor * (0.5 + 0.9 * uK), f * (0.25 + 0.3 * uK)); }`,
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.BackSide,
     });
     atmos.set(key, m);
   }
