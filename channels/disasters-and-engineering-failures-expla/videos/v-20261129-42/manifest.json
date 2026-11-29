@@ -1,0 +1,228 @@
+{
+  "id": "v-20261129-42",
+  "createdAt": "2026-11-29T17:15:31.794787+00:00",
+  "status": "failed",
+  "failReason": "QA failed three rounds: last note was the payoff toll drawn as a readout over the sea instead of painted on the capsized hull (Payoff beat); script, facts and the other beats had passed",
+  "template": "short_story",
+  "topic": {
+    "title": "Herald of Free Enterprise, Zeebrugge, March 1987: the ferry left port with its bow doors open, the sea poured onto its open car deck and it rolled over",
+    "category": "maritime",
+    "reach": "global",
+    "feed_id": "2026-11-20-herald-of-free-enterprise"
+  },
+  "title": "The Herald of Free Enterprise Left Port With Its Doors Open",
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-11-29T16:15:13.844957+00:00",
+      "finishedAt": "2026-11-29T16:15:13.844957+00:00",
+      "notes": [
+        "a global video is told in USD; rupees, pounds or euros make it local"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-11-29T16:15:21.027428+00:00",
+      "finishedAt": "2026-11-29T16:15:21.027428+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-11-29T16:16:50.117870+00:00",
+      "finishedAt": "2026-11-29T16:16:50.117870+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-29T16:16:50.954493+00:00",
+      "finishedAt": "2026-11-29T16:16:50.954493+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 41 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-29T16:16:55.125666+00:00",
+      "finishedAt": "2026-11-29T16:16:55.125666+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-11-29T16:18:16.692807+00:00",
+      "finishedAt": "2026-11-29T16:18:16.692807+00:00",
+      "notes": [
+        "Facts: 193 lives lost and 1987 confirmed on the official gov.uk MAIB report page (title 'with loss of 193 lives', capsize 6 March 1987, Sheen formal investigation); UK P&I url in facts 404s but its alternate path and history.com/Wikipedia confirm 1987. Claims checked vs UK P&I and Sheen findings as reported: assistant bosun asleep, chief officer believed doors were being closed, no bridge indicator (requests refused), speed/bow wave flooding, undivided car deck, capsize to port, bridge door indicators required afterwards. Verify list items (people aboard, human chain) not used. Notes: facts[0] url is dead (use ukpandi.com/news-and-resources/safety-advice-training/article/articles/2022/the-capsizing-of-the-herald-of-free-enterprise/); description 'MAIB (Mar 1987)' - MAIB did not exist in 1987, better 'UK formal investigation (Sheen, 1987), via MAIB'; hook 'three people could have shut' is loose for the captain (he could have checked, not shut); 3D beats need the reconstruction tag on screen; disclaimer present."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-11-29T16:18:30.599809+00:00",
+      "finishedAt": "2026-11-29T16:18:30.599809+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-29T16:21:30.782639+00:00",
+      "finishedAt": "2026-11-29T16:21:30.782639+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-11-29T16:22:22.475564+00:00",
+      "finishedAt": "2026-11-29T16:22:22.475564+00:00",
+      "notes": [
+        "Re-review after edits: hook 'Three crew could have stopped the Herald of Free Enterprise' is accurate (assistant bosun, chief officer and master per the Sheen findings; master is crew and could have checked); water 'Its bow doors were open, and the sea poured onto its car deck' matches the report; description sources now 'UK formal investigation (Sheen, via MAIB), UK P&I Club' - correct attribution. Facts unchanged: 193 and 1987 confirmed on the official gov.uk MAIB report page. Note: facts[0] url still 404s; working copy at ukpandi.com/news-and-resources/safety-advice-training/article/articles/2022/the-capsizing-of-the-herald-of-free-enterprise/. Disclaimer present."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-11-29T16:22:11.712665+00:00",
+      "finishedAt": "2026-11-29T16:24:43.875448+00:00",
+      "notes": [
+        "fingerprint: d473c68ca9934579.65704544c2533230",
+        "2 of 10 stills are mostly empty background (at 10 s, 15 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the turn starts at 50% of the video; between 50% and 85%",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video AKCt2aJhgsI is one: {\"id\": \"AKCt2aJhgsI\", \"views\": 1100000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-11-29T16:25:37.587883+00:00",
+      "finishedAt": "2026-11-29T16:25:37.587883+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-29T16:26:10.683589+00:00",
+      "finishedAt": "2026-11-29T16:28:35.652275+00:00",
+      "notes": [
+        "fingerprint: 8eca6734649470c9.93f9693dc1d398b9",
+        "42 s, ocean/undertow (preview only)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the turn starts at 50% of the video; between 50% and 85%",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video AKCt2aJhgsI is one: {\"id\": \"AKCt2aJhgsI\", \"views\": 1100000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-29T16:28:52.724915+00:00",
+      "finishedAt": "2026-11-29T16:31:19.476640+00:00",
+      "notes": [
+        "fingerprint: 8eca6734649470c9.410ac16043081f49",
+        "42 s, ocean/undertow (preview only)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the turn starts at 50% of the video; between 50% and 85%",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video AKCt2aJhgsI is one: {\"id\": \"AKCt2aJhgsI\", \"views\": 1100000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-11-29T16:35:33.158737+00:00",
+      "finishedAt": "2026-11-29T16:35:33.158737+00:00",
+      "notes": [
+        "[script] bosun beat (10.0-14.0 s): the cabin is a blank white wall and a bare bed with a blue blob for a blanket. There is no visible man, no door, no lamp and no alarm clock, so the line 'was asleep' has nobody in the picture. ASSISTANT BOSUN / DUTY: CLOSE BOW DOORS float as headline tags instead of sitting on the cabin door and the duty hook. A grey life-ring is cut off at the top-right edge. The set is flat and box-like (lesson 5). It also cuts in at 10.0 s, while the voice is still saying 'onto its car deck', before the beat starts at 10.3 s.",
+        "[script] officer beat (14-17 s): the cars on the car deck are plain grey and black boxes (lesson 5: never grey boxes). At 16 s the frame is mostly a grey wall and fog, with 'CHECK: SHUT' floating as a headline over a blank white post. The open doors on the dark sea behind him (the beat's point) never show. At 14 s the reconstruction tag is cut to '3D RECONSTRUCTI'.",
+        "[script] bridge beat (17.3-21.4 s): the captain is half a figure cut off at the left edge. The console is unlabelled coloured blocks, and the missing BOW DOORS lamp slot never appears in the stills (only a floating 'THE BRIDGE' label at 20 s), so with the sound off nothing says there was no door light: the beat's fact is only in the voice.",
+        "[script] deck beat (22-26 s): the red 'NO WALLS ACROSS' label sits on the dark window strip of the cross-section and is hard to read. At 26 s the tilting hull covers part of it ('O WA... ACROSS'). Move it clear of the hull, in a colour that contrasts. The 'GENERAL PRINCIPLE' tag is wrong for a drawing of this one ferry.",
+        "[script] payoff (30-38 s): the 193 is only in the captions. params.fig.toll should appear on the capsized hull at 'died', and it doesn't. The rescuers are tiny yellow sticks. From 32 s the 'after' console repeats the bridge beat's picture (same windows, same coloured blocks, same angle; lesson 13: every picture once, and two places in a row look the same). At 36-38 s 'SLEEPING CREWMAN ? MISSING LIGHT' are text chips standing in for things (QA rule 6). Show the bunk and the lamp, as params.moments says.",
+        "[scene] interiors on the disaster kit: the cabin, car deck and bridge are clearly emptier and boxier than the reference Shorts v-20261122-41, v-20261125-41 and v-20261123-41 (lit city, detailed hulls). The exterior ferry and harbour shots (0-9 s, 28 s, 40-42 s) are at the bar."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-29T16:39:17.275310+00:00",
+      "finishedAt": "2026-11-29T16:41:53.596776+00:00",
+      "notes": [
+        "fingerprint: 2716924b30e3522a.4e55c2b491ac35a0",
+        "42 s, ocean/undertow (preview only)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the turn starts at 50% of the video; between 50% and 85%",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video AKCt2aJhgsI is one: {\"id\": \"AKCt2aJhgsI\", \"views\": 1100000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-29T16:46:43.873287+00:00",
+      "finishedAt": "2026-11-29T16:49:16.933028+00:00",
+      "notes": [
+        "fingerprint: 2716924b30e3522a.f08d209b986c7469",
+        "42 s, ocean/undertow (preview only)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the turn starts at 50% of the video; between 50% and 85%",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video AKCt2aJhgsI is one: {\"id\": \"AKCt2aJhgsI\", \"views\": 1100000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-11-29T17:00:55.241920+00:00",
+      "finishedAt": "2026-11-29T17:00:55.241920+00:00",
+      "notes": [
+        "[script] payoff toll (30.0-30.5 s): on the 193 PEOPLE DIED plate, a rescuer figure stands across 'PEOPLE' and the ferry's grey superstructure block and rail cut through 'DIED' (QA rule 1: text under a figure and a shape). Put the plate on clear hull plating with no rescuer or superstructure in front of it, or move those behind it. This is the story's payoff figure and has to read cleanly.",
+        "[script] bridge (20.5-21.0 s): a pink ring crosses 'BOW DOORS: NO LAMP', and the red text on its dark chip is low contrast. Also, from 19.5 s the 'ENGINES · STEERING · RADAR' label sits over the yellow and green lamp blocks, which show through its bottom edge. Put the label clear of the lamps, keep the ring from crossing the text, and make NO LAMP read at a glance (light text on red, or cream on dark).",
+        "[script] officer (15.5-16.5 s): 'CHECKED: SHUT' still floats in the dark above the post instead of on the post's white plate (rule D: a label on a thing in the place, never a headline). The plate on the post is blank."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-29T17:04:31.515100+00:00",
+      "finishedAt": "2026-11-29T17:06:46.649645+00:00",
+      "notes": [
+        "fingerprint: 2716924b30e3522a.89735220f9e80d86",
+        "42 s, ocean/undertow (preview only)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the turn starts at 50% of the video; between 50% and 85%",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video AKCt2aJhgsI is one: {\"id\": \"AKCt2aJhgsI\", \"views\": 1100000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-11-29T17:15:18.493594+00:00",
+      "finishedAt": "2026-11-29T17:15:18.493594+00:00",
+      "notes": [
+        "[script] payoff toll (28.5-30.5 s): '193 / PEOPLE DIED' is now a headline readout floating over the open sea above the capsized hull. Rule D and the directed-shots rule say a figure sits on a thing in the place, never a headline card. The previous round had it on the hull but crossed by a rescuer and the superstructure. Fix: paint the toll in large type on a clear stretch of the hull's flat side, at least 44 px, with the rescuers standing to its left and right (none in front of it) and the superstructure rail outside its box. It should land on the spoken number and hold, as it does now. Everything else from the earlier notes is fixed: the officer's CHECK/SHUT are on the post's plate, the bridge's BOW DOORS: NO LAMP is cream and clear of the ring, and the bosun cabin, deck diagram, door panel and the bunk-or-lamp choice all read on mute."
+      ]
+    }
+  ]
+}
