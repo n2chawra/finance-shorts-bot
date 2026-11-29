@@ -153,3 +153,11 @@ def test_nordic_and_swiss_money_keeps_its_published_currency() -> None:
     assert Money("NOK").full(12_500) == "NOK 12,500"
     assert Money("CHF").full(10e9) == "CHF 10 billion"
     assert Money("CHF").short(-1.5e6) == "-CHF 1.5M"
+
+
+def test_nice_axis_of_an_all_zero_chart_is_just_zero() -> None:
+    # a chart whose values are all zero used to crash on log10(0) instead of drawing a flat line
+    from renderer.engine.formatting import nice_axis
+    assert nice_axis(0) == [0.0]
+    assert nice_axis(-5) == [0.0]
+    assert nice_axis(450) == [0, 100, 200, 300, 400, 500]
