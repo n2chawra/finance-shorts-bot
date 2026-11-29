@@ -28,7 +28,7 @@ function surfaceTexture(seed: string, base: string, dark: string, light: string,
   const key = `${seed}|${base}|${dark}|${light}|${cap}`;
   const hit = surfaces.get(key);
   if (hit) return hit;
-  const W = 1024, H = 512;
+  const W = 2048, H = 1024;
   const c = document.createElement("canvas");
   c.width = W; c.height = H;
   const g = c.getContext("2d")!;
@@ -46,13 +46,20 @@ function surfaceTexture(seed: string, base: string, dark: string, light: string,
     for (const dx of [-W, 0, W]) { g.beginPath(); g.ellipse(x + dx, y, r * 1.6, r, 0, 0, Math.PI * 2); g.fill(); }
   }
   // craters: a dark rim and a lit floor
-  for (let i = 0; i < 260; i++) {
+  for (let i = 0; i < 900; i++) {
     const x = rnd(`${seed}cx`, i) * W, y = H * (0.08 + 0.84 * rnd(`${seed}cy`, i)), r = 1.5 + 9 * rnd(`${seed}cr`, i) ** 2;
     g.globalAlpha = 0.5;
     g.strokeStyle = dark; g.lineWidth = Math.max(1, r * 0.35);
     g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.stroke();
     g.globalAlpha = 0.25; g.fillStyle = light;
     g.beginPath(); g.arc(x - r * 0.2, y - r * 0.2, r * 0.6, 0, Math.PI * 2); g.fill();
+  }
+  // fine dust, dunes and small craters, so a close view of the surface still has grain
+  for (let i = 0; i < 9000; i++) {
+    const x = rnd(`${seed}fx`, i) * W, y = rnd(`${seed}fy`, i) * H, r = 0.6 + 2.2 * rnd(`${seed}fr`, i);
+    g.globalAlpha = 0.18 + 0.3 * rnd(`${seed}fa`, i);
+    g.fillStyle = rnd(`${seed}ft`, i) > 0.5 ? dark : light;
+    g.fillRect(x, y, r, r);
   }
   // a long canyon scar
   g.globalAlpha = 0.55; g.strokeStyle = dark; g.lineWidth = 5;
@@ -90,7 +97,7 @@ export type PlanetProps = {
   cap?: boolean;
 };
 
-const MARS = { base: "#8e3f1f", dark: "#4a2010", light: "#b8683a" };
+const MARS = { base: "#a04a24", dark: "#4a2010", light: "#d08a58" };
 
 /** A lit planet: Mars by default. */
 export const Planet: React.FC<PlanetProps> = ({ at = [0, 0, 0], radius, spin = 0, tilt = 0.25, seed = "mars", colors = MARS, cap = true }) => {
@@ -137,7 +144,7 @@ export const Atmosphere: React.FC<{ at?: V3; radius: number; thickness?: number;
 // ---------------------------------------------------------------- the sky
 
 /** Seeded stars on a far sphere; `t` (frames) twinkles a few. */
-export const Starfield: React.FC<{ n?: number; radius?: number; seed?: string; t?: number }> = ({ n = 1400, radius = 400, seed = "stars", t = 0 }) => {
+export const Starfield: React.FC<{ n?: number; radius?: number; seed?: string; t?: number }> = ({ n = 5000, radius = 400, seed = "stars", t = 0 }) => {
   const geo = useMemo(() => {
     const pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) {
@@ -151,7 +158,7 @@ export const Starfield: React.FC<{ n?: number; radius?: number; seed?: string; t
     g.setAttribute("color", new THREE.BufferAttribute(col, 3));
     return g;
   }, [n, radius, seed]);
-  const pm = useMemo(() => new THREE.PointsMaterial({ size: 1.6, sizeAttenuation: false, vertexColors: true, transparent: true, opacity: 0.95, depthWrite: false }), []);
+  const pm = useMemo(() => new THREE.PointsMaterial({ size: 2.2, sizeAttenuation: false, vertexColors: true, transparent: true, opacity: 0.95, depthWrite: false }), []);
   const bright = Array.from({ length: 14 }, (_, i) => {
     const u = rnd(`${seed}U`, i) * 2 - 1, a = rnd(`${seed}A`, i) * Math.PI * 2, s = Math.sqrt(1 - u * u);
     const tw = 0.55 + 0.45 * Math.sin(t * 0.13 + i * 1.7);
