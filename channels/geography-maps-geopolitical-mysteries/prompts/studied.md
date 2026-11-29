@@ -5,6 +5,11 @@ Each entry is a technique Gemini saw in a video the owner chose, measured agains
 technique in your own words, cast and pictures: never their words, characters, art or story beat
 for beat. A lesson in `lessons.md` or a hard rule wins over anything here.
 
+## 2026-11-29 · Why Cyprus Is Divided 🇨🇾🤯 Europe’s Strangest Island 🇪🇺 (GeoGlobeTales)
+- Escalating hook moves from two to four divisions to build immediate curiosity.
+- Animated props like animated knives, guns, and flags keep historical narrative visually captivating.
+- Clear percentage labels and distinct color coding streamline complex geopolitical history for easy viewer understanding.
+
 ## 2026-11-29 · Oklahoma Panhandle 🇺🇸 Why Does Oklahoma Have It and Not Texas? 🤔 (GeoGlobeTales)
 - Uses clear animated map graphics with color-coded boundaries to simplify complex historical border changes.
 - Starts with an intriguing geographical anomaly question to immediately hook curious viewers.
