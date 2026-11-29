@@ -5,6 +5,12 @@ Each entry is a technique Gemini saw in a video the owner chose, measured agains
 technique in your own words, cast and pictures: never their words, characters, art or story beat
 for beat. A lesson in `lessons.md` or a hard rule wins over anything here.
 
+## 2026-11-29 · How NVIDIA Built the RTX 5090? (Explainer monkee)
+- Exploded 3D CAD animations make abstract microscopic silicon architecture visually clear and engaging.
+- Fast narrative pace breaks down complex hardware engineering into digestible micro-level steps.
+- Relatable real-world analogies like transistor counts per person on Earth provide scale context.
+- Seamless visual assembly and disassembly creates satisfying loop mechanics and structural flow.
+
 ## 2026-11-29 · How the 3080 sold out so fast (Explainer monkee)
 - Clean 3D visualizer style makes complex market dynamics visually engaging and easy to follow.
 - Dynamic text badges and price callouts immediately convey market stakes visually.
