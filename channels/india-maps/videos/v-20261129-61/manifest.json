@@ -1,0 +1,348 @@
+{
+  "id": "v-20261129-61",
+  "createdAt": "2026-11-29T01:58:04.541464+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "India's southern tip is not Kanyakumari: Indira Point on Great Nicobar",
+    "category": "india-extremes",
+    "reach": "local",
+    "reach_reason": {
+      "kind": "demand"
+    },
+    "feed_id": "2026-11-26-indira-point-south",
+    "map_answer": "the camera leaves Kanyakumari at the bottom of the mainland, crosses the Bay of Bengal south-east to the Nicobar Islands and lands on Indira Point, the southern tip of Great Nicobar, lower on the map than Kanyakumari"
+  },
+  "title": "Bharat ka sabse dakshini kona Kanyakumari nahi? 🧭",
+  "description": "Kanyakumari ya Nicobar: Bharat ka sabse dakshini point asal mein kahan hai?\nSources: Wikipedia (Nov 2026).\nनक्शे सरल किए गए हैं; भारत की सीमाएँ भारत के आधिकारिक नक्शे के अनुसार। Maps simplified; India's borders as on India's official map. Facts from the sources named in the description.",
+  "hashtags": [
+    "#Shorts",
+    "#IndiaMap",
+    "#Kanyakumari",
+    "#Nicobar",
+    "#Geography"
+  ],
+  "hookStyle": "myth",
+  "cta": "Aapke school map mein Nicobar tha? Comment",
+  "seed": 52817,
+  "style": {
+    "palette": "sky",
+    "genre": "monsoon",
+    "key": "F",
+    "bpm": 94,
+    "look": {
+      "stage": "flat",
+      "header": "neon",
+      "holder": "receipt",
+      "entrance": "slide"
+    },
+    "voice": "hm_omega",
+    "arms": {
+      "length": "25-50",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "hm_omega",
+    "base_speed": 1.5,
+    "cast": {
+      "narrator": "hm_omega",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "कन्याकुमारी भारत का सबसे दक्षिणी कोना नहीं है।",
+        "start": 0.3,
+        "seconds": 2.37,
+        "window": 3.0,
+        "fill": 0.79
+      },
+      {
+        "scene": "promise",
+        "text": "कन्याकुमारी है 8.07 डिग्री नॉर्थ पर, पूरा मेनलैंड इसके ऊपर।",
+        "start": 3.3,
+        "seconds": 4.09,
+        "window": 4.77,
+        "fill": 0.857
+      },
+      {
+        "scene": "andaman",
+        "text": "समंदर के पार पूरब में अंडमान। पर ये तो ऊपर है, तो फिर कहाँ?",
+        "start": 8.07,
+        "seconds": 3.1,
+        "window": 3.73,
+        "fill": 0.831
+      },
+      {
+        "scene": "nicobar",
+        "text": "फिर नीचे निकोबार, और उसका आखिरी टापू, ग्रेट निकोबार।",
+        "start": 11.8,
+        "seconds": 2.82,
+        "window": 3.47,
+        "fill": 0.813
+      },
+      {
+        "scene": "turn",
+        "text": "इसके दक्षिणी सिरे पर है इंदिरा पॉइंट। पर ये कितना नीचे है?",
+        "start": 15.27,
+        "seconds": 2.88,
+        "window": 3.53,
+        "fill": 0.816
+      },
+      {
+        "scene": "payoff",
+        "text": "इंदिरा पॉइंट, 6.75 डिग्री नॉर्थ। कन्याकुमारी से भी नीचे, यही है भारत का असली आखिरी छोर!",
+        "start": 18.8,
+        "seconds": 5.41,
+        "window": 6.07,
+        "fill": 0.891
+      },
+      {
+        "scene": "loop",
+        "text": "आपके स्कूल के मैप में निकोबार था? कमेंट कीजिए। और याद रखिए,",
+        "start": 24.87,
+        "seconds": 3.32,
+        "window": 3.97,
+        "fill": 0.836
+      }
+    ]
+  },
+  "durationSec": 29,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.3,
+    "lufs": -14.0,
+    "music_under_voice_db": 32.1
+  },
+  "experiments": {
+    "im-claim-hook": "on"
+  },
+  "heard": {
+    "hookVoice": "hm_omega",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn"
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-review of changed promise and payoff lines: promise 'Kanyakumari at 8.07N, the whole mainland above it' is true (Extreme points of India page lists Cape Comorin 8.06890N as the mainland's southernmost point); payoff 'Indira Point 6.75N, below Kanyakumari, India's true southern end' matches the page (6.74678N, southernmost). Figures unchanged (fact1 6.75, fact3 8.07), spoken forms correct, no warnings."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Re-review after fixes: thumbnail now the payoff wide frame (both latitude lines, Kanyakumari tip, 6.75 N sign) with 'India ka last point?' fully in frame; Andamans tagged (10s), Great Nicobar big and tagged (15s), Indira Point with lighthouse, pin and sign (20s); second beat one 4.1s sentence with 8.07 N on the sign; first frame names Kanyakumari with pin and tag; loop returns to the tip; layout/craft clean, peak -1.0 dB, mean -16.3 dB, 29s.",
+        "fingerprint: 42cdbb2a6e487057.ace0f694eb40e2eb"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-11-29T01:40:13.738348+00:00",
+      "finishedAt": "2026-11-29T01:40:13.738348+00:00",
+      "notes": [
+        "style.look.header 'sticky' was used by the previous video (v-20261128-62)",
+        "plan.arms must be this channel's own {\"length\": \"25-50\", \"title\": \"figure_or_name\", \"style\": \"shot\", \"category\": \"27\"} (from `improvement.arms assign`)"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-11-29T01:40:17.550238+00:00",
+      "finishedAt": "2026-11-29T01:40:17.550238+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-11-29T01:42:05.784779+00:00",
+      "finishedAt": "2026-11-29T01:42:05.784779+00:00",
+      "notes": [
+        "the source line 'Data: Wikipedia, Extreme points of India · Nov 2026' is too wide for the frame (1228 of 930 px at 44 px): shorten each facts[].source to the publisher (e.g. 'Wikipedia'), one name per publisher",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-29T01:42:19.016105+00:00",
+      "finishedAt": "2026-11-29T01:42:19.016105+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-11-29T01:43:01.975612+00:00",
+      "finishedAt": "2026-11-29T01:43:01.975612+00:00",
+      "notes": [
+        "All 4 facts confirmed on en.wikipedia.org/wiki/Extreme_points_of_India (Indira Point 6.74678N 93.84260E, Cape Comorin 8.06890N 77.55230E; page cites Manorama Yearbook 2003); verify items: Indira Point is India's southernmost point at the southern end of Great Nicobar (page table + search results agree), Kanyakumari is the mainland's southernmost; Andaman above 8.07N and Great Nicobar the last Nicobar island correct; no communal/political framing; disclaimer ends description. Note: other sources give 6.745-6.78N post-2004 subsidence, displayed 6.75 matches cited source."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-11-29T01:45:51.391272+00:00",
+      "finishedAt": "2026-11-29T01:47:13.168837+00:00",
+      "notes": [
+        "fingerprint: 7f455a5de6d1a7d4.27ef6b21c74876b3",
+        "2.2 s with nothing new on screen in beat 'promise' (at most 1.8 s): add an action on the phrase being said there",
+        "6 of 7 stills are mostly empty background (at 0 s, 5 s, 10 s, 15 s, 20 s, 30 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: 8 of its 24 props were in v-20261128-61 too (bay of bengal, comment bubble, india map, latitude line, latitude signpost, name tag, question mark, waves): at most 30%; the story's own things, not the last video's",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-29T01:48:02.750887+00:00",
+      "finishedAt": "2026-11-29T01:48:02.750887+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-11-29T01:48:41.445560+00:00",
+      "finishedAt": "2026-11-29T01:49:47.354523+00:00",
+      "notes": [
+        "fingerprint: fe29438d7dc05f35.53b302336b5dea9b",
+        "1.9 s with nothing new on screen in beat 'payoff' (at most 1.8 s): add an action on the phrase being said there",
+        "note: 8 of its 24 props were in v-20261128-61 too (bay of bengal, comment bubble, india map, latitude line, latitude signpost, name tag, question mark, waves): at most 30%; the story's own things, not the last video's",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-29T01:50:29.418092+00:00",
+      "finishedAt": "2026-11-29T01:51:26.280457+00:00",
+      "notes": [
+        "fingerprint: cf5466a6ff369c6a.8527c7605b40fcab",
+        "30 s, sky/monsoon (preview only)",
+        "note: 8 of its 24 props were in v-20261128-61 too (bay of bengal, comment bubble, india map, latitude line, latitude signpost, name tag, question mark, waves): at most 30%; the story's own things, not the last video's",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-11-29T01:52:15.374638+00:00",
+      "finishedAt": "2026-11-29T01:52:15.374638+00:00",
+      "notes": [
+        "[scene] Thumbnail (thumbnail.png/.jpg, scene layout at payoff+2.0s): the headline 'KANYAKUMARI' runs off the right edge and reads 'KANYAKUMAR'; the thumbnail text layout doesn't shrink a long word to fit the 1080 px width. (Script side: shorter words, or a frame where it fits.)",
+        "[script] Thumbnail picture: the chosen frame (payoff at 2.0s) is ~70% empty waves with tiny islands and a blurred 6.75 N sign; nothing says Kanyakumari vs Indira Point. Pick the payoff's wide frame (~25s: both latitude signs, both lines, mainland tip and islands) instead.",
+        "[script] 6b/11 emptier than our best (v-20261125-61, v-20261126-61, v-20261125-62 fill the frame with India and coloured states): the 10.0s still (andaman beat) is a bare Bay of Bengal with the Andamans as thin grey slivers at the right edge and no tag; 15.0s (nicobar) is a thin dotted chain on open sea; 20.0s (payoff) shows a sign over tiny islands. The bottom 2/3 of each of these is only waves. Frame tighter on the islands (close/medium on the chain, islands large and painted, tags readable) or keep the mainland tip in shot so the sea has scale.",
+        "[script] Lesson 1: the second beat (promise, 3.3-8.5s) is two sentences and 5.24s; its second half 'पर भारत का नक्शा इससे भी नीचे जाता है' restates the hook's claim. Keep one short sentence under 5s that gives the fact on its word (Kanyakumari 8.07 N on the sign)."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-29T01:52:51.751835+00:00",
+      "finishedAt": "2026-11-29T01:52:51.751835+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-29T01:52:59.900783+00:00",
+      "finishedAt": "2026-11-29T01:52:59.900783+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-11-29T01:53:47.467176+00:00",
+      "finishedAt": "2026-11-29T01:53:47.467176+00:00",
+      "notes": [
+        "Re-review of changed promise and payoff lines: promise 'Kanyakumari at 8.07N, the whole mainland above it' is true (Extreme points of India page lists Cape Comorin 8.06890N as the mainland's southernmost point); payoff 'Indira Point 6.75N, below Kanyakumari, India's true southern end' matches the page (6.74678N, southernmost). Figures unchanged (fact1 6.75, fact3 8.07), spoken forms correct, no warnings."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-29T01:53:39.849344+00:00",
+      "finishedAt": "2026-11-29T01:54:41.778091+00:00",
+      "notes": [
+        "fingerprint: 42cdbb2a6e487057.ace0f694eb40e2eb",
+        "29 s, sky/monsoon (preview only)",
+        "note: 8 of its 24 props were in v-20261128-61 too (bay of bengal, comment bubble, india map, latitude line, latitude signpost, name tag, question mark, waves): at most 30%; the story's own things, not the last video's",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-11-29T01:55:01.175084+00:00",
+      "finishedAt": "2026-11-29T01:55:01.175084+00:00",
+      "notes": [
+        "Re-review after fixes: thumbnail now the payoff wide frame (both latitude lines, Kanyakumari tip, 6.75 N sign) with 'India ka last point?' fully in frame; Andamans tagged (10s), Great Nicobar big and tagged (15s), Indira Point with lighthouse, pin and sign (20s); second beat one 4.1s sentence with 8.07 N on the sign; first frame names Kanyakumari with pin and tag; loop returns to the tip; layout/craft clean, peak -1.0 dB, mean -16.3 dB, 29s.",
+        "fingerprint: 42cdbb2a6e487057.ace0f694eb40e2eb"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-29T01:55:16.333081+00:00",
+      "finishedAt": "2026-11-29T01:57:59.596434+00:00",
+      "notes": [
+        "29 s, sky/monsoon, peak -1.0 dB, mean -16.3 dB",
+        "note: 8 of its 24 props were in v-20261128-61 too (bay of bengal, comment bubble, india map, latitude line, latitude signpost, name tag, question mark, waves): at most 30%; the story's own things, not the last video's",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-11-29T01:58:04.541804+00:00",
+      "finishedAt": "2026-11-29T01:58:04.541804+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261129-61",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261129-61"
+  }
+}

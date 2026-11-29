@@ -1,0 +1,664 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 52817,
+ "story": "india_and_world",
+ "shape": "the-far-tip",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "sky",
+  "genre": "monsoon",
+  "key": "F",
+  "bpm": 94,
+  "look": {
+   "stage": "flat",
+   "header": "neon",
+   "holder": "receipt",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "myth",
+ "cta": "Aapke school map mein Nicobar tha? Comment",
+ "feed_id": "2026-11-26-indira-point-south",
+ "facts": [
+  {
+   "label": "Indira Point latitude, degrees north",
+   "value": 6.74678,
+   "unit": "count",
+   "as_of": "2026-11-26",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Extreme_points_of_India",
+   "fixed": true
+  },
+  {
+   "label": "Indira Point longitude, degrees east",
+   "value": 93.8426,
+   "unit": "count",
+   "as_of": "2026-11-26",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Extreme_points_of_India",
+   "fixed": true
+  },
+  {
+   "label": "Cape Comorin latitude, degrees north",
+   "value": 8.0689,
+   "unit": "count",
+   "as_of": "2026-11-26",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Extreme_points_of_India",
+   "fixed": true
+  },
+  {
+   "label": "Cape Comorin longitude, degrees east",
+   "value": 77.5523,
+   "unit": "count",
+   "as_of": "2026-11-26",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Extreme_points_of_India",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "payoff",
+  "sec": 5.6,
+  "words": "India ka *last* point?",
+  "figure": "{fact1}",
+  "tag": "Asli aakhri chhor",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame: two latitude lines over the sea, Indira Point below Kanyakumari"
+ },
+ "beats": [
+  {
+   "scene": "directed",
+   "speaker": "narrator",
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "कन्याकुमारी भारत का सबसे दक्षिणी कोना नहीं है।",
+   "events": {
+    "kanya": {
+     "word": "कन्याकुमारी"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "dakshini": {
+     "word": "दक्षिणी"
+    },
+    "kona": {
+     "word": "कोना"
+    },
+    "nahin": {
+     "word": "नहीं"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "the southern tip of the mainland, Tamil Nadu painted and a pin pulsing on Kanyakumari",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "kona",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "kanya",
+      "what": "Kanyakumari's pin pulses and its name tag pops"
+     },
+     {
+      "at": "bharat",
+      "what": "Tamil Nadu lifts off the sheet"
+     },
+     {
+      "at": "dakshini",
+      "what": "a downward arrow points at the tip"
+     },
+     {
+      "at": "kona",
+      "what": "the camera closes on the tip"
+     },
+     {
+      "at": "nahin",
+      "what": "a red cross stamps over the pin"
+     }
+    ],
+    "things": [
+     "india map",
+     "tamil nadu",
+     "kanyakumari pin",
+     "name tag",
+     "red cross"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "nahin"
+    }
+   ]
+  },
+  {
+   "scene": "directed",
+   "speaker": "narrator",
+   "id": "promise",
+   "role": "promise",
+   "transition": "match",
+   "say": "कन्याकुमारी है {fact3} डिग्री नॉर्थ पर, पूरा मेनलैंड इसके ऊपर।",
+   "events": {
+    "kanya": {
+     "word": "कन्याकुमारी"
+    },
+    "hai": {
+     "word": "है"
+    },
+    "degree": {
+     "word": "डिग्री"
+    },
+    "north": {
+     "word": "नॉर्थ"
+    },
+    "poora": {
+     "word": "पूरा"
+    },
+    "mainland": {
+     "word": "मेनलैंड"
+    },
+    "oopar": {
+     "word": "ऊपर।"
+    }
+   },
+   "params": {
+    "component": "Promise",
+    "place": "the southern tip of the mainland, Tamil Nadu painted and a pin pulsing on Kanyakumari",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "poora",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "kanya",
+      "what": "the cross fades and a latitude signpost rises on Kanyakumari"
+     },
+     {
+      "at": "hai",
+      "what": "the signpost's board glows as the figure is said"
+     },
+     {
+      "at": "degree",
+      "what": "the sign's board swings and pulses"
+     },
+     {
+      "at": "north",
+      "what": "a dashed latitude line runs east from the sign across the sea"
+     },
+     {
+      "at": "poora",
+      "what": "the camera pulls back over the mainland and the sea"
+     },
+     {
+      "at": "mainland",
+      "what": "the mainland above the line glows"
+     },
+     {
+      "at": "oopar",
+      "what": "an arrow points up at the mainland above the line"
+     }
+    ],
+    "things": [
+     "kanyakumari pin",
+     "latitude signpost",
+     "latitude line",
+     "mainland glow",
+     "arrow"
+    ],
+    "fig": {
+     "lat": "{fact3}"
+    }
+   },
+   "sfx": []
+  },
+  {
+   "scene": "directed",
+   "speaker": "narrator",
+   "id": "andaman",
+   "role": "build",
+   "transition": "match",
+   "say": "समंदर के पार पूरब में अंडमान। पर ये तो ऊपर है, तो फिर कहाँ?",
+   "events": {
+    "samandar": {
+     "word": "समंदर"
+    },
+    "paar": {
+     "word": "पार"
+    },
+    "poorab": {
+     "word": "पूरब"
+    },
+    "andaman": {
+     "word": "अंडमान।"
+    },
+    "oopar": {
+     "word": "ऊपर"
+    },
+    "kahan": {
+     "word": "कहाँ?"
+    }
+   },
+   "params": {
+    "component": "Andaman",
+    "place": "the Bay of Bengal from above, east of the mainland, the Andaman Islands in the sea",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "andaman",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "samandar",
+      "what": "waves ripple across the Bay of Bengal"
+     },
+     {
+      "at": "paar",
+      "what": "the camera glides east over the sea"
+     },
+     {
+      "at": "poorab",
+      "what": "a dotted route sets off east from Kanyakumari"
+     },
+     {
+      "at": "andaman",
+      "what": "the Andaman Islands paint in and their tag pops"
+     },
+     {
+      "at": "oopar",
+      "what": "Kanyakumari's latitude line glows, the Andamans sitting above it"
+     },
+     {
+      "at": "kahan",
+      "what": "a question mark pops south of the line"
+     }
+    ],
+    "things": [
+     "bay of bengal",
+     "waves",
+     "dotted route",
+     "andaman islands",
+     "name tag"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "paar"
+    }
+   ]
+  },
+  {
+   "scene": "directed",
+   "speaker": "narrator",
+   "id": "nicobar",
+   "role": "build",
+   "transition": "match",
+   "say": "फिर नीचे निकोबार, और उसका आखिरी टापू, ग्रेट निकोबार।",
+   "events": {
+    "phir": {
+     "word": "फिर"
+    },
+    "neeche": {
+     "word": "नीचे"
+    },
+    "nicobar": {
+     "word": "निकोबार,"
+    },
+    "aakhri": {
+     "word": "आखिरी"
+    },
+    "taapu": {
+     "word": "टापू,"
+    },
+    "great": {
+     "word": "ग्रेट"
+    }
+   },
+   "params": {
+    "component": "Nicobar",
+    "place": "the Nicobar Islands strung south in the sea, down to Great Nicobar",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "great",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "phir",
+      "what": "the route runs south down the island chain"
+     },
+     {
+      "at": "neeche",
+      "what": "the camera pans south with it"
+     },
+     {
+      "at": "nicobar",
+      "what": "the Nicobar Islands paint in one by one"
+     },
+     {
+      "at": "aakhri",
+      "what": "the last island glows"
+     },
+     {
+      "at": "taapu",
+      "what": "Great Nicobar lifts off the sea"
+     },
+     {
+      "at": "great",
+      "what": "a bright line traces round Great Nicobar and its tag pops"
+     }
+    ],
+    "things": [
+     "nicobar islands",
+     "dotted route",
+     "great nicobar",
+     "name tag"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "pin-high",
+     "at": "great"
+    }
+   ]
+  },
+  {
+   "scene": "directed",
+   "speaker": "narrator",
+   "id": "turn",
+   "role": "turn",
+   "transition": "match",
+   "say": "इसके दक्षिणी सिरे पर है इंदिरा पॉइंट। पर ये कितना नीचे है?",
+   "events": {
+    "iske": {
+     "word": "इसके"
+    },
+    "sire": {
+     "word": "सिरे"
+    },
+    "indira": {
+     "word": "इंदिरा"
+    },
+    "point": {
+     "word": "पॉइंट।"
+    },
+    "kitna": {
+     "word": "कितना"
+    },
+    "neeche": {
+     "word": "नीचे"
+    }
+   },
+   "params": {
+    "component": "Turn",
+    "place": "the southern tip of Great Nicobar, a lighthouse on Indira Point",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "kitna",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "iske",
+      "what": "the camera drifts to the island's southern end"
+     },
+     {
+      "at": "sire",
+      "what": "the tip glows"
+     },
+     {
+      "at": "indira",
+      "what": "a pin drops on Indira Point"
+     },
+     {
+      "at": "point",
+      "what": "a lighthouse rises with its beam sweeping and the name tag pops"
+     },
+     {
+      "at": "kitna",
+      "what": "the camera eases back"
+     },
+     {
+      "at": "neeche",
+      "what": "a question mark bobs beside the pin"
+     }
+    ],
+    "things": [
+     "great nicobar",
+     "indira point pin",
+     "lighthouse",
+     "question mark"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "indira"
+    }
+   ]
+  },
+  {
+   "scene": "directed",
+   "speaker": "narrator",
+   "id": "payoff",
+   "role": "payoff",
+   "transition": "match",
+   "say": "इंदिरा पॉइंट, {fact1} डिग्री नॉर्थ। कन्याकुमारी से भी नीचे, यही है भारत का असली आखिरी छोर!",
+   "events": {
+    "indira": {
+     "word": "इंदिरा"
+    },
+    "point": {
+     "word": "पॉइंट,"
+    },
+    "degree": {
+     "word": "डिग्री"
+    },
+    "kanya": {
+     "word": "कन्याकुमारी"
+    },
+    "bhi": {
+     "word": "भी"
+    },
+    "asli": {
+     "word": "असली"
+    },
+    "chhor": {
+     "word": "छोर!"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": "all of southern India and the islands, two latitude lines across the sea",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "kanya",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "indira",
+      "what": "Indira Point's latitude sign stamps on with a low hit"
+     },
+     {
+      "at": "point",
+      "what": "the sign's board swings and glows as the figure is said"
+     },
+     {
+      "at": "degree",
+      "what": "its latitude line runs west across the sea"
+     },
+     {
+      "at": "kanya",
+      "what": "the camera pulls back to show Kanyakumari's line above it"
+     },
+     {
+      "at": "bhi",
+      "what": "a gap arrow drops between the two lines"
+     },
+     {
+      "at": "asli",
+      "what": "the islands light up gold"
+     },
+     {
+      "at": "chhor",
+      "what": "Indira Point's pin blazes"
+     }
+    ],
+    "things": [
+     "indira point sign",
+     "two latitude lines",
+     "gap arrow",
+     "kanyakumari pin",
+     "islands"
+    ],
+    "fig": {
+     "lat": "{fact1}",
+     "lat_k": "{fact3}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "indira"
+    }
+   ]
+  },
+  {
+   "scene": "directed",
+   "speaker": "narrator",
+   "id": "loop",
+   "role": "loop",
+   "transition": "match",
+   "say": "आपके स्कूल के मैप में निकोबार था? कमेंट कीजिए। और याद रखिए,",
+   "events": {
+    "aapke": {
+     "word": "आपके"
+    },
+    "school": {
+     "word": "स्कूल"
+    },
+    "map": {
+     "word": "मैप"
+    },
+    "nicobar": {
+     "word": "निकोबार"
+    },
+    "comment": {
+     "word": "कमेंट"
+    },
+    "yaad": {
+     "word": "याद"
+    },
+    "rakhiye": {
+     "word": "रखिए,"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "all of India with the islands, then back to the mainland's tip",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "yaad",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aapke",
+      "what": "a school-map paper sheet slides over the mainland"
+     },
+     {
+      "at": "school",
+      "what": "its torn edge stops at Kanyakumari"
+     },
+     {
+      "at": "map",
+      "what": "the paper's edge flutters"
+     },
+     {
+      "at": "nicobar",
+      "what": "the islands glow beyond the paper's edge"
+     },
+     {
+      "at": "comment",
+      "what": "a comment bubble pops"
+     },
+     {
+      "at": "yaad",
+      "what": "the paper slides away and the camera heads back to the tip"
+     },
+     {
+      "at": "rakhiye",
+      "what": "Kanyakumari's pin pulses as the hook opens"
+     }
+    ],
+    "things": [
+     "india map",
+     "school map paper",
+     "islands",
+     "comment bubble",
+     "kanyakumari pin"
+    ],
+    "fig": {}
+   },
+   "sfx": []
+  }
+ ],
+ "narrator": "hm_omega"
+}
