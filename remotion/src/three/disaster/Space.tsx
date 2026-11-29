@@ -297,11 +297,19 @@ export const Orbiter: React.FC<OrbiterProps> = ({ fire = [], engine = 0, heat = 
 
 // ---------------------------------------------------------------- paths
 
+const solids = new Map<string, THREE.Material>();
+/** A flat, unlit colour that keeps its hue (no bloom wash): a line that must read as exactly this colour. */
+const solidMat = (color: string) => {
+  let m = solids.get(color);
+  if (!m) { m = new THREE.MeshBasicMaterial({ color, toneMapped: false }); solids.set(color, m); }
+  return m;
+};
+
 /** A smooth curve through points (world units). */
 export const trackCurve = (pts: V3[]) => new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)));
 
 /** A tube along points, drawn on from its start to `k` (0..1). */
-export const TrackTube: React.FC<{ pts: V3[]; k: number; color: string; r?: number; bright?: number }> = ({ pts, k, color, r = 0.045, bright = 0.8 }) => {
+export const TrackTube: React.FC<{ pts: V3[]; k: number; color: string; r?: number; bright?: number; solid?: boolean }> = ({ pts, k, color, r = 0.045, bright = 0.8, solid = false }) => {
   const kk = q(k, 40);
   const geo = useMemo(() => {
     if (kk <= 0.01) return null;
@@ -311,7 +319,7 @@ export const TrackTube: React.FC<{ pts: V3[]; k: number; color: string; r?: numb
     return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sub), n * 2, r, 10, false);
   }, [pts, kk, r]);
   if (!geo) return null;
-  return <mesh geometry={geo} material={glow(color, bright)} userData={{ noClip: true }} />;
+  return <mesh geometry={geo} material={solid ? solidMat(color) : glow(color, bright)} userData={{ noClip: true }} />;
 };
 
 /** Dashes (small glowing beads) along points up to `k`. */
