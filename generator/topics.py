@@ -19,7 +19,7 @@ it in the plan instead: `plan.topic.trend = {"id": "trend-<today>-<slug>", "why_
 "expires", "facts"?}`; a news script's `feed_id` is then the trend's id. Both kinds of urgent video ship with a manifest `priority`, which puts them at the front
 of the upload queue.
 """
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 import math
 import json
 import re
@@ -544,12 +544,18 @@ def check_trend(trend: dict, today: str) -> list[str]:
     return out
 
 
-def urgency(plan: dict, root: Path = ROOT) -> dict | None:
-    """The manifest `priority` for an urgent video ({level, until}), or None for an ordinary one."""
+IST = timezone(timedelta(hours=5, minutes=30))
+
+
+def urgency(plan: dict, root: Path = ROOT, today: str | None = None) -> dict | None:
+    """The manifest `priority` for an urgent video ({level, until}), or None for an ordinary one.
+
+    `today` is the IST day, as `state` and `check-plan` use: the cloud clock is UTC, so the 04:07 IST video
+    run would otherwise judge an event topic a day early and drop the priority `state` promised."""
     topic = plan.get("topic") or {}
     if topic.get("feed_id"):
         t = get(topic["feed_id"], root)
-        if t and is_urgent(t, date.today().isoformat()):
+        if t and is_urgent(t, today or datetime.now(IST).date().isoformat()):
             return {"level": t["priority"], "until": t.get("expires") or ""}
     elif topic.get("trend"):
         return {"level": "trending", "until": topic["trend"].get("expires", "")}
