@@ -25,19 +25,22 @@ from build_audio import bird, speak, wind  # noqa: E402
 FPS = 30
 PRE, POST = 0.2, 0.35
 FX_UNDER = 20.0   # dB the effects sit under the voice (the pipeline's own videos: 13-21; the render refuses under 10)
-LINES = [
-    ("hook", 4.2, "पहली साइकिल में न पैडल थे, न चेन। तो आज वाली साइकिल बनी कैसे?"),
-    ("drais", 4.5, "अठारह सौ सत्रह में जर्मनी में बनी ये लकड़ी की मशीन, पैरों से ज़मीन पर धक्का देकर चलती थी।"),
-    ("bone", 4.5, "फिर आगे के पहिये में सीधे पैडल लगे। पर पैडल का एक चक्कर, तो पहिये का भी बस एक चक्कर।"),
-    ("penny", 5.5, "तेज़ जाना है, तो पहिया बड़ा करो! आगे का पहिया इतना बड़ा हुआ, कि ज़रा सा झटका, और सवार सीधा आगे गिरता।"),
-    ("chain", 4.2, "फिर अठारह सौ पचासी में आया असली हल, चेन। आगे बड़ा गियर, पीछे छोटा।"),
-    ("gears", 4.5, "पैडल का एक चक्कर, और पीछे का पहिया कई चक्कर। छोटे पहिये, फिर भी तेज़ रफ़्तार।"),
-    ("tyre", 3.8, "फिर अठारह सौ अट्ठासी में हवा भरे टायर आए, और झटके गायब।"),
-    ("payoff", 3.6, "यानी आज की साइकिल, असल में वही पुरानी डिज़ाइन है!"),
+LINES = [   # re-cut 2026-11-29 to the channel's pace: short lines, one idea and one event each (pace.maxLineSec 4.5)
+    ("hook", 2.6, "पहली साइकिल में पैडल ही नहीं थे!"),
+    ("drais", 3.0, "अठारह सौ सत्रह, जर्मनी: पैरों से धक्का देकर चलो।"),
+    ("bone", 2.6, "फिर आगे के पहिये पर पैडल लगे।"),
+    ("bone2", 3.0, "पर पैडल का एक चक्कर, यानी पहिये का भी एक।"),
+    ("penny", 2.6, "तो पहिया बड़ा करो, रफ़्तार बढ़ाओ!"),
+    ("fall", 3.0, "पर ज़रा सा झटका, और सवार सीधा आगे!"),
+    ("chain", 2.4, "अठारह सौ पचासी: चेन आई।"),
+    ("gears", 3.4, "आगे बड़ा गियर, पीछे छोटा: पहिया कई गुना तेज़।"),
+    ("tyre", 2.6, "अठारह सौ अट्ठासी: हवा भरे टायर।"),
+    ("payoff", 2.6, "और यही है आज की साइकिल!"),
 ]
 # the bicycle's version through the story (0 running machine, 1 boneshaker, 2 penny-farthing, 3 safety, 4 today)
-MORPH = {"hook": (4, 0, 0.78, 1.0), "drais": (0, 0, 0, 1), "bone": (0, 1, 0.0, 0.25), "penny": (1, 2, 0.05, 0.35),
-         "chain": (2, 3, 0.1, 0.45), "gears": (3, 3, 0, 1), "tyre": (3, 4, 0.2, 0.6), "payoff": (4, 4, 0, 1)}
+MORPH = {"hook": (4, 0, 0.62, 1.0), "drais": (0, 0, 0, 1), "bone": (0, 1, 0.1, 0.55), "bone2": (1, 1, 0, 1),
+         "penny": (1, 2, 0.05, 0.5), "fall": (2, 2, 0, 1), "chain": (2, 3, 0.05, 0.55), "gears": (3, 3, 0, 1),
+         "tyre": (3, 4, 0.15, 0.6), "payoff": (4, 4, 0, 1)}
 SPEED = [1.7, 2.3, 3.0, 3.4, 3.8]   # metres a second per version
 
 
@@ -101,7 +104,7 @@ def main() -> None:
     mix.add_bed(buzz * 0.05 * chain)
     # outdoors
     mix.place_out(wind(rng, total) , 0, 0.12)
-    for x in (1.0, at("drais", 0.5), at("gears", 0.6), at("payoff", 0.3)):
+    for x in (0.8, at("drais", 0.5), at("gears", 0.6), at("payoff", 0.3)):
         mix.place_out(bird(rng), x, 0.05, rng.uniform(-0.6, 0.6))
     # the morphs: a soft creak and click as each version forms
     for lid in ("bone", "penny", "chain", "tyre"):
@@ -111,14 +114,14 @@ def main() -> None:
     a, b, u0, u1 = MORPH["hook"]
     mix.place_out(audio.sfx_swell(rng, 1.0), at("hook", u0 - 0.05), 0.2)
     # the penny-farthing pitches forward: a jolt and a thud as it slams back
-    mix.place_out(audio.sfx_thud(rng), at("penny", 0.58), 0.5)
-    mix.place_out(audio.sfx_thud(rng), at("penny", 0.9), 0.35)
+    mix.place_out(audio.sfx_thud(rng), at("fall", 0.32), 0.5)
+    mix.place_out(audio.sfx_thud(rng), at("fall", 0.8), 0.35)
     # air into the tyre, then the bell at the end
     hiss = audio.lp(audio.hp(noise(rng, 1.2), 2000), 8000)
     hiss *= np.minimum(1, np.arange(len(hiss)) / (0.1 * audio.SR)) * np.linspace(1, 0.4, len(hiss))
-    mix.place_out(hiss, at("tyre", 0.22), 0.22)
-    mix.place_out(audio.sfx_ding(2093.0, 1.2), at("payoff", 0.55), 0.22)
-    mix.place_out(audio.sfx_ding(2093.0, 1.2), at("payoff", 0.62), 0.18)
+    mix.place_out(hiss, at("tyre", 0.18), 0.22)
+    mix.place_out(audio.sfx_ding(2093.0, 1.2), at("payoff", 0.45), 0.22)
+    mix.place_out(audio.sfx_ding(2093.0, 1.2), at("payoff", 0.55), 0.18)
     # the balance: effects FX_UNDER dB under the voice overall, and halved again while he speaks
     speech = np.zeros(n)
     for tm in timing:

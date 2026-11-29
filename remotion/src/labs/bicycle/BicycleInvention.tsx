@@ -1,4 +1,5 @@
-// "How the Bicycle Was Actually Invented" (Kaise Chalta Hai, made by hand 2026-11-29).
+// "How the Bicycle Was Actually Invented" (Kaise Chalta Hai, made by hand 2026-11-29; re-cut the same day to the
+// channel's pace: 10 short lines, one idea and one event each).
 // The story is an invention, so the device is one object evolving: a single bicycle rides down a country lane at
 // morning and turns into each next version on the line that names it (running machine 1817 → boneshaker 1860s →
 // penny-farthing 1870s → chain-driven safety bicycle 1885 → air tyres 1888 → today's, the first frame). The years
@@ -73,11 +74,11 @@ const MOTION = (() => {
   }
   return { x, af, ar, crank };
 })();
-/** the penny-farthing pitching forward over its front wheel (radians), on "सीधा आगे गिरता" */
+/** the penny-farthing pitching forward over its front wheel (radians), on "सीधा आगे" */
 function pitchAt(f: number): number {
-  const u = (f - L.penny!.from) / L.penny!.frames;
-  if (u < 0.56 || u > 0.97) return 0;
-  return u < 0.7 ? 0.42 * smooth((u - 0.56) / 0.14) : 0.42 * (1 - smooth((u - 0.7) / 0.27));
+  const u = (f - L.fall!.from) / L.fall!.frames;
+  if (u < 0.15 || u > 0.92) return 0;
+  return u < 0.38 ? 0.45 * smooth((u - 0.15) / 0.23) : 0.45 * (1 - smooth((u - 0.38) / 0.54));
 }
 
 // ---- materials -------------------------------------------------------------------------------------------
@@ -312,11 +313,11 @@ function milestoneAt(id: string, u: number, text: string, sub: string) {
   const f = Math.round(at(id, u));
   MILESTONES.push({ x: MOTION.x[f]! + 1.8, text, sub });
 }
-milestoneAt("drais", 0.15, "1817", "Drais");
-milestoneAt("bone", 0.2, "1860s", "Velocipede");
-milestoneAt("penny", 0.25, "1870s", "Penny-farthing");
-milestoneAt("chain", 0.25, "1885", "Rover");
-milestoneAt("tyre", 0.15, "1888", "Dunlop");
+milestoneAt("drais", 0.2, "1817", "Drais");
+milestoneAt("bone", 0.3, "1860s", "Velocipede");
+milestoneAt("penny", 0.3, "1870s", "Penny-farthing");
+milestoneAt("chain", 0.15, "1885", "Rover");
+milestoneAt("tyre", 0.1, "1888", "Dunlop");
 
 /** an Indian roadside milestone: white stone, yellow rounded top, the year painted on its face */
 const Milestone: React.FC<{ x: number; text: string; sub: string }> = ({ x, text, sub }) => {
@@ -371,21 +372,18 @@ type Key = { f: number; pos: V3; look: V3; fov: number };
 const HOOK: Omit<Key, "f"> = { pos: [3.4, 0.75, 4.2], look: [0.05, 0.85, 0], fov: 36 };
 const KEYS: Key[] = [
   { f: 0, ...HOOK },
-  { f: at("hook", 0.7), pos: [1.2, 1.0, 4.8], look: [0, 0.85, 0], fov: 38 },
-  { f: at("drais", 0.45), pos: [-2.4, 0.95, 4.2], look: [-0.1, 0.7, 0], fov: 38 },
-  { f: at("drais", 1), pos: [0.4, 0.95, 4.6], look: [0.05, 0.75, 0], fov: 38 },
-  { f: at("bone", 0.55), pos: [1.5, 0.7, 2.5], look: [0.45, 0.6, 0], fov: 36 },
-  { f: at("bone", 1), pos: [1.7, 0.95, 3.6], look: [0.3, 0.75, 0], fov: 38 },
-  { f: at("penny", 0.4), pos: [1.6, 1.4, 5.6], look: [0.0, 1.05, 0], fov: 40 },
-  { f: at("penny", 0.75), pos: [3.0, 1.1, 5.0], look: [0.3, 0.95, 0], fov: 40 },
-  { f: at("penny", 1), pos: [0.8, 0.95, 4.8], look: [0.0, 0.8, 0], fov: 38 },
-  { f: at("chain", 0.55), pos: [0.3, 0.6, 2.9], look: [-0.2, 0.45, 0], fov: 36 },
-  { f: at("chain", 1), pos: [-0.12, 0.4, 1.95], look: [-0.27, 0.33, 0], fov: 34 },
-  { f: at("gears", 0.5), pos: [-0.5, 0.45, 1.85], look: [-0.27, 0.33, 0], fov: 34 },
-  { f: at("gears", 1), pos: [-0.9, 0.55, 2.3], look: [-0.4, 0.36, 0], fov: 36 },
-  { f: at("tyre", 0.5), pos: [-1.3, 0.5, 2.3], look: [-0.52, 0.36, 0], fov: 36 },
-  { f: at("tyre", 1), pos: [-0.5, 0.95, 4.4], look: [0, 0.8, 0], fov: 38 },
-  { f: at("payoff", 0.55), pos: [2.0, 0.85, 4.6], look: [0.05, 0.85, 0], fov: 37 },
+  { f: at("hook", 0.75), pos: [1.2, 1.0, 4.8], look: [0, 0.85, 0], fov: 38 },
+  { f: at("drais", 0.6), pos: [-2.4, 0.95, 4.2], look: [-0.1, 0.7, 0], fov: 38 },
+  { f: at("bone", 0.7), pos: [1.5, 0.7, 2.5], look: [0.45, 0.6, 0], fov: 36 },
+  { f: at("bone2", 1), pos: [1.7, 0.95, 3.6], look: [0.3, 0.75, 0], fov: 38 },
+  { f: at("penny", 0.7), pos: [1.6, 1.4, 5.6], look: [0.0, 1.05, 0], fov: 40 },
+  { f: at("fall", 0.45), pos: [3.0, 1.1, 5.0], look: [0.3, 0.95, 0], fov: 40 },
+  { f: at("fall", 1), pos: [0.8, 0.95, 4.8], look: [0.0, 0.8, 0], fov: 38 },
+  { f: at("chain", 1), pos: [0.3, 0.6, 2.9], look: [-0.2, 0.45, 0], fov: 36 },
+  { f: at("gears", 0.45), pos: [-0.12, 0.4, 1.95], look: [-0.27, 0.33, 0], fov: 34 },
+  { f: at("gears", 1), pos: [-0.5, 0.45, 1.85], look: [-0.27, 0.33, 0], fov: 34 },
+  { f: at("tyre", 0.6), pos: [-1.3, 0.5, 2.3], look: [-0.52, 0.36, 0], fov: 36 },
+  { f: at("payoff", 0.4), pos: [2.0, 0.85, 4.6], look: [0.05, 0.85, 0], fov: 37 },
   { f: TOTAL, ...HOOK },
 ];
 const cr = (p0: number, p1: number, p2: number, p3: number, t: number) =>
