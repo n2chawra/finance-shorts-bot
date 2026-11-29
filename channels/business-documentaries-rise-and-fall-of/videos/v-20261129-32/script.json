@@ -1,0 +1,1148 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 61382,
+ "story": "rise_fall_short",
+ "shape": "the-own-goal",
+ "currency": "USD",
+ "style": {
+  "palette": "ocean",
+  "genre": "ledger",
+  "key": "C",
+  "bpm": 76
+ },
+ "arms": {
+  "length": "30-55",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "myth",
+ "cta": "Film camera or phone: which takes your best photos? Comment",
+ "feed_id": "2026-11-23-kodak-brownie-1-short",
+ "facts": [
+  {
+   "label": "Price of the first Brownie camera",
+   "value": 1,
+   "unit": "money",
+   "currency": "USD",
+   "as_of": "1900-01-01",
+   "source": "Kodak",
+   "url": "https://www.kodak.com/en/company/page/milestones/",
+   "fixed": true
+  },
+  {
+   "label": "Price of a roll of Brownie film, in cents",
+   "value": 15,
+   "unit": "count",
+   "as_of": "1900-01-01",
+   "source": "Kodak",
+   "url": "https://www.kodak.com/en/company/page/milestones/",
+   "fixed": true
+  },
+  {
+   "label": "Year Kodak built the first digital camera",
+   "value": 1975,
+   "unit": "year",
+   "as_of": "1975-01-01",
+   "source": "Kodak",
+   "url": "https://www.kodak.com/en/company/page/milestones/",
+   "fixed": true
+  },
+  {
+   "label": "Pixels in that first digital camera's pictures",
+   "value": 10000,
+   "unit": "count",
+   "as_of": "1975-01-01",
+   "source": "Kodak",
+   "url": "https://www.kodak.com/en/company/page/milestones/",
+   "fixed": true
+  },
+  {
+   "label": "Kodak's worldwide payroll at its 1988 peak",
+   "value": 145300,
+   "unit": "count",
+   "as_of": "1988-12-31",
+   "source": "Associated Press",
+   "url": "https://thedailyrecord.com/2012/01/19/former-trailblazer-kodak-files-for-chapter-11/",
+   "fixed": true
+  },
+  {
+   "label": "Kodak's worldwide payroll when it filed for Chapter 11",
+   "value": 18800,
+   "unit": "count",
+   "as_of": "2012-01-19",
+   "source": "Associated Press",
+   "url": "https://thedailyrecord.com/2012/01/19/former-trailblazer-kodak-files-for-chapter-11/",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 0.8,
+  "words": "Kodak went *bankrupt*",
+  "angle": "number"
+ },
+ "narrator": "am_fenrir",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "Kodak built the first digital camera, and it still ended up in bankruptcy court.",
+   "events": {
+    "kodak": {
+     "word": "Kodak"
+    },
+    "digital": {
+     "word": "digital"
+    },
+    "still": {
+     "word": "still"
+    },
+    "bankruptcy": {
+     "word": "bankruptcy"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "digital"
+    },
+    {
+     "kind": "boom",
+     "at": "bankruptcy"
+    }
+   ],
+   "params": {
+    "place": [
+     "an old Kodak Brownie box camera on a table",
+     "Kodak's own bankruptcy filing"
+    ],
+    "things": [
+     "Brownie camera",
+     "Kodak name",
+     "the filing page"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "digital",
+      "size": "medium"
+     },
+     {
+      "at": "bankruptcy",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "kodak",
+      "what": "the name on screen: Kodak"
+     },
+     {
+      "at": "digital",
+      "what": "a label: the first digital camera"
+     },
+     {
+      "at": "bankruptcy",
+      "what": "cut to Kodak's filing, the highlighter on the bankruptcy line, a stamp: BANKRUPT"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-2014-365-233-the-basic-brownie-camera-1480979524-645b9ff3.jpg",
+      "focus": [
+       0.45,
+       0.55
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc",
+      "out": "bankruptcy"
+     },
+     {
+      "kind": "document",
+      "src": "media/business-documentaries-rise-and-fall-of/edgar-31235-0001193125-12-016443-p002.png",
+      "box": [
+       0.07,
+       0.125,
+       0.89,
+       0.06
+      ],
+      "pushAt": "bankruptcy",
+      "markAt": "bankruptcy",
+      "source": {
+       "form": "Form 8-K",
+       "text": "Eastman Kodak Company",
+       "date": "2012-01-19"
+      },
+      "push": 1.6,
+      "tilt": 4,
+      "at": "bankruptcy"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "lowerThird",
+      "name": "Kodak",
+      "role": "Eastman Kodak Company",
+      "at": "kodak",
+      "out": "digital"
+     },
+     {
+      "kind": "label",
+      "text": "First digital camera",
+      "sub": "built at Kodak",
+      "at": "digital",
+      "out": "still"
+     },
+     {
+      "kind": "stamp",
+      "text": "Bankrupt",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.3
+      ],
+      "tilt": -6,
+      "at": "bankruptcy"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "brownie",
+   "role": "promise",
+   "say": "Its fortune started with a little box camera, the Brownie, sold for just {fact1}. But the camera was never the business.",
+   "events": {
+    "fortune": {
+     "word": "fortune"
+    },
+    "box": {
+     "word": "box"
+    },
+    "brownie": {
+     "word": "Brownie"
+    },
+    "sold": {
+     "word": "sold"
+    },
+    "never": {
+     "word": "never"
+    },
+    "business": {
+     "word": "business"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "business"
+    }
+   ],
+   "params": {
+    "place": [
+     "a Kodak Brownie box camera on a wooden table"
+    ],
+    "things": [
+     "Brownie camera",
+     "price"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "brownie",
+      "size": "medium"
+     },
+     {
+      "at": "sold",
+      "size": "close"
+     },
+     {
+      "at": "never",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "box",
+      "what": "the Brownie pushes in"
+     },
+     {
+      "at": "brownie",
+      "what": "a label: Kodak Brownie"
+     },
+     {
+      "at": "sold",
+      "what": "the price counts up in gold"
+     },
+     {
+      "at": "business",
+      "what": "a stamp: THE CATCH"
+     }
+    ],
+    "fig": {
+     "price": "{fact1}"
+    },
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-kodak-box-camera-a8889695.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "warm",
+      "aspect": "vertical"
+     },
+     {
+      "kind": "count",
+      "figure": "price",
+      "eyebrow": "the first Brownie sold for",
+      "unit": "a camera for everyone",
+      "countAt": "sold",
+      "countLen": 24,
+      "tone": "gold",
+      "at": "sold",
+      "out": "never"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Kodak Brownie",
+      "sub": "a box camera",
+      "at": "brownie",
+      "out": "sold"
+     },
+     {
+      "kind": "source",
+      "form": "MILESTONES",
+      "text": "Kodak",
+      "at": "sold",
+      "out": "never"
+     },
+     {
+      "kind": "stamp",
+      "text": "The catch",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.3
+      ],
+      "tilt": -5,
+      "at": "business"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "film",
+   "role": "build",
+   "say": "The real money was the film: {fact2} cents a roll, and every picture needed more.",
+   "events": {
+    "real": {
+     "word": "real"
+    },
+    "film": {
+     "word": "film"
+    },
+    "roll": {
+     "word": "roll"
+    },
+    "every": {
+     "word": "every"
+    },
+    "more": {
+     "word": "more"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "paper",
+     "at": "film"
+    }
+   ],
+   "params": {
+    "place": [
+     "a yellow Kodak film box and roll",
+     "Kodak's own old advert"
+    ],
+    "things": [
+     "film box",
+     "film roll",
+     "Kodak advert"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "roll",
+      "size": "close"
+     },
+     {
+      "at": "every",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "film",
+      "what": "the film box and roll push in"
+     },
+     {
+      "at": "roll",
+      "what": "a label: a roll of film"
+     },
+     {
+      "at": "every",
+      "what": "cut to Kodak's old advert of people taking pictures"
+     },
+     {
+      "at": "more",
+      "what": "an arrow to the camera: more film"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-kodak-verichrome-pan-120-box-and-roll-47864e81.jpg",
+      "focus": [
+       0.45,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "doc",
+      "out": "every"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-prove-it-with-a-kodak-01518912.jpg",
+      "focus": [
+       0.3,
+       0.55
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "archive",
+      "at": "every"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "{fact2} cents a roll",
+      "at": "roll",
+      "out": "every"
+     },
+     {
+      "kind": "arrow",
+      "from": [
+       0.6,
+       0.65
+      ],
+      "to": [
+       0.35,
+       0.5
+      ],
+      "label": "More film",
+      "at": "more"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "peak",
+   "role": "build",
+   "say": "At its peak, {fact5} people worked for Kodak around the world.",
+   "events": {
+    "peak": {
+     "word": "peak"
+    },
+    "worked": {
+     "word": "worked"
+    },
+    "world": {
+     "word": "world"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "worked"
+    }
+   ],
+   "params": {
+    "place": [
+     "Kodak's tower over Rochester"
+    ],
+    "things": [
+     "Kodak tower",
+     "payroll count"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "worked",
+      "size": "medium"
+     },
+     {
+      "at": "world",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "peak",
+      "what": "the tower rises into view"
+     },
+     {
+      "at": "worked",
+      "what": "the payroll counts up"
+     },
+     {
+      "at": "world",
+      "what": "a source chip: Associated Press"
+     }
+    ],
+    "fig": {
+     "staff": "{fact5}"
+    },
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-kodak-tower-rochester-ny-c046fa89.jpg",
+      "focus": [
+       0.5,
+       0.4
+      ],
+      "move": "rise",
+      "amount": 0.12,
+      "grade": "doc",
+      "aspect": "vertical"
+     },
+     {
+      "kind": "count",
+      "figure": "staff",
+      "eyebrow": "Kodak at its peak",
+      "unit": "people on the payroll",
+      "countAt": "worked",
+      "countLen": 30,
+      "tone": "gold",
+      "at": "worked"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "source",
+      "form": "REPORT",
+      "text": "Associated Press",
+      "date": "2012-01-19",
+      "at": "world"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "sasson",
+   "role": "build",
+   "say": "Then, in {fact3}, one of its own engineers, Steve Sasson, built a camera that needed no film.",
+   "events": {
+    "then": {
+     "word": "then"
+    },
+    "engineers": {
+     "word": "engineers"
+    },
+    "sasson": {
+     "word": "Sasson"
+    },
+    "built": {
+     "word": "built"
+    },
+    "film": {
+     "word": "film"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "paper",
+     "at": "sasson"
+    }
+   ],
+   "params": {
+    "place": [
+     "a print of Kodak engineer Steve Sasson on a desk"
+    ],
+    "things": [
+     "Steve Sasson's print",
+     "year label",
+     "no-film stamp"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "sasson",
+      "size": "medium"
+     },
+     {
+      "at": "film",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "then",
+      "what": "his print lifts and unblurs, a label with the year"
+     },
+     {
+      "at": "engineers",
+      "what": "the print pushes in"
+     },
+     {
+      "at": "sasson",
+      "what": "his name: Steve Sasson, Kodak engineer"
+     },
+     {
+      "at": "film",
+      "what": "a stamp: NO FILM"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "polaroids",
+      "items": [
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-steve-sasson-8c66f3cf.jpg",
+        "caption": "Steve Sasson, Kodak",
+        "at": "then",
+        "bw": true
+       }
+      ],
+      "surface": "desk"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "{fact3}",
+      "sub": "Kodak's lab",
+      "at": "then",
+      "out": "sasson"
+     },
+     {
+      "kind": "lowerThird",
+      "name": "Steve Sasson",
+      "role": "Kodak engineer",
+      "at": "sasson",
+      "out": "film"
+     },
+     {
+      "kind": "stamp",
+      "text": "No film",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.25
+      ],
+      "tilt": -6,
+      "at": "film"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "pixels",
+   "role": "turn",
+   "say": "Its pictures held just {fact4} pixels. And with no film, there was nothing left to sell after the camera.",
+   "events": {
+    "pictures": {
+     "word": "pictures"
+    },
+    "pixels": {
+     "word": "pixels"
+    },
+    "nothing": {
+     "word": "nothing"
+    },
+    "sell": {
+     "word": "sell"
+    },
+    "camera": {
+     "word": "camera"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "scribble",
+     "at": "pixels"
+    },
+    {
+     "kind": "boom",
+     "at": "nothing"
+    }
+   ],
+   "params": {
+    "place": [
+     "a drawing of that first digital camera"
+    ],
+    "things": [
+     "the first digital camera",
+     "pixel count"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "pixels",
+      "size": "close"
+     },
+     {
+      "at": "nothing",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pictures",
+      "what": "the drawing pushes in"
+     },
+     {
+      "at": "pixels",
+      "what": "a label with the pixel count"
+     },
+     {
+      "at": "nothing",
+      "what": "a stamp: NOTHING TO SELL"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-kodak-sasson-bl-1b0f84eb.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "none",
+      "aspect": "vertical"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "{fact4} pixels",
+      "sub": "the first digital camera",
+      "at": "pixels",
+      "out": "nothing"
+     },
+     {
+      "kind": "stamp",
+      "text": "Nothing to sell",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.3
+      ],
+      "tilt": -5,
+      "at": "nothing"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "phones",
+   "role": "build",
+   "say": "Digital cameras won, then phones did, and film sales collapsed.",
+   "events": {
+    "digital": {
+     "word": "Digital"
+    },
+    "phones": {
+     "word": "phones"
+    },
+    "film": {
+     "word": "film"
+    },
+    "collapsed": {
+     "word": "collapsed"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "phones"
+    }
+   ],
+   "params": {
+    "place": [
+     "a digital camera",
+     "a phone held up to take a picture",
+     "Kodak's tower"
+    ],
+    "things": [
+     "digital camera",
+     "smartphone",
+     "Kodak tower"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "phones",
+      "size": "close"
+     },
+     {
+      "at": "collapsed",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "digital",
+      "what": "a digital camera"
+     },
+     {
+      "at": "phones",
+      "what": "punch to a phone taking a picture"
+     },
+     {
+      "at": "film",
+      "what": "punch to Kodak's tower"
+     },
+     {
+      "at": "collapsed",
+      "what": "a stamp: FILM?"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "montage",
+      "mode": "punch",
+      "grade": "doc",
+      "items": [
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-12-mp-digital-camera-red-4dd1e839.jpg",
+        "focus": [
+         0.5,
+         0.5
+        ]
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-looking-through-a-smartphone-camera-at-the-reena-5d3ebe6a.jpg",
+        "focus": [
+         0.75,
+         0.4
+        ],
+        "at": "phones"
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-rochester-july-7-8-2025-by-pedro-terres-02-kodak-dcfedb28.jpg",
+        "focus": [
+         0.5,
+         0.45
+        ],
+        "at": "film"
+       }
+      ]
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "stamp",
+      "text": "Film?",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.3
+      ],
+      "tilt": -5,
+      "at": "collapsed"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "When Kodak filed for bankruptcy, only {fact6} people still worked there.",
+   "events": {
+    "filed": {
+     "word": "filed"
+    },
+    "bankruptcy": {
+     "word": "bankruptcy"
+    },
+    "only": {
+     "word": "only"
+    },
+    "worked": {
+     "word": "worked"
+    },
+    "when": {
+     "word": "When"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "filed"
+    }
+   ],
+   "params": {
+    "place": [
+     "the poster over boxes of Kodak film"
+    ],
+    "things": [
+     "Kodak film boxes",
+     "payroll figure"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "only",
+      "size": "wide"
+     },
+     {
+      "at": "worked",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "when",
+      "what": "the gold poster cuts in"
+     },
+     {
+      "at": "only",
+      "what": "the figure lands"
+     },
+     {
+      "at": "worked",
+      "what": "the poster keeps pushing"
+     }
+    ],
+    "fig": {
+     "left": "{fact6}"
+    },
+    "layers": [
+     {
+      "kind": "poster",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-boxes-of-kodak-ultramax-film-1c5eb6f1.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "date": "2012-01-19",
+      "title": "Kodak's payroll",
+      "figure": "left",
+      "sub": "down from {fact5} at its peak",
+      "on": "when",
+      "at": "when"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "source",
+      "form": "REPORT",
+      "text": "Associated Press",
+      "date": "2012-01-19",
+      "at": "only"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "ending",
+   "role": "loop",
+   "say": "It left bankruptcy the next year, a much smaller company. Film camera or phone: which takes your best photos? Remember,",
+   "events": {
+    "left": {
+     "word": "left"
+    },
+    "smaller": {
+     "word": "smaller"
+    },
+    "film": {
+     "word": "Film"
+    },
+    "phone": {
+     "word": "phone"
+    },
+    "best": {
+     "word": "best"
+    },
+    "remember": {
+     "word": "Remember"
+    }
+   },
+   "params": {
+    "place": [
+     "a Kodak film camera opened with its film",
+     "two people taking pictures with phones",
+     "the Brownie from the first frame"
+    ],
+    "things": [
+     "film camera",
+     "phones",
+     "Brownie camera"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "film",
+      "size": "medium"
+     },
+     {
+      "at": "phone",
+      "size": "medium"
+     },
+     {
+      "at": "remember",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "smaller",
+      "what": "a label: out of bankruptcy, the next year"
+     },
+     {
+      "at": "film",
+      "what": "a stamp: FILM?"
+     },
+     {
+      "at": "phone",
+      "what": "a stamp: OR PHONE?"
+     },
+     {
+      "at": "remember",
+      "what": "back to the Brownie from the first frame"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-kodak-instamatic-x-15-2015-11-28-penultimate-rol-ad561c72.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "warm",
+      "out": "phone"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-smartphone-cameras-on-refuge-7029496999-10885a64.jpg",
+      "focus": [
+       0.5,
+       0.4
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "warm",
+      "at": "phone",
+      "out": "remember"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-2014-365-233-the-basic-brownie-camera-1480979524-645b9ff3.jpg",
+      "focus": [
+       0.45,
+       0.55
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc",
+      "at": "remember"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Out of bankruptcy",
+      "sub": "the next year",
+      "at": "left",
+      "out": "film"
+     },
+     {
+      "kind": "stamp",
+      "text": "Film?",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.25
+      ],
+      "tilt": -6,
+      "at": "film",
+      "out": "phone"
+     },
+     {
+      "kind": "stamp",
+      "text": "Or phone?",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.25
+      ],
+      "tilt": 5,
+      "at": "phone",
+      "out": "remember"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  }
+ ]
+}

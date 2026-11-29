@@ -1,0 +1,190 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-11-29T01:06:34.362868+00:00",
+    "finishedAt": "2026-11-29T01:06:34.362868+00:00",
+    "notes": [
+      "description opens with 'how did the', already used by v-20261129-31"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-11-29T01:07:45.930155+00:00",
+    "finishedAt": "2026-11-29T01:07:45.930155+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-11-29T01:07:47.044378+00:00",
+    "finishedAt": "2026-11-29T01:07:47.044378+00:00",
+    "notes": [
+      "doc video: the video uses 0 device kinds (none); use at least 3 of document, headline, chart, timeline, split, map, polaroids, products, listing, ticker, sink, donut, montage, depth: photos, count-ups and the poster alone read as a slideshow; no document or headline: the channel's signature is the page that holds the figure, highlighted on the word; 11 different pictures for 9 beats; a Short needs at least 12 (about one per cut)",
+      "1 dated steps; a true-history dates at least 2 moments (facts with unit \"year\")",
+      "note: the title 'Kodak Invented the Digital Camera. It Still Went Bankrupt' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-11-29T01:08:36.640364+00:00",
+    "finishedAt": "2026-11-29T01:08:36.640364+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-11-29T01:08:37.577138+00:00",
+    "finishedAt": "2026-11-29T01:08:37.577138+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+      "note: the title 'Kodak Invented the Digital Camera. It Still Went Bankrupt' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-11-29T01:08:46.401644+00:00",
+    "finishedAt": "2026-11-29T01:08:57.931903+00:00",
+    "notes": [
+      "12 sound effects in 39 s: this channel allows 16 a minute (11 here; channel.json sound.sfxPerMinute)"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-11-29T01:09:25.435308+00:00",
+    "finishedAt": "2026-11-29T01:09:25.435308+00:00",
+    "notes": [
+      "Beat 'phones': 'film rolls stopped selling' is false: film sales collapsed but never stopped, and Kodak still makes and sells film today. Say e.g. 'and film sales collapsed' (and the 'Film?' stamp is fine).",
+      "Topic verify item not met: the feed requires saying Kodak emerged from Chapter 11 on 3 September 2013 (Kodak milestones confirms it) so the ending is accurate. The script stops at the filing and the 'world moves on' beats, which leaves viewers thinking Kodak died. Add one line after the payoff, e.g. 'It came out of bankruptcy in 2013, a much smaller company.' The year has to be a sourced fact (Kodak milestones URL)."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-11-29T01:09:02.674588+00:00",
+    "finishedAt": "2026-11-29T01:09:37.023102+00:00",
+    "notes": [
+      "fingerprint: a2fb1d45d61fa09f.e3b0c44298fc1c14",
+      "text 'Kodak film' at 11.7 s is 34.4 px, below the 44 px minimum",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video -W42eyz4Z9A is one: {\"id\": \"-W42eyz4Z9A\", \"views\": 2700000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-11-29T01:09:49.256684+00:00",
+    "finishedAt": "2026-11-29T01:09:49.256684+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+      "note: the title 'Kodak Invented the Digital Camera. It Still Went Bankrupt' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-11-29T01:10:06.402746+00:00",
+    "finishedAt": "2026-11-29T01:10:06.402746+00:00",
+    "notes": [
+      "Rewrite 1 re-checked: 'film sales collapsed' is accurate; 'left bankruptcy the next year' matches filing 19 Jan 2012 (AP) and emergence 3 Sep 2013 (Kodak milestones). All 6 facts confirmed on their source pages (Kodak milestones; AP via Daily Record), verify list met, disclaimer present."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T01:09:57.362969+00:00",
+    "finishedAt": "2026-11-29T01:10:23.800077+00:00",
+    "notes": [
+      "fingerprint: ee25045b9277d65b.e3b0c44298fc1c14",
+      "41 s, ocean/ledger (preview only)",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video -W42eyz4Z9A is one: {\"id\": \"-W42eyz4Z9A\", \"views\": 2700000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-11-29T01:11:58.229540+00:00",
+    "finishedAt": "2026-11-29T01:11:58.229540+00:00",
+    "notes": [
+      "[script] 17.7-20.4 s (beat sasson, stills 18.0 and 19.5): the timeline layer sits on a plain dark background for about 2.8 s with no place (rule D), the line says 'in 1975' while the frame shows 1900, the 1975 mark only enters at 'engineers' and is cut off at the right edge ('19' at 19.5 s), and the captions sit right on the timeline labels ('The Brownie', 'No-film camera') so neither reads (rule 1). Fix: put the timeline over a real place/photo (e.g. the Brownie or Kodak lab) or drop it and open the beat on Sasson's print at 'start'; have 1975 on screen when it's spoken; keep the labels clear of the caption band.",
+      "[script] 31.0-31.9 s (beat payoff, still 31.5): empty dark frame with only the caption 'WHEN KODAK' for about 0.9 s before the poster cuts in on 'filed' (rule 4, empty scene at the payoff). Fix: poster 'on'/'at' the beat start (or 'start'), keep the figure landing on 'only'.",
+      "[script] beat brownie (5-9 s): 'So how do you lose that?' is the 'So what happened?' line lessons.md #1 bans in beat 2 (it walks the viewer out of the surprise instead of adding one). Replace with the next surprise about the Brownie itself (e.g. who bought it / that it was cheap on purpose because film was the real money).",
+      "[script] 3.0 s (hook, filing): the 'First digital camera' label still sits on the filing's body text and the page runs off the left edge; make the label 'out' before 'bankruptcy' lands so the filing and BANKRUPT stamp read alone."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-11-29T01:12:36.488150+00:00",
+    "finishedAt": "2026-11-29T01:12:36.488150+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+      "note: 1 questions in about 41 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+      "note: the title 'Kodak Invented the Digital Camera. It Still Went Bankrupt' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T01:12:43.617652+00:00",
+    "finishedAt": "2026-11-29T01:13:06.516074+00:00",
+    "notes": [
+      "fingerprint: 25b41848ad94b801.e3b0c44298fc1c14",
+      "42 s, ocean/ledger (preview only)",
+      "note: 1 questions in about 41 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video -W42eyz4Z9A is one: {\"id\": \"-W42eyz4Z9A\", \"views\": 2700000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-11-29T01:13:19.490705+00:00",
+    "finishedAt": "2026-11-29T01:13:19.490705+00:00",
+    "notes": [
+      "Rewrite 2 re-checked: 'the camera was never the business' is fair framing of the  camera / 15-cent film model on Kodak's milestones page, explained by the next beat; label '{fact3} / Kodak's lab' matches the milestones page (1975, Kodak invented the first digital camera; Sasson a Kodak researcher). Earlier checks stand."
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-11-29T01:14:24.160941+00:00",
+    "finishedAt": "2026-11-29T01:14:24.160941+00:00",
+    "notes": [
+      "Round 2 (stills every 1.5 s plus frame-level checks at 17.5-18.7 s and 31.5-33.0 s): Sasson beat now on his print on a desk with 1975 / Kodak's lab on screen as spoken, then lowerThird and NO FILM; payoff poster in from the first word (only ~0.1-0.2 s cut gaps at 18.0 and 31.5); beat 2 stays on the Brownie and ends on THE CATCH; hook label clears before BANKRUPT. Layout/craft empty, audio -1.0/-18.0 dB, 42 s. Minor: the caption sits over the print's handwritten 'Steve Sasson, Kodak' scrawl at 18.3-22.5 s, redundant with the lowerThird.",
+      "fingerprint: 25b41848ad94b801.e3b0c44298fc1c14"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T01:14:34.644219+00:00",
+    "finishedAt": "2026-11-29T01:17:47.882815+00:00",
+    "notes": [
+      "42 s, ocean/ledger, peak -1.0 dB, mean -18.0 dB",
+      "note: 1 questions in about 41 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+      "warning: integrated loudness -16.1 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)",
+      "warning: the music sits only 17.8 dB under the voice (at least 18 in a Short)",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video -W42eyz4Z9A is one: {\"id\": \"-W42eyz4Z9A\", \"views\": 2700000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-11-29T01:17:52.619461+00:00",
+    "finishedAt": "2026-11-29T01:17:52.619461+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
