@@ -42,5 +42,17 @@ export function channelBrand(id: string | null | undefined, storedName?: string)
   return { id: id ?? "", name, short, accent: b?.accent ?? FALLBACK_ACCENT, logo: b?.logo ?? null, initials: initialsOf(name) };
 }
 
+/** Mid-tone colours for channels with no brand entry, in order (from the categorical palette, away from the
+ *  brand accents), so two unbranded channels never share a line or a dot. */
+const SPARE_ACCENTS = ["#12a150", "#8b5cf6", "#0f8f8a", "#e8a10c", "#e5487f", "#3b63f3"];
+
+/** One colour per channel for charts and legends: its brand accent, else the next spare colour not yet used. */
+export function channelColors(ids: string[]): Map<string, string> {
+  const used = new Set(ids.map((id) => CHANNEL_BRAND[id]?.accent).filter(Boolean));
+  const spare = SPARE_ACCENTS.filter((c) => !used.has(c));
+  let n = 0;
+  return new Map(ids.map((id) => [id, CHANNEL_BRAND[id]?.accent ?? spare[n++ % spare.length] ?? FALLBACK_ACCENT]));
+}
+
 /** The name to show for a channel: its brand when it has one, else its stored name. */
 export const brandName = (c: { id: string; name: string }): string => CHANNEL_BRAND[c.id]?.name ?? c.name;

@@ -884,3 +884,22 @@ test("growth loop's cycle chart labels sit on a solid chip, readable over the da
   const bg = await label.evaluate((el) => getComputedStyle(el).backgroundColor);
   expect(bg).not.toBe("rgba(0, 0, 0, 0)");
 });
+
+test("all channels: two channels without a logo get different colours in the side-by-side legend", async ({ page }) => {
+  await page.route("**/api/portfolio", async (route) => {
+    const res = await route.fetch();
+    const data = await res.json() as { channels: { id: string; name: string }[]; daily: Record<string, unknown> };
+    const base = data.channels.find((c) => (data.daily[c.id] as unknown[] | undefined)?.length)!;
+    for (const [id, name] of [["unbranded-one", "Unbranded One"], ["unbranded-two", "Unbranded Two"]]) {
+      data.channels.push({ ...base, id, name });
+      data.daily[id] = data.daily[base.id];
+    }
+    await route.fulfill({ response: res, json: data });
+  });
+  await signIn(page);
+  await page.goto("/portfolio");
+  const swatch = (name: string) => page.locator(`span:text-is("${name}") > span[aria-hidden]`).first();
+  await expect(page.getByText("Unbranded Two", { exact: true }).first()).toBeVisible({ timeout: 30_000 });
+  const [a, b] = await Promise.all(["Unbranded One", "Unbranded Two"].map((n) => swatch(n).evaluate((el) => getComputedStyle(el).backgroundColor)));
+  expect(a).not.toBe(b);
+});
