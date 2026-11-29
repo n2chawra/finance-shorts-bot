@@ -1,0 +1,83 @@
+{
+  "name": "Kaise Chalta Hai",
+  "language": "hi",
+  "voices": {
+    "shortsNarrator": "hm_omega",
+    "longNarrators": [
+      "hm_omega"
+    ]
+  },
+  "currency": "INR",
+  "currencies": [
+    "INR"
+  ],
+  "numbers": "simple",
+  "disclaimer": "एनिमेशन सरल किए गए हैं, पैमाने पर नहीं। Animations are simplified illustrations, not to scale. Facts from the sources named in the description.",
+  "stories": "true",
+  "look": {
+    "cast": "none",
+    "palettes": null,
+    "engine": "three",
+    "kits": [
+      "three"
+    ],
+    "style": "realistic daylight 3D (remotion/src/three/daylight): a real place in sunlight, the machine working in it, then cut open with the mechanism moving; every video its own machine, place, people, light and explanation device",
+    "kit": "remotion/src/three/daylight/README.md",
+    "reference": "remotion/src/labs/handpump/HandPumpSample.tsx"
+  },
+  "uploadCategory": "28",
+  "note": "Written 2026-11-29 for a fast launch (owner: no verdict, no full research). The hand-pump sample is the reference. generator/pack.py reads it.",
+  "captions": false,
+  "_captionsWhy": "owner 2026-11-29: no captions on this channel; the voice and the moving machine carry it",
+  "voice": {
+    "softStart": true,
+    "_why": "owner 2026-11-29: the first word sounded rushed (Kokoro's hard start + 1.5x); a 140 ms soft start"
+  },
+  "voiceSpeed": {
+    "_why": "owner 2026-11-29: 1.5x rushed the Hindi; the approved hand-pump sample speaks at 1.15x",
+    "short": 1.15,
+    "long": 1.1
+  },
+  "length": {
+    "_why": "the approved sample ran 39.5 s; the reference channel's hits run 40-60 s (2026-11-29)",
+    "short": [
+      35,
+      55
+    ]
+  },
+  "motion": {
+    "_why": "the reference's camera never stops; the sample's mechanism beats failed when the machine stood still",
+    "maxGapSec": 1.8
+  },
+  "sound": {
+    "_why": "owner 2026-11-29: no background music; the machine's own sounds (clanks, valves, water, air) and whooshes on every whip",
+    "genres": [
+      "acoustic"
+    ],
+    "bedLevel": 0,
+    "duck": 0,
+    "sfx": [
+      "whoosh",
+      "thud",
+      "tick",
+      "clink",
+      "creak",
+      "rush",
+      "squelch",
+      "clatter",
+      "rivet",
+      "swell",
+      "pop",
+      "glass"
+    ],
+    "transitionSfx": "whoosh",
+    "sfxPerMinute": {
+      "short": 24
+    }
+  },
+  "samples": {
+    "_why": "owner 2026-11-29: the hand-pump sample is the only sample; launch at once",
+    "short": 1,
+    "long": 0
+  }
+}

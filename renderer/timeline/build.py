@@ -864,6 +864,7 @@ def build(script: dict, out: Path, voice: str = "kokoro") -> dict:
     lang, disclaimer = script_language(script, pack), (pack["disclaimer"] or DISCLAIMER)
     tempo = float(script.get("tempo", TEMPOS[fmt]))
     speed = voice_speed(script, fmt, tempo)        # the voice, at the video's pace
+    soft_start = bool((channel_pack.load().get("voice") or {}).get("softStart"))   # channel.json voice.softStart
     pad = beat_pad(fmt)
     lead, tail, gap = pad[0]/tempo, pad[1]/tempo, GAP_NO_VOICE/tempo
 
@@ -885,7 +886,7 @@ def build(script: dict, out: Path, voice: str = "kokoro") -> dict:
         spoken = tts.fill_lines({"x": b.say}, ["x"], figures, 2000, fm.currency, lang)["x"] if b.say else ""
         if spoken:
             who = CAST_VOICES.get(b.speaker, narrator) if b.speaker != "narrator" else narrator
-            line = _estimate(spoken, speed) if voice == "estimate" else tts.speak_timed(spoken, who, speed, lang)
+            line = _estimate(spoken, speed) if voice == "estimate" else tts.speak_timed(spoken, who, speed, lang, soft_start)
             dur = max(b.min_sec/tempo, lead + line.seconds + tail)
         else:
             line, dur = None, max(b.min_sec/tempo, gap)
@@ -1018,7 +1019,8 @@ def build(script: dict, out: Path, voice: str = "kokoro") -> dict:
         # the channel's cast (channel.json look.cast): "none" for a channel told without characters (the business
         # documentaries, 2026-11-19), whose end card and corner draw no cast; absent for channel #1
         **({"cast": "none"} if (pack.get("look") or {}).get("cast") == "none" else {}),
-        "disclaimer": disclaimer, "captions": True, "voiceMode": voice, "sources": sources, "currency": fm.currency,
+        "disclaimer": disclaimer, "captions": pack.get("captions", True) is not False,   # channel.json captions: false (Kaise Chalta Hai, owner 2026-11-29)
+        "voiceMode": voice, "sources": sources, "currency": fm.currency,
         # A/B variants for this video ({id: "on" | "off"}, generator/experiments.py): scenes read them
         # with flag() in remotion/src/contract/flags.ts, and the render report hands them to the manifest
         "experiments": dict(script.get("experiments") or {}),

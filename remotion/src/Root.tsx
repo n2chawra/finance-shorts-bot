@@ -33,6 +33,7 @@ import { DocCaptionDemo } from "./fx/chunkCaptions.demo";
 import { DocAvatar, DocBanner } from "./sheets/DocBrand";
 import { DisasterAvatar, DisasterBanner } from "./sheets/DisasterBrand";
 import { DisasterKitDemo } from "./disaster/Demo";
+import { HANDPUMP_SAMPLE, HandPumpSample } from "./labs/handpump/HandPumpSample";
 
 export const Root: React.FC = () => (
   <>
@@ -75,6 +76,8 @@ export const Root: React.FC = () => (
     {/* the 3D kit (src/three, tech channel): one demo Short using every piece */}
     <Composition id="Tech3DDemo" component={Tech3DDemo} {...TECH3D_DEMO} />
     <Composition id="Tech3DDemo2" component={Tech3DDemo2} {...TECH3D_DEMO2} />
+    {/* labs: a realistic daylight 3D sample for a possible Hindi engineering niche (no channel uses it) */}
+    <Composition id="HandPumpSample" component={HandPumpSample} {...HANDPUMP_SAMPLE} />
     <Composition id="Disaster3DDemo" component={Disaster3DDemo} {...DISASTER3D_DEMO} />
     <Composition id="Operation3DDemo" component={Operation3DDemo} {...OPERATION3D_DEMO} />
     <Thumb3DDemos />

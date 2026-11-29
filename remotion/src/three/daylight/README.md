@@ -1,0 +1,63 @@
+# The daylight kit (`remotion/src/three/daylight/`)
+
+Realistic daylight 3D for **Kaise Chalta Hai** (`channels/kaise-chalta-hai/`, Hindi engineering explainers):
+a real place in sunlight, the machine working in it, then the machine cut open so the viewer sees the
+mechanism move. Born from the hand-pump sample (`remotion/src/labs/handpump/HandPumpSample.tsx`, owner-approved
+2026-11-29), which is the reference video: read it before directing a beat.
+
+It lives under `three/` so the pipeline treats a video that imports it as 3D (WebGL on, `renderer/remotion.py`
+`uses_three`; `HOOK_IMPORTS` allows `../../three/`). Every piece is a pure function of the frame.
+
+## What is shared, what is made per video
+
+**Shared (the look, never the content):** the light, the camera grammar and the materials.
+
+- `stage.tsx` — `DayStage` (painted sky dome, low sun from behind-left with soft shadows, ambient occlusion,
+  ACES, a light vignette, `fog`/`fogColor`, `focus` lens, `size` for an inset), `ShotCamera` + `Shot`
+  (each shot glides between two poses for its whole length: never a still camera), `shotPose`,
+  `lensFocus`, `SkyDome`.
+- `materials.ts` — procedural surfaces: dirt, brick, concrete, painted iron, galvanised steel, soil
+  strata, water streaks, leaves, bark. Pass your own colours and seeds.
+- `flow.ts` — `simulate()`: water (or any fluid) inside a cut-open machine, integrated from the
+  machine's own motion: gulps as bands, tracers that move with the right physics. Reuse it for any
+  pump, valve, pipe, cylinder.
+- `models.tsx` — building blocks: `CutTube` (a pipe sliced toward the viewer with red section edges),
+  `Person` (a villager with two-bone arms that hold any point), `Bucket`, `Matka`, `Stream`,
+  `Village`/`Yard` (a starting set), and the hand pump's own parts (`HandPump`, `Cutaway`, `Well`).
+
+**Made new for every video (owner, 2026-11-29: "don't make every video use the same things"):**
+
+- **The machine.** Model the topic's own machine in the video's folder (`remotion/src/videos/<id>/`) from
+  primitives, `RoundedBox`, lathe and extrude shapes, with its real proportions. Never re-dress the hand
+  pump.
+- **The place.** A railway yard, a kitchen, a construction site, a factory floor, a street, a river bank:
+  wherever the machine really works. `Village` is the hand pump's place; another topic gets its own set
+  (re-use materials, not the set).
+- **The people.** `Person` with different clothes, skin, size and pose per video (a cook, a driver, a
+  mechanic, a child); none when the machine works alone.
+- **The light and time of day.** Pass a different sun angle, haze and sky per video (morning, noon,
+  evening, overcast, indoor work light).
+- **The camera route and the explanation device.** Not always the same cut-away: an exploded view, a
+  glass casing, a slow-motion strike, a side section, x-ray, a scale comparison, a race between the
+  old way and the new. The inset (cause next to effect) is a tool, not a fixture.
+
+The variety rules (`generator/variety.py`) and the craft gates (`renderer/craft.py`) still apply.
+
+## The grammar (from the reference)
+
+1. **A real problem in a real place first** (the first second shows the machine working, not a title).
+2. **The old way** in a few seconds, so the invention has a reason.
+3. **Inside, moving.** The mechanism is never explained still: the machine runs at real speed while
+   the line is spoken; the part the line names moves on its word (a valve snaps, a gear meshes, a
+   piston lifts). If the voice explains and nothing on screen moves, the beat is wrong.
+4. **Cause and effect together**: the hand/handle/switch and its effect in one frame (an inset, a split,
+   or a camera move that carries one to the other).
+5. **The payoff** back in the real place, ending on the first frame's view (loop).
+6. **Pace**: a new view every 2–3 s, a whip pan (sideways smear + zoom) and a whoosh on every change,
+   no captions on screen (the voice carries it), 35–50 s.
+
+## Render
+
+Heavy scenes: keep one WebGL context per frame (insets via drei `RenderTexture`, never a second
+`ThreeCanvas`), allocate geometry once (scale unit shapes per frame), and render with 2–4 tabs.
+On the PC: `node scripts/lab-render.mjs <Composition> <out.mp4>` (env `CONC`, `FRAMES`, `SCALE`).
