@@ -87,6 +87,24 @@
    "route": "experiment",
    "priority": "high",
    "reason": "The owner asked for it on both formats (note cmwz7z7mz), so it is a fix, not a test: director.md rule 13, lint and QA, 3D kit Operation3D/GearTrain (2026-11-28)."
+  },
+  {
+   "id": "tech-end-on-the-picture",
+   "date": "2026-11-30",
+   "area": "ending",
+   "title": "End on a short line that names the opening picture, no spoken question",
+   "change": "Weekly-loop challenger in cycle/backlog.json (look, heldAfterHook): the last spoken line at most 8 words, a statement naming the opening picture as the camera returns to it; no question, CTA, viewer address or new figure in the last 5 s; the CTA moves to the description and pinned comment.",
+   "evidence": [
+    "channels/how-tech-and-ai-actually-work-chips-ai-p/metrics/analytics.json (drops: Airbus -19.1 at 54.9 s, cable -11.1 at 57.1 s, Hoover -10.7 at 59.1 s, NV1 -8.4 at 56.9 s; Crossrail end hold 70.6% with no end drop)"
+   ],
+   "expectedEffect": "End hold up 10+ points on the test side, more loops into the first frame",
+   "confidence": "medium",
+   "effort": "S",
+   "risk": "Fewer comments without the spoken pick-one question; the comment count is not what the loop judges",
+   "metric": "avgViewPct",
+   "status": "new",
+   "route": "experiment",
+   "priority": "normal"
   }
  ]
 }
