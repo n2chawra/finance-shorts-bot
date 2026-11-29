@@ -8,6 +8,7 @@
 //     engine bell under it, four small thruster clusters), `fire[i]` 0..1 puffs a thruster, `engine` lights
 //     the bell, `heat` 0..1 walks the wing and bus along the ramp (grey → amber → red: the failure only),
 //     `breakup` 0..1 tears the wing off and tumbles it away with seeded foil debris and sparks.
+//   - TrackTube / TrackDots: a glowing tube drawn on along points to `k`, or glowing dashes (a planned path).
 // Pure functions of their props (drive them from the frame); no clocks, no Math.random.
 import React, { useMemo } from "react";
 import * as THREE from "three";
@@ -286,3 +287,37 @@ export const Orbiter: React.FC<OrbiterProps> = ({ fire = [], engine = 0, heat = 
     </group>
   );
 };
+
+// ---------------------------------------------------------------- paths
+
+/** A smooth curve through points (world units). */
+export const trackCurve = (pts: V3[]) => new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)));
+
+/** A tube along points, drawn on from its start to `k` (0..1). */
+export const TrackTube: React.FC<{ pts: V3[]; k: number; color: string; r?: number; bright?: number }> = ({ pts, k, color, r = 0.045, bright = 0.8 }) => {
+  const kk = q(k, 40);
+  const geo = useMemo(() => {
+    if (kk <= 0.01) return null;
+    const c = trackCurve(pts);
+    const n = Math.max(2, Math.round(60 * kk));
+    const sub = Array.from({ length: n + 1 }, (_, i) => c.getPoint((i / n) * kk));
+    return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sub), n * 2, r, 10, false);
+  }, [pts, kk, r]);
+  if (!geo) return null;
+  return <mesh geometry={geo} material={glow(color, bright)} userData={{ noClip: true }} />;
+};
+
+/** Dashes (small glowing beads) along points up to `k`. */
+export const TrackDots: React.FC<{ pts: V3[]; k: number; color: string; n?: number; r?: number }> = ({ pts, k, color, n = 46, r = 0.05 }) => {
+  const c = useMemo(() => trackCurve(pts), [pts]);
+  const m = Math.floor(n * clamp01(k));
+  return (
+    <group userData={{ noClip: true }}>
+      {Array.from({ length: m }, (_, i) => {
+        const p = c.getPoint(i / n);
+        return <mesh key={i} position={[p.x, p.y, p.z]} material={glow(color, 0.75)}><sphereGeometry args={[r, 8, 6]} /></mesh>;
+      })}
+    </group>
+  );
+};
+
