@@ -2258,12 +2258,22 @@
           "source": "NASA MIB Phase I report",
           "url": "https://discovery.larc.nasa.gov/PDF_FILES/MCO_report_2.pdf",
           "fixed": true
+        },
+        {
+          "label": "Board's estimate of the actual closest approach, km (about)",
+          "value": 57,
+          "unit": "km",
+          "as_of": "1999-11-10",
+          "source": "NASA MIB Phase I report",
+          "url": "https://discovery.larc.nasa.gov/PDF_FILES/MCO_report_2.pdf",
+          "fixed": true,
+          "added_by": "fact_review v-20261129-41"
         }
       ],
       "verify": [
         "Pound-force to newton factor 4.45 is physics (code computes it)",
-        "Board's later ~57 km estimate: not confirmed, don't use",
-        "Navigators' concerns detail and 'nine months' cruise: confirm in the report"
+        "Navigators' concerns detail and 'nine months' cruise: confirm in the report",
+        "~57 km actual closest approach: confirmed on the MIB Phase I report p.6 by fact_review v-20261129-41"
       ],
       "sources": [
         "https://www.jpl.nasa.gov/news/mars-climate-orbiter-team-finds-likely-cause-of-loss/",
