@@ -35,6 +35,22 @@
       "startedAt": "2026-11-28",
       "evidence": "Owner note cmwz7z7mz (27 Nov, L-20261127-21): 'I have to hear things properly to understand rather than seeing'; its contact sheet is tiles, bars and cards appearing on a stage. Research: the week's biggest machine Shorts (280M, 50M, 6.8M views) are near-wordless cutaways where parts push each other.",
       "proposal": "tech-long-show-the-mechanism"
+    },
+    {
+      "id": "tech-title-how-it-works",
+      "area": "title",
+      "format": "short",
+      "status": "running",
+      "startedAt": "2026-11-29",
+      "templates": [
+        "short_story"
+      ],
+      "cycle": 2,
+      "guard": "qa_failures",
+      "minPerArm": 8,
+      "maxDays": 7,
+      "hypothesis": "A statement title that names the thing and promises how it works keeps more of the viewers YouTube shows a tech Short to than a question title: 16 of the 19 reference videos at 500K+ in this niche use one; all of ours so far ask.",
+      "proposal": "cycle/backlog.json tech-title-how-it-works"
     }
   ]
 }

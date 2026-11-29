@@ -11,24 +11,6 @@
    "why": "The owner on the long video L-20261124-21: 'too many zoom in and zoom outs it was very difficult to actually keep an eye on whats happening'. That video changed size every 1.3 s; long videos now have a gate (renderer/craft.py camera_problems). Shorts change only through the loop, so this is the next look test. Research 2026-11-25 (pacing night): our last five Shorts give every 6 s beat 3 camera keys and 3 shot sizes (a size change about every 2 s) and a new place every beat (8-10 places a minute); the 13 reference Shorts under 100 s in research/sheets/ (Branch Education, Professor Of AI, Inside Decoded, AI Tech 3.7) hold a shot 4-6 s with one move or none (46% static, 33% push in), motion 1.5-1.9 of 3."
   },
   {
-   "id": "tech-mechanism-by-6s",
-   "kind": "first-second",
-   "area": "story",
-   "metric": "stayed",
-   "from": "research 2026-11-23",
-   "test": "Shorts whose second and third lines go straight into the machine working (the 'how' answered with a moving part by 6 s: 'How? Its machines were 150 metres long and built the tunnel as they dug'), with no year, inventor backstory or historical figure before 10 s, against the champion, where the line after the question may open on a date or a record ('In 1945, radar engineer Percy Spencer...', 'Historically, it made up to 2,074 megawatts')",
-   "why": "Our own retention: both Shorts with a curve lost their biggest share at 7.5 s, exactly on the line that turned to backstory: the microwave fell from 81% to 52% on 'In 1945, radar engineer Percy Spencer felt the chocolate...', Hoover Dam from 100% to 81% on 'Historically, it made up to 2,074 megawatts'. The Crossrail Short, whose second line was the machine itself, has 1,362 views in its first day, 5x our next best (284). References agree: 'How a Dam Generates Electricity' (AI Tech 3.7, 8.7M views on 11K subscribers, 41 s) is inside the intake at 0 s with no history; Inside Decoded's 'This computer had no chips' gives the twist at 2.4 s and the date only at 5-12 s. Two curves only, so medium confidence; placed first among first-second tests because it comes from our own drop points. Update research 2026-11-24: the transistor Short's curve is in and shows the same shape: its biggest drop, 24.5 points, is at 6.2 s on the second line 'The transistor. What did the very first one look like?', a re-asked question with no machine moving. Three curves of three now lose most at 6-8 s on a line that isn't the mechanism. Reviewer 2026-11-24: Crossrail's curve is in too: even it lost 15.4 points at 5.6 s on 'How? Its machines were 150 metres long', so four of four lose most at 5-8 s; a re-asked question there is now a lesson (lessons.md #1), the backstory half stays this test. Reviewer 2026-11-27: two more curves lost most on a backstory or date second line (Motorola brick −19 points at 5.5 s on 'Its engineers had just 6 weeks...'; Paris Metro −20.9 at 6.1 s on 'Paris first tried it in 1951. So what keeps it...'), on top of the microwave's −29.6. With three Shorts over 15 points, the backstory half is now lessons.md #1 too, so the writer already follows it; this test may be redundant (the improver decides whether to retire it)."
-  },
-  {
-   "id": "tech-title-how-it-works",
-   "kind": "first-second",
-   "area": "title",
-   "metric": "stayed",
-   "from": "research 2026-11-26",
-   "test": "Shorts titled as a plain statement that names the thing and promises the mechanism, with no question mark ('How Hoover Dam Makes Electricity', 'How the First Transistor Switched', 'Inside a Crossrail Tunnel Boring Machine'), against the champion's question title ('Why Does Hoover Dam Need Lake Mead to Be Full?'). The answer still waits: no figure and no payoff in either title.",
-   "why": "In this channel's formats.json, 16 of the 19 reference videos at 500K+ views use a statement title ('How Electrical Outlets Work' 77.3M, 'How a Dam Generates Electricity' 8.7M, 'How Starlink Actually Works' 4.6M, 'How GPUs Are Printed With Light' 1.0M) and 3 a question (median 4.6M against 2.1M); the week's biggest on-profile breakout is titled 'NVIDIA's First Chip' (1.78M on 29.8K subscribers). All 8 of our Shorts so far use a question title, following the shared planner rule that came from money Shorts (13 of 20 asked). Medium confidence: reference titles, not a test inside our channel."
-  },
-  {
    "id": "tech-figure-first",
    "kind": "first-second",
    "test": "the payoff's figure as a picture in the first 3 s (a line diving to a number) against the champion's picture-first open",
@@ -152,8 +134,8 @@
    "why": "Picture tally of 29 Nov (11 Shorts of the last 21 days): wide shots carrying a figure lost 17.6 points a drop (6 drops in 4 Shorts), the most of any picture; medium shots with a figure 14.1 (4 drops), medium shots without one 9.3 (5 drops)."
   }
  ],
- "running": null,
- "cycle": 1,
+ "running": "tech-title-how-it-works",
+ "cycle": 2,
  "history": [
   {
    "cycle": 1,
@@ -171,6 +153,30 @@
    "verdict": "adopted by the owner",
    "from": "research 2026-11-28 (owner note cmwz7z7mz0001js09h999iw76)",
    "ended": "2026-11-28"
+  },
+  {
+   "id": "tech-mechanism-by-6s",
+   "kind": "first-second",
+   "area": "story",
+   "metric": "stayed",
+   "from": "research 2026-11-23",
+   "test": "Shorts whose second and third lines go straight into the machine working (the 'how' answered with a moving part by 6 s: 'How? Its machines were 150 metres long and built the tunnel as they dug'), with no year, inventor backstory or historical figure before 10 s, against the champion, where the line after the question may open on a date or a record ('In 1945, radar engineer Percy Spencer...', 'Historically, it made up to 2,074 megawatts')",
+   "why": "Our own retention: both Shorts with a curve lost their biggest share at 7.5 s, exactly on the line that turned to backstory: the microwave fell from 81% to 52% on 'In 1945, radar engineer Percy Spencer felt the chocolate...', Hoover Dam from 100% to 81% on 'Historically, it made up to 2,074 megawatts'. The Crossrail Short, whose second line was the machine itself, has 1,362 views in its first day, 5x our next best (284). References agree: 'How a Dam Generates Electricity' (AI Tech 3.7, 8.7M views on 11K subscribers, 41 s) is inside the intake at 0 s with no history; Inside Decoded's 'This computer had no chips' gives the twist at 2.4 s and the date only at 5-12 s. Two curves only, so medium confidence; placed first among first-second tests because it comes from our own drop points. Update research 2026-11-24: the transistor Short's curve is in and shows the same shape: its biggest drop, 24.5 points, is at 6.2 s on the second line 'The transistor. What did the very first one look like?', a re-asked question with no machine moving. Three curves of three now lose most at 6-8 s on a line that isn't the mechanism. Reviewer 2026-11-24: Crossrail's curve is in too: even it lost 15.4 points at 5.6 s on 'How? Its machines were 150 metres long', so four of four lose most at 5-8 s; a re-asked question there is now a lesson (lessons.md #1), the backstory half stays this test. Reviewer 2026-11-27: two more curves lost most on a backstory or date second line (Motorola brick −19 points at 5.5 s on 'Its engineers had just 6 weeks...'; Paris Metro −20.9 at 6.1 s on 'Paris first tried it in 1951. So what keeps it...'), on top of the microwave's −29.6. With three Shorts over 15 points, the backstory half is now lessons.md #1 too, so the writer already follows it; this test may be redundant (the improver decides whether to retire it).",
+   "verdict": "retired: redundant",
+   "ended": "2026-11-29",
+   "reason": "Its backstory half is lessons.md #1 since the reviewer's 24 and 27 Nov notes, so the writer already does the on side on every Short; an off side would have to break a lesson."
+  },
+  {
+   "id": "tech-title-how-it-works",
+   "kind": "first-second",
+   "area": "title",
+   "metric": "stayed",
+   "from": "research 2026-11-26",
+   "test": "Shorts titled as a plain statement that names the thing and promises the mechanism, with no question mark ('How Hoover Dam Makes Electricity', 'How the First Transistor Switched', 'Inside a Crossrail Tunnel Boring Machine'), against the champion's question title ('Why Does Hoover Dam Need Lake Mead to Be Full?'). The answer still waits: no figure and no payoff in either title.",
+   "why": "In this channel's formats.json, 16 of the 19 reference videos at 500K+ views use a statement title ('How Electrical Outlets Work' 77.3M, 'How a Dam Generates Electricity' 8.7M, 'How Starlink Actually Works' 4.6M, 'How GPUs Are Printed With Light' 1.0M) and 3 a question (median 4.6M against 2.1M); the week's biggest on-profile breakout is titled 'NVIDIA's First Chip' (1.78M on 29.8K subscribers). All 8 of our Shorts so far use a question title, following the shared planner rule that came from money Shorts (13 of 20 asked). Medium confidence: reference titles, not a test inside our channel.",
+   "cycle": 2,
+   "started": "2026-11-29",
+   "verdict": null
   }
  ],
  "stayedByCycle": []

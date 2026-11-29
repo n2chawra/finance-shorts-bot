@@ -1,0 +1,73 @@
+{
+  "agent": "improver",
+  "day": "2026-11-29",
+  "startedAt": "2026-11-29T16:52:54Z",
+  "finishedAt": "2026-11-29T17:13:00Z",
+  "summary": "How Tech Works: your note that the face and the first 20 seconds of the Face ID Short looked very bad is fixed at its source: the 3D kit has a sculpted head with blinking eyes, and the director and QA now require it and a recognisable opening. Two Shorts weekly-loop tests started (How Tech Works' title, Disaster Desk's hook) now that both make 2 Shorts a day; the other tests are still collecting.",
+  "decision": "acted",
+  "why": "Owner notes come first (cmx1cejhw0001l509jdu48hm3 on v-20261129-22, handed by the auditor). No verdict matured: geo-claim-hook 2 of 8 a side, doc-document-first 0 of 8, im-claim-hook 0 of 8 (day 2), dd-long-title-3d 0 of 4 long. Tech and Disaster Desk had no Shorts test and can now reach 8 a side at 2 Shorts a day.",
+  "findings": [
+    {
+      "title": "How Tech Works: v-20261129-22's first 20 seconds",
+      "detail": "Re-rendered stills: the face was an egg with a cone for a nose and its eyes buried inside the head; the hook showed the iPhone edge-on from behind as a blue slab; the notch beat was grey boxes under large square dots. The kit had no head piece, so the director built one from a sphere."
+    },
+    {
+      "title": "Geography (week of 23 Nov)",
+      "detail": "6 Shorts, 48 h median 147 views, 71.1% viewed, 58% stayed to watch. geo-claim-hook day 5 of 7, on 2 / off 3 with data."
+    },
+    {
+      "title": "How Tech Works (week of 23 Nov)",
+      "detail": "3 Shorts, 48 h median 115 views, 67.3% viewed, 53.8% stayed. Made 2 Shorts on 29 Nov for the first time."
+    },
+    {
+      "title": "Craze & Crash (week of 23 Nov)",
+      "detail": "6 Shorts, 48 h median 149.5 views, 67.8% viewed, 41.6% stayed (40.3% the week before). founder_bet 0.30x the median views (n=6), product_craze_short 5.61x (n=3)."
+    },
+    {
+      "title": "Disaster Desk (week of 23 Nov)",
+      "detail": "3 Shorts, 48 h median 258 views, 58.6% viewed, 49.6% stayed. Promo-only Shorts ended today."
+    },
+    {
+      "title": "Naksha Bharat (week of 23 Nov)",
+      "detail": "3 Shorts, 48 h median 787 views, 54.9% viewed, 49.9% stayed. im-claim-hook day 2."
+    },
+    {
+      "title": "Kaise Chalta Hai",
+      "detail": "First Short scheduled 29 Nov; no data yet."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Sculpted faces and a recognisable opening (owner note cmx1cejhw, How Tech Works)",
+      "detail": "remotion/src/three/Face3D.tsx: Bust3D (eye sockets, nose with bridge and nostrils, lips, chin, hair, brows, ears, eyeballs that look, seeded blinks, breathing, shoulders), bustSkin/bustDots/FaceMap3D on its real skin, round Dots3D, Marker3D; demo Face3DDemo; tests. director.md rule 14, qa_reviewer.md item 14, checklist line. Additive: no other channel's look changes.",
+      "branch": "agent/improver/2026-11-29"
+    },
+    {
+      "title": "How Tech Works: cycle 2 started",
+      "detail": "tech-title-how-it-works: a statement title that names the thing and promises how it works vs the question title (stayed to watch, 8 a side). tech-mechanism-by-6s retired: already lessons.md #1.",
+      "branch": "agent/improver/2026-11-29",
+      "experiment": "tech-title-how-it-works"
+    },
+    {
+      "title": "Disaster Desk: Shorts cycle 1 started",
+      "detail": "dd-stakes-first-hook: the first sentence pairs the small cause with its scale (the toll once, plainly) vs the question-first open (stayed to watch).",
+      "branch": "agent/improver/2026-11-29",
+      "experiment": "dd-stakes-first-hook"
+    },
+    {
+      "title": "Sunday summaries",
+      "detail": "channels/<slug>/weekly/2026-W48.md for all six channels."
+    }
+  ],
+  "nextCheck": "2026-12-01",
+  "links": [
+    {
+      "label": "Face kit",
+      "url": "remotion/src/three/Face3D.tsx"
+    },
+    {
+      "label": "How Tech Works weekly",
+      "url": "channels/how-tech-and-ai-actually-work-chips-ai-p/weekly/2026-W48.md"
+    }
+  ]
+}

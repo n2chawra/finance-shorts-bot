@@ -176,6 +176,14 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    `GearTrain` (gears that push each other in order: each `r` and the `angle` from the one before; the next
    turns the other way at the teeth ratio, tooth in gap, `gearPoses` gives the same in JS; `hot` glows the one
    the line names). Demo `Operation3DDemo`. Use them on every line that says something acts on something.
+8d. **Faces** — `Face3D.tsx` (2026-11-29, owner note on v-20261129-22 Face ID: "the face animation is very
+   bad"; director.md rule 14): `Bust3D` (a sculpted head and shoulders, face toward +z: eye sockets, brow, a
+   nose with bridge, tip and nostrils, cheekbones, lips, chin, short hair, brows, ears; eyeballs with irises
+   that `look`, lids that blink from a seed or close with `eyes`; `turn`, `nod`, breathing, `lit` tints the
+   skin; children ride in the head's space), `bustSkin(u, v)` (the same skin in JS), `bustDots(step, seed)`
+   (dots on the face with their depth, 0 = the nose tip), `FaceMap3D` (the face as a wire depth map drawing on
+   from the forehead), `Dots3D` (round point clouds; a bare `pointsMaterial` draws squares) and `Marker3D`.
+   Demo `Face3DDemo`.
 9. **The cast** — `Character3D` "Byte" (poses `idle | point | pointLeft | shrug | surprised | wave |
    think`, faces, seeded blinks, `talk` ranges).
 
