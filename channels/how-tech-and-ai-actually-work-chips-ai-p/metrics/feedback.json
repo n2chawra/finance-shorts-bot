@@ -1,14 +1,14 @@
 {
   "note": "The owner's feedback from the dashboard (choices, stale videos, notes on a video or the channel). Written by the ingest workflow. Read by generator.run state (owner_feedback), the editor, the improver and research. Every agent answers the notes in its lane in improvement/feedback-acks/<agent>.json (agents/policy.md).",
-  "open": 1,
+  "open": 0,
   "notes": [
     {
       "id": "cmx1cejhw0001l509jdu48hm3",
       "kind": "improve",
       "area": "animation",
       "text": "The face animation is very bad could have been better. Plus the overall animation till 20 seconds ka very bad only after it starts explaining the comparison of dots it becomes nice. Before that it looks very bad.",
-      "status": "open",
-      "response": "auditor handed → improver: The face animation and the first 20 seconds of the Face ID Short are about how the video looks and moves, which is the improver's lane (remotion/src and the director's prompt), not a data or pipeline bug. · waiting for improver",
+      "status": "addressed",
+      "response": "auditor handed → improver: The face animation and the first 20 seconds of the Face ID Short are about how the video looks and moves, which is the improver's lane (remotion/src and the director's prompt), not a data or pipeline bug. · improver fixed: The stills showed why: the face was an egg with a cone for a nose and no eyes, the iPhone was seen edge-on from behind, and the notch close-up was grey boxes under square confetti. The 3D kit now has a sculpted head (Bust3D: eyes that blink and look, nose, lips, chin, hair, shoulders) with the dots and depth map landing on its real skin and round dots; the director must use it, show every named thing from the side that says what it is in the first beats and keep what a close-up part belongs to in frame (rule 14), and QA rejects stills that don't. (e819f3e)",
       "at": "2026-11-29T04:32:07.220Z",
       "video": {
         "id": "v-20261129-22",

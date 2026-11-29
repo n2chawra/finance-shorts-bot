@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-29T17:18:29.606285+00:00",
-  "cycle": 1,
-  "running": null,
+  "generatedAt": "2026-11-29T17:21:48.068872+00:00",
+  "cycle": 2,
+  "running": "tech-title-how-it-works",
   "thresholds": {
     "keepPoints": 5,
     "revertPoints": -5,
@@ -10,7 +10,39 @@
   "channelStayed14d": 0.556,
   "cycleVideos": {
     "faster-voice": [],
-    "tech-show-the-mechanism": []
+    "tech-show-the-mechanism": [],
+    "tech-mechanism-by-6s": [],
+    "tech-title-how-it-works": []
   },
-  "experiment": null
+  "experiment": {
+    "id": "tech-title-how-it-works",
+    "kind": "first-second",
+    "area": "title",
+    "description": "Tech Shorts: a statement title that names the thing and promises the mechanism ('How Hoover Dam Makes Electricity'), against the champion's question title (judged on stayed to watch)",
+    "on": "Title (weekly loop, cycle 2, tech-title-how-it-works, on): the title is a plain statement that names the thing and promises the mechanism, with no question mark ('How Hoover Dam Makes Electricity', 'How the First Transistor Switched', 'Inside a Crossrail Tunnel Boring Machine'); no figure and no payoff in it, the answer still waits for the end. The first spoken line names the same thing and states the surprising fact or asks, as the recipe says. Everything else as the recipe says.",
+    "off": "Title (weekly loop, cycle 2, tech-title-how-it-works, off): the champion: the title names the thing and asks a question ('Why Does Hoover Dam Need Lake Mead to Be Full?', 'How Can a Motor This Small Start a Whole Engine?'), with no figure or payoff in it; the first spoken line as the recipe says. Everything else as the recipe says.",
+    "startedAt": "2026-11-29",
+    "metric": "stayed",
+    "minPerArm": 8,
+    "maxDays": 7,
+    "extended": false,
+    "published": {
+      "on": 0,
+      "off": 0
+    },
+    "counted": {
+      "on": 0,
+      "off": 0
+    },
+    "value": {
+      "on": null,
+      "off": null
+    },
+    "points": null,
+    "pOnBetter": 0.5,
+    "days": 0,
+    "verdict": "wait",
+    "why": "0 of 8 Shorts a side have two days of data; day 0 of 7",
+    "videos": []
+  }
 }

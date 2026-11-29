@@ -1,13 +1,45 @@
 {
-  "generatedAt": "2026-11-29T17:18:30.144132+00:00",
-  "cycle": null,
-  "running": null,
+  "generatedAt": "2026-11-29T17:21:48.715120+00:00",
+  "cycle": 1,
+  "running": "dd-stakes-first-hook",
   "thresholds": {
     "keepPoints": 5,
     "revertPoints": -5,
     "confidence": 0.8
   },
   "channelStayed14d": 0.523,
-  "cycleVideos": {},
-  "experiment": null
+  "cycleVideos": {
+    "dd-stakes-first-hook": []
+  },
+  "experiment": {
+    "id": "dd-stakes-first-hook",
+    "kind": "first-second",
+    "area": "hook",
+    "description": "Disaster Desk Shorts: the first sentence pairs the small cause with its scale (the toll once, plainly), against the question-first hook that keeps the toll for the payoff (judged on stayed to watch)",
+    "on": "First second (weekly loop, cycle 1, dd-stakes-first-hook, on): the Short's first spoken sentence pairs the small cause with what it led to ('One stuck rudder. Two minutes. A riverboat on its side.' / 'A fuel handle behind his shoulder. One small plane, into the sea.'), said over the part that fails; when the story has a toll it is stated once, plainly and without horror, in that first sentence, never in the title. The reason (the payoff) still waits for the payoff. Everything else as the recipe says.",
+    "off": "First second (weekly loop, cycle 1, dd-stakes-first-hook, off): the champion: the first spoken line is the question the Short answers, over the reconstruction, and the toll waits for the payoff (the recipe's 'A Short still keeps the toll for its payoff'). Everything else as the recipe says.",
+    "startedAt": "2026-11-29",
+    "metric": "stayed",
+    "minPerArm": 8,
+    "maxDays": 7,
+    "extended": false,
+    "published": {
+      "on": 0,
+      "off": 0
+    },
+    "counted": {
+      "on": 0,
+      "off": 0
+    },
+    "value": {
+      "on": null,
+      "off": null
+    },
+    "points": null,
+    "pOnBetter": 0.5,
+    "days": 0,
+    "verdict": "wait",
+    "why": "0 of 8 Shorts a side have two days of data; day 0 of 7",
+    "videos": []
+  }
 }
