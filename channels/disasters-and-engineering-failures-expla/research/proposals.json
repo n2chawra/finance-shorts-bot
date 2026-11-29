@@ -148,6 +148,25 @@
       "status": "new",
       "route": "adopt",
       "priority": "normal"
+    },
+    {
+      "id": "dd-short-formats-standalone",
+      "date": "2026-11-30",
+      "area": "template",
+      "title": "Make the three Short formats standalone now that promo-only is off",
+      "change": "In research/formats.json keep the ids promo_failure_moment, promo_why_it_failed and promo_how_it_works (history and STORIES use them) but rewrite their name, hook and beats for a standalone Short: drop 'from this week's long video', 'one question the long video answers' and 'the long video as the related video'; end on the payoff fact and the loop (recipe.md 'Short', owner 29 Nov). Also retire the backlog challenger dd-short-promo-end, which tests a promo closing line that no Short has any more.",
+      "evidence": [
+        "channels/disasters-and-engineering-failures-expla/channel.json cadence._owner2 (29 Nov: 'Drop promo only')",
+        "channels/disasters-and-engineering-failures-expla/prompts/recipe.md, Short section"
+      ],
+      "expectedEffect": "The writer stops being told to end a standalone Short on a teaser for a long video that isn't in it; fewer QA rejections and fact-review failures on 'never a teaser' (recipe).",
+      "confidence": "high",
+      "effort": "S",
+      "risk": "None if the ids stay; renaming the ids would break history and the evaluator's story ranking.",
+      "metric": "qa_failures",
+      "status": "new",
+      "route": "adopt",
+      "priority": "high"
     }
   ]
 }
