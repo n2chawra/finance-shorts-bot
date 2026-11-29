@@ -875,3 +875,12 @@ test("media route finds a thumbnail in every channel's folder, newly launched on
     expect(res.headers()["content-type"]).toBe("image/png");
   }
 });
+
+test("growth loop's cycle chart labels sit on a solid chip, readable over the dashed 45% line", async ({ page }) => {
+  await signIn(page);
+  await page.goto("/growth");
+  const label = page.locator("main div[title^='Cycle ']").first().locator("xpath=preceding-sibling::span");
+  await expect(label).toBeVisible({ timeout: 30_000 });
+  const bg = await label.evaluate((el) => getComputedStyle(el).backgroundColor);
+  expect(bg).not.toBe("rgba(0, 0, 0, 0)");
+});
