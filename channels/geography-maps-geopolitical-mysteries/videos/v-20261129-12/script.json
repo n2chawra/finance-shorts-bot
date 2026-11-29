@@ -1,0 +1,1256 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 61873,
+ "story": "why_shaped",
+ "shape": "the-downstream",
+ "currency": "USD",
+ "style": {
+  "palette": "sky",
+  "genre": "explorer",
+  "key": "D",
+  "bpm": 76,
+  "look": {
+   "stage": "city",
+   "header": "strip",
+   "holder": "phone",
+   "entrance": "drop"
+  }
+ },
+ "arms": {
+  "length": "60-80",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "Upstream or downstream: which country would you rather be? Comment",
+ "feed_id": "2026-11-19-mekong-starts-in-china",
+ "facts": [
+  {
+   "label": "Length of the Mekong (estimate)",
+   "value": 4909,
+   "unit": "km",
+   "as_of": "2026-11-19",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mekong",
+   "fixed": true
+  },
+  {
+   "label": "Countries the Mekong flows through",
+   "value": 6,
+   "unit": "count",
+   "as_of": "2026-11-19",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mekong",
+   "fixed": true
+  },
+  {
+   "label": "Hydropower dams on the Mekong's main stream (February 2024)",
+   "value": 15,
+   "unit": "count",
+   "as_of": "2024-02-01",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mekong",
+   "latest": true,
+   "checked": "2026-11-19"
+  },
+  {
+   "label": "Of those main-stream dams, the number in China",
+   "value": 13,
+   "unit": "count",
+   "as_of": "2024-02-01",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mekong",
+   "latest": true,
+   "checked": "2026-11-19"
+  },
+  {
+   "label": "China's share of the Mekong basin's flow",
+   "value": 16,
+   "unit": "percent",
+   "as_of": "2026-11-19",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mekong",
+   "fixed": true
+  },
+  {
+   "label": "Rural people in the lower basin who fish the river's wild catch",
+   "value": 40,
+   "unit": "count_million",
+   "as_of": "2026-11-19",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mekong",
+   "latest": true,
+   "checked": "2026-11-19"
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "payoff",
+  "sec": 4.0,
+  "words": "China holds the *tap*",
+  "tag": "Mekong",
+  "angle": "question",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "JPP3swF5s7k",
+    "views": 805227,
+    "what": "the plan's demand video: the river drawn on a map with China at the top and the downstream countries below"
+   }
+  ],
+  "pattern": "a river traced in bright blue on a plain map with the upstream country lit; ours puts a giant tap on the Mekong inside China on our vintage map"
+ },
+ "narrator": "bm_george",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Why does China hold the tap of the Mekong?",
+   "events": {
+    "why": {
+     "word": "Why"
+    },
+    "china": {
+     "word": "China"
+    },
+    "tap": {
+     "word": "tap"
+    },
+    "mekong": {
+     "word": "Mekong"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "on the map: the whole Mekong from Tibet to the sea, a giant tap fixed on it inside China",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "tap",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "why",
+      "what": "the river shimmers from the plateau to the sea"
+     },
+     {
+      "at": "china",
+      "what": "China lights up in its flag"
+     },
+     {
+      "at": "tap",
+      "what": "the giant tap on the river inside China turns"
+     },
+     {
+      "at": "mekong",
+      "what": "drops fall from the tap into the river, MEKONG on it"
+     }
+    ],
+    "things": [
+     "mekong river",
+     "giant tap",
+     "chinese flag",
+     "water drops"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "tap"
+    }
+   ]
+  },
+  {
+   "id": "source",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "The Mekong starts as melting snow high on the Tibetan Plateau, inside China, far from any sea.",
+   "events": {
+    "starts": {
+     "word": "starts"
+    },
+    "melting": {
+     "word": "melting"
+    },
+    "snow": {
+     "word": "snow"
+    },
+    "tibetan": {
+     "word": "Tibetan"
+    },
+    "china": {
+     "word": "China"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Source",
+    "place": "on the map: the Tibetan Plateau, snowy peaks around the river's source",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "snow",
+      "size": "close"
+     },
+     {
+      "at": "china",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "starts",
+      "what": "a pin drops on the source"
+     },
+     {
+      "at": "melting",
+      "what": "snowy peaks rise around it"
+     },
+     {
+      "at": "snow",
+      "what": "drips run off the snow into a thin blue line"
+     },
+     {
+      "at": "tibetan",
+      "what": "TIBETAN PLATEAU writes on"
+     },
+     {
+      "at": "china",
+      "what": "China's border traces round the source"
+     }
+    ],
+    "things": [
+     "snow peaks",
+     "source pin",
+     "first trickle"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "starts"
+    }
+   ]
+  },
+  {
+   "id": "length",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Starting there, it runs an estimated {fact1} down to the South China Sea.",
+   "events": {
+    "there": {
+     "word": "there"
+    },
+    "runs": {
+     "word": "runs"
+    },
+    "estimated": {
+     "word": "estimated"
+    },
+    "down": {
+     "word": "down"
+    },
+    "south": {
+     "word": "South"
+    },
+    "sea": {
+     "word": "Sea"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Length",
+    "place": "on the map: the river drawing itself south from the plateau to the sea, a distance sign following its tip",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "runs",
+      "size": "medium"
+     },
+     {
+      "sec": 2.5,
+      "size": "medium"
+     },
+     {
+      "at": "down",
+      "size": "wide"
+     },
+     {
+      "at": "sea",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "there",
+      "what": "the camera starts down from the source"
+     },
+     {
+      "at": "runs",
+      "what": "the river draws itself south"
+     },
+     {
+      "at": "estimated",
+      "what": "a distance sign counts up beside the tip"
+     },
+     {
+      "at": "down",
+      "what": "the camera pulls back as it winds south"
+     },
+     {
+      "at": "south",
+      "what": "the river reaches the coast"
+     },
+     {
+      "at": "sea",
+      "what": "SOUTH CHINA SEA writes on the water"
+     }
+    ],
+    "things": [
+     "river line",
+     "distance sign",
+     "coast"
+    ],
+    "fig": {
+     "len": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "scribble",
+     "at": "runs"
+    }
+   ]
+  },
+  {
+   "id": "countries",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Follow it, and it flows through {fact2} countries: China, Myanmar, Laos, Thailand, Cambodia and Vietnam.",
+   "events": {
+    "follow": {
+     "word": "Follow"
+    },
+    "flows": {
+     "word": "flows"
+    },
+    "china": {
+     "word": "China"
+    },
+    "myanmar": {
+     "word": "Myanmar"
+    },
+    "laos": {
+     "word": "Laos"
+    },
+    "thailand": {
+     "word": "Thailand"
+    },
+    "cambodia": {
+     "word": "Cambodia"
+    },
+    "vietnam": {
+     "word": "Vietnam"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Countries",
+    "place": "on the map: a small boat floating down the Mekong past each country it touches",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "laos",
+      "size": "medium"
+     },
+     {
+      "at": "vietnam",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "follow",
+      "what": "a small boat sets off from the top of the river"
+     },
+     {
+      "at": "flows",
+      "what": "a counter sign shows the countries"
+     },
+     {
+      "at": "china",
+      "what": "China fills with its flag as the boat passes"
+     },
+     {
+      "at": "myanmar",
+      "what": "Myanmar fills with its flag"
+     },
+     {
+      "at": "laos",
+      "what": "Laos fills with its flag"
+     },
+     {
+      "at": "thailand",
+      "what": "Thailand fills with its flag"
+     },
+     {
+      "at": "cambodia",
+      "what": "Cambodia fills with its flag"
+     },
+     {
+      "at": "vietnam",
+      "what": "Vietnam fills with its flag as the boat reaches it"
+     }
+    ],
+    "things": [
+     "boat",
+     "six flags",
+     "counter sign"
+    ],
+    "fig": {
+     "n": "{fact2}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "china"
+    },
+    {
+     "kind": "pin",
+     "at": "vietnam"
+    }
+   ]
+  },
+  {
+   "id": "triangle",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Halfway down, it marks the border where Myanmar, Laos and Thailand meet.",
+   "events": {
+    "halfway": {
+     "word": "Halfway"
+    },
+    "border": {
+     "word": "border"
+    },
+    "myanmar": {
+     "word": "Myanmar"
+    },
+    "laos": {
+     "word": "Laos"
+    },
+    "thailand": {
+     "word": "Thailand"
+    },
+    "meet": {
+     "word": "meet"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Triangle",
+    "place": "on the map: the Golden Triangle, where the river is the border of three countries",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "border",
+      "size": "close"
+     },
+     {
+      "at": "meet",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "halfway",
+      "what": "the camera dives onto the bend of the river"
+     },
+     {
+      "at": "border",
+      "what": "the river glows as a border line"
+     },
+     {
+      "at": "myanmar",
+      "what": "Myanmar's flag plants on its bank"
+     },
+     {
+      "at": "laos",
+      "what": "Laos's flag plants on its bank"
+     },
+     {
+      "at": "thailand",
+      "what": "Thailand's flag plants on its bank"
+     },
+     {
+      "at": "meet",
+      "what": "a marker stone rises where the three meet"
+     }
+    ],
+    "things": [
+     "border river",
+     "three planted flags",
+     "marker stone"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "meet"
+    }
+   ]
+  },
+  {
+   "id": "vientiane",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Further down, it becomes the border between Laos and Thailand, flowing right past Vientiane, the capital of Laos.",
+   "events": {
+    "further": {
+     "word": "Further"
+    },
+    "border": {
+     "word": "border"
+    },
+    "laos": {
+     "word": "Laos"
+    },
+    "thailand": {
+     "word": "Thailand"
+    },
+    "flowing": {
+     "word": "flowing"
+    },
+    "vientiane": {
+     "word": "Vientiane"
+    },
+    "capital": {
+     "word": "capital"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Vientiane",
+    "place": "on the map: the middle Mekong, the river as the line between Laos and Thailand, Vientiane on its bank",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "border",
+      "size": "medium"
+     },
+     {
+      "at": "vientiane",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "further",
+      "what": "the camera glides down the river"
+     },
+     {
+      "at": "border",
+      "what": "a dashed border line runs along the river"
+     },
+     {
+      "at": "laos",
+      "what": "Laos fills on the north bank"
+     },
+     {
+      "at": "thailand",
+      "what": "Thailand fills on the south bank"
+     },
+     {
+      "at": "flowing",
+      "what": "a boat drifts down the border"
+     },
+     {
+      "at": "vientiane",
+      "what": "a pin drops on Vientiane"
+     },
+     {
+      "at": "capital",
+      "what": "a capital star stamps on the city and VIENTIANE writes on"
+     }
+    ],
+    "things": [
+     "border river",
+     "boat",
+     "capital star",
+     "city pin"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "vientiane"
+    }
+   ]
+  },
+  {
+   "id": "delta",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "At its mouth in Vietnam, it fans out into a delta of rice fields and fishing boats.",
+   "events": {
+    "mouth": {
+     "word": "mouth"
+    },
+    "vietnam": {
+     "word": "Vietnam"
+    },
+    "fans": {
+     "word": "fans"
+    },
+    "delta": {
+     "word": "delta"
+    },
+    "rice": {
+     "word": "rice"
+    },
+    "boats": {
+     "word": "boats"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Delta",
+    "place": "on the map: the Mekong Delta in southern Vietnam, the river splitting into many arms",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "fans",
+      "size": "close"
+     },
+     {
+      "at": "boats",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "mouth",
+      "what": "the camera lands on the river's mouth"
+     },
+     {
+      "at": "vietnam",
+      "what": "Vietnam's flag fills the land"
+     },
+     {
+      "at": "fans",
+      "what": "the river splits into arms toward the sea"
+     },
+     {
+      "at": "delta",
+      "what": "MEKONG DELTA writes on"
+     },
+     {
+      "at": "rice",
+      "what": "green rice fields stripe the land"
+     },
+     {
+      "at": "boats",
+      "what": "fishing boats rock on the arms"
+     }
+    ],
+    "things": [
+     "delta arms",
+     "rice fields",
+     "fishing boats"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "delta"
+    }
+   ]
+  },
+  {
+   "id": "fishers",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Along the lower river, {fact6} rural people fish its wild catch, and the river's yearly rise and fall decides how much they land.",
+   "events": {
+    "along": {
+     "word": "Along"
+    },
+    "lower": {
+     "word": "lower"
+    },
+    "rural": {
+     "word": "rural"
+    },
+    "fish": {
+     "word": "fish"
+    },
+    "yearly": {
+     "word": "yearly"
+    },
+    "rise": {
+     "word": "rise"
+    },
+    "fall": {
+     "word": "fall"
+    },
+    "land": {
+     "word": "land"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Fishers",
+    "place": "on the map: the lower Mekong through Cambodia and Laos, small fishers with nets on its banks",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "fish",
+      "size": "close"
+     },
+     {
+      "at": "fall",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "along",
+      "what": "the camera follows the lower river north"
+     },
+     {
+      "at": "lower",
+      "what": "small fishing boats appear along it"
+     },
+     {
+      "at": "rural",
+      "what": "a sign on the bank counts the people"
+     },
+     {
+      "at": "fish",
+      "what": "nets are cast into the water"
+     },
+     {
+      "at": "yearly",
+      "what": "the river swells"
+     },
+     {
+      "at": "rise",
+      "what": "the water rises over its banks"
+     },
+     {
+      "at": "fall",
+      "what": "the water falls back"
+     },
+     {
+      "at": "land",
+      "what": "the nets come up full of fish"
+     }
+    ],
+    "things": [
+     "fishers",
+     "nets",
+     "river banks",
+     "people sign"
+    ],
+    "fig": {
+     "people": "{fact6}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "rural"
+    }
+   ]
+  },
+  {
+   "id": "question",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "So who decides how much water flows down to all of them, and when?",
+   "events": {
+    "who": {
+     "word": "who"
+    },
+    "decides": {
+     "word": "decides"
+    },
+    "water": {
+     "word": "water"
+    },
+    "down": {
+     "word": "down"
+    },
+    "all": {
+     "word": "all"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Question",
+    "place": "on the map: the whole river again, the downstream countries waiting",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "water",
+      "size": "wide"
+     },
+     {
+      "at": "all",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "who",
+      "what": "a question mark pops over the river"
+     },
+     {
+      "at": "decides",
+      "what": "the camera pulls back over the whole river"
+     },
+     {
+      "at": "water",
+      "what": "blue drops pulse along the river"
+     },
+     {
+      "at": "down",
+      "what": "the drops run down the river"
+     },
+     {
+      "at": "all",
+      "what": "five downstream countries pulse"
+     }
+    ],
+    "things": [
+     "question mark",
+     "river",
+     "water drops"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "who"
+    }
+   ]
+  },
+  {
+   "id": "share",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "China adds only about {fact5} of the river's water. Most of the rest falls as rain over Laos, Thailand and Cambodia.",
+   "events": {
+    "china": {
+     "word": "China"
+    },
+    "only": {
+     "word": "only"
+    },
+    "water": {
+     "word": "water"
+    },
+    "rest": {
+     "word": "rest"
+    },
+    "rain": {
+     "word": "rain"
+    },
+    "laos": {
+     "word": "Laos"
+    },
+    "thailand": {
+     "word": "Thailand"
+    },
+    "cambodia": {
+     "word": "Cambodia"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Share",
+    "place": "on the map: rain clouds over the lower basin, a jar of the river's water split by where it comes from",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "sec": 1.8,
+      "size": "medium"
+     },
+     {
+      "at": "rest",
+      "size": "wide"
+     },
+     {
+      "at": "cambodia",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "china",
+      "what": "a small share pours in from China"
+     },
+     {
+      "at": "only",
+      "what": "a sign shows China's share"
+     },
+     {
+      "at": "water",
+      "what": "the river's stretch in China glows"
+     },
+     {
+      "at": "rest",
+      "what": "rain clouds roll in over the south"
+     },
+     {
+      "at": "rain",
+      "what": "rain falls into the river"
+     },
+     {
+      "at": "laos",
+      "what": "Laos glows under the rain"
+     },
+     {
+      "at": "thailand",
+      "what": "Thailand glows under the rain"
+     },
+     {
+      "at": "cambodia",
+      "what": "Cambodia glows under the rain"
+     }
+    ],
+    "things": [
+     "share sign",
+     "rain clouds",
+     "rain"
+    ],
+    "fig": {
+     "share": "{fact5}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "only"
+    }
+   ]
+  },
+  {
+   "id": "gorges",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "But China sits upstream, where the young river drops through deep, narrow gorges in Yunnan.",
+   "events": {
+    "but": {
+     "word": "But"
+    },
+    "upstream": {
+     "word": "upstream"
+    },
+    "drops": {
+     "word": "drops"
+    },
+    "deep": {
+     "word": "deep"
+    },
+    "gorges": {
+     "word": "gorges"
+    },
+    "yunnan": {
+     "word": "Yunnan"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Gorges",
+    "place": "on the map: the upper Mekong in Yunnan, deep gorges between mountain ridges",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "upstream",
+      "size": "medium"
+     },
+     {
+      "at": "gorges",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "but",
+      "what": "the camera flies back north up the river"
+     },
+     {
+      "at": "upstream",
+      "what": "an arrow points up the river to China"
+     },
+     {
+      "at": "drops",
+      "what": "the river steps down through the mountains"
+     },
+     {
+      "at": "deep",
+      "what": "ridges rise on both sides"
+     },
+     {
+      "at": "gorges",
+      "what": "the gorges darken"
+     },
+     {
+      "at": "yunnan",
+      "what": "YUNNAN writes on"
+     }
+    ],
+    "things": [
+     "ridges",
+     "gorges",
+     "upstream arrow"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "upstream"
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "And there, {fact4} of the {fact3} big dams on the main river stand in a row, holding the water first.",
+   "events": {
+    "there": {
+     "word": "there"
+    },
+    "big": {
+     "word": "big"
+    },
+    "dams": {
+     "word": "dams"
+    },
+    "main": {
+     "word": "main"
+    },
+    "row": {
+     "word": "row"
+    },
+    "holding": {
+     "word": "holding"
+    },
+    "first": {
+     "word": "first"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Payoff",
+    "place": "on the map: a staircase of dams on the river in China, two more far downstream",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "dams",
+      "size": "medium"
+     },
+     {
+      "at": "row",
+      "size": "medium"
+     },
+     {
+      "at": "first",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "there",
+      "what": "dams start rising one after another down the gorges as a counter sign counts China's dams against all"
+     },
+     {
+      "at": "big",
+      "what": "the dams keep rising across the river"
+     },
+     {
+      "at": "dams",
+      "what": "the staircase of dams fills the gorges"
+     },
+     {
+      "at": "main",
+      "what": "the counter lands"
+     },
+     {
+      "at": "row",
+      "what": "two dams rise far downstream"
+     },
+     {
+      "at": "holding",
+      "what": "water backs up behind the dams"
+     },
+     {
+      "at": "first",
+      "what": "the downstream river runs thin"
+     }
+    ],
+    "things": [
+     "dam staircase",
+     "counter sign",
+     "held water"
+    ],
+    "fig": {
+     "cn": "{fact4}",
+     "all": "{fact3}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "dams"
+    },
+    {
+     "kind": "chime",
+     "at": "first"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "Upstream or downstream: which country would you rather be? Follow the river back to where it starts, and ask again:",
+   "events": {
+    "upstream": {
+     "word": "Upstream"
+    },
+    "downstream": {
+     "word": "downstream"
+    },
+    "rather": {
+     "word": "rather"
+    },
+    "follow": {
+     "word": "Follow"
+    },
+    "back": {
+     "word": "back"
+    },
+    "starts": {
+     "word": "starts"
+    },
+    "again": {
+     "word": "again"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Loop",
+    "place": "on the map: the whole river once more, the tap in China as the hook opens",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "back",
+      "size": "wide"
+     },
+     {
+      "at": "again",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "upstream",
+      "what": "an UPSTREAM sign pops up in China"
+     },
+     {
+      "at": "downstream",
+      "what": "a DOWNSTREAM sign pops up on the lower river"
+     },
+     {
+      "at": "rather",
+      "what": "the two signs bob in turn"
+     },
+     {
+      "at": "follow",
+      "what": "the signs fold and a boat runs back up the river"
+     },
+     {
+      "at": "back",
+      "what": "the camera pulls out to the whole river"
+     },
+     {
+      "at": "starts",
+      "what": "the source glows"
+     },
+     {
+      "at": "again",
+      "what": "the tap lands on the river as in the first frame"
+     }
+    ],
+    "things": [
+     "upstream sign",
+     "downstream sign",
+     "tap"
+    ]
+   }
+  }
+ ]
+}
