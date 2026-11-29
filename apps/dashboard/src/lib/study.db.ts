@@ -1,3 +1,4 @@
+import { currentChannel } from "./channel-scope";
 import { dispatchWorkflow } from "./dispatch";
 import { prisma } from "./prisma";
 import { type Study, type StudyCreate, StudyReportSchema, bestMatch } from "./study";
@@ -47,7 +48,9 @@ export async function addStudy(s: StudyCreate): Promise<Study | { error: string 
     matchedBy = videoId ? "auto" : null;
   }
   const row = await prisma.study.create({
-    data: { url: s.url, youtubeId, title: meta?.title ?? null, channel: meta?.channel ?? null, note: s.note ?? null, videoId, matchedBy },
+    // channelId set here: `channel` (their channel's name) makes the scoped client think one was given,
+    // so every study used to land on the default channel instead of the one in the switcher
+    data: { url: s.url, youtubeId, title: meta?.title ?? null, channel: meta?.channel ?? null, note: s.note ?? null, videoId, matchedBy, channelId: await currentChannel() },
     include: { video: { select: { title: true } } },
   });
   // watch it now rather than at the next scheduled run; without the token the schedule picks it up
