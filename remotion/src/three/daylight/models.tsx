@@ -391,7 +391,7 @@ export const Well: React.FC<{ f: number; depth?: number }> = ({ f, depth = 9 }) 
 
 // ---- the village ---------------------------------------------------------------------------------
 
-const Tree: React.FC<{ at: V3; s?: number; seed: string }> = ({ at, s = 1, seed }) => {
+export const Tree: React.FC<{ at: V3; s?: number; seed: string }> = ({ at, s = 1, seed }) => {
   const bark = useMemo(() => new THREE.MeshStandardMaterial({ map: barkMap(), roughness: 0.95 }), []);
   const leaf = useMemo(() => new THREE.MeshStandardMaterial({ map: leafMap(), roughness: 0.8, color: "#9fb07a" }), []);
   return (

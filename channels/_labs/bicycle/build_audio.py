@@ -1,0 +1,132 @@
+"""'How the Bicycle Was Actually Invented' (Kaise Chalta Hai, made by hand 2026-11-29): voice, timing and sound.
+
+One bicycle rides down a country lane and turns into each next version on the line that names it. No music, no
+whooshes (owner, 2026-11-29): wheels on gravel at the bike's speed, the wooden bike's rattle, the chain's buzz,
+the penny-farthing's near-fall, the tyre's hiss, a bell at the end.
+Writes remotion/public/labs/bicycle/audio.wav and remotion/src/labs/bicycle/timing.json.
+
+Run: E:/venvs/fsb-py312/Scripts/python.exe channels/_labs/bicycle/build_audio.py
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(HERE.parent / "hindi-engineering-3d"))
+from renderer.engine import audio  # noqa: E402
+from build_audio import bird, speak, wind  # noqa: E402
+
+FPS = 30
+PRE, POST = 0.2, 0.35
+LINES = [
+    ("hook", 4.2, "पहली साइकिल में न पैडल थे, न चेन। तो आज वाली साइकिल बनी कैसे?"),
+    ("drais", 4.5, "अठारह सौ सत्रह में जर्मनी में बनी ये लकड़ी की मशीन, पैरों से ज़मीन पर धक्का देकर चलती थी।"),
+    ("bone", 4.5, "फिर आगे के पहिये में सीधे पैडल लगे। पर पैडल का एक चक्कर, तो पहिये का भी बस एक चक्कर।"),
+    ("penny", 5.5, "तेज़ जाना है, तो पहिया बड़ा करो! आगे का पहिया इतना बड़ा हुआ, कि ज़रा सा झटका, और सवार सीधा आगे गिरता।"),
+    ("chain", 4.2, "फिर अठारह सौ पचासी में आया असली हल, चेन। आगे बड़ा गियर, पीछे छोटा।"),
+    ("gears", 4.5, "पैडल का एक चक्कर, और पीछे का पहिया कई चक्कर। छोटे पहिये, फिर भी तेज़ रफ़्तार।"),
+    ("tyre", 3.8, "फिर अठारह सौ अट्ठासी में हवा भरे टायर आए, और झटके गायब।"),
+    ("payoff", 3.6, "यानी आज की साइकिल, असल में वही पुरानी डिज़ाइन है!"),
+]
+# the bicycle's version through the story (0 running machine, 1 boneshaker, 2 penny-farthing, 3 safety, 4 today)
+MORPH = {"hook": (4, 0, 0.78, 1.0), "drais": (0, 0, 0, 1), "bone": (0, 1, 0.0, 0.25), "penny": (1, 2, 0.05, 0.35),
+         "chain": (2, 3, 0.1, 0.45), "gears": (3, 3, 0, 1), "tyre": (3, 4, 0.2, 0.6), "payoff": (4, 4, 0, 1)}
+SPEED = [1.7, 2.3, 3.0, 3.4, 3.8]   # metres a second per version
+
+
+def smooth(t: float) -> float:
+    t = min(1.0, max(0.0, t))
+    return t * t * (3 - 2 * t)
+
+
+def stage(timing: list[dict], f: float) -> float:
+    for tm in timing:
+        if f < tm["from"] + tm["frames"] or tm is timing[-1]:
+            a, b, u0, u1 = MORPH[tm["id"]]
+            u = (f - tm["from"]) / tm["frames"]
+            return a + (b - a) * smooth((u - u0) / max(1e-6, u1 - u0))
+    return 4.0
+
+
+def speed(s: float) -> float:
+    i = min(3, int(s))
+    return SPEED[i] + (SPEED[i + 1] - SPEED[i]) * (s - i)
+
+
+def noise(rng: np.random.Generator, dur: float) -> np.ndarray:
+    return rng.standard_normal(int(round(dur * audio.SR)))
+
+
+def main() -> None:
+    voices = [speak(text) for _, _, text in LINES]
+    t, timing = 0.0, []
+    for (lid, mn, _), v in zip(LINES, voices):
+        dur = max(mn, PRE + len(v) / audio.SR + POST)
+        frames = int(round(dur * FPS))
+        timing.append({"id": lid, "from": int(round(t * FPS)), "frames": frames, "voiceAt": round(t + PRE, 3), "voiceSec": round(len(v) / audio.SR, 3)})
+        t += frames / FPS
+    total = t
+    mix = audio.Mixer(total + 0.1, seed=20261131)
+    n = mix.n
+    rng = mix.rng
+    for tm, v in zip(timing, voices):
+        mix.place_out(v * 0.95, tm["voiceAt"])
+    by = {tm["id"]: tm for tm in timing}
+    at = lambda lid, u: (by[lid]["from"] + u * by[lid]["frames"]) / FPS   # noqa: E731
+    # per-sample version and speed
+    tt = np.arange(n) / audio.SR
+    s = np.array([stage(timing, x * FPS) for x in tt[:: audio.SR // 100]])
+    s = np.interp(tt, tt[:: audio.SR // 100][: len(s)], s)
+    v = np.array([speed(x) for x in s[:: audio.SR // 100]])
+    v = np.interp(tt, tt[:: audio.SR // 100][: len(v)], v)
+    # wheels on the gravel lane: louder and brighter with speed; iron-banded wooden wheels rattle more
+    roll = audio.lp(rng.standard_normal(n), 900) * 0.5 + audio.lp(audio.hp(rng.standard_normal(n), 1500), 5000) * 0.12
+    wood = np.clip(1.6 - s, 0, 1)
+    mix.add_bed(roll * (0.12 + 0.05 * v) * (1 + 0.8 * wood))
+    rattle = audio.lp(audio.hp(rng.standard_normal(n), 600), 3000) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 7 * tt)))
+    mix.add_bed(rattle * 0.06 * wood)
+    # the chain: a soft buzz at the links' rate once the chain is on
+    chain = np.clip((s - 2.4) / 0.6, 0, 1)
+    buzz = audio.lp(audio.hp(rng.standard_normal(n), 2500), 7000) * (0.6 + 0.4 * np.sin(2 * np.pi * 21 * tt))
+    mix.add_bed(buzz * 0.05 * chain)
+    # outdoors
+    mix.place_out(wind(rng, total) , 0, 0.12)
+    for x in (1.0, at("drais", 0.5), at("gears", 0.6), at("payoff", 0.3)):
+        mix.place_out(bird(rng), x, 0.05, rng.uniform(-0.6, 0.6))
+    # the morphs: a soft creak and click as each version forms
+    for lid in ("bone", "penny", "chain", "tyre"):
+        a, b, u0, u1 = MORPH[lid]
+        mix.place_out(audio.sfx_creak(rng, 0.5), at(lid, u0 + 0.05), 0.18)
+        mix.place_out(audio.sfx_tick(rng), at(lid, u1), 0.3)
+    a, b, u0, u1 = MORPH["hook"]
+    mix.place_out(audio.sfx_swell(rng, 1.0), at("hook", u0 - 0.05), 0.2)
+    # the penny-farthing pitches forward: a jolt and a thud as it slams back
+    mix.place_out(audio.sfx_thud(rng), at("penny", 0.58), 0.5)
+    mix.place_out(audio.sfx_thud(rng), at("penny", 0.9), 0.35)
+    # air into the tyre, then the bell at the end
+    hiss = audio.lp(audio.hp(noise(rng, 1.2), 2000), 8000)
+    hiss *= np.minimum(1, np.arange(len(hiss)) / (0.1 * audio.SR)) * np.linspace(1, 0.4, len(hiss))
+    mix.place_out(hiss, at("tyre", 0.22), 0.22)
+    mix.place_out(audio.sfx_ding(2093.0, 1.2), at("payoff", 0.55), 0.22)
+    mix.place_out(audio.sfx_ding(2093.0, 1.2), at("payoff", 0.62), 0.18)
+    out = ROOT / "remotion" / "public" / "labs" / "bicycle"
+    out.mkdir(parents=True, exist_ok=True)
+    mix.write_wav(out / "audio.wav")
+    pk, mean = mix.levels()
+    dst = ROOT / "remotion" / "src" / "labs" / "bicycle"
+    dst.mkdir(parents=True, exist_ok=True)
+    (dst / "timing.json").write_text(json.dumps({"fps": FPS, "total": int(round(total * FPS)), "lines": timing,
+                                                 "morph": MORPH, "speed": SPEED}, indent=2), encoding="utf-8")
+    print(f"total {total:.2f}s, peak {pk:.1f} dB, mean {mean:.1f} dB")
+    for tm in timing:
+        print(tm)
+
+
+if __name__ == "__main__":
+    main()

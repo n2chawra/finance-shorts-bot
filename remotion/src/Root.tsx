@@ -35,6 +35,7 @@ import { DisasterAvatar, DisasterBanner } from "./sheets/DisasterBrand";
 import { KchAvatar, KchBanner } from "./sheets/KchBrand";
 import { DisasterKitDemo } from "./disaster/Demo";
 import { HANDPUMP_SAMPLE, HandPumpSample } from "./labs/handpump/HandPumpSample";
+import { BICYCLE_INVENTION, BicycleInvention } from "./labs/bicycle/BicycleInvention";
 
 export const Root: React.FC = () => (
   <>
@@ -81,6 +82,7 @@ export const Root: React.FC = () => (
     <Composition id="Tech3DDemo2" component={Tech3DDemo2} {...TECH3D_DEMO2} />
     {/* labs: a realistic daylight 3D sample for a possible Hindi engineering niche (no channel uses it) */}
     <Composition id="HandPumpSample" component={HandPumpSample} {...HANDPUMP_SAMPLE} />
+    <Composition id="BicycleInvention" component={BicycleInvention} {...BICYCLE_INVENTION} />
     <Composition id="Disaster3DDemo" component={Disaster3DDemo} {...DISASTER3D_DEMO} />
     <Composition id="Operation3DDemo" component={Operation3DDemo} {...OPERATION3D_DEMO} />
     <Thumb3DDemos />

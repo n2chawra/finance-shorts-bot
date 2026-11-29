@@ -83,11 +83,13 @@ export const DayStage: React.FC<{
   bokeh?: number;
   /** canvas size (an inset); default the composition's */
   size?: [number, number];
-}> = ({ children, overlay, shadowBox = 6, shadowAt = [0, 0, 0], fog = { near: 25, far: 90 }, under = false, ao = 1, fogColor, focus = null, bokeh = 3, size }) => {
+  /** the sun's direction for this video (each video its own light); default low behind-left */
+  sun?: V3;
+}> = ({ children, overlay, shadowBox = 6, shadowAt = [0, 0, 0], fog = { near: 25, far: 90 }, under = false, ao = 1, fogColor, focus = null, bokeh = 3, size, sun = SUN }) => {
   const cfg = useVideoConfig();
   const [width, height] = size ?? [cfg.width, cfg.height];
   useCurrentFrame();
-  const sunPos: V3 = [shadowAt[0] + SUN[0] * 0.4, shadowAt[1] + SUN[1] * 0.4, shadowAt[2] + SUN[2] * 0.4];
+  const sunPos: V3 = [shadowAt[0] + sun[0] * 0.4, shadowAt[1] + sun[1] * 0.4, shadowAt[2] + sun[2] * 0.4];
   return (
     <AbsoluteFill style={{ background: "#9cc3e6" }}>
       <ThreeCanvas
