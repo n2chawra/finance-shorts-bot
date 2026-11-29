@@ -8,7 +8,7 @@ import React, { useLayoutEffect, useMemo, useRef } from "react";
 import { RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
 import { glow, mat, xray } from "./Proc";
-import { TECH } from "./core";
+import { rnd, TECH } from "./core";
 
 type Group = React.JSX.IntrinsicElements["group"];
 
@@ -66,6 +66,8 @@ export type MaglevTrainProps = Group & {
   noseLen?: number;
   /** window light 0..1 */
   lit?: number;
+  /** false: only the bogies (magnets and tyres) are drawn, for close looks at the walls through the train */
+  body?: boolean;
 };
 
 const Tyre: React.FC<{ x: number; z: number; y: number; spin: number }> = ({ x, z, y, spin }) => (
@@ -107,7 +109,7 @@ const Bogie: React.FC<{ x: number; base: number; gear: number; spin: number; mag
 };
 
 /** A maglev train: the front car's nose tip at x = 0 pointing +x, `cars` cars behind it. */
-export const MaglevTrain: React.FC<MaglevTrainProps> = ({ cars = 3, lift = 0, gear = 1, spin = 0, ghost = 0, magnets = 0.3, noseLen = 1.7, lit = 0.6, ...g }) => {
+export const MaglevTrain: React.FC<MaglevTrainProps> = ({ cars = 3, lift = 0, gear = 1, spin = 0, ghost = 0, magnets = 0.3, noseLen = 1.7, lit = 0.6, body: showBody = true, ...g }) => {
   const base = maglevBase(lift);
   const { w, h, car } = MAGLEV;
   const cy = base + h / 2;
@@ -136,7 +138,7 @@ export const MaglevTrain: React.FC<MaglevTrainProps> = ({ cars = 3, lift = 0, ge
   const bogies = maglevBogies(cars, noseLen);
   return (
     <group {...g}>
-      {Array.from({ length: cars }, (_, i) => {
+      {showBody && Array.from({ length: cars }, (_, i) => {
         const cx = -noseLen - car / 2 - i * (car + 0.08);
         return (
           <group key={i}>
@@ -246,7 +248,9 @@ export const Guideway: React.FC<GuidewayProps> = ({ length = 30, see = 0, lev, p
   };
   const s = Math.round(Math.min(1, Math.max(0, see)) * 10) / 10;
   const concrete = mat("clay", "#8d9096", { roughness: 0.9 });
-  const face = s > 0 ? mat("glass", "#9fc6e0", { opacity: 0.85 - 0.7 * s }) : concrete;
+  // behind glass faces the wall goes dark, so the coils read against it
+  const wallBody = s > 0 ? mat("clay", s > 0.5 ? "#1c2330" : "#4a4f58", { roughness: 0.9 }) : concrete;
+  const face = s > 0 ? mat("glass", "#9fc6e0", { opacity: 0.6 - 0.5 * s }) : concrete;
   return (
     <group {...g}>
       {/* floor slab */}
@@ -261,7 +265,7 @@ export const Guideway: React.FC<GuidewayProps> = ({ length = 30, see = 0, lev, p
         return (
           <group key={side}>
             {/* the wall: outer concrete body, an inner face (glass when `see`) */}
-            <mesh position={[0, wallH / 2, side * (inner / 2 + wallT * 0.6)]} material={concrete} castShadow receiveShadow>
+            <mesh position={[0, wallH / 2, side * (inner / 2 + wallT * 0.6)]} material={wallBody} castShadow receiveShadow>
               <boxGeometry args={[length, wallH, wallT * 0.8]} />
             </mesh>
             <mesh position={[0, wallH / 2, zi + side * 0.025]} material={face} receiveShadow>
@@ -270,6 +274,12 @@ export const Guideway: React.FC<GuidewayProps> = ({ length = 30, see = 0, lev, p
             <mesh position={[0, wallH + 0.03, side * (inner / 2 + wallT / 2)]} material={mat("clay", "#a4a7ad")}>
               <boxGeometry args={[length, 0.06, wallT + 0.04]} />
             </mesh>
+            {/* panel joints on the wall's outer face and top, every three coil steps */}
+            {xs.filter((_, i) => i % 3 === 0).map((x) => (
+              <mesh key={`j${x}`} position={[x - spacing / 2, wallH / 2, side * (inner / 2 + wallT + 0.003)]} material={mat("clay", "#55585e")}>
+                <boxGeometry args={[0.03, wallH * 0.98, 0.01]} />
+              </mesh>
+            ))}
             {coils && (
               <group>
                 <Rings xs={xs} y={levY[0]} z={zi + side * 0.06} r={0.1} tube={0.018} sides={16} tone={levTone} />
@@ -288,3 +298,49 @@ export const Guideway: React.FC<GuidewayProps> = ({ length = 30, see = 0, lev, p
     </group>
   );
 };
+
+/** A night sky: seeded stars on a dome (unfogged), and dark hills on the horizon with a few lights. */
+export const NightSky: React.FC<{ cx: number; f: number }> = ({ cx, f }) => {
+  const ref = useRef<THREE.InstancedMesh>(null);
+  const n = 420;
+  const material = useMemo(() => new THREE.MeshBasicMaterial({ color: "#ffffff", fog: false, toneMapped: false }), []);
+  const geo = useMemo(() => new THREE.SphereGeometry(0.09, 6, 6), []);
+  const tmp = useMemo(() => new THREE.Object3D(), []);
+  const col = useMemo(() => new THREE.Color(), []);
+  useLayoutEffect(() => {
+    const m = ref.current;
+    if (!m) return;
+    for (let i = 0; i < n; i++) {
+      const a = rnd("sky", i) * Math.PI * 2, e = 0.05 + rnd("sky", i + n) ** 0.7 * 1.3;
+      const r = 60;
+      tmp.position.set(cx + r * Math.cos(a) * Math.cos(e), r * Math.sin(e) - 2, r * Math.sin(a) * Math.cos(e));
+      const s = 0.6 + rnd("sky", i + 2 * n) * 1.6;
+      tmp.scale.setScalar(s);
+      tmp.updateMatrix();
+      m.setMatrixAt(i, tmp.matrix);
+      const tw = 0.6 + 0.4 * Math.sin(f * 0.07 + i);
+      const b = (0.5 + rnd("sky", i + 3 * n) * 1.3) * tw;
+      col.setRGB(b * 0.9, b * 0.95, b);
+      m.setColorAt(i, col);
+    }
+    m.instanceMatrix.needsUpdate = true;
+    if (m.instanceColor) m.instanceColor.needsUpdate = true;
+  });
+  const base = Math.round(cx / 20) * 20;
+  return (
+    <group>
+      <instancedMesh ref={ref} args={[geo, material, n]} />
+      {Array.from({ length: 18 }, (_, i) => {
+        const x = base - 90 + i * 11 + rnd("hill", i) * 6;
+        const z = (i % 2 ? -1 : 1) * (32 + rnd("hill", i + 30) * 10);
+        const h = 5 + rnd("hill", i + 60) * 7;
+        return (
+          <mesh key={i} position={[x, h / 2 - 0.3, z]} material={glow("#0a1222", 1)}>
+            <coneGeometry args={[9 + rnd("hill", i + 90) * 5, h, 6]} />
+          </mesh>
+        );
+      })}
+    </group>
+  );
+};
+

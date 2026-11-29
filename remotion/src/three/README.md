@@ -187,11 +187,11 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
 8e. **Maglev** — `Maglev.tsx` (2026-11-30, for v-20261130-21): `MaglevTrain` (an SCMaglev-style train, nose tip at
    x = 0 toward +x: a long duck-bill nose, white body with a blue band and lit windows; `cars`, `lift` 0..1 floats it
    up by `MAGLEV.rise`, `gear` 1→0 folds the rubber tyres up into the body, `spin` turns them, `ghost` turns the body
-   to an x-ray shell, `magnets` glows the superconducting magnet boxes on the bogie sides), `Guideway` (the U-shaped
+   to an x-ray shell, `magnets` glows the superconducting magnet boxes on the bogie sides, `body={false}` draws only the bogies), `Guideway` (the U-shaped
    concrete trough: floor slab, two walls with figure-eight levitation loops and square propulsion coils on the inner
    faces as instanced rings; `lev(x)` glows a levitation coil, `pole(x)` lights a propulsion coil red north / blue
-   south; `see` turns the wall faces to glass, `open` leaves the near wall out for a side-on cutaway, `lamps`),
-   `MAGLEV` (the shared dimensions), `maglevBase(lift)`, `maglevBogies(cars)`. An illustration, not to scale.
+   south; `see` turns the wall faces to glass (the wall behind goes dark so the coils read), `open` leaves the near wall out for a side-on cutaway, `lamps`),
+   `NightSky` (unfogged seeded stars and dark horizon hills around `cx`, twinkling with `f`), `MAGLEV` (the shared dimensions), `maglevBase(lift)`, `maglevBogies(cars)`. An illustration, not to scale.
 9. **The cast** — `Character3D` "Byte" (poses `idle | point | pointLeft | shrug | surprised | wave |
    think`, faces, seeded blinks, `talk` ranges).
 
