@@ -228,7 +228,7 @@ to, and the camera. `renderer/timeline/build.py` computes the `maths`, speaks ea
 | Ids | `v-YYYYMMDD-NN` (blocks per channel, `config/id-blocks.json`) | `L-YYYYMMDD-NN` |
 | State | `python -m generator.run state --channel <slug>` | `... state --format long --channel <slug>` |
 
-**Promo Shorts** (owner, 2026-11-25; Disaster Desk): a channel with `channel.json` `cadence.promoOnly` makes every
+**Promo Shorts** (owner, 2026-11-25; Disaster Desk used it until 2026-11-29, no channel now): a channel with `channel.json` `cadence.promoOnly` makes every
 Short a promo of one of its long videos (`cadence.promoShortPerLong`, 2 there): `state.promo.targets`, the plan's
 `promo_of` and the long's `topic.feed_id` (`generator/promo.py`, checked by check-plan); the publisher sends a promo
 only once its long is on YouTube, newest long first, with the long's link in the description, and asks the owner to

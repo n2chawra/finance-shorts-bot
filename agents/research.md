@@ -182,7 +182,7 @@ source that shows it, told in a format; expires in 2–4 days; at most a few a w
 format whose reference video has 5M+ views), `normal`. `breaking` is not used any more. Nothing is
 forced on a video: `trending` topics are offered first and jump the upload queue when taken.
 
-**A promo channel** (`channel.json` `cadence.promoOnly`, owner 2026-11-25: Disaster Desk) makes no Short from the feed:
+**A promo channel** (`channel.json` `cadence.promoOnly`; no channel since Disaster Desk dropped it on 2026-11-29) makes no Short from the feed:
 every Short promotes one of its long videos. Add only long topics there (`"format": "long"`) or to Scout's feed;
 Short-only ideas go nowhere.
 
