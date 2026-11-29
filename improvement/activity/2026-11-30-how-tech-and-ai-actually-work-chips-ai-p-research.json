@@ -1,0 +1,50 @@
+{
+ "agent": "research",
+ "day": "2026-11-30",
+ "startedAt": "2026-11-29T19:09:10Z",
+ "finishedAt": "2026-11-29T19:18:06Z",
+ "summary": "How Tech Works, Monday hooks and retention: viewers leave our Shorts in the last 3 seconds when the last line is a question or a new figure, so I queued an ending challenger. I also added two fix-by-fix invention topics (Kilby's first chip, the bottle-return machine) and rejected four crowded ones.",
+ "decision": "acted",
+ "why": "Our own drop points: Airbus -19.1, cable -11.1, Hoover -10.7, NV1 -8.4 points in the last 3 s, each ending on a question, a line to the viewer or a new figure, while Crossrail's 7-word ending kept 70.6% to the end. Both new topics come from breakouts in the 27 Nov market scan (204,561 views on 1,850 subscribers; 29,030 on 530) with open lanes. The four rejected topics had 8-22 same-story Shorts in the last 7 days.",
+ "findings": [
+  {
+   "title": "Viewers swipe before the loop when the Short ends on a question or a new figure",
+   "detail": "4 of 9 Shorts lost 8-19 points in the last 3 s; Crossrail (7-word statement naming the opening picture) kept 70.6%, the best by 25 points.",
+   "link": "channels/how-tech-and-ai-actually-work-chips-ai-p/research/2026-11-30.md"
+  },
+  {
+   "title": "First-chip Short breaks out at 110x",
+   "detail": "A Hindi Short on the first electronic chip: 204,561 views on 1,850 subscribers in a week; only 9-11 s Kilby clips exist in English.",
+   "link": "https://youtube.com/shorts/IUZ_CRp_c5s"
+  },
+  {
+   "title": "Bottle-return machine Short: 29K on 530 subscribers in under 3 days",
+   "detail": "Reverse-vending explainers are an open lane; TOMRA's own history gives six dated, sourced figures.",
+   "link": "https://youtube.com/shorts/pQ7xWWP9UGA"
+  },
+  {
+   "title": "Claude Code still 2.1.332",
+   "detail": "There are no new models or routine features that affect us.",
+   "link": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md"
+  }
+ ],
+ "changes": [
+  {
+   "title": "Challenger tech-end-on-the-picture",
+   "detail": "Look test (held after the hook): the last line is 8 words or fewer, a statement that names the opening picture, with no question or CTA. It is second among the look tests.",
+   "branch": "agent/research/2026-11-30/how-tech-and-ai-actually-work-chips-ai-p"
+  },
+  {
+   "title": "2 topics added, 4 rejected",
+   "detail": "Added kilby-first-microchip and bottle-return-machine (invention_story). Rejected why-qwerty, rocket-lands-itself, first-computer-bug and phone-listening-study as crowded.",
+   "branch": "agent/research/2026-11-30/how-tech-and-ai-actually-work-chips-ai-p"
+  }
+ ],
+ "nextCheck": "2026-12-01",
+ "links": [
+  {
+   "label": "Report",
+   "url": "channels/how-tech-and-ai-actually-work-chips-ai-p/research/2026-11-30.md"
+  }
+ ]
+}
