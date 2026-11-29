@@ -1,0 +1,990 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 52817,
+ "story": "product_craze_short",
+ "shape": "reveal",
+ "currency": "USD",
+ "style": {
+  "palette": "night",
+  "genre": "dossier",
+  "key": "D",
+  "bpm": 80
+ },
+ "arms": {
+  "length": "30-55",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "shock_number",
+ "cta": "Home gym or gym membership: which would you keep paying for? Comment",
+ "feed_id": "2026-11-28-bowflex-home-gym-boom-short",
+ "facts": [
+  {
+   "label": "Nautilus Inc. net sales, full year 2020",
+   "value": 552.6,
+   "unit": "money_million",
+   "currency": "USD",
+   "as_of": "2020-12-31",
+   "source": "Nautilus",
+   "url": "https://www.sec.gov/Archives/edgar/data/1078207/000107820721000021/ex99112312020.htm",
+   "fixed": true
+  },
+  {
+   "label": "Nautilus Inc. net sales, full year 2019",
+   "value": 309.3,
+   "unit": "money_million",
+   "currency": "USD",
+   "as_of": "2019-12-31",
+   "source": "Nautilus",
+   "url": "https://www.sec.gov/Archives/edgar/data/1078207/000107820721000021/ex99112312020.htm",
+   "fixed": true
+  },
+  {
+   "label": "Nautilus Inc. order backlog at the end of 2020",
+   "value": 91.5,
+   "unit": "money_million",
+   "currency": "USD",
+   "as_of": "2020-12-31",
+   "source": "Nautilus",
+   "url": "https://www.sec.gov/Archives/edgar/data/1078207/000107820721000021/ex99112312020.htm",
+   "fixed": true
+  },
+  {
+   "label": "The price the court approved for BowFlex's sale to Johnson Health Tech",
+   "value": 37.5,
+   "unit": "money_million",
+   "currency": "USD",
+   "as_of": "2024-04-15",
+   "source": "The Columbian",
+   "url": "https://columbian.com/news/2024/apr/15/vancouver-based-bowflex-sold-for-37-5-million",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 0.8,
+  "words": "Everyone bought *BowFlex*",
+  "angle": "number"
+ },
+ "narrator": "am_fenrir",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "Everyone bought a BowFlex in lockdown, and then, almost overnight, nobody did.",
+   "events": {
+    "bought": {
+     "word": "bought"
+    },
+    "bowflex": {
+     "word": "BowFlex"
+    },
+    "lockdown": {
+     "word": "lockdown"
+    },
+    "overnight": {
+     "word": "overnight"
+    },
+    "nobody": {
+     "word": "nobody"
+    },
+    "everyone": {
+     "word": "Everyone"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "bowflex"
+    },
+    {
+     "kind": "boom",
+     "at": "nobody"
+    }
+   ],
+   "params": {
+    "place": [
+     "a home workout with dumbbells on a living-room floor",
+     "an empty city street in lockdown"
+    ],
+    "things": [
+     "home dumbbells",
+     "BowFlex name",
+     "empty street"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "lockdown",
+      "size": "close"
+     },
+     {
+      "at": "nobody",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "everyone",
+      "what": "the name on screen: BowFlex, home gyms and dumbbells"
+     },
+     {
+      "at": "lockdown",
+      "what": "cut to an empty street and a label: lockdown"
+     },
+     {
+      "at": "nobody",
+      "what": "a stamp: NOBODY over the empty street"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-woman-performs-workout-routine-at-home-while-usi-e3ff3138.jpg",
+      "focus": [
+       0.5,
+       0.6
+      ],
+      "aspect": "vertical",
+      "move": "push",
+      "amount": 0.1,
+      "grade": "warm",
+      "out": "lockdown"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-nicolson-street-edinburgh-during-2020-uk-lockdow-53df83bd.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "cold",
+      "at": "lockdown"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "lowerThird",
+      "name": "BowFlex",
+      "role": "home gyms and dumbbells",
+      "at": "everyone",
+      "out": "lockdown"
+     },
+     {
+      "kind": "label",
+      "text": "Lockdown",
+      "sub": "the pandemic",
+      "at": "lockdown",
+      "out": "nobody"
+     },
+     {
+      "kind": "stamp",
+      "text": "Nobody",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.3
+      ],
+      "tilt": -6,
+      "at": "nobody"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "sales",
+   "role": "promise",
+   "say": "That year, BowFlex's company sold {fact1} of home fitness gear. So how did it end up in court?",
+   "events": {
+    "year": {
+     "word": "year"
+    },
+    "company": {
+     "word": "company"
+    },
+    "sold": {
+     "word": "sold"
+    },
+    "gear": {
+     "word": "gear"
+    },
+    "court": {
+     "word": "court"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "court"
+    }
+   ],
+   "params": {
+    "place": [
+     "a pair of dumbbells, the BowFlex sales figure over them"
+    ],
+    "things": [
+     "dumbbells",
+     "BowFlex label",
+     "the sales figure"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "sold",
+      "size": "medium"
+     },
+     {
+      "at": "gear",
+      "size": "medium"
+     },
+     {
+      "at": "court",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "year",
+      "what": "a label: BowFlex, at home"
+     },
+     {
+      "at": "company",
+      "what": "a source chip: the annual report"
+     },
+     {
+      "at": "sold",
+      "what": "the year's sales count up in gold"
+     },
+     {
+      "at": "gear",
+      "what": "the unit line settles under the figure"
+     },
+     {
+      "at": "court",
+      "what": "a stamp: COURT?"
+     }
+    ],
+    "fig": {
+     "sales": "{fact1}"
+    },
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-twodumbbells-ea50ea20.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "aspect": "vertical",
+      "move": "push",
+      "amount": 0.12,
+      "grade": "warm"
+     },
+     {
+      "kind": "count",
+      "figure": "sales",
+      "eyebrow": "BowFlex's company sold",
+      "unit": "of fitness gear, in one year",
+      "countAt": "sold",
+      "countLen": 30,
+      "tone": "gold",
+      "at": "sold",
+      "out": "court"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "BowFlex",
+      "sub": "at home",
+      "at": "year",
+      "out": "sold"
+     },
+     {
+      "kind": "source",
+      "form": "10-K",
+      "text": "Nautilus, Inc.",
+      "date": "2021-02-26",
+      "at": "company",
+      "out": "court"
+     },
+     {
+      "kind": "stamp",
+      "text": "Court?",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.3
+      ],
+      "tilt": -5,
+      "at": "court"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "backlog",
+   "role": "build",
+   "say": "It could not ship fast enough. At the end of that year, {fact3} of orders were still waiting.",
+   "events": {
+    "ship": {
+     "word": "ship"
+    },
+    "fast": {
+     "word": "fast"
+    },
+    "end": {
+     "word": "end"
+    },
+    "orders": {
+     "word": "orders"
+    },
+    "waiting": {
+     "word": "waiting"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "scribble",
+     "at": "orders"
+    },
+    {
+     "kind": "boom",
+     "at": "waiting"
+    }
+   ],
+   "params": {
+    "place": [
+     "Nautilus's annual report for the lockdown year"
+    ],
+    "things": [
+     "the annual report page",
+     "highlighter",
+     "backorder stamp"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "end",
+      "size": "medium"
+     },
+     {
+      "at": "waiting",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ship",
+      "what": "the annual report page lands"
+     },
+     {
+      "at": "end",
+      "what": "the page pushes to the backlog line"
+     },
+     {
+      "at": "orders",
+      "what": "the highlighter swipes the backlog line"
+     },
+     {
+      "at": "waiting",
+      "what": "a stamp: BACKORDERED"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "document",
+      "src": "media/business-documentaries-rise-and-fall-of/edgar-1078207-0001078207-21-000036-p026.png",
+      "box": [
+       0.13,
+       0.648,
+       0.83,
+       0.06
+      ],
+      "pushAt": "end",
+      "markAt": "orders",
+      "source": {
+       "form": "Form 10-K",
+       "text": "Nautilus, Inc.",
+       "date": "2021-02-26"
+      },
+      "push": 1.6,
+      "tilt": 4,
+      "at": "ship"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "stamp",
+      "text": "Backordered",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.25
+      ],
+      "tilt": -6,
+      "at": "waiting"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "where",
+   "role": "build",
+   "say": "Then gyms opened their doors again. So who still needed a gym at home?",
+   "events": {
+    "gyms": {
+     "word": "gyms"
+    },
+    "opened": {
+     "word": "opened"
+    },
+    "needed": {
+     "word": "needed"
+    },
+    "home": {
+     "word": "home"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "gyms"
+    }
+   ],
+   "params": {
+    "place": [
+     "a gym's weights floor, open again",
+     "a fitness equipment shop's shutter"
+    ],
+    "things": [
+     "cable machine",
+     "gym floor"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "opened",
+      "size": "wide"
+     },
+     {
+      "at": "needed",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "gyms",
+      "what": "a gym floor"
+     },
+     {
+      "at": "opened",
+      "what": "a label: gyms reopen"
+     },
+     {
+      "at": "needed",
+      "what": "punch to a fitness equipment shop and a stamp: WHO?"
+     },
+     {
+      "at": "home",
+      "what": "punch to a workout at home"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "montage",
+      "mode": "punch",
+      "grade": "doc",
+      "items": [
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-female-training-on-weight-lifting-machine-d0982e24.jpg",
+        "focus": [
+         0.5,
+         0.55
+        ]
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-gym-store-storefront-4a722c51.jpg",
+        "focus": [
+         0.5,
+         0.55
+        ],
+        "at": "needed"
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-woman-doing-workouts-in-a-home-gym-during-the-mo-35b923ac.jpg",
+        "focus": [
+         0.4,
+         0.75
+        ],
+        "at": "home"
+       }
+      ]
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Gyms reopen",
+      "sub": "after lockdown",
+      "at": "opened"
+     },
+     {
+      "kind": "stamp",
+      "text": "Who?",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.3
+      ],
+      "tilt": -5,
+      "at": "needed"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "rename",
+   "role": "build",
+   "say": "Three years later, Nautilus even renamed the whole company BowFlex, after its home gym.",
+   "events": {
+    "three": {
+     "word": "Three"
+    },
+    "nautilus": {
+     "word": "Nautilus"
+    },
+    "renamed": {
+     "word": "renamed"
+    },
+    "company": {
+     "word": "company"
+    },
+    "home": {
+     "word": "home"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "pop",
+     "at": "renamed"
+    }
+   ],
+   "params": {
+    "place": [
+     "the company's home town, Vancouver, Washington"
+    ],
+    "things": [
+     "Vancouver waterfront",
+     "new-name stamp"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "nautilus",
+      "size": "medium"
+     },
+     {
+      "at": "renamed",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "three",
+      "what": "the Vancouver waterfront pushes in"
+     },
+     {
+      "at": "nautilus",
+      "what": "a label: Nautilus, Inc."
+     },
+     {
+      "at": "renamed",
+      "what": "a stamp: NOW BOWFLEX"
+     },
+     {
+      "at": "home",
+      "what": "the push keeps going"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-vancouver-waterfront-park-2026-05-20efa8db.jpg",
+      "focus": [
+       0.6,
+       0.55
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Nautilus, Inc.",
+      "sub": "Vancouver, Washington",
+      "at": "nautilus",
+      "out": "renamed"
+     },
+     {
+      "kind": "stamp",
+      "text": "Now BowFlex",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.3
+      ],
+      "tilt": -5,
+      "at": "renamed"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "filed",
+   "role": "turn",
+   "say": "Within months, BowFlex filed for bankruptcy.",
+   "events": {
+    "within": {
+     "word": "Within"
+    },
+    "months": {
+     "word": "months"
+    },
+    "filed": {
+     "word": "filed"
+    },
+    "bankruptcy": {
+     "word": "bankruptcy"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "months"
+    },
+    {
+     "kind": "boom",
+     "at": "bankruptcy"
+    }
+   ],
+   "params": {
+    "place": [
+     "a judge's gavel"
+    ],
+    "things": [
+     "gavel",
+     "bankruptcy stamp"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "filed",
+      "size": "medium"
+     },
+     {
+      "at": "bankruptcy",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "within",
+      "what": "the gavel pushes in"
+     },
+     {
+      "at": "filed",
+      "what": "the date slams in"
+     },
+     {
+      "at": "bankruptcy",
+      "what": "a stamp: BANKRUPT"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-3d-judges-gavel-b589b61b.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.14,
+      "grade": "cold"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "date",
+      "date": "2024-03-04",
+      "sub": "Chapter Eleven",
+      "pos": "top",
+      "at": "filed",
+      "out": "bankruptcy"
+     },
+     {
+      "kind": "stamp",
+      "text": "Bankrupt",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.3
+      ],
+      "tilt": -6,
+      "at": "bankruptcy"
+     },
+     {
+      "kind": "source",
+      "form": "REPORT",
+      "text": "Axios",
+      "date": "2024-03-05",
+      "at": "bankruptcy"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "A court approved its sale to Johnson Health Tech, a fitness maker from Taiwan, for just {fact4}.",
+   "events": {
+    "court": {
+     "word": "court"
+    },
+    "sale": {
+     "word": "sale"
+    },
+    "taiwan": {
+     "word": "Taiwan"
+    },
+    "just": {
+     "word": "just"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "sale"
+    }
+   ],
+   "params": {
+    "place": [
+     "the poster over a home cable machine"
+    ],
+    "things": [
+     "cable machine",
+     "the sale price"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "taiwan",
+      "size": "wide"
+     },
+     {
+      "at": "just",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "court",
+      "what": "the gold poster cuts in"
+     },
+     {
+      "at": "taiwan",
+      "what": "a label: Johnson Health Tech, Taiwan"
+     },
+     {
+      "at": "just",
+      "what": "the poster keeps pushing"
+     }
+    ],
+    "fig": {
+     "price": "{fact4}"
+    },
+    "layers": [
+     {
+      "kind": "poster",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-weight-machine-webp-8ba40db0.webp",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "date": "2024-04-15",
+      "title": "BowFlex sold for",
+      "figure": "price",
+      "sub": "four years after {fact1} in sales",
+      "on": "court",
+      "at": "court"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "source",
+      "form": "REPORT",
+      "text": "The Columbian",
+      "date": "2024-04-15",
+      "at": "taiwan"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "ending",
+   "role": "loop",
+   "say": "Home gym or gym membership: which would you keep paying for? Because back then,",
+   "events": {
+    "home": {
+     "word": "Home"
+    },
+    "membership": {
+     "word": "membership"
+    },
+    "paying": {
+     "word": "paying"
+    },
+    "back": {
+     "word": "back"
+    }
+   },
+   "params": {
+    "place": [
+     "a busy gym",
+     "the home workout from the first frame"
+    ],
+    "things": [
+     "gym",
+     "home workout"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "membership",
+      "size": "medium"
+     },
+     {
+      "at": "back",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "home",
+      "what": "a stamp: HOME GYM?"
+     },
+     {
+      "at": "membership",
+      "what": "a stamp: OR MEMBERSHIP?"
+     },
+     {
+      "at": "back",
+      "what": "back to the home workout from the first frame"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-super-home-gym-25ed5f03.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "warm",
+      "out": "back"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-woman-performs-workout-routine-at-home-while-usi-e3ff3138.jpg",
+      "focus": [
+       0.5,
+       0.6
+      ],
+      "aspect": "vertical",
+      "move": "push",
+      "amount": 0.1,
+      "grade": "warm",
+      "at": "back"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "stamp",
+      "text": "Home gym?",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.25
+      ],
+      "tilt": -6,
+      "at": "home",
+      "out": "membership"
+     },
+     {
+      "kind": "stamp",
+      "text": "Or membership?",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.25
+      ],
+      "tilt": 5,
+      "at": "membership",
+      "out": "back"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  }
+ ]
+}
