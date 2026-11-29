@@ -24,6 +24,7 @@ from build_audio import bird, speak, wind  # noqa: E402
 
 FPS = 30
 PRE, POST = 0.2, 0.35
+FX_UNDER = 20.0   # dB the effects sit under the voice (the pipeline's own videos: 13-21; the render refuses under 10)
 LINES = [
     ("hook", 4.2, "पहली साइकिल में न पैडल थे, न चेन। तो आज वाली साइकिल बनी कैसे?"),
     ("drais", 4.5, "अठारह सौ सत्रह में जर्मनी में बनी ये लकड़ी की मशीन, पैरों से ज़मीन पर धक्का देकर चलती थी।"),
@@ -72,11 +73,14 @@ def main() -> None:
         timing.append({"id": lid, "from": int(round(t * FPS)), "frames": frames, "voiceAt": round(t + PRE, 3), "voiceSec": round(len(v) / audio.SR, 3)})
         t += frames / FPS
     total = t
+    # voice and effects on their own tracks, balanced at the end: the voice always carries (owner, 2026-11-29:
+    # the first mix sat the wheel and chain noise 9 dB under the narration and drowned it)
+    vo = audio.Mixer(total + 0.1, seed=1)
     mix = audio.Mixer(total + 0.1, seed=20261131)
     n = mix.n
     rng = mix.rng
     for tm, v in zip(timing, voices):
-        mix.place_out(v * 0.95, tm["voiceAt"])
+        vo.place_out(v * 0.95, tm["voiceAt"])
     by = {tm["id"]: tm for tm in timing}
     at = lambda lid, u: (by[lid]["from"] + u * by[lid]["frames"]) / FPS   # noqa: E731
     # per-sample version and speed
@@ -115,6 +119,19 @@ def main() -> None:
     mix.place_out(hiss, at("tyre", 0.22), 0.22)
     mix.place_out(audio.sfx_ding(2093.0, 1.2), at("payoff", 0.55), 0.22)
     mix.place_out(audio.sfx_ding(2093.0, 1.2), at("payoff", 0.62), 0.18)
+    # the balance: effects FX_UNDER dB under the voice overall, and halved again while he speaks
+    speech = np.zeros(n)
+    for tm in timing:
+        a = int(tm["voiceAt"] * audio.SR); speech[a:a + int(tm["voiceSec"] * audio.SR)] = 1.0
+    duck = 1 - 0.5 * np.convolve(speech, np.ones(4000) / 4000, mode="same")
+    rms = lambda x, m=None: float(np.sqrt(np.mean((x if m is None else x[m]) ** 2))) or 1e-9   # noqa: E731
+    v_rms = rms(vo.left, speech > 0)
+    fx_rms = rms(np.concatenate([mix.left, mix.right]))
+    g = v_rms * 10 ** (-FX_UNDER / 20) / fx_rms
+    mix.left = vo.left + mix.left * g * duck
+    mix.right = vo.right + mix.right * g * duck
+    under = 20 * np.log10(v_rms / rms(np.concatenate([mix.left - vo.left, mix.right - vo.right])))
+    print(f"effects {under:.1f} dB under the voice")
     out = ROOT / "remotion" / "public" / "labs" / "bicycle"
     out.mkdir(parents=True, exist_ok=True)
     mix.write_wav(out / "audio.wav")

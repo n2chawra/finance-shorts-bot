@@ -211,3 +211,11 @@ def test_one_set_channel_counts_hard_changes_and_whips():
     assert any("hard changes" in p for p in _cut_problems(many))
     whips = [{"transition": "cut"}, {"transition": "whip"}, {"transition": "match"}, {"transition": "zoom-through"}]
     assert any("whips" in p for p in _cut_problems(whips))
+
+
+def test_effects_must_sit_under_the_voice():
+    """Owner, 2026-11-29: effects 9 dB under the narration drowned it; the render refuses under 10 dB."""
+    from renderer.remotion import sound_problems
+    assert sound_problems({"audio": {"sfx_under_voice_db": 14.2}}) == []
+    assert sound_problems({"audio": {"sfx_under_voice_db": 9.0}})
+    assert sound_problems({"audio": {}}) == []

@@ -253,6 +253,17 @@ def bundle() -> Path:
     return cached
 
 
+SFX_UNDER_VOICE_MIN = 10.0   # dB: effects louder than this drown the narration (owner, 2026-11-29)
+
+
+def sound_problems(tl: dict) -> list[str]:
+    """The voice must carry: effects at least SFX_UNDER_VOICE_MIN dB under it (timeline audio.sfx_under_voice_db)."""
+    under = (tl.get("audio") or {}).get("sfx_under_voice_db")
+    if under is not None and under < SFX_UNDER_VOICE_MIN:
+        return [f"the effects sit only {under:.1f} dB under the voice (at least {SFX_UNDER_VOICE_MIN:.0f}): lower their gains or use fewer"]
+    return []
+
+
 def stills(timeline: Path, out: Path, *, frames: list[int] | None = None, every: float = 5.0,
            bundle_dir: Path | None = None, probe: list[dict] | None = None) -> list[Path]:
     """Stills as f<frame>.jpg, several at once. Pass a list as `probe` to also collect the layout
@@ -426,10 +437,10 @@ def render_timeline(timeline: Path, out: Path, work: Path, *, preview: bool = Fa
         + [{"title": bt["params"].get("title", ""), "start": round(bt["from"]/tl["fps"], 1)} for bt in tl["beats"] if bt["scene"] == "chapter"],
     }
     report["audio"] = {"peak_db": tl["audio"]["peak_db"], "mean_db": tl["audio"]["mean_db"],
-                       **{k: tl["audio"][k] for k in ("lufs", "music_under_voice_db") if k in tl["audio"]}}
+                       **{k: tl["audio"][k] for k in ("lufs", "music_under_voice_db", "sfx_under_voice_db") if k in tl["audio"]}}
     # a video that looks templated (empty frames, the same picture, one shot size, one set) fails
     # here, on the stills, before the video is drawn (renderer/craft.py)
-    report["craft_problems"] = shot_problems(tl) + camera_problems(tl) + picture_problems(tl) + clause_problems(tl) + mark_problems(tl) + stage_problems(tl) + device_problems(tl) + frame_problems(_not_end_cards(shots, tl), tl["fps"])
+    report["craft_problems"] = sound_problems(tl) + shot_problems(tl) + camera_problems(tl) + picture_problems(tl) + clause_problems(tl) + mark_problems(tl) + stage_problems(tl) + device_problems(tl) + frame_problems(_not_end_cards(shots, tl), tl["fps"])
     # no point rendering a video the gates will reject: a layout problem, or one `stop_if` finds in
     # the report (length, sound levels), skips it
     # a note (renderer/advice.py) never stops a render

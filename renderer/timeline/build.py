@@ -990,6 +990,10 @@ def build(script: dict, out: Path, voice: str = "kokoro") -> dict:
     # how far the bed sits under the voice while someone speaks (research loudness-in-render-json,
     # 2026-11-03: The Curious Plot ~29 dB, ours ~13 before SHORT_DUCK; nothing recorded whether it closed)
     under = round(stems["voice"] - _db(mixer.left, speech > 0), 1) if (speech > 0).any() and stems["voice"] > -100 else None
+    # how far the effects sit under the voice (owner, 2026-11-29, on a hand-made Short whose wheel and chain
+    # noise sat 9 dB under the narration: "the sound is so loud, the audio is too low"); the render refuses
+    # under SFX_UNDER_VOICE_MIN (renderer/remotion.py). The pipeline's own videos measured 13-21 dB.
+    sfx_under = round(stems["voice"] - stems["sfx"], 1) if stems["voice"] > -100 and stems["sfx"] > -100 else None
     for m in (voice_m, sfx_m):
         mixer.left += m.left
         mixer.right += m.right
@@ -1013,7 +1017,7 @@ def build(script: dict, out: Path, voice: str = "kokoro") -> dict:
                   **({} if own_sound else {"sfx": style.sfx}),
                   **({"look": (script.get("style") or {})["look"]} if (script.get("style") or {}).get("look") else {})},
         "audio": {"file": "audio.wav", "peak_db": round(peak, 1), "mean_db": round(mean, 1), "stems": stems, "lufs": lufs,
-                  **({"music_under_voice_db": under} if under is not None else {}), **({"motif": motif} if motif else {})},
+                  **({"music_under_voice_db": under} if under is not None else {}), **({"sfx_under_voice_db": sfx_under} if sfx_under is not None else {}), **({"motif": motif} if motif else {})},
         # the channel's own corner logo (generator/pack.py logo): "sikka", a remotion/public path, or None
         "logo": channel_pack.logo(),
         # the channel's cast (channel.json look.cast): "none" for a channel told without characters (the business
