@@ -364,6 +364,16 @@ const FLAGS: Record<string, Draw> = {
       <line x1={x} y1={y + hh} x2={x + w} y2={y} stroke={K} strokeWidth={hh * 0.3} />
     </g>
   ),
+  // the Alps (v-20261129-13)
+  Slovenia: both(h([W, "#0000ff", "#ff0000"]), ({ x, y, w, h: hh }) => {
+    const cx = x + w * 0.3, top = y + hh * 0.2, s = hh * 0.36;
+    return (
+      <g>
+        <path d={`M${cx - s * 0.45},${top} L${cx + s * 0.45},${top} L${cx + s * 0.45},${top + s * 0.55} Q${cx},${top + s * 1.05} ${cx - s * 0.45},${top + s * 0.55} Z`} fill="#0000ff" stroke="#ff0000" strokeWidth={Math.max(1, s * 0.08)} />
+        <path d={`M${cx - s * 0.35},${top + s * 0.6} L${cx - s * 0.12},${top + s * 0.25} L${cx},${top + s * 0.42} L${cx + s * 0.12},${top + s * 0.25} L${cx + s * 0.35},${top + s * 0.6} Z`} fill={W} />
+      </g>
+    );
+  }),
   // the Mekong (v-20261129-12)
   Laos: both(h(["#ce1126", "#002868", "#ce1126"], [1, 2, 1]), ({ x, y, w, h: hh }) => <circle cx={x + w / 2} cy={y + hh / 2} r={hh * 0.2} fill={W} />),
   Cambodia: both(h(["#032ea1", "#e00025", "#032ea1"], [1, 2, 1]), ({ x, y, w, h: hh }) => {
