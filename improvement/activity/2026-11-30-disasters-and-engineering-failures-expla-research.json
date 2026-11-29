@@ -1,0 +1,56 @@
+{
+  "agent": "research",
+  "channel": "disasters-and-engineering-failures-expla",
+  "day": "2026-11-30",
+  "startedAt": "2026-11-29T19:58:16Z",
+  "finishedAt": "2026-11-29T20:08:02Z",
+  "summary": "Filled Disaster Desk's empty Short feed (promo-only ended 29 Nov) with 7 standalone Short topics, each checked as uncrowded this week and sourced from the official report; added one first-second challenger and one fix for the Short formats.",
+  "decision": "acted",
+  "why": "0 open Short topics against 2 Shorts a day. All 7 new topics are core formats with demand above their channel's subscribers (52,554 to 5,883,641 views) and 0-2 same-story videos this week, while the classics (United 232, I-35W, Sampoong, Key Bridge) had 6-18.",
+  "findings": [
+    {
+      "title": "The famous stories are crowded this week",
+      "detail": "Key Bridge 18 same-story videos this week, Sampoong 12, I-35W 11, Quebec 1907 11, United 232 9, Teton 9, BA38 6. Our Tacoma Short (a crowded story) got 39 views.",
+      "link": "https://www.youtube.com/results?search_query=united+232+sioux+city"
+    },
+    {
+      "title": "Breakout Shorts open on an impossible-sounding symptom",
+      "detail": "'The Jet That Forgot Its Speed' 115,263 views on 762 subscribers; 'Two Engines Stop Answering at 720 Feet' 53,779 on 762; queued as challenger dd-impossible-symptom-open.",
+      "link": "https://www.youtube.com/watch?v=U7ODfZk4SsM"
+    },
+    {
+      "title": "Alaska 261 is big and open",
+      "detail": "X Pilot's video has 5,883,641 views on 125,000 subscribers; 0 same-story videos this week. NTSB: lubrication stretched to 8 months, about 2,550 flight hours.",
+      "link": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR0201.pdf"
+    },
+    {
+      "title": "The Short formats still describe promos",
+      "detail": "formats.json's three Short formats say 'Promo Short' and end on the long video; proposal dd-short-formats-standalone (adopt) for the improver.",
+      "link": "channels/disasters-and-engineering-failures-expla/research/formats.json"
+    }
+  ],
+  "changes": [
+    {
+      "title": "7 Short topics in the feed",
+      "detail": "Alaska 261, the Smiler, Santiago de Compostela, Air Midwest 5481, Schoharie Creek, NASA Genesis, Amtrak 501.",
+      "branch": "agent/research/2026-11-30/disasters-and-engineering-failures-expla"
+    },
+    {
+      "title": "Challenger dd-impossible-symptom-open",
+      "detail": "First-second test, queued after dd-last-words-open.",
+      "branch": "agent/research/2026-11-30/disasters-and-engineering-failures-expla"
+    },
+    {
+      "title": "Proposal dd-short-formats-standalone",
+      "detail": "Adopt: rewrite the three Short formats for standalone Shorts and retire dd-short-promo-end.",
+      "branch": "agent/research/2026-11-30/disasters-and-engineering-failures-expla"
+    }
+  ],
+  "nextCheck": "2026-12-01",
+  "links": [
+    {
+      "label": "Report",
+      "url": "channels/disasters-and-engineering-failures-expla/research/2026-11-30.md"
+    }
+  ]
+}
