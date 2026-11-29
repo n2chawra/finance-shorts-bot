@@ -95,7 +95,7 @@ const Bogie: React.FC<{ x: number; base: number; gear: number; spin: number; mag
       </mesh>
       {[-1, 1].map((s) => (
         <group key={s}>
-          <mesh position={[x, base + MAGLEV.magnetY, s * (MAGLEV.w / 2 + 0.07)]} material={mat("brushed", "#c9d3e2")} castShadow>
+          <mesh position={[x, base + MAGLEV.magnetY, s * (MAGLEV.w / 2 + 0.07)]} material={q > 0.5 ? glow("#7fdcff", Math.round(q * 5) / 5) : mat("brushed", "#c9d3e2")} castShadow>
             <boxGeometry args={[0.62, 0.3, 0.14]} />
           </mesh>
           <mesh position={[x, base + MAGLEV.magnetY, s * (MAGLEV.w / 2 + 0.145)]} material={q > 0.05 ? glow(TECH.cyan, q) : mat("ceramic")}>
