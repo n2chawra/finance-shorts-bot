@@ -857,3 +857,49 @@ test("growth loop shows a cycle the owner adopted as adopted and kept, not as ru
   await expect(row.getByText("Running", { exact: true })).toHaveCount(0);
   await expect(page.getByText("2 of 3 tests kept")).toBeVisible();
 });
+
+test("media route finds a thumbnail in every channel's folder, newly launched ones too", async ({ page }) => {
+  const { existsSync, readFileSync, readdirSync } = await import("node:fs");
+  const root = `${process.cwd()}/../../`; // playwright runs from apps/dashboard
+  const ids = Object.keys((JSON.parse(readFileSync(`${root}config/channels.json`, "utf8")) as { channels: Record<string, unknown> }).channels);
+  const probes = ids.flatMap((c) => {
+    const dir = `${root}channels/${c}/videos`;
+    const v = existsSync(dir) ? readdirSync(dir).filter((d) => /^(v|L)-\d{8}-\d{2,}$/.test(d)).find((d) => existsSync(`${dir}/${d}/thumbnail.png`)) : undefined;
+    return v ? [[c, v] as const] : [];
+  });
+  test.skip(probes.length === 0, "no channel has a local thumbnail");
+  await signIn(page);
+  for (const [c, v] of probes) {
+    const res = await page.request.get(`/api/media/${v}/thumbnail`);
+    expect(res.status(), `${c} ${v}`).toBe(200);
+    expect(res.headers()["content-type"]).toBe("image/png");
+  }
+});
+
+test("growth loop's cycle chart labels sit on a solid chip, readable over the dashed 45% line", async ({ page }) => {
+  await signIn(page);
+  await page.goto("/growth");
+  const label = page.locator("main div[title^='Cycle ']").first().locator("xpath=preceding-sibling::span");
+  await expect(label).toBeVisible({ timeout: 30_000 });
+  const bg = await label.evaluate((el) => getComputedStyle(el).backgroundColor);
+  expect(bg).not.toBe("rgba(0, 0, 0, 0)");
+});
+
+test("all channels: two channels without a logo get different colours in the side-by-side legend", async ({ page }) => {
+  await page.route("**/api/portfolio", async (route) => {
+    const res = await route.fetch();
+    const data = await res.json() as { channels: { id: string; name: string }[]; daily: Record<string, unknown> };
+    const base = data.channels.find((c) => (data.daily[c.id] as unknown[] | undefined)?.length)!;
+    for (const [id, name] of [["unbranded-one", "Unbranded One"], ["unbranded-two", "Unbranded Two"]]) {
+      data.channels.push({ ...base, id, name });
+      data.daily[id] = data.daily[base.id];
+    }
+    await route.fulfill({ response: res, json: data });
+  });
+  await signIn(page);
+  await page.goto("/portfolio");
+  const swatch = (name: string) => page.locator(`span:text-is("${name}") > span[aria-hidden]`).first();
+  await expect(page.getByText("Unbranded Two", { exact: true }).first()).toBeVisible({ timeout: 30_000 });
+  const [a, b] = await Promise.all(["Unbranded One", "Unbranded Two"].map((n) => swatch(n).evaluate((el) => getComputedStyle(el).backgroundColor)));
+  expect(a).not.toBe(b);
+});

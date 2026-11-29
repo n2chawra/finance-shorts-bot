@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { MultiLineChart, Sparkline } from "@/components/charts";
 import { Badge, Card, Delta, Empty, ErrorNote, Loading, Meter, PageHeader, Stagger, type Tone } from "@/components/ui";
 import { fmtCompact, fmtDateTime, fmtDayKey, fmtNum, fmtRelative } from "@/lib/format";
-import { brandName, channelBrand } from "@/lib/channel-brand";
+import { brandName, channelBrand, channelColors } from "@/lib/channel-brand";
 import type { PortfolioChannel, PortfolioVideo, Today, TodaySlot, VerdictCall } from "@/lib/portfolio";
 import { usePortfolio, useSwitchChannel } from "@/lib/queries";
 
@@ -298,7 +298,7 @@ export default function PortfolioPage() {
   const { data, error, isLoading } = usePortfolio();
   if (isLoading) return <Loading />;
   if (error || !data) return <ErrorNote error={error} />;
-  const colors = new Map(data.channels.map((c) => [c.id, channelBrand(c.id, c.name).accent]));
+  const colors = channelColors(data.channels.map((c) => c.id));
   const live = data.channels.filter((c) => c.verdict.call !== "Setting up");
   const through = live.map((c) => c.statsThrough).filter(Boolean).sort().at(-1);
   return (

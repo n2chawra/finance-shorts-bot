@@ -6,7 +6,7 @@
  *   2. Otherwise, with GITHUB_TOKEN and GITHUB_REPOSITORY set (the deployed path): images are
  *      fetched from the repo, and the video redirects to the Release asset's short-lived URL.
  */
-import { createReadStream, existsSync, statSync } from "node:fs";
+import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { Readable } from "node:stream";
 
@@ -51,7 +51,19 @@ function local(file: string, type: string, range: string | null): Response {
 }
 
 /** Channel folders to look in when the database doesn't name the video's channel (the default channel first). */
-const CHANNEL_DIRS = (process.env.CHANNELS ?? "geography-maps-geopolitical-mysteries,how-tech-and-ai-actually-work-chips-ai-p,business-documentaries-rise-and-fall-of,disasters-and-engineering-failures-expla").split(",").map((c) => c.trim()).filter((c) => /^[a-z0-9][a-z0-9-]{1,40}$/.test(c));
+const SLUG = /^[a-z0-9][a-z0-9-]{1,40}$/;
+const DEFAULT_DIRS = ["geography-maps-geopolitical-mysteries", "how-tech-and-ai-actually-work-chips-ai-p", "business-documentaries-rise-and-fall-of", "disasters-and-engineering-failures-expla", "india-maps"];
+/** From CHANNELS, else every channel in config/channels.json (so a newly launched channel is found), else the defaults. */
+function channelDirs(): string[] {
+  if (process.env.CHANNELS) return process.env.CHANNELS.split(",").map((c) => c.trim()).filter((c) => SLUG.test(c));
+  try {
+    const cfg = JSON.parse(readFileSync(path.join(process.cwd(), "..", "..", "config", "channels.json"), "utf8")) as { channels?: Record<string, unknown> };
+    const ids = Object.keys(cfg.channels ?? {}).filter((c) => SLUG.test(c));
+    if (ids.length) return [...new Set([DEFAULT_DIRS[0]!, ...ids])];
+  } catch { /* no checkout (deployed): fall back */ }
+  return DEFAULT_DIRS;
+}
+const CHANNEL_DIRS = channelDirs();
 
 export async function GET(req: NextRequest, ctx: { params: Promise<{ id: string; kind: string }> }) {
   const { id, kind } = await ctx.params;
