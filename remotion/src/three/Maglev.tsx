@@ -113,9 +113,10 @@ export const MaglevTrain: React.FC<MaglevTrainProps> = ({ cars = 3, lift = 0, ge
   const base = maglevBase(lift);
   const { w, h, car } = MAGLEV;
   const cy = base + h / 2;
-  const shell = ghost > 0.5;
-  const body = shell ? xray("#9fd8ff", 0.8) : mat("white", "#f2f4f7", { roughness: 0.25, clearcoat: 0.8 });
-  const band = shell ? xray(MAGLEV.blue, 0.6) : mat("white", MAGLEV.blue, { roughness: 0.3, clearcoat: 0.6 });
+  const shell = ghost > 0.05;
+  const gs = Math.round(Math.min(1, ghost) * 10) / 10;
+  const body = shell ? xray("#9fd8ff", 0.8 * gs) : mat("white", "#f2f4f7", { roughness: 0.25, clearcoat: 0.8 });
+  const band = shell ? xray(MAGLEV.blue, 0.6 * gs) : mat("white", MAGLEV.blue, { roughness: 0.3, clearcoat: 0.6 });
   const win = glow("#ffe7b8", Math.round((0.35 + 0.6 * lit) * 10) / 10);
   const nose = useMemo(() => {
     // a long duck-bill: half an ellipsoid, flattened low at the tip
@@ -265,11 +266,11 @@ export const Guideway: React.FC<GuidewayProps> = ({ length = 30, see = 0, lev, p
         return (
           <group key={side}>
             {/* the wall: outer concrete body, an inner face (glass when `see`) */}
-            <mesh position={[0, wallH / 2, side * (inner / 2 + wallT * 0.6)]} material={wallBody} castShadow receiveShadow>
-              <boxGeometry args={[length, wallH, wallT * 0.8]} />
+            <mesh position={[0, wallH / 2, side * (inner / 2 + 0.08 + (wallT - 0.08) / 2)]} material={wallBody} castShadow receiveShadow>
+              <boxGeometry args={[length, wallH, wallT - 0.08]} />
             </mesh>
-            <mesh position={[0, wallH / 2, zi + side * 0.025]} material={face} receiveShadow>
-              <boxGeometry args={[length, wallH, 0.05]} />
+            <mesh position={[0, wallH / 2, zi + side * 0.005]} material={face} receiveShadow>
+              <boxGeometry args={[length, wallH, 0.01]} />
             </mesh>
             <mesh position={[0, wallH + 0.03, side * (inner / 2 + wallT / 2)]} material={mat("clay", "#a4a7ad")}>
               <boxGeometry args={[length, 0.06, wallT + 0.04]} />
@@ -282,9 +283,9 @@ export const Guideway: React.FC<GuidewayProps> = ({ length = 30, see = 0, lev, p
             ))}
             {coils && (
               <group>
-                <Rings xs={xs} y={levY[0]} z={zi + side * 0.06} r={0.1} tube={0.018} sides={16} tone={levTone} />
-                <Rings xs={xs} y={levY[1]} z={zi + side * 0.06} r={0.1} tube={0.018} sides={16} tone={levTone} />
-                <Rings xs={xs} y={propY} z={zi + side * 0.1} r={0.17} tube={0.02} sides={4} tone={propTone} />
+                <Rings xs={xs} y={levY[0]} z={zi + side * 0.03} r={0.1} tube={0.018} sides={16} tone={levTone} />
+                <Rings xs={xs} y={levY[1]} z={zi + side * 0.03} r={0.1} tube={0.018} sides={16} tone={levTone} />
+                <Rings xs={xs} y={propY} z={zi + side * 0.06} r={0.17} tube={0.022} sides={4} tone={propTone} />
               </group>
             )}
             {lamps && xs.filter((_, i) => i % 6 === 0).map((x) => (
@@ -302,9 +303,9 @@ export const Guideway: React.FC<GuidewayProps> = ({ length = 30, see = 0, lev, p
 /** A night sky: seeded stars on a dome (unfogged), and dark hills on the horizon with a few lights. */
 export const NightSky: React.FC<{ cx: number; f: number }> = ({ cx, f }) => {
   const ref = useRef<THREE.InstancedMesh>(null);
-  const n = 420;
+  const n = 700;
   const material = useMemo(() => new THREE.MeshBasicMaterial({ color: "#ffffff", fog: false, toneMapped: false }), []);
-  const geo = useMemo(() => new THREE.SphereGeometry(0.09, 6, 6), []);
+  const geo = useMemo(() => new THREE.SphereGeometry(0.16, 6, 6), []);
   const tmp = useMemo(() => new THREE.Object3D(), []);
   const col = useMemo(() => new THREE.Color(), []);
   useLayoutEffect(() => {
