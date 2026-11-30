@@ -220,5 +220,18 @@
     "notes": [
       "render.ts video failed:\nMemory reported by CGroup: 8796093019713.77 MB\nMemory reported by /proc/meminfo MemAvailable: 15025.36 MB\nYou might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.\nUsing the lower amount of memory for calculation.\nprogress 0.02\nprogress 0.04\nprogress 0.06\nprogress 0.08\nprogress 0.10\nprogress 0.12\nprogress 0.14\nprogress 0.16\nprogress 0.18\nprogress 0.20\nprogress 0.22\nprogress 0.24\nprogress 0.26\nprogress 0.28\nprogress 0.30\nTried to get delayRender() handles for timeout, but could not do so because of Error: Timed out evaluating page function \"() => {\n            return Object.keys(window.remotion_delayRenderTimeouts).map((id, i) => {\n              const { label } = window.remotion_delayRenderTimeouts[id];\n              if (label === null) {\n                return `${i + 1}. (no label)`;\n              }\n              return `\"${i + 1}. ${label}\"`;\n            }).join(\", \");\n          }\"\n    at Timeout._onTimeout (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:18264:16)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)\nTimeoutError: waiting for the page to render the React component at frame 400 failed: timeout 123000ms exceeded\n    at new WaitTask (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:2119:28)\n    at DOMWorld.waitForFunction (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:2075:12)\n    at file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:18429:50\n    at new Promise (<anonymous>)\n    at waitForReady (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:18428:28)\n    at seekToFrame (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:18527:9)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async renderFrameWithOptionToReject (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:22185:5)"
     ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-30T04:50:45.140077+00:00",
+    "finishedAt": "2026-11-30T04:55:30.424793+00:00",
+    "notes": [
+      "fingerprint: d874a5b6c4b25f67.aa5d43dc1703e1ec",
+      "42 s, sky/acoustic (preview only)",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'loop' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")"
+    ]
   }
 ]
