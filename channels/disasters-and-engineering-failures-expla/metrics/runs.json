@@ -49,7 +49,7 @@
     {
       "day": "2026-11-30",
       "shipped": 1,
-      "failed": 0
+      "failed": 1
     }
   ],
   "videos": [
@@ -164,6 +164,13 @@
       "template": "short_story",
       "status": "shipped",
       "reason": null
+    },
+    {
+      "id": "v-20261130-41",
+      "day": "2026-11-30",
+      "template": "short_story",
+      "status": "failed",
+      "reason": "QA review failed after three rounds: the payoff's clock board counts up to the minutes figure after the narrator says it (frames 1078-1140), lesson 0; all other notes fixed, one-line fix in remotion/src/videos/v-20261130-41/Payoff.tsx (count from before 'minutes')"
     }
   ]
 }
