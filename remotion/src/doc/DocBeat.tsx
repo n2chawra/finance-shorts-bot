@@ -137,7 +137,7 @@ const Layer: React.FC<{ c: Ctx; l: Any }> = ({ c, l }) => {
         grade={isGrade(l.grade) ? l.grade : "doc"} focus={Array.isArray(l.focus) ? pair(l.focus, [0.5, 0.45]) : undefined} side={l.side === "right" ? "right" : "left"}
         particles={l.particles === true} t={t} end={end} w={w} h={h} />;
     case "logo":
-      return <LogoSticker src={s(l.src)} aspect={n(l.aspect, 3)} pos={pair(l.pos, [0.5, 0.3])} size={n(l.size, 0.62)} tilt={n(l.tilt, -4)} t={t} end={end} w={w} h={h} />;
+      return <LogoSticker src={s(l.src)} aspect={n(l.aspect, 3)} pos={pair(l.pos, [0.5, 0.3])} size={n(l.size, 0.62)} tilt={n(l.tilt, -4)} plate={l.plate !== false} t={t} end={end} w={w} h={h} />;
     default:
       return isFigureKind(l.kind) ? <FigureLayer l={l} fig={fig} t={t} end={end} w={w} h={h} ev={ev} /> : null;
   }

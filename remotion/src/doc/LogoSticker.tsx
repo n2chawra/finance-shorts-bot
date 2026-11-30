@@ -14,10 +14,11 @@ export type LogoStickerProps = {
   pos: [number, number];       // centre, 0..1 of the frame
   size: number;                // plate width as a share of the frame width
   tilt: number;                // degrees
+  plate?: boolean;             // false (2026-11-30, v-20261130-32): no plate; the cut-out itself with a white die-cut edge
   t: number; end: number; w: number; h: number;
 };
 
-export const LogoSticker: React.FC<LogoStickerProps> = ({ src, aspect, pos, size, tilt, t, end, w, h }) => {
+export const LogoSticker: React.FC<LogoStickerProps> = ({ src, aspect, pos, size, tilt, plate = true, t, end, w, h }) => {
   const k = outBack(clamp01(t / 10));
   const fade = clamp01((end - t) / 4);
   const pw = w * size;
@@ -25,6 +26,18 @@ export const LogoSticker: React.FC<LogoStickerProps> = ({ src, aspect, pos, size
   const lh = lw / Math.max(0.2, aspect);
   const ph = lh + pw * 0.16;
   const bob = Math.sin(t / 22) * h * 0.003;
+  if (!plate) {
+    // a product cut-out as a die-cut sticker: the transparent PNG at full size, a white edge hugging its outline
+    const sh = pw / Math.max(0.2, aspect);
+    const edge = Math.max(2, w * 0.004);
+    return (
+      <div style={{ position: "absolute", left: pos[0] * w - pw / 2, top: pos[1] * h - sh / 2 + bob, width: pw, height: sh,
+        transform: `scale(${0.6 + 0.4 * k}) rotate(${tilt * k}deg)`, opacity: fade }}>
+        <Img src={staticFile(src)} style={{ width: pw, height: sh, objectFit: "contain",
+          filter: `drop-shadow(0 0 ${edge}px #fff) drop-shadow(0 0 ${edge}px #fff) drop-shadow(0 0 ${edge}px #fff) drop-shadow(0 ${edge * 4}px ${edge * 8}px rgba(0,0,0,0.55))` }} />
+      </div>
+    );
+  }
   return (
     <div style={{ position: "absolute", left: pos[0] * w - pw / 2, top: pos[1] * h - ph / 2 + bob, width: pw, height: ph,
       transform: `scale(${0.6 + 0.4 * k}) rotate(${tilt * k}deg)`, opacity: fade,
