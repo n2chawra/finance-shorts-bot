@@ -89,6 +89,15 @@
    "why": "You Built A... (12K subscribers) runs every Short this way: 'How a Stack of Bricks Becomes a Skyscraper' 2.53M views (211x its subscribers), its next 11 at 62K-508K (5-42x) in the 18 Nov niche scan. One channel only and 100-130 s long, so low confidence; placed last among first-second tests."
   },
   {
+   "id": "tech-shorts-pulse-bed",
+   "kind": "look",
+   "area": "sound",
+   "metric": "heldAfterHook",
+   "from": "research 2026-12-01",
+   "test": "Shorts always on the circuit bed (70-75 BPM half-time pulse, felt 140-150), rotating only key and tempo inside its range, against the champion's alternation of circuit and datahall (60-66 BPM slow drone). The variety rule rotates the genre only when a channel's Shorts have more than one bed, so the test side needs sound.genres split by format (Shorts: circuit; long: circuit and datahall) rather than any change to generator/variety.py",
+   "why": "improvement.evaluate on 1 Dec ranks circuit 1.01x (n=5, 63.1% viewed, kept past the hook 126%) against datahall 0.13x (n=5, 55.1%, 115%), but the two are fully confounded: all 7 machine_works Shorts got circuit and all 8 invention_story and zoom_inside Shorts got datahall (render.json style.genre, 19 Nov-30 Nov), because both alternate in lockstep (two beds, never the same twice in a row; never the same story twice in a row). The loop can never separate the bed from the story as things stand. datahall was built as 'a slow drone for long chapters' (renderer/engine/music_constants.py), and the reference sheets put the niche's Shorts on low dark beds with a pulse (style-study 2026-11-18). Low confidence (the gap may be the story alone), but this is the only way to measure the bed, and the effort is S. Placed just before tech-sfx-dense, the other sound test."
+  },
+  {
    "id": "tech-sfx-dense",
    "kind": "look",
    "area": "sound",
@@ -122,7 +131,7 @@
    "metric": "heldAfterHook",
    "from": "research 2026-11-24",
    "test": "Check why the owner's pace fix (voice speed 0.92 -> 1.0, 'about 164 words a minute', commit 8cae8f7) lands at 140-148 words a minute in the three Shorts made since (timeline.json words over duration: transistor 148, Crossrail 140, mobile phone 148; microwave at 0.92 was 130). The gap is likely the beat pads and pauses between beats (channel.json beatPad, TEMPOS short 1.2). If the owner's note meant the spoken pace, close it (shorter pads, not a faster voice); if a pace change beyond that is wanted, it is a weekly-loop test on TEMPOS.",
-   "why": "The owner's addressed pace note actually delivered; 5 of 16 reference Shorts in our sheets are 'fast' narrators"
+   "why": "The owner's addressed pace note actually delivered; 5 of 16 reference Shorts in our sheets are 'fast' narrators. Update, research 2026-12-01: the 10 Shorts since 21 Nov speak at 152-167 words a minute while the voice is talking (render.json voice.lines: words over spoken seconds) but 138-154 over the whole Short, so the voice is on the owner's ~164 target and the 9-10% gap is the pauses between lines"
   },
   {
    "id": "tech-fix-by-fix",
