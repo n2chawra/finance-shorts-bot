@@ -1,1 +1,11 @@
-{"notifications": [{"key": "kch-home-country", "severity": "warning", "title": "Kaise Chalta Hai needs homeCountry IN or its Shorts stop in a few days", "detail": "channel.json has no homeCountry, so generator/reach.py treats every India video as a 'local' exception: at most 4 of the last 11 Shorts, the rest must be global in USD. A Hindi INR channel about Indian machines can't make those, so after about 4 more Shorts check-plan will refuse every plan. Research routed it to the improver as adopt (proposals.json kch-home-country); this is here in case the pack is yours to change.", "fix": "1. In channels/kaise-chalta-hai/channel.json add \"homeCountry\": \"IN\" (as in channels/india-maps/channel.json). 2. Or let tonight's improver run apply proposals.json kch-home-country."}, {"key": "kch-market-data", "severity": "info", "title": "No market scan for Kaise Chalta Hai yet", "detail": "origin/market-data has no kaise-chalta-hai folder (last scan 2026-11-27, before the channel existed). Research used the niche-data branch instead.", "fix": "1. Nothing if market.yml picks the channel up at its next run (twice a week). 2. Otherwise run the Market workflow once from GitHub Actions."}]}
+{
+ "notifications": [
+  {
+   "key": "kch-market-data",
+   "severity": "info",
+   "title": "Still no market scan for Kaise Chalta Hai",
+   "detail": "origin/market-data was last written 2026-11-27 and has no kaise-chalta-hai folder; the twice-weekly scan hasn't run since the channel launched. Research is using the niche-data branch (one reference channel only), so demand references come from Engineer Explain in hindi alone.",
+   "fix": "1. GitHub → Actions → Market → Run workflow. 2. If it runs but skips the channel, check that config/channels.json lists kaise-chalta-hai as active (it does) and look at the run log."
+  }
+ ]
+}

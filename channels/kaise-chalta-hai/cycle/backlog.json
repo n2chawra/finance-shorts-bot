@@ -11,6 +11,15 @@
       "why": "niche scan of the reference's 115 Shorts (scan.json, 2026-11-29): titles without a question mark median outlier 1.62 and median 94,860 views (31 videos) vs 0.87 and 50,910 with one (84 videos); one channel's data, so a test, not a rule"
     },
     {
+      "id": "kch-tight-gaps",
+      "kind": "look",
+      "area": "voice",
+      "metric": "heldAfterHook",
+      "from": "research 2026-12-01",
+      "test": "Narration with about 0.25 s between lines (the line windows shrink to the spoken length plus the event) against today's about 0.65 s gaps",
+      "why": "v-20261130-71: 9 lines, each fills 84-87% of its window, so about 5.5 s of the 42 s is silence between lines (156 Hindi words a minute while speaking, about 133 overall). The reference channel narrates fast and continuously (male Hindi, no gaps), its hits run 20-33 s, and the owner called the 52 s bicycle Short 'stretched'. Tighter gaps cut about 3.5 s without a faster voice (voice speed 1.15x is the owner's choice, untouched)."
+    },
+    {
       "id": "kch-inset-cause",
       "kind": "look",
       "area": "explanation",
