@@ -865,7 +865,12 @@
       "detail": "Since today's subscribers card, the four month cards stack one per row on a phone (about 650 px), so the calendar itself starts below the first screen. A compact 2x2 grid on phones keeps the month at a glance and the calendar in view. Mobile dashboard guides say the same: phones get a reworked layout, not a stacked desktop one (Toptal, setproduct.com 'Dashboard UI design'). Calendar page was touched on 11-22, so after 11-29 unless the owner asks.",
       "page": "calendar",
       "found": "2026-11-25",
-      "status": "open"
+      "status": "done",
+      "done": "2026-11-30",
+      "lastTouched": {
+        "apps/dashboard/src/app/calendar/page.tsx": "2026-11-30",
+        "apps/dashboard/e2e/smoke.spec.ts": "2026-11-30"
+      }
     },
     {
       "id": "agents-experiment-result-views",
@@ -998,6 +1003,28 @@
       "detail": "Both live channels have no CHANNEL_BRAND entry, so they show initials tiles and the long stored name. Needs each channel's YouTube name and logo file (owner or the channel's pack); then one line each in lib/channel-brand.ts.",
       "page": "channels",
       "found": "2026-11-29",
+      "status": "open"
+    },
+    {
+      "id": "calendar-smoke-month-end",
+      "kind": "bug",
+      "title": "Calendar smoke test failed on the month's last day",
+      "detail": "'calendar tells planned from scheduled by shape' expected a planned slot in the current month; on 30 Nov after the last slot every planned video falls in December. The test now steps to the next month when none is left (8e00fdd).",
+      "page": "calendar",
+      "found": "2026-11-30",
+      "status": "done",
+      "done": "2026-11-30",
+      "lastTouched": {
+        "apps/dashboard/e2e/smoke.spec.ts": "2026-11-30"
+      }
+    },
+    {
+      "id": "calendar-next-up-agenda",
+      "kind": "idea",
+      "title": "Calendar: a 'Next up' list beside the month that ignores month edges",
+      "detail": "On a month's last days the grid shows nothing planned (everything falls next month) until the owner clicks ahead. A short agenda of the next 7 scheduled/planned uploads and empty slots under the day panel answers 'what goes out next' at a glance. Agenda/list views are the standard 'what is next' surface beside a month grid (saasui.design calendar scheduling patterns; Syncfusion agenda view; NetSuite caps a dashboard agenda at 7).",
+      "page": "calendar",
+      "found": "2026-11-30",
       "status": "open"
     }
   ]
