@@ -1,0 +1,1044 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 41377,
+ "story": "why_shaped",
+ "shape": "the-dry-hole",
+ "currency": "USD",
+ "style": {
+  "palette": "paper",
+  "genre": "explorer",
+  "key": "B",
+  "bpm": 80,
+  "look": {
+   "stage": "desert",
+   "header": "sticky",
+   "holder": "sign",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "60-80",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "Canal or dry hole: which would you choose? Comment",
+ "feed_id": "2026-12-01-qattara-hole-below-sea",
+ "facts": [
+  {
+   "label": "Depth of the Qattara Depression's lowest point below sea level, in metres",
+   "value": 133,
+   "unit": "count",
+   "as_of": "2026-12-01",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Qattara_Depression",
+   "fixed": true
+  },
+  {
+   "label": "Area of the Qattara Depression in square kilometres",
+   "value": 19605,
+   "unit": "count",
+   "as_of": "2026-12-01",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Qattara_Depression",
+   "fixed": true
+  },
+  {
+   "label": "Length of the shortest proposed canal route to the Mediterranean, in kilometres",
+   "value": 55,
+   "unit": "count",
+   "as_of": "2026-12-01",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Qattara_Depression_Project",
+   "fixed": true
+  },
+  {
+   "label": "Nuclear devices Friedrich Bassler's plan would have detonated to dig the canal",
+   "value": 213,
+   "unit": "count",
+   "as_of": "2026-12-01",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Qattara_Depression_Project",
+   "fixed": true
+  },
+  {
+   "label": "Yield of each planned nuclear device, in megatons",
+   "value": 1.5,
+   "unit": "count",
+   "as_of": "2026-12-01",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Qattara_Depression_Project",
+   "fixed": true
+  },
+  {
+   "label": "Planned lake level below sea level in the Bassler plan, in metres",
+   "value": 60,
+   "unit": "count",
+   "as_of": "2026-12-01",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Qattara_Depression_Project",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "sun",
+  "sec": 6.4,
+  "words": "Hole *below* the sea",
+  "tag": "Qattara",
+  "angle": "question",
+  "figure": "{fact1}",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "wK-4c7mJs8E",
+    "views": 7100000,
+    "what": "the demand Short: a map of northern Egypt with the depression shaded and a canal line from the Mediterranean"
+   }
+  ],
+  "pattern": "the depression on the map with the sea just north of it and the canal line between; ours shows the dark hollow with its depth pole on our old map"
+ },
+ "narrator": "bm_george",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Why is there a hole in the Sahara that sinks below sea level?",
+   "events": {
+    "why": {
+     "word": "Why"
+    },
+    "hole": {
+     "word": "hole"
+    },
+    "sahara": {
+     "word": "Sahara"
+    },
+    "sinks": {
+     "word": "sinks"
+    },
+    "sea": {
+     "word": "sea"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "on the map: North Africa from high up, the Sahara across it, a dark hollow in Egypt's north-west",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "sinks",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "why",
+      "what": "the dark hollow in Egypt's desert pulses"
+     },
+     {
+      "at": "hole",
+      "what": "a ring circles the hollow"
+     },
+     {
+      "at": "sahara",
+      "what": "SAHARA writes across the desert"
+     },
+     {
+      "at": "sinks",
+      "what": "the camera dives towards the hollow as it darkens and sinks"
+     },
+     {
+      "at": "sea",
+      "what": "a wavy SEA LEVEL line runs across the map from the Mediterranean"
+     }
+    ],
+    "things": [
+     "map of north africa",
+     "the hollow",
+     "sahara label",
+     "sea level line"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "hole"
+    }
+   ]
+  },
+  {
+   "id": "floor",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "It's Egypt's Qattara Depression, and its floor sits {fact1} metres below the sea.",
+   "events": {
+    "egypt's": {
+     "word": "Egypt's"
+    },
+    "qattara": {
+     "word": "Qattara"
+    },
+    "floor": {
+     "word": "floor"
+    },
+    "metres": {
+     "word": "metres"
+    },
+    "below": {
+     "word": "below"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Floor",
+    "place": "on the map: Egypt's Western Desert, the Qattara Depression at the middle",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "floor",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "egypt's",
+      "what": "Egypt's border traces in light and its flag fills it"
+     },
+     {
+      "at": "qattara",
+      "what": "QATTARA DEPRESSION writes on the hollow and a pin drops"
+     },
+     {
+      "at": "floor",
+      "what": "a depth pole plunges into the hollow's floor"
+     },
+     {
+      "at": "metres",
+      "what": "the depth sign counts down to the figure"
+     },
+     {
+      "at": "below",
+      "what": "the sea-level mark on the pole flashes far above the floor"
+     }
+    ],
+    "things": [
+     "egypt flag",
+     "qattara label",
+     "pin",
+     "depth pole",
+     "depth sign"
+    ],
+    "fig": {
+     "depth": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "floor"
+    }
+   ]
+  },
+  {
+   "id": "size",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "It spreads over {fact2} square kilometres of sand and salt, bigger than the whole of Kuwait.",
+   "events": {
+    "spreads": {
+     "word": "spreads"
+    },
+    "over": {
+     "word": "over"
+    },
+    "square": {
+     "word": "square"
+    },
+    "sand": {
+     "word": "sand"
+    },
+    "salt": {
+     "word": "salt"
+    },
+    "bigger": {
+     "word": "bigger"
+    },
+    "whole": {
+     "word": "whole"
+    },
+    "kuwait": {
+     "word": "Kuwait"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Size",
+    "place": "on the map: the depression's whole basin, with Kuwait lifted in from the Gulf",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "kuwait",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "spreads",
+      "what": "the hollow's outline draws itself round the basin"
+     },
+     {
+      "at": "over",
+      "what": "the rim flashes as the trace closes"
+     },
+     {
+      "at": "square",
+      "what": "an area sign stands on the basin with the figure"
+     },
+     {
+      "at": "sand",
+      "what": "sand ripples run across the basin floor"
+     },
+     {
+      "at": "salt",
+      "what": "white salt crusts spread over the floor"
+     },
+     {
+      "at": "bigger",
+      "what": "the camera pulls back over the basin"
+     },
+     {
+      "at": "whole",
+      "what": "Kuwait lifts off the Gulf and slides across the map"
+     },
+     {
+      "at": "kuwait",
+      "what": "Kuwait lands inside the basin with its flag, room to spare"
+     }
+    ],
+    "things": [
+     "basin outline",
+     "area sign",
+     "kuwait at true scale",
+     "kuwait flag"
+    ],
+    "fig": {
+     "area": "{fact2}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "scribble",
+     "at": "spreads"
+    }
+   ]
+  },
+  {
+   "id": "wind",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Wind dug it. For millions of years, desert winds carried the loose ground away, grain by grain, down to damp, salty ground they could not lift.",
+   "events": {
+    "wind": {
+     "word": "Wind"
+    },
+    "dug": {
+     "word": "dug"
+    },
+    "millions": {
+     "word": "millions"
+    },
+    "carried": {
+     "word": "carried"
+    },
+    "grain": {
+     "word": "grain"
+    },
+    "damp": {
+     "word": "damp"
+    },
+    "salty": {
+     "word": "salty"
+    },
+    "lift": {
+     "word": "lift"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Wind",
+    "place": "on the map: the basin with wind sweeping across the Western Desert",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "carried",
+      "size": "medium"
+     },
+     {
+      "at": "grain",
+      "size": "close"
+     },
+     {
+      "at": "lift",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "wind",
+      "what": "wind streaks sweep across the desert"
+     },
+     {
+      "at": "dug",
+      "what": "the basin darkens a shade deeper"
+     },
+     {
+      "at": "millions",
+      "what": "a year counter spins on a sign"
+     },
+     {
+      "at": "carried",
+      "what": "sand streams off the basin and away south-west"
+     },
+     {
+      "at": "grain",
+      "what": "grains lift off the floor in the close-up"
+     },
+     {
+      "at": "damp",
+      "what": "the floor turns damp and dark"
+     },
+     {
+      "at": "salty",
+      "what": "white salt crusts spread over the floor"
+     },
+     {
+      "at": "lift",
+      "what": "a grain tries to lift and drops back"
+     }
+    ],
+    "things": [
+     "wind streaks",
+     "sand plume",
+     "year counter",
+     "salt crust"
+    ],
+    "shows": "wind streaks cross the basin, sand streams off its floor and blows away until the floor turns dark and salty and the grains stop lifting"
+   },
+   "sfx": [
+    {
+     "kind": "paper",
+     "at": "wind"
+    }
+   ]
+  },
+  {
+   "id": "sea",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "And the Mediterranean is right there, just over the northern rim. A canal from the coast would need to run just {fact3} kilometres.",
+   "events": {
+    "mediterranean": {
+     "word": "Mediterranean"
+    },
+    "right": {
+     "word": "right"
+    },
+    "northern": {
+     "word": "northern"
+    },
+    "rim": {
+     "word": "rim"
+    },
+    "canal": {
+     "word": "canal"
+    },
+    "coast": {
+     "word": "coast"
+    },
+    "run": {
+     "word": "run"
+    },
+    "kilometres": {
+     "word": "kilometres"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Sea",
+    "place": "on the map: the Mediterranean coast at El Alamein and the rim of the depression to its south",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "canal",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "mediterranean",
+      "what": "the camera pans north to the sea and waves roll on the coast"
+     },
+     {
+      "at": "right",
+      "what": "the coast flashes"
+     },
+     {
+      "at": "northern",
+      "what": "an arrow points from the sea down to the rim"
+     },
+     {
+      "at": "rim",
+      "what": "the basin's north rim lights up"
+     },
+     {
+      "at": "canal",
+      "what": "a ruler drops between the coast and the rim"
+     },
+     {
+      "at": "coast",
+      "what": "a dashed canal line draws south from the coast"
+     },
+     {
+      "at": "run",
+      "what": "the line reaches the rim and the ruler flashes"
+     },
+     {
+      "at": "kilometres",
+      "what": "the ruler's sign shows the length"
+     }
+    ],
+    "things": [
+     "mediterranean waves",
+     "coastline",
+     "ruler",
+     "canal line",
+     "length sign"
+    ],
+    "fig": {
+     "len": "{fact3}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "scribble",
+     "at": "coast"
+    }
+   ]
+  },
+  {
+   "id": "pour",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "So what happens if you cut it? The sea pours downhill on its own, spinning turbines as it falls into the hole. Power, with no fuel at all.",
+   "events": {
+    "cut": {
+     "word": "cut"
+    },
+    "sea": {
+     "word": "sea"
+    },
+    "pours": {
+     "word": "pours"
+    },
+    "downhill": {
+     "word": "downhill"
+    },
+    "spinning": {
+     "word": "spinning"
+    },
+    "turbines": {
+     "word": "turbines"
+    },
+    "falls": {
+     "word": "falls"
+    },
+    "hole": {
+     "word": "hole"
+    },
+    "power": {
+     "word": "Power"
+    },
+    "fuel": {
+     "word": "fuel"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Pour",
+    "place": "on the map: the canal line between the sea and the depression, water running down it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "falls",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "cut",
+      "what": "the dashed line opens into a channel"
+     },
+     {
+      "at": "sea",
+      "what": "the sea's edge bulges into the channel"
+     },
+     {
+      "at": "pours",
+      "what": "water rushes down the channel"
+     },
+     {
+      "at": "downhill",
+      "what": "an arrow tilts down the channel"
+     },
+     {
+      "at": "spinning",
+      "what": "a turbine on the channel starts to spin"
+     },
+     {
+      "at": "turbines",
+      "what": "a second turbine spins and a bolt lights"
+     },
+     {
+      "at": "falls",
+      "what": "the water reaches the rim and spills over"
+     },
+     {
+      "at": "hole",
+      "what": "water spreads across the basin floor"
+     },
+     {
+      "at": "power",
+      "what": "the turbines' bolts flash bright"
+     },
+     {
+      "at": "fuel",
+      "what": "a fuel can pops up and is crossed out"
+     }
+    ],
+    "things": [
+     "channel",
+     "rushing water",
+     "turbines",
+     "bolt",
+     "new lake"
+    ],
+    "shows": "sea water runs down the open channel, turns two turbines that light a bolt each, and spills over the rim into the basin"
+   }
+  },
+  {
+   "id": "sun",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "Here's the clever part: the desert sun dries the lake as fast as it fills, so it settles at {fact6} metres below the sea and the water never stops flowing.",
+   "events": {
+    "clever": {
+     "word": "clever"
+    },
+    "sun": {
+     "word": "sun"
+    },
+    "dries": {
+     "word": "dries"
+    },
+    "fills": {
+     "word": "fills"
+    },
+    "settles": {
+     "word": "settles"
+    },
+    "metres": {
+     "word": "metres"
+    },
+    "never": {
+     "word": "never"
+    },
+    "flowing": {
+     "word": "flowing"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Sun",
+    "place": "on the map: the new lake inside the depression under the desert sun",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "settles",
+      "size": "close"
+     },
+     {
+      "at": "flowing",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "clever",
+      "what": "the light turns hot and gold"
+     },
+     {
+      "at": "sun",
+      "what": "a blazing sun rises over the lake"
+     },
+     {
+      "at": "dries",
+      "what": "steam curls up off the lake"
+     },
+     {
+      "at": "fills",
+      "what": "water keeps pouring in from the channel"
+     },
+     {
+      "at": "settles",
+      "what": "the lake's level line stops on its depth sign"
+     },
+     {
+      "at": "metres",
+      "what": "the depth sign shows the level"
+     },
+     {
+      "at": "never",
+      "what": "the inflow arrow pulses"
+     },
+     {
+      "at": "flowing",
+      "what": "the turbines keep spinning"
+     }
+    ],
+    "things": [
+     "sun",
+     "steam",
+     "lake",
+     "level sign",
+     "inflow arrow",
+     "turbines"
+    ],
+    "fig": {
+     "level": "{fact6}"
+    },
+    "shows": "water pours in from the channel while steam rises off the lake under the sun, and the lake's level stops on its sign and stays there"
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "clever"
+    }
+   ]
+  },
+  {
+   "id": "engineer",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "So why is it still dry, when the sea is so close? In the nineteen seventies, a German engineer, Friedrich Bassler, worked out how to dig that canal.",
+   "events": {
+    "dry": {
+     "word": "dry"
+    },
+    "sea": {
+     "word": "sea"
+    },
+    "close": {
+     "word": "close"
+    },
+    "seventies": {
+     "word": "seventies"
+    },
+    "german": {
+     "word": "German"
+    },
+    "engineer": {
+     "word": "engineer"
+    },
+    "bassler": {
+     "word": "Bassler"
+    },
+    "dig": {
+     "word": "dig"
+    },
+    "canal": {
+     "word": "canal"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Engineer",
+    "place": "on the map: the coast end of the canal route, the engineer standing on it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bassler",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "dry",
+      "what": "the empty basin flashes dry"
+     },
+     {
+      "at": "sea",
+      "what": "waves flash on the coast to the north"
+     },
+     {
+      "at": "close",
+      "what": "a short dashed gap between the coast and the rim blinks"
+     },
+     {
+      "at": "seventies",
+      "what": "a calendar sign for the seventies drops on the coast"
+     },
+     {
+      "at": "german",
+      "what": "a small German flag pins beside it"
+     },
+     {
+      "at": "engineer",
+      "what": "the engineer in a hard hat by the rim lifts his arm"
+     },
+     {
+      "at": "bassler",
+      "what": "BASSLER writes on his plan board"
+     },
+     {
+      "at": "dig",
+      "what": "he unrolls a plan along the canal line"
+     },
+     {
+      "at": "canal",
+      "what": "the canal line on the map glows"
+     }
+    ],
+    "things": [
+     "engineer",
+     "hard hat",
+     "plan board",
+     "germany flag",
+     "canal line"
+    ]
+   }
+  },
+  {
+   "id": "blast",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "With {fact4} nuclear bombs, each one {fact5} megatons, blasting a trench straight through the desert.",
+   "events": {
+    "nuclear": {
+     "word": "nuclear"
+    },
+    "bombs": {
+     "word": "bombs"
+    },
+    "each": {
+     "word": "each"
+    },
+    "megatons": {
+     "word": "megatons"
+    },
+    "blasting": {
+     "word": "blasting"
+    },
+    "trench": {
+     "word": "trench"
+    },
+    "desert": {
+     "word": "desert"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Blast",
+    "place": "on the map: the canal route lined with nuclear charges from the coast to the rim",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "blasting",
+      "size": "wide"
+     },
+     {
+      "at": "desert",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "nuclear",
+      "what": "warning signs pop up along the canal line"
+     },
+     {
+      "at": "bombs",
+      "what": "bomb markers drop in a row along the canal line"
+     },
+     {
+      "at": "each",
+      "what": "the middle bomb swells"
+     },
+     {
+      "at": "megatons",
+      "what": "a yield label pins onto the middle bomb"
+     },
+     {
+      "at": "blasting",
+      "what": "mushroom clouds bloom one after another along the line"
+     },
+     {
+      "at": "trench",
+      "what": "a trench opens where they stood"
+     },
+     {
+      "at": "desert",
+      "what": "dust drifts across the desert"
+     }
+    ],
+    "things": [
+     "bomb markers",
+     "counter sign",
+     "yield sign",
+     "mushroom clouds",
+     "trench"
+    ],
+    "fig": {
+     "bombs": "{fact4}",
+     "yield": "{fact5}"
+    },
+    "shows": "bomb markers drop along the canal line, then blast one after another into small clouds, leaving a trench from the coast to the rim"
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "blasting"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "Canal or dry hole: which would you choose? Tell me below. It was never built, and that's why there's still a hole in the Sahara.",
+   "events": {
+    "canal": {
+     "word": "Canal"
+    },
+    "dry": {
+     "word": "dry"
+    },
+    "choose": {
+     "word": "choose"
+    },
+    "below": {
+     "word": "below"
+    },
+    "never": {
+     "word": "never"
+    },
+    "built": {
+     "word": "built"
+    },
+    "still": {
+     "word": "still"
+    },
+    "sahara": {
+     "word": "Sahara"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Loop",
+    "place": "on the map: pulling back from the empty trench line to North Africa from high up",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "built",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "canal",
+      "what": "the trench and clouds fade back to the dashed plan line"
+     },
+     {
+      "at": "dry",
+      "what": "the lake drains away and the floor dries"
+     },
+     {
+      "at": "choose",
+      "what": "two signs stand on the map: BUILD THE CANAL and LEAVE THE DRY HOLE"
+     },
+     {
+      "at": "below",
+      "what": "the two signs wobble side by side"
+     },
+     {
+      "at": "never",
+      "what": "a NEVER BUILT stamp lands on the plan line"
+     },
+     {
+      "at": "built",
+      "what": "the camera pulls back up over the desert"
+     },
+     {
+      "at": "still",
+      "what": "the hollow pulses dark again"
+     },
+     {
+      "at": "sahara",
+      "what": "SAHARA writes across the desert as in the first frame"
+     }
+    ],
+    "things": [
+     "choice signs",
+     "stamp",
+     "the hollow",
+     "sahara label"
+    ]
+   }
+  }
+ ]
+}
