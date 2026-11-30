@@ -19,12 +19,15 @@ const Grade: React.FC<SceneProps> = (p) => {
   const climb = m.at("चढ़ाई", 30);
   const tak = m.at("तक", 60);
   const here = m.at("यहाँ", 0);
+  const paint = climb + 0.3 * (tak - climb);
+  const level = climb + 0.65 * (tak - climb);
   const s = -16 + 0.04 * f;
   const base = world(POST, 0, 1.9);
   const pose = camAt(f, [
     { at: here, pos: world(-6, 4.2, 12), look: world(10, 2.4, 0), fov: 42 },
     { at: climb, pos: world(0, 3.4, 9.5), look: world(POST + 1, 2.2, 1.2), fov: 40 },
-    { at: tak, pos: world(3.8, 3.0, 7.0), look: world(POST, 2.5, 1.9), fov: 36 },
+    { at: paint, pos: world(3.8, 3.0, 7.0), look: world(POST, 2.5, 1.9), fov: 36 },
+    { at: tak, pos: world(3.2, 2.7, 7.6), look: world(POST + 0.6, 2.2, 1.6), fov: 38 },
   ], 26);
   return (
     <Freeze frame={f}>
@@ -35,8 +38,8 @@ const Grade: React.FC<SceneProps> = (p) => {
           <Track />
           <Train s={s} f={f} />
         </Slope>
-        <GradientPost at={[base[0], base[1] - 0.05, base[2]]} text={grade} k={k01(f, tak, 16)} />
-        <LevelLine from={world(POST - 0.4, 0.02, 1.2)} len={9} k={k01(f, climb, 18)} />
+        <GradientPost at={[base[0], base[1] - 0.05, base[2]]} text={grade} k={k01(f, paint, 16)} />
+        <LevelLine from={world(POST - 0.4, 0.02, 1.2)} len={9} k={k01(f, level, 18)} />
       </DayStage>
     </Freeze>
   );
