@@ -1,0 +1,861 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 52741,
+ "story": "invention_story",
+ "shape": "small-to-giant",
+ "currency": "USD",
+ "style": {
+  "palette": "ember",
+  "genre": "datahall",
+  "key": "A",
+  "bpm": 64,
+  "look": {
+   "stage": "office",
+   "header": "strip",
+   "holder": "blackboard",
+   "entrance": "pop"
+  }
+ },
+ "arms": {
+  "length": "45-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "secret",
+ "cta": "Transformer or battery: which invention should we build up next?",
+ "feed_id": "2026-11-20-faraday-first-generator",
+ "facts": [
+  {
+   "label": "Year Faraday began the experiments that found electromagnetic induction",
+   "value": 1831,
+   "unit": "year",
+   "as_of": "1831-09-01",
+   "source": "US Energy Information Administration",
+   "url": "https://www.eia.gov/kids/history-of-energy/famous-people/faraday.php",
+   "fixed": true
+  },
+  {
+   "label": "Faraday's age when he became a bookbinder's errand boy",
+   "value": 13,
+   "unit": "count",
+   "as_of": "1804-01-01",
+   "source": "US Energy Information Administration",
+   "url": "https://www.eia.gov/kids/history-of-energy/famous-people/faraday.php",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "disc",
+  "sec": 2.0,
+  "words": "Power from a *disc?*",
+  "tag": "Faraday",
+  "angle": "question",
+  "references": [
+   {
+    "id": "1TmDAcPMaDw",
+    "views": 160304,
+    "what": "the generator drawn big and spinning, a short line of words over it"
+   }
+  ],
+  "pattern": "the reference sells the machine itself; ours keeps the copper disc big between the red horseshoe magnet's poles with three words asking the question"
+ },
+ "narrator": "am_michael",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Your socket's power began with Michael Faraday's copper disc.",
+   "events": {
+    "your": {
+     "word": "Your"
+    },
+    "power": {
+     "word": "power"
+    },
+    "began": {
+     "word": "began"
+    },
+    "michael": {
+     "word": "Michael"
+    },
+    "faradays": {
+     "word": "Faraday's"
+    },
+    "copper": {
+     "word": "copper"
+    },
+    "disc": {
+     "word": "disc"
+    }
+   },
+   "transition": "cut",
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "began"
+    }
+   ],
+   "params": {
+    "component": "Hook",
+    "place": [
+     "close on a glowing wall socket at night, a lamp plugged into it",
+     "Faraday's workbench, a copper disc spinning between a horseshoe magnet's poles"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "began",
+      "size": "extreme"
+     },
+     {
+      "at": "michael",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "your",
+      "what": "the lamp's cord glows as current pulses along it into the socket"
+     },
+     {
+      "at": "power",
+      "what": "the camera pushes toward the socket"
+     },
+     {
+      "at": "began",
+      "what": "the camera dives into the socket, light streaking along the wires"
+     },
+     {
+      "at": "copper",
+      "what": "cut to a copper disc on a workbench, spinning"
+     },
+     {
+      "at": "disc",
+      "what": "the disc's rim flashes in candlelight as the crank turns"
+     },
+     {
+      "at": "michael",
+      "what": "Faraday's portrait drops in, the socket glowing behind"
+     },
+     {
+      "at": "faradays",
+      "what": "his name writes on under it"
+     }
+    ],
+    "things": [
+     "glowing wall socket",
+     "lamp and cord",
+     "copper disc on an axle",
+     "red horseshoe magnet",
+     "crank handle",
+     "Faraday's portrait"
+    ]
+   }
+  },
+  {
+   "id": "disc",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "Spin it between a magnet's poles, and a current flows out through two sliding contacts.",
+   "events": {
+    "spin": {
+     "word": "Spin"
+    },
+    "between": {
+     "word": "between"
+    },
+    "magnets": {
+     "word": "magnet's"
+    },
+    "poles": {
+     "word": "poles"
+    },
+    "current": {
+     "word": "current"
+    },
+    "flows": {
+     "word": "flows"
+    },
+    "sliding": {
+     "word": "sliding"
+    },
+    "contacts": {
+     "word": "contacts"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Disc",
+    "place": "the workbench close: the disc's edge running between the magnet's two poles",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "poles",
+      "size": "close"
+     },
+     {
+      "at": "sliding",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "spin",
+      "what": "the disc spins up, its spokes of light blurring"
+     },
+     {
+      "at": "between",
+      "what": "the camera slides along the magnet's arm"
+     },
+     {
+      "at": "magnets",
+      "what": "the magnet's poles glow, N and S"
+     },
+     {
+      "at": "poles",
+      "what": "field lines run across the gap from pole to pole"
+     },
+     {
+      "at": "current",
+      "what": "a glow of current gathers on the copper"
+     },
+     {
+      "at": "flows",
+      "what": "it runs out along a wire"
+     },
+     {
+      "at": "sliding",
+      "what": "one brass contact rubbing the rim sparks"
+     },
+     {
+      "at": "contacts",
+      "what": "the second contact on the axle lights"
+     }
+    ],
+    "things": [
+     "copper disc",
+     "horseshoe magnet poles",
+     "field lines",
+     "brass contact on the rim",
+     "contact on the axle",
+     "wire"
+    ],
+    "shows": "the disc spins through the field between the poles, current gathers on the copper and runs out through a contact on the rim and one on the axle"
+   }
+  },
+  {
+   "id": "push",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Why? The copper moving through the magnet's field pushes its electrons along, between the axle and the rim.",
+   "events": {
+    "why": {
+     "word": "Why"
+    },
+    "copper": {
+     "word": "copper"
+    },
+    "moving": {
+     "word": "moving"
+    },
+    "field": {
+     "word": "field"
+    },
+    "pushes": {
+     "word": "pushes"
+    },
+    "electrons": {
+     "word": "electrons"
+    },
+    "along": {
+     "word": "along"
+    },
+    "axle": {
+     "word": "axle"
+    },
+    "rim": {
+     "word": "rim"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Push",
+    "place": "inside the copper: a slice of the disc between the poles, its electrons as small blue dots",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "pushes",
+      "size": "extreme"
+     },
+     {
+      "at": "axle",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "why",
+      "what": "the camera dives toward the copper"
+     },
+     {
+      "at": "copper",
+      "what": "the camera sits on the copper surface, the disc sweeping under the pole"
+     },
+     {
+      "at": "moving",
+      "what": "the copper slides through the field lines"
+     },
+     {
+      "at": "field",
+      "what": "the field lines brighten as the copper crosses them"
+     },
+     {
+      "at": "pushes",
+      "what": "blue electron dots start to drift"
+     },
+     {
+      "at": "electrons",
+      "what": "a stream of dots runs along the copper, labelled"
+     },
+     {
+      "at": "along",
+      "what": "the stream speeds up"
+     },
+     {
+      "at": "axle",
+      "what": "the camera pulls back to the axle where the dots gather"
+     },
+     {
+      "at": "rim",
+      "what": "the dots pour out at the rim's contact"
+     }
+    ],
+    "things": [
+     "copper slice",
+     "field lines",
+     "electrons as blue dots",
+     "axle",
+     "rim contact"
+    ],
+    "shows": "the copper moves through the field lines and the blue electron dots inside it are pushed along between the axle and the rim, pouring out at the contact"
+   }
+  },
+  {
+   "id": "needle",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Wire the rim to the axle, and a meter's needle jumps and stays: a steady current, for as long as it turns.",
+   "events": {
+    "wire": {
+     "word": "Wire"
+    },
+    "rim": {
+     "word": "rim"
+    },
+    "axle": {
+     "word": "axle"
+    },
+    "meters": {
+     "word": "meter's"
+    },
+    "needle": {
+     "word": "needle"
+    },
+    "jumps": {
+     "word": "jumps"
+    },
+    "stays": {
+     "word": "stays"
+    },
+    "steady": {
+     "word": "steady"
+    },
+    "long": {
+     "word": "long"
+    },
+    "turns": {
+     "word": "turns"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Needle",
+    "place": "the workbench wide: the disc, a wire loop, and a brass meter with a needle",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "needle",
+      "size": "close"
+     },
+     {
+      "at": "steady",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "wire",
+      "what": "a copper wire draws from the rim contact"
+     },
+     {
+      "at": "rim",
+      "what": "it loops across the bench"
+     },
+     {
+      "at": "axle",
+      "what": "and back to the axle"
+     },
+     {
+      "at": "meters",
+      "what": "a brass meter on the bench lights"
+     },
+     {
+      "at": "needle",
+      "what": "the camera pushes in on its needle"
+     },
+     {
+      "at": "jumps",
+      "what": "the needle jumps"
+     },
+     {
+      "at": "stays",
+      "what": "and holds still, the current steady"
+     },
+     {
+      "at": "steady",
+      "what": "pulses run round the wire loop"
+     },
+     {
+      "at": "long",
+      "what": "the crank keeps turning"
+     },
+     {
+      "at": "turns",
+      "what": "the disc spins on, the needle held"
+     }
+    ],
+    "things": [
+     "copper disc",
+     "wire loop",
+     "brass meter with a needle",
+     "crank"
+    ],
+    "shows": "a wire joins the rim contact to the axle through a brass meter; current runs round the loop and the needle swings over and holds while the disc turns"
+   }
+  },
+  {
+   "id": "errand",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "He built it in {fact1}. He'd started at {fact2}, a bookbinder's errand boy who read the books he bound.",
+   "events": {
+    "built": {
+     "word": "built"
+    },
+    "in": {
+     "word": "in"
+    },
+    "hed": {
+     "word": "He'd"
+    },
+    "started": {
+     "word": "started"
+    },
+    "bookbinders": {
+     "word": "bookbinder's"
+    },
+    "errand": {
+     "word": "errand"
+    },
+    "boy": {
+     "word": "boy"
+    },
+    "read": {
+     "word": "read"
+    },
+    "books": {
+     "word": "books"
+    },
+    "bound": {
+     "word": "bound"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Errand",
+    "place": "a bookbinder's shop by lamplight: stacks of books, a press, Faraday's portrait",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "sec": 1.9,
+      "size": "medium"
+     },
+     {
+      "at": "bookbinders",
+      "size": "wide"
+     },
+     {
+      "at": "read",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "built",
+      "what": "a brass year plate on the press lights"
+     },
+     {
+      "at": "in",
+      "what": "the year plate glints as the lamp flickers"
+     },
+     {
+      "at": "hed",
+      "what": "the camera drifts to a dark shop"
+     },
+     {
+      "at": "started",
+      "what": "Faraday's portrait drops in, his age on a tag hanging from it"
+     },
+     {
+      "at": "bookbinders",
+      "what": "a bookbinder's press and stacks of books light up"
+     },
+     {
+      "at": "errand",
+      "what": "a parcel of books slides across the counter"
+     },
+     {
+      "at": "boy",
+      "what": "the portrait bobs"
+     },
+     {
+      "at": "read",
+      "what": "a book falls open, its pages turning"
+     },
+     {
+      "at": "books",
+      "what": "more books open along the shelf"
+     },
+     {
+      "at": "bound",
+      "what": "the press closes on a new book"
+     }
+    ],
+    "things": [
+     "year plate",
+     "bookbinder's press",
+     "stacks of books",
+     "an open book",
+     "Faraday's portrait"
+    ],
+    "fig": {
+     "year": "{fact1}",
+     "age": "{fact2}"
+    },
+    "shows": "a parcel of books slides along the counter, a book on it falls open and its pages turn, and the press closes on a new book"
+   }
+  },
+  {
+   "id": "giant",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "So how did that become a power station? Today the idea is the same, only huge: a giant magnet spins inside coils of copper, turned by steam or water.",
+   "events": {
+    "become": {
+     "word": "become"
+    },
+    "power": {
+     "word": "power"
+    },
+    "today": {
+     "word": "Today"
+    },
+    "idea": {
+     "word": "idea"
+    },
+    "same": {
+     "word": "same"
+    },
+    "huge": {
+     "word": "huge"
+    },
+    "giant": {
+     "word": "giant"
+    },
+    "magnet": {
+     "word": "magnet"
+    },
+    "spins": {
+     "word": "spins"
+    },
+    "coils": {
+     "word": "coils"
+    },
+    "turned": {
+     "word": "turned"
+    },
+    "steam": {
+     "word": "steam"
+    },
+    "water": {
+     "word": "water"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Giant",
+    "place": "a power station's generator cut open in its hall: a spinning rotor inside a ring of copper coils",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "magnet",
+      "size": "medium"
+     },
+     {
+      "at": "coils",
+      "size": "close"
+     },
+     {
+      "at": "steam",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "become",
+      "what": "Faraday's little disc sits on a stand at the front of the hall"
+     },
+     {
+      "at": "power",
+      "what": "the camera rises into a huge dark hall"
+     },
+     {
+      "at": "today",
+      "what": "lights come on along the hall"
+     },
+     {
+      "at": "idea",
+      "what": "a generator's casing stands in the middle"
+     },
+     {
+      "at": "same",
+      "what": "its casing slices open"
+     },
+     {
+      "at": "huge",
+      "what": "a steel stair and railing on the plinth show its size"
+     },
+     {
+      "at": "giant",
+      "what": "the rotor inside lights, its poles N and S"
+     },
+     {
+      "at": "magnet",
+      "what": "the rotor starts to spin"
+     },
+     {
+      "at": "spins",
+      "what": "field lines sweep round with it"
+     },
+     {
+      "at": "coils",
+      "what": "the copper coils in the ring light one after another"
+     },
+     {
+      "at": "turned",
+      "what": "the camera swings toward the shaft"
+     },
+     {
+      "at": "steam",
+      "what": "a turbine shaft beside it turns, steam puffing"
+     },
+     {
+      "at": "water",
+      "what": "current runs out along thick cables"
+     }
+    ],
+    "things": [
+     "generator hall",
+     "generator cut open",
+     "spinning rotor with magnet poles",
+     "ring of copper coils",
+     "turbine shaft",
+     "steel stair and railing for scale"
+    ],
+    "shows": "the rotor's magnet poles spin past the ring of copper coils and each coil lights as a pole sweeps by, current running out along the cables"
+   }
+  },
+  {
+   "id": "rule",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "And the rule is still Faraday's: move copper through a magnetic field, and electricity flows.",
+   "events": {
+    "rule": {
+     "word": "rule"
+    },
+    "still": {
+     "word": "still"
+    },
+    "move": {
+     "word": "move"
+    },
+    "copper": {
+     "word": "copper"
+    },
+    "magnetic": {
+     "word": "magnetic"
+    },
+    "electricity": {
+     "word": "electricity"
+    },
+    "flows": {
+     "word": "flows"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Rule",
+    "place": "the disc on its bench with the giant generator floating above it on a dark stage, the same glow on both",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "move",
+      "size": "medium"
+     },
+     {
+      "at": "flows",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rule",
+      "what": "Faraday's disc appears beside the giant rotor"
+     },
+     {
+      "at": "still",
+      "what": "both start to spin together"
+     },
+     {
+      "at": "move",
+      "what": "the camera eases in on both, copper crossing the field lines in each"
+     },
+     {
+      "at": "copper",
+      "what": "the copper glows on the disc and in the coils"
+     },
+     {
+      "at": "magnetic",
+      "what": "field lines light on both"
+     },
+     {
+      "at": "electricity",
+      "what": "current pours out of both"
+     },
+     {
+      "at": "flows",
+      "what": "the camera pulls back, both machines glowing"
+     }
+    ],
+    "things": [
+     "Faraday's copper disc",
+     "giant generator rotor",
+     "field lines",
+     "current"
+    ],
+    "shows": "the small disc and the giant rotor spin side by side, copper crossing field lines in both, current pouring out of each"
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "Then it runs down the wires, right into",
+   "events": {
+    "runs": {
+     "word": "runs"
+    },
+    "wires": {
+     "word": "wires"
+    },
+    "into": {
+     "word": "into"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": "power lines at night running to the living-room wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "wires",
+      "size": "medium"
+     },
+     {
+      "at": "into",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "runs",
+      "what": "current pulses run along power lines across the dark"
+     },
+     {
+      "at": "wires",
+      "what": "the camera follows them to a house"
+     },
+     {
+      "at": "into",
+      "what": "through the wall to the glowing socket"
+     }
+    ],
+    "things": [
+     "power lines at night",
+     "a house",
+     "the wall socket"
+    ],
+    "shows": "pulses of current run along the power lines, into a house and out at the glowing wall socket"
+   }
+  }
+ ]
+}

@@ -1,0 +1,406 @@
+{
+  "id": "v-20261130-22",
+  "createdAt": "2026-11-30T05:24:57.697195+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "How Michael Faraday's copper disc, turned between a horseshoe magnet's poles, became the first generator and the idea inside every power station's generator",
+    "category": "power",
+    "reach": "global",
+    "feed_id": "2026-11-20-faraday-first-generator"
+  },
+  "title": "Where Does a Power Station's Electricity Come From?",
+  "description": "What did Michael Faraday's copper disc, spun beside a magnet, really do?\nMichael Faraday's first generator, built up in 3D: the disc, the magnet, the sliding contacts, and how the same idea grew into a power station's generator.\nSources: US Energy Information Administration (Sep 1831).\nAnimations are simplified illustrations, not exact to scale.\n\nPhoto: Unknown authorUnknown author, Public domain, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Michael_Faraday_sitting_crop.jpg)",
+  "hashtags": [
+    "#Shorts",
+    "#MichaelFaraday",
+    "#Electricity",
+    "#HowItWorks",
+    "#Physics"
+  ],
+  "hookStyle": "secret",
+  "cta": "Transformer or battery: which invention should we build up next?",
+  "seed": 52741,
+  "style": {
+    "palette": "ember",
+    "genre": "datahall",
+    "key": "A",
+    "bpm": 64,
+    "look": {
+      "stage": "office",
+      "header": "strip",
+      "holder": "blackboard",
+      "entrance": "pop"
+    },
+    "voice": "am_michael",
+    "arms": {
+      "length": "45-60",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "28"
+    }
+  },
+  "voice": {
+    "name": "am_michael",
+    "base_speed": 1.0,
+    "cast": {
+      "narrator": "am_michael",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "Your socket's power began with Michael Faraday's copper disc.",
+        "start": 0.3,
+        "seconds": 3.84,
+        "window": 4.33,
+        "fill": 0.887
+      },
+      {
+        "scene": "disc",
+        "text": "Spin it between a magnet's poles, and a current flows out through two sliding contacts.",
+        "start": 4.63,
+        "seconds": 5.6,
+        "window": 6.13,
+        "fill": 0.914
+      },
+      {
+        "scene": "push",
+        "text": "Why? The copper moving through the magnet's field pushes its electrons along, between the axle and the rim.",
+        "start": 10.77,
+        "seconds": 6.83,
+        "window": 7.37,
+        "fill": 0.927
+      },
+      {
+        "scene": "needle",
+        "text": "Wire the rim to the axle, and a meter's needle jumps and stays: a steady current, for as long as it turns.",
+        "start": 18.13,
+        "seconds": 7.07,
+        "window": 7.6,
+        "fill": 0.93
+      },
+      {
+        "scene": "errand",
+        "text": "He built it in 1831. He'd started at 13, a bookbinder's errand boy who read the books he bound.",
+        "start": 25.73,
+        "seconds": 7.69,
+        "window": 8.3,
+        "fill": 0.927
+      },
+      {
+        "scene": "giant",
+        "text": "So how did that become a power station? Today the idea is the same, only huge: a giant magnet spins inside coils of copper, turned by steam or water.",
+        "start": 34.03,
+        "seconds": 11.65,
+        "window": 12.23,
+        "fill": 0.953
+      },
+      {
+        "scene": "rule",
+        "text": "And the rule is still Faraday's: move copper through a magnetic field, and electricity flows.",
+        "start": 46.27,
+        "seconds": 6.17,
+        "window": 6.67,
+        "fill": 0.925
+      },
+      {
+        "scene": "loop",
+        "text": "Then it runs down the wires, right into",
+        "start": 52.93,
+        "seconds": 2.71,
+        "window": 3.2,
+        "fill": 0.847
+      }
+    ]
+  },
+  "durationSec": 56,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.5,
+    "lufs": -14.8,
+    "music_under_voice_db": 26.3,
+    "sfx_under_voice_db": 18.1
+  },
+  "experiments": {
+    "tech-title-how-it-works": "off"
+  },
+  "heard": {
+    "hookVoice": "am_michael",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+        "note: the payoff 'rule' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-review of the changed hook 'Your socket's power began with Michael Faraday's copper disc.': supported by the EIA Faraday page (copper disc between horseshoe magnet poles = 'the first generator'); the lineage framing is the same claim as before, now without 'turned by hand'. No figures in the line. Rest of the script unchanged from the earlier pass. Note: the figures command currently errors on this beat (a moment keyed by sec instead of a named event; sfx whoosh still at removed word 'started'), which is a build fix, not a fact issue."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Re-review: all 5 notes fixed. The hook opens close on the glowing socket and the loop ends on it; no faceless figure (stair and railing give scale); the hall is lit at 35s with the disc in front of the generator; the rule beat frames both machines; Age 13 tag hangs from a bigger portrait. Layout clean, 56s, audio -1/-16.5 dB, thumbnail clear.",
+        "fingerprint: 96c52ca3434ed821.71a8bcf7e5e30b15"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-11-30T04:02:15.991694+00:00",
+      "finishedAt": "2026-11-30T04:02:15.991694+00:00",
+      "notes": [
+        "description opens with 'how can a', already used by v-20261128-21"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-11-30T04:02:19.481253+00:00",
+      "finishedAt": "2026-11-30T04:02:19.481253+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-11-30T04:02:39.284440+00:00",
+      "finishedAt": "2026-11-30T04:02:39.284440+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-11-30T04:03:31.947219+00:00",
+      "finishedAt": "2026-11-30T04:03:31.947219+00:00",
+      "notes": [
+        "beat 'errand': params.camera key at \"bookbinder's\" is not one of this beat's events",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'rule' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: 0 questions in about 50 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-30T04:03:40.667947+00:00",
+      "finishedAt": "2026-11-30T04:03:40.667947+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+        "note: the payoff 'rule' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-11-30T04:04:20.853220+00:00",
+      "finishedAt": "2026-11-30T04:04:20.853220+00:00",
+      "notes": [
+        "Both facts confirmed on the EIA Faraday page (fetched): 'in 1831, he began his great series of experiments in which he discovered electromagnetic induction'; 'At age 13, he became an errand boy for a bookbinding shop'; 'He read every book that he bound'. Verify list confirmed on same page: induction ring = first transformer, copper disc rotated between horseshoe magnet poles with sliding contact = first generator giving continuous direct current, born 1791. Physics (motional EMF pushing electrons radially axle-to-rim, steady DC, modern rotor magnet spinning inside stator copper coils turned by steam/water turbines) correct. No advice, tone fine, disclaimer ends description. Notes: description's 'Sources: ... (Sep 1831)' reads oddly as a source date; 'steam or water' omits gas/wind but is not wrong."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-11-30T04:14:26.247335+00:00",
+      "finishedAt": "2026-11-30T04:14:26.247335+00:00",
+      "notes": [
+        "Re-review of the changed hook 'Your socket's power began with Michael Faraday's copper disc.': supported by the EIA Faraday page (copper disc between horseshoe magnet poles = 'the first generator'); the lineage framing is the same claim as before, now without 'turned by hand'. No figures in the line. Rest of the script unchanged from the earlier pass. Note: the figures command currently errors on this beat (a moment keyed by sec instead of a named event; sfx whoosh still at removed word 'started'), which is a build fix, not a fact issue."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-11-30T04:14:15.692228+00:00",
+      "finishedAt": "2026-11-30T04:17:12.507667+00:00",
+      "notes": [
+        "fingerprint: a27e1a099dc3b67a.c3ebf3da5705a867",
+        "2.0 s with nothing new on screen in beat 'giant' (at most 1.8 s): add an action on the phrase being said there",
+        "5 of 13 stills are mostly empty background (at 0 s, 25 s, 35 s, 55 s, 56 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: the payoff 'rule' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the first figure appears at 25.4 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-30T04:17:21.455212+00:00",
+      "finishedAt": "2026-11-30T04:17:21.455212+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+        "note: the payoff 'rule' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-11-30T04:19:25.879488+00:00",
+      "finishedAt": "2026-11-30T04:21:47.676241+00:00",
+      "notes": [
+        "fingerprint: 526b0f42b04dae21.ec22cb31c91bf2cb",
+        "1.9 s with nothing new on screen in beat 'errand' (at most 1.8 s): add an action on the phrase being said there",
+        "note: the payoff 'rule' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the first figure appears at 25.4 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-30T04:22:06.354302+00:00",
+      "finishedAt": "2026-11-30T04:22:06.354302+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+        "note: the payoff 'rule' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-11-30T04:22:07.254515+00:00",
+      "finishedAt": "2026-11-30T04:24:27.474220+00:00",
+      "notes": [
+        "fingerprint: 63a1f70918158e93.f45754910fbcb5da",
+        "4 of 13 stills are mostly empty background (at 0 s, 35 s, 55 s, 56 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: the payoff 'rule' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the first figure appears at 25.4 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-30T04:24:44.991151+00:00",
+      "finishedAt": "2026-11-30T04:27:03.398834+00:00",
+      "notes": [
+        "fingerprint: 63a1f70918158e93.67e26698b1973d1d",
+        "56 s, ember/datahall (preview only)",
+        "note: the payoff 'rule' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the first figure appears at 25.4 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-11-30T04:28:07.740105+00:00",
+      "finishedAt": "2026-11-30T04:28:07.740105+00:00",
+      "notes": [
+        "[script] 45.0s (giant beat, moment 'huge'): the tiny worker for scale is a peg with a plain ball head, no eyes, nose or mouth (check 14). Drop the worker (show scale with a door, stairs or a railing) or use a real figure with a face.",
+        "[script] 35.0s (giant beat, 'So how did that become a power station?'): the frame is mostly black with a small disc on a tilted bench in the middle and nothing else; it is emptier than anything in the best Shorts (v-20261127-21) (checks 4/11/6b). Keep the camera on the disc while the hall builds up around it, or open on the lit hall.",
+        "[script] 50.0s (rule beat): shows only the copper disc and the red magnet close up, which repeats the 5-10s pictures. params.shows asks for the small disc and the giant rotor spinning side by side, and the generator can't be recognised here (checks D/11). Frame both machines in the shot.",
+        "[script] 0.0s (hook): with the sound off, the first frame is a generic bedroom wall with a lamp, a picture and a clock, and the named socket is small at mid-right. Start close on the glowing socket, so the first frame shows the thing the first word names (check 6).",
+        "[script] 30.0s (errand beat): the '13 years old' tag and the '1831' plate float as dark cards over the shelves, and the parcel of books is a plain yellow slab. Put the year on a plate on the press or bench, the age on a tag hanging from the portrait, and draw the parcel as books (check D)."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-11-30T04:30:17.000189+00:00",
+      "finishedAt": "2026-11-30T04:32:40.204600+00:00",
+      "notes": [
+        "fingerprint: 96c52ca3434ed821.b293ee2a2b7575a5",
+        "3 of 13 stills are mostly empty background (at 0 s, 55 s, 56 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: 23 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: the payoff 'rule' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the first figure appears at 25.4 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-30T04:32:50.220217+00:00",
+      "finishedAt": "2026-11-30T04:35:13.333841+00:00",
+      "notes": [
+        "fingerprint: 96c52ca3434ed821.9df95a7919385b39",
+        "56 s, ember/datahall (preview only)",
+        "note: 23 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: the payoff 'rule' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the first figure appears at 25.4 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-30T04:35:22.496258+00:00",
+      "finishedAt": "2026-11-30T04:37:42.558182+00:00",
+      "notes": [
+        "fingerprint: 96c52ca3434ed821.342e0a64b94abfef",
+        "56 s, ember/datahall (preview only)",
+        "note: 23 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: the payoff 'rule' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the first figure appears at 25.4 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-30T04:37:52.909112+00:00",
+      "finishedAt": "2026-11-30T04:40:17.901379+00:00",
+      "notes": [
+        "fingerprint: 96c52ca3434ed821.71a8bcf7e5e30b15",
+        "56 s, ember/datahall (preview only)",
+        "note: 23 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: the payoff 'rule' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the first figure appears at 25.4 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-11-30T04:40:44.293293+00:00",
+      "finishedAt": "2026-11-30T04:40:44.293293+00:00",
+      "notes": [
+        "Re-review: all 5 notes fixed. The hook opens close on the glowing socket and the loop ends on it; no faceless figure (stair and railing give scale); the hall is lit at 35s with the disc in front of the generator; the rule beat frames both machines; Age 13 tag hangs from a bigger portrait. Layout clean, 56s, audio -1/-16.5 dB, thumbnail clear.",
+        "fingerprint: 96c52ca3434ed821.71a8bcf7e5e30b15"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-30T04:40:54.224740+00:00",
+      "finishedAt": "2026-11-30T05:24:51.763047+00:00",
+      "notes": [
+        "56 s, ember/datahall, peak -1.0 dB, mean -16.5 dB",
+        "note: 23 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: the payoff 'rule' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the first figure appears at 25.4 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-11-30T05:24:57.697467+00:00",
+      "finishedAt": "2026-11-30T05:24:57.697467+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261130-22",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261130-22"
+  }
+}
