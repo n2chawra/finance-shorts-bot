@@ -64,3 +64,9 @@ The variety rules (`generator/variety.py`) and the craft gates (`renderer/craft.
 Heavy scenes: keep one WebGL context per frame (insets via drei `RenderTexture`, never a second
 `ThreeCanvas`), allocate geometry once (scale unit shapes per frame), and render with 2–4 tabs.
 On the PC: `node scripts/lab-render.mjs <Composition> <out.mp4>` (env `CONC`, `FRAMES`, `SCALE`).
+
+## Pieces added by video runs
+
+| file | piece | what it draws |
+|---|---|---|
+| `rack.tsx` (v-20261130-71) | `Hillside`, `Track`, `Engine`, `Pinion`, `RackDrive`, `Coach`, `Train`, `Slope`, `GradientPost`, `LevelLine`, `Steam`, `Sparks`, `camAt` + `Cam` | a rack railway on a misty tea-garden hillside: metre-gauge track with an Abt rack (two staggered toothed bars, `rack` 0..1 sinks it away), a black steam tank engine whose pinion rolls tooth-in-gap along the rack (`pinionRot`), its rack drive (crank, piston rod, cylinder), `glass` turns the near frame and tank see-through, `hot` warms the pinion; blue-and-cream coaches above it; a gradient post whose figure (from `params.fig`) paints on; a free camera on eased keys (`world()` turns track coordinates into the world) |
