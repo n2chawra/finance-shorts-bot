@@ -98,6 +98,39 @@
       "priority": "normal",
       "found": "2026-11-27",
       "status": "open"
+    },
+    {
+      "id": "doc-chart-reveal-to",
+      "kind": "craft",
+      "title": "DocChart: draw a chart up to a point, so one chart can return each chapter",
+      "detail": "The doc kit's chart (remotion/src/doc/DocChart.tsx, the `chart` layer) only draws its whole series (drawAt, drawLen). The long story's older `chart` scene already has drawFrom/drawTo (renderer/templates/long_story/README.md, 'chart'), but the doc engine every Craze & Crash film uses has no way to show the same series up to chapter 2's year, then on to chapter 4's. Add `upTo` (index of the last point drawn; default the last) and `from` (index the draw starts from, earlier points shown already drawn) to DocChart, documented in remotion/src/doc/README.md's layer table. Know it worked: a stills check of one chart at upTo 2 and upTo 5 from the same values shows the same axes with the line ending at the right point.",
+      "where": "scene",
+      "route": "template",
+      "priority": "high",
+      "found": "2026-11-30",
+      "status": "open"
+    },
+    {
+      "id": "long-running-chart",
+      "kind": "craft",
+      "title": "One measure charted in every chapter, growing as the story moves",
+      "detail": "Our three films chart their central measure unevenly: Crocs 17 chart beats of 158, Toys R Us 7 of 124, Pizza Hut vs Domino's only 3 of 130, though its whole story is one market share changing hands. Studio: pick the film's one measure (sales, share, store count, the interest bill) and show it at least once per chapter, the same chart drawn on to that chapter's year (with doc-chart-reveal-to, or a new chart of the same values until it lands), with a mark naming the chapter's event at its point; the payoff chapter shows the whole line. Count in the director's params: chapters with a chart of the measure / chapters. Know it worked: 6+ chapters of 7 carry it, and in the long videos' retention (long-chapter-dips) the chart beats are not where viewers leave.",
+      "where": "script",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-11-30",
+      "status": "open"
+    },
+    {
+      "id": "long-promise-vs-reality-line",
+      "kind": "idea",
+      "title": "Test: a promise line drawn against the real one",
+      "detail": "Boom-and-bust films (Beanie Babies, Segway) hinge on a forecast or a promise the company made against what happened. Challenger for the long videos' own test: the promise is a flat dashed line at the top of the chart, the real series crawls beneath it, and the gap is named with one computed figure (a maths ratio). Judge on held-after-the-hook for the beats around the payoff, per side; needs 4+ long videos a side, so only when two promise topics are made.",
+      "where": "scene",
+      "route": "experiment",
+      "priority": "normal",
+      "found": "2026-11-30",
+      "status": "open"
     }
   ]
 }
