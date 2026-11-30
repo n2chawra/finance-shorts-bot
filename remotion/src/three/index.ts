@@ -27,3 +27,4 @@ export * from "./Maglev";
 export * from "./Dynamo";
 export * from "./Motor";
 export * from "./Subsea";
+export * from "./Frames";
