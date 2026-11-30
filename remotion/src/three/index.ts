@@ -25,3 +25,4 @@ export * from "./Operation";
 export * from "./Face3D";
 export * from "./Maglev";
 export * from "./Dynamo";
+export * from "./Motor";
