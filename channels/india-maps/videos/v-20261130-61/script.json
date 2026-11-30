@@ -1,0 +1,697 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 61966,
+ "story": "state_formation",
+ "shape": "before-after",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "paper",
+  "genre": "monsoon",
+  "key": "D",
+  "bpm": 96,
+  "look": {
+   "stage": "street",
+   "header": "strip",
+   "holder": "receipt",
+   "entrance": "drop"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "challenge",
+ "cta": "Punjab ya Haryana, aap kahan se ho? Comment",
+ "feed_id": "2026-11-26-punjab-haryana-1966",
+ "facts": [
+  {
+   "label": "Year Haryana was formed",
+   "value": 1966,
+   "unit": "year",
+   "as_of": "2026-11-26",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Punjab_Reorganisation_Act,_1966",
+   "fixed": true
+  },
+  {
+   "label": "Year the Punjab Reorganisation Act was passed",
+   "value": 1966,
+   "unit": "year",
+   "as_of": "2026-11-26",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Punjab_Reorganisation_Act,_1966",
+   "fixed": true
+  },
+  {
+   "label": "Villages transferred to Himachal Pradesh with Una town",
+   "value": 290,
+   "unit": "count",
+   "as_of": "2026-11-26",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Punjab_Reorganisation_Act,_1966",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "payoff",
+  "sec": 3.0,
+  "words": "Chandigarh *kiska*?",
+  "figure": "{fact1}",
+  "tag": "Punjab",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "no covers of this topic fetched in this run (no browser); our own frame of Chandigarh between Punjab and Haryana with the two capital stars"
+ },
+ "narrator": "hm_omega",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "पंजाब एक ही दिन में तीन हिस्सों में कैसे बँटा?",
+   "events": {
+    "punjab": {
+     "word": "पंजाब"
+    },
+    "din": {
+     "word": "दिन"
+    },
+    "teen": {
+     "word": "तीन"
+    },
+    "hisson": {
+     "word": "हिस्सों"
+    },
+    "banta": {
+     "word": "बँटा?"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "on the map: the old, big Punjab before the split, today's Punjab, Haryana and Chandigarh as one orange state",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "banta",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "punjab",
+      "what": "old Punjab traces round its border and lifts, its tag पंजाब pops"
+     },
+     {
+      "at": "din",
+      "what": "a calendar page with one day circled drops onto the map"
+     },
+     {
+      "at": "teen",
+      "what": "three faint dashed pieces flash inside old Punjab"
+     },
+     {
+      "at": "hisson",
+      "what": "the three pieces pulse one after another"
+     },
+     {
+      "at": "banta",
+      "what": "a red dashed cut line starts running across the south as the camera pushes in"
+     }
+    ],
+    "things": [
+     "old punjab",
+     "calendar page",
+     "three dashed pieces",
+     "cut line"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "scribble",
+     "at": "banta"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "haryana",
+   "role": "promise",
+   "transition": "match",
+   "say": "{fact1} में दक्षिण का हिंदी बोलने वाला हिस्सा कटकर बना हरियाणा।",
+   "events": {
+    "mein": {
+     "word": "में"
+    },
+    "dakshin": {
+     "word": "दक्षिण"
+    },
+    "hindi": {
+     "word": "हिंदी"
+    },
+    "katkar": {
+     "word": "कटकर"
+    },
+    "bana": {
+     "word": "बना"
+    },
+    "haryana": {
+     "word": "हरियाणा।"
+    }
+   },
+   "params": {
+    "component": "Haryana",
+    "place": "the south of old Punjab, the Hindi-speaking plains round Ambala and Rohtak",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "katkar",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "mein",
+      "what": "a big year tag stamps onto old Punjab with a low hit"
+     },
+     {
+      "at": "dakshin",
+      "what": "the south of old Punjab pulses"
+     },
+     {
+      "at": "hindi",
+      "what": "a speech bubble with हिंदी pops over the south"
+     },
+     {
+      "at": "katkar",
+      "what": "the red cut line runs along the new border and the south lifts off"
+     },
+     {
+      "at": "bana",
+      "what": "green brushes into the south from its middle"
+     },
+     {
+      "at": "haryana",
+      "what": "the tag हरियाणा pops on it"
+     }
+    ],
+    "things": [
+     "year tag",
+     "old punjab",
+     "speech bubble",
+     "cut line",
+     "haryana"
+    ],
+    "fig": {
+     "year": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "katkar"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "hills",
+   "role": "build",
+   "transition": "match",
+   "say": "ऊपर कांगड़ा और शिमला के पहाड़ गए हिमाचल को। और क्या गया?",
+   "events": {
+    "upar": {
+     "word": "ऊपर"
+    },
+    "kangra": {
+     "word": "कांगड़ा"
+    },
+    "shimla": {
+     "word": "शिमला"
+    },
+    "pahad": {
+     "word": "पहाड़"
+    },
+    "himachal": {
+     "word": "हिमाचल"
+    },
+    "kya": {
+     "word": "क्या"
+    }
+   },
+   "params": {
+    "component": "Hills",
+    "place": "north to the Himalayan hills above Punjab, Kangra and Shimla",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "pahad",
+      "size": "close"
+     },
+     {
+      "at": "kya",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "upar",
+      "what": "the camera glides north to the hills"
+     },
+     {
+      "at": "kangra",
+      "what": "a pin with कांगड़ा drops onto the hills"
+     },
+     {
+      "at": "shimla",
+      "what": "a pin with शिमला drops onto the hills"
+     },
+     {
+      "at": "pahad",
+      "what": "snow peaks rise along the hills"
+     },
+     {
+      "at": "himachal",
+      "what": "blue brushes across Himachal from the Punjab side, its tag pops"
+     },
+     {
+      "at": "kya",
+      "what": "a question mark pops over the plains to the south-west"
+     }
+    ],
+    "things": [
+     "kangra pin",
+     "shimla pin",
+     "snow peaks",
+     "himachal pradesh",
+     "question mark"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "kangra"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "una",
+   "role": "build",
+   "transition": "match",
+   "say": "ऊना कस्बे के साथ {fact3} गाँव भी हिमाचल में चले गए।",
+   "events": {
+    "una": {
+     "word": "ऊना"
+    },
+    "kasbe": {
+     "word": "कस्बे"
+    },
+    "gaon": {
+     "word": "गाँव"
+    },
+    "chale": {
+     "word": "चले"
+    }
+   },
+   "params": {
+    "component": "Una",
+    "place": "Una, at the foot of the hills on the Punjab side",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "chale",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "una",
+      "what": "a town marker for ऊना drops at the foot of the hills"
+     },
+     {
+      "at": "kasbe",
+      "what": "the town's little houses pop up round the marker"
+     },
+     {
+      "at": "gaon",
+      "what": "a village counter board stamps on with the count, little huts dotting the land"
+     },
+     {
+      "at": "chale",
+      "what": "the huts and the town slide up across the line into blue Himachal"
+     }
+    ],
+    "things": [
+     "una town marker",
+     "houses",
+     "village counter board",
+     "huts",
+     "himachal"
+    ],
+    "fig": {
+     "villages": "{fact3}"
+    }
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "punjab",
+   "role": "build",
+   "transition": "match",
+   "say": "बचा पंजाबी बोलने वाला पंजाब। तो राजधानी किसकी?",
+   "events": {
+    "bacha": {
+     "word": "बचा"
+    },
+    "punjabi": {
+     "word": "पंजाबी"
+    },
+    "punjab": {
+     "word": "पंजाब।"
+    },
+    "rajdhani": {
+     "word": "राजधानी"
+    },
+    "kiski": {
+     "word": "किसकी?"
+    }
+   },
+   "params": {
+    "component": "Remains",
+    "place": "the new Punjab in the north-west, Haryana beside it, the border between them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "rajdhani",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bacha",
+      "what": "what is left of old Punjab glows orange"
+     },
+     {
+      "at": "punjabi",
+      "what": "a speech bubble with पंजाबी pops over it"
+     },
+     {
+      "at": "punjab",
+      "what": "the tag पंजाब stamps on the new, smaller state"
+     },
+     {
+      "at": "rajdhani",
+      "what": "a capital star pops on the border and the camera pushes in"
+     },
+     {
+      "at": "kiski",
+      "what": "two arrows, one from each state, swing toward the star"
+     }
+    ],
+    "things": [
+     "new punjab",
+     "speech bubble",
+     "haryana",
+     "capital star",
+     "two arrows"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "turn",
+   "role": "turn",
+   "transition": "match",
+   "say": "नया शहर चंडीगढ़, ठीक दोनों की सरहद पर खड़ा था।",
+   "events": {
+    "naya": {
+     "word": "नया"
+    },
+    "chandigarh": {
+     "word": "चंडीगढ़,"
+    },
+    "theek": {
+     "word": "ठीक"
+    },
+    "sarhad": {
+     "word": "सरहद"
+    },
+    "khada": {
+     "word": "खड़ा"
+    }
+   },
+   "params": {
+    "component": "Turn",
+    "place": "Chandigarh up close, the new city on the border of Punjab and Haryana",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "sarhad",
+      "size": "extreme"
+     }
+    ],
+    "moments": [
+     {
+      "at": "naya",
+      "what": "Chandigarh traces round its border"
+     },
+     {
+      "at": "chandigarh",
+      "what": "little city blocks rise inside it, its tag चंडीगढ़ pops"
+     },
+     {
+      "at": "theek",
+      "what": "Punjab on one side and Haryana on the other pulse"
+     },
+     {
+      "at": "sarhad",
+      "what": "the border line flashes bright through the city"
+     },
+     {
+      "at": "khada",
+      "what": "the city lifts off the sheet between the two"
+     }
+    ],
+    "things": [
+     "chandigarh",
+     "city blocks",
+     "border line",
+     "punjab",
+     "haryana"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "transition": "match",
+   "say": "वो किसी को नहीं मिला। चंडीगढ़ बना केंद्र शासित प्रदेश, और आज भी दोनों की राजधानी है।",
+   "events": {
+    "kisi": {
+     "word": "किसी"
+    },
+    "nahin": {
+     "word": "नहीं"
+    },
+    "bana": {
+     "word": "बना"
+    },
+    "kendra": {
+     "word": "केंद्र"
+    },
+    "aaj": {
+     "word": "आज"
+    },
+    "donon": {
+     "word": "दोनों"
+    },
+    "rajdhani": {
+     "word": "राजधानी"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": "Chandigarh between the two states, the two capital flags planted on it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "aaj",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "kisi",
+      "what": "the two arrows pull back from the city"
+     },
+     {
+      "at": "nahin",
+      "what": "a red cross stamps over the arrows"
+     },
+     {
+      "at": "bana",
+      "what": "Chandigarh paints gold"
+     },
+     {
+      "at": "kendra",
+      "what": "a tag केंद्र शासित प्रदेश stamps on it with a low hit"
+     },
+     {
+      "at": "aaj",
+      "what": "the camera eases back to both states"
+     },
+     {
+      "at": "donon",
+      "what": "two capital stars, one orange for Punjab, one green for Haryana, drop onto the city"
+     },
+     {
+      "at": "rajdhani",
+      "what": "a board reading दोनों की राजधानी rises over the city"
+     }
+    ],
+    "things": [
+     "chandigarh",
+     "two arrows",
+     "red cross",
+     "ut tag",
+     "two capital stars",
+     "capital board"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "kendra"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "match",
+   "say": "आप पंजाब से हैं या हरियाणा से? कमेंट कीजिए। सोचिए, पहले",
+   "events": {
+    "aap": {
+     "word": "आप"
+    },
+    "punjab": {
+     "word": "पंजाब"
+    },
+    "haryana": {
+     "word": "हरियाणा"
+    },
+    "comment": {
+     "word": "कमेंट"
+    },
+    "sochiye": {
+     "word": "सोचिए,"
+    },
+    "pehle": {
+     "word": "पहले"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "all of north India pulled back, the three pieces painted, then back to the old Punjab",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "aap",
+      "size": "wide"
+     },
+     {
+      "at": "pehle",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aap",
+      "what": "the camera pulls back over the north"
+     },
+     {
+      "at": "punjab",
+      "what": "Punjab bobs up"
+     },
+     {
+      "at": "haryana",
+      "what": "Haryana bobs up"
+     },
+     {
+      "at": "comment",
+      "what": "a comment bubble pops over the map"
+     },
+     {
+      "at": "sochiye",
+      "what": "the three pieces fade back into one orange Punjab"
+     },
+     {
+      "at": "pehle",
+      "what": "the camera glides back to the hook's framing"
+     }
+    ],
+    "things": [
+     "north india",
+     "comment bubble",
+     "old punjab"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "comment"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ]
+}

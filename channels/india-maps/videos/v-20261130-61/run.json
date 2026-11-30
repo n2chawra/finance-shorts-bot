@@ -1,0 +1,213 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-11-30T01:41:45.194347+00:00",
+    "finishedAt": "2026-11-30T01:41:45.194347+00:00",
+    "notes": [
+      "style.bpm must be 92–104 for monsoon"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-11-30T01:41:49.482679+00:00",
+    "finishedAt": "2026-11-30T01:41:49.482679+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-11-30T01:42:30.548189+00:00",
+    "finishedAt": "2026-11-30T01:42:30.548189+00:00",
+    "notes": [
+      "beat 'hook'.params.place contains a typed number; use a placeholder: \"on the map: the old, big Punjab of before 1966, today's Punjab, Haryana and Chandigarh as one orange state\"",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-11-30T01:42:37.241355+00:00",
+    "finishedAt": "2026-11-30T01:42:37.241355+00:00",
+    "notes": [
+      "beat 'haryana': moment at None is not one of this beat's events (name the word in `events` first)",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-11-30T01:42:43.592326+00:00",
+    "finishedAt": "2026-11-30T01:42:43.592326+00:00",
+    "notes": [
+      "thumbnail.tag contains a typed number; use a placeholder: 'Punjab 1966'",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-11-30T01:42:48.220540+00:00",
+    "finishedAt": "2026-11-30T01:42:48.220540+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-11-30T01:43:48.581704+00:00",
+    "finishedAt": "2026-11-30T01:43:48.581704+00:00",
+    "notes": [
+      "All 3 facts confirmed on en.wikipedia.org/wiki/Punjab_Reorganisation_Act,_1966 (Act passed 18 Sep 1966; Haryana formed 1 Nov 1966; Una town + 290 villages of Una tahsil to Himachal); verify list confirmed on the same page (Kangra, Simla, Lahaul and Spiti to HP; Chandigarh made a UT and capital of both); Chandigarh still a UT and joint capital (late-2025 Article 240 proposal shelved, Business Standard/ThePrint). Lines, tone, no sides, disclaimer ending the description all OK. Notes: title 'kaise banta' reads better as 'kaise bata' (बँटा); 'three parts' vs the four outcomes shown (Haryana, hills, Punjab, Chandigarh) is loose but the common 'trifurcation' framing."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-11-30T01:44:13.247507+00:00",
+    "finishedAt": "2026-11-30T01:44:13.247507+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-11-30T01:46:22.699807+00:00",
+    "finishedAt": "2026-11-30T01:47:39.338745+00:00",
+    "notes": [
+      "fingerprint: 521b00051164c216.f0db6c4b2a8c173f",
+      "text '290' at 13.8 s runs outside the frame",
+      "3 of 8 stills are mostly empty background (at 15 s, 20 s, 25 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-11-30T01:47:57.589441+00:00",
+    "finishedAt": "2026-11-30T01:48:52.141872+00:00",
+    "notes": [
+      "fingerprint: 521b00051164c216.7b41617c76117d4a",
+      "2 of 8 stills are mostly empty background (at 20 s, 25 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-11-30T01:49:52.001538+00:00",
+    "finishedAt": "2026-11-30T01:50:44.257625+00:00",
+    "notes": [
+      "fingerprint: 521b00051164c216.d6838b0654f9b252",
+      "text 'हरियाणा' at 25.3 s is 0.4 px, below the 44 px minimum",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-30T01:50:48.706295+00:00",
+    "finishedAt": "2026-11-30T01:51:39.599571+00:00",
+    "notes": [
+      "fingerprint: 521b00051164c216.160abb25c6a4b20b",
+      "31 s, paper/monsoon (preview only)",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-11-30T01:53:17.626845+00:00",
+    "finishedAt": "2026-11-30T01:53:17.626845+00:00",
+    "notes": [
+      "[script] 14.8-15.2 s (una beat, 'चले गए'): as the town and huts slide up into Himachal, the ऊना marker tag ends up under the गाँव 290 board, so the board covers the town's name tag (text under text; visible as a white pill behind the board in the 15.0 s still). Keep the board clear of the town's slide path (place it to the right/lower on the blue, or shorten the slide) in remotion/src/videos/v-20261130-61 Una beat.",
+      "[script] title and description say 'kaise bata?' - 'bata' reads as 'tell'; the word is बँटा = 'banta' ('kaise banta' / 'kaise bant gaya'). Fix the romanised word in plan title and description.",
+      "[script] loop end (30-31 s): Himachal is painted cream above Punjab, while the first frame (0 s) shows only orange Punjab on grey hills, so the loop back into frame 0 jumps; fade Himachal's fill out by the 'पहले' frame (Loop beat code)."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-11-30T01:53:40.993564+00:00",
+    "finishedAt": "2026-11-30T01:53:40.993564+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-30T01:54:11.446302+00:00",
+    "finishedAt": "2026-11-30T01:55:01.577885+00:00",
+    "notes": [
+      "fingerprint: f6996c0cf9ae1e41.fef694cbce229b17",
+      "31 s, paper/monsoon (preview only)",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-11-30T01:55:29.607957+00:00",
+    "finishedAt": "2026-11-30T01:55:29.607957+00:00",
+    "notes": [
+      "[script] plan.json description still opens 'Punjab ek hi din mein teen hisson mein kaise bata, ...' ('bata' = tell); change it to 'kaise bant gaya' like the title. Stills now pass: Una board clear of the ऊना tag (14.0-15.0 s), loop end matches frame 0."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-11-30T01:55:38.884555+00:00",
+    "finishedAt": "2026-11-30T01:55:38.884555+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-30T01:55:57.979937+00:00",
+    "finishedAt": "2026-11-30T01:56:41.448901+00:00",
+    "notes": [
+      "fingerprint: 25511eaef7cb59c9.fef694cbce229b17",
+      "31 s, paper/monsoon (preview only)",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-11-30T01:56:47.400555+00:00",
+    "finishedAt": "2026-11-30T01:56:47.400555+00:00",
+    "notes": [
+      "Punjab 1966 split on the map: directed places (old Punjab, south, hills, Una, Chandigarh) with moments on words, 290 board clear of the Una tag, payoff board with two capital stars, loop end matches frame 0; title/description say 'kaise bant gaya' with disclaimer; layout/craft clean, 31 s, -1.0/-16.4 dB.",
+      "fingerprint: 25511eaef7cb59c9.fef694cbce229b17"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-30T01:56:55.789177+00:00",
+    "finishedAt": "2026-11-30T01:59:09.342003+00:00",
+    "notes": [
+      "31 s, paper/monsoon, peak -1.0 dB, mean -16.4 dB",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-11-30T01:59:13.259158+00:00",
+    "finishedAt": "2026-11-30T01:59:13.259158+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
