@@ -114,7 +114,7 @@ export function ground(x: number, z: number): number {
 
 const Terrain: React.FC = () => {
   const geo = useMemo(() => {
-    const g = new THREE.PlaneGeometry(220, 160, 180, 130);
+    const g = new THREE.PlaneGeometry(220, 160, 110, 80);
     g.rotateX(-Math.PI / 2);
     const p = g.attributes.position!;
     const col: number[] = [];
@@ -140,10 +140,10 @@ const Tea: React.FC = () => {
   const ref = React.useRef<THREE.InstancedMesh>(null);
   const items = useMemo(() => {
     const out: { p: V3; s: number }[] = [];
-    for (let row = 0; row < 26; row++) {
-      const side = row < 12 ? -1 : 1;
-      const z = side < 0 ? -3.4 - row * 1.5 : 3.6 + (row - 12) * 1.7;
-      for (let x = -70; x < 90; x += 1.05) {
+    for (let row = 0; row < 22; row++) {
+      const side = row < 10 ? -1 : 1;
+      const z = side < 0 ? -3.4 - row * 1.6 : 3.6 + (row - 10) * 1.9;
+      for (let x = -45; x < 75; x += 1.15) {
         const jx = x + random(`tx${row}:${x}`) * 0.4, jz = z + (random(`tz${row}:${x}`) - 0.5) * 0.4;
         if (random(`gap${row}:${Math.floor(x / 9)}`) < 0.08) continue;
         out.push({ p: [jx, ground(jx, jz) + 0.25, jz], s: 0.55 + random(`ts${row}:${x}`) * 0.2 });
@@ -166,8 +166,8 @@ const Tea: React.FC = () => {
   }, [items]);
   const m = useMemo(() => new THREE.MeshStandardMaterial({ map: leafMap(), color: "#8fb55a", roughness: 0.85 }), []);
   return (
-    <instancedMesh ref={ref} args={[undefined, undefined, items.length]} material={m} castShadow receiveShadow>
-      <icosahedronGeometry args={[0.7, 1]} />
+    <instancedMesh ref={ref} args={[undefined, undefined, items.length]} material={m} receiveShadow>
+      <icosahedronGeometry args={[0.7, 0]} />
     </instancedMesh>
   );
 };
