@@ -115,8 +115,12 @@ every video look the same: one skyline, floating cards, a header of text. Never 
    napoleon character when it's spoken in script"). Napoleon, a queen, a treaty's signers: on their name
    they appear as a character on our body, with their real head from a public-domain portrait
    (`"who": "photo:<name>"`; paintings before 1900 are public domain on Commons) or, with none, a drawn
-   `Char` dressed for their time (Napoleon's bicorne and coat). On a map channel they stand small on the
-   map where the story puts them. They never speak.
+   `Char` dressed for their time (Napoleon's bicorne and coat). On a map channel they stand on the map
+   where the story puts them, **big enough to read** (owner, 2026-11-30, on v-20261130-11: "the character
+   could be made bigger so that it feels better visually"): the person a line is about is at least a fifth
+   of the frame's height in a Short (`Char` `s` 140 or more, about 400 px; a close shot 250+), and the
+   camera goes in on them rather than leaving them a speck on a wide map; only a crowd, an army or soldiers
+   behind the named person may be smaller (`s` 50+). They never speak.
 
 12. **People are on screen, not only a count** (owner, 2026-11-22, on the Hyatt walkway long video: "only
    showing death counts is not enough. Make that scenes. Don't make it very cruel or bloody"). Where a line
@@ -247,6 +251,13 @@ export default Vault;
   member who speaks: `talkAt` from the kit drives the mouth from the words), `light` (a coloured light on
   the face). A real person: `photo="<name>"` (their cut-out head on our body, bobblehead; they never
   speak); `python -m generator.images list` shows the library. A crowd is the same figure small.
+- **Nature and weather** (owner, 2026-11-30, on v-20261130-12: "plant and sea bird, storm making it go down
+  could have been animated way better, it looks very basic"): use the kit's pieces in `remotion/src/flat/nature.tsx`,
+  never a stroke for a bird, a green ball for a plant or grey balls for a storm. `Seabird` (a body, head, beak and
+  wings that flap, glide and fold as it lands; `land` 0..1), `Sprout` (a stem that grows on `k`, leaves that unfurl
+  and sway), `Tuft` (grass), `StormCloud` (a drifting cloud bank with a dark underside, rain sheets and a lightning
+  flash on `bolt`), `Rain`, `Breaker` (a wave that rises, curls and crashes on `crash`, throwing spray and foam) and
+  `Debris` (chunks that break off a cliff and splash). Each moves on its own (`t`) and on the beat's words.
 - **Text you draw**: a figure or a label a viewer must read is at least 44 px in a Short (30 in a long
   video) after the camera's zoom; fine print on a prop is `deco` (`<Txt deco>`), which the layout probe
   skips. Keep what matters above the captions (a Short's bottom 560 px carries the captions and YouTube's
