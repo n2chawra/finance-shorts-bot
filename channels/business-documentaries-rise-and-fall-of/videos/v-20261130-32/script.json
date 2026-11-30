@@ -1,0 +1,953 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 73154,
+ "story": "rise_fall_short",
+ "shape": "three-blows",
+ "currency": "USD",
+ "style": {
+  "palette": "forest",
+  "genre": "ledger",
+  "key": "A",
+  "bpm": 76
+ },
+ "arms": {
+  "length": "30-55",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "conflict",
+ "cta": "Pen or pill: which one will people pick? Comment",
+ "feed_id": "2026-11-20-novo-ozempic-short",
+ "facts": [
+  {
+   "label": "Novo Nordisk's market value at its 2024 peak, more than",
+   "value": 650,
+   "unit": "money_billion",
+   "currency": "USD",
+   "as_of": "2024-06-30",
+   "source": "Reuters",
+   "url": "https://finance.yahoo.com/news/novo-nordisks-475-billion-rise-165509914.html",
+   "latest": true,
+   "checked": "2026-11-20"
+  },
+  {
+   "label": "Market value Novo Nordisk shed from that peak",
+   "value": 475,
+   "unit": "money_billion",
+   "currency": "USD",
+   "as_of": "2026-02-23",
+   "source": "Reuters",
+   "url": "https://finance.yahoo.com/news/novo-nordisks-475-billion-rise-165509914.html",
+   "latest": true,
+   "checked": "2026-11-20"
+  },
+  {
+   "label": "Novo's share fall in one day after the CagriSema trial result",
+   "value": 16,
+   "unit": "percent",
+   "as_of": "2026-02-23",
+   "source": "Reuters",
+   "url": "https://finance.yahoo.com/news/novo-nordisks-475-billion-rise-165509914.html",
+   "fixed": true
+  },
+  {
+   "label": "Drop in sales and profit Novo warned of for 2026, up to",
+   "value": 13,
+   "unit": "percent",
+   "as_of": "2026-02-04",
+   "source": "BNN Bloomberg",
+   "url": "https://www.bnnbloomberg.ca/business/2026/02/04/wegovy-maker-novo-nordisk-warns-of-unprecedented-price-pressure-hit-to-sales/",
+   "latest": true,
+   "checked": "2026-11-20"
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.2,
+  "words": "It still *lost*",
+  "angle": "product"
+ },
+ "narrator": "am_fenrir",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "Novo Nordisk made the pen the world wanted, Ozempic, and it still lost.",
+   "events": {
+    "novo": {
+     "word": "Novo"
+    },
+    "pen": {
+     "word": "pen"
+    },
+    "world": {
+     "word": "world"
+    },
+    "ozempic": {
+     "word": "Ozempic"
+    },
+    "lost": {
+     "word": "lost"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "ozempic",
+     "gain": 0.35
+    },
+    {
+     "kind": "boom",
+     "at": "lost",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "Novo Nordisk's head office sign in Denmark, the Ozempic pen stuck over it"
+    ],
+    "things": [
+     "Novo Nordisk sign",
+     "Ozempic pen",
+     "lost stamp"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "ozempic",
+      "size": "close"
+     },
+     {
+      "at": "lost",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "novo",
+      "what": "a lower third: Novo Nordisk, Denmark"
+     },
+     {
+      "at": "pen",
+      "what": "the Ozempic pen sticker slaps on"
+     },
+     {
+      "at": "ozempic",
+      "what": "a label: Ozempic"
+     },
+     {
+      "at": "lost",
+      "what": "a stamp: STILL LOST"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-novo-nordisk-headquarters-building-denmark-fa7bbc40.jpg",
+      "focus": [
+       0.97,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "doc"
+     },
+     {
+      "kind": "logo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-ozempic-3ml-952db358-cut.png",
+      "aspect": 1.537,
+      "pos": [
+       0.5,
+       0.42
+      ],
+      "size": 0.88,
+      "tilt": -22,
+      "plate": false,
+      "at": "pen"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "lowerThird",
+      "name": "Novo Nordisk",
+      "role": "Denmark",
+      "at": "novo",
+      "out": "pen"
+     },
+     {
+      "kind": "label",
+      "text": "Ozempic",
+      "sub": "the weight-loss pen",
+      "at": "ozempic",
+      "out": "lost"
+     },
+     {
+      "kind": "stamp",
+      "text": "Still lost",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.22
+      ],
+      "tilt": -6,
+      "at": "lost"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "peak",
+   "role": "promise",
+   "say": "The company behind that pen was once worth more than {fact1}, more than any other company in Europe.",
+   "events": {
+    "company": {
+     "word": "company"
+    },
+    "pen": {
+     "word": "pen"
+    },
+    "worth": {
+     "word": "worth"
+    },
+    "other": {
+     "word": "other"
+    },
+    "europe": {
+     "word": "Europe"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "worth",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "the Ozempic pen on a grey table"
+    ],
+    "things": [
+     "Ozempic pen",
+     "the value figure",
+     "source chip"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "worth",
+      "size": "medium"
+     },
+     {
+      "at": "europe",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "company",
+      "what": "the Ozempic pen stays on screen"
+     },
+     {
+      "at": "pen",
+      "what": "a source chip: Reuters"
+     },
+     {
+      "at": "worth",
+      "what": "the peak value counts up in gold"
+     },
+     {
+      "at": "other",
+      "what": "the unit line settles under the figure"
+     },
+     {
+      "at": "europe",
+      "what": "the count pushes in"
+     }
+    ],
+    "fig": {
+     "peak": "{fact1}"
+    },
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-ozempic-3ml-952db358.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.14,
+      "grade": "warm"
+     },
+     {
+      "kind": "count",
+      "figure": "peak",
+      "eyebrow": "Novo Nordisk was worth",
+      "unit": "more than any company in Europe",
+      "countAt": "worth",
+      "countLen": 36,
+      "tone": "gold",
+      "dim": 0.15,
+      "pos": "low",
+      "at": "worth"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "source",
+      "form": "REPORT",
+      "text": "Reuters",
+      "date": "2024",
+      "at": "pen",
+      "out": "europe"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "rival",
+   "role": "build",
+   "say": "But an American rival, Eli Lilly, sold a weight-loss shot of its own, and it won customers. So how bad did it get?",
+   "events": {
+    "but": {
+     "word": "But"
+    },
+    "american": {
+     "word": "American"
+    },
+    "lilly": {
+     "word": "Lilly"
+    },
+    "shot": {
+     "word": "shot"
+    },
+    "own": {
+     "word": "own"
+    },
+    "customers": {
+     "word": "customers"
+    },
+    "bad": {
+     "word": "bad"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "lilly",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "Novo's head office against the rival's pen"
+    ],
+    "things": [
+     "Novo head office",
+     "Eli Lilly's pen",
+     "rival stamp"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "shot",
+      "size": "close"
+     },
+     {
+      "at": "customers",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "but",
+      "what": "both sides of the split: Novo and Eli Lilly"
+     },
+     {
+      "at": "lilly",
+      "what": "the Eli Lilly side lights"
+     },
+     {
+      "at": "shot",
+      "what": "a label: its own shot"
+     },
+     {
+      "at": "customers",
+      "what": "a stamp: RIVAL"
+     },
+     {
+      "at": "bad",
+      "what": "the stamp holds as the camera pulls back"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "split",
+      "left": {
+       "name": "Novo Nordisk",
+       "src": "media/business-documentaries-rise-and-fall-of/commons-photo-novo-nordisk-headquarters-nn1-a4039c58.jpg",
+       "fit": "cover",
+       "sub": "Denmark"
+      },
+      "right": {
+       "name": "Eli Lilly",
+       "src": "media/business-documentaries-rise-and-fall-of/commons-photo-lilly-mounjaro-kwikpen-tirzepatid-5-mg-per-dose-fc83b996.jpg",
+       "fit": "cover",
+       "sub": "America"
+      },
+      "rightAt": "but",
+      "win": "right",
+      "winAt": "lilly"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Its own shot",
+      "sub": "for weight loss",
+      "at": "shot",
+      "out": "customers"
+     },
+     {
+      "kind": "stamp",
+      "text": "Rival",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.5
+      ],
+      "tilt": -6,
+      "at": "customers"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "prices",
+   "role": "build",
+   "say": "In February, as prices in America came down, Novo warned its sales and profit could fall by up to {fact4} for the year.",
+   "events": {
+    "february": {
+     "word": "February"
+    },
+    "prices": {
+     "word": "prices"
+    },
+    "america": {
+     "word": "America"
+    },
+    "warned": {
+     "word": "warned"
+    },
+    "fall": {
+     "word": "fall"
+    },
+    "year": {
+     "word": "year"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "paper",
+     "at": "warned",
+     "gain": 0.35
+    },
+    {
+     "kind": "scribble",
+     "at": "fall",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "a box of Novo's tablets",
+     "an American pharmacy aisle under the news report of its warning"
+    ],
+    "things": [
+     "pill box",
+     "pharmacy aisle",
+     "news card",
+     "highlighter"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "warned",
+      "size": "medium"
+     },
+     {
+      "at": "fall",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "february",
+      "what": "a box of Novo's tablets pushes in"
+     },
+     {
+      "at": "america",
+      "what": "cut to an American pharmacy aisle"
+     },
+     {
+      "at": "warned",
+      "what": "the news card drops in"
+     },
+     {
+      "at": "fall",
+      "what": "the highlighter swipes 'hit to sales'"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-rybelsus-3mg-box-angle-view-396cc991.jpg",
+      "focus": [
+       0.5,
+       0.4
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "cold",
+      "out": "america"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-cvs-pharmacy-at-target-dadeland-miami-florida-20-3a7b8c34.jpg",
+      "focus": [
+       0.15,
+       0.6
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "cold",
+      "at": "america"
+     },
+     {
+      "kind": "headline",
+      "plate": false,
+      "at": "warned",
+      "on": [
+       "warned"
+      ],
+      "markAt": "fall",
+      "items": [
+       {
+        "outlet": "BNN Bloomberg",
+        "date": "2026-02-04",
+        "title": "Wegovy maker Novo Nordisk warns of unprecedented price pressure, hit to sales",
+        "style": "web",
+        "hi": "hit to sales"
+       }
+      ]
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Lower prices",
+      "sub": "in America",
+      "at": "prices",
+      "out": "warned"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "day",
+   "role": "turn",
+   "say": "Then a trial of its next drug fell short, and in one day, its shares dropped {fact3}.",
+   "events": {
+    "trial": {
+     "word": "trial"
+    },
+    "drug": {
+     "word": "drug"
+    },
+    "short": {
+     "word": "short"
+    },
+    "day": {
+     "word": "day"
+    },
+    "shares": {
+     "word": "shares"
+    },
+    "dropped": {
+     "word": "dropped"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "day",
+     "gain": 0.35
+    },
+    {
+     "kind": "boom",
+     "at": "dropped",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "the twisted spire of Copenhagen's old stock exchange",
+     "the old stock exchange, under the day's drop"
+    ],
+    "things": [
+     "stock exchange",
+     "the date",
+     "drop ring"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "day",
+      "size": "medium"
+     },
+     {
+      "at": "dropped",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "trial",
+      "what": "the exchange's spire pushes in"
+     },
+     {
+      "at": "short",
+      "what": "a label: a trial falls short"
+     },
+     {
+      "at": "day",
+      "what": "cut to the whole exchange and the date slams in"
+     },
+     {
+      "at": "shares",
+      "what": "a label: Novo's shares, in one day"
+     },
+     {
+      "at": "dropped",
+      "what": "a ring fills to the one-day drop"
+     }
+    ],
+    "fig": {
+     "drop": "{fact3}"
+    },
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-copenhagen-stock-exchange-b2496a29.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "doc",
+      "out": "day"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-stock-exchange-copenhagen-2021-9c9453e9.jpg",
+      "focus": [
+       0.4,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc",
+      "at": "day"
+     },
+     {
+      "kind": "donut",
+      "values": [
+       16,
+       84
+      ],
+      "figure": "drop",
+      "title": "Novo's shares fell",
+      "fillAt": "dropped",
+      "tone": "fall",
+      "plate": false,
+      "at": "dropped"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "A trial falls short",
+      "sub": "its next drug",
+      "at": "short",
+      "out": "day"
+     },
+     {
+      "kind": "date",
+      "date": "2026-02-23",
+      "sub": "Copenhagen",
+      "pos": "top",
+      "at": "day",
+      "out": "shares"
+     },
+     {
+      "kind": "label",
+      "text": "Novo's shares",
+      "at": "shares",
+      "out": "dropped"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "From its peak to that day, about {fact2} had disappeared from what the company was worth.",
+   "events": {
+    "peak": {
+     "word": "peak"
+    },
+    "day": {
+     "word": "day"
+    },
+    "disappeared": {
+     "word": "disappeared"
+    },
+    "company": {
+     "word": "company"
+    },
+    "worth": {
+     "word": "worth"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "peak",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "the poster over a Novo Nordisk factory"
+    ],
+    "things": [
+     "factory",
+     "the loss figure"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "disappeared",
+      "size": "wide"
+     },
+     {
+      "at": "worth",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "peak",
+      "what": "the gold poster cuts in"
+     },
+     {
+      "at": "day",
+      "what": "a source chip: Reuters"
+     },
+     {
+      "at": "disappeared",
+      "what": "a stamp: GONE"
+     },
+     {
+      "at": "worth",
+      "what": "the poster keeps pushing"
+     }
+    ],
+    "fig": {
+     "lost": "{fact2}"
+    },
+    "layers": [
+     {
+      "kind": "poster",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-novo-nordisk-hiller-d-2024-58b6e43e.jpg",
+      "focus": [
+       0.6,
+       0.5
+      ],
+      "date": "2026-02-23",
+      "title": "Novo Nordisk lost",
+      "figure": "lost",
+      "sub": "from more than {fact1} at its peak",
+      "on": "peak",
+      "at": "peak"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "source",
+      "form": "REPORT",
+      "text": "Reuters",
+      "date": "2026-02-23",
+      "at": "day"
+     },
+     {
+      "kind": "stamp",
+      "text": "Gone",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.16
+      ],
+      "tilt": -6,
+      "at": "disappeared"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "ending",
+   "role": "loop",
+   "say": "Pen or pill: which one will people pick? Because once,",
+   "events": {
+    "pen": {
+     "word": "Pen"
+    },
+    "pill": {
+     "word": "pill"
+    },
+    "pick": {
+     "word": "pick"
+    },
+    "once": {
+     "word": "once"
+    }
+   },
+   "params": {
+    "place": [
+     "the pen and Novo's tablets side by side",
+     "Novo's head office sign from the first frame"
+    ],
+    "things": [
+     "Ozempic pen",
+     "pill bottle",
+     "Novo sign"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "pick",
+      "size": "medium"
+     },
+     {
+      "at": "once",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pen",
+      "what": "the pen side"
+     },
+     {
+      "at": "pill",
+      "what": "the pill side lights"
+     },
+     {
+      "at": "pick",
+      "what": "a stamp: WHICH ONE?"
+     },
+     {
+      "at": "once",
+      "what": "back to Novo's sign from the first frame"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "split",
+      "left": {
+       "name": "Pen",
+       "src": "media/business-documentaries-rise-and-fall-of/commons-photo-ozempic-3ml-952db358-cut.png",
+       "fit": "contain",
+       "sub": "Ozempic"
+      },
+      "right": {
+       "name": "Pill",
+       "src": "media/business-documentaries-rise-and-fall-of/commons-photo-rybelsus-7mg-bottle-front-view-76cd4ae5.jpg",
+       "fit": "cover",
+       "sub": "Novo's tablets"
+      },
+      "rightAt": "pill",
+      "out": "once"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-novo-nordisk-headquarters-building-denmark-fa7bbc40.jpg",
+      "focus": [
+       0.97,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "doc",
+      "at": "once"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "stamp",
+      "text": "Which one?",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.5
+      ],
+      "tilt": -5,
+      "at": "pick",
+      "out": "once"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  }
+ ]
+}
