@@ -11,7 +11,7 @@ import { rnd, TECH } from "./core";
 type Group = React.JSX.IntrinsicElements["group"];
 const qz = (x: number, n = 10) => Math.round(Math.min(1, Math.max(0, x)) * n) / n;
 
-export const SUBSEA = { r: 0.22, light: "#ff4d6d", sand: "#152430", jacket: "#15171c" } as const;
+export const SUBSEA = { r: 0.22, light: "#ff4d6d", sand: "#05090c", jacket: "#15171c" } as const;
 
 /** Dark sand `size` across at y = 0 with seeded low rocks. */
 export const SeaFloor: React.FC<Group & { size?: number; seed?: string }> = ({ size = 50, seed = "floor", ...g }) => (
@@ -19,12 +19,29 @@ export const SeaFloor: React.FC<Group & { size?: number; seed?: string }> = ({ s
     <mesh rotation-x={-Math.PI / 2} material={mat("clay", SUBSEA.sand)} receiveShadow>
       <planeGeometry args={[size, size]} />
     </mesh>
-    {Array.from({ length: 26 }, (_, i) => {
-      const x = (rnd(seed, i) - 0.5) * size * 0.6, z = (rnd(seed, i + 40) - 0.5) * size * 0.4 - 2;
-      if (Math.abs(z) < 0.8) return null;
-      const s = 0.12 + rnd(seed, i + 80) * 0.35;
+    {/* a faint survey grid across the sand */}
+    {Array.from({ length: 41 }, (_, i) => (
+      <mesh key={`gx${i}`} position={[-10 + i * 0.5, 0.008, 0]} rotation-x={-Math.PI / 2} material={mat("clay", "#1f3442")}>
+        <planeGeometry args={[0.025, 20]} />
+      </mesh>
+    ))}
+    {Array.from({ length: 41 }, (_, i) => (
+      <mesh key={`gz${i}`} position={[0, 0.008, -10 + i * 0.5]} rotation-x={-Math.PI / 2} material={mat("clay", "#1f3442")}>
+        <planeGeometry args={[40, 0.025]} />
+      </mesh>
+    ))}
+    {/* sand ripples */}
+    {Array.from({ length: 40 }, (_, i) => (
+      <mesh key={`r${i}`} position={[0, 0.005, -12 + i * 0.6 + rnd(seed, i + 300) * 0.2]} rotation-x={-Math.PI / 2} material={mat("clay", i % 2 ? "#0c1419" : "#03060a")}>
+        <planeGeometry args={[size, 0.22]} />
+      </mesh>
+    ))}
+    {Array.from({ length: 640 }, (_, i) => {
+      const x = (rnd(seed, i) - 0.5) * size * 0.5, z = (rnd(seed, i + 4000) - 0.5) * 16;
+      if (Math.abs(z) < 0.6) return null;
+      const s = 0.03 + rnd(seed, i + 8000) * (i % 5 === 0 ? 0.3 : 0.08);
       return (
-        <mesh key={i} position={[x, s * 0.3, z]} scale={[s, s * 0.55, s * 0.8]} material={mat("clay", "#22333f")}>
+        <mesh key={i} position={[x, s * 0.3, z]} scale={[s, s * 0.55, s * 0.8]} material={mat("clay", "#1a2630")}>
           <sphereGeometry args={[1, 10, 8]} />
         </mesh>
       );
