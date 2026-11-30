@@ -251,46 +251,74 @@ export const BrushlessMotor: React.FC<Group & {
   );
 };
 
-/** A cordless stick vacuum (generic, simplified): the motor's housing at the origin with its axis along x, a clear
- * bin in front (+x), a pistol grip and battery below, a wand reaching down to a floor head. `see` 0..1 turns the
- * housing to x-ray so the motor (children, placed at the origin) shows; `glowMotor` lights the housing's ring. */
+/** A cordless stick vacuum (generic, simplified; QA v-20261201-21: it must read as a vacuum): the motor's housing at
+ * the origin with its axis along x (a solid nickel back half; with `see` > 0.5 its front half turns to glass so the
+ * motor, passed as children at the origin, shows), a ring of small cyclone cones and a clear bin in front (+x), a
+ * pistol grip with a trigger and the battery below, a coloured wand reaching down to a floor head with a brush bar.
+ * `glowMotor` lights the housing's ring. */
 export const StickVac: React.FC<Group & { see?: number; glowMotor?: number; wand?: boolean }> = ({ see = 0, glowMotor = 0, wand = true, children, ...g }) => {
-  const shell = see > 0.5 ? xray("#c9b3ff", qz(0.4 + 0.5 * (1 - see) + 0.3)) : mat("glossy", MOTOR.body);
+  const nickel = mat("brushed", "#c9ced6");
   return (
     <group {...g}>
-      {/* motor housing */}
-      <mesh rotation-z={Math.PI / 2} material={shell}>
-        <cylinderGeometry args={[0.62, 0.62, 1.5, 40, 1, see > 0.5]} />
+      {/* motor housing: back half solid, front half solid or glass */}
+      <mesh rotation-z={Math.PI / 2} material={nickel}>
+        <cylinderGeometry args={[0.62, 0.62, 1.5, 40, 1, true, Math.PI / 2, Math.PI]} />
       </mesh>
-      <mesh rotation-z={Math.PI / 2} position={[-0.8, 0, 0]} material={glow(TECH.violet, qz(0.3 + 0.7 * glowMotor))}>
-        <torusGeometry args={[0.58, 0.04, 10, 40]} />
+      <mesh rotation-z={Math.PI / 2} material={see > 0.5 ? xray("#c9b3ff", 0.5) : nickel}>
+        <cylinderGeometry args={[0.62, 0.62, 1.5, 40, 1, see > 0.5, -Math.PI / 2, Math.PI]} />
       </mesh>
-      {/* the clear bin and its cyclone shroud */}
-      <mesh position={[1.55, -0.15, 0]} rotation-z={Math.PI / 2 + 0.35} material={xray("#bfe6ff", 0.6)}>
-        <cylinderGeometry args={[0.55, 0.55, 1.6, 40, 1, true]} />
+      {/* the rear exhaust cap with its grille rings */}
+      <mesh rotation-z={Math.PI / 2} position={[-0.78, 0, 0]} material={mat("glossy", "#3a3f4b")}>
+        <cylinderGeometry args={[0.6, 0.62, 0.08, 40]} />
       </mesh>
-      <mesh position={[1.55, -0.15, 0]} rotation-z={Math.PI / 2 + 0.35} material={mat("brushed", "#c9ced6")}>
-        <cylinderGeometry args={[0.28, 0.36, 1.5, 24]} />
+      <mesh rotation-z={Math.PI / 2} position={[-0.84, 0, 0]} material={glow(TECH.violet, qz(0.3 + 0.7 * glowMotor))}>
+        <torusGeometry args={[0.45, 0.035, 10, 40]} />
       </mesh>
-      {/* grip, trigger, battery */}
-      <mesh position={[-0.55, -0.9, 0]} rotation-z={-0.25} material={mat("glossy", "#3a3f4b")}>
-        <boxGeometry args={[0.32, 1.2, 0.34]} />
+      {/* the cyclone pack: a ring of small cones, and the shroud */}
+      <mesh position={[1.0, 0.05, 0]} rotation-z={Math.PI / 2} material={mat("glossy", TECH.violet)}>
+        <cylinderGeometry args={[0.6, 0.62, 0.22, 40]} />
       </mesh>
-      <mesh position={[-0.25, -0.62, 0]} rotation-z={-0.3} material={mat("glossy", TECH.violet)}>
-        <boxGeometry args={[0.12, 0.3, 0.14]} />
+      {Array.from({ length: 10 }, (_, i) => {
+        const a = (i / 10) * Math.PI * 2;
+        return (
+          <mesh key={i} position={[1.25, 0.05 + Math.cos(a) * 0.42, Math.sin(a) * 0.42]} rotation-z={-Math.PI / 2} material={mat("glossy", "#e6e9ef")}>
+            <coneGeometry args={[0.1, 0.36, 14]} />
+          </mesh>
+        );
+      })}
+      {/* the clear bin and the silver shroud inside it */}
+      <mesh position={[2.15, -0.1, 0]} rotation-z={Math.PI / 2 + 0.2} material={xray("#bfe6ff", 0.7)}>
+        <cylinderGeometry args={[0.58, 0.58, 1.4, 40, 1, true]} />
       </mesh>
-      <mesh position={[-0.2, -1.55, 0]} rotation-z={-0.25} material={mat("glossy", "#2b2f39")}>
-        <boxGeometry args={[0.9, 0.42, 0.5]} />
+      <mesh position={[2.15, -0.1, 0]} rotation-z={Math.PI / 2 + 0.2} material={nickel}>
+        <cylinderGeometry args={[0.26, 0.34, 1.3, 24]} />
+      </mesh>
+      <mesh position={[2.85, -0.25, 0]} rotation-z={Math.PI / 2 + 0.2} material={mat("glossy", "#e04a8a")}>
+        <cylinderGeometry args={[0.6, 0.6, 0.1, 40]} />
+      </mesh>
+      {/* the grip loop above the housing's back, the trigger, the battery under it */}
+      <mesh position={[-0.55, 0.95, 0]} material={mat("glossy", "#3a3f4b")}>
+        <boxGeometry args={[0.95, 0.22, 0.3]} />
+      </mesh>
+      <mesh position={[-1.0, 0.55, 0]} rotation-z={0.35} material={mat("glossy", "#3a3f4b")}>
+        <boxGeometry args={[0.22, 0.9, 0.3]} />
+      </mesh>
+      <mesh position={[-0.2, 0.68, 0]} material={mat("glossy", "#e04a8a")}>
+        <boxGeometry args={[0.12, 0.2, 0.14]} />
+      </mesh>
+      <mesh position={[-0.7, -0.85, 0]} rotation-z={-0.15} material={mat("glossy", "#2b2f39")}>
+        <boxGeometry args={[0.6, 1.0, 0.46]} />
       </mesh>
       {/* the wand down to the floor head */}
       {wand && (
         <group>
-          <mesh position={[3.1, -2.2, 0]} rotation-z={0.75} material={mat("brushed", "#b9a6ff")}>
-            <cylinderGeometry args={[0.14, 0.14, 4.6, 20]} />
+          <mesh position={[3.6, -2.45, 0]} rotation-z={0.62} material={mat("glossy", "#e04a8a")}>
+            <cylinderGeometry args={[0.16, 0.16, 4.6, 24]} />
           </mesh>
-          <mesh position={[4.6, -4.0, 0]} material={mat("glossy", "#3a3f4b")}>
-            <boxGeometry args={[0.7, 0.3, 1.4]} />
-          </mesh>
+          <group position={[4.95, -4.4, 0]}>
+            <mesh material={mat("glossy", "#3a3f4b")}><boxGeometry args={[0.8, 0.34, 1.8]} /></mesh>
+            <mesh position={[0.2, -0.05, 0]} rotation-x={Math.PI / 2} material={mat("clay", "#d64545")}><cylinderGeometry args={[0.14, 0.14, 1.7, 16]} /></mesh>
+          </group>
         </group>
       )}
       {children}
