@@ -195,7 +195,7 @@ export const Hillside: React.FC = () => (
     <Terrain />
     <Tea />
     <Ridges />
-    {[[-24, 6.5], [-8, 9], [12, 7.5], [30, 10], [46, 6.8], [-36, -6], [6, -7.5], [26, -9.5]].map(([x, z], i) => (
+    {[[-36, -6], [-14, -8.5], [6, -7.5], [26, -9.5], [48, -7]].map(([x, z], i) => (
       <Tree key={i} at={[x!, ground(x!, z!) - 0.1, z!]} s={1.5 + random(`ts${i}`) * 0.5} seed={`euc${i}`} />
     ))}
   </group>
@@ -254,8 +254,8 @@ export const Track: React.FC<{ x0?: number; x1?: number; rack?: number }> = ({ x
 const AXLES = [-2.1, -0.9, 0.6, 1.8];
 export const WHEEL_R = 0.42;
 
-const Wheel: React.FC<{ x: number; z: number; rot: number; M: ReturnType<typeof useMats>; r?: number; op?: number }> = ({ x, z, rot, M, r = WHEEL_R }) => (
-  <group position={[x, RAIL_TOP + r, z]} rotation-z={rot}>
+const Wheel: React.FC<{ x: number; z: number; rot: number; M: ReturnType<typeof useMats>; r?: number; ghost?: boolean }> = ({ x, z, rot, M, r = WHEEL_R, ghost = false }) => (
+  <group position={[x, RAIL_TOP + r, z]} rotation-z={rot} visible={!ghost}>
     <mesh rotation-x={Math.PI / 2} material={M.red} castShadow><cylinderGeometry args={[r * 0.86, r * 0.86, 0.09, 28]} /></mesh>
     <mesh material={M.steel} castShadow><torusGeometry args={[r * 0.93, r * 0.08, 8, 36]} /></mesh>
     {Array.from({ length: 8 }, (_, i) => (
@@ -376,9 +376,12 @@ export const Engine: React.FC<{ s: number; f: number; spin?: number; glass?: num
       ))}
       <mesh position={[s - 2.35, 1.6, 1.01]} material={M.red}><boxGeometry args={[1.4, 0.2, 0.02]} /></mesh>
       {/* wheels, coupling rods */}
-      {AXLES.map((ax) => [-0.55, 0.55].map((z) => <Wheel key={`${ax}${z}`} x={s + ax} z={z} rot={rot} M={M} />))}
+      {AXLES.map((ax) => [-0.55, 0.55].map((z) => <Wheel key={`${ax}${z}`} x={s + ax} z={z} rot={rot} M={M} ghost={z > 0 && glass > 0.6} />))}
+      {glass > 0.6 && AXLES.map((ax) => (
+        <mesh key={`g${ax}`} position={[s + ax, RAIL_TOP + WHEEL_R, 0.55]} rotation-x={Math.PI / 2} material={see}><cylinderGeometry args={[WHEEL_R, WHEEL_R, 0.08, 28]} /></mesh>
+      ))}
       {AXLES.map((ax) => <mesh key={`a${ax}`} position={[s + ax, RAIL_TOP + WHEEL_R, 0]} rotation-x={Math.PI / 2} material={M.steel}><cylinderGeometry args={[0.06, 0.06, 1.1, 12]} /></mesh>)}
-      {[-0.66, 0.66].map((z) => (
+      {[-0.66, 0.66].filter((z) => z < 0 || glass <= 0.6).map((z) => (
         <mesh key={z} position={[(cranks[0]![0] + cranks[3]![0]) / 2, cranks[0]![1], z]} material={M.steel} castShadow><boxGeometry args={[3.95, 0.07, 0.04]} /></mesh>
       ))}
       <Pinion s={s} hot={hot} />
@@ -402,9 +405,8 @@ export const Coach: React.FC<{ x: number }> = ({ x }) => {
       <mesh position={[x, 0.86, 0]} material={M.black} castShadow><boxGeometry args={[COACH_LEN - 0.2, 0.2, 1.9]} /></mesh>
       <RoundedBox args={[COACH_LEN, 1.25, 2.1]} radius={0.05} position={[x, 1.58, 0]} material={M.blue} castShadow receiveShadow />
       <RoundedBox args={[COACH_LEN, 0.85, 2.08]} radius={0.04} position={[x, 2.62, 0]} material={M.cream} castShadow />
-      <mesh position={[x, 3.12, 0]} rotation-x={Math.PI / 2} scale={[1, 1, 0.22]} material={M.roof} castShadow>
-        <cylinderGeometry args={[1.12, 1.12, COACH_LEN + 0.1, 24, 1, false, 0, Math.PI]} />
-      </mesh>
+      <mesh position={[x, 3.1, 0]} material={M.roof} castShadow><boxGeometry args={[COACH_LEN + 0.1, 0.1, 2.24]} /></mesh>
+      <mesh position={[x, 3.2, 0]} material={M.roof} castShadow><boxGeometry args={[COACH_LEN, 0.1, 1.6]} /></mesh>
       {[-1.055, 1.055].map((z) => Array.from({ length: 7 }, (_, i) => (
         <mesh key={`${z}${i}`} position={[x - 3.2 + i * 1.07, 2.62, z]} material={M.glass}><boxGeometry args={[0.66, 0.55, 0.02]} /></mesh>
       )))}
