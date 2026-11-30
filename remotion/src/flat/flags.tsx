@@ -211,6 +211,8 @@ const FLAGS: Record<string, Draw> = {
     return <path d={`M${cx - s * 1.4},${cy - s * 0.5} L${cx - s * 0.5},${cy - s * 0.2} L${cx},${cy - s} L${cx + s * 0.5},${cy - s * 0.2} L${cx + s * 1.4},${cy - s * 0.5} L${cx + s * 0.5},${cy + s * 0.9} L${cx - s * 0.5},${cy + s * 0.9} Z`} fill="#c09300" />;
   }),
   Yemen: h(["#ce1126", W, K]),
+  // Kuwait (v-20261201-11): green, white, red stripes, a black trapezoid at the hoist
+  Kuwait: both(h(["#007a3d", W, "#ce1126"]), ({ x, y, w, h: hh }) => <polygon points={`${x},${y} ${x + w * 0.25},${y + hh / 3} ${x + w * 0.25},${y + hh * 2 / 3} ${x},${y + hh}`} fill={K} />),
   Sudan: both(h(["#d21034", W, K]), ({ x, y, w, h: hh }) => <polygon points={`${x},${y} ${x + w * 0.33},${y + hh / 2} ${x},${y + hh}`} fill="#007229" />),
   Chad: v(["#002664", "#fecb00", "#c60c30"]),
   Mali: v(["#14b53a", "#fcd116", "#ce1126"]),
