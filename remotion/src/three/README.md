@@ -192,6 +192,13 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    faces as instanced rings; `lev(x)` glows a levitation coil, `pole(x)` lights a propulsion coil red north / blue
    south; `see` turns the wall faces to glass (the wall behind goes dark so the coils read), `open` leaves the near wall out for a side-on cutaway, `lamps`),
    `NightSky` (unfogged seeded stars and dark horizon hills around `cx`, twinkling with `f`), `MAGLEV` (the shared dimensions), `maglevBase(lift)`, `maglevBogies(cars)`. An illustration, not to scale.
+8f. **Dynamo** — `Dynamo.tsx` (2026-11-30, for v-20261130-22): `HorseshoeMagnet` (flat U, pole tips at x = 0, `glow`
+   lights north red / south blue), `FaradayDisc` (an upright copper disc on an axle between wooden posts, a crank, a
+   brass contact on the rim and one on the axle; `angle`, `rim` glow, `contacts`), `Meter3D` (a brass needle meter,
+   `needle` 0..1), `WallSocket` (plate, slots, plug and cord, `lit`), `GeneratorCut` (a power-station generator cut
+   open, shaft along z: a ring of copper coils lit by `coil(i)`, a rotor with north/south poles at `angle`, `open`
+   lifts the casing's top half), `PowerLine` (pylons and three sagging wires, `pulse(u)` runs current), `DYNAMO`
+   colours. Illustrations, not to scale.
 9. **The cast** — `Character3D` "Byte" (poses `idle | point | pointLeft | shrug | surprised | wave |
    think`, faces, seeded blinks, `talk` ranges).
 
