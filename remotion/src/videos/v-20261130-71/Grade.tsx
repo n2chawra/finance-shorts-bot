@@ -24,11 +24,11 @@ const Grade: React.FC<SceneProps> = (p) => {
   const s = -16 + 0.04 * f;
   const base = world(POST, 0, 1.9);
   const pose = camAt(f, [
-    { at: here, pos: world(-6, 4.2, 12), look: world(10, 2.4, 0), fov: 42 },
-    { at: climb, pos: world(0, 3.4, 9.5), look: world(POST + 1, 2.2, 1.2), fov: 40 },
-    { at: paint, pos: world(3.8, 3.0, 7.0), look: world(POST, 2.5, 1.9), fov: 36 },
-    { at: tak, pos: world(3.2, 2.7, 7.6), look: world(POST + 0.6, 2.2, 1.6), fov: 38 },
-  ], 26);
+    { at: here, pos: world(2, 3.0, 19), look: world(4, 1.6, 0), fov: 40 },
+    { at: climb, pos: world(4, 2.8, 16), look: world(6, 1.6, 0.5), fov: 38 },
+    { at: paint, pos: world(6.5, 2.7, 12.5), look: world(8, 1.9, 1.2), fov: 36 },
+    { at: tak, pos: world(7, 2.6, 13.5), look: world(8.5, 1.7, 1.0), fov: 38 },
+], 26);
   return (
     <Freeze frame={f}>
       <DayStage sun={SUN} fog={FOG} fogColor={FOG_COLOR} shadowBox={14} shadowAt={world(4, 0, 0)}>

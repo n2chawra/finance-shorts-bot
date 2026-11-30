@@ -20,11 +20,11 @@ const Slip: React.FC<SceneProps> = (p) => {
   const s = SLIP_S - 0.0011 * d * d - 0.0009 * Math.max(0, f - roll) ** 2;
   const spin = -(0.12 * f + 0.004 * (f + 60) ** 2 * 0.25) - 0.5 * f;
   const pose = camAt(f, [
-    { at: 0, pos: world(SLIP_S - 0.3, 0.4, 1.6), look: world(SLIP_S - 1.1, 0.3, 0.55), fov: 34 },
-    { at: all, pos: world(SLIP_S + 4, 3.2, 10), look: world(SLIP_S + 8, 1.6, 0), fov: 42 },
-    { at: back, pos: world(SLIP_S - 6, 2.8, 11), look: world(SLIP_S + 2, 1.6, 0), fov: 44 },
-    { at: roll, pos: world(SLIP_S - 9, 2.4, 10), look: world(SLIP_S - 5, 1.4, 0), fov: 44 },
-  ], 26);
+    { at: 0, pos: world(SLIP_S - 0.5, 1.3, 5.2), look: world(SLIP_S - 0.5, 0.7, 0), fov: 38 },
+    { at: all, pos: world(SLIP_S + 6, 2.6, 22), look: world(SLIP_S + 6, 1.6, 0), fov: 40 },
+    { at: back, pos: world(SLIP_S + 2, 2.6, 23), look: world(SLIP_S + 2, 1.6, 0), fov: 40 },
+    { at: roll, pos: world(SLIP_S - 4, 2.6, 24), look: world(SLIP_S - 4, 1.6, 0), fov: 41 },
+], 26);
   return (
     <Freeze frame={f}>
       <DayStage sun={SUN} fog={FOG} fogColor={FOG_COLOR} shadowBox={18} shadowAt={world(s + 10, 0, 0)}>
