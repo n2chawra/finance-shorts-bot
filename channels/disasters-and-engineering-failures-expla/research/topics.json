@@ -2836,7 +2836,7 @@
       "kind": "evergreen",
       "found": "2026-11-30",
       "expires": "2027-02-28",
-      "status": "new",
+      "status": "rejected",
       "id": "2026-11-30-santiago-angrois-curve",
       "category": "rail",
       "stories": [
@@ -2914,7 +2914,8 @@
       "sources": [
         "https://www.era.europa.eu/system/files/2023-07/IF_240713_ERA-2014-0070-EN.pdf",
         "https://www.irishtimes.com/news/world/europe/automatic-braking-on-rail-curve-near-santiago-de-compostela-failed-to-engage-1.1475267"
-      ]
+      ],
+      "reason": "crowded: saturation.json (30 Nov) counted 6-7 same-story Shorts in the last 7 days; research 1 Dec replaced them with less-told stories"
     },
     {
       "templates": [
@@ -3096,7 +3097,7 @@
       "kind": "evergreen",
       "found": "2026-11-30",
       "expires": "2027-02-28",
-      "status": "new",
+      "status": "rejected",
       "id": "2026-11-30-smiler-override",
       "category": "amusement ride",
       "stories": [
@@ -3156,7 +3157,8 @@
       "sources": [
         "https://www.wired-gov.net/wg/news.nsf/print/Alton+Towers+owners+fined+5million+over+Smiler+crash+27092016131000",
         "https://imeche.org/news/news-article/alton-towers-owner-merlin-group-fined-5m-for-smiler-crash"
-      ]
+      ],
+      "reason": "crowded: saturation.json (30 Nov) counted 6-7 same-story Shorts in the last 7 days; research 1 Dec replaced them with less-told stories"
     },
     {
       "templates": [
@@ -3168,7 +3170,7 @@
       "kind": "evergreen",
       "found": "2026-11-30",
       "expires": "2027-02-28",
-      "status": "new",
+      "status": "rejected",
       "id": "2026-11-30-alaska-261-jackscrew",
       "category": "aviation",
       "stories": [
@@ -3245,7 +3247,8 @@
       ],
       "sources": [
         "https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR0201.pdf"
-      ]
+      ],
+      "reason": "crowded: saturation.json (30 Nov) counted 6-7 same-story Shorts in the last 7 days; research 1 Dec replaced them with less-told stories"
     },
     {
       "templates": [
@@ -3408,6 +3411,513 @@
         "https://www.nasa.gov/pdf/149414main_Genesis_MIB.pdf",
         "https://www.scientificamerican.com/article/nasa-identifies-likely-di/"
       ]
+    },
+    {
+      "id": "2026-12-01-northwest-255-silent-warning",
+      "category": "aviation",
+      "stories": [
+        "promo_how_it_works"
+      ],
+      "currency": "USD",
+      "subject": [
+        "Northwest",
+        "255"
+      ],
+      "title": "Northwest 255, 1987: the takeoff warning that should have shouted 'flaps' had no power (NTSB AAR-88/05)",
+      "demand": {
+        "title": "A Fateful Takeoff: The Tragic Saga of Northwest Airlines Flight #255 | Mayday: Air Disaster",
+        "views": 1665367,
+        "url": "https://www.youtube.com/watch?v=Jtrs8nfpuPM",
+        "channel": "Mayday: Air Disaster",
+        "channelSubs": 41200,
+        "outlier": 40.4
+      },
+      "hook": "The jet left the runway with its wings set for cruise, and the one alarm built for exactly that stayed silent.",
+      "angle": "How is a takeoff warning meant to catch a jet with flaps and slats up, and why didn't it? The NTSB found the crew never extended them and the central aural warning system had no electrical power, so it never sounded. Shown as a cause chain: the checklist, the switch, the silent box.",
+      "why_now": "1.67M views on a 41,200-subscriber channel (40x); 0 same-story videos this week and 6 in 30 days in our YouTube count (1 Dec). Less told than Colgan or Air Florida.",
+      "facts": [
+        {
+          "label": "Passengers on board",
+          "value": 149,
+          "unit": "count",
+          "as_of": "1988-05-10",
+          "source": "NTSB AAR-88/05",
+          "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR8805.pdf",
+          "fixed": true
+        },
+        {
+          "label": "Crew members on board",
+          "value": 6,
+          "unit": "count",
+          "as_of": "1988-05-10",
+          "source": "NTSB AAR-88/05",
+          "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR8805.pdf",
+          "fixed": true
+        },
+        {
+          "label": "Bank angle each way after liftoff, degrees",
+          "value": 35,
+          "unit": "count",
+          "as_of": "1988-05-10",
+          "source": "NTSB AAR-88/05",
+          "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR8805.pdf",
+          "fixed": true
+        },
+        {
+          "label": "Distance beyond the runway end of the first light pole struck, feet",
+          "value": 2760,
+          "unit": "count",
+          "as_of": "1988-05-10",
+          "source": "NTSB AAR-88/05",
+          "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR8805.pdf",
+          "fixed": true
+        },
+        {
+          "label": "People killed in total, aboard and on the ground",
+          "value": 156,
+          "unit": "count",
+          "as_of": "1988-05-10",
+          "source": "NTSB AAR-88/05",
+          "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR8805.pdf",
+          "fixed": true
+        }
+      ],
+      "verify": [
+        "149 passengers, 6 crew, the 35 degrees and the 2,760 ft light pole in the abstract and section 1.1; 156 fatal in Table 1 (6 crew, 148 passengers, 2 on the ground; one passenger survived)",
+        "The cause in the NTSB's words: no flaps/slats extension, CAWS takeoff warning not powered (the report could not determine why there was no power to it); no blame beyond that",
+        "CAWS wording from section 1.6.6 before saying what the warning says"
+      ],
+      "sources": [
+        "https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR8805.pdf"
+      ],
+      "priority": "normal",
+      "templates": [
+        "any"
+      ],
+      "reach": "global",
+      "format": "short",
+      "kind": "evergreen",
+      "found": "2026-12-01",
+      "expires": "2027-03-01",
+      "status": "new"
+    },
+    {
+      "id": "2026-12-01-american-191-pylon-shortcut",
+      "category": "aviation",
+      "stories": [
+        "promo_why_it_failed"
+      ],
+      "currency": "USD",
+      "subject": [
+        "American",
+        "191"
+      ],
+      "title": "American 191, 1979: how a maintenance shortcut cracked the engine pylon before the flight (NTSB AAR-79/17)",
+      "demand": {
+        "title": "The WORST Single Aircraft Accident in American History",
+        "views": 3035063,
+        "url": "https://www.youtube.com/watch?v=e3lzgrFuM4s",
+        "channel": "Mentour Pilot",
+        "channelSubs": 162000,
+        "outlier": 18.7
+      },
+      "hook": "The engine didn't fail. It fell off, and took the wing's warning system with it.",
+      "angle": "Why did losing one engine bring down a jet built to fly on two? The NTSB found the pylon had been damaged by a maintenance procedure that removed engine and pylon together; the separation cut hydraulic lines, the left slats retracted and the stall warning lost power, so the asymmetric stall came without warning.",
+      "why_now": "3.0M views on a 162,000-subscriber channel (18.7x); a 0:34 animation Short on it has 994K (Plane'n Boom, 168,000 subs). 0 this week and 3 in 30 days in our count (1 Dec).",
+      "facts": [
+        {
+          "label": "Distance from the runway end to the crash site, feet",
+          "value": 4600,
+          "unit": "count",
+          "as_of": "1979-12-21",
+          "source": "NTSB AAR-79/17",
+          "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR7917.pdf",
+          "fixed": true
+        },
+        {
+          "label": "Height the aircraft climbed to after the engine separated, feet",
+          "value": 325,
+          "unit": "count",
+          "as_of": "1979-12-21",
+          "source": "NTSB AAR-79/17",
+          "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR7917.pdf",
+          "fixed": true
+        },
+        {
+          "label": "Length of the wing's leading edge that separated, feet",
+          "value": 3,
+          "unit": "count",
+          "as_of": "1979-12-21",
+          "source": "NTSB AAR-79/17",
+          "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR7917.pdf",
+          "fixed": true
+        },
+        {
+          "label": "People on board killed",
+          "value": 271,
+          "unit": "count",
+          "as_of": "1979-12-21",
+          "source": "NTSB AAR-79/17",
+          "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR7917.pdf",
+          "fixed": true
+        },
+        {
+          "label": "People killed on the ground",
+          "value": 2,
+          "unit": "count",
+          "as_of": "1979-12-21",
+          "source": "NTSB AAR-79/17",
+          "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR7917.pdf",
+          "fixed": true
+        }
+      ],
+      "verify": [
+        "4,600 ft, about 325 ft, about 3 ft of leading edge, 271 on board and 2 on the ground in the abstract",
+        "The forklift engine-and-pylon removal and the bulkhead flange fracture from the report's findings before saying them (section 2/3)",
+        "'Asymmetrical stall and the ensuing roll' as the NTSB's probable cause wording"
+      ],
+      "sources": [
+        "https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR7917.pdf"
+      ],
+      "priority": "normal",
+      "templates": [
+        "any"
+      ],
+      "reach": "global",
+      "format": "short",
+      "kind": "evergreen",
+      "found": "2026-12-01",
+      "expires": "2027-03-01",
+      "status": "new"
+    },
+    {
+      "id": "2026-12-01-ba5390-windscreen-bolts",
+      "category": "aviation",
+      "stories": [
+        "promo_failure_moment"
+      ],
+      "currency": "GBP",
+      "subject": [
+        "5390"
+      ],
+      "priority": "high",
+      "title": "British Airways 5390, 1990: 84 of 90 windscreen bolts were the wrong size (AAIB 1/92)",
+      "demand": {
+        "title": "The Captain That Got Stuck Outside Of The Plane! | Blow Out | FULL EPISODE | Mayday",
+        "views": 6203445,
+        "url": "https://www.youtube.com/watch?v=7xfaDr0nhoQ",
+        "channel": "Mayday: Air Disaster",
+        "channelSubs": 41200,
+        "outlier": 150.6
+      },
+      "hook": "At seventeen thousand feet the windscreen left, and the captain went halfway with it.",
+      "angle": "How does a windscreen fitted the night before blow out on the climb? The AAIB found 84 of the 90 bolts were of smaller diameter than specified, fitted by one person with no independent check and not tested until the aircraft was airborne with passengers. The moment is the bolt threads letting go under cabin pressure.",
+      "why_now": "6.2M views on a 41,200-subscriber channel (150x); 2 same-story videos this week and 2 in 30 days in our count (1 Dec). No one is dead in this story, so the payoff is the survival and the bolt.",
+      "facts": [
+        {
+          "label": "Altitude when the windscreen blew out, feet",
+          "value": 17300,
+          "unit": "count",
+          "as_of": "1992-02-01",
+          "source": "AAIB Report 1/92",
+          "url": "https://assets.publishing.service.gov.uk/media/5422faa7e5274a131400078d/1-1992_G-BJRT.pdf",
+          "fixed": true
+        },
+        {
+          "label": "Windscreen bolts of smaller diameter than specified",
+          "value": 84,
+          "unit": "count",
+          "as_of": "1992-02-01",
+          "source": "AAIB Report 1/92",
+          "url": "https://assets.publishing.service.gov.uk/media/5422faa7e5274a131400078d/1-1992_G-BJRT.pdf",
+          "fixed": true
+        },
+        {
+          "label": "Windscreen bolts in total",
+          "value": 90,
+          "unit": "count",
+          "as_of": "1992-02-01",
+          "source": "AAIB Report 1/92",
+          "url": "https://assets.publishing.service.gov.uk/media/5422faa7e5274a131400078d/1-1992_G-BJRT.pdf",
+          "fixed": true
+        },
+        {
+          "label": "Safety recommendations made",
+          "value": 8,
+          "unit": "count",
+          "as_of": "1992-02-01",
+          "source": "AAIB Report 1/92",
+          "url": "https://assets.publishing.service.gov.uk/media/5422faa7e5274a131400078d/1-1992_G-BJRT.pdf",
+          "fixed": true
+        }
+      ],
+      "verify": [
+        "17,300 ft, 84 of 90 bolts and eight safety recommendations in the synopsis (report page 2)",
+        "Contributing factors only in the AAIB's words (single person, not a 'Vital Point', not tested until airborne); the shift manager is a role, never named",
+        "No injury detail beyond the report; nobody died"
+      ],
+      "sources": [
+        "https://assets.publishing.service.gov.uk/media/5422faa7e5274a131400078d/1-1992_G-BJRT.pdf",
+        "https://www.gov.uk/aaib-reports/1-1992-bac-one-eleven-g-bjrt-10-june-1990"
+      ],
+      "templates": [
+        "any"
+      ],
+      "reach": "global",
+      "format": "short",
+      "kind": "evergreen",
+      "found": "2026-12-01",
+      "expires": "2027-03-01",
+      "status": "new"
+    },
+    {
+      "id": "2026-12-01-clapham-old-wire",
+      "category": "rail",
+      "stories": [
+        "promo_why_it_failed"
+      ],
+      "currency": "GBP",
+      "subject": [
+        "Clapham"
+      ],
+      "title": "Clapham Junction, 1988: one old wire not cut back made a signal show green behind a stopped train (Hidden inquiry)",
+      "demand": {
+        "title": "Clapham Junction collision 29 years later",
+        "views": 434424,
+        "url": "https://www.youtube.com/watch?v=VNaQJs7aJWs",
+        "channel": "Thunderbolt 1000 Siren Productions",
+        "channelSubs": 954,
+        "outlier": 455.4
+      },
+      "hook": "The signal said green. It was wired to say green, two weeks before.",
+      "angle": "How can a signal show clear with a train standing in front of it? The inquiry found a wire left during resignalling work two weeks earlier, not disconnected at one end and not cut back at the other, fed current to the signal; no independent wire count was done; the technician had been working seven days a week. Told as a wiring diagram turned into the cause chain.",
+      "why_now": "434K views on a 954-subscriber channel (455x); Plainly Difficult's 588K. 0 same-story videos this week and 0 in 30 days in our count (1 Dec): the story is open.",
+      "facts": [
+        {
+          "label": "People who died",
+          "value": 35,
+          "unit": "count",
+          "as_of": "1989-11-07",
+          "source": "Investigation into the Clapham Junction Railway Accident (Cm 820, 1989)",
+          "url": "https://www.jesip.org.uk/wp-content/uploads/2022/03/Clapham-Rail-Crash.pdf",
+          "fixed": true
+        },
+        {
+          "label": "People seriously injured",
+          "value": 69,
+          "unit": "count",
+          "as_of": "1989-11-07",
+          "source": "Investigation into the Clapham Junction Railway Accident (Cm 820, 1989)",
+          "url": "https://www.jesip.org.uk/wp-content/uploads/2022/03/Clapham-Rail-Crash.pdf",
+          "fixed": true
+        },
+        {
+          "label": "Trains involved",
+          "value": 3,
+          "unit": "count",
+          "as_of": "1989-11-07",
+          "source": "Investigation into the Clapham Junction Railway Accident (Cm 820, 1989)",
+          "url": "https://www.jesip.org.uk/wp-content/uploads/2022/03/Clapham-Rail-Crash.pdf",
+          "fixed": true
+        },
+        {
+          "label": "Weeks between the wiring work and the crash",
+          "value": 2,
+          "unit": "count",
+          "as_of": "1989-11-07",
+          "source": "Investigation into the Clapham Junction Railway Accident (Cm 820, 1989)",
+          "url": "https://www.jesip.org.uk/wp-content/uploads/2022/03/Clapham-Rail-Crash.pdf",
+          "fixed": true
+        }
+      ],
+      "verify": [
+        "35 died, 69 seriously injured, three trains, in the report's introduction",
+        "'Two weeks before' and the wire not cut back / not disconnected in sections 1.38 and 7",
+        "Seven-day working as the inquiry's 'more likely than not' finding (8.26), never stronger; the technician is a role, never named"
+      ],
+      "sources": [
+        "https://www.jesip.org.uk/wp-content/uploads/2022/03/Clapham-Rail-Crash.pdf"
+      ],
+      "priority": "normal",
+      "templates": [
+        "any"
+      ],
+      "reach": "global",
+      "format": "short",
+      "kind": "evergreen",
+      "found": "2026-12-01",
+      "expires": "2027-03-01",
+      "status": "new"
+    },
+    {
+      "id": "2026-12-01-grayrigg-points",
+      "category": "rail",
+      "stories": [
+        "promo_failure_moment"
+      ],
+      "currency": "GBP",
+      "subject": [
+        "Grayrigg"
+      ],
+      "title": "Grayrigg, 2007: a Pendolino at 95 mph over points with nothing holding the rail (RAIB 20/2008)",
+      "demand": {
+        "title": "Train Derailment and Crash – Grayrigg, Cumbria | 23 February 2007",
+        "views": 150478,
+        "url": "https://www.youtube.com/watch?v=7E_3pzWgzX4",
+        "channel": "Trains Trains Trains",
+        "channelSubs": 119000,
+        "outlier": 1.3
+      },
+      "hook": "Nine coaches left the rails at ninety-five miles an hour, because one bolt had come undone.",
+      "angle": "What happens when the bars that hold a switch rail in place come loose? The RAIB found the third stretcher bar's bolts undone, the points set up with excessive opening and the weekly inspection on 18 February missed; the rail was totally unrestrained when the train arrived. The moment of failure at the points, rebuilt.",
+      "why_now": "150K views on a 119,000-subscriber channel (1.3x); 2 this week and 3 in 30 days in our count (1 Dec). Pendolino and points are rarely told as Shorts.",
+      "facts": [
+        {
+          "label": "Train speed at the points, mph",
+          "value": 95,
+          "unit": "count",
+          "as_of": "2008-10-23",
+          "source": "RAIB Report 20/2008",
+          "url": "https://assets.publishing.service.gov.uk/media/547c9037ed915d4c0d000199/R202008_081023_Grayrigg_v5.pdf",
+          "fixed": true
+        },
+        {
+          "label": "Vehicles derailed",
+          "value": 9,
+          "unit": "count",
+          "as_of": "2008-10-23",
+          "source": "RAIB Report 20/2008",
+          "url": "https://assets.publishing.service.gov.uk/media/547c9037ed915d4c0d000199/R202008_081023_Grayrigg_v5.pdf",
+          "fixed": true
+        },
+        {
+          "label": "Vehicles that fell down the embankment",
+          "value": 8,
+          "unit": "count",
+          "as_of": "2008-10-23",
+          "source": "RAIB Report 20/2008",
+          "url": "https://assets.publishing.service.gov.uk/media/547c9037ed915d4c0d000199/R202008_081023_Grayrigg_v5.pdf",
+          "fixed": true
+        },
+        {
+          "label": "Days the points deteriorated before the accident, at least",
+          "value": 11,
+          "unit": "count",
+          "as_of": "2008-10-23",
+          "source": "RAIB Report 20/2008",
+          "url": "https://assets.publishing.service.gov.uk/media/547c9037ed915d4c0d000199/R202008_081023_Grayrigg_v5.pdf",
+          "fixed": true
+        },
+        {
+          "label": "Passengers killed",
+          "value": 1,
+          "unit": "count",
+          "as_of": "2008-10-23",
+          "source": "RAIB Report 20/2008",
+          "url": "https://assets.publishing.service.gov.uk/media/547c9037ed915d4c0d000199/R202008_081023_Grayrigg_v5.pdf",
+          "fixed": true
+        }
+      ],
+      "verify": [
+        "95 mph, all nine vehicles derailed, eight down the embankment, one passenger killed, paragraphs 9-11",
+        "At least eleven days of deterioration and the omitted 18 February inspection, paragraphs 14-16; all three factors were necessary",
+        "Use the July 2011 v5 of the report"
+      ],
+      "sources": [
+        "https://assets.publishing.service.gov.uk/media/547c9037ed915d4c0d000199/R202008_081023_Grayrigg_v5.pdf",
+        "https://www.gov.uk/raib-reports/derailment-at-grayrigg"
+      ],
+      "priority": "normal",
+      "templates": [
+        "any"
+      ],
+      "reach": "global",
+      "format": "short",
+      "kind": "evergreen",
+      "found": "2026-12-01",
+      "expires": "2027-03-01",
+      "status": "new"
+    },
+    {
+      "id": "2026-12-01-hatfield-rail-fatigue",
+      "category": "rail",
+      "stories": [
+        "promo_how_it_works"
+      ],
+      "currency": "GBP",
+      "subject": [
+        "Hatfield"
+      ],
+      "search": "Hatfield rail crash",
+      "title": "Hatfield, 2000: how tiny fatigue cracks broke a rail under a 185 km/h express (ORR inquiry, 2006)",
+      "demand": {
+        "title": "TS2017 Rail Disasters - The Wrong Track (2000 Hatfield train crash)",
+        "views": 89814,
+        "url": "https://www.youtube.com/watch?v=VncZTJZXxKs",
+        "channel": "PennCentral670",
+        "channelSubs": 7610,
+        "outlier": 11.8
+      },
+      "hook": "The rail looked whole. Under the surface it was already broken in hundreds of places.",
+      "angle": "How does a steel rail fail under a train? Rolling contact fatigue: repeated wheel loads grow cracks at the gauge corner until the rail fractures and fragments. The ORR inquiry named the fracture and fragmentation of the outer rail on the Welham Green curve, from multiple pre-existing fatigue cracks; a December 1999 letter had warned the line specification was not enough. How it works, then the moment it didn't.",
+      "why_now": "Hatfield changed how Britain inspects rail; 1 same-story video this week and 1 in 30 days in our count (1 Dec). The demand reference is small (90K, 11.8x), so normal priority.",
+      "facts": [
+        {
+          "label": "Train speed when it derailed, km/h",
+          "value": 185,
+          "unit": "count",
+          "as_of": "2006-07-01",
+          "source": "Royal Academy of Engineering, Engineering X case study (on the ORR inquiry)",
+          "url": "https://engineeringx.raeng.org.uk/media/sogkgnhl/engx-revisiting-the-causes-of-the-hatfield-rail-crash.pdf",
+          "fixed": true
+        },
+        {
+          "label": "Distance the train travelled after derailing, km",
+          "value": 1,
+          "unit": "count",
+          "as_of": "2006-07-01",
+          "source": "Royal Academy of Engineering, Engineering X case study (on the ORR inquiry)",
+          "url": "https://engineeringx.raeng.org.uk/media/sogkgnhl/engx-revisiting-the-causes-of-the-hatfield-rail-crash.pdf",
+          "fixed": true
+        },
+        {
+          "label": "People who died",
+          "value": 4,
+          "unit": "count",
+          "as_of": "2006-07-01",
+          "source": "Royal Academy of Engineering, Engineering X case study (on the ORR inquiry)",
+          "url": "https://engineeringx.raeng.org.uk/media/sogkgnhl/engx-revisiting-the-causes-of-the-hatfield-rail-crash.pdf",
+          "fixed": true
+        },
+        {
+          "label": "Pages in the official inquiry report",
+          "value": 250,
+          "unit": "count",
+          "as_of": "2006-07-01",
+          "source": "Royal Academy of Engineering, Engineering X case study (on the ORR inquiry)",
+          "url": "https://engineeringx.raeng.org.uk/media/sogkgnhl/engx-revisiting-the-causes-of-the-hatfield-rail-crash.pdf",
+          "fixed": true
+        }
+      ],
+      "verify": [
+        "185 km/h, 1 km after derailment, four deaths, 250-page report in the case study's section 1",
+        "The ORR's immediate-cause quote and the December 1999 warning letter as quoted there; contractor and Railtrack findings only in the inquiry's words, no company blamed beyond that",
+        "'More than 300 pieces' only if confirmed on an official or reputable page (Railway Gazette) before using it"
+      ],
+      "sources": [
+        "https://engineeringx.raeng.org.uk/media/sogkgnhl/engx-revisiting-the-causes-of-the-hatfield-rail-crash.pdf",
+        "https://www.railwaygazette.com/news/how-the-rail-shattered-at-hatfield/26403.article"
+      ],
+      "priority": "normal",
+      "templates": [
+        "any"
+      ],
+      "reach": "global",
+      "format": "short",
+      "kind": "evergreen",
+      "found": "2026-12-01",
+      "expires": "2027-03-01",
+      "status": "new"
     }
   ]
 }
