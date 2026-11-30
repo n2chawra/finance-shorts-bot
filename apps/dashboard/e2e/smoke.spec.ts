@@ -621,6 +621,8 @@ test("calendar tells planned from scheduled by shape, not colour alone", async (
     const s = getComputedStyle(el);
     return { hollow: s.backgroundColor === "rgba(0, 0, 0, 0)" && parseFloat(s.borderTopWidth) > 0 };
   });
+  // on the month's last day every planned slot can fall in the next month: look there too
+  if (!(await page.locator('[data-kind="planned"]').count())) await page.getByRole("button", { name: "Next month" }).click();
   await expect(page.locator('[data-kind="planned"]').first()).toBeAttached();
   expect((await look("planned")).hollow).toBe(true);
   if (await page.locator('[data-kind="scheduled"]').count()) expect((await look("scheduled")).hollow).toBe(false);
