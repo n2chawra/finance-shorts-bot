@@ -167,5 +167,26 @@
       "[script] Last line does not loop: 'ताकि डिब्बे इंजन के ऊपर रहें, और इंजन उन्हें थामे रखे।' does not run into the first line 'ऊटी की ट्रेन की पटरी के बीच, ये दाँतों वाली पटरी क्यों?' (rule 6a / lesson 4). Rewrite the payoff so its words lead straight back into the hook (e.g. ending on '...और इसी के लिए है ऊटी की ट्रेन की पटरी के बीच...').",
       "[script] 37.5-40.5 s (loop): the coach's blue side fills about 2/3 of the frame as a blank slab, and 37.5 and 39.0 are the same picture. The buffers are a sliver at the bottom left and you can't read the engine holding the coaches above it. Fix: frame the buffers and the coach above them on the slope, then rise back to the opening view earlier."
     ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-11-30T03:30:55.206536+00:00",
+    "finishedAt": "2026-11-30T03:30:55.206536+00:00",
+    "notes": [
+      "Re-review of 2 lines after QA: push 'इंजन सबसे नीचे लगता है, डिब्बों को ऊपर धकेलता हुआ' same claim (Wikipedia NMR: steam locos at the downhill end, pushing); loop 'और उन्हें थामे रखता है, इन्हीं दाँतों से, जो लगे हैं' + hook loop: the engine below holds the coaches through its pinion locked in the rack - correct for the rack section (Abt rack; locos below the cars, Wikipedia Rack railway); NMR coaches also have hand brakemen, not shown, a fair simplification. Slope drawn steeper than 8.33% is covered by the 'not to scale' disclaimer. Note: 'figures' currently errors on beat grade (moments with 'sec' instead of an event word) - a director/lint fix, not a fact issue; lines read from script.json."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-11-30T03:31:27.912901+00:00",
+    "finishedAt": "2026-11-30T03:31:27.912901+00:00",
+    "notes": [
+      "1 figures computed from inputs; 1 cross-checked against closed-form formulas.",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'loop' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")"
+    ]
   }
 ]
