@@ -580,13 +580,13 @@
    "scene": "directed",
    "role": "turn",
    "speaker": "narrator",
-   "say": "और इंजन आगे नहीं, सबसे नीचे लगता है, डिब्बों को धकेलता हुआ।",
+   "say": "इंजन सबसे नीचे लगता है, डिब्बों को ऊपर धकेलता हुआ।",
    "events": {
     "इंजन": {
      "word": "इंजन"
     },
-    "आगे": {
-     "word": "आगे"
+    "सबसे": {
+     "word": "सबसे"
     },
     "नीचे": {
      "word": "नीचे"
@@ -601,44 +601,44 @@
    "transition": "cut",
    "params": {
     "component": "Push",
-    "place": "a wide view across the valley of the whole train on the hillside, the engine at the bottom end",
+    "place": "side-on across the valley, the whole train on the tilted hillside line, the engine at the low end",
     "camera": [
      {
       "sec": 0,
       "size": "wide"
      },
      {
-      "at": "डिब्बों",
+      "at": "धकेलता",
       "size": "medium"
      }
     ],
     "moments": [
      {
       "at": "इंजन",
-      "what": "wide across the valley, the whole train on the slope"
+      "what": "side-on and wide, the whole train climbs the tilted line across the hillside"
      },
      {
-      "at": "आगे",
-      "what": "the camera glides past the front coach: no engine there"
+      "at": "सबसे",
+      "what": "the camera glides down the line past the coaches"
      },
      {
       "at": "नीचे",
-      "what": "the camera arrives at the downhill end: the engine is at the back"
+      "what": "it arrives at the low end: the engine is at the bottom of the train"
      },
      {
       "at": "डिब्बों",
-      "what": "the coaches ahead of the engine climb in a line"
+      "what": "the three coaches climb in a line above the engine"
      },
      {
       "at": "धकेलता",
-      "what": "the engine's buffers press the last coach and the line moves up"
+      "what": "in on the engine's buffers pressed against the lowest coach as the line moves up the slope"
      }
     ],
     "things": [
-     "whole toy train on the hillside",
-     "engine at the downhill end",
-     "blue coaches ahead of it",
-     "Nilgiri valley in mist"
+     "whole toy train on the tilted hillside line",
+     "engine at the low end",
+     "blue coaches above it",
+     "valley and far ridges"
     ],
     "shows": "the engine at the bottom end presses against the coaches above it and pushes the whole line up the hill"
    },
@@ -654,68 +654,75 @@
    "scene": "directed",
    "role": "payoff",
    "speaker": "narrator",
-   "say": "ताकि डिब्बे इंजन के ऊपर रहें, और इंजन उन्हें थामे रखे।",
+   "say": "और उन्हें थामे रखता है, इन्हीं दाँतों से, जो लगे हैं",
    "events": {
-    "डिब्बे": {
-     "word": "डिब्बे"
-    },
-    "इंजन": {
-     "word": "इंजन"
+    "उन्हें": {
+     "word": "उन्हें"
     },
     "थामे": {
      "word": "थामे"
     },
-    "ऊपर": {
-     "word": "ऊपर"
+    "इन्हीं": {
+     "word": "इन्हीं"
     },
-    "उन्हें": {
-     "word": "उन्हें"
+    "दाँतों": {
+     "word": "दाँतों"
+    },
+    "लगे": {
+     "word": "लगे"
     }
    },
    "transition": "cut",
    "params": {
     "component": "Loop",
-    "place": "back low on the rack track in the tea gardens, the train climbing toward the camera as in the first frame",
+    "place": [
+     "side-on beside the engine and the lowest coach on the slope, the engine's frame see-through",
+     "back low on the rack track in the tea gardens, the first frame's view"
+    ],
     "camera": [
      {
       "sec": 0,
       "size": "medium"
      },
      {
-      "at": "थामे",
+      "at": "दाँतों",
+      "size": "close"
+     },
+     {
+      "at": "लगे",
       "size": "wide"
      }
     ],
     "moments": [
      {
-      "at": "डिब्बे",
-      "what": "close on the engine's buffers pressed against the last coach"
-     },
-     {
-      "at": "ऊपर",
-      "what": "the camera glides up along the coaches above the engine, steam rolling back over them"
-     },
-     {
-      "at": "इंजन",
-      "what": "back on the buffers, still pressed as the line climbs"
-     },
-     {
       "at": "उन्हें",
-      "what": "the camera starts to rise above the buffers"
+      "what": "side-on, the engine's buffers press the lowest coach above it on the slope"
      },
      {
       "at": "थामे",
-      "what": "the camera rises and swings back up the line to the first frame's view, the train climbing toward it"
+      "what": "the engine's near side turns to glass: the pinion sits locked in the rack under it"
+     },
+     {
+      "at": "इन्हीं",
+      "what": "the camera drops toward the pinion"
+     },
+     {
+      "at": "दाँतों",
+      "what": "close on the pinion's teeth in the rack, the pinion lit warm"
+     },
+     {
+      "at": "लगे",
+      "what": "the camera rises and swings back up the line to the first frame's view, the train climbing toward it on the toothed rail"
      }
     ],
     "things": [
      "engine buffers",
-     "last coach",
-     "coaches above the engine",
+     "lowest coach",
+     "pinion locked in the rack",
      "rack rail",
      "tea gardens"
     ],
-    "shows": "the engine's buffers stay pressed against the coach above it as the whole line climbs, with only track below the engine"
+    "shows": "the engine's buffers hold the coach above it on the slope while, under the engine, the pinion's teeth stay locked in the rack"
    },
    "sfx": [
     {
