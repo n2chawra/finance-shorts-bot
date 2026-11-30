@@ -1149,6 +1149,31 @@
       "severity": "low",
       "found": "2026-11-30",
       "status": "open"
+    },
+    {
+      "id": "wrk-013",
+      "kind": "bug",
+      "title": "Saturation run never stops on a 403 (quota or sign-in)",
+      "detail": "workers/saturation.ts checked String(e).startsWith('403'), but get() throws Error('403 …') whose String() is 'Error: 403 …', so a used-up search quota or refused sign-in kept firing every remaining search. Now stopsRun(e) reads the message; tested.",
+      "files": [
+        "workers/saturation.ts",
+        "workers/lib/saturation.ts"
+      ],
+      "severity": "medium",
+      "found": "2026-12-01",
+      "status": "fixed"
+    },
+    {
+      "id": "wrk-014",
+      "kind": "bug",
+      "title": "Saturation compares topic expiry with the UTC day",
+      "detail": "dueTopics used now.toISOString() (UTC). The run starts 02:17 IST, still the previous UTC day, so a topic that expired the day before in IST was searched once more, spending one of the 100 daily searches. Now istDay(now), as generator/topics.py does; tested.",
+      "files": [
+        "workers/lib/saturation.ts"
+      ],
+      "severity": "low",
+      "found": "2026-12-01",
+      "status": "fixed"
     }
   ]
 }

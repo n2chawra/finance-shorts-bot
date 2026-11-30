@@ -16,7 +16,7 @@ import { PrismaClient } from "@prisma/client";
 
 import { QuotaKeeper } from "./lib/quota.ts";
 import { SearchList, VideoDetails, durationSec } from "./lib/market.ts";
-import { FeedTopic, MAX_SEARCHES, type Verdict, dueTopics, judge, promoTopics, queryOf, roundRobin } from "./lib/saturation.ts";
+import { FeedTopic, MAX_SEARCHES, type Verdict, dueTopics, judge, promoTopics, queryOf, roundRobin, stopsRun } from "./lib/saturation.ts";
 import { youtubeClientConfigured } from "./lib/uploads.ts";
 import { tokenOf } from "./lib/channel-auth.ts";
 import { accessToken } from "./lib/youtube.ts";
@@ -124,7 +124,7 @@ async function main(): Promise<void> {
         if (v.crowded) row.crowded.push(`${topic.id} (${v.reason})`);
       } catch (e) {
         console.log(`::warning::${slug} ${topic.id}: ${String(e).slice(0, 200)}`);
-        if (String(e).startsWith("403")) break;   // quota or auth: the rest would fail too
+        if (stopsRun(e)) break;   // quota or auth: the rest would fail too
       }
     }
     for (const slug of channels) {
