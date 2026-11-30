@@ -1,6 +1,6 @@
 // Payoff: "{fact2} minutes later, the river took a second pier. After it, inspectors had to check what the water hides."
-// The broken bridge from the bank, a rescue truck's lights on the shore: the clock board on the truck ticks on to the
-// minutes ("minutes"); the flood pushes on the next pier ("river"); pier two leans and falls with another span,
+// The broken bridge from the bank, a rescue truck's lights on the shore: the clock board by the truck reads the minutes
+// from the beat's first frame, before the figure is spoken; the flood pushes on the next pier ("river"); pier two leans and falls with another span,
 // rescuers' lamps on the bank ("second"). Cut to an inspection boat beside a pier with a sonar screen ("After"); the
 // sonar sweeps and draws the bed round the pier ("inspectors"); SCOUR CHECK ticks green ("hides").
 import React from "react";
@@ -21,7 +21,7 @@ const Payoff: React.FC<SceneProps> = (p) => {
     const lean = m.lerp([m.at("river", 50), second], [0, 1]), fall = m.lerp([second, second + 14], [0, 1]);
     const keys = direct({}, [
       { at: 0, move: "push", look: [-4.0, 1.4, 0], dir: [0.25, 0.22, 1], from: 15, to: 14, dur: Math.max(10, second), fov: 44 },
-      { at: second, move: "push", look: [-3.7, 1.4, 0], dir: [0.2, 0.18, 1], from: 14.5, to: 13.8, dur: Math.max(10, after - second) },
+      { at: second, move: "push", look: [-4.0, 1.4, 0], dir: [0.2, 0.18, 1], from: 14.8, to: 14.2, dur: Math.max(10, after - second) },
     ]);
     const blink = Math.floor(f / 8) % 2;
     return (
@@ -44,11 +44,11 @@ const Payoff: React.FC<SceneProps> = (p) => {
         <Rescuers spots={[[-5.2, DECK + 0.06, 0.2], [-5.0, DECK + 0.06, -0.3], [-5.5, DECK + 0.06, 0.0]]} height={0.42} enterAt={4} />
         {/* the clock board on the truck's roof */}
         <group position={[-5.4, DECK + 0.85, 0.9]} rotation-y={0.2}>
-          <mesh material={mat("blackPlastic", "#14181c")}><boxGeometry args={[2.0, 0.86, 0.05]} /></mesh>
-          <mesh position={[0, 0, -0.01]} material={mat("white", "#f2f2f2")}><boxGeometry args={[2.07, 0.93, 0.02]} /></mesh>
-          {[-0.6, 0.6].map((x) => <mesh key={x} position={[x, -0.6, 0]} material={mat("brushed", "#8a9097")}><boxGeometry args={[0.05, 0.4, 0.05]} /></mesh>)}
+          <mesh material={mat("blackPlastic", "#14181c")}><boxGeometry args={[2.3, 0.9, 0.05]} /></mesh>
+          <mesh position={[0, 0, -0.01]} material={mat("white", "#f2f2f2")}><boxGeometry args={[2.37, 0.97, 0.02]} /></mesh>
+          {[-0.7, 0.7].map((x) => <mesh key={x} position={[x, -0.6, 0]} material={mat("brushed", "#8a9097")}><boxGeometry args={[0.05, 0.4, 0.05]} /></mesh>)}
         </group>
-        <FigLabel3D fig={fig.minutes ?? ""} caption="MINUTES LATER" at={[-5.4, DECK + 0.85, 1.0]} start={minutes} count={16} px={110} height={0.55} plate={false} />
+        <FigLabel3D fig={fig.minutes ?? ""} caption="MINUTES LATER" at={[-5.4, DECK + 0.85, 1.0]} start={0} count={8} px={110} height={0.55} plate={false} />
         <RainFall f={f} />
       </Shot3D>
     );
