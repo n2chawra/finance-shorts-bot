@@ -11,6 +11,8 @@
  */
 import { z } from "zod";
 
+import { istDay } from "./publishing.ts";
+
 /** At least this many same-story videos of the topic's format in the window make it crowded. */
 export const CROWDED = { days7: 5, days30: 12 } as const;
 /** ...unless their median views reach this: viewers still want the story (Domino's vs Pizza Hut, 21 Shorts, median 26K). */
@@ -112,7 +114,8 @@ export type FeedTopic = z.infer<typeof FeedTopic>;
 
 /** Open topics worth a search now: unused, unexpired, not checked in RECHECK_DAYS; never checked first, newest found first. */
 export function dueTopics(topics: FeedTopic[], used: Set<string>, prev: Record<string, Verdict>, now: Date): FeedTopic[] {
-  const day = now.toISOString().slice(0, 10);
+  // the feed's expires is an IST day (generator/topics.py); the run starts 02:17 IST, still the day before in UTC
+  const day = istDay(now);
   const open = topics.filter((t) => (t.status ?? "new") === "new" && (!t.expires || t.expires >= day) && !used.has(t.id));
   const due = open.filter((t) => !prev[t.id] || prev[t.id]!.query !== queryOf(t) || now.getTime() - Date.parse(prev[t.id]!.checkedAt) >= RECHECK_DAYS * DAY_MS);
   return due.sort((a, b) => (prev[a.id] ? 1 : 0) - (prev[b.id] ? 1 : 0) || String(b.found ?? "").localeCompare(String(a.found ?? "")));
@@ -142,4 +145,10 @@ export function promoTopics(history: unknown, feed: Map<string, FeedTopic>, now:
       search: t?.search ?? null, subject: t?.subject ?? null });
   }
   return out;
+}
+
+/** A failed call that means the rest would fail too: YouTube's 403 (quota used up or sign-in refused). `get` in
+ * workers/saturation.ts throws `Error("403 …")`, whose String() starts with "Error: ", so read the message. */
+export function stopsRun(e: unknown): boolean {
+  return (e instanceof Error ? e.message : String(e)).startsWith("403");
 }

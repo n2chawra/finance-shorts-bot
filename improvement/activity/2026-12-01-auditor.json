@@ -1,0 +1,51 @@
+{
+  "agent": "auditor",
+  "day": "2026-12-01",
+  "startedAt": "2026-11-30T16:34:13Z",
+  "finishedAt": "2026-11-30T16:39:59Z",
+  "summary": "Main is green and the data audit is clean. Fixed two bugs in the nightly saturation search and wrote 19 video analyses across five channels.",
+  "decision": "acted",
+  "why": "The saturation worker never stopped on a 403 (quota or sign-in) because it tested String(e), which starts with 'Error: '; and it compared IST expiry days with the UTC day. Both fixed with tests that fail on the old code.",
+  "findings": [
+    {
+      "title": "Data audit clean (all channels)",
+      "detail": "No errors or warnings at 11:57 UTC; four live-count info items that refresh when the dashboard is open."
+    },
+    {
+      "title": "How Tech Works: stale 'main's tests fail' alert",
+      "detail": "Main passes every check (pytest 778, workers 244 + typecheck, dashboard tsc + lint). Owner notification kept (wrk-012)."
+    },
+    {
+      "title": "Why Atlas: Russia to Alaska a hit",
+      "detail": "1,199 views in 48 h and 71.9% viewed against medians of 812 and 65.0%."
+    },
+    {
+      "title": "Naksha Bharat: Mumbai latitude lost 34.4 points at 5.6 s",
+      "detail": "On the line reading out 19 degrees north; 12.8% held after the hook vs 15.4% median."
+    }
+  ],
+  "changes": [
+    {
+      "title": "workers (all channels): saturation stops on a 403",
+      "detail": "stopsRun(e) reads the Error message; before, a used-up search quota kept firing every remaining search.",
+      "branch": "agent/auditor/2026-12-01"
+    },
+    {
+      "title": "workers (all channels): saturation expiry uses the IST day",
+      "detail": "The 02:17 IST run no longer searches a topic that expired yesterday in India.",
+      "branch": "agent/auditor/2026-12-01"
+    },
+    {
+      "title": "Analyses: 19 video entries",
+      "detail": "Why Atlas 4, How Tech Works 2, Craze & Crash 4, Disaster Desk 2, Naksha Bharat 4 (13 new, 6 refreshed).",
+      "branch": "agent/auditor/2026-12-01"
+    }
+  ],
+  "nextCheck": "2026-12-02",
+  "links": [
+    {
+      "label": "Report",
+      "url": "improvement/auditor/2026-12-01.md"
+    }
+  ]
+}

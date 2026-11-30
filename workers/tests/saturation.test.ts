@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { CROWDED, dueTopics, judge, queryOf, roundRobin, sameStory, storyTerms, words, type Verdict } from "../lib/saturation.ts";
+import { CROWDED, dueTopics, judge, queryOf, roundRobin, sameStory, stopsRun, storyTerms, words, type Verdict } from "../lib/saturation.ts";
 
 const now = new Date("2026-11-28T12:00:00Z");
 const ago = (days: number) => new Date(now.getTime() - days * 86_400_000).toISOString();
@@ -91,4 +91,18 @@ test("a promo channel's recent long videos get their story counted as Shorts", a
   assert.equal(q(got[1]!), "hyatt walkways");
   assert.deepEqual(terms(got[1]!).terms, ["hyatt", "walkways"]);
   assert.ok(sameStory("The Hyatt Regency Walkway Collapse #shorts", terms(got[1]!)));
+});
+
+test("a topic that expired yesterday in India isn't searched at 02:17 IST, while UTC is still on that day", () => {
+  const run = new Date("2026-11-30T20:47:00Z");   // 1 Dec 02:17 IST
+  const t = (id: string, expires: string) => ({ id, title: id, status: "new", expires });
+  const due = dueTopics([t("gone", "2026-11-30"), t("today", "2026-12-01")], new Set(), {}, run).map((x) => x.id);
+  assert.deepEqual(due, ["today"]);
+});
+
+test("a 403 thrown as an Error stops the run; other failures don't", () => {
+  assert.ok(stopsRun(new Error("403 https://www.googleapis.com/youtube/v3/search: quotaExceeded")));
+  assert.ok(stopsRun("403 forbidden"));
+  assert.ok(!stopsRun(new Error("500 https://www.googleapis.com/youtube/v3/videos: backend")));
+  assert.ok(!stopsRun(new Error("fetch failed")));
 });
