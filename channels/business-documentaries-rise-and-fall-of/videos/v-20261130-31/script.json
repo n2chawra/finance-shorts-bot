@@ -1,0 +1,1010 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 40917,
+ "story": "product_craze_short",
+ "shape": "timeline",
+ "currency": "USD",
+ "style": {
+  "palette": "ember",
+  "genre": "dossier",
+  "key": "D",
+  "bpm": 80
+ },
+ "arms": {
+  "length": "30-55",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "shock_number",
+ "cta": "Would you drink a clear cola today? Comment",
+ "feed_id": "2026-11-30-crystal-pepsi-four-months-short",
+ "facts": [
+  {
+   "label": "Crystal Pepsi Pepsi sold in about four months after launch",
+   "value": 474,
+   "unit": "money_million",
+   "currency": "USD",
+   "as_of": "1993-03-31",
+   "source": "Chowhound",
+   "url": "https://www.chowhound.com/1803757/what-happened-to-crystal-pepsi-explained",
+   "fixed": true
+  },
+  {
+   "label": "Months it took to sell that much",
+   "value": 4,
+   "unit": "count",
+   "as_of": "1993-03-31",
+   "source": "Chowhound",
+   "url": "https://www.chowhound.com/1803757/what-happened-to-crystal-pepsi-explained",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 0.8,
+  "words": "America *dropped* it",
+  "angle": "product"
+ },
+ "narrator": "am_fenrir",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "Pepsi made a cola as clear as water. America bought it, then dropped it.",
+   "events": {
+    "pepsi": {
+     "word": "Pepsi"
+    },
+    "cola": {
+     "word": "cola"
+    },
+    "clear": {
+     "word": "clear"
+    },
+    "america": {
+     "word": "America"
+    },
+    "dropped": {
+     "word": "dropped"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "america",
+     "gain": 0.35
+    },
+    {
+     "kind": "boom",
+     "at": "dropped",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "a clear bottle of Crystal Pepsi against the sky",
+     "a supermarket soft drink aisle"
+    ],
+    "things": [
+     "Crystal Pepsi bottles",
+     "clear Crystal Pepsi bottle",
+     "soft drink shelf"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "clear",
+      "size": "close"
+     },
+     {
+      "at": "america",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "cola",
+      "what": "a label: Crystal Pepsi"
+     },
+     {
+      "at": "clear",
+      "what": "the push closes on the clear bottle"
+     },
+     {
+      "at": "america",
+      "what": "cut to a supermarket soft drink aisle"
+     },
+     {
+      "at": "dropped",
+      "what": "a stamp: DROPPED"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-crystal-pepsi-20oz-689df05c.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "aspect": "vertical",
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc",
+      "out": "america"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-soft-drink-shelf-304d133a.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "doc",
+      "at": "america"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Crystal Pepsi",
+      "sub": "a clear cola",
+      "at": "cola",
+      "out": "clear"
+     },
+     {
+      "kind": "stamp",
+      "text": "Dropped",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.3
+      ],
+      "tilt": -6,
+      "at": "dropped"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "share",
+   "role": "promise",
+   "say": "Crystal Pepsi had no colour and no caffeine, and it went on sale in shops across America.",
+   "events": {
+    "crystal": {
+     "word": "Crystal"
+    },
+    "colour": {
+     "word": "colour"
+    },
+    "caffeine": {
+     "word": "caffeine"
+    },
+    "sale": {
+     "word": "sale"
+    },
+    "shops": {
+     "word": "shops"
+    },
+    "america": {
+     "word": "America"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "shops",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "a shop fridge with a Crystal Pepsi bottle on the rack"
+    ],
+    "things": [
+     "Crystal Pepsi bottle",
+     "shop fridge",
+     "share label"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "caffeine",
+      "size": "medium"
+     },
+     {
+      "at": "shops",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "crystal",
+      "what": "the fridge pushes in on the clear bottle"
+     },
+     {
+      "at": "colour",
+      "what": "a label: no colour"
+     },
+     {
+      "at": "caffeine",
+      "what": "a label: no caffeine"
+     },
+     {
+      "at": "shops",
+      "what": "a stamp: ON SALE"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-crystal-pepsi-for-sale-200c5d9a.jpg",
+      "focus": [
+       0.4,
+       0.45
+      ],
+      "aspect": "vertical",
+      "move": "push",
+      "amount": 0.12,
+      "grade": "warm"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "No colour",
+      "sub": "a clear cola",
+      "at": "colour",
+      "out": "caffeine"
+     },
+     {
+      "kind": "label",
+      "text": "No caffeine",
+      "sub": "a new kind of cola",
+      "at": "caffeine",
+      "out": "shops"
+     },
+     {
+      "kind": "stamp",
+      "text": "On sale",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.3
+      ],
+      "tilt": -5,
+      "at": "shops"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "taste",
+   "role": "build",
+   "say": "On the shelf, it looked like the future. So what did drinkers say? Many said it tasted bland and watery.",
+   "events": {
+    "shelf": {
+     "word": "shelf"
+    },
+    "looked": {
+     "word": "looked"
+    },
+    "future": {
+     "word": "future"
+    },
+    "drinkers": {
+     "word": "drinkers"
+    },
+    "bland": {
+     "word": "bland"
+    },
+    "watery": {
+     "word": "watery"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "bland",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "a store display stacked with Crystal Pepsi",
+     "a plain glass of water"
+    ],
+    "things": [
+     "Crystal Pepsi bottles",
+     "glass of water",
+     "bland stamp"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "future",
+      "size": "wide"
+     },
+     {
+      "at": "bland",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "shelf",
+      "what": "the bottles push in"
+     },
+     {
+      "at": "future",
+      "what": "a label: the future of cola"
+     },
+     {
+      "at": "drinkers",
+      "what": "cut to a plain glass of water"
+     },
+     {
+      "at": "bland",
+      "what": "a stamp: BLAND"
+     },
+     {
+      "at": "watery",
+      "what": "a second stamp: WATERY"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-crystal-pepsi-28416747103-c81275fe.jpg",
+      "focus": [
+       0.45,
+       0.45
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc",
+      "out": "drinkers"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-glass-of-water-on-vintage-sheet-85b0d138.jpg",
+      "focus": [
+       0.5,
+       0.45
+      ],
+      "aspect": "vertical",
+      "move": "push",
+      "amount": 0.1,
+      "grade": "cold",
+      "at": "drinkers"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "The future",
+      "sub": "of cola",
+      "at": "future",
+      "out": "drinkers"
+     },
+     {
+      "kind": "stamp",
+      "text": "Bland",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.25
+      ],
+      "tilt": -6,
+      "at": "bland",
+      "out": "watery"
+     },
+     {
+      "kind": "stamp",
+      "text": "Watery",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.3
+      ],
+      "tilt": 5,
+      "at": "watery"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "novak",
+   "role": "build",
+   "say": "Even the Pepsi executive who launched it later said the real problem was the taste.",
+   "events": {
+    "pepsi": {
+     "word": "Pepsi"
+    },
+    "executive": {
+     "word": "executive"
+    },
+    "launched": {
+     "word": "launched"
+    },
+    "later": {
+     "word": "later"
+    },
+    "taste": {
+     "word": "taste"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "paper",
+     "at": "later",
+     "gain": 0.35
+    },
+    {
+     "kind": "scribble",
+     "at": "taste",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "PepsiCo's head office in Purchase, New York",
+     "a magazine page with his words"
+    ],
+    "things": [
+     "PepsiCo head office",
+     "the magazine quote",
+     "highlighter"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "later",
+      "size": "medium"
+     },
+     {
+      "at": "taste",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "executive",
+      "what": "a lower third: David Novak, launched Crystal Pepsi"
+     },
+     {
+      "at": "later",
+      "what": "the magazine card with his words drops in"
+     },
+     {
+      "at": "taste",
+      "what": "the highlighter swipes 'tasted good'"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-pepsico-headquarters-close-up-2011-35444f75.jpg",
+      "focus": [
+       0.5,
+       0.45
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "doc"
+     },
+     {
+      "kind": "headline",
+      "plate": false,
+      "at": "later",
+      "on": [
+       "later"
+      ],
+      "markAt": "taste",
+      "items": [
+       {
+        "outlet": "Fast Company",
+        "title": "“It would have been nice if I’d made sure the product tasted good.”",
+        "deck": "David Novak on Crystal Pepsi",
+        "date": "2007",
+        "style": "paper",
+        "hi": "tasted good"
+       }
+      ]
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "lowerThird",
+      "name": "David Novak",
+      "role": "launched Crystal Pepsi",
+      "at": "executive",
+      "out": "later"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "rival",
+   "role": "build",
+   "say": "Then Coca-Cola, its biggest rival, put out a clear cola of its own, called Tab Clear.",
+   "events": {
+    "coca-cola": {
+     "word": "Coca-Cola"
+    },
+    "rival": {
+     "word": "rival"
+    },
+    "own": {
+     "word": "own"
+    },
+    "tab": {
+     "word": "Tab"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "coca-cola",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "Coca-Cola's head office tower in Atlanta"
+    ],
+    "things": [
+     "Coca-Cola tower",
+     "Tab Clear label",
+     "arrow"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "rival",
+      "size": "wide"
+     },
+     {
+      "at": "tab",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "coca-cola",
+      "what": "cut to Coca-Cola's tower in Atlanta"
+     },
+     {
+      "at": "rival",
+      "what": "an arrow points at the Coca-Cola sign: the rival"
+     },
+     {
+      "at": "tab",
+      "what": "a label: Tab Clear, Coca-Cola's clear cola"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-coca-cola-world-headquarters-4f889678.jpg",
+      "focus": [
+       0.5,
+       0.4
+      ],
+      "aspect": "vertical",
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "arrow",
+      "from": [
+       0.75,
+       0.35
+      ],
+      "to": [
+       0.45,
+       0.2
+      ],
+      "label": "The rival",
+      "at": "rival",
+      "out": "tab"
+     },
+     {
+      "kind": "label",
+      "text": "Tab Clear",
+      "sub": "Coca-Cola's clear cola",
+      "at": "tab"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "gone",
+   "role": "turn",
+   "say": "Pepsi took Crystal Pepsi national that winter. About a year later, it was gone.",
+   "events": {
+    "national": {
+     "word": "national"
+    },
+    "winter": {
+     "word": "winter"
+    },
+    "year": {
+     "word": "year"
+    },
+    "gone": {
+     "word": "gone"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "winter",
+     "gain": 0.35
+    },
+    {
+     "kind": "boom",
+     "at": "gone",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "Crystal Pepsi across America: shelves, a race car, a Pepsi machine",
+     "a disused Pepsi machine"
+    ],
+    "things": [
+     "Crystal Pepsi bottles",
+     "race car",
+     "disused Pepsi machine"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "year",
+      "size": "medium"
+     },
+     {
+      "at": "gone",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "national",
+      "what": "punch to a Crystal Pepsi race car"
+     },
+     {
+      "at": "winter",
+      "what": "punch to a Pepsi machine"
+     },
+     {
+      "at": "year",
+      "what": "a label: about a year later"
+     },
+     {
+      "at": "gone",
+      "what": "cut to a disused Pepsi machine and a stamp: GONE"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "montage",
+      "mode": "punch",
+      "grade": "doc",
+      "out": "gone",
+      "items": [
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-crystal-pepsi-28416745353-bf53add1.jpg",
+        "focus": [
+         0.4,
+         0.45
+        ]
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-crystal-pepsi-9752844193-5e6a4dc5.jpg",
+        "focus": [
+         0.5,
+         0.55
+        ],
+        "at": "national"
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-pepsi-vending-machine-27180489867-384eefe6.jpg",
+        "focus": [
+         0.45,
+         0.5
+        ],
+        "at": "winter"
+       }
+      ]
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-disused-pepsi-vending-machine-at-wrekin-cottage-bbbe77a9.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "aspect": "vertical",
+      "move": "push",
+      "amount": 0.1,
+      "grade": "cold",
+      "at": "gone"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Off the shelves",
+      "at": "year",
+      "out": "gone"
+     },
+     {
+      "kind": "stamp",
+      "text": "Gone",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.25
+      ],
+      "tilt": -6,
+      "at": "gone"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "Yet in about {fact2} months, before America dropped it, Crystal Pepsi had already sold {fact1}.",
+   "events": {
+    "yet": {
+     "word": "Yet"
+    },
+    "months": {
+     "word": "months"
+    },
+    "before": {
+     "word": "before"
+    },
+    "crystal": {
+     "word": "Crystal"
+    },
+    "sold": {
+     "word": "sold"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "yet",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "the poster over an emptied supermarket aisle"
+    ],
+    "things": [
+     "empty shelves",
+     "the sales figure"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "before",
+      "size": "wide"
+     },
+     {
+      "at": "sold",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "yet",
+      "what": "the gold poster cuts in over empty shelves"
+     },
+     {
+      "at": "before",
+      "what": "the poster keeps pushing"
+     },
+     {
+      "at": "sold",
+      "what": "a source chip: Chowhound"
+     }
+    ],
+    "fig": {
+     "sales": "{fact1}"
+    },
+    "layers": [
+     {
+      "kind": "poster",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-empty-supermarket-shelves-before-hurricane-sandy-77ad04c5.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "date": "1993-03-31",
+      "title": "Crystal Pepsi sold",
+      "figure": "sales",
+      "sub": "in about {fact2} months",
+      "on": "yet",
+      "at": "yet"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "source",
+      "form": "REPORT",
+      "text": "Chowhound",
+      "at": "sold"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "ending",
+   "role": "loop",
+   "say": "Clear cola or brown: which one would you pick? Because back then,",
+   "events": {
+    "clear": {
+     "word": "Clear"
+    },
+    "brown": {
+     "word": "brown"
+    },
+    "pick": {
+     "word": "pick"
+    },
+    "back": {
+     "word": "back"
+    }
+   },
+   "params": {
+    "place": [
+     "clear and brown side by side",
+     "the clear bottle from the first frame"
+    ],
+    "things": [
+     "Crystal Pepsi",
+     "brown Pepsi",
+     "clear bottle"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "brown",
+      "size": "medium"
+     },
+     {
+      "at": "back",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "clear",
+      "what": "the clear side and a stamp: CLEAR?"
+     },
+     {
+      "at": "brown",
+      "what": "the brown side lights and a stamp: OR BROWN?"
+     },
+     {
+      "at": "back",
+      "what": "back to the clear bottle from the first frame"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "split",
+      "left": {
+       "name": "Clear",
+       "src": "media/business-documentaries-rise-and-fall-of/commons-photo-crystal-pepsi-10665dda.jpg",
+       "fit": "cover",
+       "sub": "Crystal Pepsi"
+      },
+      "right": {
+       "name": "Brown",
+       "src": "media/business-documentaries-rise-and-fall-of/commons-photo-pepsi-bottle-ae8c91c2.jpg",
+       "fit": "cover",
+       "sub": "Pepsi"
+      },
+      "rightAt": "brown",
+      "out": "back"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-crystal-pepsi-20oz-689df05c.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "aspect": "vertical",
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc",
+      "at": "back"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "stamp",
+      "text": "Clear?",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.25
+      ],
+      "tilt": -6,
+      "at": "clear",
+      "out": "brown"
+     },
+     {
+      "kind": "stamp",
+      "text": "Or brown?",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.25
+      ],
+      "tilt": 5,
+      "at": "brown",
+      "out": "back"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  }
+ ]
+}

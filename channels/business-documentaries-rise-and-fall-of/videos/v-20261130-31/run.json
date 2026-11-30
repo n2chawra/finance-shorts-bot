@@ -1,0 +1,280 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-11-30T00:40:29.145867+00:00",
+    "finishedAt": "2026-11-30T00:40:29.145867+00:00",
+    "notes": [
+      "plan.arms must be this channel's own {\"length\": \"30-55\", \"title\": \"figure_or_name\", \"style\": \"shot\", \"category\": \"27\"} (from `improvement.arms assign`)"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-11-30T00:40:33.164048+00:00",
+    "finishedAt": "2026-11-30T00:40:33.164048+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-11-30T00:41:10.001181+00:00",
+    "finishedAt": "2026-11-30T00:41:10.001181+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-11-30T00:45:38.315018+00:00",
+    "finishedAt": "2026-11-30T00:45:38.315018+00:00",
+    "notes": [
+      "beat 'gone'.say contains a typed number; use a placeholder: 'Crystal Pepsi went national in December 1992. By early 1994, it was gone.'",
+      "note: the title 'Pepsi Made a Cola You Could See Through. America Bought It, Then Dropped It' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-11-30T00:45:46.453424+00:00",
+    "finishedAt": "2026-11-30T00:45:46.453424+00:00",
+    "notes": [
+      "doc video: commons-photo-crystal-pepsi-29001084616-f97df44f.jpg is shown 2 times: a Short shows each picture once (the last beat may repeat the opening picture for the loop); fetch another; 9 different pictures for 8 beats; a Short needs at least 11 (about one per cut)",
+      "note: the title 'Pepsi Made a Cola You Could See Through. America Bought It, Then Dropped It' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-11-30T00:46:15.969640+00:00",
+    "finishedAt": "2026-11-30T00:46:15.969640+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: the title 'Pepsi Made a Cola You Could See Through. America Bought It, Then Dropped It' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-11-30T00:46:27.075933+00:00",
+    "finishedAt": "2026-11-30T00:46:27.075933+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: the title 'Pepsi Made a Cola You Could See Through. America Bought It, Then Dropped It' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-11-30T00:46:34.928841+00:00",
+    "finishedAt": "2026-11-30T00:46:34.928841+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: the title 'Pepsi Made a Cola You Could See Through. America Bought It, Then Dropped It' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-11-30T00:46:41.372804+00:00",
+    "finishedAt": "2026-11-30T00:46:52.454098+00:00",
+    "notes": [
+      "11 sound effects in 37 s: this channel allows 16 a minute (10 here; channel.json sound.sfxPerMinute)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-11-30T00:46:57.644032+00:00",
+    "finishedAt": "2026-11-30T00:47:33.587485+00:00",
+    "notes": [
+      "fingerprint: 19dfcc02b93c5067.e3b0c44298fc1c14",
+      "text '1994' at 26.5 s runs outside the frame",
+      "text 'Off the shelves' at 26.5 s runs outside the frame",
+      "the effects sit only 7.3 dB under the voice (at least 10): lower their gains or use fewer",
+      "2 of 9 stills are mostly empty background (at 0 s, 25 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video kCzRxccRXsk is one: {\"id\": \"kCzRxccRXsk\", \"views\": 261000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-11-30T00:48:32.934673+00:00",
+    "finishedAt": "2026-11-30T00:48:32.934673+00:00",
+    "notes": [
+      "fact3 (beat 'share', label + voice: 'In its first year, Crystal Pepsi took about 1% of all soft drink sales in America'): not confirmed. Only Wikipedia states 1%; Mental Floss (mentalfloss.com/article/547246) reports Crystal Pepsi had 'just 0.5 percent of the market' by the end of 1993, and a UConn Food Marketing Policy Center paper (AgEcon rr112) gives 1.1% for 1993. Sources disagree and the topic's verify item required a second reputable outlet or dropping the fact. Drop the share fact (rewrite the beat without a share figure, e.g. lead with the craze/$40M launch) or replace it with a figure two outlets agree on.",
+      "Beat 'novak' headline card: the on-screen quote reads 'It would have been nice if I made sure the product tasted good.' Fast Company 2007 (as quoted by Wikipedia) has 'if I'd made sure'. A quote shown as text must be exact; also add the year to the attribution ('Fast Company, 2007') as the topic's verify list asks.",
+      "Confirmed (keep): fact1 $474M + fact2 about 4 months - Chowhound (Mar 2025) 'sold $474 million of Crystal Pepsi in about four months'; Men's Journal (via Yahoo, citing NYT) '$474 million worth of sales by March 1993' after the December 1992 national launch; Grunge same. fact4 30th anniversary 2022 on Chowhound (not spoken). National launch Dec 1992, off shelves early 1994, caffeine-free, 'bland and watery' (Parade), Tab Clear as Coca-Cola's own clear cola, disclaimer in description: all fine. Note: since $474M is also Wikipedia's 'first year' figure, keep the 'about four months' wording tied to the national launch as now."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-11-30T00:50:00.153891+00:00",
+    "finishedAt": "2026-11-30T00:50:00.153891+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-11-30T00:50:01.008667+00:00",
+    "finishedAt": "2026-11-30T00:50:01.008667+00:00",
+    "notes": [
+      "beat 'novak'.params.layers[1].items[0].deck contains a typed number; use a placeholder: 'David Novak on Crystal Pepsi, 2007'",
+      "note: the title 'Pepsi Made a Cola You Could See Through. America Bought It, Then Dropped It' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-11-30T00:50:11.375997+00:00",
+    "finishedAt": "2026-11-30T00:50:11.375997+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+      "note: the title 'Pepsi Made a Cola You Could See Through. America Bought It, Then Dropped It' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-11-30T00:50:32.852401+00:00",
+    "finishedAt": "2026-11-30T00:50:32.852401+00:00",
+    "notes": [
+      "Re-review after rewrite: 1% share and 30th-anniversary facts dropped; remaining facts $474M in about 4 months confirmed (Chowhound Mar 2025 'sold $474 million of Crystal Pepsi in about four months'; Men's Journal via Yahoo citing NYT '$474 million worth of sales by March 1993' after Dec 1992 national launch). New lines checked: no colour/no caffeine (Wikipedia 'caffeine-free clear alternative'), bland and watery (Parade), national Dec 1992 / off shelves early 1994, Tab Clear as Coca-Cola's own clear cola. Novak quote now exact ('if I'd made sure', Fast Company 2007, shown as text only). Disclaimer ends the description. Notes: sources line could read as if Fast Company gave the Mar 1993 sales; consider 'Chowhound (sales), Fast Company 2007 (quote)'. Beat 'gone' montage photos (race car, machine) are illustrative and not dated, which is fine because nothing on screen says they are from 1992."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-11-30T00:50:19.159742+00:00",
+    "finishedAt": "2026-11-30T00:50:51.821697+00:00",
+    "notes": [
+      "fingerprint: a2683ac326b074aa.e3b0c44298fc1c14",
+      "text 'off the shelves' at 25.0 s is 41.4 px, below the 44 px minimum",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video kCzRxccRXsk is one: {\"id\": \"kCzRxccRXsk\", \"views\": 261000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-11-30T00:51:00.067837+00:00",
+    "finishedAt": "2026-11-30T00:51:00.067837+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-11-30T00:51:00.776368+00:00",
+    "finishedAt": "2026-11-30T00:51:00.776368+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+      "note: the title 'Pepsi Made a Cola You Could See Through. America Bought It, Then Dropped It' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-30T00:51:02.959880+00:00",
+    "finishedAt": "2026-11-30T00:51:17.371285+00:00",
+    "notes": [
+      "fingerprint: 3730f7a802cd6700.e3b0c44298fc1c14",
+      "36 s, ember/dossier (preview only)",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video kCzRxccRXsk is one: {\"id\": \"kCzRxccRXsk\", \"views\": 261000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-11-30T00:51:57.062562+00:00",
+    "finishedAt": "2026-11-30T00:51:57.062562+00:00",
+    "notes": [
+      "[script] 10.0s (beat taste): the photo (commons-photo-crystal-pepsi-29001084616) reads as the same picture as the hook at 0.0s (same Crystal Pepsi display, same bottles and labels, just closer). Lesson 6 says each picture once, and only the loop's last picture may repeat the first. Use a different place for 'On the shelf, it looked like the future' (e.g. a full shelf or an ad), or go straight to the glass of water.",
+      "[script] 20.0s (beat rival): the line is about Coca-Cola's clear cola, Tab Clear, but the still is a brown Coca-Cola glass bottle alone on a plain grey studio backdrop. The 'Tab Clear' label then lands on a brown cola: picture and label don't match the line, and there is no place (a lone object on a plain backdrop, check D). Show Tab Clear itself, or a clear bottle on a shelf next to Coca-Cola's mark.",
+      "[script] 15.0s (beat novak): David Novak is named, but the main picture is PepsiCo's office building with a lower third. A named person shows his photo (lesson 9). Use a Commons photo of Novak (photo head or sticker) with the magazine quote, or drop the building.",
+      "[script] beat share (about 8 s): 'So why did it vanish so fast?' is the 'So what happened?' walk-in that lesson 1 bans in beat 2. Replace it with the next surprise about the bottle."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-11-30T00:53:34.227094+00:00",
+    "finishedAt": "2026-11-30T00:53:34.227094+00:00",
+    "notes": [
+      "doc video: commons-photo-crystal-pepsi-28416747103-c81275fe.jpg is shown 2 times: a Short shows each picture once (the last beat may repeat the opening picture for the loop); fetch another",
+      "note: the title 'Pepsi Made a Cola You Could See Through. America Bought It, Then Dropped It' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-11-30T00:53:43.376588+00:00",
+    "finishedAt": "2026-11-30T00:53:43.376588+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+      "note: the title 'Pepsi Made a Cola You Could See Through. America Bought It, Then Dropped It' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-11-30T00:54:01.236637+00:00",
+    "finishedAt": "2026-11-30T00:54:01.236637+00:00",
+    "notes": [
+      "Re-review of QA changes: share 'no colour, no caffeine, on sale in shops across America' (caffeine-free clear cola, national US launch Dec 1992: Wikipedia, Men's Journal); taste 'bland and watery' (Parade); novak line now unnamed in voice, lower third names David Novak, Fast Company 2007 quote exact; rival 'Coca-Cola, its biggest rival, put out a clear cola of its own, Tab Clear' over Coca-Cola's Atlanta headquarters (correct, Tab Clear launched Dec 1992). Facts $474M / about 4 months unchanged and confirmed earlier (Chowhound; Men's Journal citing NYT). Disclaimer ends the description."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-30T00:53:50.730939+00:00",
+    "finishedAt": "2026-11-30T00:54:14.668738+00:00",
+    "notes": [
+      "fingerprint: d0c559356a887037.e3b0c44298fc1c14",
+      "35 s, ember/dossier (preview only)",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video kCzRxccRXsk is one: {\"id\": \"kCzRxccRXsk\", \"views\": 261000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-11-30T00:54:29.290818+00:00",
+    "finishedAt": "2026-11-30T00:54:29.290818+00:00",
+    "notes": [
+      "Re-review after the fixes: the hook opens on the clear 20oz bottle and the loop returns to it, the store display is used once (taste, 10s), Tab Clear's beat is Coca-Cola's tower with a rival arrow, the share beat adds a fact, Novak is no longer named in the narration, and the payoff poster shows $474M with its source. No layout or craft problems, audio -1.0/-18.3 dB, 35 s.",
+      "fingerprint: d0c559356a887037.e3b0c44298fc1c14"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-30T00:55:07.583851+00:00",
+    "finishedAt": "2026-11-30T00:57:03.290016+00:00",
+    "notes": [
+      "35 s, ember/dossier, peak -1.0 dB, mean -18.3 dB",
+      "warning: integrated loudness -16.4 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)",
+      "warning: the music sits only 17.5 dB under the voice (at least 18 in a Short)",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video kCzRxccRXsk is one: {\"id\": \"kCzRxccRXsk\", \"views\": 261000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-11-30T00:58:05.352394+00:00",
+    "finishedAt": "2026-11-30T00:58:05.352394+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
