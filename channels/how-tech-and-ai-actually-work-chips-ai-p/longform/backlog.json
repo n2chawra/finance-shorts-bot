@@ -38,7 +38,7 @@
       "id": "tech-long-walk-the-object",
       "kind": "craft",
       "title": "Build each long video as a walk through one object, a viewer question opening every chapter",
-      "detail": "Our only breakout, the Crossrail Short (v-20261122-21, 1,362 views vs 284 for our next best; its stayed-to-watch is not in yet), walks one machine front to back: wheel, chamber, conveyor, erector, rams, each beat opened by the question a viewer would ask ('How?', 'Why doesn't the ground cave in?', 'Where does it go?'). Studio: order long chapters along the object's physical path (front to back, outside in, top down), open each chapter on that question in the viewer's voice, and put the causal step (the profile's 'never skip it') in its own chapter. Worked if the first long video's retention curve has no chapter-boundary cliff deeper than 10 points (stats.yml drop points).",
+      "detail": "Our only breakout, the Crossrail Short (v-20261122-21, 1,362 views vs 284 for our next best; its stayed-to-watch is not in yet), walks one machine front to back: wheel, chamber, conveyor, erector, rams, each beat opened by the question a viewer would ask ('How?', 'Why doesn't the ground cave in?', 'Where does it go?'). Studio: order long chapters along the object's physical path (front to back, outside in, top down), open each chapter on that question in the viewer's voice, and put the causal step (the profile's 'never skip it') in its own chapter. Worked if the first long video's retention curve has no chapter-boundary cliff deeper than 10 points (stats.yml drop points). Evidence 2026-11-30 (competitors): Jared Owen's last 16 long videos (9-19 min, 537K-8.6M views, e.g. 'How does a Spacesuit work? (NASA)' 7.3M, 'How does a 3D Printer work? (A1 by Bambu Lab)' 4.3M) are each one 3D model toured top to bottom with the camera moving through it; Branch Education's do the same with one product (GPU 7.9M, CPU 3.3M).",
       "where": "script",
       "route": "adopt",
       "priority": "high",
@@ -211,6 +211,28 @@
       "route": "adopt",
       "priority": "normal",
       "found": "2026-11-27",
+      "status": "open"
+    },
+    {
+      "id": "tech-long-scale-in-title",
+      "kind": "idea",
+      "title": "Long title on one impossible scale of the object ('a 3-nanometre gap', '2 TB in a fingernail')",
+      "detail": "Branch Education's two newest short-length long videos put one striking scale in the title and are its fastest: 'How do microSD Cards Store 2 TB in such a TINY space?' (6:07, 1.6M in 3 months) and 'The 3-Nanometer Air Gap Inside Every Hard Drive' (5:18, 344K in 3 weeks), against 538K-925K for its 27-34 min videos of the same months. Test on long videos only: half the long titles name one sourced scale of the object (a fact from the topic's facts, so the figure is sourced, never typed), half keep the question title. Judge on long-video CTR and average view percentage after 4 a side. Conflicts with tech-long-title-question's 'no figure' only inside the test.",
+      "where": "thumbnail",
+      "route": "experiment",
+      "priority": "normal",
+      "found": "2026-11-30",
+      "status": "open"
+    },
+    {
+      "id": "tech-long-named-model-title",
+      "kind": "idea",
+      "title": "Name the one real model the video tours, in brackets ('How does a 3D printer work? (A1 by Bambu Lab)')",
+      "detail": "Jared Owen titles almost every long video 'How does X work? (<the real one>)': '(NASA)' spacesuit 7.3M, '(A1 by Bambu Lab)' 4.3M, '(Krispy Kreme)' 2.7M, '(Hubble and Webb)' 4.5M. The bracket promises a specific, real object, not a generic one, which fits our true-stories rule. Studio: when the video walks through one named machine (ASML NXE, Crossrail TBM, Cherry MX), add it in brackets at the end of the title if it fits 40-65 characters. Route as a long-video title experiment; judge on CTR after 4 a side.",
+      "where": "thumbnail",
+      "route": "experiment",
+      "priority": "low",
+      "found": "2026-11-30",
       "status": "open"
     }
   ]
