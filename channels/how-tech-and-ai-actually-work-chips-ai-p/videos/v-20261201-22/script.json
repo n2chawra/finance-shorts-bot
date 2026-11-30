@@ -1,0 +1,890 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 71903,
+  "story": "invention_story",
+  "shape": "timeline",
+  "currency": "USD",
+  "style": {
+    "palette": "mint",
+    "genre": "datahall",
+    "key": "G",
+    "bpm": 63,
+    "look": {
+      "stage": "space",
+      "header": "strip",
+      "holder": "receipt",
+      "entrance": "slide"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "secret",
+  "cta": "Satellite or seabed cable: which should we follow next?",
+  "feed_id": "2026-11-27-tat8-first-light-cable",
+  "facts": [
+    {
+      "label": "Year TAT-8, the first fibre-optic cable to cross an ocean, entered service (14 December)",
+      "value": 1988,
+      "unit": "count",
+      "as_of": "1988-12-14",
+      "source": "IEEE Milestone",
+      "url": "https://ethw.org/Milestones:Trans-Atlantic_Telephone_Fiber-Optic_Submarine_Cable_%28TAT-8%29%2C_1988"
+    },
+    {
+      "label": "Seabed distance TAT-8 spanned between North America and Europe, in kilometres",
+      "value": 5846,
+      "unit": "count",
+      "as_of": "1988-12-14",
+      "source": "IEEE Milestone",
+      "url": "https://ethw.org/Milestones:Trans-Atlantic_Telephone_Fiber-Optic_Submarine_Cable_%28TAT-8%29%2C_1988"
+    },
+    {
+      "label": "Telephone calls TAT-8 could carry at once",
+      "value": 40000,
+      "unit": "count",
+      "as_of": "1988-12-14",
+      "source": "IEEE Milestone",
+      "url": "https://ethw.org/Milestones:Trans-Atlantic_Telephone_Fiber-Optic_Submarine_Cable_%28TAT-8%29%2C_1988"
+    },
+    {
+      "label": "Speed of TAT-8's repeater, in megabits per second",
+      "value": 280,
+      "unit": "count",
+      "as_of": "1988-12-14",
+      "source": "IEEE Milestone",
+      "url": "https://ethw.org/Milestones:Trans-Atlantic_Telephone_Fiber-Optic_Submarine_Cable_%28TAT-8%29%2C_1988"
+    },
+    {
+      "label": "Capacity of Google's Dunant transatlantic cable, in terabits per second",
+      "value": 250,
+      "unit": "count",
+      "as_of": "2021-02-03",
+      "source": "Google Cloud blog",
+      "url": "https://cloud.google.com/blog/products/infrastructure/googles-dunant-subsea-cable-is-now-ready-for-service"
+    },
+    {
+      "label": "Fibre pairs in the Dunant cable",
+      "value": 12,
+      "unit": "count",
+      "as_of": "2021-02-03",
+      "source": "Google Cloud blog",
+      "url": "https://cloud.google.com/blog/products/infrastructure/googles-dunant-subsea-cable-is-now-ready-for-service"
+    }
+  ],
+  "maths": [],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "payoff",
+    "sec": 3.2,
+    "words": "Calls as *light*",
+    "tag": "First light cable",
+    "angle": "question"
+  },
+  "narrator": "am_michael",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "say": "This seabed cable sent calls across the Atlantic as light.",
+      "events": {
+        "this": {
+          "word": "This"
+        },
+        "seabed": {
+          "word": "seabed"
+        },
+        "cable": {
+          "word": "cable"
+        },
+        "calls": {
+          "word": "calls"
+        },
+        "atlantic": {
+          "word": "Atlantic"
+        },
+        "light": {
+          "word": "light"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": [
+          "the dark Atlantic seabed at night, a thick black cable running off into the gloom"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "atlantic",
+            "size": "wide"
+          },
+          {
+            "at": "light",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "this",
+            "what": "red flashes of light already racing along the cable's seam"
+          },
+          {
+            "at": "cable",
+            "what": "a label writes on: TAT-Eight"
+          },
+          {
+            "at": "seabed",
+            "what": "marine flecks drift past as the camera tracks the cable"
+          },
+          {
+            "at": "calls",
+            "what": "a phone-call tag writes on beside the cable"
+          },
+          {
+            "at": "atlantic",
+            "what": "the camera rises to show the cable running off across the whole seabed"
+          },
+          {
+            "at": "light",
+            "what": "the camera dips close onto one bright flash"
+          }
+        ],
+        "shows": "red flashes of light race along a cable lying on the dark seabed",
+        "things": [
+          "seabed",
+          "TAT-Eight cable",
+          "light flashes",
+          "rocks",
+          "marine flecks"
+        ],
+        "fig": {}
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at": "ocean"
+        }
+      ],
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "laser",
+      "role": "promise",
+      "say": "On shore, a laser blinks each call into a glass fibre as thin as a hair: on, off, on.",
+      "events": {
+        "shore": {
+          "word": "shore"
+        },
+        "laser": {
+          "word": "laser"
+        },
+        "blinks": {
+          "word": "blinks"
+        },
+        "call": {
+          "word": "call"
+        },
+        "glass": {
+          "word": "glass"
+        },
+        "fibre": {
+          "word": "fibre"
+        },
+        "hair": {
+          "word": "hair"
+        },
+        "on": {
+          "word": "on"
+        },
+        "off": {
+          "word": "off"
+        }
+      },
+      "params": {
+        "component": "Laser",
+        "place": [
+          "the shore station's bench: a laser transmitter with a bare glass fibre leading away from it"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "laser",
+            "size": "close"
+          },
+          {
+            "at": "fibre",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "shore",
+            "what": "the transmitter's panel lights come on"
+          },
+          {
+            "at": "laser",
+            "what": "close on the laser head, labelled"
+          },
+          {
+            "at": "blinks",
+            "what": "the laser fires its first red flash"
+          },
+          {
+            "at": "call",
+            "what": "a phone handset's call turns into a row of flashes"
+          },
+          {
+            "at": "fibre",
+            "what": "the flashes run into the glass fibre and away along it"
+          },
+          {
+            "at": "hair",
+            "what": "a hair-thin label writes on beside the fibre"
+          },
+          {
+            "at": "on",
+            "what": "the laser flashes on"
+          },
+          {
+            "at": "off",
+            "what": "the laser goes dark for a beat, a gap in the row"
+          }
+        ],
+        "shows": "a laser blinks on and off and each flash runs into the glass fibre and away along it",
+        "things": [
+          "laser transmitter",
+          "laser head",
+          "glass fibre",
+          "light flashes",
+          "phone handset"
+        ],
+        "fig": {}
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "fade",
+      "role": "build",
+      "say": "But glass soaks up a little light every kilometre, so over a long run the flashes fade to almost nothing.",
+      "events": {
+        "but": {
+          "word": "But"
+        },
+        "glass": {
+          "word": "glass"
+        },
+        "soaks": {
+          "word": "soaks"
+        },
+        "light": {
+          "word": "light"
+        },
+        "kilometre": {
+          "word": "kilometre"
+        },
+        "long": {
+          "word": "long"
+        },
+        "flashes": {
+          "word": "flashes"
+        },
+        "fade": {
+          "word": "fade"
+        },
+        "nothing": {
+          "word": "nothing"
+        }
+      },
+      "params": {
+        "component": "Fade",
+        "place": [
+          "the bare fibre stretching away in the dark, kilometre posts beside it"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "long",
+            "size": "wide"
+          },
+          {
+            "at": "nothing",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "but",
+            "what": "the camera rides beside a bright flash in the fibre"
+          },
+          {
+            "at": "glass",
+            "what": "a bright flash enters the fibre"
+          },
+          {
+            "at": "soaks",
+            "what": "a faint glow leaks out of the glass around the flash"
+          },
+          {
+            "at": "light",
+            "what": "the flash shrinks a little as the glow leaks away"
+          },
+          {
+            "at": "kilometre",
+            "what": "the flash passes a kilometre post, a little dimmer"
+          },
+          {
+            "at": "long",
+            "what": "the camera pulls back along the fibre, posts in a long row"
+          },
+          {
+            "at": "flashes",
+            "what": "each flash dims post by post"
+          },
+          {
+            "at": "fade",
+            "what": "the farthest flashes are faint smudges"
+          },
+          {
+            "at": "nothing",
+            "what": "the last flash dies out before the end of the fibre"
+          }
+        ],
+        "shows": "flashes travel down the fibre and grow dimmer at each kilometre post until they nearly vanish",
+        "things": [
+          "glass fibre",
+          "kilometre posts",
+          "light flashes",
+          "dim glow"
+        ],
+        "fig": {}
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "repeater",
+      "role": "build",
+      "say": "So repeaters sit on the seabed along the way. Each one catches the faint flashes and fires them on, bright again.",
+      "events": {
+        "so": {
+          "word": "So"
+        },
+        "repeaters": {
+          "word": "repeaters"
+        },
+        "seabed": {
+          "word": "seabed"
+        },
+        "way": {
+          "word": "way"
+        },
+        "each": {
+          "word": "Each"
+        },
+        "catches": {
+          "word": "catches"
+        },
+        "faint": {
+          "word": "faint"
+        },
+        "fires": {
+          "word": "fires"
+        },
+        "bright": {
+          "word": "bright"
+        },
+        "again": {
+          "word": "again"
+        }
+      },
+      "params": {
+        "component": "Repeater",
+        "place": [
+          "the seabed beside a steel repeater spliced into the cable, its side cut open"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "catches",
+            "size": "close"
+          },
+          {
+            "at": "bright",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "repeaters",
+            "what": "a steel repeater lies on the seabed in the cable, labelled"
+          },
+          {
+            "at": "so",
+            "what": "faint flashes creep along the cable toward the repeater"
+          },
+          {
+            "at": "seabed",
+            "what": "the repeater's collars glint as the camera glides over the sand"
+          },
+          {
+            "at": "way",
+            "what": "the camera pans along the cable to the repeater"
+          },
+          {
+            "at": "each",
+            "what": "its side opens, showing the board inside"
+          },
+          {
+            "at": "catches",
+            "what": "a faint flash arrives and the receiver catches it"
+          },
+          {
+            "at": "faint",
+            "what": "the faint flash dims into the receiver"
+          },
+          {
+            "at": "fires",
+            "what": "the middle box glows and the laser on the far side fires"
+          },
+          {
+            "at": "bright",
+            "what": "a bright new flash leaves the repeater along the cable"
+          },
+          {
+            "at": "again",
+            "what": "bright flashes stream on into the dark"
+          }
+        ],
+        "shows": "a faint flash travels into the repeater, its board lights, and a bright flash leaves the other side",
+        "things": [
+          "repeater",
+          "cable",
+          "amplifier board",
+          "receiver",
+          "laser",
+          "faint flash",
+          "bright flash"
+        ],
+        "fig": {}
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "record",
+      "role": "build",
+      "say": "That's how TAT-Eight crossed {fact2} kilometres of seabed, its repeaters running at {fact4} megabits a second.",
+      "events": {
+        "that's": {
+          "word": "That's"
+        },
+        "tat-eight": {
+          "word": "TAT-Eight"
+        },
+        "crossed": {
+          "word": "crossed"
+        },
+        "kilometres": {
+          "word": "kilometres"
+        },
+        "seabed": {
+          "word": "seabed"
+        },
+        "repeaters": {
+          "word": "repeaters"
+        },
+        "running": {
+          "word": "running"
+        },
+        "megabits": {
+          "word": "megabits"
+        },
+        "second": {
+          "word": "second"
+        },
+        "mid": {
+          "word": -16
+        }
+      },
+      "params": {
+        "component": "Record",
+        "place": [
+          "the stern of a cable ship at sea, the cable paying out over a big drum into the water"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "kilometres",
+            "size": "medium"
+          },
+          {
+            "at": "repeaters",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "that's",
+            "what": "the cable ship rolls on the swell, cable running out over its stern"
+          },
+          {
+            "at": "crossed",
+            "what": "the drum turns and the cable slides into the sea"
+          },
+          {
+            "at": "mid",
+            "what": "the cable ship heaves on a swell as the cable runs out"
+          },
+          {
+            "at": "kilometres",
+            "what": "a board on the deck counts up the kilometres laid"
+          },
+          {
+            "at": "seabed",
+            "what": "the cable sinks away toward the seabed"
+          },
+          {
+            "at": "repeaters",
+            "what": "a repeater slides over the stern on the cable"
+          },
+          {
+            "at": "running",
+            "what": "close on the repeater, its speed tag writing on"
+          },
+          {
+            "at": "megabits",
+            "what": "the repeater tips over the stern roller"
+          },
+          {
+            "at": "second",
+            "what": "the repeater drops into the water with a splash"
+          }
+        ],
+        "things": [
+          "cable ship",
+          "cable drum",
+          "sea",
+          "deck board",
+          "repeater",
+          "speed tag"
+        ],
+        "fig": {
+          "km": "{fact2}",
+          "mbps": "{fact4}"
+        }
+      },
+      "sfx": [
+        {
+          "kind": "thud",
+          "at": "second"
+        }
+      ],
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "calls",
+      "role": "turn",
+      "say": "Enough for {fact3} phone calls at once. So what crosses that same ocean today?",
+      "events": {
+        "enough": {
+          "word": "Enough"
+        },
+        "phone": {
+          "word": "phone"
+        },
+        "calls": {
+          "word": "calls"
+        },
+        "once": {
+          "word": "once"
+        },
+        "so": {
+          "word": "So"
+        },
+        "crosses": {
+          "word": "crosses"
+        },
+        "ocean": {
+          "word": "ocean"
+        },
+        "today": {
+          "word": "today"
+        }
+      },
+      "params": {
+        "component": "Calls",
+        "place": [
+          "a telephone exchange at night, a tall board of call lamps"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "once",
+            "size": "wide"
+          },
+          {
+            "at": "today",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "enough",
+            "what": "the board's lamps start lighting row by row"
+          },
+          {
+            "at": "phone",
+            "what": "a handset on the desk lights"
+          },
+          {
+            "at": "calls",
+            "what": "the counter over the board counts up the calls"
+          },
+          {
+            "at": "once",
+            "what": "the whole board is lit as the camera pulls back"
+          },
+          {
+            "at": "crosses",
+            "what": "the lamps go dark from the top"
+          },
+          {
+            "at": "ocean",
+            "what": "a sea-blue light washes over the board"
+          },
+          {
+            "at": "today",
+            "what": "the camera pushes into the last lit lamp"
+          }
+        ],
+        "things": [
+          "telephone exchange",
+          "call board",
+          "call lamps",
+          "handset",
+          "call counter"
+        ],
+        "fig": {
+          "calls": "{fact3}"
+        }
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "payoff",
+      "role": "payoff",
+      "say": "A newer cable there, Google's Dunant, packs {fact6} fibre pairs and carries {fact5} terabits a second.",
+      "events": {
+        "newer": {
+          "word": "newer"
+        },
+        "google's": {
+          "word": "Google's"
+        },
+        "dunant": {
+          "word": "Dunant"
+        },
+        "packs": {
+          "word": "packs"
+        },
+        "fibre": {
+          "word": "fibre"
+        },
+        "pairs": {
+          "word": "pairs"
+        },
+        "carries": {
+          "word": "carries"
+        },
+        "terabits": {
+          "word": "terabits"
+        },
+        "second": {
+          "word": "second"
+        }
+      },
+      "params": {
+        "component": "Payoff",
+        "place": [
+          "a modern cable's cut end in a dark studio, its fibre pairs fanned out and glowing"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "pairs",
+            "size": "close"
+          },
+          {
+            "at": "terabits",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "newer",
+            "what": "a thick modern cable slides in, its end cut open"
+          },
+          {
+            "at": "google's",
+            "what": "Google's logo appears above it"
+          },
+          {
+            "at": "dunant",
+            "what": "a label writes on: Dunant"
+          },
+          {
+            "at": "packs",
+            "what": "the outer layers slide back to bare the fibres"
+          },
+          {
+            "at": "pairs",
+            "what": "the fibre pairs light one by one, the count on a tag"
+          },
+          {
+            "at": "carries",
+            "what": "light pours out of every fibre"
+          },
+          {
+            "at": "terabits",
+            "what": "the speed plate counts up beside the old TAT-Eight plate"
+          },
+          {
+            "at": "second",
+            "what": "the camera pulls back, both plates side by side"
+          }
+        ],
+        "shows": "the outer layers slide back, the fibre pairs light one by one and light pours out of every fibre while the speed plate counts up",
+        "things": [
+          "Dunant cable cutaway",
+          "fibre pairs",
+          "Google logo",
+          "pair tag",
+          "speed plate",
+          "TAT-Eight plate"
+        ],
+        "fig": {
+          "pairs": "{fact6}",
+          "tbps": "{fact5}",
+          "old": "{fact4}"
+        }
+      },
+      "sfx": [
+        {
+          "kind": "swell",
+          "at": "carries"
+        }
+      ],
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "loop",
+      "role": "loop",
+      "say": "Satellite or seabed cable next? It all began with this one.",
+      "events": {
+        "satellite": {
+          "word": "Satellite"
+        },
+        "seabed": {
+          "word": "seabed"
+        },
+        "next": {
+          "word": "next"
+        },
+        "began": {
+          "word": "began"
+        },
+        "this": {
+          "word": "this"
+        },
+        "one": {
+          "word": "one"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": [
+          "the dark Atlantic seabed, back at the old cable"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "began",
+            "size": "medium"
+          },
+          {
+            "at": "one",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "satellite",
+            "what": "a small satellite glints high in the dark water's surface light"
+          },
+          {
+            "at": "seabed",
+            "what": "the camera sinks toward the seabed"
+          },
+          {
+            "at": "next",
+            "what": "the old cable comes into view"
+          },
+          {
+            "at": "began",
+            "what": "its first red flash lights"
+          },
+          {
+            "at": "this",
+            "what": "flashes race along it again"
+          },
+          {
+            "at": "one",
+            "what": "the camera settles on the cable, framed as at the start"
+          }
+        ],
+        "things": [
+          "satellite",
+          "seabed",
+          "TAT-Eight cable",
+          "light flashes"
+        ],
+        "fig": {}
+      },
+      "scene": "directed",
+      "transition": "cut"
+    }
+  ]
+}
