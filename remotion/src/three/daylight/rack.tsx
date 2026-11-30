@@ -16,7 +16,7 @@ import type { V3 } from "./stage";
 export type { V3 };
 const TAU = Math.PI * 2;
 /** the drawn slope (simplified: a little steeper than the real line so it reads on a phone) */
-export const TH = Math.atan(0.12);
+export const TH = Math.atan(0.18);
 const G = Math.tan(TH);
 export const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 export const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
