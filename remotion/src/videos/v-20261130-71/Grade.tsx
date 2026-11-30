@@ -19,8 +19,8 @@ const Grade: React.FC<SceneProps> = (p) => {
   const climb = m.at("चढ़ाई", 30);
   const tak = m.at("तक", 60);
   const here = m.at("यहाँ", 0);
-  const paint = climb + 0.3 * (tak - climb);
-  const level = climb + 0.65 * (tak - climb);
+  const paint = m.at("paint", 45);
+  const level = m.at("level", 75);
   const s = -16 + 0.04 * f;
   const base = world(POST, 0, 1.9);
   const pose = camAt(f, [
