@@ -1,0 +1,56 @@
+{
+ "agent": "research",
+ "channel": "kaise-chalta-hai",
+ "day": "2026-12-01",
+ "startedAt": "2026-11-30T20:24:01Z",
+ "finishedAt": "2026-11-30T20:28:51Z",
+ "summary": "Tuesday sound and voice pass for Kaise Chalta Hai: 6 new sourced topics, one sound bug routed to the improver and one voice-pace challenger queued.",
+ "decision": "acted",
+ "why": "No retention data yet (0 Shorts with 48 h numbers), so tonight's changes come from our own render files: the Ooty Short has ~5.5 s of silence between lines and 5 automatic whooshes the recipe forbids.",
+ "findings": [
+  {
+   "title": "Automatic whoosh on every 'match' transition",
+   "detail": "renderer/timeline/build.py adds transitionSfx on match; the Ooty Short got 5 whooshes in 42 s against the owner's 29 Nov rule. Routed adopt (kch-whoosh-on-match).",
+   "link": "channels/kaise-chalta-hai/research/proposals.json"
+  },
+  {
+   "title": "Dead air between narration lines",
+   "detail": "each line fills 84-87% of its window: ~5.5 s of 42 s is silence. Challenger kch-tight-gaps queued.",
+   "link": "channels/kaise-chalta-hai/cycle/backlog.json"
+  },
+  {
+   "title": "6 topics added",
+   "detail": "safety pin (8.85, top of feed), escalator, dam radial gate, zipper, Pamban lift bridge, Chenab arch; 3-6 sourced facts each.",
+   "link": "https://lemelson.mit.edu/resources/walter-hunt"
+  },
+  {
+   "title": "Claude Code 2.1.330-332",
+   "detail": "scheduled tasks can run 30 days; silent cloud turns retried once. Nothing to change.",
+   "link": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+  }
+ ],
+ "changes": [
+  {
+   "title": "Topic feed +6",
+   "detail": "channels/kaise-chalta-hai/research/topics.json",
+   "branch": "agent/research/2026-12-01/kaise-chalta-hai"
+  },
+  {
+   "title": "Proposal kch-whoosh-on-match (adopt)",
+   "detail": "for the improver",
+   "branch": "agent/research/2026-12-01/kaise-chalta-hai"
+  },
+  {
+   "title": "Challenger kch-tight-gaps",
+   "detail": "look/voice, heldAfterHook",
+   "branch": "agent/research/2026-12-01/kaise-chalta-hai"
+  }
+ ],
+ "nextCheck": "2026-12-02",
+ "links": [
+  {
+   "label": "Report",
+   "url": "channels/kaise-chalta-hai/research/2026-12-01.md"
+  }
+ ]
+}
