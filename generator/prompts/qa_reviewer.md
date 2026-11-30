@@ -101,6 +101,9 @@ D. **Not directed** (owner, 2026-11-13: every new video is directed shots, `gene
     fixes it).
 12. **Characters:** a limb bent the wrong way, a character cut off where it shouldn't be, two
     characters overlapping. These are `[scene]` unless another actor position in the script fixes it.
+    The person a line is about drawn under a fifth of the frame's height (a speck on a wide map; owner,
+    2026-11-30, director.md rule 11), or a bird drawn as a single stroke, a plant as a ball or a storm as
+    grey balls instead of the kit's `nature.tsx` pieces (owner, same day), is `[script]`.
 13. **Real photos** (`photo:<name>`, owner 2026-11-11): the photo shows the person or company the
     line names at that moment, big enough to recognise, cut out cleanly (no rectangle, no leftover
     background, no face cut through), with a white sticker edge. A wrong person or a bad cut-out

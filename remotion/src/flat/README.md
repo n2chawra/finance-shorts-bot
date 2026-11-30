@@ -125,3 +125,11 @@ On `WorldMap kind="polar"` (azimuthal equal-area looking down on the South Pole;
 | `Station` | a research station hut on stilts with a dish and a blinking lamp, popping in with `k` |
 
 Flags added for it: New Zealand, Soviet Union (a 1959 signer).
+
+## Nature and weather (`nature.tsx`, owner 2026-11-30)
+
+A bird, a plant, a storm or a breaking wave is never a single stroke, a green ball or grey balls (owner, on
+v-20261130-12: "it looks very basic"). Use `Seabird` / `Flock` (flap, glide, `land` 0..1 folds the wings and drops
+the legs), `Sprout` (grows on `k`, leaves unfurl, optional `flower`), `Tuft` (grass), `StormCloud` (`rain`, `bolt`),
+`Rain` (or `snow`), `Breaker` (`crash` 0..1: swell, curl, crash with spray and foam) and `Debris` (chunks off a
+cliff, splashing). `NatureSheet` in `Root.tsx` shows them all for stills.
