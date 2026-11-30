@@ -1,0 +1,994 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 38417,
+  "story": "machine_works",
+  "shape": "before-after",
+  "currency": "USD",
+  "style": {
+    "palette": "sky",
+    "genre": "circuit",
+    "key": "E",
+    "bpm": 72,
+    "look": {
+      "stage": "studio",
+      "header": "chalk",
+      "holder": "box",
+      "entrance": "draw"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "question",
+  "cta": "Hair dryer or electric toothbrush: what should we cut open next?",
+  "feed_id": "2026-11-29-dyson-brushless-motor",
+  "facts": [
+    {
+      "label": "Weight of the Dyson V10 vacuum's motor, in grams",
+      "value": 125,
+      "unit": "count",
+      "as_of": "2018-03-01",
+      "source": "Dyson Singapore",
+      "url": "https://www.dyson.com.sg/newsroom/100m-hyperdymium-motors"
+    },
+    {
+      "label": "Speed of the Dyson V10 motor, revolutions a minute",
+      "value": 125000,
+      "unit": "count",
+      "as_of": "2018-03-01",
+      "source": "Dyson Singapore",
+      "url": "https://www.dyson.com.sg/newsroom/100m-hyperdymium-motors"
+    },
+    {
+      "label": "Year the first Dyson digital motor, the X020, was made in Singapore",
+      "value": 2004,
+      "unit": "count",
+      "as_of": "2004-01-01",
+      "source": "Dyson Singapore",
+      "url": "https://www.dyson.com.sg/newsroom/100m-hyperdymium-motors"
+    },
+    {
+      "label": "Dyson motors made in Singapore at the milestone",
+      "value": 100,
+      "unit": "count_million",
+      "as_of": "2025-08-01",
+      "source": "Dyson Singapore",
+      "url": "https://www.dyson.com.sg/newsroom/100m-hyperdymium-motors"
+    },
+    {
+      "label": "Seconds between motors coming off the Singapore lines",
+      "value": 2,
+      "unit": "count",
+      "as_of": "2025-08-01",
+      "source": "Dyson Singapore",
+      "url": "https://www.dyson.com.sg/newsroom/100m-hyperdymium-motors"
+    }
+  ],
+  "maths": [
+    {
+      "name": "spin",
+      "kind": "share",
+      "total": 125000,
+      "parts": 1,
+      "per_year": 60,
+      "facts": {
+        "total": 2
+      }
+    }
+  ],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "hook",
+    "sec": 0.8,
+    "words": "No *sparks?*",
+    "tag": "Dyson motor",
+    "angle": "question"
+  },
+  "narrator": "am_michael",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "say": "Old motors spark as they spin. Dyson's never does.",
+      "events": {
+        "old": {
+          "word": "Old"
+        },
+        "motors": {
+          "word": "motors"
+        },
+        "spark": {
+          "word": "spark"
+        },
+        "spin": {
+          "word": "spin"
+        },
+        "dyson's": {
+          "word": "Dyson's"
+        },
+        "never": {
+          "word": "never"
+        },
+        "does": {
+          "word": "does"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": [
+          "a dark studio stage, an old brushed motor cut open and throwing sparks",
+          "a Dyson stick vacuum's handle sliced open, its small motor glowing blue inside"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "dyson's",
+            "size": "medium"
+          },
+          {
+            "at": "does",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "old",
+            "what": "the old motor's armature already spinning, its brushes throwing orange sparks"
+          },
+          {
+            "at": "spark",
+            "what": "a burst of sparks flies off the copper ring"
+          },
+          {
+            "at": "dyson's",
+            "what": "cut to a whole Dyson stick vacuum, the Dyson logo above it, its motor spinning cleanly in blue light behind a glass half of the housing"
+          },
+          {
+            "at": "never",
+            "what": "a label writes on the motor: no brushes"
+          },
+          {
+            "at": "does",
+            "what": "the camera pushes into the motor inside the handle"
+          }
+        ],
+        "shows": "the old motor's brushes spark on its spinning copper ring; the Dyson motor spins in its handle with no brushes and no sparks",
+        "things": [
+          "brushed motor cutaway",
+          "carbon brushes",
+          "sparks",
+          "cordless stick vacuum",
+          "motor in the handle",
+          "Dyson logo"
+        ],
+        "fig": {}
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at": "dyson's"
+        }
+      ],
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "answer",
+      "role": "promise",
+      "say": "Its magnet spins on the shaft, while the copper coils around it stay still.",
+      "events": {
+        "magnet": {
+          "word": "magnet"
+        },
+        "spins": {
+          "word": "spins"
+        },
+        "shaft": {
+          "word": "shaft"
+        },
+        "copper": {
+          "word": "copper"
+        },
+        "coils": {
+          "word": "coils"
+        },
+        "around": {
+          "word": "around"
+        },
+        "still": {
+          "word": "still"
+        }
+      },
+      "params": {
+        "component": "Answer",
+        "place": [
+          "inside the Dyson motor, its casing lifted away: the magnet rotor in a ring of copper coils"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "magnet",
+            "size": "close"
+          },
+          {
+            "at": "coils",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "magnet",
+            "what": "the red and blue magnet on the shaft lights up, labelled"
+          },
+          {
+            "at": "spins",
+            "what": "the magnet whirls on its shaft"
+          },
+          {
+            "at": "shaft",
+            "what": "the shaft and the fan on its end are labelled"
+          },
+          {
+            "at": "coils",
+            "what": "the ring of copper coils around it glows, labelled"
+          },
+          {
+            "at": "still",
+            "what": "the coils stay locked in place as the magnet blurs inside them"
+          }
+        ],
+        "shows": "the magnet on the shaft spins inside a ring of copper coils that do not move",
+        "things": [
+          "magnet rotor",
+          "shaft",
+          "impeller",
+          "copper coil ring",
+          "motor casing"
+        ],
+        "fig": {}
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "brushes",
+      "role": "build",
+      "say": "In an old motor the coils spin instead, so carbon brushes rub a copper ring to feed them current.",
+      "events": {
+        "old": {
+          "word": "old"
+        },
+        "instead": {
+          "word": "instead"
+        },
+        "coils": {
+          "word": "coils"
+        },
+        "spin": {
+          "word": "spin"
+        },
+        "carbon": {
+          "word": "carbon"
+        },
+        "brushes": {
+          "word": "brushes"
+        },
+        "rub": {
+          "word": "rub"
+        },
+        "copper": {
+          "word": "copper"
+        },
+        "ring": {
+          "word": "ring"
+        },
+        "current": {
+          "word": "current"
+        }
+      },
+      "params": {
+        "component": "Brushes",
+        "place": [
+          "an old brushed motor on a workbench, cut in half"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "brushes",
+            "size": "close"
+          },
+          {
+            "at": "current",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "old",
+            "what": "the old motor sits cut open on the bench, two still magnets in its case"
+          },
+          {
+            "at": "coils",
+            "what": "the copper coils on the spinning armature light up"
+          },
+          {
+            "at": "spin",
+            "what": "the armature turns, coils and all"
+          },
+          {
+            "at": "carbon",
+            "what": "close on the two carbon brushes, labelled"
+          },
+          {
+            "at": "rub",
+            "what": "the brushes press on the spinning copper ring, springs behind them"
+          },
+          {
+            "at": "ring",
+            "what": "the copper ring's segments are labelled as they flash past"
+          },
+          {
+            "at": "current",
+            "what": "current flows from a wire through a brush into the ring and on to the coils"
+          }
+        ],
+        "shows": "current runs from a wire into a carbon brush, through the spinning copper ring and into the turning coils",
+        "things": [
+          "brushed motor cutaway",
+          "armature coils",
+          "carbon brushes",
+          "brush springs",
+          "copper commutator ring",
+          "wires"
+        ],
+        "fig": {}
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "sparks",
+      "role": "build",
+      "say": "That rubbing wears the brushes down and throws sparks. So how do you feed spinning coils without them?",
+      "events": {
+        "that": {
+          "word": "That"
+        },
+        "rubbing": {
+          "word": "rubbing"
+        },
+        "wears": {
+          "word": "wears"
+        },
+        "brushes": {
+          "word": "brushes"
+        },
+        "down": {
+          "word": "down"
+        },
+        "throws": {
+          "word": "throws"
+        },
+        "sparks": {
+          "word": "sparks"
+        },
+        "feed": {
+          "word": "feed"
+        },
+        "spinning": {
+          "word": "spinning"
+        },
+        "without": {
+          "word": "without"
+        }
+      },
+      "params": {
+        "component": "Sparks",
+        "place": [
+          "right at the contact between one brush and the copper ring, lit by its sparks"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "extreme"
+          },
+          {
+            "at": "wears",
+            "size": "close"
+          },
+          {
+            "at": "sparks",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "that",
+            "what": "the ring's segments whip past under the brush"
+          },
+          {
+            "at": "rubbing",
+            "what": "the brush's face glows hot where it rubs"
+          },
+          {
+            "at": "wears",
+            "what": "the brush shrinks shorter in its holder, carbon dust falling"
+          },
+          {
+            "at": "down",
+            "what": "a wear mark on the holder shows how far it has gone"
+          },
+          {
+            "at": "sparks",
+            "what": "a shower of orange sparks bursts off the gap"
+          },
+          {
+            "at": "feed",
+            "what": "the camera pulls back over the whole motor, the coils still spinning"
+          },
+          {
+            "at": "without",
+            "what": "the brushes go dark"
+          }
+        ],
+        "shows": "the spinning copper ring grinds the carbon brush shorter and throws sparks from the contact",
+        "things": [
+          "carbon brush",
+          "brush holder",
+          "copper ring segments",
+          "carbon dust",
+          "sparks"
+        ],
+        "fig": {}
+      },
+      "sfx": [
+        {
+          "kind": "glass",
+          "at": "sparks"
+        }
+      ],
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "chip",
+      "role": "build",
+      "say": "Dyson swaps the brushes for a chip that switches current from coil to coil, each one pulling the magnet round to the next.",
+      "events": {
+        "dyson": {
+          "word": "Dyson"
+        },
+        "swaps": {
+          "word": "swaps"
+        },
+        "chip": {
+          "word": "chip"
+        },
+        "switches": {
+          "word": "switches"
+        },
+        "current": {
+          "word": "current"
+        },
+        "coil": {
+          "word": "coil"
+        },
+        "each": {
+          "word": "each"
+        },
+        "pulling": {
+          "word": "pulling"
+        },
+        "magnet": {
+          "word": "magnet"
+        },
+        "next": {
+          "word": "next"
+        }
+      },
+      "params": {
+        "component": "Chip",
+        "place": [
+          "the Dyson motor's back end: a small circuit board and its chip, wired to the coil ring"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "chip",
+            "size": "close"
+          },
+          {
+            "at": "coil",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "swaps",
+            "what": "the old carbon brushes fade out where the board slides in"
+          },
+          {
+            "at": "chip",
+            "what": "the chip on the board lights up, labelled"
+          },
+          {
+            "at": "switches",
+            "what": "a pulse of current leaves the chip along a wire"
+          },
+          {
+            "at": "coil",
+            "what": "one coil lights, then the next, round the ring"
+          },
+          {
+            "at": "current",
+            "what": "the pulse reaches the first coil, which lights"
+          },
+          {
+            "at": "each",
+            "what": "the camera drifts round the ring as each coil glows in turn"
+          },
+          {
+            "at": "pulling",
+            "what": "the magnet swings toward the lit coil"
+          },
+          {
+            "at": "magnet",
+            "what": "the magnet's red north end glows brighter as it turns"
+          },
+          {
+            "at": "next",
+            "what": "the next coil lights just ahead and the magnet chases it round"
+          }
+        ],
+        "shows": "the chip sends current to one coil after another round the ring, and the magnet turns to follow each lit coil",
+        "things": [
+          "circuit board",
+          "chip",
+          "wires",
+          "coil ring",
+          "magnet rotor"
+        ],
+        "fig": {}
+      },
+      "sfx": [
+        {
+          "kind": "tick",
+          "at": "chip"
+        }
+      ],
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "speed",
+      "role": "turn",
+      "say": "With nothing rubbing, how fast can it go? The V-Ten's motor weighs just {fact1} grams, and its fan spins to a blur.",
+      "events": {
+        "nothing": {
+          "word": "nothing"
+        },
+        "rubbing": {
+          "word": "rubbing"
+        },
+        "fast": {
+          "word": "fast"
+        },
+        "go": {
+          "word": "go"
+        },
+        "motor": {
+          "word": "motor"
+        },
+        "weighs": {
+          "word": "weighs"
+        },
+        "just": {
+          "word": "just"
+        },
+        "grams": {
+          "word": "grams"
+        },
+        "fan": {
+          "word": "fan"
+        },
+        "spins": {
+          "word": "spins"
+        },
+        "blur": {
+          "word": "blur"
+        }
+      },
+      "params": {
+        "component": "Speed",
+        "place": [
+          "a lab scale under a lamp, the bare Dyson motor sitting on its pan"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "weighs",
+            "size": "close"
+          },
+          {
+            "at": "spins",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "nothing",
+            "what": "the bare motor sits on the scale's pan, its fan still"
+          },
+          {
+            "at": "fast",
+            "what": "the fan twitches and starts to turn"
+          },
+          {
+            "at": "motor",
+            "what": "a tag writes on with the vacuum model name"
+          },
+          {
+            "at": "weighs",
+            "what": "the scale's screen counts up to the weight"
+          },
+          {
+            "at": "just",
+            "what": "the scale's pan dips under the motor and glows"
+          },
+          {
+            "at": "grams",
+            "what": "the weight lands on the screen"
+          },
+          {
+            "at": "go",
+            "what": "the camera drifts round the scale"
+          },
+          {
+            "at": "fan",
+            "what": "the fan whirls faster"
+          },
+          {
+            "at": "spins",
+            "what": "the speed dial's needle swings up"
+          },
+          {
+            "at": "blur",
+            "what": "the fan becomes a glowing blurred disc"
+          }
+        ],
+        "shows": "the bare motor sits on the scale's pan and the scale's screen counts up to its weight, then its fan spins up to a blur and a dial's needle swings up",
+        "things": [
+          "lab scale",
+          "bare Dyson motor",
+          "impeller",
+          "weight screen",
+          "speed dial",
+          "lamp"
+        ],
+        "fig": {
+          "grams": "{fact1}"
+        }
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "payoff",
+      "role": "payoff",
+      "say": "That's up to {spin_years} turns every second, each one timed by the chip.",
+      "events": {
+        "that's": {
+          "word": "That's"
+        },
+        "up": {
+          "word": "up"
+        },
+        "to": {
+          "word": "to"
+        },
+        "turns": {
+          "word": "turns"
+        },
+        "every": {
+          "word": "every"
+        },
+        "second": {
+          "word": "second"
+        },
+        "each": {
+          "word": "each"
+        },
+        "timed": {
+          "word": "timed"
+        },
+        "chip": {
+          "word": "chip"
+        }
+      },
+      "params": {
+        "component": "Payoff",
+        "place": [
+          "inside the spinning motor, the camera riding beside the magnet as the coils flash past"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "second",
+            "size": "medium"
+          },
+          {
+            "at": "chip",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "that's",
+            "what": "the coils flash round the blurred magnet"
+          },
+          {
+            "at": "up",
+            "what": "a turn counter over the motor starts counting"
+          },
+          {
+            "at": "to",
+            "what": "the counter's digits roll fast"
+          },
+          {
+            "at": "every",
+            "what": "a glowing ring starts closing round the motor"
+          },
+          {
+            "at": "each",
+            "what": "one coil flashes bright as a pulse runs down its wire"
+          },
+          {
+            "at": "turns",
+            "what": "the magnet blurs as the coils flash round it"
+          },
+          {
+            "at": "second",
+            "what": "the counter lands on the figure as a one-second sweep closes"
+          },
+          {
+            "at": "chip",
+            "what": "the camera pulls back to the chip on the board pulsing in time"
+          },
+          {
+            "at": "timed",
+            "what": "every coil flash lines up with a pulse from the chip"
+          }
+        ],
+        "shows": "the chip fires a pulse into each coil in turn as the magnet races round, a counter adding the turns",
+        "things": [
+          "turn counter",
+          "magnet rotor",
+          "coil ring",
+          "circuit board",
+          "chip pulses"
+        ],
+        "fig": {
+          "per_second": "{spin_years}"
+        }
+      },
+      "sfx": [
+        {
+          "kind": "swell",
+          "at": "second"
+        }
+      ],
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "factory",
+      "role": "build",
+      "say": "Dyson's lines in Singapore have built {fact4} of these motors, one every {fact5} seconds.",
+      "events": {
+        "dyson's": {
+          "word": "Dyson's"
+        },
+        "lines": {
+          "word": "lines"
+        },
+        "singapore": {
+          "word": "Singapore"
+        },
+        "built": {
+          "word": "built"
+        },
+        "of": {
+          "word": "of"
+        },
+        "these": {
+          "word": "these"
+        },
+        "motors": {
+          "word": "motors"
+        },
+        "seconds": {
+          "word": "seconds"
+        },
+        "one": {
+          "word": -4
+        },
+        "every": {
+          "word": -3
+        }
+      },
+      "params": {
+        "component": "Factory",
+        "place": [
+          "a clean motor production line in Singapore, motors gliding along a conveyor"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "motors",
+            "size": "medium"
+          },
+          {
+            "at": "one",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "lines",
+            "what": "a long conveyor lights up, motors gliding along it"
+          },
+          {
+            "at": "singapore",
+            "what": "a sign over the line writes on: Singapore"
+          },
+          {
+            "at": "built",
+            "what": "a counter board over the line counts up to the total"
+          },
+          {
+            "at": "of",
+            "what": "the counter board flashes as it lands"
+          },
+          {
+            "at": "these",
+            "what": "the row of finished motors lights up one by one"
+          },
+          {
+            "at": "motors",
+            "what": "the camera tracks along the row of finished motors"
+          },
+          {
+            "at": "one",
+            "what": "one motor drops off the end of the line into a tray"
+          },
+          {
+            "at": "seconds",
+            "what": "a second motor drops, a timer ticking between them"
+          }
+        ],
+        "things": [
+          "conveyor line",
+          "finished motors",
+          "counter board",
+          "Singapore sign",
+          "tray",
+          "timer"
+        ],
+        "fig": {
+          "built": "{fact4}",
+          "gap": "{fact5}"
+        }
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "loop",
+      "role": "loop",
+      "say": "Hair dryer or toothbrush next? Either way, remember this.",
+      "events": {
+        "hair": {
+          "word": "Hair"
+        },
+        "dryer": {
+          "word": "dryer"
+        },
+        "toothbrush": {
+          "word": "toothbrush"
+        },
+        "next": {
+          "word": "next"
+        },
+        "either": {
+          "word": "Either"
+        },
+        "remember": {
+          "word": "remember"
+        },
+        "this": {
+          "word": "this"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": [
+          "the dark studio stage, a hair dryer and an electric toothbrush, then the old sparking motor"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "either",
+            "size": "medium"
+          },
+          {
+            "at": "this",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "hair",
+            "what": "a hair dryer glows into view on the left"
+          },
+          {
+            "at": "toothbrush",
+            "what": "an electric toothbrush glows on the right"
+          },
+          {
+            "at": "next",
+            "what": "both split open along a glowing line"
+          },
+          {
+            "at": "either",
+            "what": "they fade as the camera glides to the old motor in the middle"
+          },
+          {
+            "at": "remember",
+            "what": "the old motor's armature starts to spin"
+          },
+          {
+            "at": "this",
+            "what": "its brushes throw the first sparks, framed as at the start"
+          }
+        ],
+        "things": [
+          "hair dryer",
+          "electric toothbrush",
+          "old brushed motor",
+          "sparks"
+        ],
+        "fig": {}
+      },
+      "scene": "directed",
+      "transition": "cut"
+    }
+  ]
+}

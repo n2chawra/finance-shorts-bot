@@ -1,0 +1,583 @@
+{
+  "id": "v-20261201-21",
+  "createdAt": "2026-11-30T22:19:00.228174+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "How a motor with no brushes spins 125,000 times a minute inside a Dyson vacuum",
+    "category": "gadgets",
+    "reach": "global",
+    "feed_id": "2026-11-29-dyson-brushless-motor"
+  },
+  "title": "How Dyson Got Rid of the Motor's Sparks",
+  "description": "What spins inside a Dyson vacuum's handle, and why does it need no brushes?\nA Dyson vacuum's motor, cut open in 3D: the old brushed motor's sparks, then the magnet on the shaft, the still coils and the chip that switches them.\nSources: Dyson Singapore newsroom (Aug 2025).\nAnimations are simplified illustrations, not exact to scale.\n\nLogo: Dyson, Vectorized by Kyle the hacker, Public domain, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Dyson_logo.svg)",
+  "hashtags": [
+    "#Shorts",
+    "#Dyson",
+    "#BrushlessMotor",
+    "#HowItWorks",
+    "#Engineering"
+  ],
+  "hookStyle": "question",
+  "cta": "Hair dryer or electric toothbrush: what should we cut open next?",
+  "seed": 38417,
+  "style": {
+    "palette": "sky",
+    "genre": "circuit",
+    "key": "E",
+    "bpm": 72,
+    "look": {
+      "stage": "studio",
+      "header": "chalk",
+      "holder": "box",
+      "entrance": "draw"
+    },
+    "voice": "am_michael",
+    "arms": {
+      "length": "45-60",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "28"
+    }
+  },
+  "voice": {
+    "name": "am_michael",
+    "base_speed": 1.0,
+    "cast": {
+      "narrator": "am_michael",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "Old motors spark as they spin. Dyson's never does.",
+        "start": 0.3,
+        "seconds": 3.72,
+        "window": 4.27,
+        "fill": 0.871
+      },
+      {
+        "scene": "answer",
+        "text": "Its magnet spins on the shaft, while the copper coils around it stay still.",
+        "start": 4.57,
+        "seconds": 4.69,
+        "window": 5.1,
+        "fill": 0.92
+      },
+      {
+        "scene": "brushes",
+        "text": "In an old motor the coils spin instead, so carbon brushes rub a copper ring to feed them current.",
+        "start": 9.67,
+        "seconds": 6.33,
+        "window": 6.83,
+        "fill": 0.927
+      },
+      {
+        "scene": "sparks",
+        "text": "That rubbing wears the brushes down and throws sparks. So how do you feed spinning coils without them?",
+        "start": 16.5,
+        "seconds": 6.27,
+        "window": 6.87,
+        "fill": 0.913
+      },
+      {
+        "scene": "chip",
+        "text": "Dyson swaps the brushes for a chip that switches current from coil to coil, each one pulling the magnet round to the next.",
+        "start": 23.37,
+        "seconds": 7.63,
+        "window": 8.1,
+        "fill": 0.942
+      },
+      {
+        "scene": "speed",
+        "text": "With nothing rubbing, how fast can it go? The V-Ten's motor weighs just 125 grams, and its fan spins to a blur.",
+        "start": 31.47,
+        "seconds": 9.23,
+        "window": 9.7,
+        "fill": 0.952
+      },
+      {
+        "scene": "payoff",
+        "text": "That's up to 2,083 turns every second, each one timed by the chip.",
+        "start": 41.17,
+        "seconds": 5.41,
+        "window": 5.9,
+        "fill": 0.917
+      },
+      {
+        "scene": "factory",
+        "text": "Dyson's lines in Singapore have built 100M of these motors, one every 2 seconds.",
+        "start": 47.07,
+        "seconds": 6.61,
+        "window": 7.27,
+        "fill": 0.909
+      },
+      {
+        "scene": "loop",
+        "text": "Hair dryer or toothbrush next? Either way, remember this.",
+        "start": 54.33,
+        "seconds": 4.04,
+        "window": 4.5,
+        "fill": 0.898
+      }
+    ]
+  },
+  "durationSec": 59,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.5,
+    "lufs": -14.7,
+    "music_under_voice_db": 26.1,
+    "sfx_under_voice_db": 14.3
+  },
+  "experiments": {
+    "tech-title-how-it-works": "on"
+  },
+  "heard": {
+    "hookVoice": "am_michael",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "11 figures computed from inputs; 11 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-check after trims: hook 'Dyson's never does' and loop 'Hair dryer or toothbrush next?' add no claims; factory beat words unchanged (timing only); all facts unchanged and confirmed (V10 125 g and up to 125,000 rpm, so up to 2,083/s by code; 100M motors, one every 2 s, Aug 2025); mechanism correct; disclaimer present"
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 3: the 125 g counter rides the motor casing clear of the source line and captions (36.7-39 s); the Dyson wordmark and stick vacuum read in the hook; the payoff label reads 'turns a second'; the loop frames the hair dryer, toothbrush and old motor whole above the captions, then pushes into the opening shot. Places, moving camera and labels on things throughout; layout, craft and audio checks clean; disclaimer in the description.",
+        "fingerprint: 04da3ce89dd85c57.63c4fcfbfa065824"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-11-30T20:11:05.528044+00:00",
+      "finishedAt": "2026-11-30T20:11:05.528044+00:00",
+      "notes": [
+        "style.bpm must be 70–75 for circuit",
+        "plan.arms must be this channel's own {\"length\": \"45-60\", \"title\": \"figure_or_name\", \"style\": \"shot\", \"category\": \"28\"} (from `improvement.arms assign`)"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-11-30T20:11:09.057021+00:00",
+      "finishedAt": "2026-11-30T20:11:09.057021+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-11-30T20:11:39.323672+00:00",
+      "finishedAt": "2026-11-30T20:11:39.323672+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-11-30T20:13:11.049599+00:00",
+      "finishedAt": "2026-11-30T20:13:11.049599+00:00",
+      "notes": [
+        "beat 'speed'.params.place[0] contains a typed number; use a placeholder: 'a lab scale under a lamp, the bare V10 motor sitting on its pan'",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-11-30T20:13:19.695201+00:00",
+      "finishedAt": "2026-11-30T20:13:19.695201+00:00",
+      "notes": [
+        "beat 'speed'.params.moments[2].at contains a typed number; use a placeholder: \"v10's\""
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-11-30T20:13:24.906805+00:00",
+      "finishedAt": "2026-11-30T20:13:24.906805+00:00",
+      "notes": [
+        "beat 'speed'.params.moments[2].what contains a typed number; use a placeholder: 'a tag writes on: Dyson V10 motor'"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-11-30T20:13:29.364284+00:00",
+      "finishedAt": "2026-11-30T20:13:29.364284+00:00",
+      "notes": [
+        "beat 'speed'.params.things[1] contains a typed number; use a placeholder: 'Dyson V10 motor'"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-11-30T20:13:33.533729+00:00",
+      "finishedAt": "2026-11-30T20:13:33.533729+00:00",
+      "notes": [
+        "beat 'speed'.say contains a typed number; use a placeholder: \"So with nothing rubbing, how fast can it go? The V10's motor weighs just {fact1} grams, and spins up to {fact2} times a minute.\""
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-11-30T20:13:38.753036+00:00",
+      "finishedAt": "2026-11-30T20:13:38.753036+00:00",
+      "notes": [
+        "description mentions '10', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}, {spin_parts}…) or drop it"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-11-30T20:13:42.878645+00:00",
+      "finishedAt": "2026-11-30T20:13:42.878645+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-30T20:13:43.802245+00:00",
+      "finishedAt": "2026-11-30T20:13:43.802245+00:00",
+      "notes": [
+        "9 figures computed from inputs; 9 cross-checked against closed-form formulas.",
+        "warning: beat 'speed' runs 11.0 s with 3.3 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-30T20:14:06.170755+00:00",
+      "finishedAt": "2026-11-30T20:14:06.170755+00:00",
+      "notes": [
+        "11 figures computed from inputs; 11 cross-checked against closed-form formulas.",
+        "warning: beat 'speed' runs 11.0 s with 3.3 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-30T20:14:17.262940+00:00",
+      "finishedAt": "2026-11-30T20:14:17.262940+00:00",
+      "notes": [
+        "11 figures computed from inputs; 11 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-11-30T20:15:26.116850+00:00",
+      "finishedAt": "2026-11-30T20:15:26.116850+00:00",
+      "notes": [
+        "facts[3]/facts[4] (100M motors, one every 2 seconds) and the on-screen line 'Data: Dyson Singapore · Jan 2025' plus the description's 'Dyson Singapore newsroom (Jan 2025)': the values are confirmed (dyson.com.sg page 403; Dyson Singapore newsroom search results: '100 millionth Dyson Hyperdymium motor produced', eight lines, 'one motor every two seconds'), but no source dates the milestone January 2025. Dyson's own posts tie it to Singapore's National Day (9 August); Fortune (ceros) and BritCham Singapore put it in 2025. Set as_of to 2025-08-01 (shows 'Aug 2025') in both the feed topic 2026-11-29-dyson-brushless-motor and script facts, and fix the description's '(Jan 2025)'. Do not use a bare '2025' (the data line falls back to 'May'). Everything else passes: 125 g and up to 125,000 rpm for the V10 motor confirmed on Dyson's own V10 pages (dyson.ie, dyson.my, dyson.hk) and Engadget/TechRadar (Mar 2018); 2,083/s is code; the brushed vs brushless mechanism is right; no jet or F1 comparison; the description ends with the disclaimer"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-11-30T20:16:08.559881+00:00",
+      "finishedAt": "2026-11-30T20:16:08.559881+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-30T20:16:09.497272+00:00",
+      "finishedAt": "2026-11-30T20:16:09.497272+00:00",
+      "notes": [
+        "11 figures computed from inputs; 11 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-30T20:16:17.258574+00:00",
+      "finishedAt": "2026-11-30T20:16:17.258574+00:00",
+      "notes": [
+        "11 figures computed from inputs; 11 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-11-30T20:16:25.390370+00:00",
+      "finishedAt": "2026-11-30T20:16:25.390370+00:00",
+      "notes": [
+        "Re-review: facts 4-5 (100M Hyperdymium motors made in Singapore, one every 2 s) now as_of 2025-08-01 in feed and script, description says (Aug 2025), matching Dyson's National Day posts and the 2025 date from Fortune and BritCham; values confirmed by Dyson Singapore newsroom search results (page 403); 125 g and up to 125,000 rpm for the V10 confirmed on Dyson V10 pages, Engadget and TechRadar; 2,083/s is code; mechanism correct; disclaimer present"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-30T20:19:56.908552+00:00",
+      "finishedAt": "2026-11-30T20:19:56.908552+00:00",
+      "notes": [
+        "11 figures computed from inputs; 11 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-30T20:21:27.597630+00:00",
+      "finishedAt": "2026-11-30T20:21:27.597630+00:00",
+      "notes": [
+        "11 figures computed from inputs; 11 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-11-30T20:24:58.378340+00:00",
+      "finishedAt": "2026-11-30T20:24:58.378340+00:00",
+      "notes": [
+        "Re-review of reworded lines (hook, brushes, sparks, chip, speed, payoff, loop): no new claims; brushed vs brushless mechanism still correct; payoff 'up to 2,083 turns every second' is code from the confirmed V10 max of 125,000 rpm (Dyson V10 pages, Engadget, TechRadar) and keeps 'up to'; 125 g, 100M and one every 2 s unchanged and confirmed, data line Aug 2025; disclaimer present. Note: with 125,000 rpm no longer said, the per-second figure arrives without its per-minute basis; consider letting the speed dial show {fact2}"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-11-30T20:24:42.388199+00:00",
+      "finishedAt": "2026-11-30T20:28:32.947841+00:00",
+      "notes": [
+        "fingerprint: abc110ef9900fa73.566adb1302b57240",
+        "2.1 s with nothing new on screen in beat 'factory' (at most 1.8 s): add an action on the phrase being said there",
+        "3 of 14 stills are mostly empty background (at 25 s, 35 s, 55 s): fill the frame (a set, the cast big, money as a thing)",
+        "length 61 s is outside 45–60 s: cut about 3 spoken words",
+        "the Short runs 60.7 s but its assigned length (arms.length) is 45-60 s: cut or add a beat",
+        "the hook runs 4.6 s; keep it to 4 s or less",
+        "note: the first figure appears at 31.5 s; one by 9 s",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video vTrM26IWhxc is one: {\"id\": \"vTrM26IWhxc\", \"views\": 276210, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-30T20:29:21.963130+00:00",
+      "finishedAt": "2026-11-30T20:29:21.963130+00:00",
+      "notes": [
+        "11 figures computed from inputs; 11 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-11-30T20:30:03.254408+00:00",
+      "finishedAt": "2026-11-30T20:33:12.696572+00:00",
+      "notes": [
+        "fingerprint: af9d10f347c84ce9.4c5ed87d44e5039b",
+        "2.1 s with nothing new on screen in beat 'factory' (at most 1.8 s): add an action on the phrase being said there",
+        "note: the first figure appears at 31.2 s; one by 9 s",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video vTrM26IWhxc is one: {\"id\": \"vTrM26IWhxc\", \"views\": 276210, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-11-30T20:33:26.060822+00:00",
+      "finishedAt": "2026-11-30T20:36:30.330508+00:00",
+      "notes": [
+        "fingerprint: 80d6d50fe1c8ab45.eea2e0329cab92e8",
+        "2.1 s with nothing new on screen in beat 'factory' (at most 1.8 s): add an action on the phrase being said there",
+        "note: the first figure appears at 31.2 s; one by 9 s",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video vTrM26IWhxc is one: {\"id\": \"vTrM26IWhxc\", \"views\": 276210, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-30T20:36:48.353145+00:00",
+      "finishedAt": "2026-11-30T20:36:48.353145+00:00",
+      "notes": [
+        "11 figures computed from inputs; 11 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-30T20:36:49.576581+00:00",
+      "finishedAt": "2026-11-30T20:39:45.156688+00:00",
+      "notes": [
+        "fingerprint: 1151c2e35cf710ea.eea2e0329cab92e8",
+        "59 s, sky/circuit (preview only)",
+        "note: the first figure appears at 31.2 s; one by 9 s",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video vTrM26IWhxc is one: {\"id\": \"vTrM26IWhxc\", \"views\": 276210, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-30T20:39:53.599022+00:00",
+      "finishedAt": "2026-11-30T20:42:51.471734+00:00",
+      "notes": [
+        "fingerprint: 1151c2e35cf710ea.f979842bda510dd5",
+        "59 s, sky/circuit (preview only)",
+        "note: the first figure appears at 31.2 s; one by 9 s",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video vTrM26IWhxc is one: {\"id\": \"vTrM26IWhxc\", \"views\": 276210, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-11-30T20:45:06.305393+00:00",
+      "finishedAt": "2026-11-30T20:45:06.305393+00:00",
+      "notes": [
+        "Re-check after trims: hook 'Dyson's never does' and loop 'Hair dryer or toothbrush next?' add no claims; factory beat words unchanged (timing only); all facts unchanged and confirmed (V10 125 g and up to 125,000 rpm, so up to 2,083/s by code; 100M motors, one every 2 s, Aug 2025); mechanism correct; disclaimer present"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-11-30T20:48:18.417889+00:00",
+      "finishedAt": "2026-11-30T20:48:18.417889+00:00",
+      "notes": [
+        "[script] 36.5-40 s (speed beat, Speed.tsx): the 125 grams figure (FigLabel3D at [0,0.3,1.05]) sits low on the scale, directly behind the caption line 'just 125 grams' at ~37 s, and the scale's screen it should be on is under the captions and stays empty; at ~37 s the 'Dyson V-Ten motor' tag writes on top of the 'Data: Dyson Singapore · Aug 2025' source line and both are unreadable. Put the weight on the scale's screen raised into the clear middle of the frame (or frame the scale higher) and move the model tag off the source line.",
+        "[script] 2.6-4.5 s (hook, Hook.tsx) and whole video: Dyson is named in the first line but never shown: the 'cordless stick vacuum handle' is a faint translucent tube you cannot recognise as a vacuum, and no still carries Dyson's real mark or a recognisable Dyson stick vacuum (lessons.md #9; check 14: a named thing in the first 20 s as a blank shape). Build a recognisable stick vacuum (handle, cyclone, bin, wand) with the motor visible inside it, and show the Dyson mark (Commons logo or a label on the product).",
+        "[script] 42.5-46 s (payoff, Payoff.tsx): the counter's sub-label 'turns a second, up to' is crossed by the glowing one-second ring and reads backwards; put the label clear of the ring (e.g. 'turns a second') so the 2,083 figure reads on mute."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-30T20:58:22.874726+00:00",
+      "finishedAt": "2026-11-30T20:58:22.874726+00:00",
+      "notes": [
+        "11 figures computed from inputs; 11 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-11-30T20:59:39.581649+00:00",
+      "finishedAt": "2026-11-30T21:02:34.385061+00:00",
+      "notes": [
+        "fingerprint: 04da3ce89dd85c57.2d8631140cb01e1e",
+        "2 of 13 stills are mostly empty background (at 45 s, 55 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: the first figure appears at 31.2 s; one by 9 s",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video vTrM26IWhxc is one: {\"id\": \"vTrM26IWhxc\", \"views\": 276210, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-30T21:02:59.341862+00:00",
+      "finishedAt": "2026-11-30T21:05:56.582258+00:00",
+      "notes": [
+        "fingerprint: 04da3ce89dd85c57.dd1e599b52d2c576",
+        "59 s, sky/circuit (preview only)",
+        "note: the first figure appears at 31.2 s; one by 9 s",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video vTrM26IWhxc is one: {\"id\": \"vTrM26IWhxc\", \"views\": 276210, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-11-30T21:08:06.131214+00:00",
+      "finishedAt": "2026-11-30T21:08:06.131214+00:00",
+      "notes": [
+        "[script] 36.3-39.3 s (speed beat, Speed.tsx FigLabel3D): the moved gram counter now sits top-left exactly where the 'Data: Dyson Singapore · Aug 2025' source line is drawn; from 37.0 s the source line's text runs across the '125' digits ('12Data: Dyson…') so the figure can't be read. The scale's own screen (low, under the captions) is still empty. Put the weight on a thing in the clear middle band (e.g. a raised readout on the scale or a tag on the pan at mid-frame), away from both the source line and the captions.",
+        "[script] 56.5-57.5 s (loop, Loop.tsx): as the camera glides to the old motor, the motor is drawn small and low, right under the caption 'Either way,' (still at 57.0 s); frame it higher, clear of the captions, before the final close-up. Minor: the payoff label 'turns a second, up to' (42.7-46 s) reads backwards; 'turns a second' is enough. Hook (2.7-4.4 s, Dyson wordmark plus vacuum) and payoff ring are now fine."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-30T21:09:13.180920+00:00",
+      "finishedAt": "2026-11-30T21:11:58.692279+00:00",
+      "notes": [
+        "fingerprint: 04da3ce89dd85c57.8f39afec5cddf159",
+        "59 s, sky/circuit (preview only)",
+        "note: the first figure appears at 31.2 s; one by 9 s",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video vTrM26IWhxc is one: {\"id\": \"vTrM26IWhxc\", \"views\": 276210, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-30T21:15:10.487449+00:00",
+      "finishedAt": "2026-11-30T21:17:58.366555+00:00",
+      "notes": [
+        "fingerprint: 04da3ce89dd85c57.63c4fcfbfa065824",
+        "59 s, sky/circuit (preview only)",
+        "note: the first figure appears at 31.2 s; one by 9 s",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video vTrM26IWhxc is one: {\"id\": \"vTrM26IWhxc\", \"views\": 276210, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-11-30T21:19:32.839811+00:00",
+      "finishedAt": "2026-11-30T21:19:32.839811+00:00",
+      "notes": [
+        "Round 3: the 125 g counter rides the motor casing clear of the source line and captions (36.7-39 s); the Dyson wordmark and stick vacuum read in the hook; the payoff label reads 'turns a second'; the loop frames the hair dryer, toothbrush and old motor whole above the captions, then pushes into the opening shot. Places, moving camera and labels on things throughout; layout, craft and audio checks clean; disclaimer in the description.",
+        "fingerprint: 04da3ce89dd85c57.63c4fcfbfa065824"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-30T21:20:57.329451+00:00",
+      "finishedAt": "2026-11-30T22:16:28.483214+00:00",
+      "notes": [
+        "59 s, sky/circuit, peak -1.0 dB, mean -16.5 dB",
+        "note: the first figure appears at 31.2 s; one by 9 s",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video vTrM26IWhxc is one: {\"id\": \"vTrM26IWhxc\", \"views\": 276210, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-11-30T22:19:00.228447+00:00",
+      "finishedAt": "2026-11-30T22:19:00.228447+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261201-21",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261201-21"
+  }
+}
