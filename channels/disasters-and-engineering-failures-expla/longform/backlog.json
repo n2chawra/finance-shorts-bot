@@ -157,6 +157,39 @@
       "status": "open",
       "title": "A long video drawn mostly in 3D takes 3-4 hours to render in the cloud",
       "detail": "Measured on L-20261128-41 (4 cores, swangle software WebGL): a 3D frame costs about 2.7 s with depth of field on and about 1.6 s with it off, whatever the scene's size (a bare workshop beat costs the same as the full fairground); a flat frame costs about 0.25 s. With lesson 6 asking for half the runtime in 3D, an 8-minute video is 3-4 hours of rendering, and Studio had to turn depth of field off after QA. Improver: a cloud render path for the 3D stage (no DOF, cheaper shadows, or rendering the 3D at a lower internal resolution and upscaling), behind a flag, timed on a 120-frame range of a 3D beat."
+    },
+    {
+      "id": "2026-11-30-instrument-every-chapter",
+      "kind": "craft",
+      "where": "script",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-11-30",
+      "status": "open",
+      "title": "Every long-video chapter puts its key figure on a disaster-kit instrument, and the failure chapter runs live telemetry",
+      "detail": "Our last three long videos (Titan L-20261124-41, Colgan L-20261126-41, Fire Ball L-20261128-41) used the kit's instruments once in total: one MissionClock in Colgan, no AltimeterTape, SpeedDial, LoadGauge, WaterLevel or ListAngle. Their figures sat on ReportPage and CauseBoard cards. The references do the opposite: Fault Lines' Learjet (1.94M) spends 171 of 608 s on charts and instruments (an altitude/speed label on the jet, comparison bars, a storm cross-section); Inside Decoded's Learjet Short (1.9M) keeps a telemetry panel (clock, altitude, rate, data source) on screen and flags 'TIME PAUSED' or 'SPEED UP 2x' whenever the story leaves real time. Studio: in every long video, (1) each chapter's headline figure lands on the instrument that measures it (time on MissionClock, height on AltimeterTape, speed on SpeedDial, load on LoadGauge, water on WaterLevel, list on ListAngle), from params.fig, on its spoken word; (2) the failure chapter keeps one instrument cluster on screen and moving with MissionClock's paused/speed flag and the HonestyTag; (3) at least 4 instrument beats per video. Check: count instrument components in remotion/src/videos/<id>/ before render (4+), and compare held-through-chapter retention against the three videos above once views allow."
+    },
+    {
+      "id": "2026-11-30-trace-and-compare-pieces",
+      "kind": "craft",
+      "where": "scene",
+      "route": "template",
+      "priority": "normal",
+      "found": "2026-11-30",
+      "status": "open",
+      "title": "Disaster kit: a TraceChart (a value over time crossing a limit line) and CompareBars (normal vs this case)",
+      "detail": "The kit can show a value now (gauges) but not a value changing over time against its limit, which is the core picture of most of our stories: Mars Climate Orbiter's closest approach falling 226 -> 110 -> 57 km under the 80 km survival line, Ariane 5's horizontal bias crossing the 16-bit ceiling (2^15 - 1, from code) at H0+36.7 s, Texas City's tower level rising past the gauge's top. Fault Lines uses the second shape at 258 s: a small blue square for a normal descent next to a long red bar for this jet, with an 'as reported' chip. Improver: add to remotion/src/disaster/ (1) TraceChart: series from the script's maths (numbers computed in Python), a dashed red limit line with its label from params.fig, the line drawing between two spoken words and turning red where it crosses the limit (reuse the drawing logic of remotion/src/flat/tech/chart.tsx LineChart, which already takes series and endLabel and never computes a figure); (2) CompareBars: two or three bars, normal vs this case, labels and values from params.fig, an optional HonestyTag chip. Both added to DisasterKitDemo and the README table. Done when stills of the demo pass the layout gate and Studio can use them on Ariane 5 or Mars Climate Orbiter."
+    },
+    {
+      "id": "2026-11-30-value-graded-path",
+      "kind": "idea",
+      "where": "scene",
+      "route": "experiment",
+      "priority": "normal",
+      "found": "2026-11-30",
+      "status": "open",
+      "title": "Colour the 3D path or track by the value that killed it (blue -> amber -> red)",
+      "detail": "Inside Decoded's Learjet Short ends on the whole flight path as a colour-graded curtain (blue to orange to red by descent rate) over the terrain, and World explained's version turns the route orange where the descent starts: the chart is drawn on the place itself, so the viewer reads the number without leaving the reconstruction. Improver, behind a flag (e.g. dd-graded-path): let the three kit's path/ribbon and the rail track take a per-point value 0..1 from params and grade it along the kit's stress colours (grey -> amber -> red, as Elevation's stress already does), revealed as the vehicle moves. Judge as a look challenger on held after the hook, or on the next two long videos' chapter retention."
     }
   ]
 }
