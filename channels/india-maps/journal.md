@@ -4,3 +4,4 @@
 2026-11-27 acted: started weekly-loop cycle 1, im-claim-hook (a claim on the lit map as the first line, against the title's question; stayed to watch; the title keeps its question), the top first-second challenger, because none was running and the channel makes 2 Shorts a day. Re-check 2026-12-04 (8 a side at 2 a day; extend to 2026-12-11).
 2026-11-28 waited: cycle 1 im-claim-hook on day 1, 0 of 8 a side; no owner notes. Re-check 2026-12-04.
 2026-11-29 waited: cycle 1 im-claim-hook on day 2 of 7, 0 of 8 a side with data; no owner notes; proposal im-format-nature-on-map (template, normal) waits behind the running test. Re-check 2026-12-04.
+2026-11-30 waited: im-claim-hook 0 of 8 a side (day 3 of 7), no owner notes. Re-check 2026-12-03.

@@ -53,6 +53,18 @@
    "action": "fixed",
    "note": "New map piece MapWater: a flood now rolls in from where the water enters as a wavy front with a moving foam line and spray, a lighter shallow band, ripples drifting on the deep water and waves lapping the new shore; the director must use it for any flood or sea and never a flat shape that scales up.",
    "commit": "989b4a9"
+  },
+  {
+   "id": "cmx2rasw00001l009lh6m63ce",
+   "action": "fixed",
+   "note": "The flat kit now has proper nature and weather pieces (remotion/src/flat/nature.tsx): gulls with bodies and wings that flap, glide and fold to land, plants that grow and unfurl leaves, grass, storm clouds with rain and lightning, waves that swell, curl and crash with spray, and cliff chunks that fall and splash; the director must use them and QA rejects a stroke-bird, ball-plant or ball-storm.",
+   "commit": "f185235"
+  },
+  {
+   "id": "cmx2r70m10001jq09xz29frqq",
+   "action": "fixed",
+   "note": "The person a line is about is now at least a fifth of the frame's height in a Short (about 400 px, 250+ in a close shot) and the camera goes in on them; only crowds or soldiers behind them stay small. The director rule says so and QA rejects a speck-sized figure.",
+   "commit": "f185235"
   }
  ]
 }
