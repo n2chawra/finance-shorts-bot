@@ -1,0 +1,632 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 23436,
+ "story": "india_and_world",
+ "shape": "the-crossing",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "sky",
+  "genre": "tanpura",
+  "key": "E",
+  "bpm": 100,
+  "look": {
+   "stage": "space",
+   "header": "neon",
+   "holder": "phone",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "Aapka state line ke upar ya neeche? Comment",
+ "feed_id": "2026-11-30-tropic-eight-states",
+ "facts": [
+  {
+   "label": "Indian states the Tropic of Cancer passes through",
+   "value": 8,
+   "unit": "count",
+   "as_of": "2026-11-30",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tropic_of_Cancer",
+   "fixed": true
+  },
+  {
+   "label": "Of those, states east of Bangladesh",
+   "value": 2,
+   "unit": "count",
+   "as_of": "2026-11-30",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tropic_of_Cancer",
+   "fixed": true
+  },
+  {
+   "label": "States of India",
+   "value": 28,
+   "unit": "count",
+   "as_of": "2026-11-30",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/States_and_union_territories_of_India",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "turn",
+  "sec": 3.5,
+  "words": "Line *wapas* aayi",
+  "figure": "{fact2}",
+  "tag": "Karka rekha",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "no covers of this topic fetched in this run (no browser); our own frame of the line coming back from Bangladesh into Tripura and Mizoram"
+ },
+ "narrator": "hm_omega",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "transition": "cut",
+   "say": "कर्क रेखा भारत के कितने स्टेट से गुज़रती है?",
+   "events": {
+    "kark": {
+     "word": "कर्क"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "kitne": {
+     "word": "कितने"
+    },
+    "guzarti": {
+     "word": "गुज़रती"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "all of India from above, the Arabian Sea on the left where a bright dashed line comes in",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "guzarti",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "kark",
+      "what": "the dashed red line, labelled कर्क रेखा, is already running in from the sea and grows"
+     },
+     {
+      "at": "bharat",
+      "what": "India's outline traces bright"
+     },
+     {
+      "at": "kitne",
+      "what": "a counter badge with a question mark pops in the top corner"
+     },
+     {
+      "at": "guzarti",
+      "what": "the line touches Gujarat's coast as the camera pushes toward the west"
+     }
+    ],
+    "things": [
+     "india map",
+     "tropic line",
+     "line label",
+     "counter badge"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "kark"
+    }
+   ]
+  },
+  {
+   "id": "gujarat",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "transition": "match",
+   "say": "भारत के {fact3} स्टेट्स में से, ये सबसे पहले छूती है गुजरात को।",
+   "events": {
+    "bharat": {
+     "word": "भारत"
+    },
+    "states": {
+     "word": "स्टेट्स"
+    },
+    "pehle": {
+     "word": "पहले"
+    },
+    "gujarat": {
+     "word": "गुजरात"
+    }
+   },
+   "params": {
+    "component": "Gujarat",
+    "place": "the west coast, Gujarat where the line comes ashore from the Arabian Sea",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "gujarat",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bharat",
+      "what": "every state flashes a faint outline"
+     },
+     {
+      "at": "states",
+      "what": "a board with the count of India's states drops in the top corner"
+     },
+     {
+      "at": "pehle",
+      "what": "the line runs over the Gulf of Kutch onto the land"
+     },
+     {
+      "at": "gujarat",
+      "what": "Gujarat paints from where the line touches, its tag pops, the camera pushes in"
+     }
+    ],
+    "things": [
+     "states board",
+     "tropic line",
+     "gujarat",
+     "name tag"
+    ],
+    "fig": {
+     "states": "{fact3}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "gujarat"
+    }
+   ]
+  },
+  {
+   "id": "middle",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "transition": "match",
+   "say": "फिर राजस्थान का दक्षिणी कोना, फिर मध्य प्रदेश, और फिर छत्तीसगढ़।",
+   "events": {
+    "phir": {
+     "word": "फिर"
+    },
+    "rajasthan": {
+     "word": "राजस्थान"
+    },
+    "mp": {
+     "word": "मध्य"
+    },
+    "cg": {
+     "word": "छत्तीसगढ़।"
+    }
+   },
+   "params": {
+    "component": "Middle",
+    "place": "the heart of India, the line racing east over Rajasthan's south, Madhya Pradesh and Chhattisgarh",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "phir",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "phir",
+      "what": "the camera follows the line east"
+     },
+     {
+      "at": "rajasthan",
+      "what": "Rajasthan paints from the line, its tag pops"
+     },
+     {
+      "at": "mp",
+      "what": "Madhya Pradesh paints, its tag pops"
+     },
+     {
+      "at": "cg",
+      "what": "Chhattisgarh paints, its tag pops"
+     }
+    ],
+    "things": [
+     "tropic line",
+     "rajasthan",
+     "madhya pradesh",
+     "chhattisgarh",
+     "name tags"
+    ],
+    "fig": {}
+   },
+   "sfx": []
+  },
+  {
+   "id": "east",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "transition": "match",
+   "say": "फिर झारखंड और पश्चिम बंगाल। और फिर?",
+   "events": {
+    "jh": {
+     "word": "झारखंड"
+    },
+    "wb": {
+     "word": "पश्चिम"
+    },
+    "aur": {
+     "word": "और"
+    },
+    "phir2": {
+     "word": "फिर?"
+    }
+   },
+   "params": {
+    "component": "East",
+    "place": "the east, Jharkhand's plateau and West Bengal down to the Bengal delta",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "wb",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "jh",
+      "what": "Jharkhand paints, its tag pops"
+     },
+     {
+      "at": "wb",
+      "what": "West Bengal paints as the camera pushes in on the delta"
+     },
+     {
+      "at": "aur",
+      "what": "the line's head blinks at West Bengal's eastern border"
+     },
+     {
+      "at": "phir2",
+      "what": "a question mark pops beyond the border"
+     }
+    ],
+    "things": [
+     "tropic line",
+     "jharkhand",
+     "west bengal",
+     "question mark"
+    ],
+    "fig": {}
+   },
+   "sfx": []
+  },
+  {
+   "id": "leaves",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "transition": "match",
+   "say": "यहाँ लाइन भारत छोड़कर पड़ोसी देश बांग्लादेश में चली जाती है। तो क्या सफ़र यहीं खत्म?",
+   "events": {
+    "yahan": {
+     "word": "यहाँ"
+    },
+    "chhodkar": {
+     "word": "छोड़कर"
+    },
+    "bangladesh": {
+     "word": "बांग्लादेश"
+    },
+    "chali": {
+     "word": "चली"
+    },
+    "khatm": {
+     "word": "खत्म?"
+    }
+   },
+   "params": {
+    "component": "Leaves",
+    "place": "the border with Bangladesh, the line crossing out of India",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "bangladesh",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "yahan",
+      "what": "the line's head reaches India's border"
+     },
+     {
+      "at": "chhodkar",
+      "what": "the line crosses the border with a flash"
+     },
+     {
+      "at": "bangladesh",
+      "what": "Bangladesh lights with its flag inside it"
+     },
+     {
+      "at": "chali",
+      "what": "the line runs across Bangladesh"
+     },
+     {
+      "at": "khatm",
+      "what": "an end flag starts to rise at the far side, then wobbles"
+     }
+    ],
+    "things": [
+     "border",
+     "tropic line",
+     "bangladesh with flag",
+     "end flag"
+    ],
+    "fig": {}
+   },
+   "sfx": []
+  },
+  {
+   "id": "turn",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "transition": "match",
+   "say": "नहीं। बांग्लादेश के पार ये फिर भारत में आती है, {fact2} और स्टेट्स में: त्रिपुरा और मिज़ोरम।",
+   "events": {
+    "nahin": {
+     "word": "नहीं।"
+    },
+    "paar": {
+     "word": "पार"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "states": {
+     "word": "स्टेट्स"
+    },
+    "tripura": {
+     "word": "त्रिपुरा"
+    },
+    "mizoram": {
+     "word": "मिज़ोरम।"
+    }
+   },
+   "params": {
+    "component": "Turn",
+    "place": "the north-east hills beyond Bangladesh, Tripura and Mizoram",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "tripura",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "nahin",
+      "what": "the end flag snaps down"
+     },
+     {
+      "at": "paar",
+      "what": "the line runs out of Bangladesh's east"
+     },
+     {
+      "at": "bharat",
+      "what": "India's border flashes as the line comes back in"
+     },
+     {
+      "at": "states",
+      "what": "a small count tag pops by the two states"
+     },
+     {
+      "at": "tripura",
+      "what": "Tripura paints, its tag pops"
+     },
+     {
+      "at": "mizoram",
+      "what": "Mizoram paints, its tag pops"
+     }
+    ],
+    "things": [
+     "tropic line",
+     "bangladesh",
+     "tripura",
+     "mizoram",
+     "count tag"
+    ],
+    "fig": {
+     "east": "{fact2}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "tripura"
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "transition": "match",
+   "say": "कुल {fact1} स्टेट, और बीच में एक पूरा देश।",
+   "events": {
+    "kul": {
+     "word": "कुल"
+    },
+    "state": {
+     "word": "स्टेट,"
+    },
+    "beech": {
+     "word": "बीच"
+    },
+    "desh": {
+     "word": "देश।"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": "all of India pulled back, the eight painted states on the line",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "kul",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "kul",
+      "what": "the camera pulls back and the painted states lift one after another"
+     },
+     {
+      "at": "state",
+      "what": "a big counter board stamps on with the count"
+     },
+     {
+      "at": "beech",
+      "what": "Bangladesh pulses between the painted states"
+     },
+     {
+      "at": "desh",
+      "what": "a ring circles Bangladesh"
+     }
+    ],
+    "things": [
+     "eight states",
+     "counter board",
+     "bangladesh",
+     "ring"
+    ],
+    "fig": {
+     "count": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "state"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "transition": "match",
+   "say": "आपका स्टेट लाइन के ऊपर या नीचे? कमेंट कीजिए। और बताइए,",
+   "events": {
+    "aapka": {
+     "word": "आपका"
+    },
+    "upar": {
+     "word": "ऊपर"
+    },
+    "neeche": {
+     "word": "नीचे?"
+    },
+    "comment": {
+     "word": "कमेंट"
+    },
+    "bataiye": {
+     "word": "बताइए,"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "all of India split by the line, north above and south below, then back to the hook",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "bataiye",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aapka",
+      "what": "the states fade back to paper"
+     },
+     {
+      "at": "upar",
+      "what": "an up arrow pops over the north"
+     },
+     {
+      "at": "neeche",
+      "what": "a down arrow pops over the south"
+     },
+     {
+      "at": "comment",
+      "what": "a comment bubble pops"
+     },
+     {
+      "at": "bataiye",
+      "what": "the line shrinks back to the sea, as in the first frame"
+     }
+    ],
+    "things": [
+     "india map",
+     "tropic line",
+     "up arrow",
+     "down arrow",
+     "comment bubble"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "comment"
+    }
+   ]
+  }
+ ]
+}
