@@ -1,0 +1,721 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 46108,
+ "story": "why_shaped",
+ "shape": "fail-then-fix",
+ "currency": "INR",
+ "style": {
+  "palette": "sky",
+  "genre": "acoustic",
+  "key": "G",
+  "bpm": 96,
+  "look": {
+   "stage": "field",
+   "header": "strip",
+   "holder": "sign",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "30-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "secret",
+ "cta": "Toy train or metro: which machine should we open next?",
+ "feed_id": "2026-11-30-nilgiri-rack",
+ "facts": [
+  {
+   "label": "Maximum gradient of the line, in percent",
+   "value": 8.33,
+   "unit": "percent",
+   "as_of": "2026-11-30",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Nilgiri_Mountain_Railway",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 3.0,
+  "words": "Why a *toothed* rail?",
+  "tag": "Nilgiri",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "BDzjNVrfBN8",
+    "views": 5500178,
+    "what": "the train big on its track in 3D, a few words over it"
+   }
+  ],
+  "pattern": "the reference sells the machine itself big in its place; ours keeps the toy train and the toothed rail big in the tea hills with three words"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "ऊटी की ट्रेन की पटरी के बीच, ये दाँतों वाली पटरी क्यों?",
+   "events": {
+    "ऊटी": {
+     "word": "ऊटी"
+    },
+    "ट्रेन": {
+     "word": "ट्रेन"
+    },
+    "पटरी": {
+     "word": "पटरी"
+    },
+    "बीच": {
+     "word": "बीच"
+    },
+    "दाँतों": {
+     "word": "दाँतों"
+    },
+    "क्यों": {
+     "word": "क्यों"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "a steep metre-gauge track through green Nilgiri tea gardens on a misty morning, the blue toy train climbing toward the camera",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "बीच",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ऊटी",
+      "what": "the blue and cream toy train already climbs toward the camera through the tea gardens, steam puffing"
+     },
+     {
+      "at": "ट्रेन",
+      "what": "the camera glides down low between the rails"
+     },
+     {
+      "at": "बीच",
+      "what": "the camera settles on the toothed middle rail between the running rails"
+     },
+     {
+      "at": "दाँतों",
+      "what": "sunlight runs along the teeth of the rack bars as the camera follows them up the slope"
+     },
+     {
+      "at": "क्यों",
+      "what": "the train's buffer beam rises into the top of the frame above the rack"
+     }
+    ],
+    "things": [
+     "blue and cream Nilgiri toy train",
+     "steam engine",
+     "toothed rack rail",
+     "tea bushes on the slope",
+     "eucalyptus trees"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "clatter",
+     "at": "ट्रेन"
+    }
+   ]
+  },
+  {
+   "id": "grade",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "यहाँ चढ़ाई {fact1} तक है।",
+   "events": {
+    "यहाँ": {
+     "word": "यहाँ"
+    },
+    "चढ़ाई": {
+     "word": "चढ़ाई"
+    },
+    "तक": {
+     "word": "तक"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Grade",
+    "place": "the hillside track seen side-on across the valley, a gradient post beside the line",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "तक",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "यहाँ",
+      "what": "the camera swings across the valley: the track climbs steeply across the hillside, the train coming up it"
+     },
+     {
+      "at": "चढ़ाई",
+      "what": "a white gradient post beside the track turns into view as a level line runs out from the rail, the slope opening above it"
+     },
+     {
+      "at": "तक",
+      "what": "the gradient figure is painted on across the post's arm"
+     }
+    ],
+    "things": [
+     "steep hillside track",
+     "gradient post with the figure",
+     "valley mist",
+     "level line against the slope"
+    ],
+    "fig": {
+     "grade": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "तक"
+    }
+   ]
+  },
+  {
+   "id": "steep",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "इतनी खड़ी, कि चिकने स्टील के पहिये पटरी पर फिसल जाते हैं।",
+   "events": {
+    "इतनी": {
+     "word": "इतनी"
+    },
+    "चिकने": {
+     "word": "चिकने"
+    },
+    "स्टील": {
+     "word": "स्टील"
+    },
+    "पहिये": {
+     "word": "पहिये"
+    },
+    "फिसल": {
+     "word": "फिसल"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Steep",
+    "place": "close on the engine's smooth wheel on a stretch of bare hillside track without the middle rail",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "स्टील",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "इतनी",
+      "what": "the middle rail fades out of the track: only the two bare rails are left"
+     },
+     {
+      "at": "चिकने",
+      "what": "the camera drops toward the engine's smooth wheels"
+     },
+     {
+      "at": "स्टील",
+      "what": "close on one shiny steel wheel on the shiny rail"
+     },
+     {
+      "at": "पहिये",
+      "what": "the wheel turns hard"
+     },
+     {
+      "at": "फिसल",
+      "what": "the wheel spins in place, sparks flick off the rail, the engine does not move up"
+     }
+    ],
+    "things": [
+     "steep hillside track without rack",
+     "smooth steel wheel",
+     "steel rail",
+     "sparks at the contact"
+    ],
+    "shows": "the engine's smooth wheel spins fast on the bare steel rail while the engine itself makes no headway up the slope"
+   },
+   "sfx": [
+    {
+     "kind": "creak",
+     "at": "फिसल"
+    }
+   ]
+  },
+  {
+   "id": "slip",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "पकड़ नहीं बनती, और पूरी ट्रेन पीछे लुढ़कने लगती है।",
+   "events": {
+    "पकड़": {
+     "word": "पकड़"
+    },
+    "पूरी": {
+     "word": "पूरी"
+    },
+    "ट्रेन": {
+     "word": "ट्रेन"
+    },
+    "पीछे": {
+     "word": "पीछे"
+    },
+    "लुढ़कने": {
+     "word": "लुढ़कने"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Slip",
+    "place": "pulled back on the bare hillside track, the whole little train on the slope",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "पीछे",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पकड़",
+      "what": "the wheel keeps spinning, a smear of sparks behind it"
+     },
+     {
+      "at": "पूरी",
+      "what": "the camera pulls back to the engine and its coaches on the slope"
+     },
+     {
+      "at": "ट्रेन",
+      "what": "the coaches strain on their couplings"
+     },
+     {
+      "at": "पीछे",
+      "what": "the whole train starts to slide back down the hill"
+     },
+     {
+      "at": "लुढ़कने",
+      "what": "the train rolls faster downhill past the camera, wheels still spinning"
+     }
+    ],
+    "things": [
+     "the toy train on the bare slope",
+     "spinning wheels",
+     "sparks"
+    ],
+    "shows": "the wheels keep spinning forward but the whole train slides backward down the steep bare track"
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "लुढ़कने"
+    }
+   ]
+  },
+  {
+   "id": "pinion",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "इसलिए इंजन के नीचे लगा है एक दाँतेदार पहिया, पिनियन।",
+   "events": {
+    "इसलिए": {
+     "word": "इसलिए"
+    },
+    "इंजन": {
+     "word": "इंजन"
+    },
+    "नीचे": {
+     "word": "नीचे"
+    },
+    "दाँतेदार": {
+     "word": "दाँतेदार"
+    },
+    "पहिया": {
+     "word": "पहिया"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Pinion",
+    "place": "under the steam engine on the real rack track, its frame cut open between the wheels",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "दाँतेदार",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "इसलिए",
+      "what": "the scene cuts back to the real track with the toothed middle rail"
+     },
+     {
+      "at": "इंजन",
+      "what": "the engine's side frame turns to a cut-open section"
+     },
+     {
+      "at": "नीचे",
+      "what": "the camera dips under the engine between its wheels"
+     },
+     {
+      "at": "दाँतेदार",
+      "what": "the toothed wheel, two discs on one axle, lights warm as it turns"
+     },
+     {
+      "at": "पहिया",
+      "what": "the toothed wheel turns and its teeth glint just above the rack"
+     }
+    ],
+    "things": [
+     "steam engine cut open",
+     "driving wheels",
+     "toothed pinion wheel on its axle",
+     "rack rail"
+    ],
+    "shows": "under the cut-open engine the toothed pinion wheel turns on its axle just above the toothed rail"
+   },
+   "sfx": [
+    {
+     "kind": "clink",
+     "at": "दाँतेदार"
+    }
+   ]
+  },
+  {
+   "id": "mesh",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "इसके दाँत, बीच वाली रैक पटरी में एक-एक करके फँसते हैं।",
+   "events": {
+    "दाँत": {
+     "word": "दाँत"
+    },
+    "रैक": {
+     "word": "रैक"
+    },
+    "पटरी": {
+     "word": "पटरी"
+    },
+    "फँसते": {
+     "word": "फँसते"
+    },
+    "करके": {
+     "word": "करके"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Mesh",
+    "place": "extreme close on the pinion meeting the rack bars, side-on at rail level",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "फँसते",
+      "size": "extreme"
+     }
+    ],
+    "moments": [
+     {
+      "at": "दाँत",
+      "what": "the pinion's teeth come round toward the rack"
+     },
+     {
+      "at": "रैक",
+      "what": "the two rack bars' staggered teeth line up under it"
+     },
+     {
+      "at": "पटरी",
+      "what": "the camera slides along the rack bar"
+     },
+     {
+      "at": "करके",
+      "what": "one tooth drops into a gap, then the next"
+     },
+     {
+      "at": "फँसते",
+      "what": "the camera pushes in as a tooth locks into a gap with a small clunk"
+     }
+    ],
+    "things": [
+     "pinion teeth",
+     "two staggered rack bars",
+     "tooth sitting in a gap"
+    ],
+    "shows": "each tooth of the turning pinion drops into the next gap of the rack bar, one after another"
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "एक_एक"
+    },
+    {
+     "kind": "clink",
+     "at": "फँसते"
+    }
+   ]
+  },
+  {
+   "id": "climb",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "इंजन पिनियन घुमाता है, और ट्रेन दाँत-दर-दाँत ऊपर चढ़ती है।",
+   "events": {
+    "इंजन": {
+     "word": "इंजन"
+    },
+    "घुमाता": {
+     "word": "घुमाता"
+    },
+    "ट्रेन": {
+     "word": "ट्रेन"
+    },
+    "चढ़ती": {
+     "word": "चढ़ती"
+    },
+    "ऊपर": {
+     "word": "ऊपर"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Climb",
+    "place": "beside the engine on the rack track, the cut-open frame showing the pinion as the train climbs",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "ट्रेन",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "इंजन",
+      "what": "the engine's piston rod pushes, driving the pinion's axle"
+     },
+     {
+      "at": "घुमाता",
+      "what": "the pinion turns faster"
+     },
+     {
+      "at": "ट्रेन",
+      "what": "the camera pulls out to the engine climbing"
+     },
+     {
+      "at": "ऊपर",
+      "what": "the engine climbs the slope as the pinion walks along the rack teeth"
+     },
+     {
+      "at": "चढ़ती",
+      "what": "the engine and the first coach climb past the camera up the hill"
+     }
+    ],
+    "things": [
+     "steam engine climbing",
+     "piston rod",
+     "pinion walking along the rack",
+     "rack rail on the slope"
+    ],
+    "shows": "the piston rod drives the pinion, the pinion turns along the rack teeth and the engine climbs the slope with it"
+   },
+   "sfx": [
+    {
+     "kind": "clatter",
+     "at": "चढ़ती"
+    }
+   ]
+  },
+  {
+   "id": "push",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "और इंजन आगे नहीं, सबसे नीचे लगता है, डिब्बों को धकेलता हुआ।",
+   "events": {
+    "इंजन": {
+     "word": "इंजन"
+    },
+    "आगे": {
+     "word": "आगे"
+    },
+    "नीचे": {
+     "word": "नीचे"
+    },
+    "डिब्बों": {
+     "word": "डिब्बों"
+    },
+    "धकेलता": {
+     "word": "धकेलता"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Push",
+    "place": "a wide view across the valley of the whole train on the hillside, the engine at the bottom end",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "डिब्बों",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "इंजन",
+      "what": "wide across the valley, the whole train on the slope"
+     },
+     {
+      "at": "आगे",
+      "what": "the camera glides past the front coach: no engine there"
+     },
+     {
+      "at": "नीचे",
+      "what": "the camera arrives at the downhill end: the engine is at the back"
+     },
+     {
+      "at": "डिब्बों",
+      "what": "the coaches ahead of the engine climb in a line"
+     },
+     {
+      "at": "धकेलता",
+      "what": "the engine's buffers press the last coach and the line moves up"
+     }
+    ],
+    "things": [
+     "whole toy train on the hillside",
+     "engine at the downhill end",
+     "blue coaches ahead of it",
+     "Nilgiri valley in mist"
+    ],
+    "shows": "the engine at the bottom end presses against the coaches above it and pushes the whole line up the hill"
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "धकेलता"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "ताकि डिब्बे इंजन के ऊपर रहें, और इंजन उन्हें थामे रखे।",
+   "events": {
+    "डिब्बे": {
+     "word": "डिब्बे"
+    },
+    "इंजन": {
+     "word": "इंजन"
+    },
+    "थामे": {
+     "word": "थामे"
+    },
+    "ऊपर": {
+     "word": "ऊपर"
+    },
+    "उन्हें": {
+     "word": "उन्हें"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": "back low on the rack track in the tea gardens, the train climbing toward the camera as in the first frame",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "थामे",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "डिब्बे",
+      "what": "close on the engine's buffers pressed against the last coach"
+     },
+     {
+      "at": "ऊपर",
+      "what": "the camera glides up along the coaches above the engine, steam rolling back over them"
+     },
+     {
+      "at": "इंजन",
+      "what": "back on the buffers, still pressed as the line climbs"
+     },
+     {
+      "at": "उन्हें",
+      "what": "the camera starts to rise above the buffers"
+     },
+     {
+      "at": "थामे",
+      "what": "the camera rises and swings back up the line to the first frame's view, the train climbing toward it"
+     }
+    ],
+    "things": [
+     "engine buffers",
+     "last coach",
+     "coaches above the engine",
+     "rack rail",
+     "tea gardens"
+    ],
+    "shows": "the engine's buffers stay pressed against the coach above it as the whole line climbs, with only track below the engine"
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "थाम"
+    }
+   ]
+  }
+ ],
+ "narrator": "hm_omega"
+}
