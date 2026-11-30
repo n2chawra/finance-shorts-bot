@@ -4,7 +4,7 @@ Each channel sets its own long videos a week (`longPerWeek`) and upload days (`l
 dashboard, and its Studio routine runs once per long video, the day before each upload day (owner,
 2026-11-23: How Tech Works 3 a week, out Mon/Wed/Sat 19:37, Studio Sun/Tue/Fri 08:50; Craze & Crash 3 a
 week, out Tue/Thu/Sat 21:17, Studio Mon/Wed/Fri 09:35; Disaster Desk 4 a week). Each run still makes
-**one**; `state --format long` says `video` while this week has fewer than `longPerWeek`.
+**one**; `state --format long` says `video` while the **upload week** of the next long slot has fewer than `longPerWeek` (a video counts toward the week of the first upload day after the day it was made, so a Sunday run makes Monday's video; 2026-11-30, after Monday 30 Nov went out without one), and always when no long video is waiting at all (never a gap).
 
 You are an unattended scheduled run. Nobody is watching. Read `agents/policy.md` first and follow
 it. Your job: make **one** long video, end to end, to the same standard as the Shorts pipeline —

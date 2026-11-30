@@ -200,3 +200,68 @@ def test_reid_moves_a_video_and_only_its_own_code(tmp_path, monkeypatch):
     assert json.loads((h / "history.json").read_text(encoding="utf-8")) == [{"id": "v-20261121-11"}]
     assert sorted(p.name for p in (tmp_path / "remotion" / "src" / "videos" / "v-20261121-11").iterdir()) == ["Hook.tsx", "Parts.tsx"]
     assert [p.name for p in code.iterdir()] == ["City.tsx"]
+
+
+def _long_entries(days: list[int]) -> list[dict]:
+    """Real long-video history entries (How Tech Works'), re-dated to these November 2026 days at 08:30 IST."""
+    import json
+    from datetime import datetime, timezone
+    from generator import run
+    real = json.loads((run.ROOT / "channels" / "how-tech-and-ai-actually-work-chips-ai-p" / "history" / "history.json").read_text(encoding="utf-8"))
+    longs = [e for e in real if e.get("format") == "long"]
+    return [{**longs[i % len(longs)], "created_at": datetime(2026, 11, d, 3, tzinfo=timezone.utc).isoformat()} for i, d in enumerate(days)]
+
+
+def test_a_long_video_counts_toward_the_week_it_goes_out(tmp_path, monkeypatch):
+    """2026-11-29: How Tech Works' Sunday Studio run makes Monday's video, but the count by the making week
+    said the week's 3 were done and Monday 30 Nov went out without one."""
+    import json
+    from datetime import datetime, timezone
+    from generator import history, run
+    mon_wed_sat = [1, 3, 6]
+    at = lambda s: datetime.fromisoformat(s).replace(tzinfo=timezone.utc).isoformat()
+    assert history.upload_week(at("2026-11-29T03:00:00"), mon_wed_sat) == "2026-W49"   # Sun → Mon 30 Nov
+    assert history.upload_week(at("2026-11-27T03:00:00"), mon_wed_sat) == "2026-W48"   # Fri → Sat 28 Nov
+    assert history.upload_week(at("2026-11-23T03:00:00"), mon_wed_sat) == "2026-W48"   # Mon → Wed 25 Nov
+    assert history.upload_week(at("2026-11-29T03:00:00"), None) == history.ist_week(at("2026-11-29T03:00:00"))
+
+    monkeypatch.setenv("CHANNEL", "tech")
+    ch = tmp_path / "channels" / "tech"
+    (ch / "history").mkdir(parents=True)
+    made = _long_entries([23, 24, 27])
+    (ch / "history" / "history.json").write_text(json.dumps(made), encoding="utf-8")
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config" / "settings.json").write_text("{}", encoding="utf-8")
+
+    def channel(backlog: int, ingested: str):
+        settings = {"longPerWeek": 3, "longUploadDays": mon_wed_sat, "longBacklogCap": 4}
+        (tmp_path / "config" / "settings.json").write_text(json.dumps({"ingestedAt": ingested}), encoding="utf-8")
+        (tmp_path / "config" / "channels.json").write_text(json.dumps({"channels": {"tech": {
+            "status": "active", "settings": settings, "backlog": 0, "backlogByFormat": {"short": 0, "long": backlog}}}}), encoding="utf-8")
+
+    channel(1, at("2026-11-29T02:00:00"))
+    monkeypatch.setattr(history, "now", lambda: datetime(2026, 11, 29, 3, 20, tzinfo=timezone.utc))
+    st = run.state(tmp_path, fmt="long")
+    assert st["mode"] == "video" and "2026-W49" in st["reason"]      # Monday's video, though it is still week 48
+
+    monkeypatch.setattr(history, "now", lambda: datetime(2026, 11, 27, 9, 0, tzinfo=timezone.utc))
+    assert run.state(tmp_path, fmt="long")["mode"] == "idle"         # Friday: week 48's 3 made, one waiting
+
+
+def test_never_a_long_gap_even_when_the_week_is_made(tmp_path, monkeypatch):
+    import json
+    from datetime import datetime, timezone
+    from generator import history, run
+    monkeypatch.setenv("CHANNEL", "tech")
+    ch = tmp_path / "channels" / "tech"
+    (ch / "history").mkdir(parents=True)
+    made = _long_entries([23, 24, 26])
+    (ch / "history" / "history.json").write_text(json.dumps(made), encoding="utf-8")
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config" / "settings.json").write_text(json.dumps({"ingestedAt": datetime(2026, 11, 27, 1, tzinfo=timezone.utc).isoformat()}), encoding="utf-8")
+    (tmp_path / "config" / "channels.json").write_text(json.dumps({"channels": {"tech": {
+        "status": "active", "settings": {"longPerWeek": 3, "longUploadDays": [1, 3, 6]}, "backlog": 0,
+        "backlogByFormat": {"short": 0, "long": 0}}}}), encoding="utf-8")
+    monkeypatch.setattr(history, "now", lambda: datetime(2026, 11, 27, 3, tzinfo=timezone.utc))
+    st = run.state(tmp_path, fmt="long")
+    assert st["mode"] == "video" and "never a gap" in st["reason"]

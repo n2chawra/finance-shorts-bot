@@ -18,7 +18,7 @@ DEFAULTS: dict = {
     "lengthMaxSec": 35,
     "longLengthMinSec": 300,      # long-form 5-6 min since 2026-11-04: the full story of a winning Short
     "longLengthMaxSec": 400,      # (7-10 min generic topics got 1-11 views on a Shorts-only audience)
-    "longPerWeek": 0,             # long videos to make per IST week (0 pauses long-form)
+    "longPerWeek": 0,             # long videos per upload week (history.upload_week; 0 pauses long-form)
     "longBacklogCap": 4,
     "disclaimer": "Illustrative only. Not financial advice.",
     "dailyVideoTarget": 3,        # Shorts to ship per IST day (3; 2 during the 48-hour test); then runs idle

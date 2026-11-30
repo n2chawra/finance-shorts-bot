@@ -196,8 +196,10 @@ def state(root: Path = ROOT, fmt: str = "short") -> dict:
     n_templates = len(TEMPLATES)
     room = n_templates < tw["maxTemplates"]
 
-    week = history.ist_week(history.now().isoformat())
-    made_week = sum(1 for e in entries if history.ist_week(e["created_at"]) == week)
+    # long videos count toward the week they go out in (history.upload_week), Shorts' weekly figure as before
+    upload_days = settings.get("longUploadDays") if fmt == "long" else None
+    week = history.upload_week(history.now().isoformat(), upload_days)
+    made_week = sum(1 for e in entries if history.upload_week(e["created_at"], upload_days) == week)
     per_week, long_cap = settings["longPerWeek"], settings["longBacklogCap"]
     sample = settings.get("channelStatus") == "setup"
     if sample:
@@ -224,7 +226,11 @@ def state(root: Path = ROOT, fmt: str = "short") -> dict:
         elif backlog >= long_cap:
             mode, why = "idle", f"{backlog} long videos are already waiting (cap {long_cap})"
         elif made_week < per_week:
-            mode, why = "video", f"{made_week} of {per_week} long videos made this week ({week}); backlog {backlog}"
+            mode, why = "video", f"{made_week} of {per_week} long videos made for the upload week {week}; backlog {backlog}"
+        elif backlog == 0:
+            # never a gap (CLAUDE.md): nothing is waiting for the next long slot, so make one even when the
+            # week's count is reached (Studio runs only the day before an upload day, so this can't run away)
+            mode, why = "video", f"no long video is waiting for the next slot (the {per_week} of {week} are made): never a gap"
         else:
             mode, why = "idle", f"this week's {per_week} long videos are made"
     elif full:
