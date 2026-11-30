@@ -15,8 +15,9 @@
       "kind": "look",
       "area": "sound",
       "test": "the bed ~36 dB under the voice against the champion's ~32 dB",
-      "why": "the references span 22 dB (KFC) to 36.5 dB (Labubu, Company Man ~36); 32 is a midpoint, not a measurement of what holds viewers",
-      "from": "research 2026-11-19"
+      "why": "the references span 22 dB (KFC) to 36.5 dB (Labubu, Company Man ~36); 32 is a midpoint, not a measurement of what holds viewers; research 2026-12-01: every Short we have shipped measures 17.4-18.3 dB music under voice (manifest audio.music_under_voice_db, n=24), so the '~32 dB' in the test is a different measure from what our mix reports: set the challenger as about 6 dB quieter bed under speech than the champion, measured the same way. Our music genres don't separate the bed's effect: ledger 44.7% stayed to watch (n=8) vs dossier 36.2% (n=7), but dossier carried 3 of our 4 shock_number hooks (12.9-35.1%), so it is the hook, not the music",
+      "from": "research 2026-11-19",
+      "metric": "heldAfterHook"
     },
     {
       "id": "doc-title-no-figure",
