@@ -117,7 +117,7 @@ export default function CalendarPage() {
         </div>
       </PageHeader>
 
-      <div data-testid="month-views" className="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div data-testid="month-views" className="mb-5 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <Stat label={`Views · ${monthName}`} icon={Eye} accent="sky" value={fmtNum(monthViews)} sub={`${fmtNum(monthLikes)} likes · lifetime, videos published this month`} />
         <Stat label={`Subscribers · ${monthName}`} icon={UserPlus} accent="grape" value={plus(monthSubs)} sub="gained from this month's videos (Analytics, 2–3 days behind)" />
         <Stat label="Videos published" icon={Upload} accent="mint" value={String(monthVideos)} sub={monthVideos ? `${fmtCompact(monthViews / monthVideos)} views each on average` : "none yet this month"} />

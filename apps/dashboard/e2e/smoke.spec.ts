@@ -905,3 +905,14 @@ test("all channels: two channels without a logo get different colours in the sid
   const [a, b] = await Promise.all(["Unbranded One", "Unbranded Two"].map((n) => swatch(n).evaluate((el) => getComputedStyle(el).backgroundColor)));
   expect(a).not.toBe(b);
 });
+
+test("calendar month cards sit two to a row, also on a phone", async ({ page }) => {
+  await signIn(page);
+  await page.goto("/calendar");
+  await expect(page.getByRole("heading", { level: 1 }).first()).toHaveText(/Calendar/, { timeout: 30_000 });
+  // stacked one per row on phones they pushed the calendar below the first screen
+  const cards = page.getByTestId("month-views").locator(":scope > *");
+  await expect(cards).toHaveCount(4);
+  const [a, b] = [await cards.nth(0).boundingBox(), await cards.nth(1).boundingBox()];
+  expect(a && b && Math.abs(a.y - b.y) < 2).toBe(true);
+});
