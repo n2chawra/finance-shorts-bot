@@ -1,14 +1,14 @@
 {
   "note": "The owner's feedback from the dashboard (choices, stale videos, notes on a video or the channel). Written by the ingest workflow. Read by generator.run state (owner_feedback), the editor, the improver and research. Every agent answers the notes in its lane in improvement/feedback-acks/<agent>.json (agents/policy.md).",
-  "open": 1,
+  "open": 0,
   "notes": [
     {
       "id": "cmx3cexf20001l009jhiov8vc",
       "kind": "improve",
       "area": "pace",
       "text": "Increase the pace by 1.25",
-      "status": "open",
-      "response": "auditor handed → improver: The narration pace is part of the channel's recipe and voice settings, the improver's lane. · waiting for improver",
+      "status": "addressed",
+      "response": "auditor handed → improver: The narration pace is part of the channel's recipe and voice settings, the improver's lane. · improver fixed: Done straight away, no test: Kaise Chalta Hai Shorts now speak at 1.44 instead of 1.15 (1.25 times faster, about 235 words a minute instead of 188); the soft start on the first word stays, and writers count words at the new pace. (d960aa2)",
       "at": "2026-11-30T14:07:57.615Z",
       "video": {
         "id": "v-20261130-71",

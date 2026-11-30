@@ -1,13 +1,45 @@
 {
-  "generatedAt": "2026-11-30T16:46:11.043604+00:00",
-  "cycle": null,
-  "running": null,
+  "generatedAt": "2026-11-30T17:07:53.028195+00:00",
+  "cycle": 1,
+  "running": "kch-question-first",
   "thresholds": {
     "keepPoints": 5,
     "revertPoints": -5,
     "confidence": 0.8
   },
   "channelStayed14d": null,
-  "cycleVideos": {},
-  "experiment": null
+  "cycleVideos": {
+    "kch-question-first": []
+  },
+  "experiment": {
+    "id": "kch-question-first",
+    "kind": "first-second",
+    "area": "hook",
+    "description": "Kaise Chalta Hai Shorts: open on the machine's surprising moment and ask after, against the question over the machine working (judged on stayed to watch)",
+    "on": "First second (weekly loop, cycle 1, kch-question-first, on): frame 0 is the machine's most surprising moment in its real place (the gush, the jolt, the crash, the part snapping into place), and the first spoken line names that moment in plain Hindi, under 10 words, with no figure; the question comes as the second line, over the machine already working. Everything else as the recipe says.",
+    "off": "First second (weekly loop, cycle 1, kch-question-first, off): the champion: frame 0 is the machine working in its real place and the first spoken line is the question, in plain Hindi, under 12 words, with no figure. Everything else as the recipe says.",
+    "startedAt": "2026-11-30",
+    "metric": "stayed",
+    "minPerArm": 8,
+    "maxDays": 7,
+    "extended": false,
+    "published": {
+      "on": 0,
+      "off": 0
+    },
+    "counted": {
+      "on": 0,
+      "off": 0
+    },
+    "value": {
+      "on": null,
+      "off": null
+    },
+    "points": null,
+    "pOnBetter": 0.5,
+    "days": 0,
+    "verdict": "wait",
+    "why": "0 of 8 Shorts a side have two days of data; day 0 of 7",
+    "videos": []
+  }
 }

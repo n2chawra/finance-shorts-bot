@@ -1,14 +1,14 @@
 {
   "note": "The owner's feedback from the dashboard (choices, stale videos, notes on a video or the channel). Written by the ingest workflow. Read by generator.run state (owner_feedback), the editor, the improver and research. Every agent answers the notes in its lane in improvement/feedback-acks/<agent>.json (agents/policy.md).",
-  "open": 2,
+  "open": 0,
   "notes": [
     {
       "id": "cmx2rasw00001l009lh6m63ce",
       "kind": "improve",
       "area": "animation",
       "text": "Plant and sea bird . Storm making it go down again could been animated way better than this. It looks very basic .",
-      "status": "open",
-      "response": "auditor handed → improver: How the island, plants, sea birds and storm are animated is the improver's lane (look and motion), not a data or code bug. · waiting for improver",
+      "status": "addressed",
+      "response": "auditor handed → improver: How the island, plants, sea birds and storm are animated is the improver's lane (look and motion), not a data or code bug. · improver fixed: The flat kit now has proper nature and weather pieces (remotion/src/flat/nature.tsx): gulls with bodies and wings that flap, glide and fold to land, plants that grow and unfurl leaves, grass, storm clouds with rain and lightning, waves that swell, curl and crash with spray, and cliff chunks that fall and splash; the director must use them and QA rejects a stroke-bird, ball-plant or ball-storm. (f185235)",
       "at": "2026-11-30T04:16:53.184Z",
       "video": {
         "id": "v-20261130-12",
@@ -26,8 +26,8 @@
       "kind": "improve",
       "area": null,
       "text": "The character used could be made bigger so that it feels more better visually.",
-      "status": "open",
-      "response": "auditor handed → improver: Making the character bigger is a look change, the improver's lane. · waiting for improver",
+      "status": "addressed",
+      "response": "auditor handed → improver: Making the character bigger is a look change, the improver's lane. · improver fixed: The person a line is about is now at least a fifth of the frame's height in a Short (about 400 px, 250+ in a close shot) and the camera goes in on them; only crowds or soldiers behind them stay small. The director rule says so and QA rejects a speck-sized figure. (f185235)",
       "at": "2026-11-30T04:13:56.569Z",
       "video": {
         "id": "v-20261130-11",
