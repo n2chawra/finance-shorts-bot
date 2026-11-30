@@ -61,6 +61,26 @@
       "route": "experiment",
       "priority": "normal",
       "reason": "On the weekly loop's challenger list (cycle/backlog.json, kind first-second); it runs when its turn comes."
+    },
+    {
+      "id": "geo-voice-rotation-never-rotates",
+      "date": "2026-12-01",
+      "area": "pipeline",
+      "title": "The owner's voice rotation (6 British voices) has never rotated: all 18 Shorts since 21 Nov are bm_george",
+      "change": "generator/run.py render(), Shorts branch (around line 657): `narrator = script[\"narrator\"] if script.get(\"narrator\") in pool else next_narrator(earlier, taken, pool)` keeps any in-pool narrator already in script.json. Every geography script since the rotation shipped (aa3fc24c, 21 Nov) reaches render with \"narrator\": \"bm_george\", so the pool is never used. Keep a script's narrator only on a re-render (the video already has a render.json or a timeline.json whose voices.narrator matches); otherwise take next_narrator(earlier, taken, pool). Find where bm_george gets written into script.json before render (writer copying an earlier script, the director, or a step that sets narrator from channel.json shortsNarrator) and stop it there too. Add a test: two new Shorts in a row with narrator preset to the shortsNarrator get two different pool voices.",
+      "evidence": [
+        "channels/geography-maps-geopolitical-mysteries/cycle/voices.json (since 2026-11-21, owner note cmwoj53c80003l509bv0e56dz)",
+        "history.json style.voice: bm_george for every Short v-20261121-03 to v-20261130-12; improvement.evaluate shows 'voice bm_george n=20' and no other voice",
+        "python: run.next_narrator(history, set(), shorts_narrators(...)) returns bf_emma today, so the pool itself is fine"
+      ],
+      "expectedEffect": "The owner's 20 Nov request is met: Shorts rotate through bf_emma, bm_lewis, bf_isabella, bm_fable, bf_alice and bm_george, and the dashboard can compare them by voice.",
+      "confidence": "high",
+      "effort": "S",
+      "risk": "A re-render of an old video must keep its voice (that is why the line exists); the fix must only change new renders.",
+      "metric": "qa_failures",
+      "status": "new",
+      "route": "adopt",
+      "priority": "high"
     }
   ]
 }

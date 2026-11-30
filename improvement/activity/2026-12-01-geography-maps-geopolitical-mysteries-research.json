@@ -1,0 +1,51 @@
+{
+  "agent": "research",
+  "day": "2026-12-01",
+  "channel": "geography-maps-geopolitical-mysteries",
+  "startedAt": "2026-11-30T18:43:37Z",
+  "finishedAt": "2026-11-30T18:50:44Z",
+  "summary": "Geography: found that the owner's six-voice rotation has never run (every Short since 21 Nov is bm_george) and proposed the fix; added one open topic (the Qattara Depression, a 7.1M breakout) to a feed where most famous stories are now crowded.",
+  "decision": "acted",
+  "why": "18 of 18 Shorts since the 21 Nov voice pool shipped used bm_george, because render keeps a pre-set narrator. Of about 20 ideas checked on YouTube, only Qattara was both open (about 1 Short this week) and backed by demand (7.1M on 361K subscribers).",
+  "findings": [
+    {
+      "title": "Voice rotation never rotates",
+      "detail": "Render keeps script.json's narrator when it is in the pool, and every script arrives as bm_george; next_narrator would pick bf_emma today.",
+      "link": "channels/geography-maps-geopolitical-mysteries/research/proposals.json"
+    },
+    {
+      "title": "The niche is flooded",
+      "detail": "Chile, Caspian, France-Brazil, Lake Constance, Samoa, Märket, Libya's river and others each have 5-20 new Shorts this week, mostly under 2K views.",
+      "link": "https://www.youtube.com/results?search_query=why+is+chile+so+long"
+    },
+    {
+      "title": "Qattara Depression is open with a 7.1M breakout",
+      "detail": "Futurology's Short did 7.1M on 361K subscribers; about 1 Short on it this week.",
+      "link": "https://youtube.com/shorts/wK-4c7mJs8E"
+    },
+    {
+      "title": "Effects a minute are close to the studied Shorts",
+      "detail": "Ours 8-14 a minute, the studied geography Shorts 12-20; no test proposed.",
+      "link": "channels/geography-maps-geopolitical-mysteries/study/sheets"
+    }
+  ],
+  "changes": [
+    {
+      "title": "Topic: Why is there a hole in the Sahara deeper than the sea?",
+      "detail": "why_shaped, priority high, score 8.89, 6 sourced facts",
+      "branch": "agent/research/2026-12-01/geography-maps-geopolitical-mysteries"
+    },
+    {
+      "title": "Proposal geo-voice-rotation-never-rotates (adopt)",
+      "detail": "render takes the pool voice used longest ago for new Shorts",
+      "branch": "agent/research/2026-12-01/geography-maps-geopolitical-mysteries"
+    }
+  ],
+  "nextCheck": "2026-12-02",
+  "links": [
+    {
+      "label": "Report",
+      "url": "channels/geography-maps-geopolitical-mysteries/research/2026-12-01.md"
+    }
+  ]
+}
