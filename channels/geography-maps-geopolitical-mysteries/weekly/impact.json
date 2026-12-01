@@ -1,14 +1,14 @@
 {
  "note": "Written by python -m generator.impact (improver, nightly). weeks: Shorts by IST publish week; stayedToWatch = engaged views / views (did not swipe away); changes: Shorts 14 days before vs after each landed change (sameWeek = other changes within 3 days, so effects mix).",
- "updatedAt": "2026-11-30T17:00:37+00:00",
+ "updatedAt": "2026-12-01T16:57:14+00:00",
  "weeks": [
   {
    "week": "2026-11-16",
    "n": 9,
    "medianViews48h": 735,
-   "avgViewPct": 61.7,
-   "stayedToWatch": 0.574,
-   "avgViewSec": 38.9,
+   "avgViewPct": 61.5,
+   "stayedToWatch": 0.572,
+   "avgViewSec": 38.7,
    "videos": [
     {
      "id": "v-20261121-04",
@@ -24,7 +24,7 @@
      "day": "2026-11-20",
      "views48h": 1040,
      "avgViewPct": 60.9,
-     "stayedToWatch": 0.596
+     "stayedToWatch": 0.597
     },
     {
      "id": "v-20261122-12",
@@ -47,8 +47,8 @@
      "title": "Greenland belongs to Denmark. Why?",
      "day": "2026-11-19",
      "views48h": 735,
-     "avgViewPct": 74.4,
-     "stayedToWatch": 0.609
+     "avgViewPct": 74.3,
+     "stayedToWatch": 0.608
     },
     {
      "id": "v-20261121-03",
@@ -71,34 +71,42 @@
      "title": "Why did Britain hide a power station inside a mountain?",
      "day": "2026-11-20",
      "views48h": 120,
-     "avgViewPct": 82.3,
-     "stayedToWatch": 0.618
+     "avgViewPct": 80.4,
+     "stayedToWatch": 0.602
     }
    ]
   },
   {
    "week": "2026-11-23",
-   "n": 8,
-   "medianViews48h": 147.0,
-   "avgViewPct": 69.8,
-   "stayedToWatch": 0.584,
-   "avgViewSec": 43.5,
+   "n": 10,
+   "medianViews48h": 465.5,
+   "avgViewPct": 72.2,
+   "stayedToWatch": 0.581,
+   "avgViewSec": 45.0,
    "videos": [
+    {
+     "id": "v-20261127-12",
+     "title": "What if you could drive from Russia to Alaska?",
+     "day": "2026-11-27",
+     "views48h": 1193,
+     "avgViewPct": 71.7,
+     "stayedToWatch": 0.516
+    },
     {
      "id": "v-20261126-12",
      "title": "Why would the Mediterranean turn into a salt desert?",
      "day": "2026-11-26",
-     "views48h": 1144,
-     "avgViewPct": 65.4,
-     "stayedToWatch": 0.573
+     "views48h": 1143,
+     "avgViewPct": 65.5,
+     "stayedToWatch": 0.572
     },
     {
      "id": "v-20261125-12",
      "title": "What if Africa split in two?",
      "day": "2026-11-25",
      "views48h": 1062,
-     "avgViewPct": 54.2,
-     "stayedToWatch": 0.645
+     "avgViewPct": 54.5,
+     "stayedToWatch": 0.643
     },
     {
      "id": "v-20261123-12",
@@ -107,6 +115,14 @@
      "views48h": 1030,
      "avgViewPct": 93.7,
      "stayedToWatch": 0.616
+    },
+    {
+     "id": "v-20261127-11",
+     "title": "Why does the road from Alaska to Argentina stop in Panama?",
+     "day": "2026-11-27",
+     "views48h": 753,
+     "avgViewPct": 91.5,
+     "stayedToWatch": 0.621
     },
     {
      "id": "v-20261124-12",
@@ -121,7 +137,7 @@
      "title": "Russia once ended at the Urals. Then what?",
      "day": "2026-11-23",
      "views48h": 116,
-     "avgViewPct": 65.8,
+     "avgViewPct": 65.7,
      "stayedToWatch": 0.607
     },
     {
@@ -131,27 +147,35 @@
      "views48h": 62,
      "avgViewPct": 62.1,
      "stayedToWatch": 0.594
-    },
-    {
-     "id": "v-20261126-11",
-     "title": "This piece of Russia doesn't touch Russia",
-     "day": "2026-11-26",
-     "views48h": 56,
-     "avgViewPct": 65.5,
-     "stayedToWatch": 0.625
-    },
-    {
-     "id": "v-20261125-11",
-     "title": "What is Australia's 5,614 km fence keeping out?",
-     "day": "2026-11-25",
-     "views48h": 42,
-     "avgViewPct": 69.2,
-     "stayedToWatch": 0.498
     }
    ]
   }
  ],
  "changes": [
+  {
+   "id": "2026-12-01-voice-pool-rotates",
+   "area": "voice",
+   "status": "adopted",
+   "day": "2026-12-01",
+   "description": "Render keeps a Short's narrator only once the video was voiced with it, so the owner's six-voice pool (cycle/voices.json) finally rotates; every Short from 21 to 30 Nov was bm_george.",
+   "before": {
+    "n": 19,
+    "medianViews48h": 735,
+    "avgViewPct": 67.1,
+    "stayedToWatch": 0.577,
+    "avgViewSec": 42.0
+   },
+   "after": {
+    "n": 0,
+    "medianViews48h": null,
+    "avgViewPct": null,
+    "stayedToWatch": null,
+    "avgViewSec": null
+   },
+   "afterVideos": [],
+   "viewsRatio": null,
+   "sameWeek": 0
+  },
   {
    "id": "geo-map-water",
    "area": "motion",
@@ -161,52 +185,68 @@
    "before": {
     "n": 13,
     "medianViews48h": 362,
-    "avgViewPct": 66.1,
-    "stayedToWatch": 0.577,
-    "avgViewSec": 41.5
+    "avgViewPct": 66.0,
+    "stayedToWatch": 0.576,
+    "avgViewSec": 41.4
    },
    "after": {
-    "n": 4,
-    "medianViews48h": 559.0,
-    "avgViewPct": 63.6,
-    "stayedToWatch": 0.585,
-    "avgViewSec": 39.6
+    "n": 6,
+    "medianViews48h": 907.5,
+    "avgViewPct": 69.7,
+    "stayedToWatch": 0.579,
+    "avgViewSec": 43.4
    },
    "afterVideos": [
+    {
+     "id": "v-20261127-12",
+     "title": "What if you could drive from Russia to Alaska?",
+     "day": "2026-11-27",
+     "views48h": 1193,
+     "avgViewPct": 71.7,
+     "stayedToWatch": 0.516
+    },
     {
      "id": "v-20261126-12",
      "title": "Why would the Mediterranean turn into a salt desert?",
      "day": "2026-11-26",
-     "views48h": 1144,
-     "avgViewPct": 65.4,
-     "stayedToWatch": 0.573
+     "views48h": 1143,
+     "avgViewPct": 65.5,
+     "stayedToWatch": 0.572
     },
     {
      "id": "v-20261125-12",
      "title": "What if Africa split in two?",
      "day": "2026-11-25",
      "views48h": 1062,
-     "avgViewPct": 54.2,
-     "stayedToWatch": 0.645
+     "avgViewPct": 54.5,
+     "stayedToWatch": 0.643
+    },
+    {
+     "id": "v-20261127-11",
+     "title": "Why does the road from Alaska to Argentina stop in Panama?",
+     "day": "2026-11-27",
+     "views48h": 753,
+     "avgViewPct": 91.5,
+     "stayedToWatch": 0.621
     },
     {
      "id": "v-20261126-11",
      "title": "This piece of Russia doesn't touch Russia",
      "day": "2026-11-26",
      "views48h": 56,
-     "avgViewPct": 65.5,
-     "stayedToWatch": 0.625
+     "avgViewPct": 65.4,
+     "stayedToWatch": 0.624
     },
     {
      "id": "v-20261125-11",
      "title": "What is Australia's 5,614 km fence keeping out?",
      "day": "2026-11-25",
-     "views48h": 42,
-     "avgViewPct": 69.2,
+     "views48h": 41,
+     "avgViewPct": 69.4,
      "stayedToWatch": 0.498
     }
    ],
-   "viewsRatio": 1.54,
+   "viewsRatio": 2.51,
    "sameWeek": 1
   },
   {
@@ -218,33 +258,41 @@
    "before": {
     "n": 9,
     "medianViews48h": 735,
-    "avgViewPct": 61.7,
-    "stayedToWatch": 0.574,
-    "avgViewSec": 38.9
+    "avgViewPct": 61.5,
+    "stayedToWatch": 0.572,
+    "avgViewSec": 38.7
    },
    "after": {
-    "n": 8,
-    "medianViews48h": 147.0,
-    "avgViewPct": 69.8,
-    "stayedToWatch": 0.584,
-    "avgViewSec": 43.5
+    "n": 10,
+    "medianViews48h": 465.5,
+    "avgViewPct": 72.2,
+    "stayedToWatch": 0.581,
+    "avgViewSec": 45.0
    },
    "afterVideos": [
+    {
+     "id": "v-20261127-12",
+     "title": "What if you could drive from Russia to Alaska?",
+     "day": "2026-11-27",
+     "views48h": 1193,
+     "avgViewPct": 71.7,
+     "stayedToWatch": 0.516
+    },
     {
      "id": "v-20261126-12",
      "title": "Why would the Mediterranean turn into a salt desert?",
      "day": "2026-11-26",
-     "views48h": 1144,
-     "avgViewPct": 65.4,
-     "stayedToWatch": 0.573
+     "views48h": 1143,
+     "avgViewPct": 65.5,
+     "stayedToWatch": 0.572
     },
     {
      "id": "v-20261125-12",
      "title": "What if Africa split in two?",
      "day": "2026-11-25",
      "views48h": 1062,
-     "avgViewPct": 54.2,
-     "stayedToWatch": 0.645
+     "avgViewPct": 54.5,
+     "stayedToWatch": 0.643
     },
     {
      "id": "v-20261123-12",
@@ -253,6 +301,14 @@
      "views48h": 1030,
      "avgViewPct": 93.7,
      "stayedToWatch": 0.616
+    },
+    {
+     "id": "v-20261127-11",
+     "title": "Why does the road from Alaska to Argentina stop in Panama?",
+     "day": "2026-11-27",
+     "views48h": 753,
+     "avgViewPct": 91.5,
+     "stayedToWatch": 0.621
     },
     {
      "id": "v-20261124-12",
@@ -267,7 +323,7 @@
      "title": "Russia once ended at the Urals. Then what?",
      "day": "2026-11-23",
      "views48h": 116,
-     "avgViewPct": 65.8,
+     "avgViewPct": 65.7,
      "stayedToWatch": 0.607
     },
     {
@@ -277,25 +333,9 @@
      "views48h": 62,
      "avgViewPct": 62.1,
      "stayedToWatch": 0.594
-    },
-    {
-     "id": "v-20261126-11",
-     "title": "This piece of Russia doesn't touch Russia",
-     "day": "2026-11-26",
-     "views48h": 56,
-     "avgViewPct": 65.5,
-     "stayedToWatch": 0.625
-    },
-    {
-     "id": "v-20261125-11",
-     "title": "What is Australia's 5,614 km fence keeping out?",
-     "day": "2026-11-25",
-     "views48h": 42,
-     "avgViewPct": 69.2,
-     "stayedToWatch": 0.498
     }
    ],
-   "viewsRatio": 0.2,
+   "viewsRatio": 0.63,
    "sameWeek": 1
   },
   {
@@ -312,11 +352,11 @@
     "avgViewSec": 32.2
    },
    "after": {
-    "n": 16,
-    "medianViews48h": 548.5,
-    "avgViewPct": 66.3,
-    "stayedToWatch": 0.577,
-    "avgViewSec": 41.6
+    "n": 18,
+    "medianViews48h": 744.0,
+    "avgViewPct": 67.9,
+    "stayedToWatch": 0.575,
+    "avgViewSec": 42.6
    },
    "afterVideos": [
     {
@@ -328,20 +368,28 @@
      "stayedToWatch": 0.594
     },
     {
+     "id": "v-20261127-12",
+     "title": "What if you could drive from Russia to Alaska?",
+     "day": "2026-11-27",
+     "views48h": 1193,
+     "avgViewPct": 71.7,
+     "stayedToWatch": 0.516
+    },
+    {
      "id": "v-20261126-12",
      "title": "Why would the Mediterranean turn into a salt desert?",
      "day": "2026-11-26",
-     "views48h": 1144,
-     "avgViewPct": 65.4,
-     "stayedToWatch": 0.573
+     "views48h": 1143,
+     "avgViewPct": 65.5,
+     "stayedToWatch": 0.572
     },
     {
      "id": "v-20261125-12",
      "title": "What if Africa split in two?",
      "day": "2026-11-25",
      "views48h": 1062,
-     "avgViewPct": 54.2,
-     "stayedToWatch": 0.645
+     "avgViewPct": 54.5,
+     "stayedToWatch": 0.643
     },
     {
      "id": "v-20261120-05",
@@ -349,7 +397,7 @@
      "day": "2026-11-20",
      "views48h": 1040,
      "avgViewPct": 60.9,
-     "stayedToWatch": 0.596
+     "stayedToWatch": 0.597
     },
     {
      "id": "v-20261123-12",
@@ -374,17 +422,9 @@
      "views48h": 889,
      "avgViewPct": 56.5,
      "stayedToWatch": 0.583
-    },
-    {
-     "id": "v-20261119-02",
-     "title": "Greenland belongs to Denmark. Why?",
-     "day": "2026-11-19",
-     "views48h": 735,
-     "avgViewPct": 74.4,
-     "stayedToWatch": 0.609
     }
    ],
-   "viewsRatio": 45.71,
+   "viewsRatio": 62.0,
    "sameWeek": 1
   },
   {
@@ -401,11 +441,11 @@
     "avgViewSec": 32.2
    },
    "after": {
-    "n": 16,
-    "medianViews48h": 548.5,
-    "avgViewPct": 66.3,
-    "stayedToWatch": 0.577,
-    "avgViewSec": 41.6
+    "n": 18,
+    "medianViews48h": 744.0,
+    "avgViewPct": 67.9,
+    "stayedToWatch": 0.575,
+    "avgViewSec": 42.6
    },
    "afterVideos": [
     {
@@ -417,20 +457,28 @@
      "stayedToWatch": 0.594
     },
     {
+     "id": "v-20261127-12",
+     "title": "What if you could drive from Russia to Alaska?",
+     "day": "2026-11-27",
+     "views48h": 1193,
+     "avgViewPct": 71.7,
+     "stayedToWatch": 0.516
+    },
+    {
      "id": "v-20261126-12",
      "title": "Why would the Mediterranean turn into a salt desert?",
      "day": "2026-11-26",
-     "views48h": 1144,
-     "avgViewPct": 65.4,
-     "stayedToWatch": 0.573
+     "views48h": 1143,
+     "avgViewPct": 65.5,
+     "stayedToWatch": 0.572
     },
     {
      "id": "v-20261125-12",
      "title": "What if Africa split in two?",
      "day": "2026-11-25",
      "views48h": 1062,
-     "avgViewPct": 54.2,
-     "stayedToWatch": 0.645
+     "avgViewPct": 54.5,
+     "stayedToWatch": 0.643
     },
     {
      "id": "v-20261120-05",
@@ -438,7 +486,7 @@
      "day": "2026-11-20",
      "views48h": 1040,
      "avgViewPct": 60.9,
-     "stayedToWatch": 0.596
+     "stayedToWatch": 0.597
     },
     {
      "id": "v-20261123-12",
@@ -463,17 +511,9 @@
      "views48h": 889,
      "avgViewPct": 56.5,
      "stayedToWatch": 0.583
-    },
-    {
-     "id": "v-20261119-02",
-     "title": "Greenland belongs to Denmark. Why?",
-     "day": "2026-11-19",
-     "views48h": 735,
-     "avgViewPct": 74.4,
-     "stayedToWatch": 0.609
     }
    ],
-   "viewsRatio": 45.71,
+   "viewsRatio": 62.0,
    "sameWeek": 1
   }
  ]

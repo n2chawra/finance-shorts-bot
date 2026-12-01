@@ -58,7 +58,8 @@
    ],
    "guard": "qa_failures",
    "minPerArm": 8,
-   "maxDays": 7,
+   "extended": true,
+   "maxDays": 14,
    "hypothesis": "A claim that withholds its explanation keeps more viewers past the first second than a 'Why...?' question: the claim-led reference (2.7M) and our own contradiction opener (74.7% viewed) beat our plain question openers (48-55%).",
    "cycle": 2
   },
@@ -75,6 +76,19 @@
    "proposal": "owner note cmwvnu9lg0001ic09oaajhjty",
    "evidence": "owner note on v-20261125-12: the flood was a flat shape and a line",
    "hypothesis": "Water that rolls in as waves holds viewers through flood beats."
+  },
+  {
+   "id": "2026-12-01-voice-pool-rotates",
+   "area": "voice",
+   "format": "short",
+   "status": "adopted",
+   "startedAt": "2026-12-01",
+   "templates": [
+    "short_story"
+   ],
+   "proposal": "geo-voice-rotation-never-rotates",
+   "description": "Render keeps a Short's narrator only once the video was voiced with it, so the owner's six-voice pool (cycle/voices.json) finally rotates; every Short from 21 to 30 Nov was bm_george.",
+   "evidence": "history.json style.voice bm_george on every Short v-20261121-03 to v-20261130-12; evaluate shows voice bm_george n=20 and no other"
   }
  ]
 }

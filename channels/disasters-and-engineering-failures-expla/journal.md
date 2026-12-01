@@ -9,3 +9,4 @@
 2026-11-28 waited: dd-long-title-3d has 0 of 4 long videos a side; no Shorts challenger (1 Short a day); no owner notes. Re-check 2026-12-03.
 2026-11-29 acted: started Shorts cycle 1 dd-stakes-first-hook (the first sentence pairs the small cause with its scale vs the question-first open; stayed to watch) because promo-only Shorts ended today and the channel is set to 2 Shorts a day. waited: dd-long-title-3d 0 of 4 long videos a side. Re-check 2026-12-03.
 2026-11-30 waited: dd-stakes-first-hook 0 of 8 a side (day 1 of 7), dd-long-title-3d 0 of 4 long, no owner notes. Re-check 2026-12-04.
+2026-12-01 acted: dd-short-formats-standalone in part: the backlog challenger dd-short-promo-end retired (no Short has a promo ending since 29 Nov); the formats.json rewrite is research's file, left to research. dd-research-breakout-vs-core-share raised to the owner (agents/research.md). waited: dd-stakes-first-hook day 2 of 7, dd-long-title-3d 0 of 4 a side. Re-check 2026-12-06.
