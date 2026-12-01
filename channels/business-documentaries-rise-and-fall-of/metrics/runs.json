@@ -60,6 +60,11 @@
       "day": "2026-11-30",
       "shipped": 3,
       "failed": 1
+    },
+    {
+      "day": "2026-12-01",
+      "shipped": 0,
+      "failed": 1
     }
   ],
   "videos": [
@@ -307,6 +312,13 @@
       "template": "long_story",
       "status": "shipped",
       "reason": null
+    },
+    {
+      "id": "v-20261201-31",
+      "day": "2026-12-01",
+      "template": "short_story",
+      "status": "failed",
+      "reason": "QA failed three rounds: last note was a dark frame at 4.5 s where the split in beat 'sides' draws nothing until its first word (fix: leftAt/rightAt 'start'); script and fact review passed"
     }
   ]
 }
