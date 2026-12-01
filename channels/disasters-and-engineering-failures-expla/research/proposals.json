@@ -131,42 +131,44 @@
       "priority": "normal"
     },
     {
-      "id": "dd-research-breakout-vs-core-share",
-      "date": "2026-11-29",
-      "area": "pipeline",
-      "title": "Research rule conflict: 'a breakout is re-sourced, never dropped' vs 'two thirds of added topics are core'",
-      "change": "agents/research.md section 2b: let a breakout in the channel's own niche (market.json breakout, views 3x+ its channel's subscribers, from an official-report story) be added as a topic even when no core topic is added the same night, counted outside the two-thirds core share (or count the share over the last 7 nights' additions instead of one night). Until then, research on promo-only Disaster Desk adds nothing on nights with no confirmed core reference (2026-11-28 and 2026-11-29), while non-core breakouts such as Fatal Chain's Amtrak 501 (18.2K on 693) are recorded only in the report.",
-      "evidence": [
-        "https://youtube.com/watch?v=-kJgqSJfR4M",
-        "https://youtube.com/watch?v=guwcixDUf2w"
-      ],
-      "expectedEffect": "Breakout stories reach the long feed instead of being dropped; the core share still holds over a week.",
-      "confidence": "medium",
-      "effort": "S",
-      "risk": "More non-core long topics; the core share is kept over the week and the improver re-tiers from our own numbers.",
-      "metric": "views7d",
-      "status": "new",
-      "route": "adopt",
-      "priority": "normal"
+     "id": "dd-research-breakout-vs-core-share",
+     "date": "2026-11-29",
+     "area": "pipeline",
+     "title": "Research rule conflict: 'a breakout is re-sourced, never dropped' vs 'two thirds of added topics are core'",
+     "change": "agents/research.md section 2b: let a breakout in the channel's own niche (market.json breakout, views 3x+ its channel's subscribers, from an official-report story) be added as a topic even when no core topic is added the same night, counted outside the two-thirds core share (or count the share over the last 7 nights' additions instead of one night). Until then, research on promo-only Disaster Desk adds nothing on nights with no confirmed core reference (2026-11-28 and 2026-11-29), while non-core breakouts such as Fatal Chain's Amtrak 501 (18.2K on 693) are recorded only in the report.",
+     "evidence": [
+      "https://youtube.com/watch?v=-kJgqSJfR4M",
+      "https://youtube.com/watch?v=guwcixDUf2w"
+     ],
+     "expectedEffect": "Breakout stories reach the long feed instead of being dropped; the core share still holds over a week.",
+     "confidence": "medium",
+     "effort": "S",
+     "risk": "More non-core long topics; the core share is kept over the week and the improver re-tiers from our own numbers.",
+     "metric": "views7d",
+     "status": "rejected",
+     "route": "adopt",
+     "priority": "normal",
+     "reason": "2026-12-01 improver: agents/research.md is outside every agent's lane; raised to the owner as an info notification with the exact edit."
     },
     {
-      "id": "dd-short-formats-standalone",
-      "date": "2026-11-30",
-      "area": "template",
-      "title": "Make the three Short formats standalone now that promo-only is off",
-      "change": "In research/formats.json keep the ids promo_failure_moment, promo_why_it_failed and promo_how_it_works (history and STORIES use them) but rewrite their name, hook and beats for a standalone Short: drop 'from this week's long video', 'one question the long video answers' and 'the long video as the related video'; end on the payoff fact and the loop (recipe.md 'Short', owner 29 Nov). Also retire the backlog challenger dd-short-promo-end, which tests a promo closing line that no Short has any more.",
-      "evidence": [
-        "channels/disasters-and-engineering-failures-expla/channel.json cadence._owner2 (29 Nov: 'Drop promo only')",
-        "channels/disasters-and-engineering-failures-expla/prompts/recipe.md, Short section"
-      ],
-      "expectedEffect": "The writer stops being told to end a standalone Short on a teaser for a long video that isn't in it; fewer QA rejections and fact-review failures on 'never a teaser' (recipe).",
-      "confidence": "high",
-      "effort": "S",
-      "risk": "None if the ids stay; renaming the ids would break history and the evaluator's story ranking.",
-      "metric": "qa_failures",
-      "status": "new",
-      "route": "adopt",
-      "priority": "high"
+     "id": "dd-short-formats-standalone",
+     "date": "2026-11-30",
+     "area": "template",
+     "title": "Make the three Short formats standalone now that promo-only is off",
+     "change": "In research/formats.json keep the ids promo_failure_moment, promo_why_it_failed and promo_how_it_works (history and STORIES use them) but rewrite their name, hook and beats for a standalone Short: drop 'from this week's long video', 'one question the long video answers' and 'the long video as the related video'; end on the payoff fact and the loop (recipe.md 'Short', owner 29 Nov). Also retire the backlog challenger dd-short-promo-end, which tests a promo closing line that no Short has any more.",
+     "evidence": [
+      "channels/disasters-and-engineering-failures-expla/channel.json cadence._owner2 (29 Nov: 'Drop promo only')",
+      "channels/disasters-and-engineering-failures-expla/prompts/recipe.md, Short section"
+     ],
+     "expectedEffect": "The writer stops being told to end a standalone Short on a teaser for a long video that isn't in it; fewer QA rejections and fact-review failures on 'never a teaser' (recipe).",
+     "confidence": "high",
+     "effort": "S",
+     "risk": "None if the ids stay; renaming the ids would break history and the evaluator's story ranking.",
+     "metric": "qa_failures",
+     "status": "building",
+     "route": "adopt",
+     "priority": "high",
+     "note1201": "2026-12-01 improver: dd-short-promo-end retired in cycle/backlog.json. The rewrite of the three promo formats in research/formats.json is research's file (outside the improver's lane): research, please rewrite their name, hook and beats for a standalone Short, keeping the ids."
     }
   ]
 }

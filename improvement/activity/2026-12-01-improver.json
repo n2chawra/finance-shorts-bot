@@ -1,0 +1,66 @@
+{
+  "agent": "improver",
+  "day": "2026-12-01",
+  "startedAt": "2026-12-01T16:52:08Z",
+  "finishedAt": "2026-12-01T16:57:40Z",
+  "summary": "Extended two weekly tests that reached day 7 without enough Shorts (geography, Craze & Crash), fixed four owner notes on boring how-it-works and invention scripts at source, made the geography voice pool actually rotate, and stopped the automatic whoosh on Kaise Chalta Hai's match transitions.",
+  "decision": "acted",
+  "why": "Evaluator: geo-claim-hook and doc-document-first EXTEND (no clear difference, 4 v 3 and 4 v 1 Shorts with data); four owner notes from today (DLSS, ballpoint pen, safety pin, 'make it engaging') come first; two high-priority adopt items with plain evidence (bm_george on all 20 geography Shorts; five whooshes in 42 s on v-20261130-71).",
+  "findings": [
+    {
+      "title": "Geography: geo-claim-hook extended to 14 days",
+      "detail": "Day 7, on 4 / off 3 Shorts with two days of data, no clear difference in stayed to watch. Channel stayed to watch 58.7% (was 56.5%). Latest week 110 median 48 h views, 62.1% viewed."
+    },
+    {
+      "title": "Craze & Crash: doc-document-first extended to 14 days",
+      "detail": "Day 7, on 4 / off 1. product_craze_short 8.4x and founder_bet 0.7x median views; latest week 69 median views, 67.7% viewed."
+    },
+    {
+      "title": "How Tech Works: tech-title-how-it-works waits",
+      "detail": "Day 2 of 7, 0 of 8 a side. machine_works 1.76x; 55-59 s Shorts 66% viewed vs 44% at 60-64 s."
+    },
+    {
+      "title": "Disaster Desk: dd-stakes-first-hook and dd-long-title-3d wait",
+      "detail": "Day 2 of 7; long test 0 of 4 a side."
+    },
+    {
+      "title": "India Maps: im-claim-hook waits; Kaise Chalta Hai: kch-question-first day 1",
+      "detail": "India Maps latest week 787 median 48 h views, 51.9% viewed. Kaise Chalta Hai has no Shorts with 48 h data yet."
+    },
+    {
+      "title": "The disliked scripts were lists, not stories",
+      "detail": "DLSS: process steps ('Next… Following those arrows…'), hook named neither NVIDIA nor DLSS, ended on 'Ray tracing or frame generation next?'. Ballpoint and safety pin: anecdote, patent year, patent number, sale price, sales count."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Geography voice pool rotates (adopt geo-voice-rotation-never-rotates)",
+      "detail": "generator/run.py keeps a Short's narrator only once the video was voiced with it (its timeline.json); new test.",
+      "branch": "agent/improver/2026-12-01",
+      "experiment": "2026-12-01-voice-pool-rotates"
+    },
+    {
+      "title": "No whoosh on match transitions for one-set channels (adopt kch-whoosh-on-match)",
+      "detail": "renderer/timeline/build.py whoosh_transitions: look.oneSet channels hear it only on whip and zoom-through; new test.",
+      "branch": "agent/improver/2026-12-01",
+      "experiment": "2026-12-01-no-whoosh-on-match"
+    },
+    {
+      "title": "Owner notes: how-it-works and invention Shorts are a chain of problems",
+      "detail": "writer.md, checklist.md and director.md rule 15 (How Tech Works and Kaise Chalta Hai notes). Topic parts handed to research.",
+      "branch": "agent/improver/2026-12-01"
+    },
+    {
+      "title": "Extended geo-claim-hook and doc-document-first",
+      "detail": "extended: true, maxDays 14 in experiments.json and experiment-log.json.",
+      "branch": "agent/improver/2026-12-01",
+      "experiment": "geo-claim-hook"
+    },
+    {
+      "title": "Disaster Desk: retired the promo-ending challenger",
+      "detail": "dd-short-promo-end retired in cycle/backlog.json (promo-only off since 29 Nov); formats.json rewrite left to research.",
+      "branch": "agent/improver/2026-12-01"
+    }
+  ],
+  "nextCheck": "2026-12-04"
+}

@@ -424,6 +424,15 @@ SFX = {
 
 
 WHOOSH_TRANSITIONS = ("zoom-through", "whip", "match", "slide", "blinds")
+# a one-set channel (look.oneSet: the camera flows through one place, beats joined by "match") hears its
+# transition sound only on a real jump (Kaise Chalta Hai, owner 2026-11-29: "whooshes every 3 seconds make the
+# viewer lose concentration"; v-20261130-71 still got five, all on match transitions)
+ONE_SET_WHOOSH = ("zoom-through", "whip")
+
+
+def whoosh_transitions(pack: dict) -> tuple[str, ...]:
+    """The transitions that carry the channel's transition sound."""
+    return ONE_SET_WHOOSH if (pack.get("look") or {}).get("oneSet") else WHOOSH_TRANSITIONS
 
 # The Curious Plot's sound (measured 2026-11-02): music ~29 dB under the voice (ours ~13), the bed
 # dropping out ~0.5 s before each reveal (7 times in 50 s), ~12 soft pops a minute on entrances.
@@ -937,7 +946,7 @@ def build(script: dict, out: Path, voice: str = "kokoro") -> dict:
         # a transition that travels somewhere carries its own sound (motion direction, 2026-10-21)
         # (a channel with its own sound uses its own transition sound, or none)
         travel = own_sound.get("transitionSfx", "whoosh") if own_sound else "whoosh"
-        if travel and b.transition in WHOOSH_TRANSITIONS and not any(s.get("at", "start") == "start" and s.get("kind") == travel for s in b.sfx):
+        if travel and b.transition in whoosh_transitions(pack) and not any(s.get("at", "start") == "start" and s.get("kind") == travel for s in b.sfx):
             b_sfx.append((max(0.0, cursor - 0.05), {"kind": travel, "at": "start", "gain": 0.55}))
             automatic.add(id(b_sfx[-1][1]))
         if fmt == "short" and b.scene in ("build", "board"):
