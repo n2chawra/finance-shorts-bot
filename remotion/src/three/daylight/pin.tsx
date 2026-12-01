@@ -6,8 +6,9 @@
 // patent clerk's desk (patent sheet, wax-seal stamp, ink pot, quill) and a pile of banknotes with a paper band.
 // Units: centimetres (the pin is about 2.4 long). Pure functions of the frame; figures come in as props
 // (from `params.fig`), never typed here.
-import React, { useEffect, useMemo, useState } from "react";
-import { continueRender, delayRender, random, staticFile } from "remotion";
+import { useTexture } from "@react-three/drei";
+import React, { useMemo } from "react";
+import { random, staticFile } from "remotion";
 import * as THREE from "three";
 import { concreteMap } from "./materials";
 import type { V3 } from "./stage";
@@ -469,39 +470,29 @@ export const InkPot: React.FC<{ at: V3 }> = ({ at }) => {
   );
 };
 
-/** a real photo from remotion/public/real (its cut-out PNG), loaded once; the render waits for it */
-const photoCache = new Map<string, THREE.Texture>();
-function usePhoto(file: string): THREE.Texture | null {
-  const [tex, setTex] = useState<THREE.Texture | null>(() => photoCache.get(file) ?? null);
-  const [handle] = useState(() => (photoCache.has(file) ? null : delayRender(`photo ${file}`)));
-  useEffect(() => {
-    if (tex) return;
-    new THREE.TextureLoader().load(staticFile(`real/${file}`), (t) => {
-      t.colorSpace = THREE.SRGBColorSpace;
-      photoCache.set(file, t);
-      setTex(t);
-      if (handle !== null) continueRender(handle);
-    }, undefined, () => { if (handle !== null) continueRender(handle); });
-  }, [file, tex, handle]);
-  return tex;
-}
+/** a real photo from remotion/public/real (its cut-out PNG) on a plane; the canvas's Suspense holds the frame
+ * (delayRender) until it has loaded */
+const PhotoPlane: React.FC<{ file: string; w: number; h: number; glow: number }> = ({ file, w, h, glow }) => {
+  const tex = useTexture(staticFile(`real/${file}`));
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return (
+    <mesh position={[0, 0, 0.26]}>
+      <planeGeometry args={[w, h]} />
+      <meshStandardMaterial map={tex} transparent alphaTest={0.05} roughness={0.8} emissive="#ffffff" emissiveMap={tex} emissiveIntensity={glow} />
+    </mesh>
+  );
+};
 
 /** a framed oval portrait hanging on a wall (facing +z): the real person's freely licensed photo, its cut-out
  * `file` (from `python -m generator.images`), `h` tall; `k` 0..1 a light that warms it as it is named */
 export const Portrait: React.FC<{ at: V3; file: string; aspect: number; h: number; k?: number }> = ({ at, file, aspect, h, k = 0 }) => {
-  const tex = usePhoto(file);
   const w = h * aspect;
   return (
     <group position={at}>
       <mesh rotation-x={Math.PI / 2} scale={[w / 2 + 1.2, 0.4, h / 2 + 1.2]} castShadow><cylinderGeometry args={[1, 1, 1, 48]} /><meshStandardMaterial color="#5a3a1c" roughness={0.5} metalness={0.2} /></mesh>
       <mesh position={[0, 0, 0.24]} scale={[w / 2 + 1.2, h / 2 + 1.2, 1]}><torusGeometry args={[1, 0.035, 10, 64]} /><meshStandardMaterial color="#b8913f" metalness={0.9} roughness={0.3} /></mesh>
       <mesh position={[0, 0, 0.22]} scale={[w / 2 + 0.6, h / 2 + 0.6, 1]}><circleGeometry args={[1, 48]} /><meshStandardMaterial color="#e8dcc0" roughness={0.9} /></mesh>
-      {tex && (
-        <mesh position={[0, 0, 0.26]}>
-          <planeGeometry args={[w, h]} />
-          <meshStandardMaterial map={tex} transparent alphaTest={0.05} roughness={0.8} emissive="#ffffff" emissiveMap={tex} emissiveIntensity={0.15 + 0.25 * k} />
-        </mesh>
-      )}
+      <PhotoPlane file={file} w={w} h={h} glow={0.15 + 0.25 * k} />
     </group>
   );
 };
