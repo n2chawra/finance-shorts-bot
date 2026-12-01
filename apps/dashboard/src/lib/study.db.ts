@@ -1,3 +1,4 @@
+import { Prisma } from "@prisma/client";
 import { currentChannel } from "./channel-scope";
 import { dispatchWorkflow } from "./dispatch";
 import { prisma } from "./prisma";
@@ -54,6 +55,19 @@ export async function addStudy(s: StudyCreate): Promise<Study | { error: string 
     include: { video: { select: { title: true } } },
   });
   // watch it now rather than at the next scheduled run; without the token the schedule picks it up
+  await dispatchWorkflow("study.yml").catch(() => null);
+  return toStudy(row);
+}
+
+/** A failed study back in the queue (owner, 2026-12-01: "an option to retry any failed study"), watched now. */
+export async function retryStudy(id: string): Promise<Study | { error: string }> {
+  const s = await prisma.study.findUnique({ where: { id }, select: { status: true } });
+  if (!s) return { error: "That study wasn't found" };
+  if (s.status !== "failed") return { error: "Only a failed study can be retried" };
+  const row = await prisma.study.update({
+    where: { id }, data: { status: "queued", error: null, report: Prisma.DbNull, doneAt: null },
+    include: { video: { select: { title: true } } },
+  });
   await dispatchWorkflow("study.yml").catch(() => null);
   return toStudy(row);
 }

@@ -1,14 +1,14 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { ArrowRight, Check, ExternalLink, FlaskConical, GraduationCap, Link2, PenLine, Sparkles } from "lucide-react";
+import { ArrowRight, Check, ExternalLink, FlaskConical, GraduationCap, Link2, PenLine, RotateCcw, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
 import { useToast } from "@/components/toast";
 import { Badge, Button, Card, Empty, ErrorNote, Loading, PageHeader, SelectField, Stagger, type Tone, fieldClass } from "@/components/ui";
 import { fmtDayKey, fmtRelative } from "@/lib/format";
-import { useAddStudy, useStudies, useVideos } from "@/lib/queries";
+import { useAddStudy, useRetryStudy, useStudies, useVideos } from "@/lib/queries";
 import type { Study } from "@/lib/study";
 
 /*
@@ -121,6 +121,18 @@ function Report({ s }: { s: Study }) {
   );
 }
 
+/** A failed study goes back in the queue and Gemini watches it again (owner, 2026-12-01). */
+function RetryButton({ id }: { id: string }) {
+  const retry = useRetryStudy();
+  const toast = useToast();
+  return (
+    <Button size="sm" icon={RotateCcw} disabled={retry.isPending}
+      onClick={() => retry.mutate(id, { onSuccess: () => toast("Back in the queue: Gemini watches it again in a few minutes"), onError: (err) => toast(err.message, "error") })}>
+      {retry.isPending ? "Retrying…" : "Retry"}
+    </Button>
+  );
+}
+
 function StudyCard({ s }: { s: Study }) {
   const st = STATUS[s.status];
   return (
@@ -144,7 +156,12 @@ function StudyCard({ s }: { s: Study }) {
             {s.matchedBy === "auto" && <span className="text-muted"> (closest title)</span>}
           </div>
           {s.note && <p className="mt-1 text-[13px] text-muted">Your note: {s.note}</p>}
-          {s.status === "failed" && s.error && <p className="mt-2 text-[13px] text-critical-text">{s.error}</p>}
+          {s.status === "failed" && (
+            <div className="mt-2 flex flex-wrap items-center gap-3">
+              {s.error && <p className="min-w-0 flex-1 text-[13px] text-critical-text">{s.error}</p>}
+              <RetryButton id={s.id} />
+            </div>
+          )}
           {(s.status === "queued" || s.status === "watching") && <p className="mt-2 text-[13px] text-muted">Gemini watches it in the next few minutes; this updates on its own.</p>}
         </div>
       </div>

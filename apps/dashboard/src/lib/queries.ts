@@ -49,6 +49,7 @@ export const useStudies = () => useQuery({ queryKey: ["studies"], queryFn: () =>
   // while a study is being watched, look again every 20 s
   refetchInterval: (q) => (q.state.data?.some((s) => s.status === "queued" || s.status === "watching") ? 20_000 : false) });
 export const useAddStudy = () => useWrite((s: { url: string; videoId?: string; note?: string }) => send("POST", "/api/study", s));
+export const useRetryStudy = () => useWrite((id: string) => send("POST", `/api/study/${id}/retry`));
 export const useFeedback = (videoId?: string) => useQuery({ queryKey: ["feedback", videoId ?? "all"],
   queryFn: () => getJson(`/api/feedback${videoId ? `?videoId=${encodeURIComponent(videoId)}` : ""}`, z.array(FeedbackSchema)) });
 export const useAddFeedback = () => useWrite((f: Partial<FeedbackCreate> & Pick<FeedbackCreate, "kind" | "text">) => send("POST", "/api/feedback", f));
