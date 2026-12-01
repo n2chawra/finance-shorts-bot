@@ -41,11 +41,12 @@ function blotches(g: CanvasRenderingContext2D, seed: string, w: number, h: numbe
 // ---- materials ---------------------------------------------------------------------------------------
 
 const M = {
-  clear: new THREE.MeshStandardMaterial({ color: "#eef4f8", transparent: true, opacity: 0.2, roughness: 0.05, metalness: 0.1, depthWrite: false }),
-  ink: new THREE.MeshStandardMaterial({ color: "#1840d8", roughness: 0.3, emissive: "#0a1f80", emissiveIntensity: 0.25 }),
+  clear: new THREE.MeshStandardMaterial({ color: "#eef4f8", transparent: true, opacity: 0.14, roughness: 0.05, metalness: 0.1, depthWrite: false }),
+  ink: new THREE.MeshStandardMaterial({ color: "#1840d8", roughness: 0.3, emissive: "#0a2aa8", emissiveIntensity: 0.45 }),
   inkWet: new THREE.MeshStandardMaterial({ color: "#1a35a0", roughness: 0.15, metalness: 0.1 }),
   cap: new THREE.MeshStandardMaterial({ color: "#1f4fd1", roughness: 0.4 }),
-  tube: new THREE.MeshStandardMaterial({ color: "#e9eef2", transparent: true, opacity: 0.45, roughness: 0.2 }),
+  tube: new THREE.MeshStandardMaterial({ color: "#e9eef2", transparent: true, opacity: 0.14, roughness: 0.2, side: THREE.DoubleSide, depthWrite: false }),
+  brassIn: new THREE.MeshStandardMaterial({ color: "#c9a24f", metalness: 0.85, roughness: 0.3, side: THREE.DoubleSide }),
   brass: new THREE.MeshStandardMaterial({ color: "#c9a24f", metalness: 0.85, roughness: 0.3 }),
   steel: new THREE.MeshStandardMaterial({ color: "#d8dce2", metalness: 0.8, roughness: 0.18 }),
   skin: new THREE.MeshStandardMaterial({ color: "#9a6446", roughness: 0.55 }),
@@ -360,15 +361,15 @@ export const TipSection: React.FC<{ spin?: number; seat?: number; film?: number;
   return (
     <group>
       {/* brass socket: a cone shell from the lip (just under the ball's equator) up to the channel */}
-      {half(1.9, 1.05, 3.2, 1.9, M.brass)}
-      {half(1.6, 0.98, 3.2, 1.9, M.brass, true)}
-      {half(0.86, 0.9, 0.5, -0.45 + gap * 0.3, M.brass)}
+      {half(1.9, 1.05, 3.2, 1.9, M.brassIn)}
+      {half(1.6, 0.98, 3.2, 1.9, M.brassIn, true)}
+      {half(0.86, 0.9, 0.5, -0.45 + gap * 0.3, M.brassIn)}
       {/* the cut faces painted section red */}
       {[-1, 1].map((s) => (
         <mesh key={s} position={[s * 1.42, 1.9, 0.001]} rotation-z={-s * 0.13} material={M.cut}><boxGeometry args={[0.36, 3.2, 0.01]} /></mesh>
       ))}
       {/* the outer taper of the tip */}
-      {half(2.9, 1.9, 3.5, 5.0, M.brass)}
+      {half(2.9, 1.9, 3.5, 5.0, M.brassIn)}
       {/* the clear ink tube and the ink */}
       {half(1.6, 1.6, 14, 13.7, M.tube)}
       {inkOn > 0 && <mesh position={[0, 3.6 + 7 * inkOn, -0.05]} material={M.ink}><cylinderGeometry args={[1.0, 1.0, 14 * inkOn, 32, 1, false, Math.PI / 2, Math.PI]} /></mesh>}
@@ -449,7 +450,7 @@ export const CountTag: React.FC<{ at: V3; text: string; k: number }> = ({ at, te
   });
   if (k <= 0.01) return null;
   return (
-    <group position={at} scale={[k, k, k]}>
+    <group position={at} scale={[0.75 * k, 0.75 * k, 0.75 * k]}>
       <mesh position={[0, -9, -0.2]} castShadow><cylinderGeometry args={[0.35, 0.35, 18, 8]} /><meshStandardMaterial color="#8a6a42" roughness={0.7} /></mesh>
       <mesh castShadow><boxGeometry args={[26, 13, 0.3]} /><meshStandardMaterial color="#fff6d6" roughness={0.8} /></mesh>
       <mesh position={[0, 0, 0.16]}><planeGeometry args={[25.4, 12.4]} /><meshStandardMaterial map={tex} roughness={0.8} /></mesh>
