@@ -22,25 +22,45 @@
       "reason": "channel.json already has homeCountry IN (set by the owner on 29 Nov)"
     },
     {
-     "id": "kch-whoosh-on-match",
-     "date": "2026-12-01",
-     "area": "sound",
-     "route": "adopt",
-     "priority": "high",
-     "title": "Stop the automatic whoosh on 'match' transitions for Kaise Chalta Hai",
-     "change": "renderer/timeline/build.py adds the channel's transitionSfx ('whoosh') on every beat whose transition is in WHOOSH_TRANSITIONS, which includes 'match'. This channel's recipe makes most beats 'match' (one continuous camera in one set) and says 'No whoosh on cuts or camera moves; a whip pan at most once'. So v-20261130-71 (Ooty) got 5 automatic whooshes (grade, steep, slip, mesh, climb) in 42 s, the exact thing the owner complained about on 2026-11-29 ('whooshes every 3 seconds make the viewer lose concentration'). Fix: for a channel whose look has oneSet (or a sound.transitionSfxOn list in channel.json), add the transition sound only on 'whip' (and 'zoom-through'), never on 'match'; add a test next to renderer/tests/test_timeline.py:299.",
-     "evidence": [
-      "channels/kaise-chalta-hai/videos/v-20261130-71/timeline.json (beats: 5 match transitions)",
-      "renderer/timeline/build.py:412 WHOOSH_TRANSITIONS and :916",
-      "channels/kaise-chalta-hai/prompts/recipe.md 'Picture and pace'"
-     ],
-     "expectedEffect": "the recipe's sound as the owner approved it; fewer attention resets that the owner judged distracting",
-     "confidence": "high",
-     "effort": "S",
-     "risk": "other channels that rely on whoosh on match transitions: scope the change to channels with look.oneSet or an explicit setting",
-     "metric": "qa_failures",
-     "status": "adopted",
-     "note1201": "2026-12-01 improver: a channel with look.oneSet hears its transition sound only on whip and zoom-through, never on match (renderer/timeline/build.py whoosh_transitions, test in renderer/tests/test_timeline.py)."
+      "id": "kch-whoosh-on-match",
+      "date": "2026-12-01",
+      "area": "sound",
+      "route": "adopt",
+      "priority": "high",
+      "title": "Stop the automatic whoosh on 'match' transitions for Kaise Chalta Hai",
+      "change": "renderer/timeline/build.py adds the channel's transitionSfx ('whoosh') on every beat whose transition is in WHOOSH_TRANSITIONS, which includes 'match'. This channel's recipe makes most beats 'match' (one continuous camera in one set) and says 'No whoosh on cuts or camera moves; a whip pan at most once'. So v-20261130-71 (Ooty) got 5 automatic whooshes (grade, steep, slip, mesh, climb) in 42 s, the exact thing the owner complained about on 2026-11-29 ('whooshes every 3 seconds make the viewer lose concentration'). Fix: for a channel whose look has oneSet (or a sound.transitionSfxOn list in channel.json), add the transition sound only on 'whip' (and 'zoom-through'), never on 'match'; add a test next to renderer/tests/test_timeline.py:299.",
+      "evidence": [
+        "channels/kaise-chalta-hai/videos/v-20261130-71/timeline.json (beats: 5 match transitions)",
+        "renderer/timeline/build.py:412 WHOOSH_TRANSITIONS and :916",
+        "channels/kaise-chalta-hai/prompts/recipe.md 'Picture and pace'"
+      ],
+      "expectedEffect": "the recipe's sound as the owner approved it; fewer attention resets that the owner judged distracting",
+      "confidence": "high",
+      "effort": "S",
+      "risk": "other channels that rely on whoosh on match transitions: scope the change to channels with look.oneSet or an explicit setting",
+      "metric": "qa_failures",
+      "status": "adopted",
+      "note1201": "2026-12-01 improver: a channel with look.oneSet hears its transition sound only on whip and zoom-through, never on match (renderer/timeline/build.py whoosh_transitions, test in renderer/tests/test_timeline.py)."
+    },
+    {
+      "id": "kch-big-builds-mix",
+      "date": "2026-12-02",
+      "area": "script",
+      "title": "Feed mix: big machines and builds first, small objects out",
+      "change": "No change to code. Research now rejects small hand-held-object topics and adds big Indian machines and builds (under-river metro, sea bridge, rocket stages, tunnel-boring machine). The planner already reads the owner's notes; nothing for the improver unless planners keep picking a mid-size topic over a big one.",
+      "evidence": [
+        "https://youtube.com/shorts/yjWYgiy8RsM",
+        "https://youtube.com/shorts/SOZDllypolA",
+        "https://youtube.com/shorts/Bs8NBQa0EoU"
+      ],
+      "expectedEffect": "Topics the owner wants; the week's breakouts in the niche are construction and giant machines",
+      "confidence": "medium",
+      "effort": "S",
+      "risk": "Big builds need more kit pieces (sea, river, tunnel); the video run adds them additively",
+      "metric": "views48h",
+      "status": "new",
+      "route": "adopt",
+      "priority": "normal"
     }
   ]
 }
