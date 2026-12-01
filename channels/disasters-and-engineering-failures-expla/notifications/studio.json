@@ -1,3 +1,11 @@
 {
- "notifications": []
+  "notifications": [
+    {
+      "key": "long-L-20261201-41-failed",
+      "severity": "info",
+      "title": "Tonight's Silver Bridge long video failed QA on small picture fixes",
+      "detail": "L-20261201-41 (498 s) passed the fact review and every code gate, but QA failed its stills twice (5 notes left: faceless deck figures, a too-small inspector, the fracture-face shot, two label collisions). Its script and code are on main, so the next Studio run can fix those and ship it. This week has 1 of 3 long videos so far.",
+      "fix": "1. Nothing is required: the next Studio run picks the topic again from the feed. 2. If you want it sooner, fire this channel's Studio routine once from the dashboard; it reads longform/backlog.json item 2026-12-01-silver-bridge-qa-fails."
+    }
+  ]
 }
