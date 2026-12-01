@@ -1,0 +1,835 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 44129,
+  "story": "gadget_inside",
+  "shape": "reveal",
+  "currency": "USD",
+  "style": {
+    "palette": "mint",
+    "genre": "datahall",
+    "key": "C",
+    "bpm": 62,
+    "look": {
+      "stage": "night",
+      "header": "ribbon",
+      "holder": "phone",
+      "entrance": "pop"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "secret",
+  "cta": "Ray tracing or frame generation: which should we take apart next?",
+  "feed_id": "2026-11-21-gpu-invents-frames",
+  "facts": [
+    {
+      "label": "Pixels out of every 16 that DLSS 4 generates with AI",
+      "value": 15,
+      "unit": "count",
+      "as_of": "2025-01-06",
+      "source": "NVIDIA GeForce News",
+      "url": "https://www.nvidia.com/en-us/geforce/news/dlss4-multi-frame-generation-ai-innovations/"
+    },
+    {
+      "label": "AI models the GPU runs for every rendered frame with DLSS 4",
+      "value": 5,
+      "unit": "count",
+      "as_of": "2025-01-06",
+      "source": "NVIDIA GeForce News",
+      "url": "https://www.nvidia.com/en-us/geforce/news/dlss4-multi-frame-generation-ai-innovations/"
+    },
+    {
+      "label": "Frame-rate multiple over brute-force rendering, up to",
+      "value": 8,
+      "unit": "count",
+      "as_of": "2025-01-06",
+      "source": "NVIDIA GeForce News",
+      "url": "https://www.nvidia.com/en-us/geforce/news/dlss4-multi-frame-generation-ai-innovations/"
+    },
+    {
+      "label": "Frames DLSS 4.5 generates for every natively rendered frame, up to",
+      "value": 5,
+      "unit": "count",
+      "as_of": "2026-01-06",
+      "source": "NVIDIA GeForce News",
+      "url": "https://www.nvidia.com/en-us/geforce/news/dlss-4-5-dynamic-multi-frame-gen-6x-2nd-gen-transformer-super-res/"
+    },
+    {
+      "label": "Games and apps with DLSS 4.5 Super Resolution, over",
+      "value": 400,
+      "unit": "count",
+      "as_of": "2026-01-06",
+      "source": "NVIDIA GeForce News",
+      "url": "https://www.nvidia.com/en-us/geforce/news/dlss-4-5-dynamic-multi-frame-gen-6x-2nd-gen-transformer-super-res/"
+    }
+  ],
+  "maths": [],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "arrows",
+    "sec": 5.5,
+    "words": "*Fake* frames?",
+    "tag": "DLSS",
+    "angle": "question"
+  },
+  "narrator": "am_michael",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "say": "That smooth game? So where do all its frames come from?",
+      "events": {
+        "that": {
+          "word": "That"
+        },
+        "smooth": {
+          "word": "smooth"
+        },
+        "game": {
+          "word": "game"
+        },
+        "where": {
+          "word": "where"
+        },
+        "frames": {
+          "word": "frames"
+        },
+        "come": {
+          "word": "come"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": [
+          "a dark desk at night: a gaming monitor split down the middle, a choppy blocky picture on one side and a smooth sharp one on the other, a graphics card glowing below"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "where",
+            "size": "close"
+          },
+          {
+            "at": "come",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "that",
+            "what": "the racing game plays on the monitor, a red car speeding along the road"
+          },
+          {
+            "at": "smooth",
+            "what": "the sharp half of the screen glows, the car gliding"
+          },
+          {
+            "at": "game",
+            "what": "the blocky half stutters, its car jumping in steps"
+          },
+          {
+            "at": "where",
+            "what": "the camera drops to the graphics card below, its fans spinning, labelled"
+          },
+          {
+            "at": "frames",
+            "what": "cyan frames fly up out of the card into the screen"
+          },
+          {
+            "at": "come",
+            "what": "the camera rises back to the monitor, the frames streaming into it"
+          }
+        ],
+        "things": [
+          "gaming monitor",
+          "racing game",
+          "graphics card",
+          "flying frames",
+          "desk"
+        ],
+        "fig": {},
+        "shows": "frames fly up out of the graphics card into the monitor, most of them tinted cyan as made by the card"
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "small",
+      "role": "promise",
+      "say": "The game draws only a small, blurry frame. Then AI on the card sharpens it to full size.",
+      "events": {
+        "game": {
+          "word": "game"
+        },
+        "draws": {
+          "word": "draws"
+        },
+        "small": {
+          "word": "small"
+        },
+        "blurry": {
+          "word": "blurry"
+        },
+        "frame": {
+          "word": "frame"
+        },
+        "then": {
+          "word": "Then"
+        },
+        "ai": {
+          "word": "AI"
+        },
+        "card": {
+          "word": "card"
+        },
+        "sharpens": {
+          "word": "sharpens"
+        },
+        "full": {
+          "word": "full"
+        },
+        "size": {
+          "word": "size"
+        }
+      },
+      "params": {
+        "component": "Small",
+        "place": [
+          "inside the graphics card: a tiny blocky picture floating over the chip"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "then",
+            "size": "medium"
+          },
+          {
+            "at": "full",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "draws",
+            "what": "a small picture of big blocky pixels builds up over the chip"
+          },
+          {
+            "at": "blurry",
+            "what": "the blocks wobble, the car a red smudge"
+          },
+          {
+            "at": "frame",
+            "what": "a label writes on: drawn by the game"
+          },
+          {
+            "at": "ai",
+            "what": "the chip's AI cores light cyan, labelled"
+          },
+          {
+            "at": "sharpens",
+            "what": "the picture slides through the glowing cores and comes out with tiny sharp pixels"
+          },
+          {
+            "at": "full",
+            "what": "the sharp picture grows to full size beside the small one"
+          }
+        ],
+        "things": [
+          "graphics chip",
+          "AI cores",
+          "blocky low-resolution frame",
+          "sharp full-size frame"
+        ],
+        "fig": {},
+        "shows": "the small blocky picture slides through the glowing AI cores and comes out the other side as a big sharp picture"
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "arrows",
+      "role": "build",
+      "say": "Next, it compares two real frames and works out where every pixel moved, as motion arrows.",
+      "events": {
+        "next": {
+          "word": "Next"
+        },
+        "compares": {
+          "word": "compares"
+        },
+        "two": {
+          "word": "two"
+        },
+        "real": {
+          "word": "real"
+        },
+        "frames": {
+          "word": "frames"
+        },
+        "works": {
+          "word": "works"
+        },
+        "every": {
+          "word": "every"
+        },
+        "pixel": {
+          "word": "pixel"
+        },
+        "moved": {
+          "word": "moved"
+        },
+        "motion": {
+          "word": "motion"
+        },
+        "arrows": {
+          "word": "arrows"
+        }
+      },
+      "params": {
+        "component": "Arrows",
+        "place": [
+          "two game frames floating one behind the other in the dark, the car in a different place in each"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "pixel",
+            "size": "close"
+          },
+          {
+            "at": "arrows",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "compares",
+            "what": "two real frames slide apart, side by side"
+          },
+          {
+            "at": "real",
+            "what": "both get a white 'real' tag"
+          },
+          {
+            "at": "works",
+            "what": "the second frame slides over the first, the car's two positions ghosted together"
+          },
+          {
+            "at": "pixel",
+            "what": "close on the car, one pixel lights in each frame"
+          },
+          {
+            "at": "moved",
+            "what": "a line stretches from the old pixel to the new one"
+          },
+          {
+            "at": "arrows",
+            "what": "amber arrows spread over the whole picture, long on the car, dots on the still sky"
+          }
+        ],
+        "things": [
+          "real frame one",
+          "real frame two",
+          "red car",
+          "motion arrows"
+        ],
+        "fig": {},
+        "shows": "the second frame slides over the first and amber arrows grow from where each pixel was to where it moved"
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "between",
+      "role": "build",
+      "say": "Following those arrows, it paints brand new frames in between, ones the game never drew.",
+      "events": {
+        "following": {
+          "word": "Following"
+        },
+        "arrows": {
+          "word": "arrows"
+        },
+        "paints": {
+          "word": "paints"
+        },
+        "brand": {
+          "word": "brand"
+        },
+        "new": {
+          "word": "new"
+        },
+        "frames": {
+          "word": "frames"
+        },
+        "between": {
+          "word": "between"
+        },
+        "game": {
+          "word": "game"
+        },
+        "never": {
+          "word": "never"
+        },
+        "drew": {
+          "word": "drew"
+        }
+      },
+      "params": {
+        "component": "Between",
+        "place": [
+          "a row of frames along a glowing timeline, gaps between the real ones"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "paints",
+            "size": "medium"
+          },
+          {
+            "at": "never",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "following",
+            "what": "the arrows float off the frame toward a gap in the timeline"
+          },
+          {
+            "at": "paints",
+            "what": "a new frame builds up pixel by pixel in the gap, the car halfway along"
+          },
+          {
+            "at": "new",
+            "what": "the new frame glows cyan, labelled"
+          },
+          {
+            "at": "between",
+            "what": "more cyan frames fill the gaps between the real ones"
+          },
+          {
+            "at": "never",
+            "what": "the real frames dim and the cyan ones stay bright"
+          },
+          {
+            "at": "drew",
+            "what": "the row slides past like film"
+          }
+        ],
+        "things": [
+          "timeline",
+          "real frames",
+          "AI frames",
+          "motion arrows"
+        ],
+        "fig": {},
+        "shows": "the arrows move into a gap on the timeline and a new cyan frame builds up there, the car halfway between"
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "pixels",
+      "role": "turn",
+      "say": "So how much of it is real? With DLSS Four, AI can make {fact1} of every sixteen pixels.",
+      "events": {
+        "so": {
+          "word": "So"
+        },
+        "much": {
+          "word": "much"
+        },
+        "real": {
+          "word": "real"
+        },
+        "dlss": {
+          "word": "DLSS"
+        },
+        "ai": {
+          "word": "AI"
+        },
+        "make": {
+          "word": "make"
+        },
+        "every": {
+          "word": "every"
+        },
+        "sixteen": {
+          "word": "sixteen"
+        },
+        "pixels": {
+          "word": "pixels"
+        }
+      },
+      "params": {
+        "component": "Pixels",
+        "place": [
+          "one patch of the screen magnified: a four by four block of pixels"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "make",
+            "size": "close"
+          },
+          {
+            "at": "pixels",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "much",
+            "what": "a magnifier swoops onto the screen"
+          },
+          {
+            "at": "real",
+            "what": "a four by four block of pixels pulls out of the picture"
+          },
+          {
+            "at": "so",
+            "what": "the camera drifts across the racing picture"
+          },
+          {
+            "at": "dlss",
+            "what": "a DLSS tag writes on"
+          },
+          {
+            "at": "ai",
+            "what": "the first pixel in the block flickers cyan"
+          },
+          {
+            "at": "make",
+            "what": "the pixels turn cyan one by one, counting up on a plate"
+          },
+          {
+            "at": "every",
+            "what": "one white pixel stays: the only one the game drew"
+          },
+          {
+            "at": "sixteen",
+            "what": "the block's sixteen pixels flash once together"
+          },
+          {
+            "at": "pixels",
+            "what": "the block drops back into the screen, the count on its plate"
+          }
+        ],
+        "things": [
+          "magnifier",
+          "pixel block",
+          "real pixel",
+          "AI pixels",
+          "count plate"
+        ],
+        "fig": {
+          "made": "{fact1}"
+        },
+        "shows": "pixels in the block turn cyan one after another until only one white pixel the game drew is left"
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "payoff",
+      "role": "payoff",
+      "say": "On the newest cards, DLSS Four Point Five can add up to {fact4} AI frames for every one the game draws.",
+      "events": {
+        "newest": {
+          "word": "newest"
+        },
+        "cards": {
+          "word": "cards"
+        },
+        "dlss": {
+          "word": "DLSS"
+        },
+        "point": {
+          "word": "Point"
+        },
+        "five": {
+          "word": "Five"
+        },
+        "add": {
+          "word": "add"
+        },
+        "ai": {
+          "word": "AI"
+        },
+        "frames": {
+          "word": "frames"
+        },
+        "every": {
+          "word": "every"
+        },
+        "one": {
+          "word": "one"
+        },
+        "game": {
+          "word": "game"
+        },
+        "draws": {
+          "word": "draws"
+        }
+      },
+      "params": {
+        "component": "Payoff",
+        "place": [
+          "the timeline again, one real frame leading a train of AI frames"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "frames",
+            "size": "wide"
+          },
+          {
+            "at": "draws",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "newest",
+            "what": "a new graphics card slides in under the timeline"
+          },
+          {
+            "at": "dlss",
+            "what": "a newer DLSS tag writes on"
+          },
+          {
+            "at": "add",
+            "what": "AI frames start dropping in behind one real frame"
+          },
+          {
+            "at": "frames",
+            "what": "the count of AI frames climbs on a plate"
+          },
+          {
+            "at": "every",
+            "what": "the real frame lights white at the head of its train"
+          },
+          {
+            "at": "one",
+            "what": "the camera pushes to the one real frame"
+          },
+          {
+            "at": "draws",
+            "what": "the whole train rushes forward into the screen"
+          }
+        ],
+        "things": [
+          "timeline",
+          "real frame",
+          "AI frames",
+          "count plate"
+        ],
+        "fig": {
+          "frames": "{fact4}"
+        },
+        "shows": "one real frame leads a train of cyan AI frames that drop in behind it and rush into the screen"
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "swell",
+          "at": "frames"
+        }
+      ]
+    },
+    {
+      "id": "catch",
+      "role": "build",
+      "say": "The catch: a corner the game never showed has to be guessed, so it can smear.",
+      "events": {
+        "catch": {
+          "word": "catch"
+        },
+        "corner": {
+          "word": "corner"
+        },
+        "game": {
+          "word": "game"
+        },
+        "never": {
+          "word": "never"
+        },
+        "showed": {
+          "word": "showed"
+        },
+        "guessed": {
+          "word": "guessed"
+        },
+        "smear": {
+          "word": "smear"
+        }
+      },
+      "params": {
+        "component": "Catch",
+        "place": [
+          "the racing road at a bend, the car pulling past a building corner"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "corner",
+            "size": "close"
+          },
+          {
+            "at": "smear",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "catch",
+            "what": "the camera swings to the edge of the picture"
+          },
+          {
+            "at": "corner",
+            "what": "a hidden patch behind the car lights up as the car moves off it"
+          },
+          {
+            "at": "never",
+            "what": "the patch is marked unseen"
+          },
+          {
+            "at": "guessed",
+            "what": "cyan pixels fill the patch with a guess"
+          },
+          {
+            "at": "smear",
+            "what": "the guessed pixels smear sideways in streaks"
+          }
+        ],
+        "things": [
+          "racing scene",
+          "red car",
+          "hidden patch",
+          "guessed pixels",
+          "smear streaks"
+        ],
+        "fig": {},
+        "shows": "the car moves off a patch the game never showed and cyan guessed pixels fill it, smearing sideways"
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "loop",
+      "role": "loop",
+      "say": "Ray tracing or frame generation next? Either way, look at that smooth game again.",
+      "events": {
+        "ray": {
+          "word": "Ray"
+        },
+        "tracing": {
+          "word": "tracing"
+        },
+        "frame": {
+          "word": "frame"
+        },
+        "generation": {
+          "word": "generation"
+        },
+        "next": {
+          "word": "next"
+        },
+        "either": {
+          "word": "Either"
+        },
+        "look": {
+          "word": "look"
+        },
+        "smooth": {
+          "word": "smooth"
+        },
+        "game": {
+          "word": "game"
+        },
+        "again": {
+          "word": "again"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": [
+          "the dark desk again, the split monitor and the glowing card"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "either",
+            "size": "medium"
+          },
+          {
+            "at": "again",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "ray",
+            "what": "a beam of light bounces off the car on the screen"
+          },
+          {
+            "at": "generation",
+            "what": "a cyan frame flies up from the card"
+          },
+          {
+            "at": "next",
+            "what": "the camera glides toward the monitor"
+          },
+          {
+            "at": "look",
+            "what": "the smooth half of the screen glows"
+          },
+          {
+            "at": "again",
+            "what": "framed as at the start, the car racing on"
+          }
+        ],
+        "things": [
+          "gaming monitor",
+          "graphics card",
+          "light beam",
+          "cyan frame"
+        ],
+        "fig": {}
+      },
+      "scene": "directed",
+      "transition": "cut"
+    }
+  ]
+}

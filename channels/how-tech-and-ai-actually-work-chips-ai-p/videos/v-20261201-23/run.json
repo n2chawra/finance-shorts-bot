@@ -1,0 +1,312 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-11-30T23:03:35.656716+00:00",
+    "finishedAt": "2026-11-30T23:03:35.656716+00:00",
+    "notes": [
+      "story must be a short format with proven demand: one of invention_story, zoom_inside, machine_works, gadget_inside, ai_skit (channels/how-tech-and-ai-actually-work-chips-ai-p/research/formats.json)"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-11-30T23:03:39.967307+00:00",
+    "finishedAt": "2026-11-30T23:03:39.967307+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-11-30T23:05:17.498770+00:00",
+    "finishedAt": "2026-11-30T23:05:17.498770+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-11-30T23:05:18.424016+00:00",
+    "finishedAt": "2026-11-30T23:05:18.424016+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-11-30T23:05:58.181485+00:00",
+    "finishedAt": "2026-11-30T23:05:58.181485+00:00",
+    "notes": [
+      "All 5 facts confirmed on NVIDIA source pages: DLSS 4 (6 Jan 2025) '15 out of every 16 pixels', '5 AI models', 'up to 8X over brute-force'; DLSS 4.5 (6 Jan 2026) 'five additional frames for every single natively rendered one' (6X, RTX 50), Super Resolution 'over 400 titles'. 6X shipped spring 2026 (driver 595.79, Tom's Hardware/Neowin). verify list ok; no DLSS 5 mix-up; mechanism (low-res render, AI upscale, motion vectors, interpolated frames, disocclusion artifacts) accurate; disclaimer ends description. Notes: 15/16 is NVIDIA's max-case (Performance mode + 4X MFG); 6X is RTX 50 only; description's 'Jan 2026' covers only the DLSS 4.5 source (DLSS 4 is Jan 2025)."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-11-30T23:07:24.592981+00:00",
+    "finishedAt": "2026-11-30T23:07:24.592981+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+      "note: 3 hedging words (can); at most 2: tell one concrete story with certainty (\"The dealer takes two thousand off.\", not \"some dealers can…\"); the disclaimer covers it",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-11-30T23:08:42.448558+00:00",
+    "finishedAt": "2026-11-30T23:08:42.448558+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+      "note: 3 hedging words (can); at most 2: tell one concrete story with certainty (\"The dealer takes two thousand off.\", not \"some dealers can…\"); the disclaimer covers it",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-11-30T23:09:23.938673+00:00",
+    "finishedAt": "2026-11-30T23:09:23.938673+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+      "note: 3 hedging words (can); at most 2: tell one concrete story with certainty (\"The dealer takes two thousand off.\", not \"some dealers can…\"); the disclaimer covers it",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-11-30T23:10:00.939902+00:00",
+    "finishedAt": "2026-11-30T23:13:04.076817+00:00",
+    "notes": [
+      "fingerprint: 5d01fff6eb962e24.1a9887df674f78cf",
+      "2.1 s with nothing new on screen in beat 'pixels' (at most 1.8 s): add an action on the phrase being said there",
+      "3 of 12 stills are mostly empty background (at 15 s, 35 s, 40 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 3 hedging words (can); at most 2: tell one concrete story with certainty (\"The dealer takes two thousand off.\", not \"some dealers can…\"); the disclaimer covers it",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 24.4 s; one by 9 s",
+      "note: the turn starts at 47% of the video; between 50% and 85%",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video 6UE-ZK_btTs is one: {\"id\": \"6UE-ZK_btTs\", \"views\": 2232234, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-30T23:13:54.545695+00:00",
+    "finishedAt": "2026-11-30T23:16:47.275634+00:00",
+    "notes": [
+      "fingerprint: d8ff86d4eff03a25.50090812b893ac7e",
+      "52 s, mint/datahall (preview only)",
+      "note: 3 hedging words (can); at most 2: tell one concrete story with certainty (\"The dealer takes two thousand off.\", not \"some dealers can…\"); the disclaimer covers it",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 24.4 s; one by 9 s",
+      "note: the turn starts at 47% of the video; between 50% and 85%",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video 6UE-ZK_btTs is one: {\"id\": \"6UE-ZK_btTs\", \"views\": 2232234, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-30T23:17:49.756388+00:00",
+    "finishedAt": "2026-11-30T23:20:40.988484+00:00",
+    "notes": [
+      "fingerprint: d8ff86d4eff03a25.50090812b893ac7e",
+      "52 s, mint/datahall (preview only)",
+      "note: 3 hedging words (can); at most 2: tell one concrete story with certainty (\"The dealer takes two thousand off.\", not \"some dealers can…\"); the disclaimer covers it",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 24.4 s; one by 9 s",
+      "note: the turn starts at 47% of the video; between 50% and 85%",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video 6UE-ZK_btTs is one: {\"id\": \"6UE-ZK_btTs\", \"views\": 2232234, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-30T23:21:34.727026+00:00",
+    "finishedAt": "2026-11-30T23:24:25.686492+00:00",
+    "notes": [
+      "fingerprint: d8ff86d4eff03a25.295109e34b53b542",
+      "52 s, mint/datahall (preview only)",
+      "note: 3 hedging words (can); at most 2: tell one concrete story with certainty (\"The dealer takes two thousand off.\", not \"some dealers can…\"); the disclaimer covers it",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 24.4 s; one by 9 s",
+      "note: the turn starts at 47% of the video; between 50% and 85%",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video 6UE-ZK_btTs is one: {\"id\": \"6UE-ZK_btTs\", \"views\": 2232234, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-30T23:25:18.584436+00:00",
+    "finishedAt": "2026-11-30T23:28:05.206808+00:00",
+    "notes": [
+      "fingerprint: d8ff86d4eff03a25.52aa58a322d96f2d",
+      "52 s, mint/datahall (preview only)",
+      "note: 3 hedging words (can); at most 2: tell one concrete story with certainty (\"The dealer takes two thousand off.\", not \"some dealers can…\"); the disclaimer covers it",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 24.4 s; one by 9 s",
+      "note: the turn starts at 47% of the video; between 50% and 85%",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video 6UE-ZK_btTs is one: {\"id\": \"6UE-ZK_btTs\", \"views\": 2232234, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-11-30T23:28:19.321626+00:00",
+    "finishedAt": "2026-11-30T23:28:19.321626+00:00",
+    "notes": [
+      "Re-check after rewording (hook trimmed; 'AI can make 15 of every sixteen pixels' = NVIDIA best case; 'On the newest cards' = 6X RTX 50 limit): facts unchanged and still confirmed on NVIDIA's DLSS 4 (6 Jan 2025) and DLSS 4.5 (6 Jan 2026) pages; 6X shipped spring 2026. Disclaimer ends description. Note: description's 'Sources: NVIDIA GeForce News (Jan 2026)' could read 'Jan 2025 and Jan 2026'."
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-11-30T23:28:44.448634+00:00",
+    "finishedAt": "2026-11-30T23:28:44.448634+00:00",
+    "notes": [
+      "[script] 5.0s (beat small): almost empty frame, the top edge of a chip at the bottom and dark sky; the small blurry frame the line describes is not on screen. Lesson 1: by ~6 s the machine must be visibly working, here it is not. Frame the chip and the blocky picture from the start of the beat.",
+      "[script] 35.0s (beat payoff, the video's payoff figure): nearly empty frame, one game frame cut off at the left edge, no graphics card, no train of AI frames, no count plate with the figure. The payoff must show the real frame leading its train and the plate with {fact4}.",
+      "[script] 30.0s (beat pixels): the 'Data: NVIDIA GeForce News · Jan 2026' chip sits on top of the count plate, so the figure (15) and its label 'of every sixteen pixels: AI' are hidden and unreadable; the caption also covers the bottom row of the pixel block. Move the plate clear of the source line and the captions.",
+      "[script] 15.0s, 25.0s, 40.0s (beats arrows, pixels, catch): the same picture three times, a big close-up of the pixel racing frame with the red car, nothing else; at 15s no second frame, lit pixel or arrow is visible (line says 'where every pixel moved'), at 40s no hidden patch or smear. Weaker and emptier than our best (v-20261127-21). Each beat needs its own place and the action of params.shows visible.",
+      "[script] 20.0s and thumbnail (beat between): two frames cut off at the frame edges and three tiny arrows in a mostly empty dark middle; no new frame being painted in the gap as params.shows says. The thumbnail uses this same empty frame.",
+      "[script] 45.0s (end of beat catch, 'so it can smear'): shows the desk and monitor instead of the smear, the picture does not match the line; the smear is never seen in any still.",
+      "[script] Lesson 9: the title and description name NVIDIA and the narration says DLSS, but no still shows NVIDIA's logo (on the card, the box or a tag). Add the real mark.",
+      "[script] Check 6: the first sentence 'Your graphics card makes most of it.' already states the twist the payoff reveals (most pixels and frames are AI-made); hold it back and ask instead (e.g. name the card and ask where the extra frames come from)."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-11-30T23:29:18.210732+00:00",
+    "finishedAt": "2026-11-30T23:29:18.210732+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+      "note: 3 hedging words (can); at most 2: tell one concrete story with certainty (\"The dealer takes two thousand off.\", not \"some dealers can…\"); the disclaimer covers it",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-11-30T23:31:03.557988+00:00",
+    "finishedAt": "2026-11-30T23:34:00.242312+00:00",
+    "notes": [
+      "fingerprint: 6e0db9e5aa4696dc.9e59a0728368098d",
+      "the cover looks like v-20261130-21's: pick another frame (`thumbnail.at`) or layout, so the channel page doesn't show the same picture twice",
+      "note: 3 hedging words (can); at most 2: tell one concrete story with certainty (\"The dealer takes two thousand off.\", not \"some dealers can…\"); the disclaimer covers it",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 24.3 s; one by 9 s",
+      "note: the turn starts at 47% of the video; between 50% and 85%",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video 6UE-ZK_btTs is one: {\"id\": \"6UE-ZK_btTs\", \"views\": 2232234, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-11-30T23:36:07.166110+00:00",
+    "finishedAt": "2026-11-30T23:36:07.166110+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+      "note: 3 hedging words (can); at most 2: tell one concrete story with certainty (\"The dealer takes two thousand off.\", not \"some dealers can…\"); the disclaimer covers it",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-30T23:36:08.096128+00:00",
+    "finishedAt": "2026-11-30T23:38:46.407614+00:00",
+    "notes": [
+      "fingerprint: 8372a745970d94a7.9e59a0728368098d",
+      "51 s, mint/datahall (preview only)",
+      "note: 3 hedging words (can); at most 2: tell one concrete story with certainty (\"The dealer takes two thousand off.\", not \"some dealers can…\"); the disclaimer covers it",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 24.3 s; one by 9 s",
+      "note: the turn starts at 47% of the video; between 50% and 85%",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video 6UE-ZK_btTs is one: {\"id\": \"6UE-ZK_btTs\", \"views\": 2232234, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-11-30T23:39:03.036353+00:00",
+    "finishedAt": "2026-11-30T23:39:03.036353+00:00",
+    "notes": [
+      "Re-check after hook became a question ('That smooth game? So where do all its frames come from?'): no claim in the hook; its picture (cyan frames rising from the card) is supported by the later sourced lines. Facts unchanged, confirmed on NVIDIA DLSS 4 (6 Jan 2025) and DLSS 4.5 (6 Jan 2026) pages; pixels/payoff lines keep 'can' and 'newest cards'. Disclaimer ends description. Note: description source date could read 'Jan 2025 and Jan 2026'."
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-11-30T23:43:53.584048+00:00",
+    "finishedAt": "2026-11-30T23:43:53.584048+00:00",
+    "notes": [
+      "[scene] 3.0s (beat hook, 'its frames come from?'), 6.0s (beat small, 'a small,') and 48.0s (beat loop, 'generation next?'): the bottom ~73% of the frame (below y≈517 px) is solid black, with only a strip of the 3D scene drawn at the top (at 48.0s just stars). It looks like a 3D render or camera bug during camera moves on the three kit. Two of these frames are in the first 6 s. Seen in stills rendered every 1.5 s (renderer.remotion --stills-only --every 1.5); the 5 s contact sheet misses them.",
+      "[script] 30.0s (beat pixels): the count plate still sits under the captions. 'of every sixteen pixels' covers its label ('of every sixteen pixels: AI'), and only the 15 can be read. The 'DLSS Four' tag (top left) is still hidden under the 'Data: NVIDIA GeForce News · Jan 2026' chip. Put the plate above the captions (around y 1100-1300) and the DLSS tag clear of the source chip.",
+      "[script] 31.5s-34.5s (start of beat payoff, 'On the newest cards, DLSS Four Point Five'): for about 3 s there is only one small frame top-left and the card at the bottom edge, with an empty dark middle. The grid and the 5 plate only come in at about 36 s. Start the beat with the real frame big and the card in the middle.",
+      "Lesson 9 waived: NVIDIA's logo on Commons is not under an allowed licence (PD/CC0/CC BY/CC BY-SA). The earlier hook, payoff-grid, arrows, between and catch notes are fixed (seen at 4.5-27 s and 36-43.5 s)."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-30T23:47:09.577927+00:00",
+    "finishedAt": "2026-11-30T23:49:20.698622+00:00",
+    "notes": [
+      "fingerprint: 8372a745970d94a7.606f7e1223678b7a",
+      "51 s, mint/datahall (preview only)",
+      "note: 3 hedging words (can); at most 2: tell one concrete story with certainty (\"The dealer takes two thousand off.\", not \"some dealers can…\"); the disclaimer covers it",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 24.3 s; one by 9 s",
+      "note: the turn starts at 47% of the video; between 50% and 85%",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video 6UE-ZK_btTs is one: {\"id\": \"6UE-ZK_btTs\", \"views\": 2232234, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-11-30T23:52:53.167169+00:00",
+    "finishedAt": "2026-11-30T23:52:53.167169+00:00",
+    "notes": [
+      "Round 3, stills every 1.5 s: the black frames are gone (3.0, 6.0, 48.0 s render fully), the pixels plate (15 / of every sixteen pixels: AI) sits clear of the captions and the source chip, and the payoff opens on the big real frame over the card, then the 2x3 grid with the 5 plate. Directed throughout, layout/craft empty, audio -1.0/-16.6 dB, 51 s. Lesson 9 waived (no allowed-licence NVIDIA logo). Minor: the 5 plate reads 'AI frames for each real one, up to', with 'up to' trailing.",
+      "fingerprint: 8372a745970d94a7.606f7e1223678b7a"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-30T23:53:04.141097+00:00",
+    "finishedAt": "2026-12-01T00:31:56.631372+00:00",
+    "notes": [
+      "51 s, mint/datahall, peak -1.0 dB, mean -16.6 dB",
+      "note: 3 hedging words (can); at most 2: tell one concrete story with certainty (\"The dealer takes two thousand off.\", not \"some dealers can…\"); the disclaimer covers it",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 24.3 s; one by 9 s",
+      "note: the turn starts at 47% of the video; between 50% and 85%",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video 6UE-ZK_btTs is one: {\"id\": \"6UE-ZK_btTs\", \"views\": 2232234, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-01T00:32:49.487939+00:00",
+    "finishedAt": "2026-12-01T00:32:49.487939+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
