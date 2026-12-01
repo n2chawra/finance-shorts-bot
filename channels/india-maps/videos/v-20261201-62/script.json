@@ -1,0 +1,666 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 19066,
+ "story": "india_and_world",
+ "shape": "the-sweep",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "sky",
+  "genre": "tanpura",
+  "key": "A",
+  "bpm": 104,
+  "look": {
+   "stage": "night",
+   "header": "chalk",
+   "holder": "phone",
+   "entrance": "pop"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "myth",
+ "cta": "Aap subah jaldi uthte ho ya late? Comment",
+ "feed_id": "2026-11-30-one-clock-two-hours",
+ "facts": [
+  {
+   "label": "India's length from north to south",
+   "value": 3214,
+   "unit": "km",
+   "as_of": "2026-11-30",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Geography_of_India",
+   "fixed": true
+  },
+  {
+   "label": "India's width from east to west",
+   "value": 2933,
+   "unit": "km",
+   "as_of": "2026-11-30",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Geography_of_India",
+   "fixed": true
+  },
+  {
+   "label": "Year Indian Standard Time was adopted",
+   "value": 1906,
+   "unit": "year",
+   "as_of": "2026-11-30",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Indian_Standard_Time",
+   "fixed": true
+  },
+  {
+   "label": "Hours earlier the sun rises on India's eastern border, almost",
+   "value": 2,
+   "unit": "count",
+   "as_of": "2026-11-30",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Indian_Standard_Time",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.8,
+  "words": "सूरज *पहले*, घड़ी एक?",
+  "figure": "{fact4}",
+  "tag": "IST",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame: dawn on Arunachal, night on Gujarat, the same clock on both"
+ },
+ "narrator": "hm_omega",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "अरुणाचल में सूरज गुजरात से पहले उगता है, पर घड़ी एक।",
+   "events": {
+    "aru": {
+     "word": "अरुणाचल"
+    },
+    "suraj": {
+     "word": "सूरज"
+    },
+    "gujarat": {
+     "word": "गुजरात"
+    },
+    "ugta": {
+     "word": "उगता"
+    },
+    "ghadi": {
+     "word": "घड़ी"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "India's map at dawn: Arunachal Pradesh on the eastern edge lit gold by a rising sun, Gujarat in the west still under night",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "gujarat",
+      "size": "wide"
+     },
+     {
+      "at": "ghadi",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aru",
+      "what": "Arunachal traces gold and glows"
+     },
+     {
+      "at": "suraj",
+      "what": "the sun rises over Arunachal's edge, rays turning"
+     },
+     {
+      "at": "gujarat",
+      "what": "Gujarat traces pale blue under the night shade, stars twinkle over it"
+     },
+     {
+      "at": "ugta",
+      "what": "the line of dawn creeps a little west"
+     },
+     {
+      "at": "ghadi",
+      "what": "the two identical clocks on Arunachal and Gujarat pulse, hands in the same place"
+     }
+    ],
+    "things": [
+     "india map",
+     "sun",
+     "night shade",
+     "stars",
+     "two clocks"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "ghadi"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "width",
+   "role": "promise",
+   "transition": "match",
+   "say": "सूरज लगभग {fact4} घंटे पहले, क्योंकि भारत {fact2} चौड़ा है।",
+   "events": {
+    "lagbhag": {
+     "word": "लगभग"
+    },
+    "pehle": {
+     "word": "पहले,"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "chauda": {
+     "word": "चौड़ा"
+    }
+   },
+   "params": {
+    "component": "Width",
+    "place": "across India from Gujarat's coast to Arunachal's eastern tip",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "lagbhag",
+      "size": "close"
+     },
+     {
+      "at": "bharat",
+      "size": "wide"
+     },
+     {
+      "sec": 3.3,
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "lagbhag",
+      "what": "the camera pushes in on the Arunachal clock and a tag with the hours drops under it"
+     },
+     {
+      "at": "pehle",
+      "what": "the Arunachal clock pulses"
+     },
+     {
+      "at": "bharat",
+      "what": "a yellow ruler draws itself from Gujarat to Arunachal"
+     },
+     {
+      "at": "chauda",
+      "what": "the ruler's board drops with the width"
+     }
+    ],
+    "things": [
+     "two clocks",
+     "hours tag under the arunachal clock",
+     "ruler",
+     "width board"
+    ],
+    "fig": {
+     "hours": "{fact4}",
+     "width": "{fact2}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "bharat"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "length",
+   "role": "build",
+   "transition": "match",
+   "say": "और लद्दाख से कन्याकुमारी, {fact1} लंबा।",
+   "events": {
+    "aur": {
+     "word": "और"
+    },
+    "upar": {
+     "word": "लद्दाख"
+    },
+    "neeche": {
+     "word": "कन्याकुमारी,"
+    },
+    "lamba": {
+     "word": "लंबा।"
+    }
+   },
+   "params": {
+    "component": "Length",
+    "place": "India from Ladakh in the north to Kanyakumari in the south",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "sec": 2.0,
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aur",
+      "what": "the width board hops"
+     },
+     {
+      "at": "upar",
+      "what": "Ladakh lights and a second ruler starts there"
+     },
+     {
+      "at": "neeche",
+      "what": "the ruler reaches Kanyakumari and Tamil Nadu lights"
+     },
+     {
+      "at": "lamba",
+      "what": "the length board drops beside the ruler"
+     }
+    ],
+    "things": [
+     "india map",
+     "two rulers",
+     "length board"
+    ],
+    "fig": {
+     "len": "{fact1}",
+     "width": "{fact2}"
+    }
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "sweep",
+   "role": "build",
+   "transition": "match",
+   "say": "सुबह पूरब से चलती है, अरुणाचल, असम, बंगाल, ओडिशा, और बहुत बाद में गुजरात।",
+   "events": {
+    "subah": {
+     "word": "सुबह"
+    },
+    "aru": {
+     "word": "अरुणाचल,"
+    },
+    "assam": {
+     "word": "असम,"
+    },
+    "bangal": {
+     "word": "बंगाल,"
+    },
+    "odisha": {
+     "word": "ओडिशा,"
+    },
+    "baad": {
+     "word": "बाद"
+    },
+    "gujarat": {
+     "word": "गुजरात।"
+    }
+   },
+   "params": {
+    "component": "Sweep",
+    "place": "the line of dawn crossing India from east to west",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "odisha",
+      "size": "medium"
+     },
+     {
+      "at": "gujarat",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "subah",
+      "what": "the night shade starts sliding west"
+     },
+     {
+      "at": "aru",
+      "what": "Arunachal turns gold"
+     },
+     {
+      "at": "assam",
+      "what": "Assam turns gold"
+     },
+     {
+      "at": "bangal",
+      "what": "West Bengal turns gold"
+     },
+     {
+      "at": "odisha",
+      "what": "Odisha turns gold, the camera follows west"
+     },
+     {
+      "at": "baad",
+      "what": "the dawn line crawls across central India"
+     },
+     {
+      "at": "gujarat",
+      "what": "Gujarat finally turns gold, the sun peeks behind it"
+     }
+    ],
+    "things": [
+     "night shade",
+     "dawn line",
+     "states turning gold",
+     "sun"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "subah"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "line",
+   "role": "turn",
+   "transition": "match",
+   "say": "पर घड़ी चलती है एक ही लाइन से, उत्तर प्रदेश में मिर्ज़ापुर के पास।",
+   "events": {
+    "ghadi": {
+     "word": "घड़ी"
+    },
+    "line": {
+     "word": "लाइन"
+    },
+    "uttar": {
+     "word": "उत्तर"
+    },
+    "mirzapur": {
+     "word": "मिर्ज़ापुर"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "a glowing north-south line through Uttar Pradesh, Mirzapur on the Ganga",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "uttar",
+      "size": "medium"
+     },
+     {
+      "at": "mirzapur",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ghadi",
+      "what": "a big clock swings in at the top"
+     },
+     {
+      "at": "line",
+      "what": "a bright line drops down India from north to south"
+     },
+     {
+      "at": "uttar",
+      "what": "Uttar Pradesh traces and the camera pushes in"
+     },
+     {
+      "at": "mirzapur",
+      "what": "a pin drops on Mirzapur with its name"
+     }
+    ],
+    "things": [
+     "big clock",
+     "standard line",
+     "uttar pradesh",
+     "mirzapur pin"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "pin-high",
+     "at": "mirzapur"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "since",
+   "role": "build",
+   "transition": "match",
+   "say": "{fact3} में यहीं से बना इंडियन स्टैंडर्ड टाइम।",
+   "events": {
+    "yahin": {
+     "word": "यहीं"
+    },
+    "bana": {
+     "word": "बना"
+    },
+    "standard": {
+     "word": "स्टैंडर्ड"
+    }
+   },
+   "params": {
+    "component": "Since",
+    "place": "Mirzapur's line, the clock tower standing on it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "standard",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "yahin",
+      "what": "a year board drops by the line"
+     },
+     {
+      "at": "bana",
+      "what": "a clock tower rises on the line"
+     },
+     {
+      "at": "standard",
+      "what": "clocks pop up across India, all with the same hands"
+     }
+    ],
+    "things": [
+     "year board",
+     "clock tower",
+     "clocks across india"
+    ],
+    "fig": {
+     "year": "{fact3}"
+    }
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "transition": "match",
+   "say": "पर असम के चाय बागान अपनी घड़ी एक घंटा आगे रखते हैं, बागान टाइम।",
+   "events": {
+    "assam": {
+     "word": "असम"
+    },
+    "chai": {
+     "word": "चाय"
+    },
+    "apni": {
+     "word": "अपनी"
+    },
+    "aage": {
+     "word": "आगे"
+    },
+    "bagan": {
+     "word": "टाइम।"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": [
+     "Assam on India's map",
+     "a tea garden in Assam: rows of clipped tea bushes on low hills at sunrise, a garden clock on a post"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "chai",
+      "size": "medium"
+     },
+     {
+      "at": "aage",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "assam",
+      "what": "the camera dives to Assam, it traces green"
+     },
+     {
+      "at": "chai",
+      "what": "cut into the tea garden: rows of tea bushes grow along the hills"
+     },
+     {
+      "at": "apni",
+      "what": "the garden clock on its post swells and bounces"
+     },
+     {
+      "at": "aage",
+      "what": "its hour hand jumps one step forward"
+     },
+     {
+      "at": "bagan",
+      "what": "a 'बागान टाइम' sign stamps on as 'टाइम' is said"
+     }
+    ],
+    "things": [
+     "assam",
+     "tea bushes",
+     "garden clock",
+     "sign"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "aage"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "match",
+   "say": "आप सूरज पहले देखते हैं या बाद में? क्योंकि",
+   "events": {
+    "aap": {
+     "word": "आप"
+    },
+    "pehle": {
+     "word": "पहले"
+    },
+    "baad": {
+     "word": "बाद"
+    },
+    "kyunki": {
+     "word": "क्योंकि"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "India again, night falling back over the west for the next dawn",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "kyunki",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aap",
+      "what": "the camera pulls out of Assam to all of India"
+     },
+     {
+      "at": "pehle",
+      "what": "an east sun bubble pops"
+     },
+     {
+      "at": "baad",
+      "what": "a west moon bubble pops"
+     },
+     {
+      "at": "kyunki",
+      "what": "night slides back over the west, the sun sits on Arunachal's edge and the two clocks return, as in the first frame"
+     }
+    ],
+    "things": [
+     "india map",
+     "sun bubble",
+     "moon bubble",
+     "night shade"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ]
+}
