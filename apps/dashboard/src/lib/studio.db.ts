@@ -3,6 +3,7 @@
  * auditor's AI analysis (RepoDoc aiChannel / aiVideos, from improvement/analysis/). Written by
  * workers/stats.ts (every 3 h), workers/stats-deep.ts (daily) and workers/snapshot.ts (hourly).
  */
+import { istDay } from "./format";
 import { liveCounters } from "./live-stats";
 import { prisma } from "./prisma";
 import {
@@ -15,7 +16,6 @@ import {
 import { z } from "zod";
 
 const DAY_MS = 86_400_000;
-const istDay = (d: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(d);
 const addDays = (day: string, n: number) => new Date(Date.parse(`${day}T00:00:00Z`) + n * DAY_MS).toISOString().slice(0, 10);
 const dayKey = (d: Date) => d.toISOString().slice(0, 10);
 const media = (id: string, f: string) => `/api/media/${id}/${f}`;
