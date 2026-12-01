@@ -6,8 +6,8 @@
 // patent clerk's desk (patent sheet, wax-seal stamp, ink pot, quill) and a pile of banknotes with a paper band.
 // Units: centimetres (the pin is about 2.4 long). Pure functions of the frame; figures come in as props
 // (from `params.fig`), never typed here.
-import React, { useMemo } from "react";
-import { random } from "remotion";
+import React, { useEffect, useMemo, useState } from "react";
+import { continueRender, delayRender, random, staticFile } from "remotion";
 import * as THREE from "three";
 import { concreteMap } from "./materials";
 import type { V3 } from "./stage";
@@ -46,10 +46,10 @@ function mottle(g: CanvasRenderingContext2D, seed: string, w: number, h: number,
   g.globalAlpha = 1;
 }
 /** a plain surface (studio sweep, leather) with mottling */
-export function mottleMap(base: string, seed: string, repeat: [number, number] = [4, 4]) {
-  return canvasTex(`mottle-${seed}-${base}`, 512, 512, (g) => {
+export function mottleMap(base: string, seed: string, repeat: [number, number] = [4, 4], a = 0.2) {
+  return canvasTex(`mottle-${seed}-${base}-${a}`, 512, 512, (g) => {
     g.fillStyle = base; g.fillRect(0, 0, 512, 512);
-    mottle(g, seed, 512, 512, 700, 0.2);
+    mottle(g, seed, 512, 512, 700, a);
   }, repeat);
 }
 
@@ -237,9 +237,10 @@ const nail = new THREE.MeshStandardMaterial({ color: "#e3b8a6", roughness: 0.3 }
 /** a fingertip (or a thumb, `s` larger) pointing along -y from `at`, its pad facing -y; `press` squashes the pad */
 export const Finger: React.FC<{ at: V3; rot?: V3; s?: number; press?: number }> = ({ at, rot = [0, 0, 0], s = 1, press = 0 }) => (
   <group position={at} rotation={rot} scale={s}>
-    <mesh position={[0, 1.6, 0]} material={skin} castShadow scale={[1, 1, 0.86 * (1 + press * 0.08)]}><capsuleGeometry args={[0.55, 3.0, 10, 20]} /></mesh>
+    <mesh position={[0, 5.0, 0]} material={skin} castShadow scale={[1, 1, 0.86 * (1 + press * 0.08)]}><capsuleGeometry args={[0.55, 9.8, 10, 20]} /></mesh>
+    {[2.6, 5.2].map((y) => <mesh key={y} position={[0, y, 0.45]} material={nail} scale={[0.9, 0.04, 0.3]}><sphereGeometry args={[0.5, 12, 6]} /></mesh>)}
     <mesh position={[0, 0.5, 0.38]} rotation-x={-0.2} material={nail} castShadow><boxGeometry args={[0.7, 1.0, 0.1]} /></mesh>
-    <mesh position={[0, 2.1, 0]} material={skin} scale={[1.02, 0.05, 0.9]}><sphereGeometry args={[0.56, 16, 8]} /></mesh>
+    
   </group>
 );
 
@@ -371,16 +372,23 @@ export const WireCoil: React.FC<{ at: V3 }> = ({ at }) => (
 
 /** a flat sheet lying on a surface (XZ plane), showing a texture */
 export const Sheet: React.FC<{ at: V3; w: number; d: number; tex: THREE.Texture; yaw?: number; fold?: number; standing?: boolean }> = ({ at, w, d, tex, yaw = 0, fold = 0, standing = false }) => {
-  const mat = useMemo(() => new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85, side: THREE.DoubleSide }), [tex]);
+  const [mat, near, far] = useMemo(() => {
+    const half = (o: number) => {
+      const t = tex.clone();
+      t.repeat.set(1, 0.5); t.offset.set(0, o); t.needsUpdate = true;
+      return new THREE.MeshStandardMaterial({ map: t, roughness: 0.85, side: THREE.DoubleSide });
+    };
+    return [new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85, side: THREE.DoubleSide }), half(0), half(0.5)];
+  }, [tex]);
   if (standing) return <mesh position={at} material={mat} castShadow><planeGeometry args={[w, d]} /></mesh>;
   // `fold` 0..1 lifts the far half over the near half
   return (
     <group position={at} rotation-y={yaw}>
-      <mesh position={[0, 0.02, d / 4]} rotation-x={-Math.PI / 2} material={mat} receiveShadow castShadow>
+      <mesh position={[0, 0.02, d / 4]} rotation-x={-Math.PI / 2} material={near} receiveShadow castShadow>
         <planeGeometry args={[w, d / 2]} />
       </mesh>
       <group position={[0, 0.03, 0]} rotation-x={-Math.PI * fold * 0.98}>
-        <mesh position={[0, 0, -d / 4]} rotation-x={-Math.PI / 2} material={mat} castShadow>
+        <mesh position={[0, 0, -d / 4]} rotation-x={-Math.PI / 2} material={far} castShadow>
           <planeGeometry args={[w, d / 2]} />
         </mesh>
       </group>
@@ -461,6 +469,43 @@ export const InkPot: React.FC<{ at: V3 }> = ({ at }) => {
   );
 };
 
+/** a real photo from remotion/public/real (its cut-out PNG), loaded once; the render waits for it */
+const photoCache = new Map<string, THREE.Texture>();
+function usePhoto(file: string): THREE.Texture | null {
+  const [tex, setTex] = useState<THREE.Texture | null>(() => photoCache.get(file) ?? null);
+  const [handle] = useState(() => (photoCache.has(file) ? null : delayRender(`photo ${file}`)));
+  useEffect(() => {
+    if (tex) return;
+    new THREE.TextureLoader().load(staticFile(`real/${file}`), (t) => {
+      t.colorSpace = THREE.SRGBColorSpace;
+      photoCache.set(file, t);
+      setTex(t);
+      if (handle !== null) continueRender(handle);
+    }, undefined, () => { if (handle !== null) continueRender(handle); });
+  }, [file, tex, handle]);
+  return tex;
+}
+
+/** a framed oval portrait hanging on a wall (facing +z): the real person's freely licensed photo, its cut-out
+ * `file` (from `python -m generator.images`), `h` tall; `k` 0..1 a light that warms it as it is named */
+export const Portrait: React.FC<{ at: V3; file: string; aspect: number; h: number; k?: number }> = ({ at, file, aspect, h, k = 0 }) => {
+  const tex = usePhoto(file);
+  const w = h * aspect;
+  return (
+    <group position={at}>
+      <mesh scale={[w / 2 + 1.2, h / 2 + 1.2, 1]} castShadow><cylinderGeometry args={[1, 1, 1, 48]} /><meshStandardMaterial color="#5a3a1c" roughness={0.5} metalness={0.2} /></mesh>
+      <mesh position={[0, 0, 0.55]} scale={[w / 2 + 1.2, h / 2 + 1.2, 1]}><torusGeometry args={[1, 0.035, 10, 64]} /><meshStandardMaterial color="#b8913f" metalness={0.9} roughness={0.3} /></mesh>
+      <mesh position={[0, 0, 0.52]}><planeGeometry args={[w + 1.2, h + 1.2]} /><meshStandardMaterial color="#e8dcc0" roughness={0.9} /></mesh>
+      {tex && (
+        <mesh position={[0, 0, 0.56]}>
+          <planeGeometry args={[w, h]} />
+          <meshStandardMaterial map={tex} transparent alphaTest={0.05} roughness={0.8} emissive="#ffffff" emissiveMap={tex} emissiveIntensity={0.15 + 0.25 * k} />
+        </mesh>
+      )}
+    </group>
+  );
+};
+
 // ---- the rooms -------------------------------------------------------------------------------------
 
 /** the tailor's shop: a long cutting table, a plastered wall behind with a sunny window, shelves of cloth */
@@ -495,7 +540,7 @@ export const TailorShop: React.FC = () => {
 };
 
 /** Walter Hunt's room: a dark bench, a plaster wall with a window and a calendar (`year`), the lamp */
-export const HuntRoom: React.FC<{ f: number; year: string; lamp?: number; dusk?: number }> = ({ f, year, lamp = 1, dusk = 0 }) => {
+export const HuntRoom: React.FC<{ f: number; year: string; lamp?: number; dusk?: number; portrait?: { file: string; aspect: number; k: number } }> = ({ f, year, lamp = 1, dusk = 0, portrait }) => {
   const wall = useMemo(() => new THREE.MeshStandardMaterial({ map: concreteMap([3, 2], "#cdbf9f"), roughness: 0.95 }), []);
   const cal = paperTex("calendar", ["NEW YORK"], year);
   const pane = new THREE.Color("#f2f5f8").lerp(new THREE.Color("#e9a25e"), dusk);
@@ -504,15 +549,16 @@ export const HuntRoom: React.FC<{ f: number; year: string; lamp?: number; dusk?:
       <TableTop w={150} d={70} base="#7a4f2c" dark="#2f1c0d" seed="hunt" />
       <mesh position={[0, 45, -36]} material={wall} receiveShadow><boxGeometry args={[260, 130, 2]} /></mesh>
       <mesh position={[0, -40, 0]} receiveShadow><boxGeometry args={[260, 2, 200]} /><meshStandardMaterial color="#5b4430" roughness={0.9} /></mesh>
-      <group position={[-48, 52, -34.8]}>
-        <mesh><boxGeometry args={[42, 60, 1]} /><meshStandardMaterial color="#4a3020" roughness={0.7} /></mesh>
-        {[[-10, 14], [10, 14], [-10, -14], [10, -14]].map(([x, y], i) => (
-          <mesh key={i} position={[x!, y!, 0.6]}><planeGeometry args={[18, 25]} /><meshBasicMaterial color={pane} toneMapped={false} /></mesh>
+      <group position={[-36, 52, -34.8]}>
+        <mesh><boxGeometry args={[32, 50, 1]} /><meshStandardMaterial color="#4a3020" roughness={0.7} /></mesh>
+        {[[-7.5, 11.5], [7.5, 11.5], [-7.5, -11.5], [7.5, -11.5]].map(([x, y], i) => (
+          <mesh key={i} position={[x!, y!, 0.6]}><planeGeometry args={[13, 21]} /><meshBasicMaterial color={pane} toneMapped={false} /></mesh>
         ))}
       </group>
-      <Sheet at={[34, 42, -34.9]} w={22} d={22} tex={cal} standing />
-      <OilLamp at={[-32, 0, -12]} f={f} lit={lamp} />
-      <WireCoil at={[-14, 0, -16]} />
+      <Sheet at={[22, 42, -34.9]} w={20} d={20} tex={cal} standing />
+      {portrait && <Portrait at={[0, 46, -35.6]} file={portrait.file} aspect={portrait.aspect} h={24} k={portrait.k} />}
+      <OilLamp at={[-16, 0, -12]} f={f} lit={lamp} />
+      <WireCoil at={[-34, 0, -4]} />
       <Pliers at={[24, 0, -8]} yaw={0.5} />
     </group>
   );
@@ -538,7 +584,7 @@ export const StandSet: React.FC = () => {
   return (
     <group>
       <mesh geometry={sweep} position={[0, 0, 20]} rotation-z={Math.PI / 2} receiveShadow>
-        <meshStandardMaterial color="#cfc6b8" map={mottleMap("#d8cfbf", "sweep", [6, 3])} roughness={0.95} side={THREE.BackSide} />
+        <meshStandardMaterial color="#cfc6b8" map={mottleMap("#d8cfbf", "sweep", [3, 1.5], 0.12)} roughness={0.95} side={THREE.BackSide} />
       </mesh>
       <TableTop w={200} d={120} base="#8c8478" dark="#6a6258" seed="studio" />
       <mesh position={[0, 0.4, 0]} material={brassMat} castShadow receiveShadow><cylinderGeometry args={[2.4, 2.8, 0.8, 40]} /></mesh>
@@ -553,7 +599,7 @@ export const ClerkDesk: React.FC = () => {
   return (
     <group>
       <TableTop w={150} d={80} base="#6e3f22" dark="#2a150a" seed="clerk" />
-      <mesh position={[0, 0.03, 0]} rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[90, 55]} /><meshStandardMaterial map={mottleMap("#35583f", "leather", [5, 3])} roughness={0.75} /></mesh>
+      <mesh position={[0, 0.03, 0]} rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[90, 55]} /><meshStandardMaterial map={mottleMap("#35583f", "leather", [2, 1.2], 0.1)} roughness={0.75} /></mesh>
       <mesh position={[0, 45, -40]} material={wall} receiveShadow><boxGeometry args={[260, 130, 2]} /></mesh>
       {[0, 1, 2, 3, 4, 5].map((i) => (
         <mesh key={i} position={[-55 + i * 5.2, 9, -30]} castShadow>
