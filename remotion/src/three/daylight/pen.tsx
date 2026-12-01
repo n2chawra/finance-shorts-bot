@@ -46,6 +46,8 @@ const M = {
   inkWet: new THREE.MeshStandardMaterial({ color: "#1a35a0", roughness: 0.15, metalness: 0.1 }),
   cap: new THREE.MeshStandardMaterial({ color: "#1f4fd1", roughness: 0.4 }),
   tube: new THREE.MeshStandardMaterial({ color: "#e9eef2", transparent: true, opacity: 0.14, roughness: 0.2, side: THREE.DoubleSide, depthWrite: false }),
+  tubeSeen: new THREE.MeshStandardMaterial({ color: "#dfe8ee", transparent: true, opacity: 0.35, roughness: 0.15, side: THREE.DoubleSide, depthWrite: false }),
+  body: new THREE.MeshStandardMaterial({ color: "#e8f1f6", transparent: true, opacity: 0.22, roughness: 0.05, metalness: 0.1, side: THREE.DoubleSide, depthWrite: false }),
   brassIn: new THREE.MeshStandardMaterial({ color: "#c9a24f", metalness: 0.85, roughness: 0.3, side: THREE.DoubleSide }),
   brass: new THREE.MeshStandardMaterial({ color: "#c9a24f", metalness: 0.85, roughness: 0.3 }),
   steel: new THREE.MeshStandardMaterial({ color: "#d8dce2", metalness: 0.8, roughness: 0.18 }),
@@ -241,8 +243,8 @@ export const InkBottle: React.FC<{ at: V3 }> = ({ at }) => (
 
 // ---- the street ----------------------------------------------------------------------------------------
 
-function cobbleTex() {
-  return canvasTex("cobbles", 1024, 1024, (g) => {
+function cobbleTex2() {
+  return canvasTex("cobbles2", 1024, 1024, (g) => {
     g.fillStyle = "#4a4640"; g.fillRect(0, 0, 1024, 1024);
     const s = 64;
     for (let r = 0; r < 1024 / s + 1; r++) for (let c = -1; c < 1024 / s + 1; c++) {
@@ -253,7 +255,7 @@ function cobbleTex() {
       g.fillStyle = "rgba(255,255,255,0.18)";
       g.beginPath(); g.ellipse(x + s / 2 - 8, y + s / 2 - 8, s * 0.2, s * 0.14, 0.4, 0, TAU); g.fill();
     }
-  }, [6, 6]);
+  }, [24, 13]);
 }
 function facadeTex(col: string, seed: string) {
   return canvasTex(`facade-${seed}`, 512, 1024, (g) => {
@@ -267,16 +269,17 @@ function facadeTex(col: string, seed: string) {
     }
   });
 }
-/** a short street after rain: cobbles (top at y=0) and two rows of old four-storey houses along x */
+/** a narrow lane after rain: cobbles (top at y=0) and two rows of old houses along x, their fronts at z = ±100
+ * (kept inside the sky dome: the camera stays within ~280 of the origin) */
 export const OldStreet: React.FC = () => {
-  const cob = useMemo(() => new THREE.MeshStandardMaterial({ map: cobbleTex(), roughness: 0.55, metalness: 0.05 }), []);
+  const cob = useMemo(() => new THREE.MeshStandardMaterial({ map: cobbleTex2(), roughness: 0.55, metalness: 0.05 }), []);
   const fronts = ["#c9a77a", "#9fb3a2", "#d6c2a0", "#b58a76"];
   return (
     <group>
-      <mesh rotation-x={-Math.PI / 2} material={cob} receiveShadow><planeGeometry args={[3000, 1600]} /></mesh>
+      <mesh rotation-x={-Math.PI / 2} material={cob} receiveShadow><planeGeometry args={[1200, 640]} /></mesh>
       {[-1, 1].map((side) => fronts.map((c, i) => (
-        <mesh key={`${side}${i}`} position={[-900 + i * 600, 700, side * 500]} rotation-y={side > 0 ? Math.PI : 0} castShadow receiveShadow>
-          <boxGeometry args={[590, 1400, 40]} />
+        <mesh key={`${side}${i}`} position={[-225 + i * 150, 225, side * 120]} rotation-y={side > 0 ? Math.PI : 0} castShadow receiveShadow>
+          <boxGeometry args={[148, 450, 40]} />
           <meshStandardMaterial map={facadeTex(c, `f${side}${i}`)} roughness={0.9} />
         </mesh>
       )))}
@@ -315,7 +318,7 @@ export const WetTrail: React.FC<{ from: V3; len: number; w?: number }> = ({ from
   len <= 0.05 ? null : (
     <mesh position={[from[0] + len / 2, from[1] + 0.05, from[2]]} rotation-x={-Math.PI / 2}>
       <planeGeometry args={[len, w]} />
-      <meshStandardMaterial color="#1e1c19" transparent opacity={0.55} roughness={0.05} metalness={0.4} />
+      <meshStandardMaterial color="#14120f" transparent opacity={0.85} roughness={0.04} metalness={0.5} />
     </mesh>
   );
 
@@ -350,10 +353,10 @@ export const TipSection: React.FC<{ spin?: number; seat?: number; film?: number;
     </mesh>
   );
   const bm = useMemo(() => {
-    const t = canvasTex("balltex2", 512, 256, (g) => {
+    const t = canvasTex("balltex3", 512, 256, (g) => {
       g.fillStyle = "#d6dbe1"; g.fillRect(0, 0, 512, 256);
       blotches(g, "ball", 512, 256, 80, 0.08);
-      g.fillStyle = "#4a5260"; g.beginPath(); g.ellipse(128, 128, 22, 40, 0, 0, TAU); g.fill(); g.beginPath(); g.ellipse(384, 128, 22, 40, 0, 0, TAU); g.fill();
+      g.fillStyle = "#59606c"; g.fillRect(124, 0, 8, 256); g.fillRect(380, 0, 8, 256);
     });
     return new THREE.MeshStandardMaterial({ map: t, metalness: 0.75, roughness: 0.2 });
   }, []);
@@ -365,14 +368,14 @@ export const TipSection: React.FC<{ spin?: number; seat?: number; film?: number;
       {half(1.6, 0.98, 3.2, 1.9, M.brassIn, true)}
       {half(0.86, 0.9, 0.5, -0.45 + gap * 0.3, M.brassIn)}
       {/* the cut faces painted section red */}
-      {[-1, 1].map((s) => (
-        <mesh key={s} position={[s * 1.42, 1.9, 0.001]} rotation-z={-s * 0.13} material={M.cut}><boxGeometry args={[0.36, 3.2, 0.01]} /></mesh>
-      ))}
       {/* the outer taper of the tip */}
       {half(2.9, 1.9, 3.5, 5.0, M.brassIn)}
       {/* the clear ink tube and the ink */}
-      {half(1.6, 1.6, 14, 13.7, M.tube)}
-      {inkOn > 0 && <mesh position={[0, 3.6 + 7 * inkOn, -0.05]} material={M.ink}><cylinderGeometry args={[1.0, 1.0, 14 * inkOn, 32, 1, false, Math.PI / 2, Math.PI]} /></mesh>}
+      {half(1.6, 1.6, 14, 13.7, M.tubeSeen)}
+      {/* the clear pen body round it, cut open the same way */}
+      {half(4.6, 3.0, 6, 9.7, M.body)}
+      {half(4.6, 4.6, 26, 25.7, M.body)}
+      {inkOn > 0 && <mesh position={[0, 6.7 + 15 * inkOn, -0.05]} material={M.ink}><cylinderGeometry args={[1.3, 1.3, 30 * inkOn, 32, 1, false, Math.PI / 2, Math.PI]} /></mesh>}
       {inkOn > 0 && <mesh position={[0, 2.0, -0.05]} material={M.ink}><cylinderGeometry args={[0.8, 0.5, 3.2, 32, 1, false, Math.PI / 2, Math.PI]} /></mesh>}
       {/* the ball */}
       <group position={[0, ballY + gap, 0]}>
