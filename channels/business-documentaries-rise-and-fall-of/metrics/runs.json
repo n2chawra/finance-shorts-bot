@@ -63,7 +63,7 @@
     },
     {
       "day": "2026-12-01",
-      "shipped": 0,
+      "shipped": 1,
       "failed": 1
     }
   ],
@@ -319,6 +319,13 @@
       "template": "short_story",
       "status": "failed",
       "reason": "QA failed three rounds: last note was a dark frame at 4.5 s where the split in beat 'sides' draws nothing until its first word (fix: leftAt/rightAt 'start'); script and fact review passed"
+    },
+    {
+      "id": "v-20261201-32",
+      "day": "2026-12-01",
+      "template": "short_story",
+      "status": "shipped",
+      "reason": null
     }
   ]
 }
