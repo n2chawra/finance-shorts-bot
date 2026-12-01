@@ -1,0 +1,51 @@
+{
+  "agent": "research",
+  "channel": "disasters-and-engineering-failures-expla",
+  "day": "2026-12-02",
+  "startedAt": "2026-12-01T19:57:51Z",
+  "finishedAt": "2026-12-01T20:07:53Z",
+  "summary": "Wednesday pacing night for Disaster Desk. Saturation blocked 4 of last night's 6 topics as crowded, so I rejected them and added 7 new Short topics nobody is telling this week, all outside aviation, rail and bridges (blocked for the next Short): El Faro, Ocean Ranger, Ariane 501, Teton Dam, West Fertilizer, Soyuz 11, Edenville Dam.",
+  "decision": "acted",
+  "why": "The open feed had 3 usable Short topics after saturation (Genesis, Hatfield, Amtrak 501), and the next Short can't be aviation, rail or bridge. Each new topic has 0-2 same-story Shorts this week, a reference with more views than its channel's subscribers (1.1M-4.9M), and 4-6 facts from the official report or a reputable page.",
+  "findings": [
+    {
+      "title": "Saturation blocked BA5390, American 191, Northwest 255 and Clapham",
+      "detail": "7-11 same-story Shorts in 7 days by the worker's API count. My first-page search counts last night were too low, so the worker's count stands.",
+      "link": "channels/disasters-and-engineering-failures-expla/research/saturation.json"
+    },
+    {
+      "title": "Breakout Shorts put the clock in the title and run past 55 s",
+      "detail": "UPS 2976 'in 29 Seconds' 75K on 610 subs; Eschede '101 Sekunden' 68K on 225 (104 s); Learjet 'in 78 Seconds' 22K on 5.2K (71 s). Added as evidence to dd-title-figure-clock and dd-short-75s.",
+      "link": "https://youtube.com/shorts/SZNnE_HNEWQ"
+    },
+    {
+      "title": "Our newest Short has 9.3 s and 9.4 s beats",
+      "detail": "Air Midwest has 8 beats. The best-held Shorts had 9-10 beats, the longest 7.4-8.1 s. Proposal dd-short-long-beat-check asks the improver to check them against the 3-5 s picture rule.",
+      "link": "channels/disasters-and-engineering-failures-expla/videos/v-20261201-41/timeline.json"
+    },
+    {
+      "title": "Mississippi-coast plane crash (25 Nov): not added to the long fast lane",
+      "detail": "A 1.1M-view news video, but no NTSB or Coast Guard source with 3+ figures yet.",
+      "link": "https://youtube.com/watch?v=cUEcQdv8bhM"
+    }
+  ],
+  "changes": [
+    {
+      "title": "7 Short topics added, 4 crowded ones rejected",
+      "detail": "Topic feed now has 10 open Short topics: maritime 2, space 3, dam 2, industrial 1, rail 2.",
+      "branch": "agent/research/2026-12-02/disasters-and-engineering-failures-expla"
+    },
+    {
+      "title": "Proposal dd-short-long-beat-check (adopt, pacing)",
+      "detail": "Check long Shorts beats against the 3-5 s new-picture rule.",
+      "branch": "agent/research/2026-12-02/disasters-and-engineering-failures-expla"
+    }
+  ],
+  "nextCheck": "2026-12-03",
+  "links": [
+    {
+      "label": "Report",
+      "url": "channels/disasters-and-engineering-failures-expla/research/2026-12-02.md"
+    }
+  ]
+}
