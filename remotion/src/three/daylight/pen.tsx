@@ -41,8 +41,8 @@ function blotches(g: CanvasRenderingContext2D, seed: string, w: number, h: numbe
 // ---- materials ---------------------------------------------------------------------------------------
 
 const M = {
-  clear: new THREE.MeshStandardMaterial({ color: "#eef4f8", transparent: true, opacity: 0.28, roughness: 0.05, metalness: 0.1, depthWrite: false }),
-  ink: new THREE.MeshStandardMaterial({ color: "#1d3fb3", roughness: 0.35 }),
+  clear: new THREE.MeshStandardMaterial({ color: "#eef4f8", transparent: true, opacity: 0.2, roughness: 0.05, metalness: 0.1, depthWrite: false }),
+  ink: new THREE.MeshStandardMaterial({ color: "#1840d8", roughness: 0.3, emissive: "#0a1f80", emissiveIntensity: 0.25 }),
   inkWet: new THREE.MeshStandardMaterial({ color: "#1a35a0", roughness: 0.15, metalness: 0.1 }),
   cap: new THREE.MeshStandardMaterial({ color: "#1f4fd1", roughness: 0.4 }),
   tube: new THREE.MeshStandardMaterial({ color: "#e9eef2", transparent: true, opacity: 0.45, roughness: 0.2 }),
@@ -71,8 +71,8 @@ export const BallPen: React.FC<{ ink?: number }> = ({ ink = 0.85 }) => {
       <mesh position={[0, t + 0.9, 0]} material={M.clear}><cylinderGeometry args={[0.32, 0.22, 1.8, 6]} /></mesh>
       <mesh position={[0, t + 1.8 + (L - t - 1.8) / 2, 0]} material={M.clear} castShadow><cylinderGeometry args={[PEN.r, PEN.r, L - t - 1.8, 6]} /></mesh>
       {/* the ink tube: clear plastic, filled with blue ink up to `ink` */}
-      <mesh position={[0, t + (L - t) / 2, 0]} material={M.tube}><cylinderGeometry args={[0.15, 0.15, L - t - 0.4, 16]} /></mesh>
-      <mesh position={[0, t + 0.2 + inkLen / 2, 0]} material={M.ink}><cylinderGeometry args={[0.13, 0.13, inkLen, 16]} /></mesh>
+      <mesh position={[0, t + (L - t) / 2, 0]} material={M.tube}><cylinderGeometry args={[0.23, 0.23, L - t - 0.4, 16]} /></mesh>
+      <mesh position={[0, t + 0.2 + inkLen / 2, 0]} material={M.ink}><cylinderGeometry args={[0.2, 0.2, inkLen, 16]} /></mesh>
       <mesh position={[0, L + 0.25, 0]} material={M.cap} castShadow><cylinderGeometry args={[0.3, 0.32, 0.6, 16]} /></mesh>
     </group>
   );
@@ -97,6 +97,25 @@ export const PenHand: React.FC<{ at: V3; tilt?: number; yaw?: number; ink?: numb
     </group>
   </group>
 );
+
+/** a clear glass tumbler used as a pen cup (bottom at y=0), with a thick base */
+export const PenCup: React.FC<{ at: V3; r?: number; h?: number }> = ({ at, r = 4, h = 10 }) => (
+  <group position={at}>
+    <mesh position={[0, h / 2, 0]}><cylinderGeometry args={[r, r * 0.92, h, 40, 1, true]} /><meshStandardMaterial color="#e6f0f4" transparent opacity={0.18} roughness={0.04} metalness={0.1} side={THREE.DoubleSide} depthWrite={false} /></mesh>
+    <mesh position={[0, 0.4, 0]}><cylinderGeometry args={[r * 0.92, r * 0.92, 0.8, 40]} /><meshStandardMaterial color="#d8e6ec" transparent opacity={0.45} roughness={0.05} /></mesh>
+    <mesh position={[0, h, 0]} rotation-x={Math.PI / 2}><torusGeometry args={[r, 0.08, 8, 48]} /><meshStandardMaterial color="#ffffff" transparent opacity={0.5} roughness={0.05} /></mesh>
+  </group>
+);
+
+/** a short figure like "100B" (from params.fig) as the Indian count the voice reads ("10,000 करोड़"), by code */
+export function croreText(fig: string): string {
+  const m = fig.replace(/,/g, "").match(/([0-9.]+)\s*([KMBT]?)/);
+  if (!m) return fig;
+  const mult: Record<string, number> = { "": 1, K: 1e3, M: 1e6, B: 1e9, T: 1e12 };
+  const v = parseFloat(m[1]!) * (mult[m[2] ?? ""] ?? 1);
+  const cr = v / 1e7;
+  return cr >= 1 ? `${Math.round(cr).toLocaleString("en-IN")} करोड़` : fig;
+}
 
 // ---- paper and ink ------------------------------------------------------------------------------------
 
@@ -326,13 +345,14 @@ export const DoorPlate: React.FC<{ at: V3; lines: string[] }> = ({ at, lines }) 
 export const TipSection: React.FC<{ spin?: number; seat?: number; film?: number; inkOn?: number; ballY?: number }> = ({ spin = 0, seat = 0, film = 1, inkOn = 1, ballY = 0 }) => {
   const half = (a: number, b: number, h: number, y: number, mat: THREE.Material, inner = false) => (
     <mesh position={[0, y, 0]} material={mat} castShadow={!inner}>
-      <cylinderGeometry args={[a, b, h, 48, 1, true, -Math.PI / 2, Math.PI]} />
+      <cylinderGeometry args={[a, b, h, 48, 1, true, Math.PI / 2, Math.PI]} />
     </mesh>
   );
   const bm = useMemo(() => {
-    const t = canvasTex("balltex", 512, 256, (g) => {
-      g.fillStyle = "#cfd4da"; g.fillRect(0, 0, 512, 256);
-      for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? "#9aa1aa" : "#eef1f4"; g.fillRect(i * 64, 0, 32, 256); }
+    const t = canvasTex("balltex2", 512, 256, (g) => {
+      g.fillStyle = "#d6dbe1"; g.fillRect(0, 0, 512, 256);
+      blotches(g, "ball", 512, 256, 80, 0.08);
+      g.fillStyle = "#4a5260"; g.beginPath(); g.ellipse(128, 128, 22, 40, 0, 0, TAU); g.fill(); g.beginPath(); g.ellipse(384, 128, 22, 40, 0, 0, TAU); g.fill();
     });
     return new THREE.MeshStandardMaterial({ map: t, metalness: 0.75, roughness: 0.2 });
   }, []);
@@ -340,15 +360,15 @@ export const TipSection: React.FC<{ spin?: number; seat?: number; film?: number;
   return (
     <group>
       {/* brass socket: a cone shell from the lip (just under the ball's equator) up to the channel */}
-      {half(1.05, 1.9, 3.2, 1.9, M.brass)}
-      {half(0.98, 1.6, 3.2, 1.9, M.brass, true)}
+      {half(1.9, 1.05, 3.2, 1.9, M.brass)}
+      {half(1.6, 0.98, 3.2, 1.9, M.brass, true)}
       {half(0.86, 0.9, 0.5, -0.45 + gap * 0.3, M.brass)}
       {/* the cut faces painted section red */}
       {[-1, 1].map((s) => (
-        <mesh key={s} position={[s * 1.42, 1.9, 0.001]} rotation-z={s * 0.13} material={M.cut}><boxGeometry args={[0.36, 3.2, 0.01]} /></mesh>
+        <mesh key={s} position={[s * 1.42, 1.9, 0.001]} rotation-z={-s * 0.13} material={M.cut}><boxGeometry args={[0.36, 3.2, 0.01]} /></mesh>
       ))}
       {/* the outer taper of the tip */}
-      {half(1.9, 2.9, 3.5, 5.0, M.brass)}
+      {half(2.9, 1.9, 3.5, 5.0, M.brass)}
       {/* the clear ink tube and the ink */}
       {half(1.6, 1.6, 14, 13.7, M.tube)}
       {inkOn > 0 && <mesh position={[0, 3.6 + 7 * inkOn, -0.05]} material={M.ink}><cylinderGeometry args={[1.0, 1.0, 14 * inkOn, 32, 1, false, Math.PI / 2, Math.PI]} /></mesh>}
@@ -417,11 +437,15 @@ export const PenHeap: React.FC<{ at: V3; k: number; n?: number; r?: number }> = 
 
 /** a card tag on a stick with a figure (from props) */
 export const CountTag: React.FC<{ at: V3; text: string; k: number }> = ({ at, text, k }) => {
-  const tex = canvasTex(`tag-${text}`, 1024, 512, (g) => {
+  const tex = canvasTex(`tag2-${text}`, 1024, 512, (g) => {
     g.fillStyle = "#fff6d6"; g.fillRect(0, 0, 1024, 512);
     g.strokeStyle = "#c0392b"; g.lineWidth = 22; g.strokeRect(14, 14, 996, 484);
     g.fillStyle = "#1d2a6b"; g.textAlign = "center"; g.textBaseline = "middle";
-    g.font = "bold 260px Poppins, Arial, sans-serif"; g.fillText(text, 512, 270);
+    g.font = "bold 200px Poppins, Arial, sans-serif";
+    const w = g.measureText(text).width;
+    const fs = Math.min(200, Math.floor(200 * 900 / Math.max(1, w)));
+    g.font = `bold ${fs}px Poppins, Arial, sans-serif`; g.fillText(text, 512, 220);
+    g.font = "bold 90px Poppins, Arial, sans-serif"; g.fillText("PENS", 512, 400);
   });
   if (k <= 0.01) return null;
   return (
@@ -455,9 +479,6 @@ export const Classroom: React.FC = () => {
           <mesh key={i} position={[x!, y!, 0.6]}><planeGeometry args={[21, 25]} /><meshBasicMaterial color="#f4f8fb" toneMapped={false} /></mesh>
         ))}
       </group>
-      {/* a geometry box and a pencil on the desk */}
-      <mesh position={[24, 1.2, -14]} rotation-y={0.3} castShadow><boxGeometry args={[18, 2.4, 9]} /><meshStandardMaterial color="#c43b3b" roughness={0.5} /></mesh>
-      <mesh position={[-24, 0.45, 8]} rotation-z={Math.PI / 2} rotation-y={0.7} castShadow><cylinderGeometry args={[0.45, 0.45, 17, 6]} /><meshStandardMaterial color="#f0c93a" roughness={0.6} /></mesh>
     </group>
   );
 };
