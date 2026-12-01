@@ -5,6 +5,7 @@
  */
 import type { Prisma } from "@prisma/client";
 
+import { istDay } from "./format";
 import { liveCounters } from "./live-stats";
 import { prisma, prismaAll } from "./prisma";
 import { currentChannel } from "./channel-scope";
@@ -33,7 +34,6 @@ export const DEFAULT_SETTINGS: Settings = {
   agents: { paused: false, research: true, improver: true, dashboard: true, auditor: true, scout: true, studio: true, monthly: true, reviewer: true, maxActiveExperiments: 5 },
 };
 
-const istDay = (d: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(d);
 const addDays = (day: string, n: number) => new Date(Date.parse(`${day}T00:00:00Z`) + n * DAY_MS).toISOString().slice(0, 10);
 const dayKey = (d: Date) => d.toISOString().slice(0, 10); // VideoStat.day is a DATE (UTC midnight)
 

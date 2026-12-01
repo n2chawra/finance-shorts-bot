@@ -9,6 +9,7 @@
  * missed. A promo Short (style.promoOf; owner, 2026-11-25) takes a slot only once its long video is out by then,
  * newest long first, as workers/lib/publishing.ts pickPromo does.
  */
+import { istDay } from "./format";
 import type { Settings, Video } from "./schemas";
 
 export type Format = "short" | "long";
@@ -27,7 +28,6 @@ const DAY = 24 * HOUR;
 const FILLED_WITHIN = 3 * HOUR;
 const DUE_BEFORE = 15 * 60_000;
 const LATE_UNTIL = 2 * HOUR;
-const istDayOf = (ms: number) => new Date(ms + 330 * 60_000).toISOString().slice(0, 10);
 const istWeekday = (ms: number) => new Date(ms + 330 * 60_000).getUTCDay();   // 0 = Sunday
 
 export function slotRule(format: Format, s: SlotSettings) {
@@ -46,7 +46,7 @@ export function postingPlan(format: Format, queue: Video[], posted: Video[], set
   if (!times.length || (days && !days.length)) return [];
   const remaining = queue.filter((v) => v.format === format);
   const postedAt = posted.filter((v) => v.format === format && v.upload).map((v) => Date.parse(v.upload!.publishAt));
-  const today = istDayOf(now);
+  const today = istDay(now);
   // a promo Short waits for its long video: when each long goes (or went) out, from its upload or the long plan
   let longs: Map<string, number> | null = null;
   const longAt = () => longs ??= new Map([
@@ -56,7 +56,7 @@ export function postingPlan(format: Format, queue: Video[], posted: Video[], set
   // an upload fills only the slot nearest it, within three hours: two slots under three hours apart
   // (India Maps' 18:17 and 20:07, 25 Nov 2026) each need their own video, as the upload job sees it
   const slotsNear = (p: number) => [-1, 0, 1].flatMap((d) => {
-    const day = istDayOf(p + d * DAY);
+    const day = istDay(p + d * DAY);
     return sorted.map((t) => Date.parse(`${day}T${t}:00+05:30`)).filter((at) => !days || days.includes(istWeekday(at)));
   });
   const fills = (p: number, at: number) => Math.abs(p - at) <= FILLED_WITHIN
@@ -65,13 +65,13 @@ export function postingPlan(format: Format, queue: Video[], posted: Video[], set
   let empty = 0;
   // one Short every N days (the 48-hour test): the days after a posted or planned Short rest
   const every = format === "short" ? Math.max(1, settings.shortEveryDays ?? 1) : 1;
-  const usedDays = new Set(postedAt.map(istDayOf));
+  const usedDays = new Set(postedAt.map((ms) => istDay(ms)));
   const resting = (day: string) => {
-    for (let back = 1; back < every; back++) if (usedDays.has(istDayOf(Date.parse(`${day}T12:00:00+05:30`) - back * DAY))) return true;
+    for (let back = 1; back < every; back++) if (usedDays.has(istDay(Date.parse(`${day}T12:00:00+05:30`) - back * DAY))) return true;
     return false;
   };
   for (let d = 0; d < 400 && (remaining.length || empty < 1); d++) {
-    const day = istDayOf(Date.parse(`${today}T12:00:00+05:30`) + d * DAY);
+    const day = istDay(Date.parse(`${today}T12:00:00+05:30`) + d * DAY);
     if (resting(day)) continue;
     let urgentToday = 0, trendUsed = 0;
     for (const t of sorted) {
@@ -102,7 +102,7 @@ export function postingPlan(format: Format, queue: Video[], posted: Video[], set
       }
       const until = video?.style.source?.urgent?.until;
       if (video || day !== today) usedDays.add(day);
-      out.push({ at, format, state: at <= now + DUE_BEFORE ? "due" : "upcoming", video, stale: Boolean(until && until < istDayOf(at)), trend: isTrend });
+      out.push({ at, format, state: at <= now + DUE_BEFORE ? "due" : "upcoming", video, stale: Boolean(until && until < istDay(at)), trend: isTrend });
     }
   }
   return out;

@@ -1,11 +1,11 @@
 /** Sample notifications and agent activity, so the pages can be seen without a database. */
+import { istDay } from "./format";
 import { type Growth, nextReviewerRun } from "./growth";
 import { isRecent } from "./recent";
 import { listVideos } from "./store.sample";
 import type { Activity, Agents, Notification, Notifications } from "./schemas";
 
 const DAY_MS = 86_400_000;
-const istDay = (ms: number) => new Date(ms + 330 * 60_000).toISOString().slice(0, 10);
 
 /** Sample run window: starts at hh:mm UTC on the evening/morning around IST `day`, lasts `min` minutes. */
 function sampleTimes(day: string, hh: number, mm: number, min: number): { startedAt: string; finishedAt: string } {
