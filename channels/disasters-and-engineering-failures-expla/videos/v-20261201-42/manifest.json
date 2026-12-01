@@ -1,0 +1,425 @@
+{
+  "id": "v-20261201-42",
+  "createdAt": "2026-12-01T17:14:11.927627+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "Grayrigg, 2007: a Pendolino reached a set of points whose stretcher bars had come apart, so nothing held the moving rail, and every coach left the track (RAIB 20/2008)",
+    "category": "rail",
+    "reach": "global",
+    "feed_id": "2026-12-01-grayrigg-points"
+  },
+  "title": "Grayrigg: The Points Nothing Was Holding",
+  "description": "Why did a Pendolino fly off the points at Grayrigg in February 2007?\nWe rebuild it in 3D from the RAIB's investigation: the moving rails, the bars that tie them together, and what had come apart.\nSources: RAIB (Oct 2008).\nBased on official investigation reports and published sources. 3D scenes are reconstructions, not actual footage.",
+  "hashtags": [
+    "#Shorts",
+    "#Grayrigg",
+    "#RailSafety",
+    "#RAIB",
+    "#TrainCrash"
+  ],
+  "hookStyle": "question",
+  "cta": "The loose bolts or the missed check: which should someone have caught? Comment",
+  "seed": 27731,
+  "style": {
+    "palette": "ember",
+    "genre": "brace",
+    "key": "E",
+    "bpm": 70,
+    "voice": "bm_lewis",
+    "arms": {
+      "length": "30-50",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "bm_lewis",
+    "base_speed": 1.0,
+    "cast": {
+      "narrator": "bm_lewis",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "Why did a Pendolino fly off the Grayrigg points?",
+        "start": 0.4,
+        "seconds": 3.24,
+        "window": 4.03,
+        "fill": 0.804
+      },
+      {
+        "scene": "speed",
+        "text": "It reached them at 95 miles an hour, and all 9 of its coaches left the rails.",
+        "start": 4.33,
+        "seconds": 5.14,
+        "window": 5.83,
+        "fill": 0.882
+      },
+      {
+        "scene": "how",
+        "text": "Points switch trains between tracks. Two moving rails slide across, tied together by steel stretcher bars.",
+        "start": 10.17,
+        "seconds": 6.96,
+        "window": 7.6,
+        "fill": 0.916
+      },
+      {
+        "scene": "bolts",
+        "text": "And at Grayrigg? One bar had lost its bolts, then snapped, and the bars beside it broke or came loose.",
+        "start": 17.77,
+        "seconds": 6.54,
+        "window": 7.23,
+        "fill": 0.905
+      },
+      {
+        "scene": "turn",
+        "text": "So nothing held the moving rail. It drifted across, the wheels ran the wrong side of it, and 8 coaches slid down the embankment.",
+        "start": 25.0,
+        "seconds": 8.29,
+        "window": 8.93,
+        "fill": 0.928
+      },
+      {
+        "scene": "payoff",
+        "text": "1 passenger died. The points had been coming apart for at least 11 days, and the weekly check that should have caught it was never done.",
+        "start": 33.93,
+        "seconds": 7.96,
+        "window": 8.6,
+        "fill": 0.926
+      },
+      {
+        "scene": "loop",
+        "text": "Which leaves one question:",
+        "start": 42.53,
+        "seconds": 1.63,
+        "window": 2.27,
+        "fill": 0.718
+      }
+    ]
+  },
+  "durationSec": 45,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -19.4,
+    "lufs": -17.3,
+    "music_under_voice_db": 21.2,
+    "sfx_under_voice_db": 10.9
+  },
+  "experiments": {
+    "dd-stakes-first-hook": "on"
+  },
+  "heard": {
+    "hookVoice": "bm_lewis",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-review after rewrite: all 5 facts confirmed on the cited RAIB 20/2008 v5 PDF (95 mph paras 9/79; 9 vehicles derailed and 8 down the embankment para 9; 1 passenger fatally injured para 11; at least 11 days of deterioration and the missed 18 Feb inspection paras 14/16). Rewritten bolts beat matches paras 28/154-160 (third bar lost its bolts then fractured; the remaining bars broke or became detached); turn beat matches paras 13/161 (the rail closed under its own flexure, the wheels ran the wrong side into the narrowing gauge and climbed over). Disclaimer ends the description; death stated once; no gore; reconstruction tag planned. Note: the report names three necessary factors and the Short omits the incorrect set-up (acceptable for one cause in a Short)."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 2: the big problems are fixed. The square ballast is now rounded stones on a darker bank, with masts, wires, a cabinet and a signal making a full set. 10.0s (how beat, which starts at 9.87s) reads as the points under the electrified line. 25.0s opens on the train's nose at the points with the red loose rail. The thumbnail is the train big at the points. Hook, loop, disclaimer, 45 s length and audio are all OK.",
+        "[minor] Thumbnail: the lower half is empty green ground under the train; frame it lower or tighter next time.",
+        "[minor] 35.0s: the rescuers are still small and the derailed coaches are plain white boxes without windows or livery.",
+        "[minor] 0.0s / 45.0s: the hook and loop set is the palest look in the video; a darker sky and ground would match our best (v-20261127-41).",
+        "[minor] 5.0s: the 'all 9 coaches' counter does not show in the stills; land it on 'coaches'.",
+        "fingerprint: 8480415ea602eec6.271e7550b716a010"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-01T15:50:07.690262+00:00",
+      "finishedAt": "2026-12-01T15:50:07.690262+00:00",
+      "notes": [
+        "story 'promo_why_it_failed' was told in the last 1 videos",
+        "music genre 'brace' was used by the previous video",
+        "hook style 'question' was used by the previous video",
+        "a global video is told in USD; rupees, pounds or euros make it local"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-01T15:51:28.285528+00:00",
+      "finishedAt": "2026-12-01T15:51:28.285528+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 42 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-01T15:51:35.587318+00:00",
+      "finishedAt": "2026-12-01T15:51:35.587318+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-01T15:52:34.046435+00:00",
+      "finishedAt": "2026-12-01T15:52:34.046435+00:00",
+      "notes": [
+        "Beat 'turn' misstates the moment of failure: 'The wheels knocked it aside' (and params/shows: a flange strikes the loose rail and shoves it sideways, then the next wheels drop between the rails). RAIB 20/2008 v5 paras 13 and 161: with its stretcher bars gone, the left-hand switch rail moved under its own natural flexure, vibration and gravity on the cant to within 22 mm of its stock rail; the leading wheels then ran the wrong side of it into the narrowing gauge between the switch rails and derailed by climbing over the rail heads. Fix e.g. 'So nothing held the moving rail. It drifted across, the wheels ran the wrong side of it, and climbed off', and redirect the beat to show the rail drifting closed and the wheel entering the narrowing gap and climbing.",
+        "Beat 'bolts': 'One bar had lost its bolts, and the bars beside it had cracked' does not match the report. Paras 154-160: the third bar's joint lost its bolts and then that same bar fractured; the second bar's joints then failed (fastenings, not cracks); the lock and first bars' left-hand joints failed and the first bar's bracket fractured. Use the report's wording (para 28: the remaining stretcher bars 'broke or became detached'), e.g. 'One bar had lost its bolts, then snapped, and the bars beside it broke or came loose', and change the CRACKED stamp to match."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-01T15:53:37.177337+00:00",
+      "finishedAt": "2026-12-01T15:53:37.177337+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-01T15:53:48.130099+00:00",
+      "finishedAt": "2026-12-01T15:53:48.130099+00:00",
+      "notes": [
+        "Re-review after rewrite: all 5 facts confirmed on the cited RAIB 20/2008 v5 PDF (95 mph paras 9/79; 9 vehicles derailed and 8 down the embankment para 9; 1 passenger fatally injured para 11; at least 11 days of deterioration and the missed 18 Feb inspection paras 14/16). Rewritten bolts beat matches paras 28/154-160 (third bar lost its bolts then fractured; the remaining bars broke or became detached); turn beat matches paras 13/161 (the rail closed under its own flexure, the wheels ran the wrong side into the narrowing gauge and climbed over). Disclaimer ends the description; death stated once; no gore; reconstruction tag planned. Note: the report names three necessary factors and the Short omits the incorrect set-up (acceptable for one cause in a Short)."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-01T16:01:35.086490+00:00",
+      "finishedAt": "2026-12-01T16:01:35.086490+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-01T16:01:39.937567+00:00",
+      "finishedAt": "2026-12-01T16:04:12.563430+00:00",
+      "notes": [
+        "fingerprint: e9e5d073acc6b2db.b29e0f94d341bf3b",
+        "text 'INSPECTION BOARD · DAYS COMING APART' at 39.7 s runs outside the frame",
+        "5 of 11 stills are mostly empty background (at 0 s, 10 s, 25 s, 45 s, 45 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video 7E_3pzWgzX4 is one: {\"id\": \"7E_3pzWgzX4\", \"views\": 150478, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-01T16:05:17.838008+00:00",
+      "finishedAt": "2026-12-01T16:07:32.592733+00:00",
+      "notes": [
+        "fingerprint: e9e5d073acc6b2db.00de536457ee6646",
+        "4 of 11 stills are mostly empty background (at 0 s, 10 s, 45 s, 45 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video 7E_3pzWgzX4 is one: {\"id\": \"7E_3pzWgzX4\", \"views\": 150478, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-01T16:07:59.727298+00:00",
+      "finishedAt": "2026-12-01T16:07:59.739749+00:00",
+      "notes": [
+        "the video's own code: world.tsx: import 'three' is not allowed (only the studio kit, cast, fx, design, fmt, remotion and this folder)"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-01T16:08:46.387952+00:00",
+      "finishedAt": "2026-12-01T16:11:21.080739+00:00",
+      "notes": [
+        "fingerprint: e9e5d073acc6b2db.0f01a1ce9ff962c9",
+        "3 of 11 stills are mostly empty background (at 0 s, 45 s, 45 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video 7E_3pzWgzX4 is one: {\"id\": \"7E_3pzWgzX4\", \"views\": 150478, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-01T16:11:39.496913+00:00",
+      "finishedAt": "2026-12-01T16:14:22.476838+00:00",
+      "notes": [
+        "fingerprint: e9e5d073acc6b2db.4a4855a6c78637f1",
+        "45 s, ember/brace (preview only)",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video 7E_3pzWgzX4 is one: {\"id\": \"7E_3pzWgzX4\", \"views\": 150478, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-01T16:15:07.558894+00:00",
+      "finishedAt": "2026-12-01T16:17:45.706540+00:00",
+      "notes": [
+        "fingerprint: e9e5d073acc6b2db.28cf62298f265632",
+        "45 s, ember/brace (preview only)",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video 7E_3pzWgzX4 is one: {\"id\": \"7E_3pzWgzX4\", \"views\": 150478, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-01T16:18:31.261924+00:00",
+      "finishedAt": "2026-12-01T16:18:31.261924+00:00",
+      "notes": [
+        "[script] 10.0s (end of 'speed', over 'the whole train sways off the track'): no train in frame at all, only a tilted pale slab covered in square cubes and a thin rail; the picture does not show the line and the subject is gone inside the first 20 s (lesson 0, check 14). Keep the derailing train big and whole through the end of the beat.",
+        "[script] Ballast drawn as square particles: the two Scatter layers in remotion/src/videos/v-20261201-42/world.tsx (seeds bl1/bl2, 8,000 box parts) read as big black/brown cubes on a pale washed-out ground in the close shots at 10.0s, 15.0s, 25.0s, 30.0s, 40.0s and the thumbnail. Check 14 (square particles) and lesson 5 (realistic 3D, never grey boxes, never pale): use rounded/irregular stones far smaller at close range, darker ground and a key light so the track reads as track.",
+        "[script] 25.0s (opening of 'turn', 'So nothing held the moving rail'): two flat red slabs over the cube field, no sleepers, wheels, train or fixed rail you can identify; a close-up where you cannot tell what the part belongs to. Frame the loose switch rail with the fixed rail and the arriving wheels so the viewer sees it is a rail at the points.",
+        "[script] Thumbnail (turn @2.0s) is that same frame: red slabs over grey cubes, the train and the points are not recognisable, so it does not sell the story (check 9). Pick a frame with the train at the loose rail, as the plan's pattern itself says.",
+        "[scene] Weaker than our best (6b): next to v-20261127-41 (Texas City, every still a lit, full set with the subject whole), 10.0s, 15.0s, 25.0s and 40.0s here are mostly pale ground and cubes with the subject small or absent.",
+        "[minor] 35.0s rescuers are specks and the derailed coaches read as plain white boxes with a cone tree; give the coaches windows and the Pendolino livery.",
+        "[minor] 5.0s the 'all 9 coaches' counter never shows in the stills; land it on 'coaches'.",
+        "[minor] 20.0s header says GENERAL PRINCIPLE over a plan titled GRAYRIGG POINTS; pick one."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-01T16:19:07.744708+00:00",
+      "finishedAt": "2026-12-01T16:19:07.744708+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-01T16:19:43.907934+00:00",
+      "finishedAt": "2026-12-01T16:20:17.656592+00:00",
+      "notes": [
+        "the video's own code: it does not type-check: src/videos/v-20261201-42/world.tsx(98,6): error TS2304: Cannot find name 'Scatter'."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-01T16:20:58.446993+00:00",
+      "finishedAt": "2026-12-01T16:23:13.752640+00:00",
+      "notes": [
+        "fingerprint: 8480415ea602eec6.9b50b9eb68c0ae6d",
+        "3 of 11 stills are mostly empty background (at 0 s, 10 s, 25 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video 7E_3pzWgzX4 is one: {\"id\": \"7E_3pzWgzX4\", \"views\": 150478, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-01T16:24:02.807277+00:00",
+      "finishedAt": "2026-12-01T16:26:21.676117+00:00",
+      "notes": [
+        "fingerprint: 8480415ea602eec6.5ba67d329e334881",
+        "3 of 11 stills are mostly empty background (at 0 s, 10 s, 25 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video 7E_3pzWgzX4 is one: {\"id\": \"7E_3pzWgzX4\", \"views\": 150478, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-01T16:27:21.463581+00:00",
+      "finishedAt": "2026-12-01T16:29:43.170139+00:00",
+      "notes": [
+        "fingerprint: 8480415ea602eec6.271e7550b716a010",
+        "45 s, ember/brace (preview only)",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video 7E_3pzWgzX4 is one: {\"id\": \"7E_3pzWgzX4\", \"views\": 150478, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-01T16:30:07.227843+00:00",
+      "finishedAt": "2026-12-01T16:30:07.227843+00:00",
+      "notes": [
+        "Round 2: the big problems are fixed. The square ballast is now rounded stones on a darker bank, with masts, wires, a cabinet and a signal making a full set. 10.0s (how beat, which starts at 9.87s) reads as the points under the electrified line. 25.0s opens on the train's nose at the points with the red loose rail. The thumbnail is the train big at the points. Hook, loop, disclaimer, 45 s length and audio are all OK.",
+        "[minor] Thumbnail: the lower half is empty green ground under the train; frame it lower or tighter next time.",
+        "[minor] 35.0s: the rescuers are still small and the derailed coaches are plain white boxes without windows or livery.",
+        "[minor] 0.0s / 45.0s: the hook and loop set is the palest look in the video; a darker sky and ground would match our best (v-20261127-41).",
+        "[minor] 5.0s: the 'all 9 coaches' counter does not show in the stills; land it on 'coaches'.",
+        "fingerprint: 8480415ea602eec6.271e7550b716a010"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-01T16:30:17.235459+00:00",
+      "finishedAt": "2026-12-01T17:13:34.923501+00:00",
+      "notes": [
+        "45 s, ember/brace, peak -1.0 dB, mean -19.4 dB",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "warning: integrated loudness -17.3 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video 7E_3pzWgzX4 is one: {\"id\": \"7E_3pzWgzX4\", \"views\": 150478, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-01T17:14:11.927858+00:00",
+      "finishedAt": "2026-12-01T17:14:11.927858+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261201-42",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261201-42"
+  }
+}
