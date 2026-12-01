@@ -1,29 +1,6 @@
 {
   "merges": [
     {
-      "at": "2026-10-20T02:19:49+00:00",
-      "dayIst": "2026-10-20",
-      "agent": "dashboard",
-      "branch": "agent/dashboard/2026-10-20",
-      "result": "blocked",
-      "reasons": [
-        "apps/dashboard/src/app/calendar/page.tsx: changes the upload schedule settings (owner only)",
-        "improvement/activity/2026-10-20-dashboard.json: changes the upload schedule settings (owner only)",
-        "improvement/dashboard/backlog.json: changes the upload schedule settings (owner only)"
-      ],
-      "files": [
-        "apps/dashboard/e2e/smoke.spec.ts",
-        "apps/dashboard/src/app/calendar/page.tsx",
-        "apps/dashboard/src/app/page.tsx",
-        "apps/dashboard/src/app/templates/page.tsx",
-        "improvement/activity/2026-10-20-dashboard.json",
-        "improvement/dashboard/2026-10-20.md",
-        "improvement/dashboard/backlog.json"
-      ],
-      "commit": "",
-      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/39358301377"
-    },
-    {
       "at": "2026-10-20T04:12:39+00:00",
       "dayIst": "2026-10-20",
       "agent": "scout",
@@ -6690,6 +6667,23 @@
       ],
       "commit": "4a35cf7381ef73b7803d9e8e8167336910565674",
       "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/46694060752"
+    },
+    {
+      "at": "2026-12-01T16:49:16+00:00",
+      "dayIst": "2026-12-01",
+      "agent": "reviewer",
+      "branch": "agent/reviewer/2026-12-01/how-tech-and-ai-actually-work-chips-ai-p",
+      "result": "merged",
+      "reasons": [],
+      "files": [
+        "channels/how-tech-and-ai-actually-work-chips-ai-p/cycle/backlog.json",
+        "channels/how-tech-and-ai-actually-work-chips-ai-p/feedback-acks/reviewer.json",
+        "channels/how-tech-and-ai-actually-work-chips-ai-p/prompts/lessons.md",
+        "channels/how-tech-and-ai-actually-work-chips-ai-p/review/2026-12-01.md",
+        "improvement/activity/2026-12-01-how-tech-and-ai-actually-work-chips-ai-p-reviewer.json"
+      ],
+      "commit": "145781338ba104a2689952747b4bc24c742dbc5b",
+      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/46694441852"
     }
   ]
 }
