@@ -29,3 +29,4 @@ export * from "./Motor";
 export * from "./Subsea";
 export * from "./Frames";
 export * from "./Cargo";
+export * from "./Codes";
