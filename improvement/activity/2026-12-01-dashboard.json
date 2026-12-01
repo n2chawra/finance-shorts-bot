@@ -1,0 +1,24 @@
+{
+  "agent": "dashboard",
+  "day": "2026-12-01",
+  "startedAt": "2026-12-01T17:32:13Z",
+  "finishedAt": "2026-12-01T17:46:24Z",
+  "summary": "Bug hunt on every page (149 smoke tests pass). The Delete channel dialog now says how many videos go.",
+  "decision": "acted",
+  "why": "Main was clean tonight and the Overview code review found no new bug, so I shipped the smallest useful open item on a component untouched for 8 days.",
+  "findings": [],
+  "changes": [
+    {
+      "title": "Delete channel dialog states how many videos go",
+      "detail": "Published and queued counts plus last 7 days' views; smoke test added (87f9cdb).",
+      "branch": "agent/dashboard/2026-12-01"
+    }
+  ],
+  "nextCheck": "2026-12-02",
+  "links": [
+    {
+      "label": "Report",
+      "url": "improvement/dashboard/2026-12-01.md"
+    }
+  ]
+}
