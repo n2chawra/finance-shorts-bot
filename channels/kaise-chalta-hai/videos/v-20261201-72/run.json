@@ -1,0 +1,216 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-01T03:12:26.113004+00:00",
+    "finishedAt": "2026-12-01T03:12:26.113004+00:00",
+    "notes": [
+      "the description's first two lines must name the subject 'László Bíró' (\"Elon Musk's record pay deal...\"): YouTube reads it to know who the video is about, even when the title keeps the name back"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-01T03:12:35.895294+00:00",
+    "finishedAt": "2026-12-01T03:12:35.895294+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-01T03:13:32.629500+00:00",
+    "finishedAt": "2026-12-01T03:13:32.629500+00:00",
+    "notes": [
+      "the source line 'Data: German Patent and Trade Mark Office (DPMA) · Nov 2026' is too wide for the frame (1548 of 930 px at 44 px): shorten each facts[].source to the publisher (e.g. 'German Patent and Trade Mark Office'), one name per publisher",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-01T03:13:38.075617+00:00",
+    "finishedAt": "2026-12-01T03:13:38.075617+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-01T03:14:28.307840+00:00",
+    "finishedAt": "2026-12-01T03:14:28.307840+00:00",
+    "notes": [
+      "Beat 'marbles' (and 'puddle' after it) tells the marble story as certain ('हंगरी के लास्ज़लो बीरो ने बच्चों को कंचे खेलते देखा।'); the only source (DPMA ballpoint-pen page) says 'It is said that Bíró was watching children playing with marbles...'. A line about a real person may say only what the source says: tell it as reported, e.g. 'कहते हैं, हंगरी के लास्ज़लो बीरो ने बच्चों को कंचे खेलते देखा।'",
+      "Beat 'marbles' moment 'a street sign on the wall reads Bíró's name' invents a street named after him at the scene; no source has it and the place (Budapest) is not in the source either. Use a sign without his name (or a neutral Hungarian street sign) or drop it."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-01T03:16:25.273973+00:00",
+    "finishedAt": "2026-12-01T03:16:25.273973+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-01T03:16:35.349593+00:00",
+    "finishedAt": "2026-12-01T03:16:35.349593+00:00",
+    "notes": [
+      "Re-review: 1938 patents, 1950 Cristal launch and 'more than 100 billion' Bic Cristals confirmed on the DPMA ballpoint-pen page; marble anecdote now told as reported ('कहते हैं'), invented name sign and Budapest removed; seal beat now names thick ink; disclaimer ends description."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-01T03:20:13.637147+00:00",
+    "finishedAt": "2026-12-01T03:24:17.875666+00:00",
+    "notes": [
+      "fingerprint: ca8dc92d1d8245ae.d55398ea5ea5c51e",
+      "2.0 s with nothing new on screen in beat 'patent' (at most 1.8 s): add an action on the phrase being said there",
+      "note: 6 hard changes between beats (at most 4 on a one-set channel): give beats on the same set `transition: \"match\"` and keep the camera flowing",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 24.0 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T03:24:28.712107+00:00",
+    "finishedAt": "2026-12-01T03:28:17.927607+00:00",
+    "notes": [
+      "fingerprint: a5a96058bb66f72e.1266e9b7a90e351b",
+      "35 s, ocean/acoustic (preview only)",
+      "note: 6 hard changes between beats (at most 4 on a one-set channel): give beats on the same set `transition: \"match\"` and keep the camera flowing",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 24.0 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-01T03:36:14.377224+00:00",
+    "finishedAt": "2026-12-01T03:36:14.377224+00:00",
+    "notes": [
+      "[script] 0.0s hook (and 34.7s loop, and the thumbnail): the hand holding the pen is drawn as a giant brown egg with sausage fingers floating in front of the pen; it fills the frame and hides the subject, so the first frame reads as an egg, not a ballpoint full of ink (checks 6, 14, 9). The pen is a thin, nearly empty-looking clear stick behind it, no full blue tube and no tip with no drop visible; no classroom window. Rebuild Hook/Loop with the pen big and point-down in frame, the ink tube clearly blue and full, and either no hand or a proper hand (director.md rule 14)",
+      "[script] 15.0s ball beat: a gold cone/lampshade over a gold cylinder on white with two red slabs; no cut-open tip, no ink tube, no steel ball visible. A close-up where you cannot tell it is a pen tip (check 14, rule 13: does not show params.shows 'a tiny steel ball rises into the brass socket'). Show the whole cut-away pen tip first (body, ink tube, socket, ball) before going extreme close",
+      "[script] 20.0s roll/seal: a huge striped sphere under a gold slab with a faint blue line on paper; unrecognisable as a ball in a pen tip, ink pickup from the tube not visible. Keep the socket, ink reservoir and paper in shot at a readable size so 'top takes ink, bottom leaves it' and the seal read on mute",
+      "[script] 30.0s sold: the count tag '100B+' runs off the right edge (the + is cut), and on a Hindi channel the narration says 'दस हज़ार करोड़' while the tag says '100B': show the figure the way it is spoken (crore form) and fit the tag inside the frame",
+      "[scene] 0.0s/34.7s three/daylight Hook+Loop: a stray orange slab floats at the right edge and a red block at the desk edge, unexplained props cut by the frame"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T03:43:18.786761+00:00",
+    "finishedAt": "2026-12-01T03:47:10.789605+00:00",
+    "notes": [
+      "fingerprint: 6cec30b8661614a5.7d813c57d57e3339",
+      "35 s, ocean/acoustic (preview only)",
+      "note: 6 hard changes between beats (at most 4 on a one-set channel): give beats on the same set `transition: \"match\"` and keep the camera flowing",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 24.0 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T04:08:04.038116+00:00",
+    "finishedAt": "2026-12-01T04:14:06.818311+00:00",
+    "notes": [
+      "fingerprint: 6cec30b8661614a5.6d81f1805fc1b694",
+      "35 s, ocean/acoustic (preview only)",
+      "note: 6 hard changes between beats (at most 4 on a one-set channel): give beats on the same set `transition: \"match\"` and keep the camera flowing",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 24.0 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-01T04:27:27.882509+00:00",
+    "finishedAt": "2026-12-01T04:27:27.882509+00:00",
+    "notes": [
+      "[script] 6.6-8.0s marbles beat (frames 198, 210, 225): the top 60-70% of the frame is pure black void over an endless dot-pattern floor, with only a brown slab and a dark window at 7.5s; no street, no old houses, no doorway. At 8.0s (frame 240) a giant black dome fills the sky. An empty scene with no place (checks 4 and D)",
+      "[script] 8.5s marbles beat (frame 255): the two children are shown only as headless legs cut off at the top edge; the marbles are specks by the puddle. A character cut off where it shouldn't be (check 12). Frame the children whole, with faces, crouched over marbles big enough to read",
+      "[script] 13.5s puddle end (frame 405): almost all empty grey floor, the marble half off the right edge, no wet trail readable. An empty frame with the subject cut off",
+      "[script] 14.0-16.5s ball beat (frames 420-500): still a floating gold cone with red slabs. No pen body, ink tube or ink channel is ever shown attached above the socket, so you can't tell it is a pen tip (check 14, first 20 s). The steel ball's single dark oval mark reads as an eyeball. Open on the whole cut-away refill (tube with blue ink, then the tip) before closing in, and use small marks or a seam on the ball"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T04:36:39.653880+00:00",
+    "finishedAt": "2026-12-01T04:42:39.954741+00:00",
+    "notes": [
+      "fingerprint: 6cec30b8661614a5.1571273c1c6860de",
+      "35 s, ocean/acoustic (preview only)",
+      "note: 6 hard changes between beats (at most 4 on a one-set channel): give beats on the same set `transition: \"match\"` and keep the camera flowing",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 24.0 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T05:05:40.883213+00:00",
+    "finishedAt": "2026-12-01T05:11:47.464105+00:00",
+    "notes": [
+      "fingerprint: 6cec30b8661614a5.a3c986f6139aca87",
+      "35 s, ocean/acoustic (preview only)",
+      "note: 6 hard changes between beats (at most 4 on a one-set channel): give beats on the same set `transition: \"match\"` and keep the camera flowing",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 24.0 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-01T05:21:06.440931+00:00",
+    "finishedAt": "2026-12-01T05:21:06.440931+00:00",
+    "notes": [
+      "Re-render reviewed on 26 own stills (0-34.5s, incl. marbles 6.6-9.7s, puddle 10-13.5s, ball/roll/seal 14-21s): pens in a glass cup name the subject at 0s, the lane of houses and whole children with faces by the puddle, the marble's wet trail, the refill tube into the brass tip with a meridian-marked ball that inks and seals, patent 1938, '10,000 करोड़+ PENS' inside the frame, loop back to the cup; layout empty, 35 s, peak -1.0/mean -16.3 dB, disclaimer in description",
+      "fingerprint: 6cec30b8661614a5.a3c986f6139aca87"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-01T05:21:50.324454+00:00",
+    "finishedAt": "2026-12-01T06:47:17.838530+00:00",
+    "notes": [
+      "liveliness: 33% of samples have no visible movement (limit 15%)",
+      "liveliness: 6 s with nothing moving (limit 4 s)",
+      "note: 6 hard changes between beats (at most 4 on a one-set channel): give beats on the same set `transition: \"match\"` and keep the camera flowing",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 24.0 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T06:50:37.383152+00:00",
+    "finishedAt": "2026-12-01T08:21:09.825198+00:00",
+    "notes": [
+      "35 s, ocean/acoustic, peak -1.0 dB, mean -16.3 dB",
+      "note: 6 hard changes between beats (at most 4 on a one-set channel): give beats on the same set `transition: \"match\"` and keep the camera flowing",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 24.0 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-01T08:21:29.573462+00:00",
+    "finishedAt": "2026-12-01T08:21:29.573462+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

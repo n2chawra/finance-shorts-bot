@@ -1,0 +1,821 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 31938,
+ "story": "invention_story",
+ "shape": "the-marble",
+ "currency": "INR",
+ "style": {
+  "palette": "ocean",
+  "genre": "acoustic",
+  "key": "A",
+  "bpm": 104,
+  "look": {
+   "stage": "office",
+   "header": "ribbon",
+   "holder": "blackboard",
+   "entrance": "pop"
+  }
+ },
+ "arms": {
+  "length": "30-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "question",
+ "cta": "Pen or pencil: which should we open next?",
+ "feed_id": "2026-11-30-ballpoint-pen",
+ "facts": [
+  {
+   "label": "Year Bíró applied for patents in several countries",
+   "value": 1938,
+   "unit": "year",
+   "as_of": "2026-11-30",
+   "source": "German Patent and Trade Mark Office",
+   "url": "https://www.dpma.de/en/explore/milestones/inventions-that-made-history/ballpoint-pen",
+   "fixed": true
+  },
+  {
+   "label": "Year Bíró applied again, in Argentina and the USA",
+   "value": 1943,
+   "unit": "year",
+   "as_of": "2026-11-30",
+   "source": "German Patent and Trade Mark Office",
+   "url": "https://www.dpma.de/en/explore/milestones/inventions-that-made-history/ballpoint-pen",
+   "fixed": true
+  },
+  {
+   "label": "Pens the Royal Air Force is said to have ordered in 1943",
+   "value": 30000,
+   "unit": "count",
+   "as_of": "2026-11-30",
+   "source": "German Patent and Trade Mark Office",
+   "url": "https://www.dpma.de/en/explore/milestones/inventions-that-made-history/ballpoint-pen",
+   "fixed": true
+  },
+  {
+   "label": "Year Marcel Bich launched the Bic Cristal",
+   "value": 1950,
+   "unit": "year",
+   "as_of": "2026-11-30",
+   "source": "German Patent and Trade Mark Office",
+   "url": "https://www.dpma.de/en/explore/milestones/inventions-that-made-history/ballpoint-pen",
+   "fixed": true
+  },
+  {
+   "label": "Bic Cristal pens sold, in billions",
+   "value": 100,
+   "unit": "count_billion",
+   "as_of": "2026-11-30",
+   "source": "German Patent and Trade Mark Office",
+   "url": "https://www.dpma.de/en/explore/milestones/inventions-that-made-history/ballpoint-pen",
+   "latest": true,
+   "checked": "2026-11-30"
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.0,
+  "words": "Why no *leak*?",
+  "tag": "Ballpoint",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "cW8fVC4my1g",
+    "views": 3574233,
+    "what": "the watch big in 3D in its place, a few words over it"
+   }
+  ],
+  "pattern": "the reference sells the object itself big and real in 3D; ours keeps the full pen huge over the notebook with three words"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "स्याही से भरा पेन, फिर टपकता क्यों नहीं?",
+   "events": {
+    "स्याही": {
+     "word": "स्याही"
+    },
+    "भरा": {
+     "word": "भरा"
+    },
+    "पेन": {
+     "word": "पेन"
+    },
+    "टपकता": {
+     "word": "टपकता"
+    },
+    "क्यों": {
+     "word": "क्यों"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "a school desk by a sunny classroom window in India, a glass pen cup beside an open ruled notebook",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "टपकता",
+      "size": "extreme"
+     },
+     {
+      "at": "क्यों",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "स्याही",
+      "what": "a clear ballpoint pen full of blue ink stands point-down in a glass pen cup"
+     },
+     {
+      "at": "भरा",
+      "what": "the camera slides up the clear body along the full blue tube"
+     },
+     {
+      "at": "टपकता",
+      "what": "down through the glass to the point: not a drop under it"
+     },
+     {
+      "at": "क्यों",
+      "what": "the pen rises out of the cup, comes down on the notebook and writes a blue line"
+     }
+    ],
+    "things": [
+     "clear ballpoint pen with blue ink",
+     "glass pen cup",
+     "ruled notebook",
+     "school desk",
+     "classroom window",
+     "blackboard"
+    ],
+    "shows": "a pen full of ink stands point-down in a glass cup with no drop under its point, then comes out and writes a line"
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "क्यों"
+    }
+   ]
+  },
+  {
+   "id": "old",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "फ़ाउंटेन पेन से धब्बे पड़ते थे, और लिखा फैल जाता था।",
+   "events": {
+    "फ़ाउंटेन": {
+     "word": "फ़ाउंटेन"
+    },
+    "धब्बे": {
+     "word": "धब्बे"
+    },
+    "लिखा": {
+     "word": "लिखा"
+    },
+    "फैल": {
+     "word": "फैल"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Old",
+    "place": "a cluttered editor's desk of the old days by a tall window, a fountain pen writing on a sheet",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "धब्बे",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "फ़ाउंटेन",
+      "what": "a fountain pen with a gold nib writes on the sheet"
+     },
+     {
+      "at": "धब्बे",
+      "what": "a fat blot of ink swells under the nib"
+     },
+     {
+      "at": "लिखा",
+      "what": "the camera follows the fresh line"
+     },
+     {
+      "at": "फैल",
+      "what": "a sleeve drags across the wet line and smears it into a streak"
+     }
+    ],
+    "things": [
+     "fountain pen with gold nib",
+     "ink blot",
+     "smeared line",
+     "editor's desk",
+     "ink bottle"
+    ],
+    "shows": "the fountain pen drops a blot as it writes, then a sleeve drags over the wet line and smears it"
+   },
+   "sfx": [
+    {
+     "kind": "squelch",
+     "at": "धब्बे"
+    }
+   ]
+  },
+  {
+   "id": "marbles",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "कहते हैं, लास्ज़लो बीरो ने बच्चों को कंचे खेलते देखा।",
+   "events": {
+    "कहते": {
+     "word": "कहते"
+    },
+    "लास्ज़लो": {
+     "word": "लास्ज़लो"
+    },
+    "बीरो": {
+     "word": "बीरो"
+    },
+    "बच्चों": {
+     "word": "बच्चों"
+    },
+    "कंचे": {
+     "word": "कंचे"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Marbles",
+    "place": "a rain-wet cobbled street of old houses, two children crouched over glass marbles near a puddle",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "कंचे",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "कहते",
+      "what": "the camera glides down a rain-wet cobbled street between old houses"
+     },
+     {
+      "at": "लास्ज़लो",
+      "what": "the camera passes an old wooden doorway"
+     },
+     {
+      "at": "बीरो",
+      "what": "the camera turns toward the children by the puddle"
+     },
+     {
+      "at": "बच्चों",
+      "what": "two children crouch by a puddle, one flicking a marble"
+     },
+     {
+      "at": "कंचे",
+      "what": "glass marbles roll across the cobbles toward the puddle"
+     }
+    ],
+    "things": [
+     "cobbled street",
+     "puddle",
+     "two children",
+     "glass marbles",
+     "old doorway",
+     "old houses"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "clink",
+     "at": "कंचे"
+    }
+   ]
+  },
+  {
+   "id": "puddle",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "एक कंचा पानी से निकला, और सूखी ज़मीन पर लकीर छोड़ गया।",
+   "events": {
+    "कंचा": {
+     "word": "कंचा"
+    },
+    "पानी": {
+     "word": "पानी"
+    },
+    "सूखी": {
+     "word": "सूखी"
+    },
+    "लकीर": {
+     "word": "लकीर"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Puddle",
+    "place": "close at the puddle's edge on the cobbles",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "लकीर",
+      "size": "extreme"
+     }
+    ],
+    "moments": [
+     {
+      "at": "कंचा",
+      "what": "one marble rolls into the puddle"
+     },
+     {
+      "at": "पानी",
+      "what": "it rolls out of the water, wet and shining"
+     },
+     {
+      "at": "सूखी",
+      "what": "it rolls on over the dry stones"
+     },
+     {
+      "at": "लकीर",
+      "what": "a dark wet line trails behind it as it rolls"
+     }
+    ],
+    "things": [
+     "glass marble",
+     "puddle",
+     "dry cobbles",
+     "wet trail"
+    ],
+    "shows": "the marble rolls through the puddle and out over the dry stones, leaving a dark wet line behind it"
+   },
+   "sfx": [
+    {
+     "kind": "rush",
+     "at": "पानी"
+    }
+   ]
+  },
+  {
+   "id": "ball",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "तो पेन की नोक में भी, एक छोटी गेंद आ गई।",
+   "events": {
+    "तो": {
+     "word": "तो"
+    },
+    "नोक": {
+     "word": "नोक"
+    },
+    "भी": {
+     "word": "भी"
+    },
+    "छोटी": {
+     "word": "छोटी"
+    },
+    "गेंद": {
+     "word": "गेंद"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Ball",
+    "place": "the ballpoint's tip cut open in a bright studio, its brass socket and blue ink tube in section",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "गेंद",
+      "size": "extreme"
+     }
+    ],
+    "moments": [
+     {
+      "at": "तो",
+      "what": "the cut-open pen tip turns into view, its ink tube full"
+     },
+     {
+      "at": "नोक",
+      "what": "the camera runs down to the open socket at the point"
+     },
+     {
+      "at": "छोटी",
+      "what": "a tiny steel ball rises toward the socket"
+     },
+     {
+      "at": "गेंद",
+      "what": "it seats in the socket, its lower half sticking out"
+     }
+    ],
+    "things": [
+     "cut-open pen tip",
+     "brass socket",
+     "steel ball",
+     "blue ink tube"
+    ],
+    "shows": "a tiny steel ball rises into the brass socket at the tip and seats there, half of it sticking out below"
+   },
+   "sfx": [
+    {
+     "kind": "clink",
+     "at": "गेंद"
+    }
+   ]
+  },
+  {
+   "id": "roll",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "काग़ज़ पर गेंद घूमती है: ऊपर स्याही लेती, नीचे छोड़ती।",
+   "events": {
+    "काग़ज़": {
+     "word": "काग़ज़"
+    },
+    "घूमती": {
+     "word": "घूमती"
+    },
+    "ऊपर": {
+     "word": "ऊपर"
+    },
+    "नीचे": {
+     "word": "नीचे"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Roll",
+    "place": "the same cut-open tip now writing across a sheet of paper",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "नीचे",
+      "size": "extreme"
+     }
+    ],
+    "moments": [
+     {
+      "at": "काग़ज़",
+      "what": "the tip touches down on the paper and moves"
+     },
+     {
+      "at": "घूमती",
+      "what": "the ball turns in its socket as the pen moves"
+     },
+     {
+      "at": "ऊपर",
+      "what": "its top side turns blue in the ink"
+     },
+     {
+      "at": "नीचे",
+      "what": "the blue side rolls onto the paper and leaves a line"
+     }
+    ],
+    "things": [
+     "cut-open pen tip",
+     "turning steel ball",
+     "blue ink film",
+     "paper",
+     "ink line"
+    ],
+    "shows": "as the pen moves the ball turns: its top picks up blue ink from the tube and rolls it down onto the paper as a line"
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "घूमती"
+    }
+   ]
+  },
+  {
+   "id": "seal",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "रुकते ही गेंद मुँह बंद करती है, और गाढ़ी स्याही अंदर रहती है।",
+   "events": {
+    "रुकते": {
+     "word": "रुकते"
+    },
+    "गेंद": {
+     "word": "गेंद"
+    },
+    "मुँह": {
+     "word": "मुँह"
+    },
+    "बंद": {
+     "word": "बंद"
+    },
+    "गाढ़ी": {
+     "word": "गाढ़ी"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Seal",
+    "place": "the same cut-open tip lifting off the paper",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "बंद",
+      "size": "extreme"
+     }
+    ],
+    "moments": [
+     {
+      "at": "रुकते",
+      "what": "the pen stops and lifts off the paper"
+     },
+     {
+      "at": "गेंद",
+      "what": "the ball stops turning"
+     },
+     {
+      "at": "मुँह",
+      "what": "the camera closes on the gap round the ball"
+     },
+     {
+      "at": "बंद",
+      "what": "the ball presses up against the socket's lip and closes it"
+     },
+     {
+      "at": "गाढ़ी",
+      "what": "the thick blue ink sits still behind the ball, not a drop out"
+     }
+    ],
+    "things": [
+     "cut-open pen tip",
+     "steel ball",
+     "socket lip",
+     "blue ink",
+     "paper"
+    ],
+    "shows": "the pen lifts, the ball stops and sits against the socket's lip, and the ink stays still behind it"
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "बंद"
+    }
+   ]
+  },
+  {
+   "id": "patent",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "बीरो ने {fact1} में कई देशों में पेटेंट माँगा।",
+   "events": {
+    "बीरो": {
+     "word": "बीरो"
+    },
+    "कई": {
+     "word": "कई"
+    },
+    "देशों": {
+     "word": "देशों"
+    },
+    "पेटेंट": {
+     "word": "पेटेंट"
+    },
+    "ने": {
+     "word": "ने"
+    },
+    "lift": {
+     "word": -1
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Patent",
+    "place": "back at the old editor's desk, patent applications laid out under the window",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "पेटेंट",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "बीरो",
+      "what": "his ballpoint lies on a patent application with its drawing"
+     },
+     {
+      "at": "ने",
+      "what": "the camera glides in toward the year written on the application"
+     },
+     {
+      "at": "कई",
+      "what": "a second application slides in beside it"
+     },
+     {
+      "at": "देशों",
+      "what": "a third slides in, each with a different country's stamp"
+     },
+     {
+      "at": "पेटेंट",
+      "what": "a stamp comes down on the top sheet with the year"
+     },
+     {
+      "at": "lift",
+      "what": "the stamp lifts off, leaving its red seal on the sheet"
+     }
+    ],
+    "things": [
+     "patent applications",
+     "ballpoint pen",
+     "rubber stamp",
+     "editor's desk"
+    ],
+    "fig": {
+     "year": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "पेटेंट"
+    }
+   ]
+  },
+  {
+   "id": "sold",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "आज सिर्फ़ बिक क्रिस्टल पेन ही, {fact5} से ज़्यादा बिके हैं।",
+   "events": {
+    "आज": {
+     "word": "आज"
+    },
+    "सिर्फ़": {
+     "word": "सिर्फ़"
+    },
+    "क्रिस्टल": {
+     "word": "क्रिस्टल"
+    },
+    "पेन": {
+     "word": "पेन"
+    },
+    "ज़्यादा": {
+     "word": "ज़्यादा"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Sold",
+    "place": "a stationery shop counter in an Indian market, a mountain of clear pens",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "ज़्यादा",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "आज",
+      "what": "clear pens pour onto the shop counter"
+     },
+     {
+      "at": "सिर्फ़",
+      "what": "the pile grows into a heap"
+     },
+     {
+      "at": "क्रिस्टल",
+      "what": "the camera rises as the heap spills over the counter"
+     },
+     {
+      "at": "पेन",
+      "what": "a tag on the heap shows the count in crore"
+     },
+     {
+      "at": "ज़्यादा",
+      "what": "the camera pulls back to the whole mountain of pens filling the shop"
+     }
+    ],
+    "things": [
+     "clear ballpoint pens",
+     "mountain of pens",
+     "shop counter",
+     "count tag",
+     "shop shelves"
+    ],
+    "fig": {
+     "sold": "{fact5}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "clatter",
+     "at": "आज"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "हर एक में वही गेंद, और ऊपर तक भरी",
+   "events": {
+    "हर": {
+     "word": "हर"
+    },
+    "वही": {
+     "word": "वही"
+    },
+    "गेंद": {
+     "word": "गेंद"
+    },
+    "ऊपर": {
+     "word": "ऊपर"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": "back at the school desk by the sunny window",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "गेंद",
+      "size": "extreme"
+     },
+     {
+      "at": "ऊपर",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "हर",
+      "what": "the pen lifts off the page at the end of its line"
+     },
+     {
+      "at": "वही",
+      "what": "the camera dives to its point"
+     },
+     {
+      "at": "गेंद",
+      "what": "the tiny ball shines at the tip"
+     },
+     {
+      "at": "ऊपर",
+      "what": "the pen drops back into the glass cup and the camera slides up its full tube to the hook's first view"
+     }
+    ],
+    "things": [
+     "clear ballpoint pen",
+     "glass pen cup",
+     "ruled notebook",
+     "school desk"
+    ]
+   }
+  }
+ ],
+ "narrator": "hm_omega"
+}
