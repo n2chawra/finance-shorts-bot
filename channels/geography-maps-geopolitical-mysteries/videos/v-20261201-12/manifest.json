@@ -1,0 +1,398 @@
+{
+  "id": "v-20261201-12",
+  "createdAt": "2026-12-01T01:10:51.900442+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "What if Alaska and Russia were joined by land?",
+    "category": "sea_level",
+    "reach": "global",
+    "feed_id": "2026-11-27-what-if-sea-dropped-1000m",
+    "map_answer": "the shallow straits and seas on the map: lower the sea and the coast moves out wherever the water is shallower than the drop, so the Bering Strait becomes a land bridge, Britain joins Europe, the Persian Gulf runs dry, Indonesia's big islands join Asia, and the sill under the Strait of Gibraltar closes the Mediterranean off"
+  },
+  "title": "What if Alaska and Russia were joined by land?",
+  "description": "Could you walk from Russia to Alaska if the sea dropped? It already happened once.\nA countdown down the depth gauge: the Bering Strait, Britain, the Persian Gulf and Gibraltar as the sea falls, on the map.\nSources: NOAA, Wikipedia, USGS (Nov 2026). The characters are not advisers.\nMaps simplified. Borders as recognised by the country each video is about.",
+  "hashtags": [
+    "#Shorts",
+    "#BeringStrait",
+    "#SeaLevel",
+    "#Geography",
+    "#Maps"
+  ],
+  "hookStyle": "challenge",
+  "cta": "Alaska or Britain: which land bridge would you cross first? Comment",
+  "seed": 52914,
+  "style": {
+    "palette": "ember",
+    "genre": "atlas",
+    "key": "D",
+    "bpm": 86,
+    "look": {
+      "stage": "space",
+      "header": "chalk",
+      "holder": "phone",
+      "entrance": "drop"
+    },
+    "voice": "bm_george",
+    "arms": {
+      "length": "60-80",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "bm_george",
+    "base_speed": 1.4,
+    "cast": {
+      "narrator": "bm_george",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "What if you could walk from Russia to Alaska?",
+        "start": 0.3,
+        "seconds": 1.88,
+        "window": 2.57,
+        "fill": 0.732
+      },
+      {
+        "scene": "bering",
+        "text": "Drop the sea just 90 metres, and the Bering Strait turns to dry land.",
+        "start": 2.87,
+        "seconds": 3.4,
+        "window": 4.03,
+        "fill": 0.844
+      },
+      {
+        "scene": "iceage",
+        "text": "That really happened. In the last ice age, the sea stood 125 metres lower, and people crossed here on foot, all the way into America.",
+        "start": 6.9,
+        "seconds": 6.7,
+        "window": 7.37,
+        "fill": 0.909
+      },
+      {
+        "scene": "britain",
+        "text": "At that depth, the southern North Sea is dry ground, and Britain is joined to Europe. You could walk from London to Paris.",
+        "start": 14.27,
+        "seconds": 4.91,
+        "window": 5.57,
+        "fill": 0.882
+      },
+      {
+        "scene": "gulf",
+        "text": "The Persian Gulf drains away completely, leaving a dry valley with a river running down it, and Sumatra, Java and Borneo join mainland Asia.",
+        "start": 19.83,
+        "seconds": 6.55,
+        "window": 7.2,
+        "fill": 0.91
+      },
+      {
+        "scene": "gibraltar",
+        "text": "But keep going. What happens at 280 metres? The ridge under the Strait of Gibraltar breaks the surface.",
+        "start": 27.03,
+        "seconds": 4.95,
+        "window": 5.6,
+        "fill": 0.884
+      },
+      {
+        "scene": "med",
+        "text": "And then? The Mediterranean is cut off from the ocean, and under the hot sun, it starts to dry out, as it did once before.",
+        "start": 32.63,
+        "seconds": 5.26,
+        "window": 5.93,
+        "fill": 0.887
+      },
+      {
+        "scene": "kilometre",
+        "text": "Go all the way, a whole kilometre down, and coasts everywhere slide out across the shallow sea floor. Almost every country with a coast gains new land.",
+        "start": 38.57,
+        "seconds": 6.74,
+        "window": 7.37,
+        "fill": 0.915
+      },
+      {
+        "scene": "payoff",
+        "text": "And yet the ocean is so deep, 3,682 metres on average, that most of its water would still be there. Drain a kilometre, and the oceans still cover most of the planet.",
+        "start": 45.93,
+        "seconds": 8.28,
+        "window": 8.9,
+        "fill": 0.93
+      },
+      {
+        "scene": "loop",
+        "text": "Alaska or Britain: which land bridge would you cross first? Tell me below. Either way, you could walk from Russia to Alaska.",
+        "start": 54.83,
+        "seconds": 5.31,
+        "window": 5.97,
+        "fill": 0.889
+      }
+    ]
+  },
+  "durationSec": 61,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.1,
+    "lufs": -14.8,
+    "music_under_voice_db": 31.5,
+    "sfx_under_voice_db": 21.5
+  },
+  "experiments": {
+    "geo-claim-hook": "on"
+  },
+  "heard": {
+    "hookVoice": "bm_george",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: beat 'hook' opens like a line in one of the last scripts ('what if you'): new words"
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-check after fixes: payoff now 'Drain a kilometre, and the oceans still cover most of the planet.' is true (oceans cover ~71% of Earth, most of that sea floor lies near 4 km deep and little lies between the shelf and the deep sea, so well over half the planet stays ocean); earlier changed lines (hook, iceage, britain, gulf, gibraltar, med, kilometre) were already checked and are fine; the 4 sourced facts are unchanged and confirmed (NOAA 3,682 m; Bering 90 m; Camarinal Sill 280 m; USGS 125 m by search); description ends with the disclaimer."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Re-review after fixes: the Data line shows at 5 s, PACIFIC is clear of the captions on a flat Pacific map, Spain's flag is inside the frame with the ridge drawn as rocks, the Med lock has towers and a padlock away from the edge, the kilometre map fills the frame with its borders, and the walker is over a fifth of the frame in the hook and loop. Every beat is on a named place on the map, the hook names Russia and Alaska, the last line loops into the first, the closing question picks between two places, the disclaimer is in the description, and layout_problems is empty. The partial labels at 5, 20 and 25 s are write-on animation.",
+        "fingerprint: 328c71720e3f25e5.3405db2b42e47c1e"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-01T00:00:18.565840+00:00",
+      "finishedAt": "2026-12-01T00:00:18.565840+00:00",
+      "notes": [
+        "shape 'the-drain' already exists: name it as a string, or give the new one another id"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-01T00:00:21.956084+00:00",
+      "finishedAt": "2026-12-01T00:00:21.956084+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-01T00:01:36.478043+00:00",
+      "finishedAt": "2026-12-01T00:01:36.478043+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 2 questions in about 64 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+        "note: beat 'hook' opens like a line in one of the last scripts ('what if you'): new words"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-01T00:01:40.658904+00:00",
+      "finishedAt": "2026-12-01T00:01:40.658904+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: beat 'hook' opens like a line in one of the last scripts ('what if you'): new words"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-01T00:02:25.759771+00:00",
+      "finishedAt": "2026-12-01T00:02:25.759771+00:00",
+      "notes": [
+        "4 facts confirmed: 3,682 m avg ocean depth (NOAA page), Bering Strait deepest 90 m (Wikipedia page), Camarinal Sill 280 m (Wikipedia page), LGM sea 125 m lower (USGS fs2-00 403; confirmed by search on USGS Water Science School 'Sea Level and Climate' + USGS FS 2005-3056). Claims checked: Doggerland/Britain, Persian Gulf max 90 m < 125 m, Sundaland, Messinian one line, ~27% of mean depth so most water remains; ice-age drop told as real, 1 km as what-if; description ends with disclaimer. Style note: 'The characters are not advisers.' is finance boilerplate, could drop."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-01T00:10:06.166022+00:00",
+      "finishedAt": "2026-12-01T00:10:06.166022+00:00",
+      "notes": [
+        "payoff: 'Drain a kilometre, and the sea barely notices.' is false and contradicts the line before it: 1 km is about 27% of the 3,682 m average depth (NOAA), so draining it removes roughly a quarter of the ocean's water, which is far from 'barely'. Drop the sentence or say something true, e.g. 'Drain a kilometre, and most of the sea is still there.' Changed lines rechecked and fine: hook; iceage 'all the way into America' (Beringia route into the Americas); britain 'walk from London to Paris' (Doggerland/Channel land bridge at the 125 m low); gulf dry valley with a river (Wikipedia: Gulf exposed as a floodplain where rivers converged at LGM); gibraltar; med 'And then?'; kilometre 'almost every country with a coast gains new land' (continental shelves mostly under ~200 m). The 4 facts are unchanged and were confirmed earlier."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-01T00:09:50.317451+00:00",
+      "finishedAt": "2026-12-01T00:11:41.732477+00:00",
+      "notes": [
+        "fingerprint: c0bcfa49ddd86605.5049d4e058fe5aeb",
+        "text 'ALASKA' at 1.8 s runs outside the frame",
+        "text 'JAVA' at 24.6 s is 3.6 px, below the 44 px minimum",
+        "1.9 s with nothing new on screen in beat 'payoff' (at most 1.8 s): add an action on the phrase being said there",
+        "note: 20 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 3 hedging words (could); at most 2: tell one concrete story with certainty (\"The dealer takes two thousand off.\", not \"some dealers can…\"); the disclaimer covers it",
+        "note: beat 'hook' opens like a line in one of the last scripts ('what if you'): new words"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-01T00:15:21.592500+00:00",
+      "finishedAt": "2026-12-01T00:15:21.592500+00:00",
+      "notes": [
+        "Re-check after fixes: payoff now 'Drain a kilometre, and the oceans still cover most of the planet.' is true (oceans cover ~71% of Earth, most of that sea floor lies near 4 km deep and little lies between the shelf and the deep sea, so well over half the planet stays ocean); earlier changed lines (hook, iceage, britain, gulf, gibraltar, med, kilometre) were already checked and are fine; the 4 sourced facts are unchanged and confirmed (NOAA 3,682 m; Bering 90 m; Camarinal Sill 280 m; USGS 125 m by search); description ends with the disclaimer."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-01T00:15:04.872436+00:00",
+      "finishedAt": "2026-12-01T00:16:32.776043+00:00",
+      "notes": [
+        "fingerprint: 328c71720e3f25e5.e13d7d35c5a465cb",
+        "61 s, ember/atlas (preview only)",
+        "note: 20 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 3 hedging words (could); at most 2: tell one concrete story with certainty (\"The dealer takes two thousand off.\", not \"some dealers can…\"); the disclaimer covers it",
+        "note: beat 'hook' opens like a line in one of the last scripts ('what if you'): new words"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-01T00:18:32.230173+00:00",
+      "finishedAt": "2026-12-01T00:20:02.159877+00:00",
+      "notes": [
+        "fingerprint: 328c71720e3f25e5.731cd69c30ca9fc8",
+        "text 'EUROPE' at 17.9 s runs outside the frame",
+        "note: 20 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 3 hedging words (could); at most 2: tell one concrete story with certainty (\"The dealer takes two thousand off.\", not \"some dealers can…\"); the disclaimer covers it",
+        "note: beat 'hook' opens like a line in one of the last scripts ('what if you'): new words"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-01T00:20:08.387354+00:00",
+      "finishedAt": "2026-12-01T00:21:37.194255+00:00",
+      "notes": [
+        "fingerprint: 328c71720e3f25e5.6cce4813fcdf8604",
+        "61 s, ember/atlas (preview only)",
+        "note: 20 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 3 hedging words (could); at most 2: tell one concrete story with certainty (\"The dealer takes two thousand off.\", not \"some dealers can…\"); the disclaimer covers it",
+        "note: beat 'hook' opens like a line in one of the last scripts ('what if you'): new words"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-01T00:23:40.792175+00:00",
+      "finishedAt": "2026-12-01T00:23:40.792175+00:00",
+      "notes": [
+        "[script] No stills show the sourced-fact line 'Data: NOAA · Wikipedia · USGS · Nov 2026' (in timeline.json as tl.sources). None of the video's beat files renders <SourceLine p={p} />. The Bering beat (2.9-6.9 s, the first to say a fact, 90 m) is the one showsSource picks, so remotion/src/videos/v-20261201-12/Bering.tsx must draw it. The reference v-20261125-12 shows it at 5.0 s; ours at 5.0 s has none. Hard rule for sourced facts.",
+        "[script] 50.0 s (payoff, Payoff.tsx): the PACIFIC MapLabel at [-172,-28] sits right under the caption 'that most of its', so text is on top of text. Move it up out of the caption zone. The rest of the frame is plain blue with a stray black globe-edge arc across it, so build the place more (Pacific coasts, waves, the buoy) so the still reads as the Pacific.",
+        "[script] 30.0 s (gibraltar, Gibraltar.tsx): Spain's flag is cut in half by the right edge of the frame. Keep it inside the frame (and give the Africa/Morocco side its mark too). The ridge is only a dashed pale box.",
+        "[script] 35.0 s (med, Med.tsx): the 'lock' on the Gibraltar ridge is a brown bar with a red dot, cut by the left edge and unreadable as a lock. Frame the camera so Gibraltar and the lock are inside the frame, and draw something you can recognise as a gate or dam closing the strait.",
+        "[script] 40.0 s and 45.0 s (kilometre, Kilometre.tsx): the world map sits as a floating rounded panel in the lower half of the frame, the top ~40% is plain blue, and the depth gauge covers the Atlantic and the Americas. At 45 s the continents are borderless blobs. This is emptier than the references (v-20261125-12, v-20261126-11, v-20261127-11 fill the frame with map). Go in closer so land fills the frame, and keep the gauge off the land.",
+        "[script] 0.0 s and 60.0-61.1 s (hook/loop): the walker the line is about ('you could walk') is about 15% of the frame's height, under the fifth director.md rule 11 asks for. Make him larger, or go in closer on him at the Russian shore."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-01T00:25:45.857356+00:00",
+      "finishedAt": "2026-12-01T00:27:16.335220+00:00",
+      "notes": [
+        "fingerprint: 328c71720e3f25e5.4e055ab8c76f5027",
+        "61 s, ember/atlas (preview only)",
+        "note: 20 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 3 hedging words (could); at most 2: tell one concrete story with certainty (\"The dealer takes two thousand off.\", not \"some dealers can…\"); the disclaimer covers it",
+        "note: beat 'hook' opens like a line in one of the last scripts ('what if you'): new words"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-01T00:28:48.400544+00:00",
+      "finishedAt": "2026-12-01T00:30:27.447682+00:00",
+      "notes": [
+        "fingerprint: 328c71720e3f25e5.ea84ba03db874125",
+        "61 s, ember/atlas (preview only)",
+        "note: 20 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 3 hedging words (could); at most 2: tell one concrete story with certainty (\"The dealer takes two thousand off.\", not \"some dealers can…\"); the disclaimer covers it",
+        "note: beat 'hook' opens like a line in one of the last scripts ('what if you'): new words"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-01T00:30:39.437614+00:00",
+      "finishedAt": "2026-12-01T00:32:23.060567+00:00",
+      "notes": [
+        "fingerprint: 328c71720e3f25e5.3405db2b42e47c1e",
+        "61 s, ember/atlas (preview only)",
+        "note: 20 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 3 hedging words (could); at most 2: tell one concrete story with certainty (\"The dealer takes two thousand off.\", not \"some dealers can…\"); the disclaimer covers it",
+        "note: beat 'hook' opens like a line in one of the last scripts ('what if you'): new words"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-01T00:32:48.823783+00:00",
+      "finishedAt": "2026-12-01T00:32:48.823783+00:00",
+      "notes": [
+        "Re-review after fixes: the Data line shows at 5 s, PACIFIC is clear of the captions on a flat Pacific map, Spain's flag is inside the frame with the ridge drawn as rocks, the Med lock has towers and a padlock away from the edge, the kilometre map fills the frame with its borders, and the walker is over a fifth of the frame in the hook and loop. Every beat is on a named place on the map, the hook names Russia and Alaska, the last line loops into the first, the closing question picks between two places, the disclaimer is in the description, and layout_problems is empty. The partial labels at 5, 20 and 25 s are write-on animation.",
+        "fingerprint: 328c71720e3f25e5.3405db2b42e47c1e"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-01T00:58:08.393116+00:00",
+      "finishedAt": "2026-12-01T01:10:44.703073+00:00",
+      "notes": [
+        "61 s, ember/atlas, peak -1.0 dB, mean -16.1 dB",
+        "note: 20 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 3 hedging words (could); at most 2: tell one concrete story with certainty (\"The dealer takes two thousand off.\", not \"some dealers can…\"); the disclaimer covers it",
+        "note: beat 'hook' opens like a line in one of the last scripts ('what if you'): new words"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-01T01:10:51.900797+00:00",
+      "finishedAt": "2026-12-01T01:10:51.900797+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261201-12",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261201-12"
+  }
+}

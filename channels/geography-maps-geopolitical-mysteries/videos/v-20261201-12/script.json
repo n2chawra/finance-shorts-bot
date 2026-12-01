@@ -1,0 +1,1008 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 52914,
+ "story": "what_if_world",
+ "shape": "the-depth-gauge",
+ "currency": "USD",
+ "style": {
+  "palette": "ember",
+  "genre": "atlas",
+  "key": "D",
+  "bpm": 86,
+  "look": {
+   "stage": "space",
+   "header": "chalk",
+   "holder": "phone",
+   "entrance": "drop"
+  }
+ },
+ "arms": {
+  "length": "60-80",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "challenge",
+ "cta": "Alaska or Britain: which land bridge would you cross first? Comment",
+ "feed_id": "2026-11-27-what-if-sea-dropped-1000m",
+ "facts": [
+  {
+   "label": "Average depth of the ocean, in metres",
+   "value": 3682,
+   "unit": "count",
+   "as_of": "2026-11-27",
+   "source": "NOAA",
+   "url": "https://oceanservice.noaa.gov/facts/oceandepth.html",
+   "fixed": true
+  },
+  {
+   "label": "Greatest depth of the Bering Strait, in metres",
+   "value": 90,
+   "unit": "count",
+   "as_of": "2026-11-27",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bering_Strait",
+   "fixed": true
+  },
+  {
+   "label": "Depth of the Strait of Gibraltar at the Camarinal Sill, in metres",
+   "value": 280,
+   "unit": "count",
+   "as_of": "2026-11-27",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Strait_of_Gibraltar",
+   "fixed": true
+  },
+  {
+   "label": "How far below today's level the sea stood at the last glacial maximum, in metres",
+   "value": 125,
+   "unit": "count",
+   "as_of": "2026-11-27",
+   "source": "USGS",
+   "url": "https://pubs.usgs.gov/fs/fs2-00/",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "bering",
+  "sec": 4.0,
+  "words": "Walk to *Alaska*?",
+  "tag": "Bering Strait",
+  "angle": "question",
+  "figure": "{fact2}",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "kfndbIbqxrM",
+    "views": 3489524,
+    "what": "the demand video: a world map with the oceans pulled back and new land bridges between continents"
+   }
+  ],
+  "pattern": "the world with the sea pulled back and new land showing; ours takes the Bering land bridge between Russia and Alaska with the depth gauge"
+ },
+ "narrator": "bm_george",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "What if you could walk from Russia to Alaska?",
+   "events": {
+    "what": {
+     "word": "What"
+    },
+    "walk": {
+     "word": "walk"
+    },
+    "russia": {
+     "word": "Russia"
+    },
+    "alaska": {
+     "word": "Alaska"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "on the map: the Bering Strait, Russia's Chukotka on one side and Alaska on the other",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "alaska",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "what",
+      "what": "a walker on the Russian shore looks across the strait"
+     },
+     {
+      "at": "walk",
+      "what": "the walker sets off to the water's edge"
+     },
+     {
+      "at": "russia",
+      "what": "Russia traces with its flag"
+     },
+     {
+      "at": "alaska",
+      "what": "Alaska traces with the American flag"
+     }
+    ],
+    "things": [
+     "russia flag",
+     "alaska flag",
+     "walker",
+     "the strait"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "walk"
+    }
+   ]
+  },
+  {
+   "id": "bering",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "Drop the sea just {fact2} metres, and the Bering Strait turns to dry land.",
+   "events": {
+    "drop": {
+     "word": "Drop"
+    },
+    "sea": {
+     "word": "sea"
+    },
+    "metres": {
+     "word": "metres"
+    },
+    "bering": {
+     "word": "Bering"
+    },
+    "dry": {
+     "word": "dry"
+    },
+    "land": {
+     "word": "land"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Bering",
+    "place": "on the map: the Bering Strait from above, a depth gauge beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "dry",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "drop",
+      "what": "the depth gauge's water level falls"
+     },
+     {
+      "at": "sea",
+      "what": "the sea pulls back from the coasts"
+     },
+     {
+      "at": "metres",
+      "what": "the gauge's sign shows the depth"
+     },
+     {
+      "at": "bering",
+      "what": "BERING STRAIT writes across the water"
+     },
+     {
+      "at": "dry",
+      "what": "new land rises across the strait"
+     },
+     {
+      "at": "land",
+      "what": "the land bridge joins Russia and Alaska"
+     }
+    ],
+    "things": [
+     "depth gauge",
+     "land bridge",
+     "bering label"
+    ],
+    "fig": {
+     "depth": "{fact2}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "dry"
+    }
+   ]
+  },
+  {
+   "id": "iceage",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "That really happened. In the last ice age, the sea stood {fact4} metres lower, and people crossed here on foot, all the way into America.",
+   "events": {
+    "really": {
+     "word": "really"
+    },
+    "ice": {
+     "word": "ice"
+    },
+    "stood": {
+     "word": "stood"
+    },
+    "lower": {
+     "word": "lower"
+    },
+    "people": {
+     "word": "people"
+    },
+    "crossed": {
+     "word": "crossed"
+    },
+    "foot": {
+     "word": "foot"
+    },
+    "america": {
+     "word": "America"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "IceAge",
+    "place": "on the map: the land bridge between Russia and Alaska in the ice age, ice sheets over Canada to the east",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "people",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "really",
+      "what": "a stamp TRUE lands on the bridge"
+     },
+     {
+      "at": "ice",
+      "what": "ice sheets spread white over Canada to the east"
+     },
+     {
+      "at": "stood",
+      "what": "the gauge drops further"
+     },
+     {
+      "at": "lower",
+      "what": "the gauge's sign shows the ice-age depth"
+     },
+     {
+      "at": "people",
+      "what": "a small group of people appears on the Russian side"
+     },
+     {
+      "at": "crossed",
+      "what": "they walk across the bridge"
+     },
+     {
+      "at": "foot",
+      "what": "footprints trail behind them"
+     },
+     {
+      "at": "america",
+      "what": "the walkers reach Alaska and AMERICA writes on"
+     }
+    ],
+    "things": [
+     "ice sheet",
+     "depth gauge",
+     "walkers",
+     "footprints",
+     "true stamp"
+    ],
+    "fig": {
+     "depth": "{fact4}"
+    }
+   }
+  },
+  {
+   "id": "britain",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "At that depth, the southern North Sea is dry ground, and Britain is joined to Europe. You could walk from London to Paris.",
+   "events": {
+    "depth": {
+     "word": "depth"
+    },
+    "southern": {
+     "word": "southern"
+    },
+    "north": {
+     "word": "North"
+    },
+    "dry": {
+     "word": "dry"
+    },
+    "britain": {
+     "word": "Britain"
+    },
+    "europe": {
+     "word": "Europe"
+    },
+    "london": {
+     "word": "London"
+    },
+    "paris": {
+     "word": "Paris"
+    }
+   },
+   "transition": "whip",
+   "params": {
+    "component": "Britain",
+    "place": "on the map: Britain, the North Sea and the coast of Europe",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "britain",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "depth",
+      "what": "the gauge holds at the ice-age depth"
+     },
+     {
+      "at": "southern",
+      "what": "the camera sweeps to the North Sea"
+     },
+     {
+      "at": "north",
+      "what": "NORTH SEA writes on the water"
+     },
+     {
+      "at": "dry",
+      "what": "the southern North Sea turns to land"
+     },
+     {
+      "at": "britain",
+      "what": "Britain traces with its flag"
+     },
+     {
+      "at": "europe",
+      "what": "the new land joins Britain to Europe"
+     },
+     {
+      "at": "london",
+      "what": "a pin drops on London and a walker sets off"
+     },
+     {
+      "at": "paris",
+      "what": "the walker reaches a pin on Paris"
+     }
+    ],
+    "things": [
+     "north sea",
+     "new land",
+     "britain flag",
+     "walker"
+    ],
+    "fig": {
+     "depth": "{fact4}"
+    }
+   }
+  },
+  {
+   "id": "gulf",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "The Persian Gulf drains away completely, leaving a dry valley with a river running down it, and Sumatra, Java and Borneo join mainland Asia.",
+   "events": {
+    "persian": {
+     "word": "Persian"
+    },
+    "drains": {
+     "word": "drains"
+    },
+    "completely": {
+     "word": "completely"
+    },
+    "valley": {
+     "word": "valley"
+    },
+    "river": {
+     "word": "river"
+    },
+    "sumatra": {
+     "word": "Sumatra"
+    },
+    "java": {
+     "word": "Java"
+    },
+    "borneo": {
+     "word": "Borneo"
+    },
+    "asia": {
+     "word": "Asia"
+    }
+   },
+   "transition": "whip",
+   "params": {
+    "component": "Gulf",
+    "place": "on the map: the Persian Gulf, then Indonesia's big islands and mainland South-East Asia",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "sumatra",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "persian",
+      "what": "PERSIAN GULF writes on the water"
+     },
+     {
+      "at": "drains",
+      "what": "the gulf's water shrinks away"
+     },
+     {
+      "at": "completely",
+      "what": "the whole gulf is dry land"
+     },
+     {
+      "at": "valley",
+      "what": "DRY VALLEY writes on the gulf's floor"
+     },
+     {
+      "at": "river",
+      "what": "a river draws itself down the valley to the sea"
+     },
+     {
+      "at": "sumatra",
+      "what": "the camera pans east and Sumatra joins the land"
+     },
+     {
+      "at": "java",
+      "what": "Java joins"
+     },
+     {
+      "at": "borneo",
+      "what": "Borneo joins"
+     },
+     {
+      "at": "asia",
+      "what": "the islands and Asia become one land with Indonesia's flag"
+     }
+    ],
+    "things": [
+     "persian gulf",
+     "dry gulf",
+     "sumatra",
+     "java",
+     "borneo",
+     "indonesia flag"
+    ],
+    "fig": {
+     "depth": "{fact4}"
+    },
+    "shows": "the gulf's water shrinks to nothing, then the sea between the islands and Asia turns to land island by island"
+   }
+  },
+  {
+   "id": "gibraltar",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "But keep going. What happens at {fact3} metres? The ridge under the Strait of Gibraltar breaks the surface.",
+   "events": {
+    "keep": {
+     "word": "keep"
+    },
+    "going": {
+     "word": "going"
+    },
+    "happens": {
+     "word": "happens"
+    },
+    "ridge": {
+     "word": "ridge"
+    },
+    "gibraltar": {
+     "word": "Gibraltar"
+    },
+    "breaks": {
+     "word": "breaks"
+    },
+    "surface": {
+     "word": "surface"
+    }
+   },
+   "transition": "whip",
+   "params": {
+    "component": "Gibraltar",
+    "place": "on the map: the Strait of Gibraltar between Spain and Africa",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "ridge",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "keep",
+      "what": "the gauge starts falling again"
+     },
+     {
+      "at": "going",
+      "what": "the gauge's sign shows the new depth"
+     },
+     {
+      "at": "happens",
+      "what": "a question mark pops over the strait"
+     },
+     {
+      "at": "ridge",
+      "what": "the camera dives to the strait and the ridge shows under the water"
+     },
+     {
+      "at": "gibraltar",
+      "what": "GIBRALTAR writes on the strait"
+     },
+     {
+      "at": "breaks",
+      "what": "the ridge rises out of the water"
+     },
+     {
+      "at": "surface",
+      "what": "the strait closes with land"
+     }
+    ],
+    "things": [
+     "depth gauge",
+     "ridge",
+     "spain flag",
+     "gibraltar label"
+    ],
+    "fig": {
+     "depth": "{fact3}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "breaks"
+    }
+   ]
+  },
+  {
+   "id": "med",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "And then? The Mediterranean is cut off from the ocean, and under the hot sun, it starts to dry out, as it did once before.",
+   "events": {
+    "mediterranean": {
+     "word": "Mediterranean"
+    },
+    "cut": {
+     "word": "cut"
+    },
+    "ocean": {
+     "word": "ocean"
+    },
+    "sun": {
+     "word": "sun"
+    },
+    "dry": {
+     "word": "dry"
+    },
+    "before": {
+     "word": "before"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Med",
+    "place": "on the map: the whole Mediterranean under a hot sun",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "dry",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "mediterranean",
+      "what": "MEDITERRANEAN writes across the sea"
+     },
+     {
+      "at": "cut",
+      "what": "a lock closes on the Gibraltar ridge"
+     },
+     {
+      "at": "ocean",
+      "what": "the lock's red light rings out at the ridge"
+     },
+     {
+      "at": "sun",
+      "what": "a blazing sun rises over the sea"
+     },
+     {
+      "at": "dry",
+      "what": "the sea pales and white salt spreads"
+     },
+     {
+      "at": "before",
+      "what": "a faint old salt crust flashes under it"
+     }
+    ],
+    "things": [
+     "lock",
+     "sun",
+     "salt",
+     "mediterranean label"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "sun"
+    }
+   ]
+  },
+  {
+   "id": "kilometre",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Go all the way, a whole kilometre down, and coasts everywhere slide out across the shallow sea floor. Almost every country with a coast gains new land.",
+   "events": {
+    "all": {
+     "word": "all"
+    },
+    "whole": {
+     "word": "whole"
+    },
+    "kilometre": {
+     "word": "kilometre"
+    },
+    "coasts": {
+     "word": "coasts"
+    },
+    "everywhere": {
+     "word": "everywhere"
+    },
+    "slide": {
+     "word": "slide"
+    },
+    "floor": {
+     "word": "floor"
+    },
+    "country": {
+     "word": "country"
+    },
+    "gains": {
+     "word": "gains"
+    }
+   },
+   "transition": "zoom-through",
+   "params": {
+    "component": "Kilometre",
+    "place": "on the map: the whole world, every coastline at once",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "coasts",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "all",
+      "what": "the camera pulls out to the whole world"
+     },
+     {
+      "at": "whole",
+      "what": "the gauge falls to the bottom"
+     },
+     {
+      "at": "kilometre",
+      "what": "the gauge's sign reads a kilometre"
+     },
+     {
+      "at": "coasts",
+      "what": "every coastline glows"
+     },
+     {
+      "at": "everywhere",
+      "what": "the coasts start to spread out"
+     },
+     {
+      "at": "slide",
+      "what": "land grows out into the sea on every continent"
+     },
+     {
+      "at": "floor",
+      "what": "the new coasts settle"
+     },
+     {
+      "at": "country",
+      "what": "the camera drifts across the continents"
+     },
+     {
+      "at": "gains",
+      "what": "the new land flashes bright on every coast"
+     }
+    ],
+    "things": [
+     "world map",
+     "depth gauge",
+     "growing coasts"
+    ]
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "And yet the ocean is so deep, {fact1} metres on average, that most of its water would still be there. Drain a kilometre, and the oceans still cover most of the planet.",
+   "events": {
+    "yet": {
+     "word": "yet"
+    },
+    "ocean": {
+     "word": "ocean"
+    },
+    "deep": {
+     "word": "deep"
+    },
+    "metres": {
+     "word": "metres"
+    },
+    "average": {
+     "word": "average"
+    },
+    "most": {
+     "word": "most"
+    },
+    "water": {
+     "word": "water"
+    },
+    "still": {
+     "word": "still"
+    },
+    "there": {
+     "word": "there"
+    },
+    "drain": {
+     "word": "Drain"
+    },
+    "kilometre": {
+     "word": "kilometre"
+    },
+    "cover": {
+     "word": "cover"
+    },
+    "planet": {
+     "word": "planet"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Payoff",
+    "place": "on the map: the open Pacific, a depth line plunging into it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "average",
+      "size": "close"
+     },
+     {
+      "at": "there",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "yet",
+      "what": "the camera turns to the open Pacific"
+     },
+     {
+      "at": "ocean",
+      "what": "a long depth line drops into the ocean"
+     },
+     {
+      "at": "deep",
+      "what": "the line keeps dropping far below the gauge's kilometre mark"
+     },
+     {
+      "at": "metres",
+      "what": "the tape's marks tick past one by one"
+     },
+     {
+      "at": "average",
+      "what": "the depth sign shows the ocean's average"
+     },
+     {
+      "at": "most",
+      "what": "the kilometre we drained shows as a thin band at the top"
+     },
+     {
+      "at": "water",
+      "what": "the deep water under it shimmers"
+     },
+     {
+      "at": "still",
+      "what": "STILL THERE writes beside the deep part of the tape"
+     },
+     {
+      "at": "there",
+      "what": "waves keep rolling on the Pacific"
+     },
+     {
+      "at": "drain",
+      "what": "the drained band at the top of the tape flashes"
+     },
+     {
+      "at": "kilometre",
+      "what": "the band's DRAINED label pulses"
+     },
+     {
+      "at": "cover",
+      "what": "the camera pulls back over the whole blue Pacific"
+     },
+     {
+      "at": "planet",
+      "what": "the waves roll on across it"
+     }
+    ],
+    "things": [
+     "depth line",
+     "depth sign",
+     "drained band",
+     "pacific"
+    ],
+    "fig": {
+     "avg": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "average"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "Alaska or Britain: which land bridge would you cross first? Tell me below. Either way, you could walk from Russia to Alaska.",
+   "events": {
+    "alaska": {
+     "word": "Alaska"
+    },
+    "britain": {
+     "word": "Britain"
+    },
+    "bridge": {
+     "word": "bridge"
+    },
+    "cross": {
+     "word": "cross"
+    },
+    "below": {
+     "word": "below"
+    },
+    "either": {
+     "word": "Either"
+    },
+    "walk": {
+     "word": "walk"
+    },
+    "russia": {
+     "word": "Russia"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Loop",
+    "place": "on the map: back to the Bering Strait, the bridge between Russia and Alaska",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "walk",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "alaska",
+      "what": "an ALASKA sign stands on the bridge"
+     },
+     {
+      "at": "britain",
+      "what": "a BRITAIN sign stands beside it"
+     },
+     {
+      "at": "bridge",
+      "what": "the bridge's new coast glows"
+     },
+     {
+      "at": "cross",
+      "what": "a walker steps onto the bridge"
+     },
+     {
+      "at": "below",
+      "what": "the two signs wobble"
+     },
+     {
+      "at": "either",
+      "what": "the signs fade"
+     },
+     {
+      "at": "walk",
+      "what": "the walker sets off again from the Russian shore"
+     },
+     {
+      "at": "russia",
+      "what": "the sea starts to fill back over the bridge as in the first frame"
+     }
+    ],
+    "things": [
+     "choice signs",
+     "walker",
+     "land bridge"
+    ]
+   }
+  }
+ ]
+}
