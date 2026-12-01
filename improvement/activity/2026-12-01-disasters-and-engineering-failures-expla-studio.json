@@ -1,0 +1,27 @@
+{
+  "agent": "studio",
+  "channel": "disasters-and-engineering-failures-expla",
+  "day": "2026-12-01",
+  "startedAt": "2026-12-01T04:50:34Z",
+  "finishedAt": "2026-12-01T07:28:24Z",
+  "summary": "Made the Silver Bridge long video (L-20261201-41, 498 s, 74 directed beats in the chalk-site look with a 3D bridge, its collapse and the eyebar joint) but QA failed the stills twice, so it is marked failed with its script and code kept on main for a quick re-run.",
+  "decision": "blocked",
+  "why": "state --format long said video (1 of 3 long videos for week 2026-W49). Fact review failed once (a doubled 'seconds'; 'fracture critical' renamed NSTM in 2022) and passed after the fix. QA round 1 named 11 picture problems, round 2 five (faceless deck figures, a too-small inspector in h-look, an unreadable fracture-face shot, two label collisions); Studio's limit is two QA rounds.",
+  "findings": [
+    {
+      "title": "The empty-background gate catches smooth 3D skies and plain boards",
+      "detail": "40 of 100 stills first read as empty (tile std under 7). Clouds, a real backdrop behind close-ups and a chalk grid on the boards brought it under the 15% limit."
+    },
+    {
+      "title": "Topic and facts are ready",
+      "detail": "All 8 Silver Bridge facts were confirmed on the NTSB and WV DOT pages; the script passed fact review."
+    }
+  ],
+  "changes": [
+    {
+      "title": "L-20261201-41 marked failed, code kept",
+      "detail": "commit 51f9120 on main: script, plan, timeline, stills and remotion/src/videos/L-20261201-41 for a re-run; the 5 remaining QA notes are in longform/backlog.json (2026-12-01-silver-bridge-qa-fails)."
+    }
+  ],
+  "nextCheck": "2026-12-02"
+}
