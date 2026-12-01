@@ -493,11 +493,11 @@ export const Portrait: React.FC<{ at: V3; file: string; aspect: number; h: numbe
   const w = h * aspect;
   return (
     <group position={at}>
-      <mesh scale={[w / 2 + 1.2, h / 2 + 1.2, 1]} castShadow><cylinderGeometry args={[1, 1, 1, 48]} /><meshStandardMaterial color="#5a3a1c" roughness={0.5} metalness={0.2} /></mesh>
-      <mesh position={[0, 0, 0.55]} scale={[w / 2 + 1.2, h / 2 + 1.2, 1]}><torusGeometry args={[1, 0.035, 10, 64]} /><meshStandardMaterial color="#b8913f" metalness={0.9} roughness={0.3} /></mesh>
-      <mesh position={[0, 0, 0.52]}><planeGeometry args={[w + 1.2, h + 1.2]} /><meshStandardMaterial color="#e8dcc0" roughness={0.9} /></mesh>
+      <mesh rotation-x={Math.PI / 2} scale={[w / 2 + 1.2, 0.4, h / 2 + 1.2]} castShadow><cylinderGeometry args={[1, 1, 1, 48]} /><meshStandardMaterial color="#5a3a1c" roughness={0.5} metalness={0.2} /></mesh>
+      <mesh position={[0, 0, 0.24]} scale={[w / 2 + 1.2, h / 2 + 1.2, 1]}><torusGeometry args={[1, 0.035, 10, 64]} /><meshStandardMaterial color="#b8913f" metalness={0.9} roughness={0.3} /></mesh>
+      <mesh position={[0, 0, 0.22]} scale={[w / 2 + 0.6, h / 2 + 0.6, 1]}><circleGeometry args={[1, 48]} /><meshStandardMaterial color="#e8dcc0" roughness={0.9} /></mesh>
       {tex && (
-        <mesh position={[0, 0, 0.56]}>
+        <mesh position={[0, 0, 0.26]}>
           <planeGeometry args={[w, h]} />
           <meshStandardMaterial map={tex} transparent alphaTest={0.05} roughness={0.8} emissive="#ffffff" emissiveMap={tex} emissiveIntensity={0.15 + 0.25 * k} />
         </mesh>
@@ -555,8 +555,8 @@ export const HuntRoom: React.FC<{ f: number; year: string; lamp?: number; dusk?:
           <mesh key={i} position={[x!, y!, 0.6]}><planeGeometry args={[13, 21]} /><meshBasicMaterial color={pane} toneMapped={false} /></mesh>
         ))}
       </group>
-      <Sheet at={[22, 42, -34.9]} w={20} d={20} tex={cal} standing />
-      {portrait && <Portrait at={[0, 46, -35.6]} file={portrait.file} aspect={portrait.aspect} h={24} k={portrait.k} />}
+      <Sheet at={[15, 42, -34.9]} w={18} d={18} tex={cal} standing />
+      {portrait && <Portrait at={[-7, 46, -35]} file={portrait.file} aspect={portrait.aspect} h={24} k={portrait.k} />}
       <OilLamp at={[-16, 0, -12]} f={f} lit={lamp} />
       <WireCoil at={[-34, 0, -4]} />
       <Pliers at={[24, 0, -8]} yaw={0.5} />
