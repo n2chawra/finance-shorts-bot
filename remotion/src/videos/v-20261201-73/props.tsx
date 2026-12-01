@@ -1,4 +1,4 @@
-// Shared places for v-20261201-71: the tailor's table (Hook, Old, Loop), Hunt's bench (Debt, Coil, Fold, Sold)
+// Shared places for v-20261201-73: the tailor's table (Hook, Old, Loop), Hunt's bench (Debt, Coil, Fold, Sold)
 // and the brass stand (Press, Hold).
 import React from "react";
 import type { CamKey } from "../../three/daylight/rack";

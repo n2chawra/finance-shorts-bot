@@ -163,5 +163,56 @@
     "notes": [
       "[script] 5.4-6.2s old beat, on 'चुभती': the finger comes down on the red cloth fold, not on the straight pin's point. At 5.7s the pin is at the left edge, at 5.9-6.2s it is out of frame and the finger presses the cloth (stills f170, f176, f181, f186). params.shows says 'a fingertip presses onto its bare point and jerks away' (director.md rule 13). Aim the finger and camera at the pin's point lying on the cloth so both are in frame when it touches, then the flinch"
     ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T03:35:42.112228+00:00",
+    "finishedAt": "2026-12-01T03:39:18.565873+00:00",
+    "notes": [
+      "fingerprint: 71499f2c0f5831af.1f6522ec19d8ca51",
+      "33 s, paper/acoustic (preview only)",
+      "note: 5 hard changes between beats (at most 4 on a one-set channel): give beats on the same set `transition: \"match\"` and keep the camera flowing",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-01T03:42:43.866348+00:00",
+    "finishedAt": "2026-12-01T03:42:43.866348+00:00",
+    "notes": [
+      "Key-moment stills from 1.5 to 31.5 s: the old beat's straight pin rolls off the fold and the finger presses its bare point at 5.9 s, then lifts at 6.2 s. Hunt's portrait and the whole 'NEW YORK 1849' calendar, a single IOU, the finger/stand/coil in press and hold, patent No. 6,281 whole, $400 on the notes, the loop back to the shut pin and the thumbnail are all clean. Layout empty, peak -1 dB; the disclaimer is in the description",
+      "fingerprint: 71499f2c0f5831af.1f6522ec19d8ca51"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-01T06:47:38.670534+00:00",
+    "finishedAt": "2026-12-01T07:05:34.697096+00:00",
+    "notes": [
+      "render.ts video failed:\nDetected differing memory amounts:\nMemory reported by CGroup: 8796093015098.92 MB\nMemory reported by /proc/meminfo MemAvailable: 11849.04 MB\nYou might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.\nUsing the lower amount of memory for calculation.\nDetected differing memory amounts:\nMemory reported by CGroup: 8796093015097.01 MB\nMemory reported by /proc/meminfo MemAvailable: 11848.84 MB\nYou might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.\nUsing the lower amount of memory for calculation.\nDetected differing memory amounts:\nMemory reported by CGroup: 8796093015097.01 MB\nMemory reported by /proc/meminfo MemAvailable: 11848.84 MB\nYou might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.\nUsing the lower amount of memory for calculation.\nprogress 0.02\nprogress 0.04\nprogress 0.06\nprogress 0.08\nTried to get delayRender() handles for timeout, but could not do so because of Error: Timed out evaluating page function \"() => {\n            return Object.keys(window.remotion_delayRenderTimeouts).map((id, i) => {\n              const { label } = window.remotion_delayRenderTimeouts[id];\n              if (label === null) {\n                return `${i + 1}. (no label)`;\n              }\n              return `\"${i + 1}. ${label}\"`;\n            }).join(\", \");\n          }\"\n    at Timeout._onTimeout (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:18264:16)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)\nTimeoutError: waiting for the page to render the React component at frame 87 failed: timeout 123000ms exceeded\n    at new WaitTask (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:2119:28)\n    at DOMWorld.waitForFunction (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:2075:12)\n    at file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:18429:50\n    at new Promise (<anonymous>)\n    at waitForReady (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:18428:28)\n    at seekToFrame (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:18527:9)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async renderFrameWithOptionToReject (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:22185:5)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T08:21:23.624693+00:00",
+    "finishedAt": "2026-12-01T09:43:03.973006+00:00",
+    "notes": [
+      "33 s, paper/acoustic, peak -1.0 dB, mean -16.2 dB",
+      "note: 5 hard changes between beats (at most 4 on a one-set channel): give beats on the same set `transition: \"match\"` and keep the camera flowing",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-01T09:43:14.807443+00:00",
+    "finishedAt": "2026-12-01T09:43:14.807443+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
   }
 ]
