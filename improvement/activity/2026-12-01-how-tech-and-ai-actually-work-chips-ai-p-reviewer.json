@@ -1,0 +1,22 @@
+{
+  "agent": "reviewer",
+  "day": "2026-12-01",
+  "startedAt": "2026-12-01T16:38:24Z",
+  "finishedAt": "2026-12-01T16:42:20Z",
+  "summary": "How Tech Works: watched the wing, cable and starter-motor Shorts next to their drop points (plus the iPhone and the owner-flagged DLSS Short); added a lesson on jargon lines and raised the second-line lesson.",
+  "decision": "acted",
+  "why": "The starter motor kept the old lesson and still lost 18.5 points at 5.1 s on a three-part-name line over a dashboard detour; the wing lost 29.2 at 5.6 s on a count plus the textbook myth, and the cable 16.2 at 6.1 s on a lone question beat.",
+  "findings": [
+    {"title": "Starter motor −18.5% at 5.1 s", "detail": "'Turn the key, and the solenoid, an electromagnet, snaps its plunger in' over a dashboard; the starter left the screen and three part names came before any was shown."},
+    {"title": "Airbus wing −29.2% at 5.6 s, held after hook 9.8%", "detail": "A wingspan figure and a blackboard myth where the wind tunnel should have been; channel's biggest second-line drop."},
+    {"title": "Internet cable −16.2% at 6.1 s", "detail": "A question beat of its own after a statement hook; the answer came 0.7 s later."},
+    {"title": "DLSS Short (owner note)", "detail": "First line names neither NVIDIA nor DLSS; abstract toy picture throughout. No curve yet."},
+    {"title": "Count-up lag still live", "detail": "Wing: 528 on screen while '575 tonnes' is spoken."}
+  ],
+  "changes": [
+    {"title": "New lesson #1: one part name per line, line 2 stays on the machine", "detail": "From the starter motor's −18.5% at 5.1 s.", "branch": "agent/reviewer/2026-12-01/how-tech-and-ai-actually-work-chips-ai-p"},
+    {"title": "Lesson #2 raised", "detail": "Added the wing and the cable; a statement hook is followed by the answer, not a question beat.", "branch": "agent/reviewer/2026-12-01/how-tech-and-ai-actually-work-chips-ai-p"}
+  ],
+  "nextCheck": "2026-12-04",
+  "links": [{"label": "Report", "url": "channels/how-tech-and-ai-actually-work-chips-ai-p/review/2026-12-01.md"}]
+}
