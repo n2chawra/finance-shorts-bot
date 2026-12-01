@@ -1,0 +1,1004 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 30418,
+ "story": "product_craze_short",
+ "shape": "before-after",
+ "currency": "USD",
+ "style": {
+  "palette": "ember",
+  "genre": "dossier",
+  "key": "G",
+  "bpm": 78
+ },
+ "arms": {
+  "length": "30-55",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "secret",
+ "cta": "Glass doors or a drive-through: which would you pick? Comment",
+ "feed_id": "2026-11-29-automat-nickel-coffee-short",
+ "facts": [
+  {
+   "label": "People the Automats served a day at their height",
+   "value": 800,
+   "unit": "count_thousand",
+   "as_of": "1950-01-01",
+   "source": "Smithsonian Magazine",
+   "url": "https://www.smithsonianmag.com/arts-culture/meet-me-at-the-automat-47804151/",
+   "fixed": true
+  },
+  {
+   "label": "Cups of coffee the Automats sold each year in the 1950s",
+   "value": 90,
+   "unit": "count_million",
+   "as_of": "1955-01-01",
+   "source": "Smithsonian Magazine",
+   "url": "https://www.smithsonianmag.com/arts-culture/meet-me-at-the-automat-47804151/",
+   "fixed": true
+  },
+  {
+   "label": "Price of a cup of Automat coffee from 1912 to 1950",
+   "value": 0.05,
+   "unit": "money",
+   "currency": "USD",
+   "as_of": "1950-01-01",
+   "source": "Smithsonian Magazine",
+   "url": "https://www.smithsonianmag.com/arts-culture/meet-me-at-the-automat-47804151/",
+   "fixed": true
+  },
+  {
+   "label": "Horn & Hardart locations in New York City and Philadelphia at the chain's height",
+   "value": 80,
+   "unit": "count",
+   "as_of": "1950-01-01",
+   "source": "History.com",
+   "url": "https://www.history.com/articles/the-automat-birth-of-a-fast-food-nation",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 0.8,
+  "words": "Then they *vanished*",
+  "angle": "product"
+ },
+ "narrator": "am_fenrir",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "New York bought its lunch from a wall of little glass doors. Then they vanished.",
+   "events": {
+    "york": {
+     "word": "York"
+    },
+    "lunch": {
+     "word": "lunch"
+    },
+    "wall": {
+     "word": "wall"
+    },
+    "doors": {
+     "word": "doors"
+    },
+    "vanished": {
+     "word": "vanished"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "vanished",
+     "gain": 0.4
+    }
+   ],
+   "params": {
+    "place": [
+     "a Horn & Hardart Automat's wall of little glass doors"
+    ],
+    "things": [
+     "wall of glass doors",
+     "pies behind the doors",
+     "customer in a hat"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "wall",
+      "size": "wide"
+     },
+     {
+      "at": "vanished",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "york",
+      "what": "a label: the Automat, Horn & Hardart"
+     },
+     {
+      "at": "wall",
+      "what": "the push runs along the wall of doors"
+     },
+     {
+      "at": "vanished",
+      "what": "a stamp: VANISHED"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-automat-977-eighth-avenue-manhattan-nypl-b136683-79c38e93.jpg",
+      "focus": [
+       0.55,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "archive"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "The Automat",
+      "sub": "Horn & Hardart",
+      "at": "york",
+      "out": "vanished"
+     },
+     {
+      "kind": "stamp",
+      "text": "Vanished",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.16
+      ],
+      "tilt": -6,
+      "at": "vanished"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "slot",
+   "role": "promise",
+   "say": "Horn & Hardart's Automats fed {fact1} people a day. A coin in the slot, a turn of the knob, and the door opened.",
+   "events": {
+    "hardart's": {
+     "word": "Hardart's"
+    },
+    "fed": {
+     "word": "fed"
+    },
+    "coin": {
+     "word": "coin"
+    },
+    "slot": {
+     "word": "slot"
+    },
+    "knob": {
+     "word": "knob"
+    },
+    "door": {
+     "word": "door"
+    },
+    "opened": {
+     "word": "opened"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "pop",
+     "at": "opened",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "a customer at the Automat's wall of glass doors"
+    ],
+    "things": [
+     "wall of glass doors",
+     "brass Automat token",
+     "the crowd figure"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "coin",
+      "size": "medium"
+     },
+     {
+      "at": "door",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "fed",
+      "what": "a label: the daily crowd figure"
+     },
+     {
+      "at": "coin",
+      "what": "the brass token drops in over the wall of doors"
+     },
+     {
+      "at": "door",
+      "what": "the push closes on the doors"
+     },
+     {
+      "at": "opened",
+      "what": "a stamp: CLICK"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-horn-and-hardart-broadway-new-york-turn-of-the-c-9a928ccf.jpg",
+      "focus": [
+       0.6,
+       0.45
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "archive",
+      "enter": "cut"
+     },
+     {
+      "kind": "logo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-horn-hardart-automat-brass-f-token-7098fc56.jpg",
+      "pos": [
+       0.5,
+       0.24
+      ],
+      "size": 0.7,
+      "tilt": -4,
+      "at": "coin",
+      "out": "door"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "{fact1}",
+      "sub": "people a day",
+      "at": "fed",
+      "out": "coin"
+     },
+     {
+      "kind": "stamp",
+      "text": "Click",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.16
+      ],
+      "tilt": 5,
+      "at": "opened"
+     }
+    ],
+    "fig": {
+     "crowd": "{fact1}"
+    }
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "cities",
+   "role": "build",
+   "say": "At its height, there were more than {fact4} of them, in New York and Philadelphia. So what killed it?",
+   "events": {
+    "height": {
+     "word": "height"
+    },
+    "more": {
+     "word": "more"
+    },
+    "york": {
+     "word": "York"
+    },
+    "philadelphia": {
+     "word": "Philadelphia"
+    },
+    "killed": {
+     "word": "killed"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "killed",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "the Automat on Fifty-Seventh Street",
+     "a map of the US East Coast"
+    ],
+    "things": [
+     "New York pin",
+     "Philadelphia pin"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "york",
+      "size": "medium"
+     },
+     {
+      "at": "killed",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "height",
+      "what": "the Automat on Fifty-Seventh Street, a postcard"
+     },
+     {
+      "at": "york",
+      "what": "a pin lands on New York"
+     },
+     {
+      "at": "philadelphia",
+      "what": "a pin lands on Philadelphia"
+     },
+     {
+      "at": "killed",
+      "what": "a stamp: WHAT KILLED IT?"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-horn-and-hardart-automat-3092818961-de26fc9b.jpg",
+      "focus": [
+       0.5,
+       0.55
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "warm",
+      "out": "york",
+      "enter": "cut"
+     },
+     {
+      "kind": "map",
+      "center": [
+       -74.6,
+       40.4
+      ],
+      "scale": 9000,
+      "hi": [
+       "United States of America"
+      ],
+      "pins": [
+       {
+        "lonlat": [
+         -73.99,
+         40.75
+        ],
+        "on": "york"
+       },
+       {
+        "lonlat": [
+         -75.16,
+         39.95
+        ],
+        "on": "philadelphia"
+       }
+      ],
+      "at": "york",
+      "enter": "cut"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Automats",
+      "sub": "at their height",
+      "at": "height",
+      "out": "killed"
+     },
+     {
+      "kind": "stamp",
+      "text": "What killed it?",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.16
+      ],
+      "tilt": -5,
+      "at": "killed"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "turn",
+   "role": "turn",
+   "say": "Then prices rose, the food got worse, and people moved out of the city.",
+   "events": {
+    "prices": {
+     "word": "prices"
+    },
+    "rose": {
+     "word": "rose"
+    },
+    "worse": {
+     "word": "worse"
+    },
+    "moved": {
+     "word": "moved"
+    },
+    "city": {
+     "word": "city"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "rose",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "a Horn & Hardart Automat on a New York street"
+    ],
+    "things": [
+     "Automat storefront",
+     "umbrellas",
+     "passers-by"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "worse",
+      "size": "wide"
+     },
+     {
+      "at": "city",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rose",
+      "what": "a stamp: PRICES UP"
+     },
+     {
+      "at": "worse",
+      "what": "a stamp: WORSE FOOD"
+     },
+     {
+      "at": "city",
+      "what": "a label: leaving the city"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-automat-new-york-horn-hardart-between-1960-and-1-56c70a03.jpg",
+      "focus": [
+       0.5,
+       0.45
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "cold"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "stamp",
+      "text": "Prices up",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.14
+      ],
+      "tilt": -5,
+      "at": "rose",
+      "out": "worse"
+     },
+     {
+      "kind": "stamp",
+      "text": "Worse food",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.14
+      ],
+      "tilt": 5,
+      "at": "worse",
+      "out": "city"
+     },
+     {
+      "kind": "label",
+      "text": "Leaving the city",
+      "at": "city"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "burger",
+   "role": "build",
+   "say": "Fast food moved in, and Horn & Hardart itself started opening Burger Kings.",
+   "events": {
+    "fast": {
+     "word": "Fast"
+    },
+    "food": {
+     "word": "food"
+    },
+    "itself": {
+     "word": "itself"
+    },
+    "opening": {
+     "word": "opening"
+    },
+    "burger": {
+     "word": "Burger"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "burger",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "a Burger King restaurant"
+    ],
+    "things": [
+     "Burger King sign",
+     "restaurant"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "itself",
+      "size": "wide"
+     },
+     {
+      "at": "burger",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "fast",
+      "what": "cut to a Burger King restaurant"
+     },
+     {
+      "at": "itself",
+      "what": "a lower third: Horn & Hardart, now a franchisee"
+     },
+     {
+      "at": "burger",
+      "what": "a stamp: SWITCHED SIDES"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-burger-king-springfield-ohio-lccn2017709184-635a759f.jpg",
+      "focus": [
+       0.5,
+       0.45
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc",
+      "out": "burger"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-burger-king-springfield-ohio-lccn2017709183-1815786b.jpg",
+      "focus": [
+       0.5,
+       0.4
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "doc",
+      "at": "burger"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "lowerThird",
+      "name": "Horn & Hardart",
+      "role": "opening Burger Kings",
+      "at": "itself",
+      "out": "burger"
+     },
+     {
+      "kind": "stamp",
+      "text": "Switched sides",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.16
+      ],
+      "tilt": -5,
+      "at": "burger"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "last",
+   "role": "build",
+   "say": "The last Automat, in New York, closed its little doors for good.",
+   "events": {
+    "last": {
+     "word": "last"
+    },
+    "automat": {
+     "word": "Automat"
+    },
+    "closed": {
+     "word": "closed"
+    },
+    "good": {
+     "word": "good"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "automat",
+     "gain": 0.35
+    },
+    {
+     "kind": "thud",
+     "at": "good",
+     "gain": 0.4
+    }
+   ],
+   "params": {
+    "place": [
+     "the Times Square Automat",
+     "Edward Hopper's New York Automat, in depth"
+    ],
+    "things": [
+     "Times Square Automat",
+     "Hopper's Automat",
+     "closed stamp"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "closed",
+      "size": "medium"
+     },
+     {
+      "at": "good",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "last",
+      "what": "the Times Square Automat pushes in"
+     },
+     {
+      "at": "automat",
+      "what": "the push continues on the Automat front"
+     },
+     {
+      "at": "closed",
+      "what": "cut to Hopper's Automat in depth, a title: the last Automat, New York"
+     },
+     {
+      "at": "good",
+      "what": "a stamp: CLOSED"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-horn-hardart-times-square-new-york-circa-1939-6bd2c3a9.jpg",
+      "focus": [
+       0.5,
+       0.55
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "archive",
+      "enter": "cut",
+      "out": "closed"
+     },
+     {
+      "kind": "depth",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-automat-edward-hopper-1927-8fcc4929.jpg",
+      "cut": "media/business-documentaries-rise-and-fall-of/commons-photo-automat-edward-hopper-1927-8fcc4929-cut.png",
+      "title": "The last Automat",
+      "titleAt": "closed",
+      "side": "left",
+      "focus": [
+       0.7,
+       0.6
+      ],
+      "bgTreatment": "none",
+      "at": "closed"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "stamp",
+      "text": "Closed",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.16
+      ],
+      "tilt": -6,
+      "at": "good"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "Yet at its peak, the Automat poured {fact2} cups of coffee a year. For decades, a cup cost a nickel.",
+   "events": {
+    "yet": {
+     "word": "Yet"
+    },
+    "peak": {
+     "word": "peak"
+    },
+    "cups": {
+     "word": "cups"
+    },
+    "coffee": {
+     "word": "coffee"
+    },
+    "decades": {
+     "word": "decades"
+    },
+    "cost": {
+     "word": "cost"
+    },
+    "nickel": {
+     "word": "nickel"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "paper",
+     "at": "yet",
+     "gain": 0.35
+    },
+    {
+     "kind": "swell",
+     "at": "cups",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "an early Automat's coffee spouts with the Smithsonian card",
+     "the poster over a cup of black coffee"
+    ],
+    "things": [
+     "Smithsonian card",
+     "the coffee figure"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "cups",
+      "size": "wide"
+     },
+     {
+      "at": "cost",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "yet",
+      "what": "the Smithsonian card drops in"
+     },
+     {
+      "at": "cups",
+      "what": "the gold poster cuts in"
+     },
+     {
+      "at": "cost",
+      "what": "a source chip: Smithsonian"
+     }
+    ],
+    "fig": {
+     "cups": "{fact2}"
+    },
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-automat-84df4118.jpg",
+      "focus": [
+       0.75,
+       0.55
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "archive",
+      "enter": "cut",
+      "out": "cups"
+     },
+     {
+      "kind": "headline",
+      "plate": false,
+      "at": "start",
+      "out": "cups",
+      "on": [
+       "yet"
+      ],
+      "markAt": "peak",
+      "items": [
+       {
+        "outlet": "Smithsonian Magazine",
+        "title": "Meet Me at the Automat",
+        "style": "paper",
+        "hi": "Automat"
+       }
+      ]
+     },
+     {
+      "kind": "poster",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-black-coffee-with-saucer-and-spoon-9c796334.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "title": "Cups of coffee a year",
+      "figure": "cups",
+      "sub": "for decades, a nickel a cup",
+      "on": "cups",
+      "at": "cups"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "source",
+      "form": "REPORT",
+      "text": "Smithsonian Magazine",
+      "at": "cost"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "ending",
+   "role": "loop",
+   "say": "So the next time a machine hands you a coffee, picture that wall of little glass doors.",
+   "events": {
+    "machine": {
+     "word": "machine"
+    },
+    "coffee": {
+     "word": "coffee"
+    },
+    "picture": {
+     "word": "picture"
+    },
+    "wall": {
+     "word": "wall"
+    },
+    "doors": {
+     "word": "doors"
+    }
+   },
+   "params": {
+    "place": [
+     "the wall of glass doors from the first frame"
+    ],
+    "things": [
+     "wall of glass doors",
+     "pies"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "picture",
+      "size": "medium"
+     },
+     {
+      "at": "doors",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "machine",
+      "what": "back to the wall of doors from the first frame"
+     },
+     {
+      "at": "picture",
+      "what": "a label: where it started"
+     },
+     {
+      "at": "doors",
+      "what": "the push closes on the doors"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-automat-977-eighth-avenue-manhattan-nypl-b136683-79c38e93.jpg",
+      "focus": [
+       0.6,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "archive"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Where it started",
+      "sub": "the Automat",
+      "at": "picture"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  }
+ ]
+}

@@ -1,0 +1,331 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:04:27.995478+00:00",
+    "finishedAt": "2026-12-01T01:04:27.995478+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-01T01:05:25.463157+00:00",
+    "finishedAt": "2026-12-01T01:05:25.463157+00:00",
+    "notes": [
+      "doc video: 7 different pictures for 8 beats; a Short needs at least 11 (about one per cut)",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: 0 questions in about 37 s of speech; at least 1 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+      "note: the title 'New York Bought Lunch From a Wall of Little Glass Doors. Then They Vanished' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:06:11.518669+00:00",
+    "finishedAt": "2026-12-01T01:06:11.518669+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the title 'New York Bought Lunch From a Wall of Little Glass Doors. Then They Vanished' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:06:23.803156+00:00",
+    "finishedAt": "2026-12-01T01:06:23.803156+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the title 'New York Bought Lunch From a Wall of Little Glass Doors. Then They Vanished' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:07:09.083787+00:00",
+    "finishedAt": "2026-12-01T01:07:09.083787+00:00",
+    "notes": [
+      "Smithsonian page confirms 800,000 people a day, more than 90M cups of coffee a year in the 1950s, a nickel a cup 1912-1950, last Automat NYC 1991; History.com page confirms more than 80 locations in NYC and Philadelphia, the decline (inflation/prices, quality, falling city population, fast food) and Burger King franchises; 1902 Philadelphia / 1912 Times Square / April 1991 confirmed by search (Britannica, Inquirer, Philadelphia Encyclopedia); disclaimer ends description. Note: description's 'History.com (1955)' carries a stray year, consider removing."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-01T01:06:35.200079+00:00",
+    "finishedAt": "2026-12-01T01:07:09.725865+00:00",
+    "notes": [
+      "fingerprint: 6fd5a8a206003b72.e3b0c44298fc1c14",
+      "text 'New York' at 13.0 s is 38.5 px, below the 44 px minimum",
+      "text 'Philadelphia' at 13.0 s is 12.5 px, below the 44 px minimum",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 25.0 s; one by 9 s",
+      "note: the turn starts at 41% of the video; between 50% and 85%",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video kCzRxccRXsk is one: {\"id\": \"kCzRxccRXsk\", \"views\": 261000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-01T01:07:21.649014+00:00",
+    "finishedAt": "2026-12-01T01:07:38.763380+00:00",
+    "notes": [
+      "fingerprint: 449ec3cf005ce6ad.e3b0c44298fc1c14",
+      "text 'Times Square and more' at 13.0 s is 41.2 px, below the 44 px minimum",
+      "text 'Philadelphia' at 13.0 s is 27.9 px, below the 44 px minimum",
+      "text 'where it began' at 13.0 s is 19.7 px, below the 44 px minimum",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 25.0 s; one by 9 s",
+      "note: the turn starts at 41% of the video; between 50% and 85%",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video kCzRxccRXsk is one: {\"id\": \"kCzRxccRXsk\", \"views\": 261000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:07:47.697447+00:00",
+    "finishedAt": "2026-12-01T01:07:47.697447+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:07:50.432184+00:00",
+    "finishedAt": "2026-12-01T01:08:08.161196+00:00",
+    "notes": [
+      "fingerprint: e56b4fe3811a554d.e3b0c44298fc1c14",
+      "35 s, ember/dossier (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 25.0 s; one by 9 s",
+      "note: the turn starts at 41% of the video; between 50% and 85%",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video kCzRxccRXsk is one: {\"id\": \"kCzRxccRXsk\", \"views\": 261000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:09:07.384350+00:00",
+    "finishedAt": "2026-12-01T01:09:31.132203+00:00",
+    "notes": [
+      "fingerprint: 870160408ec6d158.e3b0c44298fc1c14",
+      "35 s, ember/dossier (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 25.0 s; one by 9 s",
+      "note: the turn starts at 41% of the video; between 50% and 85%",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video kCzRxccRXsk is one: {\"id\": \"kCzRxccRXsk\", \"views\": 261000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:09:43.607667+00:00",
+    "finishedAt": "2026-12-01T01:10:00.858863+00:00",
+    "notes": [
+      "fingerprint: 6589f6186476fb4c.e3b0c44298fc1c14",
+      "35 s, ember/dossier (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 25.0 s; one by 9 s",
+      "note: the turn starts at 41% of the video; between 50% and 85%",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video kCzRxccRXsk is one: {\"id\": \"kCzRxccRXsk\", \"views\": 261000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:10:19.436294+00:00",
+    "finishedAt": "2026-12-01T01:10:44.681514+00:00",
+    "notes": [
+      "fingerprint: d410fbe1386afd3a.e3b0c44298fc1c14",
+      "35 s, ember/dossier (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 25.0 s; one by 9 s",
+      "note: the turn starts at 41% of the video; between 50% and 85%",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video kCzRxccRXsk is one: {\"id\": \"kCzRxccRXsk\", \"views\": 261000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-01T01:12:09.171279+00:00",
+    "finishedAt": "2026-12-01T01:12:09.171279+00:00",
+    "notes": [
+      "[script] 22.1-25.3 s (beat 'last'): the Times Square photo is dimmed 0.55 and blurred 4 so the stills at 22.5 and 24.0 s are a plain dark-navy frame with a lone timeline line: no place, nothing happening (checks D and 4). Use the Times Square Automat photo undimmed as the main layer (or a CLOSED storefront) with the timeline as an overlay.",
+      "[script] 22.5 s (beat 'last'): the timeline mark label 'The first, Philadelphia' sits on the same line as the caption word AUTOMAT and is unreadable under it (check 1); also the 24.0 s '1991' label is hidden under 'LITTLE DOORS'. Move the timeline up (or shorten the labels) so marks clear the caption band.",
+      "[script] 4.1-8.5 s (beat 'slot', the lesson-1 beat): the brass token photo is pushed so far in that two half-coins sit cut off at both edges with an empty red gap in the middle (4.5, 6.0, 7.5 s); you can't tell it is a token, the 'token pushes in' moment isn't visible, and it leaves the hook's wall of doors for ~4.5 s (lessons.md #1: beat 2 keeps the hook's thing). Keep the wall of doors as the main layer with the token as an overlay, or frame the whole token.",
+      "[script] 4.1-10.2 s (beat 'slot'): the 800K figure ({fact1}) is never on a thing in the place; the label reads only 'Every day / the Automat crowd', so on mute the beat says nothing (check 0). Put the figure (params.fig) on the label or a counter.",
+      "[script] 28.5-30.9 s (beat 'payoff'): the poster shows 'JAN 1, 1955', a placeholder as_of date presented as an exact day for a yearly 1950s figure (check 5); show '1950s' or drop the date. Also the 25.5-27.0 s cup sits on a red-yellow-green lion-of-Judah saucer, a modern unrelated cup that doesn't read as the Automat's coffee: use an Automat coffee spout/urn photo or the wall."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:14:26.278364+00:00",
+    "finishedAt": "2026-12-01T01:14:26.278364+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the title 'New York Bought Lunch From a Wall of Little Glass Doors. Then They Vanished' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:14:35.187463+00:00",
+    "finishedAt": "2026-12-01T01:14:57.664165+00:00",
+    "notes": [
+      "fingerprint: 12c4255e1e751a17.e3b0c44298fc1c14",
+      "35 s, ember/dossier (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the turn starts at 41% of the video; between 50% and 85%",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video kCzRxccRXsk is one: {\"id\": \"kCzRxccRXsk\", \"views\": 261000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-01T01:15:05.504636+00:00",
+    "finishedAt": "2026-12-01T01:15:05.504636+00:00",
+    "notes": [
+      "Beat 'last' (\"The last Automat, in New York, closed its little doors for good\"): the picture misattributes the last Automat. The Times Square print (c.1939) lifts on 'last', but the last Automat was at 200 East 42nd Street / Third Avenue (April 1991), not Times Square. The Philadelphia print lifts on 'closed' and the CLOSED stamp lands on it at 'good'. Commons describes that print only as a 'Horn & Hardart restaurant at One East Penn Square, Philadelphia, in 1978', not as an Automat, and Philadelphia's last Automat closed in 1990 (Bala Cynwyd). So the viewer sees a Philadelphia building stamped CLOSED while the voice says New York. Fix: keep the Philadelphia print out of 'closed'/'good' and land CLOSED on a New York picture, and caption the Times Square print (e.g. 'Times Square, 1912') so it does not read as the last one."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:15:44.551182+00:00",
+    "finishedAt": "2026-12-01T01:15:44.551182+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the title 'New York Bought Lunch From a Wall of Little Glass Doors. Then They Vanished' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:15:46.997985+00:00",
+    "finishedAt": "2026-12-01T01:16:03.472149+00:00",
+    "notes": [
+      "fingerprint: 574770d71c976cf4.e3b0c44298fc1c14",
+      "35 s, ember/dossier (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the turn starts at 41% of the video; between 50% and 85%",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video kCzRxccRXsk is one: {\"id\": \"kCzRxccRXsk\", \"views\": 261000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:16:19.051790+00:00",
+    "finishedAt": "2026-12-01T01:16:19.051790+00:00",
+    "notes": [
+      "Re-check after QA picture fixes. slot: '{fact1} people a day' = Smithsonian's 800,000 a day. payoff: 1904 Philadelphia Automat 'drawing coffee' postcard, no date on the poster, 'a nickel a cup' per Smithsonian 1912-1950. Description has no stray year and ends with the disclaimer. last: Philadelphia print removed; CLOSED now lands on Hopper's 1927 'Automat' (New York, public domain) captioned 'New York', which matches the line (last Automat closed in NYC, April 1991). turn: Hopper removed, still matches History.com's account of the decline. All four facts were confirmed earlier (Smithsonian and History.com pages). Note: captioning the first print 'Times Square, 1912' would keep anyone from reading it as the last location."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:16:53.244250+00:00",
+    "finishedAt": "2026-12-01T01:17:10.318823+00:00",
+    "notes": [
+      "fingerprint: 9c302fb207f94208.e3b0c44298fc1c14",
+      "35 s, ember/dossier (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the turn starts at 41% of the video; between 50% and 85%",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video kCzRxccRXsk is one: {\"id\": \"kCzRxccRXsk\", \"views\": 261000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-01T01:18:26.874905+00:00",
+    "finishedAt": "2026-12-01T01:18:26.874905+00:00",
+    "notes": [
+      "[script] 22.5 and 24.0 s (beat 'last'): the polaroids sit across the caption band, so the handwritten caption 'Times Square' is covered by the spoken captions AUTOMAT / LITTLE DOORS and the 'New York' caption sits right on top of them (check 1). Also two small prints on a bare brown desk leave the top ~35% and bottom ~35% of the frame empty, clearly emptier than the reference Shorts (checks 11 and 6b). Fix: drop the polaroid captions (or use a full-frame photo layer of the Times Square Automat with Hopper as an overlay) and fill the frame; the CLOSED stamp can stay."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:19:53.470885+00:00",
+    "finishedAt": "2026-12-01T01:19:53.470885+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the title 'New York Bought Lunch From a Wall of Little Glass Doors. Then They Vanished' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:19:56.213642+00:00",
+    "finishedAt": "2026-12-01T01:20:19.459821+00:00",
+    "notes": [
+      "fingerprint: 1e57a507ef66dc83.e3b0c44298fc1c14",
+      "35 s, ember/dossier (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the turn starts at 41% of the video; between 50% and 85%",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video kCzRxccRXsk is one: {\"id\": \"kCzRxccRXsk\", \"views\": 261000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:20:55.225677+00:00",
+    "finishedAt": "2026-12-01T01:21:12.922417+00:00",
+    "notes": [
+      "fingerprint: 1539b11608be0fc8.e3b0c44298fc1c14",
+      "35 s, ember/dossier (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the turn starts at 41% of the video; between 50% and 85%",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video kCzRxccRXsk is one: {\"id\": \"kCzRxccRXsk\", \"views\": 261000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:22:09.749910+00:00",
+    "finishedAt": "2026-12-01T01:22:09.749910+00:00",
+    "notes": [
+      "Round 3: beat 'last' is now a full-frame Times Square Automat push, then a Hopper depth shot with 'The last Automat' title and CLOSED stamp, no text under the captions; slot keeps the wall of doors with the 800K label and whole token; payoff undated over a 1904 Automat print; layout/craft empty, audio -1.0/-17.9 dB, 35 s, loops to the first frame.",
+      "fingerprint: 1539b11608be0fc8.e3b0c44298fc1c14"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:22:17.817356+00:00",
+    "finishedAt": "2026-12-01T01:24:29.349762+00:00",
+    "notes": [
+      "35 s, ember/dossier, peak -1.0 dB, mean -17.9 dB",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the turn starts at 41% of the video; between 50% and 85%",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video kCzRxccRXsk is one: {\"id\": \"kCzRxccRXsk\", \"views\": 261000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:24:34.073137+00:00",
+    "finishedAt": "2026-12-01T01:24:34.073137+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
