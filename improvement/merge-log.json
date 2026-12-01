@@ -1,33 +1,6 @@
 {
   "merges": [
     {
-      "at": "2026-10-20T17:43:45+00:00",
-      "dayIst": "2026-10-20",
-      "agent": "auditor",
-      "branch": "agent/auditor/2026-10-21",
-      "result": "blocked",
-      "reasons": [
-        "apps/dashboard/src/app/calendar/page.tsx: changes the upload schedule settings (owner only)",
-        "workers/tests/dashboard-calendar.test.ts: changes the upload schedule settings (owner only)"
-      ],
-      "files": [
-        "apps/dashboard/src/app/calendar/page.tsx",
-        "apps/dashboard/src/lib/posting-plan.ts",
-        "apps/dashboard/src/lib/slots.ts",
-        "generator/run.py",
-        "generator/tests/test_topics.py",
-        "generator/topics.py",
-        "improvement/activity/2026-10-21-auditor.json",
-        "improvement/auditor/2026-10-21.md",
-        "improvement/auditor/backlog.json",
-        "improvement/auditor/state.json",
-        "improvement/notifications/auditor.json",
-        "workers/tests/dashboard-calendar.test.ts"
-      ],
-      "commit": "",
-      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/39468575132"
-    },
-    {
       "at": "2026-10-20T18:26:10+00:00",
       "dayIst": "2026-10-20",
       "agent": "research",
@@ -6713,6 +6686,21 @@
       ],
       "commit": "830feb21926ef8200e25e5b462435764ec79ae56",
       "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/46697490226"
+    },
+    {
+      "at": "2026-12-01T17:01:24+00:00",
+      "dayIst": "2026-12-01",
+      "agent": "studio",
+      "branch": "agent/studio/2026-12-01-2/disasters-and-engineering-failures-expla",
+      "result": "merged",
+      "reasons": [],
+      "files": [
+        "channels/disasters-and-engineering-failures-expla/longform/backlog.json",
+        "channels/disasters-and-engineering-failures-expla/notifications/studio.json",
+        "improvement/activity/2026-12-01-disasters-and-engineering-failures-expla-studio.json"
+      ],
+      "commit": "8342373cb39a0317288bb899eeb6a11c5b2396d0",
+      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/46698084844"
     }
   ]
 }
