@@ -1,19 +1,99 @@
 {
   "note": "Nightly data audit: dashboard vs YouTube vs database. Written by the data-audit workflow; read by the auditor agent (agents/auditor.md).",
-  "generatedAt": "2026-11-30T11:57:50.444Z",
+  "generatedAt": "2026-12-01T19:38:55.507Z",
   "channel": "how-tech-and-ai-actually-work-chips-ai-p",
   "youtubeChecked": true,
   "summary": {
-    "videos": 17,
-    "checked": 15,
+    "videos": 21,
+    "checked": 18,
     "error": 0,
     "warning": 0,
-    "info": 0,
+    "info": 1,
     "owner": 0,
     "persistentErrors": 0
   },
-  "issues": [],
+  "issues": [
+    {
+      "kind": "behind_youtube_stale",
+      "severity": "info",
+      "videoId": "v-20261201-23",
+      "youtubeId": "0q8LjAnx6iU",
+      "detail": "Dashboard shows 0 views, YouTube 6; live counts last refreshed 212 min ago (they refresh while the dashboard is open)."
+    }
+  ],
   "videos": [
+    {
+      "id": "v-20261201-23",
+      "title": "How NVIDIA's DLSS Fakes Your Frame Rate",
+      "youtubeId": "0q8LjAnx6iU",
+      "state": "published",
+      "publishAt": "2026-12-01T17:07:00.000Z",
+      "dashboard": {
+        "views": 0,
+        "likes": 0,
+        "comments": 0,
+        "liveAt": "2026-12-01T16:07:17.985Z"
+      },
+      "youtube": {
+        "privacy": "public",
+        "views": 6,
+        "likes": 0,
+        "comments": 0
+      },
+      "analytics": {
+        "views": 0,
+        "days": 0,
+        "lastDay": null
+      }
+    },
+    {
+      "id": "v-20261201-21",
+      "title": "How Dyson Got Rid of the Motor's Sparks",
+      "youtubeId": "EQpeVxLq_Ns",
+      "state": "published",
+      "publishAt": "2026-12-01T00:37:00.000Z",
+      "dashboard": {
+        "views": 1135,
+        "likes": 24,
+        "comments": 0,
+        "liveAt": "2026-12-01T16:07:17.985Z"
+      },
+      "youtube": {
+        "privacy": "public",
+        "views": 1147,
+        "likes": 24,
+        "comments": 0
+      },
+      "analytics": {
+        "views": 0,
+        "days": 0,
+        "lastDay": null
+      }
+    },
+    {
+      "id": "v-20261130-22",
+      "title": "Where Does a Power Station's Electricity Come From?",
+      "youtubeId": "oM4U62N8aAM",
+      "state": "published",
+      "publishAt": "2026-11-30T17:07:00.000Z",
+      "dashboard": {
+        "views": 105,
+        "likes": 3,
+        "comments": 0,
+        "liveAt": "2026-12-01T16:07:17.985Z"
+      },
+      "youtube": {
+        "privacy": "public",
+        "views": 107,
+        "likes": 3,
+        "comments": 0
+      },
+      "analytics": {
+        "views": 0,
+        "days": 0,
+        "lastDay": null
+      }
+    },
     {
       "id": "v-20261130-21",
       "title": "How Japan's Maglev Train Floats Above Its Track",
@@ -21,15 +101,15 @@
       "state": "published",
       "publishAt": "2026-11-30T00:37:00.000Z",
       "dashboard": {
-        "views": 1280,
-        "likes": 44,
+        "views": 1442,
+        "likes": 47,
         "comments": 0,
-        "liveAt": "2026-11-30T07:51:28.736Z"
+        "liveAt": "2026-12-01T16:07:17.985Z"
       },
       "youtube": {
         "privacy": "public",
-        "views": 1337,
-        "likes": 45,
+        "views": 1443,
+        "likes": 46,
         "comments": 0
       },
       "analytics": {
@@ -48,7 +128,7 @@
         "views": 16,
         "likes": 0,
         "comments": 0,
-        "liveAt": "2026-11-30T07:51:28.736Z"
+        "liveAt": "2026-12-01T16:07:17.985Z"
       },
       "youtube": {
         "privacy": "public",
@@ -57,9 +137,9 @@
         "comments": 0
       },
       "analytics": {
-        "views": 0,
-        "days": 0,
-        "lastDay": null
+        "views": 5,
+        "days": 1,
+        "lastDay": "2026-11-28"
       }
     },
     {
@@ -72,18 +152,18 @@
         "views": 0,
         "likes": 0,
         "comments": 0,
-        "liveAt": "2026-11-30T07:51:28.736Z"
+        "liveAt": "2026-12-01T16:07:17.985Z"
       },
       "youtube": {
         "privacy": "public",
-        "views": 0,
+        "views": 1,
         "likes": 0,
         "comments": 0
       },
       "analytics": {
         "views": 0,
-        "days": 0,
-        "lastDay": null
+        "days": 1,
+        "lastDay": "2026-11-28"
       }
     },
     {
@@ -93,21 +173,21 @@
       "state": "published",
       "publishAt": "2026-11-28T00:37:00.000Z",
       "dashboard": {
-        "views": 1114,
+        "views": 1149,
         "likes": 28,
         "comments": 0,
-        "liveAt": "2026-11-30T07:51:28.736Z"
+        "liveAt": "2026-12-01T16:07:17.985Z"
       },
       "youtube": {
         "privacy": "public",
-        "views": 1115,
+        "views": 1151,
         "likes": 28,
         "comments": 0
       },
       "analytics": {
-        "views": 1073,
-        "days": 1,
-        "lastDay": "2026-11-27"
+        "views": 1110,
+        "days": 2,
+        "lastDay": "2026-11-28"
       }
     },
     {
@@ -120,7 +200,7 @@
         "views": 152,
         "likes": 4,
         "comments": 0,
-        "liveAt": "2026-11-30T07:51:28.736Z"
+        "liveAt": "2026-12-01T16:07:17.985Z"
       },
       "youtube": {
         "privacy": "public",
@@ -129,9 +209,9 @@
         "comments": 0
       },
       "analytics": {
-        "views": 104,
-        "days": 2,
-        "lastDay": "2026-11-27"
+        "views": 152,
+        "days": 3,
+        "lastDay": "2026-11-28"
       }
     },
     {
@@ -144,7 +224,7 @@
         "views": 1090,
         "likes": 27,
         "comments": 0,
-        "liveAt": "2026-11-30T07:51:28.736Z"
+        "liveAt": "2026-12-01T16:07:17.985Z"
       },
       "youtube": {
         "privacy": "public",
@@ -153,9 +233,9 @@
         "comments": 0
       },
       "analytics": {
-        "views": 1086,
-        "days": 3,
-        "lastDay": "2026-11-27"
+        "views": 1089,
+        "days": 4,
+        "lastDay": "2026-11-28"
       }
     },
     {
@@ -168,7 +248,7 @@
         "views": 4,
         "likes": 0,
         "comments": 0,
-        "liveAt": "2026-11-30T07:51:28.736Z"
+        "liveAt": "2026-12-01T16:07:17.985Z"
       },
       "youtube": {
         "privacy": "public",
@@ -178,8 +258,8 @@
       },
       "analytics": {
         "views": 4,
-        "days": 3,
-        "lastDay": "2026-11-27"
+        "days": 4,
+        "lastDay": "2026-11-28"
       }
     },
     {
@@ -192,18 +272,18 @@
         "views": 1500,
         "likes": 31,
         "comments": 2,
-        "liveAt": "2026-11-30T07:51:28.736Z"
+        "liveAt": "2026-12-01T16:07:17.985Z"
       },
       "youtube": {
         "privacy": "public",
-        "views": 1500,
+        "views": 1502,
         "likes": 31,
         "comments": 2
       },
       "analytics": {
-        "views": 1491,
-        "days": 4,
-        "lastDay": "2026-11-27"
+        "views": 1499,
+        "days": 5,
+        "lastDay": "2026-11-28"
       }
     },
     {
@@ -213,21 +293,21 @@
       "state": "published",
       "publishAt": "2026-11-24T00:37:00.000Z",
       "dashboard": {
-        "views": 1705,
+        "views": 1709,
         "likes": 41,
         "comments": 0,
-        "liveAt": "2026-11-30T07:51:28.736Z"
+        "liveAt": "2026-12-01T16:07:17.985Z"
       },
       "youtube": {
         "privacy": "public",
-        "views": 1706,
+        "views": 1709,
         "likes": 41,
         "comments": 0
       },
       "analytics": {
-        "views": 1670,
-        "days": 5,
-        "lastDay": "2026-11-27"
+        "views": 1698,
+        "days": 6,
+        "lastDay": "2026-11-28"
       }
     },
     {
@@ -240,7 +320,7 @@
         "views": 10,
         "likes": 0,
         "comments": 0,
-        "liveAt": "2026-11-30T07:51:28.736Z"
+        "liveAt": "2026-12-01T16:07:17.985Z"
       },
       "youtube": {
         "privacy": "public",
@@ -249,9 +329,9 @@
         "comments": 0
       },
       "analytics": {
-        "views": 9,
-        "days": 5,
-        "lastDay": "2026-11-27"
+        "views": 10,
+        "days": 6,
+        "lastDay": "2026-11-28"
       }
     },
     {
@@ -264,7 +344,7 @@
         "views": 1417,
         "likes": 34,
         "comments": 0,
-        "liveAt": "2026-11-30T07:51:28.736Z"
+        "liveAt": "2026-12-01T16:07:17.985Z"
       },
       "youtube": {
         "privacy": "public",
@@ -273,9 +353,9 @@
         "comments": 0
       },
       "analytics": {
-        "views": 1415,
-        "days": 6,
-        "lastDay": "2026-11-27"
+        "views": 1417,
+        "days": 7,
+        "lastDay": "2026-11-28"
       }
     },
     {
@@ -285,21 +365,21 @@
       "state": "published",
       "publishAt": "2026-11-22T00:37:00.000Z",
       "dashboard": {
-        "views": 1442,
+        "views": 1444,
         "likes": 34,
         "comments": 1,
-        "liveAt": "2026-11-30T07:51:28.736Z"
+        "liveAt": "2026-12-01T16:07:17.985Z"
       },
       "youtube": {
         "privacy": "public",
-        "views": 1442,
+        "views": 1444,
         "likes": 34,
         "comments": 1
       },
       "analytics": {
-        "views": 1439,
-        "days": 7,
-        "lastDay": "2026-11-27"
+        "views": 1441,
+        "days": 8,
+        "lastDay": "2026-11-28"
       }
     },
     {
@@ -312,7 +392,7 @@
         "views": 297,
         "likes": 3,
         "comments": 0,
-        "liveAt": "2026-11-30T07:51:28.736Z"
+        "liveAt": "2026-12-01T16:07:17.985Z"
       },
       "youtube": {
         "privacy": "public",
@@ -322,8 +402,8 @@
       },
       "analytics": {
         "views": 297,
-        "days": 8,
-        "lastDay": "2026-11-27"
+        "days": 9,
+        "lastDay": "2026-11-28"
       }
     },
     {
@@ -336,7 +416,7 @@
         "views": 117,
         "likes": 4,
         "comments": 0,
-        "liveAt": "2026-11-30T07:51:28.736Z"
+        "liveAt": "2026-12-01T16:07:17.985Z"
       },
       "youtube": {
         "privacy": "public",
@@ -346,8 +426,8 @@
       },
       "analytics": {
         "views": 117,
-        "days": 9,
-        "lastDay": "2026-11-27"
+        "days": 10,
+        "lastDay": "2026-11-28"
       }
     },
     {
@@ -360,7 +440,7 @@
         "views": 49,
         "likes": 1,
         "comments": 0,
-        "liveAt": "2026-11-30T07:51:28.736Z"
+        "liveAt": "2026-12-01T16:07:17.985Z"
       },
       "youtube": {
         "privacy": "public",
@@ -370,8 +450,8 @@
       },
       "analytics": {
         "views": 49,
-        "days": 10,
-        "lastDay": "2026-11-27"
+        "days": 11,
+        "lastDay": "2026-11-28"
       }
     }
   ]
