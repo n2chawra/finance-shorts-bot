@@ -234,6 +234,39 @@
       "priority": "low",
       "found": "2026-11-30",
       "status": "open"
+    },
+    {
+      "id": "tech-long-3d-below-floor",
+      "kind": "bug",
+      "title": "3D long beats: anything below y = 0 is hidden by the stage's reflective floor",
+      "detail": "L-20261201-21 (electron microscope): the Lens, Sample and Vacuum places put parts below y = 0 (the focus point, a detector, a crate), and the stills showed them black or missing until those places used floor={false} with their own floor plane at the grid height. Improver: make Shot/Stage3D warn when a place's anchors or things sit below the floor, or take a floor height.",
+      "where": "scene",
+      "route": "adopt",
+      "priority": "normal",
+      "found": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "tech-long-badge-vs-sign",
+      "kind": "bug",
+      "title": "The honesty badge top left covers chapter signs",
+      "detail": "L-20261201-21 QA round 1: the ILLUSTRATION badge sat on 'THE VACUUM' and 'MAGNETIC LENSES'. Moving the badge top right fixed it. Improver: move the per-video HonestTag in the 3D kits to the top right by default.",
+      "where": "scene",
+      "route": "adopt",
+      "priority": "normal",
+      "found": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "tech-long-qa-limit-microscope",
+      "kind": "craft",
+      "title": "L-20261201-21 failed at the two-QA-round limit on four scene notes",
+      "detail": "The electron-microscope long video (430 s, 59 directed 3D beats, fact review passed) failed QA twice. Five of nine round-1 notes were fixed. Still open: c_team (Cornell sign hidden under the tease5 sign, team heads seen from behind), c_2021 (year plaque out of frame, old record image missing), s_1938 (SIEMENS on the crate not in shot, factory hall empty), s_50pm (the figure tag is see-through and the bracket is a hairline). The plan, script and all beat code are on main (remotion/src/videos/L-20261201-21) and can be resumed. Lesson for Studio: the dated-plaque and named-place beats (years, companies, universities) need their mark framed in the beat's own shot and checked in the stills before the first QA round.",
+      "where": "script",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-01",
+      "status": "open"
     }
   ]
 }

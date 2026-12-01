@@ -1,0 +1,33 @@
+{
+  "agent": "studio",
+  "day": "2026-12-01",
+  "startedAt": "2026-12-01T03:21:19Z",
+  "finishedAt": "2026-12-01T06:17:23Z",
+  "summary": "How Tech Works: made the long video L-20261201-21 'How Does an Electron Microscope Photograph a Single Atom?' (430 s, 59 directed 3D beats in 9 places, from Scout's topic 2026-11-30-photo-of-an-atom). It is not shipped: QA failed it twice, so it was marked failed at the two-round limit. Its script and code are kept on main for a resume.",
+  "decision": "blocked",
+  "why": "state --format long said video (0 of 3 for the upload week 2026-W49). Fact review passed after one rewrite (the 50-million magnification scoped to the best machines; Cornell's 2021 image no longer called the current record; the description's first line made true). Every render gate passed: layout, liveliness, empty frames, audio peak -1.0 dB, mean -17.4 dB, length 430 s. QA round 1 had 9 blocking notes; 5 were fixed and 4 were still open in round 2. agents/studio.md allows two QA rounds, so the video was failed instead of rendered.",
+  "findings": [
+    {
+      "title": "Still open after QA round 2",
+      "detail": "c_team: the Cornell sign sits under the tease5 sign, and the team is seen from behind. c_2021: the 2021 plaque is out of frame. s_1938: SIEMENS on the crate is not in shot. s_50pm: the picometre tag is see-through and the bracket is a hairline."
+    },
+    {
+      "title": "3D places below the floor render black",
+      "detail": "Parts below y = 0 are hidden by the reflective stage floor. Logged for the improver in longform/backlog.json (tech-long-below-floor)."
+    }
+  ],
+  "changes": [
+    {
+      "title": "L-20261201-21 marked failed, code kept",
+      "detail": "The failed manifest, plan, script, thumbnails, preview and the 9 scene files plus 3 thumbnails are in remotion/src/videos/L-20261201-21 on main.",
+      "branch": "main"
+    }
+  ],
+  "nextCheck": "2026-12-04",
+  "links": [
+    {
+      "label": "Backlog",
+      "url": "channels/how-tech-and-ai-actually-work-chips-ai-p/longform/backlog.json"
+    }
+  ]
+}
