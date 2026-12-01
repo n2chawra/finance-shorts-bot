@@ -1,0 +1,1060 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 52714,
+ "story": "business_war_short",
+ "shape": "versus",
+ "currency": "USD",
+ "style": {
+  "palette": "ember",
+  "genre": "dossier",
+  "key": "E",
+  "bpm": 82
+ },
+ "arms": {
+  "length": "30-55",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "myth",
+ "cta": "HD DVD or Blu-ray: which one did you own? Comment",
+ "feed_id": "2026-12-01-hd-dvd-vs-bluray-short",
+ "facts": [
+  {
+   "label": "HD DVD players and recorders Toshiba had sold",
+   "value": 1,
+   "unit": "count_million",
+   "as_of": "2008-02-19",
+   "source": "InternetNews",
+   "url": "https://www.internetnews.com/news/toshiba-to-quit-hd-dvds-ends-format-war/",
+   "fixed": true
+  },
+  {
+   "label": "HD DVD drives sold for PCs, roughly",
+   "value": 700,
+   "unit": "count_thousand",
+   "as_of": "2008-02-19",
+   "source": "InternetNews",
+   "url": "https://www.internetnews.com/news/toshiba-to-quit-hd-dvds-ends-format-war/",
+   "fixed": true
+  },
+  {
+   "label": "Blu-ray's share of next-generation disc player sales in North America the week after Warner's switch",
+   "value": 93,
+   "unit": "percent",
+   "as_of": "2008-01-12",
+   "source": "InternetNews",
+   "url": "https://www.internetnews.com/news/toshiba-to-quit-hd-dvds-ends-format-war/",
+   "fixed": true
+  },
+  {
+   "label": "Blu-ray's share of high-definition disc sales in the week ending 10 February 2008",
+   "value": 81,
+   "unit": "percent",
+   "as_of": "2008-02-10",
+   "source": "InternetNews",
+   "url": "https://www.internetnews.com/news/toshiba-to-quit-hd-dvds-ends-format-war/",
+   "fixed": true
+  },
+  {
+   "label": "Size of the home DVD market the two formats fought over",
+   "value": 24,
+   "unit": "money_billion",
+   "currency": "USD",
+   "as_of": "2008-02-19",
+   "source": "InternetNews",
+   "url": "https://www.internetnews.com/news/toshiba-to-quit-hd-dvds-ends-format-war/",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 0.8,
+  "words": "Who *won*?",
+  "angle": "product"
+ },
+ "narrator": "am_fenrir",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "HD DVD fought Blu-ray for your TV. A Hollywood studio tipped the war.",
+   "events": {
+    "fought": {
+     "word": "fought"
+    },
+    "tv": {
+     "word": "TV"
+    },
+    "hollywood": {
+     "word": "Hollywood"
+    },
+    "studio": {
+     "word": "studio"
+    },
+    "war": {
+     "word": "war"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "hollywood",
+     "gain": 0.35
+    },
+    {
+     "kind": "boom",
+     "at": "war",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "an HD DVD case and a Blu-ray case side by side",
+     "the Hollywood sign"
+    ],
+    "things": [
+     "HD DVD case",
+     "Blu-ray case",
+     "Hollywood sign"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "tv",
+      "size": "close"
+     },
+     {
+      "at": "hollywood",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "fought",
+      "what": "a label: HD DVD vs Blu-ray"
+     },
+     {
+      "at": "tv",
+      "what": "the push closes on the two cases"
+     },
+     {
+      "at": "hollywood",
+      "what": "cut to the Hollywood sign"
+     },
+     {
+      "at": "war",
+      "what": "a stamp: WHO WON?"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-hd-dvd-and-blu-ray-cases-crop-2aee42c9.jpg",
+      "focus": [
+       0.45,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc",
+      "out": "hollywood"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-hollywood-sign-close-up-c4847d0b.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "warm",
+      "at": "hollywood"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "HD DVD vs Blu-ray",
+      "sub": "the disc war",
+      "at": "fought",
+      "out": "hollywood"
+     },
+     {
+      "kind": "stamp",
+      "text": "Who won?",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.16
+      ],
+      "tilt": -6,
+      "at": "war"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "sides",
+   "role": "promise",
+   "say": "Toshiba's HD DVD sold {fact1} players and recorders. Its rival was Sony's Blu-ray, Japanese too.",
+   "events": {
+    "toshiba's": {
+     "word": "Toshiba's"
+    },
+    "sold": {
+     "word": "sold"
+    },
+    "recorders": {
+     "word": "recorders"
+    },
+    "rival": {
+     "word": "rival"
+    },
+    "sony's": {
+     "word": "Sony's"
+    },
+    "japanese": {
+     "word": "Japanese"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "pop",
+     "at": "toshiba's",
+     "gain": 0.35
+    },
+    {
+     "kind": "pop",
+     "at": "sony's",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "Toshiba's HD DVD player against Sony's PlayStation console"
+    ],
+    "things": [
+     "Toshiba HD DVD player",
+     "PlayStation console with a Blu-ray drive"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "rival",
+      "size": "wide"
+     },
+     {
+      "at": "japanese",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "toshiba's",
+      "what": "Toshiba's HD DVD player against Sony's PlayStation console, side by side"
+     },
+     {
+      "at": "sold",
+      "what": "a label: players and recorders"
+     },
+     {
+      "at": "rival",
+      "what": "a label: the rival, Sony"
+     },
+     {
+      "at": "japanese",
+      "what": "a stamp: BOTH JAPANESE"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "split",
+      "left": {
+       "name": "HD DVD",
+       "src": "media/business-documentaries-rise-and-fall-of/commons-photo-toshiba-hd-ep30-close-up-e0ee4809.jpg",
+       "fit": "cover",
+       "sub": "Toshiba"
+      },
+      "right": {
+       "name": "Blu-ray",
+       "src": "media/business-documentaries-rise-and-fall-of/commons-photo-ps3-consoles-set-0e5a4051.jpg",
+       "fit": "cover",
+       "sub": "Sony"
+      },
+      "enter": "cut",
+      "leftAt": "start",
+      "rightAt": "start"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Players and recorders",
+      "sub": "Toshiba",
+      "at": "sold",
+      "out": "rival"
+     },
+     {
+      "kind": "label",
+      "text": "The rival",
+      "sub": "Sony",
+      "at": "rival",
+      "out": "japanese"
+     },
+     {
+      "kind": "stamp",
+      "text": "Both Japanese",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.22
+      ],
+      "tilt": -5,
+      "at": "japanese"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "prize",
+   "role": "build",
+   "say": "The prize was the disc that would replace the DVD, in a home DVD market worth {fact5}. So who would take it?",
+   "events": {
+    "prize": {
+     "word": "prize"
+    },
+    "replace": {
+     "word": "replace"
+    },
+    "dvd": {
+     "word": "DVD"
+    },
+    "home": {
+     "word": "home"
+    },
+    "market": {
+     "word": "market"
+    },
+    "take": {
+     "word": "take"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "take",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "video store shelves of DVDs"
+    ],
+    "things": [
+     "DVD shelves",
+     "the prize label"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "dvd",
+      "size": "medium"
+     },
+     {
+      "at": "take",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "prize",
+      "what": "a label: the prize"
+     },
+     {
+      "at": "dvd",
+      "what": "punch to a wall of DVDs and an arrow at them"
+     },
+     {
+      "at": "market",
+      "what": "punch to a shelf of new discs"
+     },
+     {
+      "at": "take",
+      "what": "a stamp: UP FOR GRABS"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "montage",
+      "mode": "punch",
+      "grade": "doc",
+      "items": [
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-video-shop-in-iowa-usa-2006-11-02272fa6.jpg",
+        "focus": [
+         0.5,
+         0.5
+        ]
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-interior-of-viper-video-video-store-in-tampa-flo-4766cd45.jpg",
+        "focus": [
+         0.4,
+         0.5
+        ],
+        "at": "dvd"
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-blu-ray-and-horror-movie-sections-inside-pre-pla-d5ca559a.jpg",
+        "focus": [
+         0.5,
+         0.5
+        ],
+        "at": "market"
+       }
+      ]
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "The prize",
+      "sub": "the next DVD",
+      "at": "prize",
+      "out": "dvd"
+     },
+     {
+      "kind": "arrow",
+      "from": [
+       0.75,
+       0.2
+      ],
+      "to": [
+       0.35,
+       0.4
+      ],
+      "at": "dvd",
+      "out": "take"
+     },
+     {
+      "kind": "stamp",
+      "text": "Up for grabs",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.25
+      ],
+      "tilt": 5,
+      "at": "take"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "warner",
+   "role": "build",
+   "say": "Hollywood split between the two. Warner Bros. put its films on both. So which side would Warner pick?",
+   "events": {
+    "split": {
+     "word": "split"
+    },
+    "warner": {
+     "word": "Warner"
+    },
+    "films": {
+     "word": "films"
+    },
+    "both": {
+     "word": "both"
+    },
+    "side": {
+     "word": "side"
+    },
+    "pick": {
+     "word": "pick"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "warner",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "the Warner Bros. water tower in Burbank"
+    ],
+    "things": [
+     "Warner Bros. water tower",
+     "studio tram"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "both",
+      "size": "medium"
+     },
+     {
+      "at": "pick",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "warner",
+      "what": "a lower third: Warner Bros., Hollywood studio"
+     },
+     {
+      "at": "both",
+      "what": "a label: on both discs"
+     },
+     {
+      "at": "pick",
+      "what": "a stamp: WHICH SIDE?"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-warner-bros-water-tower-burbank-2019-2-26ca47f7.jpg",
+      "focus": [
+       0.45,
+       0.3
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "lowerThird",
+      "name": "Warner Bros.",
+      "role": "Hollywood studio",
+      "at": "warner",
+      "out": "both"
+     },
+     {
+      "kind": "label",
+      "text": "On both discs",
+      "sub": "HD DVD and Blu-ray",
+      "at": "both",
+      "out": "pick"
+     },
+     {
+      "kind": "stamp",
+      "text": "Which side?",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.6
+      ],
+      "tilt": -5,
+      "at": "pick"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "switch",
+   "role": "turn",
+   "say": "Then that January, Warner said it would release its films only on Blu-ray.",
+   "events": {
+    "january": {
+     "word": "January"
+    },
+    "warner": {
+     "word": "Warner"
+    },
+    "release": {
+     "word": "release"
+    },
+    "only": {
+     "word": "only"
+    },
+    "blu-ray": {
+     "word": "Blu-ray"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "january",
+     "gain": 0.35
+    },
+    {
+     "kind": "boom",
+     "at": "blu-ray",
+     "gain": 0.4
+    }
+   ],
+   "params": {
+    "place": [
+     "a disc drive carrying both logos"
+    ],
+    "things": [
+     "drive with HD DVD and Blu-ray logos",
+     "date slam",
+     "stamp"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "release",
+      "size": "wide"
+     },
+     {
+      "at": "blu-ray",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "january",
+      "what": "a date slams: the day Warner switched"
+     },
+     {
+      "at": "only",
+      "what": "the disc pushes in"
+     },
+     {
+      "at": "blu-ray",
+      "what": "a stamp: BLU-RAY ONLY"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-blu-ray-hd-dvd-218bc792.jpg",
+      "focus": [
+       0.45,
+       0.6
+      ],
+      "move": "push",
+      "amount": 0.14,
+      "grade": "cold"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "date",
+      "date": "2008-01-04",
+      "sub": "Warner Bros.",
+      "pos": "top",
+      "at": "january",
+      "out": "only"
+     },
+     {
+      "kind": "stamp",
+      "text": "Blu-ray only",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.25
+      ],
+      "tilt": -6,
+      "at": "blu-ray"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "The very next week, Blu-ray took {fact3} of next-generation player sales in North America.",
+   "events": {
+    "next": {
+     "word": "next"
+    },
+    "week": {
+     "word": "week"
+    },
+    "took": {
+     "word": "took"
+    },
+    "player": {
+     "word": "player"
+    },
+    "america": {
+     "word": "America"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "next",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "the poster over a Blu-ray disc"
+    ],
+    "things": [
+     "the share figure",
+     "Blu-ray disc"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "took",
+      "size": "wide"
+     },
+     {
+      "at": "america",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "next",
+      "what": "the gold poster cuts in"
+     },
+     {
+      "at": "took",
+      "what": "the poster keeps pushing"
+     },
+     {
+      "at": "america",
+      "what": "a source chip: InternetNews"
+     }
+    ],
+    "fig": {
+     "share": "{fact3}"
+    },
+    "layers": [
+     {
+      "kind": "poster",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-1-blu-ray-backside-b4604fe1.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "date": "2008-01-12",
+      "title": "Blu-ray's share",
+      "figure": "share",
+      "sub": "of new player sales · North America",
+      "on": "next",
+      "at": "next"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "source",
+      "form": "REPORT",
+      "text": "InternetNews",
+      "at": "america"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "quit",
+   "role": "build",
+   "say": "Walmart chose Blu-ray too. Days later, Toshiba gave up on HD DVD, and its players went on clearance.",
+   "events": {
+    "walmart": {
+     "word": "Walmart"
+    },
+    "chose": {
+     "word": "chose"
+    },
+    "toshiba": {
+     "word": "Toshiba"
+    },
+    "gave": {
+     "word": "gave"
+    },
+    "clearance": {
+     "word": "clearance"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "paper",
+     "at": "gave",
+     "gain": 0.35
+    },
+    {
+     "kind": "boom",
+     "at": "clearance",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "a Walmart store",
+     "Toshiba in Tokyo at night",
+     "a shop shelf with a discounted HD DVD player"
+    ],
+    "things": [
+     "Walmart sign",
+     "Toshiba logo",
+     "the news card",
+     "discounted HD DVD player"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "gave",
+      "size": "medium"
+     },
+     {
+      "at": "clearance",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "walmart",
+      "what": "a Walmart store, its sign"
+     },
+     {
+      "at": "chose",
+      "what": "a stamp: BLU-RAY ONLY"
+     },
+     {
+      "at": "toshiba",
+      "what": "cut to Tokyo at night and Toshiba's logo"
+     },
+     {
+      "at": "gave",
+      "what": "the news card drops in"
+     },
+     {
+      "at": "clearance",
+      "what": "cut to the discounted player and a stamp: CLEARANCE"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-walmart-store-exterior-5266815680-949cbd55.jpg",
+      "focus": [
+       0.4,
+       0.35
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "doc",
+      "out": "toshiba"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-toshiba-corporation-at-night-afade92b.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "night",
+      "at": "toshiba",
+      "out": "clearance"
+     },
+     {
+      "kind": "headline",
+      "plate": false,
+      "at": "gave",
+      "out": "clearance",
+      "on": [
+       "gave"
+      ],
+      "markAt": "gave",
+      "items": [
+       {
+        "outlet": "InternetNews",
+        "title": "Toshiba to quit HD DVDs, ends format war",
+        "date": "2008-02-19",
+        "style": "paper",
+        "hi": "ends format war"
+       }
+      ]
+     },
+     {
+      "kind": "logo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-toshibalogo-9b0ca4f2.jpg",
+      "pos": [
+       0.5,
+       0.12
+      ],
+      "size": 0.5,
+      "at": "toshiba",
+      "out": "clearance"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-hd-dvd-player-deeply-discounted-in-2008-a4a312bf.jpg",
+      "focus": [
+       0.5,
+       0.4
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "cold",
+      "at": "clearance"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "stamp",
+      "text": "Blu-ray only",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.14
+      ],
+      "tilt": -5,
+      "at": "chose",
+      "out": "toshiba"
+     },
+     {
+      "kind": "stamp",
+      "text": "Clearance",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.2
+      ],
+      "tilt": -6,
+      "at": "clearance"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "ending",
+   "role": "loop",
+   "say": "So if a Blu-ray player sits under your TV, a studio's switch helped put it there.",
+   "events": {
+    "blu-ray": {
+     "word": "Blu-ray"
+    },
+    "player": {
+     "word": "player"
+    },
+    "tv": {
+     "word": "TV"
+    },
+    "there": {
+     "word": "there"
+    },
+    "switch": {
+     "word": "switch"
+    }
+   },
+   "params": {
+    "place": [
+     "the HD DVD and Blu-ray cases from the first frame"
+    ],
+    "things": [
+     "Blu-ray case",
+     "HD DVD case"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "tv",
+      "size": "medium"
+     },
+     {
+      "at": "switch",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "blu-ray",
+      "what": "back to the two cases from the first frame"
+     },
+     {
+      "at": "tv",
+      "what": "a label: under your TV"
+     },
+     {
+      "at": "switch",
+      "what": "a stamp: WARNER'S PICK"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-hd-dvd-and-blu-ray-cases-crop-2aee42c9.jpg",
+      "focus": [
+       0.4,
+       0.55
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Your Blu-ray",
+      "at": "tv",
+      "out": "switch"
+     },
+     {
+      "kind": "stamp",
+      "text": "The pick",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.16
+      ],
+      "tilt": -4,
+      "at": "switch"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  }
+ ]
+}
