@@ -1,11 +1,3 @@
 {
-  "notifications": [
-    {
-      "key": "studio-L-20261201-21-qa-limit",
-      "severity": "warning",
-      "title": "Long video L-20261201-21 (electron microscope) stopped at the QA limit",
-      "detail": "The video is fully built: fact review passed, every render gate passed, 430 s. QA failed it twice on four scene notes: c_team (the Cornell sign is hidden under the 'THE RECORD' sign, and the team is seen from behind); c_2021 (the 2021 plaque is out of frame); s_1938 (SIEMENS on the crate is not in shot); s_50pm (the picometre tag is see-through). It was marked failed per agents/studio.md. Its script and beat code are on main, so the fixes are small.",
-      "fix": "1. To ship it this week, tell Studio 'Fix and resume L-20261201-21' (as on 24 Nov). It fixes the four beats in remotion/src/videos/L-20261201-21, runs stills, QA, then the full render (about 7 hours) and ship. 2. Or do nothing: the next Studio run (Fri) makes a new long video, and this topic stays usable in the feed."
-    }
-  ]
+  "notifications": []
 }
