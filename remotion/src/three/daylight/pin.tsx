@@ -33,20 +33,41 @@ function canvasTex(key: string, w: number, h: number, draw: (g: CanvasRenderingC
   return t;
 }
 
+/** soft light and dark blotches, so a big surface never reads as a flat colour */
+function mottle(g: CanvasRenderingContext2D, seed: string, w: number, h: number, n = 500, a = 0.22) {
+  for (let i = 0; i < n; i++) {
+    g.globalAlpha = a * (0.4 + random(`${seed}ma${i}`) * 0.6);
+    g.fillStyle = random(`${seed}mc${i}`) > 0.5 ? "#000000" : "#ffffff";
+    const r = 4 + random(`${seed}mr${i}`) * 26;
+    g.beginPath();
+    g.ellipse(random(`${seed}mx${i}`) * w, random(`${seed}my${i}`) * h, r, r * (0.4 + random(`${seed}me${i}`)), random(`${seed}mt${i}`) * 3, 0, TAU);
+    g.fill();
+  }
+  g.globalAlpha = 1;
+}
+/** a plain surface (studio sweep, leather) with mottling */
+export function mottleMap(base: string, seed: string, repeat: [number, number] = [4, 4]) {
+  return canvasTex(`mottle-${seed}-${base}`, 512, 512, (g) => {
+    g.fillStyle = base; g.fillRect(0, 0, 512, 512);
+    mottle(g, seed, 512, 512, 700, 0.2);
+  }, repeat);
+}
+
 /** wood grain: long streaks over a base colour */
 export function woodMap(base: string, dark: string, seed: string, repeat: [number, number] = [1, 1]) {
   return canvasTex(`wood-${seed}-${base}`, 1024, 1024, (g) => {
     g.fillStyle = base; g.fillRect(0, 0, 1024, 1024);
     for (let i = 0; i < 260; i++) {
       const y = random(`${seed}y${i}`) * 1024;
-      g.globalAlpha = 0.05 + random(`${seed}a${i}`) * 0.18;
-      g.strokeStyle = random(`${seed}c${i}`) > 0.5 ? dark : "#ffffff";
+      g.globalAlpha = 0.03 + random(`${seed}a${i}`) * 0.1;
+      g.strokeStyle = random(`${seed}c${i}`) > 0.25 ? dark : "#ffffff";
       g.lineWidth = 1 + random(`${seed}w${i}`) * 5;
       g.beginPath();
       g.moveTo(0, y);
       for (let x = 0; x <= 1024; x += 64) g.lineTo(x, y + Math.sin(x * 0.006 + i) * 10 * random(`${seed}s${i}`));
       g.stroke();
     }
+    mottle(g, seed, 1024, 1024, 600, 0.12);
     g.globalAlpha = 0.35; g.fillStyle = dark;
     for (let b = 0; b < 4; b++) g.fillRect(0, b * 256, 1024, 3); // plank joints
     g.globalAlpha = 1;
@@ -57,9 +78,10 @@ function weaveMap(col: string, seed: string) {
   return canvasTex(`weave-${seed}`, 512, 512, (g) => {
     g.fillStyle = col; g.fillRect(0, 0, 512, 512);
     for (let i = 0; i < 512; i += 4) {
-      g.globalAlpha = 0.12; g.fillStyle = "#000000"; g.fillRect(i, 0, 1, 512);
-      g.globalAlpha = 0.08; g.fillStyle = "#ffffff"; g.fillRect(0, i, 512, 1);
+      g.globalAlpha = i % 16 === 0 ? 0.3 : 0.12; g.fillStyle = "#000000"; g.fillRect(i, 0, i % 16 === 0 ? 2 : 1, 512);
+      g.globalAlpha = i % 16 === 8 ? 0.22 : 0.08; g.fillStyle = "#ffffff"; g.fillRect(0, i, 512, i % 16 === 8 ? 2 : 1);
     }
+    mottle(g, seed, 512, 512, 500, 0.25);
     g.globalAlpha = 1;
   }, [6, 6]);
 }
@@ -76,6 +98,7 @@ export function paperTex(kind: "iou" | "calendar" | "patent" | "band" | "plate",
         g.fillStyle = random(`pc${kind}${i}`) > 0.5 ? "#a88d5c" : "#ffffff";
         g.fillRect(random(`px${kind}${i}`) * 1024, random(`py${kind}${i}`) * H, 2 + random(`pw${kind}${i}`) * 6, 2);
       }
+      mottle(g, `p${kind}`, 1024, H, 300, 0.08);
       g.globalAlpha = 1;
     }
     g.textAlign = "center"; g.textBaseline = "middle";
@@ -156,7 +179,7 @@ export function pinPoints(coil: number, fold: number, open: number, press = 0): 
   return pts;
 }
 
-const steel = new THREE.MeshStandardMaterial({ color: "#d4d7dc", metalness: 1, roughness: 0.22 });
+const steel = new THREE.MeshStandardMaterial({ color: "#c9ccd2", metalness: 0.75, roughness: 0.28 });
 const brassMat = new THREE.MeshStandardMaterial({ color: "#c9a24f", metalness: 1, roughness: 0.3 });
 
 /** The safety pin, its plane the local XY (coil at the origin, arms along +x, the pointed arm on top).
@@ -226,7 +249,7 @@ export const ClothFold: React.FC<{ x: number; col?: string }> = ({ x, col = "#b0
   return (
     <group position={[x, -0.05, 0]}>
       <mesh material={mat} castShadow receiveShadow scale={[1, 1, 1.25]}>
-        <cylinderGeometry args={[0.32, 0.32, 1.6, 28, 1, true, -Math.PI / 2, Math.PI]} />
+        <cylinderGeometry args={[0.2, 0.2, 0.9, 28, 1, true, -Math.PI / 2, Math.PI]} />
       </mesh>
     </group>
   );
@@ -371,6 +394,8 @@ export const NotePile: React.FC<{ at: V3; k: number; n?: number }> = ({ at, k, n
     g.fillStyle = "#cfd8c4"; g.fillRect(0, 0, 512, 224);
     g.strokeStyle = "#3d5a40"; g.lineWidth = 10; g.strokeRect(14, 14, 484, 196);
     g.lineWidth = 3; g.strokeRect(34, 34, 444, 156);
+    for (let i = 0; i < 30; i++) { g.globalAlpha = 0.25; g.beginPath(); g.ellipse(256, 112, 60 + i * 6, 30 + i * 3, 0, 0, TAU); g.stroke(); }
+    g.globalAlpha = 1;
     g.fillStyle = "#3d5a40"; g.beginPath(); g.ellipse(256, 112, 52, 62, 0, 0, TAU); g.fill();
     g.font = "bold 30px Georgia, serif"; g.textAlign = "center"; g.fillText("BANK NOTE", 256, 196);
   });
@@ -513,7 +538,7 @@ export const StandSet: React.FC = () => {
   return (
     <group>
       <mesh geometry={sweep} position={[0, 0, 20]} rotation-z={Math.PI / 2} receiveShadow>
-        <meshStandardMaterial color="#cfc6b8" roughness={0.95} side={THREE.BackSide} />
+        <meshStandardMaterial color="#cfc6b8" map={mottleMap("#d8cfbf", "sweep", [6, 3])} roughness={0.95} side={THREE.BackSide} />
       </mesh>
       <TableTop w={200} d={120} base="#8c8478" dark="#6a6258" seed="studio" />
       <mesh position={[0, 0.4, 0]} material={brassMat} castShadow receiveShadow><cylinderGeometry args={[2.4, 2.8, 0.8, 40]} /></mesh>
@@ -528,7 +553,7 @@ export const ClerkDesk: React.FC = () => {
   return (
     <group>
       <TableTop w={150} d={80} base="#6e3f22" dark="#2a150a" seed="clerk" />
-      <mesh position={[0, 0.03, 0]} rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[90, 55]} /><meshStandardMaterial color="#2f4f3a" roughness={0.75} /></mesh>
+      <mesh position={[0, 0.03, 0]} rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[90, 55]} /><meshStandardMaterial map={mottleMap("#35583f", "leather", [5, 3])} roughness={0.75} /></mesh>
       <mesh position={[0, 45, -40]} material={wall} receiveShadow><boxGeometry args={[260, 130, 2]} /></mesh>
       {[0, 1, 2, 3, 4, 5].map((i) => (
         <mesh key={i} position={[-55 + i * 5.2, 9, -30]} castShadow>
