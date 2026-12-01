@@ -601,3 +601,27 @@ def test_a_channel_with_a_voice_pool_rotates_its_shorts_narrator(root: Path) -> 
     assert json.loads((root / "videos" / VID / "script.json").read_text(encoding="utf-8"))["narrator"] == "am_michael"
     f.unlink()
     assert run.shorts_narrators({}, root) == []
+
+
+def test_a_new_short_does_not_keep_a_pool_narrator_it_arrived_with(root: Path) -> None:
+    """Geography, 21-30 Nov: every new script came in with the channel's bm_george, which is in the pool, so the
+    rotation never moved. The script's narrator is kept only once the video was voiced with it."""
+    pool = ["am_puck", "am_michael", "af_heart"]
+    f = cpath(root, "improvement/cycle/voices.json")
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps({"shortsNarrators": pool}), encoding="utf-8")
+    history.append({**entry(1, voice="am_puck"), "format": "short"}, root)
+    plan = make_plan()
+    put(root, "plan.json", plan)
+    put(root, "script.json", {**script_for(plan), "narrator": "am_puck"})
+    run.render(VID, preview=True, root=root)
+    saved = json.loads((root / "videos" / VID / "script.json").read_text(encoding="utf-8"))
+    assert saved["narrator"] == "am_michael"               # rotated, not the copied am_puck
+    # a video already voiced with a pool voice keeps it (the full render after the stills, a re-render)
+    put(root, "script.json", {**saved, "narrator": "af_heart"})
+    tl_file = root / "videos" / VID / "timeline.json"
+    tl = json.loads(tl_file.read_text(encoding="utf-8")) if tl_file.exists() else {"beats": []}
+    put(root, "timeline.json", {**tl, "voices": {**(tl.get("voices") or {}), "narrator": "af_heart"}})
+    run.render(VID, preview=True, root=root)
+    assert json.loads((root / "videos" / VID / "script.json").read_text(encoding="utf-8"))["narrator"] == "af_heart"
+    f.unlink()

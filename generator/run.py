@@ -339,6 +339,15 @@ def shorts_narrators(voices: dict, root: Path = ROOT) -> list[str]:
             and pack.KOKORO_LANG[v[0]].split("-")[0] == lang]
 
 
+def _voiced_narrator(d: Path) -> str | None:
+    """The narrator this video was already voiced with (its timeline.json from the stills or an earlier render)."""
+    f = d / "timeline.json"
+    try:
+        return ((json.loads(f.read_text(encoding="utf-8")).get("voices") or {}).get("narrator")) if f.exists() else None
+    except (ValueError, OSError, AttributeError):
+        return None
+
+
 def next_narrator(entries: list[dict], taken: set[str] = frozenset(), pool: list[str] | None = None) -> str:
     """The narrator voice these videos used longest ago (a never-used one first), never one in `taken`.
     `pool`: the voices to rotate through (default every narrator voice)."""
@@ -655,7 +664,11 @@ def render(vid: str, preview: bool = False, root: Path = ROOT, force: bool = Fal
             # its weekly loop's cycle/voices.json: its Shorts rotate through them, the one used longest ago
             # first, kept on a re-render
             if pool := [v for v in shorts_narrators(voices, root) if v not in taken]:
-                narrator = script["narrator"] if script.get("narrator") in pool else next_narrator(earlier, taken, pool)
+                # the script's narrator is kept only once this video has been voiced with it (a re-render, or the
+                # full render after the stills); a narrator a new script arrives with (copied from an earlier one)
+                # is not a choice: from 21 to 30 Nov every geography Short came in as bm_george and never rotated
+                kept = script.get("narrator") in pool and script["narrator"] == _voiced_narrator(d)
+                narrator = script["narrator"] if kept else next_narrator(earlier, taken, pool)
             if script.get("narrator") != narrator:
                 script["narrator"] = narrator
                 _write(d / "script.json", script)
