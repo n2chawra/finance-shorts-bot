@@ -916,3 +916,16 @@ test("calendar month cards sit two to a row, also on a phone", async ({ page }) 
   const [a, b] = [await cards.nth(0).boundingBox(), await cards.nth(1).boundingBox()];
   expect(a && b && Math.abs(a.y - b.y) < 2).toBe(true);
 });
+
+test("delete channel dialog says how many videos go before you type the name", async ({ page }) => {
+  await signIn(page);
+  await page.goto("/channels");
+  await expect(page.getByRole("heading", { level: 1 }).first()).toHaveText(/Channels/, { timeout: 30_000 });
+  // the default channel's button is disabled; open the first one that can be deleted
+  await page.getByRole("button", { name: "Delete channel" }).and(page.locator(":not([disabled])")).first().click();
+  const dialog = page.getByRole("alertdialog");
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByTestId("delete-counts")).toHaveText(/\d+ published and \d+ queued video/);
+  await dialog.getByRole("button", { name: "Cancel" }).click();
+  await expect(dialog).toBeHidden();
+});
