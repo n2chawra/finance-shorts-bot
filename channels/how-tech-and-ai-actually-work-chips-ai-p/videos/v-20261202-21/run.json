@@ -1,0 +1,276 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-01T20:10:22.779132+00:00",
+    "finishedAt": "2026-12-01T20:10:22.779132+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-01T20:12:47.009657+00:00",
+    "finishedAt": "2026-12-01T20:12:47.009657+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-01T20:13:00.057373+00:00",
+    "finishedAt": "2026-12-01T20:13:00.057373+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-01T20:13:06.084592+00:00",
+    "finishedAt": "2026-12-01T20:13:06.084592+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-01T20:13:35.542227+00:00",
+    "finishedAt": "2026-12-01T20:13:35.542227+00:00",
+    "notes": [
+      "Both facts confirmed on the Adani Ports release (9 Jun 2025, WebFetch): 24,346 TEU capacity, stacks up to 26 tiers. Mechanics (cell guides below deck, twistlocks in corner castings, lashing rods + turnbuckles on deck) match Marine Insight/Wartsila/IIMS lashing guides. 'One of the biggest' avoids the superseded 'world's largest' claim; disclaimer ends the description; no advice. Notes: payoff 24,346 is rated TEU capacity (could say 'up to'); 'never gets top-heavy' is absolute."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-01T20:19:20.688452+00:00",
+    "finishedAt": "2026-12-01T20:19:20.688452+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-01T20:20:27.229324+00:00",
+    "finishedAt": "2026-12-01T20:20:27.229324+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-01T20:22:19.111685+00:00",
+    "finishedAt": "2026-12-01T20:22:19.111685+00:00",
+    "notes": [
+      "Re-review of changed hook, lashing events and payoff: facts unchanged (24,346 TEU, 26 tiers, Adani 9 Jun 2025, confirmed earlier); hook and payoff claims hold; disclaimer present. Notes: payoff 24,346 is rated TEU capacity (the 'boxes on board' screen could read 'capacity'); lashing 'upper tiers shift sideways' should read as racking/lean, not boxes sliding off their twistlocks."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-01T20:22:10.651129+00:00",
+    "finishedAt": "2026-12-01T20:26:42.752729+00:00",
+    "notes": [
+      "fingerprint: 4ff7b1f679230348.1847d5a16ada746b",
+      "2.1 s with nothing new on screen in beat 'payoff' (at most 1.8 s): add an action on the phrase being said there",
+      "4 of 13 stills are mostly empty background (at 0 s, 30 s, 55 s, 60 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")",
+      "warning: beat 'payoff' runs 11.9 s with 3.3 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video OGu9UeCO4Zo is one: {\"id\": \"OGu9UeCO4Zo\", \"views\": 280387465, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-01T20:27:57.827686+00:00",
+    "finishedAt": "2026-12-01T20:32:19.393508+00:00",
+    "notes": [
+      "fingerprint: c15931d799153e53.84b51eb0f196c590",
+      "2.0 s with nothing new on screen in beat 'tiers' (at most 1.8 s): add an action on the phrase being said there",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")",
+      "warning: beat 'payoff' runs 11.9 s with 3.3 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video OGu9UeCO4Zo is one: {\"id\": \"OGu9UeCO4Zo\", \"views\": 280387465, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-01T20:32:26.807901+00:00",
+    "finishedAt": "2026-12-01T20:36:39.282621+00:00",
+    "notes": [
+      "fingerprint: b422db3ee84ee647.84b51eb0f196c590",
+      "2.0 s with nothing new on screen in beat 'tiers' (at most 1.8 s): add an action on the phrase being said there",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")",
+      "warning: beat 'payoff' runs 11.9 s with 3.3 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video OGu9UeCO4Zo is one: {\"id\": \"OGu9UeCO4Zo\", \"views\": 280387465, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T20:36:48.591898+00:00",
+    "finishedAt": "2026-12-01T20:41:03.484667+00:00",
+    "notes": [
+      "fingerprint: 88bc5b7ae72e9199.84b51eb0f196c590",
+      "60 s, sky/circuit (preview only)",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")",
+      "warning: beat 'payoff' runs 11.9 s with 3.3 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video OGu9UeCO4Zo is one: {\"id\": \"OGu9UeCO4Zo\", \"views\": 280387465, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-01T20:41:32.087259+00:00",
+    "finishedAt": "2026-12-01T20:41:32.087259+00:00",
+    "notes": [
+      "[script] 0:04-0:12 repeats lesson #2: line 2 'On MSC Irina, one of the biggest container ships, boxes stack up to 26 high. What keeps them there?' is a record/count (26 high) plus a second question before 10 s, and the first answer (cell guides) only starts at 12.7 s. Fold the question into the hook and make line 2 show the answer by ~6 s with the thing moving on screen (e.g. the box dropping into the cell guide / twistlock); move the ship name and 26-high count after the mechanism.",
+      "[minor] 0:05 tiers still is mostly dark hull with an unexplained small black block and a thin pole; the MSC Irina name is not yet on the hull",
+      "[minor] 0:50 the payoff counter is caught mid-count (10,998) in the still; fine in motion"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-01T20:41:55.518124+00:00",
+    "finishedAt": "2026-12-01T20:41:55.518124+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-01T20:43:19.446466+00:00",
+    "finishedAt": "2026-12-01T20:43:19.446466+00:00",
+    "notes": [
+      "tiers beat picture: the 26-tier count runs up a tier marker on a deck lashing post beside one stack seen from the quay, i.e. a 26-high stack on deck. Adani's 'stack containers up to 26 tiers high' is the full height, hold plus deck (deck stacks on ships this size are roughly half that); a wrong drawing is a factual error on this channel. Fix: count the tiers on a cutaway from the hold bottom up through the hatch cover to the top of the deck stack (or a hull-side scale, not a lashing post), so the 26 includes the cell-guide tiers below deck.",
+      "Lines themselves are fine: reordered hold/hatch/twistlock/tiers/lashing reads causally; 'that's how boxes stack up to 26 high' after cell guides + twistlocks is acceptable since 'But in a heavy roll...' adds lashing next; facts unchanged and confirmed (Adani, 9 Jun 2025)."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T20:42:52.306459+00:00",
+    "finishedAt": "2026-12-01T20:47:20.470773+00:00",
+    "notes": [
+      "fingerprint: de3323d3ed8ba69d.024e3fbd195d2b06",
+      "59 s, sky/circuit (preview only)",
+      "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")",
+      "note: the first figure appears at 25.6 s; one by 9 s",
+      "warning: beat 'payoff' runs 11.9 s with 3.3 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video OGu9UeCO4Zo is one: {\"id\": \"OGu9UeCO4Zo\", \"views\": 280387465, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T20:48:42.990332+00:00",
+    "finishedAt": "2026-12-01T20:53:02.981414+00:00",
+    "notes": [
+      "fingerprint: d57a94221e0cd571.13ac16df27e029e4",
+      "59 s, sky/circuit (preview only)",
+      "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")",
+      "note: the first figure appears at 25.6 s; one by 9 s",
+      "warning: beat 'payoff' runs 11.9 s with 3.3 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video OGu9UeCO4Zo is one: {\"id\": \"OGu9UeCO4Zo\", \"views\": 280387465, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T20:54:05.140248+00:00",
+    "finishedAt": "2026-12-01T20:58:23.634617+00:00",
+    "notes": [
+      "fingerprint: d57a94221e0cd571.dcca235a15d9a4cc",
+      "59 s, sky/circuit (preview only)",
+      "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")",
+      "note: the first figure appears at 25.6 s; one by 9 s",
+      "warning: beat 'payoff' runs 11.9 s with 3.3 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video OGu9UeCO4Zo is one: {\"id\": \"OGu9UeCO4Zo\", \"views\": 280387465, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T20:59:40.151686+00:00",
+    "finishedAt": "2026-12-01T21:04:02.807590+00:00",
+    "notes": [
+      "fingerprint: d57a94221e0cd571.ec1dff9c5d6905f7",
+      "59 s, sky/circuit (preview only)",
+      "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")",
+      "note: the first figure appears at 25.6 s; one by 9 s",
+      "warning: beat 'payoff' runs 11.9 s with 3.3 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video OGu9UeCO4Zo is one: {\"id\": \"OGu9UeCO4Zo\", \"views\": 280387465, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-01T21:04:16.347283+00:00",
+    "finishedAt": "2026-12-01T21:04:16.347283+00:00",
+    "notes": [
+      "Re-review after picture fix: tiers beat now counts {fact2}=26 on a hull-side scale from the hold floor past a labelled deck line to the top of the deck stack (Tiers.tsx, ticks from params.fig, water cut away), matching Adani's full-height 'up to 26 tiers'; lashing beat now leans the stack as one piece. Lines unchanged; facts confirmed on Adani release 9 Jun 2025; disclaimer present. Notes: payoff 24,346 is rated TEU capacity; weight line 'never gets top-heavy' is absolute."
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-01T21:04:20.690110+00:00",
+    "finishedAt": "2026-12-01T21:04:20.690110+00:00",
+    "notes": [
+      "Round 2: lesson #2 fixed - line 2 is the cell-guide answer with a box dropping into the rails at 5 s, no second question or count before 10 s; 26-high moved after the twistlock; 8 directed places, layout/craft clean, 59 s, audio on target, disclaimer in description, loop and pick-one CTA intact",
+      "[minor] 0:30 tiers still shows the source tag and the stacks but the 26-tier scale is not yet visible on the hull in this still (lands later in the beat)",
+      "[minor] craft note: 16 s without a close or extreme shot (about 30-46 s)",
+      "fingerprint: d57a94221e0cd571.ec1dff9c5d6905f7"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T21:04:28.917901+00:00",
+    "finishedAt": "2026-12-01T23:36:27.318052+00:00",
+    "notes": [
+      "59 s, sky/circuit, peak -1.0 dB, mean -16.5 dB",
+      "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")",
+      "note: the first figure appears at 25.6 s; one by 9 s",
+      "warning: beat 'payoff' runs 11.9 s with 3.3 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video OGu9UeCO4Zo is one: {\"id\": \"OGu9UeCO4Zo\", \"views\": 280387465, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-01T23:36:43.916945+00:00",
+    "finishedAt": "2026-12-01T23:36:43.916945+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
