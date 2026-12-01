@@ -1,0 +1,51 @@
+{
+  "agent": "auditor",
+  "day": "2026-12-02",
+  "startedAt": "2026-12-01T16:33:07Z",
+  "finishedAt": "2026-12-01T16:40:45Z",
+  "summary": "Main is green. Today's data audit never ran, so the dashboard-vs-YouTube check was skipped and the owner is asked to run it by hand. Reviewed the dashboard pages and generator (no bugs), merged seven copies of the IST day helper into one, and wrote 9 video analyses.",
+  "decision": "acted",
+  "why": "The newest data audit is 29 hours old (no Data audit run on 1 Dec). The refactor is behaviour-neutral, with a test that passes on the old code. 9 Shorts turned 2 days old.",
+  "findings": [
+    {
+      "title": "Data audit didn't run on 1 Dec (all channels)",
+      "detail": "The newest data-audit.json is from 30 Nov 11:57 UTC. GitHub dropped the 02:23 UTC scheduled run; the last five runs all succeeded. Owner notification data-audit-stale."
+    },
+    {
+      "title": "Stale 'main's tests fail' alert (How Tech Works)",
+      "detail": "Still in the channel's health although main is green (782 Python tests, 248 workers tests, dashboard tsc and lint). Owner notification kept."
+    },
+    {
+      "title": "Disaster Desk: the 'Full story on our channel' ending loses viewers",
+      "detail": "BP Texas City (1,144 views, 63.3% stayed vs 51.8% median) lost 16.6 points at 46.1 s on that line."
+    },
+    {
+      "title": "Why Atlas: the second beat is again the steepest fall",
+      "detail": "Mekong: −27.7 points at 5.5 s on the river's source line, with 13.3% held after the hook vs 23.4% median."
+    }
+  ],
+  "changes": [
+    {
+      "title": "One IST day helper in the dashboard (dui-q02)",
+      "detail": "format.ts istDay takes a Date, an ISO string or ms; seven copies now import it. Test workers/tests/dashboard-ist-day.test.ts.",
+      "branch": "agent/auditor/2026-12-02-2"
+    },
+    {
+      "title": "Analytics analysis",
+      "detail": "9 new entries: Why Atlas 2, How Tech Works 1, Craze & Crash 1, Disaster Desk 1, Naksha Bharat 2, Kaise Chalta Hai 1; Kaise Chalta Hai's channel and picture files written ('too few videos').",
+      "branch": "agent/auditor/2026-12-02"
+    },
+    {
+      "title": "Owner feedback",
+      "detail": "4 notes handed on: 3 to the improver (script and storytelling), 1 to research (topic choice).",
+      "branch": "agent/auditor/2026-12-02"
+    }
+  ],
+  "nextCheck": "2026-12-03",
+  "links": [
+    {
+      "label": "Report",
+      "url": "improvement/auditor/2026-12-02.md"
+    }
+  ]
+}
