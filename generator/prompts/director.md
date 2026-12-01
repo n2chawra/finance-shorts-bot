@@ -167,6 +167,16 @@ every video look the same: one skyline, floating cards, a header of text. Never 
      edge, a back or a blank slab. A close-up on a part keeps what it belongs to in frame (the phone's
      corner and the face beyond the notch), so a viewer always knows where they are. The opening beats get
      the most care, not the least: they decide who stays.
+15. **The moment the story turns on is the biggest shot** (owner, 2026-12-01, on Kaise Chalta Hai's
+   ballpoint pen Short: "could have shown real writing when ink was going down. Also the kancha game was
+   shown so poorly"). The marbles beat was a far view of two small children by a puddle, and the pen was
+   explained as a cut-open tip in a studio. So:
+   - The inventor's moment (what they saw or tried that cracked it) is staged close and long: the marble
+     rolling out of the puddle, the wet line it leaves growing on the cobbles on its word, the people
+     doing it big in frame (at least a fifth), never a wide establishing view.
+   - The mechanism is shown doing its real job in its real place at least once: the ball tip writing a
+     word on paper with the ink line growing behind it, not only a section on a stand. A cut-away may
+     follow, on the same paper.
 
 ## Step 1: the shot list (in `script.json`)
 
