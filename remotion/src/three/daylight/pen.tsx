@@ -46,6 +46,7 @@ const M = {
   inkWet: new THREE.MeshStandardMaterial({ color: "#1a35a0", roughness: 0.15, metalness: 0.1 }),
   cap: new THREE.MeshStandardMaterial({ color: "#1f4fd1", roughness: 0.4 }),
   tube: new THREE.MeshStandardMaterial({ color: "#e9eef2", transparent: true, opacity: 0.14, roughness: 0.2, side: THREE.DoubleSide, depthWrite: false }),
+  inkIn: new THREE.MeshStandardMaterial({ color: "#1840d8", roughness: 0.3, emissive: "#0a2aa8", emissiveIntensity: 0.45, side: THREE.DoubleSide }),
   tubeSeen: new THREE.MeshStandardMaterial({ color: "#dfe8ee", transparent: true, opacity: 0.35, roughness: 0.15, side: THREE.DoubleSide, depthWrite: false }),
   body: new THREE.MeshStandardMaterial({ color: "#e8f1f6", transparent: true, opacity: 0.22, roughness: 0.05, metalness: 0.1, side: THREE.DoubleSide, depthWrite: false }),
   brassIn: new THREE.MeshStandardMaterial({ color: "#c9a24f", metalness: 0.85, roughness: 0.3, side: THREE.DoubleSide }),
@@ -375,8 +376,8 @@ export const TipSection: React.FC<{ spin?: number; seat?: number; film?: number;
       {/* the clear pen body round it, cut open the same way */}
       {half(4.6, 3.0, 6, 9.7, M.body)}
       {half(4.6, 4.6, 26, 25.7, M.body)}
-      {inkOn > 0 && <mesh position={[0, 6.7 + 15 * inkOn, -0.05]} material={M.ink}><cylinderGeometry args={[1.3, 1.3, 30 * inkOn, 32, 1, false, Math.PI / 2, Math.PI]} /></mesh>}
-      {inkOn > 0 && <mesh position={[0, 2.0, -0.05]} material={M.ink}><cylinderGeometry args={[0.8, 0.5, 3.2, 32, 1, false, Math.PI / 2, Math.PI]} /></mesh>}
+      {inkOn > 0 && <mesh position={[0, 6.7 + 15 * inkOn, -0.05]} material={M.inkIn}><cylinderGeometry args={[1.3, 1.3, 30 * inkOn, 32, 1, false, Math.PI / 2, Math.PI]} /></mesh>}
+      {inkOn > 0 && <mesh position={[0, 2.0, -0.05]} material={M.inkIn}><cylinderGeometry args={[0.8, 0.5, 3.2, 32, 1, false, Math.PI / 2, Math.PI]} /></mesh>}
       {/* the ball */}
       <group position={[0, ballY + gap, 0]}>
         <mesh rotation-z={spin} material={bm} castShadow><sphereGeometry args={[1, 48, 32]} /></mesh>
