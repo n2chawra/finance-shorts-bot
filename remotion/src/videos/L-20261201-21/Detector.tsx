@@ -42,7 +42,7 @@ const Detector: React.FC<SceneProps> = (p) => {
     rig: { look: [0, 2.1, 0], dir: [0.15, 0.22, 1], d: 10.5 },
     detector: { look: [DET[0], 0.6, 0], dir: [0.4, 0.45, 1], d: 5.2 },
     spot: { look: [DET[0], 2.1, 0], dir: [0.35, 0.6, 1], d: 2.6 },
-    image: { look: [MON[0] - 0.3 * old, MON[1] - 0.3, MON[2]], dir: [0.15, 0.12, 1], d: 5.6 + 1.4 * old },
+    image: { look: [MON[0] - 0.6 * old, MON[1] - 0.1, MON[2]], dir: [0.15, 0.12, 1], d: 5.6 + 2.4 * old },
   };
   const pos = (on: string): V3 => on === "detector" ? [DET[0] + 1.6, 0.2, 1.2] : on === "image" ? [MON[0] + 0.8, MON[1] + 1.4, 0.4] : [COL[0] + 1.4, 4.4, 0.4];
   // the picture of atoms on the monitor: a 9×6 grid of dots, blurry until solved
@@ -64,8 +64,8 @@ const Detector: React.FC<SceneProps> = (p) => {
       </group>
       {/* the sign on the wall: the lab's name is a chapter sign (from params.sign) */}
       <Block size={[3.2, 1.0, 0.08]} radius={0.04} material={mat("glossy", "#10141e", { emissive: "#3a6aff", emissiveIntensity: q(0.15 + 0.3 * k("sign", 12)) })} position={[-0.6, 5.2, -2.5]} />
-      {has("sign") && <FigLabel3D fig="CORNELL UNIVERSITY" at={[-0.6, 5.2, -2.42]} start={at("sign")} count={0} face="front" height={0.34} color={TECH.white} plate={false} />}
-      {has("screens") && [[1.6, -0.4], [4.4, 0.4]].map(([x, t], i) => <group key={`p${i}`} position={[x!, 0, 2.1]} rotation-y={Math.PI + t!}><Bust3D shirt={i ? "#4a5a3b" : "#3b4a63"} hair={i ? "#6a4a2a" : "#2d2521"} turn={0.25 * Math.sin(f * 0.03 + i)} nod={-0.15} scale={0.85} position={[0, 0.9, 0]} /></group>)}
+      {has("sign") && <FigLabel3D fig="CORNELL UNIVERSITY" at={[-0.6, 5.2, -2.42]} start={0} count={0} face="front" height={0.34} color={TECH.white} plate={false} />}
+      {has("sign") && [[0.5, 0.7], [5.6, -0.7]].map(([x, t], i) => <group key={`p${i}`} position={[x!, 0, 1.3]} rotation-y={t!}><Bust3D shirt={i ? "#4a5a3b" : "#3b4a63"} hair={i ? "#6a4a2a" : "#2d2521"} look={[i ? 0.4 : -0.4, -0.1]} turn={0.12 * Math.sin(f * 0.03 + i)} nod={-0.1} scale={0.9} position={[0, 1.0, 0]} /><mesh position={[i ? -0.55 : 0.55, 1.05, 0.3]} rotation-z={i ? 0.5 : -0.5} material={mat("clay", "#3b4a63")}><capsuleGeometry args={[0.08, 0.5, 4, 8]} /></mesh></group>)}
       {/* the desk and monitors */}
       <Block size={[5.2, 0.15, 1.8]} radius={0.03} material={mat("clay", "#2a2f3a")} position={[MON[0], 1.0, 0.6]} />
       {[[-2.9, 0.4], [2.9, -0.4]].map(([dx, ry], i) => (
@@ -73,7 +73,7 @@ const Detector: React.FC<SceneProps> = (p) => {
           <Block size={[1.5, 1.0, 0.08]} radius={0.03} material={mat("glossy", "#0c0f15")} />
           <mesh position={[0, 0, 0.05]} material={glow(has("double") && f >= at("double") && i === 1 ? TECH.amber : "#2a5a9a", q(0.2 + 0.6 * screens * dim))}><planeGeometry args={[1.35, 0.85]} /></mesh>
           {i === 1 && has("double") && f >= at("double") && <Beam a={[-0.5, -0.3, 0.07]} b={[0.5, -0.3 + 0.6 * k("double", 14), 0.07]} r={0.025} color={TECH.white} o={0.9} />}
-          {screens > 0.5 && !(i === 1 && has("double")) && [0.12, 0.24, 0.36].map((r) => <mesh key={r} position={[0, 0, 0.07]} material={glow(TECH.cyan, 0.7)}><ringGeometry args={[r, r + 0.03, 32]} /></mesh>)}
+          {screens > 0.5 && !(i === 1 && has("double")) && !(i === 0 && has("old")) && [0.12, 0.24, 0.36].map((r) => <mesh key={r} position={[0, 0, 0.07]} material={glow(TECH.cyan, 0.7)}><ringGeometry args={[r, r + 0.03, 32]} /></mesh>)}
         </group>
       ))}
       <group position={MON}>
@@ -85,12 +85,15 @@ const Detector: React.FC<SceneProps> = (p) => {
       </group>
       {formed > 0.02 && <Dots pts={img} color={has("glow") && f >= at("glow") ? TECH.white : "#d8f4ff"} size={0.26 - 0.14 * sharp} o={q(formed * (0.5 + 0.5 * sharp))} />}
       {old > 0.02 && (
-        <group position={[MON[0] - 3.9 * old, MON[1], MON[2] + 0.3]}>
+        <group position={[MON[0] - 3.0 * old, MON[1] + 0.1, MON[2] + 0.45]}>
           <Block size={[2.0, 1.5, 0.08]} radius={0.03} material={mat("glossy", "#0c0f15")} />
+          <mesh position={[0, 0, 0.045]} material={glow("#0f1a2a", 0.9)}><planeGeometry args={[1.85, 1.35]} /></mesh>
           <Dots pts={Array.from({ length: 20 }, (_, i): V3 => [-0.7 + (i % 5) * 0.35, -0.45 + Math.floor(i / 5) * 0.3, 0.06])} color="#9fb8d8" size={0.32} o={q(old * (has("beat") && f >= at("beat") ? 0.4 : 0.8))} />
+          <FigLabel3D fig="EARLIER RECORD" at={[0, 0.85, 0.06]} start={0} count={0} face="front" height={0.16} color={TECH.white} plate={false} />
         </group>
       )}
-      <Counter fig={b.fig.year} caption="published" at={[MON[0] + 1.1, MON[1] + 1.35, 0.3]} start={at("plaque", 1e9)} h={0.34} />
+      {b.fig.year && <Block size={[1.3, 0.8, 0.06]} radius={0.03} material={mat("glossy", "#0b0f18")} position={[MON[0] + 2.25, MON[1] + 0.2, 0.55]} />}
+      <Counter fig={b.fig.year} caption="published" at={[MON[0] + 2.25, MON[1] + 0.22, 0.6]} start={at("plaque", 1e9)} h={0.34} />
       {/* the patterns pouring from the detector into the monitor */}
       {pour > 0 && <Dots pts={Array.from({ length: 24 }, (_, i): V3 => { const u = ((f - at("pour")) * 0.025 + i / 24) % 1; return [DET[0] - (DET[0] - MON[0]) * u, 0.8 + (MON[1] - 0.8) * u + Math.sin(u * Math.PI) * 1.2, (r01("pp", i) - 0.5) * 0.6]; })} color={TECH.amber} size={0.16} />}
       {/* the close-up: sample, beam, spray and the pixel-array detector */}

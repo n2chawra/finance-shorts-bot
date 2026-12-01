@@ -6531,14 +6531,14 @@
         "start": {
           "sec": 0
         },
-        "sale": {
-          "word": "sale"
-        },
         "siemens": {
           "word": "Siemens"
         },
         "microscope": {
           "word": "microscope"
+        },
+        "sale": {
+          "word": "sale"
         },
         "early": {
           "word": "early"
@@ -6562,23 +6562,18 @@
         "camera": [
           {
             "sec": 0,
-            "size": "close",
+            "size": "wide",
             "on": "factory"
           },
           {
             "at": "cam_this",
-            "size": "close",
+            "size": "wide",
             "on": "factory",
             "move": "orbit"
           },
           {
-            "at": "sale",
-            "size": "close",
-            "on": "factory"
-          },
-          {
             "at": "siemens",
-            "size": "close",
+            "size": "wide",
             "on": "factory"
           },
           {
@@ -6589,7 +6584,7 @@
           },
           {
             "at": "microscope",
-            "size": "wide",
+            "size": "medium",
             "on": "factory",
             "move": "orbit"
           }
@@ -6660,17 +6655,17 @@
         "start": {
           "sec": 0
         },
-        "best": {
-          "word": "best"
-        },
-        "picometres": {
-          "word": "picometres"
-        },
         "neighbouring": {
           "word": "neighbouring"
         },
+        "best": {
+          "word": "best"
+        },
         "resolve": {
           "word": "resolve"
+        },
+        "picometres": {
+          "word": "picometres"
         },
         "smaller": {
           "word": "smaller"
@@ -6691,24 +6686,14 @@
         "camera": [
           {
             "sec": 0,
-            "size": "wide",
-            "on": "wide"
-          },
-          {
-            "at": "best",
-            "size": "wide",
+            "size": "close",
             "on": "atoms"
           },
           {
             "at": "cam_below",
-            "size": "wide",
+            "size": "close",
             "on": "atoms",
             "move": "orbit"
-          },
-          {
-            "at": "picometres",
-            "size": "wide",
-            "on": "atoms"
           },
           {
             "at": "cam_the",
@@ -6825,24 +6810,24 @@
         "camera": [
           {
             "sec": 0,
-            "size": "close",
+            "size": "wide",
             "on": "rig"
           },
           {
             "at": "cam_close",
-            "size": "close",
+            "size": "wide",
             "on": "rig",
             "move": "orbit"
           },
           {
             "at": "cam_the",
-            "size": "close",
+            "size": "wide",
             "on": "rig",
             "move": "orbit"
           },
           {
             "at": "limit",
-            "size": "close",
+            "size": "wide",
             "on": "rig"
           },
           {
@@ -6976,29 +6961,29 @@
         "camera": [
           {
             "sec": 0,
-            "size": "close",
+            "size": "wide",
             "on": "rig"
           },
           {
             "at": "cam_you",
-            "size": "close",
+            "size": "wide",
             "on": "rig",
             "move": "orbit"
           },
           {
             "at": "cam_lens",
-            "size": "close",
+            "size": "wide",
             "on": "rig",
             "move": "orbit"
           },
           {
             "at": "cornell",
-            "size": "close",
+            "size": "wide",
             "on": "rig"
           },
           {
             "at": "cam_david",
-            "size": "close",
+            "size": "wide",
             "on": "rig",
             "move": "orbit"
           },
@@ -7029,18 +7014,18 @@
         "moments": [
           {
             "at": "start",
+            "do": "sign",
+            "what": "the Cornell University sign glows on the lab wall, two researchers at the desk"
+          },
+          {
+            "at": "beat",
             "do": "rig",
             "what": "the lab's microscope hums"
           },
           {
-            "at": "beat",
-            "do": "ask",
-            "what": "a question mark over the lens"
-          },
-          {
             "at": "cornell",
-            "do": "sign",
-            "what": "a sign on the lab wall lights"
+            "do": "glowsign",
+            "what": "the sign brightens"
           },
           {
             "at": "team",
@@ -7064,18 +7049,6 @@
           "team at the monitors",
           "detector"
         ],
-        "labels": [
-          {
-            "at": "cornell",
-            "text": "Cornell",
-            "on": "rig"
-          }
-        ],
-        "sign": {
-          "text": "THE RECORD",
-          "at": "start",
-          "on": "sign"
-        },
         "tag": "recreation"
       }
     },
@@ -7732,29 +7705,29 @@
         "camera": [
           {
             "sec": 0,
-            "size": "close",
+            "size": "medium",
             "on": "image"
           },
           {
             "at": "published",
-            "size": "close",
+            "size": "medium",
             "on": "image"
           },
           {
             "at": "cam_image",
-            "size": "close",
+            "size": "medium",
             "on": "image",
             "move": "orbit"
           },
           {
             "at": "twice",
-            "size": "close",
+            "size": "medium",
             "on": "image",
             "move": "orbit"
           },
           {
             "at": "cam_their",
-            "size": "close",
+            "size": "medium",
             "on": "image",
             "move": "orbit"
           },
@@ -7766,7 +7739,7 @@
           },
           {
             "at": "record",
-            "size": "medium",
+            "size": "close",
             "on": "image"
           }
         ],
@@ -7885,23 +7858,23 @@
         "camera": [
           {
             "sec": 0,
-            "size": "medium",
+            "size": "close",
             "on": "wide"
           },
           {
             "at": "cam_the",
-            "size": "medium",
+            "size": "close",
             "on": "wide",
             "move": "orbit"
           },
           {
             "at": "blur",
-            "size": "medium",
+            "size": "close",
             "on": "atoms"
           },
           {
             "at": "cam_comes",
-            "size": "medium",
+            "size": "close",
             "on": "wide",
             "move": "orbit"
           },

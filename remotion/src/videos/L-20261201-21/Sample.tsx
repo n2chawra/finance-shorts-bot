@@ -43,7 +43,7 @@ const Sample: React.FC<SceneProps> = (p) => {
     atoms: { look: [AT[0], 1.0, 0], dir: [0.3, 0.25, 1], d: 4.0 },
     below: { look: [BE[0], 0.4, 0], dir: [0.45, 0.25, 1], d: 7 },
     screen: { look: [BE[0], -2.2, 0], dir: [0.3, 0.75, 1], d: 5.6 },
-    factory: { look: [FA[0] - 0.8, -1.4, 0], dir: [0.3, 0.25, 1], d: 7.5 },
+    factory: { look: [FA[0] - 0.6, -0.5, 0], dir: [0.25, 0.22, 1], d: 8.2 },
   };
   const pos = (on: string): V3 => on === "slice" ? [SL[0] + 0.9, 2.0, 0.4] : on === "grid" ? [GR[0] + 1.3, 1.0, 0.6] : on === "atoms" ? [hp[0] + 0.6, hp[1] + 0.8, 0.5]
     : on === "below" ? [BE[0] + 1.6, 2.6, 0.5] : on === "screen" ? [BE[0] + 1.8, -1.6, 0.8] : [FA[0] - 1.8, 4.0, 0.6];
@@ -123,7 +123,11 @@ const Sample: React.FC<SceneProps> = (p) => {
           </group>
           <Block size={[1.3, 0.8, 0.06]} radius={0.02} material={mat("brushed", "#c9a24a", { emissive: "#ffcf7a", emissiveIntensity: q(0.4 * k("plaque", 14)) })} position={[-2.3, -1.6, 0.6]} />
           <Counter fig={b.fig.year} caption="first for sale" at={[-2.3, -1.6, 0.66]} start={at("plaque", 0)} h={0.36} />
-          <FigLabel3D fig="SIEMENS" at={[0, -2.75, 1.25]} start={0} count={0} face="front" height={0.28} color="#2a1a0a" plate={false} />
+          <Block size={[3.0, 0.9, 0.1]} radius={0.02} material={mat("clay", "#a8885a")} position={[0, -2.45, 1.25]} />
+          <FigLabel3D fig="SIEMENS" at={[0, -2.45, 1.31]} start={0} count={0} face="front" height={0.5} color="#1a1008" plate={false} />
+          {[-5.5, 5.5].map((x) => <Block key={x} size={[0.35, 9, 0.35]} radius={0.02} material={mat("brushed", "#5a4a3a")} position={[x, 1.3, -2]} />)}
+          <Block size={[11.5, 0.35, 0.35]} radius={0.02} material={mat("brushed", "#5a4a3a")} position={[0, 5.6, -2]} />
+          {[[-4.2, -1.2], [4.2, -0.9], [-3.4, -1.8]].map(([x, z], i) => <Block key={i} size={[1.4, 1.2, 1.2]} radius={0.03} material={mat("clay", i % 2 ? "#8a6a44" : "#9a7a50")} position={[x!, -2.6, z!]} />)}
           {has("tag") && f >= at("tag") && <group position={[1.3, 0.6 + 0.05 * Math.sin(f * 0.15), 0.6]} rotation-z={0.2 * Math.sin(f * 0.1)}><Block size={[0.5, 0.3, 0.02]} radius={0.02} material={mat("white", "#f0e6cc")} /></group>}
         </group>
       )}

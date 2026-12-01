@@ -72,11 +72,26 @@ const Lattice: React.FC<SceneProps> = (p) => {
       )}
       {/* the measuring brackets: below the figure between two neighbours, and the whole gap */}
       {has("bracket") && f >= at("bracket") && (
-        <Bracket3D from={[pts[ci]![0] - 0.08, pts[ci]![1] + 0.45, pts[ci]![2] + 0.3]} to={[pts[ci]![0] + 0.08, pts[ci]![1] + 0.45, pts[ci]![2] + 0.3]}
-          start={at("bracket")} color={TECH.amber} px={54} />
+        <group position={[pts[ci]![0] + D / 2, pts[ci]![1] + 0.1, pts[ci]![2] + 0.25]} scale={Math.max(0.05, k("bracket", 12))}>
+          <Beam a={[-0.09, 0, 0]} b={[0.09, 0, 0]} r={0.022} color={TECH.amber} />
+          <Beam a={[-0.09, -0.12, 0]} b={[-0.09, 0.12, 0]} r={0.022} color={TECH.amber} />
+          <Beam a={[0.09, -0.12, 0]} b={[0.09, 0.12, 0]} r={0.022} color={TECH.amber} />
+          <Beam a={[0, 0.02, 0]} b={[0, 0.42, 0.05]} r={0.012} color={TECH.amber} />
+        </group>
       )}
-      {has("label") && f >= at("label") && b.fig.pm && <FigLabel3D fig={b.fig.pm} caption="picometres" at={[pts[ci]![0] + 0.1, pts[ci]![1] + 1.25, pts[ci]![2] + 0.3]} start={at("label")} count={18} px={110} />}
-      {has("gap") && f >= at("gap") && <Bracket3D from={[pts[ci]![0], pts[ci]![1] - 0.35, pts[ci]![2] + 0.3]} to={[pts[ci]![0] + D, pts[ci]![1] - 0.35, pts[ci]![2] + 0.3]} side={[0, -1, 0]} caption="atom to atom" start={at("gap")} color={TECH.cyan} px={44} />}
+      {has("label") && f >= at("label") && b.fig.pm && (
+        <group position={[pts[ci]![0] + D / 2, pts[ci]![1] + 0.82, pts[ci]![2] + 0.35]} rotation={[-0.35, 0.3, 0]}>
+          <Block size={[1.25, 0.72, 0.06]} radius={0.04} material={mat("clay", "#0b0f18", { roughness: 1 })} />
+          <FigLabel3D fig={b.fig.pm} caption="picometres" at={[0, 0.02, 0.05]} start={at("label")} count={18} face="front" height={0.3} plate={false} />
+        </group>
+      )}
+      {has("gap") && f >= at("gap") && (
+        <group position={[pts[ci]![0], pts[ci]![1] - 0.32, pts[ci]![2] + 0.25]}>
+          <Beam a={[0, 0, 0]} b={[D, 0, 0]} r={0.02} color={TECH.cyan} />
+          <Beam a={[0, -0.1, 0]} b={[0, 0.1, 0]} r={0.02} color={TECH.cyan} />
+          <Beam a={[D, -0.1, 0]} b={[D, 0.1, 0]} r={0.02} color={TECH.cyan} />
+        </group>
+      )}
       {/* the crystal becomes a slab of glass */}
       {slab > 0.02 && <Block size={[(nx - 1) * D + 0.6, top + 0.6, (nz - 1) * D + 0.6]} radius={0.05} position={[0, top / 2, 0]} material={mat("glass", "#bfe8ff", { opacity: q(0.2 + 0.4 * Math.max(slab, glassK)) })} />}
       {glassK > 0.02 && <mesh position={[0, top + 0.31, 0]} rotation-x={-Math.PI / 2} material={glow("#7fb4ff", q(0.25 * glassK))}><planeGeometry args={[(nx - 1) * D + 0.6, (nz - 1) * D + 0.6]} /></mesh>}
