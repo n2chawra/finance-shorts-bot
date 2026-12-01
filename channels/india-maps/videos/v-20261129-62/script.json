@@ -1,0 +1,779 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 30914,
+ "story": "every_state",
+ "shape": "timeline",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "ember",
+  "genre": "tanpura",
+  "key": "G",
+  "bpm": 102,
+  "look": {
+   "stage": "desert",
+   "header": "ribbon",
+   "holder": "box",
+   "entrance": "stamp"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "Udisa ya Odisha, aap kaunsa bolte ho? Comment",
+ "feed_id": "2026-11-25-renamed-states-keralam",
+ "facts": [
+  {
+   "label": "Year Kerala was renamed Keralam",
+   "value": 2026,
+   "unit": "year",
+   "as_of": "2026-08-12",
+   "source": "All India Radio News",
+   "url": "https://newsonair.gov.in/bill-altering-name-of-state-of-kerala-to-keralam-gets-nod-from-parliament/"
+  },
+  {
+   "label": "Year United Provinces became Uttar Pradesh",
+   "value": 1950,
+   "unit": "year",
+   "as_of": "2026-11-25",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_renamed_places_in_India",
+   "fixed": true
+  },
+  {
+   "label": "Year Madras State became Tamil Nadu",
+   "value": 1969,
+   "unit": "year",
+   "as_of": "2026-11-25",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_renamed_places_in_India",
+   "fixed": true
+  },
+  {
+   "label": "Year Mysore State became Karnataka",
+   "value": 1973,
+   "unit": "year",
+   "as_of": "2026-11-25",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_renamed_places_in_India",
+   "fixed": true
+  },
+  {
+   "label": "Year Orissa became Odisha",
+   "value": 2011,
+   "unit": "year",
+   "as_of": "2026-11-25",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_renamed_places_in_India",
+   "fixed": true
+  },
+  {
+   "label": "Year Uttaranchal became Uttarakhand",
+   "value": 2007,
+   "unit": "year",
+   "as_of": "2026-11-25",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_renamed_places_in_India",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "payoff",
+  "sec": 3.0,
+  "words": "Kerala ka *naya* naam?",
+  "figure": "{fact1}",
+  "tag": "Naam badle states",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame: Kerala's old name struck out on the map, a year board beside it"
+ },
+ "beats": [
+  {
+   "scene": "directed",
+   "speaker": "narrator",
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "केरल का नाम अब केरल नहीं है?",
+   "events": {
+    "kerala": {
+     "word": "केरल"
+    },
+    "naam": {
+     "word": "नाम"
+    },
+    "ab": {
+     "word": "अब"
+    },
+    "nahin": {
+     "word": "नहीं"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "the south-west tip of India, Kerala painted green between the Western Ghats and the sea",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "ab",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "kerala",
+      "what": "Kerala lifts off the sheet and its old name tag pulses"
+     },
+     {
+      "at": "naam",
+      "what": "the tag swings"
+     },
+     {
+      "at": "ab",
+      "what": "the camera pushes in on Kerala"
+     },
+     {
+      "at": "nahin",
+      "what": "a red line strikes through the old name"
+     }
+    ],
+    "things": [
+     "india map",
+     "kerala",
+     "old name tag",
+     "strike line"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "scribble",
+     "at": "nahin"
+    }
+   ]
+  },
+  {
+   "scene": "directed",
+   "speaker": "narrator",
+   "id": "up",
+   "role": "promise",
+   "transition": "match",
+   "say": "केरल अकेला नहीं। {fact2} में यूनाइटेड प्रोविंसेज़ बना उत्तर प्रदेश।",
+   "events": {
+    "akela": {
+     "word": "अकेला"
+    },
+    "main": {
+     "word": "में"
+    },
+    "united": {
+     "word": "यूनाइटेड"
+    },
+    "bana": {
+     "word": "बना"
+    },
+    "uttar": {
+     "word": "उत्तर"
+    },
+    "pradesh": {
+     "word": "प्रदेश।"
+    }
+   },
+   "params": {
+    "component": "UP",
+    "place": "the Gangetic plain in the north, Uttar Pradesh",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "bana",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "akela",
+      "what": "the camera sweeps north from Kerala, Kerala staying lit"
+     },
+     {
+      "at": "main",
+      "what": "a year board drops onto the north"
+     },
+     {
+      "at": "united",
+      "what": "the old name tag pops and Uttar Pradesh paints in"
+     },
+     {
+      "at": "bana",
+      "what": "a red line strikes the old name"
+     },
+     {
+      "at": "uttar",
+      "what": "Uttar Pradesh lifts off the sheet"
+     },
+     {
+      "at": "pradesh",
+      "what": "the new name tag stamps on"
+     }
+    ],
+    "things": [
+     "kerala",
+     "uttar pradesh",
+     "year board",
+     "old name tag",
+     "strike line",
+     "new name tag"
+    ],
+    "fig": {
+     "year": "{fact2}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "main"
+    }
+   ]
+  },
+  {
+   "scene": "directed",
+   "speaker": "narrator",
+   "id": "tn",
+   "role": "build",
+   "transition": "match",
+   "say": "{fact3} में मद्रास स्टेट बना तमिलनाडु।",
+   "events": {
+    "main": {
+     "word": "में"
+    },
+    "madras": {
+     "word": "मद्रास"
+    },
+    "state": {
+     "word": "स्टेट"
+    },
+    "bana": {
+     "word": "बना"
+    },
+    "tn": {
+     "word": "तमिलनाडु।"
+    }
+   },
+   "params": {
+    "component": "TN",
+    "place": "the south-east coast, Tamil Nadu on the Bay of Bengal",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "bana",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "main",
+      "what": "the camera glides south and a year board drops"
+     },
+     {
+      "at": "madras",
+      "what": "the old name tag pops on the south-east"
+     },
+     {
+      "at": "state",
+      "what": "the tag pulses"
+     },
+     {
+      "at": "bana",
+      "what": "a red line strikes the old name"
+     },
+     {
+      "at": "tn",
+      "what": "Tamil Nadu paints in and its new tag stamps on"
+     }
+    ],
+    "things": [
+     "tamil nadu",
+     "year board",
+     "old name tag",
+     "strike line",
+     "new name tag"
+    ],
+    "fig": {
+     "year": "{fact3}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "main"
+    }
+   ]
+  },
+  {
+   "scene": "directed",
+   "speaker": "narrator",
+   "id": "ka",
+   "role": "build",
+   "transition": "match",
+   "say": "{fact4} में मैसूर स्टेट बना कर्नाटक।",
+   "events": {
+    "main": {
+     "word": "में"
+    },
+    "mysore": {
+     "word": "मैसूर"
+    },
+    "state": {
+     "word": "स्टेट"
+    },
+    "bana": {
+     "word": "बना"
+    },
+    "ka": {
+     "word": "कर्नाटक।"
+    }
+   },
+   "params": {
+    "component": "KA",
+    "place": "the Deccan plateau, Karnataka next door",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "ka",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "main",
+      "what": "the camera slides west to the Deccan and a year board drops"
+     },
+     {
+      "at": "mysore",
+      "what": "the old name tag pops"
+     },
+     {
+      "at": "state",
+      "what": "the tag pulses"
+     },
+     {
+      "at": "bana",
+      "what": "a red line strikes the old name"
+     },
+     {
+      "at": "ka",
+      "what": "Karnataka paints in and its new tag stamps on"
+     }
+    ],
+    "things": [
+     "karnataka",
+     "year board",
+     "old name tag",
+     "strike line",
+     "new name tag"
+    ],
+    "fig": {
+     "year": "{fact4}"
+    }
+   },
+   "sfx": []
+  },
+  {
+   "scene": "directed",
+   "speaker": "narrator",
+   "id": "uk",
+   "role": "build",
+   "transition": "match",
+   "say": "{fact6} में उत्तरांचल बना उत्तराखंड। पर ये भी आखिरी नहीं।",
+   "events": {
+    "main": {
+     "word": "में"
+    },
+    "uttaranchal": {
+     "word": "उत्तरांचल"
+    },
+    "bana": {
+     "word": "बना"
+    },
+    "uk": {
+     "word": "उत्तराखंड।"
+    },
+    "bhi": {
+     "word": "भी"
+    },
+    "aakhri": {
+     "word": "आखिरी"
+    }
+   },
+   "params": {
+    "component": "UK",
+    "place": "the Himalayas in the north, Uttarakhand",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "uk",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "main",
+      "what": "the camera rises north to the mountains and a year board drops"
+     },
+     {
+      "at": "uttaranchal",
+      "what": "the old name tag pops"
+     },
+     {
+      "at": "bana",
+      "what": "a red line strikes the old name"
+     },
+     {
+      "at": "uk",
+      "what": "Uttarakhand paints in and its new tag stamps on"
+     },
+     {
+      "at": "bhi",
+      "what": "the camera drifts on past the mountains"
+     },
+     {
+      "at": "aakhri",
+      "what": "the new name tag shakes and a small question mark pops beside it"
+     }
+    ],
+    "things": [
+     "uttarakhand",
+     "himalayas",
+     "year board",
+     "old name tag",
+     "new name tag"
+    ],
+    "fig": {
+     "year": "{fact6}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "main"
+    }
+   ]
+  },
+  {
+   "scene": "directed",
+   "speaker": "narrator",
+   "id": "od",
+   "role": "build",
+   "transition": "match",
+   "say": "{fact5} में उड़ीसा बना ओडिशा।",
+   "events": {
+    "main": {
+     "word": "में"
+    },
+    "udisa": {
+     "word": "उड़ीसा"
+    },
+    "bana": {
+     "word": "बना"
+    },
+    "od": {
+     "word": "ओडिशा।"
+    }
+   },
+   "params": {
+    "component": "OD",
+    "place": "the east coast, Odisha",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "od",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "main",
+      "what": "the camera swings south-east to the coast and a year board drops"
+     },
+     {
+      "at": "udisa",
+      "what": "the old name tag pops"
+     },
+     {
+      "at": "bana",
+      "what": "a red line strikes the old name"
+     },
+     {
+      "at": "od",
+      "what": "Odisha paints in and its new tag stamps on"
+     }
+    ],
+    "things": [
+     "odisha",
+     "east coast",
+     "year board",
+     "old name tag",
+     "new name tag"
+    ],
+    "fig": {
+     "year": "{fact5}"
+    }
+   },
+   "sfx": []
+  },
+  {
+   "scene": "directed",
+   "speaker": "narrator",
+   "id": "turn",
+   "role": "turn",
+   "transition": "match",
+   "say": "पर सबसे नया नाम किसका है?",
+   "events": {
+    "par": {
+     "word": "पर"
+    },
+    "sabse": {
+     "word": "सबसे"
+    },
+    "naya": {
+     "word": "नया"
+    },
+    "kiska": {
+     "word": "किसका"
+    }
+   },
+   "params": {
+    "component": "Turn",
+    "place": "all of India with the renamed states lit",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "kiska",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "par",
+      "what": "the camera pulls back over all of India"
+     },
+     {
+      "at": "sabse",
+      "what": "the five renamed states pulse one after another"
+     },
+     {
+      "at": "naya",
+      "what": "a question mark drops over the map"
+     },
+     {
+      "at": "kiska",
+      "what": "the south-west tip starts to glow"
+     }
+    ],
+    "things": [
+     "india map",
+     "renamed states",
+     "question mark"
+    ],
+    "fig": {}
+   },
+   "sfx": []
+  },
+  {
+   "scene": "directed",
+   "speaker": "narrator",
+   "id": "payoff",
+   "role": "payoff",
+   "transition": "match",
+   "say": "{fact1} में संसद ने केरल का नाम बदला, केरलम!",
+   "events": {
+    "main": {
+     "word": "में"
+    },
+    "sansad": {
+     "word": "संसद"
+    },
+    "kerala": {
+     "word": "केरल"
+    },
+    "naam": {
+     "word": "नाम"
+    },
+    "badla": {
+     "word": "बदला,"
+    },
+    "keralam": {
+     "word": "केरलम!"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": "Kerala at the south-west tip, renamed",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "keralam",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "main",
+      "what": "the camera dives to Kerala and a big year board drops with a low hit"
+     },
+     {
+      "at": "sansad",
+      "what": "a seal reading संसद stamps beside the board"
+     },
+     {
+      "at": "kerala",
+      "what": "the old name tag pops on Kerala"
+     },
+     {
+      "at": "naam",
+      "what": "the tag pulses"
+     },
+     {
+      "at": "badla",
+      "what": "a red line strikes the old name"
+     },
+     {
+      "at": "keralam",
+      "what": "Kerala paints bright pink and the new name stamps on big"
+     }
+    ],
+    "things": [
+     "kerala",
+     "year board",
+     "stamp seal",
+     "old name tag",
+     "new name tag"
+    ],
+    "fig": {
+     "year": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "keralam"
+    }
+   ]
+  },
+  {
+   "scene": "directed",
+   "speaker": "narrator",
+   "id": "loop",
+   "role": "loop",
+   "transition": "match",
+   "say": "उड़ीसा या ओडिशा, आप कौन-सा बोलते हैं? कमेंट कीजिए। और याद रखिए,",
+   "events": {
+    "udisa": {
+     "word": "उड़ीसा"
+    },
+    "odisha": {
+     "word": "ओडिशा,"
+    },
+    "kaunsa": {
+     "word": "कौन-सा"
+    },
+    "bolte": {
+     "word": "बोलते"
+    },
+    "comment": {
+     "word": "कमेंट"
+    },
+    "yaad": {
+     "word": "याद"
+    },
+    "rakhiye": {
+     "word": "रखिए,"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "all of India with every renamed state, then back to the south-west tip",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "yaad",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "udisa",
+      "what": "all of India, Odisha's old name tag pops"
+     },
+     {
+      "at": "odisha",
+      "what": "Odisha's new name tag pops under it and the old one is struck"
+     },
+     {
+      "at": "kaunsa",
+      "what": "the renamed states lift together"
+     },
+     {
+      "at": "bolte",
+      "what": "a question mark pops between the two Odisha tags"
+     },
+     {
+      "at": "comment",
+      "what": "a comment bubble pops"
+     },
+     {
+      "at": "yaad",
+      "what": "the camera heads back to the south-west tip"
+     },
+     {
+      "at": "rakhiye",
+      "what": "Kerala's tag pulses as the hook opens"
+     }
+    ],
+    "things": [
+     "india map",
+     "renamed states",
+     "name tags",
+     "comment bubble",
+     "kerala"
+    ],
+    "fig": {}
+   },
+   "sfx": []
+  }
+ ],
+ "narrator": "hm_omega"
+}

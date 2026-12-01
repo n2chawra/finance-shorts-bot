@@ -1,0 +1,959 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 38461,
+ "story": "zoom_inside",
+ "shape": "parts-then-proof",
+ "currency": "USD",
+ "style": {
+  "palette": "forest",
+  "genre": "datahall",
+  "key": "C",
+  "bpm": 62,
+  "look": {
+   "stage": "office",
+   "header": "ribbon",
+   "holder": "phone",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "45-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "myth",
+ "cta": "Camera or fingerprint reader: which should we open next?",
+ "feed_id": "2026-11-18-zoom-face-id-dots",
+ "facts": [
+  {
+   "label": "Invisible infrared dots Face ID projects onto your face, more than",
+   "value": 30000,
+   "unit": "count",
+   "as_of": "2017-09-12",
+   "source": "Apple Newsroom",
+   "url": "https://www.apple.com/newsroom/2017/09/the-future-is-here-iphone-x/"
+  },
+  {
+   "label": "Neural engine operations per second on the iPhone X chip, up to",
+   "value": 600,
+   "unit": "count_billion",
+   "as_of": "2017-09-12",
+   "source": "Apple Newsroom",
+   "url": "https://www.apple.com/newsroom/2017/09/the-future-is-here-iphone-x/"
+  },
+  {
+   "label": "Chance a random person unlocks it with one enrolled appearance: less than 1 in",
+   "value": 1000000,
+   "unit": "count",
+   "as_of": "2026-11-18",
+   "source": "Apple Support",
+   "url": "https://support.apple.com/en-us/102381"
+  }
+ ],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "camera",
+  "sec": 3.5,
+  "words": "Dots on your *face*?",
+  "figure": "",
+  "tag": "Face ID",
+  "angle": "question",
+  "who": "none",
+  "unique": "no market search or comparable cover set for this topic in the repo (renderer.thumbs refs found none); the playbook's 'object cut open with its inside lit' pattern: the face covered in coloured depth dots beside the opened notch"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "Apple's iPhone fires invisible dots at your face.",
+   "events": {
+    "apple's": {
+     "word": "Apple's"
+    },
+    "iphone": {
+     "word": "iPhone"
+    },
+    "fires": {
+     "word": "fires"
+    },
+    "invisible": {
+     "word": "invisible"
+    },
+    "dots": {
+     "word": "dots"
+    },
+    "face": {
+     "word": "face"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": [
+     "a dark room, an iPhone held up facing a clay face, a cone of faint red dots between them"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "dots",
+      "size": "wide"
+     },
+     {
+      "at": "face",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "apple's",
+      "what": "Apple's logo over the dark room, the iPhone upright in front of the face"
+     },
+     {
+      "at": "iphone",
+      "what": "the iPhone's notch glows"
+     },
+     {
+      "at": "fires",
+      "what": "a cone of faint red dots sprays out of the notch"
+     },
+     {
+      "at": "invisible",
+      "what": "the dots dim to a ghostly glow, labelled 'infrared'"
+     },
+     {
+      "at": "dots",
+      "what": "the camera pulls back to show the dots landing across the face"
+     },
+     {
+      "at": "face",
+      "what": "the face lights up dot by dot"
+     }
+    ],
+    "things": [
+     "Apple logo",
+     "iPhone",
+     "clay face",
+     "cone of infrared dots"
+    ],
+    "fig": {},
+    "shows": "a cone of red dots leaves the iPhone's notch and lands across the face, lighting it dot by dot"
+   }
+  },
+  {
+   "id": "notch",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "cut",
+   "say": "In the notch, a dot projector sprays them, while a flood light washes your face in infrared you can't see.",
+   "events": {
+    "notch": {
+     "word": "notch"
+    },
+    "dot": {
+     "word": "dot"
+    },
+    "projector": {
+     "word": "projector"
+    },
+    "sprays": {
+     "word": "sprays"
+    },
+    "flood": {
+     "word": "flood"
+    },
+    "light": {
+     "word": "light"
+    },
+    "washes": {
+     "word": "washes"
+    },
+    "infrared": {
+     "word": "infrared"
+    },
+    "see": {
+     "word": "see"
+    }
+   },
+   "params": {
+    "component": "Notch",
+    "place": [
+     "the top of the iPhone, its notch pulled open in an exploded view"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "flood",
+      "size": "medium"
+     },
+     {
+      "at": "see",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "notch",
+      "what": "the camera dives to the notch and its parts lift out, exploded"
+     },
+     {
+      "at": "dot",
+      "what": "the dot projector glows, labelled"
+     },
+     {
+      "at": "sprays",
+      "what": "a fan of dots shoots from it"
+     },
+     {
+      "at": "flood",
+      "what": "the flood illuminator lights up, labelled"
+     },
+     {
+      "at": "washes",
+      "what": "a soft wave of light rolls out from it over the face"
+     },
+     {
+      "at": "infrared",
+      "what": "the wave turns a dim red, tagged 'infrared'"
+     },
+     {
+      "at": "see",
+      "what": "the light fades from view, the parts still glowing"
+     }
+    ],
+    "things": [
+     "iPhone notch",
+     "dot projector",
+     "flood illuminator",
+     "infrared camera",
+     "speaker grille"
+    ],
+    "fig": {},
+    "shows": "the dot projector fires a fan of dots and the flood light sends a soft red wave out of the opened notch"
+   }
+  },
+  {
+   "id": "camera",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "An infrared camera photographs the dots, and where each one lands shows how close that patch of skin is.",
+   "events": {
+    "infrared": {
+     "word": "infrared"
+    },
+    "camera": {
+     "word": "camera"
+    },
+    "photographs": {
+     "word": "photographs"
+    },
+    "dots": {
+     "word": "dots"
+    },
+    "lands": {
+     "word": "lands"
+    },
+    "close": {
+     "word": "close"
+    },
+    "patch": {
+     "word": "patch"
+    },
+    "skin": {
+     "word": "skin"
+    }
+   },
+   "params": {
+    "component": "Camera",
+    "place": [
+     "beside the face, the dots seen side-on",
+     "the infrared camera's view of the dots"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "photographs",
+      "size": "close"
+     },
+     {
+      "at": "lands",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "infrared",
+      "what": "the infrared camera in the notch lights, labelled"
+     },
+     {
+      "at": "camera",
+      "what": "its lens flashes"
+     },
+     {
+      "at": "photographs",
+      "what": "cut to its view: a grid of dots over the face's shape"
+     },
+     {
+      "at": "dots",
+      "what": "the dots in the photo sharpen"
+     },
+     {
+      "at": "lands",
+      "what": "the camera swings to the side: dots on the nose sit nearer than dots on the cheeks"
+     },
+     {
+      "at": "close",
+      "what": "the nearest dots on the nose turn amber"
+     },
+     {
+      "at": "patch",
+      "what": "a depth bracket appears between nose and cheek"
+     },
+     {
+      "at": "skin",
+      "what": "the far dots on the cheeks turn violet"
+     }
+    ],
+    "things": [
+     "infrared camera",
+     "dot photo",
+     "face side view",
+     "depth bracket"
+    ],
+    "fig": {},
+    "shows": "the camera's view shows the dot grid; from the side, the dots on the nose land nearer than those on the cheeks and are coloured by distance"
+   }
+  },
+  {
+   "id": "chip",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So how does it know it's you? The dots become a depth map, and the chip's neural engine turns it and an infrared photo into a math model of your face.",
+   "events": {
+    "how": {
+     "word": "how"
+    },
+    "know": {
+     "word": "know"
+    },
+    "you": {
+     "word": "you"
+    },
+    "dots": {
+     "word": "dots"
+    },
+    "depth": {
+     "word": "depth"
+    },
+    "map": {
+     "word": "map"
+    },
+    "chip's": {
+     "word": "chip's"
+    },
+    "neural": {
+     "word": "neural"
+    },
+    "engine": {
+     "word": "engine"
+    },
+    "turns": {
+     "word": "turns"
+    },
+    "photo": {
+     "word": "photo"
+    },
+    "model": {
+     "word": "model"
+    },
+    "face": {
+     "word": "face"
+    },
+    "become": {
+     "word": "become"
+    },
+    "infrared": {
+     "word": "infrared"
+    },
+    "math": {
+     "word": "math"
+    }
+   },
+   "params": {
+    "component": "Chip",
+    "place": [
+     "the face, its dots joining into a depth map",
+     "the iPhone's chip on its logic board"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "chip's",
+      "size": "close"
+     },
+     {
+      "at": "model",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "how",
+      "what": "the dots glow on the face"
+     },
+     {
+      "at": "know",
+      "what": "the camera drifts across the dotted face"
+     },
+     {
+      "at": "you",
+      "what": "the dots pulse once"
+     },
+     {
+      "at": "dots",
+      "what": "lines join the dots"
+     },
+     {
+      "at": "become",
+      "what": "the joined dots brighten"
+     },
+     {
+      "at": "depth",
+      "what": "they become a wire depth map of the face, coloured near to far"
+     },
+     {
+      "at": "map",
+      "what": "the depth map lifts off the face"
+     },
+     {
+      "at": "chip's",
+      "what": "cut to the chip on its board, labelled"
+     },
+     {
+      "at": "neural",
+      "what": "the neural engine block on the die lights"
+     },
+     {
+      "at": "engine",
+      "what": "its cores flicker in rows"
+     },
+     {
+      "at": "turns",
+      "what": "the depth map shrinks into the engine"
+     },
+     {
+      "at": "infrared",
+      "what": "the photo card glows red"
+     },
+     {
+      "at": "photo",
+      "what": "an infrared photo card slides in beside it"
+     },
+     {
+      "at": "math",
+      "what": "the first points of the model light"
+     },
+     {
+      "at": "model",
+      "what": "a lattice of glowing points rises out of the engine, labelled 'math model'"
+     },
+     {
+      "at": "face",
+      "what": "the lattice settles in the shape of the face"
+     }
+    ],
+    "things": [
+     "face dots",
+     "wire depth map",
+     "iPhone chip",
+     "neural engine",
+     "infrared photo card",
+     "math model lattice"
+    ],
+    "fig": {},
+    "shows": "the dots join into a wire depth map, which shrinks into the chip's neural engine with an infrared photo card, and a lattice of points shaped like the face rises out"
+   }
+  },
+  {
+   "id": "speed",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "On the first Face ID iPhone, it could run up to {fact2} operations a second.",
+   "events": {
+    "first": {
+     "word": "first"
+    },
+    "face": {
+     "word": "Face"
+    },
+    "iphone": {
+     "word": "iPhone"
+    },
+    "run": {
+     "word": "run"
+    },
+    "operations": {
+     "word": "operations"
+    },
+    "second": {
+     "word": "second"
+    },
+    "could": {
+     "word": "could"
+    },
+    "up": {
+     "word": "up"
+    }
+   },
+   "params": {
+    "component": "Speed",
+    "place": [
+     "the neural engine's cores up close, a counter on the die"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "run",
+      "size": "extreme"
+     },
+     {
+      "at": "second",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "first",
+      "what": "a tag writes on the chip: iPhone X, the first with Face ID"
+     },
+     {
+      "at": "face",
+      "what": "the cores light row by row"
+     },
+     {
+      "at": "iphone",
+      "what": "the rows start to race"
+     },
+     {
+      "at": "could",
+      "what": "the camera circles the engine"
+     },
+     {
+      "at": "run",
+      "what": "the counter on the die starts climbing"
+     },
+     {
+      "at": "up",
+      "what": "the counter's plate pops up over the cores"
+     },
+     {
+      "at": "operations",
+      "what": "the cores blur with speed as the counter climbs"
+     },
+     {
+      "at": "second",
+      "what": "the counter lands on the figure, 'a second' lights"
+     }
+    ],
+    "things": [
+     "neural engine cores",
+     "op counter",
+     "year tag"
+    ],
+    "fig": {
+     "ops": "{fact2}"
+    }
+   }
+  },
+  {
+   "id": "check",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Then it checks that model against the one it saved when you set it up.",
+   "events": {
+    "checks": {
+     "word": "checks"
+    },
+    "model": {
+     "word": "model"
+    },
+    "against": {
+     "word": "against"
+    },
+    "saved": {
+     "word": "saved"
+    },
+    "set": {
+     "word": "set"
+    }
+   },
+   "params": {
+    "component": "Check",
+    "place": [
+     "a dark vault inside the chip, the saved face map on a plinth"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "against",
+      "size": "close"
+     },
+     {
+      "at": "set",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "checks",
+      "what": "the new face model glides into the vault"
+     },
+     {
+      "at": "model",
+      "what": "it is labelled 'now'"
+     },
+     {
+      "at": "against",
+      "what": "the saved model on the plinth lights up, labelled 'saved'"
+     },
+     {
+      "at": "saved",
+      "what": "the two models slide together and overlap"
+     },
+     {
+      "at": "set",
+      "what": "matching points flash green and a padlock on the screen springs open"
+     }
+    ],
+    "things": [
+     "new face model",
+     "saved face model",
+     "plinth",
+     "padlock"
+    ],
+    "fig": {},
+    "shows": "the new face model slides onto the saved one, their matching points flash green and the padlock springs open"
+   }
+  },
+  {
+   "id": "odds",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "cut",
+   "say": "Could a random stranger fool it? The odds are less than one in {fact3}.",
+   "events": {
+    "could": {
+     "word": "Could"
+    },
+    "random": {
+     "word": "random"
+    },
+    "stranger": {
+     "word": "stranger"
+    },
+    "fool": {
+     "word": "fool"
+    },
+    "odds": {
+     "word": "odds"
+    },
+    "less": {
+     "word": "less"
+    },
+    "than": {
+     "word": "than"
+    },
+    "in": {
+     "word": "in"
+    }
+   },
+   "params": {
+    "component": "Odds",
+    "place": [
+     "a long line of clay faces queuing in front of the iPhone"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "stranger",
+      "size": "medium"
+     },
+     {
+      "at": "odds",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "could",
+      "what": "a long line of different clay faces stretches back into the dark"
+     },
+     {
+      "at": "random",
+      "what": "the faces in the queue shift, each one different"
+     },
+     {
+      "at": "stranger",
+      "what": "one steps up and the dots sweep it"
+     },
+     {
+      "at": "fool",
+      "what": "a red cross, the screen stays locked"
+     },
+     {
+      "at": "odds",
+      "what": "the next steps up and is crossed out too, the odds plate over the line appears"
+     },
+     {
+      "at": "less",
+      "what": "the odds plate lands on its figure"
+     },
+     {
+      "at": "than",
+      "what": "the odds plate's caption writes on"
+     },
+     {
+      "at": "in",
+      "what": "the plate's count races up"
+     }
+    ],
+    "things": [
+     "queue of clay faces",
+     "iPhone",
+     "red crosses",
+     "odds plate"
+    ],
+    "fig": {
+     "odds": "{fact3}"
+    },
+    "shows": "faces from the queue step up one at a time, the dots sweep each one, and each gets a red cross while the phone stays locked"
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "On iPhone X, Apple says that takes more than {fact1} dots, every time you glance down.",
+   "events": {
+    "iphone": {
+     "word": "iPhone"
+    },
+    "apple": {
+     "word": "Apple"
+    },
+    "says": {
+     "word": "says"
+    },
+    "takes": {
+     "word": "takes"
+    },
+    "more": {
+     "word": "more"
+    },
+    "dots": {
+     "word": "dots"
+    },
+    "every": {
+     "word": "every"
+    },
+    "time": {
+     "word": "time"
+    },
+    "glance": {
+     "word": "glance"
+    },
+    "down": {
+     "word": "down"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": [
+     "your face from the iPhone's side, covered in glowing dots"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "more",
+      "size": "medium"
+     },
+     {
+      "at": "glance",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "iphone",
+      "what": "the iPhone faces you again"
+     },
+     {
+      "at": "apple",
+      "what": "the notch sprays dots again"
+     },
+     {
+      "at": "says",
+      "what": "the dots start landing on the face"
+     },
+     {
+      "at": "takes",
+      "what": "a counter beside the phone starts climbing"
+     },
+     {
+      "at": "more",
+      "what": "the dots fill the face as the counter climbs"
+     },
+     {
+      "at": "dots",
+      "what": "the counter climbs past each thousand"
+     },
+     {
+      "at": "every",
+      "what": "the face is covered in dots"
+     },
+     {
+      "at": "time",
+      "what": "the dots pulse"
+     },
+     {
+      "at": "glance",
+      "what": "the camera pulls back as the face tips down to the phone"
+     },
+     {
+      "at": "down",
+      "what": "the dots fade and the screen unlocks"
+     }
+    ],
+    "things": [
+     "iPhone",
+     "clay face",
+     "dot counter",
+     "glowing dots"
+    ],
+    "fig": {
+     "dots": "{fact1}"
+    },
+    "shows": "the notch sprays dots that cover the face while the counter on the screen climbs with them"
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "Camera or fingerprint reader next? Now look at your iPhone.",
+   "events": {
+    "camera": {
+     "word": "Camera"
+    },
+    "fingerprint": {
+     "word": "fingerprint"
+    },
+    "reader": {
+     "word": "reader"
+    },
+    "next": {
+     "word": "next"
+    },
+    "now": {
+     "word": "Now"
+    },
+    "look": {
+     "word": "look"
+    },
+    "iphone": {
+     "word": "iPhone"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": [
+     "the dark room again, the iPhone held up in front of the face"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "now",
+      "size": "medium"
+     },
+     {
+      "at": "iphone",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "camera",
+      "what": "a camera lens glows on the left"
+     },
+     {
+      "at": "fingerprint",
+      "what": "a fingerprint reader ring glows on the right"
+     },
+     {
+      "at": "reader",
+      "what": "its ring pulses"
+     },
+     {
+      "at": "next",
+      "what": "both fade"
+     },
+     {
+      "at": "now",
+      "what": "the camera glides back to the iPhone and the face"
+     },
+     {
+      "at": "look",
+      "what": "the notch glows"
+     },
+     {
+      "at": "iphone",
+      "what": "the first dots spray out, as in the first frame"
+     }
+    ],
+    "things": [
+     "camera lens",
+     "fingerprint reader",
+     "iPhone",
+     "clay face"
+    ],
+    "fig": {}
+   }
+  }
+ ],
+ "narrator": "am_michael"
+}

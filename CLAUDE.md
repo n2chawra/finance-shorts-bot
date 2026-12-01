@@ -116,7 +116,10 @@ next run. Two earlier channels were removed this way on 2026-11-23.
 - **Demand first**: every video tells a format people already watch in the millions in that niche
   (`channels/<slug>/research/formats.json`, `generator/formats.py`), named in the plan's `story` with a
   reference video in `demand`, arranged in a shape from `research/shapes.json` (`generator/shapes.py`).
-  News is never a reason to make a video on its own.
+  News is never a reason to make a video on its own. **Never a crowded story** (owner, 2026-11-28): demand proves the
+  format, not that the story is still open; `saturation.yml` (`workers/saturation.ts`, nightly 02:17 IST) counts
+  each open topic's same-story videos of the last 7 and 30 days into `channels/<slug>/research/saturation.json`,
+  and `check-plan` refuses a crowded one (`generator/saturation.py`).
 - **Never a gap.** Each channel makes its `dailyVideoTarget` Shorts a day and every ready one goes out
   in its upload slots; one long video per slot on its long days. Each format fills from its own queue,
   so a missing long video never costs a Short its slot. A long topic never needs one of our Shorts
@@ -225,7 +228,7 @@ to, and the camera. `renderer/timeline/build.py` computes the `maths`, speaks ea
 | Ids | `v-YYYYMMDD-NN` (blocks per channel, `config/id-blocks.json`) | `L-YYYYMMDD-NN` |
 | State | `python -m generator.run state --channel <slug>` | `... state --format long --channel <slug>` |
 
-**Promo Shorts** (owner, 2026-11-25; Disaster Desk): a channel with `channel.json` `cadence.promoOnly` makes every
+**Promo Shorts** (owner, 2026-11-25; Disaster Desk used it until 2026-11-29, no channel now): a channel with `channel.json` `cadence.promoOnly` makes every
 Short a promo of one of its long videos (`cadence.promoShortPerLong`, 2 there): `state.promo.targets`, the plan's
 `promo_of` and the long's `topic.feed_id` (`generator/promo.py`, checked by check-plan); the publisher sends a promo
 only once its long is on YouTube, newest long first, with the long's link in the description, and asks the owner to

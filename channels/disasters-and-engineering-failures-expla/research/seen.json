@@ -1,14 +1,16 @@
 {
   "claudeCode": {
     "latest": "2.1.332",
-    "checked": "2026-11-27",
+    "checked": "2026-11-29",
     "notes": [
       "2.1.330: WebFetch no longer freezes or returns empty on some pages; built-in chart mod; Enterprise sign-in. Nothing to change in the pipeline (read by tonight's geography research run, not fetched again to keep the run lean).",
       "2026-11-23: still 2.1.330 (30-day scheduled tasks, subagent and WebFetch fixes); nothing for the pipeline.",
       "2026-11-24: still 2.1.330 (raw CHANGELOG.md read); nothing for the pipeline.",
       "2026-11-25: 2.1.331 retries a turn or subagent that went silent while thinking in cloud sessions (fewer failed routine runs) and fixes PushNotification in scheduled runs; nothing to change in the pipeline.",
       "2026-11-26: 2.1.332 (skills served by MCP servers, beta; a PreSkillShellCommand hook; scheduled tasks renamed 'cloud scheduled tasks' in the UI). Read by tonight's other research runs, not fetched again. Nothing for the pipeline.",
-      "2026-11-27: still 2.1.332 (raw CHANGELOG.md read); nothing for the pipeline."
+      "2026-11-27: still 2.1.332 (raw CHANGELOG.md read); nothing for the pipeline.",
+      "2026-11-28: still 2.1.332 (raw CHANGELOG.md read); nothing for the pipeline.",
+      "2026-11-29: still 2.1.332 (read by tonight's other research runs, not fetched again); nothing for the pipeline."
     ]
   },
   "sources": {
@@ -18,7 +20,12 @@
     "ntsb-press": "www-s.ntsb.gov press releases fetch fine with the figures; the UNT web archive of old NTSB summaries comes back empty, seen 2026-11-23",
     "yt-watch": "youtube.com/watch pages redirect to a captcha after a few fetches; the results page (ytInitialData), oembed (channel) and the channel page (subscribers) still work, seen 2026-11-24",
     "cpsc-pdf": "cpsc.gov letter PDFs come back as binary in WebFetch; pdftotext on the saved file reads them, seen 2026-11-24",
-    "wsdot-tnb": "wsdot.wa.gov/tnbhistory pages fetch fine (the old connections3.htm path is 404), seen 2026-11-24"
+    "wsdot-tnb": "wsdot.wa.gov/tnbhistory pages fetch fine (the old connections3.htm path is 404), seen 2026-11-24",
+    "youtube-watch": "youtube.com watch pages still return a bare footer to fetch (no title, views or subscribers), seen 2026-11-28",
+    "yt-repost-update": "1 Oct 2026 TeamYouTube post 'Prioritizing original content on Shorts': less reach for channels re-uploading others' videos; self-cut promos of own long videos not addressed (ppc.land), seen 2026-11-28",
+    "yt-ai-labels": "May 2026: one AI label for photorealistic synthetic content, shown as an overlay bottom-left on Shorts; auto-applied when undisclosed; no effect on reach or monetisation (blog.youtube), seen 2026-11-28",
+    "ypp-2027": "From 1 Feb 2027 new YPP applicants need 8,000 watch hours or a higher Shorts-views bar (outlets differ: 10M vs 20M in 90 days); existing partners unaffected (tubefilter, metricool), seen 2026-11-28",
+    "yt-oembed": "youtube.com/oembed returns title and channel (no views) while watch pages hit a captcha; i.ytimg.com thumbnails fetch fine, seen 2026-11-29"
   },
   "references": [
     "4kkNl2yl1Lw",
@@ -46,13 +53,18 @@
       "Inside Decoded",
       "Trace the Failure",
       "Major Disasters"
+    ],
+    "2026-11-29": [
+      "Fatal Chain",
+      "Last Altitude"
     ]
   },
   "watch": {
-    "ERA27MA026": "Learjet 60 N722BD, Greenacres FL, 1 Nov 2026: checked 2026-11-25: still no preliminary (last NTSB update 9 Nov, CVR at the lab). This week's 'Look outside' Shorts (CauseFrame 470K on 2.8K, khoj 171K and 146K on 486) quote the crew's radio, not an NTSB finding; event is 24 days old, outside the 14-day fast lane. Make the follow-up when the preliminary lands (~1 Dec).",
+    "ERA27MA026": "Learjet 60 N722BD, Greenacres FL, 1 Nov 2026: checked 2026-11-29: still no preliminary (last NTSB update 9 Nov, CVR at the lab). Follow-up long video when the preliminary lands.",
     "DCA27MM003": "Atlantic Asphalt / American Heritage, New Orleans, 13 Nov 2026: preliminary report due; 2026-11-25: one Short at 15K (Cutaway, 49 subs), no 100K video; our Short v-20261122-41 is out; not worth a long video",
     "urda-2026-10-28": "Spain Urda collision: open court case and CIAF probe, minister's red-signal claim only; wait for the CIAF preliminary",
-    "faa-ground-stop-2026-11-13": "Nationwide FAA ground stop, 13 Nov 2026: telecommunications failure at en-route centres, cause not officially found (Duffy: routers overloaded; Mullin: checking the new AI routing system). A Short only after an official finding"
+    "faa-ground-stop-2026-11-13": "Nationwide FAA ground stop, 13 Nov 2026: telecommunications failure at en-route centres, cause not officially found (Duffy: routers overloaded; Mullin: checking the new AI routing system). A Short only after an official finding",
+    "adamuz-2026-01-18": "Adamuz high-speed derailment, Spain, 18 Jan 2026, 46 killed: court-appointed experts' preliminary report dated 20 Nov 2026 (bad weld + ground subsidence 'most likely', key tests pending; Euronews 25 Nov). Open judicial case, no CIAF final, no YouTube demand evidence in our scan: wait for CIAF."
   },
   "crowded": {
     "apollo-13-oxygen-tank": "2026-11-24: 20+ Shorts on the tank and its 28 V switch, none above 3.6K views: crowded, skip",

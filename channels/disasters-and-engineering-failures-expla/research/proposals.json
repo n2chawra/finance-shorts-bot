@@ -88,13 +88,17 @@
       "id": "dd-long-retier-structure-air",
       "date": "2026-11-27",
       "area": "template",
-      "title": "Re-check the long-video tiers of corner_cut_structure and air_crash_rule against their biggest references",
-      "change": "formats.json marks corner_cut_structure and air_crash_rule tier 'low' (from the 20 Nov title scan, whose medians are dragged down by tiny channels). Their single biggest references are larger than any core long format's: Taum Sauk by Practical Engineering about 11.2M views on about 4.8M subscribers (2.3x), and Asiana 214 by Mentour Pilot about 4.6M on about 2.5M (1.8x), against stunt_gone_wrong's best of 1.23M. Because research must keep two in three added topics core, these two formats almost never get new long topics (tonight: none). Improver: when our long videos have views7d per format (4+ per side), compare corner_cut_structure and air_crash_rule with the core formats and move a tier only on our own numbers; until then, test by letting Studio pick one of the open corner_cut_structure topics (FIU bridge, Oroville, Ronan Point) next.",
+      "title": "Re-check the long-video tiers of corner_cut_structure, air_crash_rule and rail_crash against their biggest references",
+      "change": "formats.json marks corner_cut_structure and air_crash_rule tier 'low' (from the 20 Nov title scan, whose medians are dragged down by tiny channels). Their single biggest references are larger than any core long format's: Taum Sauk by Practical Engineering about 11.2M views on about 4.8M subscribers (2.3x), and Asiana 214 by Mentour Pilot about 4.6M on about 2.5M (1.8x), against stunt_gone_wrong's best of 1.23M. Because research must keep two in three added topics core, these two formats almost never get new long topics (tonight: none). Improver: when our long videos have views7d per format (4+ per side), compare corner_cut_structure and air_crash_rule with the core formats and move a tier only on our own numbers; until then, test by letting Studio pick one of the open corner_cut_structure topics (FIU bridge, Oroville, Ronan Point) next. 2026-11-28: more air-crash demand in the 27 Nov scan (Darkside Dispatch's Asiana 214 Short 115.3K on 762 subscribers, 151x; its BA38 Short 53.8K on 762, 71x). 2026-11-29: rail_crash (also tier 'low') belongs in the same re-check: Fatal Chain's two long rail videos are both breakouts in the 27 Nov scan, 'First Day. 78 MPH. A 30 MPH Curve. | The Amtrak 501 Disaster' 18,203 views on 693 subscribers (14 min) and 'How Did an Amtrak Locomotive Fly 270 Feet After a Bridge Span Shifted?' (Big Bayou Canot, 1993) 14,491 on 693 (17.5 min), after its Chatsworth video at 9.6K on 606 last week. Our open rail topics (Carmont, Chatsworth, Lac-Mégantic) wait behind the core formats for the same reason.",
       "evidence": [
         "https://www.youtube.com/watch?v=zRM2AnwNY20",
         "https://www.youtube.com/watch?v=0pLRMJyD9TY",
         "https://datalab.ec.gov.sl/search/dam-break.pdf",
-        "https://socialblade.com/youtube/c/mentourpilotaviation"
+        "https://socialblade.com/youtube/c/mentourpilotaviation",
+        "https://www.youtube.com/watch?v=U7ODfZk4SsM",
+        "https://www.youtube.com/watch?v=BxqoTtS3W4U",
+        "https://youtube.com/watch?v=-kJgqSJfR4M",
+        "https://youtube.com/watch?v=guwcixDUf2w"
       ],
       "expectedEffect": "More long topics in formats whose top references reach millions, if our own long numbers agree.",
       "confidence": "low",
@@ -104,6 +108,46 @@
       "status": "new",
       "route": "experiment",
       "priority": "high"
+    },
+    {
+      "id": "dd-long-thumb-3d-scene",
+      "date": "2026-11-29",
+      "area": "title",
+      "title": "Long-video thumbnails: a realistic 3D frame of the real vehicle or structure at its real place, not the flat cartoon",
+      "change": "Long videos only (Studio's thumbnail step, renderer/thumbs.py for format long). On alternate long videos, cut the thumbnail from the type-accurate 3D reconstruction (remotion/src/three or disaster kit) instead of the flat diagram: the actual vehicle or structure, full bleed, at the real place (the overpass, the river, the street), seen at the moment of or just after the failure, with one red arrow or ring on the failing part and at most 3 words in heavy caps (the existing text style). Keep the on-screen honesty rule: a small '3D reconstruction' tag in a corner. No people, no victims, no fire on bodies (limited ads). This is the thumbnail half (B) of dd-long-title-event-3d, which was never started: only its title half runs as dd-long-title-3d. Run it as its own long experiment after or beside dd-long-title-3d (maxActiveExperiments is 2), judged on views7d and impressions CTR per long video.",
+      "evidence": [
+        "https://youtube.com/watch?v=-kJgqSJfR4M",
+        "https://youtube.com/watch?v=guwcixDUf2w",
+        "https://youtube.com/watch?v=5pSCOWkX8Fk",
+        "https://youtube.com/watch?v=VkzLWNdgm4I"
+      ],
+      "expectedEffect": "More clicks on long videos, which sit at 2-17 views. All four long breakouts in the 27 Nov scan from small channels use a realistic full-frame scene of the real vehicle at the real place with a red arrow and 2-3 words: Fatal Chain Amtrak 501 (derailed Cascades locomotive under the overpass, 'THE FIRST RUN', 18.2K on 693), Fatal Chain Big Bayou Canot (aerial of the bridge in the bayou, red arrow, 'JUST 38 INCHES', 14.5K on 693), Last Altitude Learjet (grey street, jet with red arrow, 'CASE CLOSED?', 51.7K on 1,830), Airborne Aviation Learjet (jet over the city, part in a circle inset, 'ALREADY BROKEN?', 537K on 1,980). All 5 of our long thumbnails are flat cartoon diagrams with the same 2-4 word text, so the picture is the difference, not the words.",
+      "confidence": "medium",
+      "effort": "M",
+      "risk": "A realistic 3D frame can read as real footage: keep the 3D tag; YouTube's synthetic-content disclosure already applies to the upload. Two competitors use what look like AI-generated photo scenes, which we must not copy (our frame is our own render). 3D render time for one still is small.",
+      "metric": "views7d",
+      "status": "new",
+      "route": "experiment",
+      "priority": "normal"
+    },
+    {
+      "id": "dd-research-breakout-vs-core-share",
+      "date": "2026-11-29",
+      "area": "pipeline",
+      "title": "Research rule conflict: 'a breakout is re-sourced, never dropped' vs 'two thirds of added topics are core'",
+      "change": "agents/research.md section 2b: let a breakout in the channel's own niche (market.json breakout, views 3x+ its channel's subscribers, from an official-report story) be added as a topic even when no core topic is added the same night, counted outside the two-thirds core share (or count the share over the last 7 nights' additions instead of one night). Until then, research on promo-only Disaster Desk adds nothing on nights with no confirmed core reference (2026-11-28 and 2026-11-29), while non-core breakouts such as Fatal Chain's Amtrak 501 (18.2K on 693) are recorded only in the report.",
+      "evidence": [
+        "https://youtube.com/watch?v=-kJgqSJfR4M",
+        "https://youtube.com/watch?v=guwcixDUf2w"
+      ],
+      "expectedEffect": "Breakout stories reach the long feed instead of being dropped; the core share still holds over a week.",
+      "confidence": "medium",
+      "effort": "S",
+      "risk": "More non-core long topics; the core share is kept over the week and the improver re-tiers from our own numbers.",
+      "metric": "views7d",
+      "status": "new",
+      "route": "adopt",
+      "priority": "normal"
     }
   ]
 }

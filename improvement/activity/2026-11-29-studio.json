@@ -1,0 +1,17 @@
+{
+  "agent": "studio",
+  "day": "2026-11-29",
+  "startedAt": "2026-11-29T03:21:22Z",
+  "finishedAt": "2026-11-29T03:22:10Z",
+  "summary": "How Tech Works: no long video made tonight. State says this week's 3 long videos are already made (L-20261123-21 Starlink, L-20261124-21 EUV, L-20261127-21 ChatGPT).",
+  "decision": "waited",
+  "why": "python -m generator.run state --format long answered mode idle: 3 of longPerWeek 3 made in ISO week 2026-W48 (IST). No open owner notes for studio.",
+  "findings": [
+    {
+      "title": "Monday 30 Nov long slot has no video",
+      "detail": "The long backlog is 0 and the week counter runs Monday to Sunday, so this Sunday run (meant for Monday's upload) counts toward the week that already has 3 (an extra one was made on Mon 23 Nov during the ramp-up). From next week the Tue/Fri/Sun runs fill exactly 3 per week, so this is a one-off gap."
+    }
+  ],
+  "changes": [],
+  "nextCheck": "2026-12-01"
+}

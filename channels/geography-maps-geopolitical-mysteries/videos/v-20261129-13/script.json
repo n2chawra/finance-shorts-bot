@@ -1,0 +1,1164 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 27409,
+ "story": "what_if_world",
+ "shape": "the-flattening",
+ "currency": "USD",
+ "style": {
+  "palette": "paper",
+  "genre": "atlas",
+  "key": "F",
+  "bpm": 90,
+  "look": {
+   "stage": "night",
+   "header": "ribbon",
+   "holder": "box",
+   "entrance": "pop"
+  }
+ },
+ "arms": {
+  "length": "60-80",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "myth",
+ "cta": "Alps or no Alps: which Europe would you pick? Comment",
+ "feed_id": "2026-11-25-what-if-alps-vanished",
+ "facts": [
+  {
+   "label": "Length of the Alps as the Alpine Convention defines them, in kilometres",
+   "value": 1200,
+   "unit": "count",
+   "as_of": "2026-11-25",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Alpine_Convention",
+   "fixed": true
+  },
+  {
+   "label": "Area covered by the Alpine Convention, in square kilometres",
+   "value": 190717,
+   "unit": "count",
+   "as_of": "2026-11-25",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Alpine_Convention",
+   "fixed": true
+  },
+  {
+   "label": "Countries the Alps span",
+   "value": 8,
+   "unit": "count",
+   "as_of": "2026-11-25",
+   "source": "Alpine Convention",
+   "url": "https://www.alpconv.org/en/home/",
+   "latest": true,
+   "checked": "2026-11-25"
+  },
+  {
+   "label": "People living in the Alps",
+   "value": 14.8,
+   "unit": "count_million",
+   "as_of": "2026-11-25",
+   "source": "Alpine Convention",
+   "url": "https://www.alpconv.org/en/home/",
+   "latest": true,
+   "checked": "2026-11-25"
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "flatten",
+  "sec": 1.6,
+  "words": "No more *Alps*",
+  "tag": "Italy",
+  "angle": "claim",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "FJQQLP0TOQw",
+    "views": 144343,
+    "what": "the plan's demand video: the countries the Alps touch highlighted on a map with the mountains cut out"
+   }
+  ],
+  "pattern": "the Alps lit on a map of Europe with the countries round them and a few big words; ours shows the arc of peaks being pressed flat over Italy on our vintage map"
+ },
+ "narrator": "bm_george",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Delete the Alps, and Italy has no wall left against the north.",
+   "events": {
+    "delete": {
+     "word": "Delete"
+    },
+    "alps": {
+     "word": "Alps"
+    },
+    "italy": {
+     "word": "Italy"
+    },
+    "wall": {
+     "word": "wall"
+    },
+    "north": {
+     "word": "north"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "on the map: Italy's boot with the snowy wall of the Alps across its top",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "wall",
+      "size": "medium"
+     },
+     {
+      "at": "north",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "delete",
+      "what": "the snowy peaks across Italy's top start to sink"
+     },
+     {
+      "at": "alps",
+      "what": "ALPS is struck through on the map"
+     },
+     {
+      "at": "italy",
+      "what": "Italy lights up in its flag"
+     },
+     {
+      "at": "wall",
+      "what": "the wall of peaks crumbles flat"
+     },
+     {
+      "at": "north",
+      "what": "an arrow sweeps from Italy north across the flattened ground"
+     }
+    ],
+    "things": [
+     "alps wall",
+     "italian flag",
+     "sinking peaks",
+     "north arrow"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "wall"
+    }
+   ]
+  },
+  {
+   "id": "arc",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "The Alps curve across its top like a bow, from Monaco on the sea to Slovenia.",
+   "events": {
+    "curve": {
+     "word": "curve"
+    },
+    "top": {
+     "word": "top"
+    },
+    "bow": {
+     "word": "bow"
+    },
+    "monaco": {
+     "word": "Monaco"
+    },
+    "sea": {
+     "word": "sea"
+    },
+    "slovenia": {
+     "word": "Slovenia"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Arc",
+    "place": "on the map: the arc of the Alps over northern Italy, Monaco at its western end, Slovenia at its eastern",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bow",
+      "size": "wide"
+     },
+     {
+      "at": "slovenia",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "curve",
+      "what": "the arc of peaks draws itself across the map"
+     },
+     {
+      "at": "top",
+      "what": "the camera pans along the top of Italy"
+     },
+     {
+      "at": "bow",
+      "what": "the arc glows like a drawn bow"
+     },
+     {
+      "at": "monaco",
+      "what": "a pin drops on Monaco by the sea"
+     },
+     {
+      "at": "sea",
+      "what": "the sea at Monaco ripples"
+     },
+     {
+      "at": "slovenia",
+      "what": "a pin drops on Slovenia at the arc's eastern end"
+     }
+    ],
+    "things": [
+     "alps arc",
+     "monaco pin",
+     "slovenia pin",
+     "sea waves"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "monaco"
+    },
+    {
+     "kind": "pin",
+     "at": "slovenia"
+    }
+   ]
+  },
+  {
+   "id": "length",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "That arc of peaks runs {fact1} kilometres from end to end.",
+   "events": {
+    "arc": {
+     "word": "arc"
+    },
+    "peaks": {
+     "word": "peaks"
+    },
+    "end": {
+     "word": "end"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Length",
+    "place": "on the map: a measuring tape running along the arc of the Alps",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "peaks",
+      "size": "medium"
+     },
+     {
+      "sec": 2.0,
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "arc",
+      "what": "a measuring tape starts at Monaco"
+     },
+     {
+      "at": "peaks",
+      "what": "the tape runs along the peaks"
+     },
+     {
+      "at": "end",
+      "what": "the tape reaches Slovenia and its sign shows the length"
+     }
+    ],
+    "things": [
+     "measuring tape",
+     "length sign",
+     "alps arc"
+    ],
+    "fig": {
+     "len": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "scribble",
+     "at": "peaks"
+    }
+   ]
+  },
+  {
+   "id": "summit",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Its highest summit, Mont Blanc, rises over France and Italy.",
+   "events": {
+    "highest": {
+     "word": "highest"
+    },
+    "summit": {
+     "word": "summit"
+    },
+    "mont": {
+     "word": "Mont"
+    },
+    "blanc": {
+     "word": "Blanc"
+    },
+    "france": {
+     "word": "France"
+    },
+    "italy": {
+     "word": "Italy"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Summit",
+    "place": "on the map: Mont Blanc, the tallest peak of the arc, between France and Italy",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "summit",
+      "size": "close"
+     },
+     {
+      "at": "italy",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "highest",
+      "what": "the tallest peak rises above the others"
+     },
+     {
+      "at": "summit",
+      "what": "a flag plants on its top"
+     },
+     {
+      "at": "mont",
+      "what": "MONT BLANC writes on"
+     },
+     {
+      "at": "blanc",
+      "what": "snow glints on the summit"
+     },
+     {
+      "at": "france",
+      "what": "France lights on one side"
+     },
+     {
+      "at": "italy",
+      "what": "Italy lights on the other"
+     }
+    ],
+    "things": [
+     "mont blanc",
+     "summit flag",
+     "snow glint"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "summit"
+    }
+   ]
+  },
+  {
+   "id": "countries",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "It reaches into {fact3} countries: France, Monaco, Italy, Switzerland, Liechtenstein, Germany, Austria and Slovenia.",
+   "events": {
+    "reaches": {
+     "word": "reaches"
+    },
+    "france": {
+     "word": "France"
+    },
+    "monaco": {
+     "word": "Monaco"
+    },
+    "italy": {
+     "word": "Italy"
+    },
+    "switzerland": {
+     "word": "Switzerland"
+    },
+    "liechtenstein": {
+     "word": "Liechtenstein"
+    },
+    "germany": {
+     "word": "Germany"
+    },
+    "austria": {
+     "word": "Austria"
+    },
+    "slovenia": {
+     "word": "Slovenia"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Countries",
+    "place": "on the map: the eight Alpine countries filling with their flags one after another",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "switzerland",
+      "size": "medium"
+     },
+     {
+      "at": "slovenia",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "reaches",
+      "what": "a counter sign shows the countries"
+     },
+     {
+      "at": "france",
+      "what": "France fills with its flag"
+     },
+     {
+      "at": "monaco",
+      "what": "Monaco glows"
+     },
+     {
+      "at": "italy",
+      "what": "Italy fills with its flag"
+     },
+     {
+      "at": "switzerland",
+      "what": "Switzerland fills with its flag"
+     },
+     {
+      "at": "liechtenstein",
+      "what": "Liechtenstein glows"
+     },
+     {
+      "at": "germany",
+      "what": "Germany fills with its flag"
+     },
+     {
+      "at": "austria",
+      "what": "Austria fills with its flag"
+     },
+     {
+      "at": "slovenia",
+      "what": "Slovenia fills with its flag"
+     }
+    ],
+    "things": [
+     "eight flags",
+     "counter sign"
+    ],
+    "fig": {
+     "n": "{fact3}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "france"
+    },
+    {
+     "kind": "pin",
+     "at": "slovenia"
+    }
+   ]
+  },
+  {
+   "id": "people",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "And {fact4} people live among its peaks and valleys, in villages, ski towns and cities like Innsbruck.",
+   "events": {
+    "people": {
+     "word": "people"
+    },
+    "peaks": {
+     "word": "peaks"
+    },
+    "valleys": {
+     "word": "valleys"
+    },
+    "villages": {
+     "word": "villages"
+    },
+    "ski": {
+     "word": "ski"
+    },
+    "innsbruck": {
+     "word": "Innsbruck"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "People",
+    "place": "on the map: villages and towns lighting up in the valleys of the Alps",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "peaks",
+      "size": "close"
+     },
+     {
+      "at": "valleys",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "people",
+      "what": "a people sign drops onto the mountains"
+     },
+     {
+      "at": "peaks",
+      "what": "small houses appear on the slopes"
+     },
+     {
+      "at": "valleys",
+      "what": "lights come on along the valleys"
+     },
+     {
+      "at": "villages",
+      "what": "small villages pop up on the slopes"
+     },
+     {
+      "at": "ski",
+      "what": "a ski lift runs up a slope"
+     },
+     {
+      "at": "innsbruck",
+      "what": "a pin drops on Innsbruck with its name"
+     }
+    ],
+    "things": [
+     "villages",
+     "valley lights",
+     "people sign"
+    ],
+    "fig": {
+     "people": "{fact4}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "valleys"
+    }
+   ]
+  },
+  {
+   "id": "flatten",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "As a thought experiment, press every peak flat, down to the plains around them. What changes first?",
+   "events": {
+    "thought": {
+     "word": "thought"
+    },
+    "press": {
+     "word": "press"
+    },
+    "peak": {
+     "word": "peak"
+    },
+    "flat": {
+     "word": "flat"
+    },
+    "plains": {
+     "word": "plains"
+    },
+    "changes": {
+     "word": "changes"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Flatten",
+    "place": "on the map: a giant hand pressing the arc of the Alps flat",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "press",
+      "size": "wide"
+     },
+     {
+      "at": "plains",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "thought",
+      "what": "a THOUGHT EXPERIMENT sign drops in"
+     },
+     {
+      "at": "press",
+      "what": "a giant press comes down over the arc"
+     },
+     {
+      "at": "peak",
+      "what": "the peaks squash one by one"
+     },
+     {
+      "at": "flat",
+      "what": "the arc goes flat"
+     },
+     {
+      "at": "plains",
+      "what": "the plains on both sides join up"
+     },
+     {
+      "at": "changes",
+      "what": "a question mark pops over the flat land"
+     }
+    ],
+    "things": [
+     "giant press",
+     "squashed peaks",
+     "plains"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "flat"
+    }
+   ]
+  },
+  {
+   "id": "rivers",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "The Rhine, the Rhone and the Po all start in these mountains. Flattened, they lose the snow and ice that feed them.",
+   "events": {
+    "rhine": {
+     "word": "Rhine"
+    },
+    "rhone": {
+     "word": "Rhone"
+    },
+    "po": {
+     "word": "Po"
+    },
+    "start": {
+     "word": "start"
+    },
+    "mountains": {
+     "word": "mountains"
+    },
+    "flattened": {
+     "word": "Flattened"
+    },
+    "snow": {
+     "word": "snow"
+    },
+    "ice": {
+     "word": "ice"
+    },
+    "feed": {
+     "word": "feed"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Rivers",
+    "place": "on the map: three rivers running out of the flattened Alps to three seas",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "po",
+      "size": "medium"
+     },
+     {
+      "at": "ice",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rhine",
+      "what": "the Rhine glows from its source to the North Sea"
+     },
+     {
+      "at": "rhone",
+      "what": "the Rhone glows from its source to the Mediterranean"
+     },
+     {
+      "at": "po",
+      "what": "the Po glows from its source to the Adriatic"
+     },
+     {
+      "at": "snow",
+      "what": "snowcaps at their sources fade"
+     },
+     {
+      "at": "start",
+      "what": "their sources glow white in the mountains"
+     },
+     {
+      "at": "mountains",
+      "what": "the camera drifts toward the sources"
+     },
+     {
+      "at": "flattened",
+      "what": "the peaks round the sources squash flat"
+     },
+     {
+      "at": "ice",
+      "what": "the glaciers melt away"
+     },
+     {
+      "at": "feed",
+      "what": "the sources blink empty"
+     }
+    ],
+    "things": [
+     "rhine",
+     "rhone",
+     "po",
+     "snowcaps"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "po"
+    }
+   ]
+  },
+  {
+   "id": "passes",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "So how do you reach Italy from the north now? The high passes and the long tunnels under the peaks lose their purpose: the road runs straight from Milan to Munich.",
+   "events": {
+    "how": {
+     "word": "how"
+    },
+    "reach": {
+     "word": "reach"
+    },
+    "italy": {
+     "word": "Italy"
+    },
+    "north": {
+     "word": "north"
+    },
+    "passes": {
+     "word": "passes"
+    },
+    "tunnels": {
+     "word": "tunnels"
+    },
+    "purpose": {
+     "word": "purpose"
+    },
+    "straight": {
+     "word": "straight"
+    },
+    "milan": {
+     "word": "Milan"
+    },
+    "munich": {
+     "word": "Munich"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Passes",
+    "place": "on the map: the old mountain passes and tunnels across the flattened Alps, a straight road from Milan to Munich",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "tunnels",
+      "size": "close"
+     },
+     {
+      "at": "straight",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "how",
+      "what": "the camera rises over the flat land between Milan and Munich"
+     },
+     {
+      "at": "reach",
+      "what": "the flat land glows between the two cities"
+     },
+     {
+      "at": "italy",
+      "what": "Italy lights up to the south"
+     },
+     {
+      "at": "north",
+      "what": "an arrow points north"
+     },
+     {
+      "at": "passes",
+      "what": "the winding pass roads glow"
+     },
+     {
+      "at": "tunnels",
+      "what": "the tunnel entrances flash"
+     },
+     {
+      "at": "purpose",
+      "what": "the pass markers grey out"
+     },
+     {
+      "at": "straight",
+      "what": "a straight road draws north"
+     },
+     {
+      "at": "milan",
+      "what": "a pin drops on Milan and a car sets off"
+     },
+     {
+      "at": "munich",
+      "what": "the car reaches Munich, its pin dropping"
+     }
+    ],
+    "things": [
+     "pass markers",
+     "tunnel mouths",
+     "straight road",
+     "car"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "tunnels"
+    },
+    {
+     "kind": "paper",
+     "at": "straight"
+    }
+   ]
+  },
+  {
+   "id": "hannibal",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "The march Hannibal made with his elephants, over the mountains into Italy, becomes an easy walk across open fields.",
+   "events": {
+    "march": {
+     "word": "march"
+    },
+    "hannibal": {
+     "word": "Hannibal"
+    },
+    "elephants": {
+     "word": "elephants"
+    },
+    "mountains": {
+     "word": "mountains"
+    },
+    "italy": {
+     "word": "Italy"
+    },
+    "walk": {
+     "word": "walk"
+    },
+    "fields": {
+     "word": "fields"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hannibal",
+    "place": "on the map: Hannibal's crossing from the Rhone valley into Italy, now across flat fields",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "elephants",
+      "size": "close"
+     },
+     {
+      "at": "walk",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "march",
+      "what": "a dashed route draws from the Rhone toward Italy"
+     },
+     {
+      "at": "hannibal",
+      "what": "Hannibal appears at the head of the route"
+     },
+     {
+      "at": "elephants",
+      "what": "elephants walk behind him"
+     },
+     {
+      "at": "mountains",
+      "what": "the old line of the mountains flashes faintly"
+     },
+     {
+      "at": "italy",
+      "what": "they reach Italy"
+     },
+     {
+      "at": "walk",
+      "what": "the route turns into a stroll"
+     },
+     {
+      "at": "fields",
+      "what": "fields stripe the ground under them"
+     }
+    ],
+    "things": [
+     "hannibal",
+     "elephants",
+     "route",
+     "fields"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "elephants"
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "In all, {fact2} square kilometres of Alpine land go flat, and for the first time, Italy's northern border stands on open ground.",
+   "events": {
+    "all": {
+     "word": "all"
+    },
+    "alpine": {
+     "word": "Alpine"
+    },
+    "flat": {
+     "word": "flat"
+    },
+    "northern": {
+     "word": "northern"
+    },
+    "border": {
+     "word": "border"
+    },
+    "open": {
+     "word": "open"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Payoff",
+    "place": "on the map: the whole flattened Alpine area outlined, Italy's northern border on open ground",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "sec": 1.0,
+      "size": "wide"
+     },
+     {
+      "sec": 2.0,
+      "size": "wide"
+     },
+     {
+      "at": "flat",
+      "size": "medium"
+     },
+     {
+      "sec": 5.4,
+      "size": "medium"
+     },
+     {
+      "at": "border",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "all",
+      "what": "the old Alpine band outlines itself and an area sign counts up"
+     },
+     {
+      "at": "alpine",
+      "what": "the band pulses"
+     },
+     {
+      "at": "flat",
+      "what": "the outline flashes and empties"
+     },
+     {
+      "at": "northern",
+      "what": "Italy's northern border traces"
+     },
+     {
+      "at": "border",
+      "what": "the border glows on open ground"
+     },
+     {
+      "at": "open",
+      "what": "wind lines sweep across it"
+     }
+    ],
+    "things": [
+     "area outline",
+     "area sign",
+     "italy's border"
+    ],
+    "fig": {
+     "area": "{fact2}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "flat"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "Alps or no Alps: which Europe would you pick, the mountains or the plain? Tell me below. Because if you could",
+   "events": {
+    "alps": {
+     "word": "Alps"
+    },
+    "europe": {
+     "word": "Europe"
+    },
+    "pick": {
+     "word": "pick"
+    },
+    "plain": {
+     "word": "plain"
+    },
+    "tell": {
+     "word": "Tell"
+    },
+    "could": {
+     "word": "could"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Loop",
+    "place": "on the map: the arc of the Alps back over Italy, as the hook opens",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "pick",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "alps",
+      "what": "a sign with the mountains and a sign with flat fields pop up"
+     },
+     {
+      "at": "europe",
+      "what": "the camera settles on Europe"
+     },
+     {
+      "at": "pick",
+      "what": "the two signs bob in turn"
+     },
+     {
+      "at": "plain",
+      "what": "the flat-fields sign glows"
+     },
+     {
+      "at": "tell",
+      "what": "both signs pulse"
+     },
+     {
+      "at": "could",
+      "what": "the peaks rise back across Italy's top as in the first frame"
+     }
+    ],
+    "things": [
+     "two signs",
+     "alps arc"
+    ]
+   }
+  }
+ ]
+}

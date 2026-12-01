@@ -66,7 +66,7 @@ rich off the court".
 
 ## A promo channel: every Short promotes a long video (owner, 2026-11-25)
 
-When `state` has a `promo` block (the channel's `channel.json` `cadence.promoOnly`; Disaster Desk), the Short is a
+When `state` has a `promo` block (the channel's `channel.json` `cadence.promoOnly`; no channel at present), the Short is a
 promo of one of the channel's long videos and the topic feed is empty on purpose:
 - Take the first entry of `promo.targets` (another one only if the first can't pass the variety rules). Set
   `"promo_of": "<its id>"` and `topic.feed_id` to its `feed_id`, `topic.category` to its `category`. Its facts are

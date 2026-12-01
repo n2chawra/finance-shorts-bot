@@ -280,6 +280,25 @@ const FLAGS: Record<string, Draw> = {
       {star(x + w * 0.75, y + hh * 0.8, hh * 0.06, W)}
     </g>
   )),
+  // New Zealand (for v-20261128-11): the blue ensign with the Union Jack canton and four red stars edged white
+  "New Zealand": both(h(["#012169"]), ({ x, y, w, h: hh }) => union({ x, y, w: w / 2, h: hh / 2 }), ({ x, y, w, h: hh }) => (
+    <g>
+      {([[0.75, 0.22, 0.075], [0.65, 0.48, 0.065], [0.87, 0.42, 0.065], [0.75, 0.8, 0.08]] as [number, number, number][]).map(([sx, sy, r], i) => (
+        <g key={i}>
+          {star(x + w * sx, y + hh * sy, hh * r * 1.35, W, `w${i}`)}
+          {star(x + w * sx, y + hh * sy, hh * r, R, `r${i}`)}
+        </g>
+      ))}
+    </g>
+  )),
+  // the Soviet Union (for v-20261128-11, a 1959 signer): red field, the gold star and a simplified hammer and sickle
+  "Soviet Union": both(h(["#cc0000"]), ({ x, y, w, h: hh }) => (
+    <g>
+      {star(x + w * 0.17, y + hh * 0.13, hh * 0.07, "#ffd700", "s")}
+      <path d={`M ${x + w * 0.1} ${y + hh * 0.42} L ${x + w * 0.24} ${y + hh * 0.26}`} stroke="#ffd700" strokeWidth={hh * 0.05} strokeLinecap="round" />
+      <path d={`M ${x + w * 0.11} ${y + hh * 0.3} A ${hh * 0.12} ${hh * 0.12} 0 1 0 ${x + w * 0.25} ${y + hh * 0.36}`} fill="none" stroke="#ffd700" strokeWidth={hh * 0.045} strokeLinecap="round" />
+    </g>
+  )),
   Mexico: both(v(["#006847", W, "#ce1126"]), ({ x, y, w, h: hh }) => <circle cx={x + w / 2} cy={y + hh / 2} r={hh * 0.1} fill="#8c5a2b" />),
   Argentina: both(h(["#74acdf", W, "#74acdf"]), ({ x, y, w, h: hh }) => <circle cx={x + w / 2} cy={y + hh / 2} r={hh * 0.09} fill="#f6b40e" />),
   // South Africa (for v-20261124-11): red over blue, the white-edged green Y from the hoist, the yellow-edged
@@ -345,6 +364,70 @@ const FLAGS: Record<string, Draw> = {
       <line x1={x} y1={y + hh} x2={x + w} y2={y} stroke={K} strokeWidth={hh * 0.3} />
     </g>
   ),
+  // the Alps (v-20261129-13)
+  Slovenia: both(h([W, "#0000ff", "#ff0000"]), ({ x, y, w, h: hh }) => {
+    const cx = x + w * 0.3, top = y + hh * 0.2, s = hh * 0.36;
+    return (
+      <g>
+        <path d={`M${cx - s * 0.45},${top} L${cx + s * 0.45},${top} L${cx + s * 0.45},${top + s * 0.55} Q${cx},${top + s * 1.05} ${cx - s * 0.45},${top + s * 0.55} Z`} fill="#0000ff" stroke="#ff0000" strokeWidth={Math.max(1, s * 0.08)} />
+        <path d={`M${cx - s * 0.35},${top + s * 0.6} L${cx - s * 0.12},${top + s * 0.25} L${cx},${top + s * 0.42} L${cx + s * 0.12},${top + s * 0.25} L${cx + s * 0.35},${top + s * 0.6} Z`} fill={W} />
+      </g>
+    );
+  }),
+  // the Mekong (v-20261129-12)
+  Laos: both(h(["#ce1126", "#002868", "#ce1126"], [1, 2, 1]), ({ x, y, w, h: hh }) => <circle cx={x + w / 2} cy={y + hh / 2} r={hh * 0.2} fill={W} />),
+  Cambodia: both(h(["#032ea1", "#e00025", "#032ea1"], [1, 2, 1]), ({ x, y, w, h: hh }) => {
+    const cx = x + w / 2, by = y + hh * 0.66, s = hh * 0.16;
+    return (
+      <g fill={W} stroke={K} strokeWidth={Math.max(0.5, s * 0.06)}>
+        <rect x={cx - s * 1.9} y={by - s * 0.5} width={s * 3.8} height={s * 0.5} />
+        <path d={`M${cx - s * 1.5},${by - s * 0.5} L${cx - s * 1.3},${by - s * 1.4} L${cx - s * 1.1},${by - s * 0.5} Z`} />
+        <path d={`M${cx - s * 0.4},${by - s * 0.5} L${cx},${by - s * 2.1} L${cx + s * 0.4},${by - s * 0.5} Z`} />
+        <path d={`M${cx + s * 1.1},${by - s * 0.5} L${cx + s * 1.3},${by - s * 1.4} L${cx + s * 1.5},${by - s * 0.5} Z`} />
+      </g>
+    );
+  }),
+  // Central Asia and the Alps (v-20261129-11, the doubly landlocked countries)
+  Mongolia: both(v(["#c4272f", "#015197", "#c4272f"]), ({ x, y, w, h: hh }) => (
+    <g fill="#f9cf02">
+      <circle cx={x + w / 6} cy={y + hh * 0.3} r={hh * 0.07} />
+      <rect x={x + w / 6 - hh * 0.09} y={y + hh * 0.42} width={hh * 0.18} height={hh * 0.32} />
+    </g>
+  )),
+  Liechtenstein: both(h(["#002b7f", "#ce1126"]), ({ x, y, w, h: hh }) => {
+    const cx = x + w * 0.25, cy = y + hh * 0.25, s = hh * 0.14;
+    return (
+      <g fill="#ffd83d" stroke="#1d1a2b" strokeWidth={Math.max(1, s * 0.08)} strokeLinejoin="round">
+        <path d={`M${cx - s * 1.1},${cy + s * 0.6} L${cx - s * 1.2},${cy - s * 0.5} L${cx - s * 0.55},${cy} L${cx},${cy - s * 0.85} L${cx + s * 0.55},${cy} L${cx + s * 1.2},${cy - s * 0.5} L${cx + s * 1.1},${cy + s * 0.6} Z`} />
+        <circle cx={cx} cy={cy - s * 1.05} r={s * 0.22} />
+      </g>
+    );
+  }),
+  Uzbekistan: both(h(["#0099b5", "#ce1126", W, "#ce1126", "#1eb53a"], [10, 0.6, 8.8, 0.6, 10]), ({ x, y, w, h: hh }) => {
+    const cx = x + w * 0.15, cy = y + hh * 0.17, r = hh * 0.12;
+    return (
+      <g>
+        <circle cx={cx} cy={cy} r={r} fill={W} />
+        <circle cx={cx + r * 0.38} cy={cy} r={r * 0.85} fill="#0099b5" />
+        {Array.from({ length: 6 }, (_, i) => star(x + w * (0.28 + (i % 3) * 0.07), y + hh * (0.09 + Math.floor(i / 3) * 0.12), hh * 0.035, W, i))}
+      </g>
+    );
+  }),
+  Kazakhstan: both(h(["#00afca"]), ({ x, y, w, h: hh }) => (
+    <g>
+      <circle cx={x + w / 2} cy={y + hh * 0.45} r={hh * 0.17} fill="#fec50c" />
+      <rect x={x + w * 0.05} y={y} width={w * 0.05} height={hh} fill="#fec50c" opacity={0.85} />
+    </g>
+  )),
+  Kyrgyzstan: both(h(["#e8112d"]), ({ x, y, w, h: hh }) => (
+    <g>
+      <circle cx={x + w / 2} cy={y + hh / 2} r={hh * 0.3} fill="#ffef00" />
+      <circle cx={x + w / 2} cy={y + hh / 2} r={hh * 0.16} fill="#e8112d" />
+    </g>
+  )),
+  Tajikistan: both(h(["#cc0000", W, "#006600"], [2, 3, 2]), ({ x, y, w, h: hh }) => (
+    <path d={`M${x + w * 0.44},${y + hh * 0.56} L${x + w * 0.44},${y + hh * 0.46} L${x + w * 0.47},${y + hh * 0.5} L${x + w * 0.5},${y + hh * 0.43} L${x + w * 0.53},${y + hh * 0.5} L${x + w * 0.56},${y + hh * 0.46} L${x + w * 0.56},${y + hh * 0.56} Z`} fill="#f8c300" />
+  )),
   Chile: ({ x, y, w, h: hh }) => (
     <g>
       <rect x={x} y={y} width={w} height={hh / 2} fill={W} />
@@ -384,3 +467,7 @@ export const RATIO = 1.5;
 
 /** Every country the table can draw. */
 export const FLAG_NAMES: string[] = Object.keys(FLAGS);
+
+/** Flags of states that no longer exist, so not on the Natural Earth map (shown on a signer, a treaty, a
+ * history beat; never a map fill). The flag test checks every other name against the map. */
+export const HISTORIC_FLAGS: string[] = ["Soviet Union"];

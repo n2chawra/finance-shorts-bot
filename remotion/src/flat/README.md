@@ -53,6 +53,7 @@ India outline. Inside a `Stage`/`View` (or a bare SVG):
 | `CoastLine` | a state's (or all of `"India"`'s) sea coast: the part of its border on India's official outline that touches no land neighbour, a bright line drawn on as `k` goes 0 → 1, or swept round a `pivot` from angle `a0` to `a1` (Gujarat to Bengal: 190 → -15) (v-20261126-61) |
 | `CoastSurf` | rings of foam rolling in onto India's sea coast from the sea side only (`t` = `m.t`, `k`, `period`, `reach`) (v-20261126-61) |
 | `SeaRipples` | small wave crests drifting on the open sea round India (outside the official outline and the land neighbours), so the sea never reads as a flat sheet (`t`, `k`, `gap`, `top`) (v-20261126-61) |
+| `IndiaOutline` | India's official outline (paper sheet, white state lines, ink border) on any map with the map context, e.g. a `WorldMap` with `hide={["India"]}` or an `only` list without India, so an ocean-wide map shows India only as the Survey of India map does; `fill` paints states, `k` fades it in (v-20261128-61) |
 | `stateColours(palette, names?, offset?)` | a colour per state, never the same as a state it touches |
 | `INDIA_STATES`, `stateHi(name)`, `stateNow(name)` | the 36 names (English, the data keys) and each one's Devanagari name; Kerala shows as केरलम / Keralam, its official name since 25 Aug 2026 ("Keralam" also works as a key) |
 
@@ -66,7 +67,7 @@ Natural Earth country outlines (public domain, `world-atlas`) drawn in the house
 | Piece | What it draws |
 |---|---|
 | `WorldMap` | the map: `fit` (country names to frame) or `center` + `scale`; `kind` "world" (Natural Earth projection) or "flat" (Mercator, a region); `colors` ({ Chile: { fill, k } }, `k` fades a recolour in on a word; `draw` outlines it, `paint` brushes the colour in, `lift` raises it; `trace` (0 → 1) runs a bright line with a glowing head round its border until it closes, `traceColor` sets it; `flag: "<name>"` puts the whole flag, true to its 3:2 shape, inside the country as big as fits, over its colour, kept in frame; a flag the table lacks: just `fill`); `hide` (a disputed region a video can't show); `lon0` the central meridian (a map centred across the date line keeps Russia and Alaska whole; v-20261127-12) |
-| `FlagArt` (`flags.tsx`) | a country's flag in a box (South Africa and Lesotho added for v-20261124-11, Panama for v-20261124-12, Ethiopia, Somalia, Kenya and Tanzania for v-20261125-12, Nepal, Bhutan and Myanmar for v-20261125-62) (`name`, `x`, `y`, `w`, `h`): stripes, crosses, discs, stars, simplified; `cover` fills a country's box at 3:2; `hasFlag(name)`, `FLAG_NAMES` (a planted flag, a sign; `FlagSheet` in Root shows them all) |
+| `FlagArt` (`flags.tsx`) | a country's flag in a box (Liechtenstein, Uzbekistan, Kazakhstan, Kyrgyzstan, Tajikistan and Mongolia added for v-20261129-11, Laos and Cambodia for v-20261129-12, Slovenia for v-20261129-13, South Africa and Lesotho added for v-20261124-11, Panama for v-20261124-12, Ethiopia, Somalia, Kenya and Tanzania for v-20261125-12, Nepal, Bhutan and Myanmar for v-20261125-62) (`name`, `x`, `y`, `w`, `h`): stripes, crosses, discs, stars, simplified; `cover` fills a country's box at 3:2; `hasFlag(name)`, `FLAG_NAMES` (a planted flag, a sign; `FlagSheet` in Root shows them all) |
 | `MapLabel` | a place name at [lon, lat] with an ink halo |
 | `MapPin` | a pin that drops onto [lon, lat] |
 | `MapRoute` | a great-circle route through stops, drawn as `k` goes 0 → 1; `mover` rides its tip (a ship, a plane) |
@@ -110,3 +111,17 @@ its moments as frames (`m.at("word")`); sizes follow the frame (`useUnit`), so t
 | `Icon` | line icons: chip, gpu, server, bolt, home, car, phone, bulb, cloud, doc, water, plane, city, brain |
 
 Test reel: `TechFlatDemo` / `TechFlatDemoLong` (`tech/Demo.tsx`).
+
+## `polar.tsx` (the South Pole, 2026-11-28, v-20261128-11)
+
+On `WorldMap kind="polar"` (azimuthal equal-area looking down on the South Pole; `lon0` is the meridian pointing up,
+`center` + `scale` frame it, the sea fills the frame):
+
+| Piece | What it draws |
+|---|---|
+| `ClaimSlice` | a claim wedge from the pole out to `edge` (60°S) between meridians `from` → `to` (east, may pass 180), swept open with `k`, clipped to Antarctica's ice (`land`), `stripes` (an angle) so overlapping claims show each other, `glow`, `lift` |
+| `LatRing` | a ring along a latitude (the treaty's 60°S line), drawn on with `k`, dashed |
+| `PlantedFlag` | a flag on its pole at [lon, lat], dropping in with `k`, the cloth fluttering with `t` |
+| `Station` | a research station hut on stilts with a dish and a blinking lamp, popping in with `k` |
+
+Flags added for it: New Zealand, Soviet Union (a 1959 signer).

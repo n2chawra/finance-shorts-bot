@@ -29,7 +29,8 @@
       "evidence": [
         "Niche scan 2026-11-19: Bagholder Association (10.8K subs) titles of the form 'X Is (Finally) Getting What They Deserve...' have a median of 464,541 views over 9 long videos (Pepsi 1.39M, Doritos 1.28M, Krispy Kreme 734K, Gillette 653K, Wendy's 465K, Burger King 102K) against 28,440 for its other 51; topics are the same kind (KFC, Pizza Hut, LEGO, Five Guys).",
         "https://www.youtube.com/watch?v=3Hp03-lSQRw",
-        "Company Man (1.8M subs): 'X vs. Y' median 291,835 (4) vs 160,302 for all 26; 'The Decline of X...What Happened?' 190,559 (9)."
+        "Company Man (1.8M subs): 'X vs. Y' median 291,835 (4) vs 160,302 for all 26; 'The Decline of X...What Happened?' 190,559 (9).",
+        "https://youtube.com/watch?v=ktZkBA3VNKI"
       ],
       "expectedEffect": "higher click-through on long videos; the 16x gap is one channel and partly its best brands, so expect far less",
       "confidence": "low",
@@ -38,7 +39,8 @@
       "metric": "views7d",
       "status": "new",
       "route": "experiment",
-      "priority": "normal"
+      "priority": "normal",
+      "note29": "2026-11-29 teardown: a second channel uses verdict titles. Fortune & Fall's 'The Fall of PRIME (Well Deserved)' has 126K views on 6.5K subscribers (19x); its median is 1,320. One video, so confidence stays low."
     },
     {
       "id": "market-queries-on-niche",
@@ -76,6 +78,26 @@
       "status": "adopted",
       "route": "adopt",
       "priority": "normal"
+    },
+    {
+      "id": "slot-story-confound",
+      "date": "2026-11-28",
+      "area": "pipeline",
+      "title": "Stop founder_bet Shorts landing in the same upload slot, so story and hour can be told apart",
+      "change": "In the editor ranking (generator/prompts/editor.md / python -m generator.run rank) for this channel, when two Shorts of the same day go to the 17:47 and 22:17 IST slots, alternate which story takes the early slot so each core story appears in both slots over a week. No change to the slot times or counts (owner's).",
+      "evidence": [
+        "channels/business-documentaries-rise-and-fall-of/metrics/videos.json: 17:47 IST slot 48h views 1137, 203, 1373, 1537 (4 Shorts); 22:17 IST slot 12, 51, 1214, 71 (4 Shorts). 4 of the 5 founder_bet Shorts with data went out at 22:17, so evaluate's founder_bet 0.28x and dossier music 0.28x are the same 6 videos and can't be separated from the hour.",
+        "channels/business-documentaries-rise-and-fall-of/metrics/videos.json (29 Nov)"
+      ],
+      "expectedEffect": "Lets improvement.evaluate separate the upload-hour effect from the founder_bet story; no direct effect on views.",
+      "confidence": "medium",
+      "effort": "S",
+      "risk": "None for viewers; the queue order only changes within a day.",
+      "metric": "views48h",
+      "status": "new",
+      "route": "adopt",
+      "priority": "normal",
+      "note29": "2026-11-29: the slot gap didn't hold. The last three Shorts in the 17:47 IST slot (FedEx, Adidas and Puma, Crocs) have 19, 7 and 24 views. So the story or how crowded it is matters at least as much as the hour. Keep alternating."
     }
   ]
 }

@@ -1,0 +1,173 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-11-29T00:17:16.812947+00:00",
+    "finishedAt": "2026-11-29T00:17:16.812947+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-11-29T00:18:13.992069+00:00",
+    "finishedAt": "2026-11-29T00:18:13.992069+00:00",
+    "notes": [
+      "facts[2].source must be 'Alpine Convention' as in the feed, or its start cut at a word or before '(' (e.g. 'Alpine Convention')",
+      "facts[3].source must be 'Alpine Convention' as in the feed, or its start cut at a word or before '(' (e.g. 'Alpine Convention')",
+      "no `turn` beat: every video has a promise early, a turn about two thirds in, and a payoff that answers the hook",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: \"level\" is said 1 times in a 'the-flattening' video: the word is for the levels shape",
+      "note: 1 questions in about 56 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-11-29T00:18:39.623089+00:00",
+    "finishedAt": "2026-11-29T00:18:39.623089+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-11-29T00:19:27.988241+00:00",
+    "finishedAt": "2026-11-29T00:19:27.988241+00:00",
+    "notes": [
+      "Beat 'length': fact1 (Alps length, 1,200 km) has unit 'count', so screen shows '1,200' and voice says 'runs one thousand two hundred from end to end' with no unit. Set facts[0].unit to 'km' (shown '1,200 km', spoken 'kilometres'). Value confirmed on en.wikipedia.org/wiki/Alpine_Convention ('stretches across 1,200 km').",
+      "Beat 'payoff': fact2 (Alpine Convention area, 190,717 km2) has unit 'count', so the line reads/speaks '190,717 of mountains vanish' with no unit: meaningless and misleading. Set facts[1].unit to 'km2'. Also the convention area includes valleys, lowland edges and cities, not only mountains: say e.g. '{fact2} of Alpine land' or 'the Alpine region' rather than 'of mountains'. Value confirmed on the Wikipedia page ('190,717 km2')."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-11-29T00:19:54.882526+00:00",
+    "finishedAt": "2026-11-29T00:19:54.882526+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-11-29T00:20:11.960452+00:00",
+    "finishedAt": "2026-11-29T00:20:11.960452+00:00",
+    "notes": [
+      "Rewrite 1: length now '1,200 kilometres' and payoff '190,717 square kilometres of Alpine land' (said and spoken); all 4 facts confirmed (1,200 km and 190,717 km2 on en.wikipedia.org/wiki/Alpine_Convention; 8 countries and 14.8 million on alpconv.org); verify list met (8 states; Rhine/Rhone/Po from Britannica Alps; thought experiment stated); disclaimer ends description. Note: length and area signs must show KM / KM² after the figure (QA to check on stills)."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-11-29T00:22:25.129428+00:00",
+    "finishedAt": "2026-11-29T00:22:25.129428+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-11-29T00:23:12.057123+00:00",
+    "finishedAt": "2026-11-29T00:23:12.057123+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-11-29T00:24:36.068211+00:00",
+    "finishedAt": "2026-11-29T00:24:36.068211+00:00",
+    "notes": [
+      "Rewrite 2 (hook, passes, hannibal, loop reworded): new lines make no new factual claims (Milan-Munich straight road and Hannibal's walk are inside the stated thought experiment); facts unchanged and confirmed (1,200 km and 190,717 km2 on en.wikipedia.org/wiki/Alpine_Convention; 8 countries and 14.8 million on alpconv.org); spoken units correct; Length/Payoff signs append KM / KM2 in beat code; on-screen labels are place names only; verify list met; disclaimer ends description."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-11-29T00:24:23.692664+00:00",
+    "finishedAt": "2026-11-29T00:25:37.203581+00:00",
+    "notes": [
+      "fingerprint: e27143a154e15ea7.47570632e2eab6a2",
+      "text 'MONACO' at 6.3 s runs outside the frame",
+      "text 'ALPS' at 2.4 s is 35.5 px, below the 44 px minimum",
+      "1.9 s with nothing new on screen in beat 'payoff' (at most 1.8 s): add an action on the phrase being said there",
+      "warning: beat 'payoff' runs 8.4 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T00:26:20.008230+00:00",
+    "finishedAt": "2026-11-29T00:27:16.228528+00:00",
+    "notes": [
+      "fingerprint: fe21070b0e459a60.66ed37a99ce76709",
+      "66 s, paper/atlas (preview only)",
+      "warning: beat 'payoff' runs 8.4 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T00:27:59.950818+00:00",
+    "finishedAt": "2026-11-29T00:28:54.848352+00:00",
+    "notes": [
+      "fingerprint: fe21070b0e459a60.1993934900b5f368",
+      "66 s, paper/atlas (preview only)",
+      "warning: beat 'payoff' runs 8.4 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-11-29T00:29:55.303469+00:00",
+    "finishedAt": "2026-11-29T00:29:55.303469+00:00",
+    "notes": [
+      "[script] thumbnail (thumbnail.at=flatten, sec=3.0): the frame lands after the press has lifted and the peaks are already gone, so it is a bare beige map of N Italy under 'NO MORE ALPS': no peaks, no press, no Italy highlight or flag; it does not show the promised 'arc of peaks being pressed flat over Italy'. Move thumbnail.sec to about 1.6 (press down on the half-squashed arc, between the 'press' and 'flat' events at frames 37-54) so the picture carries the claim."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T00:30:08.617797+00:00",
+    "finishedAt": "2026-11-29T00:30:58.612977+00:00",
+    "notes": [
+      "fingerprint: b34cf9e8d8187cde.1993934900b5f368",
+      "66 s, paper/atlas (preview only)",
+      "warning: beat 'payoff' runs 8.4 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-11-29T00:31:13.473452+00:00",
+    "finishedAt": "2026-11-29T00:31:13.473452+00:00",
+    "notes": [
+      "Re-review after thumbnail.sec 3.0->1.6: cover now shows the snowy arc of the Alps over N Italy under 'NO MORE ALPS', readable at small size. Stills unchanged and pass: every beat directed on the map (arc, tape+1,200 KM sign, Mont Blanc, 8 flags, villages+14.8M sign, press, rivers, Milan-Munich, Hannibal+elephants, 190,717 KM2 band, loop back to ALPS over Italy); count-up signs mid-count only; layout/craft empty; audio -1.0/-16.2 dB; 66 s; disclaimer in description; pick-one loop; on par with v-20261125-12 and v-20261127-11.",
+      "fingerprint: b34cf9e8d8187cde.1993934900b5f368"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T00:31:23.727436+00:00",
+    "finishedAt": "2026-11-29T00:38:22.552885+00:00",
+    "notes": [
+      "66 s, paper/atlas, peak -1.0 dB, mean -16.2 dB",
+      "warning: beat 'payoff' runs 8.4 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-11-29T00:38:28.382797+00:00",
+    "finishedAt": "2026-11-29T00:38:28.382797+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

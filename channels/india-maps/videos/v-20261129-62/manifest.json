@@ -1,0 +1,394 @@
+{
+  "id": "v-20261129-62",
+  "createdAt": "2026-11-29T02:20:38.309838+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "Every Indian state that changed its name, and the newest: Keralam",
+    "category": "state-names",
+    "reach": "local",
+    "reach_reason": {
+      "kind": "demand"
+    },
+    "feed_id": "2026-11-25-renamed-states-keralam",
+    "map_answer": "the states that changed their names light up on the map one by one, oldest first, each with its old name crossed out and its new name on a tag: Uttar Pradesh, Tamil Nadu, Karnataka, Uttarakhand, Odisha, and last Keralam at the south-west tip"
+  },
+  "title": "Kerala ka naam ab Kerala nahi? Naam badalne wale states 🗺️",
+  "description": "Kerala ab Keralam hai. Aur kaun-kaun se states ne apna naam badla?\nSources: All India Radio News, Wikipedia (Nov 2026).\nनक्शे सरल किए गए हैं; भारत की सीमाएँ भारत के आधिकारिक नक्शे के अनुसार। Maps simplified; India's borders as on India's official map. Facts from the sources named in the description.",
+  "hashtags": [
+    "#Shorts",
+    "#IndiaMap",
+    "#Keralam",
+    "#IndianStates",
+    "#Geography"
+  ],
+  "hookStyle": "question",
+  "cta": "Udisa ya Odisha, aap kaunsa bolte ho? Comment",
+  "seed": 30914,
+  "style": {
+    "palette": "ember",
+    "genre": "tanpura",
+    "key": "G",
+    "bpm": 102,
+    "look": {
+      "stage": "desert",
+      "header": "ribbon",
+      "holder": "box",
+      "entrance": "stamp"
+    },
+    "voice": "hm_omega",
+    "arms": {
+      "length": "25-50",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "hm_omega",
+    "base_speed": 1.5,
+    "cast": {
+      "narrator": "hm_omega",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "केरल का नाम अब केरल नहीं है?",
+        "start": 0.3,
+        "seconds": 1.45,
+        "window": 2.13,
+        "fill": 0.681
+      },
+      {
+        "scene": "up",
+        "text": "केरल अकेला नहीं। 1950 में यूनाइटेड प्रोविंसेज़ बना उत्तर प्रदेश।",
+        "start": 2.43,
+        "seconds": 3.96,
+        "window": 4.63,
+        "fill": 0.855
+      },
+      {
+        "scene": "tn",
+        "text": "1969 में मद्रास स्टेट बना तमिलनाडु।",
+        "start": 7.07,
+        "seconds": 2.49,
+        "window": 3.13,
+        "fill": 0.796
+      },
+      {
+        "scene": "ka",
+        "text": "1973 में मैसूर स्टेट बना कर्नाटक।",
+        "start": 10.2,
+        "seconds": 2.35,
+        "window": 2.97,
+        "fill": 0.791
+      },
+      {
+        "scene": "uk",
+        "text": "2007 में उत्तरांचल बना उत्तराखंड। पर ये भी आखिरी नहीं।",
+        "start": 13.17,
+        "seconds": 3.45,
+        "window": 4.1,
+        "fill": 0.841
+      },
+      {
+        "scene": "od",
+        "text": "2011 में उड़ीसा बना ओडिशा।",
+        "start": 17.27,
+        "seconds": 2.03,
+        "window": 2.67,
+        "fill": 0.76
+      },
+      {
+        "scene": "turn",
+        "text": "पर सबसे नया नाम किसका है?",
+        "start": 19.93,
+        "seconds": 1.45,
+        "window": 2.1,
+        "fill": 0.69
+      },
+      {
+        "scene": "payoff",
+        "text": "2026 में संसद ने केरल का नाम बदला, केरलम!",
+        "start": 22.03,
+        "seconds": 3.0,
+        "window": 3.63,
+        "fill": 0.826
+      },
+      {
+        "scene": "loop",
+        "text": "उड़ीसा या ओडिशा, आप कौन-सा बोलते हैं? कमेंट कीजिए। और याद रखिए,",
+        "start": 25.67,
+        "seconds": 3.73,
+        "window": 4.4,
+        "fill": 0.848
+      }
+    ]
+  },
+  "durationSec": 30,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.0,
+    "lufs": -13.7,
+    "music_under_voice_db": 32.3
+  },
+  "experiments": {
+    "im-claim-hook": "off"
+  },
+  "heard": {
+    "hookVoice": "hm_omega",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-review after the post-QA changes. Loop line 'उड़ीसा या ओडिशा, आप कौन-सा बोलते हैं? कमेंट कीजिए।' and the plan cta: a question about which name viewers use, with no factual claim; Odisha (2011) is the official name, as the od beat already says; it does not mock the state or anyone. Payoff seal 'संसद' beside the 2026 board: correct, Parliament passed the Kerala (Alteration of Name) Bill (Lok Sabha 11 Aug, Rajya Sabha 12 Aug 2026, newsonair.gov.in). All other lines unchanged and passed before."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 3, stills every 2.5s: each beat is a place on India's map with year board, struck old tag and new tag on its word; UP paints at 5s, seal reads संसद, Kerala paints a pink no other state uses for केरलम at 25s, loop pick-one tags उड़ीसा/ओडिशा sit on Odisha at 27.5s, last frame loops to the hook; layout/craft clean, audio -1/-16 dB, 30s.",
+        "fingerprint: 463de69616d68e97.49414d5e685461e7"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-11-29T01:58:27.933324+00:00",
+      "finishedAt": "2026-11-29T01:58:27.933324+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-11-29T01:59:33.800361+00:00",
+      "finishedAt": "2026-11-29T01:59:33.800361+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "no `promise` beat: every video has a promise early, a turn about two thirds in, and a payoff that answers the hook",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-29T01:59:37.800952+00:00",
+      "finishedAt": "2026-11-29T01:59:37.800952+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-11-29T02:00:29.521176+00:00",
+      "finishedAt": "2026-11-29T02:00:29.521176+00:00",
+      "notes": [
+        "Facts confirmed: fact1 2026 Kerala->Keralam on newsonair.gov.in (LS 11 Aug, RS 12 Aug 2026) plus search (Onmanorama, The News Minute, Deccan Chronicle: assent then MHA notification, in force 25 Aug 2026, not reversed); fact2-6 (UP 1950, TN 1969, Karnataka 1973, Uttarakhand 2007, Odisha 2011) on the Wikipedia renamed-places list. Verify list: Act in force yes, but assent was 14 Aug per reporting, not 18 Aug as topics.json says (the script does not state it). Lines, title, description and disclaimer OK; no rankings, map rules respected. Note: the video picks 5 of the renamed states (not MP, Punjab, AP, Maharashtra) and never claims to show all of them."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-29T02:01:58.093091+00:00",
+      "finishedAt": "2026-11-29T02:01:58.093091+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-11-29T02:02:46.958976+00:00",
+      "finishedAt": "2026-11-29T02:02:46.958976+00:00",
+      "notes": [
+        "Re-review of the changed uk line '2007 में उत्तरांचल बना उत्तराखंड। पर ये भी आखिरी नहीं।': true, because Orissa->Odisha (2011) and Kerala->Keralam (2026) both came after 2007 (Wikipedia renamed-places list; Keralam in force 25 Aug 2026 per newsonair.gov.in, Onmanorama, The News Minute, Deccan Chronicle). Every other line is unchanged and was already passed."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-11-29T02:02:38.691936+00:00",
+      "finishedAt": "2026-11-29T02:03:47.171212+00:00",
+      "notes": [
+        "fingerprint: a20da318b0a11283.fed69679ca631ae1",
+        "4 of 7 stills are mostly empty background (at 0 s, 10 s, 25 s, 30 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: 6 of its 18 props were in v-20261124-61 too (comment bubble, karnataka, kerala, question mark, uttar pradesh, uttarakhand): at most 30%; the story's own things, not the last video's",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-29T02:04:48.312423+00:00",
+      "finishedAt": "2026-11-29T02:05:50.057919+00:00",
+      "notes": [
+        "fingerprint: a20da318b0a11283.ad402594c86efe63",
+        "30 s, ember/tanpura (preview only)",
+        "note: 6 of its 18 props were in v-20261124-61 too (comment bubble, karnataka, kerala, question mark, uttar pradesh, uttarakhand): at most 30%; the story's own things, not the last video's",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-11-29T02:06:48.922131+00:00",
+      "finishedAt": "2026-11-29T02:06:48.922131+00:00",
+      "notes": [
+        "[script] 25.7-29s loop beat: the closing question 'आपके स्टेट का पुराना नाम पता था?' is a yes/no question (check 6a); make it a pick-one between two concrete choices (e.g. two old names, 'मद्रास या मैसूर: कौन सा नाम आपको याद है?') and keep 'और याद रखिए,' running back into the hook.",
+        "[script] 25.0s payoff still: the 'stamp seal' standing for Sansad is a red disc with only a triangle icon (reads as a warning/play sign), nothing written on it; on mute nobody can tell Parliament did this. Put 'संसद' on the seal or show the Parliament building beside the 2026 board (beat code remotion/src/videos/v-20261129-62 Payoff).",
+        "[script] 5.0s second beat (up): the camera has left Kerala and sits on a pale, unpainted north with only the 1950 board and the United Provinces tag; Uttar Pradesh does not paint in until 'उत्तर' (~6.2s), right where lesson 1 says the steepest drop is. Keep Kerala in frame/lit as the move starts and paint UP in on 'यूनाइटेड' with the board, so the first fact is on the map, not on an empty plain."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-11-29T02:07:19.664784+00:00",
+      "finishedAt": "2026-11-29T02:07:19.664784+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-29T02:07:20.670510+00:00",
+      "finishedAt": "2026-11-29T02:07:20.670510+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-11-29T02:08:14.270076+00:00",
+      "finishedAt": "2026-11-29T02:08:14.270076+00:00",
+      "notes": [
+        "Re-review after the post-QA changes. Loop line 'उड़ीसा या ओडिशा, आप कौन-सा बोलते हैं? कमेंट कीजिए।' and the plan cta: a question about which name viewers use, with no factual claim; Odisha (2011) is the official name, as the od beat already says; it does not mock the state or anyone. Payoff seal 'संसद' beside the 2026 board: correct, Parliament passed the Kerala (Alteration of Name) Bill (Lok Sabha 11 Aug, Rajya Sabha 12 Aug 2026, newsonair.gov.in). All other lines unchanged and passed before."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-29T02:08:01.289383+00:00",
+      "finishedAt": "2026-11-29T02:09:06.090731+00:00",
+      "notes": [
+        "fingerprint: a8ca19ae4fbf6653.99735a79f22de427",
+        "30 s, ember/tanpura (preview only)",
+        "note: 6 of its 18 props were in v-20261124-61 too (comment bubble, karnataka, kerala, question mark, uttar pradesh, uttarakhand): at most 30%; the story's own things, not the last video's",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-11-29T02:10:05.648278+00:00",
+      "finishedAt": "2026-11-29T02:10:05.648278+00:00",
+      "notes": [
+        "[script] 27.5s loop beat (extra stills at 2.5s spacing): the new 'उड़ीसा' and 'ओडिशा' pick-one tags sit up in the north over Uttar Pradesh/Uttarakhand, far from purple Odisha. With the sound off they label the wrong state, and the 'उड़ीसा' tag overlaps another tag behind it while the 'उत्तराखंड' tag touches the '?' bubble (check 1 overlap, check 5 label not matching its place). Pin both tags on Odisha (east coast), space them clear of the other tags, and keep the small कर्नाटक/तमिलनाडु tags readable.",
+        "[script] 25.0s payoff: Kerala 'paints gold' in the same yellow as Karnataka from the 1973 beat, so the renamed state merges into its neighbour and the केरलम moment doesn't read on the map. Give Kerala a colour no other state uses, or dim the other states as it paints."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-29T02:11:03.573305+00:00",
+      "finishedAt": "2026-11-29T02:12:06.774589+00:00",
+      "notes": [
+        "fingerprint: 463de69616d68e97.6dd01d4a18b38e98",
+        "30 s, ember/tanpura (preview only)",
+        "note: 6 of its 18 props were in v-20261124-61 too (comment bubble, karnataka, kerala, question mark, uttar pradesh, uttarakhand): at most 30%; the story's own things, not the last video's",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-29T02:13:25.025265+00:00",
+      "finishedAt": "2026-11-29T02:14:24.986660+00:00",
+      "notes": [
+        "fingerprint: 463de69616d68e97.bf76348672ded594",
+        "30 s, ember/tanpura (preview only)",
+        "note: 6 of its 18 props were in v-20261124-61 too (comment bubble, karnataka, kerala, question mark, uttar pradesh, uttarakhand): at most 30%; the story's own things, not the last video's",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-29T02:15:40.048787+00:00",
+      "finishedAt": "2026-11-29T02:16:40.330237+00:00",
+      "notes": [
+        "fingerprint: 463de69616d68e97.49414d5e685461e7",
+        "30 s, ember/tanpura (preview only)",
+        "note: 6 of its 18 props were in v-20261124-61 too (comment bubble, karnataka, kerala, question mark, uttar pradesh, uttarakhand): at most 30%; the story's own things, not the last video's",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-11-29T02:17:18.966239+00:00",
+      "finishedAt": "2026-11-29T02:17:18.966239+00:00",
+      "notes": [
+        "Round 3, stills every 2.5s: each beat is a place on India's map with year board, struck old tag and new tag on its word; UP paints at 5s, seal reads संसद, Kerala paints a pink no other state uses for केरलम at 25s, loop pick-one tags उड़ीसा/ओडिशा sit on Odisha at 27.5s, last frame loops to the hook; layout/craft clean, audio -1/-16 dB, 30s.",
+        "fingerprint: 463de69616d68e97.49414d5e685461e7"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-29T02:17:28.159224+00:00",
+      "finishedAt": "2026-11-29T02:20:33.291248+00:00",
+      "notes": [
+        "30 s, ember/tanpura, peak -1.0 dB, mean -16.0 dB",
+        "note: 6 of its 18 props were in v-20261124-61 too (comment bubble, karnataka, kerala, question mark, uttar pradesh, uttarakhand): at most 30%; the story's own things, not the last video's",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-11-29T02:20:38.310108+00:00",
+      "finishedAt": "2026-11-29T02:20:38.310108+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261129-62",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261129-62"
+  }
+}

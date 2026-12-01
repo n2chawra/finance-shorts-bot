@@ -1,0 +1,230 @@
+{
+  "id": "v-20261129-11",
+  "createdAt": "2026-11-28T23:46:19.843800+00:00",
+  "status": "failed",
+  "failReason": "QA review failed after three rounds: the last round found overlapping labels and sign poles in the single beat (LA PAZ on BOLIVIA, sign poles through labels); everything else passed",
+  "template": "short_story",
+  "topic": {
+    "title": "Why do Uzbekistan and Liechtenstein have to cross two countries to reach the sea?",
+    "category": "borders",
+    "reach": "global",
+    "feed_id": "2026-11-21-doubly-landlocked",
+    "map_answer": "two rings of borders around each country: Liechtenstein inside Switzerland and Austria, both with no coast, and Uzbekistan inside five landlocked neighbours, so any road to an ocean crosses two borders"
+  },
+  "title": "Liechtenstein is locked in twice from the sea",
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-11-28T23:19:06.705859+00:00",
+      "finishedAt": "2026-11-28T23:19:06.705859+00:00",
+      "notes": [
+        "style.bpm must be 72–80 for explorer"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-11-28T23:19:10.681900+00:00",
+      "finishedAt": "2026-11-28T23:19:10.681900+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-11-28T23:21:57.132697+00:00",
+      "finishedAt": "2026-11-28T23:21:57.132697+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-11-28T23:21:58.107866+00:00",
+      "finishedAt": "2026-11-28T23:21:58.107866+00:00",
+      "notes": [
+        "beat 'soviet': sfx kind must be one of pop, pop-high, whoosh, clink, ding, boom, fail, tick, beep, riser, kaching, scribble, paper, pin, pin-high, thud, chime, swell, glass, groan, creak, rivet, squelch, clatter, rush, subboom",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 2 questions in about 69 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+        "note: beat 'question' opens like a line in one of the last scripts ('so how did'): new words"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-28T23:22:04.461877+00:00",
+      "finishedAt": "2026-11-28T23:22:04.461877+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-11-28T23:22:57.789180+00:00",
+      "finishedAt": "2026-11-28T23:22:57.789180+00:00",
+      "notes": [
+        "All 5 sourced facts confirmed on en.wikipedia.org/wiki/Landlocked_country (44 landlocked countries, 2 doubly landlocked, Austria-Hungary dissolved 1918, Uzbekistan independent 1991 and second doubly landlocked, its 5 neighbours named); verify list met: Caspian-as-lake caveat stated in the caspian beat, no claim of continuous status since 1918 (1938-45 gap not contradicted), no US state facts; Austria-Italy route and Adriatic coast claims correct; description ends with disclaimer. Notes: 'never moved a border' is rhetorical (minor 20th-c. survey adjustments with Switzerland exist); 'The characters are not advisers.' is a finance leftover, harmless."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-28T23:23:45.781559+00:00",
+      "finishedAt": "2026-11-28T23:23:45.781559+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-11-28T23:23:54.274859+00:00",
+      "finishedAt": "2026-11-28T23:23:54.274859+00:00",
+      "notes": [
+        "Re-review after loop line change: 'Tiny Liechtenstein never had a coast to lose' is true (Liechtenstein has always been landlocked; its double lock came from Austria's 1918 loss, per en.wikipedia.org/wiki/Landlocked_country). All 5 sourced facts and the verify list stand as confirmed earlier; disclaimer present. Note for director: loop moment at 'moved' no longer matches a spoken word."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-28T23:30:58.965439+00:00",
+      "finishedAt": "2026-11-28T23:30:58.965439+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-11-28T23:31:19.515849+00:00",
+      "finishedAt": "2026-11-28T23:31:19.515849+00:00",
+      "notes": [
+        "Re-review of 7 lines changed for the length gate: hook (one of only two doubly landlocked, per Wikipedia Landlocked_country); count adds Bolivia (Peru, Chile), Chad (Libya, Sudan, Cameroon, Nigeria) and Mongolia (Russia, China), each one border from a coastal neighbour, correct; roads Austria then Italy to the Adriatic correct; other: Uzbekistan east of Liechtenstein in Central Asia correct; caspian: Kazakhstan and Turkmenistan on its shores correct, lake caveat kept; payoff 1918 Austria-Hungary break-up and loss of the Adriatic coast correct; loop 'never had a coast to lose' true. Facts and figures unchanged (44, 2, 1918, 1991, 5), verify list met, disclaimer present."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-28T23:31:07.743964+00:00",
+      "finishedAt": "2026-11-28T23:32:38.970267+00:00",
+      "notes": [
+        "fingerprint: b7cb3eb9670e1cfd.94cf14177e41626c",
+        "65 s, paper/explorer (preview only)",
+        "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-11-28T23:33:20.755520+00:00",
+      "finishedAt": "2026-11-28T23:33:20.770871+00:00",
+      "notes": [
+        "the video's own code: Italy is named on the map but its flag is never shown: give it `flag: \"Italy\"` in the WorldMap's colors (or FlagArt name=\"Italy\") at least in beat 'roads' (Roads.tsx), where the line first names it; Kazakhstan is named on the map but its flag is never shown: give it `flag: \"Kazakhstan\"` in the WorldMap's colors (or FlagArt name=\"Kazakhstan\") at least in beat 'five' (Five.tsx), where the line first names it"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-28T23:33:57.897510+00:00",
+      "finishedAt": "2026-11-28T23:34:59.215323+00:00",
+      "notes": [
+        "fingerprint: b7cb3eb9670e1cfd.4c1e3a337de183f1",
+        "65 s, paper/explorer (preview only)",
+        "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-28T23:35:41.364304+00:00",
+      "finishedAt": "2026-11-28T23:36:41.523952+00:00",
+      "notes": [
+        "fingerprint: b7cb3eb9670e1cfd.75de21e636167923",
+        "65 s, paper/explorer (preview only)",
+        "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-11-28T23:38:03.567757+00:00",
+      "finishedAt": "2026-11-28T23:38:03.567757+00:00",
+      "notes": [
+        "[script] Title 'Only two countries are locked in twice from the sea' keeps the subject's name back: lessons.md #2 says the title and first sentence name who the video is about (our best titles name Russia, Africa, Greenland). Name Liechtenstein in the title, e.g. 'Liechtenstein is locked in twice from the sea', without giving away the 1918 payoff.",
+        "[script] count beat (7.9-14.3 s, still 10.0s) repeats lessons.md #1: the third line stacks a figure (44 countries with no coast), a second fact (one border to the sea from almost every one) and three new place names (Bolivia, Chad, Mongolia) in one 6.4 s sentence. The lesson says no stacking a figure, a comparison place and a second fact in the third line. Keep one: '44 countries have no coast' on the counter sign, and drop or move the one-border fact and the three examples.",
+        "[script] The description carries 'The characters are not advisers.', a finance leftover. This video has no characters, so drop it. The channel disclaimer is present and correct."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-11-28T23:38:48.776783+00:00",
+      "finishedAt": "2026-11-28T23:38:48.776783+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-28T23:38:49.676482+00:00",
+      "finishedAt": "2026-11-28T23:38:49.676482+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-11-28T23:39:37.132568+00:00",
+      "finishedAt": "2026-11-28T23:39:37.132568+00:00",
+      "notes": [
+        "Re-review after QA split: count ('44 countries with no coast at all', Wikipedia Landlocked_country) and single ('from almost every one, a single border crossing takes you to a coast'; only Liechtenstein and Uzbekistan need two) are correct, and the single beat's arrows from landlocked countries in South America, Africa and Asia are fine as long as Uzbekistan is not one of them; new title 'Liechtenstein is locked in twice from the sea' matches what the video shows; description still ends with the disclaimer, the leftover adviser line is gone; other beats unchanged and already confirmed."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-28T23:39:23.694867+00:00",
+      "finishedAt": "2026-11-28T23:40:27.882394+00:00",
+      "notes": [
+        "fingerprint: 3f90f57b8fd55fc8.5ab409f1f2d5b471",
+        "65 s, paper/explorer (preview only)",
+        "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-11-28T23:41:25.394074+00:00",
+      "finishedAt": "2026-11-28T23:41:25.394074+00:00",
+      "notes": [
+        "[script] The new 'single' beat (11.0-14.7 s; extra stills at 11.5, 12.5 and 13.7 s) is the same picture as the 'count' beat before it (7.9-11.0 s, stills at 10.0 and 10.6 s). It shows the same whole world map, the same lit landlocked countries and the same framing (scale 320 vs 340, centre drifting 8 degrees), only without the counter sign. Its three 'arrows' are dashes a few pixels long, and no splash or coast reads at phone size. That breaks qa_reviewer rule D (two beats in a row look like the same picture), rule 11 (same composition as the still before) and director rule 13 ('crosses one border to a coast' shows only marks appearing). Fix in Single.tsx: give the beat its own place and a close or medium shot. Show one landlocked country in its flag with a gate on its single border, and something visibly crossing it and reaching a labelled coast with waves on 'coast'. This contrasts with the two gates of the 'roads' beat, and the line itself needs no new spoken place name. This also clears the craft note '16 s without a close shot'."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-28T23:42:24.607333+00:00",
+      "finishedAt": "2026-11-28T23:43:25.355895+00:00",
+      "notes": [
+        "fingerprint: 7099a6a7891fbbd6.4ee7529e3391a921",
+        "65 s, paper/explorer (preview only)",
+        "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-11-28T23:46:01.627384+00:00",
+      "finishedAt": "2026-11-28T23:46:01.627384+00:00",
+      "notes": [
+        "[script] single beat (11.0-14.7 s; extra stills at 11.8, 12.5, 13.2 and 13.8 s): text on text in Single.tsx. The LA PAZ label sits on top of the BOLIVIA label, so the two names run into each other ('LA·PAZ' over 'BOLIVIA', letters overlapping) from 11.8 s to the end of the beat. At 13.2-13.8 s the ONE BORDER signpost's pole cuts through the 'Z' of LA PAZ and the start of BOLIVIA, and the THE SEA signpost's pole splits CHILE into 'CI ILE'. Fix: move BOLIVIA onto the open green of the country (centre-east, under the flag card, or drop the duplicate) and keep LA PAZ clear of it. Plant ONE BORDER by the gate with its pole clear of the labels, and put THE SEA on the water west of Arica, off the CHILE label. Everything else in the new beat works: its own place (Bolivia in its flag, the camera diving in from South America, a medium then a close shot), the car and the lifting gate, and the coast with waves. It no longer repeats the count beat."
+      ]
+    }
+  ]
+}

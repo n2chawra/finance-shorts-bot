@@ -597,6 +597,8 @@ def lint(vid: str, root: Path = ROOT) -> list[str]:
     problems += story.timeline_problems(script, tl, [_read_script(e["id"], root) for e in earlier[-10:]])
     problems += images.script_problems(script, vid, root)
     problems += story.people_problems(script)   # people in the place, not only a count (owner, 2026-11-22)
+    if ((pack.load(root=root).get("look") or {}).get("engine")) == "three":   # explainers show it working (owner, 2026-11-27)
+        problems += story.mechanism_problems(script)
     problems += experiments.adherence_problems(vid, script, root)   # the video follows its arm of each test
     if plan_format(script) == "long" and script.get("thumbnail"):
         for k, th in thumbs.specs(script):   # A, B and C (owner, 2026-11-11: three to pick from)
@@ -605,6 +607,7 @@ def lint(vid: str, root: Path = ROOT) -> list[str]:
         problems += [f"thumbnails: {p}" for p in thumbs.pick_problems(script)]
         # the channel's own thumbnail rules (channel.json `thumbs`, from its thumbnail playbook, 2026-11-20)
         problems += [f"thumbnails: {p}" for p in thumbs.channel_problems(thumbs.specs(script), pack.load(root=root).get("thumbs"), script.get("thumbnail_pick"))]
+        problems += [f"thumbnails: {p}" for p in thumbs.realism_problems(vid, thumbs.specs(script), pack.load(root=root).get("thumbs"), root)]
     lo, hi = length_range(sample_settings(load_settings(root), script), plan_format(script))
     sec_ = tl["durationInFrames"] / tl["fps"]
     if not lo * 0.95 <= sec_ <= hi * 1.05:

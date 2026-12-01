@@ -831,3 +831,29 @@ test("agents topic feed's empty state names no single niche", async ({ page }) =
   await expect(page.getByText(/money news/)).toHaveCount(0);
   await expect(page.getByText(/this channel's niche/)).toBeVisible();
 });
+
+test("video page names the channel's own YouTube category, not always Education", async ({ page }) => {
+  await signIn(page);
+  // each channel's pack names its category: How Tech Works uploads in 28 Science & Technology, the hint once said Education for all
+  const tech = await (await page.request.get("/api/channels/how-tech-and-ai-actually-work-chips-ai-p/pack")).json();
+  expect(tech.categoryName).toBe("Science & Technology");
+  const geo = await (await page.request.get("/api/channels/geography-maps-geopolitical-mysteries/pack")).json();
+  expect(geo.categoryName).toBe("Education");
+  await page.goto("/videos/v030");
+  await page.getByRole("tab", { name: "YouTube details" }).click();
+  await expect(page.getByTestId("upload-category")).toHaveText("Education");
+  // the page shows whatever the selected channel's pack says
+  await page.route("**/api/channels/*/pack", (route) => route.fulfill({ json: tech }));
+  await page.reload();
+  await page.getByRole("tab", { name: "YouTube details" }).click();
+  await expect(page.getByTestId("upload-category")).toHaveText("Science & Technology");
+});
+
+test("growth loop shows a cycle the owner adopted as adopted and kept, not as running", async ({ page }) => {
+  await signIn(page);
+  await page.goto("/growth");
+  const row = page.locator("li", { hasText: "A darker look for every beat" });
+  await expect(row.getByText("Adopted", { exact: true })).toBeVisible({ timeout: 30_000 });
+  await expect(row.getByText("Running", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("2 of 3 tests kept")).toBeVisible();
+});
