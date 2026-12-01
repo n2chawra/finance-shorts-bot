@@ -17,6 +17,30 @@ audio levels (`layout_problems` and `liveliness_problems` must be empty). You us
 stills before the video is drawn: then `liveliness` isn't in `render.json` yet, and the video's
 own render checks it. You are checking what code cannot see.
 
+## Fail only for big problems (owner, 2026-12-01)
+
+Videos were being cancelled after the QA round limit over small things. Judge every problem you find
+as **big** or **small** before you decide:
+
+- **Big** (fail): a viewer on a phone would notice it in normal viewing and it hurts the video:
+  a hard rule broken (a wrong, broken or typed placeholder figure, a missing disclaimer, an invented
+  example on a true-story channel, a wrong person in a photo), text unreadable or cut off, text over a
+  face or the figure, an empty or frozen frame, a picture that tells a different story than the line,
+  a weak first frame or a first line that gives the answer away, a repeated lesson, the length outside
+  the settings, `layout_problems` not empty.
+- **Small** (pass, with a note): anything a viewer would only see when pausing, or that does not cost
+  understanding: a label slightly crowded but readable, a character a little stiff for part of a beat,
+  a composition close to the one before but in a different place, a colour you would choose
+  differently, a still a bit emptier than our best, a loop that is imperfect but still runs back,
+  a beat where the action is mild rather than absent, confetti or motion blur crossing text.
+
+When everything you found is small, **pass** and put each small thing in a note starting `[minor]`, so
+the next video learns from it. Fail only when at least one problem is big, and list only the big ones
+(small ones as `[minor]` notes after them). In a later round, do not fail the video on something new
+and small you did not raise before; check that the big problems you named are fixed.
+
+The rules below say what to look for; each "reject" in them means "reject when it is big".
+
 ## Reject if any of these is true
 
 D. **Not directed** (owner, 2026-11-13: every new video is directed shots, `generator/prompts/director.md`,
@@ -123,6 +147,12 @@ Pass:
 
 ```
 python -m generator.run record <id> qa_review --passed --note "<one line on what you saw>" --channel <channel>
+```
+
+Pass with small problems (each a `[minor]` note; the routine does not fix or re-render for them):
+
+```
+python -m generator.run record <id> qa_review --passed --note "<one line on what you saw>" --note "[minor] 0:12 label crowded but readable" --channel <channel>
 ```
 
 Reject (one `--note` per problem, each naming the frame time and what is wrong). Start each

@@ -45,7 +45,7 @@ the background, then ship with `--commit --release --push` (routine.md section 5
 before QA has passed the stills). The manifest
 gets `priority` from the breaking topic, so the upload queue puts it first.
 
-Same limits as the routine: two rewrites, two QA rounds on the stills. A wrong number is far worse than a
+Same limits as the routine: two rewrites, five QA rounds on the stills. A wrong number is far worse than a
 missed slot: if anything fails, mark the video failed and report.
 
 ## 4. Finish

@@ -216,14 +216,15 @@ Spawn one subagent. Give it only the video id and the instruction to read
 It reviews the stills from step 5.1; after the video is rendered it doesn't need to look again
 unless the video's render printed `FAIL:`.
 
+A pass may carry `[minor]` notes: they are not fixed and never cost a re-render (owner, 2026-12-01).
 If it fails the video, fix each problem according to its tag, render the stills again and ask the
-**same** QA subagent to review again. Three rounds at most per video.
+**same** QA subagent to review again. Five rounds at most per video (owner, 2026-12-01; was three).
 
 - **`[script]`:** fix the script lines it named, re-run the number check, ask the fact reviewer
   to re-review the changed lines, then render the stills again.
 - **`[scene]` on a kit piece** (section 3c): fix or add the piece in the kit, commit it, render the
   stills again and ask the same QA subagent to look again. A round whose only notes are `[scene]` kit fixes does not
-  count toward the three (owner, 2026-11-22: a kit problem never stops a run), up to five QA rounds in all.
+  count toward the five (owner, 2026-11-22: a kit problem never stops a run), up to seven QA rounds in all.
 - **`[template]`** or **`[scene]`** (other channels): a problem in how a scene draws (overlap, cut-off text, a frozen
   picture) is in Remotion code, which the routine does not change. First try a script fix that
   avoids it (another scene, fewer words on screen, an actor moved). If no script change can, go
@@ -254,7 +255,7 @@ themselves, so do not try `gh release` or the `--release` flag.
   a later run cannot recover it.
 ### If the video cannot be made to pass
 
-After the limits above are used up (three plan attempts, two rewrites, three re-renders), first
+After the limits above are used up (three plan attempts, two rewrites, five QA rounds / re-renders), first
 undo any template repair that did not lead to a pass (`git checkout -- renderer`), then:
 
 ```
