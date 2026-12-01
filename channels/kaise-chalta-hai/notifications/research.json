@@ -1,11 +1,3 @@
 {
- "notifications": [
-  {
-   "key": "kch-market-data",
-   "severity": "info",
-   "title": "Still no market scan for Kaise Chalta Hai",
-   "detail": "origin/market-data was last written 2026-11-27 and has no kaise-chalta-hai folder; the twice-weekly scan hasn't run since the channel launched. Research is using the niche-data branch (one reference channel only), so demand references come from Engineer Explain in hindi alone.",
-   "fix": "1. GitHub → Actions → Market → Run workflow. 2. If it runs but skips the channel, check that config/channels.json lists kaise-chalta-hai as active (it does) and look at the run log."
-  }
- ]
+  "notifications": []
 }
