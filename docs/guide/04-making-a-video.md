@@ -54,7 +54,7 @@ QA tags each problem with who must fix it:
   suite must pass. If the video then passes QA, the fix is committed with it, so every future
   video benefits.
 
-If a video still can't pass after the limits (3 plans, 2 rewrites, 3 re-renders), the run undoes
+If a video still can't pass after the limits (3 plans, 2 rewrites, 5 QA rounds / re-renders), the run undoes
 any unproven template change, marks the video **failed** (it's committed so you can see why, but
 never released), and **starts one more video with a different template**. At most two videos are
 attempted per run. The make-up runs later in the day cover anything still missing.

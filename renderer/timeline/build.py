@@ -74,6 +74,20 @@ TEMPOS = {"long": 1.25, "short": 1.2}
 # (203-240 words a minute), while the picture keeps the 1.2 tempo; the writer adds words to fill the time.
 OCTOBER_PACE = "october-voice-pace"
 OCTOBER_VOICE = 1.4
+# The first spoken line of a Short (owner, 2026-12-01: "the first line in all channels' Shorts is spoken very fast").
+# A hook is a short question and Kokoro rushes short lines: measured on 28-29 Nov it was often the fastest line
+# of the video (4.7-4.9 words a second against ~4 for the rest at 1.4-1.5). It is spoken this much slower,
+# with a little more silence before it, so a stranger catches the subject in the first second.
+FIRST_LINE_SLOW = 0.82
+FIRST_LINE_FLOOR = 0.9   # never below this: the 1.0-speed channels (tech, disaster) already speak ~2.6 words a second
+FIRST_LINE_LEAD = 0.15   # story seconds added before the first line
+
+
+def line_speed(speed: float, fmt: str, first: bool) -> float:
+    """The speed one beat's line is spoken at: the video's speed, slower for a Short's first spoken line."""
+    if not (first and fmt == "short"):
+        return speed
+    return min(speed, max(speed*FIRST_LINE_SLOW, FIRST_LINE_FLOOR))
 
 
 def beat_pad(fmt: str) -> tuple[float, float]:
@@ -810,6 +824,7 @@ def check_script(script: dict) -> dict:
     tempo = float(script.get("tempo", TEMPOS[fmt]))
     speed = voice_speed(script, fmt, tempo)
     pad = beat_pad(fmt)
+    first_said = True
     for b in beats:
         where = f"beat {b.id!r}"
         if b.scene not in scenes:
@@ -831,10 +846,13 @@ def check_script(script: dict) -> dict:
                 raise ValueError(f"{where}: sfx kind must be one of {', '.join(SFX)}")
         out.append({"id": b.id, "scene": b.scene, "speaker": b.speaker, "say": text, "spoken": spoken})
         if fmt == "short":
-            line = _estimate(spoken, speed) if spoken else None
-            dur = max(b.min_sec/tempo, pad[0]/tempo + line.seconds + pad[1]/tempo) if line else max(b.min_sec/tempo, GAP_NO_VOICE/tempo)
+            first = first_said and bool(spoken)
+            b_lead = (pad[0] + (FIRST_LINE_LEAD if first else 0))/tempo
+            line = _estimate(spoken, line_speed(speed, fmt, first)) if spoken else None
+            first_said = first_said and not spoken
+            dur = max(b.min_sec/tempo, b_lead + line.seconds + pad[1]/tempo) if line else max(b.min_sec/tempo, GAP_NO_VOICE/tempo)
             frames = max(1, round(dur*FPS))
-            events = {n: round(_event_time(spec, line.words if line else [], pad[0]/tempo, frames/FPS, where, tempo)*FPS)
+            events = {n: round(_event_time(spec, line.words if line else [], b_lead, frames/FPS, where, tempo)*FPS)
                       for n, spec in b.events.items()}
             timed.append({"id": b.id, "frames": frames, "events": events})
     # a long video ends on the end card; a Short loops back to its hook instead and shows the
@@ -866,6 +884,7 @@ def build(script: dict, out: Path, voice: str = "kokoro") -> dict:
     speed = voice_speed(script, fmt, tempo)        # the voice, at the video's pace
     pad = beat_pad(fmt)
     lead, tail, gap = pad[0]/tempo, pad[1]/tempo, GAP_NO_VOICE/tempo
+    first_said = True    # the first spoken line of a Short is slower (FIRST_LINE_SLOW)
 
     beats = [Beat(**b) for b in script["beats"]]
     if len({b.id for b in beats}) != len(beats):
@@ -883,27 +902,31 @@ def build(script: dict, out: Path, voice: str = "kokoro") -> dict:
         _one_string(b.params, params, f"{where}.params", fm)
         text = _fill(b.say, figures, f"{where}.say") if b.say else ""
         spoken = tts.fill_lines({"x": b.say}, ["x"], figures, 2000, fm.currency, lang)["x"] if b.say else ""
+        first = first_said and bool(spoken) and fmt == "short"
+        first_said = first_said and not spoken
+        b_lead = lead + (FIRST_LINE_LEAD/tempo if first else 0)
         if spoken:
             who = CAST_VOICES.get(b.speaker, narrator) if b.speaker != "narrator" else narrator
-            line = _estimate(spoken, speed) if voice == "estimate" else tts.speak_timed(spoken, who, speed, lang)
-            dur = max(b.min_sec/tempo, lead + line.seconds + tail)
+            b_speed = line_speed(speed, fmt, first)
+            line = _estimate(spoken, b_speed) if voice == "estimate" else tts.speak_timed(spoken, who, b_speed, lang)
+            dur = max(b.min_sec/tempo, b_lead + line.seconds + tail)
         else:
             line, dur = None, max(b.min_sec/tempo, gap)
         frames = max(1, round(dur*FPS))
         dur = frames/FPS
         # captions show figures as they appear on screen ("₹1.7 L"), not as they are spoken
         words = [(w, a, e) for w, a, e in (line.words if line else [])]
-        events = {"start": 0, "speech": round(lead*FPS) if line else 0, "end": frames}
+        events = {"start": 0, "speech": round(b_lead*FPS) if line else 0, "end": frames}
         for name, spec in b.events.items():
-            events[name] = round(_event_time(spec, words, lead, dur, f"{where}.events.{name}", tempo)*FPS)
+            events[name] = round(_event_time(spec, words, b_lead, dur, f"{where}.events.{name}", tempo)*FPS)
         if line is not None:
-            lines.append((cursor + lead, line, b.speaker))
+            lines.append((cursor + b_lead, line, b.speaker))
         timeline_beats.append({
             "id": b.id, "scene": b.scene, "from": round(cursor*FPS), "frames": frames, "params": params,
             "events": events, "camera": b.camera, "transition": b.transition, "speaker": b.speaker,
             "chapter": b.chapter, "say": text,
             "voice": None if line is None else {
-                "start": round(lead*FPS), "speaker": b.speaker,
+                "start": round(b_lead*FPS), "speaker": b.speaker,
                 "words": [{"w": w, "s": round(a, 3), "e": round(e, 3)} for w, a, e in words],
                 "captions": _captions(b.say, figures, words, fm.currency, lang),
                 "phonemes": [{"p": p, "s": round(a, 3), "e": round(e, 3)} for p, a, e in line.phonemes],

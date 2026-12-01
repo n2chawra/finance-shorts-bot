@@ -196,7 +196,7 @@ and follow it exactly, on the stills from step 5.1. For a long video it must als
 delivers?) and at `channels/<channel>/videos/<id>/preview.png` (a still every 5 seconds: cut-off or tiny text,
 overlaps, an empty frame, the same picture too long).
 
-Fix what it names and render the stills again. **Two rounds at most**.
+Fix what it names and render the stills again. **Five rounds at most** (owner, 2026-12-01; was two).
 
 ## 7. Ship
 Put the chapter timestamps into the description (`chapters` in `channels/<channel>/videos/<id>/render.json`, in
@@ -210,7 +210,7 @@ never use `gh release` or `--release`. A long video is over GitHub's 100 MB file
 in 90 MB parts that the workflow joins back (2026-10-21); nothing to do by hand.
 
 ## 8. If it cannot be made to pass
-After the limits above (two plan attempts, two rewrites, two re-renders):
+After the limits above (two plan attempts, two rewrites, five QA rounds / re-renders):
 ```
 python -m generator.run fail <id> --reason "<what went wrong, precisely>" --channel <channel>
 ```
