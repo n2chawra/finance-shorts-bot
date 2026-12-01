@@ -396,9 +396,11 @@
      "see-through joint",
      "flashlight beam"
     ],
-    "shot": "tower",
+    "shot": "faceclose",
+    "cutAt": "flaw",
+    "cutShot": "jointup",
     "phase": "day",
-    "cars": "day",
+    "cars": "none",
     "inspector": true,
     "xrayAt": "flaw",
     "redAt": "inside",
@@ -1820,9 +1822,11 @@
      "inspector",
      "inspection tag"
     ],
-    "shot": "tower",
+    "shot": "jointup",
+    "cutAt": "Inspectors",
+    "cutShot": "faceclose",
     "phase": "day",
-    "cars": "day",
+    "cars": "none",
     "inspector": true,
     "stressAt": "crack",
     "noteAt": "once",
@@ -1989,7 +1993,7 @@
     "camera": [
      {
       "sec": 0,
-      "size": "medium"
+      "size": "close"
      },
      {
       "at": "trouble",
@@ -2020,9 +2024,11 @@
      "joint",
      "hidden red glow"
     ],
-    "shot": "tower",
+    "shot": "faceclose",
+    "cutAt": "see",
+    "cutShot": "jointup",
     "phase": "day",
-    "cars": "day",
+    "cars": "none",
     "inspector": true,
     "beamAt": "look",
     "xrayAt": "trouble"

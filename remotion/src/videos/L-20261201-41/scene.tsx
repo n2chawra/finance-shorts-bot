@@ -19,6 +19,10 @@ const SHOTS: Record<string, Shot> = {
   hook: { a: [-33, 18, 13], la: J, b: [-35, 18.8, 10.5], lb: J, fov: 38, c: [10, 15, 82], lc: [-8, 12, 0] },
   orbit: { a: [60, 16, 70], la: [0, 12, 0], b: [10, 18, 86], lb: [0, 12, 0], fov: 44 },
   far: { a: [-20, 16, 118], la: [-5, 9, 0], b: [-8, 15, 112], lb: [-5, 8, 0], fov: 40 },
+  faceclose: { a: [-25.05, 9.5, 0.95], la: [-26.2, 9.3, 0.0], b: [-25.15, 9.52, 1.0], lb: [-26.2, 9.35, 0.0], fov: 44 },
+  jointup: { a: [-38.2, 18.4, 4.2], la: [-40.3, 19.8, 1.25], b: [-38.5, 18.6, 3.9], lb: J, fov: 40 },
+  inspect: { a: [-23.9, 9.55, -0.2], la: [-30, 10.7, 0.2], b: [-24.2, 9.57, -0.15], lb: [-30.2, 10.9, 0.25], fov: 58 },
+  shoulder: { a: [-22.8, 9.75, 0.2], la: [-31, 11, 0.1], b: [-23.1, 9.8, 0.15], lb: [-31.2, 11.2, 0.1], fov: 56 },
   tower: { a: [-25, 13, 14], la: [-37, 16, 0], b: [-27, 13.5, 12.5], lb: [-38.5, 17, 0], fov: 48 },
   wide: { a: [36, 7, 80], la: [0, 11, 0], b: [22, 7.5, 76], lb: [0, 11, 0], fov: 44 },
   chainclose: { a: [-14, 17, 9], la: [-26, 14.5, CZ], b: [-18, 16, 7], lb: [-30, 15.5, CZ], fov: 40 },
@@ -56,7 +60,7 @@ const SHOTS: Record<string, Shot> = {
   // the hangar
   lab: { a: [18, 8, 16], la: [0, 0, -3], b: [14, 6, 13], lb: [0, 0, -3], fov: 44 },
   labbar: { a: [6, 3, 5], la: [-2.8, 0, 1], b: [3, 2.2, 4], lb: [-2.8, 0, 1], fov: 42, c: [-1.4, 1.2, 2.2], lc: [-2.8, 0, 1] },
-  face: { a: [4.5, 4, 6.5], la: [1, 0.3, 0.6], b: [3.8, 3.4, 5.6], lb: [0.8, 0.4, 0.9], fov: 40, c: [1.4, 2.6, 3.4], lc: [0.15, 0.85, 1.55] },
+  face: { a: [3.2, 4.2, 5.2], la: [0.3, 0.6, 1.4], b: [2.6, 4.0, 4.6], lb: [0.3, 0.7, 1.5], fov: 40, c: [0.35, 3.4, 2.6], lc: [0.2, 0.95, 1.6] },
 };
 
 type Lab = { at: string; text?: string; sub?: string; anchor?: string; code?: string };
@@ -65,7 +69,7 @@ type Params = {
   shot?: string; phase?: string; cars?: string; caption?: string; captionAt?: string; chapter?: string; label?: Lab; labels?: Lab[]; tag?: Tag; tolls?: { at: string; a: string; b: string };
   stressAt?: string; redAt?: string; dimAt?: string; xrayAt?: string; beamAt?: string; chainGlowAt?: string; ghostCableAt?: string; lightsAt?: string; ringAt?: string;
   failAt?: string; failFrom?: number; failTo?: number; failed?: boolean; clockAt?: string; clockFrom?: number; clockStop?: boolean; dustAt?: string; quote?: string;
-  note2At?: string; inspector?: boolean; crowd?: boolean; rescue?: boolean; bunting?: boolean; paintAt?: string; noteAt?: string; note?: string; reported?: boolean; principle?: boolean;
+  cutAt?: string; cutShot?: string; note2At?: string; inspector?: boolean; crowd?: boolean; rescue?: boolean; bunting?: boolean; paintAt?: string; noteAt?: string; note?: string; reported?: boolean; principle?: boolean;
   yearAt?: string; countAt?: string; loadAt?: string; pullAt?: string; pathAt?: string[]; pinsAt?: string; rockAt?: string;
   otherBridge?: boolean; twin?: boolean; closeAt?: string; downAt?: string; measureAt?: string; causeTags?: { at: string; text: string; red?: boolean }[];
   // the joint
@@ -136,6 +140,13 @@ const Scene3D: React.FC<SceneProps> = (p) => {
     }
     ks.push({ f: Math.max(ks[ks.length - 1]!.f + 2, end + 10), ...lerpV(1), fov: cur, orbit: S.orbit });
     keys = ks;
+  }
+  if (P.cutAt && P.cutShot && e(P.cutAt) < 1e8) {
+    const S2 = SHOTS[P.cutShot] ?? S;
+    const fc = Math.max(6, e(P.cutAt));
+    const mid = (u: number): { pos: V3; look: V3 } => ({ pos: [S.a[0] + (S.b[0] - S.a[0]) * u, S.a[1] + (S.b[1] - S.a[1]) * u, S.a[2] + (S.b[2] - S.a[2]) * u], look: [S.la[0] + (S.lb[0] - S.la[0]) * u, S.la[1] + (S.lb[1] - S.la[1]) * u, S.la[2] + (S.lb[2] - S.la[2]) * u] });
+    keys = [{ f: 0, ...mid(0), fov: S.fov ?? 42 }, { f: fc - 1, ...mid(1), fov: S.fov ?? 42 }, { f: fc, pos: S2.a, look: S2.la, fov: S2.fov ?? 42, cut: true },
+      { f: Math.max(fc + 2, end + 10), pos: S2.b, look: S2.lb, fov: S2.fov ?? 42 }];
   }
   const failF = P.failAt ? e(P.failAt) : 1e9;
   const shake = !lab && P.failAt && t >= failF ? Math.max(0, 1 - (t - failF) / 18) * (cut ? 0.05 : 0.25) : 0;
@@ -282,11 +293,12 @@ const OutdoorWorld: React.FC<{ t: number; P: Params; K: (n: number) => number; e
       )}
       {P.inspector && !otherScene && (
         <group>
-          <Person3D position={[-33.2, DECK + 0.02, 0.85]} h={0.6} vest yaw={-0.4} arm={0.9} look={0.4} />
-          {beam > 0 && <Member a={[-33.1, DECK + 0.55, 0.9]} b={[-38.6, 18.6, CZ + 0.2]} t={0.08} material={glow("#fff3c4", Math.round(beam * 5) / 10)} />}
+          <Person3D position={[-26.2, DECK + 0.02, 0]} h={0.6} vest yaw={0.5} arm={1.6} look={0.45} lamp />
+          {beam > 0 && <Member a={[-26.3, DECK + 0.47, 0.05]} b={[-40.2, 19.75, CZ + 0.42]} t={0.12} material={glow("#fff3c4", Math.round(beam * 8) / 10)} />}
+          {beam > 0 && <mesh position={[-40.25, 19.8, CZ + 0.44]} rotation={[0, 0.3, 0]} material={glow("#fff3c4", Math.round(beam * 7) / 10)}><circleGeometry args={[0.16, 18]} /></mesh>}
         </group>
       )}
-      {xr > 0.05 && <mesh position={[J[0], J[1] - 0.15, J[2] + 0.4]} material={glow("#ff2a1a", Math.round(xr * 9) / 10)}><sphereGeometry args={[0.16, 12, 10]} /></mesh>}
+      {xr > 0.05 && <mesh position={[J[0], J[1] - 0.12, J[2]]} material={glow("#ff2a1a", Math.round(xr * 9) / 10)}><sphereGeometry args={[0.22, 12, 10]} /></mesh>}
       {xr > 0.05 && <mesh position={J}><sphereGeometry args={[0.7, 16, 12]} /><meshStandardMaterial color="#9fd3ff" transparent opacity={0.25 * xr} depthWrite={false} /></mesh>}
       {(P.label || P.labels) && [...(P.label ? [P.label] : []), ...(P.labels ?? [])].map((l, i) => label(l, `l${i}`))}
       {P.measureAt && null}
@@ -394,8 +406,8 @@ const LabWorld: React.FC<{ t: number; P: Params; e: (n?: string) => number; K: (
           <mesh position={[0, -1.2, 0]}><boxGeometry args={[12, 0.2, 8]} /><meshStandardMaterial color="#3a3d42" roughness={0.9} /></mesh>
           <group position={[0, -1.3, -12]}><Hangar lamps={1} dim={0} crane={1} tagBar={0} f={f} people /></group>
           <SplitEye mag={P.magAt ? cue(t, e(P.magAt), 12) : 0} bright={P.brightAt ? cue(t, e(P.brightAt), 10) : 0} f={f} />
-          <pointLight position={[0.6 + Math.sin(t * 0.03) * 0.6, 3.2, 2]} intensity={40} distance={10} color="#fff3dc" />
-          <mesh position={[0.6 + Math.sin(t * 0.03) * 0.6, 3.3, 2]} material={glow("#fff3dc", 0.9)}><sphereGeometry args={[0.15, 10, 8]} /></mesh>
+          <pointLight position={[-1.6 + Math.sin(t * 0.03) * 0.4, 3.0, 0.6]} intensity={40} distance={10} color="#fff3dc" />
+          <mesh position={[-1.6 + Math.sin(t * 0.03) * 0.4, 3.1, 0.6]} material={glow("#fff3dc", 0.9)}><sphereGeometry args={[0.15, 10, 8]} /></mesh>
         </group>
       ) : (
         <Hangar lamps={lamps} dim={dim} crane={crane} tagBar={tag} f={f} people={!!P.investigators} />

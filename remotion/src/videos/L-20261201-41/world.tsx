@@ -423,7 +423,7 @@ export const Person3D: React.FC<{ position: V3; h?: number; color?: string; vest
   <group position={position} rotation={[0, yaw, 0]}>
     <mesh position={[0, h * 0.24, 0]} {...sh}><cylinderGeometry args={[h * 0.09, h * 0.075, h * 0.48, 10]} /><Mat color="#2b2f38" rough={0.8} metal={0} /></mesh>
     <mesh position={[0, h * 0.62, 0]} {...sh}><capsuleGeometry args={[h * 0.12, h * 0.24, 4, 12]} /><Mat color={vest ? "#e8c21c" : color} rough={0.7} metal={0} emissive={vest ? "#b89a10" : undefined} ei={vest ? 0.25 : 0} /></mesh>
-    <group position={[0, h * 0.91, 0]} rotation={[0, 0, look]}>
+    <group position={[0, h * 0.91, 0]} rotation={[-look, 0, 0]}>
       <mesh {...sh}><sphereGeometry args={[h * 0.09, 16, 12]} /><Mat color="#c9a27e" rough={0.6} metal={0} /></mesh>
       {[-1, 1].map((s) => <mesh key={s} position={[s * h * 0.032, h * 0.012, h * 0.08]}><sphereGeometry args={[h * 0.013, 8, 6]} /><Mat color="#1d1a17" rough={0.4} metal={0} /></mesh>)}
       <mesh position={[0, -h * 0.012, h * 0.09]}><sphereGeometry args={[h * 0.016, 8, 6]} /><Mat color="#b98f6c" rough={0.6} metal={0} /></mesh>
@@ -612,31 +612,26 @@ export const Hangar: React.FC<{ lamps: number; dim: number; crane: number; tagBa
   );
 };
 
-/** The split eye on the bench: eyebar 330's eye lying flat, its lower limb broken off and set beside it on end, the
- * fracture face turned up: a small dark old crack zone at the hole's edge, the rest bright fresh steel. Joint scale. */
+/** The split eye on the bench: eyebar 330's eye lying flat (rust brown on a dark bench), its lower limb broken off and
+ * stood beside it with the fracture face up to the lamp: a dark old crack zone at the hole's edge, the rest bright new steel. */
 export const SplitEye: React.FC<{ mag: number; bright: number; f: number }> = ({ mag, bright, f }) => {
   const { paint } = useDLook();
   return (
     <group>
-      <mesh position={[2, -0.5, 0.5]} material={paint("dark", "#5a4a3a")} {...sh}><boxGeometry args={[14, 1, 6]} /></mesh>
-      {/* the bar and its eye, lying on the bench, the lower limb gone */}
+      <mesh position={[2, -0.5, 0.5]} material={paint("dark", "#26292d")} {...sh}><boxGeometry args={[14, 1, 6]} /></mesh>
       <group position={[0, 0.1, -0.6]} rotation={[-Math.PI / 2, 0, 0]}>
-        <mesh position={[BAR_L / 2 + EYE_R * 0.6, 0, 0]} {...sh}><boxGeometry args={[BAR_L, BAR_W, BAR_T]} /><Mat color="#6f6458" rough={0.75} metal={0.5} /></mesh>
-        <mesh {...sh}><ringGeometry args={[HOLE_R, EYE_R, 32, 1, 0, Math.PI]} /><Mat color="#6f6458" rough={0.75} metal={0.5} /></mesh>
-        <mesh position={[0, 0, BAR_T / 2]} {...sh}><ringGeometry args={[HOLE_R, EYE_R, 32, 1, 0, Math.PI]} /><Mat color="#6f6458" rough={0.75} metal={0.5} /></mesh>
+        <mesh position={[BAR_L / 2 + EYE_R * 0.6, 0, 0]} {...sh}><boxGeometry args={[BAR_L, BAR_W, BAR_T]} /><Mat color="#9a6a3c" rough={0.75} metal={0.4} /></mesh>
+        <mesh {...sh}><ringGeometry args={[HOLE_R, EYE_R, 32, 1, 0, Math.PI]} /><Mat color="#9a6a3c" rough={0.75} metal={0.4} /></mesh>
+        <mesh position={[0, 0, BAR_T / 2]} {...sh}><ringGeometry args={[HOLE_R, EYE_R, 32, 1, 0, Math.PI]} /><Mat color="#9a6a3c" rough={0.75} metal={0.4} /></mesh>
       </group>
-      {/* the broken-off lower limb, stood on end, its fracture face up to the lamp */}
-      <group position={[0.2, 0.45, 1.6]} rotation={[0, 0.3, 0]}>
-        <mesh {...sh}><boxGeometry args={[1.5, 0.9, 0.5]} /><Mat color="#6f6458" rough={0.75} metal={0.5} /></mesh>
-        <mesh position={[0, 0.451, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[1.5, 0.5]} />
-          <Mat color="#dfe3e8" rough={0.25} metal={0.9} emissive="#ffffff" ei={0.3 * bright * (0.75 + 0.25 * Math.sin(f * 0.2))} /></mesh>
-        <mesh position={[-0.75, 0.453, 0.25]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.34, 24, 0, Math.PI / 2]} />
-          <Mat color="#3a1e10" rough={0.9} metal={0.1} emissive="#ff2a1a" ei={1.2 * mag} /></mesh>
-      </group>
-      {/* a magnifier on a stand over the face */}
-      <group position={[0.2, 1.6, 1.6]}>
-        <mesh rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.5, 0.05, 10, 32]} /><Mat color="#2a2a2a" rough={0.4} metal={0.6} /></mesh>
-        <mesh rotation={[Math.PI / 2, 0, 0]}><circleGeometry args={[0.48, 32]} /><meshStandardMaterial color="#cfe8ff" transparent opacity={0.15} roughness={0} /></mesh>
+      {/* the broken-off lower limb on end: its fracture face up */}
+      <group position={[0.2, 0.45, 1.6]}>
+        <mesh {...sh}><boxGeometry args={[2.4, 0.9, 0.9]} /><Mat color="#9a6a3c" rough={0.75} metal={0.4} /></mesh>
+        <mesh position={[0, 0.451, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[2.4, 0.9]} />
+          <Mat color="#e4e8ee" rough={0.2} metal={0.9} emissive="#ffffff" ei={0.15 + 0.35 * bright * (0.75 + 0.25 * Math.sin(f * 0.2))} /></mesh>
+        <mesh position={[-1.2, 0.453, 0.45]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.55, 28, 0, Math.PI / 2]} />
+          <Mat color="#2a140a" rough={0.9} metal={0.1} emissive="#ff2a1a" ei={0.2 + 1.2 * mag} /></mesh>
+        {[0.25, 0.4].map((r) => <mesh key={r} position={[-1.2, 0.455, 0.45]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[r, r + 0.02, 24, 1, 0, Math.PI / 2]} /><meshBasicMaterial color="#ff6a3a" /></mesh>)}
       </group>
     </group>
   );

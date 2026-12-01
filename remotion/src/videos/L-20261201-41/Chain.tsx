@@ -112,7 +112,7 @@ const Chain: React.FC<SceneProps> = (p) => {
         })}
         <ChalkArrow x={500} y={560} dx={500} dy={0} k={r(1, 16)} color={YEL} w={14} />
         {t >= at(1) && <ChalkText x={500} y={500} t={t} at={at(1)} text="LOAD" size={46} color={YEL} />}
-        {t >= at(2) && <ChalkText x={500} y={700} t={t} at={at(2)} text="A FEW BREAK" size={44} anchor="middle" color={RED} />}
+        {t >= at(2) && <ChalkText x={620} y={760} t={t} at={at(2)} text="A FEW BREAK" size={44} color={RED} />}
         {t >= at(3) && <ChalkText x={1350} y={260} t={t} at={at(3)} text="THE REST HOLD" size={44} anchor="middle" color={GREEN} />}
       </Board>
     );
@@ -236,7 +236,8 @@ const Chain: React.FC<SceneProps> = (p) => {
         {sig > 0 && <path d={`M 700 560 q 40 -40 80 0 t 80 0`} stroke={YEL} strokeWidth={6} fill="none" opacity={sig * (1 - ap)} />}
         {sig > 0 && ap < 0.2 && <ChalkText x={640} y={460} t={t} at={at(1)} text="STOPS AT THE FIRST BAR" size={38} color={YEL} />}
         {find > 0 && <circle cx={1000 + 60 * (1 + ap * 1.6)} cy={640} r={60 + 6 * Math.sin(t * 0.3)} fill="none" stroke={RED} strokeWidth={8} />}
-        {t >= at(2) && <ChalkText x={960} y={270} t={t} at={at(2)} text="TAKE THE JOINT APART" size={44} anchor="middle" color={YEL} />}
+        {t >= at(2) && <ChalkText x={330} y={700} t={t} at={at(2)} text="TAKE THE" size={44} color={YEL} />}
+        {t >= at(2) && <ChalkText x={330} y={760} t={t} at={at(2) + 4} text="JOINT APART" size={44} color={YEL} />}
       </Board>
     );
   }
