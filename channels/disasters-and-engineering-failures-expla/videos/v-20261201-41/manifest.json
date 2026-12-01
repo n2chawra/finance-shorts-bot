@@ -1,0 +1,480 @@
+{
+  "id": "v-20261201-41",
+  "createdAt": "2026-12-01T16:01:09.642487+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "Air Midwest at Charlotte, 2003: the load sheet said the commuter plane was under its weight limit, but it was heavier and tail-heavy, and a mis-rigged elevator cable left only half its nose-down travel (NTSB AAR-04/01)",
+    "category": "aviation",
+    "reach": "global",
+    "feed_id": "2026-11-30-air-midwest-5481-weight"
+  },
+  "title": "Air Midwest's Load Sheet Said the Plane Was Fine",
+  "description": "How could a plane that was under its weight limit on paper point its nose at the sky seconds after takeoff?\nWe rebuild Air Midwest's Charlotte crash in 3D from the NTSB's investigation: the load sheet, the real weight, and the cable inside the tail.\nSources: National Transportation Safety Board (Jan 2003).\nBased on official investigation reports and published sources. 3D scenes are reconstructions, not actual footage.",
+  "hashtags": [
+    "#Shorts",
+    "#AirMidwest",
+    "#AviationSafety",
+    "#NTSB",
+    "#AirCrash"
+  ],
+  "hookStyle": "myth",
+  "cta": "The bags or the cable: which error should someone have caught? Comment",
+  "seed": 64219,
+  "style": {
+    "palette": "sky",
+    "genre": "undertow",
+    "key": "A",
+    "bpm": 56,
+    "voice": "bm_lewis",
+    "arms": {
+      "length": "30-50",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "bm_lewis",
+    "base_speed": 1.0,
+    "cast": {
+      "narrator": "bm_lewis",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "On paper, Air Midwest's plane was under its limit.",
+        "start": 0.4,
+        "seconds": 3.36,
+        "window": 4.13,
+        "fill": 0.814
+      },
+      {
+        "scene": "rise",
+        "text": "But seconds after takeoff, its nose pitched up and wouldn't come down.",
+        "start": 4.43,
+        "seconds": 4.41,
+        "window": 5.03,
+        "fill": 0.877
+      },
+      {
+        "scene": "heavy",
+        "text": "It really weighed about 17,700 pounds: over the limit, and heavy at the tail.",
+        "start": 9.47,
+        "seconds": 6.08,
+        "window": 6.73,
+        "fill": 0.903
+      },
+      {
+        "scene": "sheet",
+        "text": "Why? Nobody weighed the passengers or bags. The load sheet used averages: 17,028.",
+        "start": 16.2,
+        "seconds": 7.07,
+        "window": 7.73,
+        "fill": 0.915
+      },
+      {
+        "scene": "cable",
+        "text": "Inside the tail? A second error. After maintenance, the elevator cable was set wrong. Nose-down control moved just 7 degrees.",
+        "start": 23.93,
+        "seconds": 8.62,
+        "window": 9.3,
+        "fill": 0.927
+      },
+      {
+        "scene": "climb",
+        "text": "Both errors met. The nose rose, the pilots pushed, and it kept rising.",
+        "start": 33.23,
+        "seconds": 4.91,
+        "window": 5.57,
+        "fill": 0.882
+      },
+      {
+        "scene": "payoff",
+        "text": "It stalled and hit a hangar. All 21 aboard were killed. Afterwards, the FAA raised the average weights of passengers and bags.",
+        "start": 38.8,
+        "seconds": 8.75,
+        "window": 9.4,
+        "fill": 0.931
+      },
+      {
+        "scene": "loop",
+        "text": "And yet,",
+        "start": 48.2,
+        "seconds": 0.79,
+        "window": 1.4,
+        "fill": 0.564
+      }
+    ]
+  },
+  "durationSec": 50,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -18.8,
+    "lufs": -16.6,
+    "music_under_voice_db": 21.8,
+    "sfx_under_voice_db": 10.6
+  },
+  "experiments": {
+    "dd-stakes-first-hook": "off"
+  },
+  "heard": {
+    "hookVoice": "bm_lewis",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-review after post-QA line edits (rise, heavy, sheet, cable, climb, payoff): all still match NTSB AAR-04/01: nose pitched up after takeoff despite forceful nose-down input; actual ~17,700 lb over the 17,120 lb max with CG 45.5% MAC aft of the 40% limit (heavy at the tail); load sheet used average weights, 17,028 lb; elevator mis-rigged in the D6 maintenance check, ~7 deg nose-down travel; both errors cited as causes; 2 crew + 19 passengers killed, struck a maintenance hangar; FAA Notice 8300.112 (May 2003) raised average passenger (+10 lb) and bag (+5 lb) weights. No new facts. Note: description's 'NTSB (Jan 2003)' is the accident month; report is Feb 2004."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 2: both big problems fixed. 3-8 s beat is now a hard fact on the big 3D plane ('its nose pitched up and wouldn't come down'), and the flat diagrams are now inserts inside 3D beats (load sheet from 'averages', tail cutaway from 'maintenance'). Layout empty, 50 s in 30-50, audio -1.0/-18.8 dB, figures match NTSB facts, loop and pick-one CTA ok.",
+        "[minor] 26-33s: the tail cutaway insert runs about 7 s, a little over the 3-6 s insert length",
+        "[minor] 45s: FAA RULE stamp sits over the bag row and the TOTAL box is empty; the new heavier total would land the payoff",
+        "[minor] 0/10/49s: the 3D is still pale overcast and flatter than the night references (v-20261127-41, v-20261122-41), though clouds now add depth",
+        "[minor] thumbnail: the airliner is cut off at the tail with empty fog below; frame the whole nose-high plane with its elevator glowing",
+        "[minor] craft note: four shots in a row open medium (hook to sheet)",
+        "fingerprint: 4fb4b595d0c3b7f4.521baa2075f99705"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-01T14:51:11.234507+00:00",
+      "finishedAt": "2026-12-01T14:51:11.234507+00:00",
+      "notes": [
+        "music genre 'brace' was used by the previous video"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-01T14:51:14.101282+00:00",
+      "finishedAt": "2026-12-01T14:51:14.101282+00:00",
+      "notes": [
+        "style.bpm must be 52–58 for undertow"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-01T14:51:17.220545+00:00",
+      "finishedAt": "2026-12-01T14:51:17.220545+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-01T14:52:39.572596+00:00",
+      "finishedAt": "2026-12-01T14:52:39.572596+00:00",
+      "notes": [
+        "beat 'cable'.events.nose: no word 'nose' in this beat's spoken line",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-01T14:52:46.141065+00:00",
+      "finishedAt": "2026-12-01T14:52:46.141065+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-01T14:53:35.410951+00:00",
+      "finishedAt": "2026-12-01T14:53:35.410951+00:00",
+      "notes": [
+        "All 5 facts confirmed on NTSB AAR-04/01 (adopted 26 Feb 2004): load-sheet 17,028 lb and max 17,120 lb (sec 1.6), actual 17,700 +/-200 lb and CG 45.5% MAC vs 40% aft limit, elevator travel ~7 deg AND vs 14 deg normal, 2 crew + 19 passengers killed, struck a US Airways maintenance hangar, crew forcefully pushed nose down (CVR/FDR); FAA change confirmed: Notice 8300.112 (12 May 2003) required operators to raise average passenger/bag weights or survey. Verify items all checked. Note: description's 'Sources: NTSB (Jan 2003)' is the accident month; the report is Feb 2004."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-01T14:57:23.229036+00:00",
+      "finishedAt": "2026-12-01T14:57:23.229036+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-01T14:58:06.092920+00:00",
+      "finishedAt": "2026-12-01T14:58:06.092920+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-01T14:58:55.992633+00:00",
+      "finishedAt": "2026-12-01T14:58:55.992633+00:00",
+      "notes": [
+        "Re-review after hook split: 'hook' (on paper under its limit) matches AAR-04/01 sec 1.6 load manifest, 17,028 lb vs 17,120 lb max and CG 37.8% MAC inside the 39.2% limit; 'rise' (nose kept rising after takeoff) matches the FDR/CVR narrative (pitch rose despite forceful nose-down input). No new facts; all 5 facts still confirmed on NTSB AAR-04/01 and the FAA Notice 8300.112 average-weight change. Note: description's 'NTSB (Jan 2003)' is the accident month; report is Feb 2004."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-01T14:58:46.938510+00:00",
+      "finishedAt": "2026-12-01T15:01:04.654019+00:00",
+      "notes": [
+        "fingerprint: 10a62ee100f4f13d.ab70559da0ad7634",
+        "text 'PASSENGERS' at 23.1 s runs outside the frame",
+        "text 'BAGS' at 23.1 s runs outside the frame",
+        "text 'TOTAL' at 23.1 s runs outside the frame",
+        "text 'CABLE FROM THE COCKPIT' at 32.7 s runs outside the frame",
+        "4 of 12 stills are mostly empty background (at 0 s, 30 s, 35 s, 54 s): fill the frame (a set, the cast big, money as a thing)",
+        "length 54 s is outside 30–50 s: cut about 12 spoken words",
+        "the Short runs 53.8 s but its assigned length (arms.length) is 30-50 s: cut or add a beat",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size",
+        "note: the turn starts at 48% of the video; between 50% and 85%",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video GgBInuDDsI8 is one: {\"id\": \"GgBInuDDsI8\", \"views\": 1285285, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-01T15:01:46.566071+00:00",
+      "finishedAt": "2026-12-01T15:01:46.566071+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-01T15:02:48.231743+00:00",
+      "finishedAt": "2026-12-01T15:04:38.860597+00:00",
+      "notes": [
+        "fingerprint: 8f292e0381e9b555.1ab7c2fbc1363666",
+        "4 of 11 stills are mostly empty background (at 0 s, 10 s, 15 s, 35 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size",
+        "note: the turn starts at 45% of the video; between 50% and 85%",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video GgBInuDDsI8 is one: {\"id\": \"GgBInuDDsI8\", \"views\": 1285285, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-01T15:05:44.462033+00:00",
+      "finishedAt": "2026-12-01T15:07:29.943985+00:00",
+      "notes": [
+        "fingerprint: 8f292e0381e9b555.3a25796d7175074b",
+        "49 s, sky/undertow (preview only)",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size",
+        "note: the turn starts at 45% of the video; between 50% and 85%",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video GgBInuDDsI8 is one: {\"id\": \"GgBInuDDsI8\", \"views\": 1285285, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-01T15:08:20.309729+00:00",
+      "finishedAt": "2026-12-01T15:10:01.239856+00:00",
+      "notes": [
+        "fingerprint: 8f292e0381e9b555.46723fc19bdfc178",
+        "2 of 11 stills are mostly empty background (at 0 s, 35 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size",
+        "note: the turn starts at 45% of the video; between 50% and 85%",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video GgBInuDDsI8 is one: {\"id\": \"GgBInuDDsI8\", \"views\": 1285285, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-01T15:10:12.312994+00:00",
+      "finishedAt": "2026-12-01T15:11:52.617314+00:00",
+      "notes": [
+        "fingerprint: 8f292e0381e9b555.5b5bddd450ac4ad6",
+        "49 s, sky/undertow (preview only)",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size",
+        "note: the turn starts at 45% of the video; between 50% and 85%",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video GgBInuDDsI8 is one: {\"id\": \"GgBInuDDsI8\", \"views\": 1285285, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-01T15:12:35.221070+00:00",
+      "finishedAt": "2026-12-01T15:14:16.979532+00:00",
+      "notes": [
+        "fingerprint: 8f292e0381e9b555.7ebf8da8f5b79bba",
+        "49 s, sky/undertow (preview only)",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size",
+        "note: the turn starts at 45% of the video; between 50% and 85%",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video GgBInuDDsI8 is one: {\"id\": \"GgBInuDDsI8\", \"views\": 1285285, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-01T15:15:13.675236+00:00",
+      "finishedAt": "2026-12-01T15:15:13.675236+00:00",
+      "notes": [
+        "[script] 4.4-8.2s rise beat repeats lesson 0: the 3-8 s beat is a question ('So why did its nose keep rising after takeoff?'), the same pattern as 'So what happened?' that cost v-20261125-41 21% at 7 s. Make it the next hard fact in plain words (e.g. 'Seconds after takeoff, its nose kept rising, and the pilots couldn't push it down.'), picture unchanged (plane big, push in under the tail).",
+        "[script] 15.0-32.2s repeats lesson 6: two flat diagram beats back to back (sheet 7.7 s + cable 9.5 s = 17 s with no lit 3D world), where diagrams must be 3-6 s inserts that cut back to 3D. Cut sheet to one short insert and stage the cable beat in the 3D airliner (cutaway of the real tail, elevator stopping short), or break each diagram with a 3D shot.",
+        "[minor] 15s/20s: the GATE window and the floor scale are clipped at the right edge (under the buttons); at 20s the unweighed scale, the beat's point, is mostly off frame",
+        "[minor] 0/5/10/35/49s: the 3D is pale overcast grey-green, flatter and lower contrast than the night refinery/river references (v-20261127-41, v-20261122-41); subject is big and whole though",
+        "[minor] 45s: FAA RULE stamp sits over the bag row and the TOTAL box is empty; show the new heavier total",
+        "[minor] thumbnail: the airliner is cut off at the tail (the glowing elevator the plan promised isn't in frame), lower half is empty fog, and blurred chips show behind the words",
+        "[minor] craft note: four shots in a row open medium (hook, rise, heavy, sheet)"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-01T15:15:58.874577+00:00",
+      "finishedAt": "2026-12-01T15:15:58.874577+00:00",
+      "notes": [
+        "beat 'heavy'.events.tail: no word 'tail' in this beat's spoken line"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-01T15:16:01.833432+00:00",
+      "finishedAt": "2026-12-01T15:16:01.833432+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-01T15:17:02.282566+00:00",
+      "finishedAt": "2026-12-01T15:19:11.494200+00:00",
+      "notes": [
+        "fingerprint: 1a335362916ef17e.a20371ca44b9c54b",
+        "4 of 12 stills are mostly empty background (at 10 s, 35 s, 40 s, 45 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size",
+        "note: the first figure appears at 9.2 s; one by 9 s",
+        "note: the turn starts at 47% of the video; between 50% and 85%",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video GgBInuDDsI8 is one: {\"id\": \"GgBInuDDsI8\", \"views\": 1285285, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-01T15:19:29.413856+00:00",
+      "finishedAt": "2026-12-01T15:19:29.413856+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-01T15:20:05.433278+00:00",
+      "finishedAt": "2026-12-01T15:22:04.375728+00:00",
+      "notes": [
+        "fingerprint: 4fb4b595d0c3b7f4.57e60ba80c5ea0ae",
+        "2 of 11 stills are mostly empty background (at 10 s, 35 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size",
+        "note: the first figure appears at 9.2 s; one by 9 s",
+        "note: the turn starts at 47% of the video; between 50% and 85%",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video GgBInuDDsI8 is one: {\"id\": \"GgBInuDDsI8\", \"views\": 1285285, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-01T15:22:53.028997+00:00",
+      "finishedAt": "2026-12-01T15:24:54.388410+00:00",
+      "notes": [
+        "fingerprint: 4fb4b595d0c3b7f4.521baa2075f99705",
+        "50 s, sky/undertow (preview only)",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size",
+        "note: the first figure appears at 9.2 s; one by 9 s",
+        "note: the turn starts at 47% of the video; between 50% and 85%",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video GgBInuDDsI8 is one: {\"id\": \"GgBInuDDsI8\", \"views\": 1285285, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-01T15:25:12.340226+00:00",
+      "finishedAt": "2026-12-01T15:25:12.340226+00:00",
+      "notes": [
+        "Round 2: both big problems fixed. 3-8 s beat is now a hard fact on the big 3D plane ('its nose pitched up and wouldn't come down'), and the flat diagrams are now inserts inside 3D beats (load sheet from 'averages', tail cutaway from 'maintenance'). Layout empty, 50 s in 30-50, audio -1.0/-18.8 dB, figures match NTSB facts, loop and pick-one CTA ok.",
+        "[minor] 26-33s: the tail cutaway insert runs about 7 s, a little over the 3-6 s insert length",
+        "[minor] 45s: FAA RULE stamp sits over the bag row and the TOTAL box is empty; the new heavier total would land the payoff",
+        "[minor] 0/10/49s: the 3D is still pale overcast and flatter than the night references (v-20261127-41, v-20261122-41), though clouds now add depth",
+        "[minor] thumbnail: the airliner is cut off at the tail with empty fog below; frame the whole nose-high plane with its elevator glowing",
+        "[minor] craft note: four shots in a row open medium (hook to sheet)",
+        "fingerprint: 4fb4b595d0c3b7f4.521baa2075f99705"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-01T15:25:15.647774+00:00",
+      "finishedAt": "2026-12-01T15:25:15.647774+00:00",
+      "notes": [
+        "Re-review after post-QA line edits (rise, heavy, sheet, cable, climb, payoff): all still match NTSB AAR-04/01: nose pitched up after takeoff despite forceful nose-down input; actual ~17,700 lb over the 17,120 lb max with CG 45.5% MAC aft of the 40% limit (heavy at the tail); load sheet used average weights, 17,028 lb; elevator mis-rigged in the D6 maintenance check, ~7 deg nose-down travel; both errors cited as causes; 2 crew + 19 passengers killed, struck a maintenance hangar; FAA Notice 8300.112 (May 2003) raised average passenger (+10 lb) and bag (+5 lb) weights. No new facts. Note: description's 'NTSB (Jan 2003)' is the accident month; report is Feb 2004."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-01T15:25:21.874654+00:00",
+      "finishedAt": "2026-12-01T16:00:51.635528+00:00",
+      "notes": [
+        "50 s, sky/undertow, peak -1.0 dB, mean -18.8 dB",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size",
+        "note: the first figure appears at 9.2 s; one by 9 s",
+        "note: the turn starts at 47% of the video; between 50% and 85%",
+        "warning: integrated loudness -16.6 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video GgBInuDDsI8 is one: {\"id\": \"GgBInuDDsI8\", \"views\": 1285285, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-01T16:01:09.642749+00:00",
+      "finishedAt": "2026-12-01T16:01:09.642749+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261201-41",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261201-41"
+  }
+}
