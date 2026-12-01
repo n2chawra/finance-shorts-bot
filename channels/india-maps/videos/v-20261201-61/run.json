@@ -1,0 +1,184 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-01T01:39:11.899985+00:00",
+    "finishedAt": "2026-12-01T01:39:11.899985+00:00",
+    "notes": [
+      "plan.arms must be this channel's own {\"length\": \"25-50\", \"title\": \"figure_or_name\", \"style\": \"shot\", \"category\": \"27\"} (from `improvement.arms assign`)"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:39:14.568399+00:00",
+    "finishedAt": "2026-12-01T01:39:14.568399+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:40:11.342545+00:00",
+    "finishedAt": "2026-12-01T01:40:11.342545+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-01T01:41:03.910357+00:00",
+    "finishedAt": "2026-12-01T01:41:03.910357+00:00",
+    "notes": [
+      "beat 'loop'.params.moments[1].what contains a typed number; use a placeholder: \"a '1' plate bubble pops on the left\"",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:41:07.297115+00:00",
+    "finishedAt": "2026-12-01T01:41:07.297115+00:00",
+    "notes": [
+      "8 figures computed from inputs; 8 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-01T01:41:47.594544+00:00",
+    "finishedAt": "2026-12-01T01:41:47.594544+00:00",
+    "notes": [
+      "Title 'Maharashtra mein do sadan, Gujarat mein ek kyun?' promises a reason (kyun) the video never gives: no beat says why some states have a council and others don't. Either drop 'kyun' (e.g. 'Maharashtra mein do sadan, Gujarat mein ek? 🏛️') or add a line with the sourced reason (Article 169: a state's assembly asks for it by special majority and Parliament creates or abolishes it by law). All 8 facts are confirmed: en.wikipedia.org/wiki/State_legislative_councils_of_India shows six councils (AP 58, Bihar 75, Karnataka 75, Maharashtra 78, Telangana 40, UP 100) and Tamil Nadu's abolished 1986 (TN Legislative Council (Abolition) Act 1986); web search (Legacy IAS July 2026 update, PRS) shows no new council created, still six."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:42:07.997646+00:00",
+    "finishedAt": "2026-12-01T01:42:07.997646+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:42:18.716229+00:00",
+    "finishedAt": "2026-12-01T01:42:18.716229+00:00",
+    "notes": [
+      "Re-review after title fix: title no longer promises a 'why'. All 8 facts confirmed on en.wikipedia.org/wiki/State_legislative_councils_of_India (six councils: AP 58, Bihar 75, Karnataka 75, Maharashtra 78, Telangana 40, UP 100; Tamil Nadu abolished 1986 by the TN Legislative Council (Abolition) Act 1986); web search (Legacy IAS July 2026, PRS) shows still six, so the story is current. Topic verify list ok; no parties or leaders; disclaimer ends the description."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-01T01:43:57.678019+00:00",
+    "finishedAt": "2026-12-01T01:45:21.440473+00:00",
+    "notes": [
+      "fingerprint: c00912cacabd2841.9842660bffe58c62",
+      "text 'सीटें' at 17.3 s is 32.7 px, below the 44 px minimum",
+      "1.8 s with nothing new on screen in beat 'payoff' (at most 1.8 s): add an action on the phrase being said there",
+      "2 of 8 stills are mostly empty background (at 20 s, 25 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:46:37.919175+00:00",
+    "finishedAt": "2026-12-01T01:47:39.323169+00:00",
+    "notes": [
+      "fingerprint: f1267a1fd64b27c4.4d303d853a5a6272",
+      "31 s, ember/monsoon (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-01T01:49:55.512894+00:00",
+    "finishedAt": "2026-12-01T01:49:55.512894+00:00",
+    "notes": [
+      "[script] 6.0s-7.5s (Seats beat, remotion/src/videos/v-20261201-61/Seats.tsx): the 'Data: Wikipedia · Nov 2026' source line never appears in any still although Seats is the beat that should print it (first beat saying a sourced figure). <SourceLine p={p} /> sits inside <Stage>; put it after </Stage> as v-20261126-61/Promise.tsx does (y=190), and keep the hanging 'विधान परिषद' plate (which also floats over Rajasthan/MP at the top edge, off Maharashtra) clear of it - hang the plate on Maharashtra beside the house.",
+      "[script] 18.0s (South beat, South.tsx): Telangana's council house and '40' board sit on top of Andhra Pradesh's board, hiding the first letter of its 'सीटें' label next to '58'. Move the Telangana house/board up-left or AP's board right/down so the three boards don't touch.",
+      "[script] thumbnail.png: the top word 'MAHARASHTRA' runs off the right edge (last A cut). Shorten or resize thumbnail.words (e.g. Devanagari 'महाराष्ट्र में *दो* सदन?' or a smaller first line) so every letter fits inside the frame.",
+      "[script] 0.0s (Hook, lesson 2): frame 0 shows Maharashtra with only its 'विधान सभा' plate and a blank Gujarat; the thing the hook is about (the second plate 'विधान परिषद') only drops at ~3 s. Start the hook with both plates already on Maharashtra and Gujarat's single plate with its empty slot, as the thumbnail does."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:50:32.450768+00:00",
+    "finishedAt": "2026-12-01T01:50:32.450768+00:00",
+    "notes": [
+      "8 figures computed from inputs; 8 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:51:10.957593+00:00",
+    "finishedAt": "2026-12-01T01:52:12.523804+00:00",
+    "notes": [
+      "fingerprint: f15775d9512dd5b9.01809cf72831f1d2",
+      "31 s, ember/monsoon (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:52:21.679732+00:00",
+    "finishedAt": "2026-12-01T01:53:23.701749+00:00",
+    "notes": [
+      "fingerprint: f15775d9512dd5b9.0587466fb7b56ca8",
+      "31 s, ember/monsoon (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:54:12.866423+00:00",
+    "finishedAt": "2026-12-01T01:55:14.897906+00:00",
+    "notes": [
+      "fingerprint: f15775d9512dd5b9.c5e7df72a9107ba4",
+      "31 s, ember/monsoon (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:56:09.251480+00:00",
+    "finishedAt": "2026-12-01T01:56:09.251480+00:00",
+    "notes": [
+      "Re-review at 1.5 s stills: all four fixes in place (source line on Seats 4.5-7.5 s, both plates on Maharashtra and Gujarat's single plate + empty slot from frame 0 and in the loop end, South boards 75/58/40 clear of each other at 18 s, Devanagari thumbnail fits); boards match captions, payoff 1986 stamp, loop to first frame; layout/craft empty, 31 s, peak -1.0 dB.",
+      "fingerprint: f15775d9512dd5b9.c5e7df72a9107ba4"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:56:18.519640+00:00",
+    "finishedAt": "2026-12-01T01:59:44.650952+00:00",
+    "notes": [
+      "31 s, ember/monsoon, peak -1.0 dB, mean -16.4 dB",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:59:49.552539+00:00",
+    "finishedAt": "2026-12-01T01:59:49.552539+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

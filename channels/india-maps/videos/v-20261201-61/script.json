@@ -1,0 +1,667 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 41986,
+ "story": "every_state",
+ "shape": "countdown",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "ember",
+  "genre": "monsoon",
+  "key": "D",
+  "bpm": 92,
+  "look": {
+   "stage": "field",
+   "header": "sticky",
+   "holder": "blackboard",
+   "entrance": "draw"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "secret",
+ "cta": "Aapke state mein Vidhan Parishad hai? Comment",
+ "feed_id": "2026-11-29-two-house-states",
+ "facts": [
+  {
+   "label": "States with a Legislative Council",
+   "value": 6,
+   "unit": "count",
+   "as_of": "2026-11-29",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/State_legislative_councils_of_India",
+   "fixed": true
+  },
+  {
+   "label": "Seats in the Andhra Pradesh Legislative Council",
+   "value": 58,
+   "unit": "count",
+   "as_of": "2026-11-29",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/State_legislative_councils_of_India",
+   "fixed": true
+  },
+  {
+   "label": "Seats in the Bihar Legislative Council",
+   "value": 75,
+   "unit": "count",
+   "as_of": "2026-11-29",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/State_legislative_councils_of_India",
+   "fixed": true
+  },
+  {
+   "label": "Seats in the Karnataka Legislative Council",
+   "value": 75,
+   "unit": "count",
+   "as_of": "2026-11-29",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/State_legislative_councils_of_India",
+   "fixed": true
+  },
+  {
+   "label": "Seats in the Maharashtra Legislative Council",
+   "value": 78,
+   "unit": "count",
+   "as_of": "2026-11-29",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/State_legislative_councils_of_India",
+   "fixed": true
+  },
+  {
+   "label": "Seats in the Telangana Legislative Council",
+   "value": 40,
+   "unit": "count",
+   "as_of": "2026-11-29",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/State_legislative_councils_of_India",
+   "fixed": true
+  },
+  {
+   "label": "Seats in the Uttar Pradesh Legislative Council",
+   "value": 100,
+   "unit": "count",
+   "as_of": "2026-11-29",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/State_legislative_councils_of_India",
+   "fixed": true
+  },
+  {
+   "label": "Year Tamil Nadu's Legislative Council was abolished",
+   "value": 1986,
+   "unit": "year",
+   "as_of": "2026-11-29",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/State_legislative_councils_of_India",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.6,
+  "words": "महाराष्ट्र में *दो* सदन?",
+  "figure": "{fact5}",
+  "tag": "Vidhan Parishad",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame: Maharashtra with two nameplates beside Gujarat with one, on India's map"
+ },
+ "narrator": "hm_omega",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "महाराष्ट्र के पास कानून का दूसरा सदन है, पड़ोसी गुजरात के पास नहीं।",
+   "events": {
+    "maha": {
+     "word": "महाराष्ट्र"
+    },
+    "kanoon": {
+     "word": "कानून"
+    },
+    "dusra": {
+     "word": "दूसरा"
+    },
+    "gujarat": {
+     "word": "गुजरात"
+    },
+    "nahin": {
+     "word": "नहीं।"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "western India: Maharashtra painted orange with two nameplates on it, Gujarat beside it on the Arabian Sea",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "gujarat",
+      "size": "medium"
+     },
+     {
+      "at": "nahin",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "maha",
+      "what": "Maharashtra lifts, its two plates (विधान सभा, विधान परिषद) swing"
+     },
+     {
+      "at": "dusra",
+      "what": "the second plate 'विधान परिषद' flashes and Maharashtra lifts again"
+     },
+     {
+      "at": "gujarat",
+      "what": "the camera pans to Gujarat, its border traces with its one 'विधान सभा' plate and an empty slot"
+     },
+     {
+      "at": "nahin",
+      "what": "the empty slot under Gujarat's plate gets a red cross"
+     }
+    ],
+    "things": [
+     "india map",
+     "maharashtra",
+     "gujarat",
+     "two nameplates",
+     "one nameplate",
+     "empty slot"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "scribble",
+     "at": "nahin"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "seats",
+   "role": "promise",
+   "transition": "match",
+   "say": "महाराष्ट्र की विधान परिषद में {fact5} सीटें हैं।",
+   "events": {
+    "parishad": {
+     "word": "परिषद"
+    },
+    "seeten": {
+     "word": "सीटें"
+    }
+   },
+   "params": {
+    "component": "Seats",
+    "place": "Maharashtra close: a small council house with columns and a dome standing on the state",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "seeten",
+      "size": "extreme"
+     }
+    ],
+    "moments": [
+     {
+      "at": "parishad",
+      "what": "the council house rises out of Maharashtra beside its two plates"
+     },
+     {
+      "at": "seeten",
+      "what": "rows of seats fill its front and the board on its roof counts up to the figure"
+     }
+    ],
+    "things": [
+     "council house",
+     "dome",
+     "columns",
+     "seat rows",
+     "seat board"
+    ],
+    "fig": {
+     "seats": "{fact5}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "seeten"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "six",
+   "role": "build",
+   "transition": "match",
+   "say": "और ऐसा दूसरा सदन सिर्फ {fact1} राज्यों में है। कौन-से?",
+   "events": {
+    "aisa": {
+     "word": "ऐसा"
+    },
+    "sirf": {
+     "word": "सिर्फ"
+    },
+    "rajyon": {
+     "word": "राज्यों"
+    },
+    "kaunse": {
+     "word": "कौन-से?"
+    }
+   },
+   "params": {
+    "component": "Six",
+    "place": "all of India from above, Maharashtra the only state lit",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "aisa",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aisa",
+      "what": "the camera pulls back from Maharashtra to all of India"
+     },
+     {
+      "at": "sirf",
+      "what": "a round badge with the count drops over central India"
+     },
+     {
+      "at": "rajyon",
+      "what": "five question pins drop onto the map, one after another"
+     },
+     {
+      "at": "kaunse",
+      "what": "the pins pulse"
+     }
+    ],
+    "things": [
+     "india map",
+     "count badge",
+     "question pins"
+    ],
+    "fig": {
+     "count": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "pin-high",
+     "at": "rajyon"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "north",
+   "role": "build",
+   "transition": "match",
+   "say": "उत्तर प्रदेश में सबसे ज़्यादा, {fact7}। बिहार में {fact3}।",
+   "events": {
+    "uttar": {
+     "word": "उत्तर"
+    },
+    "sabse": {
+     "word": "सबसे"
+    },
+    "bihar": {
+     "word": "बिहार"
+    }
+   },
+   "params": {
+    "component": "North",
+    "place": "the Gangetic plain: Uttar Pradesh and Bihar side by side",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "uttar",
+      "size": "medium"
+     },
+     {
+      "at": "bihar",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "uttar",
+      "what": "Uttar Pradesh paints in gold from its middle"
+     },
+     {
+      "at": "sabse",
+      "what": "its council house rises with the biggest seat board, a crown star on it"
+     },
+     {
+      "at": "bihar",
+      "what": "the camera pans east, Bihar paints in and its council house rises with its board"
+     }
+    ],
+    "things": [
+     "uttar pradesh",
+     "bihar",
+     "two council houses",
+     "seat boards",
+     "star"
+    ],
+    "fig": {
+     "up": "{fact7}",
+     "bihar": "{fact3}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "uttar"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "south",
+   "role": "build",
+   "transition": "match",
+   "say": "दक्षिण में कर्नाटक {fact4}, आंध्र प्रदेश {fact2}, तेलंगाना {fact6}।",
+   "events": {
+    "dakshin": {
+     "word": "दक्षिण"
+    },
+    "karnataka": {
+     "word": "कर्नाटक"
+    },
+    "andhra": {
+     "word": "आंध्र"
+    },
+    "telangana": {
+     "word": "तेलंगाना"
+    }
+   },
+   "params": {
+    "component": "South",
+    "place": "the Deccan: Karnataka, Andhra Pradesh and Telangana",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "karnataka",
+      "size": "medium"
+     },
+     {
+      "at": "telangana",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "dakshin",
+      "what": "the camera sweeps south over the Deccan"
+     },
+     {
+      "at": "karnataka",
+      "what": "Karnataka paints in, its seat board drops"
+     },
+     {
+      "at": "andhra",
+      "what": "Andhra Pradesh paints in along the coast, its board drops"
+     },
+     {
+      "at": "telangana",
+      "what": "Telangana paints in last, the smallest board"
+     }
+    ],
+    "things": [
+     "karnataka",
+     "andhra pradesh",
+     "telangana",
+     "three seat boards"
+    ],
+    "fig": {
+     "ka": "{fact4}",
+     "ap": "{fact2}",
+     "tg": "{fact6}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "dakshin"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "turn",
+   "role": "turn",
+   "transition": "match",
+   "say": "गुजरात समेत बाकी सब राज्यों में बस एक सदन, विधानसभा।",
+   "events": {
+    "gujarat": {
+     "word": "गुजरात"
+    },
+    "baki": {
+     "word": "बाकी"
+    },
+    "ek": {
+     "word": "एक"
+    },
+    "vidhansabha": {
+     "word": "विधानसभा।"
+    }
+   },
+   "params": {
+    "component": "Turn",
+    "place": "all of India: six lit states among the pale rest",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "baki",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "gujarat",
+      "what": "Gujarat traces in blue"
+     },
+     {
+      "at": "baki",
+      "what": "the camera pulls back and every other state washes pale blue, wave by wave"
+     },
+     {
+      "at": "ek",
+      "what": "single plates pop on the big one-house states"
+     },
+     {
+      "at": "vidhansabha",
+      "what": "the six two-house states pulse gold among them"
+     }
+    ],
+    "things": [
+     "india map",
+     "six gold states",
+     "pale blue states",
+     "single plates"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "transition": "match",
+   "say": "पर तमिलनाडु में भी कभी दूसरा सदन था। {fact8} में उसे बंद कर दिया गया।",
+   "events": {
+    "tamil": {
+     "word": "तमिलनाडु"
+    },
+    "kabhi": {
+     "word": "कभी"
+    },
+    "tha": {
+     "word": "था।"
+    },
+    "band": {
+     "word": "बंद"
+    },
+    "usse": {
+     "word": "उसे"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": "Tamil Nadu at India's southern tip, an old council house with shutters",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "tamil",
+      "size": "medium"
+     },
+     {
+      "at": "band",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "tamil",
+      "what": "the camera dives to Tamil Nadu, it traces red"
+     },
+     {
+      "at": "kabhi",
+      "what": "a faded old council house rises in sepia"
+     },
+     {
+      "at": "tha",
+      "what": "a year board drops beside it"
+     },
+     {
+      "at": "usse",
+      "what": "the year board flashes and the old house shudders"
+     },
+     {
+      "at": "band",
+      "what": "its shutters slam down and a red 'बंद' stamp hits"
+     }
+    ],
+    "things": [
+     "tamil nadu",
+     "old council house",
+     "shutters",
+     "year board",
+     "stamp"
+    ],
+    "fig": {
+     "year": "{fact8}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "band"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "match",
+   "say": "आपके स्टेट में एक सदन या दो? और महाराष्ट्र के पास?",
+   "events": {
+    "aapke": {
+     "word": "आपके"
+    },
+    "ek": {
+     "word": "एक"
+    },
+    "do": {
+     "word": "दो?"
+    },
+    "maha": {
+     "word": "महाराष्ट्र"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "India filled, then back to Maharashtra and Gujarat",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "maha",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aapke",
+      "what": "the full map lifts slightly, every state outline glows"
+     },
+     {
+      "at": "ek",
+      "what": "a one-plate bubble pops on the left"
+     },
+     {
+      "at": "do",
+      "what": "a two-plate bubble pops on the right"
+     },
+     {
+      "at": "maha",
+      "what": "the camera pushes back to Maharashtra and Gujarat as in the first frame"
+     }
+    ],
+    "things": [
+     "india map",
+     "comment bubbles",
+     "maharashtra",
+     "gujarat"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ]
+}
