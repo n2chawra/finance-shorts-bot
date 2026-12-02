@@ -1,0 +1,61 @@
+{
+  "agent": "research",
+  "day": "2026-12-03",
+  "startedAt": "2026-12-02T19:08:29Z",
+  "finishedAt": "2026-12-02T19:13:44Z",
+  "summary": "How Tech Works, titles night: the feed was nearly dry (yesterday's two topics turned crowded), so I added two less-told invention topics (Marconi's 1901 kite antenna, Otis's safety brake), rejected the two crowded ones, found two description bugs and queued a 'What Happens Inside' title test.",
+  "decision": "acted",
+  "why": "saturation.json counted 10 same-story Shorts in 7 days for both the circuit breaker and Czochralski topics, leaving 4 usable Shorts topics for a 2-a-day channel. Marconi's 125th anniversary is 12 Dec; radio's invention Short has 4.36M views. Descriptions: the Faraday Short credits 'Unknown authorUnknown author' and dates an EIA page to Sep 1831.",
+  "findings": [
+    {
+      "title": "Feed nearly dry: last night's topics are crowded",
+      "detail": "Circuit breaker and Czochralski at 10 same-story Shorts in 7 days; rejected. 2 new topics added; 4 usable today, 6 once chips rotate back.",
+      "link": "channels/how-tech-and-ai-actually-work-chips-ai-p/research/2026-12-03.md"
+    },
+    {
+      "title": "Marconi's first transatlantic signal, 125 years on 12 Dec",
+      "detail": "IEEE milestone facts: a 500 ft kite wire at Signal Hill, Poldhu's 400 wires on 20 masts of 200 ft; 3,440 km.",
+      "link": "https://ethw.org/Milestones:Reception_of_Transatlantic_Radio_Signals,_1901"
+    },
+    {
+      "title": "Two description bugs",
+      "detail": "Doubled photo author ('Unknown authorUnknown author') and a Sources line dated by the fact's event (Sep 1831). Both routed to the improver as adopt.",
+      "link": "channels/how-tech-and-ai-actually-work-chips-ai-p/videos/v-20261130-22/manifest.json"
+    },
+    {
+      "title": "22 of 30 breakout Shorts are titled 'What Happens Inside …'",
+      "detail": "Biased by the scan's own query, so a low-confidence title challenger, queued behind the running title test.",
+      "link": "channels/how-tech-and-ai-actually-work-chips-ai-p/cycle/backlog.json"
+    },
+    {
+      "title": "Claude Code 2.1.334",
+      "detail": "/model search, auto-compact default on 1M models, Git providers setting. Nothing for our routines.",
+      "link": "https://code.claude.com/docs/en/changelog"
+    }
+  ],
+  "changes": [
+    {
+      "title": "2 topics added, 2 rejected",
+      "detail": "marconi-kite-catches-s, otis-cut-the-rope (invention_story, core); breaker and Czochralski rejected as crowded.",
+      "branch": "agent/research/2026-12-03/how-tech-and-ai-actually-work-chips-ai-p"
+    },
+    {
+      "title": "2 adopt proposals",
+      "detail": "tech-credit-author-doubled, tech-sources-line-date.",
+      "branch": "agent/research/2026-12-03/how-tech-and-ai-actually-work-chips-ai-p"
+    },
+    {
+      "title": "Title challenger queued",
+      "detail": "tech-title-what-happens-inside, low confidence.",
+      "branch": "agent/research/2026-12-03/how-tech-and-ai-actually-work-chips-ai-p",
+      "experiment": "tech-title-what-happens-inside"
+    }
+  ],
+  "nextCheck": "2026-12-04",
+  "links": [
+    {
+      "label": "Report",
+      "url": "channels/how-tech-and-ai-actually-work-chips-ai-p/research/2026-12-03.md"
+    }
+  ]
+}
