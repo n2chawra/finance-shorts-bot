@@ -3083,82 +3083,6 @@
    "status": "new"
   },
   {
-   "id": "2026-11-25-nagaland-1963",
-   "format": "short",
-   "title": "How Nagaland became India's 16th state on 1 December 1963",
-   "category": "state-formation",
-   "kind": "seasonal",
-   "priority": "normal",
-   "stories": [
-    "state_formation"
-   ],
-   "currency": "INR",
-   "reach": "local",
-   "reach_reason": {
-    "kind": "occasion",
-    "name": "Nagaland Statehood Day",
-    "date": "2026-12-01"
-   },
-   "demand": {
-    "title": "How Punjab was Divided",
-    "views": 4129163,
-    "url": "https://youtube.com/watch?v=LnFMoSO6s-s"
-   },
-   "hook": "नागालैंड पहले किस स्टेट का हिस्सा था?",
-   "templates": [
-    "any"
-   ],
-   "angle": "Nagaland was the Naga Hills district of Assam until 1957; the State of Nagaland Act 1962 made it a state, inaugurated on 1 December 1963 as the 16th state with Kohima as capital, and its first elected assembly met in February 1964. The map lifts it out of Assam. Dated history only: no insurgency, no sides.",
-   "why_now": "Nagaland Statehood Day is 1 December 2026 (63rd anniversary), the same day the Hornbill Festival opens.",
-   "facts": [
-    {
-     "label": "Year the Naga Hills stopped being a district of Assam",
-     "value": 1957,
-     "unit": "year",
-     "as_of": "2026-11-25",
-     "source": "Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/Nagaland",
-     "fixed": true
-    },
-    {
-     "label": "Year Nagaland became a state",
-     "value": 1963,
-     "unit": "year",
-     "as_of": "2026-11-25",
-     "source": "Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/Nagaland",
-     "fixed": true
-    },
-    {
-     "label": "Nagaland's place among India's states",
-     "value": 16,
-     "unit": "count",
-     "as_of": "2026-11-25",
-     "source": "Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/Nagaland",
-     "fixed": true
-    },
-    {
-     "label": "Year Nagaland's first elected assembly met",
-     "value": 1964,
-     "unit": "year",
-     "as_of": "2026-11-25",
-     "source": "Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/Nagaland",
-     "fixed": true
-    }
-   ],
-   "verify": [
-    "inaugurated 1 December 1963 as the 16th state; Kohima capital; State of Nagaland Act 1962"
-   ],
-   "sources": [
-    "https://en.wikipedia.org/wiki/Nagaland"
-   ],
-   "found": "2026-11-25",
-   "expires": "2026-12-02",
-   "status": "new"
-  },
-  {
    "id": "2026-11-25-vivek-express-route",
    "format": "short",
    "title": "India's longest train: Dibrugarh to Kanyakumari through 9 states",
@@ -5687,6 +5611,84 @@
    ],
    "found": "2026-12-02",
    "expires": "2027-03-02",
+   "status": "new"
+  },
+  {
+   "id": "2026-12-03-moon-vs-india",
+   "format": "short",
+   "title": "Lay the Moon on India's map: the Moon is just wider than India is long",
+   "category": "india-and-world",
+   "kind": "evergreen",
+   "priority": "normal",
+   "stories": [
+    "india_and_world"
+   ],
+   "subject": [
+    "Moon",
+    "चाँद"
+   ],
+   "currency": "INR",
+   "reach": "global",
+   "demand": {
+    "title": "Moon vs India and its neighbours: China, Pakistan, Myanmar, Nepal, Sri Lanka, Bhutan",
+    "views": 213355,
+    "url": "https://youtube.com/shorts/G4jZ1IDhsEs",
+    "channel": "Scale Check",
+    "channelSubs": 3670,
+    "outlier": 58.1
+   },
+   "hook": "चाँद को भारत के मैप पर रख दें, तो कितना ढकेगा?",
+   "templates": [
+    "any"
+   ],
+   "angle": "India lit on its official map; a flat Moon disc drops onto it at true scale, centred on India. A ruler draws India north to south (3,214 km) and east to west (2,933 km) on their words; the Moon's width (twice its radius, by code) is labelled next to them. Payoff: the Moon is wider than India is long by a figure code computes (about 260 km), so it covers India from Kashmir to Kanyakumari with a little to spare. The Moon is a disc, India is not: compare widths only, never area.",
+   "why_now": "Two 'Moon vs India' Shorts are breakouts in the 1 Dec scan (Scale Check 213K on 3.7K subs; Three To Think 131K on 648). Neither is in Hindi. india_and_world is still our best kind (1.29x).",
+   "facts": [
+    {
+     "label": "Moon's mean radius, km",
+     "value": 1737.4,
+     "unit": "count",
+     "as_of": "2026-12-03",
+     "source": "NASA NSSDC Moon Fact Sheet",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+     "fixed": true
+    },
+    {
+     "label": "India's length north to south, km",
+     "value": 3214,
+     "unit": "count",
+     "as_of": "2026-12-03",
+     "source": "Wikipedia (Geography of India; Know India gives the same)",
+     "url": "https://en.wikipedia.org/wiki/Geography_of_India",
+     "fixed": true
+    },
+    {
+     "label": "India's width east to west, km",
+     "value": 2933,
+     "unit": "count",
+     "as_of": "2026-12-03",
+     "source": "Wikipedia (Geography of India; Know India gives the same)",
+     "url": "https://en.wikipedia.org/wiki/Geography_of_India",
+     "fixed": true
+    }
+   ],
+   "maths": {
+    "moon_diameter_km": "2 x radius",
+    "margin_km": "moon diameter - India north-south"
+   },
+   "verify": [
+    "Moon volumetric mean radius 1737.4 km (NSSDC fact sheet); diameter by code",
+    "India 3,214 km north-south and 2,933 km east-west (Know India / Government of India; knowindia.india.gov.in is blocked from the container)",
+    "compare widths only: say the Moon is a ball, so its disc on the map shows its width, not its surface"
+   ],
+   "sources": [
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+    "https://en.wikipedia.org/wiki/Geography_of_India",
+    "https://youtube.com/shorts/G4jZ1IDhsEs",
+    "https://youtube.com/shorts/E46YE4jAcCw"
+   ],
+   "found": "2026-12-03",
+   "expires": "2027-03-03",
    "status": "new"
   }
  ]
