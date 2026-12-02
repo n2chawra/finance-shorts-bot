@@ -1,6 +1,13 @@
 {
   "notifications": [
     {
+      "key": "agent-merge-cancelled",
+      "severity": "warning",
+      "title": "Agent branches are being silently dropped by the merge queue",
+      "detail": "agent-merge.yml uses one concurrency group (agent-merge, cancel-in-progress false). GitHub keeps only one waiting run per group: when a third branch is pushed while one merge runs, the run already waiting is cancelled and never retried or logged. Last night's auditor report branch agent/auditor/2026-12-02 (9 video analyses, Kaise Chalta Hai's channel review, feedback answers) was cancelled at 16:42 UTC on 1 Dec when the How Tech Works reviewer pushed; tonight's auditor carried it forward. Since 18 Nov the same happened to agent/reviewer/2026-11-20/how-tech-and-ai-actually-work-chips-ai-p and agent/research/2026-11-20/paisa-panchayat, which never reached main or the merge log.",
+      "fix": "1. In .github/workflows/agent-merge.yml, change the concurrency group to one per branch: group: agent-merge-${{ github.ref }}. 2. Make the final push to main retry: on a rejected push, git fetch origin main, merge again, rerun the guard and push (up to 3 times). 3. Optionally add a schedule trigger that re-runs the merge for any agent/** branch pushed in the last 2 days whose head isn't in improvement/merge-log.json."
+    },
+    {
       "key": "renderer-network",
       "severity": "warning",
       "title": "renderer/thumbs.py downloads from YouTube, against the no-network rule",
@@ -24,9 +31,9 @@
     {
       "key": "data-audit-stale",
       "severity": "warning",
-      "title": "Today's data audit didn't run, so tonight's dashboard-vs-YouTube check was skipped",
-      "detail": "The Data audit workflow (cron 02:23 UTC, 07:53 IST) has no run on 1 Dec: the newest audit is from 30 Nov 11:57 UTC, 29 hours old when the auditor started at 16:33 UTC. GitHub dropped the scheduled run (its earlier runs all succeeded), so nobody compared the dashboard's numbers with YouTube today. It covers every channel.",
-      "fix": "1. Open GitHub → Actions → Data audit. 2. Click Run workflow on main. 3. Tomorrow's auditor reads the fresh channels/<channel>/metrics/data-audit.json; if the cron keeps dropping runs, tell the auditor so it can raise it as a schedule problem."
+      "title": "The daily data audit keeps landing too late, so tonight's dashboard-vs-YouTube check was skipped again",
+      "detail": "The Data audit workflow is scheduled 02:23 UTC (07:53 IST). Its 1 Dec run started at 19:37 UTC, 17 hours late, and the 2 Dec run had not started by 16:33 UTC when the auditor began, so the newest audit (1 Dec 19:38 UTC) was 21 hours old and duty 1 was skipped for the second night running. Its recent runs all succeeded: GitHub is delaying the scheduled run, not failing it. It covers every channel.",
+      "fix": "1. Tonight, if you want a check: GitHub → Actions → Data audit → Run workflow on main. 2. To stop it recurring (workflows are owner-only files): start data-audit.yml from the Netlify publish heartbeat the way Publish is started when it hasn't run for 65 minutes, or add a second cron (e.g. \"23 9 * * *\") so one of the two lands before 23:00 IST."
     }
   ]
 }
