@@ -929,3 +929,20 @@ test("delete channel dialog says how many videos go before you type the name", a
   await dialog.getByRole("button", { name: "Cancel" }).click();
   await expect(dialog).toBeHidden();
 });
+
+test("settings shows the channel's own disclaimer from its pack, not the unused platform one", async ({ page }) => {
+  await signIn(page);
+  // every live channel's pack names its disclaimer, and that is what ships; the Settings field once showed
+  // "Illustrative only. Not financial advice." for The Why Atlas and edited a value nothing read
+  const geo = await (await page.request.get("/api/channels/geography-maps-geopolitical-mysteries/pack")).json();
+  expect(geo.disclaimer).toMatch(/^Maps simplified/);
+  await page.goto("/settings");
+  await expect(page.getByRole("heading", { level: 1 }).first()).toHaveText(/Settings/, { timeout: 30_000 });
+  await expect(page.getByTestId("pack-disclaimer")).toHaveText(geo.disclaimer);
+  await expect(page.getByText("Not financial advice", { exact: false })).toHaveCount(0);
+  // a channel without a pack disclaimer still edits the setting
+  await page.route("**/api/channels/*/pack", (route) => route.fulfill({ json: { ...geo, disclaimer: null } }));
+  await page.reload();
+  await expect(page.getByRole("textbox", { name: /Disclaimer/ })).toHaveValue("Illustrative only. Not financial advice.");
+  await expect(page.getByTestId("pack-disclaimer")).toHaveCount(0);
+});
