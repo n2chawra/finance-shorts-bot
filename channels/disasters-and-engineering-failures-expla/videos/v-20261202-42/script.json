@@ -1,0 +1,738 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 72413,
+ "story": "promo_how_it_works",
+ "shape": "the-inside-leak",
+ "currency": "USD",
+ "style": {
+  "recipe": "chalk-site",
+  "palette": "forest",
+  "genre": "brace",
+  "key": "G",
+  "bpm": 68
+ },
+ "arms": {
+  "length": "30-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "conflict",
+ "cta": "The cracked rock or the silt core: which should engineers have caught? Comment",
+ "feed_id": "2026-12-02-teton-dam-first-fill",
+ "facts": [
+  {
+   "label": "Lives lost",
+   "value": 11,
+   "unit": "count",
+   "as_of": "1976-06-05",
+   "source": "U.S. Bureau of Reclamation",
+   "url": "https://www.usbr.gov/pn/snakeriver/dams/uppersnake/teton/index.html",
+   "fixed": true
+  },
+  {
+   "label": "Water released, million cubic feet per second",
+   "value": 1,
+   "unit": "count_million",
+   "as_of": "1976-06-05",
+   "source": "U.S. Bureau of Reclamation",
+   "url": "https://www.usbr.gov/pn/snakeriver/dams/uppersnake/teton/index.html",
+   "fixed": true
+  },
+  {
+   "label": "Reservoir depth at the dam when it failed, feet",
+   "value": 270,
+   "unit": "count",
+   "as_of": "1976-06-05",
+   "source": "U.S. Bureau of Reclamation",
+   "url": "https://www.usbr.gov/pn/snakeriver/dams/uppersnake/teton/index.html",
+   "fixed": true
+  },
+  {
+   "label": "Hours for the reservoir to drain (less than)",
+   "value": 6,
+   "unit": "count",
+   "as_of": "1976-06-05",
+   "source": "U.S. Bureau of Reclamation",
+   "url": "https://www.usbr.gov/pn/snakeriver/dams/uppersnake/teton/index.html",
+   "fixed": true
+  },
+  {
+   "label": "Landslides triggered by the filling and draining (more than)",
+   "value": 200,
+   "unit": "count",
+   "as_of": "1976-06-05",
+   "source": "U.S. Bureau of Reclamation",
+   "url": "https://www.usbr.gov/pn/snakeriver/dams/uppersnake/teton/index.html",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "narrator": "bm_lewis",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.0,
+  "words": "They couldn't *plug* it",
+  "tag": "Teton Dam",
+  "angle": "conflict",
+  "pattern": "the niche's dam-failure covers show the dam with water bursting through it and a few bold words; ours shows our 3D earth dam with the muddy jet and the bulldozers on its face under three words"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "Bulldozers drove onto Teton Dam to plug a leak.",
+   "events": {
+    "Bulldozers": {
+     "word": "Bulldozers"
+    },
+    "drove": {
+     "word": "drove"
+    },
+    "Teton": {
+     "word": "Teton"
+    },
+    "plug": {
+     "word": "plug"
+    },
+    "leak": {
+     "word": "leak"
+    }
+   },
+   "params": {
+    "component": "Dam",
+    "place": "on the downstream face of the brand-new Teton Dam, an earth embankment across an Idaho canyon, a muddy jet spurting from it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "plug",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Bulldozers",
+      "what": "two yellow bulldozers crawl across the dam's face toward a muddy jet, the date caption and the reconstruction tag"
+     },
+     {
+      "at": "drove",
+      "what": "their blades push rock and dirt toward the leak"
+     },
+     {
+      "at": "Teton",
+      "what": "TETON DAM types on under the caption"
+     },
+     {
+      "at": "plug",
+      "what": "push in on the leak: brown water spurting from the face"
+     },
+     {
+      "at": "leak",
+      "what": "the jet sprays wider, LEAK pinned on it in red"
+     }
+    ],
+    "things": [
+     "Teton Dam earth embankment",
+     "canyon walls",
+     "muddy water jet",
+     "two yellow bulldozers",
+     "rock and dirt piles",
+     "date caption"
+    ],
+    "fig": {},
+    "mode": "hook"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "lake",
+   "role": "promise",
+   "say": "Behind it, a lake {fact3} feet deep was filling for the first time.",
+   "events": {
+    "Behind": {
+     "word": "Behind"
+    },
+    "lake": {
+     "word": "lake"
+    },
+    "deep": {
+     "word": "deep"
+    },
+    "filling": {
+     "word": "filling"
+    },
+    "first": {
+     "word": "first"
+    }
+   },
+   "params": {
+    "component": "Dam",
+    "place": "rising over the dam's crest to the full reservoir behind it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "deep",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Behind",
+      "what": "the camera rises up the face toward the crest, the bulldozers below, the jet still spurting"
+     },
+     {
+      "at": "lake",
+      "what": "over the crest: the reservoir fills the canyon behind the dam"
+     },
+     {
+      "at": "deep",
+      "what": "a depth gauge on the upstream face counts the feet, its figure on the plate"
+     },
+     {
+      "at": "filling",
+      "what": "the water laps high on the upstream face, FIRST FILLING types on"
+     },
+     {
+      "at": "first",
+      "what": "the camera drifts across the full lake"
+     }
+    ],
+    "things": [
+     "dam crest",
+     "full reservoir",
+     "depth gauge on the upstream face",
+     "bulldozers below",
+     "canyon walls"
+    ],
+    "fig": {
+     "depth": "{fact3}"
+    },
+    "mode": "lake"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "cracks",
+   "role": "build",
+   "say": "So where was it getting through? The rock under the dam was full of cracks.",
+   "events": {
+    "where": {
+     "word": "where"
+    },
+    "through": {
+     "word": "through"
+    },
+    "rock": {
+     "word": "rock"
+    },
+    "under": {
+     "word": "under"
+    },
+    "cracks": {
+     "word": "cracks"
+    }
+   },
+   "params": {
+    "component": "Core",
+    "place": "a chalk engineer's cross-section of the dam on a site board: the earth fill, the silt core, the trench cut into the rock",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "rock",
+      "size": "medium"
+     },
+     {
+      "at": "cracks",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "where",
+      "what": "the dam's cross-section chalks on: the lake on the left, the earth fill, the silt core in the middle"
+     },
+     {
+      "at": "through",
+      "what": "a question mark chalks on at the leak on the downstream face"
+     },
+     {
+      "at": "rock",
+      "what": "the rock under the dam chalks on, the core's trench cut down into it; ROCK labelled"
+     },
+     {
+      "at": "under",
+      "what": "push in on the trench wall"
+     },
+     {
+      "at": "cracks",
+      "what": "cracks spread through the rock in red chalk, CRACKS labelled"
+     }
+    ],
+    "things": [
+     "dam cross-section",
+     "lake",
+     "earth fill",
+     "silt core",
+     "trench in the rock",
+     "cracked rock",
+     "question mark"
+    ],
+    "fig": {},
+    "mode": "cracks"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "core",
+   "role": "build",
+   "say": "Water ran through them and washed the dam's silt core away from inside.",
+   "events": {
+    "Water": {
+     "word": "Water"
+    },
+    "ran": {
+     "word": "ran"
+    },
+    "washed": {
+     "word": "washed"
+    },
+    "silt": {
+     "word": "silt"
+    },
+    "core": {
+     "word": "core"
+    },
+    "inside": {
+     "word": "inside"
+    }
+   },
+   "params": {
+    "component": "Core",
+    "place": "the same cross-section, water moving through the cracked rock into the core",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "core",
+      "size": "close"
+     },
+     {
+      "at": "inside",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Water",
+      "what": "blue chalk water runs from the lake into the cracks"
+     },
+     {
+      "at": "ran",
+      "what": "it flows along the cracks under the core"
+     },
+     {
+      "at": "washed",
+      "what": "silt grains break off the core and stream away with the water"
+     },
+     {
+      "at": "core",
+      "what": "a tunnel opens through the core, growing toward the downstream side"
+     },
+     {
+      "at": "inside",
+      "what": "the tunnel reaches the face: muddy water spurts out where the bulldozers are"
+     }
+    ],
+    "things": [
+     "cross-section",
+     "water through the cracks",
+     "silt grains washing away",
+     "tunnel through the core",
+     "leak on the face"
+    ],
+    "fig": {},
+    "mode": "core",
+    "shows": "blue water runs from the lake into the cracks in the rock, carries silt grains out of the core, and a tunnel grows through the core until it bursts out of the downstream face"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "hole",
+   "role": "build",
+   "say": "On the face, the leak became a hole. It grew until it swallowed a bulldozer.",
+   "events": {
+    "face": {
+     "word": "face"
+    },
+    "leak": {
+     "word": "leak"
+    },
+    "hole": {
+     "word": "hole"
+    },
+    "grew": {
+     "word": "grew"
+    },
+    "swallowed": {
+     "word": "swallowed"
+    },
+    "bulldozer": {
+     "word": "bulldozer"
+    }
+   },
+   "params": {
+    "component": "Dam",
+    "place": "on the dam's downstream face, the hole opening beside the bulldozers",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "swallowed",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "face",
+      "what": "the jet turns into a dark whirling hole in the face"
+     },
+     {
+      "at": "hole",
+      "what": "HOLE types on in red; mud pours out"
+     },
+     {
+      "at": "grew",
+      "what": "the hole widens, earth caving in around it"
+     },
+     {
+      "at": "swallowed",
+      "what": "the nearest bulldozer slides toward the hole, its driver's cab empty"
+     },
+     {
+      "at": "bulldozer",
+      "what": "the bulldozer tips into the hole and is gone"
+     }
+    ],
+    "things": [
+     "downstream face",
+     "growing hole",
+     "mud pouring",
+     "sliding bulldozer",
+     "caving earth"
+    ],
+    "fig": {},
+    "mode": "hole"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "breach",
+   "role": "turn",
+   "say": "",
+   "events": {
+    "near": {
+     "sec": 0.2
+    },
+    "give": {
+     "sec": 1.0
+    },
+    "wide": {
+     "sec": 1.7
+    }
+   },
+   "params": {
+    "component": "Dam",
+    "place": "the dam as its crest gives way, then far down the canyon",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "wide",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "near",
+      "what": "silence: the crest above the hole sagging"
+     },
+     {
+      "at": "give",
+      "what": "the sub-boom: the crest collapses into the hole and the lake bursts through"
+     },
+     {
+      "at": "wide",
+      "what": "wide: a brown torrent pours out of the gap and down the canyon"
+     }
+    ],
+    "things": [
+     "sagging crest",
+     "breach",
+     "torrent",
+     "canyon"
+    ],
+    "fig": {},
+    "mode": "breach"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "sfx": [
+    {
+     "kind": "subboom",
+     "at": "give",
+     "gain": 0.35
+    }
+   ],
+   "min_sec": 2.4
+  },
+  {
+   "id": "drain",
+   "role": "turn",
+   "say": "The lake poured out at {fact2} cubic feet a second, and drained in under {fact4} hours.",
+   "events": {
+    "lake": {
+     "word": "lake"
+    },
+    "poured": {
+     "word": "poured"
+    },
+    "cubic": {
+     "word": "cubic"
+    },
+    "second": {
+     "word": "second"
+    },
+    "drained": {
+     "word": "drained"
+    },
+    "hours": {
+     "word": "hours"
+    }
+   },
+   "params": {
+    "component": "Dam",
+    "place": "high over the breached dam, the lake emptying through the gap",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "drained",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "lake",
+      "what": "the torrent roars through the gap, the FLOW plate lands"
+     },
+     {
+      "at": "poured",
+      "what": "the flow plate counts up to its figure"
+     },
+     {
+      "at": "second",
+      "what": "the lake's surface sinks along the canyon walls, mud banks appearing"
+     },
+     {
+      "at": "drained",
+      "what": "the HOURS clock counts up beside the plate"
+     },
+     {
+      "at": "hours",
+      "what": "the lake bed lies bare, a river running through the gap"
+     }
+    ],
+    "things": [
+     "breached dam",
+     "torrent",
+     "falling lake",
+     "mud banks",
+     "flow plate",
+     "hours clock"
+    ],
+    "fig": {
+     "flow": "{fact2}",
+     "hours": "{fact4}"
+    },
+    "mode": "drain"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "{fact1} people died. And the dam was never rebuilt.",
+   "events": {
+    "people": {
+     "word": "people"
+    },
+    "died": {
+     "word": "died"
+    },
+    "dam": {
+     "word": "dam"
+    },
+    "never": {
+     "word": "never"
+    },
+    "rebuilt": {
+     "word": "rebuilt"
+    }
+   },
+   "params": {
+    "component": "Dam",
+    "place": "the canyon after the flood in daylight: the broken dam with its gap, rescue workers on the mud below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "never",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "people",
+      "what": "rescue workers walk along the mud below the broken dam; the LIVES LOST plate counts to the toll"
+     },
+     {
+      "at": "died",
+      "what": "the plate holds"
+     },
+     {
+      "at": "dam",
+      "what": "the camera rises to the gap in the dam"
+     },
+     {
+      "at": "never",
+      "what": "wide: the broken embankment with the river running through it, NEVER REBUILT types on"
+     },
+     {
+      "at": "rebuilt",
+      "what": "the camera drifts along the empty canyon"
+     }
+    ],
+    "things": [
+     "broken dam",
+     "gap",
+     "river through the gap",
+     "rescue workers",
+     "LIVES LOST plate"
+    ],
+    "fig": {
+     "lost": "{fact1}"
+    },
+    "mode": "payoff"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "say": "The cracked rock or the silt core: which should engineers have caught? It all began with one small leak.",
+   "events": {
+    "cracked": {
+     "word": "cracked"
+    },
+    "core": {
+     "word": "core"
+    },
+    "engineers": {
+     "word": "engineers"
+    },
+    "caught": {
+     "word": "caught"
+    },
+    "began": {
+     "word": "began"
+    },
+    "leak": {
+     "word": "leak"
+    }
+   },
+   "params": {
+    "component": "Dam",
+    "place": "back on the downstream face of the whole dam, the bulldozers crawling toward the jet",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "began",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "cracked",
+      "what": "THE CRACKED ROCK? types on in red over the whole dam"
+     },
+     {
+      "at": "core",
+      "what": "OR THE SILT CORE? types on in amber"
+     },
+     {
+      "at": "caught",
+      "what": "the camera drifts down the face"
+     },
+     {
+      "at": "began",
+      "what": "the muddy jet appears on the face, the bulldozers crawling to it"
+     },
+     {
+      "at": "leak",
+      "what": "the frame settles on the hook's opening framing"
+     }
+    ],
+    "things": [
+     "whole dam",
+     "muddy jet",
+     "bulldozers",
+     "question tags"
+    ],
+    "fig": {},
+    "mode": "loop"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  }
+ ]
+}

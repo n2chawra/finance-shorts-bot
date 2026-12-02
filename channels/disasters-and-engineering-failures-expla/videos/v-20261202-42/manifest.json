@@ -1,0 +1,97 @@
+{
+  "id": "v-20261202-42",
+  "createdAt": "2026-12-02T17:01:06.282151+00:00",
+  "status": "failed",
+  "failReason": "check-plan: the Teton Dam topic became crowded (16 other Shorts on the story in 7 days, saturation scan of 2 Dec) after the video had passed fact review and QA",
+  "template": "short_story",
+  "topic": {
+    "title": "Teton Dam, 1976: on its first filling, water ran through cracked rock under the brand-new earth dam and washed out its silt core from inside; bulldozers tried to plug the leak, then the dam breached",
+    "category": "dam",
+    "reach": "global",
+    "feed_id": "2026-12-02-teton-dam-first-fill"
+  },
+  "title": "Teton Dam: The Leak Bulldozers Couldn't Plug",
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-02T16:02:16.696500+00:00",
+      "finishedAt": "2026-12-02T16:02:16.696500+00:00",
+      "notes": [
+        "music genre 'brace' was used by the previous video"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-02T16:03:22.234506+00:00",
+      "finishedAt": "2026-12-02T16:03:22.234506+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-02T16:04:37.716308+00:00",
+      "finishedAt": "2026-12-02T16:04:37.716308+00:00",
+      "notes": [
+        "All 5 facts (11 lives, 1M cfs, 270 ft deep, drained <6 h, 200+ landslides) confirmed verbatim on usbr.gov Teton page. Cause (internal erosion/piping of the silt (loess) core in the key trench through fractured rock) matches the Independent Panel summary (damsafety.org/damfailures.org) and Idaho IOEM. First filling (from Oct 1975, IOEM/Wikipedia), dozers swallowed (IOEM: both; 'a bulldozer' is accurate) and never rebuilt (USBR project history, Spokesman-Review 2006, Wikipedia; a 2026 rebuild proposal exists but nothing has been built) all confirmed. Operators shown escaping, no names. Deaths stated once, no gore. Description ends with the channel disclaimer. Note: the payoff shows 'rescuers with lamps', but the dam broke around noon, so daylight would fit better."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-02T16:09:32.258014+00:00",
+      "finishedAt": "2026-12-02T16:14:24.232854+00:00",
+      "notes": [
+        "fingerprint: aba1309896d9573b.736845c4c13eccc2",
+        "text 'ROCK' at 13.0 s runs outside the frame",
+        "text 'CRACKS' at 17.9 s runs outside the frame",
+        "text 'WATER IN' at 17.9 s runs outside the frame",
+        "2 of 10 stills are mostly empty background (at 10 s, 15 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: 25 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video KEdM6Ys6spA is one: {\"id\": \"KEdM6Ys6spA\", \"views\": 1116975, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-02T16:16:48.967597+00:00",
+      "finishedAt": "2026-12-02T16:20:36.004819+00:00",
+      "notes": [
+        "fingerprint: aba1309896d9573b.53cf335e546d3c96",
+        "44 s, forest/brace (preview only)",
+        "note: 25 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video KEdM6Ys6spA is one: {\"id\": \"KEdM6Ys6spA\", \"views\": 1116975, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-02T16:24:57.598093+00:00",
+      "finishedAt": "2026-12-02T16:24:57.598093+00:00",
+      "notes": [
+        "Teton Dam reads on mute: bulldozers on the dam face, the lake with LAKE DEPTH 270 landing on 'deep', a cross-section where water runs through the cracks and eats a tunnel through the core (CORE EATEN), the hole swallowing a bulldozer, the crest giving way, 1M cubic feet a second over the emptying lake, LIVES LOST 11 over rescuers; captions clear of figures, disclaimer in the description, figures from placeholders, loop and pick-one CTA work, layout_problems empty, audio -1.0/-18.4 dB.",
+        "[minor] look is paler and flatter than our best (v-20261127-41, v-20261128-41): the dam face is a flat beige plane with rectangle stripes, and a washed-out white foreground fills the lower third of 0:00, 0:20, 0:40 and the thumbnail; give the earth fill grain and rock, a lower sun or dusk key light, and fill the foreground (lesson 5).",
+        "[minor] 0:10-0:20 the chalk cross-section holds about 10 s over two beats (lesson 6 asks for 3-6 s inserts); its lower third is an empty dark band.",
+        "[minor] 0:20-0:25 the hole is an outline ring with round earth balls, and 'HOLE' is a headline chip rather than a label on the dam; 0:35 rescuers are faceless yellow capsules (rule 14 direction).",
+        "[minor] ~0:01.5 the '5 JUNE 1976 · IDAHO' chip briefly sits over the '3D RECONSTRUCTION · NOT ACTUAL FOOTAGE' chip ('FOOTAGE' peeks out); 0:25 that chip reads '3D RECONST' mid-type.",
+        "[minor] 0:10 'So where was it getting through?' is a stalling question (lesson 0 style); state the next fact instead. craft note: 25 s with no close shot.",
+        "fingerprint: aba1309896d9573b.53cf335e546d3c96"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-02T17:00:53.572500+00:00",
+      "finishedAt": "2026-12-02T17:00:53.572500+00:00",
+      "notes": [
+        "feed topic '2026-12-02-teton-dam-first-fill' can't be used: crowded: 16 other Shorts told this story in the last 7 days (median 151 views; checked 2026-12-02). Tell a story they haven't"
+      ]
+    }
+  ]
+}
