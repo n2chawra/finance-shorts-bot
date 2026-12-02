@@ -96,7 +96,7 @@ export const EarthDam: React.FC<{ breach?: number; hot?: number }> = ({ breach =
     const gone = d < w * 0.8 ? breach : 0;
     return { geo: sliceGeometry(z0, z0 + dz + 0.002, Math.round(drop * 40) / 40, Math.round(gone * 20) / 20), zc };
   }), [breach, dz]);
-  const earth = paint("ground", "#b49a72"), rip = paint("concrete", "#8d8a84");
+  const earth = paint("ground", "#a08664"), rip = paint("concrete", "#8d8a84");
   return (
     <group>
       {slices.map((s, i) => <mesh key={i} geometry={s.geo} material={earth} castShadow receiveShadow />)}
