@@ -1032,6 +1032,29 @@
       "page": "calendar",
       "found": "2026-11-30",
       "status": "open"
+    },
+    {
+      "id": "settings-disclaimer-ignored",
+      "kind": "bug",
+      "title": "Settings: Disclaimer field edits a value no live channel uses",
+      "detail": "Every live channel's channel.json names its own disclaimer, which generator/pack.py ships in place of the setting. Settings still showed and edited the platform 'Illustrative only. Not financial advice.' (on The Why Atlas too), with the hint 'Shown at the end of every video', which has been wrong since 20 Nov. Now shows the pack's disclaimer read-only; the field stays only for a channel without one.",
+      "page": "settings",
+      "found": "2026-12-02",
+      "status": "done",
+      "done": "2026-12-02",
+      "lastTouched": {
+        "settings/page.tsx": "2026-12-02",
+        "lib/channel-pack.ts": "2026-12-02"
+      }
+    },
+    {
+      "id": "settings-scope-chips",
+      "kind": "idea",
+      "title": "Settings: a small chip on each row saying where it applies (this channel, all channels, set on Channels)",
+      "detail": "Settings mixes per-channel values, platform values and pointers to the Channels page, explained only in one long subtitle. Pattern libraries for nested settings recommend showing each value's scope and source next to it (inherited/overridden, who can change it). A chip per row would tell the owner at a glance which edits reach every channel. Small: a scope prop on Row.",
+      "page": "settings",
+      "found": "2026-12-02",
+      "status": "open"
     }
   ]
 }
