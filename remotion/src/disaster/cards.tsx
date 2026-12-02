@@ -79,7 +79,9 @@ export const CauseBoard: React.FC<LookProp & { t: number; title: string; causes:
  * and date chips, and the highlighter on the finding (DocumentProp's `hiAt`). */
 export const ReportPage: React.FC<LookProp & Omit<DocumentPropProps, "w" | "h" | "header" | "source" | "surface"> & {
   agency: string; report: string; page: number; date: string; kind?: string;
-}> = ({ look, agency, report, page, date, kind = "Accident report", ...doc }) => {
+  /** false leaves out the page and date chips (their fine print is under a Short's 44 px minimum) */
+  chips?: boolean;
+}> = ({ look, agency, report, page, date, kind = "Accident report", chips = true, ...doc }) => {
   const L = useDisasterLook(look);
   const { width: w, height: h } = useVideoConfig();
   const v = h > w, u = Math.min(w, h) / 1080;
@@ -88,10 +90,12 @@ export const ReportPage: React.FC<LookProp & Omit<DocumentPropProps, "w" | "h" |
   return (
     <AbsoluteFill>
       <DocumentProp {...doc} w={w} h={h} surface={L.surface} header={{ form: agency, title: `${kind}: ${report}` }} source={`${agency} · ${fmtDate(date)}`} />
-      <div style={{ position: "absolute", right: (v ? 48 : 56) * u, top: (v ? 210 : 48) * u, display: "flex", gap: size * 0.4 }}>
-        <div style={chip}>{`P. ${page}`}</div>
-        <div style={{ ...chip, color: L.label }}>{fmtDate(date).toUpperCase()}</div>
-      </div>
+      {chips ? (
+        <div style={{ position: "absolute", right: (v ? 48 : 56) * u, top: (v ? 210 : 48) * u, display: "flex", gap: size * 0.4 }}>
+          <div style={chip}>{`P. ${page}`}</div>
+          <div style={{ ...chip, color: L.label }}>{fmtDate(date).toUpperCase()}</div>
+        </div>
+      ) : null}
     </AbsoluteFill>
   );
 };
