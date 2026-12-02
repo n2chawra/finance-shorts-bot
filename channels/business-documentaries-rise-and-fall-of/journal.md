@@ -9,3 +9,4 @@
 2026-11-29 waited: cycle 1 doc-document-first on day 5 of 7, 0 of 8 a side with two days of data (on 3, off 0); the 'QA failed after three rounds' (2x) are the 25-26 Nov text-over-photo Shorts fixed on 26 Nov; no owner notes. Weekly summary: founder_bet 0.30x vs product_craze_short 5.61x median views. Re-check 2026-12-01 (extend if still short).
 2026-11-30 waited: doc-document-first 1 of 8 a side (day 6 of 7; extension likely), no owner notes. Re-check 2026-12-01.
 2026-12-01 acted: doc-document-first extended to 14 days because the evaluator saw no clear difference at day 7 (on 4, off 1); slot-story-confound rejected (upload slots are the owner's, and the 29 Nov note shows the hour isn't the driver). Re-check 2026-12-08.
+2026-12-02 waited: doc-document-first (on 4, off 1, day 8 of 14) because the off side has too few Shorts. Re-check 2026-12-06.
