@@ -31,6 +31,27 @@ from renderer.gates import check_liveliness, layout_problems
 REMOTION = Path(__file__).resolve().parent.parent/"remotion"
 # survives a render's work folder: the bundle (per source version) and silent videos (per picture),
 # so a re-render after a script, sound or gate fix redoes only what changed
+def _chapter_title(t: str) -> str:
+    """A chapter card's words for YouTube's list: "THE LAST HALF MINUTE" reads as "The Last Half Minute"."""
+    t = " ".join(str(t).split())
+    return t.title() if t.isupper() else t
+
+
+def chapters(tl: dict) -> list[dict]:
+    """YouTube chapters, the first at 0:00: a `chapter` scene's title, or a directed or doc beat's `params.chapter`
+    (directed long videos have no chapter scenes; until 2026-12-02 every one listed only "0:00 Intro", Disaster Desk
+    L-20261128-41)."""
+    out = []
+    for bt in tl.get("beats") or []:
+        p = bt.get("params") or {}
+        title = p.get("title", "") if bt.get("scene") == "chapter" else p.get("chapter")
+        if bt.get("scene") == "chapter" or (isinstance(title, str) and title.strip()):
+            out.append({"title": _chapter_title(title or ""), "start": round(bt["from"] / tl["fps"], 1)})
+    if not out or out[0]["start"] > 0:
+        out.insert(0, {"title": "Intro", "start": 0.0})
+    return out
+
+
 def _work_root() -> Path:
     """Where renders keep their work and cache: RENDER_WORK, else E:\\render-work on the owner's PC (C: had
     6.8 GB free on 2026-11-19 and a 4K clip failed to load), else the system temp folder (the cloud)."""
@@ -432,9 +453,7 @@ def render_timeline(timeline: Path, out: Path, work: Path, *, preview: bool = Fa
         "voice": {"name": tl["voices"]["narrator"], "base_speed": tl["speed"], "cast": tl["voices"], "lines": lines},
         "layout_problems": layout_problems(probes, tl["format"], tl["width"], tl["height"], tl["fps"]),
         "experiments": tl.get("experiments") or {},
-        # YouTube chapters: the first must be 0:00
-        "chapters": ([] if any(bt["from"] == 0 for bt in tl["beats"] if bt["scene"] == "chapter") else [{"title": "Intro", "start": 0.0}])
-        + [{"title": bt["params"].get("title", ""), "start": round(bt["from"]/tl["fps"], 1)} for bt in tl["beats"] if bt["scene"] == "chapter"],
+        "chapters": chapters(tl),
     }
     report["audio"] = {"peak_db": tl["audio"]["peak_db"], "mean_db": tl["audio"]["mean_db"],
                        **{k: tl["audio"][k] for k in ("lufs", "music_under_voice_db", "sfx_under_voice_db") if k in tl["audio"]}}
