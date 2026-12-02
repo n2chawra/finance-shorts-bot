@@ -1,0 +1,269 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-01T23:39:11.018589+00:00",
+    "finishedAt": "2026-12-01T23:39:11.018589+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-01T23:41:36.009237+00:00",
+    "finishedAt": "2026-12-01T23:41:36.009237+00:00",
+    "notes": [
+      "beat 'hook'.params.place contains a typed number; use a placeholder: 'beside the climbing LVM3 high over the Bay of Bengal, the Sriharikota coast and its white smoke trail far below, a deep blue sky'",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-01T23:41:41.761644+00:00",
+    "finishedAt": "2026-12-01T23:41:41.761644+00:00",
+    "notes": [
+      "beat 'hook'.params.things[1] contains a typed number; use a placeholder: 'two S200 boosters'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-01T23:41:46.303159+00:00",
+    "finishedAt": "2026-12-01T23:41:46.303159+00:00",
+    "notes": [
+      "description mentions '200', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}…) or drop it",
+      "description mentions '110', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}…) or drop it"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-01T23:41:50.256844+00:00",
+    "finishedAt": "2026-12-01T23:41:50.256844+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-01T23:41:51.222480+00:00",
+    "finishedAt": "2026-12-01T23:41:51.222480+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-01T23:43:01.135193+00:00",
+    "finishedAt": "2026-12-01T23:43:01.135193+00:00",
+    "notes": [
+      "payoff: '640 टन उठते हैं, पर ऊपर ये सिर्फ़ 4,000 किलो तक पहुँचा पाता है' states 4,000 kg as LVM3's ceiling for going 'up' at all. ISRO's page gives 4,000 kg to GTO only; LVM3 is rated 8,000 kg to low Earth orbit (it flew ~5.8 t OneWeb batches) and put the 4,410 kg CMS-03 into a sub-GTO orbit on 2025-11-02. Name the orbit and drop the ceiling: e.g. 'पर 36,000 किलोमीटर ऊँची कक्षा की ओर ये लगभग 4,000 किलो ही ले जा पाता है' (36,000 km is on the same ISRO page as the 180x36000 km GTO), and label the satellite's mass tag 'to GTO' / 'GTO तक'.",
+      "loop (picture): 'back low over the Bay of Bengal, the full rocket climbs past on all three flames' shows the core burning low down. ISRO's page: only the two S200s light at lift-off; the L110 core is ignited at about 113 s, at 41.5 km. Low over the sea, show two booster flames and no core flame (or set the loop high up, as in the hook, where three flames are right).",
+      "heavy (picture): 'the whole rocket sags and slows a little' shows a powered rocket slowing. It keeps speeding up while its engines burn, just less quickly with dead weight. Show the climb gaining speed more slowly (e.g. the slower-climbing rocket with the engines straining), not slowing or sagging. Same in drop: 'the rocket coasting up' as the booster flames die. The L110 core is already burning (from 113 s), so the rocket is not coasting. Keep the core flame on.",
+      "Confirmed on isro.gov.in/GSLVmk3_CON.html (WebFetch): lift-off mass 640 t, height 43.5 m, S200 separation 137 s, L110 separation/C25 ignition 313 s, 4,000 kg to GTO. Only 640 and 4,000 are shown/spoken; the timings are unused, so the 'say about' verify item does not apply. Launch vehicle only, no military payload or missile comparison (verify item ok). The description ends with the disclaimer. No other problems."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-01T23:45:06.706114+00:00",
+    "finishedAt": "2026-12-01T23:45:06.706114+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-01T23:45:27.866625+00:00",
+    "finishedAt": "2026-12-01T23:45:27.866625+00:00",
+    "notes": [
+      "payoff (picture): on 'दूर' the nose cover splits open in high orbit, after the top stage's flame goes out. ISRO's page (isro.gov.in/GSLVmk3_CON.html): the payload fairing separates at about 217 s, at 115 km, while the L110 core is still burning, long before the C25 stage reaches orbit. Show the fairing halves falling away during the core beat (its edge-of-space scene), and start the payoff with the satellite already bare on the top stage. Keep the tag 'TO GTO' and the spring release. I missed this in the first review.",
+      "Re-review of the fixes, all accepted: payoff line 'दूर की कक्षा तक, ये लगभग {fact5} किलो ही ले जाता है' with the 'TO GTO' tag matches ISRO's 4,000 kg to GTO. Pad and fuel lift off on the two booster flames only (core lit at about 113 s). Heavy shows the rocket gaining speed more slowly. Drop keeps the core burning. Loop is set high with booster and core flames. Note: payoff 'shows' calls the satellite 'the only part that goes all the way', but the C25 stage reaches GTO too. The picture keeps the stage beside it, so that is fine; fix the wording if convenient."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-01T23:45:49.488374+00:00",
+    "finishedAt": "2026-12-01T23:45:49.488374+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-01T23:45:56.733799+00:00",
+    "finishedAt": "2026-12-01T23:45:56.733799+00:00",
+    "notes": [
+      "All 5 facts confirmed on isro.gov.in/GSLVmk3_CON.html (640 t, 43.5 m, 137 s, 313 s, 4,000 kg to GTO). Payoff now names the far orbit with 'लगभग' and a 'TO GTO' tag. The flight sequence matches ISRO: lift-off on the boosters only, core lit at about 113 s, fairing gone during the core burn, core separation, then C25 to GTO. The rocket only gains speed while its engines burn. No weapon framing. The description ends with the disclaimer."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-01T23:47:31.994364+00:00",
+    "finishedAt": "2026-12-01T23:47:31.994364+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-01T23:48:34.224327+00:00",
+    "finishedAt": "2026-12-01T23:48:34.224327+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-01T23:49:34.385899+00:00",
+    "finishedAt": "2026-12-01T23:49:34.385899+00:00",
+    "notes": [
+      "Re-review: the payoff '{fact1} टन उठे, पर दूर की कक्षा तक, सिर्फ़ लगभग {fact5} किलो' with its 'TO GTO' tag matches ISRO (640 t lift-off, 4,000 kg to GTO). The new 'faster' beat is right: after booster separation at 137 s, the L110's two Vikas engines keep the same thrust on less mass, so the core speeds up faster. The rest is unchanged from the earlier pass. Style note: a long 'smoke trail' from the core high up is artistic licence."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-01T23:49:25.130516+00:00",
+    "finishedAt": "2026-12-01T23:54:07.583549+00:00",
+    "notes": [
+      "fingerprint: 2d13e8d04ecbe2a0.817e9d83036be808",
+      "6 of 10 stills are mostly empty background (at 5 s, 15 s, 20 s, 25 s, 30 s, 35 s): fill the frame (a set, the cast big, money as a thing)",
+      "the hook runs 5.1 s; keep it to 4 s or less"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-01T23:55:01.788850+00:00",
+    "finishedAt": "2026-12-01T23:55:01.788850+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-01T23:55:55.365752+00:00",
+    "finishedAt": "2026-12-02T00:00:26.648687+00:00",
+    "notes": [
+      "fingerprint: 9ac91f68d873361f.f03b3d594f241849",
+      "2 of 9 stills are mostly empty background (at 25 s, 35 s): fill the frame (a set, the cast big, money as a thing)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-02T00:00:40.175979+00:00",
+    "finishedAt": "2026-12-02T00:04:59.940339+00:00",
+    "notes": [
+      "fingerprint: 9ac91f68d873361f.b57767add9a84cb4",
+      "39 s, sky/acoustic (preview only)"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-02T00:08:05.604254+00:00",
+    "finishedAt": "2026-12-02T00:08:05.604254+00:00",
+    "notes": [
+      "Re-review of the hook 'इसरो का रॉकेट, हवा में दोनों हिस्से गिरा देता है।': accurate. 'हवा में' is everyday Hindi for 'in flight'. 'दोनों हिस्से' are the two S200 boosters shown separating, high over the sea with the core still burning, as in ISRO's profile (core lit at about 113 s, boosters off at 137 s). The rest is unchanged from the earlier pass."
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-02T00:13:14.031023+00:00",
+    "finishedAt": "2026-12-02T00:13:14.031023+00:00",
+    "notes": [
+      "[script] 0:01.5-0:03 (hook, close at दोनों, remotion/src/videos/v-20261202-71/Hook.tsx): the camera closes on a featureless white column; no booster, no gap, no ISRO mark is in frame, so for ~2 s of the opening the viewer sees a blank slab while the line says both parts drop (rule 14, director.md rule 14). Keep a booster and its flashing joint plus the core in the close shot (or use medium), so the gap opening is visible.",
+      "[script] thumbnail (thumbnail.sec 2.6): same blank white cylinder under 'WHY THROW IT AWAY?' - nothing says rocket, ISRO or boosters, and it does not show the promised boosters falling off. Move thumbnail.sec to ~4.5 s (both boosters tumbling off beside the core with the smoke trail) or to the fixed hook close.",
+      "[minor] 0:18 the hollow glass shells read as pale fog; a little more contrast on the empty boosters would help",
+      "[minor] 0:33-0:34.5 the 4,000 kg tag reads well at 33 s, but the 'TO GTO' sub-line is tiny and the satellite looks like a cork box; at 34.5 s the tag is very small",
+      "[minor] audio mean -16.1 dB vs about -18 target (peak -1.0 fine)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-02T00:14:22.970932+00:00",
+    "finishedAt": "2026-12-02T00:18:42.012776+00:00",
+    "notes": [
+      "fingerprint: 3c9b8196a7d7d8ec.470db255dca55fe6",
+      "39 s, sky/acoustic (preview only)"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-02T00:29:17.385382+00:00",
+    "finishedAt": "2026-12-02T00:29:17.385382+00:00",
+    "notes": [
+      "[script] 0:00.8-0:02.4 (hook, frames ~23-75; remotion/src/videos/v-20261202-71/Hook.tsx): still a plain white column filling the frame - no booster, no gap, no ISRO mark (dense stills at 0.8, 1.5, 2.3 s). The cause is the camera key at 'इसरो' (frame 15: pos [20,18,26] look [0,18,0], up the bare core), which holds until 'दोनों' at frame 69 and blends 18 frames after; the new 'दोनों' medium only takes over at ~2.6 s, and by 3.1 s the boosters are already out of frame. Re-aim the 'इसरो' key at the booster joint (booster + core both in frame, flags/ISRO visible, e.g. look near y=0..5 and pos further out) so the first 3 s show the boosters swinging off the core.",
+      "[minor] thumbnail fix confirmed: the booster tumbling off with ISRO and flags reads well",
+      "[minor] 0:18 hollow glass shells read as pale fog; 0:33-0:34.5 'TO GTO' sub-line tiny; audio mean -16.1 dB vs about -18"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-02T00:29:34.905204+00:00",
+    "finishedAt": "2026-12-02T00:33:52.308220+00:00",
+    "notes": [
+      "fingerprint: 3c9b8196a7d7d8ec.b9266a3343be97b3",
+      "39 s, sky/acoustic (preview only)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-02T00:51:50.061609+00:00",
+    "finishedAt": "2026-12-02T00:55:03.315461+00:00",
+    "notes": [
+      "fingerprint: 3c9b8196a7d7d8ec.bb742b5cc406a9db",
+      "39 s, sky/acoustic (preview only)"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-02T01:03:00.729582+00:00",
+    "finishedAt": "2026-12-02T01:03:00.729582+00:00",
+    "notes": [
+      "Round 3: hook fixed - from 0 to 2.5 s the core and both ISRO-marked boosters swing off at the joints (dense stills 0.8/1.5/2.3 s); thumbnail shows a booster tumbling off; 640 t board, glass fuel, steel shells, drop, core alone, fairing/core separation, 4,000 kg tag and the loop all read; layout/craft clean, 39 s.",
+      "[minor] 0:02.3-0:03.1 the boosters leave frame quickly and the core is briefly alone before they reappear falling at 3.8 s",
+      "[minor] 0:18 hollow glass shells read as pale fog; more contrast on the empty boosters",
+      "[minor] 0:33-0:34.5 'TO GTO' sub-line under the 4,000 kg tag is tiny; satellite looks like a cork box",
+      "[minor] audio mean -16.1 dB vs about -18 target",
+      "fingerprint: 3c9b8196a7d7d8ec.bb742b5cc406a9db"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-02T01:03:09.025171+00:00",
+    "finishedAt": "2026-12-02T02:14:00.007994+00:00",
+    "notes": [
+      "39 s, sky/acoustic, peak -1.0 dB, mean -16.1 dB"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-02T02:14:28.515334+00:00",
+    "finishedAt": "2026-12-02T02:14:28.515334+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

@@ -1,0 +1,856 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 62417,
+ "story": "why_shaped",
+ "shape": "the-ascent",
+ "currency": "INR",
+ "style": {
+  "palette": "sky",
+  "genre": "acoustic",
+  "key": "A",
+  "bpm": 94,
+  "look": {
+   "stage": "space",
+   "header": "neon",
+   "holder": "sign",
+   "entrance": "drop"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "secret",
+ "cta": "Rocket or satellite: what should we open up next?",
+ "feed_id": "2026-12-02-lvm3-staging",
+ "facts": [
+  {
+   "label": "Lift-off mass, tonnes",
+   "value": 640,
+   "unit": "count",
+   "as_of": "2026-12-02",
+   "source": "ISRO",
+   "url": "https://www.isro.gov.in/GSLVmk3_CON.html",
+   "fixed": true
+  },
+  {
+   "label": "Height, metres",
+   "value": 43.5,
+   "unit": "m",
+   "as_of": "2026-12-02",
+   "source": "ISRO",
+   "url": "https://www.isro.gov.in/GSLVmk3_CON.html",
+   "fixed": true
+  },
+  {
+   "label": "Seconds after lift-off the two solid boosters separate",
+   "value": 137,
+   "unit": "count",
+   "as_of": "2026-12-02",
+   "source": "ISRO",
+   "url": "https://www.isro.gov.in/GSLVmk3_CON.html",
+   "fixed": true
+  },
+  {
+   "label": "Seconds after lift-off the L110 core stage separates",
+   "value": 313,
+   "unit": "count",
+   "as_of": "2026-12-02",
+   "source": "ISRO",
+   "url": "https://www.isro.gov.in/GSLVmk3_CON.html",
+   "fixed": true
+  },
+  {
+   "label": "Kilograms it carries to geosynchronous transfer orbit",
+   "value": 4000,
+   "unit": "count",
+   "as_of": "2026-12-02",
+   "source": "ISRO",
+   "url": "https://www.isro.gov.in/GSLVmk3_CON.html",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "why",
+  "sec": 0.6,
+  "words": "Why throw it *away*?",
+  "tag": "ISRO rocket",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "PgDcoOZfso0",
+    "views": 1456606,
+    "what": "the aircraft itself big in 3D against the sky with a few words"
+   }
+  ],
+  "pattern": "the reference sells the machine itself big in 3D; ours shows the boosters falling off the white rocket with four words"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "इसरो का रॉकेट, हवा में दोनों हिस्से गिरा देता है।",
+   "events": {
+    "इसरो": {
+     "word": "इसरो"
+    },
+    "रॉकेट": {
+     "word": "रॉकेट"
+    },
+    "दोनों": {
+     "word": "दोनों"
+    },
+    "गिरा": {
+     "word": "गिरा"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "beside the climbing ISRO rocket high over the Bay of Bengal, the Sriharikota coast and its white smoke trail far below, a deep blue sky",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "दोनों",
+      "size": "medium"
+     },
+     {
+      "at": "गिरा",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "इसरो",
+      "what": "beside the white rocket high over the sea, the side boosters' flames die and their joints flash"
+     },
+     {
+      "at": "रॉकेट",
+      "what": "the two boosters start to swing out from the core"
+     },
+     {
+      "at": "दोनों",
+      "what": "the camera drops with a booster as its gap from the core widens, the core still in frame above"
+     },
+     {
+      "at": "गिरा",
+      "what": "both boosters tumble back toward the sea as the core climbs on its flame"
+     }
+    ],
+    "things": [
+     "ISRO rocket",
+     "two solid boosters",
+     "core stage flame",
+     "sea and coast far below",
+     "smoke trail"
+    ],
+    "shows": "the two side boosters stop burning, their joints flash, and they swing off the core and fall away while the core keeps climbing"
+   },
+   "sfx": [
+    {
+     "kind": "pop",
+     "at": "दोनों"
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "इतने बड़े हिस्से, ये आसमान में क्यों फेंक देता है?",
+   "events": {
+    "बड़े": {
+     "word": "बड़े"
+    },
+    "हिस्से": {
+     "word": "हिस्से"
+    },
+    "आसमान": {
+     "word": "आसमान"
+    },
+    "फेंक": {
+     "word": "फेंक"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Why",
+    "place": "beside the climbing ISRO rocket high over the Bay of Bengal, the Sriharikota coast and its white smoke trail far below, a deep blue sky",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "हिस्से",
+      "size": "medium"
+     },
+     {
+      "at": "फेंक",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "बड़े",
+      "what": "the camera follows one falling booster, as long as a building, turning slowly"
+     },
+     {
+      "at": "हिस्से",
+      "what": "its empty open end tumbles past the lens"
+     },
+     {
+      "at": "आसमान",
+      "what": "the camera tilts up to the core climbing away on its flame"
+     },
+     {
+      "at": "फेंक",
+      "what": "the second booster drops past it toward the sea, trailing smoke"
+     }
+    ],
+    "things": [
+     "falling solid booster",
+     "core stage climbing",
+     "blue sky",
+     "sea far below"
+    ]
+   }
+  },
+  {
+   "id": "pad",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "श्रीहरिकोटा से उठते वक़्त, इसका वज़न {fact1} टन होता है।",
+   "events": {
+    "श्रीहरिकोटा": {
+     "word": "श्रीहरिकोटा"
+    },
+    "उठते": {
+     "word": "उठते"
+    },
+    "वज़न": {
+     "word": "वज़न"
+    },
+    "टन": {
+     "word": "टन"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Pad",
+    "place": "the Sriharikota launch pad on the coast at dawn: the umbilical tower, four lightning masts, casuarina trees and the sea behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "वज़न",
+      "size": "close"
+     },
+     {
+      "at": "टन",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "श्रीहरिकोटा",
+      "what": "the camera glides over the casuarina trees to the white rocket standing by its tower"
+     },
+     {
+      "at": "उठते",
+      "what": "the two side boosters light, white smoke bursts out of the flame trench and the rocket lifts off the pad, the core's engines not yet lit"
+     },
+     {
+      "at": "वज़न",
+      "what": "the camera drops to the pad's board where the lift-off mass is painted"
+     },
+     {
+      "at": "टन",
+      "what": "the board shakes in the roar as the rocket climbs out of frame"
+     }
+    ],
+    "things": [
+     "ISRO rocket on the pad",
+     "umbilical tower",
+     "lightning masts",
+     "flame trench smoke",
+     "pad board with the lift-off mass",
+     "casuarina trees",
+     "sea"
+    ],
+    "fig": {
+     "mass": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "rush",
+     "at": "उठते"
+    }
+   ]
+  },
+  {
+   "id": "fuel",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "इसमें ज़्यादातर वज़न ईंधन का है, जो टंकियों में भरा है।",
+   "events": {
+    "ज़्यादातर": {
+     "word": "ज़्यादातर"
+    },
+    "ईंधन": {
+     "word": "ईंधन"
+    },
+    "टंकियों": {
+     "word": "टंकियों"
+    },
+    "भरा": {
+     "word": "भरा"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Fuel",
+    "place": "the rocket rising off the Sriharikota coast on its two booster flames, its skin turning to glass so the inside shows",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "ईंधन",
+      "size": "close"
+     },
+     {
+      "at": "भरा",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ज़्यादातर",
+      "what": "the rocket's white skin fades to glass, boosters and core open to view"
+     },
+     {
+      "at": "ईंधन",
+      "what": "the boosters fill from bottom to top with their brown solid fuel"
+     },
+     {
+      "at": "टंकियों",
+      "what": "the camera rises along the core to its two big tanks"
+     },
+     {
+      "at": "भरा",
+      "what": "blue liquid fuel sloshes in the tanks, full to the top"
+     }
+    ],
+    "things": [
+     "glass rocket",
+     "solid fuel in the boosters",
+     "core stage tanks",
+     "liquid fuel",
+     "coast below"
+    ],
+    "shows": "the rocket's skin turns to glass and its boosters and tanks fill up with fuel, which takes up almost all of it"
+   }
+  },
+  {
+   "id": "burn",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "ईंधन जलता है, और टंकियाँ ख़ाली होती जाती हैं।",
+   "events": {
+    "जलता": {
+     "word": "जलता"
+    },
+    "टंकियाँ": {
+     "word": "टंकियाँ"
+    },
+    "ख़ाली": {
+     "word": "ख़ाली"
+    },
+    "जाती": {
+     "word": "जाती"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Burn",
+    "place": "the glass rocket climbing above the clouds, flames pouring from its engines",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "जलता",
+      "size": "close"
+     },
+     {
+      "at": "जाती",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "जलता",
+      "what": "the camera drops to the engines, fuel pouring down into the flames"
+     },
+     {
+      "at": "टंकियाँ",
+      "what": "the camera rises along the boosters"
+     },
+     {
+      "at": "ख़ाली",
+      "what": "the brown fuel inside them burns away from the middle outward"
+     },
+     {
+      "at": "जाती",
+      "what": "the boosters stand hollow while the core's blue level keeps falling"
+     }
+    ],
+    "things": [
+     "glass boosters emptying",
+     "core tank level falling",
+     "engine flames",
+     "clouds below"
+    ],
+    "shows": "fuel runs down into the engines and burns, and the fuel inside the boosters and the core's tank shrinks until the boosters are hollow shells"
+   }
+  },
+  {
+   "id": "heavy",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "पर ख़ाली टंकी भी भारी है, तो इंजन उसे क्यों ढोए?",
+   "events": {
+    "ख़ाली": {
+     "word": "ख़ाली"
+    },
+    "भारी": {
+     "word": "भारी"
+    },
+    "इंजन": {
+     "word": "इंजन"
+    },
+    "ढोए": {
+     "word": "ढोए"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Heavy",
+    "place": "the same climb, close on the hollow glass booster and the core's engines below it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "भारी",
+      "size": "medium"
+     },
+     {
+      "at": "ढोए",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ख़ाली",
+      "what": "the empty booster shell glints, nothing left inside"
+     },
+     {
+      "at": "भारी",
+      "what": "its steel shell turns from glass back to heavy grey steel"
+     },
+     {
+      "at": "इंजन",
+      "what": "the camera drops to the core's engines, both now burning beside the boosters"
+     },
+     {
+      "at": "ढोए",
+      "what": "the rocket keeps gaining speed, but more slowly, its engines pushing the dead shells along"
+     }
+    ],
+    "things": [
+     "empty booster shell",
+     "core engines",
+     "flame",
+     "rocket slowing"
+    ],
+    "shows": "the hollow booster turns to heavy grey steel, and the rocket gains speed more slowly because its engines must push that empty weight too"
+   }
+  },
+  {
+   "id": "drop",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "इसलिए ख़ाली होते ही, दोनों बूस्टर अलग हो जाते हैं।",
+   "events": {
+    "इसलिए": {
+     "word": "इसलिए"
+    },
+    "होते": {
+     "word": "होते"
+    },
+    "बूस्टर": {
+     "word": "बूस्टर"
+    },
+    "अलग": {
+     "word": "अलग"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Drop",
+    "place": "high above the sea, the sky turning dark blue, the rocket seen from below and behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "बूस्टर",
+      "size": "close"
+     },
+     {
+      "at": "अलग",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "इसलिए",
+      "what": "the booster flames die away while the core's two engines keep burning"
+     },
+     {
+      "at": "होते",
+      "what": "the camera slides to the booster's lower joint"
+     },
+     {
+      "at": "बूस्टर",
+      "what": "the joints flash and small thrusters push the boosters out"
+     },
+     {
+      "at": "अलग",
+      "what": "both boosters swing away and fall, the lighter core leaps ahead on its flame"
+     }
+    ],
+    "things": [
+     "boosters separating",
+     "separation joint flash",
+     "core stage leaping ahead",
+     "dark blue sky",
+     "sea"
+    ],
+    "shows": "the boosters' joints fire and push them off, they fall away and the lighter core speeds up faster on its own flame"
+   },
+   "sfx": [
+    {
+     "kind": "pop",
+     "at": "अलग"
+    }
+   ]
+  },
+  {
+   "id": "faster",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "अब हल्का रॉकेट, उसी आग से और तेज़ भागता है।",
+   "events": {
+    "हल्का": {
+     "word": "हल्का"
+    },
+    "उसी": {
+     "word": "उसी"
+    },
+    "तेज़": {
+     "word": "तेज़"
+    },
+    "भागता": {
+     "word": "भागता"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Faster",
+    "place": "the core alone climbing into the dark blue sky high above the sea, the boosters tiny specks falling far below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "उसी",
+      "size": "close"
+     },
+     {
+      "at": "भागता",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "हल्का",
+      "what": "the slim core climbs on alone, the two boosters dwindling to specks far below"
+     },
+     {
+      "at": "उसी",
+      "what": "the camera drops to its two engines, the same flames still pouring out"
+     },
+     {
+      "at": "तेज़",
+      "what": "the rocket pulls away faster, its smoke trail stretching long"
+     },
+     {
+      "at": "भागता",
+      "what": "the camera falls behind as the core shoots up out of the wide view"
+     }
+    ],
+    "things": [
+     "core stage alone",
+     "two engine flames",
+     "falling boosters far below",
+     "stretched smoke trail",
+     "dark blue sky"
+    ],
+    "shows": "with the boosters gone, the core's same two flames push it away faster and faster, its smoke trail stretching out behind"
+   }
+  },
+  {
+   "id": "core",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "फिर बीच वाली टंकी भी ख़ाली होकर, नीचे गिर जाती है।",
+   "events": {
+    "बीच": {
+     "word": "बीच"
+    },
+    "टंकी": {
+     "word": "टंकी"
+    },
+    "ख़ाली": {
+     "word": "ख़ाली"
+    },
+    "गिर": {
+     "word": "गिर"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Core",
+    "place": "at the edge of space, the curve of the Earth and the thin blue air below, a black sky",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "ख़ाली",
+      "size": "close"
+     },
+     {
+      "at": "गिर",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "बीच",
+      "what": "the core stage burns with the Earth's curve behind it, and the nose cover splits in two halves that fall away, baring the satellite"
+     },
+     {
+      "at": "टंकी",
+      "what": "its engines cut off and the flame vanishes"
+     },
+     {
+      "at": "ख़ाली",
+      "what": "the joint under the top stage flashes"
+     },
+     {
+      "at": "गिर",
+      "what": "the empty core drops away toward the Earth and the small top stage lights its own blue flame"
+     }
+    ],
+    "things": [
+     "core stage",
+     "nose cover halves falling away",
+     "satellite on the top stage",
+     "top cryogenic stage",
+     "blue engine flame",
+     "curve of the Earth",
+     "black sky"
+    ],
+    "shows": "the nose cover splits off, then the core's flame stops, it splits off below the top stage and falls back toward the Earth while the small top stage lights and flies on"
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "गिर"
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "{fact1} टन उठे, पर दूर की कक्षा तक, सिर्फ़ लगभग {fact5} किलो।",
+   "events": {
+    "उठे": {
+     "word": "उठे"
+    },
+    "दूर": {
+     "word": "दूर"
+    },
+    "कक्षा": {
+     "word": "कक्षा"
+    },
+    "सिर्फ़": {
+     "word": "सिर्फ़"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Payoff",
+    "place": "high above the Earth's dayside, the top stage alone with the bare satellite",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "कक्षा",
+      "size": "close"
+     },
+     {
+      "at": "सिर्फ़",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "उठे",
+      "what": "the top stage glides on with the bare gold-foil satellite on its nose, its blue flame burning"
+     },
+     {
+      "at": "दूर",
+      "what": "the flame goes out and the camera rises to the satellite"
+     },
+     {
+      "at": "कक्षा",
+      "what": "its tag for the far transfer orbit turns to the camera"
+     },
+     {
+      "at": "सिर्फ़",
+      "what": "springs push the satellite off the stage and it drifts free over the Earth"
+     }
+    ],
+    "things": [
+     "top stage",
+     "gold-foil satellite",
+     "tag with the mass to transfer orbit",
+     "Earth below"
+    ],
+    "shows": "the top stage's flame stops, and springs push the satellite off it so it drifts free toward its orbit",
+    "fig": {
+     "payload": "{fact5}",
+     "mass": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "clink",
+     "at": "सिर्फ़"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "बाक़ी सारा वज़न, रास्ते में ही छोड़ना पड़ता है, इसलिए…",
+   "events": {
+    "बाक़ी": {
+     "word": "बाक़ी"
+    },
+    "वज़न": {
+     "word": "वज़न"
+    },
+    "रास्ते": {
+     "word": "रास्ते"
+    },
+    "छोड़ना": {
+     "word": "छोड़ना"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": "beside the climbing ISRO rocket high over the Bay of Bengal, the Sriharikota coast and its white smoke trail far below, a deep blue sky",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "रास्ते",
+      "size": "medium"
+     },
+     {
+      "at": "छोड़ना",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "बाक़ी",
+      "what": "back high over the Bay of Bengal, the full rocket climbs past on its booster and core flames"
+     },
+     {
+      "at": "वज़न",
+      "what": "the camera falls in beside it"
+     },
+     {
+      "at": "रास्ते",
+      "what": "the smoke trail stretches back to the coast below"
+     },
+     {
+      "at": "छोड़ना",
+      "what": "the booster flames begin to flicker, settling on the hook's first view"
+     }
+    ],
+    "things": [
+     "ISRO rocket",
+     "three flames",
+     "smoke trail",
+     "coast below"
+    ]
+   }
+  }
+ ],
+ "narrator": "hm_omega"
+}
