@@ -1,0 +1,846 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 71236,
+ "story": "rise_fall_short",
+ "shape": "the-rival-tenant",
+ "currency": "USD",
+ "style": {
+  "palette": "forest",
+  "genre": "ledger",
+  "key": "D",
+  "bpm": 76
+ },
+ "arms": {
+  "length": "30-55",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "conflict",
+ "cta": "Vevo's own site or YouTube: where did you watch? Comment",
+ "feed_id": "2026-12-02-vevo-lives-on-youtube-short",
+ "facts": [
+  {
+   "label": "Vevo's valuation implied by Google's reported investment, at least",
+   "value": 500,
+   "unit": "money_million",
+   "currency": "USD",
+   "as_of": "2013-02-06",
+   "source": "Bloomberg",
+   "url": "https://9to5google.com/2013/02/06/google-looking-to-make-strategic-50m-investment-in-vevo-to-keep-its-high-quality-music-content-on-youtube/",
+   "fixed": true
+  },
+  {
+   "label": "Google's reported equity investment in Vevo",
+   "value": 50,
+   "unit": "money_million",
+   "currency": "USD",
+   "as_of": "2013-02-06",
+   "source": "Bloomberg",
+   "url": "https://9to5google.com/2013/02/06/google-looking-to-make-strategic-50m-investment-in-vevo-to-keep-its-high-quality-music-content-on-youtube/",
+   "fixed": true
+  },
+  {
+   "label": "Vevo's US viewers, comScore, May 2013",
+   "value": 50.2,
+   "unit": "count_million",
+   "as_of": "2013-05-31",
+   "source": "Tubefilter",
+   "url": "https://tubefilter.com/2013/07/03/google-youtube-investment-vevo/",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.5,
+  "words": "Why quit its *site*?",
+  "angle": "reveal"
+ },
+ "narrator": "am_fenrir",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "Vevo was the labels' video brand. Google wanted a piece.",
+   "events": {
+    "vevo": {
+     "word": "Vevo"
+    },
+    "brand": {
+     "word": "brand"
+    },
+    "google": {
+     "word": "Google"
+    },
+    "piece": {
+     "word": "piece"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "google",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "a music video with the Vevo mark in its corner",
+     "Google's roadside sign in Mountain View"
+    ],
+    "things": [
+     "music video frame",
+     "Vevo mark",
+     "Google sign"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "brand",
+      "size": "close"
+     },
+     {
+      "at": "google",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "vevo",
+      "what": "the Vevo logo plate sits over the music video"
+     },
+     {
+      "at": "brand",
+      "what": "an arrow to the Vevo mark in the corner"
+     },
+     {
+      "at": "google",
+      "what": "cut to Google's sign"
+     },
+     {
+      "at": "piece",
+      "what": "a label: Google"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-kaitoshionvevo-7cd7a3ae.jpg",
+      "focus": [
+       0.15,
+       0.6
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "doc",
+      "out": "google"
+     },
+     {
+      "kind": "logo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-vevo-logo-640x223-c3c75ca5.png",
+      "aspect": 5.18,
+      "pos": [
+       0.5,
+       0.22
+      ],
+      "size": 0.62,
+      "out": "google"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-mountain-view-ca-usa-charleston-road-google-schi-ec583666.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "doc",
+      "at": "google"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "arrow",
+      "from": [
+       0.5,
+       0.45
+      ],
+      "to": [
+       0.2,
+       0.75
+      ],
+      "label": "Vevo",
+      "at": "brand",
+      "out": "google"
+     },
+     {
+      "kind": "label",
+      "text": "Google",
+      "sub": "wanted in",
+      "at": "piece"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "stake",
+   "role": "promise",
+   "say": "It reportedly negotiated a {fact2} stake. Vevo even had its own website and apps. So why did they vanish?",
+   "events": {
+    "reportedly": {
+     "word": "reportedly"
+    },
+    "stake": {
+     "word": "stake"
+    },
+    "website": {
+     "word": "website"
+    },
+    "vanish": {
+     "word": "vanish"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "stake",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "Vevo's red title card"
+    ],
+    "things": [
+     "Vevo card",
+     "the stake figure"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "stake",
+      "size": "close"
+     },
+     {
+      "at": "vanish",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "reportedly",
+      "what": "a source chip: Bloomberg"
+     },
+     {
+      "at": "stake",
+      "what": "the stake counts up"
+     },
+     {
+      "at": "website",
+      "what": "a stamp: OWN SITE"
+     },
+     {
+      "at": "vanish",
+      "what": "the card pushes in"
+     }
+    ],
+    "fig": {
+     "stake": "{fact2}"
+    },
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-vevo-record-3f929cb4.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc"
+     },
+     {
+      "kind": "count",
+      "figure": "stake",
+      "eyebrow": "Google's stake",
+      "unit": "reported",
+      "countAt": "stake",
+      "countLen": 30,
+      "tone": "gold",
+      "at": "stake",
+      "out": "website"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "source",
+      "form": "REPORT",
+      "text": "Bloomberg",
+      "date": "2013-02-06",
+      "at": "reportedly",
+      "out": "website"
+     },
+     {
+      "kind": "stamp",
+      "text": "Own site",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.3
+      ],
+      "tilt": -6,
+      "at": "website"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "labels",
+   "role": "build",
+   "say": "Universal and Sony had launched it in December two thousand nine, to win the labels a bigger share of the ad money from music videos.",
+   "events": {
+    "universal": {
+     "word": "Universal"
+    },
+    "sony": {
+     "word": "Sony"
+    },
+    "december": {
+     "word": "December"
+    },
+    "money": {
+     "word": "money"
+    },
+    "videos": {
+     "word": "videos"
+    },
+    "labels": {
+     "word": "labels"
+    },
+    "share": {
+     "word": "share"
+    }
+   },
+   "params": {
+    "place": [
+     "Universal Music's offices in Santa Monica",
+     "a Sony Music street campaign in London"
+    ],
+    "things": [
+     "Universal building",
+     "Sony Music pedicabs",
+     "launch date"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "december",
+      "size": "medium"
+     },
+     {
+      "at": "labels",
+      "size": "close"
+     },
+     {
+      "at": "videos",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "universal",
+      "what": "split: the Universal side"
+     },
+     {
+      "at": "sony",
+      "what": "the Sony side"
+     },
+     {
+      "at": "december",
+      "what": "the date slams in"
+     },
+     {
+      "at": "labels",
+      "what": "the date clears, the split pushes in"
+     },
+     {
+      "at": "share",
+      "what": "a stamp: BIGGER SHARE"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "split",
+      "left": {
+       "name": "Universal",
+       "src": "media/business-documentaries-rise-and-fall-of/commons-photo-umgheadquarters-c2c338f0.jpg",
+       "fit": "cover"
+      },
+      "right": {
+       "name": "Sony",
+       "src": "media/business-documentaries-rise-and-fall-of/commons-photo-sony-music-pedicab-campaign-c9517040.jpg",
+       "fit": "cover"
+      },
+      "leftAt": "universal",
+      "rightAt": "sony"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "date",
+      "date": "2009-12-08",
+      "sub": "Vevo launches",
+      "pos": "top",
+      "at": "december",
+      "out": "labels"
+     },
+     {
+      "kind": "stamp",
+      "text": "Bigger share",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.14
+      ],
+      "tilt": -5,
+      "at": "share"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "viewers",
+   "role": "build",
+   "say": "By the spring of two thousand thirteen, {fact3} people a month in the US watched Vevo on YouTube.",
+   "events": {
+    "spring": {
+     "word": "spring"
+    },
+    "month": {
+     "word": "month"
+    },
+    "watched": {
+     "word": "watched"
+    },
+    "youtube": {
+     "word": "YouTube"
+    }
+   },
+   "params": {
+    "place": [
+     "a living room couch, a phone playing videos"
+    ],
+    "things": [
+     "phone",
+     "viewer count"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "month",
+      "size": "close"
+     },
+     {
+      "at": "youtube",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "spring",
+      "what": "the phone pushes in"
+     },
+     {
+      "at": "month",
+      "what": "the viewer count counts up"
+     },
+     {
+      "at": "youtube",
+      "what": "a label: on YouTube"
+     }
+    ],
+    "fig": {
+     "viewers": "{fact3}"
+    },
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-child-plays-on-smartphone-while-sitting-on-a-cou-aba1f847.jpg",
+      "focus": [
+       0.55,
+       0.45
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc"
+     },
+     {
+      "kind": "count",
+      "figure": "viewers",
+      "eyebrow": "Vevo on YouTube, US",
+      "unit": "a month",
+      "countAt": "month",
+      "countLen": 30,
+      "tone": "gold",
+      "at": "month",
+      "out": "youtube"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "source",
+      "form": "DATA",
+      "text": "Tubefilter",
+      "date": "2013-05-31",
+      "at": "month",
+      "out": "youtube"
+     },
+     {
+      "kind": "label",
+      "text": "On YouTube",
+      "at": "youtube"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "youtube",
+   "role": "turn",
+   "say": "That was nearly all of its viewers. So in May two thousand eighteen, Vevo said it would shut its own site and apps.",
+   "events": {
+    "nearly": {
+     "word": "nearly"
+    },
+    "viewers": {
+     "word": "viewers"
+    },
+    "may": {
+     "word": "May"
+    },
+    "shut": {
+     "word": "shut"
+    },
+    "apps": {
+     "word": "apps"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "viewers",
+     "gain": 0.35
+    },
+    {
+     "kind": "thud",
+     "at": "shut",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "YouTube's offices in San Bruno",
+     "the news page"
+    ],
+    "things": [
+     "YouTube building",
+     "headline"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "may",
+      "size": "medium"
+     },
+     {
+      "at": "shut",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "nearly",
+      "what": "YouTube's offices whip in"
+     },
+     {
+      "at": "viewers",
+      "what": "a label: nearly all its viewers"
+     },
+     {
+      "at": "may",
+      "what": "the headline card drops in"
+     },
+     {
+      "at": "shut",
+      "what": "the highlighter swipes the headline"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-youtube-hq-7-2178d569.jpg",
+      "focus": [
+       0.5,
+       0.45
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "cold"
+     },
+     {
+      "kind": "headline",
+      "plate": false,
+      "at": "may",
+      "on": [
+       "may"
+      ],
+      "markAt": "shut",
+      "items": [
+       {
+        "outlet": "Rolling Stone",
+        "date": "2018-05-24",
+        "title": "Vevo to Shut Down Site, Giving in to YouTube Empire",
+        "style": "web",
+        "hi": "Shut Down Site"
+       }
+      ]
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Nearly all its viewers",
+      "sub": "on YouTube",
+      "at": "viewers",
+      "out": "may"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "The brand once valued at {fact1} or more now lives on mostly as channels on YouTube.",
+   "events": {
+    "brand": {
+     "word": "brand"
+    },
+    "valued": {
+     "word": "valued"
+    },
+    "channels": {
+     "word": "channels"
+    },
+    "youtube": {
+     "word": "YouTube"
+    },
+    "mostly": {
+     "word": "mostly"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "valued",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "YouTube's offices at dusk"
+    ],
+    "things": [
+     "YouTube building",
+     "poster figure"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "valued",
+      "size": "close"
+     },
+     {
+      "at": "mostly",
+      "size": "medium"
+     },
+     {
+      "at": "youtube",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "valued",
+      "what": "the poster's figure lands"
+     },
+     {
+      "at": "mostly",
+      "what": "the poster's subline lands"
+     },
+     {
+      "at": "channels",
+      "what": "the subline settles"
+     },
+     {
+      "at": "youtube",
+      "what": "the photo keeps pushing"
+     }
+    ],
+    "fig": {
+     "valued": "{fact1}"
+    },
+    "layers": [
+     {
+      "kind": "poster",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-youtube-hq-1-fdfd6b54.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "title": "Vevo, once valued at",
+      "figure": "valued",
+      "sub": "now mostly channels on YouTube",
+      "on": "valued"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "say": "Its own site or YouTube: where did you watch? Look for its name on the next music video channel you play.",
+   "events": {
+    "own": {
+     "word": "own"
+    },
+    "watch": {
+     "word": "watch"
+    },
+    "name": {
+     "word": "name"
+    },
+    "music": {
+     "word": "music"
+    },
+    "play": {
+     "word": "play"
+    }
+   },
+   "params": {
+    "place": [
+     "a music video shoot",
+     "a band in a ruined hall",
+     "a dancer on a dark floor"
+    ],
+    "things": [
+     "video screen",
+     "band",
+     "dancer"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "name",
+      "size": "close"
+     },
+     {
+      "at": "play",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "own",
+      "what": "a label: its own site or YouTube?"
+     },
+     {
+      "at": "name",
+      "what": "the band print punches in"
+     },
+     {
+      "at": "music",
+      "what": "the dancer print punches in"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "montage",
+      "mode": "punch",
+      "grade": "doc",
+      "items": [
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-juliana-jendo-music-video-shoot-91ce88d7.jpg",
+        "focus": [
+         0.4,
+         0.5
+        ]
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-greed-music-video-shoot-matheran-bc8e987e.jpg",
+        "focus": [
+         0.5,
+         0.5
+        ],
+        "at": "name"
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-shingie-lee-music-video-shoot-2023-656d1745.jpg",
+        "focus": [
+         0.5,
+         0.5
+        ],
+        "at": "music"
+       }
+      ]
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Own site or YouTube?",
+      "at": "own",
+      "out": "name"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  }
+ ]
+}
