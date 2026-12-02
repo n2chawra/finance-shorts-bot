@@ -211,6 +211,19 @@ const FLAGS: Record<string, Draw> = {
     return <path d={`M${cx - s * 1.4},${cy - s * 0.5} L${cx - s * 0.5},${cy - s * 0.2} L${cx},${cy - s} L${cx + s * 0.5},${cy - s * 0.2} L${cx + s * 1.4},${cy - s * 0.5} L${cx + s * 0.5},${cy + s * 0.9} L${cx - s * 0.5},${cy + s * 0.9} Z`} fill="#c09300" />;
   }),
   Yemen: h(["#ce1126", W, K]),
+  // Papua New Guinea (v-20261202-12): red over black split on the diagonal, the Southern Cross in white on the black,
+  // a yellow bird of paradise on the red (simplified)
+  "Papua New Guinea": both(h(["#ce1126"]), ({ x, y, w, h: hh }) => (
+    <g>
+      <polygon points={`${x},${y} ${x + w},${y + hh} ${x},${y + hh}`} fill={K} />
+      {([[0.22, 0.42, 0.06], [0.12, 0.6, 0.055], [0.32, 0.6, 0.055], [0.22, 0.84, 0.06], [0.27, 0.7, 0.035]] as const).map(([sx, sy, r], i) => star(x + w * sx, y + hh * sy, hh * r, W, i))}
+      <ellipse cx={x + w * 0.66} cy={y + hh * 0.3} rx={w * 0.09} ry={hh * 0.07} fill="#fcd116" transform={`rotate(-25 ${x + w * 0.66} ${y + hh * 0.3})`} />
+      <path d={`M${x + w * 0.58},${y + hh * 0.36} q${w * 0.06},${hh * 0.18} ${w * 0.2},${hh * 0.2} q${-w * 0.1},${-hh * 0.08} ${-w * 0.12},${-hh * 0.22} Z`} fill="#fcd116" />
+      <circle cx={x + w * 0.75} cy={y + hh * 0.22} r={hh * 0.035} fill="#fcd116" />
+    </g>
+  )),
+  // Morocco (v-20261202-12): red with a green star
+  Morocco: both(h(["#c1272d"]), ({ x, y, w, h: hh }) => star(x + w / 2, y + hh / 2, hh * 0.22, "#006233")),
   // Kuwait (v-20261201-11): green, white, red stripes, a black trapezoid at the hoist
   Kuwait: both(h(["#007a3d", W, "#ce1126"]), ({ x, y, w, h: hh }) => <polygon points={`${x},${y} ${x + w * 0.25},${y + hh / 3} ${x + w * 0.25},${y + hh * 2 / 3} ${x},${y + hh}`} fill={K} />),
   Sudan: both(h(["#d21034", W, K]), ({ x, y, w, h: hh }) => <polygon points={`${x},${y} ${x + w * 0.33},${y + hh / 2} ${x},${y + hh}`} fill="#007229" />),
