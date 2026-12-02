@@ -1,0 +1,1247 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 61827,
+ "story": "why_shaped",
+ "shape": "the-dead-end-roads",
+ "currency": "USD",
+ "style": {
+  "palette": "sky",
+  "genre": "explorer",
+  "key": "A",
+  "bpm": 76,
+  "look": {
+   "stage": "field",
+   "header": "strip",
+   "holder": "sign",
+   "entrance": "pop"
+  }
+ },
+ "arms": {
+  "length": "60-80",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "secret",
+ "cta": "River boat or plane: how would you get to Iquitos? Comment",
+ "feed_id": "2026-12-02-iquitos-city-no-road",
+ "facts": [
+  {
+   "label": "Estimated population of Iquitos",
+   "value": 491000,
+   "unit": "count",
+   "as_of": "2023-12-31",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Iquitos",
+   "latest": true,
+   "checked": "2026-12-02"
+  },
+  {
+   "label": "Length of the bridge over the Nanay River, Peru's longest, in kilometres",
+   "value": 2.3,
+   "unit": "count",
+   "as_of": "2024-06-21",
+   "source": "Associated Press",
+   "url": "https://www.columbian.com/news/2024/jun/21/its-the-longest-bridge-ever-built-in-peru-and-so-far-it-goes-nowhere/",
+   "latest": true,
+   "checked": "2026-12-02"
+  },
+  {
+   "label": "Length of the planned highway from Iquitos to El Estrecho on the Colombian border, in kilometres",
+   "value": 188,
+   "unit": "count",
+   "as_of": "2024-06-21",
+   "source": "Associated Press",
+   "url": "https://www.columbian.com/news/2024/jun/21/its-the-longest-bridge-ever-built-in-peru-and-so-far-it-goes-nowhere/",
+   "latest": true,
+   "checked": "2026-12-02"
+  },
+  {
+   "label": "Old-growth forest in the two protected areas the planned road would cross, in square kilometres",
+   "value": 8000,
+   "unit": "count",
+   "as_of": "2024-06-21",
+   "source": "Associated Press",
+   "url": "https://www.columbian.com/news/2024/jun/21/its-the-longest-bridge-ever-built-in-peru-and-so-far-it-goes-nowhere/",
+   "latest": true,
+   "checked": "2026-12-02"
+  },
+  {
+   "label": "First year of the Amazon rubber boom that built Iquitos",
+   "value": 1880,
+   "unit": "count",
+   "as_of": "2026-12-02",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Iquitos",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 3.0,
+  "words": "No road *in*",
+  "tag": "Iquitos",
+  "angle": "claim",
+  "figure": "{fact1}",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "gYjKuUWAwp0",
+    "views": 1984196,
+    "what": "the plan's demand video: Iquitos as the biggest city no road reaches"
+   }
+  ],
+  "pattern": "the city named big over the place with one claim; ours shows Iquitos lit alone in the green map with a car stopped at a red barrier"
+ },
+ "narrator": "bf_emma",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Half a million people live in Iquitos, and you can't drive there.",
+   "events": {
+    "half": {
+     "word": "Half"
+    },
+    "people": {
+     "word": "people"
+    },
+    "iquitos": {
+     "word": "Iquitos"
+    },
+    "drive": {
+     "word": "drive"
+    },
+    "there": {
+     "word": "there"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "on the map: Iquitos, a lit city alone in the green Amazon of northern Peru, a red barrier where the jungle starts",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "people",
+      "size": "close"
+     },
+     {
+      "at": "drive",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "half",
+      "what": "the population sign drops in beside the city"
+     },
+     {
+      "at": "people",
+      "what": "a crowd of tiny people fills the streets"
+     },
+     {
+      "at": "iquitos",
+      "what": "the city's lights flick on, IQUITOS writes on and Peru's flag goes up beside it"
+     },
+     {
+      "at": "drive",
+      "what": "a car rolls toward the city and brakes at a red barrier"
+     },
+     {
+      "at": "there",
+      "what": "the barrier's red light blinks and the car rocks to a stop"
+     }
+    ],
+    "things": [
+     "iquitos city lights",
+     "peruvian flag",
+     "population sign",
+     "crowd",
+     "car",
+     "red barrier",
+     "jungle trees"
+    ],
+    "fig": {
+     "pop": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "iquitos"
+    },
+    {
+     "kind": "thud",
+     "at": "drive"
+    }
+   ]
+  },
+  {
+   "id": "roads",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "Peru's highways climb from the coast over the Andes, then end at jungle river ports, far short of it.",
+   "events": {
+    "highways": {
+     "word": "highways"
+    },
+    "climb": {
+     "word": "climb"
+    },
+    "andes": {
+     "word": "Andes"
+    },
+    "end": {
+     "word": "end"
+    },
+    "river": {
+     "word": "river"
+    },
+    "short": {
+     "word": "short"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Roads",
+    "place": "on the map: Peru from Lima on the coast over the Andes to the jungle river ports, Iquitos far beyond",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "climb",
+      "size": "wide"
+     },
+     {
+      "at": "short",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "highways",
+      "what": "highways draw out from Lima along the coast"
+     },
+     {
+      "at": "climb",
+      "what": "the roads climb east over snowy Andes peaks"
+     },
+     {
+      "at": "andes",
+      "what": "ANDES writes along the peaks"
+     },
+     {
+      "at": "end",
+      "what": "every road stops in a red cross at the jungle's edge"
+     },
+     {
+      "at": "river",
+      "what": "river ports pin onto Pucallpa and Yurimaguas"
+     },
+     {
+      "at": "short",
+      "what": "a dashed gap lights between the road ends and Iquitos"
+     }
+    ],
+    "things": [
+     "lima",
+     "highways",
+     "andes peaks",
+     "road-end crosses",
+     "river port pins",
+     "dashed gap"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "scribble",
+     "at": "highways"
+    }
+   ]
+  },
+  {
+   "id": "rivers",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "How do you get in, then? The Amazon, the Nanay and the Itaya rivers close round the city like a moat, and past them, there's only thick jungle.",
+   "events": {
+    "how": {
+     "word": "how"
+    },
+    "in": {
+     "word": "in"
+    },
+    "amazon": {
+     "word": "Amazon"
+    },
+    "nanay": {
+     "word": "Nanay"
+    },
+    "itaya": {
+     "word": "Itaya"
+    },
+    "close": {
+     "word": "close"
+    },
+    "city": {
+     "word": "city"
+    },
+    "jungle": {
+     "word": "jungle"
+    },
+    "moat": {
+     "word": "moat"
+    },
+    "past": {
+     "word": "past"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Rivers",
+    "place": "on the map: the rivers round Iquitos, close in",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "amazon",
+      "size": "medium"
+     },
+     {
+      "at": "close",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "how",
+      "what": "a question mark pops over the city"
+     },
+     {
+      "at": "amazon",
+      "what": "the Amazon flows in wide and blue past the city, AMAZON writes on"
+     },
+     {
+      "at": "nanay",
+      "what": "the Nanay draws in from the west, NANAY writes on"
+     },
+     {
+      "at": "itaya",
+      "what": "the Itaya draws in from the south, ITAYA writes on"
+     },
+     {
+      "at": "close",
+      "what": "the three rivers glow round the city"
+     },
+     {
+      "at": "city",
+      "what": "the city pulses inside its ring of water"
+     },
+     {
+      "at": "jungle",
+      "what": "trees spring up thick beyond the rivers on every side"
+     },
+     {
+      "at": "moat",
+      "what": "ripples run round the ring of water"
+     },
+     {
+      "at": "past",
+      "what": "the camera drifts out past the rivers"
+     }
+    ],
+    "things": [
+     "question mark",
+     "amazon river",
+     "nanay river",
+     "itaya river",
+     "city"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "how"
+    }
+   ]
+  },
+  {
+   "id": "nauta",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Its only highway runs south through the jungle to Nauta, a small town on another river, and right there it simply stops.",
+   "events": {
+    "only": {
+     "word": "only"
+    },
+    "highway": {
+     "word": "highway"
+    },
+    "south": {
+     "word": "south"
+    },
+    "jungle": {
+     "word": "jungle"
+    },
+    "nauta": {
+     "word": "Nauta"
+    },
+    "river": {
+     "word": "river"
+    },
+    "stops": {
+     "word": "stops"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Nauta",
+    "place": "on the map: the one highway from Iquitos south through the jungle to Nauta",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "jungle",
+      "size": "medium"
+     },
+     {
+      "at": "stops",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "only",
+      "what": "a single road lights up at the city's edge"
+     },
+     {
+      "at": "highway",
+      "what": "a bus drives onto it"
+     },
+     {
+      "at": "south",
+      "what": "the road draws south as the bus rolls"
+     },
+     {
+      "at": "jungle",
+      "what": "trees crowd both sides of the road"
+     },
+     {
+      "at": "nauta",
+      "what": "NAUTA writes on at the road's end"
+     },
+     {
+      "at": "river",
+      "what": "the river beyond Nauta glints"
+     },
+     {
+      "at": "stops",
+      "what": "a road-end sign stamps down and the bus stops"
+     }
+    ],
+    "things": [
+     "highway",
+     "bus",
+     "jungle trees",
+     "nauta label",
+     "road end sign",
+     "river"
+    ]
+   }
+  },
+  {
+   "id": "boats",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "So cars, fuel and food ride the rivers on cargo boats for days from the road ends, and most visitors simply fly in.",
+   "events": {
+    "cars": {
+     "word": "cars"
+    },
+    "fuel": {
+     "word": "fuel"
+    },
+    "food": {
+     "word": "food"
+    },
+    "rivers": {
+     "word": "rivers"
+    },
+    "boats": {
+     "word": "boats"
+    },
+    "days": {
+     "word": "days"
+    },
+    "fly": {
+     "word": "fly"
+    },
+    "ends": {
+     "word": "ends"
+    },
+    "visitors": {
+     "word": "visitors"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Boats",
+    "place": "on the map: the Amazon below Iquitos, cargo boats sailing up it, a plane landing",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "boats",
+      "size": "medium"
+     },
+     {
+      "at": "fly",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "cars",
+      "what": "a car is craned onto a river boat's deck"
+     },
+     {
+      "at": "fuel",
+      "what": "fuel drums stack onto it"
+     },
+     {
+      "at": "food",
+      "what": "crates of bananas pile on"
+     },
+     {
+      "at": "rivers",
+      "what": "the boat sets off up the Amazon"
+     },
+     {
+      "at": "boats",
+      "what": "more boats line up behind it"
+     },
+     {
+      "at": "days",
+      "what": "a sun and moon swing over, the boats still sailing"
+     },
+     {
+      "at": "fly",
+      "what": "a plane swoops in and lands by the city"
+     },
+     {
+      "at": "ends",
+      "what": "a road-end cross pops up behind the boats where they set off"
+     },
+     {
+      "at": "visitors",
+      "what": "the plane appears high over the jungle"
+     }
+    ],
+    "things": [
+     "river boat",
+     "car",
+     "fuel drums",
+     "banana crates",
+     "sun and moon",
+     "plane",
+     "airstrip",
+     "road-end cross"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "cars"
+    }
+   ]
+  },
+  {
+   "id": "biggest",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "That makes Iquitos the biggest city on any mainland in the world that no road from outside can reach.",
+   "events": {
+    "makes": {
+     "word": "makes"
+    },
+    "biggest": {
+     "word": "biggest"
+    },
+    "mainland": {
+     "word": "mainland"
+    },
+    "road": {
+     "word": "road"
+    },
+    "reach": {
+     "word": "reach"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Biggest",
+    "place": "on the map: all of South America, Iquitos glowing alone in the middle of the Amazon",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "mainland",
+      "size": "wide"
+     },
+     {
+      "at": "reach",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "makes",
+      "what": "a gold ring pulses round the city"
+     },
+     {
+      "at": "biggest",
+      "what": "a BIGGEST ribbon medal drops onto the city"
+     },
+     {
+      "at": "mainland",
+      "what": "the camera pulls back to the whole continent, its coast tracing round"
+     },
+     {
+      "at": "road",
+      "what": "South America's main highways light up round the edge of the Amazon"
+     },
+     {
+      "at": "reach",
+      "what": "a NO ROAD IN sign stamps beside the city"
+     }
+    ],
+    "things": [
+     "south america",
+     "gold ring",
+     "ribbon medal",
+     "continent highways",
+     "no road in sign"
+    ]
+   }
+  },
+  {
+   "id": "rubber",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Why did a city grow here at all? Rubber. In the eighteen-eighties, a boom sent fortunes down this river to the Atlantic. Rubber barons built mansions on its bank, and the river was all the road the growing city needed back then.",
+   "events": {
+    "why": {
+     "word": "Why"
+    },
+    "rubber": {
+     "word": "Rubber"
+    },
+    "boom": {
+     "word": "boom"
+    },
+    "fortunes": {
+     "word": "fortunes"
+    },
+    "river": {
+     "word": "river"
+    },
+    "road": {
+     "word": "road"
+    },
+    "needed": {
+     "word": "needed"
+    },
+    "in": {
+     "word": "In"
+    },
+    "sent": {
+     "word": "sent"
+    },
+    "atlantic": {
+     "word": "Atlantic"
+    },
+    "city": {
+     "word": "city"
+    },
+    "grow": {
+     "word": "grow"
+    },
+    "barons": {
+     "word": "barons"
+    },
+    "mansions": {
+     "word": "mansions"
+    },
+    "here": {
+     "word": "here"
+    },
+    "down": {
+     "word": "down"
+    },
+    "bank": {
+     "word": "bank"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Rubber",
+    "place": "on the map: Iquitos in the rubber boom, a riverside port of the old days",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "rubber",
+      "size": "close"
+     },
+     {
+      "at": "fortunes",
+      "size": "wide"
+     },
+     {
+      "at": "needed",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "why",
+      "what": "the map turns sepia and the city shrinks to a small port"
+     },
+     {
+      "at": "rubber",
+      "what": "a tapper cuts a rubber tree and white latex drips into a cup"
+     },
+     {
+      "at": "boom",
+      "what": "a RUBBER BOOM banner drops in on the bank"
+     },
+     {
+      "at": "fortunes",
+      "what": "rubber balls roll onto a steamer"
+     },
+     {
+      "at": "river",
+      "what": "the steamer sets off down the Amazon"
+     },
+     {
+      "at": "road",
+      "what": "the river glows as the only road"
+     },
+     {
+      "at": "needed",
+      "what": "the steamer's horn puffs smoke"
+     },
+     {
+      "at": "in",
+      "what": "old tiled houses pop up along the bank"
+     },
+     {
+      "at": "sent",
+      "what": "a rubber ball rolls off the tapper's pile toward the river"
+     },
+     {
+      "at": "atlantic",
+      "what": "TO THE ATLANTIC writes on down the river"
+     },
+     {
+      "at": "city",
+      "what": "the old port pulses on the bank"
+     },
+     {
+      "at": "grow",
+      "what": "the little port's houses rise on the bank"
+     },
+     {
+      "at": "barons",
+      "what": "a rubber baron in a top hat steps onto the bank"
+     },
+     {
+      "at": "mansions",
+      "what": "a tiled mansion pops up behind him"
+     },
+     {
+      "at": "here",
+      "what": "a pin drops on the old port"
+     },
+     {
+      "at": "down",
+      "what": "an arrow points down the river"
+     },
+     {
+      "at": "bank",
+      "what": "the baron tips his hat on the bank"
+     }
+    ],
+    "things": [
+     "sepia map",
+     "rubber tree",
+     "latex cup",
+     "tapper",
+     "boom banner",
+     "rubber balls",
+     "steamer",
+     "rubber baron",
+     "mansion"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "paper",
+     "at": "why"
+    }
+   ]
+  },
+  {
+   "id": "bridge",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "Then Peru built its longest bridge, {fact2} kilometres across the Nanay River, to carry a new road north to Colombia.",
+   "events": {
+    "then": {
+     "word": "Then"
+    },
+    "longest": {
+     "word": "longest"
+    },
+    "bridge": {
+     "word": "bridge"
+    },
+    "across": {
+     "word": "across"
+    },
+    "nanay": {
+     "word": "Nanay"
+    },
+    "road": {
+     "word": "road"
+    },
+    "north": {
+     "word": "north"
+    },
+    "colombia": {
+     "word": "Colombia"
+    },
+    "built": {
+     "word": "built"
+    },
+    "river": {
+     "word": "River"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Bridge",
+    "place": "on the map: the Nanay north of Iquitos, a long bridge rising across it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bridge",
+      "size": "close"
+     },
+     {
+      "at": "north",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "then",
+      "what": "the map turns bright day again"
+     },
+     {
+      "at": "longest",
+      "what": "bridge pillars rise out of the Nanay one by one"
+     },
+     {
+      "at": "bridge",
+      "what": "the deck lays across and its length sign drops in"
+     },
+     {
+      "at": "across",
+      "what": "a worker walks the deck"
+     },
+     {
+      "at": "road",
+      "what": "a dashed planned road draws north from the bridge"
+     },
+     {
+      "at": "north",
+      "what": "the camera pulls back as the line runs north"
+     },
+     {
+      "at": "colombia",
+      "what": "Colombia's border traces and its flag fills it"
+     },
+     {
+      "at": "built",
+      "what": "a crane swings out over the Nanay"
+     },
+     {
+      "at": "river",
+      "what": "ripples run along the Nanay under the new deck"
+     }
+    ],
+    "things": [
+     "bridge pillars",
+     "bridge deck",
+     "length sign",
+     "worker",
+     "planned road",
+     "colombian flag"
+    ],
+    "fig": {
+     "len": "{fact2}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "longest"
+    }
+   ]
+  },
+  {
+   "id": "forest",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "That road would run {fact3} kilometres to the border, through {fact4} square kilometres of protected old forest.",
+   "events": {
+    "that": {
+     "word": "That"
+    },
+    "run": {
+     "word": "run"
+    },
+    "border": {
+     "word": "border"
+    },
+    "through": {
+     "word": "through"
+    },
+    "protected": {
+     "word": "protected"
+    },
+    "forest": {
+     "word": "forest"
+    },
+    "old": {
+     "word": "old"
+    },
+    "kilometres": {
+     "word": "kilometres"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Forest",
+    "place": "on the map: the planned road's line across two protected forests to the border",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "through",
+      "size": "medium"
+     },
+     {
+      "at": "forest",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "that",
+      "what": "the dashed road line pulses"
+     },
+     {
+      "at": "run",
+      "what": "the road's length sign stamps onto it"
+     },
+     {
+      "at": "through",
+      "what": "two protected forests shade in green across its path"
+     },
+     {
+      "at": "protected",
+      "what": "fences and PROTECTED signs pop up round them"
+     },
+     {
+      "at": "forest",
+      "what": "trees sway and birds lift off over the forest, the area sign drops in"
+     },
+     {
+      "at": "border",
+      "what": "Colombia's flag on the far side pulses where the road meets the border"
+     },
+     {
+      "at": "old",
+      "what": "the forests' trees grow taller"
+     },
+     {
+      "at": "kilometres",
+      "what": "a marker runs along the dashed road toward the border"
+     }
+    ],
+    "things": [
+     "dashed road",
+     "length sign",
+     "protected forests",
+     "fence posts",
+     "area sign",
+     "birds"
+    ],
+    "fig": {
+     "road": "{fact3}",
+     "area": "{fact4}"
+    }
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "So far, that new road hasn't been built. Peru's longest bridge stands finished over the Nanay, and on the far side it ends in the jungle: a bridge to nowhere.",
+   "events": {
+    "far": {
+     "word": "far"
+    },
+    "road": {
+     "word": "road"
+    },
+    "built": {
+     "word": "built"
+    },
+    "longest": {
+     "word": "longest"
+    },
+    "ends": {
+     "word": "ends"
+    },
+    "jungle": {
+     "word": "jungle"
+    },
+    "nowhere": {
+     "word": "nowhere"
+    },
+    "stands": {
+     "word": "stands"
+    },
+    "finished": {
+     "word": "finished"
+    },
+    "side": {
+     "word": "side"
+    },
+    "nanay": {
+     "word": "Nanay"
+    },
+    "peru's": {
+     "word": "Peru's"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Payoff",
+    "place": "on the map: the finished bridge over the Nanay, its far end running into the trees",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "longest",
+      "size": "close"
+     },
+     {
+      "at": "jungle",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "far",
+      "what": "the dashed road fades out"
+     },
+     {
+      "at": "road",
+      "what": "a NOT BUILT stamp lands on it"
+     },
+     {
+      "at": "built",
+      "what": "the stamp shakes"
+     },
+     {
+      "at": "longest",
+      "what": "the camera pushes along the bridge deck"
+     },
+     {
+      "at": "ends",
+      "what": "the deck runs into a wall of trees"
+     },
+     {
+      "at": "jungle",
+      "what": "a parrot lands on the last lamppost"
+     },
+     {
+      "at": "nowhere",
+      "what": "a NOWHERE arrow sign pops up at the bridge's end"
+     },
+     {
+      "at": "stands",
+      "what": "the bridge's lamps light up one by one"
+     },
+     {
+      "at": "finished",
+      "what": "a worker's hard hat waves at the bridge's start"
+     },
+     {
+      "at": "side",
+      "what": "the camera reaches the far end of the deck"
+     },
+     {
+      "at": "nanay",
+      "what": "NANAY writes on along the river under the bridge"
+     },
+     {
+      "at": "peru's",
+      "what": "a small Peruvian flag pops up at the bridge's start"
+     }
+    ],
+    "things": [
+     "bridge deck",
+     "not built stamp",
+     "wall of trees",
+     "lamppost",
+     "parrot",
+     "nowhere sign"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "road"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "River boat or plane? Which would you pick? Either way, today you simply can't drive into Iquitos.",
+   "events": {
+    "river": {
+     "word": "River"
+    },
+    "plane": {
+     "word": "plane"
+    },
+    "pick": {
+     "word": "pick"
+    },
+    "either": {
+     "word": "Either"
+    },
+    "drive": {
+     "word": "drive"
+    },
+    "iquitos": {
+     "word": "Iquitos"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": "on the map: Iquitos alone in the jungle again, a boat on one side and a plane on the other",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "either",
+      "size": "wide"
+     },
+     {
+      "at": "iquitos",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "river",
+      "what": "a river boat pops up on the left with a tick box"
+     },
+     {
+      "at": "plane",
+      "what": "a plane pops up on the right with a tick box"
+     },
+     {
+      "at": "either",
+      "what": "the camera pulls back over the jungle"
+     },
+     {
+      "at": "drive",
+      "what": "the car rolls up to the red barrier again"
+     },
+     {
+      "at": "iquitos",
+      "what": "the city's lights glow and IQUITOS writes on"
+     },
+     {
+      "at": "pick",
+      "what": "both pick boxes bounce"
+     }
+    ],
+    "things": [
+     "river boat",
+     "plane",
+     "pick boxes",
+     "car",
+     "red barrier",
+     "city lights"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "iquitos"
+    }
+   ]
+  }
+ ]
+}
