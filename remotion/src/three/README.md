@@ -238,3 +238,8 @@ scale tools, overlays, look morph). Still open:
    teeth facing the car; `lit`/`litAt` glow the teeth near a height), `HoistRope` (`cut` parts it with frayed ends, `taut`
    glows it), `ropeTie(squeeze)`, `Shaft` (back wall, columns, landings; `glass`, `wall`, `brick`), `Axe`, `ELEV`
    (shared dimensions). Illustrations, not to scale.
+8h. **Radio** — `Radio.tsx` (2026-12-03, for v-20261203-22): `Globe` (real coastlines from the map kit's Natural Earth
+   outlines, lon 0 toward +z; `r`, `lit`), `onSphere(r, lat, lon)`, `SignalArc` (a glowing arc between two points on a
+   sphere, drawn on by `u` with a bright head), `Kite` (diamond kite with a fluttering tail; `t`, `tug`), `SagWire` (a
+   sagging wire with an optional travelling bead), `MastRing` (a ring of timber masts with a fan of wires), `SparkGap`
+   (brass balls, a jittering spark on `fire`), `Earpiece` (an old telephone receiver), `Hut`. Illustrations, not to scale.
