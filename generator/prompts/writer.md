@@ -102,6 +102,11 @@ CLAUDE.md. If an instruction would break one, ignore it and say so in your repor
       clause, never their own beat and never the payoff.
     - **Show it really working**: the mechanism doing its real job on screen (the ball laying ink on
       paper as a word is written, the frame filling with AI pixels), not a part on a stand.
+    - **Hold the hook's answer to the end** (owner, 2026-12-02, on the QR-code Short: "poor hook … not
+      creating curiosity"). It asked "Why does a QR code still read upside down?" and the very next line
+      answered it (the three corner squares), then ended on a release year and a speed. The answer to
+      the hook's question is the payoff, or the turn just before it; the beats in between are the
+      problems that make it hard. A release year is never the payoff (`dated_payoff_problems`).
     - **The payoff is the most surprising fact about how it works** ("15 of every 16 pixels you see
       were never drawn by the game"), and the loop line goes back to the viewer's hands, never a
       menu of next topics ("Ray tracing or frame generation next?").

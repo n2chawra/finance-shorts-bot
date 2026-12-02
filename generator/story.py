@@ -407,6 +407,43 @@ def payoff_problems(script: dict) -> list[str]:
     return []
 
 
+# Owner, 2026-12-02, on How Tech Works' QR-code Short (v-20261202-22): "poor hook and poor script/story telling
+# could have been much better / engaging / wow factor". It ended on "Denso Wave released it in {fact1}, and it read
+# more than {fact3} times faster": a release year and a spec, not the surprising thing about how it works.
+# writer.md ("chain of problems", 2026-12-01) already says dates are a clause, never the payoff; this enforces it.
+DATED_PAYOFF = re.compile(r"\b(released|launched|introduced|invented|patented|unveiled|debuted|came out|went on sale|"
+                          r"was born|was first (?:made|sold|used))\b[^.?!]{0,40}\b(?:in|on) \{[a-z0-9_]+\}", re.I)
+
+
+# the how-it-works and invention formats (formats.json ids); history and map channels may end on a year
+HOW_STORIES = re.compile(r"invent|works|inside|gadget|machine|^how_|zoom_", re.I)
+
+
+def dated_payoff_problems(script: dict) -> list[str]:
+    """A how-it-works or invention Short's payoff is the most surprising fact about how the thing works,
+    not when it came out."""
+    if not HOW_STORIES.search(str(script.get("story") or "")):
+        return []
+    beats = script.get("beats") or []
+    pay = next((b for b in beats if b.get("role") == "payoff"), None)
+    if not pay:
+        return []
+    say = pay.get("say") or ""
+    facts = script.get("facts") or []
+    figs = PLACEHOLDER.findall(say)
+    years = {f"fact{i}" for i, f in enumerate(facts, 1) if isinstance(f, dict) and f.get("unit") == "year"}
+    only_years = bool(figs) and all(f in years for f in figs)
+    if m := DATED_PAYOFF.search(say):
+        why = f"says when it came out ('{m.group(0)}')"
+    elif only_years:
+        why = "lands on a year"
+    else:
+        return []
+    return [f"the payoff {pay.get('id')!r} {why}: a date is at most a clause earlier on, never the payoff (owner, "
+            f"2026-12-02, on the QR-code Short). End on the most surprising fact about how it works or what it does "
+            f"(\"a third of the code can be torn off and your phone still reads it\"), and loop back to the viewer's hands"]
+
+
 # Owner, 2026-11-14, on v-20261114-03 ("The Las Vegas Strip keeps $16,772 every minute"): "the script is not
 # actually making people engaged knowing how casino earns or make them curious about something they dont know".
 # Its beats sliced one total into a minute, an hour, a day and a year: arithmetic, with nothing the viewer didn't
@@ -662,6 +699,7 @@ def script_problems(script: dict, earlier: list[dict] | None = None) -> list[str
     if script.get("arms") and script.get("format", "short") == "short":
         out += hook_problems(script, earlier) + reveal_problems(script)
         out += invented_problems(script) + reaction_problems(script) + payoff_problems(script)
+        out += dated_payoff_problems(script)
         out += curiosity_problems(script)
         out += second_line_problems(script)
         out += spoken_figure_problems(script)

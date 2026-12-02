@@ -132,9 +132,10 @@
       "route": "adopt",
       "priority": "high",
       "found": "2026-11-28",
-      "status": "open",
+      "status": "done",
       "title": "Directed long videos get only '0:00 Intro' as chapters",
-      "detail": "renderer/remotion.py (about line 425) builds render.json chapters only from 'chapter' scene beats, and directed long videos have none, so every Disaster Desk long video so far lists one chapter (QA, L-20261128-41). Studio wrote L-20261128-41's chapters into the description by hand from the beats that open each part. Improver: take chapters from directed beats that carry params.chapter (the chapter card), first beat at 0:00."
+      "detail": "renderer/remotion.py (about line 425) builds render.json chapters only from 'chapter' scene beats, and directed long videos have none, so every Disaster Desk long video so far lists one chapter (QA, L-20261128-41). Studio wrote L-20261128-41's chapters into the description by hand from the beats that open each part. Improver: take chapters from directed beats that carry params.chapter (the chapter card), first beat at 0:00.",
+      "resolution": "2026-12-02 improver: render.json chapters now come from directed and doc beats with params.chapter (renderer/remotion.py chapters), first at 0:00; commit 63bb559."
     },
     {
       "id": "2026-11-28-cpsc-reports",
