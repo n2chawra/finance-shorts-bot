@@ -3,8 +3,21 @@
 Each lesson is a mistake that cost viewers, written by the reviewer (agents/reviewer.md) from where viewers
 left. The writer follows them and QA enforces them. A new channel starts with channel #1's general ones.
 
-## 0. The second beat stays on the whole thing, in plain words (reviewer, 2026-11-25; raised 2026-11-28)
-Seen in 5 of 5 measured Shorts: the 3–8 s beat is the channel's biggest drop every time.
+## 0. The second beat stays on the whole thing, in plain words (reviewer, 2026-11-25; raised 2026-11-28, 2026-12-02)
+Seen in 9 of 9 measured Shorts: the 3–8 s beat is the channel's biggest drop every time (outside the old promo ending).
+**Repeated after it was written** (made 26–29 Nov, all ending or opening beat 2 with a question):
+- v-20261126-41 (Colgan Air, stall warning; stayed 44.1%, the channel's lowest of 100+ views), −19.5% at 5.5 s:
+  the `wing` beat (4.1–11.8 s) pulled out to a small airliner in the cloud with a half-typed "COL" label, restated
+  the hook ("Near Buffalo, that shaking was the stall warning. It fires before a wing stalls.") and ended on
+  "So what should a pilot do?" (another −8.8% at 10.6 s on those words).
+- v-20261127-41 (BP Texas City; the best, 63.3%), −14.2% at 5.3 s: the `inside` beat said "158 feet" but the 5 s
+  still shows the tower with no figure yet (the 158/170 boxes are up by 10 s); it ended on "Where does it go?"
+  (−6.9% at 9.1 s).
+- v-20261128-41 (Colgan Air, stick pusher), −16% at 7.8 s: the `how` beat (3.8–14.6 s, 10.8 s long) opened on
+  "So why didn't it save the plane?" over a half-typed "WHY DIDN" label, then explained how a stick pusher works.
+- v-20261129-41 (Mars Climate Orbiter; only 29 views, support), −58% at 5.8 s in `heights`; and −16.7% at 16.8 s
+  on "So how did it sink so low?".
+Earlier:
 - v-20261122-41 (Mississippi tanker), −15.5% at 5.3 s: the `rudder` beat cut from the tanker to a glowing orange
   slab with no hull or river in frame, over "Its rudder had stuck to starboard" (a sailor's word).
 - v-20261125-41 (Titan), −21.1% at 7.0 s: the `deep` beat (4.4–10.8 s) left the lit 3D sub for a flat green sonar
@@ -20,6 +33,11 @@ speck, a flat diagram or a cutaway with the vehicle gone; diagrams come after 10
 next hard fact in everyday words (never a question like "So what happened?", never backstory such as its age or
 nickname, never a sailor's or pilot's term), and lands any figure on screen on the word that says it (a counter
 reaches its value by that word, never after).
+The beat is one or two short statements, at most about 6 s, with no "?" anywhere in it and no "So what/why/how…"
+opener; it never restates the hook or explains how a system works (that comes after 10 s, if at all). No beat
+before the loop ends on a question. Every label in the beat is fully typed by 4.5 s, and the figure box is on screen
+on its word. Grayrigg (v-20261201-42) does this: "It reached them at 95 miles an hour, and all 9 of its coaches left
+the rails" over the train with the speed board.
 
 ## 1. The first frame names the subject (general)
 Seen in: channel #1's first month, 55–76% swiped away when the title and first second held the subject back.
