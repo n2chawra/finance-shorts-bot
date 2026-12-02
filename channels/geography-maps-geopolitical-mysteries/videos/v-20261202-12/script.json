@@ -1,0 +1,1202 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 30519,
+ "story": "what_if_world",
+ "shape": "the-language-redraw",
+ "currency": "USD",
+ "style": {
+  "palette": "paper",
+  "genre": "atlas",
+  "key": "E",
+  "bpm": 88,
+  "look": {
+   "stage": "office",
+   "header": "neon",
+   "holder": "box",
+   "entrance": "draw"
+  }
+ },
+ "arms": {
+  "length": "60-80",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "challenge",
+ "cta": "Spanish giant or shattered island: which map would you pick? Comment",
+ "feed_id": "2026-11-28-what-if-borders-by-language",
+ "facts": [
+  {
+   "label": "Living languages in the world (Ethnologue, 29th edition)",
+   "value": 7170,
+   "unit": "count",
+   "as_of": "2026-02-21",
+   "source": "Ethnologue",
+   "url": "https://en.wikipedia.org/wiki/Ethnologue",
+   "latest": true,
+   "checked": "2026-11-28"
+  },
+  {
+   "label": "Living languages spoken in Papua New Guinea",
+   "value": 840,
+   "unit": "count",
+   "as_of": "2025-01-01",
+   "source": "Ethnologue",
+   "url": "https://en.wikipedia.org/wiki/Languages_of_Papua_New_Guinea",
+   "latest": true,
+   "checked": "2026-11-28"
+  },
+  {
+   "label": "Member states of the United Nations",
+   "value": 193,
+   "unit": "count",
+   "as_of": "2011-07-14",
+   "source": "United Nations",
+   "url": "https://en.wikipedia.org/wiki/Member_states_of_the_United_Nations",
+   "latest": true,
+   "checked": "2026-11-28"
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "spanish",
+  "sec": 5.0,
+  "words": "Borders by *language*",
+  "tag": "New Guinea",
+  "angle": "claim",
+  "figure": "{fact2}",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "ovyoQMhGsYU",
+    "views": 12000000,
+    "what": "the plan's demand video: the world map redrawn by one rule, the changed continents coloured"
+   }
+  ],
+  "pattern": "the world map recoloured by one rule with a few big words; ours shows the Spanish-speaking countries fused in one colour across the Atlantic"
+ },
+ "narrator": "bm_lewis",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Redraw borders by language, and one island beats Europe.",
+   "events": {
+    "redraw": {
+     "word": "Redraw"
+    },
+    "border": {
+     "word": "borders"
+    },
+    "language": {
+     "word": "language"
+    },
+    "island": {
+     "word": "island"
+    },
+    "beats": {
+     "word": "beats"
+    },
+    "europe": {
+     "word": "Europe"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "on the map: the whole world, a giant eraser rubbing out its borders, New Guinea glowing in the far corner",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "island",
+      "size": "medium"
+     },
+     {
+      "at": "europe",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "redraw",
+      "what": "a giant eraser starts sweeping across the world map"
+     },
+     {
+      "at": "border",
+      "what": "the borders behind the eraser vanish"
+     },
+     {
+      "at": "language",
+      "what": "speech bubbles pop up over the blank continents"
+     },
+     {
+      "at": "island",
+      "what": "New Guinea lights up and the camera swings to it"
+     },
+     {
+      "at": "beats",
+      "what": "cracks run across the island"
+     },
+     {
+      "at": "europe",
+      "what": "Europe lights up small beside a count of the island's pieces"
+     }
+    ],
+    "things": [
+     "world map",
+     "giant eraser",
+     "speech bubbles",
+     "new guinea",
+     "cracks",
+     "europe"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "scribble",
+     "at": "redraw"
+    },
+    {
+     "kind": "pin",
+     "at": "island"
+    }
+   ]
+  },
+  {
+   "id": "island",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "That island is New Guinea, and its eastern half, Papua New Guinea, speaks more languages than any other country on Earth.",
+   "events": {
+    "that": {
+     "word": "That"
+    },
+    "new": {
+     "word": "New"
+    },
+    "eastern": {
+     "word": "eastern"
+    },
+    "papua": {
+     "word": "Papua"
+    },
+    "languages": {
+     "word": "languages"
+    },
+    "country": {
+     "word": "country"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Island",
+    "place": "on the map: New Guinea close up, its eastern half Papua New Guinea",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "eastern",
+      "size": "close"
+     },
+     {
+      "at": "country",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "that",
+      "what": "the island fills the frame, NEW GUINEA writes across it"
+     },
+     {
+      "at": "new",
+      "what": "its coast traces round"
+     },
+     {
+      "at": "eastern",
+      "what": "the eastern half lifts and its flag fills it"
+     },
+     {
+      "at": "papua",
+      "what": "PAPUA NEW GUINEA writes on"
+     },
+     {
+      "at": "languages",
+      "what": "speech bubbles pop up all over it"
+     },
+     {
+      "at": "country",
+      "what": "a gold crown pops onto it"
+     }
+    ],
+    "things": [
+     "new guinea",
+     "papuan flag",
+     "speech bubbles",
+     "gold crown"
+    ]
+   }
+  },
+  {
+   "id": "rule",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "The world has {fact3} countries in the United Nations, but about {fact1} living languages. They overlap, so here each place joins its biggest one.",
+   "events": {
+    "world": {
+     "word": "world"
+    },
+    "countries": {
+     "word": "countries"
+    },
+    "united": {
+     "word": "United"
+    },
+    "overlap": {
+     "word": "overlap"
+    },
+    "place": {
+     "word": "place"
+    },
+    "biggest": {
+     "word": "biggest"
+    },
+    "about": {
+     "word": "about"
+    },
+    "joins": {
+     "word": "joins"
+    },
+    "languages": {
+     "word": "languages"
+    },
+    "they": {
+     "word": "They"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Rule",
+    "place": "on the map: the whole world from above, two signs on it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "about",
+      "size": "wide"
+     },
+     {
+      "at": "biggest",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "world",
+      "what": "the camera pulls back to the whole world"
+     },
+     {
+      "at": "countries",
+      "what": "a UN sign drops in with the count of countries"
+     },
+     {
+      "at": "united",
+      "what": "flags flutter on the sign"
+     },
+     {
+      "at": "overlap",
+      "what": "coloured patches overlap on the map"
+     },
+     {
+      "at": "place",
+      "what": "the patches settle into single colours"
+     },
+     {
+      "at": "biggest",
+      "what": "the biggest patch swallows its neighbours"
+     },
+     {
+      "at": "about",
+      "what": "a second sign drops in with the count of languages"
+     },
+     {
+      "at": "joins",
+      "what": "neighbouring patches slide into the biggest"
+     },
+     {
+      "at": "languages",
+      "what": "the languages sign bounces"
+     },
+     {
+      "at": "they",
+      "what": "the first coloured patch appears"
+     }
+    ],
+    "things": [
+     "world map",
+     "un sign",
+     "language sign",
+     "flags",
+     "colour patches"
+    ],
+    "fig": {
+     "countries": "{fact3}",
+     "langs": "{fact1}"
+    }
+   }
+  },
+  {
+   "id": "spanish",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "So which borders vanish first? Spanish fuses Spain, Mexico and Argentina into one giant country, stretched right across the Atlantic Ocean.",
+   "events": {
+    "which": {
+     "word": "which"
+    },
+    "vanish": {
+     "word": "vanish"
+    },
+    "spanish": {
+     "word": "Spanish"
+    },
+    "spain": {
+     "word": "Spain"
+    },
+    "mexico": {
+     "word": "Mexico"
+    },
+    "argentina": {
+     "word": "Argentina"
+    },
+    "giant": {
+     "word": "giant"
+    },
+    "atlantic": {
+     "word": "Atlantic"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Spanish",
+    "place": "on the map: the Atlantic with Spain on one side and Latin America on the other",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "spanish",
+      "size": "wide"
+     },
+     {
+      "at": "atlantic",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "which",
+      "what": "a question mark pops over the Atlantic"
+     },
+     {
+      "at": "vanish",
+      "what": "the eraser rubs across the Americas"
+     },
+     {
+      "at": "spanish",
+      "what": "SPANISH writes across the ocean"
+     },
+     {
+      "at": "spain",
+      "what": "Spain fills orange with its flag"
+     },
+     {
+      "at": "mexico",
+      "what": "Mexico fills orange with its flag"
+     },
+     {
+      "at": "argentina",
+      "what": "Argentina fills orange with its flag"
+     },
+     {
+      "at": "giant",
+      "what": "every Spanish-speaking country fills orange, the borders between them gone"
+     },
+     {
+      "at": "atlantic",
+      "what": "a bridge of orange dashes arcs across the Atlantic"
+     }
+    ],
+    "things": [
+     "eraser",
+     "spanish label",
+     "spanish flag",
+     "mexican flag",
+     "argentine flag",
+     "orange countries",
+     "ocean arc"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "spanish"
+    }
+   ]
+  },
+  {
+   "id": "portuguese",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Portuguese ties Brazil back to Portugal and Angola, on three continents.",
+   "events": {
+    "portuguese": {
+     "word": "Portuguese"
+    },
+    "brazil": {
+     "word": "Brazil"
+    },
+    "portugal": {
+     "word": "Portugal"
+    },
+    "angola": {
+     "word": "Angola"
+    },
+    "three": {
+     "word": "three"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Portuguese",
+    "place": "on the map: the south Atlantic, Brazil, Portugal and Angola",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "portugal",
+      "size": "medium"
+     },
+     {
+      "at": "three",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "portuguese",
+      "what": "PORTUGUESE writes on in green"
+     },
+     {
+      "at": "brazil",
+      "what": "Brazil fills green"
+     },
+     {
+      "at": "portugal",
+      "what": "Portugal fills green with its flag"
+     },
+     {
+      "at": "angola",
+      "what": "Angola fills green"
+     },
+     {
+      "at": "three",
+      "what": "three dashed arcs join them across the ocean"
+     }
+    ],
+    "things": [
+     "portuguese label",
+     "brazil",
+     "portuguese flag",
+     "angola",
+     "ocean arcs"
+    ]
+   }
+  },
+  {
+   "id": "arabic",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Arabic joins Morocco all the way to Iraq, one country across North Africa and Arabia, from the Atlantic to the Gulf.",
+   "events": {
+    "arabic": {
+     "word": "Arabic"
+    },
+    "morocco": {
+     "word": "Morocco"
+    },
+    "iraq": {
+     "word": "Iraq"
+    },
+    "country": {
+     "word": "country"
+    },
+    "africa": {
+     "word": "Africa"
+    },
+    "arabia": {
+     "word": "Arabia"
+    },
+    "gulf": {
+     "word": "Gulf"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Arabic",
+    "place": "on the map: North Africa and the Middle East",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "iraq",
+      "size": "wide"
+     },
+     {
+      "at": "arabia",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "arabic",
+      "what": "ARABIC writes across the Sahara"
+     },
+     {
+      "at": "morocco",
+      "what": "Morocco fills sand gold with its flag"
+     },
+     {
+      "at": "iraq",
+      "what": "Iraq fills sand gold at the far end"
+     },
+     {
+      "at": "country",
+      "what": "everything between fills the same gold, borders gone"
+     },
+     {
+      "at": "africa",
+      "what": "the camera drifts over North Africa"
+     },
+     {
+      "at": "arabia",
+      "what": "Arabia glows"
+     },
+     {
+      "at": "gulf",
+      "what": "GULF writes on the water at the far end"
+     }
+    ],
+    "things": [
+     "arabic label",
+     "moroccan flag",
+     "iraq",
+     "gold countries"
+    ]
+   }
+  },
+  {
+   "id": "mandarin",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Mandarin keeps most of China together, the language with the most native speakers on Earth.",
+   "events": {
+    "mandarin": {
+     "word": "Mandarin"
+    },
+    "china": {
+     "word": "China"
+    },
+    "together": {
+     "word": "together"
+    },
+    "native": {
+     "word": "native"
+    },
+    "earth": {
+     "word": "Earth"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Mandarin",
+    "place": "on the map: China and east Asia",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "china",
+      "size": "wide"
+     },
+     {
+      "at": "earth",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "mandarin",
+      "what": "MANDARIN writes on in red"
+     },
+     {
+      "at": "china",
+      "what": "China traces round and fills red with its flag"
+     },
+     {
+      "at": "together",
+      "what": "a ring pulls tight round it"
+     },
+     {
+      "at": "native",
+      "what": "crowds of tiny people pop up across it"
+     },
+     {
+      "at": "earth",
+      "what": "the camera drifts back over Asia"
+     }
+    ],
+    "things": [
+     "mandarin label",
+     "chinese flag",
+     "ring",
+     "crowds"
+    ]
+   }
+  },
+  {
+   "id": "english",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "English links Britain, America and Australia, a country with a coast on every ocean on Earth.",
+   "events": {
+    "english": {
+     "word": "English"
+    },
+    "britain": {
+     "word": "Britain"
+    },
+    "america": {
+     "word": "America"
+    },
+    "australia": {
+     "word": "Australia"
+    },
+    "coast": {
+     "word": "coast"
+    },
+    "ocean": {
+     "word": "ocean"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "English",
+    "place": "on the map: the whole world, the English-speaking countries in blue",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "america",
+      "size": "wide"
+     },
+     {
+      "at": "ocean",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "english",
+      "what": "ENGLISH writes on"
+     },
+     {
+      "at": "britain",
+      "what": "Britain fills blue with its flag"
+     },
+     {
+      "at": "america",
+      "what": "the United States fills blue with its flag"
+     },
+     {
+      "at": "australia",
+      "what": "Australia fills blue with its flag"
+     },
+     {
+      "at": "coast",
+      "what": "their coasts trace in gold"
+     },
+     {
+      "at": "ocean",
+      "what": "waves ripple on every ocean"
+     }
+    ],
+    "things": [
+     "english label",
+     "british flag",
+     "american flag",
+     "australian flag",
+     "gold coasts",
+     "waves"
+    ]
+   }
+  },
+  {
+   "id": "belgium",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "But the eraser cuts too. Belgium splits in two: Dutch in the north, French in the south.",
+   "events": {
+    "but": {
+     "word": "But"
+    },
+    "cuts": {
+     "word": "cuts"
+    },
+    "belgium": {
+     "word": "Belgium"
+    },
+    "splits": {
+     "word": "splits"
+    },
+    "dutch": {
+     "word": "Dutch"
+    },
+    "french": {
+     "word": "French"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Belgium",
+    "place": "on the map: Belgium close up",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "splits",
+      "size": "close"
+     },
+     {
+      "at": "french",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "but",
+      "what": "the eraser turns into a pair of scissors"
+     },
+     {
+      "at": "cuts",
+      "what": "the scissors snap shut"
+     },
+     {
+      "at": "belgium",
+      "what": "Belgium traces round with its flag"
+     },
+     {
+      "at": "splits",
+      "what": "a crack runs east to west across the middle"
+     },
+     {
+      "at": "dutch",
+      "what": "the north slides up in orange, DUTCH"
+     },
+     {
+      "at": "french",
+      "what": "the south slides down in blue, FRENCH"
+     }
+    ],
+    "things": [
+     "scissors",
+     "belgian flag",
+     "crack",
+     "dutch half",
+     "french half"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "splits"
+    }
+   ]
+  },
+  {
+   "id": "swiss",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Switzerland cracks mainly into German, French and Italian pieces, right through the Alps.",
+   "events": {
+    "switzerland": {
+     "word": "Switzerland"
+    },
+    "cracks": {
+     "word": "cracks"
+    },
+    "german": {
+     "word": "German"
+    },
+    "french": {
+     "word": "French"
+    },
+    "italian": {
+     "word": "Italian"
+    },
+    "alps": {
+     "word": "Alps"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Swiss",
+    "place": "on the map: Switzerland close up among the Alps",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "cracks",
+      "size": "close"
+     },
+     {
+      "at": "italian",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "switzerland",
+      "what": "Switzerland traces round, a red cross on it"
+     },
+     {
+      "at": "cracks",
+      "what": "cracks run across it"
+     },
+     {
+      "at": "german",
+      "what": "the north and east fill yellow, GERMAN"
+     },
+     {
+      "at": "french",
+      "what": "the west fills blue, FRENCH"
+     },
+     {
+      "at": "italian",
+      "what": "the south fills green, ITALIAN"
+     },
+     {
+      "at": "alps",
+      "what": "snowy Alps peaks pop up along the cracks"
+     }
+    ],
+    "things": [
+     "swiss cross",
+     "alps",
+     "cracks",
+     "german piece",
+     "french piece",
+     "italian piece"
+    ]
+   }
+  },
+  {
+   "id": "valleys",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "So why New Guinea? Steep mountains and thick forest kept its villages apart, and the language can change from one valley to the next.",
+   "events": {
+    "why": {
+     "word": "why"
+    },
+    "mountains": {
+     "word": "mountains"
+    },
+    "forest": {
+     "word": "forest"
+    },
+    "villages": {
+     "word": "villages"
+    },
+    "language": {
+     "word": "language"
+    },
+    "change": {
+     "word": "change"
+    },
+    "valley": {
+     "word": "valley"
+    },
+    "next": {
+     "word": "next"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Valleys",
+    "place": "on the map: the mountains of Papua New Guinea close up, valleys between ridges",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "language",
+      "size": "medium"
+     },
+     {
+      "at": "next",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "why",
+      "what": "the camera flies back to New Guinea, a question mark over it"
+     },
+     {
+      "at": "mountains",
+      "what": "its mountains rise"
+     },
+     {
+      "at": "forest",
+      "what": "forest spreads over the slopes"
+     },
+     {
+      "at": "villages",
+      "what": "villages pop up in the valleys"
+     },
+     {
+      "at": "language",
+      "what": "speech bubbles pop over the villages"
+     },
+     {
+      "at": "change",
+      "what": "each village's speech bubble changes colour"
+     },
+     {
+      "at": "valley",
+      "what": "a ridge line glows between two valleys"
+     },
+     {
+      "at": "next",
+      "what": "a third village pops up with its own colour"
+     }
+    ],
+    "things": [
+     "new guinea mountains",
+     "villages",
+     "speech bubbles",
+     "ridges"
+    ]
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "Papua New Guinea alone would shatter into {fact2} countries, far more than the whole United Nations has today.",
+   "events": {
+    "alone": {
+     "word": "alone"
+    },
+    "shatter": {
+     "word": "shatter"
+    },
+    "countries": {
+     "word": "countries"
+    },
+    "far": {
+     "word": "far"
+    },
+    "whole": {
+     "word": "whole"
+    },
+    "nations": {
+     "word": "Nations"
+    },
+    "today": {
+     "word": "today"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Shatter",
+    "place": "on the map: Papua New Guinea breaking into hundreds of tiny coloured pieces",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "shatter",
+      "size": "close"
+     },
+     {
+      "at": "nations",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "alone",
+      "what": "Papua New Guinea lifts in its flag"
+     },
+     {
+      "at": "shatter",
+      "what": "it cracks into hundreds of tiny pieces, each a new colour"
+     },
+     {
+      "at": "countries",
+      "what": "the count sign drops in"
+     },
+     {
+      "at": "far",
+      "what": "the pieces keep popping in"
+     },
+     {
+      "at": "whole",
+      "what": "the UN sign slides in beside it, much smaller"
+     },
+     {
+      "at": "nations",
+      "what": "the UN sign shrinks next to the count"
+     },
+     {
+      "at": "today",
+      "what": "the pieces glow one last time"
+     }
+    ],
+    "things": [
+     "papuan flag",
+     "tiny pieces",
+     "count sign",
+     "un sign"
+    ],
+    "fig": {
+     "pieces": "{fact2}",
+     "un": "{fact3}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "shatter"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "The Spanish giant or the shattered island: which map would you pick? Redraw every border by language.",
+   "events": {
+    "spanish": {
+     "word": "Spanish"
+    },
+    "shattered": {
+     "word": "shattered"
+    },
+    "map": {
+     "word": "map"
+    },
+    "pick": {
+     "word": "pick"
+    },
+    "redraw": {
+     "word": "Redraw"
+    },
+    "language": {
+     "word": "language"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": "on the map: the whole world again, the eraser at its edge",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "map",
+      "size": "wide"
+     },
+     {
+      "at": "language",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "spanish",
+      "what": "the orange Spanish giant glows"
+     },
+     {
+      "at": "shattered",
+      "what": "New Guinea's pieces glow"
+     },
+     {
+      "at": "map",
+      "what": "the camera pulls back to the whole world"
+     },
+     {
+      "at": "pick",
+      "what": "two pick boxes pop up"
+     },
+     {
+      "at": "redraw",
+      "what": "the eraser comes back to the map's edge"
+     },
+     {
+      "at": "language",
+      "what": "the borders show again, ready to be erased"
+     }
+    ],
+    "things": [
+     "world map",
+     "orange giant",
+     "shattered island",
+     "pick boxes",
+     "eraser"
+    ]
+   }
+  }
+ ]
+}
