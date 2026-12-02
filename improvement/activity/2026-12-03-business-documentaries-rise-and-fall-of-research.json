@@ -1,0 +1,51 @@
+{
+  "agent": "research",
+  "day": "2026-12-03",
+  "startedAt": "2026-12-02T19:33:17Z",
+  "finishedAt": "2026-12-02T19:40:31Z",
+  "summary": "Craze & Crash: added 5 crowd-checked Short topics (Cabbage Patch/Coleco, slap bracelets, fidget spinners, Livestrong, Rainbow Loom) and rejected 2 that became crowded (Heelys, Domino's). Title check: Shorts with a figure in the title keep 31.5% stayed to watch vs 54.1% without.",
+  "decision": "acted",
+  "why": "Backlog is 0 of 30 and the feed had 5 usable topics, 2 of them now crowded per saturation.json. Each new topic has a breakout or above-audience reference and 0-3 same-story Shorts this week.",
+  "findings": [
+    {
+      "title": "Figure titles keep a third fewer viewers",
+      "detail": "Pooled stayed to watch: figure in title 31.5% (n=7), no figure 54.1% (n=8), question 55.6% (n=2); third check in a row; added to doc-title-no-figure.",
+      "link": "channels/business-documentaries-rise-and-fall-of/research/2026-12-03.md"
+    },
+    {
+      "title": "Cabbage Patch: 11.4M-view breakout, Coleco's bankruptcy untold",
+      "detail": "Rom 11.4M on 1.32M; UPI: $105.4M loss in 1987, $335M debt, Chapter 11 July 1988.",
+      "link": "https://www.youtube.com/watch?v=2ZO_qUKDJUU"
+    },
+    {
+      "title": "Slap bracelets: copies outsold the original",
+      "detail": "1M sold at $2.50 in 3 months, then 10-15M counterfeits; slap-bracelet Shorts reach 28-36M.",
+      "link": "https://www.mentalfloss.com/article/620529/slap-bracelet-phenomenon-1990"
+    },
+    {
+      "title": "Heelys crowded overnight",
+      "detail": "Last night's topic had 9 same-story Shorts by 2 Dec; rejected. Moon Ball and Zune also crowded.",
+      "link": "channels/business-documentaries-rise-and-fall-of/research/saturation.json"
+    }
+  ],
+  "changes": [
+    {
+      "title": "5 topics added, 2 rejected",
+      "detail": "research/topics.json",
+      "branch": "agent/research/2026-12-03/business-documentaries-rise-and-fall-of"
+    },
+    {
+      "title": "Evidence added to doc-title-no-figure",
+      "detail": "cycle/backlog.json",
+      "branch": "agent/research/2026-12-03/business-documentaries-rise-and-fall-of",
+      "experiment": "doc-title-no-figure"
+    }
+  ],
+  "nextCheck": "2026-12-04",
+  "links": [
+    {
+      "label": "Report",
+      "url": "channels/business-documentaries-rise-and-fall-of/research/2026-12-03.md"
+    }
+  ]
+}
