@@ -1,0 +1,20 @@
+{
+  "agent": "reviewer",
+  "day": "2026-12-02",
+  "startedAt": "2026-12-02T16:38:42Z",
+  "finishedAt": "2026-12-02T16:40:35Z",
+  "summary": "Kaise Chalta Hai's first review: watched the hand-pump and Ooty Shorts; added one lesson (keep the question short and bring something new by 4.5 s) and one challenger.",
+  "decision": "acted",
+  "why": "v-20261129-71 lost 18.1% at 5.3 s, while a 5.6 s question played over the same pumping shot; the Ooty Short has no analytics yet.",
+  "findings": [
+    {"title": "Hand pump: 18.1% left at 5.3 s", "detail": "The first line ran 5.6 s over three angles of the same action; stayed to watch 56.5%, end hold 16%."},
+    {"title": "Hand pump: 9.9% more left at 9.3 s", "detail": "During the old-way rope-and-bucket line; queued as challenger kch-old-way-short."},
+    {"title": "Ooty Short: no retention data yet", "detail": "283 public views, 0 analytics views; the pinion (the answer) arrives at 17.8 s."}
+  ],
+  "changes": [
+    {"title": "Lesson #1 added", "detail": "channels/kaise-chalta-hai/prompts/lessons.md", "branch": "agent/reviewer/2026-12-02/kaise-chalta-hai"},
+    {"title": "Challenger kch-old-way-short", "detail": "channels/kaise-chalta-hai/cycle/backlog.json", "branch": "agent/reviewer/2026-12-02/kaise-chalta-hai"}
+  ],
+  "nextCheck": "2026-12-04",
+  "links": [{"label": "Report", "url": "channels/kaise-chalta-hai/review/2026-12-02.md"}]
+}
