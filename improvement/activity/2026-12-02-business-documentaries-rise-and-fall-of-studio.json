@@ -2,29 +2,37 @@
   "agent": "studio",
   "day": "2026-12-02",
   "startedAt": "2026-12-02T04:06:38Z",
-  "finishedAt": "2026-12-02T05:21:28Z",
-  "summary": "Craze & Crash: started the long video L-20261202-31 on Nokia ('Nokia Was the Phone in Every Pocket. So What Happened to Nokia?', about 966 s, 142 doc beats). The plan, number check and lint pass; the first fact review failed with 12 precise notes, all now fixed, and the run was stopped from outside before the re-review, QA and the full render.",
-  "decision": "blocked",
-  "why": "state --format long said video (1 of 3 for upload week 2026-W49). Topic: the long feed's first high-priority topic, Nokia (company_rise_fall); Segway was skipped because the last long video was product_boom_bust. Background jobs and the fact-review subagent were stopped by the app part-way, so nothing was shipped: a video ships only after fact review and QA pass on exactly this script.",
+  "finishedAt": "2026-12-02T08:39:26Z",
+  "summary": "Craze & Crash: shipped the long video L-20261202-32 'Warren Buffett Has Died. How He Built Berkshire From a Dying Mill' (942 s, 139 doc beats), the owner's own pick the day after Berkshire announced his death. The earlier Nokia video (L-20261202-31) was stopped before QA and is not shipped.",
+  "decision": "acted",
+  "why": "The owner asked for a Buffett long video (2026-12-02) and chose a straight life story over the less-crowded angle, knowing it is the most crowded story of the week. Fact review passed on round 2 (12 fixes after round 1). QA passed on round 2 (7 picture fixes after round 1). Full render ok: 942 s, peak -1.0 dB, mean -16.8 dB, motion gate passed.",
   "findings": [
     {
-      "title": "53 new sourced facts on the Nokia topic",
-      "detail": "Added from Nokia's own Form 20-F filings on SEC EDGAR (yearly device and smartphone volumes 2007-2012, regional volumes, smartphone and entry-level shares, average smart-device prices, 2012 sales and loss, history 1865-1996), Microsoft's 2013 and 2016 releases, Apple's 2007 release and Elop's memo as Engadget published it. Each has its URL; the fact reviewer confirmed them on their pages.",
-      "link": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=924613&type=20-F"
+      "title": "Sources",
+      "detail": "Berkshire Hathaway's 1 December 2026 announcement and Greg Abel's tribute, Buffett's 2014, 2023 and 2024 letters and the 1988 letter, Abel's 2025 letter, the SEC 13D/A on the 2006 pledge and NPR's report of it: 68 sourced facts on the new feed topic 2026-12-02-warren-buffett-life."
     },
     {
-      "title": "Fact review round 1: failed, 12 notes, all fixed",
-      "detail": "Main ones: 'America was never Nokia's country' (Nokia led US sales in 2001-02), the chart implying no phones after 2012, 'highest ever' not in the filing, an unsourced reason for the Windows Phone choice, quotes trimmed without an ellipsis, Jan 1 dates no source gives, Symbian 'Nokia controlled' in 2007."
+      "title": "Thumbnails",
+      "detail": "A (Buffett's face dark, a rising line, 'GOODBYE, TEACHER') picked at 8; B ('$22M to $27B, PATIENCE PAID') 8; C (the mill, 'GRUDGE BUILT IT') 6. QA preferred B and noted leftover tan background on Buffett's shoulder in A and B. Files: thumbnail.png, thumbnail-b.png, thumbnail-c.png."
     },
     {
-      "title": "Empty-frame gate",
-      "detail": "Charts, counts and polaroids over dark veils read as empty stills (72 of 192 at first, 33 after a fix; the limit is 15%). Photos now stay under every figure and polaroids became full-frame black-and-white photos; the stills after that fix were still rendering when the run was stopped."
+      "title": "Code bug for the improver or auditor",
+      "detail": "A percent fact as large as 6,099,294% renders as '6.09929e+06%' (scientific notation) and is spoken that way; money facts like 7.50 show as '$7.5'. The video avoided both figures."
+    },
+    {
+      "title": "Crowded",
+      "detail": "CNBC, CNN and WSJ had Buffett videos at 160K to 490K views within a day; demand reference is Bloomberg's Buffett documentary (1.8M)."
     }
   ],
   "changes": [
     {
+      "title": "L-20261202-32 shipped",
+      "detail": "Manifest committed to main; the mp4 is on media/L-20261202-32 for the Release. Description carries 9 chapters.",
+      "branch": "main"
+    },
+    {
       "title": "Nokia topic facts extended",
-      "detail": "longform/topics.json: 2026-11-26-nokia-every-pocket now has 61 sourced facts.",
+      "detail": "Merged earlier today: 61 sourced facts on 2026-11-26-nokia-every-pocket.",
       "branch": "agent/studio/2026-12-02/business-documentaries-rise-and-fall-of"
     }
   ],
