@@ -337,13 +337,14 @@
       "id": "dui-q02",
       "kind": "quality",
       "title": "IST day helper written five ways",
-      "detail": "istDayOf (slots.ts, posting-plan.ts), istDay (format.ts, store.db.ts), dayFmt (run-times.ts): one helper in format.ts.",
+      "detail": "istDayOf (slots.ts, posting-plan.ts), istDay (format.ts, store.db.ts), dayFmt (run-times.ts): one helper in format.ts. Fixed 2026-12-02 (branch agent/auditor/2026-12-02-2): format.ts istDay takes a Date, ISO string or ms; the copies in slots, posting-plan, recent, store.db, store.sample, studio.db, studio.sample and autopilot.sample now import it (test: workers/tests/dashboard-ist-day.test.ts, passes on the old code). Left: run-times.ts dayFmt (formatToParts) and scorecard-logic istDayOf (exported, own tests).",
       "files": [
         "apps/dashboard/src/lib"
       ],
       "severity": "low",
       "found": "2026-10-23",
-      "status": "open"
+      "status": "fixed",
+      "fixed": "2026-12-02"
     },
     {
       "id": "dui-q03",
@@ -1174,6 +1175,18 @@
       "severity": "low",
       "found": "2026-12-01",
       "status": "fixed"
+    },
+    {
+      "id": "wrk-015",
+      "kind": "quality",
+      "title": "A resumed video leaves its failed run's Topic row behind",
+      "detail": "workers/ingest.ts ingestOne(resume=true) creates a new Topic and points the video at it; the Topic created when the video was first ingested as failed stays with no video. Harmless today (nothing counts topics outside reset-data and delete-channel, which delete by channel), but the near-duplicate check will read topics once embeddings are used. Fix: reuse the row's topicId on resume (update its title/category).",
+      "files": [
+        "workers/ingest.ts"
+      ],
+      "severity": "low",
+      "found": "2026-12-03",
+      "status": "open"
     }
   ]
 }
