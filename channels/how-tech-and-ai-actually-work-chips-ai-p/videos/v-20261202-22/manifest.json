@@ -1,0 +1,388 @@
+{
+  "id": "v-20261202-22",
+  "createdAt": "2026-12-02T00:09:39.188706+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "How a Go board and a 1:1:3:1:1 pattern let a phone read a QR code from any angle",
+    "category": "codes",
+    "reach": "global",
+    "feed_id": "2026-12-02-qr-code-go-board"
+  },
+  "title": "How a Go Board Gave Us the QR Code",
+  "description": "Why can your phone read a QR code upside down, sideways, even partly torn?\nDenso Wave's QR code, taken apart in 3D: the barcode that ran out of room, the board game that gave Masahiro Hara the idea, and the three squares your camera looks for first.\nSources: Denso Wave, IEEE Spectrum (Jan 2024). Photo: Masahiro Hara (Wikimedia Commons).\nAnimations are simplified illustrations, not exact to scale.\n\nPhoto: 日本学士院, CC BY 4.0, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Masahiro_Hara_cropped_1_Masahiro_Hara_202303.jpg)",
+  "hashtags": [
+    "#Shorts",
+    "#QRCode",
+    "#DensoWave",
+    "#HowItWorks",
+    "#Inventions"
+  ],
+  "hookStyle": "secret",
+  "cta": "Barcode or QR code: which one would you rather scan?",
+  "seed": 27519,
+  "style": {
+    "palette": "ember",
+    "genre": "datahall",
+    "key": "G",
+    "bpm": 64,
+    "look": {
+      "stage": "office",
+      "header": "neon",
+      "holder": "phone",
+      "entrance": "stamp"
+    },
+    "voice": "am_michael",
+    "arms": {
+      "length": "45-60",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "28"
+    }
+  },
+  "voice": {
+    "name": "am_michael",
+    "base_speed": 1.0,
+    "cast": {
+      "narrator": "am_michael",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "Why does a QR code still read upside down?",
+        "start": 0.4,
+        "seconds": 3.19,
+        "window": 3.67,
+        "fill": 0.869
+      },
+      {
+        "scene": "finder",
+        "text": "It hunts for these three squares. Across each runs dark, light, three dark, light, dark, from any angle.",
+        "start": 3.97,
+        "seconds": 7.53,
+        "window": 7.97,
+        "fill": 0.945
+      },
+      {
+        "scene": "labels",
+        "text": "Denso's car-parts plants needed it. A barcode held about 20 characters, so boxes wore rows of them.",
+        "start": 11.93,
+        "seconds": 7.51,
+        "window": 7.97,
+        "fill": 0.942
+      },
+      {
+        "scene": "go",
+        "text": "Masahiro Hara, a Denso engineer, played Go. Black and white stones on a grid could carry far more than a line of bars.",
+        "start": 19.9,
+        "seconds": 8.71,
+        "window": 9.3,
+        "fill": 0.937
+      },
+      {
+        "scene": "print",
+        "text": "But dots on a grid look like any print. So how does a camera find it? He picked a pattern print hardly ever has.",
+        "start": 29.2,
+        "seconds": 7.4,
+        "window": 7.97,
+        "fill": 0.928
+      },
+      {
+        "scene": "dirt",
+        "text": "And factories are dirty, so extra blocks rebuild what's lost: up to 30% can be soiled or torn.",
+        "start": 37.17,
+        "seconds": 7.36,
+        "window": 7.8,
+        "fill": 0.944
+      },
+      {
+        "scene": "payoff",
+        "text": "Denso Wave released it in 1994, and it read more than 10 times faster than other codes.",
+        "start": 44.97,
+        "seconds": 6.68,
+        "window": 7.27,
+        "fill": 0.919
+      },
+      {
+        "scene": "loop",
+        "text": "So your menu's code began on a car-parts box, and your phone reads it the same way.",
+        "start": 52.23,
+        "seconds": 5.54,
+        "window": 6.1,
+        "fill": 0.908
+      }
+    ]
+  },
+  "durationSec": 59,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.2,
+    "lufs": -14.5,
+    "music_under_voice_db": 26.7,
+    "sfx_under_voice_db": 13.3
+  },
+  "experiments": {
+    "tech-title-how-it-works": "off"
+  },
+  "heard": {
+    "hookVoice": "am_michael",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Description line 1 now 'upside down, sideways, even partly torn?' (consistent with IEEE Spectrum's up to 30 percent soiled or damaged); description still ends with the disclaimer. Hook, payoff (older matrix code, no barcode), go line and all four facts (1994, ~20 chars, >10x via Denso Wave history; 30% via IEEE Spectrum) confirmed. Payoff.tsx must follow its params."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Directed 3D throughout: 7 places (parcel, finder close-up, conveyor, Go board, print desk, crate layers, scanner bench, cafe/box); hook names the QR code and holds the answer, line 2 shows the finder squares being scanned (lessons 1-2 kept), figures on labels/screens, disclaimer in description, 59 s, layout and craft clean.",
+        "[minor] 0:20 Masahiro Hara's photo head is a small floating overlay at top-left (about a fifth of the frame) shown only ~1 s, mid-fade in the still; bigger and placed in the room would read better.",
+        "[minor] 0:15 the scanner gun is a plain black block; 0:10 the dark/light runs carry no on-screen ratio, so the finder idea is mostly in the voice on mute.",
+        "[minor] 0:40 'data + repair' tag sits right on top of the caption line, crowded but readable; 0:50 close shot cuts the QR code off the right edge and the 'QR code' tag sits over its corner.",
+        "[minor] 0:55 a grey back of the menu stand/phone fills the left half as a blank slab; thumbnail's top modules are motion-blurred. Audio mean -16.2 dB (target ~-18).",
+        "fingerprint: be9caa8cc6f86569.d86c76282d8aa91b"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-01T21:46:19.783627+00:00",
+      "finishedAt": "2026-12-01T21:46:19.783627+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 57 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-01T21:46:42.207688+00:00",
+      "finishedAt": "2026-12-01T21:46:42.207688+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-01T21:48:19.202720+00:00",
+      "finishedAt": "2026-12-01T21:48:19.202720+00:00",
+      "notes": [
+        "payoff beat picture (params.place/moments/shows): it stages a barcode vs QR code scanner race and lands the 'more than 10 times faster' figure on that bench. Denso Wave's 10x (qrcode.com/en/history, confirmed) is against 'other codes' of the time (other 2D codes), while IEEE Spectrum quotes Hara that a QR code reads 'five times faster than a typical barcode'. The drawing claims 10x over a barcode, which is wrong. Keep the spoken line, but race the QR code against another (generic, unnamed) 2D code, or drop the race and show the figure on a plain spec screen; do not put the 10x next to a barcode.",
+        "Not failing, but fix while there: go beat 'Black and white stones on a grid held far more than a line of bars' is one reading of the Go story; the cited IEEE Spectrum piece says Go taught him that pieces slightly off an intersection are still known, which became the redundancy. Consider 'a grid of black and white stones could carry far more than a line of bars' (as in Wikipedia/Hosei accounts) and keep it as the inspiration, not a measured fact. Facts confirmed: 1994, about 20 characters, more than 10x faster (Denso Wave page fetched by curl; WebFetch got 403), 30% soiled or damaged (IEEE Spectrum page). Description ends with the disclaimer; Hara photo is CC BY 4.0 Commons, never speaks."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-01T21:48:42.189912+00:00",
+      "finishedAt": "2026-12-01T21:48:42.189912+00:00",
+      "notes": [
+        "beat 'payoff'.params.place[0] contains a typed number; use a placeholder: 'a scanner test bench: an older, unnamed 2D code and a QR code side by side under two scanners, a timer screen above each'",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-01T21:48:46.498577+00:00",
+      "finishedAt": "2026-12-01T21:48:46.498577+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-01T21:48:50.006279+00:00",
+      "finishedAt": "2026-12-01T21:48:50.006279+00:00",
+      "notes": [
+        "Re-review after fixes: payoff race is now QR vs an older unnamed 2D code (no barcode), matching Denso Wave's 'more than 10 times faster than other codes'; go line now 'could carry far more than a line of bars', presented as inspiration. Facts 1994, ~20 characters, >10x (qrcode.com/en/history via curl) and 30% (IEEE Spectrum) confirmed; disclaimer ends the description; Hara photo CC BY 4.0, never speaks. Note: Payoff.tsx is not coded yet; the director must keep it to the params (no barcode on the bench)."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-01T21:49:16.623620+00:00",
+      "finishedAt": "2026-12-01T21:49:16.623620+00:00",
+      "notes": [
+        "Re-checked payoff params after wording change ('older, unnamed matrix code' for '2D code'): same meaning, still no barcode on the bench, matches Denso Wave's '10 times faster than other codes'. All facts confirmed as before. Payoff.tsx must follow these params."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-01T21:51:56.212945+00:00",
+      "finishedAt": "2026-12-01T21:51:56.212945+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-01T21:55:36.892092+00:00",
+      "finishedAt": "2026-12-01T22:02:31.571487+00:00",
+      "notes": [
+        "fingerprint: dcab31e0720023a4.f034af252647a62e",
+        "2.4 s with nothing new on screen in beat 'finder' (at most 1.8 s): add an action on the phrase being said there",
+        "the hook runs 4.9 s; keep it to 4 s or less",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the first figure appears at 12.8 s; one by 9 s",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video XFY7-td3LA8 is one: {\"id\": \"XFY7-td3LA8\", \"views\": 35566426, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-01T22:02:50.611263+00:00",
+      "finishedAt": "2026-12-01T22:02:50.611263+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-01T22:03:49.323537+00:00",
+      "finishedAt": "2026-12-01T22:03:49.323537+00:00",
+      "notes": [
+        "Hook re-review: the new line 'Why does a QR code still read upside down?' and its params (spin, finder squares lock again, no torn label) are accurate (Denso Wave: orientation found at any angle out of 360 degrees). But plan.json description line 1 'Why can your phone read a QR code upside down, sideways and half torn?' overstates the damage limit: sources say up to 30 percent soiled or damaged (IEEE Spectrum), not half. Change it to e.g. 'Why can your phone read a QR code upside down, sideways, even partly torn?' Everything else is unchanged and passes."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-01T22:03:42.954070+00:00",
+      "finishedAt": "2026-12-01T22:09:12.053205+00:00",
+      "notes": [
+        "fingerprint: d47eca44df9b12ae.3049ecc97d29f09a",
+        "2.2 s with nothing new on screen in beat 'payoff' (at most 1.8 s): add an action on the phrase being said there",
+        "3 of 13 stills are mostly empty background (at 25 s, 55 s, 59 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the first figure appears at 11.6 s; one by 9 s",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video XFY7-td3LA8 is one: {\"id\": \"XFY7-td3LA8\", \"views\": 35566426, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-01T22:09:21.443536+00:00",
+      "finishedAt": "2026-12-01T22:09:21.443536+00:00",
+      "notes": [
+        "Description line 1 now 'upside down, sideways, even partly torn?' (consistent with IEEE Spectrum's up to 30 percent soiled or damaged); description still ends with the disclaimer. Hook, payoff (older matrix code, no barcode), go line and all four facts (1994, ~20 chars, >10x via Denso Wave history; 30% via IEEE Spectrum) confirmed. Payoff.tsx must follow its params."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-01T22:10:35.210412+00:00",
+      "finishedAt": "2026-12-01T22:15:43.316883+00:00",
+      "notes": [
+        "fingerprint: be9caa8cc6f86569.b32a3eafbe0bbd48",
+        "59 s, ember/datahall (preview only)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the first figure appears at 11.6 s; one by 9 s",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video XFY7-td3LA8 is one: {\"id\": \"XFY7-td3LA8\", \"views\": 35566426, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-01T22:16:16.123548+00:00",
+      "finishedAt": "2026-12-01T22:21:21.914669+00:00",
+      "notes": [
+        "fingerprint: be9caa8cc6f86569.d86c76282d8aa91b",
+        "59 s, ember/datahall (preview only)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the first figure appears at 11.6 s; one by 9 s",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video XFY7-td3LA8 is one: {\"id\": \"XFY7-td3LA8\", \"views\": 35566426, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-01T22:22:37.499286+00:00",
+      "finishedAt": "2026-12-01T22:22:37.499286+00:00",
+      "notes": [
+        "Directed 3D throughout: 7 places (parcel, finder close-up, conveyor, Go board, print desk, crate layers, scanner bench, cafe/box); hook names the QR code and holds the answer, line 2 shows the finder squares being scanned (lessons 1-2 kept), figures on labels/screens, disclaimer in description, 59 s, layout and craft clean.",
+        "[minor] 0:20 Masahiro Hara's photo head is a small floating overlay at top-left (about a fifth of the frame) shown only ~1 s, mid-fade in the still; bigger and placed in the room would read better.",
+        "[minor] 0:15 the scanner gun is a plain black block; 0:10 the dark/light runs carry no on-screen ratio, so the finder idea is mostly in the voice on mute.",
+        "[minor] 0:40 'data + repair' tag sits right on top of the caption line, crowded but readable; 0:50 close shot cuts the QR code off the right edge and the 'QR code' tag sits over its corner.",
+        "[minor] 0:55 a grey back of the menu stand/phone fills the left half as a blank slab; thumbnail's top modules are motion-blurred. Audio mean -16.2 dB (target ~-18).",
+        "fingerprint: be9caa8cc6f86569.d86c76282d8aa91b"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-01T23:37:14.450124+00:00",
+      "finishedAt": "2026-12-01T23:37:14.450124+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-01T22:26:55.838656+00:00",
+      "finishedAt": "2026-12-02T00:09:27.118488+00:00",
+      "notes": [
+        "59 s, ember/datahall, peak -1.0 dB, mean -16.2 dB",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the first figure appears at 11.6 s; one by 9 s",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video XFY7-td3LA8 is one: {\"id\": \"XFY7-td3LA8\", \"views\": 35566426, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-02T00:09:39.188936+00:00",
+      "finishedAt": "2026-12-02T00:09:39.188936+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261202-22",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261202-22"
+  }
+}
