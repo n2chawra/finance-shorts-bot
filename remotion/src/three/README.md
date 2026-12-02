@@ -232,3 +232,9 @@ scale tools, overlays, look morph). Still open:
 - **Fonts**: Poppins; the research proposes Barlow Condensed + Inter (owner's OK needed).
 - **Later list** (not sample 1): skit cast (walk, crouch, sit, hold phone, extras crowd),
   `Inset3D` magnifier, analogy machines, diagram space, globe props.
+8g. **Elevator** — `Elevator.tsx` (2026-12-03, for v-20261203-21): `ElevatorCar` (Otis's open-frame car: plank deck,
+   posts, guide shoes, crosshead; `squeeze` 1 = the rope's pull holds the wagon spring bowed and its pawls in, 0 = sprung
+   out into the teeth; `ghost` x-rays the frame), `WagonSpring`, `springShape(squeeze)`, `ToothRail` (a guide rail with saw
+   teeth facing the car; `lit`/`litAt` glow the teeth near a height), `HoistRope` (`cut` parts it with frayed ends, `taut`
+   glows it), `ropeTie(squeeze)`, `Shaft` (back wall, columns, landings; `glass`, `wall`, `brick`), `Axe`, `ELEV`
+   (shared dimensions). Illustrations, not to scale.

@@ -30,3 +30,4 @@ export * from "./Subsea";
 export * from "./Frames";
 export * from "./Cargo";
 export * from "./Codes";
+export * from "./Elevator";
