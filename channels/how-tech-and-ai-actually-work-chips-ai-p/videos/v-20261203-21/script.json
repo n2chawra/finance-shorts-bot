@@ -1,0 +1,1044 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 41873,
+  "story": "machine_works",
+  "shape": "chain-reaction",
+  "currency": "USD",
+  "style": {
+    "palette": "sky",
+    "genre": "circuit",
+    "key": "E",
+    "bpm": 72,
+    "look": {
+      "stage": "city",
+      "header": "strip",
+      "holder": "sign",
+      "entrance": "slide"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "question",
+  "cta": "Stairs or the elevator: which one do you trust more?",
+  "feed_id": "2026-12-03-otis-cut-the-rope",
+  "facts": [
+    {
+      "label": "Year Elisha Otis demonstrated his safety brake at New York's Crystal Palace",
+      "value": 1854,
+      "unit": "year",
+      "as_of": "1854-01-01",
+      "source": "Otis",
+      "url": "https://www.otis.com/en/us/our-company/history"
+    },
+    {
+      "label": "Elevators Otis sold in 1854",
+      "value": 8,
+      "unit": "count",
+      "as_of": "1854-12-31",
+      "source": "Otis",
+      "url": "https://www.otis.com/en/us/our-company/history"
+    },
+    {
+      "label": "Elevators Otis sold in 1855",
+      "value": 15,
+      "unit": "count",
+      "as_of": "1855-12-31",
+      "source": "Otis",
+      "url": "https://www.otis.com/en/us/our-company/history"
+    },
+    {
+      "label": "Year the first Otis passenger elevator went into the E.V. Haughwout Building",
+      "value": 1857,
+      "unit": "year",
+      "as_of": "1857-01-01",
+      "source": "Otis",
+      "url": "https://www.otis.com/en/us/our-company/history"
+    },
+    {
+      "label": "Storeys of the E.V. Haughwout Building",
+      "value": 5,
+      "unit": "count",
+      "as_of": "1857-01-01",
+      "source": "Otis",
+      "url": "https://www.otis.com/en/us/our-company/history"
+    }
+  ],
+  "maths": [],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "hook",
+    "sec": 1.6,
+    "words": "Why didn't it *fall?*",
+    "tag": "Elevator brake",
+    "angle": "question"
+  },
+  "narrator": "am_michael",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "say": "This elevator's rope snapped. Why didn't it fall?",
+      "events": {
+        "this": {
+          "word": "This"
+        },
+        "rope": {
+          "word": "rope"
+        },
+        "snapped": {
+          "word": "snapped"
+        },
+        "why": {
+          "word": "Why"
+        },
+        "fall": {
+          "word": "fall"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": [
+          "a brick hoist shaft in an old New York warehouse of Otis's day at night, gas-lit landings, an open-frame car hanging on its one rope"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "why",
+            "size": "wide"
+          },
+          {
+            "at": "fall",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "this",
+            "what": "the open car rides up the lit shaft on its rope"
+          },
+          {
+            "at": "rope",
+            "what": "the rope above the car glows taut"
+          },
+          {
+            "at": "snapped",
+            "what": "the rope parts with a flash and its upper end whips away"
+          },
+          {
+            "at": "why",
+            "what": "the camera pulls back to the whole shaft, the car lurching down"
+          },
+          {
+            "at": "fall",
+            "what": "the car stops dead, sparks flying where it meets the rails"
+          }
+        ],
+        "things": [
+          "brick hoist shaft",
+          "open-frame car",
+          "hoist rope",
+          "lit doorways",
+          "guide rails",
+          "sparks"
+        ],
+        "fig": {}
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "pop",
+          "at": "snapped"
+        }
+      ]
+    },
+    {
+      "id": "rails",
+      "role": "promise",
+      "say": "It dropped a few inches, then locked onto the rails beside it.",
+      "events": {
+        "dropped": {
+          "word": "dropped"
+        },
+        "inches": {
+          "word": "inches"
+        },
+        "then": {
+          "word": "then"
+        },
+        "locked": {
+          "word": "locked"
+        },
+        "rails": {
+          "word": "rails"
+        },
+        "beside": {
+          "word": "beside"
+        }
+      },
+      "params": {
+        "component": "Rails",
+        "place": [
+          "beside the stopped car in the shaft, close on where its side meets a tall steel guide rail"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "locked",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "dropped",
+            "what": "the car slides down a hand's width beside the rail"
+          },
+          {
+            "at": "inches",
+            "what": "a short drop marker glows on the rail"
+          },
+          {
+            "at": "locked",
+            "what": "a hooked iron end jams against the rail and the car halts with a jolt"
+          },
+          {
+            "at": "then",
+            "what": "the camera drifts along the rail's edge"
+          },
+          {
+            "at": "rails",
+            "what": "both rails light cyan, one on each side of the car"
+          },
+          {
+            "at": "beside",
+            "what": "the camera eases round to the far rail"
+          }
+        ],
+        "things": [
+          "guide rail",
+          "elevator car",
+          "iron pawl",
+          "drop marker",
+          "shaft wall"
+        ],
+        "fig": {},
+        "shows": "the car slides down a little beside the rail, a hooked iron end jams against the rail and the car stops"
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "thud",
+          "at": "locks"
+        }
+      ]
+    },
+    {
+      "id": "teeth",
+      "role": "build",
+      "say": "Those rails were lined with teeth, like a saw. So why didn't they catch every ride?",
+      "events": {
+        "rails": {
+          "word": "rails"
+        },
+        "lined": {
+          "word": "lined"
+        },
+        "teeth": {
+          "word": "teeth"
+        },
+        "saw": {
+          "word": "saw"
+        },
+        "why": {
+          "word": "why"
+        },
+        "catch": {
+          "word": "catch"
+        },
+        "ride": {
+          "word": "ride"
+        }
+      },
+      "params": {
+        "component": "Teeth",
+        "place": [
+          "looking up one guide rail from the bottom of the shaft, its teeth climbing out of sight into the dark"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "saw",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "rails",
+            "what": "the camera rises along the rail"
+          },
+          {
+            "at": "lined",
+            "what": "a light runs up the rail tooth by tooth"
+          },
+          {
+            "at": "teeth",
+            "what": "the teeth light amber one after another"
+          },
+          {
+            "at": "saw",
+            "what": "the camera tilts up the whole rail, teeth climbing to the top floor"
+          },
+          {
+            "at": "why",
+            "what": "the car glides down past the teeth"
+          },
+          {
+            "at": "catch",
+            "what": "the car's side slides by the teeth, not touching"
+          },
+          {
+            "at": "ride",
+            "what": "the car keeps riding smoothly down"
+          }
+        ],
+        "things": [
+          "guide rail",
+          "saw teeth",
+          "shaft floors",
+          "light sweep"
+        ],
+        "fig": {}
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "spring",
+      "role": "build",
+      "say": "Above the car, the rope hung from the middle of a curved steel spring.",
+      "events": {
+        "above": {
+          "word": "Above"
+        },
+        "car": {
+          "word": "car"
+        },
+        "rope": {
+          "word": "rope"
+        },
+        "hung": {
+          "word": "hung"
+        },
+        "middle": {
+          "word": "middle"
+        },
+        "curved": {
+          "word": "curved"
+        },
+        "spring": {
+          "word": "spring"
+        }
+      },
+      "params": {
+        "component": "Spring",
+        "place": [
+          "on the car's roof: the wooden crosshead beam with a curved steel wagon spring across it, the rope tied to its middle"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "middle",
+            "size": "medium"
+          },
+          {
+            "at": "spring",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "above",
+            "what": "the camera rises over the car's roof"
+          },
+          {
+            "at": "car",
+            "what": "the car's frame lights its edges"
+          },
+          {
+            "at": "rope",
+            "what": "the rope glows from the top of the shaft down"
+          },
+          {
+            "at": "hung",
+            "what": "the car sways gently on the rope"
+          },
+          {
+            "at": "middle",
+            "what": "the rope's tie eye at the spring's middle lights"
+          },
+          {
+            "at": "curved",
+            "what": "a light traces the spring's curve end to end"
+          },
+          {
+            "at": "spring",
+            "what": "the spring glows cyan, labelled wagon spring"
+          }
+        ],
+        "things": [
+          "crosshead beam",
+          "wagon spring",
+          "rope tie eye",
+          "hoist rope",
+          "car roof"
+        ],
+        "fig": {}
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "squeeze",
+      "role": "build",
+      "say": "The car's weight on the rope kept the spring squeezed, its ends pulled in, clear of the teeth.",
+      "events": {
+        "weight": {
+          "word": "weight"
+        },
+        "rope": {
+          "word": "rope"
+        },
+        "kept": {
+          "word": "kept"
+        },
+        "squeezed": {
+          "word": "squeezed"
+        },
+        "ends": {
+          "word": "ends"
+        },
+        "pulled": {
+          "word": "pulled"
+        },
+        "clear": {
+          "word": "clear"
+        },
+        "teeth": {
+          "word": "teeth"
+        }
+      },
+      "params": {
+        "component": "Squeeze",
+        "place": [
+          "the brake in x-ray on a dark studio stage: the car as a glass shell, the spring and its two iron ends between the toothed rails"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "ends",
+            "size": "close"
+          },
+          {
+            "at": "teeth",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "weight",
+            "what": "a heavy crate drops onto the deck and the car sinks a little"
+          },
+          {
+            "at": "rope",
+            "what": "the rope pulls tight and glows"
+          },
+          {
+            "at": "kept",
+            "what": "the pull runs down the rope into the spring's middle"
+          },
+          {
+            "at": "squeezed",
+            "what": "the spring bows higher"
+          },
+          {
+            "at": "ends",
+            "what": "both iron ends light amber"
+          },
+          {
+            "at": "pulled",
+            "what": "the ends slide inward"
+          },
+          {
+            "at": "clear",
+            "what": "a gap opens between each end and the teeth"
+          },
+          {
+            "at": "teeth",
+            "what": "the gaps glow, the teeth untouched"
+          }
+        ],
+        "things": [
+          "x-ray car",
+          "wagon spring",
+          "pawls",
+          "toothed rails",
+          "crate",
+          "tension arrow"
+        ],
+        "fig": {},
+        "shows": "the weight pulls the rope tight, the rope lifts the spring's middle, the spring bows and draws its two iron ends inward, away from the teeth"
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "snap",
+      "role": "turn",
+      "say": "Cut the rope, and that pull was gone. The spring jumped back, and both ends shot into the teeth.",
+      "events": {
+        "cut": {
+          "word": "Cut"
+        },
+        "rope": {
+          "word": "rope"
+        },
+        "pull": {
+          "word": "pull"
+        },
+        "gone": {
+          "word": "gone"
+        },
+        "spring": {
+          "word": "spring"
+        },
+        "jumped": {
+          "word": "jumped"
+        },
+        "ends": {
+          "word": "ends"
+        },
+        "shot": {
+          "word": "shot"
+        },
+        "teeth": {
+          "word": "teeth"
+        }
+      },
+      "params": {
+        "component": "Snap",
+        "place": [
+          "close on the spring and one rail in the dark shaft, the rope above it about to part"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "spring",
+            "size": "medium"
+          },
+          {
+            "at": "shot",
+            "size": "extreme"
+          }
+        ],
+        "moments": [
+          {
+            "at": "cut",
+            "what": "a blade flashes across the rope"
+          },
+          {
+            "at": "rope",
+            "what": "the rope parts and its end flies up"
+          },
+          {
+            "at": "pull",
+            "what": "the glow drains out of the rope"
+          },
+          {
+            "at": "gone",
+            "what": "the slack end flops onto the spring"
+          },
+          {
+            "at": "spring",
+            "what": "the spring flattens out"
+          },
+          {
+            "at": "jumped",
+            "what": "the car starts to fall"
+          },
+          {
+            "at": "ends",
+            "what": "both iron ends shoot outward"
+          },
+          {
+            "at": "shot",
+            "what": "an end bites into a tooth with sparks"
+          },
+          {
+            "at": "teeth",
+            "what": "the car hangs on the teeth, still"
+          }
+        ],
+        "things": [
+          "wagon spring",
+          "cut rope",
+          "pawl",
+          "saw teeth",
+          "sparks",
+          "blade flash"
+        ],
+        "fig": {},
+        "shows": "the rope is cut, the slack rope stops pulling, the spring flattens and pushes its ends out into the rail's teeth, and the falling car stops on them"
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "glass",
+          "at": "cut"
+        },
+        {
+          "kind": "thud",
+          "at": "shot"
+        }
+      ]
+    },
+    {
+      "id": "payoff",
+      "role": "payoff",
+      "say": "So nobody had to pull a brake. The rope's own pull was all that held it off.",
+      "events": {
+        "nobody": {
+          "word": "nobody"
+        },
+        "brake": {
+          "word": "brake"
+        },
+        "rope's": {
+          "word": "rope's"
+        },
+        "pull": {
+          "word": "pull"
+        },
+        "all": {
+          "word": "all"
+        },
+        "held": {
+          "word": "held"
+        },
+        "off": {
+          "word": "off"
+        }
+      },
+      "params": {
+        "component": "Payoff",
+        "place": [
+          "the whole car on the studio stage again, rope taut above it, the spring bowed and its ends held back from the teeth"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "rope's",
+            "size": "medium"
+          },
+          {
+            "at": "off",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "nobody",
+            "what": "the camera circles the car with no one aboard"
+          },
+          {
+            "at": "brake",
+            "what": "the brake ends glow, sitting in the teeth"
+          },
+          {
+            "at": "rope's",
+            "what": "a new rope ties on and pulls up"
+          },
+          {
+            "at": "pull",
+            "what": "the spring bows as the rope pulls"
+          },
+          {
+            "at": "all",
+            "what": "the rope glows as the one link holding the spring"
+          },
+          {
+            "at": "held",
+            "what": "the ends ease back off the teeth"
+          },
+          {
+            "at": "off",
+            "what": "close on the gap between end and tooth, held open by the rope"
+          }
+        ],
+        "things": [
+          "elevator car",
+          "hoist rope",
+          "wagon spring",
+          "pawls",
+          "toothed rails"
+        ],
+        "fig": {},
+        "shows": "a rope ties onto the spring's middle and pulls, the spring bows and its ends draw back out of the teeth, so the rope's pull is what keeps the brake off"
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "swell",
+          "at": "only"
+        }
+      ]
+    },
+    {
+      "id": "palace",
+      "role": "build",
+      "say": "In {fact1}, Elisha Otis stood on his platform while its rope was cut.",
+      "events": {
+        "in": {
+          "word": "In"
+        },
+        "elisha": {
+          "word": "Elisha"
+        },
+        "otis": {
+          "word": "Otis"
+        },
+        "stood": {
+          "word": "stood"
+        },
+        "his": {
+          "word": "his"
+        },
+        "platform": {
+          "word": "platform"
+        },
+        "while": {
+          "word": "while"
+        },
+        "rope": {
+          "word": "rope"
+        },
+        "cut": {
+          "word": "cut"
+        }
+      },
+      "params": {
+        "component": "Palace",
+        "place": [
+          "New York's Crystal Palace exhibition hall under an iron and glass dome: a tall wooden hoist tower, an open platform high on it, a crowd below"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "sec": 1.0,
+            "size": "wide"
+          },
+          {
+            "at": "stood",
+            "size": "medium"
+          },
+          {
+            "at": "cut",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "in",
+            "what": "the camera drifts toward the hoist tower under the dome"
+          },
+          {
+            "at": "elisha",
+            "what": "the camera glides into the glass hall, the year plate lit on the tower"
+          },
+          {
+            "at": "otis",
+            "what": "Elisha Otis's photo head appears, named"
+          },
+          {
+            "at": "stood",
+            "what": "the platform rises high up the tower with the crowd looking up"
+          },
+          {
+            "at": "his",
+            "what": "the crowd below turns to look up"
+          },
+          {
+            "at": "platform",
+            "what": "the platform stops near the top"
+          },
+          {
+            "at": "while",
+            "what": "an axe rises beside the rope"
+          },
+          {
+            "at": "rope",
+            "what": "the rope above it glows"
+          },
+          {
+            "at": "cut",
+            "what": "an axe swings through the rope and the platform drops a little and holds"
+          }
+        ],
+        "things": [
+          "Crystal Palace hall",
+          "glass dome",
+          "hoist tower",
+          "open platform",
+          "crowd",
+          "year plate",
+          "axe"
+        ],
+        "fig": {
+          "year": "{fact1}"
+        },
+        "shows": "an axe swings through the rope above the platform, the rope parts, the spring's ends snap into the tower's toothed rails and the platform holds after a few inches"
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "thud",
+          "at": "cut"
+        }
+      ]
+    },
+    {
+      "id": "store",
+      "role": "build",
+      "say": "By {fact4}, a {fact5}-storey New York store let shoppers ride one.",
+      "events": {
+        "by": {
+          "word": "By"
+        },
+        "new": {
+          "word": "New"
+        },
+        "york": {
+          "word": "York"
+        },
+        "store": {
+          "word": "store"
+        },
+        "let": {
+          "word": "let"
+        },
+        "shoppers": {
+          "word": "shoppers"
+        },
+        "ride": {
+          "word": "ride"
+        }
+      },
+      "params": {
+        "component": "Store",
+        "place": [
+          "a New York street at dusk: a cast-iron store front cut open, an elevator car rising through its floors"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "sec": 1.0,
+            "size": "wide"
+          },
+          {
+            "sec": 2.0,
+            "size": "wide"
+          },
+          {
+            "at": "store",
+            "size": "medium"
+          },
+          {
+            "at": "ride",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "by",
+            "what": "gas lamps light along the street"
+          },
+          {
+            "at": "new",
+            "what": "the year plate on the store front lights"
+          },
+          {
+            "at": "york",
+            "what": "the camera glides up the store's cast-iron front"
+          },
+          {
+            "at": "store",
+            "what": "the front opens to show its floors stacked inside"
+          },
+          {
+            "at": "let",
+            "what": "the car's gate slides open on the ground floor"
+          },
+          {
+            "at": "shoppers",
+            "what": "small shoppers step into the car"
+          },
+          {
+            "at": "ride",
+            "what": "the car rises floor to floor, the floor count lighting on a dial"
+          }
+        ],
+        "things": [
+          "cast-iron store front",
+          "street lamps",
+          "floors",
+          "elevator car",
+          "shoppers",
+          "floor dial"
+        ],
+        "fig": {
+          "year": "{fact4}",
+          "floors": "{fact5}"
+        },
+        "shows": "the store's front slides away, shoppers step into the car and it rises floor by floor while a dial counts the floors"
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "loop",
+      "role": "loop",
+      "say": "Stairs or the elevator: which do you trust? It all began the moment this rope snapped.",
+      "events": {
+        "stairs": {
+          "word": "Stairs"
+        },
+        "elevator": {
+          "word": "elevator"
+        },
+        "trust": {
+          "word": "trust"
+        },
+        "all": {
+          "word": "all"
+        },
+        "began": {
+          "word": "began"
+        },
+        "moment": {
+          "word": "moment"
+        },
+        "rope": {
+          "word": "rope"
+        },
+        "snapped": {
+          "word": "snapped"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": [
+          "back in the brick warehouse hoist shaft at night, a stairwell lit beside it, the car riding up on its rope"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "all",
+            "size": "medium"
+          },
+          {
+            "at": "snapped",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "stairs",
+            "what": "a stairwell lights up beside the shaft"
+          },
+          {
+            "at": "elevator",
+            "what": "the car glides up the shaft"
+          },
+          {
+            "at": "trust",
+            "what": "both glow side by side"
+          },
+          {
+            "at": "all",
+            "what": "the camera rises to the spring on the car's roof"
+          },
+          {
+            "at": "began",
+            "what": "the spring's ends glint by the teeth"
+          },
+          {
+            "at": "moment",
+            "what": "the rope above glows taut"
+          },
+          {
+            "at": "rope",
+            "what": "the camera holds on the rope"
+          },
+          {
+            "at": "snapped",
+            "what": "the rope parts with a flash, as at the start"
+          }
+        ],
+        "things": [
+          "brick hoist shaft",
+          "stairwell",
+          "elevator car",
+          "wagon spring",
+          "hoist rope"
+        ],
+        "fig": {}
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "pop",
+          "at": "snaps"
+        }
+      ]
+    }
+  ]
+}
