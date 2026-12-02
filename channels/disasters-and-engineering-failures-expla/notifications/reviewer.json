@@ -1,1 +1,11 @@
-{"notifications": []}
+{
+ "notifications": [
+  {
+   "key": "lesson-0-repeated",
+   "severity": "warning",
+   "title": "Disaster Desk: the writer keeps repeating lesson 0 (the second beat)",
+   "detail": "Lesson 0 was written 25 Nov and sharpened 28 Nov, yet all 4 Shorts made 26-29 Nov lost the most in their second beat, each with a question in it: Colgan Air v-20261126-41 -19.5% at 5.5 s ('So what should a pilot do?', stayed 44.1%, channel's lowest), BP Texas City v-20261127-41 -14.2% at 5.3 s ('Where does it go?'), Colgan pusher v-20261128-41 -16% at 7.8 s ('So why didn't it save the plane?'), Mars v-20261129-41 -58% at 5.8 s (29 views). A prompt lesson isn't enough; it needs a rule in code.",
+   "fix": "1. Ask the improver (or a session) to add a check to the script check for this channel: fail a Short whose second beat contains '?', opens with 'So what/why/how', or runs over about 6 s, and fail any beat before the loop that ends on '?'. 2. Have QA fail a second-beat still with a half-typed label. 3. Re-check on the next reviewer run whether Grayrigg (v-20261201-42), which followed the lesson, held better at 5 s."
+  }
+ ]
+}
