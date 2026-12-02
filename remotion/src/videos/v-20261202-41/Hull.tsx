@@ -60,7 +60,7 @@ const Hull: React.FC<SceneProps> = (p) => {
   const fill = mode === "hatch" ? 0.55 * cue(e("poured"), 40) + 0.12 * pour : 0.7;
   const tilt = mode === "lean" ? -9 * cue(e("ship"), 30) : 0;
   const hullSvg = (
-    <g transform={`rotate(${tilt} 540 760)`} opacity={draw}>
+    <g transform={`rotate(${tilt} 540 760)`}>
       <defs>
         <clipPath id="elf-hold"><rect x={420} y={690} width={140} height={130} /></clipPath>
       </defs>
@@ -145,14 +145,21 @@ const Hull: React.FC<SceneProps> = (p) => {
           </defs>
           <rect x={0} y={0} width={W} height={H} fill="url(#elf-grid)" />
           <g transform={`translate(${W / 2} ${H / 2 - 160}) scale(${Math.min(1.3, zoom)}) translate(${-cx} ${-cy})`}>
-            {!detail ? hullSvg : tank}
+            {!detail ? (
+              <g>
+                {/* the sea the hull sits in: waterline, swell, depth */}
+                <path d={`M -200 780 ${Array.from({ length: 16 }, (_, i) => `Q ${-150 + i * 100} ${760 + 14 * Math.sin(t / 8 + i)} ${-100 + i * 100} 780`).join(" ")} L 1400 1500 L -200 1500 Z`} fill="#bcd9f0" opacity={0.85} />
+                {Array.from({ length: 7 }, (_, i) => <path key={i} d={`M ${-100 + i * 190 + ((t * 1.5) % 190)} ${960 + (i % 3) * 120} q 40 -16 80 0`} fill="none" stroke={BLUE} strokeWidth={4} opacity={0.4} />)}
+                {hullSvg}
+              </g>
+            ) : tank}
             {/* labels (inside the camera) */}
             {mode === "hatch" && <Txt x={300} y={360} t={t} at={e("Below")} text="EL FARO · CUTAWAY" size={46} />}
             {mode === "hatch" && <Txt x={420} y={980} t={t} at={e("cargo")} text="CARGO HOLD" size={48} color={BLUE} />}
             {mode === "hatch" && t >= e("hatch") && <circle cx={490} cy={686} r={46 + 4 * Math.sin(t / 5)} fill="none" stroke={RED} strokeWidth={7} strokeDasharray={`${290 * k01((t - e("hatch")) / 10)} 400`} />}
             {mode === "hatch" && <Txt x={490} y={630} t={t} at={e("hatch")} text="HATCH" size={48} color={RED} anchor="middle" />}
             {mode === "hatch" && t >= e("nobody") && <path d={`M 510 680 Q 680 ${470} 880 ${400}`} fill="none" stroke={BLUE} strokeWidth={6} strokeDasharray="16 12" opacity={k01((t - e("nobody")) / 10)} />}
-            {mode === "hatch" && <Txt x={700} y={360} t={t} at={e("nobody")} text="NOT SEEN" size={48} color={BLUE} />}
+            {mode === "hatch" && <Txt x={560} y={440} t={t} at={e("nobody")} text="NOT SEEN" size={48} color={BLUE} anchor="middle" />}
             {mode === "lean" && !detail && <Txt x={540} y={1010} t={t} at={e("lean")} text="LIST" size={64} color={RED} anchor="middle" />}
             {mode === "lean" && !detail && t >= e("lean") && <path d="M 300 980 A 260 260 0 0 1 780 980" fill="none" stroke={RED} strokeWidth={6} strokeDasharray={`${520 * k01((t - e("lean")) / 12)} 600`} />}
             {mode === "lean" && !detail && <Txt x={220} y={1060} t={t} at={e("why")} text="ENGINE ROOM" size={46} color={INKC} />}
@@ -162,7 +169,7 @@ const Hull: React.FC<SceneProps> = (p) => {
           </g>
         </svg>
         {mode === "hatch" && t >= e("open") ? (
-          <div style={{ position: "absolute", left: 300, top: 1060, transform: `rotate(-7deg) scale(${1.8 - 0.8 * sm((t - e("open")) / 6)})`, opacity: sm((t - e("open")) / 6),
+          <div style={{ position: "absolute", left: 80, top: 1150, transform: `rotate(-7deg) scale(${1.8 - 0.8 * sm((t - e("open")) / 6)})`, opacity: sm((t - e("open")) / 6),
             border: `7px solid ${RED}`, color: RED, fontFamily: ANTON, fontSize: 96, padding: "0 26px", letterSpacing: 4, background: "rgba(255,255,255,0.92)" }}>OPEN</div>
         ) : null}
         <Texture t={t} />

@@ -1,0 +1,271 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-02T14:49:15.664181+00:00",
+    "finishedAt": "2026-12-02T14:49:15.664181+00:00",
+    "notes": [
+      "style.bpm must be 52–58 for undertow",
+      "description opens with 'why did the', already used by v-20261129-43",
+      "plan.arms must be this channel's own {\"length\": \"30-50\", \"title\": \"figure_or_name\", \"style\": \"shot\", \"category\": \"27\"} (from `improvement.arms assign`)"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-02T14:49:19.361602+00:00",
+    "finishedAt": "2026-12-02T14:49:19.361602+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-02T14:49:24.246580+00:00",
+    "finishedAt": "2026-12-02T14:49:24.246580+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-02T14:51:49.215316+00:00",
+    "finishedAt": "2026-12-02T14:51:49.215316+00:00",
+    "notes": [
+      "description mentions '001', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}…) or drop it",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-02T14:51:54.338787+00:00",
+    "finishedAt": "2026-12-02T14:51:54.338787+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-02T14:51:55.391982+00:00",
+    "finishedAt": "2026-12-02T14:51:55.391982+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-02T14:52:34.015522+00:00",
+    "finishedAt": "2026-12-02T14:52:34.015522+00:00",
+    "notes": [
+      "All 4 facts confirmed on the NTSB DCA16MM001 page (WebFetch): 'All 33 people on board perished', 'about 40 nautical miles northeast of Acklins and Crooked Island', 'estimated at $36 million', 'we issued 63 new recommendations'. Cause chain matches NTSB probable cause: captain's insufficient action and failure to use the most current weather information, flooding through an undetected open watertight scuttle, loss of propulsion from low lube oil pressure due to a sustained list, ship beam-on to seas. Captain by role only, no names; title drops '40-year-old'; deaths stated once; description ends with the channel disclaimer. Notes: 'held the direct course' simplifies the minor course changes the report describes; story id promo_failure_moment despite promo-only being dropped (check-plan's lane)."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-02T14:57:42.050744+00:00",
+    "finishedAt": "2026-12-02T14:57:42.050744+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-02T14:59:28.965976+00:00",
+    "finishedAt": "2026-12-02T14:59:28.965976+00:00",
+    "notes": [
+      "Re-check after length edit: hook split into 'El Faro's crew could see Hurricane Joaquin coming.' + 'So why did the ship keep sailing toward it?' (STILL HEADING IN tag) is consistent with NTSB probable cause (captain's insufficient action to avoid Joaquin, not using the most current weather); course beat unchanged in wording. Figures unchanged: 33, 40 nm, $36M, 63 all confirmed on NTSB DCA16MM001 page. Disclaimer present; captain by role only."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-02T14:59:20.618048+00:00",
+    "finishedAt": "2026-12-02T15:02:40.153246+00:00",
+    "notes": [
+      "fingerprint: 9a7258b6a6654147.9792ee472bea32e9",
+      "text 'OCTOBER 2015 · NEAR CROOKED ISLAND' at 3.0 s is 42 px, below the 44 px minimum",
+      "text '▌' at 3.0 s is 42 px, below the 44 px minimum",
+      "text 'NOT SEEN' at 19.7 s runs outside the frame",
+      "text 'P. 1' at 40.9 s is 34.2 px, below the 44 px minimum",
+      "text 'DEC 12, 2017' at 40.9 s is 34.2 px, below the 44 px minimum",
+      "the effects sit only 7.6 dB under the voice (at least 10): lower their gains or use fewer",
+      "length 51 s is outside 30–50 s: cut about 3 spoken words",
+      "the Short runs 50.6 s but its assigned length (arms.length) is 30-50 s: cut or add a beat",
+      "note: the first figure appears at 35.6 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video -BNDub3h2_I is one: {\"id\": \"-BNDub3h2_I\", \"views\": 4936684, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-02T15:03:50.122918+00:00",
+    "finishedAt": "2026-12-02T15:03:50.122918+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-02T15:05:35.669443+00:00",
+    "finishedAt": "2026-12-02T15:08:26.493841+00:00",
+    "notes": [
+      "fingerprint: 68ea54140c6de156.0985e1abfc732806",
+      "the effects sit only 6.3 dB under the voice (at least 10): lower their gains or use fewer",
+      "note: the first figure appears at 35.4 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video -BNDub3h2_I is one: {\"id\": \"-BNDub3h2_I\", \"views\": 4936684, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-02T15:08:42.167908+00:00",
+    "finishedAt": "2026-12-02T15:11:15.450038+00:00",
+    "notes": [
+      "fingerprint: 3a435d005d347371.0985e1abfc732806",
+      "49 s, ocean/undertow (preview only)",
+      "note: the first figure appears at 35.4 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video -BNDub3h2_I is one: {\"id\": \"-BNDub3h2_I\", \"views\": 4936684, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-02T15:12:35.551198+00:00",
+    "finishedAt": "2026-12-02T15:15:21.327392+00:00",
+    "notes": [
+      "fingerprint: 3a435d005d347371.06443ea5343bc314",
+      "49 s, ocean/undertow (preview only)",
+      "note: the first figure appears at 35.4 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video -BNDub3h2_I is one: {\"id\": \"-BNDub3h2_I\", \"views\": 4936684, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-02T15:19:15.516505+00:00",
+    "finishedAt": "2026-12-02T15:19:15.516505+00:00",
+    "notes": [
+      "[script] 0:05-0:08 'why' beat repeats lesson 0 (the channel's biggest drop, 5 of 5 Shorts): the 3-8 s beat is a question with no new fact ('So why did the ship keep sailing toward it?') and at 6.0 s the camera pulls high to a small ship cut off at the right edge of a mostly empty sea (no storm wall, no course line visible). Keep El Faro big and whole, push in, and land the next hard fact in plain words (e.g. the course held on out-of-date reports) instead of the question.",
+      "[script] 0:35.7-0:37 payoff 'All 33 people aboard': at 36.0 s the frame is only empty grey sea (no search plane, no lifeboat, no plate); the 33 is said while nothing on screen shows it (lesson 0: a figure lands on screen on its word). The ALL ABOARD 33 plate and lifeboat appear only by 38 s and the planned search plane never shows. Have the lifeboat/search plane and the plate in frame by 'All 33'.",
+      "[scene] 0:41-0:43 payoff beat (Search.tsx, report page): the SOURCE credit chip (doc/Overlays.tsx, 'National Transportation Safety Board · Dec 12, 2017') sits in the caption band, so the caption 'safety recommendations.' is printed on top of it and both are hard to read (f01260). Move the source credit above the caption band (e.g. under the 63 plate).",
+      "[minor] 0:00 first frame names place/date but EL FARO tag only types on by ~1 s and the hurricane wall is a dark indistinct shape; a visible storm wall with lightning would sell the hook.",
+      "[minor] 0:22 'So why did that matter?' is a filler question inside the lean beat; cut it for pace.",
+      "[minor] ship superstructure is a glowing white box with dotted windows and the sea is coarse low-poly; adequate next to v-20261127-41 but closer to lesson 5's 'boxes' than our best 3D."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-02T15:20:40.329890+00:00",
+    "finishedAt": "2026-12-02T15:20:40.329890+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-02T15:21:36.119790+00:00",
+    "finishedAt": "2026-12-02T15:21:36.119790+00:00",
+    "notes": [
+      "Re-check after QA edit: 'Yet the ship kept sailing straight toward it.' is consistent with NTSB probable cause (captain's insufficient action to avoid Joaquin; direct route kept, minor alterations only). Payoff picture (Coast Guard helicopter over an empty swamped lifeboat) matches the USCG search, which found a damaged lifeboat; no gore. Payoff line now 'The NTSB made 63...'; figures 33/40nm/$36M/63 confirmed on NTSB DCA16MM001 page. Note: payoff params.place still says 'search plane' while moments show a helicopter (cosmetic)."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-02T15:21:30.110420+00:00",
+    "finishedAt": "2026-12-02T15:24:13.203485+00:00",
+    "notes": [
+      "fingerprint: 94094054b8a05680.afaa53fad7565027",
+      "2 of 11 stills are mostly empty background (at 15 s, 25 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 35.1 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video -BNDub3h2_I is one: {\"id\": \"-BNDub3h2_I\", \"views\": 4936684, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-02T15:25:15.933036+00:00",
+    "finishedAt": "2026-12-02T15:27:59.623941+00:00",
+    "notes": [
+      "fingerprint: ccc7bf7c5bf9e480.0a3375709a1b2e85",
+      "49 s, ocean/undertow (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 35.1 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video -BNDub3h2_I is one: {\"id\": \"-BNDub3h2_I\", \"views\": 4936684, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-02T15:33:21.432458+00:00",
+    "finishedAt": "2026-12-02T15:33:21.432458+00:00",
+    "notes": [
+      "[script] 0:39.9-0:41.5 payoff, report shot: the SAFETY RECOMMENDATIONS plate is not on screen when 'sixty-three' is spoken (ends 40.2 s; no plate at 40.0 s) and still reads 11 at 41.0 s; it reaches 63 only during 'recommendations'. This repeats lesson 0 ('a counter reaches its value by that word, never after'). Move the plate's entry and count to the 'NTSB'/'made' moments so it reads 63 by 40.2 s. (Missed in round 1; it was already there.)",
+      "[minor] round-1 fixes confirmed: why beat now a fact line with the ship big and whole (6-7 s); ALL ABOARD plate + lifeboat + helicopter in frame from 35.4 s, plate at 33 by the word; source chip now above captions, no overlap; EL FARO tag on at frame 0.",
+      "[minor] 0:24 'So why did that matter?' is still a filler question in the lean beat.",
+      "[minor] ship deckhouse still a plain glowing box; sea coarse low-poly (lesson 5 direction)."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-02T15:34:20.077383+00:00",
+    "finishedAt": "2026-12-02T15:36:52.770747+00:00",
+    "notes": [
+      "fingerprint: f76f11a8d010bfc3.7c31b0ec602dc843",
+      "49 s, ocean/undertow (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 35.1 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video -BNDub3h2_I is one: {\"id\": \"-BNDub3h2_I\", \"views\": 4936684, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-02T15:41:35.703764+00:00",
+    "finishedAt": "2026-12-02T15:41:35.703764+00:00",
+    "notes": [
+      "El Faro: ship big and named from frame 0, fact line at 3-8 s, cutaway hatch/list/oil-pump beats show the cause chain, payoff plates land on their words (33 by 36.4 s, 63 plate on at 'NTSB' and at 62->63 by 40.2 s), source chip clear of captions, loop returns to the opening framing; layout/craft empty, 49 s, audio -1.0/-18.5 dB, disclaimer in description.",
+      "[minor] 0:24 'So why did that matter?' is a filler question in the lean beat.",
+      "[minor] ship deckhouse is a plain glowing box and the sea coarse low-poly; push toward lesson 5's detailed materials.",
+      "fingerprint: f76f11a8d010bfc3.7c31b0ec602dc843"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-02T16:03:36.657487+00:00",
+    "finishedAt": "2026-12-02T16:50:46.161237+00:00",
+    "notes": [
+      "49 s, ocean/undertow, peak -1.0 dB, mean -18.5 dB",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 35.1 s; one by 9 s",
+      "warning: integrated loudness -16.2 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video -BNDub3h2_I is one: {\"id\": \"-BNDub3h2_I\", \"views\": 4936684, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-02T17:00:29.506603+00:00",
+    "finishedAt": "2026-12-02T17:00:29.506603+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

@@ -31,14 +31,15 @@ const Search: React.FC<SceneProps> = (p) => {
   const report = t >= e("NTSB");
 
   if (report) {
-    const k = cue(t, e("recommendations"), 24);
+    const k = cue(t, e("NTSB"), Math.max(4, e("safety") - 2 - e("NTSB")));
     return (
       <DisasterLookProvider value="cross-section">
         <ReportPage t={t - e("NTSB")} end={Math.max(30, m.end - e("NTSB"))}
           lines={["Sinking of US Cargo Vessel SS El Faro", "Atlantic Ocean, northeast of Acklins and Crooked Island, Bahamas", "Probable Cause", "Recommendations", "New recommendations to the US Coast Guard, the operator and others", "Previously issued recommendations reiterated"]}
-          hi={4} focusAt={4} hiAt={e("safety") - e("NTSB")} agency="National Transportation Safety Board" report="the sinking of El Faro" page={1} date="2017-12-12" kind="Marine accident report" push={1.6} />
+          hi={4} focusAt={4} hiAt={e("safety") - e("NTSB")} agency="National Transportation Safety Board" report="the sinking of El Faro" page={1} date="2017-12-12" kind="Marine accident report" push={1.6} chips={false} credit={false} />
         <AbsoluteFill style={{ pointerEvents: "none" }}>
-          <Readout x={60} y={1010} label="SAFETY RECOMMENDATIONS" value={countText(recs, k)} k={cue(t, e("safety"), 10)} color={RED} size={130} />
+          <div style={{ position: "absolute", left: 60, top: 1220, fontFamily: "'Courier Prime', monospace", fontWeight: 700, fontSize: 44, letterSpacing: 2, color: INK, background: "rgba(8,12,18,0.86)", padding: "6px 18px" }}>SOURCE · NTSB · DEC 2017</div>
+          <Readout x={60} y={1010} label="SAFETY RECOMMENDATIONS" value={countText(recs, k)} k={cue(t, e("NTSB"), 6)} color={RED} size={130} />
         </AbsoluteFill>
         <HonestyTag t={t} tag="the real report · summary" at={0} />
         <Texture t={t} />
@@ -46,9 +47,9 @@ const Search: React.FC<SceneProps> = (p) => {
     );
   }
 
-  const heliX = -6 + 0.05 * t;
+  const heliX = -1.8 + 0.03 * t;
   const keys: CamKey[] = [
-    { f: 0, pos: [-4, 4.5, -9], look: [0, 0.5, 0], fov: 50 },
+    { f: 0, pos: [-3.4, 3.4, -7], look: [0, 0.8, 0.6], fov: 50 },
     { f: e("died") - 4, pos: [-3.4, 3.6, -7.5], look: [0, 0.3, 0], fov: 50 },
     { f: e("died") + 16, pos: [-1.6, 1.8, -4.2], look: [0, 0.2, 0], fov: 48 },
     { f: m.end + 10, pos: [-1.4, 1.7, -3.9], look: [0, 0.2, 0], fov: 48 },
@@ -58,7 +59,7 @@ const Search: React.FC<SceneProps> = (p) => {
     <StormStage t={t} bolt={0} dawn
       overlay={
         <>
-          <Readout x={60} y={300} label="ALL ABOARD" value={countText(lost, cue(t, e("aboard"), 22))} k={cue(t, e("aboard"), 10)} color={INK} size={130} />
+          <Readout x={60} y={300} label="ALL ABOARD" value={countText(lost, cue(t, 0, Math.max(4, e("people") - 2)))} k={cue(t, 0, 6)} color={INK} size={130} />
           {t >= e("died") ? <div style={{ position: "absolute", left: 60, top: 560, fontFamily: "'Courier Prime', monospace", fontWeight: 700, fontSize: 48, letterSpacing: 3, color: RED, background: "rgba(8,12,18,0.86)", padding: "6px 18px" }}>NO SURVIVORS</div> : null}
         </>
       }>

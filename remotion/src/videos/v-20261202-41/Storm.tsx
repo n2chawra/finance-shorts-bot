@@ -16,13 +16,15 @@ import { AMBER, Chip, CourseLine, flash, INK, L, moments, orbit, RED, Screen, Se
 
 type Params = { mode?: string };
 type Pose = { pos: V3; look: V3; fov: number };
-const BOW: Pose = { pos: [2.2, 1.25, -4.6], look: [5.2, 0.9, 0.4], fov: 50 };
+const BOW: Pose = { pos: [-1.2, 1.9, -5.6], look: [3, 0.7, 0], fov: 50 };
 const BRIDGE: Pose = { pos: [3.6, 1.6, -2.7], look: [2.4, 1.0, 0], fov: 46 };
 const HIGH: Pose = { pos: [-7.5, 6.5, -11], look: [7, 0.5, 0], fov: 50 };
 const SIDE: Pose = { pos: [-1.5, 1.6, -6.5], look: [1.2, 0.7, 0], fov: 50 };
 const HATCH: Pose = { pos: [-0.8, 1.0, -3.6], look: [-0.4, 0.4, 0], fov: 48 };
 const FUNNEL: Pose = { pos: [-5.6, 1.9, -2.6], look: [-3.6, 1.1, 0], fov: 46 };
 const ABOVE: Pose = { pos: [-6, 9, -12], look: [0, 0, 0], fov: 50 };
+const AFT: Pose = { pos: [-5.2, 2.5, -3.6], look: [4.5, 0.8, 0], fov: 50 };
+const AFT_IN: Pose = { pos: [-2.6, 2.1, -2.6], look: [5, 0.8, 0], fov: 48 };
 const BEAM_ON: Pose = { pos: [0.5, 2.0, -7.2], look: [0, 0.4, 0], fov: 50 };
 
 const Storm: React.FC<SceneProps> = (p) => {
@@ -56,7 +58,7 @@ const Storm: React.FC<SceneProps> = (p) => {
 
   const keys: CamKey[] =
     mode === "hook" ? [k(BOW, 0), k(BOW, e("coming") - 6), k(BRIDGE, e("coming") + 12), k(BRIDGE, end + 10)] :
-    mode === "why" ? [k(BRIDGE, 0), k(BRIDGE, e("ship") - 4), k(HIGH, e("ship") + 18), k(HIGH, end + 10)] :
+    mode === "why" ? [k(AFT, 0), k(AFT, e("straight") - 4), k(AFT_IN, e("straight") + 18), k(AFT_IN, end + 10)] :
     mode === "course" ? [k(SIDE, 0), k(SIDE, e("weather") - 6), k(BRIDGE, e("weather") + 12), k(BRIDGE, e("sea") - 4), k(HATCH, e("sea") + 16), k(HATCH, end + 10)] :
     mode === "dead" ? [k(FUNNEL, 0), k(FUNNEL, e("drifted") - 4), k(BEAM_ON, e("drifted") + 20), k(BEAM_ON, end + 10)] :
     mode === "sink" ? [k(BEAM_ON, 0), k(BEAM_ON, e("wide") - 2), k(ABOVE, e("wide") + 16), k(ABOVE, end + 10)] :
@@ -70,11 +72,11 @@ const Storm: React.FC<SceneProps> = (p) => {
     <StormStage t={t} bolt={bolt}
       overlay={
         <>
-          {mode === "hook" && <Chip t={t} at={-60} text="OCTOBER 2015 · NEAR CROOKED ISLAND" top={200} size={42} color="#ffd84a" border="rgba(255,216,74,0.6)" />}
-          {mode === "hook" && <Chip t={t} at={Math.min(e("Faro's"), 4)} text="EL FARO · CARGO SHIP" top={290} size={52} />}
+          {mode === "hook" && <Chip t={t} at={-60} text="OCT 2015 · BAHAMAS" top={200} size={48} color="#ffd84a" border="rgba(255,216,74,0.6)" />}
+          {mode === "hook" && <Chip t={t} at={-60} text="EL FARO · CARGO SHIP" top={290} size={52} />}
           {mode === "hook" && t >= e("Hurricane") && t < e("coming") && <Chip t={t} at={e("Hurricane")} text="HURRICANE JOAQUIN" top={400} left={300} size={48} color={INK} border={RED} />}
           {mode === "hook" && t >= e("coming") && <Screen t={t} k={cue(t, e("coming"), 10)} y={480} />}
-          {mode === "why" && t < e("ship") && <Screen t={t} k={1} y={480} />}
+          {mode === "why" && t < e("sailing") && <Screen t={t} k={1 - cue(t, e("ship"), 14)} y={480} />}
           {mode === "why" && <Chip t={t} at={e("sailing")} text="STILL HEADING IN" top={400} size={52} color={AMBER} />}
           {mode === "course" && <Chip t={t} at={e("captain")} text="COURSE HELD" top={260} size={56} color={AMBER} />}
           {mode === "course" && t >= e("weather") && t < e("sea") && <Screen t={t} k={cue(t, e("weather"), 10)} lag={cue(t, e("weather") + 8, 16)} y={420} />}
@@ -95,12 +97,22 @@ const Storm: React.FC<SceneProps> = (p) => {
       {(mode === "why" || mode === "loop") && <CourseLine k={mode === "why" ? cue(t, e("sailing"), 24) : 1} t={t} />}
       {mode === "course" && <CourseLine k={cue(t, e("direct"), 20)} t={t} />}
       {/* green water over the deck and spray off the side when a wave hits */}
-      {slam > 0 ? Array.from({ length: 18 }, (_, i) => (
+      {slam > 0 && mode !== "sink" ? Array.from({ length: 18 }, (_, i) => (
         <mesh key={i} position={[-L * 0.4 + i * L * 0.045, TOP + 0.15 + slam * (0.5 + 0.6 * Math.sin(i * 1.7)), -0.9 + slam * 0.6 * Math.cos(i)]}>
-          <sphereGeometry args={[0.18 + 0.1 * (i % 3), 8, 6]} />
-          <meshStandardMaterial color="#e8f0f4" transparent opacity={0.75 * slam} roughness={0.6} />
+          <sphereGeometry args={[0.08 + 0.05 * (i % 3), 8, 6]} />
+          <meshStandardMaterial color="#e8f0f4" transparent opacity={0.45 * slam} roughness={0.6} />
         </mesh>
       )) : null}
+      {/* foam spreading over the place the ship goes under */}
+      {mode === "sink" && t > e("give") ? Array.from({ length: 22 }, (_, i) => {
+        const a = i * 2.4, r = (0.4 + (i % 5) * 0.7) * (0.4 + 0.6 * cue(t, e("give"), 40));
+        return (
+          <mesh key={`f${i}`} position={[Math.cos(a) * r * 2.2, 0.22, Math.sin(a) * r * 0.8]} rotation-x={-Math.PI / 2}>
+            <circleGeometry args={[0.35 + 0.15 * (i % 3), 14]} />
+            <meshBasicMaterial color="#e6eef2" transparent opacity={0.55 * cue(t, e("give"), 12)} />
+          </mesh>
+        );
+      }) : null}
       {/* the bridge's own glow at the bow */}
       <pointLight position={[L * 0.3, TOP + 0.6, -0.8]} intensity={mode === "sink" ? 0 : 2.2} distance={4} color="#ffd59a" />
     </StormStage>

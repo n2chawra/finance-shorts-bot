@@ -271,7 +271,7 @@ export const Screen: React.FC<{ t: number; k: number; lag?: number; x?: number; 
           <circle cx={150} cy={300} r={14} fill="#ffffff" />
         </svg>
       </div>
-      <div style={{ marginTop: 10, textAlign: "center", fontFamily: MONO, fontWeight: 700, fontSize: 44, letterSpacing: 3, color: INK }}>BRIDGE · WEATHER</div>
+      <div style={{ marginTop: 10, textAlign: "center" }}><span style={{ fontFamily: MONO, fontWeight: 700, fontSize: 44, letterSpacing: 3, color: INK, background: PANEL, padding: "6px 18px" }}>BRIDGE · WEATHER</span></div>
     </div>
   );
 };
