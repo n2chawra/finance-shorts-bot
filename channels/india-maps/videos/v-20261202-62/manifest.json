@@ -1,0 +1,356 @@
+{
+  "id": "v-20261202-62",
+  "createdAt": "2026-12-02T02:23:56.075105+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "Greenland looks bigger than India on the school map, but India is about one and a half Greenlands",
+    "category": "india-and-world",
+    "reach": "local",
+    "reach_reason": {
+      "kind": "demand"
+    },
+    "feed_id": "2026-12-02-greenland-vs-india",
+    "map_answer": "on the school's Mercator wall map Greenland at the top is drawn far bigger than India; lifted off at true scale and laid on India's official map it covers only part of India"
+  },
+  "title": "School ke map mein Greenland itna bada kyun? 🌍",
+  "description": "School ke map par Greenland Bharat se bada kyun dikhta hai? Asli size mein Greenland ko Bharat par rakh kar dekhiye.\nSources: Wikipedia, Britannica (Jan 2026).\nनक्शे सरल किए गए हैं; भारत की सीमाएँ भारत के आधिकारिक नक्शे के अनुसार। Maps simplified; India's borders as on India's official map. Facts from the sources named in the description.",
+  "hashtags": [
+    "#Shorts",
+    "#IndiaMap",
+    "#Greenland",
+    "#MapProjection",
+    "#Geography"
+  ],
+  "hookStyle": "myth",
+  "cta": "Aap Greenland bada samajhte the ya Bharat? Comment",
+  "seed": 32871,
+  "style": {
+    "palette": "forest",
+    "genre": "tanpura",
+    "key": "G",
+    "bpm": 108,
+    "look": {
+      "stage": "space",
+      "header": "chalk",
+      "holder": "phone",
+      "entrance": "drop"
+    },
+    "voice": "hm_omega",
+    "arms": {
+      "length": "25-50",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "hm_omega",
+    "base_speed": 1.5,
+    "cast": {
+      "narrator": "hm_omega",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "स्कूल के मैप पर ग्रीनलैंड भारत से बड़ा क्यों दिखता है?",
+        "start": 0.4,
+        "seconds": 3.54,
+        "window": 4.3,
+        "fill": 0.823
+      },
+      {
+        "scene": "india",
+        "text": "भारत का एरिया है 32,87,263 km²। ये पूरा केसरिया हिस्सा।",
+        "start": 4.6,
+        "seconds": 5.14,
+        "window": 5.8,
+        "fill": 0.886
+      },
+      {
+        "scene": "greenland",
+        "text": "और ग्रीनलैंड? सिर्फ़ 21,66,086 km²। तो मैप पर इतना बड़ा क्यों?",
+        "start": 10.4,
+        "seconds": 5.08,
+        "window": 5.7,
+        "fill": 0.891
+      },
+      {
+        "scene": "stretch",
+        "text": "क्योंकि ये मैप गोल धरती को सपाट फैलाता है, और ऊपर की ज़मीन खिंचकर बड़ी हो जाती है।",
+        "start": 16.1,
+        "seconds": 4.29,
+        "window": 4.97,
+        "fill": 0.863
+      },
+      {
+        "scene": "lift",
+        "text": "अब ग्रीनलैंड को उठाकर, असली साइज़ में भारत पर रखिए।",
+        "start": 21.07,
+        "seconds": 2.67,
+        "window": 3.33,
+        "fill": 0.802
+      },
+      {
+        "scene": "payoff",
+        "text": "ग्रीनलैंड, भारत का बस 66% है। चारों तरफ़ भारत बचा रहता है।",
+        "start": 24.4,
+        "seconds": 3.74,
+        "window": 4.4,
+        "fill": 0.85
+      },
+      {
+        "scene": "loop",
+        "text": "आप ग्रीनलैंड बड़ा समझते थे या भारत? कमेंट कीजिए। और सोचिए,",
+        "start": 28.8,
+        "seconds": 3.24,
+        "window": 3.9,
+        "fill": 0.831
+      }
+    ]
+  },
+  "durationSec": 33,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.3,
+    "lufs": -14.0,
+    "music_under_voice_db": 32.6,
+    "sfx_under_voice_db": 13.9
+  },
+  "experiments": {
+    "im-claim-hook": "on"
+  },
+  "heard": {
+    "hookVoice": "hm_omega",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "India 3,287,263 km2 confirmed on its url (Wikipedia Geography of India, text + infobox); Greenland 2,166,086 km2 (incl. ice sheet): britannica.com/place/Greenland 403, confirmed by search on Britannica's own facts and summary pages (2,166,086 sq km); 66% matches; Mercator inflating Greenland vs equatorial India confirmed (NPR 2026-01-07 in search, Mental Floss, Wikipedia); no advice, respectful, official map, disclaimer ends description. Note: Britannica gives 836,326 sq mi, not the feed's 836,330 (not shown)."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 2: the stretch beat now shows a real-outline globe with ग्रीनलैंड and भारत tagged, which unrolls into the wall map, and Greenland's real outline balloons under the arrows while India stays the same; it reads on mute. Hook, India and Greenland figures, the 66% true-size payoff and the loop all hold.",
+        "[minor] 0:16-0:18 the globe's top quarter is an empty dark cap (the map stops below the Arctic, so Greenland's top is cut flat until the Mercator crossfade)",
+        "[minor] 0:13 Greenland area board counts up in international grouping (2,033,708) before landing on lakh grouping (21,66,086)",
+        "[minor] 0:13-0:15 top half of the Greenland beat is empty light-blue sea",
+        "[minor] thumbnail has two blurred pill shapes at the top; mean audio -16.3 dB, about 2 dB over the -18 target",
+        "fingerprint: 1c50a785c00793f1.3812a9615e4256cc"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-02T02:01:16.579874+00:00",
+      "finishedAt": "2026-12-02T02:01:16.579874+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-02T02:01:42.732609+00:00",
+      "finishedAt": "2026-12-02T02:01:42.732609+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-02T02:02:18.186272+00:00",
+      "finishedAt": "2026-12-02T02:02:18.186272+00:00",
+      "notes": [
+        "India 3,287,263 km2 confirmed on its url (Wikipedia Geography of India, text + infobox); Greenland 2,166,086 km2 (incl. ice sheet): britannica.com/place/Greenland 403, confirmed by search on Britannica's own facts and summary pages (2,166,086 sq km); 66% matches; Mercator inflating Greenland vs equatorial India confirmed (NPR 2026-01-07 in search, Mental Floss, Wikipedia); no advice, respectful, official map, disclaimer ends description. Note: Britannica gives 836,326 sq mi, not the feed's 836,330 (not shown)."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-02T02:04:39.468988+00:00",
+      "finishedAt": "2026-12-02T02:05:57.518384+00:00",
+      "notes": [
+        "fingerprint: ab4151038a3ddc02.46fc161efbafdb94",
+        "3.8 s with nothing new on screen in beat 'india' (at most 1.8 s): add an action on the phrase being said there",
+        "4 of 8 stills are mostly empty background (at 5 s, 10 s, 15 s, 20 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the turn starts at 46% of the video; between 50% and 85%",
+        "warning: beat 'greenland' runs 5.7 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-02T02:06:35.989658+00:00",
+      "finishedAt": "2026-12-02T02:06:35.989658+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-02T02:07:20.018972+00:00",
+      "finishedAt": "2026-12-02T02:08:29.169946+00:00",
+      "notes": [
+        "fingerprint: 647b4dc002567748.4f60d543cbbe87c9",
+        "3.7 s with nothing new on screen in beat 'india' (at most 1.8 s): add an action on the phrase being said there",
+        "3 of 8 stills are mostly empty background (at 5 s, 10 s, 25 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the turn starts at 48% of the video; between 50% and 85%",
+        "warning: beat 'india' runs 5.8 s with 3.7 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "warning: beat 'greenland' runs 5.7 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-02T02:09:39.609759+00:00",
+      "finishedAt": "2026-12-02T02:10:44.923537+00:00",
+      "notes": [
+        "fingerprint: 3ea66ebc87fb9edd.deb94772ead8c3d3",
+        "3.1 s with nothing new on screen in beat 'greenland' (at most 1.8 s): add an action on the phrase being said there",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the turn starts at 48% of the video; between 50% and 85%",
+        "warning: beat 'india' runs 5.8 s with 3.7 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "warning: beat 'greenland' runs 5.7 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-02T02:11:37.186872+00:00",
+      "finishedAt": "2026-12-02T02:12:43.845688+00:00",
+      "notes": [
+        "fingerprint: e14ec8939d4b18da.87611c734b0eef7f",
+        "33 s, forest/tanpura (preview only)",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the turn starts at 48% of the video; between 50% and 85%",
+        "warning: beat 'india' runs 5.8 s with 3.7 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "warning: beat 'greenland' runs 5.7 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-02T02:13:43.309544+00:00",
+      "finishedAt": "2026-12-02T02:14:48.474578+00:00",
+      "notes": [
+        "fingerprint: e14ec8939d4b18da.1a383dd2f9020f8f",
+        "33 s, forest/tanpura (preview only)",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the turn starts at 48% of the video; between 50% and 85%",
+        "warning: beat 'india' runs 5.8 s with 3.7 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "warning: beat 'greenland' runs 5.7 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-02T02:17:11.162848+00:00",
+      "finishedAt": "2026-12-02T02:17:11.162848+00:00",
+      "notes": [
+        "[script] 0:16-0:21 stretch beat (Stretch.tsx), the explanation of the whole video, is drawn as blank blobs: at 0:17 the globe is a plain blue disc with an unlabelled white oval (meant to be Greenland), a beige blob and an orange blob (India), no coastlines and no tags; at 0:19-0:21 the flat map is an empty blue grid with a white lens shape under the arrows. With the sound off nobody can tell it is Greenland being stretched (qa rule 14: a named thing as a blank slab in the first 20 s; rule 6b: clearly emptier than v-20261125-61/v-20261126-61). Fix: draw the globe with real country outlines (orthographic world, Greenland white with its ग्रीनलैंड tag, India saffron with भारत), and peel it onto the same Mercator wall-map style used in the hook so Greenland's real outline visibly widens as the top rows stretch.",
+        "[minor] 0:13 Greenland area board counts up with international grouping (2,033,708) and only lands on lakh grouping (21,66,086); kit countText should use the lakh format on INR/hi channels",
+        "[minor] 0:13-0:15 the top half of the Greenland beat is empty light-blue sea",
+        "[minor] 0:00 the pointer tip and भारत tag sit over Turkey/Iran, a little off India; fine once it swings",
+        "[minor] thumbnail has two blurred pill shapes at the top that read as smudges; mean audio -16.3 dB, about 2 dB louder than the -18 target"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-02T02:18:45.362683+00:00",
+      "finishedAt": "2026-12-02T02:19:51.000459+00:00",
+      "notes": [
+        "fingerprint: 1c50a785c00793f1.3812a9615e4256cc",
+        "33 s, forest/tanpura (preview only)",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the turn starts at 48% of the video; between 50% and 85%",
+        "warning: beat 'india' runs 5.8 s with 3.7 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "warning: beat 'greenland' runs 5.7 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-02T02:20:31.365454+00:00",
+      "finishedAt": "2026-12-02T02:20:31.365454+00:00",
+      "notes": [
+        "Round 2: the stretch beat now shows a real-outline globe with ग्रीनलैंड and भारत tagged, which unrolls into the wall map, and Greenland's real outline balloons under the arrows while India stays the same; it reads on mute. Hook, India and Greenland figures, the 66% true-size payoff and the loop all hold.",
+        "[minor] 0:16-0:18 the globe's top quarter is an empty dark cap (the map stops below the Arctic, so Greenland's top is cut flat until the Mercator crossfade)",
+        "[minor] 0:13 Greenland area board counts up in international grouping (2,033,708) before landing on lakh grouping (21,66,086)",
+        "[minor] 0:13-0:15 top half of the Greenland beat is empty light-blue sea",
+        "[minor] thumbnail has two blurred pill shapes at the top; mean audio -16.3 dB, about 2 dB over the -18 target",
+        "fingerprint: 1c50a785c00793f1.3812a9615e4256cc"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-02T02:20:39.942249+00:00",
+      "finishedAt": "2026-12-02T02:23:50.288765+00:00",
+      "notes": [
+        "33 s, forest/tanpura, peak -1.0 dB, mean -16.3 dB",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the turn starts at 48% of the video; between 50% and 85%",
+        "warning: beat 'india' runs 5.8 s with 3.7 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "warning: beat 'greenland' runs 5.7 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-02T02:23:56.075454+00:00",
+      "finishedAt": "2026-12-02T02:23:56.075454+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261202-62",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261202-62"
+  }
+}
