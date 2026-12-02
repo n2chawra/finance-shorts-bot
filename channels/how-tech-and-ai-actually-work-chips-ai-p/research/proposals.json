@@ -106,6 +106,44 @@
    "route": "experiment",
    "priority": "normal",
    "note1201": "2026-12-01 improver: already on cycle/backlog.json as a challenger; it runs when its kind comes up (tech-title-how-it-works is running)."
+  },
+  {
+   "id": "tech-credit-author-doubled",
+   "date": "2026-12-03",
+   "area": "pipeline",
+   "title": "Photo credit prints the author twice ('Unknown authorUnknown author')",
+   "change": "In generator/images.py _entry(), Commons' Artist field can hold the same text twice in nested HTML (e.g. a 'Unknown author' span inside a link with the same text), and _text() joins them. Collapse an exact doubled string (s[:len(s)//2]==s[len(s)//2:] when len is even) or take the first text node, then fix the existing credits.json entry for 'File:Michael Faraday sitting crop.jpg'. Add a test with that Artist HTML.",
+   "evidence": [
+    "channels/how-tech-and-ai-actually-work-chips-ai-p/videos/v-20261130-22/manifest.json (description: 'Photo: Unknown authorUnknown author, Public domain, via Wikimedia Commons')",
+    "generator/images.py:85"
+   ],
+   "expectedEffect": "Correct photo credits in every description (a licence requirement for CC BY files).",
+   "confidence": "high",
+   "effort": "S",
+   "risk": "none",
+   "metric": "qa_failures",
+   "status": "new",
+   "route": "adopt",
+   "priority": "normal"
+  },
+  {
+   "id": "tech-sources-line-date",
+   "date": "2026-12-03",
+   "area": "pipeline",
+   "title": "Description 'Sources: X (Mon YYYY)' shows the event's date, not the source's",
+   "change": "The planner writes the description's Sources line by hand and takes the month from a fact's as_of, which for a fixed historical fact is the event: v-20261130-22 says 'Sources: US Energy Information Administration (Sep 1831)', v-20261128-21 'IEEE ... (Jan 1995)'. Build the line in code at ship (or in check-plan) from script.facts: source names, and a month only from facts that are not `fixed`; for all-fixed facts no date. Also stop the planner typing photo credits in the description (v-20261202-22 has 'Photo: Masahiro Hara (Wikimedia Commons)' next to the proper credit line that with_credits adds). generator/prompts/planner.md is the place, plus a check-plan rule if cheap.",
+   "evidence": [
+    "channels/how-tech-and-ai-actually-work-chips-ai-p/videos/v-20261130-22/plan.json",
+    "channels/how-tech-and-ai-actually-work-chips-ai-p/videos/v-20261202-22/manifest.json"
+   ],
+   "expectedEffect": "No description that dates a US agency page to 1831; one correct credit line per photo. Expert viewers read descriptions.",
+   "confidence": "high",
+   "effort": "S",
+   "risk": "low",
+   "metric": "qa_failures",
+   "status": "new",
+   "route": "adopt",
+   "priority": "normal"
   }
  ]
 }
