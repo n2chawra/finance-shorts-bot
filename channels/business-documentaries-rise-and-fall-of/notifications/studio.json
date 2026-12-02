@@ -1,11 +1,18 @@
 {
   "notifications": [
     {
+      "key": "studio-buffett-test-compare",
+      "severity": "info",
+      "title": "Buffett long video shipped: run Test & Compare on its 3 thumbnails",
+      "detail": "L-20261202-32 'Warren Buffett Has Died. How He Built Berkshire From a Dying Mill' is queued. Thumbnail A is picked; QA would click B ('$22M to $27B, PATIENCE PAID'). YouTube's Test & Compare has no API.",
+      "fix": "1. After it publishes, open it in YouTube Studio. 2. Thumbnail -> Test & compare. 3. Upload thumbnail.png, thumbnail-b.png and thumbnail-c.png from channels/business-documentaries-rise-and-fall-of/videos/L-20261202-32/."
+    },
+    {
       "key": "studio-nokia-interrupted",
-      "severity": "warning",
-      "title": "Nokia long video (L-20261202-31) stopped before QA and render",
-      "detail": "The Studio run for Craze & Crash on 2 Dec was stopped from outside part-way (the fact-review subagent and background renders were killed). The script passed the number check and lint, and all 12 fact-review notes were fixed, but it still needs the fact re-review, QA on the stills, the full render (20-40 min) and ship. Nothing was shipped. This week has 1 of 3 long videos.",
-      "fix": "1. Open the 2 Dec Studio session for Craze & Crash and say 'resume', while its container is alive; it continues from the fact re-review. 2. Otherwise the next Studio run (Wed) makes a fresh long video; the Nokia facts added today are already in the feed."
+      "severity": "info",
+      "title": "Nokia long video (L-20261202-31) left unfinished",
+      "detail": "Its script passed lint and its fact-review fixes are done, but it never had QA or a full render. Its work is saved on the branch claude/bizdoc-studio-e2hsqy (never merged).",
+      "fix": "1. Nothing needed: the next Studio run picks the best feed topic again (Nokia is still usable_now). 2. To finish this exact script instead, ask a session to resume L-20261202-31 from that branch."
     }
   ]
 }
