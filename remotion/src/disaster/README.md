@@ -49,7 +49,7 @@ HTML over the frame:
 | piece | props |
 |---|---|
 | `HonestyTag` | `tag`: reconstruction / reported / principle / paused / speed (channel.json `honestyTags`) or own text; top-left mono, fine print |
-| `ReportPage` | doc `DocumentProp` props (`lines`/`hi`/`phrase` or `src`/`box`, `focusAt`, `hiAt`, `underAt`) + `agency`, `report`, `page`, `date` (ISO), `kind`, `chips` (false: no page and date chips, for Shorts) |
+| `ReportPage` | doc `DocumentProp` props (`lines`/`hi`/`phrase` or `src`/`box`, `focusAt`, `hiAt`, `underAt`) + `agency`, `report`, `page`, `date` (ISO), `kind`, `chips` (false: no page and date chips, for Shorts), `credit` (false: no source credit at the page foot) |
 | `CauseBoard` | `title`, `causes` [{label, detail, at, verdict cause/factor/ruled out}]: each stamped on its word |
 
 ## Test reel
