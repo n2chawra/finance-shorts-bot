@@ -1,0 +1,835 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 30517,
+ "story": "product_craze_short",
+ "shape": "reveal",
+ "currency": "USD",
+ "style": {
+  "palette": "ember",
+  "genre": "dossier",
+  "key": "A",
+  "bpm": 78
+ },
+ "arms": {
+  "length": "30-55",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "shock_number",
+ "cta": "Would you have paid for a Pet Rock? Comment",
+ "feed_id": "2026-12-02-pet-rock-box-short",
+ "facts": [
+  {
+   "label": "Pet Rock's price",
+   "value": 3.95,
+   "unit": "money",
+   "currency": "USD",
+   "as_of": "1975-12-31",
+   "source": "NBC News",
+   "url": "https://www.nbcnews.com/business/consumer/pet-rock-creator-gary-dahl-dies-n333931",
+   "fixed": true
+  },
+  {
+   "label": "Pet Rocks Dahl estimated he sold by the time the fad fizzled",
+   "value": 1.5,
+   "unit": "count_million",
+   "as_of": "2015-03-31",
+   "source": "NBC News",
+   "url": "https://www.nbcnews.com/business/consumer/pet-rock-creator-gary-dahl-dies-n333931",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.5,
+  "words": "Just a *rock*?",
+  "angle": "reveal"
+ },
+ "narrator": "am_fenrir",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "The Pet Rock sold for {fact1}.",
+   "events": {
+    "pet": {
+     "word": "Pet"
+    },
+    "rock": {
+     "word": "Rock"
+    },
+    "sold": {
+     "word": "sold"
+    }
+   },
+   "params": {
+    "place": [
+     "a shop's price list"
+    ],
+    "things": [
+     "price list",
+     "highlighter",
+     "source chip"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "rock",
+      "size": "wide"
+     },
+     {
+      "at": "sold",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pet",
+      "what": "the highlighter swipes the price line"
+     },
+     {
+      "at": "rock",
+      "what": "the page tilts toward the camera"
+     },
+     {
+      "at": "sold",
+      "what": "the page pushes to the price"
+     }
+    ],
+    "fig": {
+     "price": "{fact1}"
+    },
+    "layers": [
+     {
+      "kind": "document",
+      "header": {
+       "form": "Report",
+       "company": "NBC News",
+       "title": "The Pet Rock"
+      },
+      "lines": [
+       "Gary Dahl's Pet Rock was a plain stone",
+       "in a cardboard box with air holes",
+       "and a care manual. It sold for",
+       "{fact1}"
+      ],
+      "hi": 3,
+      "phrase": "{fact1}",
+      "markAt": "pet",
+      "pushAt": "pet",
+      "source": {
+       "form": "REPORT",
+       "text": "NBC News",
+       "date": "2015-03-31"
+      },
+      "tilt": -2,
+      "push": 1.4
+     }
+    ],
+    "overlays": []
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "box",
+   "role": "promise",
+   "say": "Inside the box was one plain stone, with air holes so it could breathe, and straw to sleep on. So who would pay for a rock?",
+   "events": {
+    "inside": {
+     "word": "Inside"
+    },
+    "stone": {
+     "word": "stone"
+    },
+    "holes": {
+     "word": "holes"
+    },
+    "straw": {
+     "word": "straw"
+    },
+    "pay": {
+     "word": "pay"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "pay",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "a plain stone on a lace cloth",
+     "the Pet Rock's cardboard carry box"
+    ],
+    "things": [
+     "the plain stone",
+     "Pet Rock box",
+     "air holes"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "holes",
+      "size": "wide"
+     },
+     {
+      "at": "straw",
+      "size": "close"
+     },
+     {
+      "at": "pay",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "inside",
+      "what": "split: the plain stone side"
+     },
+     {
+      "at": "holes",
+      "what": "the box side with its air holes"
+     },
+     {
+      "at": "straw",
+      "what": "the camera closes on the box"
+     },
+     {
+      "at": "pay",
+      "what": "a stamp: FOR SALE"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "split",
+      "left": {
+       "name": "The stone",
+       "src": "media/business-documentaries-rise-and-fall-of/commons-photo-pet-rock-2003-1293dfb2.jpg",
+       "fit": "cover"
+      },
+      "right": {
+       "name": "The box",
+       "src": "media/business-documentaries-rise-and-fall-of/commons-photo-petrock-box-35e39d63.jpg",
+       "fit": "cover"
+      },
+      "leftAt": "inside",
+      "rightAt": "holes"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "stamp",
+      "text": "For sale",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.32
+      ],
+      "tilt": -6,
+      "at": "pay"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "maker",
+   "role": "build",
+   "say": "Gary Dahl, an advertising copywriter in Los Gatos, California, dreamed it up.",
+   "events": {
+    "gary": {
+     "word": "Gary"
+    },
+    "copywriter": {
+     "word": "copywriter"
+    },
+    "los": {
+     "word": "Los"
+    },
+    "dreamed": {
+     "word": "dreamed"
+    }
+   },
+   "params": {
+    "place": [
+     "a shopping street in Los Gatos, California"
+    ],
+    "things": [
+     "Los Gatos storefronts",
+     "name card"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "copywriter",
+      "size": "medium"
+     },
+     {
+      "at": "dreamed",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "gary",
+      "what": "a lower third: Gary Dahl"
+     },
+     {
+      "at": "los",
+      "what": "a place label: Los Gatos"
+     },
+     {
+      "at": "dreamed",
+      "what": "the street pushes in"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-storefront-los-gatos-california-b5e5d895.jpg",
+      "focus": [
+       0.5,
+       0.35
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "warm",
+      "pushAt": "dreamed"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "lowerThird",
+      "name": "Gary Dahl",
+      "role": "advertising copywriter",
+      "at": "gary",
+      "out": "los"
+     },
+     {
+      "kind": "label",
+      "text": "Los Gatos, California",
+      "sub": "where it began",
+      "at": "los"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "manual",
+   "role": "build",
+   "say": "Each one came with an instruction manual, on how to care for your new pet.",
+   "events": {
+    "instruction": {
+     "word": "instruction"
+    },
+    "care": {
+     "word": "care"
+    },
+    "pet": {
+     "word": "pet"
+    }
+   },
+   "params": {
+    "place": [
+     "a living room shelf of pet rocks"
+    ],
+    "things": [
+     "pet rocks on a toy sofa",
+     "care manual"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "care",
+      "size": "close"
+     },
+     {
+      "at": "pet",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "instruction",
+      "what": "a label: a care manual"
+     },
+     {
+      "at": "care",
+      "what": "the photo pushes to the rocks"
+     },
+     {
+      "at": "pet",
+      "what": "a label: your new pet"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-pet-rock-d6011270.jpg",
+      "focus": [
+       0.4,
+       0.45
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "warm"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "A care manual",
+      "sub": "in every box",
+      "at": "instruction",
+      "out": "pet"
+     },
+     {
+      "kind": "label",
+      "text": "Your new pet",
+      "at": "pet"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "joke",
+   "role": "build",
+   "say": "The rock was the cheap part. So what did people really pay for? The joke.",
+   "events": {
+    "rock": {
+     "word": "rock"
+    },
+    "cheap": {
+     "word": "cheap"
+    },
+    "paid": {
+     "word": "pay"
+    },
+    "joke": {
+     "word": "joke"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "joke",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "a case of sample rocks",
+     "a shop till",
+     "a park bench"
+    ],
+    "things": [
+     "rock samples",
+     "cash register",
+     "a rock on a bench"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "paid",
+      "size": "close"
+     },
+     {
+      "at": "joke",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "cheap",
+      "what": "a stamp: THE CHEAP PART"
+     },
+     {
+      "at": "paid",
+      "what": "the till print lands"
+     },
+     {
+      "at": "joke",
+      "what": "the rock on a bench lands"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "montage",
+      "mode": "punch",
+      "grade": "doc",
+      "items": [
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-rock-collection-hg-40867863.jpg",
+        "focus": [
+         0.5,
+         0.7
+        ]
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-old-cash-register-66703bcb.jpg",
+        "focus": [
+         0.4,
+         0.5
+        ],
+        "at": "paid"
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-pet-rock-6011808275-d35b7f15.jpg",
+        "focus": [
+         0.55,
+         0.6
+        ],
+        "at": "joke"
+       }
+      ]
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "stamp",
+      "text": "The cheap part",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.3
+      ],
+      "tilt": -5,
+      "at": "cheap",
+      "out": "paid"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "turn",
+   "role": "turn",
+   "say": "And a joke wears off. Almost as fast as it took off, the whole fad fizzled out.",
+   "events": {
+    "wears": {
+     "word": "wears"
+    },
+    "fast": {
+     "word": "fast"
+    },
+    "fad": {
+     "word": "fad"
+    },
+    "fizzled": {
+     "word": "fizzled"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "fizzled",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "presents under a Christmas tree",
+     "a pebble beach in winter light"
+    ],
+    "things": [
+     "wrapped presents",
+     "Christmas tree"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "fast",
+      "size": "wide"
+     },
+     {
+      "at": "fizzled",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "wears",
+      "what": "the picture cools"
+     },
+     {
+      "at": "fad",
+      "what": "a label: the fad"
+     },
+     {
+      "at": "fizzled",
+      "what": "a stamp: FIZZLED"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-christmas-presents-under-the-tree-11483513325-f9a5a5d5.jpg",
+      "focus": [
+       0.5,
+       0.7
+      ],
+      "move": "pull",
+      "amount": 0.12,
+      "grade": "cold",
+      "out": "fizzled"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-pebbles-useless-bay-sunlight-beach-whidbey-mar23-d02a1612.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "cold",
+      "at": "fizzled"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "The fad",
+      "sub": "almost as fast",
+      "at": "fad",
+      "out": "fizzled"
+     },
+     {
+      "kind": "stamp",
+      "text": "Fizzled",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.3
+      ],
+      "tilt": -7,
+      "at": "fizzled"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "By his own count, Dahl had sold {fact2} of them by then, every one a plain stone in a box, on a bed of straw.",
+   "events": {
+    "count": {
+     "word": "count"
+    },
+    "dahl": {
+     "word": "Dahl"
+    },
+    "sold": {
+     "word": "sold"
+    },
+    "stone": {
+     "word": "stone"
+    },
+    "straw": {
+     "word": "straw"
+    },
+    "every": {
+     "word": "every"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "sold",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "a beach of plain pebbles"
+    ],
+    "things": [
+     "pebbles",
+     "poster figure"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "sold",
+      "size": "close"
+     },
+     {
+      "at": "straw",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sold",
+      "what": "the poster's figure lands"
+     },
+     {
+      "at": "every",
+      "what": "the poster's subline lands"
+     },
+     {
+      "at": "stone",
+      "what": "the photo keeps pushing"
+     },
+     {
+      "at": "straw",
+      "what": "the subline settles"
+     }
+    ],
+    "fig": {
+     "sold": "{fact2}"
+    },
+    "layers": [
+     {
+      "kind": "poster",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-pebbles-in-rethymno-s-beach-0bb31a1b.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "title": "Pet Rocks sold",
+      "figure": "sold",
+      "sub": "by Gary Dahl's own count",
+      "on": "sold"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "say": "Joke or genius? Pick up any stone outside your door. That's what a Pet Rock was, for {fact1}.",
+   "events": {
+    "genius": {
+     "word": "genius"
+    },
+    "stone": {
+     "word": "stone"
+    },
+    "door": {
+     "word": "door"
+    },
+    "was": {
+     "word": "was"
+    }
+   },
+   "params": {
+    "place": [
+     "a stone in someone's hand outdoors"
+    ],
+    "things": [
+     "a stone in a hand"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "stone",
+      "size": "close"
+     },
+     {
+      "at": "was",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "genius",
+      "what": "a label: joke or genius?"
+     },
+     {
+      "at": "stone",
+      "what": "an arrow to the stone"
+     },
+     {
+      "at": "was",
+      "what": "a label: Pet Rock"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-stone-in-hand-unsplash-f519c8f9.jpg",
+      "focus": [
+       0.55,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Joke or genius?",
+      "at": "genius",
+      "out": "stone"
+     },
+     {
+      "kind": "arrow",
+      "from": [
+       0.3,
+       0.2
+      ],
+      "to": [
+       0.5,
+       0.38
+      ],
+      "label": "Any stone",
+      "at": "stone",
+      "out": "was"
+     },
+     {
+      "kind": "label",
+      "text": "Pet Rock",
+      "sub": "for {fact1}",
+      "at": "was"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  }
+ ]
+}
