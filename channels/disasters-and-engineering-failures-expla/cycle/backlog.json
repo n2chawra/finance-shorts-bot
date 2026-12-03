@@ -129,13 +129,13 @@
    "why": "Titan v-20261125-41 lost 16.4% at 48.5 s inside its 7 s loop beat ('The company or the rules: who should have stopped Titan? Full story on our channel…'); end holds 0.15 (Titan), 0.29 (Kobe), 0.31 (Tacoma). The ending is the champion recipe, so this is a test, not a lesson; dd-end-on-fact tests what the ending says, this tests its length."
   },
   {
-   "id": "dd-wide-to-medium",
-   "kind": "look",
-   "area": "camera",
-   "metric": "heldAfterHook",
-   "from": "auditor 2026-11-30",
-   "test": "the reconstruction's wide establishing shots become medium shots on the part that fails (the valve, the wing, the bolt), the wide view kept to under 1.5 s, against the champion's held wide shots",
-   "why": "Picture tally of 29 Nov (7 Shorts of the last 21 days): the wide shot without a figure lost 16.8 points a drop (3 drops in 3 Shorts), the only picture kind seen in 3 or more Shorts."
+   "id": "dd-stakes-first-hook-2",
+   "kind": "first-second",
+   "area": "hook",
+   "metric": "stayed",
+   "from": "improver 2026-12-03 (cycle 1 guard revert)",
+   "test": "the first spoken sentence pairs the small cause with what it led to, the toll once and plainly, against the question-first hook (as cycle 1)",
+   "why": "Cycle 1 was reverted by the QA-failure guard with no Shorts measured (0 a side); its three failed attempts failed on payoff pictures and a crowded topic, not on the hook. The owner asked for this hook (22 Nov)."
   }
  ],
  "history": [
@@ -146,13 +146,33 @@
    "metric": "stayed",
    "from": "research 2026-11-23 (owner note 22 Nov)",
    "test": "the Short's first spoken sentence pairs the small cause with its scale ('One stuck rudder. Two minutes. A riverboat on its side.' / 'A fuel handle behind his shoulder. One small plane, into the sea.'), the toll stated once and plainly when the story has one, against the champion's question-first hook that keeps the toll out of the first line",
-   "why": "Owner note on L-20261121-42 (22 Nov): the hook should say a small issue led to this many deaths, to make people curious about the rest. The breakouts agree: Inside Decoded's 1.91M Short opens 'In about a minute, a jet fell more than 26,000 feet' (subject at 0 s, figure spoken at 1 s); Athena_Explains' 7.4M names the 167 saved at 1 s; World explained's 2.56M puts the 27,000-ft fall in the title. Our two Shorts open on a plain question (v-20261121-42, 167 views so far) and a rudder line. An owner note asking to change the recipe goes to the top of its kind. The payoff figure still waits for the payoff: the hook gives the scale, not the reason. Judged on stayed to watch, from 8 Shorts a side",
+   "why": "QA/fact failures 60% with the change vs 0% without (3 of 5 on-side attempts failed, 0 of 6 off); the failures were payoff pictures and a crowded topic, not the hook (re-queued as dd-stakes-first-hook-2)",
    "cycle": 1,
    "started": "2026-11-29",
+   "verdict": "revert",
+   "closed": "2026-12-03"
+  },
+  {
+   "id": "dd-wide-to-medium",
+   "kind": "look",
+   "area": "camera",
+   "metric": "heldAfterHook",
+   "from": "auditor 2026-11-30",
+   "test": "the reconstruction's wide establishing shots become medium shots on the part that fails (the valve, the wing, the bolt), the wide view kept to under 1.5 s, against the champion's held wide shots",
+   "why": "Picture tally of 29 Nov (7 Shorts of the last 21 days): the wide shot without a figure lost 16.8 points a drop (3 drops in 3 Shorts), the only picture kind seen in 3 or more Shorts.",
+   "cycle": 2,
+   "started": "2026-12-03",
    "verdict": null
   }
  ],
- "stayedByCycle": [],
- "running": "dd-stakes-first-hook",
- "cycle": 1
+ "stayedByCycle": [
+  {
+   "cycle": 1,
+   "champion": null,
+   "challenger": null,
+   "verdict": "revert"
+  }
+ ],
+ "running": "dd-wide-to-medium",
+ "cycle": 2
 }

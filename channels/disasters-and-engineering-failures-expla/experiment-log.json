@@ -28,7 +28,7 @@
       "id": "dd-stakes-first-hook",
       "area": "hook",
       "format": "short",
-      "status": "running",
+      "status": "reverted",
       "startedAt": "2026-11-29",
       "templates": [
         "short_story"
@@ -38,7 +38,15 @@
       "minPerArm": 8,
       "maxDays": 7,
       "proposal": "cycle/backlog.json dd-stakes-first-hook",
-      "hypothesis": "A first sentence that says the small cause and what it led to makes more viewers stay than a question: the owner asked for it on long videos (22 Nov) and the niche's breakouts open on the scale at 0-1 s."
+      "hypothesis": "A first sentence that says the small cause and what it led to makes more viewers stay than a question: the owner asked for it on long videos (22 Nov) and the niche's breakouts open on the scale at 0-1 s.",
+      "result": {
+        "verdict": "revert",
+        "why": "QA/fact failures 60% with the change vs 0% without (3 of 5 on-side attempts failed, 0 of 6 off)",
+        "n_on": 0,
+        "n_off": 0,
+        "closedAt": "2026-12-03"
+      },
+      "note": "The guard counted failed attempts: v-20261129-42 and v-20261130-41 failed QA on their payoff pictures, v-20261202-42 failed check-plan on a crowded topic; none was about the first sentence, so the idea is re-queued as dd-stakes-first-hook-2."
     },
     {
       "id": "2026-12-02-long-chapters-from-cards",
@@ -52,6 +60,29 @@
       "proposal": "longform/backlog.json 2026-11-28-chapters-from-directed",
       "evidence": "L-20261126-41, L-20261128-41 and L-20261201-41 carry 7 chapter cards each (params.chapter) but render.json listed only '0:00 Intro'; now 8 chapters each.",
       "hypothesis": "Long videos with real YouTube chapters keep more viewers who skim to the part they came for."
+    },
+    {
+      "id": "dd-wide-to-medium",
+      "area": "camera",
+      "format": "short",
+      "status": "running",
+      "startedAt": "2026-12-03",
+      "templates": [
+        "short_story"
+      ],
+      "cycle": 2,
+      "guard": "qa_failures",
+      "minPerArm": 8,
+      "maxDays": 7,
+      "proposal": "cycle/backlog.json dd-wide-to-medium",
+      "hypothesis": "The auditor's 29 Nov picture tally: a wide shot with no figure lost 16.8 points a drop (3 drops in 3 Shorts), the only picture kind in 3+ Shorts. Handing wides over to a medium shot on the failing part within 1.5 s should hold more viewers after the hook."
+    },
+    {
+      "id": "2026-12-03-long-narrator-rotation",
+      "area": "pipeline",
+      "status": "adopted",
+      "startedAt": "2026-12-03",
+      "evidence": "L-20261203-41 written for bm_lewis was voiced af_bella"
     }
   ]
 }

@@ -7,3 +7,4 @@
 2026-11-30 waited: im-claim-hook 0 of 8 a side (day 3 of 7), no owner notes. Re-check 2026-12-03.
 2026-12-01 waited: im-claim-hook day 4 of 7, 0 of 8 Shorts a side with two days of data (on 0, off 1); im-format-nature-on-map (template, normal) waits for research to add the format to formats.json. Re-check 2026-12-04.
 2026-12-02 waited: im-claim-hook (on 1, off 2, day 5 of 7) because too few Shorts have data. Re-check 2026-12-04.
+2026-12-03 acted: owner note on v-20261203-62 (bullet train looked congested on a big map) fixed at source: director rule 5 and the checklist now follow a route close, one stop at a time, at most two boards, the whole route once (1edb45f). waited: im-claim-hook (on 2, off 3, day 6 of 7) because too few Shorts have data. Re-check 2026-12-04.
