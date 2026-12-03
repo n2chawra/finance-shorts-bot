@@ -175,7 +175,7 @@ export const Screen: React.FC<{ t: number; zoom?: number; cx?: number; cy?: numb
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0 }}>
           <defs>
             <radialGradient id="ar-crt" cx="50%" cy="48%" r="70%"><stop offset="0" stopColor={red > 0 ? `rgb(${30 + 40 * red},12,10)` : "#0c1a12"} /><stop offset="1" stopColor="#020403" /></radialGradient>
-            <pattern id="ar-grid" width={48} height={48} patternUnits="userSpaceOnUse"><path d="M 48 0 L 0 0 0 48" fill="none" stroke={PHOS} strokeOpacity={0.12} strokeWidth={2} /></pattern>
+            <pattern id="ar-grid" width={48} height={48} patternUnits="userSpaceOnUse"><path d="M 48 0 L 0 0 0 48" fill="none" stroke={PHOS} strokeOpacity={0.22} strokeWidth={3} /></pattern>
             <linearGradient id="ar-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2a3034" /><stop offset="1" stopColor="#14181a" /></linearGradient>
           </defs>
           <g transform={`translate(${W / 2} ${H / 2}) scale(${Math.min(1.3, zoom)}) translate(${-cx} ${-cy})`}>
@@ -186,6 +186,7 @@ export const Screen: React.FC<{ t: number; zoom?: number; cx?: number; cy?: numb
             <rect x={40} y={20} width={1840} height={980} rx={46} fill="url(#ar-steel)" stroke="#3a4246" strokeWidth={6} />
             <rect x={84} y={56} width={1752} height={908} rx={36} fill="url(#ar-crt)" opacity={f} />
             <rect x={84} y={56} width={1752} height={908} rx={36} fill="url(#ar-grid)" />
+            <DataBlocks t={t} />
             {children}
             {Array.from({ length: 70 }, (_, i) => <rect key={`s${i}`} x={84} y={56 + i * 13} width={1752} height={4} fill="#000000" opacity={0.18} />)}
             <rect x={84} y={56 + ((t * 7) % 908)} width={1752} height={40} fill={PHOS} opacity={0.035} />
@@ -199,6 +200,25 @@ export const Screen: React.FC<{ t: number; zoom?: number; cx?: number; cy?: numb
         <Texture t={t} />
       </AbsoluteFill>
     </DisasterLookProvider>
+  );
+};
+
+/** faint terminal text behind a screen's content: rows of dim blocks that scroll slowly (texture, never words) */
+export const DataBlocks: React.FC<{ t: number; x0?: number; y0?: number; w?: number; h?: number; o?: number }> = ({ t, x0 = 110, y0 = 80, w = 1700, h = 860, o = 0.11 }) => {
+  const rows = Math.floor(h / 34), off = (t * 0.6) % 34;
+  return (
+    <g opacity={o}>
+      {Array.from({ length: rows }, (_, r) => {
+        let x = x0 + ((r * 37) % 60);
+        const out: React.ReactNode[] = [];
+        for (let i = 0; x < x0 + w - 40 && i < 24; i++) {
+          const bw = 24 + ((r * 7919 + i * 104729) % 9) * 22;
+          if ((r + i) % 3 !== 0) out.push(<rect key={i} x={x} y={y0 + r * 34 - off} width={bw} height={16} fill={PHOS} />);
+          x += bw + 18;
+        }
+        return <g key={r}>{out}</g>;
+      })}
+    </g>
   );
 };
 

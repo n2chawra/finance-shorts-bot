@@ -6,7 +6,7 @@ import { AbsoluteFill } from "remotion";
 import type { SceneProps } from "../../scenes/kit";
 import { motion } from "../../flat/kit";
 import { DisasterLookProvider, LookBackground, ReportPage, Texture } from "../../disaster/index";
-import { AMBER, ChapterCard, FlatTag, MONO, moments, ramp, RECIPE, RED } from "./ui";
+import { AMBER, ChapterCard, DataBlocks, FlatTag, MONO, moments, ramp, RECIPE, RED } from "./ui";
 
 type Page = { lines: string[]; hi: number; phrase: string; quote: string; first: string; hiAt: string; underAt: string; quoteAt: string };
 const REPORT = "Ariane 5 Flight 501 Failure";
@@ -49,6 +49,7 @@ const Report: React.FC<SceneProps> = (p) => {
         <defs><pattern id="ar-rp" width={48} height={48} patternUnits="userSpaceOnUse"><path d="M 48 0 L 0 0 0 48" fill="none" stroke="#39ff9a" strokeOpacity={0.1} strokeWidth={2} /></pattern></defs>
         <rect x={0} y={0} width={1920} height={1080} fill="#0b0e0d" />
         <rect x={0} y={0} width={1920} height={1080} fill="url(#ar-rp)" />
+        <DataBlocks t={t} x0={20} y0={10} w={1880} h={1060} o={0.09} />
         {[0, 1, 2].map((i) => <rect key={i} x={1380 + i * 36} y={660 + i * 26} width={400} height={260} rx={6} fill="rgba(217,255,232,0.07)" stroke="#39ff9a" strokeOpacity={0.25} strokeWidth={3} transform={`rotate(${-4 + i * 3} 1580 790)`} />)}
       </svg>
       <div style={{ position: "absolute", inset: 0, transform: "translate(-290px, 24px)" }}>

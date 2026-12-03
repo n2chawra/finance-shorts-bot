@@ -15,6 +15,11 @@ export default function ThumbC(_: ThumbProps) {
       </group>
       <Fireball k={7} at={[6, 22, 0]} scale={0.9} />
       <FallingDebris k={14} at={[0, 26, 0]} n={16} />
+      {Array.from({ length: 30 }, (_, i) => {
+        const x = -200 + 400 * ((i * 0.618) % 1), y = -60 + 180 * ((i * 0.271) % 1), z = -90 - 60 * ((i * 0.433) % 1);
+        const s = 14 + (i % 6) * 6;
+        return <mesh key={i} position={[x, y, z]} scale={[s * 1.7, s * 0.45, s]}><sphereGeometry args={[1, 14, 10]} /><meshStandardMaterial color={i % 4 === 0 ? "#cfd9e4" : "#ffffff"} transparent opacity={0.92} depthWrite={false} roughness={1} /></mesh>;
+      })}
       <directionalLight position={[60, 80, 90]} intensity={1.5} color="#fff4e0" />
       <ambientLight intensity={0.5} color="#cfe0ff" />
     </DLookProvider>

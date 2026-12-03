@@ -185,7 +185,7 @@ const Scene3D: React.FC<SceneProps> = (p) => {
   const sky = phase === "pad" ? DAWN : SKY;
   const backdrop = phase === "bay" ? { top: "#0c1013", bottom: "#050607" } : phase === "hall" ? { top: "#dfe3e6", bottom: "#b9bfc4" }
     : phase === "twin" ? { top: "#0d1a2e", bottom: P.mode === "old" ? "#6d7f9a" : "#2a3b55" } : phase === "swamp" ? { top: "#8fa7b6", bottom: "#d5dccf" } : { top: sky.top, bottom: sky.bottom };
-  const fog = phase === "sky" ? { color: sky.fog, near: 220, far: 400 } : phase === "pad" ? { color: sky.fog, near: 200, far: 395 } : phase === "bay" ? { color: "#06080a", near: 6, far: 18 }
+  const fog = phase === "sky" ? { color: sky.fog, near: 300, far: 400 } : phase === "pad" ? { color: sky.fog, near: 200, far: 395 } : phase === "bay" ? { color: "#06080a", near: 6, far: 18 }
     : phase === "hall" ? { color: "#d0d4d8", near: 30, far: 90 } : phase === "twin" ? { color: "#18243a", near: 220, far: 400 } : { color: "#b9c4bc", near: 30, far: 140 };
 
   return (
@@ -216,6 +216,7 @@ const Scene3D: React.FC<SceneProps> = (p) => {
       <directionalLight position={phase === "bay" ? [2, 6, 4] : phase === "hall" ? [10, 20, 10] : sky.sun} intensity={phase === "bay" ? 0.5 : phase === "hall" ? 0.9 : phase === "twin" ? 0.8 : sky.sunI}
         color={phase === "pad" ? "#ffd2a0" : "#fff4e0"} castShadow />
       <ambientLight intensity={phase === "bay" ? 0.25 : phase === "hall" ? 0.7 : phase === "twin" ? 0.4 : sky.amb} color={phase === "pad" ? "#c9b8d0" : "#d7e3ee"} />
+      {phase === "sky" && (P.labels ?? []).map((l, i) => t >= e(l.at) ? <Label3D key={`sl${i}`} at={l.anchor === "cloud" ? [0, 40, 0] : [-driftAt(37.6) * Math.min(1, 330 / altAt(37.6)), -330, 0]} offset={[20, 30, 10]} text={l.text ?? ""} sub={l.sub} start={K(e(l.at))} color="#ffffff" px={42} /> : null)}
       {phase === "sky" && <SkyWorld P={P} t={t} f={f} e={e} on={on} T={T} alt={alt} flame={flame} swing={swing} sep={sep} boom={boom} gone={gone} pitch={pitch} wiggle={wiggle} />}
       {phase === "pad" && (
         <group>
@@ -226,6 +227,11 @@ const Scene3D: React.FC<SceneProps> = (p) => {
               parts={Object.fromEntries((P.parts ?? []).map((x) => [x.part, on(x.at, 10) * (1 - cue(t, e(x.at) + 50, 12) * 0.7)]))} />
           </group>
           {(fly === "lift" || P.igniteAt) && <PadSmoke f={f} k={Math.max(on(P.igniteAt, 10), fly === "lift" ? 1 : 0)} />}
+          {Array.from({ length: 26 }, (_, i) => {
+            const x = -340 + 680 * ((i * 0.618) % 1), y = 70 + 120 * ((i * 0.271) % 1), z = -170 - 60 * ((i * 0.433) % 1);
+            const s = 20 + (i % 5) * 7;
+            return <mesh key={`dc${i}`} position={[x, y, z]} scale={[s * 1.8, s * 0.4, s]}><sphereGeometry args={[1, 14, 10]} /><meshStandardMaterial color={i % 3 ? "#f6d9c0" : "#c9a8b8"} transparent opacity={0.85} depthWrite={false} roughness={1} /></mesh>;
+          })}
           {P.cloudAt && <LowCloud f={f} k={on(P.cloudAt, 20) * (1 - on(P.clearAt, 40))} />}
           {P.windAt && on(P.windAt) > 0.02 && <Wind t={t} k={on(P.windAt, 20)} />}
           {(P.labels ?? []).map((l, i) => t >= e(l.at) ? <Label3D key={i} at={anchor3(l.anchor, "pad")} offset={[3, 4, 2]} text={l.text ?? ""} sub={l.sub} start={K(e(l.at))} color="#ffffff" px={42} /> : null)}
@@ -288,6 +294,11 @@ const SkyWorld: React.FC<{ P: Params; t: number; f: number; e: (n?: string) => n
         })}
       </group>
       {/* scattered fair-weather clouds below the climbing rocket */}
+      {Array.from({ length: 34 }, (_, i) => {
+        const x = -360 + 720 * ((i * 0.618) % 1), y = -120 + 300 * ((i * 0.271) % 1), z = -150 - 70 * ((i * 0.433) % 1);
+        const s = 22 + (i % 6) * 8;
+        return <mesh key={`b${i}`} position={[x, y, z]} scale={[s * 1.6, s * 0.45, s]}><sphereGeometry args={[1, 14, 10]} /><meshStandardMaterial color={i % 4 === 0 ? "#dfe6ee" : "#ffffff"} transparent opacity={0.9} depthWrite={false} roughness={1} /></mesh>;
+      })}
       {(anchorY > 600) && Array.from({ length: 22 }, (_, i) => {
         const x = -320 + 640 * ((i * 0.618) % 1), z = -260 + 420 * ((i * 0.377) % 1), y = -170 - (i % 4) * 22;
         const s = 26 + (i % 5) * 9;
