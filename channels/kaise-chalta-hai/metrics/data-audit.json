@@ -1,19 +1,60 @@
 {
   "note": "Nightly data audit: dashboard vs YouTube vs database. Written by the data-audit workflow; read by the auditor agent (agents/auditor.md).",
-  "generatedAt": "2026-12-01T19:38:55.507Z",
+  "generatedAt": "2026-12-03T00:47:00.422Z",
   "channel": "kaise-chalta-hai",
   "youtubeChecked": true,
   "summary": {
-    "videos": 5,
-    "checked": 3,
+    "videos": 6,
+    "checked": 4,
     "error": 0,
     "warning": 0,
-    "info": 0,
+    "info": 3,
     "owner": 0,
     "persistentErrors": 0
   },
-  "issues": [],
+  "issues": [
+    {
+      "kind": "behind_youtube_stale",
+      "severity": "info",
+      "videoId": "v-20261202-71",
+      "youtubeId": "22JdxrupA68",
+      "detail": "Dashboard shows 0 views, YouTube 26; live counts last refreshed never (they refresh while the dashboard is open)."
+    },
+    {
+      "kind": "behind_youtube_stale",
+      "severity": "info",
+      "videoId": "v-20261201-72",
+      "youtubeId": "JAGyIQEjSYI",
+      "detail": "Dashboard shows 950 views, YouTube 1253; live counts last refreshed 1027 min ago (they refresh while the dashboard is open)."
+    },
+    {
+      "kind": "behind_youtube_stale",
+      "severity": "info",
+      "videoId": "v-20261130-71",
+      "youtubeId": "At1yGsdc6vg",
+      "detail": "Dashboard shows 283 views, YouTube 418; live counts last refreshed 1027 min ago (they refresh while the dashboard is open)."
+    }
+  ],
   "videos": [
+    {
+      "id": "v-20261202-71",
+      "title": "Why Does ISRO's Rocket Throw Away Its Own Parts? (3D Animation)",
+      "youtubeId": "22JdxrupA68",
+      "state": "published",
+      "publishAt": "2026-12-02T13:30:00.000Z",
+      "dashboard": null,
+      "youtube": {
+        "privacy": "public",
+        "views": 26,
+        "likes": 0,
+        "comments": 0
+      },
+      "analytics": {
+        "views": 0,
+        "days": 0,
+        "lastDay": null
+      }
+    },
     {
       "id": "v-20261201-72",
       "title": "How Does a Ballpoint Pen Write Without Leaking? (3D Animation)",
@@ -21,15 +62,15 @@
       "state": "published",
       "publishAt": "2026-12-01T13:30:00.000Z",
       "dashboard": {
-        "views": 270,
+        "views": 950,
         "likes": 2,
         "comments": 0,
-        "liveAt": "2026-12-01T16:07:03.884Z"
+        "liveAt": "2026-12-02T07:40:12.823Z"
       },
       "youtube": {
         "privacy": "public",
-        "views": 270,
-        "likes": 2,
+        "views": 1253,
+        "likes": 4,
         "comments": 0
       },
       "analytics": {
@@ -45,14 +86,14 @@
       "state": "published",
       "publishAt": "2026-11-30T13:30:00.000Z",
       "dashboard": {
-        "views": 195,
+        "views": 283,
         "likes": 1,
         "comments": 0,
-        "liveAt": "2026-12-01T16:07:03.884Z"
+        "liveAt": "2026-12-02T07:40:12.823Z"
       },
       "youtube": {
         "privacy": "public",
-        "views": 196,
+        "views": 418,
         "likes": 1,
         "comments": 0
       },
@@ -69,21 +110,21 @@
       "state": "published",
       "publishAt": "2026-11-29T13:30:00.000Z",
       "dashboard": {
-        "views": 1289,
+        "views": 1297,
         "likes": 4,
         "comments": 0,
-        "liveAt": "2026-12-01T16:07:03.884Z"
+        "liveAt": "2026-12-02T07:40:12.823Z"
       },
       "youtube": {
         "privacy": "public",
-        "views": 1290,
+        "views": 1311,
         "likes": 4,
         "comments": 0
       },
       "analytics": {
-        "views": 0,
-        "days": 0,
-        "lastDay": null
+        "views": 1201,
+        "days": 1,
+        "lastDay": "2026-11-29"
       }
     }
   ]
