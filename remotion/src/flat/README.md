@@ -72,6 +72,8 @@ Natural Earth country outlines (public domain, `world-atlas`) drawn in the house
 | `MapPin` | a pin that drops onto [lon, lat] |
 | `MapRoute` | a great-circle route through stops, drawn as `k` goes 0 → 1; `mover` rides its tip (a ship, a plane) |
 | `Lift` | a country's own shape laid over another place at true scale (Chile over India), sliding as `k` goes 0 → 1; `flag` (+ `flagK`) fills it with its whole flag clipped to its outline, `sx` stretches it east-west to match the map's projection (on `IndiaMap`, equirectangular: `1 / cos(lat)`) (v-20261126-62) |
+| `Slide` | a country turned over the globe so its middle runs from home to `to` as `k` goes 0 → 1, redrawn by the map's own projection at every step: on a Mercator map (`kind="flat"`) it shrinks or swells with latitude and lands at its true size (Greenland dragged to the equator); `ghost` leaves its home outline dashed, `flag`, `label`, `opacity` (v-20261204-11) |
+| `Graticule` | the map's meridians and parallels every `step` degrees, drawn on with `k`; `equator` draws the equator thick in `equatorColor`; `stretch` tints each band by how much the projection stretches it (1 / cos lat), the Mercator stretch made visible (v-20261204-11) |
 | `useAt()` | [lon, lat] → [x, y] on the current map, to stand a character or a sign on a place |
 | `MapWater` (`water.tsx`) | water that moves (owner, 2026-11-25): a sea, flood or lake spreading over `area` ([lon, lat] ring) or a country `name` from `from` as `k` goes 0 → 1: a wavy front with a rolling foam line and spray, a shallow band, ripples drifting on deep water, waves lapping the new shore once full; pass `t` (`m.t`). Works inside `WorldMap` and `IndiaMap` |
 

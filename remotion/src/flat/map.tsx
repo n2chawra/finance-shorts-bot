@@ -21,7 +21,7 @@
  * Everything is a pure function of its props: pass times from `motion(p)` (the kit), never Date or random.
  */
 import React, { createContext, useContext, useId, useMemo } from "react";
-import { geoArea, geoAzimuthalEqualArea, geoCentroid, geoInterpolate, geoMercator, geoNaturalEarth1, geoPath, type GeoProjection } from "d3-geo";
+import { geoArea, geoAzimuthalEqualArea, geoCentroid, geoGraticule, geoInterpolate, geoMercator, geoNaturalEarth1, geoPath, geoRotation, type GeoProjection } from "d3-geo";
 import { feature } from "topojson-client";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
 import type { GeometryCollection, Topology } from "topojson-specification";
@@ -484,3 +484,81 @@ function mix(a: string, b: string, k: number): string {
   const [x, y] = [p(a), p(b)];
   return `#${x.map((v, i) => Math.round(v + (y[i]! - v) * k).toString(16).padStart(2, "0")).join("")}`;
 }
+
+/** Every coordinate of a geometry passed through `f` (for `Slide`). */
+function mapCoords(g: Geometry, f: (p: [number, number]) => [number, number]): Geometry {
+  const ring = (r: number[][]) => r.map((p) => f([p[0]!, p[1]!]));
+  if (g.type === "Polygon") return { type: "Polygon", coordinates: g.coordinates.map(ring) };
+  if (g.type === "MultiPolygon") return { type: "MultiPolygon", coordinates: g.coordinates.map((poly) => poly.map(ring)) };
+  return g;
+}
+
+/**
+ * A country moved over the globe and redrawn by the map's own projection (2026-12-04, v-20261204-11, the true-size
+ * Short): its shape is turned on the sphere so its centre runs along the great circle from home to `to` as `k` goes
+ * 0 → 1, so on a Mercator map (`kind="flat"`) it shrinks or swells with latitude and shows its true size wherever it
+ * lands (Greenland dragged down to the equator). `ghost` (0..1) leaves its home outline dashed behind it; `flag`
+ * (+ `flagK`) fills it with its whole flag; `label` writes on its middle.
+ */
+export const Slide: React.FC<{ name: string; to: [number, number]; k?: number; fill?: string; flag?: string; flagK?: number; label?: string; labelSize?: number; ghost?: number; opacity?: number }> = ({
+  name, to, k = 1, fill = "#e8453c", flag, flagK = 1, label, labelSize = 48, ghost = 0, opacity = 1,
+}) => {
+  const { proj } = useMap();
+  const c = country(name);
+  if (!c) return null;
+  const home = geoCentroid(c);
+  const t = Math.max(0, Math.min(1, k));
+  const here = geoInterpolate(home, to)(t) as [number, number];
+  const rHome = geoRotation([-home[0], -home[1]]);
+  const rHere = geoRotation([-here[0], -here[1]]);
+  const moved: Feature<Geometry> = { type: "Feature", properties: {}, geometry: mapCoords(c.geometry, (p) => rHere.invert(rHome(p)) as [number, number]) };
+  const pathOf = geoPath(proj);
+  const d = pathOf(moved) ?? undefined;
+  const dHome = ghost > 0 ? pathOf(c) ?? undefined : undefined;
+  const xy = proj(here);
+  return (
+    <g>
+      {dHome ? <path d={dHome} fill="none" stroke="#ffffff" strokeWidth={STROKE * 1.1} strokeDasharray={`${STROKE * 3} ${STROKE * 2}`} opacity={Math.min(1, ghost) * 0.9} /> : null}
+      <g opacity={opacity}>
+        <path d={d} fill={shade(fill, -0.35)} transform="translate(8,10)" opacity={0.5} />
+        <path d={d} fill={fill} stroke={INK} strokeWidth={STROKE * 0.8} strokeLinejoin="round" />
+        {flag && flagK > 0 ? <LiftFlag d={d} flag={flag} k={flagK} /> : null}
+      </g>
+      {label && xy ? <text x={xy[0]} y={xy[1]} fontFamily="Poppins" fontWeight={800} fontSize={labelSize} textAnchor="middle" fill="#ffffff" stroke={INK} strokeWidth={7} paintOrder="stroke">{label}</text> : null}
+    </g>
+  );
+};
+
+/**
+ * The map's grid of meridians and parallels every `step` degrees (2026-12-04, v-20261204-11): on a Mercator map the
+ * parallels spread apart toward the poles, which is the stretch itself. `k` draws it on (0 → 1); `equator` draws the
+ * equator thicker in `equatorColor`; `stretch` (0..1) tints the bands by how much the map stretches them (1 / cos lat).
+ */
+export const Graticule: React.FC<{ step?: number; k?: number; color?: string; width?: number; equator?: number; equatorColor?: string; stretch?: number; maxLat?: number }> = ({
+  step = 15, k = 1, color = "#ffffff", width = 3, equator = 0, equatorColor = "#ffd84a", stretch = 0, maxLat = 80,
+}) => {
+  const { proj } = useMap();
+  const g = useMemo(() => geoGraticule().step([step, step]).extentMajor([[-180, -maxLat - 0.01], [180, maxLat + 0.01]]).extentMinor([[-180, -maxLat], [180, maxLat]]), [step, maxLat]);
+  const pathOf = geoPath(proj);
+  const kk = Math.max(0, Math.min(1, k));
+  if (kk <= 0 && equator <= 0 && stretch <= 0) return null;
+  const bands: React.ReactNode[] = [];
+  if (stretch > 0) {
+    for (let lat = -maxLat; lat < maxLat; lat += step) {
+      const mid = Math.abs(lat + step / 2);
+      const s = 1 / Math.cos((mid * Math.PI) / 180);
+      const a = proj([-179.9, lat]), b = proj([179.9, lat + step]);
+      if (!a || !b) continue;
+      const heat = Math.min(1, (s - 1) / 3);
+      bands.push(<rect key={lat} x={Math.min(a[0], b[0])} y={Math.min(a[1], b[1])} width={Math.abs(b[0] - a[0])} height={Math.abs(b[1] - a[1])} fill="#e8453c" opacity={heat * 0.38 * Math.min(1, stretch)} />);
+    }
+  }
+  const eq = equator > 0 ? pathOf({ type: "LineString", coordinates: [[-180, 0], [-90, 0], [0, 0], [90, 0], [180, 0]] }) : null;
+  return (
+    <g data-probe="skip">
+      {bands}
+      {kk > 0 ? <path d={pathOf(g()) ?? undefined} fill="none" stroke={color} strokeWidth={width} opacity={0.55 * kk} pathLength={1} strokeDasharray={`${kk} 1`} /> : null}
+      {eq ? <path d={eq} fill="none" stroke={equatorColor} strokeWidth={width * 3} strokeDasharray={`${width * 5} ${width * 3}`} opacity={Math.min(1, equator)} /> : null}
+    </g>
+  );
+};
