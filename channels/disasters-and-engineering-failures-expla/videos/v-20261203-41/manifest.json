@@ -1,0 +1,342 @@
+{
+  "id": "v-20261203-41",
+  "createdAt": "2026-12-03T15:44:29.793591+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "Dreamworld's Thunder River Rapids, 2016: a water pump failed, the water level fell, and a raft grounded on the conveyor's rails before the next raft reached it (Queensland coroner)",
+    "category": "ride",
+    "reach": "global",
+    "feed_id": "2026-12-03-dreamworld-rapids-pump"
+  },
+  "title": "Dreamworld's Gentle River Ride: Why Did It Kill?",
+  "description": "How can a slow river ride at a theme park go wrong?\nWe rebuild Dreamworld's Thunder River Rapids in 3D from the Queensland coroner's findings: the water pump, the falling water level and the conveyor's bare rails.\nSources: Clayton Utz, on the Queensland Coroner's findings (Aug 2020).\nBased on official investigation reports and published sources. 3D scenes are reconstructions, not actual footage.",
+  "hashtags": [
+    "#Shorts",
+    "#Dreamworld",
+    "#ThunderRiverRapids",
+    "#Engineering",
+    "#RideSafety"
+  ],
+  "hookStyle": "shock_number",
+  "cta": "Should one person ever have to watch 36 things at once? Comment",
+  "seed": 52617,
+  "style": {
+    "palette": "ocean",
+    "genre": "undertow",
+    "key": "D",
+    "bpm": 58,
+    "voice": "bm_lewis",
+    "arms": {
+      "length": "30-50",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "bm_lewis",
+    "base_speed": 1.0,
+    "cast": {
+      "narrator": "bm_lewis",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "One water pump at Dreamworld, and 4 riders killed.",
+        "start": 0.4,
+        "seconds": 3.7,
+        "window": 4.5,
+        "fill": 0.822
+      },
+      {
+        "scene": "twice",
+        "text": "That same pump had already failed 2 times that day, and each time the ride started again.",
+        "start": 4.8,
+        "seconds": 5.6,
+        "window": 6.23,
+        "fill": 0.899
+      },
+      {
+        "scene": "how",
+        "text": "Thunder River Rapids floats its round rafts on pumped water, onto a moving conveyor.",
+        "start": 11.03,
+        "seconds": 5.55,
+        "window": 6.2,
+        "fill": 0.895
+      },
+      {
+        "scene": "drain",
+        "text": "Then the pump failed again, and the water began to drain away.",
+        "start": 17.23,
+        "seconds": 3.85,
+        "window": 4.5,
+        "fill": 0.856
+      },
+      {
+        "scene": "stuck",
+        "text": "An empty raft caught on the conveyor's bare steel rails, and stopped.",
+        "start": 21.73,
+        "seconds": 4.11,
+        "window": 4.77,
+        "fill": 0.862
+      },
+      {
+        "scene": "next",
+        "text": "The next raft, full of riders, drifted straight into it.",
+        "start": 26.5,
+        "seconds": 3.5,
+        "window": 4.17,
+        "fill": 0.839
+      },
+      {
+        "scene": "payoff",
+        "text": "The coroner found its operators had more than 36 checks to make, in under a minute.",
+        "start": 32.83,
+        "seconds": 5.31,
+        "window": 5.97,
+        "fill": 0.889
+      },
+      {
+        "scene": "loop",
+        "text": "The pump, or the checks: which should have stopped it? It all began with one water pump.",
+        "start": 38.8,
+        "seconds": 5.1,
+        "window": 5.77,
+        "fill": 0.884
+      }
+    ]
+  },
+  "durationSec": 45,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -18.7,
+    "lufs": -16.3,
+    "music_under_voice_db": 22.1,
+    "sfx_under_voice_db": 12.6
+  },
+  "experiments": {
+    "dd-stakes-first-hook": "on"
+  },
+  "heard": {
+    "hookVoice": "bm_lewis",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 41 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-review after the hook was shortened to 'One water pump at Dreamworld, and 4 riders killed.': fact1 (4 patrons killed) is still confirmed on the Clayton Utz page, and a failed water pump is the coroner's direct cause (Clayton Utz; SBS, RNZ, AAP). Deaths stated once, plainly. Other beats unchanged from the earlier pass. Note: the hook's events still name 'ride' and 'float', which are no longer in the line (director/lint)."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Directed throughout: lit 3D ride in 7 of 10 stills (raft on channel, pump house with FAILURES 2 plate, raft jammed on red rails with STUCK, full raft closing in, loop back to the calm channel with THE PUMP? / OR THE CHECKS?), blueprint inserts only for drain (20 s) and payoff (35 s); first frame names the place with the date tag and the first line names Dreamworld; no overlaps, cut-offs or placeholders; 45 s; audio -1.0/-18.7 dB; disclaimer in description; on par with v-20261127-41",
+        "[minor] 0:30 riders are faceless pawn figures with ball heads (seen from behind, so they read, but they are near the rule-14 line)",
+        "[minor] 0:35 the two operators are flat back-view figures holding hands in front of the desk, covering its lamps; seated at the desk working the checklist would act the line better",
+        "[minor] Dreamworld's mark/logo never appears (lesson 14)",
+        "[minor] 0:25 the RAILS EXPOSED label is still typing at the still; fine in motion",
+        "fingerprint: a788eebf3096d234.616b4e766bc2ca28"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-03T14:50:22.307493+00:00",
+      "finishedAt": "2026-12-03T14:50:22.307493+00:00",
+      "notes": [
+        "story must be a short format with proven demand: one of promo_failure_moment, promo_why_it_failed, promo_how_it_works (channels/disasters-and-engineering-failures-expla/research/formats.json)",
+        "a global video is told in USD; rupees, pounds or euros make it local",
+        "plan.arms must be this channel's own {\"length\": \"30-50\", \"title\": \"figure_or_name\", \"style\": \"shot\", \"category\": \"27\"} (from `improvement.arms assign`)",
+        "currency must be one of USD, GBP, EUR, INR: USD unless the story is about one country"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-03T14:50:27.006712+00:00",
+      "finishedAt": "2026-12-03T14:50:27.006712+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-03T14:52:02.787509+00:00",
+      "finishedAt": "2026-12-03T14:52:02.787509+00:00",
+      "notes": [
+        "beat 'twice'.params.moments[1].what contains a typed number; use a placeholder: \"the pump's motor and pipe big in frame, PUMP 1 label\"",
+        "the hook's first sentence names no famous person or company and no figure (got 'One water pump.'): the subject, or the price the viewer pays, is said first, as in \"Costco sells you a hot dog for {price}. So how does it make any money?\"",
+        "no `promise` beat: every video has a promise early, a turn about two thirds in, and a payoff that answers the hook",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 43 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-03T14:52:13.107771+00:00",
+      "finishedAt": "2026-12-03T14:52:13.107771+00:00",
+      "notes": [
+        "beat 'drain'.params.moments[2].what contains a typed number; use a placeholder: 'FAILURE 3 tag stamps beside it'",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 44 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-03T14:52:17.397496+00:00",
+      "finishedAt": "2026-12-03T14:52:17.397496+00:00",
+      "notes": [
+        "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 44 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-03T14:53:16.149002+00:00",
+      "finishedAt": "2026-12-03T14:53:16.149002+00:00",
+      "notes": [
+        "Facts 4 killed, pump failed 2 times earlier that day, over 36 checks in under a minute: all confirmed on the cited Clayton Utz page (6 Aug 2020, updated with the 28 Sep 2020 AUD 3.6M fine). Coroner PDF (verify list) returned 403, so cause chain confirmed by search: pump failure dropped the water, a raft caught on the rails at the conveyor, the loaded raft hit an empty raft (SBS, RNZ, Yahoo/AAP, NZ Herald); 'broke down twice and restarted' confirmed by SBS and RNZ inquest reports. Oct 2016 date consistent. Deaths stated once, plainly, no blame beyond the coroner, no gore; disclaimer ends the description. Notes: description cites 'Sep 2020' for an article published Aug 2020 (later updated); plan story id is promo_failure_moment though the channel dropped promo Shorts on 29 Nov (planner/check-plan's lane)."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-03T14:54:13.567602+00:00",
+      "finishedAt": "2026-12-03T14:54:13.567602+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-03T14:57:32.401799+00:00",
+      "finishedAt": "2026-12-03T14:57:32.401799+00:00",
+      "notes": [
+        "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 41 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-03T14:58:39.349872+00:00",
+      "finishedAt": "2026-12-03T14:58:39.349872+00:00",
+      "notes": [
+        "Re-review after the hook was shortened to 'One water pump at Dreamworld, and 4 riders killed.': fact1 (4 patrons killed) is still confirmed on the Clayton Utz page, and a failed water pump is the coroner's direct cause (Clayton Utz; SBS, RNZ, AAP). Deaths stated once, plainly. Other beats unchanged from the earlier pass. Note: the hook's events still name 'ride' and 'float', which are no longer in the line (director/lint)."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-03T14:58:32.265150+00:00",
+      "finishedAt": "2026-12-03T15:01:52.189664+00:00",
+      "notes": [
+        "fingerprint: a788eebf3096d234.5dd93490a91459cc",
+        "45 s, ocean/undertow (preview only)",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 41 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video k5l3eE5r_Rc is one: {\"id\": \"k5l3eE5r_Rc\", \"views\": 2112879, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-03T15:03:24.133373+00:00",
+      "finishedAt": "2026-12-03T15:06:07.868396+00:00",
+      "notes": [
+        "fingerprint: a788eebf3096d234.1ebe5f1bcf8f0aa5",
+        "45 s, ocean/undertow (preview only)",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 41 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video k5l3eE5r_Rc is one: {\"id\": \"k5l3eE5r_Rc\", \"views\": 2112879, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-03T15:07:30.073586+00:00",
+      "finishedAt": "2026-12-03T15:10:14.986171+00:00",
+      "notes": [
+        "fingerprint: a788eebf3096d234.616b4e766bc2ca28",
+        "45 s, ocean/undertow (preview only)",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 41 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video k5l3eE5r_Rc is one: {\"id\": \"k5l3eE5r_Rc\", \"views\": 2112879, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-03T15:11:19.547640+00:00",
+      "finishedAt": "2026-12-03T15:11:19.547640+00:00",
+      "notes": [
+        "Directed throughout: lit 3D ride in 7 of 10 stills (raft on channel, pump house with FAILURES 2 plate, raft jammed on red rails with STUCK, full raft closing in, loop back to the calm channel with THE PUMP? / OR THE CHECKS?), blueprint inserts only for drain (20 s) and payoff (35 s); first frame names the place with the date tag and the first line names Dreamworld; no overlaps, cut-offs or placeholders; 45 s; audio -1.0/-18.7 dB; disclaimer in description; on par with v-20261127-41",
+        "[minor] 0:30 riders are faceless pawn figures with ball heads (seen from behind, so they read, but they are near the rule-14 line)",
+        "[minor] 0:35 the two operators are flat back-view figures holding hands in front of the desk, covering its lamps; seated at the desk working the checklist would act the line better",
+        "[minor] Dreamworld's mark/logo never appears (lesson 14)",
+        "[minor] 0:25 the RAILS EXPOSED label is still typing at the still; fine in motion",
+        "fingerprint: a788eebf3096d234.616b4e766bc2ca28"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-03T15:11:30.688121+00:00",
+      "finishedAt": "2026-12-03T15:44:22.198401+00:00",
+      "notes": [
+        "45 s, ocean/undertow, peak -1.0 dB, mean -18.7 dB",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 41 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+        "warning: integrated loudness -16.3 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video k5l3eE5r_Rc is one: {\"id\": \"k5l3eE5r_Rc\", \"views\": 2112879, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-03T15:44:29.793950+00:00",
+      "finishedAt": "2026-12-03T15:44:29.793950+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261203-41",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261203-41"
+  }
+}

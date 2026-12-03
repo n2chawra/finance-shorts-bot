@@ -1,0 +1,802 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 52617,
+ "story": "promo_failure_moment",
+ "shape": "the-falling-water",
+ "currency": "USD",
+ "style": {
+  "recipe": "blueprint",
+  "palette": "ocean",
+  "genre": "undertow",
+  "key": "D",
+  "bpm": 58
+ },
+ "arms": {
+  "length": "30-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "shock_number",
+ "cta": "Should one person ever have to watch 36 things at once? Comment",
+ "feed_id": "2026-12-03-dreamworld-rapids-pump",
+ "facts": [
+  {
+   "label": "Patrons killed",
+   "value": 4,
+   "unit": "count",
+   "as_of": "2020-08-01",
+   "source": "Clayton Utz",
+   "url": "https://www.claytonutz.com/knowledge/2020/august/the-dreamworld-tragedy-the-coroners-findings-the-prosecution-and-lessons-learnt",
+   "fixed": true
+  },
+  {
+   "label": "Times the water pump had failed earlier that day",
+   "value": 2,
+   "unit": "count",
+   "as_of": "2020-08-01",
+   "source": "Clayton Utz",
+   "url": "https://www.claytonutz.com/knowledge/2020/august/the-dreamworld-tragedy-the-coroners-findings-the-prosecution-and-lessons-learnt",
+   "fixed": true
+  },
+  {
+   "label": "Checks operators had to make in under a minute (more than)",
+   "value": 36,
+   "unit": "count",
+   "as_of": "2020-08-01",
+   "source": "Clayton Utz",
+   "url": "https://www.claytonutz.com/knowledge/2020/august/the-dreamworld-tragedy-the-coroners-findings-the-prosecution-and-lessons-learnt",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "narrator": "bm_lewis",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "stuck",
+  "sec": 2.5,
+  "words": "Why did it *kill*?",
+  "tag": "Dreamworld",
+  "angle": "contradiction",
+  "pattern": "the niche's theme-park disaster covers show the ride with a raft in trouble under a few bold words; ours shows our 3D raft jammed on the bare conveyor rails, the rails red, under four words"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "One water pump at Dreamworld, and {fact1} riders killed.",
+   "events": {
+    "water": {
+     "word": "water"
+    },
+    "pump": {
+     "word": "pump"
+    },
+    "Dreamworld": {
+     "word": "Dreamworld"
+    },
+    "riders": {
+     "word": "riders"
+    },
+    "killed": {
+     "word": "killed"
+    }
+   },
+   "params": {
+    "component": "Ride",
+    "mode": "hook",
+    "place": "over Dreamworld's Thunder River Rapids on the Gold Coast, a round raft drifting up a calm water channel toward a steel conveyor",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "Dreamworld",
+      "size": "wide"
+     },
+     {
+      "at": "riders",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "water",
+      "what": "a round raft drifts on the calm water channel, the date caption and the reconstruction tag on screen"
+     },
+     {
+      "at": "pump",
+      "what": "the pump house beside the channel lights amber, PUMP pinned on it"
+     },
+     {
+      "at": "Dreamworld",
+      "what": "pull back over the whole river ride, THUNDER RIVER RAPIDS types on"
+     },
+     {
+      "at": "riders",
+      "what": "push in on the conveyor's foot, the RIDERS KILLED plate lands with its figure"
+     },
+     {
+      "at": "killed",
+      "what": "the plate settles over the conveyor's foot, rafts bobbing behind"
+     }
+    ],
+    "things": [
+     "round rafts",
+     "water channel",
+     "steel conveyor",
+     "pump house",
+     "palm trees",
+     "date caption",
+     "RIDERS KILLED plate"
+    ],
+    "fig": {
+     "killed": "{fact1}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "twice",
+   "role": "promise",
+   "say": "That same pump had already failed {fact2} times that day, and each time the ride started again.",
+   "events": {
+    "same": {
+     "word": "same"
+    },
+    "pump": {
+     "word": "pump"
+    },
+    "failed": {
+     "word": "failed"
+    },
+    "times": {
+     "word": "times"
+    },
+    "day": {
+     "word": "day"
+    },
+    "each": {
+     "word": "each"
+    },
+    "started": {
+     "word": "started"
+    }
+   },
+   "params": {
+    "component": "Ride",
+    "mode": "twice",
+    "place": "at the pump house beside the river ride, its big blue pump and a stopped flow gauge",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "failed",
+      "size": "close"
+     },
+     {
+      "at": "started",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "same",
+      "what": "the camera moves in on the pump house, the river ride behind it"
+     },
+     {
+      "at": "pump",
+      "what": "the pump's motor and pipe big in frame, PUMP label"
+     },
+     {
+      "at": "failed",
+      "what": "the pump stops, its warning lamp flashes red, the FAILURES TODAY plate"
+     },
+     {
+      "at": "times",
+      "what": "the plate's count lands on its figure"
+     },
+     {
+      "at": "day",
+      "what": "a sun clock on the plate"
+     },
+     {
+      "at": "each",
+      "what": "the pump restarts, water surges in the pipe"
+     },
+     {
+      "at": "started",
+      "what": "the rafts move off again along the channel"
+     }
+    ],
+    "things": [
+     "pump house",
+     "blue pump",
+     "outlet pipe",
+     "warning lamp",
+     "FAILURES TODAY plate",
+     "river channel"
+    ],
+    "fig": {
+     "fails": "{fact2}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "how",
+   "role": "build",
+   "say": "Thunder River Rapids floats its round rafts on pumped water, onto a moving conveyor.",
+   "events": {
+    "Thunder": {
+     "word": "Thunder"
+    },
+    "floats": {
+     "word": "floats"
+    },
+    "round": {
+     "word": "round"
+    },
+    "rafts": {
+     "word": "rafts"
+    },
+    "pumped": {
+     "word": "pumped"
+    },
+    "water": {
+     "word": "water"
+    },
+    "moving": {
+     "word": "moving"
+    },
+    "conveyor": {
+     "word": "conveyor"
+    }
+   },
+   "params": {
+    "component": "Ride",
+    "mode": "how",
+    "place": "beside the unload station, the water channel running into the foot of the conveyor",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "pumped",
+      "size": "medium"
+     },
+     {
+      "at": "conveyor",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Thunder",
+      "what": "a raft rounds the bend toward the station"
+     },
+     {
+      "at": "floats",
+      "what": "the raft rides high on the water"
+     },
+     {
+      "at": "rafts",
+      "what": "a second raft follows behind it"
+     },
+     {
+      "at": "pumped",
+      "what": "blue flow arrows run along the channel from the pump"
+     },
+     {
+      "at": "water",
+      "what": "WATER LEVEL line marked on the channel wall"
+     },
+     {
+      "at": "moving",
+      "what": "the conveyor's slats run upward"
+     },
+     {
+      "at": "conveyor",
+      "what": "the raft is lifted onto the conveyor and carried up to the station"
+     }
+    ],
+    "things": [
+     "round rafts",
+     "water channel",
+     "flow arrows",
+     "conveyor slats",
+     "unload station",
+     "water level line"
+    ],
+    "fig": {},
+    "shows": "pumped water carries the raft along the channel onto the moving conveyor, whose slats lift it up to the station"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "drain",
+   "role": "build",
+   "say": "Then the pump failed again, and the water began to drain away.",
+   "events": {
+    "pump": {
+     "word": "pump"
+    },
+    "failed": {
+     "word": "failed"
+    },
+    "again": {
+     "word": "again"
+    },
+    "water": {
+     "word": "water"
+    },
+    "drain": {
+     "word": "drain"
+    },
+    "away": {
+     "word": "away"
+    }
+   },
+   "params": {
+    "component": "Section",
+    "mode": "drain",
+    "place": "a blueprint cross-section of the channel at the foot of the conveyor, water up to the raft's hull",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "drain",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pump",
+      "what": "the cross-section draws on: the channel, the raft floating, the conveyor rails beneath"
+     },
+     {
+      "at": "failed",
+      "what": "the pump symbol turns red with a cross"
+     },
+     {
+      "at": "again",
+      "what": "an AGAIN tag stamps beside it"
+     },
+     {
+      "at": "water",
+      "what": "the water line starts to fall, a WATER LEVEL gauge drops"
+     },
+     {
+      "at": "drain",
+      "what": "the water drains below the rails; the raft sinks with it"
+     },
+     {
+      "at": "away",
+      "what": "the raft's hull settles on the bare rails, the contact glowing red"
+     }
+    ],
+    "things": [
+     "channel cross-section",
+     "raft hull",
+     "conveyor rails",
+     "pump symbol",
+     "water level gauge"
+    ],
+    "fig": {},
+    "shows": "the water line falls in the channel until the floating raft's hull drops onto the conveyor's bare steel rails"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "stuck",
+   "role": "build",
+   "say": "An empty raft caught on the conveyor's bare steel rails, and stopped.",
+   "events": {
+    "empty": {
+     "word": "empty"
+    },
+    "raft": {
+     "word": "raft"
+    },
+    "caught": {
+     "word": "caught"
+    },
+    "bare": {
+     "word": "bare"
+    },
+    "steel": {
+     "word": "steel"
+    },
+    "rails": {
+     "word": "rails"
+    },
+    "stopped": {
+     "word": "stopped"
+    }
+   },
+   "params": {
+    "component": "Ride",
+    "mode": "stuck",
+    "place": "at the foot of the conveyor, the channel nearly drained, the steel rails showing",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "caught",
+      "size": "close"
+     },
+     {
+      "at": "stopped",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "empty",
+      "what": "an empty raft drifts slowly in the shallow water"
+     },
+     {
+      "at": "raft",
+      "what": "its rim reaches the conveyor's foot"
+     },
+     {
+      "at": "caught",
+      "what": "the raft's hull jams on the bare rails, tilting"
+     },
+     {
+      "at": "steel",
+      "what": "the rails glow red under the hull"
+     },
+     {
+      "at": "rails",
+      "what": "RAILS EXPOSED label types on"
+     },
+     {
+      "at": "stopped",
+      "what": "the raft sits stuck, the conveyor slats still running beneath it"
+     }
+    ],
+    "things": [
+     "empty raft",
+     "bare steel rails",
+     "shallow water",
+     "conveyor slats",
+     "RAILS EXPOSED label"
+    ],
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "next",
+   "role": "turn",
+   "say": "The next raft, full of riders, drifted straight into it.",
+   "events": {
+    "next": {
+     "word": "next"
+    },
+    "raft": {
+     "word": "raft"
+    },
+    "full": {
+     "word": "full"
+    },
+    "riders": {
+     "word": "riders"
+    },
+    "drifted": {
+     "word": "drifted"
+    },
+    "straight": {
+     "word": "straight"
+    }
+   },
+   "params": {
+    "component": "Ride",
+    "mode": "next",
+    "place": "on the water channel behind the stuck raft, the next raft coming round the bend",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "drifted",
+      "size": "medium"
+     },
+     {
+      "at": "straight",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "next",
+      "what": "the next raft comes round the bend, people seated in it as small clay figures"
+     },
+     {
+      "at": "raft",
+      "what": "the camera tracks with it"
+     },
+     {
+      "at": "full",
+      "what": "its seats full"
+     },
+     {
+      "at": "riders",
+      "what": "RIDERS ON BOARD pinned on it"
+     },
+     {
+      "at": "drifted",
+      "what": "it drifts toward the stuck raft at the conveyor"
+     },
+     {
+      "at": "straight",
+      "what": "the gap closes, the stuck raft big in the background"
+     }
+    ],
+    "things": [
+     "next raft",
+     "riders as small figures",
+     "stuck raft",
+     "conveyor",
+     "water channel"
+    ],
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "tip",
+   "role": "turn",
+   "say": "",
+   "events": {
+    "near": {
+     "sec": 0.2
+    },
+    "hit": {
+     "sec": 1.0
+    },
+    "wide": {
+     "sec": 1.8
+    }
+   },
+   "params": {
+    "component": "Ride",
+    "mode": "tip",
+    "place": "at the conveyor as the two rafts meet, then far back over the ride",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "wide",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "near",
+      "what": "silence: the moving raft a moment from the stuck one"
+     },
+     {
+      "at": "hit",
+      "what": "the sub-boom: the frame dips to black as the rafts meet"
+     },
+     {
+      "at": "wide",
+      "what": "wide: the ride from far away, the conveyor stopped, the station's lights flashing"
+     }
+    ],
+    "things": [
+     "two rafts",
+     "conveyor",
+     "emergency lights",
+     "the whole ride"
+    ],
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "sfx": [
+    {
+     "kind": "subboom",
+     "at": "hit",
+     "gain": 0.35
+    }
+   ],
+   "min_sec": 2.6
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "The coroner found its operators had more than {fact3} checks to make, in under a minute.",
+   "events": {
+    "coroner": {
+     "word": "coroner"
+    },
+    "found": {
+     "word": "found"
+    },
+    "operators": {
+     "word": "operators"
+    },
+    "more": {
+     "word": "more"
+    },
+    "checks": {
+     "word": "checks"
+    },
+    "make": {
+     "word": "make"
+    },
+    "under": {
+     "word": "under"
+    },
+    "minute": {
+     "word": "minute"
+    }
+   },
+   "params": {
+    "component": "Checks",
+    "mode": "payoff",
+    "place": "inside the operators' booth at the ride's station, a control desk with a checklist and a stopwatch",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "checks",
+      "size": "close"
+     },
+     {
+      "at": "minute",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "coroner",
+      "what": "a coroner's FINDINGS stamp lands on the desk"
+     },
+     {
+      "at": "found",
+      "what": "the control desk with its buttons and lamps"
+     },
+     {
+      "at": "operators",
+      "what": "two operator seats at the desk"
+     },
+     {
+      "at": "more",
+      "what": "the checklist starts ticking off item after item"
+     },
+     {
+      "at": "checks",
+      "what": "the CHECKS counter climbs to its figure"
+     },
+     {
+      "at": "make",
+      "what": "ticks race down the list"
+     },
+     {
+      "at": "under",
+      "what": "a stopwatch starts sweeping"
+     },
+     {
+      "at": "minute",
+      "what": "the stopwatch hand races to the one-minute mark, red"
+     }
+    ],
+    "things": [
+     "control desk",
+     "checklist",
+     "CHECKS counter",
+     "stopwatch",
+     "FINDINGS stamp",
+     "operator seats"
+    ],
+    "fig": {
+     "checks": "{fact3}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "say": "The pump, or the checks: which should have stopped it? It all began with one water pump.",
+   "events": {
+    "pump": {
+     "word": "pump"
+    },
+    "checks": {
+     "word": "checks"
+    },
+    "stopped": {
+     "word": "stopped"
+    },
+    "began": {
+     "word": "began"
+    },
+    "water": {
+     "word": "water"
+    }
+   },
+   "params": {
+    "component": "Ride",
+    "mode": "loop",
+    "place": "back over the river ride on a calm day, rafts drifting toward the conveyor",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "began",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pump",
+      "what": "THE PUMP? types on in amber over the ride"
+     },
+     {
+      "at": "checks",
+      "what": "OR THE CHECKS? types on in blue"
+     },
+     {
+      "at": "stopped",
+      "what": "rafts drift along the channel"
+     },
+     {
+      "at": "began",
+      "what": "the camera settles toward the hook's opening framing"
+     },
+     {
+      "at": "water",
+      "what": "the raft on the calm water as in the first frame"
+     }
+    ],
+    "things": [
+     "river ride",
+     "round rafts",
+     "conveyor",
+     "pump house",
+     "question tags"
+    ],
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  }
+ ]
+}
