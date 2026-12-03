@@ -31,8 +31,8 @@
     {
       "key": "data-audit-stale",
       "severity": "warning",
-      "title": "The daily data audit keeps landing too late, so tonight's dashboard-vs-YouTube check was skipped again",
-      "detail": "The Data audit workflow is scheduled 02:23 UTC (07:53 IST). Its 1 Dec run started at 19:37 UTC, 17 hours late, and the 2 Dec run had not started by 16:33 UTC when the auditor began, so the newest audit (1 Dec 19:38 UTC) was 21 hours old and duty 1 was skipped for the second night running. Its recent runs all succeeded: GitHub is delaying the scheduled run, not failing it. It covers every channel.",
+      "title": "The daily data audit keeps landing too late, so the dashboard-vs-YouTube check was skipped a third night",
+      "detail": "The Data audit workflow is scheduled 02:23 UTC (07:53 IST). The newest audit is from 3 Dec 00:47 UTC, about 16 hours old when the auditor started at 16:33 UTC on 3 Dec, so duty 1 was skipped for the third night running (that audit lists no errors or warnings for any channel). GitHub is delaying the scheduled run, not failing it. It covers every channel.",
       "fix": "1. Tonight, if you want a check: GitHub → Actions → Data audit → Run workflow on main. 2. To stop it recurring (workflows are owner-only files): start data-audit.yml from the Netlify publish heartbeat the way Publish is started when it hasn't run for 65 minutes, or add a second cron (e.g. \"23 9 * * *\") so one of the two lands before 23:00 IST."
     }
   ]
