@@ -203,6 +203,28 @@
       "title": "L-20261201-41 (Silver Bridge) failed QA on 5 small picture notes; script and beat code are on main, ready for a re-run",
       "detail": "Fact review passed (after one rewrite: no doubled 'seconds' after a {fact} with unit s; 'fracture critical' is now NSTM in the 2022 federal rule). Number check, lint, layout, length (498 s) and audio pass. QA round 2 left: (1) h-look: frame the deck inspector close, with a face, the beam ending at the covered eye; (2) Person3D faces are too small to read at deck scale (h 0.6): use a closer figure or Bust3D in deck shots (hook-pass, h-why, h-look); (3) h-apart label collides with its heading; (4) f-face: tilt down onto the fracture face so the dark old zone and bright new zone fill the frame, contrast the eyebar with the bench; (5) c-wire's 'A FEW BREAK' sits on the frame edge. Lessons for every long video: the empty-background gate (craft.py, tile std < 7) fails smooth skies, black studio voids and plain chalkboards; clouds, a backdrop behind close-ups and a grid on boards fixed 40 of 100 stills down to under 15. The chalk-site look and the 3D bridge world (remotion/src/videos/L-20261201-41/world.tsx) can be reused for the topic's re-run.",
       "done": "2026-12-01: fixed, QA passed in round 3, shipped (b87934f)"
+    },
+    {
+      "id": "2026-12-03-long-thumb-3d-hero",
+      "kind": "craft",
+      "title": "Long-video thumbnails: the hero object drawn in the 3D kit, filling the frame, never a flat drawing",
+      "detail": "Our six long thumbnails, side by side: the three flat ones (Texas City, Colgan, Fire Ball) read as children's cartoons next to the niche's 3D hits this week (MERIDIAN's Challenger 3D, 576K in a week; Refez em 3D's Chapecoense, 146K; CauseFrame's Learjet 3D). Long CTR so far: Titan 2.5% (406 impressions; one object huge, its damage ringed), Hyatt 1.3% (317; a busy, dim scene), Texas City 1.0% (299; flat). The recipe already says 'the vehicle or structure at its moment of failure in our 3D'. Studio: draw the long thumbnail from the disaster kit's 3D model, the one object at 40%+ of the frame, the failing part in red, at most 3 words; never a flat-kit drawing. Worked if the next four long videos reach 2.5%+ CTR on their first 300 impressions (metrics/analytics.json).",
+      "where": "thumbnail",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-03",
+      "status": "open"
+    },
+    {
+      "id": "2026-12-03-long-thumb-name",
+      "kind": "idea",
+      "title": "Long-video thumbnail test: name the event on the thumbnail (e.g. 'SILVER BRIDGE') vs the current hook words",
+      "detail": "About three in four of our long views with a known source (35 of 47) come from RELATED_VIDEO and SUBSCRIBER, where a viewer recognises a story by its name and object; Titan, whose object is instantly recognisable, has double the CTR of the rest. The Silver Bridge thumbnail's own self-score missed 'the event isn't named'. Test on long videos only, via Studio's three thumbnail variants: variant B puts the event's searched name (1-2 words) as the top line and keeps the hook words under it (still at most 3-4 words total), A keeps the current pattern. Judge on impressions CTR per variant once each has 1,000 impressions. Needs the improver to define the flag; separate from the running dd-long-title-3d title test.",
+      "where": "thumbnail",
+      "route": "experiment",
+      "priority": "normal",
+      "found": "2026-12-03",
+      "status": "open"
     }
   ]
 }
