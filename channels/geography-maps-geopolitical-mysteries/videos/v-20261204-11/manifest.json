@@ -1,0 +1,409 @@
+{
+  "id": "v-20261204-11",
+  "createdAt": "2026-12-03T23:54:16.860292+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "Why does Greenland look as big as Africa on the map?",
+    "category": "projection",
+    "reach": "global",
+    "feed_id": "2026-12-04-africa-true-size",
+    "map_answer": "the Mercator map itself: its grid lines spread apart toward the poles, so Greenland near the North Pole is drawn huge while Africa on the equator is not; Greenland dragged down to the equator on the same map shrinks to its true size and fits inside Africa many times over",
+    "angle_vs_crowd": "ours drags Greenland down the map to the equator and lets it shrink on screen, then names Mercator's reason (a sailor's straight compass line) and packs the true-size Greenlands into Africa"
+  },
+  "title": "Your map makes Greenland as big as Africa. It's a trick",
+  "description": "Why does Greenland look as big as Africa on the world map on your wall?\nGreenland and Africa on the map: what Gerardus Mercator drew in 1569 for sailors, why it stretches the land near the poles, and how big Greenland really is next to Africa.\nSources: WorldAtlas, IFLScience, Mental Floss (Jan 2024).\nMaps simplified. Borders as recognised by the country each video is about.",
+  "hashtags": [
+    "#Shorts",
+    "#Greenland",
+    "#Africa",
+    "#Maps",
+    "#Geography"
+  ],
+  "hookStyle": "myth",
+  "cta": "Greenland or Russia: which one shrank more than you expected? Comment",
+  "seed": 61427,
+  "style": {
+    "palette": "paper",
+    "genre": "explorer",
+    "key": "E",
+    "bpm": 78,
+    "look": {
+      "stage": "space",
+      "header": "strip",
+      "holder": "receipt",
+      "entrance": "slide"
+    },
+    "voice": "bf_emma",
+    "arms": {
+      "length": "60-80",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "bf_emma",
+    "base_speed": 1.3,
+    "cast": {
+      "narrator": "bf_emma",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "Your map draws Greenland as big as Africa. It's a trick.",
+        "start": 0.4,
+        "seconds": 3.2,
+        "window": 3.97,
+        "fill": 0.806
+      },
+      {
+        "scene": "same",
+        "text": "Greenland is one icy island, and Africa is a whole continent, so why do they look the same?",
+        "start": 4.27,
+        "seconds": 4.31,
+        "window": 4.97,
+        "fill": 0.867
+      },
+      {
+        "scene": "area",
+        "text": "Africa covers 30.4M square kilometres, from Cairo in the north all the way down to Cape Town.",
+        "start": 9.23,
+        "seconds": 5.33,
+        "window": 6.0,
+        "fill": 0.888
+      },
+      {
+        "scene": "mercator",
+        "text": "So who drew it this way? Gerardus Mercator, a mapmaker who made it for sailors crossing the ocean.",
+        "start": 15.23,
+        "seconds": 4.73,
+        "window": 5.4,
+        "fill": 0.876
+      },
+      {
+        "scene": "course",
+        "text": "On his map, a straight line is a steady compass course, so a ship can follow it without ever turning.",
+        "start": 20.63,
+        "seconds": 4.45,
+        "window": 5.13,
+        "fill": 0.867
+      },
+      {
+        "scene": "stretch",
+        "text": "But there was a price: to keep those lines straight, he stretched the land, more and more the farther it sits from the equator.",
+        "start": 25.77,
+        "seconds": 5.2,
+        "window": 5.87,
+        "fill": 0.886
+      },
+      {
+        "scene": "north",
+        "text": "That's why Alaska, Canada and Russia look so huge too, and Antarctica spreads into a giant band along the whole bottom.",
+        "start": 31.63,
+        "seconds": 5.66,
+        "window": 6.33,
+        "fill": 0.894
+      },
+      {
+        "scene": "equator",
+        "text": "And Africa? It sits right on the equator, where the map barely stretches anything, so it's drawn close to its true size.",
+        "start": 37.97,
+        "seconds": 5.47,
+        "window": 6.17,
+        "fill": 0.887
+      },
+      {
+        "scene": "drag",
+        "text": "Then how big is Greenland, really? Drag it down to the equator, and watch it shrink to its real 2.2M square kilometres.",
+        "start": 44.13,
+        "seconds": 6.06,
+        "window": 6.73,
+        "fill": 0.9
+      },
+      {
+        "scene": "payoff",
+        "text": "Laid side by side at their true sizes, Africa could hold Greenland 14 times over.",
+        "start": 50.87,
+        "seconds": 4.34,
+        "window": 5.03,
+        "fill": 0.863
+      },
+      {
+        "scene": "loop",
+        "text": "But look again: on the world map on your wall, Greenland still looks as big as Africa.",
+        "start": 55.9,
+        "seconds": 3.78,
+        "window": 4.47,
+        "fill": 0.846
+      }
+    ]
+  },
+  "durationSec": 61,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.7,
+    "lufs": -14.6,
+    "music_under_voice_db": 29.2,
+    "sfx_under_voice_db": 22.3
+  },
+  "experiments": {
+    "geo-claim-hook": "on"
+  },
+  "heard": {
+    "hookVoice": "bf_emma",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "17 figures computed from inputs; 17 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Facts confirmed: Africa 30.37M km2 on IFLScience page (WorldAtlas 30.4M; Britannica 30,365,000 rounds the same); Greenland 2,166,086 km2 via Britannica facts/summary + CIA Factbook archive (IFLScience ~2.16M); 1569 on Mental Floss + IFLScience; verify list: constant-bearing lines straight (IFLScience, Mental Floss/UCL), ratio ~14 matches WorldAtlas/IFLScience. Claims on stretch toward poles, Alaska/Canada/Russia/Antarctica, Africa near true size are sound; description ends with disclaimer. Notes: Africa reaches ~35 deg so 'close to its true size' is generous but fair; script narrator bf_emma differs from channel shortsNarrator bm_george; IFLScience article dated Jan 2026 vs 'Jan 2024' in description."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 2: mercator beat fixed - 0:15 and 0:20 now show the whole map (North Africa, Iceland, Greenland, Americas) with the sheet unrolling from the first frame and Mercator on Flanders; every beat on the map, hook names Greenland and Africa, loop runs back, figures match code, layout empty, 61 s",
+        "[minor] 0:55 payoff: the 14 Greenlands overlap and spill past Africa's coast, one on Madagascar",
+        "[minor] 0:35 north beat mid-pan: CANADA ('ADA') and RUSSIA labels cut at the frame edges",
+        "[minor] 0:30 PRICE chip stamps a word for an abstract idea",
+        "[minor] thumbnail: drag hand and GREENLAND label cover the small true-size Greenland; arrowhead clips the G",
+        "[minor] 17 s without a close shot mid-video",
+        "fingerprint: 37d313388fc5e7c5.0e3b8f1bc79e1b11"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-03T23:22:40.162005+00:00",
+      "finishedAt": "2026-12-03T23:22:40.162005+00:00",
+      "notes": [
+        "style.bpm must be 72–80 for explorer"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-03T23:22:42.830281+00:00",
+      "finishedAt": "2026-12-03T23:22:42.830281+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-03T23:24:59.940695+00:00",
+      "finishedAt": "2026-12-03T23:24:59.940695+00:00",
+      "notes": [
+        "beat 'mercator'.say contains a typed number; use a placeholder: 'The map on your wall was drawn in 1569 by Gerardus Mercator, for sailors.'",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 49 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-03T23:25:04.668074+00:00",
+      "finishedAt": "2026-12-03T23:25:04.668074+00:00",
+      "notes": [
+        "16 figures computed from inputs; 16 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 50 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-03T23:25:28.499165+00:00",
+      "finishedAt": "2026-12-03T23:25:28.499165+00:00",
+      "notes": [
+        "compare 'fit': the number check cannot recompute 'af.parts'; compare a money result (renderer/templates/long_story/README.md lists them)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 50 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-03T23:25:37.893625+00:00",
+      "finishedAt": "2026-12-03T23:25:37.893625+00:00",
+      "notes": [
+        "17 figures computed from inputs; 17 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 51 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-03T23:25:54.408275+00:00",
+      "finishedAt": "2026-12-03T23:25:54.408275+00:00",
+      "notes": [
+        "17 figures computed from inputs; 17 cross-checked against closed-form formulas.",
+        "note: beat 'drag' opens like a line in one of the last scripts ('so how big'): new words"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-03T23:30:55.869747+00:00",
+      "finishedAt": "2026-12-03T23:30:55.869747+00:00",
+      "notes": [
+        "17 figures computed from inputs; 17 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-03T23:34:02.022195+00:00",
+      "finishedAt": "2026-12-03T23:34:02.022195+00:00",
+      "notes": [
+        "Facts confirmed: Africa 30.37M km2 on IFLScience page (WorldAtlas 30.4M; Britannica 30,365,000 rounds the same); Greenland 2,166,086 km2 via Britannica facts/summary + CIA Factbook archive (IFLScience ~2.16M); 1569 on Mental Floss + IFLScience; verify list: constant-bearing lines straight (IFLScience, Mental Floss/UCL), ratio ~14 matches WorldAtlas/IFLScience. Claims on stretch toward poles, Alaska/Canada/Russia/Antarctica, Africa near true size are sound; description ends with disclaimer. Notes: Africa reaches ~35 deg so 'close to its true size' is generous but fair; script narrator bf_emma differs from channel shortsNarrator bm_george; IFLScience article dated Jan 2026 vs 'Jan 2024' in description."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-03T23:33:27.931434+00:00",
+      "finishedAt": "2026-12-03T23:35:04.483876+00:00",
+      "notes": [
+        "fingerprint: e029797d806d36aa.749861bdf7e691b4",
+        "text 'CAIRO' at 12.5 s is 2.7 px, below the 44 px minimum",
+        "text 'GREENLAND' at 47.6 s is 40.2 px, below the 44 px minimum",
+        "length 58 s is outside 60–80 s: add about 6 spoken words",
+        "the Short runs 58.3 s but its assigned length (arms.length) is 60-80 s: cut or add a beat",
+        "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-03T23:35:23.124112+00:00",
+      "finishedAt": "2026-12-03T23:35:23.124112+00:00",
+      "notes": [
+        "17 figures computed from inputs; 17 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-03T23:36:00.493247+00:00",
+      "finishedAt": "2026-12-03T23:37:11.325613+00:00",
+      "notes": [
+        "fingerprint: 5dd4b93b809415b8.e6bfa2684e2c413a",
+        "2.4 s with nothing new on screen in beat 'area' (at most 1.8 s): add an action on the phrase being said there",
+        "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-03T23:38:42.462305+00:00",
+      "finishedAt": "2026-12-03T23:39:46.150833+00:00",
+      "notes": [
+        "fingerprint: 37d313388fc5e7c5.9aa975db821249b1",
+        "61 s, paper/explorer (preview only)",
+        "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-03T23:40:36.443326+00:00",
+      "finishedAt": "2026-12-03T23:41:45.426598+00:00",
+      "notes": [
+        "fingerprint: 37d313388fc5e7c5.1861762f6325882c",
+        "61 s, paper/explorer (preview only)",
+        "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-03T23:43:16.752770+00:00",
+      "finishedAt": "2026-12-03T23:43:16.752770+00:00",
+      "notes": [
+        "[script] 0:15-0:20 mercator beat (remotion/src/videos/v-20261204-11/Mercator.tsx, GeoMap only={EUROPE}): the world map is cut down to 16 European countries floating in empty sea - Morocco/Algeria/North Africa are missing right under Spain, Iceland, Greenland, Russia and the Americas are gone, and the lower 60% of the frame is bare ocean. On a geography channel, right after Africa was the hero, a map with North Africa erased is a visibly wrong map and a mostly empty frame (the 15.0s still is just a Europe cut-out, nothing happening yet). Our best Shorts (v-20261128-12 at 10s/20s) always keep the surrounding land. Fix: drop only= (or add North Africa, Iceland, Russia, Turkey etc. to the list) so the map is whole, and have the sheet or Mercator in frame from the beat's first word.",
+        "[minor] 0:55 payoff: the 14 true-size Greenlands overlap each other and spill past Africa's coast, one sits on Madagascar; reads as 'Africa full of Greenlands' but a tidier packing would sell 'fits 14 times' better",
+        "[minor] 0:35 north beat mid-pan: CANADA label cut at left edge ('ADA') and RUSSIA label/flag cut at right edge",
+        "[minor] 0:30 PRICE chip is a word-stamp for an abstract idea; the reddening bands already show it",
+        "[minor] thumbnail: the drag hand and GREENLAND label cover the small true-size Greenland and the arrowhead clips the G; top third is dark blur",
+        "[minor] craft note: 17 s without a close shot (mid-video)"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-03T23:44:04.265899+00:00",
+      "finishedAt": "2026-12-03T23:45:09.350185+00:00",
+      "notes": [
+        "fingerprint: 37d313388fc5e7c5.0e3b8f1bc79e1b11",
+        "61 s, paper/explorer (preview only)",
+        "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-03T23:45:22.915699+00:00",
+      "finishedAt": "2026-12-03T23:45:22.915699+00:00",
+      "notes": [
+        "Round 2: mercator beat fixed - 0:15 and 0:20 now show the whole map (North Africa, Iceland, Greenland, Americas) with the sheet unrolling from the first frame and Mercator on Flanders; every beat on the map, hook names Greenland and Africa, loop runs back, figures match code, layout empty, 61 s",
+        "[minor] 0:55 payoff: the 14 Greenlands overlap and spill past Africa's coast, one on Madagascar",
+        "[minor] 0:35 north beat mid-pan: CANADA ('ADA') and RUSSIA labels cut at the frame edges",
+        "[minor] 0:30 PRICE chip stamps a word for an abstract idea",
+        "[minor] thumbnail: drag hand and GREENLAND label cover the small true-size Greenland; arrowhead clips the G",
+        "[minor] 17 s without a close shot mid-video",
+        "fingerprint: 37d313388fc5e7c5.0e3b8f1bc79e1b11"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-03T23:50:21.379255+00:00",
+      "finishedAt": "2026-12-03T23:54:06.807679+00:00",
+      "notes": [
+        "61 s, paper/explorer, peak -1.0 dB, mean -16.7 dB",
+        "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-03T23:54:16.860642+00:00",
+      "finishedAt": "2026-12-03T23:54:16.860642+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261204-11",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261204-11"
+  }
+}

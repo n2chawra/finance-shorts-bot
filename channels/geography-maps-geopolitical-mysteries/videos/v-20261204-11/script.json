@@ -1,0 +1,1037 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 61427,
+ "story": "why_shaped",
+ "shape": "the-slide-down",
+ "currency": "USD",
+ "style": {
+  "palette": "paper",
+  "genre": "explorer",
+  "key": "E",
+  "bpm": 78,
+  "look": {
+   "stage": "space",
+   "header": "strip",
+   "holder": "receipt",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "60-80",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "myth",
+ "cta": "Greenland or Russia: which one shrank more than you expected? Comment",
+ "feed_id": "2026-12-04-africa-true-size",
+ "facts": [
+  {
+   "label": "Area of Africa, square km",
+   "value": 30370000,
+   "unit": "count",
+   "as_of": "2024-01-01",
+   "source": "WorldAtlas",
+   "url": "https://www.worldatlas.com/articles/is-greenland-larger-than-africa.html"
+  },
+  {
+   "label": "Area of Greenland, square km",
+   "value": 2166086,
+   "unit": "count",
+   "as_of": "2024-01-01",
+   "source": "IFLScience",
+   "url": "https://www.iflscience.com/greenland-is-only-216-million-square-kilometers-so-why-does-it-look-as-big-as-africa-on-maps-82218"
+  },
+  {
+   "label": "Year Mercator published his projection",
+   "value": 1569,
+   "unit": "count",
+   "as_of": "2024-01-01",
+   "source": "Mental Floss",
+   "url": "https://www.mentalfloss.com/geography/maps/things-mercator-map-gets-wrong"
+  }
+ ],
+ "maths": [
+  {
+   "name": "af",
+   "kind": "share",
+   "total": 30370000,
+   "parts": 30370000,
+   "facts": {
+    "total": 1,
+    "parts": 1
+   }
+  },
+  {
+   "name": "gl",
+   "kind": "share",
+   "total": 2166086,
+   "parts": 2166086,
+   "facts": {
+    "total": 2,
+    "parts": 2
+   }
+  },
+  {
+   "name": "fit",
+   "kind": "share",
+   "total": 30370000,
+   "parts": 1,
+   "per_year": 2166086,
+   "facts": {
+    "total": 1,
+    "per_year": 2
+   }
+  }
+ ],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "drag",
+  "sec": 4.0,
+  "words": "Greenland *shrinks*",
+  "figure": "{fit_years}",
+  "tag": "Greenland in Africa",
+  "angle": "claim",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "DjhZuN0woDY",
+    "views": 10000000,
+    "what": "the plan's demand Short: countries moved on the map to their real size"
+   }
+  ],
+  "pattern": "one country slid across the map and shown small at its true size; ours: Greenland dragged onto Africa's equator, its old giant outline dashed above"
+ },
+ "narrator": "bf_emma",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Your map draws Greenland as big as Africa. It's a trick.",
+   "events": {
+    "map": {
+     "word": "map"
+    },
+    "greenland": {
+     "word": "Greenland"
+    },
+    "big": {
+     "word": "big"
+    },
+    "africa": {
+     "word": "Africa"
+    },
+    "trick": {
+     "word": "trick"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "on the Mercator world map: Greenland at the top, Africa on the equator, a ruler laid between them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "africa",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "map",
+      "what": "the grid of the world map pulses under the camera drift"
+     },
+     {
+      "at": "greenland",
+      "what": "Greenland traces in white with its flag"
+     },
+     {
+      "at": "big",
+      "what": "a ruler drops beside Greenland, marking its height"
+     },
+     {
+      "at": "africa",
+      "what": "Africa fills orange and traces; the ruler slides down beside it, the same height"
+     },
+     {
+      "at": "trick",
+      "what": "a red TRICK? stamp lands on the ruler"
+     }
+    ],
+    "things": [
+     "mercator world map",
+     "greenland",
+     "africa",
+     "ruler"
+    ]
+   }
+  },
+  {
+   "id": "same",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "Greenland is one icy island, and Africa is a whole continent, so why do they look the same?",
+   "events": {
+    "greenland": {
+     "word": "Greenland"
+    },
+    "icy": {
+     "word": "icy"
+    },
+    "island": {
+     "word": "island"
+    },
+    "africa": {
+     "word": "Africa"
+    },
+    "continent": {
+     "word": "continent"
+    },
+    "same": {
+     "word": "same"
+    },
+    "whole": {
+     "word": "whole"
+    },
+    "look": {
+     "word": "look"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Same",
+    "place": "on the map: Greenland and Africa side by side, pushed in",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "island",
+      "size": "close"
+     },
+     {
+      "at": "continent",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "greenland",
+      "what": "the camera pushes in on Greenland"
+     },
+     {
+      "at": "icy",
+      "what": "snowflakes and ice cracks spread over Greenland"
+     },
+     {
+      "at": "island",
+      "what": "an ISLAND sign plants on Greenland"
+     },
+     {
+      "at": "africa",
+      "what": "the camera tilts down to Africa"
+     },
+     {
+      "at": "whole",
+      "what": "Africa's whole outline traces in gold"
+     },
+     {
+      "at": "continent",
+      "what": "Africa's countries light up one by one in political colours and a CONTINENT sign plants"
+     },
+     {
+      "at": "look",
+      "what": "the camera pulls back to show both shapes"
+     },
+     {
+      "at": "same",
+      "what": "two equal size brackets flash beside both shapes"
+     }
+    ],
+    "things": [
+     "greenland ice",
+     "island sign",
+     "african countries",
+     "continent sign",
+     "size brackets"
+    ]
+   }
+  },
+  {
+   "id": "area",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Africa covers {af_parts} square kilometres, from Cairo in the north all the way down to Cape Town.",
+   "events": {
+    "africa": {
+     "word": "Africa"
+    },
+    "covers": {
+     "word": "covers"
+    },
+    "square": {
+     "word": "square"
+    },
+    "cairo": {
+     "word": "Cairo"
+    },
+    "cape": {
+     "word": "Cape"
+    },
+    "north": {
+     "word": "north"
+    },
+    "down": {
+     "word": "down"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Area",
+    "place": "on the map: Africa from Cairo to Cape Town, an area sign on the Sahara",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "cairo",
+      "size": "close"
+     },
+     {
+      "at": "cape",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "africa",
+      "what": "Africa traces again, brighter"
+     },
+     {
+      "at": "covers",
+      "what": "a sign rises on the Sahara and its figure counts up"
+     },
+     {
+      "at": "square",
+      "what": "a square-kilometre tile stamps beside the figure"
+     },
+     {
+      "at": "cairo",
+      "what": "a pin drops on Cairo"
+     },
+     {
+      "at": "north",
+      "what": "Egypt flashes gold at the top of Africa"
+     },
+     {
+      "at": "down",
+      "what": "the dashed line starts running down the continent"
+     },
+     {
+      "at": "cape",
+      "what": "a pin drops on Cape Town and a line runs between the pins"
+     }
+    ],
+    "things": [
+     "africa",
+     "area sign",
+     "cairo pin",
+     "cape town pin"
+    ],
+    "fig": {
+     "area": "{af_parts}"
+    }
+   }
+  },
+  {
+   "id": "mercator",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "So who drew it this way? Gerardus Mercator, a mapmaker who made it for sailors crossing the ocean.",
+   "events": {
+    "drew": {
+     "word": "drew"
+    },
+    "gerardus": {
+     "word": "Gerardus"
+    },
+    "mercator": {
+     "word": "Mercator"
+    },
+    "mapmaker": {
+     "word": "mapmaker"
+    },
+    "sailors": {
+     "word": "sailors"
+    },
+    "ocean": {
+     "word": "ocean"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Mercator",
+    "place": "on the map: the Low Countries and the North Sea, Mercator standing on Flanders with his map",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "gerardus",
+      "size": "close"
+     },
+     {
+      "at": "sailors",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "drew",
+      "what": "the camera swings north to the North Sea and a map sheet unrolls on Flanders"
+     },
+     {
+      "at": "gerardus",
+      "what": "Mercator, his real head on our body, pops up beside the sheet"
+     },
+     {
+      "at": "mercator",
+      "what": "MERCATOR writes on under him"
+     },
+     {
+      "at": "mapmaker",
+      "what": "a quill draws the grid on his map sheet"
+     },
+     {
+      "at": "sailors",
+      "what": "a sailing ship leaves the coast"
+     },
+     {
+      "at": "ocean",
+      "what": "the ship heads into the open sea, the camera pulling back"
+     }
+    ],
+    "things": [
+     "mercator photo head",
+     "map sheet",
+     "quill",
+     "sailing ship"
+    ]
+   }
+  },
+  {
+   "id": "course",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "On his map, a straight line is a steady compass course, so a ship can follow it without ever turning.",
+   "events": {
+    "map": {
+     "word": "map"
+    },
+    "straight": {
+     "word": "straight"
+    },
+    "compass": {
+     "word": "compass"
+    },
+    "ship": {
+     "word": "ship"
+    },
+    "follow": {
+     "word": "follow"
+    },
+    "turning": {
+     "word": "turning"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Course",
+    "place": "on the map: the Atlantic from Lisbon to the Caribbean, a ruler line across it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "compass",
+      "size": "close"
+     },
+     {
+      "at": "ship",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "map",
+      "what": "the camera pans over the open Atlantic"
+     },
+     {
+      "at": "straight",
+      "what": "a ruler lays a straight line from Lisbon to the Caribbean"
+     },
+     {
+      "at": "compass",
+      "what": "a compass rose drops on the line, its needle locked on one bearing"
+     },
+     {
+      "at": "ship",
+      "what": "the ship sets off along the line"
+     },
+     {
+      "at": "follow",
+      "what": "the camera follows the ship along the line"
+     },
+     {
+      "at": "turning",
+      "what": "the ship arrives without turning; the compass needle hasn't moved"
+     }
+    ],
+    "things": [
+     "ruler line",
+     "compass rose",
+     "sailing ship",
+     "lisbon pin"
+    ],
+    "shows": "a straight ruler line crosses the ocean, a compass shows one fixed bearing, and the ship sails the line end to end with the needle never moving"
+   }
+  },
+  {
+   "id": "stretch",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "But there was a price: to keep those lines straight, he stretched the land, more and more the farther it sits from the equator.",
+   "events": {
+    "lines": {
+     "word": "lines"
+    },
+    "stretched": {
+     "word": "stretched"
+    },
+    "land": {
+     "word": "land"
+    },
+    "more": {
+     "word": "more"
+    },
+    "farther": {
+     "word": "farther"
+    },
+    "equator": {
+     "word": "equator"
+    },
+    "price": {
+     "word": "price"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Stretch",
+    "place": "on the map: the whole Atlantic world, the map's grid drawn over it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "land",
+      "size": "close"
+     },
+     {
+      "at": "farther",
+      "size": "medium"
+     },
+     {
+      "at": "equator",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "price",
+      "what": "a price tag drops on the map's corner"
+     },
+     {
+      "at": "lines",
+      "what": "the grid of meridians and parallels draws on over the map"
+     },
+     {
+      "at": "stretched",
+      "what": "the parallels near the poles spread apart and those bands turn red"
+     },
+     {
+      "at": "land",
+      "what": "Greenland swells in its band, pulsing"
+     },
+     {
+      "at": "more",
+      "what": "the red deepens band by band toward the pole"
+     },
+     {
+      "at": "farther",
+      "what": "the camera rides up toward the North Pole"
+     },
+     {
+      "at": "equator",
+      "what": "the equator draws on in yellow across Africa"
+     }
+    ],
+    "things": [
+     "grid",
+     "red stretch bands",
+     "equator line",
+     "greenland"
+    ],
+    "shows": "the map's grid draws on, its parallels pull apart toward the poles while the bands redden, and Greenland swells inside its band"
+   }
+  },
+  {
+   "id": "north",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "That's why Alaska, Canada and Russia look so huge too, and Antarctica spreads into a giant band along the whole bottom.",
+   "events": {
+    "alaska": {
+     "word": "Alaska"
+    },
+    "canada": {
+     "word": "Canada"
+    },
+    "russia": {
+     "word": "Russia"
+    },
+    "huge": {
+     "word": "huge"
+    },
+    "antarctica": {
+     "word": "Antarctica"
+    },
+    "bottom": {
+     "word": "bottom"
+    },
+    "giant": {
+     "word": "giant"
+    },
+    "spreads": {
+     "word": "spreads"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "North",
+    "place": "on the map: the far north from Alaska to Russia, then the bottom edge with Antarctica",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "russia",
+      "size": "wide"
+     },
+     {
+      "at": "antarctica",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "alaska",
+      "what": "Alaska traces and fills"
+     },
+     {
+      "at": "canada",
+      "what": "Canada traces and fills"
+     },
+     {
+      "at": "russia",
+      "what": "Russia traces and fills as the camera pans east"
+     },
+     {
+      "at": "huge",
+      "what": "all three puff up with a bounce"
+     },
+     {
+      "at": "antarctica",
+      "what": "the camera drops to the bottom and Antarctica's white band traces"
+     },
+     {
+      "at": "spreads",
+      "what": "the white band stretches out sideways along the bottom edge"
+     },
+     {
+      "at": "giant",
+      "what": "the band swells taller, pulsing red stretch bands behind it"
+     },
+     {
+      "at": "bottom",
+      "what": "ANTARCTICA writes along the band"
+     }
+    ],
+    "things": [
+     "alaska",
+     "canada",
+     "russia",
+     "antarctica band"
+    ]
+   }
+  },
+  {
+   "id": "equator",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "And Africa? It sits right on the equator, where the map barely stretches anything, so it's drawn close to its true size.",
+   "events": {
+    "africa": {
+     "word": "Africa"
+    },
+    "equator": {
+     "word": "equator"
+    },
+    "map": {
+     "word": "map"
+    },
+    "barely": {
+     "word": "barely"
+    },
+    "drawn": {
+     "word": "drawn"
+    },
+    "true": {
+     "word": "true"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Equator",
+    "place": "on the map: Africa with the equator through its middle",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "barely",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "africa",
+      "what": "Africa traces and fills"
+     },
+     {
+      "at": "equator",
+      "what": "the yellow equator line runs through Congo"
+     },
+     {
+      "at": "map",
+      "what": "the grid shows near-square cells around Africa"
+     },
+     {
+      "at": "barely",
+      "what": "a STRETCH gauge on the equator shows a sliver"
+     },
+     {
+      "at": "drawn",
+      "what": "the cells around Africa glow green"
+     },
+     {
+      "at": "true",
+      "what": "a TRUE SIZE tick stamps on Africa"
+     }
+    ],
+    "things": [
+     "africa",
+     "equator line",
+     "stretch gauge",
+     "square grid cells"
+    ]
+   }
+  },
+  {
+   "id": "drag",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "Then how big is Greenland, really? Drag it down to the equator, and watch it shrink to its real {gl_parts} square kilometres.",
+   "events": {
+    "greenland": {
+     "word": "Greenland"
+    },
+    "drag": {
+     "word": "Drag"
+    },
+    "equator": {
+     "word": "equator"
+    },
+    "watch": {
+     "word": "watch"
+    },
+    "shrink": {
+     "word": "shrink"
+    },
+    "real": {
+     "word": "real"
+    },
+    "really": {
+     "word": "really"
+    },
+    "kilometres": {
+     "word": "kilometres"
+    },
+    "down": {
+     "word": "down"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Drag",
+    "place": "on the map: Greenland sliding from the Arctic down across the Atlantic onto Africa",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "shrink",
+      "size": "medium"
+     },
+     {
+      "at": "real",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "greenland",
+      "what": "Greenland lifts with its flag"
+     },
+     {
+      "at": "really",
+      "what": "a question mark pops over Greenland and it pulses"
+     },
+     {
+      "at": "drag",
+      "what": "a hand grabs it and it slides off, its outline left dashed at home"
+     },
+     {
+      "at": "down",
+      "what": "an arrow draws from Greenland down to the equator"
+     },
+     {
+      "at": "equator",
+      "what": "it slides down the map, the camera following"
+     },
+     {
+      "at": "watch",
+      "what": "it shrinks band by band as it crosses the parallels"
+     },
+     {
+      "at": "shrink",
+      "what": "it lands on Africa's equator at its true size"
+     },
+     {
+      "at": "real",
+      "what": "a tag on it shows its true area"
+     },
+     {
+      "at": "kilometres",
+      "what": "a TRUE SIZE stamp lands beside the tag"
+     }
+    ],
+    "things": [
+     "greenland sliding",
+     "dashed home outline",
+     "hand",
+     "true area tag"
+    ],
+    "fig": {
+     "gl": "{gl_parts}"
+    },
+    "shows": "Greenland is lifted from the Arctic and slid down the map; as it crosses each parallel it gets smaller, landing small on Africa's equator, its old huge outline still dashed at the top"
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "Laid side by side at their true sizes, Africa could hold Greenland {fit_years} times over.",
+   "events": {
+    "laid": {
+     "word": "Laid"
+    },
+    "side": {
+     "word": "side"
+    },
+    "africa": {
+     "word": "Africa"
+    },
+    "hold": {
+     "word": "hold"
+    },
+    "greenland": {
+     "word": "Greenland"
+    },
+    "over": {
+     "word": "over"
+    },
+    "true": {
+     "word": "true"
+    },
+    "could": {
+     "word": "could"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Fit",
+    "place": "on the map: Africa filling up with true-size Greenlands",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "over",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "laid",
+      "what": "the first true-size Greenland settles in Africa's middle"
+     },
+     {
+      "at": "side",
+      "what": "more drop in beside it"
+     },
+     {
+      "at": "true",
+      "what": "another true-size Greenland drops in, the counter ticks"
+     },
+     {
+      "at": "africa",
+      "what": "Africa traces bright around them"
+     },
+     {
+      "at": "could",
+      "what": "two more drop into the north, the counter ticks"
+     },
+     {
+      "at": "hold",
+      "what": "Greenlands keep dropping in, a counter on a sign ticking"
+     },
+     {
+      "at": "greenland",
+      "what": "the last ones squeeze into the coasts"
+     },
+     {
+      "at": "over",
+      "what": "the counter lands on the figure and stamps"
+     }
+    ],
+    "things": [
+     "true-size greenlands",
+     "africa",
+     "counter sign"
+    ],
+    "fig": {
+     "ratio": "{fit_years}"
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "But look again: on the world map on your wall, Greenland still looks as big as Africa.",
+   "events": {
+    "world": {
+     "word": "world"
+    },
+    "wall": {
+     "word": "wall"
+    },
+    "greenland": {
+     "word": "Greenland"
+    },
+    "still": {
+     "word": "still"
+    },
+    "big": {
+     "word": "big"
+    },
+    "africa": {
+     "word": "Africa"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Loop",
+    "place": "on the map: the whole Mercator map again, Greenland huge at the top",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "wall",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "world",
+      "what": "the Greenlands fade out of Africa"
+     },
+     {
+      "at": "wall",
+      "what": "the camera pulls back to the whole Mercator world map"
+     },
+     {
+      "at": "greenland",
+      "what": "Greenland swells back to its huge drawn size"
+     },
+     {
+      "at": "still",
+      "what": "its dashed outline fills in again"
+     },
+     {
+      "at": "big",
+      "what": "the ruler returns beside Greenland"
+     },
+     {
+      "at": "africa",
+      "what": "Africa lights the same height as at the start"
+     }
+    ],
+    "things": [
+     "mercator world map",
+     "greenland",
+     "africa",
+     "ruler"
+    ]
+   }
+  }
+ ]
+}
