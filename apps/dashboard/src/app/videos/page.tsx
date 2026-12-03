@@ -11,6 +11,9 @@ import { onTabListKeyDown, tabIndexFor } from "@/lib/tab-keys";
 
 import { VideoCard } from "./video-card";
 
+/** The list API returns at most this many videos, newest first (store.db.ts listVideos). */
+const LIST_CAP = 300;
+
 const TABS = [
   { value: "", label: "All" },
   { value: "queued", label: "Queued" },
@@ -84,7 +87,13 @@ function Videos() {
           ))}
         </ul>
       )}
-      {data && data.length > 0 && <p className="mt-5 text-xs text-muted">{data.length} shown</p>}
+      {data && data.length > 0 && (
+        <p className="mt-5 text-xs text-muted">
+          {data.length} shown
+          {/* the list stops at the newest LIST_CAP: say so, or the tab's count and the grid disagree without a word */}
+          {data.length >= LIST_CAP && " · only the newest are listed; search or filter to find older videos"}
+        </p>
+      )}
     </>
   );
 }

@@ -946,3 +946,17 @@ test("settings shows the channel's own disclaimer from its pack, not the unused 
   await expect(page.getByRole("textbox", { name: /Disclaimer/ })).toHaveValue("Illustrative only. Not financial advice.");
   await expect(page.getByTestId("pack-disclaimer")).toHaveCount(0);
 });
+
+test("videos list says when it stops at the newest 300, instead of silently disagreeing with the tab count", async ({ page }) => {
+  await signIn(page);
+  // the list API returns at most 300 videos; with more, the All tab counted them all and the grid just showed 300
+  await page.route(/\/api\/videos(\?|$)/, async (route) => {
+    const res = await route.fetch();
+    const videos = (await res.json()) as { id: string }[];
+    const many = Array.from({ length: 300 }, (_, i) => ({ ...videos[i % videos.length], id: `${videos[i % videos.length].id}-x${i}` }));
+    await route.fulfill({ response: res, json: many });
+  });
+  await page.goto("/videos");
+  await expect(page.getByRole("heading", { level: 1 }).first()).toHaveText(/Videos/, { timeout: 30_000 });
+  await expect(page.getByText(/300 shown · only the newest are listed/)).toBeVisible();
+});
