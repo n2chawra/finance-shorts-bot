@@ -261,6 +261,27 @@ const FLAGS: Record<string, Draw> = {
       {star(x + hh * 0.85, y + hh / 2, hh * 0.12, W)}
     </g>
   )),
+  // Libya and Algeria (for v-20261203-14, the Sahara's neighbours), simplified like the rest
+  Libya: both(h(["#e70013", K, "#239e46"], [1, 2, 1]), ({ x, y, w, h: hh }) => (
+    <g>
+      <circle cx={x + w * 0.49} cy={y + hh / 2} r={hh * 0.17} fill={W} />
+      <circle cx={x + w * 0.515} cy={y + hh / 2} r={hh * 0.135} fill={K} />
+      {star(x + w * 0.58, y + hh / 2, hh * 0.08, W)}
+    </g>
+  )),
+  Algeria: both(v(["#006233", W]), ({ x, y, w, h: hh }) => {
+    const id = `dz${Math.round(x)}${Math.round(y)}${Math.round(w)}`, cx = x + w * 0.5, cy = y + hh / 2;
+    return (
+      <g>
+        <defs><mask id={id} maskUnits="userSpaceOnUse" x={x} y={y} width={w} height={hh}>
+          <rect x={x} y={y} width={w} height={hh} fill="#fff" />
+          <circle cx={cx + hh * 0.06} cy={cy} r={hh * 0.2} fill="#000" />
+        </mask></defs>
+        <circle cx={cx} cy={cy} r={hh * 0.25} fill="#d21034" mask={`url(#${id})`} />
+        {star(cx + hh * 0.12, cy, hh * 0.1, "#d21034")}
+      </g>
+    );
+  }),
   Pakistan: both(v([W, "#01411c"], [1, 3]), ({ x, y, w, h: hh }) => (
     <g>
       <circle cx={x + w * 0.62} cy={y + hh / 2} r={hh * 0.27} fill={W} />
