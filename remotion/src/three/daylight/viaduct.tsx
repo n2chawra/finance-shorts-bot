@@ -119,10 +119,11 @@ const Stencil: React.FC<{ label: string; text: string; len: number; k: number }>
   if (k <= 0.01) return null;
   // the outer web runs from (z 3.6, y 2.75) down to (z 2.6, y 0); the plane sits on it, facing out and a little down
   const th = Math.atan2(1.0, 2.75);
-  const w = Math.min(len * 0.55, 15);
+  // sized to fit a portrait close-up whole (the canvas is 1600 x 360)
+  const w = Math.min(len * 0.55, 9);
   return (
     <mesh position={[0, 1.45, 3.13 + 0.04]} rotation-x={th}>
-      <planeGeometry args={[w * (0.4 + 0.6 * sm(k)), 2.5]} />
+      <planeGeometry args={[w * (0.4 + 0.6 * sm(k)), (w * 360) / 1600]} />
       <meshBasicMaterial map={tex} transparent opacity={sm(k)} toneMapped={false} depthWrite={false} />
     </mesh>
   );
