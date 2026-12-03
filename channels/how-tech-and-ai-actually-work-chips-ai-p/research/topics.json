@@ -2571,110 +2571,6 @@
    ],
    "found": "2026-12-02",
    "expires": "2027-03-02",
-   "status": "rejected",
-   "id": "2026-12-02-breaker-trips-short-circuit",
-   "title": "What happens inside a circuit breaker in the hundredth of a second after a short circuit",
-   "category": "electrical",
-   "stories": [
-    "machine_works"
-   ],
-   "subject": [
-    "circuit breaker",
-    "MCB"
-   ],
-   "demand": {
-    "title": "WHAT HAPPENS INSIDE AN MCB DURING A SHORT CIRCUIT? ⚡💥",
-    "views": 42473,
-    "url": "https://youtube.com/shorts/jwX-biQYDtE",
-    "channel": "#EEE_Education_11M (1 Dec market scan)",
-    "channelSubs": 190,
-    "outlier": 42.5
-   },
-   "hook": "A short circuit pours in seven times the current, and this little switch kills it before your eye can blink.",
-   "angle": "Frame 0: a breaker in a panel, cut open, current flowing as light through it, then the surge. The mechanism, one part per line: two trips in one box. A slow bimetal strip that bends as it heats (an overload: the E-T-A example's 10 A breaker at 20 A trips in 10 to 100 seconds), and a fast coil whose magnetic field fires a plunger at the latch the moment the current jumps (a short at 70 A: 0.001 to 0.01 s). The contacts spring apart, the arc is pushed into the arc chute's steel plates and split until it dies. Figures on things in the place: the B, C and D curve multiples on the breaker's label, the times on a scope screen. Then the 1924 origin: Hugo Stotz's team at Stotz-Kontakt (now ABB) put both trips in one resettable unit. Payoff by code: for the same breaker, a short is cut up to 10,000 times faster than an overload (100 s ÷ 0.01 s). Loop to the switch flipping back up. 3D recreation, not to scale.",
-   "why_now": "Breakout in the 1 Dec market scan: the MCB short-circuit Short at 42,473 views on 190 subscribers (42.5x). machine_works is our best story (1.76x, 62.9% viewed); a new category (electrical), and only 5 of 9 open topics are usable.",
-   "facts": [
-    {
-     "label": "Lowest multiple of its rated current at which a B-curve breaker trips instantly",
-     "value": 3,
-     "unit": "count",
-     "as_of": "2024-01-01",
-     "source": "ABB (MCB trip curves)",
-     "url": "https://library.e.abb.com/public/b5acf03b2a1f42e3b08ed2fc27672c30/What%20you%20need%20to%20know%20about%20MCB%20trip%20curves.pdf",
-     "fixed": true
-    },
-    {
-     "label": "Highest multiple of its rated current by which a B-curve breaker trips instantly",
-     "value": 5,
-     "unit": "count",
-     "as_of": "2024-01-01",
-     "source": "ABB (MCB trip curves)",
-     "url": "https://library.e.abb.com/public/b5acf03b2a1f42e3b08ed2fc27672c30/What%20you%20need%20to%20know%20about%20MCB%20trip%20curves.pdf",
-     "fixed": true
-    },
-    {
-     "label": "Highest multiple of its rated current by which a D-curve breaker trips instantly",
-     "value": 20,
-     "unit": "count",
-     "as_of": "2024-01-01",
-     "source": "ABB (MCB trip curves)",
-     "url": "https://library.e.abb.com/public/b5acf03b2a1f42e3b08ed2fc27672c30/What%20you%20need%20to%20know%20about%20MCB%20trip%20curves.pdf",
-     "fixed": true
-    },
-    {
-     "label": "Longest time, in seconds, a 10 amp B-curve breaker takes to cut a 70 amp short circuit",
-     "value": 0.01,
-     "unit": "count",
-     "as_of": "2024-01-01",
-     "source": "E-T-A (K and D curve white paper)",
-     "url": "https://www.e-t-a.de/fileadmin/user_upload/USA/PDF-files/White_Papers/Differences_and_Similarities_Between_K_Curve_and_D_Curve_MCBs.pdf",
-     "fixed": true
-    },
-    {
-     "label": "Longest time, in seconds, the same breaker takes to trip on a 20 amp overload",
-     "value": 100,
-     "unit": "count",
-     "as_of": "2024-01-01",
-     "source": "E-T-A (K and D curve white paper)",
-     "url": "https://www.e-t-a.de/fileadmin/user_upload/USA/PDF-files/White_Papers/Differences_and_Similarities_Between_K_Curve_and_D_Curve_MCBs.pdf",
-     "fixed": true
-    },
-    {
-     "label": "Year the first resettable miniature circuit breaker was patented",
-     "value": 1924,
-     "unit": "year",
-     "as_of": "1924-11-09",
-     "source": "ABB",
-     "url": "https://new.abb.com/news/detail/117219/miniature-circuit-breaker-hidden-hero-marks-100-years-of-safety-in-enabling-energy-transition",
-     "fixed": true
-    }
-   ],
-   "verify": [
-    "ABB trip-curve PDF: 'B: Trips at 3 to 5 times rated current', 'C: Trips at 5 to 10', 'D: Trips at 10 to 20'; thermal section a bi-metallic strip, short-circuit section a magnetic coil or solenoid that responds within milliseconds",
-    "E-T-A white paper, Example 2: a 10A B curve breaker with a 70A short circuit trips between .001 and .01 seconds; Example 1: at a 20A thermal overload between 10 and 100 seconds",
-    "ABB: Hugo Stotz and chief engineer Heinrich Schachtner, patented November 1924 (Stotz-Kontakt, bought by BBC in 1918); US patent 1,629,640 is in Schachtner's name. ABB's news pages returned 503 tonight: confirm on the page or by web search",
-    "The arc chute (splitter plates) and the latch: confirm on a manufacturer's page before drawing; no figure for them unless sourced",
-    "'Before your eye can blink' needs a sourced blink duration or must go; payoff 100 ÷ 0.01 computed by code, never typed"
-   ],
-   "sources": [
-    "https://library.e.abb.com/public/b5acf03b2a1f42e3b08ed2fc27672c30/What%20you%20need%20to%20know%20about%20MCB%20trip%20curves.pdf",
-    "https://www.e-t-a.de/fileadmin/user_upload/USA/PDF-files/White_Papers/Differences_and_Similarities_Between_K_Curve_and_D_Curve_MCBs.pdf",
-    "https://new.abb.com/news/detail/117219/miniature-circuit-breaker-hidden-hero-marks-100-years-of-safety-in-enabling-energy-transition",
-    "https://youtube.com/shorts/jwX-biQYDtE"
-   ],
-   "reason": "crowded: saturation.json counted 10 same-story Shorts in the last 7 days (checked 2026-12-02); research 2026-12-03"
-  },
-  {
-   "format": "short",
-   "kind": "evergreen",
-   "priority": "normal",
-   "currency": "USD",
-   "reach": "global",
-   "templates": [
-    "any"
-   ],
-   "found": "2026-12-02",
-   "expires": "2027-03-02",
    "status": "new",
    "id": "2026-12-02-qr-code-go-board",
    "title": "How a Go board and a 1:1:3:1:1 pattern let a phone read a QR code from any angle",
@@ -2748,90 +2644,6 @@
     "https://www.epo.org/learning-events/european-inventor/finalists/2014/hara.html",
     "https://youtube.com/shorts/J7gT1Ov4198"
    ]
-  },
-  {
-   "format": "short",
-   "kind": "evergreen",
-   "priority": "normal",
-   "currency": "USD",
-   "reach": "global",
-   "templates": [
-    "any"
-   ],
-   "found": "2026-12-02",
-   "expires": "2027-03-02",
-   "status": "rejected",
-   "id": "2026-12-02-czochralski-pen-in-tin",
-   "title": "How a chemist's pen dipped in molten tin by mistake became the way every chip's silicon is grown",
-   "category": "chips",
-   "stories": [
-    "invention_story"
-   ],
-   "subject": [
-    "Czochralski"
-   ],
-   "demand": {
-    "title": "How computer chips are made",
-    "views": 558249,
-    "url": "https://youtube.com/shorts/EU8GyVUSDRo",
-    "channel": "whatif9000 (1 Dec market scan)",
-    "channelSubs": 4180,
-    "outlier": 133.6
-   },
-   "hook": "A chemist dipped his pen in molten tin instead of ink, and that mistake grows the silicon in every chip.",
-   "angle": "Frame 0: the pen lifting from a crucible of molten tin, a thin bright thread hanging from the nib. Answer by 6 s: the thread was one single crystal, its atoms in one unbroken lattice. Then the same move at chip scale: a seed crystal on a rotating rod dips into molten silicon near 1,700 kelvins and is pulled slowly up while turning, and the melt freezes onto it atom-row by atom-row into one long crystal ingot, which is sliced into wafers. Why it matters: a chip's switches need one unbroken crystal; grain boundaries break them. Figures on things in the place: the year on a lab notebook, the temperature on the furnace display, the rod's length on a ruler. Payoff: every chip's wafer starts as a crystal pulled the way Czochralski pulled his tin. Loop to the pen. 3D recreation, not to scale.",
-   "why_now": "Chip-making Shorts are breaking out in the 1 Dec scan: 'How computer chips are made' 558,249 views on 4,180 subscribers (133.6x) and a Hindi stone-to-CPU Short 1.43M on 4,710 (303x). Instead of retelling sand-to-chip, which is crowded, this tells the one less-told step with a true accident.",
-   "facts": [
-    {
-     "label": "Year Jan Czochralski invented his way of growing single crystals",
-     "value": 1916,
-     "unit": "year",
-     "as_of": "2019-12-06",
-     "source": "IEEE Spectrum",
-     "url": "https://spectrum.ieee.org/modern-civilization-relies-on-this-crystalgrowing-method",
-     "fixed": true
-    },
-    {
-     "label": "Temperature inside the crucible, in kelvins, about",
-     "value": 1700,
-     "unit": "count",
-     "as_of": "2019-12-06",
-     "source": "IEEE Spectrum",
-     "url": "https://spectrum.ieee.org/modern-civilization-relies-on-this-crystalgrowing-method",
-     "fixed": true
-    },
-    {
-     "label": "Length of the rotating rod in centimetres",
-     "value": 14,
-     "unit": "count",
-     "as_of": "2019-12-06",
-     "source": "IEEE Spectrum",
-     "url": "https://spectrum.ieee.org/modern-civilization-relies-on-this-crystalgrowing-method",
-     "fixed": true
-    },
-    {
-     "label": "Year the Czochralski process was dedicated as an IEEE Milestone",
-     "value": 2019,
-     "unit": "year",
-     "as_of": "2019-11-14",
-     "source": "IEEE Spectrum",
-     "url": "https://spectrum.ieee.org/modern-civilization-relies-on-this-crystalgrowing-method",
-     "fixed": true
-    }
-   ],
-   "verify": [
-    "IEEE Spectrum (6 Dec 2019): 'In 1916 ... Jan Czochralski invented a way to grow single crystals', 'dipped his pen into molten tin instead of an inkwell', 'about 1,700 kelvins', 'a 14-centimeter-long, rotating rod', IEEE Milestone dedicated 14 November at Warsaw University of Technology",
-    "Some sources give 1918 (his paper's publication); say 1916 for the discovery as IEEE does",
-    "Check which apparatus the 1,700 K and 14 cm refer to (his or the silicon process) and label them so on screen",
-    "No modern ingot size, weight or purity unless a manufacturer's page gives it (none found tonight)",
-    "Crowding: sand-to-chip is retold widely; keep the story on the pen and the crystal, not the whole fab"
-   ],
-   "sources": [
-    "https://spectrum.ieee.org/modern-civilization-relies-on-this-crystalgrowing-method",
-    "https://www.iucr.org/news/newsletter/volume-28/number-3/who-was-jan-czochralski",
-    "https://youtube.com/shorts/EU8GyVUSDRo"
-   ],
-   "reason": "crowded: saturation.json counted 10 same-story Shorts in the last 7 days (checked 2026-12-02); research 2026-12-03"
   },
   {
    "format": "short",
@@ -3022,6 +2834,353 @@
    "sources": [
     "https://www.otis.com/en/us/our-company/history",
     "https://youtube.com/shorts/ioBTJOrrGuE"
+   ]
+  },
+  {
+   "format": "short",
+   "kind": "evergreen",
+   "currency": "USD",
+   "reach": "global",
+   "templates": [
+    "any"
+   ],
+   "found": "2026-12-04",
+   "expires": "2027-03-04",
+   "status": "new",
+   "id": "2026-12-04-ge9x-fan-does-the-pushing",
+   "priority": "normal",
+   "category": "planes",
+   "stories": [
+    "zoom_inside"
+   ],
+   "subject": [
+    "GE9X"
+   ],
+   "title": "Zoom into the GE9X, the jet engine wider than a 737's body, and see why its fan, not its fire, does most of the pushing",
+   "demand": {
+    "title": "How does a turbojet engine work?",
+    "views": 754348,
+    "url": "https://youtube.com/shorts/tovJ9MUuMYo",
+    "channel": "BREEN",
+    "channelSubs": 2950,
+    "outlier": 255.7,
+    "viewsPerDay": 62862,
+    "ageDays": 12
+   },
+   "hook": "This fan is wider than a car is long, and it pushes the plane more than the fire behind it.",
+   "angle": "One continuous zoom, front to back: the 777X wing, the engine's 134-inch fan (a car parked across its face for scale), 16 composite blades, then the split: for every 1 part of air that goes into the core, 10 go around it. Inside the core: compressor squeezes, combustor burns, turbine spins the shaft that turns the fan. Payoff: the bypass air from the fan is the bulk of the thrust; the fire mostly drives the fan. Figures on things: the diameter on a tape measure across the fan, blade count on a parts tag, 10:1 on two air streams, thrust on a test-stand display. Answer by 6 s. Loop back to the fan. 3D recreation, tagged 'illustration'.",
+   "why_now": "BREEN's turbojet Short has 754K views in about 12 days on a 2.95K channel (256x, ~63K a day); this week's copies range 62 to 43K views, the best one above our own, so the story is still open. Our mechanical topics (transport, machines, ships, cars) get 1,090-1,710 views against 49-153 for power, internet and history.",
+   "facts": [
+    {
+     "label": "GE9X front fan diameter, in inches",
+     "value": 134,
+     "unit": "count",
+     "as_of": "2020-09-25",
+     "source": "GE Aerospace (GE9X)",
+     "url": "https://www.geaerospace.com/propulsion/commercial/ge9x",
+     "fixed": true
+    },
+    {
+     "label": "GE9X composite fan blades",
+     "value": 16,
+     "unit": "count",
+     "as_of": "2020-09-25",
+     "source": "GE Aerospace (GE9X)",
+     "url": "https://www.geaerospace.com/propulsion/commercial/ge9x",
+     "fixed": true
+    },
+    {
+     "label": "GE9X bypass ratio: parts of air around the core for each part through it",
+     "value": 10,
+     "unit": "count",
+     "as_of": "2020-09-25",
+     "source": "GE Aerospace (GE9X)",
+     "url": "https://www.geaerospace.com/propulsion/commercial/ge9x",
+     "fixed": true
+    },
+    {
+     "label": "GE9X pounds of thrust (GE's listed figure)",
+     "value": 134300,
+     "unit": "count",
+     "as_of": "2020-09-25",
+     "source": "GE Aerospace (GE9X)",
+     "url": "https://www.geaerospace.com/propulsion/commercial/ge9x",
+     "fixed": true
+    },
+    {
+     "label": "GE9X overall pressure ratio",
+     "value": 60,
+     "unit": "count",
+     "as_of": "2020-09-25",
+     "source": "GE Aerospace (GE9X)",
+     "url": "https://www.geaerospace.com/propulsion/commercial/ge9x",
+     "fixed": true
+    }
+   ],
+   "verify": [
+    "GE page: 134-inch front fan, 16 composite fan blades, bypass ratio 10:1, 134,300 pounds of thrust, overall pressure ratio 60:1, designed for the Boeing 777X",
+    "Do not say the fan alone makes a stated percentage of thrust unless a GE or reputable source gives it; say 'most' only if confirmed, otherwise 'much of'",
+    "Wider than a 737's body: only if the reviewer confirms a 737 fuselage width under 134 inches (Boeing), else drop the comparison and use a car for scale"
+   ],
+   "sources": [
+    "https://www.geaerospace.com/propulsion/commercial/ge9x",
+    "https://www.ge.com/news/sites/default/files/2023-11/ge-ge9x-rr_v3_0.pdf",
+    "https://youtube.com/shorts/tovJ9MUuMYo"
+   ]
+  },
+  {
+   "format": "short",
+   "kind": "evergreen",
+   "currency": "USD",
+   "reach": "global",
+   "templates": [
+    "any"
+   ],
+   "found": "2026-12-04",
+   "expires": "2027-03-04",
+   "status": "new",
+   "id": "2026-12-04-panama-locks-no-pumps",
+   "priority": "high",
+   "category": "canals",
+   "stories": [
+    "machine_works"
+   ],
+   "subject": [
+    "Panama Canal",
+    "locks"
+   ],
+   "title": "How the Panama Canal lifts a ship 85 feet with no pumps, and the lake that pays for every crossing",
+   "demand": {
+    "title": "How Panama Canal Works In Timelapse",
+    "views": 7234288,
+    "url": "https://youtube.com/shorts/tnVUdmd1Vng",
+    "channel": "RG and REA",
+    "channelSubs": 39,
+    "outlier": 185494
+   },
+   "hook": "No pump lifts this ship. The lake above it does.",
+   "angle": "Cutaway of the Gatun locks at frame 0, a ship in the lowest chamber. Answer by 6 s: valves open and lake water falls through culverts under the floor into the chamber, gravity alone, and the ship rises; three steps take it 85 feet up to Gatun Lake. Then the cost: every crossing lets fresh water out to the sea, and the 2016 locks keep most of it in side basins. Figures on things: 85 ft on a gauge on the lock wall, gallons on a lake-level board, 60% on the basins' gauge, 1914 on a plaque. Loop back to the low chamber. 3D recreation, tagged 'illustration'.",
+   "why_now": "Evergreen demand: a 39-subscriber channel's Panama timelapse Short has 7.2M views and Zack D. Films' has 3.6M (4 months). Few recent copies (one Short in two weeks, 1.6K views). We have no canal topic; our ships Short (container stacks) got 1,426 views.",
+   "facts": [
+    {
+     "label": "Feet a ship is lifted at Gatun Locks, in three steps",
+     "value": 85,
+     "unit": "count",
+     "as_of": "2016-06-26",
+     "source": "ASME",
+     "url": "https://asme.org/topics-resources/content/panama-canal-expands-to-meet-demand",
+     "fixed": true
+    },
+    {
+     "label": "Average gallons of fresh water used per transit",
+     "value": 52,
+     "unit": "count_million",
+     "as_of": "2016-06-26",
+     "source": "ASME",
+     "url": "https://asme.org/topics-resources/content/panama-canal-expands-to-meet-demand",
+     "latest": true,
+     "checked": "2026-12-04"
+    },
+    {
+     "label": "Of that, gallons released into the sea",
+     "value": 22,
+     "unit": "count_million",
+     "as_of": "2016-06-26",
+     "source": "ASME",
+     "url": "https://asme.org/topics-resources/content/panama-canal-expands-to-meet-demand",
+     "latest": true,
+     "checked": "2026-12-04"
+    },
+    {
+     "label": "Share of water each new lock reuses through its water-saving basins",
+     "value": 60,
+     "unit": "percent",
+     "as_of": "2016-06-26",
+     "source": "ASME",
+     "url": "https://asme.org/topics-resources/content/panama-canal-expands-to-meet-demand",
+     "fixed": true
+    },
+    {
+     "label": "Width of the new locks, in feet",
+     "value": 180,
+     "unit": "count",
+     "as_of": "2016-06-26",
+     "source": "ASME",
+     "url": "https://asme.org/topics-resources/content/panama-canal-expands-to-meet-demand",
+     "fixed": true
+    },
+    {
+     "label": "Width of the original locks, in feet",
+     "value": 110,
+     "unit": "count",
+     "as_of": "1914-08-15",
+     "source": "ASME",
+     "url": "https://asme.org/topics-resources/content/panama-canal-expands-to-meet-demand",
+     "fixed": true
+    }
+   ],
+   "verify": [
+    "ASME page: 52 million gallons average per transit, 22 million released to the sea, 85 feet in three steps at Gatun, new locks 180 ft wide vs 110 ft, 60 percent reused via water-saving basins, completed 1914, expansion 2016",
+    "Filling by gravity through culverts (no pumps): confirm on the Panama Canal Authority (pancanal.com) or Britannica locks page",
+    "No ship or shipping company named unless sourced"
+   ],
+   "sources": [
+    "https://asme.org/topics-resources/content/panama-canal-expands-to-meet-demand",
+    "https://www.britannica.com/topic/Panama-Canal/Locks",
+    "https://youtube.com/shorts/tnVUdmd1Vng",
+    "https://youtube.com/shorts/cio0jGtn-2U"
+   ]
+  },
+  {
+   "format": "short",
+   "kind": "evergreen",
+   "currency": "USD",
+   "reach": "global",
+   "templates": [
+    "any"
+   ],
+   "found": "2026-12-04",
+   "expires": "2027-03-04",
+   "status": "new",
+   "id": "2026-12-04-plane-toilet-vacuum",
+   "priority": "normal",
+   "category": "planes",
+   "stories": [
+    "machine_works"
+   ],
+   "subject": [
+    "airplane toilet",
+    "vacuum toilet"
+   ],
+   "title": "Where your flush goes on a plane: the vacuum toilet Boeing first fitted in 1982",
+   "demand": {
+    "title": "How airplane toilets REALLY work",
+    "views": 379161,
+    "url": "https://youtube.com/shorts/eyc_NLnyEgQ",
+    "channel": "Failed Mythbuster",
+    "channelSubs": 2270,
+    "outlier": 167.0
+   },
+   "hook": "Press flush at thirty-five thousand feet and the sky does the work.",
+   "angle": "Cutaway of a plane at frame 0, the camera inside the lavatory. Answer by 6 s: the flush opens a valve at the bottom of the bowl, and the low pressure in the pipe pulls everything back along the floor to a holding tank near the tail; a slick non-stick bowl and a splash of rinse water, not a cistern. Then why: a cistern of water for every flush would weigh the plane down. Figures on things: 1975 on a patent sheet, 1982 on a Boeing delivery tag, 200 gallons on the tank's side. End: ground crew empties the tank after landing; loop back to the button. 3D recreation, tagged 'illustration'.",
+   "why_now": "Failed Mythbuster's Short has 379K views on a 2.3K channel (167x); another plane-toilet Short has 121K on 15.6K. This week's copies sit at 126-3.5K, near ours. A gadget everyone has used and few have seen inside.",
+   "facts": [
+    {
+     "label": "Year inventor James Kemper patented the vacuum toilet",
+     "value": 1975,
+     "unit": "year",
+     "as_of": "2012-10-25",
+     "source": "Gizmodo",
+     "url": "https://gizmodo.com/what-happens-when-you-flush-a-toilet-on-an-airplane-5953877",
+     "fixed": true
+    },
+    {
+     "label": "Year Boeing first installed vacuum toilets",
+     "value": 1982,
+     "unit": "year",
+     "as_of": "2012-10-25",
+     "source": "Gizmodo",
+     "url": "https://gizmodo.com/what-happens-when-you-flush-a-toilet-on-an-airplane-5953877",
+     "fixed": true
+    },
+    {
+     "label": "Gallons in the holding tank the suction pulls waste into",
+     "value": 200,
+     "unit": "count",
+     "as_of": "2012-10-25",
+     "source": "Gizmodo",
+     "url": "https://gizmodo.com/what-happens-when-you-flush-a-toilet-on-an-airplane-5953877",
+     "latest": true,
+     "checked": "2026-12-04"
+    }
+   ],
+   "verify": [
+    "Gizmodo: 1975 James Kemper patent, first installed by Boeing in 1982, a fraction of a gallon of water, 200-gallon holding tank, emptied by ground crew",
+    "How the suction is made (cabin-to-outside pressure difference at altitude, a vacuum generator near the ground) must be confirmed on a manufacturer (Boeing, Collins, Diehl) or reputable source before it is drawn; otherwise say 'a vacuum' only",
+    "The tank size varies by aircraft: say 'a holding tank' if the reviewer cannot tie 200 gallons to a type"
+   ],
+   "sources": [
+    "https://gizmodo.com/what-happens-when-you-flush-a-toilet-on-an-airplane-5953877",
+    "https://patents.google.com/patent/US3995328",
+    "https://youtube.com/shorts/eyc_NLnyEgQ"
+   ]
+  },
+  {
+   "format": "short",
+   "kind": "evergreen",
+   "currency": "USD",
+   "reach": "global",
+   "templates": [
+    "any"
+   ],
+   "found": "2026-12-04",
+   "expires": "2027-03-04",
+   "status": "new",
+   "id": "2026-12-04-airpods-cancel-noise",
+   "priority": "normal",
+   "category": "gadgets",
+   "stories": [
+    "gadget_inside"
+   ],
+   "subject": [
+    "AirPods Pro",
+    "noise cancelling"
+   ],
+   "title": "How AirPods Pro erase a jet engine's roar 48,000 times a second",
+   "demand": {
+    "title": "How Does AirPods Pro Noise Cancellation Actually Work?",
+    "views": 491142,
+    "url": "https://youtube.com/shorts/84w4nSurPSQ",
+    "channel": "iGeeksBlog",
+    "channelSubs": 159000,
+    "outlier": 3.09,
+    "viewsPerDay": 16371,
+    "ageDays": 30
+   },
+   "hook": "Your earbud is playing a second sound you never hear.",
+   "angle": "Close-up of one earbud at frame 0, a sound wave arriving. Answer by 6 s: a microphone hears the noise, the chip makes the same wave flipped upside down, and the two cancel in your ear canal. Then the inner microphone checks what got through and corrects it, again and again. Figures on things: 48,000 on the chip's counter, 2x on a before/after meter for each generation. Loop back to the arriving wave. 3D recreation, tagged 'illustration'.",
+   "why_now": "iGeeksBlog's AirPods ANC Short has 491K views in about a month on a 159K channel (3.1x); Zack D. Films' generic noise-cancelling Short has 7.4M. Copies this week are at 2-1.2K, near ours, so we tell the AirPods-specific turn (the 48,000-a-second figure). Our gadget Short (Dyson) got 1,200.",
+   "facts": [
+    {
+     "label": "Times a second machine learning on the H2 chip reduces noise (AirPods Pro 3)",
+     "value": 48,
+     "unit": "count_thousand",
+     "as_of": "2025-09-09",
+     "source": "Apple (AirPods Pro)",
+     "url": "https://www.apple.com/airpods-pro/",
+     "latest": true,
+     "checked": "2026-12-04"
+    },
+    {
+     "label": "Times more unwanted noise AirPods Pro 3 remove than AirPods Pro 2, up to",
+     "value": 2,
+     "unit": "count",
+     "as_of": "2025-09-09",
+     "source": "Apple (AirPods Pro)",
+     "url": "https://www.apple.com/airpods-pro/",
+     "latest": true,
+     "checked": "2026-12-04"
+    },
+    {
+     "label": "Times as much noise AirPods Pro 2 cancel as the first generation, up to",
+     "value": 2,
+     "unit": "count",
+     "as_of": "2022-09-07",
+     "source": "Apple Newsroom",
+     "url": "https://www.apple.com/newsroom/2022/09/apple-announces-the-next-generation-of-airpods-pro/",
+     "fixed": true
+    }
+   ],
+   "verify": [
+    "apple.com/airpods-pro: 'Machine learning on the H2 chip reduces noise 48,000 times per second'; up to 2x more ANC than AirPods Pro 2",
+    "Apple Newsroom 2022: AirPods Pro 2 cancel up to twice as much noise as the previous generation",
+    "The outward and inward microphone roles must be confirmed on an Apple page before they are drawn; anti-noise as an inverted wave is general physics, tagged 'illustration'",
+    "No buying advice, no comparison with other brands (profile: never product reviews)"
+   ],
+   "sources": [
+    "https://www.apple.com/airpods-pro/",
+    "https://www.apple.com/newsroom/2022/09/apple-announces-the-next-generation-of-airpods-pro/",
+    "https://youtube.com/shorts/84w4nSurPSQ"
    ]
   }
  ]
