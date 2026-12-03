@@ -145,6 +145,26 @@
    "status": "new",
    "route": "adopt",
    "priority": "normal"
+  },
+  {
+   "id": "tech-category-weight",
+   "date": "2026-12-04",
+   "area": "pipeline",
+   "title": "Let our own category results count more in the topic score",
+   "change": "In generator/topics.py, raise CATEGORY_WEIGHT from 0.3 to 0.6 for How Tech (or for every channel) once a category has MIN_VERDICT (2) measured Shorts, so a category at a tenth of our median views (power, internet, codes) drops below an untried mechanical topic.",
+   "evidence": [
+    "channels/how-tech-and-ai-actually-work-chips-ai-p/metrics/videos.json 2026-12-03: median views by category transport 1583, ships 1426, phones 1417, machines 1267, gadgets 1200, cars 1153, chips 655, internet 153, power 120, codes 100, history 49",
+    "state 2026-12-04: ours_category is only -0.16 (power) and -0.21 (chips); 3 chips topics and 1 power topic were in the feed's top 5 before tonight's additions",
+    "owner stale 2026-12-03 on the Marconi Short: 'dont feel people would watch it'"
+   ],
+   "expectedEffect": "The planner picks mechanical and transport topics over the categories that sit near 100 views, lifting median views per Short.",
+   "confidence": "medium",
+   "effort": "S",
+   "risk": "Small samples per category (n=1-4) could lock a category out early; keep the shrink toward 0 for small n.",
+   "metric": "views48h",
+   "status": "new",
+   "route": "experiment",
+   "priority": "normal"
   }
  ]
 }
