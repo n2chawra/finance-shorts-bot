@@ -87,7 +87,7 @@ const Console: React.FC<SceneProps> = (p) => {
     body = (
       <g>
         {mode === "squeeze" && (
-          <g transform={`translate(${-560 * slide} 0)`} opacity={1 - 0.8 * drop * slide}>
+          <g transform={`translate(${-260 * slide} 0)`} opacity={1 - 0.8 * drop * slide}>
             <rect x={360} y={300} width={1200} height={100} rx={8} fill="rgba(57,255,154,0.1)" stroke={PHOS} strokeWidth={4} opacity={ramp(t, at(0), 8)} />
             {Array.from({ length: 40 }, (_, i) => <rect key={i} x={380 + i * 29} y={322} width={18} height={56} fill={i > 26 ? AMBER : PHOS} opacity={(0.35 + 0.5 * Math.abs(Math.sin(i * 1.3 + t * 0.05))) * ramp(t, at(0) + i * 0.5, 6)} />)}
             <PText x={380} y={460} t={t} at={at(0)} text="LONG · PRECISE · WITH DECIMALS" size={38} color={INK} />

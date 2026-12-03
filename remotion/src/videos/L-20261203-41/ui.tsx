@@ -117,9 +117,9 @@ export const MissionClock: React.FC<{ t: number; k: number; secs: number; flag?:
   const txt = `${String(Math.floor(whole / 60)).padStart(2, "0")}:${String(whole % 60).padStart(2, "0")}.${tenth}`;
   return (
     <div style={{ position: "absolute", left: x, top: y, opacity: Math.min(1, k * 2), background: "rgba(4,8,6,0.9)", border: `3px solid ${red ? RED : PHOS}`, borderRadius: 8, padding: "8px 22px", minWidth: 380 }}>
-      <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 28, letterSpacing: 3, color: DIM, whiteSpace: "nowrap" }}>MISSION CLOCK · H0 +</div>
+      <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 32, letterSpacing: 3, color: DIM, whiteSpace: "nowrap" }}>MISSION CLOCK · H0 +</div>
       <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 76, color: red ? RED : PHOS, lineHeight: 1.05, textShadow: `0 0 18px ${red ? RED : PHOS}` }}>{txt}</div>
-      {flag && <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 28, letterSpacing: 3, color: AMBER, opacity: Math.floor(t / 10) % 2 ? 1 : 0.55 }}>{flag}</div>}
+      {flag && <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 32, letterSpacing: 3, color: AMBER, opacity: Math.floor(t / 10) % 2 ? 1 : 0.55 }}>{flag}</div>}
     </div>
   );
 };
@@ -133,7 +133,7 @@ export const AltTape: React.FC<{ k: number; metres: number; x?: number; y?: numb
   const c = red ? RED : PHOS;
   return (
     <div style={{ position: "absolute", left: x, top: y, width: 300, height: 420, opacity: Math.min(1, k * 2), background: "rgba(4,8,6,0.88)", border: `3px solid ${c}`, borderRadius: 8, overflow: "hidden" }}>
-      <div style={{ position: "absolute", left: 14, top: 10, fontFamily: MONO, fontWeight: 700, fontSize: 28, letterSpacing: 3, color: DIM }}>ALTITUDE</div>
+      <div style={{ position: "absolute", left: 14, top: 10, fontFamily: MONO, fontWeight: 700, fontSize: 32, letterSpacing: 3, color: DIM }}>ALTITUDE</div>
       <svg width={300} height={420} style={{ position: "absolute", inset: 0 }}>
         {marks.map((v) => {
           const yy = 230 - (v - metres) * px;

@@ -36,20 +36,20 @@ type Shot = { a: V3; la: V3; b: V3; lb?: V3; fov?: number; c?: V3; lc?: V3; trac
 // sky shots are relative to the anchor (the rocket's base, or the break-up point); the rest are in the place's own units
 const SHOTS: Record<string, Shot> = {
   // sky (anchor-relative, metres)
-  hook: { a: [46, 18, 70], la: [0, 26, 0], b: [70, 22, 110], lb: [0, 22, 0], fov: 38, track: true },
-  aftercloud: { a: [-160, -60, 260], la: [0, -20, 0], b: [-120, -50, 280], lb: [10, -30, 0], fov: 44 },
-  fall: { a: [120, -150, 260], la: [40, -330, 40], b: [150, -170, 230], lb: [50, -340, 50], fov: 46 },
+  hook: { a: [44, 46, 66], la: [0, 18, 0], b: [60, 50, 92], lb: [0, 16, 0], fov: 40, track: true },
+  aftercloud: { a: [-190, -40, 230], la: [0, -90, 0], b: [-150, -30, 250], lb: [10, -100, 0], fov: 48 },
+  fall: { a: [160, 120, 260], la: [20, -230, 40], b: [190, 110, 230], lb: [30, -240, 50], fov: 46 },
   nozzles: { a: [9, -12, 13], la: [0, -4, 0], b: [12, -11, 9], lb: [0, -4, 0], fov: 48, track: true },
-  lift: { a: [150, 14, 230], la: [0, 30, 0], b: [150, 14, 230], fov: 34 },
+  lift: { a: [80, 12, 120], la: [0, 30, 0], b: [84, 12, 118], fov: 40 },
   climb: { a: [80, -25, 120], la: [0, 25, 0], b: [100, -10, 90], lb: [0, 30, 0], fov: 40, track: true },
-  side: { a: [0, 25, 190], la: [0, 25, 0], b: [-20, 25, 180], lb: [0, 25, 0], fov: 38, track: true },
+  side: { a: [0, 40, 120], la: [0, 22, 0], b: [-16, 40, 112], lb: [0, 22, 0], fov: 40, track: true },
   joint: { a: [13, 5, 13], la: [4, 6, 0], b: [26, 12, 34], lb: [2, 14, 0], fov: 42, track: true },
   farbelow: { a: [180, -260, 250], la: [0, 0, 0], b: [170, -255, 240], lb: [0, 5, 0], fov: 32 },
   // pad (metres, the rocket's base at PAD_Y)
-  padwide: { a: [150, 26, 210], la: [0, 32, 0], b: [128, 22, 190], lb: [0, 30, 0], fov: 40 },
+  padwide: { a: [95, 20, 130], la: [0, 30, 0], b: [84, 18, 118], lb: [0, 30, 0], fov: 42 },
   padrise: { a: [22, 9, 30], la: [0, 14, 0], b: [40, 36, 62], lb: [0, 32, 0], fov: 46 },
   padparts: { a: [44, 22, 60], la: [0, 24, 0], b: [20, 50, 28], lb: [0, 46, 0], fov: 44 },
-  fairing: { a: [10, 48, 13], la: [0, 45, 0], b: [36, 30, 52], lb: [0, 30, 0], fov: 44 },
+  fairing: { a: [17, 50, 24], la: [0, 46, 0], b: [40, 34, 58], lb: [0, 32, 0], fov: 44 },
   toring: { a: [18, 8, 24], la: [0, 7, 0], b: [8, 38.5, 10], lb: [0, 37.4, 0], fov: 44 },
   liftoff: { a: [120, 14, 170], la: [0, 26, 0], b: [118, 14, 168], lb: [0, 40, 0], fov: 38 },
   dawnring: { a: [70, 24, 100], la: [0, 32, 0], b: [10, 38.5, 12], lb: [0, 37.4, 0], fov: 42 },
@@ -62,13 +62,13 @@ const SHOTS: Record<string, Shot> = {
   sriface: { a: [-0.95, 0.45, -0.55], la: [-0.9, 0.38, -2.05], b: [-0.9, 0.42, -0.9], lb: [-0.9, 0.38, -2.05], fov: 44 },
   dark: { a: [0.1, 0.5, -0.35], la: [0, 0.35, -2.05], b: [-0.05, 0.48, -0.5], lb: [0, 0.35, -2.05], fov: 50 },
   // hall
-  hall: { a: [9, 5.5, 13], la: [-1, 1.8, 0], b: [6.5, 4.6, 10.5], lb: [0, 2, 0], fov: 44 },
+  hall: { a: [5, 3.4, 8], la: [-2, 2.2, 0], b: [3.8, 3.0, 6.8], lb: [-1, 2.4, 0], fov: 46 },
   hallring: { a: [7.5, 3.2, 6.5], la: [4, 1, -1.2], b: [6.2, 2.6, 5.2], lb: [4, 1, -1.4], fov: 44 },
-  hallpair: { a: [-3, 6, 17], la: [-3, 1.2, 0], b: [-3, 7.5, 19.5], lb: [-3, 1.2, 0], fov: 46 },
+  hallpair: { a: [-3, 4, 11], la: [-3, 1.2, 0], b: [-3, 4.8, 13], lb: [-3, 1.2, 0], fov: 50 },
   // twin (metres)
   oldpad: { a: [64, 16, 92], la: [0, 22, 0], b: [52, 14, 80], lb: [0, 20, 0], fov: 40 },
   oldclose: { a: [26, 9, 32], la: [0, 7, 0], b: [22, 8, 28], lb: [0, 8, 0], fov: 44 },
-  race: { a: [0, 30, 230], la: [0, 40, 0], b: [0, 60, 250], lb: [0, 80, 0], fov: 44 },
+  race: { a: [0, 30, 150], la: [0, 35, 0], b: [10, 55, 170], lb: [10, 70, 0], fov: 46 },
   raceup: { a: [0, 90, 260], la: [10, 120, 0], b: [0, 130, 280], lb: [30, 160, 0], fov: 46 },
   // swamp
   swamp: { a: [7, 4.2, 19], la: [2, 0.6, 3], b: [4.2, 2.4, 9.5], lb: [2.3, 0.4, 3.2], fov: 44 },
@@ -279,7 +279,20 @@ const SkyWorld: React.FC<{ P: Params; t: number; f: number; e: (n?: string) => n
     <group>
       <group position={[-anchor[0] * sc, -anchor[1] * sc, -anchor[2] * sc]} scale={sc}>
         <Ground area={area} />
+        {/* the exhaust trail standing over the coast, from the pad up to the rocket (or the break-up) */}
+        {Array.from({ length: 30 }, (_, i) => {
+          const Ti = ((gone ? 37.4 : T) * i) / 29;
+          if (Ti < 0.6) return null;
+          const s = 18 + Ti * 2.2;
+          return <mesh key={i} position={[driftAt(Ti) + Math.sin(i * 1.7) * 6, altAt(Ti), Math.cos(i * 1.3) * 6]} scale={[s, s * 1.6, s]}><sphereGeometry args={[1, 12, 10]} /><meshStandardMaterial color="#eeebe4" transparent opacity={0.75} depthWrite={false} roughness={1} /></mesh>;
+        })}
       </group>
+      {/* scattered fair-weather clouds below the climbing rocket */}
+      {(anchorY > 600) && Array.from({ length: 22 }, (_, i) => {
+        const x = -320 + 640 * ((i * 0.618) % 1), z = -260 + 420 * ((i * 0.377) % 1), y = -170 - (i % 4) * 22;
+        const s = 26 + (i % 5) * 9;
+        return <mesh key={`c${i}`} position={[x, y, z]} scale={[s, s * 0.32, s * 0.8]}><sphereGeometry args={[1, 14, 10]} /><meshStandardMaterial color="#f6f7f8" transparent opacity={0.85} depthWrite={false} roughness={1} /></mesh>;
+      })}
       {/* the planned path, dashed ahead of the rocket */}
       {P.planAt && on(P.planAt) > 0.02 && Array.from({ length: 14 }, (_, i) => i / 14 < on(P.planAt, 30) ? (
         <mesh key={i} position={[8 + i * 3.2, 60 + i * 26, 0]} material={glow(PHOS, 0.8)}><sphereGeometry args={[1.2, 8, 6]} /></mesh>
@@ -302,7 +315,7 @@ const SkyWorld: React.FC<{ P: Params; t: number; f: number; e: (n?: string) => n
       ))}
       {boom >= 0 && <Fireball k={boom} at={[0, 28, 0]} />}
       {boom >= 0 && <FallingDebris k={boom} at={[0, 28, 0]} />}
-      {gone && <Fireball k={140 + f * 0.3} at={lowShot ? [0, 0, 0] : [0, 0, 0]} scale={lowShot ? 0 : 1.6} />}
+      {gone && <Fireball k={140 + f * 0.3} at={[0, 0, 0]} scale={1.3} />}
       {gone && <FallingDebris k={(t + 20) * 0.8} at={lowShot ? [0, 200, 0] : [0, -10, 0]} n={26} gold={on(P.goldAt, 12)} />}
       {/* the break-up's red cue on the booster joints */}
       {sep > 0 && sep < 0.5 && <mesh position={[A5.coreR + 0.5, 24, 0]} material={glow(RED, 0.9)}><sphereGeometry args={[1.4 * (1 - sep), 10, 8]} /></mesh>}

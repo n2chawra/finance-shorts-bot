@@ -426,7 +426,7 @@ const PATH_DOWN: V3[] = [[BOX.obc[0], -0.05, -0.8], [2.4, -1.2, -0.5], [1.8, -3.
 
 const BoxUnit: React.FC<{ at: V3; f: number; red: number; off: number; amber: number; lit: number; bh: number; code: number; seed: string; green?: number; label?: string }> = ({ at, f, red, off, amber, lit, bh, code, seed, green = 0 }) => {
   const lamp = off > 0.5 ? (red > 0.1 && Math.floor(f / 6) % 2 ? "#ff3b30" : "#200806") : red > 0.1 ? "#ff3b30" : amber > 0.1 ? "#ffb000" : "#39ff9a";
-  const scr = off > 0.5 ? "#050505" : red > 0.1 ? "#3a0604" : "#04140b";
+  const scr = off > 0.5 ? "#050505" : red > 0.1 ? "#3a0604" : "#0a2a18";
   const bar = Math.min(1.25, Math.max(0, bh));
   const barC = bar > 1 ? "#ff3b30" : bar > 0.75 ? "#ffb000" : "#39ff9a";
   return (
@@ -510,8 +510,9 @@ export const Bay: React.FC<BayState> = ({ f, open = 1, pulse = 0, codeK = 0, sri
       {switchK > 0.02 && <mesh position={[BOX.active[0] + 0.55, BOX.active[1] + 0.45, BOX.active[2] + 0.45]} rotation={[0, 0, -1.2 * switchK]} material={glow("#ff3b30", 0.95)}><boxGeometry args={[0.05, 0.22, 0.05]} /></mesh>}
       {/* the skin that peels open (r-bay) */}
       {skin > 0.02 && <mesh position={[0, 0.2, 0]} rotation={[0, Math.PI * skin * 0.6, 0]}><cylinderGeometry args={[3.2, 3.2, 2.6, 64, 1, true, 0, TAU * (0.5 * skin)]} /><meshStandardMaterial color="#c9ccd0" roughness={0.35} metalness={0.6} side={DOUBLE} /></mesh>}
-      <pointLight position={[0, 1.2, 0.8]} intensity={(1 - blackout) * 14} distance={8} color={shake ? "#ffd6a0" : "#cfe0ff"} />
-      <pointLight position={[-2, 0.5, 1.6]} intensity={(1 - blackout) * 6} distance={7} color="#7fc8ff" />
+      <pointLight position={[0, 1.2, 0.8]} intensity={(1 - blackout) * 30} distance={9} color={shake ? "#ffd6a0" : "#cfe0ff"} />
+      <pointLight position={[-2, 0.5, 1.6]} intensity={(1 - blackout) * 14} distance={7} color="#7fc8ff" />
+      <pointLight position={[2.4, 1.6, 0.4]} intensity={(1 - blackout) * 12} distance={7} color="#ffd6a0" />
     </group>
   );
 };
@@ -546,8 +547,8 @@ export const Hall: React.FC<{ f: number; move?: number; settled?: boolean; pair?
   );
   return (
     <group>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[80, 60]} /><meshStandardMaterial color="#c9ccc6" roughness={0.35} metalness={0.1} /></mesh>
-      <mesh position={[0, 9, -14]}><planeGeometry args={[80, 18]} /><meshStandardMaterial color="#e6e8e4" roughness={0.8} /></mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[80, 60]} /><meshStandardMaterial color="#7d837f" roughness={0.35} metalness={0.1} /></mesh>
+      <mesh position={[0, 9, -14]}><planeGeometry args={[80, 18]} /><meshStandardMaterial color="#5f6a73" roughness={0.8} /></mesh>
       {Array.from({ length: 8 }, (_, i) => <mesh key={i} position={[-28 + i * 8, 17.5, -6]} material={glow("#f6f8ff", 0.9)}><boxGeometry args={[5, 0.2, 0.6]} /></mesh>)}
       <mesh position={[-14, 7, -13.9]}><planeGeometry args={[9, 5.6]} /><meshStandardMaterial map={boardTex()} emissive="#ffffff" emissiveMap={boardTex()} emissiveIntensity={0.6} roughness={0.6} /></mesh>
       {/* the crate */}

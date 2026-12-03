@@ -136,5 +136,39 @@
     "notes": [
       "Re-review: all 9 facts confirmed in the Inquiry Board report (3,700 m and date also on ESA's page; Cluster payload in ESA's press release); verify list met; title, twin boxes, timing, visibility, hedging, quote ellipses and plot title fixed"
     ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-03T05:19:35.098734+00:00",
+    "finishedAt": "2026-12-03T05:29:39.137686+00:00",
+    "notes": [
+      "fingerprint: a1d58c773458e4c6.50a7057991c51dc3",
+      "text 'ALTITUDE' at 5.9 s is 28 px, below the 30 px minimum",
+      "text 'LONG · PRECISE · WITH DECIMALS' at 218.8 s runs outside the frame",
+      "text 'MISSION CLOCK · H0 +' at 301.8 s is 28 px, below the 30 px minimum",
+      "text '2× SPEED' at 308.7 s is 28 px, below the 30 px minimum",
+      "text 'TIME PAUSED' at 315.8 s is 28 px, below the 30 px minimum",
+      "text 'SLOW MOTION' at 348.9 s is 28 px, below the 30 px minimum",
+      "33 of 101 stills are mostly empty background (at 0 s, 15 s, 20 s, 110 s, 125 s, 140 s): fill the frame (a set, the cast big, money as a thing)",
+      "thumbnail.png is empty at phone size (edges 0.122, 0.15-0.5): fill it with the story",
+      "thumbnail-b.png is empty at phone size (edges 0.123, 0.15-0.5): fill it with the story",
+      "thumbnail-c.png is empty at phone size (edges 0.14, 0.15-0.5): fill it with the story",
+      "thumbnails: thumbnail A: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+      "thumbnails: thumbnail B: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+      "thumbnails: thumbnail C: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+      "note: four shots in a row open medium (from 'i-common'): vary the shot size",
+      "note: 35 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the promise starts at 32.1 s; by 30 s, or viewers leave before they know why to stay"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-03T05:32:25.578791+00:00",
+    "finishedAt": "2026-12-03T05:32:25.578791+00:00",
+    "notes": [
+      "9 figures computed from inputs; 9 cross-checked against closed-form formulas."
+    ]
   }
 ]

@@ -10,7 +10,7 @@ export default function ThumbB(_: ThumbProps) {
     <DLookProvider look="nightGrid">
       <ThumbCamera target={[BOX.backup[0] + 0.5, BOX.backup[1], BOX.backup[2]]} dist={2.6} yaw={0.25} pitch={0.12} fov={40} shift={0.2} range={1.2} />
       <mesh><sphereGeometry args={[60, 32, 16]} /><meshBasicMaterial color="#07090b" side={1} fog={false} /></mesh>
-      <Bay f={30} open={1} pulse={1} bh={1.2} failB={1} failA={0.6} codeK={1} sri={1} garbage={1} />
+      <Bay f={30} open={1} pulse={1} bh={1.2} failB={1} failA={1} codeK={1} sri={0} garbage={1} />
       <pointLight position={[-0.9, 0.6, -1.2]} intensity={10} distance={4} color="#ff3b30" />
       <directionalLight position={[2, 4, 4]} intensity={0.8} color="#cfe0ff" />
       <ambientLight intensity={0.3} color="#7f8fc0" />
