@@ -1,0 +1,20 @@
+{
+  "agent": "scout",
+  "day": "2026-12-03",
+  "startedAt": "2026-12-03T05:09:13Z",
+  "finishedAt": "2026-12-03T05:13:01Z",
+  "summary": "Craze & Crash long feed: added Tupperware (722K reference, an open story), rejected Nokia as crowded, and studied our long thumbnails and titles: the same crack on 4 of 5 thumbnails, and titles that don't lead with the searched phrase.",
+  "decision": "acted",
+  "why": "Nokia hit 5 long videos in 7 days (saturation 2026-12-02). Tupperware has a 722K reference and ~5 long videos in 30 days, all under 250 views. Thursday focus: thumbnails and titles.",
+  "findings": [
+    {"title": "Same drawn crack on 4 of 5 long thumbnails", "detail": "Crocs, Pizza Hut, Toys R Us and Beanie Babies all use it; 3 of 5 on the same grid paper with arrows. Routed adopt: rotate devices."},
+    {"title": "Niche long titles lead with the search phrase and brand", "detail": "9 of 14 English long titles this week; ours 2 of 5. Routed as an experiment."},
+    {"title": "No CTR or impressions for long videos", "detail": "All five long videos have ctr and impressions null in metrics/videos.json; routed adopt (metrics)."}
+  ],
+  "changes": [
+    {"title": "Topic added: What Happened to Tupperware? The Party That Stopped Coming", "detail": "product_boom_bust, 8 sourced facts, high priority", "branch": "agent/scout/2026-12-03/business-documentaries-rise-and-fall-of"},
+    {"title": "Topic rejected: Nokia", "detail": "crowded: 5 long videos in 7 days, 29 in 30", "branch": "agent/scout/2026-12-03/business-documentaries-rise-and-fall-of"}
+  ],
+  "nextCheck": "2026-12-07",
+  "links": [{"label": "Report", "url": "channels/business-documentaries-rise-and-fall-of/longform/2026-12-03.md"}]
+}
