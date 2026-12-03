@@ -203,6 +203,28 @@
       "title": "L-20261201-41 (Silver Bridge) failed QA on 5 small picture notes; script and beat code are on main, ready for a re-run",
       "detail": "Fact review passed (after one rewrite: no doubled 'seconds' after a {fact} with unit s; 'fracture critical' is now NSTM in the 2022 federal rule). Number check, lint, layout, length (498 s) and audio pass. QA round 2 left: (1) h-look: frame the deck inspector close, with a face, the beam ending at the covered eye; (2) Person3D faces are too small to read at deck scale (h 0.6): use a closer figure or Bust3D in deck shots (hook-pass, h-why, h-look); (3) h-apart label collides with its heading; (4) f-face: tilt down onto the fracture face so the dark old zone and bright new zone fill the frame, contrast the eyebar with the bench; (5) c-wire's 'A FEW BREAK' sits on the frame edge. Lessons for every long video: the empty-background gate (craft.py, tile std < 7) fails smooth skies, black studio voids and plain chalkboards; clouds, a backdrop behind close-ups and a grid on boards fixed 40 of 100 stills down to under 15. The chalk-site look and the 3D bridge world (remotion/src/videos/L-20261201-41/world.tsx) can be reused for the topic's re-run.",
       "done": "2026-12-01: fixed, QA passed in round 3, shipped (b87934f)"
+    },
+    {
+      "id": "2026-12-03-long-narrator-rotation",
+      "kind": "craft",
+      "where": "code",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-03",
+      "status": "open",
+      "title": "Long videos rotate the narrator away from bm_lewis, though channel.json lists only bm_lewis for long videos",
+      "detail": "generator/run.py render (the long branch, around lines 651-678) replaces a script's narrator when it equals the previous long video's and picks next_narrator() from the whole voice set, ignoring channel.json voices.longNarrators. L-20261203-41 was written with bm_lewis and voiced af_bella; QA says am_michael and af_heart reached earlier long videos the same way. Improver: rotate long narrators only inside voices.longNarrators (one voice = no rotation), like the Shorts branch does with shortsNarrators."
+    },
+    {
+      "id": "2026-12-03-space-failure-reference",
+      "kind": "research",
+      "where": "formats",
+      "route": "adopt",
+      "priority": "normal",
+      "found": "2026-12-03",
+      "status": "open",
+      "title": "space_failure has no 100K+ example in research/formats.json, so check-plan refuses it; Studio filed the Ariane 5 video as air_crash_rule",
+      "detail": "Research: add a space_failure example over 100K views to formats.json, e.g. Top Quark's 'The code that exploded a rocket' (5tJPXYA0Nec, 133,900 views on 3 Dec 2026), or the format's own demand videos once their views are measured."
     }
   ]
 }
