@@ -1,0 +1,1014 @@
+{
+  "id": "L-20261203-41",
+  "createdAt": "2026-12-03T08:40:56.674895+00:00",
+  "status": "qa_passed",
+  "format": "long",
+  "template": "long_story",
+  "topic": {
+    "title": "How One Number Too Big Blew Up the Ariane 5 Rocket",
+    "category": "space",
+    "feed_id": "2026-11-30-ariane-5-flight-501",
+    "reach": "global"
+  },
+  "title": "The Ariane 5 Explosion: Code Built for Another Rocket",
+  "description": "Europe's new rocket broke apart less than a minute into its first flight, and nothing on board was broken.\nWe rebuild Ariane 5's maiden flight from Kourou in 3D and follow the Inquiry Board's report: a guidance box borrowed from Ariane 4, a function nobody needed still running after lift-off, one conversion left unprotected, a faster climb nobody tested, and two identical reference boxes that failed the same way.\nThen the rule that came out of it: no software runs in flight unless it is needed.\n\nCHAPTERS\n0:00 Intro\n0:50 The Rocket\n1:36 How It Steers\n2:22 The Inheritance\n3:22 The Box\n4:20 A Faster Climb\n4:52 The Last Seconds\n6:46 The Missed Tests\n7:36 What Changed\n\nSources: the Inquiry Board report on Ariane 5's maiden flight (ESA and CNES, July 1996); ESA, Cluster mission pages.\nBased on official investigation reports and published sources. 3D scenes are reconstructions, not actual footage.",
+  "hashtags": [
+    "#Ariane5",
+    "#SoftwareBug",
+    "#RocketFailure",
+    "#Engineering",
+    "#DisasterDesk"
+  ],
+  "hookStyle": "myth",
+  "cta": "Which link should have stopped Ariane Five? Tell us in the comments",
+  "seed": 120341,
+  "style": {
+    "palette": "night",
+    "genre": "brace",
+    "key": "D",
+    "bpm": 70,
+    "voice": "af_bella"
+  },
+  "voice": {
+    "name": "af_bella",
+    "base_speed": 1.15,
+    "cast": {
+      "narrator": "af_bella",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "Just 39 s after ignition, Europe's new rocket turned sideways and tore itself apart, with four science satellites on board.",
+        "start": 0.27,
+        "seconds": 7.76,
+        "window": 8.4,
+        "fill": 0.924
+      },
+      {
+        "scene": "hook-name",
+        "text": "This was Ariane Five's maiden flight, from Kourou in French Guiana, in June 1996.",
+        "start": 8.67,
+        "seconds": 5.68,
+        "window": 6.37,
+        "fill": 0.892
+      },
+      {
+        "scene": "hook-alt",
+        "text": "It broke up about 3,700 m above the ground. Its pieces fell across 12 km² of swamp and savanna.",
+        "start": 15.03,
+        "seconds": 7.85,
+        "window": 8.33,
+        "fill": 0.942
+      },
+      {
+        "scene": "hook-cause",
+        "text": "Nothing on board had broken. Every box did what its code said. And that code had flown for years on Ariane Four.",
+        "start": 23.37,
+        "seconds": 6.39,
+        "window": 7.03,
+        "fill": 0.909
+      },
+      {
+        "scene": "promise",
+        "text": "A chain of small decisions lined up behind it: a borrowed box, a job nobody needed, one number left unguarded, a faster climb, and two identical boxes that failed the same way. The last link took less than a second.",
+        "start": 30.4,
+        "seconds": 13.78,
+        "window": 14.43,
+        "fill": 0.955
+      },
+      {
+        "scene": "title",
+        "text": "From here, we follow that one number, link by link, from the drawing board to the rule it left behind.",
+        "start": 44.83,
+        "seconds": 5.7,
+        "window": 6.37,
+        "fill": 0.895
+      },
+      {
+        "scene": "r-pad",
+        "text": "Kourou sits on the northern coast of South America. Why launch from here? It is close to the equator, where the Earth's spin gives a rocket a free push.",
+        "start": 51.2,
+        "seconds": 8.18,
+        "window": 8.83,
+        "fill": 0.926
+      },
+      {
+        "scene": "r-new",
+        "text": "Ariane Five was new. Bigger and more powerful than Ariane Four, it was built to lift heavier loads.",
+        "start": 60.03,
+        "seconds": 5.75,
+        "window": 6.4,
+        "fill": 0.898
+      },
+      {
+        "scene": "r-stack",
+        "text": "Two solid boosters on the sides. A main stage in the middle, with one big engine. On top, a small upper stage, and the cargo inside the nose.",
+        "start": 66.43,
+        "seconds": 8.66,
+        "window": 9.33,
+        "fill": 0.928
+      },
+      {
+        "scene": "r-cargo",
+        "text": "On this first flight, the cargo was real: Cluster, four science satellites built to study how the Sun's wind shapes the space around the Earth.",
+        "start": 75.77,
+        "seconds": 8.23,
+        "window": 8.8,
+        "fill": 0.935
+      },
+      {
+        "scene": "r-brain",
+        "text": "So where is the rocket's brain? Not in the engines. It sits in a ring just below the nose.",
+        "start": 84.57,
+        "seconds": 4.98,
+        "window": 5.63,
+        "fill": 0.885
+      },
+      {
+        "scene": "r-bay",
+        "text": "Inside the ring sit the flight computer and two inertial reference systems. Call them the reference boxes.",
+        "start": 90.2,
+        "seconds": 6.02,
+        "window": 6.67,
+        "fill": 0.903
+      },
+      {
+        "scene": "s-gyro",
+        "text": "Each reference box carries gyroscopes and accelerometers. Many times a second, it measures which way the rocket points and how fast it moves.",
+        "start": 96.87,
+        "seconds": 8.38,
+        "window": 9.03,
+        "fill": 0.928
+      },
+      {
+        "scene": "s-obc",
+        "text": "It sends those numbers to the flight computer, which compares them with the planned path. Off course? It corrects.",
+        "start": 105.9,
+        "seconds": 6.02,
+        "window": 6.67,
+        "fill": 0.903
+      },
+      {
+        "scene": "s-nozzle",
+        "text": "It steers by swivelling the engine nozzles. Hydraulic actuators push each one a little this way, a little that way, on the computer's command.",
+        "start": 112.57,
+        "seconds": 8.13,
+        "window": 8.77,
+        "fill": 0.927
+      },
+      {
+        "scene": "s-loop",
+        "text": "Measure, compare, steer: the loop repeats all the way up.",
+        "start": 121.33,
+        "seconds": 3.23,
+        "window": 3.9,
+        "fill": 0.828
+      },
+      {
+        "scene": "s-two",
+        "text": "Guidance matters so much that there are two reference boxes. One flies the rocket. The other runs alongside, ready to take over.",
+        "start": 125.23,
+        "seconds": 7.63,
+        "window": 8.13,
+        "fill": 0.938
+      },
+      {
+        "scene": "s-same",
+        "text": "Identical hardware, running identical software.",
+        "start": 133.37,
+        "seconds": 2.79,
+        "window": 3.43,
+        "fill": 0.813
+      },
+      {
+        "scene": "s-tease",
+        "text": "So if both boxes run identical code, what happens when that code meets a number it was never built for?",
+        "start": 136.8,
+        "seconds": 5.83,
+        "window": 6.33,
+        "fill": 0.921
+      },
+      {
+        "scene": "i-hall",
+        "text": "The reference box was not new. It came, almost unchanged, from Ariane Four.",
+        "start": 143.13,
+        "seconds": 4.6,
+        "window": 5.23,
+        "fill": 0.88
+      },
+      {
+        "scene": "i-why",
+        "text": "Ariane Four had flown many times. Why redesign a box that worked?",
+        "start": 148.37,
+        "seconds": 3.87,
+        "window": 4.53,
+        "fill": 0.854
+      },
+      {
+        "scene": "i-align",
+        "text": "Before lift-off, the box runs a job called alignment: it works out exactly where the rocket stands and which way it faces.",
+        "start": 152.9,
+        "seconds": 7.11,
+        "window": 7.77,
+        "fill": 0.915
+      },
+      {
+        "scene": "i-hold",
+        "text": "On Ariane Four, alignment kept running after the box switched to flight mode. If the countdown was stopped at the last moment, it could restart quickly. That trick was used only once.",
+        "start": 160.67,
+        "seconds": 10.26,
+        "window": 10.9,
+        "fill": 0.941
+      },
+      {
+        "scene": "i-fifty",
+        "text": "So the job kept going for 50 s after flight mode began, a few seconds before lift-off.",
+        "start": 171.57,
+        "seconds": 5.22,
+        "window": 5.87,
+        "fill": 0.889
+      },
+      {
+        "scene": "i-a5",
+        "text": "Ariane Five did not need it. Once the rocket left the pad, the alignment job served no purpose.",
+        "start": 177.43,
+        "seconds": 5.81,
+        "window": 6.47,
+        "fill": 0.898
+      },
+      {
+        "scene": "i-common",
+        "text": "It was kept anyway, for commonality: the same box and the same software on both rockets, presumably because it had worked so well.",
+        "start": 183.9,
+        "seconds": 7.49,
+        "window": 8.03,
+        "fill": 0.933
+      },
+      {
+        "scene": "i-recap",
+        "text": "Look at what we have: a borrowed box, running a job nobody needed, still awake in flight. And it was about to meet a number it had never seen. What kind of number can stop a computer?",
+        "start": 191.93,
+        "seconds": 10.4,
+        "window": 10.9,
+        "fill": 0.954
+      },
+      {
+        "scene": "b-bh",
+        "text": "One value the alignment job works out is called B H, the horizontal bias. It is tied to how fast the rocket moves sideways.",
+        "start": 202.83,
+        "seconds": 7.74,
+        "window": 8.4,
+        "fill": 0.921
+      },
+      {
+        "scene": "b-squeeze",
+        "text": "The box keeps B H as a long, precise number. But to pass it on, the software squeezes it into something much smaller: a whole number, sixteen binary digits wide.",
+        "start": 211.23,
+        "seconds": 10.11,
+        "window": 10.73,
+        "fill": 0.942
+      },
+      {
+        "scene": "b-ceiling",
+        "text": "A box that size has a ceiling. What happens when a value is bigger? It simply does not fit, and the processor raises an alarm called an operand error.",
+        "start": 221.97,
+        "seconds": 8.73,
+        "window": 9.4,
+        "fill": 0.929
+      },
+      {
+        "scene": "b-seven",
+        "text": "The engineers knew this. They found 7 variables that could, in theory, overflow.",
+        "start": 231.37,
+        "seconds": 4.93,
+        "window": 5.57,
+        "fill": 0.885
+      },
+      {
+        "scene": "b-four",
+        "text": "They gave 4 of them a guard: a check that catches a value before it overflows.",
+        "start": 236.93,
+        "seconds": 4.15,
+        "window": 4.8,
+        "fill": 0.865
+      },
+      {
+        "scene": "b-rest",
+        "text": "The rest were left bare. B H was one of them.",
+        "start": 241.73,
+        "seconds": 2.56,
+        "window": 3.2,
+        "fill": 0.8
+      },
+      {
+        "scene": "b-why",
+        "text": "Why leave any unguarded? The box had a strict workload limit, and every check costs processor time.",
+        "start": 244.93,
+        "seconds": 5.66,
+        "window": 6.3,
+        "fill": 0.898
+      },
+      {
+        "scene": "b-ok",
+        "text": "And on Ariane Four's flight path, those values could never grow that big. The engineers wrote down their reasoning. For the old rocket, it was right.",
+        "start": 251.23,
+        "seconds": 8.53,
+        "window": 9.17,
+        "fill": 0.93
+      },
+      {
+        "scene": "c-twin",
+        "text": "But Ariane Five does not fly like Ariane Four.",
+        "start": 260.4,
+        "seconds": 2.64,
+        "window": 3.27,
+        "fill": 0.807
+      },
+      {
+        "scene": "c-fast",
+        "text": "Early in its climb, it gains horizontal speed about 5 times faster.",
+        "start": 263.67,
+        "seconds": 4.27,
+        "window": 4.77,
+        "fill": 0.895
+      },
+      {
+        "scene": "c-plot",
+        "text": "Put B H on a chart. On Ariane Four's path, the line rises, then levels off, under the ceiling.",
+        "start": 268.43,
+        "seconds": 5.77,
+        "window": 6.4,
+        "fill": 0.902
+      },
+      {
+        "scene": "c-cross",
+        "text": "On Ariane Five's path, it keeps climbing, and punches straight through.",
+        "start": 274.83,
+        "seconds": 3.63,
+        "window": 4.27,
+        "fill": 0.85
+      },
+      {
+        "scene": "c-spec",
+        "text": "Did anyone check? Ariane Five's flight path was never written into the box's requirements, so the old limits were never tested against the new climb.",
+        "start": 279.1,
+        "seconds": 8.12,
+        "window": 8.77,
+        "fill": 0.926
+      },
+      {
+        "scene": "c-tease",
+        "text": "By the morning of the first flight, the trap was set, and nobody could see it.",
+        "start": 287.87,
+        "seconds": 3.73,
+        "window": 4.4,
+        "fill": 0.848
+      },
+      {
+        "scene": "f-morning",
+        "text": "That morning, poor visibility held the countdown for about an hour. Then the sky cleared, and the engines lit.",
+        "start": 292.27,
+        "seconds": 6.24,
+        "window": 6.9,
+        "fill": 0.904
+      },
+      {
+        "scene": "f-lift",
+        "text": "Ariane Five rises off the pad, clean and right on its planned path.",
+        "start": 299.17,
+        "seconds": 3.86,
+        "window": 4.53,
+        "fill": 0.852
+      },
+      {
+        "scene": "f-climb",
+        "text": "For about half a minute, everything is normal. The boosters roar, and the nozzles make their small corrections. So where is the danger?",
+        "start": 303.7,
+        "seconds": 7.31,
+        "window": 7.93,
+        "fill": 0.922
+      },
+      {
+        "scene": "f-bh",
+        "text": "Inside the bay, alignment is still running, and B H is climbing faster than it ever did on Ariane Four.",
+        "start": 311.63,
+        "seconds": 6.05,
+        "window": 6.7,
+        "fill": 0.903
+      },
+      {
+        "scene": "f-backup",
+        "text": "At 36.7 s, B H no longer fits its box. The backup reference box raises an operand error, and shuts itself down.",
+        "start": 318.33,
+        "seconds": 8.56,
+        "window": 9.2,
+        "fill": 0.93
+      },
+      {
+        "scene": "f-active",
+        "text": "The active box runs the same code, on the same numbers. It fails the same way, a fraction of a second later.",
+        "start": 327.53,
+        "seconds": 6.79,
+        "window": 7.3,
+        "fill": 0.93
+      },
+      {
+        "scene": "f-blind",
+        "text": "Now the rocket is flying blind.",
+        "start": 334.83,
+        "seconds": 1.66,
+        "window": 2.3,
+        "fill": 0.722
+      },
+      {
+        "scene": "f-garbage",
+        "text": "Before it stopped, the box put out a diagnostic message. What does the flight computer do with it? It reads it as if it were real flight data.",
+        "start": 337.13,
+        "seconds": 8.01,
+        "window": 8.63,
+        "fill": 0.928
+      },
+      {
+        "scene": "f-swing",
+        "text": "It commands the booster nozzles, then the main engine, to swing all the way over.",
+        "start": 345.77,
+        "seconds": 4.5,
+        "window": 5.13,
+        "fill": 0.877
+      },
+      {
+        "scene": "f-veer",
+        "text": "Ariane Five swings sideways into the air rushing past it.",
+        "start": 350.9,
+        "seconds": 3.32,
+        "window": 3.97,
+        "fill": 0.836
+      },
+      {
+        "scene": "f-loads",
+        "text": "The loads are enormous. The boosters start to tear away from the main stage.",
+        "start": 354.87,
+        "seconds": 4.06,
+        "window": 4.73,
+        "fill": 0.858
+      },
+      {
+        "scene": "f-destruct",
+        "text": "That trips the self-destruct system. At about 39 s, the launcher breaks apart, about 3,700 m above the ground.",
+        "start": 359.6,
+        "seconds": 8.48,
+        "window": 9.1,
+        "fill": 0.932
+      },
+      {
+        "scene": "f-telemetry",
+        "text": "On the ground, the screens kept receiving data for a few more seconds. Then the lines went flat.",
+        "start": 368.7,
+        "seconds": 5.36,
+        "window": 6.0,
+        "fill": 0.893
+      },
+      {
+        "scene": "f-rain",
+        "text": "Burning pieces rain down over 12 km² of mangrove swamp and savanna, east of the pad. The four Cluster satellites are lost with it.",
+        "start": 374.7,
+        "seconds": 8.38,
+        "window": 9.03,
+        "fill": 0.928
+      },
+      {
+        "scene": "f-search",
+        "text": "No one was on board. Recovery teams waded into the swamp to collect the wreckage, and among the pieces, they found both reference boxes.",
+        "start": 383.73,
+        "seconds": 7.73,
+        "window": 8.37,
+        "fill": 0.924
+      },
+      {
+        "scene": "f-memory",
+        "text": "Their memories had stored the moment of failure, and the investigators read it back.",
+        "start": 392.1,
+        "seconds": 4.12,
+        "window": 4.77,
+        "fill": 0.864
+      },
+      {
+        "scene": "x-recap",
+        "text": "Two reference boxes. The same code, the same number, failing together. Backups protect you from a part that breaks. What protects you from the same mistake in both?",
+        "start": 396.87,
+        "seconds": 9.63,
+        "window": 10.27,
+        "fill": 0.938
+      },
+      {
+        "scene": "t-lab",
+        "text": "Before flight, Ariane Five's whole control system was run through a large number of simulated flights.",
+        "start": 407.13,
+        "seconds": 5.85,
+        "window": 6.5,
+        "fill": 0.9
+      },
+      {
+        "scene": "t-sim",
+        "text": "But in those runs, the two reference boxes were not really there. Software modules stood in for them.",
+        "start": 413.63,
+        "seconds": 5.5,
+        "window": 6.17,
+        "fill": 0.891
+      },
+      {
+        "scene": "t-real",
+        "text": "The real boxes were tested on their own, and those tests did not include Ariane Five's flight path.",
+        "start": 419.8,
+        "seconds": 5.33,
+        "window": 5.9,
+        "fill": 0.903
+      },
+      {
+        "scene": "t-could",
+        "text": "Could a test have caught it? The Board said yes. Put the real box on a turntable, feed it a simulated Ariane Five climb, and watch.",
+        "start": 425.7,
+        "seconds": 7.41,
+        "window": 8.07,
+        "fill": 0.918
+      },
+      {
+        "scene": "t-quote",
+        "text": "The report says that had such a test been performed, the failure mechanism would have been exposed.",
+        "start": 433.77,
+        "seconds": 5.13,
+        "window": 5.77,
+        "fill": 0.889
+      },
+      {
+        "scene": "t-doc",
+        "text": "And the reasoning for leaving B H bare? It had been agreed, but it lived in documents, not in the code, where outside reviewers could not see it.",
+        "start": 439.53,
+        "seconds": 7.89,
+        "window": 8.57,
+        "fill": 0.921
+      },
+      {
+        "scene": "t-stop",
+        "text": "One last choice made it fatal. On an error, the box was designed to shut itself down, as if the problem were a broken part that a backup could cover.",
+        "start": 448.1,
+        "seconds": 8.37,
+        "window": 9.0,
+        "fill": 0.93
+      },
+      {
+        "scene": "w-board",
+        "text": "What changed after it? The Inquiry Board made fourteen recommendations. The first is the one this story is remembered for.",
+        "start": 457.1,
+        "seconds": 7.05,
+        "window": 7.7,
+        "fill": 0.916
+      },
+      {
+        "scene": "w-rule",
+        "text": "Switch off the alignment function immediately after lift-off. More generally, no software function should run during flight unless it is needed.",
+        "start": 464.8,
+        "seconds": 8.24,
+        "window": 8.9,
+        "fill": 0.926
+      },
+      {
+        "scene": "w-others",
+        "text": "Test with as much real equipment as possible, fed with realistic data. Write the flight path into the requirements. And never let a sensor stop sending its best estimate.",
+        "start": 473.7,
+        "seconds": 9.98,
+        "window": 10.63,
+        "fill": 0.939
+      },
+      {
+        "scene": "w-lesson",
+        "text": "The code had not changed. The rocket around it had, and nobody had told the code.",
+        "start": 484.33,
+        "seconds": 4.25,
+        "window": 4.9,
+        "fill": 0.867
+      },
+      {
+        "scene": "w-score",
+        "text": "A borrowed box. A job nobody needed. One unguarded number. A faster climb nobody tested. Two identical boxes with the same flaw.",
+        "start": 489.23,
+        "seconds": 8.94,
+        "window": 9.57,
+        "fill": 0.934
+      },
+      {
+        "scene": "w-loop",
+        "text": "Switch that one job off after lift-off, and B H is never converted at all. Which link would you have broken first?",
+        "start": 498.8,
+        "seconds": 6.57,
+        "window": 7.23,
+        "fill": 0.909
+      }
+    ]
+  },
+  "durationSec": 508,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.9,
+    "lufs": -14.6,
+    "music_under_voice_db": 34.0,
+    "sfx_under_voice_db": 22.8
+  },
+  "experiments": {
+    "dd-long-title-3d": "off"
+  },
+  "heard": {
+    "hookVoice": "af_bella",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "9 figures computed from inputs; 9 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-review: all 9 facts confirmed in the Inquiry Board report (3,700 m and date also on ESA's page; Cluster payload in ESA's press release); verify list met; title, twin boxes, timing, visibility, hedging, quote ellipses and plot title fixed"
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 2: all five big problems from round 1 are fixed. The swamp hook (15-20 s) and f-rain (375-380 s) show burning debris falling into the mangroves, with the red 12 km2 debris field. The nozzles at 120 s are clear of the plume. The rocket is whole and clear at 300 and 305 s. f-swing and f-loads (350-355 s) are readable. The code checks stay clean: layout empty, 508 s, peak -1.0 dB, mean -16.9 dB.",
+        "[minor] 15 s, 20 s, 375 s, 380 s: the smoke columns are still stacked translucent grey balls in a hazy grey sky, and the swamp set is reused for both beats from nearly the same angle. Readable, but less polished than the bay and screen scenes.",
+        "[minor] 355 s f-loads: the beat opens on the side of an intact hull. The booster tearing away should be on screen early in the beat.",
+        "[minor] 360 s f-destruct opens on a small rocket far away in an empty sky; only the clock carries the frame until the fireball.",
+        "[minor] 150 s i-why: the flights board still sits behind the reconstruction tag at the top edge. 205 s: the ghost 'THE BOX' title still shows faintly behind the rows (the BH row itself is fixed).",
+        "[minor] craft notes: four medium openings in a row from i-common; 30 s without a close-up.",
+        "fingerprint: dd14b61e6c620757.9e24b6274f1a0dc6"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-03T04:55:24.641499+00:00",
+      "finishedAt": "2026-12-03T04:55:24.641499+00:00",
+      "notes": [
+        "story must be one of future_value, early_vs_late, cost_of_habit, decision_duel, myth_bust, how_it_works, trap_alert, rule_change, case_study, checklist, psychology, history, rich_vs_poor, secret_of_rich, how_they_make_money, salary_breakdown, which_one_are_you, guess_the_number, list_explained, once_you_understand, billionaire_question, money_scale, promo_failure_moment, promo_why_it_failed, promo_how_it_works, stunt_gone_wrong, rail_crash, air_crash_rule, corner_cut_structure, maritime_industrial, breaking_reconstruction",
+        "style.bpm must be 66–76 for brace",
+        "story space_failure has no reference video with 100,000+ views yet (best 0): pick one of stunt_gone_wrong, rail_crash, air_crash_rule, corner_cut_structure, maritime_industrial, breaking_reconstruction"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-03T04:55:40.673911+00:00",
+      "finishedAt": "2026-12-03T04:55:40.673911+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-03T05:00:36.624124+00:00",
+      "finishedAt": "2026-12-03T05:00:36.624124+00:00",
+      "notes": [
+        "beat 'hook'.params.chips[0].text contains a typed number; use a placeholder: 'PAYLOAD · CLUSTER ×4'",
+        "beat 's-loop' lists Measure, compare, steer, over, over: show each on its word (an event and a moment for over, over): a listed word is a picture, not just a caption",
+        "no `turn` beat: every video has a promise early, a turn about two thirds in, and a payoff that answers the hook",
+        "no `payoff` beat: every video has a promise early, a turn about two thirds in, and a payoff that answers the hook",
+        "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")",
+        "note: beat 'title': a \"Here's the game\" / \"Let's…\" warm-up is a line the channel has used too often; say it a new way",
+        "note: beat 's-same': \"Same X. Same Y.\" is a line the channel has used too often; say it a new way",
+        "note: beat 'c-plot': a \"Picture…\" / \"Imagine…\" warm-up is a line the channel has used too often; say it a new way",
+        "note: beat 'i-recap' opens like a line in one of the last scripts ('so far a'): new words",
+        "note: beat 'c-tease' opens like a line in one of the last scripts ('on the morning'): new words",
+        "note: beat 'w-board' opens like a line in one of the last scripts ('so what changed'): new words"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-03T05:01:09.700357+00:00",
+      "finishedAt": "2026-12-03T05:01:09.700357+00:00",
+      "notes": [
+        "beat 'r-bay'.params.labels[1].anchor contains a typed number; use a placeholder: 'sri2'"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-03T05:01:15.060316+00:00",
+      "finishedAt": "2026-12-03T05:01:15.060316+00:00",
+      "notes": [
+        "beat 'i-align'.params.shot contains a typed number; use a placeholder: 'a4pad'"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-03T05:01:20.868259+00:00",
+      "finishedAt": "2026-12-03T05:01:20.868259+00:00",
+      "notes": [
+        "beat 'f-backup'.params.clock.fig contains a typed number; use a placeholder: 't1'"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-03T05:01:32.464874+00:00",
+      "finishedAt": "2026-12-03T05:01:32.464874+00:00",
+      "notes": [
+        "beat 'w-rule'.params.mode contains a typed number; use a placeholder: 'r1'"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-03T05:01:35.942863+00:00",
+      "finishedAt": "2026-12-03T05:01:35.942863+00:00",
+      "notes": [
+        "beat 'outro'.params.assumption contains a typed number; use a placeholder: 'From the Ariane 501 Inquiry Board report (ESA and CNES, July 1996). The scenes are reconstructions, not actual footage; the BH chart is an illustrative curve.'"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-03T05:01:39.872016+00:00",
+      "finishedAt": "2026-12-03T05:01:39.872016+00:00",
+      "notes": [
+        "description mentions '501', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}, {fact6}…) or drop it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-03T05:01:45.796352+00:00",
+      "finishedAt": "2026-12-03T05:01:45.796352+00:00",
+      "notes": [
+        "9 figures computed from inputs; 9 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-03T05:01:46.750410+00:00",
+      "finishedAt": "2026-12-03T05:01:46.750410+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-03T05:22:37.354739+00:00",
+      "finishedAt": "2026-12-03T05:22:37.354739+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-03T05:22:38.360993+00:00",
+      "finishedAt": "2026-12-03T05:22:38.360993+00:00",
+      "notes": [
+        "9 figures computed from inputs; 9 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-03T05:24:11.700623+00:00",
+      "finishedAt": "2026-12-03T05:24:11.700623+00:00",
+      "notes": [
+        "Re-review: all 9 facts confirmed in the Inquiry Board report (3,700 m and date also on ESA's page; Cluster payload in ESA's press release); verify list met; title, twin boxes, timing, visibility, hedging, quote ellipses and plot title fixed"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-03T05:19:35.098734+00:00",
+      "finishedAt": "2026-12-03T05:29:39.137686+00:00",
+      "notes": [
+        "fingerprint: a1d58c773458e4c6.50a7057991c51dc3",
+        "text 'ALTITUDE' at 5.9 s is 28 px, below the 30 px minimum",
+        "text 'LONG · PRECISE · WITH DECIMALS' at 218.8 s runs outside the frame",
+        "text 'MISSION CLOCK · H0 +' at 301.8 s is 28 px, below the 30 px minimum",
+        "text '2× SPEED' at 308.7 s is 28 px, below the 30 px minimum",
+        "text 'TIME PAUSED' at 315.8 s is 28 px, below the 30 px minimum",
+        "text 'SLOW MOTION' at 348.9 s is 28 px, below the 30 px minimum",
+        "33 of 101 stills are mostly empty background (at 0 s, 15 s, 20 s, 110 s, 125 s, 140 s): fill the frame (a set, the cast big, money as a thing)",
+        "thumbnail.png is empty at phone size (edges 0.122, 0.15-0.5): fill it with the story",
+        "thumbnail-b.png is empty at phone size (edges 0.123, 0.15-0.5): fill it with the story",
+        "thumbnail-c.png is empty at phone size (edges 0.14, 0.15-0.5): fill it with the story",
+        "thumbnails: thumbnail A: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+        "thumbnails: thumbnail B: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+        "thumbnails: thumbnail C: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+        "note: four shots in a row open medium (from 'i-common'): vary the shot size",
+        "note: 35 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: the promise starts at 32.1 s; by 30 s, or viewers leave before they know why to stay"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-03T05:32:25.578791+00:00",
+      "finishedAt": "2026-12-03T05:32:25.578791+00:00",
+      "notes": [
+        "9 figures computed from inputs; 9 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-03T05:33:33.452895+00:00",
+      "finishedAt": "2026-12-03T05:41:44.394306+00:00",
+      "notes": [
+        "fingerprint: 4f2754acf724535a.34b105a760d99921",
+        "36 of 102 stills are mostly empty background (at 0 s, 10 s, 15 s, 45 s, 110 s, 120 s): fill the frame (a set, the cast big, money as a thing)",
+        "thumbnail.png is empty at phone size (edges 0.107, 0.15-0.5): fill it with the story",
+        "thumbnail-b.png is empty at phone size (edges 0.146, 0.15-0.5): fill it with the story",
+        "thumbnail-c.png is empty at phone size (edges 0.101, 0.15-0.5): fill it with the story",
+        "thumbnails: thumbnail A: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+        "thumbnails: thumbnail B: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+        "thumbnails: thumbnail C: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+        "note: four shots in a row open medium (from 'i-common'): vary the shot size",
+        "note: 36 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: the promise starts at 30.2 s; by 30 s, or viewers leave before they know why to stay"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-03T05:43:50.341397+00:00",
+      "finishedAt": "2026-12-03T05:43:50.341397+00:00",
+      "notes": [
+        "9 figures computed from inputs; 9 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-03T05:46:04.144524+00:00",
+      "finishedAt": "2026-12-03T05:53:58.215951+00:00",
+      "notes": [
+        "fingerprint: 8e3d9fb519e8ff10.09ccc14f3d1bc288",
+        "thumbnail.png is empty at phone size (edges 0.121, 0.15-0.5): fill it with the story",
+        "thumbnail-b.png is empty at phone size (edges 0.146, 0.15-0.5): fill it with the story",
+        "thumbnail-c.png is empty at phone size (edges 0.114, 0.15-0.5): fill it with the story",
+        "thumbnails: thumbnail A: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+        "thumbnails: thumbnail B: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+        "thumbnails: thumbnail C: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+        "note: four shots in a row open medium (from 'i-common'): vary the shot size",
+        "note: 30 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: the promise starts at 30.1 s; by 30 s, or viewers leave before they know why to stay"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-03T06:00:28.682196+00:00",
+      "finishedAt": "2026-12-03T06:08:25.648892+00:00",
+      "notes": [
+        "fingerprint: 79c0bd94349654ba.1dc3a2c8862083cb",
+        "508 s, night/brace (preview only)",
+        "note: four shots in a row open medium (from 'i-common'): vary the shot size",
+        "note: 30 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: the promise starts at 30.1 s; by 30 s, or viewers leave before they know why to stay"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-03T06:10:11.339862+00:00",
+      "finishedAt": "2026-12-03T06:10:11.339862+00:00",
+      "notes": [
+        "[script] hook-alt 15.0-23.4 s (stills 15 s, 20 s): empty blue sky with only a grey smoke blob at the top edge (20 s adds the altitude box). The planned place, the mangrove coast with burning pieces falling, never shows, and this is inside the first 20 s. Frame the coast and swamp from low, with pieces trailing fire into it and the 12 km2 figure on a map tag in the place.",
+        "[script] s-nozzle 112.6-121.3 s (still 120 s): the camera sits inside the white exhaust cloud, so the frame is washed-out grey-white and you cannot see the nozzles or the actuators. This repeats lesson 5 (pale 3D). Keep the camera under the nozzles, clear of the plume (as the 115 s still does), and show each nozzle swivelling on 'this way, that way'.",
+        "[script] f-lift and f-climb 299.2-311.6 s (stills 300 s, 305 s): the rocket is buried in a white smoke dome. At 300 s only the nose tip shows over 'Ariane Five rises off the pad, clean'; at 305 s there is no rocket at all behind the status panel. Pull back or move off-axis so the whole rocket climbs clear of its plume, big in frame, with the coast below.",
+        "[script] f-swing, f-veer and f-loads 345.8-359.6 s (stills 350 s, 355 s): the failure moment is a white-out. The nozzles barely show through fog at 350 s, and at 355 s the frame is a pale white hull with nothing readable, so you see no swing, no pitch-over and no booster tearing from the main stage. This repeats lessons 5 and 7 (the failure is the hero shot): key-lit rocket against the sky, the nozzles slamming over, the rocket pitching side-on, then the booster joint going amber to red and tearing.",
+        "[script] f-rain 374.7-383.7 s (stills 375 s, 380 s): grey fog with a column of grey balls and scattered grey spheres. There is no mangrove, savanna, coast or burning debris, so the picture does not tell the line ('Burning pieces rain down over 12 km2 of mangrove swamp'). These are grey-ball particles, not kit pieces (rule 12). Use the swamp set from f-search (385 s) seen from above, with fiery debris trails arcing into the trees.",
+        "[minor] narrator is af_bella, while channel.json voices.longNarrators is only bm_lewis. The long-video rotation in generator/run.py ignores the channel's narrator list (am_michael and af_heart also slipped through on earlier long videos): for the improver.",
+        "[minor] 145 s i-hall: a crew figure stands in front of the crate label, so 'ARIANE 4' reads 'A..E 4'.",
+        "[minor] 150 s i-why: the Ariane 4 flights board sits behind the '3D reconstruction' tag at the top left, and the box settling into the ring is hidden behind the ring wall.",
+        "[minor] 205 s b-bh: 'BH · HORIZONTAL BIAS' runs into its bar meter, and a ghost 'THE BOX' chapter title shows behind the rows.",
+        "[minor] craft notes: four medium openings in a row from i-common; 30 s without a close-up.",
+        "[minor] thumbnails: A (pick) is readable small and promises the title's number; I would click A, which agrees with Studio's pick. The white disc clouds on the ground read as spots."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-03T06:11:32.524002+00:00",
+      "finishedAt": "2026-12-03T06:11:32.524002+00:00",
+      "notes": [
+        "9 figures computed from inputs; 9 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-03T06:12:39.357242+00:00",
+      "finishedAt": "2026-12-03T06:20:18.904957+00:00",
+      "notes": [
+        "fingerprint: dd14b61e6c620757.9e24b6274f1a0dc6",
+        "508 s, night/brace (preview only)",
+        "note: four shots in a row open medium (from 'i-common'): vary the shot size",
+        "note: 30 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: the promise starts at 30.1 s; by 30 s, or viewers leave before they know why to stay"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-03T06:20:51.502045+00:00",
+      "finishedAt": "2026-12-03T06:20:51.502045+00:00",
+      "notes": [
+        "Round 2: all five big problems from round 1 are fixed. The swamp hook (15-20 s) and f-rain (375-380 s) show burning debris falling into the mangroves, with the red 12 km2 debris field. The nozzles at 120 s are clear of the plume. The rocket is whole and clear at 300 and 305 s. f-swing and f-loads (350-355 s) are readable. The code checks stay clean: layout empty, 508 s, peak -1.0 dB, mean -16.9 dB.",
+        "[minor] 15 s, 20 s, 375 s, 380 s: the smoke columns are still stacked translucent grey balls in a hazy grey sky, and the swamp set is reused for both beats from nearly the same angle. Readable, but less polished than the bay and screen scenes.",
+        "[minor] 355 s f-loads: the beat opens on the side of an intact hull. The booster tearing away should be on screen early in the beat.",
+        "[minor] 360 s f-destruct opens on a small rocket far away in an empty sky; only the clock carries the frame until the fireball.",
+        "[minor] 150 s i-why: the flights board still sits behind the reconstruction tag at the top edge. 205 s: the ghost 'THE BOX' title still shows faintly behind the rows (the BH row itself is fixed).",
+        "[minor] craft notes: four medium openings in a row from i-common; 30 s without a close-up.",
+        "fingerprint: dd14b61e6c620757.9e24b6274f1a0dc6"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-03T08:21:14.501252+00:00",
+      "finishedAt": "2026-12-03T08:40:43.703351+00:00",
+      "notes": [
+        "508 s, night/brace, peak -1.0 dB, mean -16.9 dB",
+        "note: four shots in a row open medium (from 'i-common'): vary the shot size",
+        "note: 30 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: the promise starts at 30.1 s; by 30 s, or viewers leave before they know why to stay"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-03T08:40:56.675182+00:00",
+      "finishedAt": "2026-12-03T08:40:56.675182+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-L-20261203-41",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/L-20261203-41"
+  },
+  "thumbnails": [
+    {
+      "file": "thumbnail.png",
+      "angle": null,
+      "layout": "custom",
+      "pattern": "the real rocket big against the sky in its own livery, a beat before it breaks, as the explainer hit shows it",
+      "score": 8,
+      "why": "1,2,3,4,5,6,8,9 = 8; missed 7 (a blue day sky, not a dark setting) and 10 (beside the real launch film's 0.8M upload it is calmer). The real rocket fills the right side with ARIANE 5 readable down its main stage, the red joint ringed, and the words promise the title's number without giving away the code.",
+      "picked": true
+    },
+    {
+      "file": "thumbnail-b.png",
+      "angle": null,
+      "layout": "custom",
+      "pattern": "the part that failed in a 3D cutaway, glowing red, the machine around it",
+      "score": 6,
+      "why": "2,5,6,7,8,9 = 6; missed 1 (two grey boxes are not a subject a stranger recognises), 3 and 4 (nothing says Ariane or a rocket) and 10. Dark with red only on the failing box, but it needs the title to make sense.",
+      "picked": false
+    },
+    {
+      "file": "thumbnail-c.png",
+      "angle": null,
+      "layout": "custom",
+      "pattern": "the event's name huge over the break-up, like the most viewed upload of the real launch film",
+      "score": 7,
+      "why": "1,2,4,5,6,8,9 = 7; missed 3 (the rocket's name is lost in the fireball), 7 (orange fire on a blue sky, no dark setting) and 10. The break-up is big and the name is in the words, but the 3D fireball reads softer than the real film's debris shower.",
+      "picked": false
+    }
+  ],
+  "thumbnailModel": {
+    "pattern": "the real rocket big against the sky in its own livery, a beat before it breaks, as the explainer hit shows it",
+    "references": [
+      "PK_yguLapgA",
+      "5tJPXYA0Nec"
+    ]
+  }
+}

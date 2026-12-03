@@ -1,0 +1,4924 @@
+{
+  "template": "long_story",
+  "format": "long",
+  "id": "L-20261203-41",
+  "seed": 120341,
+  "title": "The Ariane 5 Explosion: Code Built for Another Rocket",
+  "story": "air_crash_rule",
+  "narrator": "af_bella",
+  "currency": "USD",
+  "style": {
+    "palette": "night",
+    "genre": "brace",
+    "key": "D",
+    "bpm": 70,
+    "recipe": "instrument-panel"
+  },
+  "feed_id": "2026-11-30-ariane-5-flight-501",
+  "hook_style": "myth",
+  "cta": "Which link should have stopped Ariane Five? Tell us in the comments",
+  "facts": [
+    {
+      "label": "Year of the maiden flight",
+      "value": 1996,
+      "unit": "year",
+      "as_of": "1996-07-19",
+      "source": "Ariane 501 Inquiry Board report",
+      "url": "https://csapp.cs.cmu.edu/2e/docs/ariane5rep.html",
+      "fixed": true
+    },
+    {
+      "label": "Seconds after H0 when the back-up SRI failed (about)",
+      "value": 36.7,
+      "unit": "s",
+      "as_of": "1996-07-19",
+      "source": "Ariane 501 Inquiry Board report",
+      "url": "https://csapp.cs.cmu.edu/2e/docs/ariane5rep.html",
+      "fixed": true
+    },
+    {
+      "label": "Seconds after H0 when the launcher began to disintegrate (about)",
+      "value": 39,
+      "unit": "s",
+      "as_of": "1996-07-19",
+      "source": "Ariane 501 Inquiry Board report",
+      "url": "https://csapp.cs.cmu.edu/2e/docs/ariane5rep.html",
+      "fixed": true
+    },
+    {
+      "label": "Altitude when it broke up, metres (about)",
+      "value": 3700,
+      "unit": "m",
+      "as_of": "1996-07-19",
+      "source": "Ariane 501 Inquiry Board report",
+      "url": "https://csapp.cs.cmu.edu/2e/docs/ariane5rep.html",
+      "fixed": true
+    },
+    {
+      "label": "Variables at risk of an Operand Error",
+      "value": 7,
+      "unit": "count",
+      "as_of": "1996-07-19",
+      "source": "Ariane 501 Inquiry Board report",
+      "url": "https://csapp.cs.cmu.edu/2e/docs/ariane5rep.html",
+      "fixed": true
+    },
+    {
+      "label": "Of them, variables protected",
+      "value": 4,
+      "unit": "count",
+      "as_of": "1996-07-19",
+      "source": "Ariane 501 Inquiry Board report",
+      "url": "https://csapp.cs.cmu.edu/2e/docs/ariane5rep.html",
+      "fixed": true
+    },
+    {
+      "label": "Seconds the alignment function runs after flight mode starts",
+      "value": 50,
+      "unit": "s",
+      "as_of": "1996-07-19",
+      "source": "Ariane 501 Inquiry Board report",
+      "url": "https://csapp.cs.cmu.edu/2e/docs/ariane5rep.html",
+      "fixed": true
+    },
+    {
+      "label": "Times faster Ariane 5 builds horizontal velocity than Ariane 4 (about)",
+      "value": 5,
+      "unit": "count",
+      "as_of": "1996-07-19",
+      "source": "Ariane 501 Inquiry Board report",
+      "url": "https://csapp.cs.cmu.edu/2e/docs/ariane5rep.html",
+      "fixed": true
+    },
+    {
+      "label": "Area the debris fell over, km² (about)",
+      "value": 12,
+      "unit": "km2",
+      "as_of": "1996-07-19",
+      "source": "Ariane 501 Inquiry Board report",
+      "url": "https://csapp.cs.cmu.edu/2e/docs/ariane5rep.html",
+      "fixed": true
+    }
+  ],
+  "maths": [],
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "directed",
+      "role": "hook",
+      "say": "Just {fact3} after ignition, Europe's new rocket turned sideways and tore itself apart, with four science satellites on board.",
+      "events": {
+        "ignition": {
+          "word": "ignition"
+        },
+        "new": {
+          "word": "new"
+        },
+        "sideways": {
+          "word": "sideways"
+        },
+        "tore": {
+          "word": "tore"
+        },
+        "satellites": {
+          "word": "satellites"
+        }
+      },
+      "params": {
+        "component": "Sky",
+        "place": "the sky over Kourou in June, Ariane Five climbing through a blue morning above the coast",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "sideways",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "ignition",
+            "what": "the date caption types on over Ariane Five, climbing hard on its flames"
+          },
+          {
+            "at": "new",
+            "what": "the altitude tape climbs beside it"
+          },
+          {
+            "at": "sideways",
+            "what": "the nozzles swing and the whole rocket pitches over"
+          },
+          {
+            "at": "tore",
+            "what": "the boosters peel away and a fireball bursts"
+          },
+          {
+            "at": "satellites",
+            "what": "a tag marks the nose where the four satellites rode"
+          }
+        ],
+        "things": [
+          "Ariane Five",
+          "booster flames",
+          "altitude tape",
+          "fireball",
+          "date caption"
+        ],
+        "phase": "sky",
+        "shot": "hook",
+        "fly": "break",
+        "swingAt": "sideways",
+        "breakAt": "tore",
+        "caption": "date",
+        "alt": {
+          "at": "ignition",
+          "fig": "alt"
+        },
+        "chips": [
+          {
+            "at": "satellites",
+            "text": "PAYLOAD · CLUSTER"
+          }
+        ],
+        "fig": {
+          "secs": "{fact3}",
+          "alt": "{fact4}",
+          "year": "{fact1}"
+        }
+      }
+    },
+    {
+      "id": "hook-name",
+      "scene": "directed",
+      "role": "level",
+      "say": "This was Ariane Five's maiden flight, from Kourou in French Guiana, in June {fact1}.",
+      "events": {
+        "This": {
+          "word": "This"
+        },
+        "maiden": {
+          "word": "maiden"
+        },
+        "Kourou": {
+          "word": "Kourou"
+        },
+        "Guiana": {
+          "word": "Guiana"
+        },
+        "June": {
+          "word": "June"
+        }
+      },
+      "params": {
+        "component": "Sky",
+        "place": "the sky over Kourou: the smoke cloud hanging where the rocket broke up, the coast and the jungle below",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "Guiana",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "This",
+            "what": "the rocket's name pins beside the smoke cloud"
+          },
+          {
+            "at": "maiden",
+            "what": "burning pieces arc down out of the cloud"
+          },
+          {
+            "at": "Kourou",
+            "what": "the launch site's name pins on the coast below"
+          },
+          {
+            "at": "Guiana",
+            "what": "the camera drifts along the coast"
+          },
+          {
+            "at": "June",
+            "what": "the year plate types on"
+          }
+        ],
+        "things": [
+          "smoke cloud",
+          "falling debris",
+          "Kourou coast",
+          "jungle",
+          "year plate"
+        ],
+        "phase": "sky",
+        "shot": "aftercloud",
+        "fly": "after",
+        "labels": [
+          {
+            "at": "This",
+            "anchor": "cloud",
+            "text": "ARIANE FIVE",
+            "sub": "MAIDEN FLIGHT"
+          },
+          {
+            "at": "Kourou",
+            "anchor": "pad",
+            "text": "KOUROU",
+            "sub": "FRENCH GUIANA"
+          }
+        ],
+        "readout": {
+          "at": "June",
+          "fig": "year",
+          "label": "MAIDEN FLIGHT",
+          "color": "yel"
+        },
+        "fig": {
+          "year": "{fact1}"
+        }
+      }
+    },
+    {
+      "id": "hook-alt",
+      "scene": "directed",
+      "role": "level",
+      "say": "It broke up about {fact4} above the ground. Its pieces fell across {fact9} of swamp and savanna.",
+      "events": {
+        "broke": {
+          "word": "broke"
+        },
+        "ground": {
+          "word": "ground"
+        },
+        "pieces": {
+          "word": "pieces"
+        },
+        "swamp": {
+          "word": "swamp"
+        },
+        "savanna": {
+          "word": "savanna"
+        }
+      },
+      "params": {
+        "component": "Swamp",
+        "place": "low over the mangrove coast east of the pad, burning pieces falling out of the smoke",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "pieces",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "broke",
+            "what": "the altitude tape stops on the height"
+          },
+          {
+            "at": "ground",
+            "what": "the camera drops toward the treetops"
+          },
+          {
+            "at": "pieces",
+            "what": "smoking pieces streak down into the mangroves"
+          },
+          {
+            "at": "swamp",
+            "what": "the debris area outlines in red on the swamp"
+          },
+          {
+            "at": "savanna",
+            "what": "the area plate fills"
+          }
+        ],
+        "things": [
+          "falling debris",
+          "mangrove swamp",
+          "altitude tape",
+          "debris area outline"
+        ],
+        "phase": "swamp",
+        "shot": "aerial",
+        "areaAt": "swamp",
+        "alt": {
+          "at": "broke",
+          "fig": "alt",
+          "hold": true
+        },
+        "readout": {
+          "at": "savanna",
+          "fig": "area",
+          "label": "DEBRIS FIELD"
+        },
+        "fig": {
+          "alt": "{fact4}",
+          "area": "{fact9}"
+        }
+      }
+    },
+    {
+      "id": "hook-cause",
+      "scene": "directed",
+      "role": "level",
+      "say": "Nothing on board had broken. Every box did what its code said. And that code had flown for years on Ariane Four.",
+      "events": {
+        "Nothing": {
+          "word": "Nothing"
+        },
+        "broken": {
+          "word": "broken"
+        },
+        "box": {
+          "word": "box"
+        },
+        "said": {
+          "word": "said"
+        },
+        "flown": {
+          "word": "flown"
+        },
+        "Four": {
+          "word": "Four"
+        },
+        "code": {
+          "word": "code"
+        }
+      },
+      "params": {
+        "component": "Bay",
+        "place": "inside the rocket's equipment bay, a ring of electronics boxes under the nose, lit by status lamps",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "code",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "Nothing",
+            "what": "the camera glides round the ring of boxes, every lamp green"
+          },
+          {
+            "at": "broken",
+            "what": "a tick stamps beside the boxes"
+          },
+          {
+            "at": "box",
+            "what": "data pulses run along the cables"
+          },
+          {
+            "at": "said",
+            "what": "the computer's screen answers with a green pulse"
+          },
+          {
+            "at": "flown",
+            "what": "the reference box's lid turns see-through: code scrolls inside"
+          },
+          {
+            "at": "Four",
+            "what": "an Ariane Four tag pins to the box"
+          }
+        ],
+        "things": [
+          "equipment bay ring",
+          "reference boxes",
+          "flight computer",
+          "data cables",
+          "green lamps"
+        ],
+        "phase": "bay",
+        "shot": "ring",
+        "pulseAt": "box",
+        "codeAt": "flown",
+        "tickAt": "broken",
+        "chips": [
+          {
+            "at": "Four",
+            "text": "SOFTWARE · FROM ARIANE FOUR"
+          }
+        ]
+      }
+    },
+    {
+      "id": "promise",
+      "scene": "directed",
+      "role": "promise",
+      "say": "A chain of small decisions lined up behind it: a borrowed box, a job nobody needed, one number left unguarded, a faster climb, and two identical boxes that failed the same way. The last link took less than a second.",
+      "events": {
+        "chain": {
+          "word": "chain"
+        },
+        "borrowed": {
+          "word": "borrowed"
+        },
+        "job": {
+          "word": "job"
+        },
+        "unguarded": {
+          "word": "unguarded"
+        },
+        "climb": {
+          "word": "climb"
+        },
+        "identical": {
+          "word": "identical"
+        },
+        "last": {
+          "word": "last"
+        }
+      },
+      "params": {
+        "component": "Bay",
+        "place": "the equipment bay, the two reference boxes side by side, cause tags dropping in beside them",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "borrowed",
+            "size": "medium"
+          },
+          {
+            "at": "last",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "chain",
+            "what": "the two reference boxes sit side by side, lamps green"
+          },
+          {
+            "at": "borrowed",
+            "what": "tag one: a borrowed box"
+          },
+          {
+            "at": "job",
+            "what": "tag two: a job nobody needed"
+          },
+          {
+            "at": "unguarded",
+            "what": "tag three: one unguarded number"
+          },
+          {
+            "at": "climb",
+            "what": "tag four: a faster climb"
+          },
+          {
+            "at": "identical",
+            "what": "tag five: twin boxes, the same flaw"
+          },
+          {
+            "at": "last",
+            "what": "both boxes' lamps flash red"
+          }
+        ],
+        "things": [
+          "two reference boxes",
+          "five cause tags",
+          "red lamps"
+        ],
+        "phase": "bay",
+        "shot": "pair",
+        "failA": "last",
+        "failB": "last",
+        "chips": [
+          {
+            "at": "borrowed",
+            "text": "A BORROWED BOX"
+          },
+          {
+            "at": "job",
+            "text": "A JOB NOBODY NEEDED"
+          },
+          {
+            "at": "unguarded",
+            "text": "ONE UNGUARDED NUMBER"
+          },
+          {
+            "at": "climb",
+            "text": "A FASTER CLIMB"
+          },
+          {
+            "at": "identical",
+            "text": "TWIN BOXES · SAME FLAW",
+            "red": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "title",
+      "scene": "directed",
+      "role": "level",
+      "say": "From here, we follow that one number, link by link, from the drawing board to the rule it left behind.",
+      "events": {
+        "number": {
+          "word": "number"
+        },
+        "link": {
+          "word": "link"
+        },
+        "drawing": {
+          "word": "drawing"
+        },
+        "rule": {
+          "word": "rule"
+        }
+      },
+      "params": {
+        "component": "Title",
+        "place": "the mission control console: chapter rows light on a green screen, then the title",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "rule",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "number",
+            "what": "the screen boots: row one lights, the rocket"
+          },
+          {
+            "at": "link",
+            "what": "the next rows light one by one"
+          },
+          {
+            "at": "drawing",
+            "what": "the climb row lights"
+          },
+          {
+            "at": "rule",
+            "what": "the title types on: Ariane Five"
+          }
+        ],
+        "things": [
+          "control console",
+          "chapter rows",
+          "title"
+        ],
+        "silent": true
+      }
+    },
+    {
+      "id": "r-pad",
+      "scene": "directed",
+      "role": "level",
+      "say": "Kourou sits on the northern coast of South America. Why launch from here? It is close to the equator, where the Earth's spin gives a rocket a free push.",
+      "events": {
+        "Kourou": {
+          "word": "Kourou"
+        },
+        "coast": {
+          "word": "coast"
+        },
+        "launch": {
+          "word": "launch"
+        },
+        "equator": {
+          "word": "equator"
+        },
+        "push": {
+          "word": "push"
+        }
+      },
+      "params": {
+        "component": "Pad",
+        "place": "the launch pad at Kourou at dawn, the rocket on its table, jungle and sea behind",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "equator",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "Kourou",
+            "what": "the chapter card types on; the pad's name pins"
+          },
+          {
+            "at": "coast",
+            "what": "the camera drifts along the coast past the pad"
+          },
+          {
+            "at": "launch",
+            "what": "steam curls off the rocket on its table"
+          },
+          {
+            "at": "equator",
+            "what": "a dashed equator line draws across the sea"
+          },
+          {
+            "at": "push",
+            "what": "an arrow sweeps eastward with the Earth's spin"
+          }
+        ],
+        "things": [
+          "launch pad",
+          "Ariane Five",
+          "jungle",
+          "sea",
+          "equator line"
+        ],
+        "phase": "pad",
+        "shot": "padwide",
+        "fly": "pad",
+        "chapter": "THE ROCKET",
+        "equatorAt": "equator",
+        "spinAt": "push",
+        "labels": [
+          {
+            "at": "Kourou",
+            "anchor": "pad",
+            "text": "KOUROU",
+            "sub": "EUROPE'S SPACEPORT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "r-new",
+      "scene": "directed",
+      "role": "level",
+      "say": "Ariane Five was new. Bigger and more powerful than Ariane Four, it was built to lift heavier loads.",
+      "events": {
+        "new": {
+          "word": "new"
+        },
+        "Bigger": {
+          "word": "Bigger"
+        },
+        "powerful": {
+          "word": "powerful"
+        },
+        "heavier": {
+          "word": "heavier"
+        }
+      },
+      "params": {
+        "component": "Pad",
+        "place": "the pad at dawn, Ariane Five tall on its table, a ghost of the slimmer Ariane Four beside it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "heavier",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "new",
+            "what": "the camera rises up the rocket's white side"
+          },
+          {
+            "at": "Bigger",
+            "what": "a ghost of the slimmer Ariane Four outlines beside it"
+          },
+          {
+            "at": "powerful",
+            "what": "the two height bars draw up"
+          },
+          {
+            "at": "heavier",
+            "what": "the camera pulls back to the whole rocket"
+          }
+        ],
+        "things": [
+          "Ariane Five",
+          "Ariane Four ghost",
+          "height bars"
+        ],
+        "phase": "pad",
+        "shot": "padrise",
+        "fly": "pad",
+        "ghostAt": "Bigger",
+        "labels": [
+          {
+            "at": "new",
+            "anchor": "nose",
+            "text": "ARIANE FIVE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "r-stack",
+      "scene": "directed",
+      "role": "level",
+      "say": "Two solid boosters on the sides. A main stage in the middle, with one big engine. On top, a small upper stage, and the cargo inside the nose.",
+      "events": {
+        "boosters": {
+          "word": "boosters"
+        },
+        "main": {
+          "word": "main"
+        },
+        "engine": {
+          "word": "engine"
+        },
+        "upper": {
+          "word": "upper"
+        },
+        "nose": {
+          "word": "nose"
+        }
+      },
+      "params": {
+        "component": "Pad",
+        "place": "the rocket on the pad, each part lighting as it is named",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "nose",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "boosters",
+            "what": "both boosters light amber"
+          },
+          {
+            "at": "main",
+            "what": "the main stage lights"
+          },
+          {
+            "at": "engine",
+            "what": "the camera tilts to the engine bell"
+          },
+          {
+            "at": "upper",
+            "what": "the upper stage lights"
+          },
+          {
+            "at": "nose",
+            "what": "the camera rises to the nose"
+          }
+        ],
+        "things": [
+          "solid boosters",
+          "main stage",
+          "engine bell",
+          "upper stage",
+          "nose"
+        ],
+        "phase": "pad",
+        "shot": "padparts",
+        "fly": "pad",
+        "parts": [
+          {
+            "at": "boosters",
+            "part": "boosters",
+            "text": "SOLID BOOSTERS"
+          },
+          {
+            "at": "main",
+            "part": "core",
+            "text": "MAIN STAGE"
+          },
+          {
+            "at": "upper",
+            "part": "upper",
+            "text": "UPPER STAGE"
+          },
+          {
+            "at": "nose",
+            "part": "fairing",
+            "text": "NOSE FAIRING"
+          }
+        ]
+      }
+    },
+    {
+      "id": "r-cargo",
+      "scene": "directed",
+      "role": "level",
+      "say": "On this first flight, the cargo was real: Cluster, four science satellites built to study how the Sun's wind shapes the space around the Earth.",
+      "events": {
+        "cargo": {
+          "word": "cargo"
+        },
+        "Cluster": {
+          "word": "Cluster"
+        },
+        "science": {
+          "word": "science"
+        },
+        "Sun's": {
+          "word": "Sun's"
+        },
+        "Earth": {
+          "word": "Earth"
+        }
+      },
+      "params": {
+        "component": "Pad",
+        "place": "inside the nose fairing, seen through its glassed shell: four gold drum-shaped satellites stacked in pairs",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "Earth",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "cargo",
+            "what": "the fairing turns see-through"
+          },
+          {
+            "at": "Cluster",
+            "what": "four gold drums glint inside"
+          },
+          {
+            "at": "science",
+            "what": "each drum gets a small tag"
+          },
+          {
+            "at": "Sun's",
+            "what": "a faint stream of particles drifts past the nose"
+          },
+          {
+            "at": "Earth",
+            "what": "the camera pulls back down the rocket"
+          }
+        ],
+        "things": [
+          "nose fairing",
+          "four Cluster satellites",
+          "solar wind particles"
+        ],
+        "phase": "pad",
+        "shot": "fairing",
+        "fly": "pad",
+        "glassAt": "cargo",
+        "satsAt": "Cluster",
+        "windAt": "Sun's",
+        "labels": [
+          {
+            "at": "Cluster",
+            "anchor": "sats",
+            "text": "CLUSTER",
+            "sub": "FOUR SATELLITES"
+          }
+        ]
+      }
+    },
+    {
+      "id": "r-brain",
+      "scene": "directed",
+      "role": "level",
+      "say": "So where is the rocket's brain? Not in the engines. It sits in a ring just below the nose.",
+      "events": {
+        "brain": {
+          "word": "brain"
+        },
+        "engines": {
+          "word": "engines"
+        },
+        "ring": {
+          "word": "ring"
+        }
+      },
+      "params": {
+        "component": "Pad",
+        "place": "the rocket on the pad, the camera climbing to a glowing ring under the fairing",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "ring",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "brain",
+            "what": "the camera starts climbing from the engines"
+          },
+          {
+            "at": "engines",
+            "what": "the engine bells dim"
+          },
+          {
+            "at": "ring",
+            "what": "a ring under the fairing glows"
+          }
+        ],
+        "things": [
+          "Ariane Five",
+          "engine bells",
+          "equipment ring"
+        ],
+        "phase": "pad",
+        "shot": "toring",
+        "fly": "pad",
+        "ringAt": "ring"
+      }
+    },
+    {
+      "id": "r-bay",
+      "scene": "directed",
+      "role": "level",
+      "say": "Inside the ring sit the flight computer and two inertial reference systems. Call them the reference boxes.",
+      "events": {
+        "ring": {
+          "word": "ring"
+        },
+        "computer": {
+          "word": "computer"
+        },
+        "inertial": {
+          "word": "inertial"
+        },
+        "boxes": {
+          "word": "boxes"
+        }
+      },
+      "params": {
+        "component": "Bay",
+        "place": "the equipment bay ring cut open: the flight computer and the two reference boxes on their shelves",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "boxes",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "ring",
+            "what": "the bay's skin peels open"
+          },
+          {
+            "at": "computer",
+            "what": "the flight computer lights and its tag pins"
+          },
+          {
+            "at": "inertial",
+            "what": "the two reference boxes light"
+          },
+          {
+            "at": "boxes",
+            "what": "the camera glides to the pair"
+          }
+        ],
+        "things": [
+          "equipment bay",
+          "flight computer",
+          "two reference boxes"
+        ],
+        "phase": "bay",
+        "shot": "open",
+        "openAt": "ring",
+        "obcAt": "computer",
+        "sriAt": "inertial",
+        "labels": [
+          {
+            "at": "computer",
+            "anchor": "obc",
+            "text": "FLIGHT COMPUTER"
+          },
+          {
+            "at": "inertial",
+            "anchor": "active",
+            "text": "REFERENCE BOX",
+            "sub": "INERTIAL REFERENCE SYSTEM"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s-gyro",
+      "scene": "directed",
+      "role": "level",
+      "say": "Each reference box carries gyroscopes and accelerometers. Many times a second, it measures which way the rocket points and how fast it moves.",
+      "events": {
+        "gyroscopes": {
+          "word": "gyroscopes"
+        },
+        "accelerometers": {
+          "word": "accelerometers"
+        },
+        "measures": {
+          "word": "measures"
+        },
+        "moves": {
+          "word": "moves"
+        }
+      },
+      "params": {
+        "component": "Bay",
+        "place": "inside one reference box, its lid see-through: spinning gyroscopes and accelerometers on a block",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "moves",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "gyroscopes",
+            "what": "the gyroscopes spin up"
+          },
+          {
+            "at": "accelerometers",
+            "what": "the accelerometer masses jiggle"
+          },
+          {
+            "at": "measures",
+            "what": "an attitude arrow and a speed arrow draw out of the box"
+          },
+          {
+            "at": "moves",
+            "what": "the arrows stretch"
+          }
+        ],
+        "things": [
+          "reference box",
+          "gyroscopes",
+          "accelerometers",
+          "attitude arrow"
+        ],
+        "phase": "bay",
+        "shot": "sriin",
+        "chapter": "HOW IT STEERS",
+        "gyroAt": "gyroscopes",
+        "accelAt": "accelerometers",
+        "arrowsAt": "measures"
+      }
+    },
+    {
+      "id": "s-obc",
+      "scene": "directed",
+      "role": "level",
+      "say": "It sends those numbers to the flight computer, which compares them with the planned path. Off course? It corrects.",
+      "events": {
+        "sends": {
+          "word": "sends"
+        },
+        "computer": {
+          "word": "computer"
+        },
+        "planned": {
+          "word": "planned"
+        },
+        "course": {
+          "word": "course"
+        },
+        "corrects": {
+          "word": "corrects"
+        },
+        "path": {
+          "word": "path"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": "the flight control loop drawn on the engineers' green screen: box, computer, nozzles",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "path",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "sends",
+            "what": "a data pulse runs from the reference box to the computer"
+          },
+          {
+            "at": "computer",
+            "what": "the computer lights"
+          },
+          {
+            "at": "planned",
+            "what": "the planned path draws in dashes"
+          },
+          {
+            "at": "course",
+            "what": "a small drift appears off the path"
+          },
+          {
+            "at": "corrects",
+            "what": "a command arrow runs to the nozzles"
+          }
+        ],
+        "things": [
+          "reference box",
+          "flight computer",
+          "planned path",
+          "nozzles"
+        ],
+        "mode": "loop"
+      }
+    },
+    {
+      "id": "s-nozzle",
+      "scene": "directed",
+      "role": "level",
+      "say": "It steers by swivelling the engine nozzles. Hydraulic actuators push each one a little this way, a little that way, on the computer's command.",
+      "events": {
+        "steers": {
+          "word": "steers"
+        },
+        "swivelling": {
+          "word": "swivelling"
+        },
+        "little": {
+          "word": "little"
+        },
+        "way": {
+          "word": "way"
+        }
+      },
+      "params": {
+        "component": "Sky",
+        "place": "under the climbing rocket, close on the booster nozzles and the main engine bell, flames pouring out",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "way",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "steers",
+            "what": "the camera holds under the nozzles"
+          },
+          {
+            "at": "swivelling",
+            "what": "the booster nozzles tilt"
+          },
+          {
+            "at": "little",
+            "what": "the flames bend with them"
+          },
+          {
+            "at": "way",
+            "what": "the nozzles tilt back the other way"
+          }
+        ],
+        "things": [
+          "booster nozzles",
+          "main engine bell",
+          "flames"
+        ],
+        "phase": "sky",
+        "shot": "nozzles",
+        "fly": "climb",
+        "wiggleAt": "swivelling"
+      }
+    },
+    {
+      "id": "s-loop",
+      "scene": "directed",
+      "role": "level",
+      "say": "Measure, compare, steer: the loop repeats all the way up.",
+      "events": {
+        "Measure": {
+          "word": "Measure"
+        },
+        "compare": {
+          "word": "compare"
+        },
+        "steer": {
+          "word": "steer"
+        },
+        "up": {
+          "word": "up"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": "the control loop on the green screen, spinning as a circle",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "up",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "Measure",
+            "what": "the reference box lights"
+          },
+          {
+            "at": "compare",
+            "what": "the computer lights"
+          },
+          {
+            "at": "steer",
+            "what": "the nozzles light"
+          },
+          {
+            "at": "up",
+            "what": "the loop spins faster"
+          }
+        ],
+        "things": [
+          "control loop",
+          "reference box",
+          "computer",
+          "nozzles"
+        ],
+        "mode": "spin"
+      }
+    },
+    {
+      "id": "s-two",
+      "scene": "directed",
+      "role": "level",
+      "say": "Guidance matters so much that there are two reference boxes. One flies the rocket. The other runs alongside, ready to take over.",
+      "events": {
+        "Guidance": {
+          "word": "Guidance"
+        },
+        "two": {
+          "word": "two"
+        },
+        "flies": {
+          "word": "flies"
+        },
+        "alongside": {
+          "word": "alongside"
+        },
+        "over": {
+          "word": "over"
+        }
+      },
+      "params": {
+        "component": "Bay",
+        "place": "the equipment bay: the two reference boxes side by side, one active, one on standby",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "over",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "Guidance",
+            "what": "the camera glides to the pair of boxes"
+          },
+          {
+            "at": "two",
+            "what": "both boxes light"
+          },
+          {
+            "at": "flies",
+            "what": "the active box's cable pulses to the computer"
+          },
+          {
+            "at": "alongside",
+            "what": "the standby box's lamp blinks in step"
+          },
+          {
+            "at": "over",
+            "what": "a switch arrow points from one to the other"
+          }
+        ],
+        "things": [
+          "two reference boxes",
+          "active cable",
+          "standby lamp",
+          "switch arrow"
+        ],
+        "phase": "bay",
+        "shot": "pair",
+        "pulseAt": "flies",
+        "standbyAt": "alongside",
+        "labels": [
+          {
+            "at": "flies",
+            "anchor": "active",
+            "text": "ACTIVE"
+          },
+          {
+            "at": "alongside",
+            "anchor": "backup",
+            "text": "STANDBY"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s-same",
+      "scene": "directed",
+      "role": "level",
+      "say": "Identical hardware, running identical software.",
+      "events": {
+        "hardware": {
+          "word": "hardware"
+        },
+        "software": {
+          "word": "software"
+        }
+      },
+      "params": {
+        "component": "Bay",
+        "place": "close on the two reference boxes, the same label on both",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "software",
+            "size": "extreme"
+          }
+        ],
+        "moments": [
+          {
+            "at": "hardware",
+            "what": "both boxes' cases flash the same"
+          },
+          {
+            "at": "software",
+            "what": "the same code scrolls inside both"
+          }
+        ],
+        "things": [
+          "two reference boxes",
+          "matching code"
+        ],
+        "phase": "bay",
+        "shot": "twinclose",
+        "codeAt": "software"
+      }
+    },
+    {
+      "id": "s-tease",
+      "scene": "directed",
+      "role": "tease",
+      "say": "So if both boxes run identical code, what happens when that code meets a number it was never built for?",
+      "events": {
+        "both": {
+          "word": "both"
+        },
+        "identical": {
+          "word": "identical"
+        },
+        "number": {
+          "word": "number"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": "the control loop on the green screen, both boxes drawn side by side",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "number",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "both",
+            "what": "both boxes light on the screen"
+          },
+          {
+            "at": "identical",
+            "what": "the same code lines appear in both"
+          },
+          {
+            "at": "number",
+            "what": "a large blinking value floats toward them"
+          }
+        ],
+        "things": [
+          "two boxes",
+          "identical code",
+          "blinking value"
+        ],
+        "mode": "two"
+      }
+    },
+    {
+      "id": "i-hall",
+      "scene": "directed",
+      "role": "level",
+      "say": "The reference box was not new. It came, almost unchanged, from Ariane Four.",
+      "events": {
+        "box": {
+          "word": "box"
+        },
+        "new": {
+          "word": "new"
+        },
+        "unchanged": {
+          "word": "unchanged"
+        },
+        "Four": {
+          "word": "Four"
+        }
+      },
+      "params": {
+        "component": "Hall",
+        "place": "an integration hall: a reference box lifted from an Ariane Four crate toward the Ariane Five equipment ring",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "Four",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "box",
+            "what": "a technician lifts the box from a crate"
+          },
+          {
+            "at": "new",
+            "what": "the crate's old stencil shows"
+          },
+          {
+            "at": "unchanged",
+            "what": "the box swings across the hall on a hoist"
+          },
+          {
+            "at": "Four",
+            "what": "the crate's label lights"
+          }
+        ],
+        "things": [
+          "integration hall",
+          "reference box",
+          "Ariane Four crate",
+          "hoist",
+          "technicians"
+        ],
+        "phase": "hall",
+        "shot": "hall",
+        "chapter": "THE INHERITANCE",
+        "moveAt": "unchanged"
+      }
+    },
+    {
+      "id": "i-why",
+      "scene": "directed",
+      "role": "level",
+      "say": "Ariane Four had flown many times. Why redesign a box that worked?",
+      "events": {
+        "flown": {
+          "word": "flown"
+        },
+        "redesign": {
+          "word": "redesign"
+        },
+        "worked": {
+          "word": "worked"
+        }
+      },
+      "params": {
+        "component": "Hall",
+        "place": "the integration hall, the box settling into the Ariane Five equipment ring",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "worked",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "flown",
+            "what": "a mission board on the wall lists flights"
+          },
+          {
+            "at": "redesign",
+            "what": "the box lowers into its shelf"
+          },
+          {
+            "at": "worked",
+            "what": "its lamps light green"
+          }
+        ],
+        "things": [
+          "integration hall",
+          "reference box",
+          "equipment ring",
+          "mission board"
+        ],
+        "phase": "hall",
+        "shot": "hallring",
+        "moveAt": "redesign",
+        "settled": true
+      }
+    },
+    {
+      "id": "i-align",
+      "scene": "directed",
+      "role": "level",
+      "say": "Before lift-off, the box runs a job called alignment: it works out exactly where the rocket stands and which way it faces.",
+      "events": {
+        "lift-off": {
+          "word": "lift-off"
+        },
+        "alignment": {
+          "word": "alignment"
+        },
+        "stands": {
+          "word": "stands"
+        },
+        "faces": {
+          "word": "faces"
+        }
+      },
+      "params": {
+        "component": "Twin",
+        "place": "an Ariane Four on its pad before dawn, a compass rose and level lines drawn around its base",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "faces",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "lift-off",
+            "what": "the Ariane Four stands lit on its pad"
+          },
+          {
+            "at": "alignment",
+            "what": "the alignment tag types on"
+          },
+          {
+            "at": "stands",
+            "what": "level lines draw around the base"
+          },
+          {
+            "at": "faces",
+            "what": "a compass rose turns and locks"
+          }
+        ],
+        "things": [
+          "Ariane Four",
+          "launch pad",
+          "compass rose",
+          "level lines"
+        ],
+        "phase": "twin",
+        "shot": "oldpad",
+        "mode": "old",
+        "alignAt": "alignment",
+        "compassAt": "faces",
+        "labels": [
+          {
+            "at": "alignment",
+            "anchor": "old",
+            "text": "ALIGNMENT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i-hold",
+      "scene": "directed",
+      "role": "level",
+      "say": "On Ariane Four, alignment kept running after the box switched to flight mode. If the countdown was stopped at the last moment, it could restart quickly. That trick was used only once.",
+      "events": {
+        "running": {
+          "word": "running"
+        },
+        "flight": {
+          "word": "flight"
+        },
+        "countdown": {
+          "word": "countdown"
+        },
+        "stopped": {
+          "word": "stopped"
+        },
+        "restart": {
+          "word": "restart"
+        },
+        "quickly": {
+          "word": "quickly"
+        }
+      },
+      "params": {
+        "component": "Twin",
+        "place": "the Ariane Four pad, the countdown clock stopping and restarting",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "quickly",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "running",
+            "what": "the alignment tag stays lit"
+          },
+          {
+            "at": "flight",
+            "what": "a flight mode lamp lights"
+          },
+          {
+            "at": "countdown",
+            "what": "the countdown clock runs"
+          },
+          {
+            "at": "stopped",
+            "what": "the clock freezes on HOLD"
+          },
+          {
+            "at": "restart",
+            "what": "the clock runs again"
+          }
+        ],
+        "things": [
+          "Ariane Four",
+          "countdown clock",
+          "hold sign",
+          "alignment tag"
+        ],
+        "phase": "twin",
+        "shot": "oldclose",
+        "mode": "old",
+        "alignOn": true,
+        "holdAt": "stopped",
+        "resumeAt": "restart",
+        "flightAt": "flight"
+      }
+    },
+    {
+      "id": "i-fifty",
+      "scene": "directed",
+      "role": "level",
+      "say": "So the job kept going for {fact7} after flight mode began, a few seconds before lift-off.",
+      "events": {
+        "job": {
+          "word": "job"
+        },
+        "going": {
+          "word": "going"
+        },
+        "flight": {
+          "word": "flight"
+        },
+        "lift-off": {
+          "word": "lift-off"
+        }
+      },
+      "params": {
+        "component": "Console",
+        "place": "the reference box's own status screen, green on black: a job timer running",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "lift-off",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "job",
+            "what": "the alignment job's row lights"
+          },
+          {
+            "at": "going",
+            "what": "its timer counts up"
+          },
+          {
+            "at": "flight",
+            "what": "a flight mode mark drops onto the timeline"
+          },
+          {
+            "at": "lift-off",
+            "what": "a lift-off mark drops a little later"
+          }
+        ],
+        "things": [
+          "status screen",
+          "alignment timer",
+          "timeline marks"
+        ],
+        "mode": "timer",
+        "fig": {
+          "secs": "{fact7}"
+        }
+      }
+    },
+    {
+      "id": "i-a5",
+      "scene": "directed",
+      "role": "level",
+      "say": "Ariane Five did not need it. Once the rocket left the pad, the alignment job served no purpose.",
+      "events": {
+        "need": {
+          "word": "need"
+        },
+        "left": {
+          "word": "left"
+        },
+        "alignment": {
+          "word": "alignment"
+        },
+        "purpose": {
+          "word": "purpose"
+        }
+      },
+      "params": {
+        "component": "Pad",
+        "place": "the Ariane Five pad at dawn, the rocket lifting off the table",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "purpose",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "need",
+            "what": "the rocket's engines light"
+          },
+          {
+            "at": "left",
+            "what": "the rocket rises off its table"
+          },
+          {
+            "at": "alignment",
+            "what": "an alignment tag still glows on the equipment ring"
+          },
+          {
+            "at": "purpose",
+            "what": "the tag greys out"
+          }
+        ],
+        "things": [
+          "Ariane Five",
+          "flames",
+          "launch table",
+          "alignment tag"
+        ],
+        "phase": "pad",
+        "shot": "liftoff",
+        "fly": "lift",
+        "igniteAt": "need",
+        "liftAt": "left",
+        "chips": [
+          {
+            "at": "alignment",
+            "text": "ALIGNMENT · STILL RUNNING"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i-common",
+      "scene": "directed",
+      "role": "level",
+      "say": "It was kept anyway, for commonality: the same box and the same software on both rockets, presumably because it had worked so well.",
+      "events": {
+        "kept": {
+          "word": "kept"
+        },
+        "commonality": {
+          "word": "commonality"
+        },
+        "same": {
+          "word": "same"
+        },
+        "software": {
+          "word": "software"
+        },
+        "rockets": {
+          "word": "rockets"
+        },
+        "well": {
+          "word": "well"
+        }
+      },
+      "params": {
+        "component": "Hall",
+        "place": "the integration hall: an Ariane Four and an Ariane Five equipment ring side by side, the same box in each",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "software",
+            "size": "close"
+          },
+          {
+            "at": "well",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "kept",
+            "what": "the box's lamp stays green"
+          },
+          {
+            "at": "commonality",
+            "what": "a COMMONALITY stamp lands on the crate"
+          },
+          {
+            "at": "same",
+            "what": "the same box lights in both rings"
+          },
+          {
+            "at": "software",
+            "what": "the camera drifts across the identical boxes"
+          },
+          {
+            "at": "rockets",
+            "what": "both rings' lamps blink together"
+          },
+          {
+            "at": "well",
+            "what": "the camera pulls back over both"
+          }
+        ],
+        "things": [
+          "two equipment rings",
+          "two identical boxes",
+          "stamp"
+        ],
+        "phase": "hall",
+        "shot": "hallpair",
+        "pairRings": true,
+        "stampAt": "commonality"
+      }
+    },
+    {
+      "id": "i-recap",
+      "scene": "directed",
+      "role": "tease",
+      "say": "Look at what we have: a borrowed box, running a job nobody needed, still awake in flight. And it was about to meet a number it had never seen. What kind of number can stop a computer?",
+      "events": {
+        "borrowed": {
+          "word": "borrowed"
+        },
+        "nobody": {
+          "word": "nobody"
+        },
+        "awake": {
+          "word": "awake"
+        },
+        "meet": {
+          "word": "meet"
+        },
+        "computer": {
+          "word": "computer"
+        },
+        "number": {
+          "word": "number"
+        }
+      },
+      "params": {
+        "component": "Bay",
+        "place": "the equipment bay, the borrowed box lit amber, its alignment job still running",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "number",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "borrowed",
+            "what": "tag one drops in"
+          },
+          {
+            "at": "nobody",
+            "what": "tag two drops in"
+          },
+          {
+            "at": "awake",
+            "what": "the box's lamp turns amber"
+          },
+          {
+            "at": "meet",
+            "what": "a blinking value appears on the box's screen"
+          },
+          {
+            "at": "computer",
+            "what": "the camera pushes in on it"
+          }
+        ],
+        "things": [
+          "borrowed box",
+          "two cause tags",
+          "amber lamp",
+          "blinking value"
+        ],
+        "phase": "bay",
+        "shot": "sriface",
+        "amberAt": "awake",
+        "chips": [
+          {
+            "at": "borrowed",
+            "text": "A BORROWED BOX"
+          },
+          {
+            "at": "nobody",
+            "text": "A JOB NOBODY NEEDED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b-bh",
+      "scene": "directed",
+      "role": "level",
+      "say": "One value the alignment job works out is called B H, the horizontal bias. It is tied to how fast the rocket moves sideways.",
+      "events": {
+        "value": {
+          "word": "value"
+        },
+        "horizontal": {
+          "word": "horizontal"
+        },
+        "tied": {
+          "word": "tied"
+        },
+        "sideways": {
+          "word": "sideways"
+        }
+      },
+      "params": {
+        "component": "Console",
+        "place": "the reference box's status screen: the BH row and a sideways-speed arrow",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "sideways",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "value",
+            "what": "the chapter card types on; rows of values scroll"
+          },
+          {
+            "at": "horizontal",
+            "what": "the BH row lights"
+          },
+          {
+            "at": "tied",
+            "what": "a link line draws to a small rocket icon"
+          },
+          {
+            "at": "sideways",
+            "what": "a sideways arrow grows out of the rocket"
+          }
+        ],
+        "things": [
+          "status screen",
+          "BH row",
+          "rocket icon",
+          "sideways arrow"
+        ],
+        "mode": "bh",
+        "chapter": "THE BOX"
+      }
+    },
+    {
+      "id": "b-squeeze",
+      "scene": "directed",
+      "role": "level",
+      "say": "The box keeps B H as a long, precise number. But to pass it on, the software squeezes it into something much smaller: a whole number, sixteen binary digits wide.",
+      "events": {
+        "long": {
+          "word": "long"
+        },
+        "squeezes": {
+          "word": "squeezes"
+        },
+        "smaller": {
+          "word": "smaller"
+        },
+        "whole": {
+          "word": "whole"
+        },
+        "binary": {
+          "word": "binary"
+        }
+      },
+      "params": {
+        "component": "Console",
+        "place": "the status screen: a long glowing number bar sliding into a narrow box of sixteen cells",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "smaller",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "long",
+            "what": "a long precise number bar glows"
+          },
+          {
+            "at": "squeezes",
+            "what": "the bar slides toward a narrow box"
+          },
+          {
+            "at": "smaller",
+            "what": "the narrow box outlines"
+          },
+          {
+            "at": "whole",
+            "what": "its decimals fall away"
+          },
+          {
+            "at": "binary",
+            "what": "the box's cells light one by one"
+          }
+        ],
+        "things": [
+          "long number bar",
+          "narrow box",
+          "sixteen cells"
+        ],
+        "mode": "squeeze"
+      }
+    },
+    {
+      "id": "b-ceiling",
+      "scene": "directed",
+      "role": "level",
+      "say": "A box that size has a ceiling. What happens when a value is bigger? It simply does not fit, and the processor raises an alarm called an operand error.",
+      "events": {
+        "ceiling": {
+          "word": "ceiling"
+        },
+        "bigger": {
+          "word": "bigger"
+        },
+        "fit": {
+          "word": "fit"
+        },
+        "alarm": {
+          "word": "alarm"
+        }
+      },
+      "params": {
+        "component": "Console",
+        "place": "the narrow box on the status screen filling to its top, then overflowing red",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "alarm",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "ceiling",
+            "what": "a ceiling line draws over the cells"
+          },
+          {
+            "at": "bigger",
+            "what": "the value climbs to the top"
+          },
+          {
+            "at": "fit",
+            "what": "it spills over the edge in red"
+          },
+          {
+            "at": "alarm",
+            "what": "the screen flashes OPERAND ERROR"
+          }
+        ],
+        "things": [
+          "narrow box",
+          "ceiling line",
+          "overflow",
+          "error banner"
+        ],
+        "mode": "overflow"
+      }
+    },
+    {
+      "id": "b-seven",
+      "scene": "directed",
+      "role": "level",
+      "say": "The engineers knew this. They found {fact5} variables that could, in theory, overflow.",
+      "events": {
+        "engineers": {
+          "word": "engineers"
+        },
+        "found": {
+          "word": "found"
+        },
+        "theory": {
+          "word": "theory"
+        },
+        "overflow": {
+          "word": "overflow"
+        }
+      },
+      "params": {
+        "component": "Console",
+        "place": "the status screen: a row of variable cards, each with its own small box",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "overflow",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "engineers",
+            "what": "the screen clears to a grid"
+          },
+          {
+            "at": "found",
+            "what": "the variable cards drop in one by one"
+          },
+          {
+            "at": "theory",
+            "what": "the count plate fills"
+          },
+          {
+            "at": "overflow",
+            "what": "each card's box flickers amber"
+          }
+        ],
+        "things": [
+          "variable cards",
+          "count plate",
+          "small boxes"
+        ],
+        "mode": "seven",
+        "fig": {
+          "n": "{fact5}"
+        }
+      }
+    },
+    {
+      "id": "b-four",
+      "scene": "directed",
+      "role": "level",
+      "say": "They gave {fact6} of them a guard: a check that catches a value before it overflows.",
+      "events": {
+        "gave": {
+          "word": "gave"
+        },
+        "guard": {
+          "word": "guard"
+        },
+        "check": {
+          "word": "check"
+        },
+        "overflows": {
+          "word": "overflows"
+        }
+      },
+      "params": {
+        "component": "Console",
+        "place": "the row of variable cards on the status screen, shields dropping onto some",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "overflows",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "gave",
+            "what": "the first shield drops"
+          },
+          {
+            "at": "guard",
+            "what": "more shields drop on, one by one"
+          },
+          {
+            "at": "check",
+            "what": "the shields glow green"
+          },
+          {
+            "at": "overflows",
+            "what": "the guarded count plate fills"
+          }
+        ],
+        "things": [
+          "variable cards",
+          "green shields",
+          "count plate"
+        ],
+        "mode": "guard",
+        "fig": {
+          "n": "{fact5}",
+          "g": "{fact6}"
+        }
+      }
+    },
+    {
+      "id": "b-rest",
+      "scene": "directed",
+      "role": "level",
+      "say": "The rest were left bare. B H was one of them.",
+      "events": {
+        "rest": {
+          "word": "rest"
+        },
+        "bare": {
+          "word": "bare"
+        },
+        "them": {
+          "word": "them"
+        }
+      },
+      "params": {
+        "component": "Console",
+        "place": "the variable cards on the status screen, the bare ones pulsing, BH ringed",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "them",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "rest",
+            "what": "the bare cards pulse amber"
+          },
+          {
+            "at": "bare",
+            "what": "dashes mark where a guard would sit"
+          },
+          {
+            "at": "them",
+            "what": "the BH card is ringed red"
+          }
+        ],
+        "things": [
+          "bare variable cards",
+          "BH card",
+          "red ring"
+        ],
+        "mode": "bare",
+        "fig": {
+          "n": "{fact5}",
+          "g": "{fact6}"
+        }
+      }
+    },
+    {
+      "id": "b-why",
+      "scene": "directed",
+      "role": "level",
+      "say": "Why leave any unguarded? The box had a strict workload limit, and every check costs processor time.",
+      "events": {
+        "unguarded": {
+          "word": "unguarded"
+        },
+        "workload": {
+          "word": "workload"
+        },
+        "limit": {
+          "word": "limit"
+        },
+        "check": {
+          "word": "check"
+        },
+        "time": {
+          "word": "time"
+        }
+      },
+      "params": {
+        "component": "Console",
+        "place": "the status screen: a workload gauge creeping toward its limit as checks are added",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "time",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "unguarded",
+            "what": "the bare cards blink"
+          },
+          {
+            "at": "workload",
+            "what": "a workload gauge rises"
+          },
+          {
+            "at": "limit",
+            "what": "a limit line draws across it"
+          },
+          {
+            "at": "check",
+            "what": "each added check nudges the needle"
+          },
+          {
+            "at": "time",
+            "what": "the needle sits just under the line"
+          }
+        ],
+        "things": [
+          "workload gauge",
+          "limit line",
+          "needle",
+          "variable cards"
+        ],
+        "mode": "load"
+      }
+    },
+    {
+      "id": "b-ok",
+      "scene": "directed",
+      "role": "level",
+      "say": "And on Ariane Four's flight path, those values could never grow that big. The engineers wrote down their reasoning. For the old rocket, it was right.",
+      "events": {
+        "Four's": {
+          "word": "Four's"
+        },
+        "values": {
+          "word": "values"
+        },
+        "wrote": {
+          "word": "wrote"
+        },
+        "right": {
+          "word": "right"
+        }
+      },
+      "params": {
+        "component": "Console",
+        "place": "the status screen: Ariane Four's value staying well inside its box, a reasoning note pinned beside it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "right",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "Four's",
+            "what": "a small Ariane Four icon climbs"
+          },
+          {
+            "at": "values",
+            "what": "its value rises and stays low in the box"
+          },
+          {
+            "at": "wrote",
+            "what": "a reasoning note pins beside the box"
+          },
+          {
+            "at": "right",
+            "what": "a green tick lands on the note"
+          }
+        ],
+        "things": [
+          "Ariane Four icon",
+          "value in the box",
+          "reasoning note",
+          "green tick"
+        ],
+        "mode": "ok"
+      }
+    },
+    {
+      "id": "c-twin",
+      "scene": "directed",
+      "role": "level",
+      "say": "But Ariane Five does not fly like Ariane Four.",
+      "events": {
+        "Five": {
+          "word": "Five"
+        },
+        "fly": {
+          "word": "fly"
+        },
+        "Four": {
+          "word": "Four"
+        }
+      },
+      "params": {
+        "component": "Twin",
+        "place": "a dark test range at dawn: Ariane Four and Ariane Five lifting off side by side, their trails drawing",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "Four",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "Five",
+            "what": "the chapter card types on; both rockets lift off"
+          },
+          {
+            "at": "fly",
+            "what": "their trails start to draw"
+          },
+          {
+            "at": "Four",
+            "what": "the two trails split apart"
+          }
+        ],
+        "things": [
+          "Ariane Four",
+          "Ariane Five",
+          "two trails"
+        ],
+        "phase": "twin",
+        "shot": "race",
+        "mode": "race",
+        "raceFrom": 0.0,
+        "raceTo": 0.45,
+        "chapter": "A FASTER CLIMB"
+      }
+    },
+    {
+      "id": "c-fast",
+      "scene": "directed",
+      "role": "level",
+      "say": "Early in its climb, it gains horizontal speed about {fact8} times faster.",
+      "events": {
+        "Early": {
+          "word": "Early"
+        },
+        "horizontal": {
+          "word": "horizontal"
+        },
+        "faster": {
+          "word": "faster"
+        }
+      },
+      "params": {
+        "component": "Twin",
+        "place": "the two rockets climbing side by side, a sideways-speed arrow growing out of each",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "faster",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "Early",
+            "what": "both rockets climb, trails drawing"
+          },
+          {
+            "at": "horizontal",
+            "what": "a horizontal arrow grows from each"
+          },
+          {
+            "at": "faster",
+            "what": "Ariane Five's arrow shoots out far longer; the ratio plate fills"
+          }
+        ],
+        "things": [
+          "Ariane Four",
+          "Ariane Five",
+          "sideways arrows",
+          "ratio plate"
+        ],
+        "phase": "twin",
+        "shot": "raceup",
+        "mode": "race",
+        "raceFrom": 0.45,
+        "raceTo": 0.9,
+        "arrowsAt": "horizontal",
+        "readout": {
+          "at": "faster",
+          "fig": "x",
+          "label": "HORIZONTAL SPEED · TIMES FASTER",
+          "color": "yel"
+        },
+        "fig": {
+          "x": "{fact8}"
+        }
+      }
+    },
+    {
+      "id": "c-plot",
+      "scene": "directed",
+      "role": "level",
+      "say": "Put B H on a chart. On Ariane Four's path, the line rises, then levels off, under the ceiling.",
+      "events": {
+        "chart": {
+          "word": "chart"
+        },
+        "Four's": {
+          "word": "Four's"
+        },
+        "rises": {
+          "word": "rises"
+        },
+        "levels": {
+          "word": "levels"
+        },
+        "ceiling": {
+          "word": "ceiling"
+        }
+      },
+      "params": {
+        "component": "Plot",
+        "place": "the telemetry wall screen in the control room: an empty chart with a ceiling line",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "ceiling",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "chart",
+            "what": "the chart axes draw"
+          },
+          {
+            "at": "Four's",
+            "what": "the Ariane Four line starts"
+          },
+          {
+            "at": "rises",
+            "what": "it climbs"
+          },
+          {
+            "at": "levels",
+            "what": "it bends flat"
+          },
+          {
+            "at": "ceiling",
+            "what": "the ceiling line glows above it"
+          }
+        ],
+        "things": [
+          "telemetry chart",
+          "Ariane Four line",
+          "ceiling line"
+        ],
+        "mode": "old"
+      }
+    },
+    {
+      "id": "c-cross",
+      "scene": "directed",
+      "role": "level",
+      "say": "On Ariane Five's path, it keeps climbing, and punches straight through.",
+      "events": {
+        "Five's": {
+          "word": "Five's"
+        },
+        "climbing": {
+          "word": "climbing"
+        },
+        "punches": {
+          "word": "punches"
+        },
+        "through": {
+          "word": "through"
+        }
+      },
+      "params": {
+        "component": "Plot",
+        "place": "the same chart, the Ariane Five line climbing past the ceiling and turning red",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "through",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "Five's",
+            "what": "the Ariane Five line starts"
+          },
+          {
+            "at": "climbing",
+            "what": "it climbs steeply"
+          },
+          {
+            "at": "punches",
+            "what": "it hits the ceiling"
+          },
+          {
+            "at": "through",
+            "what": "it breaks through and turns red"
+          }
+        ],
+        "things": [
+          "telemetry chart",
+          "Ariane Five line",
+          "ceiling line",
+          "red break"
+        ],
+        "mode": "new"
+      }
+    },
+    {
+      "id": "c-spec",
+      "scene": "directed",
+      "role": "level",
+      "say": "Did anyone check? Ariane Five's flight path was never written into the box's requirements, so the old limits were never tested against the new climb.",
+      "events": {
+        "check": {
+          "word": "check"
+        },
+        "path": {
+          "word": "path"
+        },
+        "requirements": {
+          "word": "requirements"
+        },
+        "limits": {
+          "word": "limits"
+        },
+        "climb": {
+          "word": "climb"
+        }
+      },
+      "params": {
+        "component": "Bench",
+        "place": "the requirements binder open on a lab desk: the trajectory section blank",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "climb",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "check",
+            "what": "the binder flips open"
+          },
+          {
+            "at": "path",
+            "what": "the trajectory section is empty"
+          },
+          {
+            "at": "requirements",
+            "what": "a red NOT INCLUDED stamp lands"
+          },
+          {
+            "at": "limits",
+            "what": "the old limits line highlights"
+          },
+          {
+            "at": "climb",
+            "what": "a ghost of the steep curve draws beside it"
+          }
+        ],
+        "things": [
+          "requirements binder",
+          "blank trajectory page",
+          "stamp"
+        ],
+        "mode": "spec"
+      }
+    },
+    {
+      "id": "c-tease",
+      "scene": "directed",
+      "role": "tease",
+      "say": "By the morning of the first flight, the trap was set, and nobody could see it.",
+      "events": {
+        "morning": {
+          "word": "morning"
+        },
+        "trap": {
+          "word": "trap"
+        },
+        "see": {
+          "word": "see"
+        }
+      },
+      "params": {
+        "component": "Pad",
+        "place": "the Ariane Five pad at dawn, the rocket waiting, the equipment ring faintly amber",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "see",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "morning",
+            "what": "the pad sits in early light"
+          },
+          {
+            "at": "trap",
+            "what": "the equipment ring flickers amber"
+          },
+          {
+            "at": "see",
+            "what": "the camera closes on the ring"
+          }
+        ],
+        "things": [
+          "Ariane Five",
+          "launch pad",
+          "amber ring"
+        ],
+        "phase": "pad",
+        "shot": "dawnring",
+        "fly": "pad",
+        "ringAt": "trap",
+        "amber": true
+      }
+    },
+    {
+      "id": "f-morning",
+      "scene": "directed",
+      "role": "level",
+      "say": "That morning, poor visibility held the countdown for about an hour. Then the sky cleared, and the engines lit.",
+      "events": {
+        "visibility": {
+          "word": "visibility"
+        },
+        "held": {
+          "word": "held"
+        },
+        "cleared": {
+          "word": "cleared"
+        },
+        "lit": {
+          "word": "lit"
+        }
+      },
+      "params": {
+        "component": "Pad",
+        "place": "the pad under thinning cloud, the countdown clock, then ignition",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "lit",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "visibility",
+            "what": "the chapter card types on; low haze drifts over the pad"
+          },
+          {
+            "at": "held",
+            "what": "the countdown clock shows HOLD"
+          },
+          {
+            "at": "cleared",
+            "what": "the cloud thins and sunlight breaks through"
+          },
+          {
+            "at": "lit",
+            "what": "the main engine lights, then the boosters"
+          }
+        ],
+        "things": [
+          "launch pad",
+          "low cloud",
+          "countdown clock",
+          "ignition flames"
+        ],
+        "phase": "pad",
+        "shot": "padwide",
+        "fly": "pad",
+        "chapter": "THE LAST SECONDS",
+        "cloudAt": "visibility",
+        "holdAt": "held",
+        "clearAt": "cleared",
+        "igniteAt": "lit"
+      }
+    },
+    {
+      "id": "f-lift",
+      "scene": "directed",
+      "role": "level",
+      "say": "Ariane Five rises off the pad, clean and right on its planned path.",
+      "events": {
+        "rises": {
+          "word": "rises"
+        },
+        "clean": {
+          "word": "clean"
+        },
+        "planned": {
+          "word": "planned"
+        },
+        "path": {
+          "word": "path"
+        }
+      },
+      "params": {
+        "component": "Sky",
+        "place": "the rocket climbing away from the pad on two pillars of flame, the mission clock running",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "path",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "rises",
+            "what": "the rocket climbs off its table"
+          },
+          {
+            "at": "clean",
+            "what": "the mission clock starts"
+          },
+          {
+            "at": "planned",
+            "what": "a dashed planned path draws ahead of it"
+          },
+          {
+            "at": "path",
+            "what": "the rocket follows it exactly"
+          }
+        ],
+        "things": [
+          "Ariane Five",
+          "flames",
+          "mission clock",
+          "planned path"
+        ],
+        "phase": "sky",
+        "shot": "lift",
+        "fly": "lift",
+        "planAt": "planned",
+        "clock": {
+          "at": "rises",
+          "from": 0,
+          "rate": 1.0
+        }
+      }
+    },
+    {
+      "id": "f-climb",
+      "scene": "directed",
+      "role": "level",
+      "say": "For about half a minute, everything is normal. The boosters roar, and the nozzles make their small corrections. So where is the danger?",
+      "events": {
+        "normal": {
+          "word": "normal"
+        },
+        "boosters": {
+          "word": "boosters"
+        },
+        "nozzles": {
+          "word": "nozzles"
+        },
+        "danger": {
+          "word": "danger"
+        }
+      },
+      "params": {
+        "component": "Sky",
+        "place": "the rocket climbing through the morning sky over the coast, the clock and altitude running",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "danger",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "normal",
+            "what": "every status lamp on the overlay stays green"
+          },
+          {
+            "at": "boosters",
+            "what": "the booster plumes stretch long"
+          },
+          {
+            "at": "nozzles",
+            "what": "the nozzles twitch"
+          },
+          {
+            "at": "danger",
+            "what": "the camera swings round to the equipment ring"
+          }
+        ],
+        "things": [
+          "Ariane Five",
+          "booster plumes",
+          "mission clock",
+          "status lamps"
+        ],
+        "phase": "sky",
+        "shot": "climb",
+        "fly": "climb",
+        "wiggleAt": "nozzles",
+        "clock": {
+          "at": "normal",
+          "from": 8,
+          "rate": 2.0,
+          "tag": "speed"
+        },
+        "lamps": "normal"
+      }
+    },
+    {
+      "id": "f-bh",
+      "scene": "directed",
+      "role": "level",
+      "say": "Inside the bay, alignment is still running, and B H is climbing faster than it ever did on Ariane Four.",
+      "events": {
+        "bay": {
+          "word": "bay"
+        },
+        "alignment": {
+          "word": "alignment"
+        },
+        "climbing": {
+          "word": "climbing"
+        },
+        "Four": {
+          "word": "Four"
+        }
+      },
+      "params": {
+        "component": "Bay",
+        "place": "inside the equipment bay mid-flight, the backup box's screen: BH climbing toward the top of its box",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "Four",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "bay",
+            "what": "the camera glides into the shaking bay"
+          },
+          {
+            "at": "alignment",
+            "what": "the alignment lamp glows amber"
+          },
+          {
+            "at": "climbing",
+            "what": "the BH bar on the box's screen climbs"
+          },
+          {
+            "at": "Four",
+            "what": "it passes Ariane Four's highest mark"
+          }
+        ],
+        "things": [
+          "equipment bay",
+          "backup box",
+          "BH bar",
+          "Ariane Four mark"
+        ],
+        "phase": "bay",
+        "shot": "sriface",
+        "inflight": true,
+        "amberAt": "alignment",
+        "bhAt": "climbing",
+        "clock": {
+          "at": "bay",
+          "from": 33,
+          "rate": 0.5,
+          "tag": "paused"
+        }
+      }
+    },
+    {
+      "id": "f-backup",
+      "scene": "directed",
+      "role": "level",
+      "say": "At {fact2}, B H no longer fits its box. The backup reference box raises an operand error, and shuts itself down.",
+      "events": {
+        "fits": {
+          "word": "fits"
+        },
+        "backup": {
+          "word": "backup"
+        },
+        "operand": {
+          "word": "operand"
+        },
+        "down": {
+          "word": "down"
+        }
+      },
+      "params": {
+        "component": "Bay",
+        "place": "the backup reference box, its screen overflowing red, its lamps going dark",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "down",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "fits",
+            "what": "the BH bar hits the top of its box"
+          },
+          {
+            "at": "backup",
+            "what": "the backup box's screen flashes red"
+          },
+          {
+            "at": "operand",
+            "what": "OPERAND ERROR types on"
+          },
+          {
+            "at": "down",
+            "what": "its lamps go dark"
+          }
+        ],
+        "things": [
+          "backup reference box",
+          "red screen",
+          "error banner",
+          "dark lamps"
+        ],
+        "phase": "bay",
+        "shot": "sriface",
+        "inflight": true,
+        "bhAt": "fits",
+        "failB": "backup",
+        "errAt": "operand",
+        "offB": "down",
+        "clock": {
+          "at": "fits",
+          "fig": "sep",
+          "hold": true
+        },
+        "fig": {
+          "sep": "{fact2}"
+        }
+      }
+    },
+    {
+      "id": "f-active",
+      "scene": "directed",
+      "role": "level",
+      "say": "The active box runs the same code, on the same numbers. It fails the same way, a fraction of a second later.",
+      "events": {
+        "active": {
+          "word": "active"
+        },
+        "same": {
+          "word": "same"
+        },
+        "fails": {
+          "word": "fails"
+        },
+        "later": {
+          "word": "later"
+        }
+      },
+      "params": {
+        "component": "Bay",
+        "place": "the two reference boxes side by side in the shaking bay, the second one going red",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "later",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "active",
+            "what": "the active box's screen climbs"
+          },
+          {
+            "at": "same",
+            "what": "the same BH bar climbs in it"
+          },
+          {
+            "at": "fails",
+            "what": "its screen flashes red"
+          },
+          {
+            "at": "later",
+            "what": "both boxes go dark"
+          }
+        ],
+        "things": [
+          "two reference boxes",
+          "red screens",
+          "dark lamps"
+        ],
+        "phase": "bay",
+        "shot": "pair",
+        "inflight": true,
+        "deadB": true,
+        "bhAt": "active",
+        "failA": "fails",
+        "offA": "later"
+      }
+    },
+    {
+      "id": "f-blind",
+      "scene": "directed",
+      "role": "level",
+      "say": "Now the rocket is flying blind.",
+      "events": {
+        "flying": {
+          "word": "flying"
+        },
+        "blind": {
+          "word": "blind"
+        }
+      },
+      "params": {
+        "component": "Bay",
+        "place": "the dark equipment bay, both boxes dead, one red lamp blinking",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "blind",
+            "size": "extreme"
+          }
+        ],
+        "moments": [
+          {
+            "at": "flying",
+            "what": "the bay's lights drop to black"
+          },
+          {
+            "at": "blind",
+            "what": "one red lamp blinks on the dead boxes"
+          }
+        ],
+        "things": [
+          "dead reference boxes",
+          "red lamp"
+        ],
+        "phase": "bay",
+        "shot": "dark",
+        "inflight": true,
+        "deadB": true,
+        "deadA": true,
+        "blackout": true,
+        "silent": true
+      }
+    },
+    {
+      "id": "f-garbage",
+      "scene": "directed",
+      "role": "level",
+      "say": "Before it stopped, the box put out a diagnostic message. What does the flight computer do with it? It reads it as if it were real flight data.",
+      "events": {
+        "diagnostic": {
+          "word": "diagnostic"
+        },
+        "computer": {
+          "word": "computer"
+        },
+        "reads": {
+          "word": "reads"
+        },
+        "data": {
+          "word": "data"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": "the control loop on the green screen: a stream of error bits flowing from the dead box into the computer",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "data",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "diagnostic",
+            "what": "a stream of error bits leaves the dead box"
+          },
+          {
+            "at": "computer",
+            "what": "the stream enters the computer"
+          },
+          {
+            "at": "reads",
+            "what": "the computer lights red"
+          },
+          {
+            "at": "data",
+            "what": "the bits are labelled as flight data"
+          }
+        ],
+        "things": [
+          "dead reference box",
+          "error bits",
+          "flight computer"
+        ],
+        "mode": "garbage"
+      }
+    },
+    {
+      "id": "f-swing",
+      "scene": "directed",
+      "role": "level",
+      "say": "It commands the booster nozzles, then the main engine, to swing all the way over.",
+      "events": {
+        "commands": {
+          "word": "commands"
+        },
+        "booster": {
+          "word": "booster"
+        },
+        "main": {
+          "word": "main"
+        },
+        "over": {
+          "word": "over"
+        }
+      },
+      "params": {
+        "component": "Sky",
+        "place": "close under the climbing rocket: the nozzles slamming to full tilt, the flames bending hard",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "over",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "commands",
+            "what": "a red command pulse flashes"
+          },
+          {
+            "at": "booster",
+            "what": "both booster nozzles slam to full tilt"
+          },
+          {
+            "at": "main",
+            "what": "the main engine bell swings over"
+          },
+          {
+            "at": "over",
+            "what": "the flames bend hard sideways"
+          }
+        ],
+        "things": [
+          "booster nozzles",
+          "main engine",
+          "bent flames"
+        ],
+        "phase": "sky",
+        "shot": "nozzles",
+        "fly": "late",
+        "swingAt": "booster",
+        "mainAt": "main",
+        "clock": {
+          "at": "commands",
+          "from": 37,
+          "rate": 0.2,
+          "tag": "slow"
+        }
+      }
+    },
+    {
+      "id": "f-veer",
+      "scene": "directed",
+      "role": "level",
+      "say": "Ariane Five swings sideways into the air rushing past it.",
+      "events": {
+        "swings": {
+          "word": "swings"
+        },
+        "air": {
+          "word": "air"
+        }
+      },
+      "params": {
+        "component": "Sky",
+        "place": "the whole rocket seen from the side, pitching over into the oncoming air",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "air",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "swings",
+            "what": "the rocket pitches over"
+          },
+          {
+            "at": "air",
+            "what": "air streaks wrap round its side"
+          }
+        ],
+        "things": [
+          "Ariane Five",
+          "air streaks",
+          "bent trail"
+        ],
+        "phase": "sky",
+        "shot": "side",
+        "fly": "late",
+        "swingAt": "swings",
+        "streaksAt": "air",
+        "clock": {
+          "at": "swings",
+          "from": 37.5,
+          "rate": 0.2,
+          "tag": "slow"
+        }
+      }
+    },
+    {
+      "id": "f-loads",
+      "scene": "directed",
+      "role": "level",
+      "say": "The loads are enormous. The boosters start to tear away from the main stage.",
+      "events": {
+        "loads": {
+          "word": "loads"
+        },
+        "enormous": {
+          "word": "enormous"
+        },
+        "tear": {
+          "word": "tear"
+        },
+        "stage": {
+          "word": "stage"
+        }
+      },
+      "params": {
+        "component": "Sky",
+        "place": "close on the joint between a booster and the main stage, the struts straining red",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "stage",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "loads",
+            "what": "the struts between booster and main stage glow red"
+          },
+          {
+            "at": "enormous",
+            "what": "the whole stack flexes"
+          },
+          {
+            "at": "tear",
+            "what": "the booster pulls away from the main stage"
+          },
+          {
+            "at": "stage",
+            "what": "the camera pulls back as the booster swings free"
+          }
+        ],
+        "things": [
+          "booster joint",
+          "red struts",
+          "main stage",
+          "separating booster"
+        ],
+        "phase": "sky",
+        "shot": "joint",
+        "fly": "late",
+        "strainAt": "loads",
+        "breakAt": "tear",
+        "clock": {
+          "at": "loads",
+          "from": 38.2,
+          "rate": 0.2,
+          "tag": "slow"
+        }
+      }
+    },
+    {
+      "id": "f-destruct",
+      "scene": "directed",
+      "role": "level",
+      "say": "That trips the self-destruct system. At about {fact3}, the launcher breaks apart, about {fact4} above the ground.",
+      "events": {
+        "trips": {
+          "word": "trips"
+        },
+        "self-destruct": {
+          "word": "self-destruct"
+        },
+        "breaks": {
+          "word": "breaks"
+        },
+        "ground": {
+          "word": "ground"
+        }
+      },
+      "params": {
+        "component": "Sky",
+        "place": "the rocket from far below, the boosters free, the fireball blooming, the clock stopping",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "ground",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "trips",
+            "what": "a self-destruct warning flashes"
+          },
+          {
+            "at": "self-destruct",
+            "what": "a sub-boom; the fireball blooms"
+          },
+          {
+            "at": "breaks",
+            "what": "pieces fly outward"
+          },
+          {
+            "at": "ground",
+            "what": "the altitude tape stops on the height"
+          }
+        ],
+        "things": [
+          "Ariane Five",
+          "fireball",
+          "debris",
+          "mission clock",
+          "altitude tape"
+        ],
+        "phase": "sky",
+        "shot": "farbelow",
+        "fly": "break",
+        "breakAt": "trips",
+        "boomAt": "self-destruct",
+        "clock": {
+          "at": "trips",
+          "fig": "end",
+          "hold": true
+        },
+        "alt": {
+          "at": "breaks",
+          "fig": "alt",
+          "hold": true
+        },
+        "fig": {
+          "end": "{fact3}",
+          "alt": "{fact4}"
+        }
+      }
+    },
+    {
+      "id": "f-telemetry",
+      "scene": "directed",
+      "role": "level",
+      "say": "On the ground, the screens kept receiving data for a few more seconds. Then the lines went flat.",
+      "events": {
+        "ground": {
+          "word": "ground"
+        },
+        "receiving": {
+          "word": "receiving"
+        },
+        "seconds": {
+          "word": "seconds"
+        },
+        "flat": {
+          "word": "flat"
+        }
+      },
+      "params": {
+        "component": "Console",
+        "place": "the mission control console in Kourou: telemetry traces running, then flatlining",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "flat",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "ground",
+            "what": "the telemetry traces scroll across the console"
+          },
+          {
+            "at": "receiving",
+            "what": "the traces jump wildly"
+          },
+          {
+            "at": "seconds",
+            "what": "the traces break into noise"
+          },
+          {
+            "at": "flat",
+            "what": "every trace drops flat; a red LOSS OF SIGNAL types on"
+          }
+        ],
+        "things": [
+          "control console",
+          "telemetry traces",
+          "loss of signal"
+        ],
+        "mode": "telemetry"
+      }
+    },
+    {
+      "id": "f-rain",
+      "scene": "directed",
+      "role": "level",
+      "say": "Burning pieces rain down over {fact9} of mangrove swamp and savanna, east of the pad. The four Cluster satellites are lost with it.",
+      "events": {
+        "Burning": {
+          "word": "Burning"
+        },
+        "mangrove": {
+          "word": "mangrove"
+        },
+        "east": {
+          "word": "east"
+        },
+        "Cluster": {
+          "word": "Cluster"
+        }
+      },
+      "params": {
+        "component": "Swamp",
+        "place": "low over the mangrove swamp east of the pad, burning debris trails arcing down into the trees",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "Cluster",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "Burning",
+            "what": "smoke trails arc down"
+          },
+          {
+            "at": "mangrove",
+            "what": "the debris area outlines on the swamp"
+          },
+          {
+            "at": "east",
+            "what": "an arrow from the pad points east"
+          },
+          {
+            "at": "Cluster",
+            "what": "four gold pieces tumble out of the cloud"
+          }
+        ],
+        "things": [
+          "smoke cloud",
+          "debris trails",
+          "mangroves",
+          "debris area"
+        ],
+        "phase": "swamp",
+        "shot": "aerial",
+        "areaAt": "mangrove",
+        "goldAt": "Cluster",
+        "readout": {
+          "at": "mangrove",
+          "fig": "area",
+          "label": "DEBRIS FIELD"
+        },
+        "fig": {
+          "area": "{fact9}"
+        }
+      }
+    },
+    {
+      "id": "f-search",
+      "scene": "directed",
+      "role": "level",
+      "say": "No one was on board. Recovery teams waded into the swamp to collect the wreckage, and among the pieces, they found both reference boxes.",
+      "events": {
+        "board": {
+          "word": "board"
+        },
+        "teams": {
+          "word": "teams"
+        },
+        "wreckage": {
+          "word": "wreckage"
+        },
+        "found": {
+          "word": "found"
+        },
+        "boxes": {
+          "word": "boxes"
+        }
+      },
+      "params": {
+        "component": "Swamp",
+        "place": "the mangrove swamp after the launch, smoking wreckage in the water, a recovery team with lamps",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "boxes",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "board",
+            "what": "smoke drifts over the wreckage"
+          },
+          {
+            "at": "teams",
+            "what": "the recovery team wades in with lamps"
+          },
+          {
+            "at": "wreckage",
+            "what": "lamps sweep across twisted panels"
+          },
+          {
+            "at": "found",
+            "what": "a lamp lands on a scorched box in the mud"
+          },
+          {
+            "at": "boxes",
+            "what": "the second box is pulled out beside it"
+          }
+        ],
+        "things": [
+          "mangrove swamp",
+          "wreckage",
+          "recovery team",
+          "lamps",
+          "two scorched boxes"
+        ],
+        "phase": "swamp",
+        "shot": "swamp",
+        "teamAt": "teams",
+        "foundAt": "found"
+      }
+    },
+    {
+      "id": "f-memory",
+      "scene": "directed",
+      "role": "level",
+      "say": "Their memories had stored the moment of failure, and the investigators read it back.",
+      "events": {
+        "memories": {
+          "word": "memories"
+        },
+        "stored": {
+          "word": "stored"
+        },
+        "investigators": {
+          "word": "investigators"
+        },
+        "back": {
+          "word": "back"
+        }
+      },
+      "params": {
+        "component": "Swamp",
+        "place": "close on the scorched reference box on a field table at the swamp's edge, a cable plugged in",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "back",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "memories",
+            "what": "the scorched box sits on a field table"
+          },
+          {
+            "at": "stored",
+            "what": "a memory chip on its board glows"
+          },
+          {
+            "at": "investigators",
+            "what": "a cable plugs in"
+          },
+          {
+            "at": "back",
+            "what": "a readout screen fills with the stored record"
+          }
+        ],
+        "things": [
+          "scorched reference box",
+          "memory chip",
+          "field table",
+          "readout screen"
+        ],
+        "phase": "swamp",
+        "shot": "table",
+        "chipAt": "stored",
+        "plugAt": "investigators",
+        "readAt": "back"
+      }
+    },
+    {
+      "id": "x-recap",
+      "scene": "directed",
+      "role": "turn",
+      "say": "Two reference boxes. The same code, the same number, failing together. Backups protect you from a part that breaks. What protects you from the same mistake in both?",
+      "events": {
+        "Two": {
+          "word": "Two"
+        },
+        "code": {
+          "word": "code"
+        },
+        "together": {
+          "word": "together"
+        },
+        "breaks": {
+          "word": "breaks"
+        },
+        "both": {
+          "word": "both"
+        }
+      },
+      "params": {
+        "component": "Bay",
+        "place": "the equipment bay rebuilt, both reference boxes red side by side, a broken-part icon over one",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "both",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "Two",
+            "what": "the camera glides to the pair"
+          },
+          {
+            "at": "code",
+            "what": "the same code glows in both"
+          },
+          {
+            "at": "together",
+            "what": "both lamps flash red together"
+          },
+          {
+            "at": "breaks",
+            "what": "a cracked-part icon over one box turns to the other"
+          },
+          {
+            "at": "both",
+            "what": "the camera pushes in between them"
+          }
+        ],
+        "things": [
+          "two reference boxes",
+          "matching code",
+          "red lamps",
+          "cracked-part icon"
+        ],
+        "phase": "bay",
+        "shot": "pair",
+        "failA": "together",
+        "failB": "together",
+        "codeAt": "code"
+      }
+    },
+    {
+      "id": "t-lab",
+      "scene": "directed",
+      "role": "level",
+      "say": "Before flight, Ariane Five's whole control system was run through a large number of simulated flights.",
+      "events": {
+        "Before": {
+          "word": "Before"
+        },
+        "control": {
+          "word": "control"
+        },
+        "simulated": {
+          "word": "simulated"
+        },
+        "flights": {
+          "word": "flights"
+        }
+      },
+      "params": {
+        "component": "Bench",
+        "place": "the systems test lab: racks of equipment, a flight simulation running on the screens",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "flights",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "Before",
+            "what": "the chapter card types on; the lab's racks light"
+          },
+          {
+            "at": "control",
+            "what": "the equipment on the racks blinks"
+          },
+          {
+            "at": "simulated",
+            "what": "simulated flight paths draw on the screens"
+          },
+          {
+            "at": "flights",
+            "what": "a counter of runs ticks over"
+          }
+        ],
+        "things": [
+          "test lab",
+          "equipment racks",
+          "simulation screens"
+        ],
+        "mode": "lab",
+        "chapter": "THE MISSED TESTS"
+      }
+    },
+    {
+      "id": "t-sim",
+      "scene": "directed",
+      "role": "level",
+      "say": "But in those runs, the two reference boxes were not really there. Software modules stood in for them.",
+      "events": {
+        "runs": {
+          "word": "runs"
+        },
+        "reference": {
+          "word": "reference"
+        },
+        "there": {
+          "word": "there"
+        },
+        "Software": {
+          "word": "Software"
+        },
+        "them": {
+          "word": "them"
+        }
+      },
+      "params": {
+        "component": "Bench",
+        "place": "the test lab: two empty slots on the rack where the reference boxes belong, a software stand-in glowing",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "them",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "runs",
+            "what": "the camera slides along the rack"
+          },
+          {
+            "at": "reference",
+            "what": "two empty slots light"
+          },
+          {
+            "at": "there",
+            "what": "the slots stay empty"
+          },
+          {
+            "at": "Software",
+            "what": "a software stand-in box fills each slot, dashed"
+          }
+        ],
+        "things": [
+          "equipment rack",
+          "two empty slots",
+          "software stand-ins"
+        ],
+        "mode": "sim"
+      }
+    },
+    {
+      "id": "t-real",
+      "scene": "directed",
+      "role": "level",
+      "say": "The real boxes were tested on their own, and those tests did not include Ariane Five's flight path.",
+      "events": {
+        "real": {
+          "word": "real"
+        },
+        "own": {
+          "word": "own"
+        },
+        "include": {
+          "word": "include"
+        },
+        "path": {
+          "word": "path"
+        }
+      },
+      "params": {
+        "component": "Bench",
+        "place": "a lab bench: the real reference box on its own, a test cable, a blank trajectory sheet",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "path",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "real",
+            "what": "the real box sits on the bench"
+          },
+          {
+            "at": "own",
+            "what": "a single test cable plugs in"
+          },
+          {
+            "at": "include",
+            "what": "a blank trajectory sheet slides beside it"
+          },
+          {
+            "at": "path",
+            "what": "a red cross stamps on the sheet"
+          }
+        ],
+        "things": [
+          "real reference box",
+          "test cable",
+          "blank trajectory sheet",
+          "red cross"
+        ],
+        "mode": "real"
+      }
+    },
+    {
+      "id": "t-could",
+      "scene": "directed",
+      "role": "level",
+      "say": "Could a test have caught it? The Board said yes. Put the real box on a turntable, feed it a simulated Ariane Five climb, and watch.",
+      "events": {
+        "caught": {
+          "word": "caught"
+        },
+        "Board": {
+          "word": "Board"
+        },
+        "turntable": {
+          "word": "turntable"
+        },
+        "feed": {
+          "word": "feed"
+        },
+        "watch": {
+          "word": "watch"
+        }
+      },
+      "params": {
+        "component": "Bench",
+        "place": "the lab bench: the real box on a turntable, signals feeding in, its screen climbing",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "watch",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "caught",
+            "what": "the turntable starts to rotate"
+          },
+          {
+            "at": "Board",
+            "what": "a Board tag pins on the bench"
+          },
+          {
+            "at": "turntable",
+            "what": "the box turns with the table"
+          },
+          {
+            "at": "feed",
+            "what": "simulated signals stream into the box"
+          },
+          {
+            "at": "watch",
+            "what": "the box's screen climbs toward red"
+          }
+        ],
+        "things": [
+          "turntable",
+          "real reference box",
+          "signal stream",
+          "box screen"
+        ],
+        "mode": "turn"
+      }
+    },
+    {
+      "id": "t-quote",
+      "scene": "directed",
+      "role": "level",
+      "say": "The report says that had such a test been performed, the failure mechanism would have been exposed.",
+      "events": {
+        "report": {
+          "word": "report"
+        },
+        "test": {
+          "word": "test"
+        },
+        "mechanism": {
+          "word": "mechanism"
+        },
+        "exposed": {
+          "word": "exposed"
+        }
+      },
+      "params": {
+        "component": "Report",
+        "place": "the Inquiry Board's report page on the lab desk, the line highlighted",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "exposed",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "report",
+            "what": "the report page slides on"
+          },
+          {
+            "at": "test",
+            "what": "the line highlights"
+          },
+          {
+            "at": "mechanism",
+            "what": "the words failure mechanism underline"
+          },
+          {
+            "at": "exposed",
+            "what": "the quote types on beside it"
+          }
+        ],
+        "things": [
+          "Inquiry Board report",
+          "highlighted line",
+          "quote"
+        ],
+        "mode": "test"
+      }
+    },
+    {
+      "id": "t-doc",
+      "scene": "directed",
+      "role": "level",
+      "say": "And the reasoning for leaving B H bare? It had been agreed, but it lived in documents, not in the code, where outside reviewers could not see it.",
+      "events": {
+        "reasoning": {
+          "word": "reasoning"
+        },
+        "agreed": {
+          "word": "agreed"
+        },
+        "documents": {
+          "word": "documents"
+        },
+        "see": {
+          "word": "see"
+        }
+      },
+      "params": {
+        "component": "Report",
+        "place": "the report page on the desk, the line on hidden assumptions highlighted",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "see",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "reasoning",
+            "what": "the page turns"
+          },
+          {
+            "at": "agreed",
+            "what": "the line highlights"
+          },
+          {
+            "at": "documents",
+            "what": "the word obscured underlines"
+          },
+          {
+            "at": "see",
+            "what": "the quote types on"
+          }
+        ],
+        "things": [
+          "Inquiry Board report",
+          "highlighted line",
+          "quote"
+        ],
+        "mode": "doc"
+      }
+    },
+    {
+      "id": "t-stop",
+      "scene": "directed",
+      "role": "level",
+      "say": "One last choice made it fatal. On an error, the box was designed to shut itself down, as if the problem were a broken part that a backup could cover.",
+      "events": {
+        "choice": {
+          "word": "choice"
+        },
+        "error": {
+          "word": "error"
+        },
+        "shut": {
+          "word": "shut"
+        },
+        "broken": {
+          "word": "broken"
+        },
+        "cover": {
+          "word": "cover"
+        }
+      },
+      "params": {
+        "component": "Bay",
+        "place": "the equipment bay: the box's power switch flipping off, the standby box below it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "cover",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "choice",
+            "what": "the box's lamps glow"
+          },
+          {
+            "at": "error",
+            "what": "its screen flashes red"
+          },
+          {
+            "at": "shut",
+            "what": "a power switch flips off"
+          },
+          {
+            "at": "broken",
+            "what": "a cracked-part icon appears over it"
+          },
+          {
+            "at": "cover",
+            "what": "an arrow points to the standby box, which is red too"
+          }
+        ],
+        "things": [
+          "reference box",
+          "power switch",
+          "cracked-part icon",
+          "standby box"
+        ],
+        "phase": "bay",
+        "shot": "pair",
+        "failA": "error",
+        "offA": "shut",
+        "failB": "cover",
+        "switchAt": "shut"
+      }
+    },
+    {
+      "id": "w-board",
+      "scene": "directed",
+      "role": "level",
+      "say": "What changed after it? The Inquiry Board made fourteen recommendations. The first is the one this story is remembered for.",
+      "events": {
+        "changed": {
+          "word": "changed"
+        },
+        "Inquiry": {
+          "word": "Inquiry"
+        },
+        "fourteen": {
+          "word": "fourteen"
+        },
+        "first": {
+          "word": "first"
+        }
+      },
+      "params": {
+        "component": "Report",
+        "place": "the Inquiry Board's report open at its recommendations",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "first",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "changed",
+            "what": "the chapter card types on; the report opens"
+          },
+          {
+            "at": "Inquiry",
+            "what": "the cover's title highlights"
+          },
+          {
+            "at": "fourteen",
+            "what": "the list of recommendations scrolls"
+          },
+          {
+            "at": "first",
+            "what": "the first one is boxed"
+          }
+        ],
+        "things": [
+          "Inquiry Board report",
+          "recommendations list"
+        ],
+        "mode": "recs",
+        "chapter": "WHAT CHANGED"
+      }
+    },
+    {
+      "id": "w-rule",
+      "scene": "directed",
+      "role": "level",
+      "say": "Switch off the alignment function immediately after lift-off. More generally, no software function should run during flight unless it is needed.",
+      "events": {
+        "Switch": {
+          "word": "Switch"
+        },
+        "immediately": {
+          "word": "immediately"
+        },
+        "generally": {
+          "word": "generally"
+        },
+        "needed": {
+          "word": "needed"
+        }
+      },
+      "params": {
+        "component": "Report",
+        "place": "the report page at recommendation one, the words highlighted as they are read",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "needed",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "Switch",
+            "what": "the first line highlights"
+          },
+          {
+            "at": "immediately",
+            "what": "the words after lift-off underline"
+          },
+          {
+            "at": "generally",
+            "what": "the second line highlights"
+          },
+          {
+            "at": "needed",
+            "what": "the quote types on in large letters"
+          }
+        ],
+        "things": [
+          "Inquiry Board report",
+          "recommendation one",
+          "quote"
+        ],
+        "mode": "rule"
+      }
+    },
+    {
+      "id": "w-others",
+      "scene": "directed",
+      "role": "level",
+      "say": "Test with as much real equipment as possible, fed with realistic data. Write the flight path into the requirements. And never let a sensor stop sending its best estimate.",
+      "events": {
+        "real": {
+          "word": "real"
+        },
+        "realistic": {
+          "word": "realistic"
+        },
+        "flight": {
+          "word": "flight"
+        },
+        "never": {
+          "word": "never"
+        },
+        "estimate": {
+          "word": "estimate"
+        }
+      },
+      "params": {
+        "component": "Bench",
+        "place": "the test lab rebuilt: the real boxes in their rack slots, the trajectory sheet filled, a sensor still sending",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "estimate",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "real",
+            "what": "the real boxes slide into their rack slots"
+          },
+          {
+            "at": "realistic",
+            "what": "realistic flight data streams in"
+          },
+          {
+            "at": "flight",
+            "what": "the trajectory sheet fills with the steep climb"
+          },
+          {
+            "at": "never",
+            "what": "a sensor box keeps sending through a fault"
+          },
+          {
+            "at": "estimate",
+            "what": "a green tick lands on each"
+          }
+        ],
+        "things": [
+          "equipment rack",
+          "real reference boxes",
+          "trajectory sheet",
+          "sensor",
+          "green ticks"
+        ],
+        "mode": "fixed"
+      }
+    },
+    {
+      "id": "w-lesson",
+      "scene": "directed",
+      "role": "payoff",
+      "say": "The code had not changed. The rocket around it had, and nobody had told the code.",
+      "events": {
+        "changed": {
+          "word": "changed"
+        },
+        "rocket": {
+          "word": "rocket"
+        },
+        "nobody": {
+          "word": "nobody"
+        },
+        "code": {
+          "word": "code"
+        }
+      },
+      "params": {
+        "component": "Pad",
+        "place": "the Ariane Five pad at dawn, the equipment ring lit green",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "code",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "changed",
+            "what": "the camera rises up the rocket"
+          },
+          {
+            "at": "rocket",
+            "what": "the whole rocket stands in the dawn"
+          },
+          {
+            "at": "nobody",
+            "what": "the camera closes on the equipment ring"
+          },
+          {
+            "at": "code",
+            "what": "a lit window shows the box inside"
+          }
+        ],
+        "things": [
+          "Ariane Five",
+          "launch pad",
+          "equipment ring"
+        ],
+        "phase": "pad",
+        "shot": "dawnring",
+        "fly": "pad",
+        "ringAt": "nobody"
+      }
+    },
+    {
+      "id": "w-score",
+      "scene": "directed",
+      "role": "level",
+      "say": "A borrowed box. A job nobody needed. One unguarded number. A faster climb nobody tested. Two identical boxes with the same flaw.",
+      "events": {
+        "borrowed": {
+          "word": "borrowed"
+        },
+        "job": {
+          "word": "job"
+        },
+        "unguarded": {
+          "word": "unguarded"
+        },
+        "tested": {
+          "word": "tested"
+        },
+        "flaw": {
+          "word": "flaw"
+        }
+      },
+      "params": {
+        "component": "Board",
+        "place": "the cause board on the control room console: five links stamped in turn",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "flaw",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "borrowed",
+            "what": "link one stamps"
+          },
+          {
+            "at": "job",
+            "what": "link two stamps"
+          },
+          {
+            "at": "unguarded",
+            "what": "link three stamps"
+          },
+          {
+            "at": "tested",
+            "what": "link four stamps"
+          },
+          {
+            "at": "flaw",
+            "what": "link five stamps red"
+          }
+        ],
+        "things": [
+          "cause scorecard",
+          "five links",
+          "stamps"
+        ]
+      }
+    },
+    {
+      "id": "w-loop",
+      "scene": "directed",
+      "role": "level",
+      "say": "Switch that one job off after lift-off, and B H is never converted at all. Which link would you have broken first?",
+      "events": {
+        "Switch": {
+          "word": "Switch"
+        },
+        "job": {
+          "word": "job"
+        },
+        "never": {
+          "word": "never"
+        },
+        "link": {
+          "word": "link"
+        }
+      },
+      "params": {
+        "component": "Sky",
+        "place": "the sky over Kourou: Ariane Five climbing on, the alignment tag switching off, flying past the point where it broke",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "never",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "Switch",
+            "what": "the alignment tag on the ring switches off"
+          },
+          {
+            "at": "job",
+            "what": "the ring's lamp turns green"
+          },
+          {
+            "at": "never",
+            "what": "the rocket climbs on through the blue, past the point where it broke"
+          },
+          {
+            "at": "link",
+            "what": "the five cause tags hang beside it, waiting for a pick"
+          }
+        ],
+        "things": [
+          "Ariane Five",
+          "alignment tag",
+          "equipment ring",
+          "blue sky"
+        ],
+        "phase": "sky",
+        "shot": "hook",
+        "fly": "loop",
+        "offAt": "Switch",
+        "pickAt": "link"
+      }
+    },
+    {
+      "id": "outro",
+      "scene": "end",
+      "transition": "fade",
+      "params": {
+        "cta": "Which link should have stopped it?",
+        "follow": "Subscribe for the next investigation",
+        "assumption": "From the Inquiry Board report on Ariane Five's maiden flight (ESA and CNES). The scenes are reconstructions, not actual footage; the BH chart is an illustrative curve."
+      }
+    }
+  ],
+  "thumbnail": {
+    "layout": "custom",
+    "engine": "3d",
+    "component": "Thumb",
+    "words": "One number *too big*",
+    "pattern_id": "P1",
+    "things": [
+      "Ariane Five leaning off its path, nozzles swung",
+      "red booster joint"
+    ],
+    "pattern": "the real rocket big against the sky in its own livery, a beat before it breaks, as the explainer hit shows it",
+    "mark": "the ARIANE name painted down the white main stage between its two solid boosters with dark nose cones",
+    "ring": {
+      "at": [
+        0.72,
+        0.52
+      ],
+      "r": 0.09
+    },
+    "references": [
+      {
+        "id": "PK_yguLapgA",
+        "views": 791766,
+        "what": "the real launch film: a grey sky, the smoke trail ending in a shower of burning debris, no words"
+      },
+      {
+        "id": "5tJPXYA0Nec",
+        "views": 133900,
+        "what": "the rocket lifting off between red-banded lightning masts at night, a huge exhaust cloud, a shocked emoji"
+      }
+    ],
+    "unique": "renderer.thumbs refs found two videos on this topic (an upload of the real launch film and Top Quark's explainer); the live search for the event's name turned up no third big hit, so the three follow the channel's playbook patterns and these two hits",
+    "score": 8,
+    "why": "1,2,3,4,5,6,8,9 = 8; missed 7 (a blue day sky, not a dark setting) and 10 (beside the real launch film's 0.8M upload it is calmer). The real rocket fills the right side with ARIANE 5 readable down its main stage, the red joint ringed, and the words promise the title's number without giving away the code."
+  },
+  "thumbnails": [
+    {
+      "layout": "custom",
+      "engine": "3d",
+      "component": "ThumbB",
+      "words": "*Nothing* was broken",
+      "pattern_id": "P5",
+      "things": [
+        "the reference box glowing red in the equipment bay",
+        "its twin box"
+      ],
+      "pattern": "the part that failed in a 3D cutaway, glowing red, the machine around it",
+      "mark": "the inertial reference box on its shelf in the rocket's equipment bay, its screen overflowing red",
+      "references": [
+        {
+          "id": "PK_yguLapgA",
+          "views": 791766,
+          "what": "the real launch film: a grey sky, the smoke trail ending in a shower of burning debris, no words"
+        },
+        {
+          "id": "5tJPXYA0Nec",
+          "views": 133900,
+          "what": "the rocket lifting off between red-banded lightning masts at night, a huge exhaust cloud, a shocked emoji"
+        }
+      ],
+      "unique": "renderer.thumbs refs found two videos on this topic (an upload of the real launch film and Top Quark's explainer); the live search for the event's name turned up no third big hit, so the three follow the channel's playbook patterns and these two hits",
+      "score": 6,
+      "why": "2,5,6,7,8,9 = 6; missed 1 (two grey boxes are not a subject a stranger recognises), 3 and 4 (nothing says Ariane or a rocket) and 10. Dark with red only on the failing box, but it needs the title to make sense."
+    },
+    {
+      "layout": "custom",
+      "engine": "3d",
+      "component": "ThumbC",
+      "words": "Ariane in *pieces*",
+      "pattern_id": "P4",
+      "things": [
+        "Ariane Five breaking up in a fireball"
+      ],
+      "pattern": "the event's name huge over the break-up, like the most viewed upload of the real launch film",
+      "mark": "ARIANE in the words over the white rocket and its boosters tearing away in the fireball",
+      "references": [
+        {
+          "id": "PK_yguLapgA",
+          "views": 791766,
+          "what": "the real launch film: a grey sky, the smoke trail ending in a shower of burning debris, no words"
+        },
+        {
+          "id": "5tJPXYA0Nec",
+          "views": 133900,
+          "what": "the rocket lifting off between red-banded lightning masts at night, a huge exhaust cloud, a shocked emoji"
+        }
+      ],
+      "unique": "renderer.thumbs refs found two videos on this topic (an upload of the real launch film and Top Quark's explainer); the live search for the event's name turned up no third big hit, so the three follow the channel's playbook patterns and these two hits",
+      "score": 7,
+      "why": "1,2,4,5,6,8,9 = 7; missed 3 (the rocket's name is lost in the fireball), 7 (orange fire on a blue sky, no dark setting) and 10. The break-up is big and the name is in the words, but the 3D fireball reads softer than the real film's debris shower."
+    }
+  ],
+  "thumbnail_pick": "a"
+}
