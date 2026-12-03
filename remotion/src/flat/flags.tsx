@@ -443,6 +443,27 @@ const FLAGS: Record<string, Draw> = {
   Tajikistan: both(h(["#cc0000", W, "#006600"], [2, 3, 2]), ({ x, y, w, h: hh }) => (
     <path d={`M${x + w * 0.44},${y + hh * 0.56} L${x + w * 0.44},${y + hh * 0.46} L${x + w * 0.47},${y + hh * 0.5} L${x + w * 0.5},${y + hh * 0.43} L${x + w * 0.53},${y + hh * 0.5} L${x + w * 0.56},${y + hh * 0.46} L${x + w * 0.56},${y + hh * 0.56} Z`} fill="#f8c300" />
   )),
+  // Kiribati (v-20261203-12): red sky with the rising sun and a gold frigatebird, blue sea with white waves
+  Kiribati: ({ x, y, w, h: hh }) => {
+    const sy = y + hh * 0.5, sx = x + w / 2, r = hh * 0.2;
+    const id = `ki${Math.round(x)}${Math.round(y)}${Math.round(w)}`;
+    return (
+      <g>
+        <defs><clipPath id={id}><rect x={x} y={y} width={w} height={hh} /></clipPath></defs>
+        <g clipPath={`url(#${id})`}>
+          <rect x={x} y={y} width={w} height={hh} fill="#ce1126" />
+          {Array.from({ length: 9 }).map((_, i) => {
+            const a = Math.PI + (Math.PI * (i + 0.5)) / 9;
+            return <path key={i} d={`M${sx},${sy} L${sx + Math.cos(a - 0.08) * r * 2},${sy + Math.sin(a - 0.08) * r * 2} L${sx + Math.cos(a + 0.08) * r * 2},${sy + Math.sin(a + 0.08) * r * 2} Z`} fill="#fcd116" />;
+          })}
+          <circle cx={sx} cy={sy} r={r} fill="#fcd116" />
+          <path d={`M${sx - w * 0.2},${y + hh * 0.2} Q${sx - w * 0.08},${y + hh * 0.08} ${sx},${y + hh * 0.2} Q${sx + w * 0.08},${y + hh * 0.08} ${sx + w * 0.2},${y + hh * 0.2} Q${sx},${y + hh * 0.16} ${sx - w * 0.2},${y + hh * 0.2} Z`} fill="#fcd116" />
+          <rect x={x} y={sy} width={w} height={hh / 2} fill="#003f87" />
+          {[0.6, 0.75, 0.9].map((u) => <path key={u} d={`M${x},${y + hh * u} q${w / 12},${-hh * 0.05} ${w / 6},0 t${w / 6},0 t${w / 6},0 t${w / 6},0 t${w / 6},0 t${w / 6},0`} fill="none" stroke={W} strokeWidth={hh * 0.045} />)}
+        </g>
+      </g>
+    );
+  },
   Chile: ({ x, y, w, h: hh }) => (
     <g>
       <rect x={x} y={y} width={w} height={hh / 2} fill={W} />
