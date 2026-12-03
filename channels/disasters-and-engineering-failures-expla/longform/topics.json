@@ -2412,6 +2412,336 @@
       "expires": "2027-11-30",
       "status": "new",
       "scouted": "2026-11-30"
+    },
+    {
+      "id": "2026-12-03-edenville-dam",
+      "format": "long",
+      "title": "The Edenville Dam Failure: The Wall That Turned to Liquid",
+      "subject": [
+        "Edenville",
+        "Sanford Dam"
+      ],
+      "category": "dam",
+      "kind": "evergreen",
+      "priority": "normal",
+      "stories": [
+        "corner_cut_structure"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "demand": {
+        "family": "Structure failure, corners cut",
+        "url": "https://www.youtube.com/watch?v=plYQ-StbrOE",
+        "note": "format reference from formats.json (corner_cut_structure); Wendover Productions' 'The Troubling Danger of Dams' uses Edenville as its case study (1.8M views reported by rosetta.to)"
+      },
+      "hook": "A dam that had held a lake for 95 years didn't overflow. In minutes, its earth wall turned to something like liquid and walked away, because of how it was built in the 1920s.",
+      "templates": [
+        "long_story"
+      ],
+      "cause_chain": [
+        "The embankment is built in the 1920s steeper than its own design (1.8:1 against 2:1) and its sand is dumped loose instead of compacted in layers",
+        "Loose, saturated sand sits inside the wall for 95 years: the report's 'primary geotechnical factor'",
+        "The spillway can really pass only about a 200-year flood, not the half-PMF earlier studies claimed, because they ignored the gate limits",
+        "FERC revokes the hydropower licence in 2018 for failing to add spillway capacity; oversight passes to the state and the lake stays",
+        "May 2020 rain raises the lake about 5.5 ft above normal; the steep, loose slope reaches its limit and fails by static liquefaction; the flood takes out Sanford Dam downstream"
+      ],
+      "rule_after": "The Independent Forensic Team (May 2022) found the failures 'foreseeable and preventable' and not attributable to any one person or body; Michigan's dam-safety rules and funding were reviewed afterwards (confirm the specific change before saying it).",
+      "human_moment": "About 10,000 people were evacuated and, per the City of Midland on 20 May, nobody was killed.",
+      "angle": "No water went over the top: the wall itself liquefied. Walk from a 1920s construction shortcut through a spillway too small on paper and in fact, to the minute the slope gave way.",
+      "why_now": "Settled event with a final forensic report; a fresh story for the bridge/structure slot while FIU, Oroville and Ronan Point are crowded (saturation.json); our Edenville Short (v-20261202-43) went up 2 Dec, and its saturation count is 2 in 7 days, 4 in 30.",
+      "facts": [
+        {
+          "label": "Year the Edenville Dam failed",
+          "value": 2020,
+          "unit": "year",
+          "as_of": "2020-05-19",
+          "source": "NASA Earth Observatory",
+          "url": "https://earthobservatory.nasa.gov/images/146752/muddy-flooding-in-michigan",
+          "fixed": true,
+          "latest": true,
+          "checked": "2026-12-03"
+        },
+        {
+          "label": "Years the dams had existed",
+          "value": 95,
+          "unit": "count",
+          "as_of": "2022-05-04",
+          "source": "ASDSO: Final forensic report on the 2020 Edenville and Sanford dam failures",
+          "url": "https://damsafety.org/MI-Final-Report",
+          "fixed": true,
+          "latest": true,
+          "checked": "2026-12-03"
+        },
+        {
+          "label": "Lake level above normal when it failed, feet (about)",
+          "value": 5.5,
+          "unit": "ft",
+          "as_of": "2022-05-04",
+          "source": "ASCE Civil Engineering on the Independent Forensic Team's final report (4 May 2022)",
+          "url": "https://www.asce.org/publications-and-news/civil-engineering-source/civil-engineering-magazine/article/2022/05/michigan-dam-failures-were-foreseeable-and-preventable-report-finds",
+          "fixed": true,
+          "latest": true,
+          "checked": "2026-12-03"
+        },
+        {
+          "label": "Slope the embankment was built at (horizontal to 1 vertical)",
+          "value": 1.8,
+          "unit": "count",
+          "as_of": "2022-05-04",
+          "source": "ASCE Civil Engineering on the Independent Forensic Team's final report (4 May 2022)",
+          "url": "https://www.asce.org/publications-and-news/civil-engineering-source/civil-engineering-magazine/article/2022/05/michigan-dam-failures-were-foreseeable-and-preventable-report-finds",
+          "fixed": true,
+          "latest": true,
+          "checked": "2026-12-03"
+        },
+        {
+          "label": "Slope the design called for (horizontal to 1 vertical)",
+          "value": 2,
+          "unit": "count",
+          "as_of": "2022-05-04",
+          "source": "ASCE Civil Engineering on the Independent Forensic Team's final report (4 May 2022)",
+          "url": "https://www.asce.org/publications-and-news/civil-engineering-source/civil-engineering-magazine/article/2022/05/michigan-dam-failures-were-foreseeable-and-preventable-report-finds",
+          "fixed": true,
+          "latest": true,
+          "checked": "2026-12-03"
+        },
+        {
+          "label": "Flood the spillway could really pass, return period in years (about)",
+          "value": 200,
+          "unit": "count",
+          "as_of": "2022-05-04",
+          "source": "ASCE Civil Engineering on the Independent Forensic Team's final report (4 May 2022)",
+          "url": "https://www.asce.org/publications-and-news/civil-engineering-source/civil-engineering-magazine/article/2022/05/michigan-dam-failures-were-foreseeable-and-preventable-report-finds",
+          "fixed": true,
+          "latest": true,
+          "checked": "2026-12-03",
+          "note": "a return period, not a calendar year"
+        },
+        {
+          "label": "Year FERC revoked the dam's licence",
+          "value": 2018,
+          "unit": "year",
+          "as_of": "2022-05-04",
+          "source": "ASCE Civil Engineering on the Independent Forensic Team's final report (4 May 2022)",
+          "url": "https://www.asce.org/publications-and-news/civil-engineering-source/civil-engineering-magazine/article/2022/05/michigan-dam-failures-were-foreseeable-and-preventable-report-finds",
+          "fixed": true,
+          "latest": true,
+          "checked": "2026-12-03"
+        },
+        {
+          "label": "Year the final forensic report came out",
+          "value": 2022,
+          "unit": "year",
+          "as_of": "2022-05-04",
+          "source": "ASDSO: Final forensic report on the 2020 Edenville and Sanford dam failures",
+          "url": "https://damsafety.org/MI-Final-Report",
+          "fixed": true,
+          "latest": true,
+          "checked": "2026-12-03"
+        },
+        {
+          "label": "Members of the independent forensic team",
+          "value": 5,
+          "unit": "count",
+          "as_of": "2022-05-04",
+          "source": "ASDSO: Final forensic report on the 2020 Edenville and Sanford dam failures",
+          "url": "https://damsafety.org/MI-Final-Report",
+          "fixed": true,
+          "latest": true,
+          "checked": "2026-12-03"
+        }
+      ],
+      "verify": [
+        "Confirm every figure in the IFT final report itself (PDF: https://damfailures.org/sites/default/files/wp-pdf/IR_IFT-Final_Edenville.pdf); the ASCE article was the page read on 2026-12-03",
+        "The report says static liquefaction is the 'most plausible principal mechanism': say 'most likely', never 'proved'",
+        "Evacuation: 'more than 10,000' is the governor's order per NASA Earth Observatory; say it in words only if the fact reviewer confirms, or leave it out",
+        "No deaths: the City of Midland reported none on 20 May 2020 (Yahoo/AP); confirm before saying it",
+        "Failure time: sources differ (afternoon / about 5:45 pm / evening 19 May): use no clock time unless the IFT report gives one",
+        "Name no individuals or the owner company's officers; the report blames no single party",
+        "Never call it a natural disaster explainer (profile: avoid): it is a construction and oversight failure; the rain is the trigger, not the cause"
+      ],
+      "outline": [
+        "Hook (0-15 s): 19 May 2020, Michigan; the lake is high but not over the top, and the wall slumps and flows; stakes: two dams lost, about 10,000 people ordered out; promise: the cause was set in the 1920s",
+        "1 The dams: Edenville and Sanford, 95 years of holding Wixom Lake; hero picture the whole video hangs on: a cross-section of the earth embankment that keeps redrawing, the design slope ghosted over the built slope",
+        "2 How an earth dam holds (flat diagram): compacted layers, a slope gentle enough, a spillway that lets the flood out before it reaches the crest",
+        "3 The 1920s shortcut: built at 1.8:1 against a 2:1 design, sand placed loose rather than compacted in layers; the report's 'primary geotechnical factor'; recap-and-tease (~30%): a wall full of loose wet sand that stood for 95 years. What finally asked too much of it?",
+        "4 The spillway on paper and in fact: studies said half the probable maximum flood, the gates limited it to about a 200-year flood (LoadGauge / TraceChart: capacity line vs flood)",
+        "5 The warnings: FERC revokes the licence in 2018 for failing to add spillway capacity; oversight changes hands, the lake stays",
+        "6 The day (failure at ~55%, WaterLevel + MissionClock): May rain, the lake about 5.5 ft above normal, the steep loose slope reaches its limit; static liquefaction explained (general principle, labelled): wet loose sand losing its grip and flowing",
+        "7 Recap-and-tease (~65%): the flood wave reaches Sanford Dam downstream; one failure becomes two",
+        "8 Who was responsible: the forensic team finds 'foreseeable and preventable', and no single party to blame: owners, regulators, decades",
+        "9 The rule (strongest last): what a compacted layer and a 2:1 slope would have meant; end on the hero cross-section redrawn as designed, holding"
+      ],
+      "maths": "the slope angles from the two ratios (atan(1/1.8) vs atan(1/2), computed by code) and the gap between them",
+      "search": "edenville dam failure explained",
+      "sources": [
+        "https://damsafety.org/MI-Final-Report",
+        "https://www.asce.org/publications-and-news/civil-engineering-source/civil-engineering-magazine/article/2022/05/michigan-dam-failures-were-foreseeable-and-preventable-report-finds",
+        "https://damfailures.org/sites/default/files/wp-pdf/IR_IFT-Final_Edenville.pdf",
+        "https://earthobservatory.nasa.gov/images/146752/muddy-flooding-in-michigan"
+      ],
+      "found": "2026-12-03",
+      "expires": "2027-12-03",
+      "status": "new",
+      "scouted": "2026-12-03"
+    },
+    {
+      "id": "2026-12-03-west-fertilizer",
+      "format": "long",
+      "title": "The West Fertilizer Explosion: The Shed That Levelled a Town",
+      "subject": [
+        "West Fertilizer",
+        "West, Texas"
+      ],
+      "category": "industrial",
+      "kind": "evergreen",
+      "priority": "normal",
+      "stories": [
+        "maritime_industrial"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "demand": {
+        "family": "Ship sinking / maritime, industrial",
+        "url": "https://www.youtube.com/watch?v=QCzC7H1HttY",
+        "note": "format reference from formats.json (maritime_industrial); the CSB's own animation 'Dangerously Close: Explosion in West, Texas' is the story's best-known video"
+      },
+      "hook": "About thirty tons of fertilizer sat in wooden bins in a wooden building, in a town that had grown right up to it. When the fire reached it, fifteen people died.",
+      "templates": [
+        "long_story"
+      ],
+      "cause_chain": [
+        "Fertilizer-grade ammonium nitrate is stored in combustible wooden bins inside a wooden building, which the rules then allowed",
+        "No sprinklers or fire suppression; OSHA's list of highly hazardous chemicals leaves FGAN out",
+        "The town grows around the plant: homes and buildings close by, and nobody knows the explosion hazard",
+        "The volunteer firefighters have no training for an FGAN fire and go in to fight it",
+        "The fire heats the ammonium nitrate until about 30 tons of it detonate"
+      ],
+      "rule_after": "The CSB's final report (28 Jan 2016) made 19 recommendations, among them FGAN in EPA's Risk Management Program and OSHA's rules, storage codes with fire suppression and separation distances, and FGAN training for fire departments; read the current status of each on the CSB page before saying which were done.",
+      "human_moment": "Twelve of the dead were volunteer firefighters who had come to put out what looked like an ordinary fire.",
+      "angle": "Not a factory accident in the middle of nowhere: a fertilizer shed nobody feared, in the middle of a town. Walk the chain from wooden bins to a crater, and why the firefighters didn't know to stay back.",
+      "why_now": "Settled event with a full CSB report and a public recommendation tally; the industrial slot is open now that Texas City is made and crowded; the West Short (2026-12-02 topic) counts 2 videos in 7 days and 8 in 30, not crowded. And 1,300+ US sites still store FGAN, so it's not only history.",
+      "facts": [
+        {
+          "label": "Year of the explosion",
+          "value": 2013,
+          "unit": "year",
+          "as_of": "2013-04-17",
+          "source": "CSB investigation page: West Fertilizer Explosion and Fire",
+          "url": "https://www.csb.gov/west-fertilizer-explosion-and-fire-/",
+          "fixed": true,
+          "latest": true,
+          "checked": "2026-12-03"
+        },
+        {
+          "label": "People killed",
+          "value": 15,
+          "unit": "count",
+          "as_of": "2016-01-28",
+          "source": "CSB news release on its West Fertilizer final report (Jan 2016)",
+          "url": "https://www.csb.gov/chemical-safety-board-to-vote-on-final-report-on-april-2013-fatal-west-fertilizer-explosion-and-fire-report-includes-recommendations-for-hazard-awareness-land-use-planning-and-regulatory-oversight/",
+          "fixed": true,
+          "latest": true,
+          "checked": "2026-12-03"
+        },
+        {
+          "label": "Of them, volunteer firefighters",
+          "value": 12,
+          "unit": "count",
+          "as_of": "2016-01-28",
+          "source": "CSB investigation page: West Fertilizer Explosion and Fire",
+          "url": "https://www.csb.gov/west-fertilizer-explosion-and-fire-/",
+          "fixed": true,
+          "latest": true,
+          "checked": "2026-12-03"
+        },
+        {
+          "label": "People injured (more than)",
+          "value": 260,
+          "unit": "count",
+          "as_of": "2016-01-28",
+          "source": "CSB news release on its West Fertilizer final report (Jan 2016)",
+          "url": "https://www.csb.gov/chemical-safety-board-to-vote-on-final-report-on-april-2013-fatal-west-fertilizer-explosion-and-fire-report-includes-recommendations-for-hazard-awareness-land-use-planning-and-regulatory-oversight/",
+          "fixed": true,
+          "latest": true,
+          "checked": "2026-12-03"
+        },
+        {
+          "label": "Tons of ammonium nitrate that detonated (about)",
+          "value": 30,
+          "unit": "count",
+          "as_of": "2016-01-28",
+          "source": "CSB news release on its West Fertilizer final report (Jan 2016)",
+          "url": "https://www.csb.gov/chemical-safety-board-to-vote-on-final-report-on-april-2013-fatal-west-fertilizer-explosion-and-fire-report-includes-recommendations-for-hazard-awareness-land-use-planning-and-regulatory-oversight/",
+          "fixed": true,
+          "latest": true,
+          "checked": "2026-12-03"
+        },
+        {
+          "label": "US facilities storing FGAN (more than)",
+          "value": 1300,
+          "unit": "count",
+          "as_of": "2016-01-28",
+          "source": "CSB news release on its West Fertilizer final report (Jan 2016)",
+          "url": "https://www.csb.gov/chemical-safety-board-to-vote-on-final-report-on-april-2013-fatal-west-fertilizer-explosion-and-fire-report-includes-recommendations-for-hazard-awareness-land-use-planning-and-regulatory-oversight/",
+          "fixed": true,
+          "latest": true,
+          "checked": "2026-12-03"
+        },
+        {
+          "label": "Recommendations the CSB made",
+          "value": 19,
+          "unit": "count",
+          "as_of": "2026-12-03",
+          "source": "CSB investigation page: West Fertilizer Explosion and Fire",
+          "url": "https://www.csb.gov/west-fertilizer-explosion-and-fire-/",
+          "fixed": true,
+          "latest": true,
+          "checked": "2026-12-03"
+        },
+        {
+          "label": "Year the CSB's final report was approved",
+          "value": 2016,
+          "unit": "year",
+          "as_of": "2016-01-28",
+          "source": "CSB investigation page: West Fertilizer Explosion and Fire",
+          "url": "https://www.csb.gov/west-fertilizer-explosion-and-fire-/",
+          "fixed": true,
+          "latest": true,
+          "checked": "2026-12-03"
+        }
+      ],
+      "verify": [
+        "Every figure in the CSB final report itself: https://www.csb.gov/assets/1/6/West_Fertilizer_FINAL_Report_for_website_021216.pdf (pages read on 2026-12-03 were the CSB investigation page and its news release)",
+        "Deaths: the investigation page says twelve volunteer firefighters and two members of the public (14), the report and release say 15 fatalities: the fact reviewer reads the report for who the 15th was (an off-duty firefighter / responder) and words it the report's way",
+        "Recommendation status changes: 'open/closed' is read from the CSB page on the day; never call a recommendation done without it",
+        "The insurer's non-renewal in 2010 (CBS on the report) is NOT a fact yet: use it only if the fact reviewer finds it in the report",
+        "The ATF ruled the fire intentionally set (2016): the CSB report does not; leave the fire's cause as 'a fire of undetermined origin per the CSB' unless the reviewer confirms otherwise, and allege no crime",
+        "No gore; injured people are a number, never pictures"
+      ],
+      "outline": [
+        "Hook (0-15 s): 17 Apr 2013, West, Texas, evening; a fire in a fertilizer shed, fire trucks arriving; one beat before the blast; stakes: 15 killed, 12 of them volunteer firefighters; promise: everything that made it deadly was allowed",
+        "1 The town and the shed: a farm-supply plant on the edge of a small town; hero picture the whole video hangs on: a map of the town that keeps redrawing, houses and buildings creeping toward the plant across the decades",
+        "2 What ammonium nitrate is (flat diagram, general principle labelled): a fertilizer that is safe cold and can detonate when hot and contaminated or confined",
+        "3 The wooden building: FGAN in wooden bins in a wooden building, no sprinklers; OSHA's hazardous list leaving it out; recap-and-tease (~30%): about 30 tons in a box that could burn. Who knew?",
+        "4 The town grows close: the hero map; 1,300+ sites across the US store FGAN; the CSB's point that the community didn't know the hazard",
+        "5 The fire (MissionClock): the volunteers arrive, how an ordinary fire looks, no FGAN training, no warning to stay back",
+        "6 The detonation (failure at ~55%): about 30 tons go at once; the crater, the damage ring on the hero map (no bodies, no injuries shown)",
+        "7 Recap-and-tease (~65%): three agencies, a state and a city could each have made it smaller; which ones did what?",
+        "8 The report: 19 recommendations; what is still open on the CSB page today",
+        "9 The rule (strongest last): what changed and what didn't; end on the hero map with the separation distance drawn in"
+      ],
+      "maths": "share of the dead who were firefighters (12 of 15) computed by code; the ring of a separation distance drawn schematically (no invented distance)",
+      "search": "west fertilizer explosion explained",
+      "sources": [
+        "https://www.csb.gov/west-fertilizer-explosion-and-fire-/",
+        "https://www.csb.gov/chemical-safety-board-to-vote-on-final-report-on-april-2013-fatal-west-fertilizer-explosion-and-fire-report-includes-recommendations-for-hazard-awareness-land-use-planning-and-regulatory-oversight/",
+        "https://www.csb.gov/assets/1/6/West_Fertilizer_FINAL_Report_for_website_021216.pdf"
+      ],
+      "found": "2026-12-03",
+      "expires": "2027-12-03",
+      "status": "new",
+      "scouted": "2026-12-03"
     }
   ]
 }
