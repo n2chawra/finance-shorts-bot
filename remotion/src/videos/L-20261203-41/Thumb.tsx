@@ -1,0 +1,22 @@
+// Thumbnail A (3D, engine "3d", playbook P1 THE REAL THING): Ariane 5 big against a blue morning sky, ARIANE 5 down its
+// white main stage, the nozzles swinging and the rocket already leaning off its path, the booster joint glowing red.
+import React from "react";
+import type { ThumbProps } from "../../studio/thumb";
+import { DLookProvider, glow, ThumbCamera } from "../../three/index";
+import { Ariane5 } from "./world";
+
+export default function Thumb(_: ThumbProps) {
+  return (
+    <DLookProvider look="nightGrid">
+      <ThumbCamera target={[2, 26, 0]} dist={78} yaw={0.18} pitch={-0.05} fov={40} shift={0.22} range={30} />
+      <mesh><sphereGeometry args={[340, 32, 16]} /><meshBasicMaterial color="#2a6ab8" side={1} fog={false} /></mesh>
+      <group rotation={[0, 0, -0.32]}>
+        <Ariane5 f={40} flame={1} swing={0.9} strain={1} />
+        <mesh position={[4.2, 24, 0.5]} material={glow("#ff2a1a", 0.9)}><sphereGeometry args={[1.6, 16, 12]} /></mesh>
+        <pointLight position={[5, 24, 4]} intensity={600} distance={30} color="#ff3b30" />
+      </group>
+      <directionalLight position={[60, 80, 90]} intensity={1.6} color="#fff4e0" />
+      <ambientLight intensity={0.55} color="#cfe0ff" />
+    </DLookProvider>
+  );
+}
