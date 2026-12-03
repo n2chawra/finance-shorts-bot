@@ -72,7 +72,7 @@ const Layer: React.FC<{ c: Ctx; l: Any }> = ({ c, l }) => {
     case "photo":
       return <PhotoPan src={s(l.src)} t={t} end={end} w={w} h={h} aspect={n(l.aspect, 1.5)} focus={pair(l.focus, [0.5, 0.4])} move={isMove(l.move) ? l.move : "push"}
         amount={n(l.amount, 0.12)} frame={s(l.frame, "full") as PhotoFrame} treatment={s(l.treatment, "none") as Treatment} grade={isGrade(l.grade) ? l.grade : "doc"}
-        caption={typeof l.caption === "string" ? l.caption : undefined} surface={s(l.surface, "desk") as Surface} inAt={ev(l.landAt, 0)} tilt={n(l.tilt, -3)} pos={pair(l.pos, [0.5, 0.5])} />;
+        caption={typeof l.caption === "string" ? l.caption : undefined} surface={s(l.surface, "desk") as Surface} inAt={ev(l.landAt, 0)} tilt={n(l.tilt, -3)} pos={pair(l.pos, [0.5, 0.5])} fit={l.fit === "contain" ? "contain" : "cover"} />;
     case "document":
       return <DocumentProp t={t} end={end} w={w} h={h} src={typeof l.src === "string" ? l.src : undefined} aspect={typeof l.aspect === "number" ? l.aspect : undefined}
         box={Array.isArray(l.box) && l.box.length === 4 ? (nums(l.box) as [number, number, number, number]) : undefined}
