@@ -1,0 +1,1206 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 52914,
+  "story": "what_if_world",
+  "shape": "what-if",
+  "currency": "USD",
+  "style": {
+    "palette": "ocean",
+    "genre": "atlas",
+    "key": "A",
+    "bpm": 84,
+    "look": {
+      "stage": "desert",
+      "header": "neon",
+      "holder": "phone",
+      "entrance": "draw"
+    }
+  },
+  "arms": {
+    "length": "60-80",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "27"
+  },
+  "hook_style": "challenge",
+  "cta": "France or Kiribati: which one grows more? Comment",
+  "feed_id": "2026-11-30-what-if-sea-became-land",
+  "facts": [
+    {
+      "label": "Area of Kiribati's exclusive economic zone in square kilometres (Sea Around Us)",
+      "value": 3441810,
+      "unit": "count",
+      "as_of": "2026-11-30",
+      "source": "Sea Around Us",
+      "url": "https://en.wikipedia.org/wiki/Exclusive_economic_zone#Rankings_by_area",
+      "latest": true,
+      "checked": "2026-11-30"
+    },
+    {
+      "label": "Land area of Kiribati in square kilometres",
+      "value": 811,
+      "unit": "count",
+      "as_of": "2026-11-30",
+      "source": "CIA World Factbook",
+      "url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+      "fixed": true
+    },
+    {
+      "label": "Total area of Kazakhstan in square kilometres",
+      "value": 2724910,
+      "unit": "count",
+      "as_of": "2026-11-30",
+      "source": "UN Statistics Division",
+      "url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+      "fixed": true
+    },
+    {
+      "label": "Area of France's exclusive economic zone in square kilometres (French government)",
+      "value": 10186624,
+      "unit": "count",
+      "as_of": "2026-11-30",
+      "source": "limitesmaritimes.gouv.fr",
+      "url": "https://en.wikipedia.org/wiki/Exclusive_economic_zone#France",
+      "latest": true,
+      "checked": "2026-11-30"
+    },
+    {
+      "label": "Total area of France including its overseas regions in square kilometres",
+      "value": 643801,
+      "unit": "count",
+      "as_of": "2026-11-30",
+      "source": "UN Statistics Division",
+      "url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+      "fixed": true
+    },
+    {
+      "label": "Total area of India in square kilometres (official figure)",
+      "value": 3287263,
+      "unit": "count",
+      "as_of": "2026-11-30",
+      "source": "UN Statistics Division",
+      "url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+      "fixed": true
+    }
+  ],
+  "maths": [
+    {
+      "name": "kz",
+      "kind": "share",
+      "total": 3441810,
+      "parts": 1,
+      "facts": {
+        "total": 1
+      }
+    },
+    {
+      "name": "kl",
+      "kind": "share",
+      "total": 811,
+      "parts": 1,
+      "facts": {
+        "total": 2
+      }
+    },
+    {
+      "name": "ka",
+      "kind": "share",
+      "total": 2724910,
+      "parts": 1,
+      "facts": {
+        "total": 3
+      }
+    },
+    {
+      "name": "kir",
+      "kind": "share",
+      "total": 3441810,
+      "parts": 1,
+      "per_year": 811,
+      "facts": {
+        "total": 1,
+        "per_year": 2
+      }
+    },
+    {
+      "name": "kaz",
+      "kind": "compare",
+      "a": "kz.total",
+      "b": "ka.total"
+    }
+  ],
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "directed",
+      "role": "hook",
+      "speaker": "narrator",
+      "say": "What if Kiribati's sea zone turned into land?",
+      "events": {
+        "what": {
+          "word": "What"
+        },
+        "kiribati's": {
+          "word": "Kiribati's"
+        },
+        "sea": {
+          "word": "sea"
+        },
+        "zone": {
+          "word": "zone"
+        },
+        "land": {
+          "word": "land"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Hook",
+        "place": "on the map: Kiribati's specks of coral across the middle of the Pacific, rings of sea round them",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "land",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "what",
+            "what": "Kiribati's atolls glow on the open sea"
+          },
+          {
+            "at": "kiribati's",
+            "what": "KIRIBATI writes on and its flag pops up"
+          },
+          {
+            "at": "sea",
+            "what": "dotted rings of sea draw round each group"
+          },
+          {
+            "at": "zone",
+            "what": "the rings fill pale blue"
+          },
+          {
+            "at": "land",
+            "what": "sand blooms out from every atoll to the edge of the rings"
+          }
+        ],
+        "things": [
+          "kiribati",
+          "atolls",
+          "sea rings",
+          "new land",
+          "kiribati flag"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "thud",
+          "at": "land"
+        }
+      ]
+    },
+    {
+      "id": "tiny",
+      "scene": "directed",
+      "role": "promise",
+      "speaker": "narrator",
+      "say": "Kiribati is a long string of tiny coral islands in the middle of the Pacific, with just {fact2} square kilometres of land.",
+      "events": {
+        "kiribati": {
+          "word": "Kiribati"
+        },
+        "string": {
+          "word": "string"
+        },
+        "tiny": {
+          "word": "tiny"
+        },
+        "coral": {
+          "word": "coral"
+        },
+        "middle": {
+          "word": "middle"
+        },
+        "pacific": {
+          "word": "Pacific"
+        },
+        "just": {
+          "word": "just"
+        },
+        "square": {
+          "word": "square"
+        },
+        "land": {
+          "word": "land"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Tiny",
+        "place": "on the map: the same Kiribati, pushed in on the Gilbert Islands and Tarawa's atoll, a sign on its land",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "coral",
+            "size": "close"
+          },
+          {
+            "at": "land",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "kiribati",
+            "what": "the camera pushes in on the Gilbert Islands, Kiribati's flag on Tarawa"
+          },
+          {
+            "at": "string",
+            "what": "a line strings the atolls together"
+          },
+          {
+            "at": "tiny",
+            "what": "the atolls pulse"
+          },
+          {
+            "at": "coral",
+            "what": "a ring-shaped coral atoll with palms pops up big"
+          },
+          {
+            "at": "middle",
+            "what": "the equator line draws across"
+          },
+          {
+            "at": "pacific",
+            "what": "waves roll round the atoll"
+          },
+          {
+            "at": "just",
+            "what": "the sign drops in"
+          },
+          {
+            "at": "square",
+            "what": "the figure writes on the sign"
+          },
+          {
+            "at": "land",
+            "what": "the atolls glow"
+          }
+        ],
+        "things": [
+          "kiribati flag",
+          "atolls",
+          "coral atoll",
+          "palms",
+          "equator",
+          "sign"
+        ],
+        "fig": {
+          "land": "{fact2}"
+        }
+      },
+      "sfx": [
+        {
+          "kind": "pin",
+          "at": "coral"
+        }
+      ]
+    },
+    {
+      "id": "zone",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Yet the sea it controls is {kir_years} times the size of its land, spread across three groups of islands.",
+      "events": {
+        "controls": {
+          "word": "controls"
+        },
+        "spread": {
+          "word": "spread"
+        },
+        "three": {
+          "word": "three"
+        },
+        "groups": {
+          "word": "groups"
+        },
+        "islands": {
+          "word": "islands"
+        },
+        "yet": {
+          "word": "Yet"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Zone",
+        "place": "on the map: Kiribati's three island groups across the Pacific, a dotted sea zone round each",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "sec": 1.9,
+            "size": "medium"
+          },
+          {
+            "sec": 2.9,
+            "size": "medium"
+          },
+          {
+            "at": "spread",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "yet",
+            "what": "a dotted ring draws round the Gilbert Islands"
+          },
+          {
+            "at": "controls",
+            "what": "the sign shows the figure"
+          },
+          {
+            "at": "spread",
+            "what": "the camera pulls back across the Pacific"
+          },
+          {
+            "at": "three",
+            "what": "dotted rings draw round the Phoenix and Line Islands"
+          },
+          {
+            "at": "groups",
+            "what": "GILBERT, PHOENIX and LINE write on"
+          },
+          {
+            "at": "islands",
+            "what": "the three zones glow"
+          }
+        ],
+        "things": [
+          "three sea zones",
+          "gilbert islands",
+          "phoenix islands",
+          "line islands",
+          "sign"
+        ],
+        "fig": {
+          "ratio": "{kir_years}"
+        }
+      },
+      "sfx": [
+        {
+          "kind": "chime",
+          "at": "controls"
+        }
+      ]
+    },
+    {
+      "id": "belt",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Every country's coast comes with a belt of sea its country controls: the fish, the oil and the minerals on the seabed.",
+      "events": {
+        "every": {
+          "word": "Every"
+        },
+        "coast": {
+          "word": "coast"
+        },
+        "belt": {
+          "word": "belt"
+        },
+        "controls": {
+          "word": "controls"
+        },
+        "fish": {
+          "word": "fish"
+        },
+        "oil": {
+          "word": "oil"
+        },
+        "seabed": {
+          "word": "seabed"
+        },
+        "country's": {
+          "word": "country's"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Belt",
+        "place": "on the map: Australia's coast, the belt of its sea zone running round it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "fish",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "every",
+            "what": "Australia's flag fills Australia"
+          },
+          {
+            "at": "coast",
+            "what": "its coastline glows"
+          },
+          {
+            "at": "belt",
+            "what": "a belt of pale sea draws round the coast"
+          },
+          {
+            "at": "controls",
+            "what": "an Australian flag plants on the belt"
+          },
+          {
+            "at": "fish",
+            "what": "a shoal of fish swims through the belt"
+          },
+          {
+            "at": "oil",
+            "what": "an oil rig rises on the belt"
+          },
+          {
+            "at": "seabed",
+            "what": "a dredger drops its bucket to the seabed"
+          }
+        ],
+        "things": [
+          "australia",
+          "sea belt",
+          "fish",
+          "oil rig",
+          "dredger"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "pin",
+          "at": "belt"
+        }
+      ]
+    },
+    {
+      "id": "fill",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Fill every belt in as land. Australia swells, Brazil and Chile push out, and the open oceans start to shrink.",
+      "events": {
+        "fill": {
+          "word": "Fill"
+        },
+        "land": {
+          "word": "land"
+        },
+        "australia": {
+          "word": "Australia"
+        },
+        "swells": {
+          "word": "swells"
+        },
+        "brazil": {
+          "word": "Brazil"
+        },
+        "chile": {
+          "word": "Chile"
+        },
+        "oceans": {
+          "word": "oceans"
+        },
+        "shrink": {
+          "word": "shrink"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Fill",
+        "place": "on the map: Australia, then South America, new land growing off their coasts",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "brazil",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "fill",
+            "what": "sand pours into Australia's belt"
+          },
+          {
+            "at": "land",
+            "what": "the belt sets as land"
+          },
+          {
+            "at": "australia",
+            "what": "Australia's flag spreads over its new land"
+          },
+          {
+            "at": "swells",
+            "what": "Australia grows into the sea"
+          },
+          {
+            "at": "brazil",
+            "what": "the camera swings to South America and Brazil's belt swells with its flag"
+          },
+          {
+            "at": "chile",
+            "what": "Chile's belt pushes out along its whole coast with its flag"
+          },
+          {
+            "at": "oceans",
+            "what": "the sea's blue darkens"
+          },
+          {
+            "at": "shrink",
+            "what": "the blue shrinks back between the new coasts"
+          }
+        ],
+        "things": [
+          "new land",
+          "australia",
+          "brazil",
+          "chile"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "scribble",
+          "at": "fill"
+        }
+      ]
+    },
+    {
+      "id": "islands",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "France gets the strangest new shape of all: its islands in the Caribbean, the Indian Ocean and the Pacific each spread out into a brand new piece of France.",
+      "events": {
+        "france": {
+          "word": "France"
+        },
+        "strangest": {
+          "word": "strangest"
+        },
+        "shape": {
+          "word": "shape"
+        },
+        "islands": {
+          "word": "islands"
+        },
+        "caribbean": {
+          "word": "Caribbean"
+        },
+        "indian": {
+          "word": "Indian"
+        },
+        "pacific": {
+          "word": "Pacific"
+        },
+        "spread": {
+          "word": "spread"
+        },
+        "piece": {
+          "word": "piece"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Islands",
+        "place": "on the map: the world from the Caribbean to the Pacific, France's far islands growing",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "caribbean",
+            "size": "medium"
+          },
+          {
+            "at": "pacific",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "france",
+            "what": "France fills with its flag"
+          },
+          {
+            "at": "strangest",
+            "what": "dotted lines run out from France across the oceans"
+          },
+          {
+            "at": "shape",
+            "what": "French flags pop up on far islands"
+          },
+          {
+            "at": "islands",
+            "what": "dotted rings draw round each island"
+          },
+          {
+            "at": "caribbean",
+            "what": "the Caribbean islands and Guiana swell with French land"
+          },
+          {
+            "at": "indian",
+            "what": "Reunion and the southern islands swell in the Indian Ocean"
+          },
+          {
+            "at": "pacific",
+            "what": "French Polynesia and New Caledonia swell in the Pacific"
+          },
+          {
+            "at": "spread",
+            "what": "every patch grows to full size"
+          },
+          {
+            "at": "piece",
+            "what": "FRANCE labels write on each patch"
+          }
+        ],
+        "things": [
+          "french flags",
+          "caribbean",
+          "reunion",
+          "french polynesia",
+          "new caledonia",
+          "new land"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "pin-high",
+          "at": "caribbean"
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "So back to Kiribati, out in the middle of the ocean. How big does a country made of coral get?",
+      "events": {
+        "so": {
+          "word": "So"
+        },
+        "back": {
+          "word": "back"
+        },
+        "kiribati": {
+          "word": "Kiribati"
+        },
+        "big": {
+          "word": "big"
+        },
+        "country": {
+          "word": "country"
+        },
+        "coral": {
+          "word": "coral"
+        },
+        "ocean": {
+          "word": "ocean"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Back",
+        "place": "on the map: the open Pacific, Kiribati's specks and a question mark over them",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "big",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "so",
+            "what": "the camera sweeps west over the Pacific"
+          },
+          {
+            "at": "back",
+            "what": "Kiribati's specks blink"
+          },
+          {
+            "at": "kiribati",
+            "what": "KIRIBATI writes on"
+          },
+          {
+            "at": "big",
+            "what": "a question mark rises over the sea"
+          },
+          {
+            "at": "country",
+            "what": "Kiribati's flag pops up"
+          },
+          {
+            "at": "coral",
+            "what": "a coral ring glows"
+          },
+          {
+            "at": "ocean",
+            "what": "waves roll across the open ocean round Kiribati"
+          }
+        ],
+        "things": [
+          "pacific",
+          "question mark",
+          "kiribati flag",
+          "specks of coral"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "thud",
+          "at": "big"
+        }
+      ]
+    },
+    {
+      "id": "grow",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Fill its zone in, and three huge new lands rise out of the Pacific, each far bigger than the islands that made it, right across the equator.",
+      "events": {
+        "fill": {
+          "word": "Fill"
+        },
+        "three": {
+          "word": "three"
+        },
+        "huge": {
+          "word": "huge"
+        },
+        "lands": {
+          "word": "lands"
+        },
+        "rise": {
+          "word": "rise"
+        },
+        "pacific": {
+          "word": "Pacific"
+        },
+        "bigger": {
+          "word": "bigger"
+        },
+        "islands": {
+          "word": "islands"
+        },
+        "right": {
+          "word": "right"
+        },
+        "equator": {
+          "word": "equator"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Grow",
+        "place": "on the map: Kiribati's three zones filling with land across the equator",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "rise",
+            "size": "medium"
+          },
+          {
+            "at": "equator",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "fill",
+            "what": "sand pours into the western zone"
+          },
+          {
+            "at": "three",
+            "what": "the middle and eastern zones fill too"
+          },
+          {
+            "at": "huge",
+            "what": "the new lands swell to their edges"
+          },
+          {
+            "at": "lands",
+            "what": "a Kiribati flag plants on each new land"
+          },
+          {
+            "at": "rise",
+            "what": "the new land lifts out of the sea with a shadow"
+          },
+          {
+            "at": "pacific",
+            "what": "waves break on the new coasts"
+          },
+          {
+            "at": "bigger",
+            "what": "the old atolls pulse small in the middle"
+          },
+          {
+            "at": "islands",
+            "what": "the atolls glow"
+          },
+          {
+            "at": "right",
+            "what": "the equator line draws"
+          },
+          {
+            "at": "equator",
+            "what": "the line runs across all three lands"
+          }
+        ],
+        "things": [
+          "three new lands",
+          "kiribati flags",
+          "waves",
+          "equator",
+          "atolls"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "thud",
+          "at": "rise"
+        }
+      ]
+    },
+    {
+      "id": "turn",
+      "scene": "directed",
+      "role": "turn",
+      "speaker": "narrator",
+      "say": "So how big is that, really? Let's lay Kazakhstan right beside it, the biggest landlocked country on Earth.",
+      "events": {
+        "so": {
+          "word": "So"
+        },
+        "big": {
+          "word": "big"
+        },
+        "lay": {
+          "word": "lay"
+        },
+        "kazakhstan": {
+          "word": "Kazakhstan"
+        },
+        "biggest": {
+          "word": "biggest"
+        },
+        "landlocked": {
+          "word": "landlocked"
+        },
+        "earth": {
+          "word": "Earth"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Turn",
+        "place": "on the map: the Pacific, Kazakhstan's shape lifted off Asia and laid beside Kiribati's new land",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "kazakhstan",
+            "size": "medium"
+          },
+          {
+            "at": "earth",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "so",
+            "what": "Kiribati's new land pulses"
+          },
+          {
+            "at": "big",
+            "what": "a ruler draws along it"
+          },
+          {
+            "at": "lay",
+            "what": "Kazakhstan lifts off the map"
+          },
+          {
+            "at": "kazakhstan",
+            "what": "Kazakhstan slides across and lands beside Kiribati in its flag"
+          },
+          {
+            "at": "biggest",
+            "what": "KAZAKHSTAN writes on"
+          },
+          {
+            "at": "landlocked",
+            "what": "a lock clicks on it"
+          },
+          {
+            "at": "earth",
+            "what": "the two shapes sit side by side"
+          }
+        ],
+        "things": [
+          "kiribati new land",
+          "kazakhstan",
+          "kazakh flag",
+          "ruler",
+          "lock"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "paper",
+          "at": "lay"
+        }
+      ]
+    },
+    {
+      "id": "payoff",
+      "scene": "directed",
+      "role": "payoff",
+      "speaker": "narrator",
+      "say": "Kiribati's new land is {kaz_ratio} the size of Kazakhstan. Would you rather rule France or Kiribati? Tell me which one.",
+      "events": {
+        "kiribati's": {
+          "word": "Kiribati's"
+        },
+        "new": {
+          "word": "new"
+        },
+        "size": {
+          "word": "size"
+        },
+        "kazakhstan": {
+          "word": "Kazakhstan"
+        },
+        "rather": {
+          "word": "rather"
+        },
+        "france": {
+          "word": "France"
+        },
+        "kiribati": {
+          "word": "Kiribati"
+        },
+        "which": {
+          "word": "which"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Payoff",
+        "place": "on the map: Kiribati's new land and Kazakhstan side by side, a sign over them",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "new",
+            "size": "close"
+          },
+          {
+            "sec": 1.7,
+            "size": "close"
+          },
+          {
+            "at": "kazakhstan",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "kiribati's",
+            "what": "a gold crown drops onto Kiribati's new land"
+          },
+          {
+            "at": "new",
+            "what": "the sign drops in"
+          },
+          {
+            "at": "size",
+            "what": "the sign shows the figure"
+          },
+          {
+            "at": "kazakhstan",
+            "what": "Kazakhstan shrinks back a little beside it"
+          },
+          {
+            "at": "rather",
+            "what": "the French flag pops up on one side"
+          },
+          {
+            "at": "france",
+            "what": "the French flag waves"
+          },
+          {
+            "at": "kiribati",
+            "what": "Kiribati's flag pops up on the other"
+          },
+          {
+            "at": "which",
+            "what": "both flags wave side by side"
+          }
+        ],
+        "things": [
+          "kiribati new land",
+          "kazakhstan",
+          "crown",
+          "sign",
+          "french flag",
+          "kiribati flag"
+        ],
+        "fig": {
+          "ratio": "{kaz_ratio}"
+        }
+      },
+      "sfx": [
+        {
+          "kind": "chime",
+          "at": "new"
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "scene": "directed",
+      "role": "loop",
+      "speaker": "narrator",
+      "say": "And remember, all of it from a few specks of coral you can barely see on any map.",
+      "events": {
+        "and": {
+          "word": "And"
+        },
+        "all": {
+          "word": "all"
+        },
+        "few": {
+          "word": "few"
+        },
+        "specks": {
+          "word": "specks"
+        },
+        "coral": {
+          "word": "coral"
+        },
+        "barely": {
+          "word": "barely"
+        },
+        "map": {
+          "word": "map"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Loop",
+        "place": "on the map: Kiribati, the new lands sinking back to specks of coral",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "barely",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "and",
+            "what": "the new lands start to sink back into the sea"
+          },
+          {
+            "at": "all",
+            "what": "Kazakhstan fades away"
+          },
+          {
+            "at": "few",
+            "what": "only the atolls are left"
+          },
+          {
+            "at": "specks",
+            "what": "the specks blink"
+          },
+          {
+            "at": "coral",
+            "what": "a coral ring glows"
+          },
+          {
+            "at": "barely",
+            "what": "the camera eases back over Kiribati"
+          },
+          {
+            "at": "map",
+            "what": "faint rings of sea reappear round the atolls, back to the first frame"
+          }
+        ],
+        "things": [
+          "atolls",
+          "pacific",
+          "sea rings"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "paper",
+          "at": "and"
+        }
+      ]
+    }
+  ],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "grow",
+    "sec": 2.5,
+    "words": "The sea becomes *land*",
+    "tag": "Kiribati",
+    "angle": "what-if",
+    "who": "narrator",
+    "references": [
+      {
+        "id": "hH5g7P5Djso",
+        "views": 199000,
+        "what": "the plan's demand video: the world map with every sea zone filled in as land"
+      }
+    ],
+    "pattern": "a familiar world map with land swelling out over the oceans and big words; ours on our vintage map with Kiribati's three new lands"
+  },
+  "narrator": "bm_fable"
+}
