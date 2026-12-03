@@ -1,0 +1,21 @@
+{
+  "agent": "scout",
+  "day": "2026-12-03",
+  "startedAt": "2026-12-03T04:38:31Z",
+  "finishedAt": "2026-12-03T04:41:43Z",
+  "summary": "How Tech Works: studied long-video hooks. Our hooks answer their own question by the second line and then announce the route; filed a high-priority fix for Studio, a misconception-opening test, and a saturation-count bug. No new topics: every new story checked is already told 10-20 times this month.",
+  "decision": "acted",
+  "why": "Owner rated the last long hook 5/10 (note of 2 Dec); all four of our long hooks close the question by line 2. Feed has 8 usable topics, so Studio is covered.",
+  "findings": [
+    {"title": "Our long hooks spend the question in 10 seconds", "detail": "Microscope, ChatGPT and ASML openings state the fact, show the answer and say 'today we follow / here is the whole trip' within 15 s."},
+    {"title": "The lane is flooded with 'How X Works' long videos", "detail": "Site search this month: 10-20 long explainers per story, nearly all under 500 views; breakouts carry a turn ('But There's a Catch', 239K in 6 days)."},
+    {"title": "Saturation count looks low", "detail": "API says 6 long SSD videos in 30 days; the site's this-month search shows about 16."}
+  ],
+  "changes": [
+    {"title": "Backlog: tech-long-hook-open-loop (adopt, high)", "detail": "Hook keeps one question open past 30 s; no route announcement.", "branch": "agent/scout/2026-12-03/how-tech-and-ai-actually-work-chips-ai-p"},
+    {"title": "Backlog: tech-long-hook-misconception (experiment)", "detail": "Half the long videos open on the common wrong belief.", "branch": "agent/scout/2026-12-03/how-tech-and-ai-actually-work-chips-ai-p"},
+    {"title": "Backlog: tech-long-saturation-undercount (adopt)", "detail": "Auditor to compare the API count with the site's this-month search.", "branch": "agent/scout/2026-12-03/how-tech-and-ai-actually-work-chips-ai-p"}
+  ],
+  "nextCheck": "2026-12-07",
+  "links": [{"label": "Report", "url": "channels/how-tech-and-ai-actually-work-chips-ai-p/longform/2026-12-03.md"}]
+}

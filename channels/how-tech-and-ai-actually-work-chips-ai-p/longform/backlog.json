@@ -217,7 +217,7 @@
       "id": "tech-long-scale-in-title",
       "kind": "idea",
       "title": "Long title on one impossible scale of the object ('a 3-nanometre gap', '2 TB in a fingernail')",
-      "detail": "Branch Education's two newest short-length long videos put one striking scale in the title and are its fastest: 'How do microSD Cards Store 2 TB in such a TINY space?' (6:07, 1.6M in 3 months) and 'The 3-Nanometer Air Gap Inside Every Hard Drive' (5:18, 344K in 3 weeks), against 538K-925K for its 27-34 min videos of the same months. Test on long videos only: half the long titles name one sourced scale of the object (a fact from the topic's facts, so the figure is sourced, never typed), half keep the question title. Judge on long-video CTR and average view percentage after 4 a side. Conflicts with tech-long-title-question's 'no figure' only inside the test.",
+      "detail": "Branch Education's two newest short-length long videos put one striking scale in the title and are its fastest: 'How do microSD Cards Store 2 TB in such a TINY space?' (6:07, 1.6M in 3 months) and 'The 3-Nanometer Air Gap Inside Every Hard Drive' (5:18, 344K in 3 weeks), against 538K-925K for its 27-34 min videos of the same months. Test on long videos only: half the long titles name one sourced scale of the object (a fact from the topic's facts, so the figure is sourced, never typed), half keep the question title. Judge on long-video CTR and average view percentage after 4 a side. Conflicts with tech-long-title-question's 'no figure' only inside the test. More evidence 3 Dec: YouTube's 'this month' search for touchscreens, noise-cancelling headphones, hard drives, SSDs and photonic chips returns 13-20 long explainers each, nearly all titled 'How X Works (Explained Simply)' and under 500 views; the ones that broke out name one strange specific or a catch ('Chips Made of Light Are 100x Faster... But There's a Catch', 239K in 6 days; 'The 3-Nanometer Air Gap Inside Every Hard Drive', 348K in 3 weeks).",
       "where": "thumbnail",
       "route": "experiment",
       "priority": "normal",
@@ -267,6 +267,39 @@
       "priority": "high",
       "found": "2026-12-01",
       "status": "done"
+    },
+    {
+      "id": "tech-long-hook-open-loop",
+      "kind": "craft",
+      "title": "Long hooks keep one question open for 30 s, and never announce the route",
+      "detail": "All four of our long hooks close or flatten their question by the second line, then announce the plan: electron microscope (L-20261201-21) 'no light microscope can show you one atom' -> line 2 shows the atoms ('This is what it takes instead') -> line 3 'Today we follow one electron'; ChatGPT (L-20261127-21) and ASML (L-20261124-21) open on a statement of fact and line 3 is 'Here is the whole trip' / 'Follow the light through it'. The owner rated the microscope hook 5/10, 'not creating curiosity for a regular viewer' (note of 2 Dec). YouTube Studio's Intro moment is the share still watching at 30 s, and the hook guides agree on one rule: an open loop (a question, contradiction or wrong belief) that is paid off later, no 'today we...' lines. Studio, from the next long video: line 1 = the viewer's own object on screen plus the contradiction ('Your phone's glass is made of atoms. No microscope with a lens can see one. Yet here is one.'); line 2 raises the stakes or names the wrong guess, and does NOT explain; line 3 promises the one reveal saved for ~70% ('and the trick that finally worked was to stop using light'); the route map comes after 20 s as a picture, never as 'today we follow / here is the whole trip'. Known it worked: the owner's next hook rating above 5/10, and the long video's 30-s intro retention above the microscope's once both have 100+ views.",
+      "where": "script",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-03",
+      "status": "open"
+    },
+    {
+      "id": "tech-long-hook-misconception",
+      "kind": "idea",
+      "title": "Open half the long videos on the belief most viewers hold, then break it",
+      "detail": "Veritasium's opening is credited to Derek Muller's PhD finding that clear explanations alone barely move understanding, while starting from the common misconception does (secondhand summaries; his thesis is the primary source). In our lane the breakout titles carry the same turn ('...But There's a Catch'; 'why a sausage works but your glove doesn't'). Test on long videos: half open on the wrong belief said plainly in the viewer's words ('You'd think a faster chip just needs smaller switches.'), half on the object plus a contradiction (tech-long-hook-open-loop). Judge on 30-s intro retention and average view percentage after 4 a side; long views are tiny now (0-10 each), so the test waits until they pass 100.",
+      "where": "script",
+      "route": "experiment",
+      "priority": "normal",
+      "found": "2026-12-03",
+      "status": "open"
+    },
+    {
+      "id": "tech-long-saturation-undercount",
+      "kind": "bug",
+      "title": "The nightly saturation count sees far fewer same-story long videos than YouTube's own 'this month' search",
+      "detail": "saturation.json (2 Dec) gives the SSD topic 6 long videos in 30 days; YouTube's site search 'how ssd stores data' filtered to this month and videos shows 16 long (3+ min) results of 20 on 3 Dec, mostly SSD and drive explainers from new faceless channels. Gotthard Base Tunnel: 10 long titles naming it this month. The likely cause is search.list with the topic's search phrase and relevance order, which returns a thinner or older set than the site's upload-date filter. Auditor (workers/lib/saturation.ts): compare one topic's API count with a manual this-month search, and if the gap holds, count with order=date and publishedAfter, or a second query on the topic's subject words. Known it's fixed: the SSD topic's recent30 lands within a few of the site's count.",
+      "where": "template",
+      "route": "adopt",
+      "priority": "normal",
+      "found": "2026-12-03",
+      "status": "open"
     }
   ]
 }
