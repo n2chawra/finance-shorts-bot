@@ -1,0 +1,141 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-03T02:08:16.188642+00:00",
+    "finishedAt": "2026-12-03T02:08:16.188642+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-03T02:09:29.262472+00:00",
+    "finishedAt": "2026-12-03T02:09:29.262472+00:00",
+    "notes": [
+      "beat 'gujarat'.events.guj: no word 'गुजरात:' in this beat's spoken line",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-03T02:09:35.088282+00:00",
+    "finishedAt": "2026-12-03T02:09:35.088282+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-03T02:10:29.991385+00:00",
+    "finishedAt": "2026-12-03T02:10:29.991385+00:00",
+    "notes": [
+      "Beat 'maha' gets the route order wrong. It says 'फिर मुंबई, ठाणे, विरार और बोईसर', and its moments show the train coming up out of the tunnel before the Mumbai station board pops. That places Mumbai (BKC) after the Thane Creek tunnel. NHSRCL and PIB say the 21 km tunnel runs from BKC to Shilphata, so the train leaves Mumbai BKC (underground) first, then goes under Thane Creek, and comes out before Thane. It also contradicts the loop line 'पहला स्टॉप, मुंबई'. Fix: make the line say Thane, Virar and Boisar come after the tunnel and Mumbai (BKC) comes before it, e.g. 'मुंबई से निकलकर, फिर ठाणे, विरार और बोईसर, सब महाराष्ट्र में।'. Show the Mumbai board before the dive, in the hook, and drop the 'Mumbai board pops after the tunnel' moment. Every sourced fact is confirmed: 508 km, 12 stations, 320 km/h, about 21 km tunnel, about 7 km undersea, Shinkansen, and the route through Maharashtra, DNH and Gujarat (PIB backgrounder PDF, June 2026, read directly)."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-03T02:12:37.982665+00:00",
+    "finishedAt": "2026-12-03T02:12:37.982665+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-03T02:13:42.766616+00:00",
+    "finishedAt": "2026-12-03T02:13:42.766616+00:00",
+    "notes": [
+      "Re-review: maha now has the right order (BKC in the hook, then the Thane Creek tunnel, which ends at Shilphata, then Thane, Virar, Boisar), matching NHSRCL's BKC-Shilphata 21 km tunnel. The payoff's new 'jisme' event is a camera move with no new claim. All 5 sourced facts (508 km, 12 stations, 320 km/h, ~21 km tunnel, ~7 km undersea) confirmed on the PIB June 2026 backgrounder PDF. The route through Maharashtra, DNH and Gujarat and the Shinkansen technology are confirmed there too. The narration uses the future tense and gives no opening date. The description ends with the disclaimer."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-03T02:13:33.862465+00:00",
+    "finishedAt": "2026-12-03T02:15:01.857960+00:00",
+    "notes": [
+      "fingerprint: 34f5021b352e7cd9.ad6c6c566e4b6b8a",
+      "text 'दादरा और' at 15.4 s is 41.9 px, below the 44 px minimum",
+      "text 'नगर हवेली' at 15.4 s is 41.9 px, below the 44 px minimum",
+      "text 'जापान' at 24.9 s is 31.6 px, below the 44 px minimum",
+      "1.8 s with nothing new on screen in beat 'speed' (at most 1.8 s): add an action on the phrase being said there",
+      "5 of 9 stills are mostly empty background (at 0 s, 10 s, 15 s, 35 s, 36 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-03T02:16:23.830325+00:00",
+    "finishedAt": "2026-12-03T02:17:37.940929+00:00",
+    "notes": [
+      "fingerprint: cb0d02cbc6ce23b0.18c0c877a75c5d03",
+      "4 of 9 stills are mostly empty background (at 0 s, 10 s, 35 s, 36 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-03T02:18:46.365759+00:00",
+    "finishedAt": "2026-12-03T02:19:57.605569+00:00",
+    "notes": [
+      "fingerprint: cb0d02cbc6ce23b0.90bb94b35ccbf2a4",
+      "36 s, sky/tanpura (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-03T02:20:56.243137+00:00",
+    "finishedAt": "2026-12-03T02:22:09.708093+00:00",
+    "notes": [
+      "fingerprint: cb0d02cbc6ce23b0.1dfb248648901a42",
+      "36 s, sky/tanpura (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-03T02:23:58.219047+00:00",
+    "finishedAt": "2026-12-03T02:23:58.219047+00:00",
+    "notes": [
+      "Directed and clear on mute: bullet train at Mumbai's coast in frame 0, beat 2 stays on the undersea tunnel with its 7 km fact and the train racing through, then the route draws through Maharashtra, DNH and Gujarat with station boards, 12-station tag + 320 speedometer + Japan flag, 508 km banner with 21 km tunnel tag, loop back to the first frame; as full as the reference Shorts; layout/craft problems empty, 36 s, disclaimer in description.",
+      "[minor] 7.5-9 s (Tunnel): the '7 किमी' tag lands on top of the 'ठाणे खाड़ी' label up in the water, hiding 'ठाणे'; put the tag on the yellow measuring bar under the tube instead.",
+      "[minor] Thumbnail (tunnel beat sec 3.0): the tube is still empty (the train enters at about 3.1 s) and the 7 km tag sits blurred behind the title; take it at sec ~3.4 with the train in the tube.",
+      "[minor] 10.5 s and 33 s: station boards stack on each other (ठाणे over मुंबई; साबरमती over आणंद, बोईसर over मुंबई) for a moment; still readable.",
+      "[minor] 31.5 s payoff: 'जिसमें करीब 21 किलोमीटर सुरंग' reads as the route's total tunnel; the 21 km is the Maharashtra underground stretch (there are also mountain tunnels in Palghar), so 'ज़मीन के नीचे' would be exact.",
+      "[minor] Audio mean -16.3 dB, a little above the ~-18 dB target (peak -1.0 OK).",
+      "fingerprint: cb0d02cbc6ce23b0.1dfb248648901a42"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-03T02:24:13.065469+00:00",
+    "finishedAt": "2026-12-03T02:27:54.293167+00:00",
+    "notes": [
+      "36 s, sky/tanpura, peak -1.0 dB, mean -16.3 dB",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-03T02:27:58.962023+00:00",
+    "finishedAt": "2026-12-03T02:27:58.962023+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
