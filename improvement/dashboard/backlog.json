@@ -663,7 +663,12 @@
       "detail": "Now that each video carries its reference video's views, a 'Most proven demand' sort on the Videos list would let the owner pick the next upload by demand in one tap. Small: client-side sort on origin.demand.views.",
       "page": "videos",
       "found": "2026-11-11",
-      "status": "open"
+      "status": "done",
+      "done": "2026-12-03",
+      "lastTouched": {
+        "apps/dashboard/src/app/videos/page.tsx": "2026-12-03",
+        "apps/dashboard/e2e/smoke.spec.ts": "2026-12-03"
+      }
     },
     {
       "id": "study-thumb-link-nameless",
@@ -1055,6 +1060,20 @@
       "page": "settings",
       "found": "2026-12-02",
       "status": "open"
+    },
+    {
+      "id": "videos-list-cap-silent",
+      "kind": "bug",
+      "title": "Videos: the list stops at the newest 300 without saying so",
+      "detail": "listVideos returns at most 300 videos (store.db.ts take: 300) while the All tab counts every video, so past 300 the tab and the grid disagree with no hint. Now the footer says only the newest are listed and to search or filter for older ones.",
+      "page": "videos",
+      "found": "2026-12-03",
+      "status": "done",
+      "done": "2026-12-03",
+      "lastTouched": {
+        "apps/dashboard/src/app/videos/page.tsx": "2026-12-03",
+        "apps/dashboard/e2e/smoke.spec.ts": "2026-12-03"
+      }
     }
   ]
 }
