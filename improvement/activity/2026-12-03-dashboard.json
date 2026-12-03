@@ -1,0 +1,16 @@
+{
+  "agent": "dashboard",
+  "day": "2026-12-03",
+  "startedAt": "2026-12-03T17:32:10Z",
+  "finishedAt": "2026-12-03T17:45:20Z",
+  "summary": "Bug hunt on every page (155 smoke tests pass). The Videos list now says when it stops at the newest 300, and can be sorted by most proven demand.",
+  "decision": "acted",
+  "why": "The Videos page code review found the list silently capped at 300 while the tab counted all videos; the demand sort was the smallest open idea on a page the owner uses daily.",
+  "findings": [{"title": "Videos list capped at 300 without a word", "detail": "store.db.ts listVideos takes 300 newest; the All tab counts every video, so past 300 they disagree."}],
+  "changes": [
+    {"title": "Videos footer says when the list is capped", "detail": "Shown at 300 videos: only the newest are listed, search or filter for older ones. Smoke test added.", "branch": "agent/dashboard/2026-12-03"},
+    {"title": "Videos sort by most proven demand", "detail": "Sort field (Newest first / Most proven demand) on the reference video's views, kept in the link. Smoke test added.", "branch": "agent/dashboard/2026-12-03"}
+  ],
+  "nextCheck": "2026-12-04",
+  "links": [{"label": "Report", "url": "improvement/dashboard/2026-12-03.md"}]
+}
