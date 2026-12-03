@@ -4,7 +4,7 @@ import type { SceneProps } from "../../scenes/kit";
 import { motion } from "../../flat/kit";
 import { AMBER, ANTON, DIM, INK, momentList, MONO, PHOS, ramp, RED, Screen, sm } from "./ui";
 
-const LINKS = ["A BORROWED BOX", "A JOB NOBODY NEEDED", "ONE UNGUARDED NUMBER", "A FASTER CLIMB, UNTESTED", "TWO BACKUPS, ONE FLAW"];
+const LINKS = ["A BORROWED BOX", "A JOB NOBODY NEEDED", "ONE UNGUARDED NUMBER", "A FASTER CLIMB, UNTESTED", "TWIN BOXES, ONE FLAW"];
 
 const Board: React.FC<SceneProps> = (p) => {
   const m = motion(p);

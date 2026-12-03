@@ -33,7 +33,7 @@ const Plot: React.FC<SceneProps> = (p) => {
   const pts = isNew ? curve(neu, kNew) : "";
   const head = isNew ? { x: X0 + (X1 - X0) * kNew, y: neu(kNew) } : { x: X0 + (X1 - X0) * kOld, y: old(kOld) };
   return (
-    <Screen t={t} zoom={zoom} cx={960 + (cx - 960) * 0.6} cy={540 + (cy - 540) * 0.5} title="TELEMETRY · BH OVER THE FIRST SECONDS" tag="illustrative curve" red={redK * 0.3}>
+    <Screen t={t} zoom={zoom} cx={960 + (cx - 960) * 0.6} cy={540 + (cy - 540) * 0.5} title="BH · ARIANE 4 PATH VS ARIANE 5 PATH" tag="illustrative curve" red={redK * 0.3}>
       <g>
         <line x1={X0} y1={Y0} x2={X1} y2={Y0} stroke={INK} strokeWidth={5} opacity={ramp(t, isNew ? -20 : at(0), 10)} />
         <line x1={X0} y1={Y0} x2={X0} y2={Y1 - 60} stroke={INK} strokeWidth={5} opacity={ramp(t, isNew ? -20 : at(0), 10)} />

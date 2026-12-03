@@ -13,8 +13,8 @@ const REPORT = "Ariane 5 Flight 501 Failure";
 const PAGES: Record<string, Page> = {
   test: {
     lines: ["It is possible to do ground testing by injecting", "simulated accelerometric signals in accordance with", "predicted flight parameters, while also using a turntable.",
-      "Had such a test been performed, the failure", "mechanism would have been exposed."],
-    hi: 3, phrase: "Had such a test been performed", quote: "the failure mechanism would have been exposed", first: "report's", hiAt: "test", underAt: "mechanism", quoteAt: "exposed",
+      "Had such a test been performed ... the failure", "mechanism would have been exposed."],
+    hi: 3, phrase: "Had such a test been performed ...", quote: "... the failure mechanism would have been exposed", first: "report", hiAt: "test", underAt: "mechanism", quoteAt: "exposed",
   },
   doc: {
     lines: ["Three of the variables were left unprotected.", "No reference to justification of this decision", "was found directly in the source code.",

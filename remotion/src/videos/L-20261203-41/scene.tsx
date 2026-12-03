@@ -204,7 +204,7 @@ const Scene3D: React.FC<SceneProps> = (p) => {
           {P.holdAt && (phase === "pad" || phase === "twin") && <Countdown t={t} hold={e(P.holdAt)} resume={e(P.resumeAt ?? P.clearAt)} />}
           {P.errAt && t >= e(P.errAt) && <Banner t={t} at={e(P.errAt)} text="OPERAND ERROR" />}
           {P.lamps === "normal" && <Lamps t={t} />}
-          {P.pickAt && <ChipColumn t={t} chips={["A BORROWED BOX", "A JOB NOBODY NEEDED", "ONE UNGUARDED NUMBER", "A FASTER CLIMB", "TWO BACKUPS · SAME FLAW"].map((x, i) => ({ at: e(P.pickAt) + i * 5, text: x }))} />}
+          {P.pickAt && <ChipColumn t={t} chips={["A BORROWED BOX", "A JOB NOBODY NEEDED", "ONE UNGUARDED NUMBER", "A FASTER CLIMB", "TWIN BOXES · SAME FLAW"].map((x, i) => ({ at: e(P.pickAt) + i * 5, text: x }))} />}
           {P.offAt && <Chip t={t} at={e(P.offAt)} text={t > e(P.offAt) + 18 ? "ALIGNMENT · OFF AFTER LIFT-OFF" : "ALIGNMENT · RUNNING"} x={150} y={110} />}
           {silentDim > 0 && <AbsoluteFill style={{ background: `rgba(0,0,0,${silentDim})` }} />}
           {flash > 0 && <AbsoluteFill style={{ background: `rgba(255,236,210,${flash})` }} />}
