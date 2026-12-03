@@ -40,7 +40,7 @@ from renderer.timeline.build import CAST_VOICES, NARRATOR_VOICES, check_script, 
 from . import credits, editor, experiments, failures, feedback, formats, history, images, looks, numbers, reach, shapes, story, topics, variety
 from .numbers import number_check
 from .settings import ROOT, load as load_settings
-from . import channels, crosschannel, pack, planrules, promo
+from . import channels, crosschannel, pack, planrules, promo, saturation
 from .channels import cpath
 
 CHECKERS = ("number_check", "fact_review", "qa_review")
@@ -812,6 +812,9 @@ def ship(vid: str, commit: bool = False, release: bool = False, root: Path = ROO
         "description": plan["description"], "hook_style": plan["hook_style"], "cta": plan["cta"], "style": style, "format": fmt,
         "story": plan.get("story"), "shape": shapes.shape_id(plan.get("shape")),
         **({"promo_of": plan["promo_of"]} if promo.kin(plan) else {}),
+        # how crowded its story was, so our results can be read by crowd (generator/saturation.py)
+        **({"crowd": snap} if (snap := saturation.snapshot((plan.get("topic") or {}).get("feed_id"),
+                                                          history.ist_day(created), fmt, root)) else {}),
     }, root)
 
     if release:

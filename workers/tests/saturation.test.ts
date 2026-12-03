@@ -32,10 +32,22 @@ test("a story six Shorts told this week is crowded; long videos only count again
   assert.equal(long.recent30, 0);
   assert.ok(!long.crowded);
   const hot = judge(Array.from({ length: 8 }, (_, i) => short(`Nike's logo cost $35 #${i}`, i, 26_000)), nike, "nike swoosh", now);
-  assert.ok(!hot.crowded, "copies that still get views: the story is hot, not crowded");
+  assert.ok(hot.crowded, "crowded is only the count now; the scorer weighs the views (generator/saturation.py)");
+  assert.equal(hot.median30, 26_000);
+  assert.equal(hot.breakouts30, null, "no subscriber counts looked up");
+  assert.equal(hot.capped, false);
   const quiet = judge([short("Darien Gap: the road that stops", 3)], { title: "Why does the road from Alaska stop at the Darien Gap?" }, "darien gap", now);
   assert.ok(!quiet.crowded);
   assert.equal(quiet.median30, 50);
+});
+
+test("breakouts: same-story videos with views at least their channel's subscribers; a full search is capped", () => {
+  const v = (views: number, subs: number | null) => ({ title: `Heelys craze ${views}`, publishedAt: ago(3), durationSec: 40, views, subs });
+  const verdict = judge([v(5_000, 1_000), v(200, 50_000), v(900, 900), v(10, null), { title: "Heelys craze old", publishedAt: ago(40), durationSec: 40, views: 9, subs: 1 }],
+    { title: "x", subject: ["Heelys"] }, "heelys", now, 50);
+  assert.equal(verdict.recent30, 4);
+  assert.equal(verdict.breakouts30, 2);
+  assert.equal(verdict.capped, true);
 });
 
 test("due topics: open, unused, never checked first; a recent check waits", () => {

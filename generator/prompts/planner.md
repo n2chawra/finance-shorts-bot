@@ -149,7 +149,13 @@ millions is curiosity, awe, envy and the fear of being cheated, in the shapes th
    stories and categories best first, with `winning` and `losing`: **our own viewers outrank another
    channel's reference video** (owner, 2026-11-27). Between topics of similar score, take the one in a
    winning category; take a losing one only with a clearly different angle, and say why in the plan.
-   A group with one or two Shorts is a hint, not a verdict. Judge the whole list, not just
+   A group with one or two Shorts is a hint, not a verdict. **Crowded stories** (owner, 2026-12-03):
+   `why_score.crowd` weighs how many other channels told the story lately (`saturation`: recent7, recent30)
+   against how their copies do next to our own median views. A told story whose copies still beat us is
+   demand, not a reason to skip it; a burst of copies with few views ranks low. Between topics of similar
+   score take the less crowded one. When `topic_feed.crowd_rule` applies (crowd below 0, or 5+ copies this
+   week), set `topic.angle_vs_crowd`: one line on what ours shows that the recent ones don't (a less-told
+   turn, a different payoff fact); check-plan refuses the plan without it. Judge the whole list, not just
    the newest night's: an older topic with a stronger reference is often the better video. Pick the
    one with the biggest proven demand that fits today's rules (reach, category, format), put its id
    in `topic.feed_id`; none is forced. A `breaking` or `trending` topic is worth

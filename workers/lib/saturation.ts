@@ -7,16 +7,21 @@
  * so the feed now also records how many videos on the same story went up lately, and the planner refuses a crowded
  * one (generator/saturation.py).
  *
+ * Since 2026-12-03 (owner: "it does not mean make videos no one watches… it contradicts demand and supply") a
+ * crowded story is no longer refused: generator/saturation.py turns the counts into a score part that weighs the
+ * copies' views against our own channel's, so a story the copies still win with ranks fine and a dead pile sinks.
+ * `crowded`/`reason` here are only the count, for display.
+ *
  * Pure helpers here; workers/saturation.ts does the searching.
  */
 import { z } from "zod";
 
 import { istDay } from "./publishing.ts";
 
-/** At least this many same-story videos of the topic's format in the window make it crowded. */
+/** At least this many same-story videos of the topic's format in the window count as crowded (display only). */
 export const CROWDED = { days7: 5, days30: 12 } as const;
-/** ...unless their median views reach this: viewers still want the story (Domino's vs Pizza Hut, 21 Shorts, median 26K). */
-export const HOT_MEDIAN = 10_000;
+/** search.list's maxResults: a search that filled it means recent30 is a floor (an evergreen theme), not a count. */
+export const SEARCH_MAX = 50;
 /** A topic checked this recently isn't searched again. */
 export const RECHECK_DAYS = 4;
 /** Searches one run may spend (search.list has its own 100-a-day bucket that the market scan shares). */
@@ -73,16 +78,22 @@ export function sameStory(title: string, story: { terms: string[]; need: number 
   return story.terms.filter((t) => have.has(stem(t))).length >= story.need;
 }
 
-export type Seen = { title: string; publishedAt: string; durationSec: number; views: number };
+/** `subs`: the uploading channel's subscribers (null hidden, undefined not looked up). */
+export type Seen = { title: string; publishedAt: string; durationSec: number; views: number; subs?: number | null };
 export type Verdict = {
   checkedAt: string; format: "short" | "long"; query: string;
   recent7: number; recent30: number; median30: number | null; top30: number | null;
+  /** same-story videos of the last 30 days with views at least their channel's subscribers: small channels pushed
+   * (null when no subscriber count was known) */
+  breakouts30?: number | null;
+  /** the search filled SEARCH_MAX, so recent30 is a floor */
+  capped?: boolean;
   crowded: boolean; reason: string | null;
 };
 
 /** How crowded a story is, from the videos a search returned (only derived counts are kept, never titles or ids). */
 export function judge(videos: Seen[], topic: Named & { format?: string | null },
-  query: string, now: Date): Verdict {
+  query: string, now: Date, searched = 0): Verdict {
   const format = topic.format === "long" ? "long" : "short";
   const story = storyTerms(topic);
   const same = videos.filter((v) => sameStory(v.title, story)
@@ -94,10 +105,12 @@ export function judge(videos: Seen[], topic: Named & { format?: string | null },
   const median30 = views.length ? views[Math.floor(views.length / 2)]! : null;
   const top30 = views.length ? views[views.length - 1]! : null;
   const kind = format === "short" ? "Shorts" : "long videos";
-  const reason = median30 !== null && median30 >= HOT_MEDIAN ? null
-    : recent7 >= CROWDED.days7 ? `${recent7} other ${kind} told this story in the last 7 days`
+  const known = in30.filter((v) => typeof v.subs === "number");
+  const breakouts30 = known.length ? known.filter((v) => v.views >= Math.max(1, v.subs as number)).length : null;
+  const reason = recent7 >= CROWDED.days7 ? `${recent7} other ${kind} told this story in the last 7 days`
     : in30.length >= CROWDED.days30 ? `${in30.length} other ${kind} told this story in the last 30 days` : null;
-  return { checkedAt: now.toISOString(), format, query, recent7, recent30: in30.length, median30, top30, crowded: reason !== null, reason };
+  return { checkedAt: now.toISOString(), format, query, recent7, recent30: in30.length, median30, top30, breakouts30,
+    capped: searched >= SEARCH_MAX, crowded: reason !== null, reason };
 }
 
 export const FeedTopic = z.object({

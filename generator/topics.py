@@ -160,9 +160,15 @@ def context(entries: list[dict], root: Path = ROOT) -> dict:
     vids = json.loads(path.read_text(encoding="utf-8")).get("videos", []) if path.is_file() else []
     vids = [v for v in vids if v.get("format", "short") == "short" and v.get("id") in stories]
     measured = [(v["id"], _views48(v), v.get("stayed") if isinstance(v.get("stayed"), (int, float)) else None) for v in vids]
+    from . import saturation
+    crowds = {e["id"]: saturation.group(e.get("crowd")) for e in entries if e.get("id")}
     return {"recent": recent,
+            # crowded stories, weighed against our own views (owner, 2026-12-03; generator/saturation.py)
+            "crowd": saturation.load(root),
+            "our_median": {f: saturation.our_median(root, f) for f in ("short", "long")},
             "ours": _results([(stories.get(i), x, y) for i, x, y in measured]),
-            "categories": _results([(cats.get(i), x, y) for i, x, y in measured])}
+            "categories": _results([(cats.get(i), x, y) for i, x, y in measured]),
+            "crowd_groups": _results([(crowds.get(i), x, y) for i, x, y in measured])}
 
 
 def own_part(o: dict | None, weight: float) -> float:
@@ -245,6 +251,14 @@ def score_parts(topic: dict, today: str, ctx: dict | None = None) -> dict[str, f
         parts["explore"] = EXPLORE.get(told, OVERUSED[1] if told >= OVERUSED[0] else 0.0)
     if ctx and (c := (ctx.get("categories") or {}).get(topic.get("category") or "")):
         parts["ours_category"] = own_part(c, CATEGORY_WEIGHT)
+    # how many others told this story lately, against how their copies do next to ours (generator/saturation.py);
+    # a proven event opportunity is exempt: there, many recent videos are the demand
+    if ctx and "crowd" in ctx and not is_urgent(topic, today):
+        from . import saturation
+        fmt = "long" if topic.get("format") == "long" else "short"
+        c = saturation.crowd_part(topic.get("id") or "", today, (ctx.get("our_median") or {}).get(fmt), table=ctx["crowd"])
+        if c is not None:
+            parts["crowd"] = c
     try:
         age = (date.fromisoformat(today) - date.fromisoformat(str(topic.get("found")))).days
     except ValueError:
@@ -383,11 +397,8 @@ def blocked_reason(topic: dict, today: str, fmt: str, root: Path = ROOT) -> str 
     scripts/guard.py refuses a branch that brings a views gate back."""
     if (old := stale_facts(topic, today)):
         return "facts may be out of date (research must confirm the latest release): " + "; ".join(old[:3])
-    # a story many other channels told this week or month (owner, 2026-11-28; generator/saturation.py). A proven event
-    # opportunity is exempt: there, many recent videos are the demand.
-    from . import saturation
-    if not is_urgent(topic, today) and (why := saturation.crowded(topic, today, root)):
-        return why
+    # A crowded story is never blocked (owner, 2026-12-03, undoing the 28 Nov block): it ranks lower through the
+    # score's `crowd` part when its copies do worse than our own videos, and a plan on it names its own angle.
     return None
 
 
@@ -477,10 +488,14 @@ def for_state(entries: list[dict], today: str, blocked: list[str], allowed: list
     return {
         "topics": [{**{k: t.get(k) for k in keys}, "score": score(t, today, ctx), "why_score": score_parts(t, today, ctx),
                     "found": t.get("found"), "usable_now": t in usable,
-                    "saturation": {k: crowd[t["id"]].get(k) for k in ("recent7", "recent30", "median30", "crowded", "checkedAt")} if t["id"] in crowd else None, "blocked_by": blocked_reason(t, today, fmt, root), "event_problems": event_problems(t, today) or None} for t in shown],
+                    "saturation": {k: crowd[t["id"]].get(k) for k in ("recent7", "recent30", "median30", "top30", "breakouts30", "checkedAt")} if t["id"] in crowd else None, "blocked_by": blocked_reason(t, today, fmt, root), "event_problems": event_problems(t, today) or None} for t in shown],
         "open_total": len(open_),
         "required": None,   # nothing is forced since the reset (see the module doc)
         "urgent": urgent,
+        "crowd_rule": ("why_score.crowd weighs how many others told a story lately against how their copies do next to "
+                       f"our median ({ctx['our_median'].get(fmt)} views): a crowded story the copies still win with is "
+                       "fine, a dead pile ranks low. A plan on a story with a negative crowd part or "
+                       f"{saturation.ANGLE_BURST}+ copies this week sets topic.angle_vs_crowd: what ours shows that theirs don't."),
         # our own results (owner, 2026-11-27): which of our stories and categories got views and kept viewers
         "own_results": own_summary(ctx),
     }
@@ -494,6 +509,8 @@ def own_summary(ctx: dict) -> dict:
         return sorted(out, key=lambda r: r["score"], reverse=True)
     stories, cats = rows(ctx.get("ours") or {}), rows(ctx.get("categories") or {})
     return {"stories": stories, "categories": cats,
+            # our Shorts by how crowded their story was when made (open / told / crowded_hot / crowded_dead)
+            "crowd": rows(ctx.get("crowd_groups") or {}),
             # a verdict needs two measured Shorts; one lucky or unlucky Short stays a hint in the lists above
             "winning": [r["name"] for r in stories + cats if r["score"] >= 0.3 and max(r["n"], r["stayed_n"]) >= MIN_VERDICT],
             "losing": [r["name"] for r in stories + cats if r["score"] <= -0.3 and max(r["n"], r["stayed_n"]) >= MIN_VERDICT],
@@ -523,6 +540,13 @@ def check_plan(plan: dict, entries: list[dict], today: str, blocked: list[str], 
         elif not promo_of and (why := blocked_reason(topic, today, fmt, root)) is not None:
             # (a promo's facts were checked when its long video was made, days ago)
             out.append(f"feed topic {feed_id!r} can't be used: {why}")
+        elif not promo_of and not is_urgent(topic, today):
+            # a crowded story is allowed, told from its own angle (owner, 2026-12-03)
+            from . import saturation
+            crowd = saturation.needs_angle(feed_id, today, saturation.our_median(root, fmt), root)
+            if crowd and not str((plan.get("topic") or {}).get("angle_vs_crowd") or "").strip():
+                out.append(f"feed topic {feed_id!r} is a told story ({crowd}): set topic.angle_vs_crowd to what ours "
+                           "shows that the recent ones don't (a less-told turn, a different payoff fact)")
     elif (trend := (plan.get("topic") or {}).get("trend")) is not None:
         out += check_trend(trend, today)
     return out
