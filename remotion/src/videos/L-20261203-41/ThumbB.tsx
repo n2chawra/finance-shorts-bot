@@ -8,7 +8,7 @@ import { Bay, BOX } from "./world";
 export default function ThumbB(_: ThumbProps) {
   return (
     <DLookProvider look="nightGrid">
-      <ThumbCamera target={[BOX.backup[0] + 0.5, BOX.backup[1], BOX.backup[2]]} dist={2.6} yaw={0.25} pitch={0.12} fov={40} shift={0.2} range={1.2} />
+      <ThumbCamera target={[BOX.backup[0] + 0.5, BOX.backup[1], BOX.backup[2]]} dist={3.4} yaw={0.35} pitch={0.18} fov={42} shift={0.2} range={6} />
       <mesh><sphereGeometry args={[60, 32, 16]} /><meshBasicMaterial color="#07090b" side={1} fog={false} /></mesh>
       <Bay f={30} open={1} pulse={1} bh={1.2} failB={1} failA={1} codeK={1} sri={0} garbage={1} />
       <pointLight position={[-0.9, 0.6, -1.2]} intensity={10} distance={4} color="#ff3b30" />

@@ -47,10 +47,12 @@ const coreTex = () => canvasTex("a5-core", 1024, 2048, (g) => {
   for (let x = 0; x < 1024; x += 128) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 2048); g.stroke(); }
   g.globalAlpha = 1;
   // the name, vertical, on the side facing the camera (u ≈ 0.25 faces +z on a three cylinder)
-  g.save(); g.translate(256, 1050); g.rotate(-Math.PI / 2);
-  g.fillStyle = "#13233f"; g.font = "bold 150px Anton, Poppins, Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
-  g.fillText("ARIANE 5", 0, 0);
-  g.restore();
+  for (const cx of [0, 1024]) {
+    g.save(); g.translate(cx, 1050); g.rotate(-Math.PI / 2);
+    g.fillStyle = "#13233f"; g.font = "bold 190px Anton, Poppins, Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText("ARIANE 5", 0, 0);
+    g.restore();
+  }
   g.fillStyle = "#1c2530"; g.fillRect(0, 0, 1024, 46);
   const grd = g.createLinearGradient(0, 1700, 0, 2048);
   grd.addColorStop(0, "rgba(90,80,70,0)"); grd.addColorStop(1, "rgba(90,80,70,0.35)");
@@ -653,3 +655,15 @@ export const Swamp: React.FC<{ f: number; team?: number; found?: number; table?:
 };
 
 export default Ariane5;
+
+/** The coast far below for the thumbnails: the same painted coast, self-lit so the thumbnail light rig can't darken it. */
+export const CoastBelow: React.FC<{ y?: number; size?: number }> = ({ y = -150, size = 640 }) => (
+  <group position={[0, y, 0]}>
+    <mesh rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[size, size]} /><meshBasicMaterial map={coastTex()} fog={false} /></mesh>
+    {Array.from({ length: 170 }, (_, i) => {
+      const x = -size * 0.35 + size * 0.7 * ((i * 0.618) % 1), z = -size * 0.35 + size * 0.7 * ((i * 0.377) % 1);
+      const s = 1.6 + (i % 5) * 1.3;
+      return <mesh key={i} position={[x, 14 + (i % 3) * 4, z]} scale={[s * 1.6, s * 0.35, s]}><sphereGeometry args={[1, 14, 10]} /><meshBasicMaterial color={i % 3 ? "#ffffff" : "#d8e0e8"} fog={false} /></mesh>;
+    })}
+  </group>
+);
