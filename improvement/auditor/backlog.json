@@ -1187,6 +1187,18 @@
       "severity": "low",
       "found": "2026-12-03",
       "status": "open"
+    },
+    {
+      "id": "dd-016",
+      "kind": "bug",
+      "title": "Command palette search can return fewer videos than it should",
+      "detail": "api/search/route.ts takes the 20 newest matching videos from every channel, then drops those of a channel being deleted. When a deleted channel's videos are among the newest matches, the palette shows fewer than 20 results although older matches exist. Filter in the query (channel: { status: { not: 'deleting' } }) before take.",
+      "files": [
+        "apps/dashboard/src/app/api/search/route.ts"
+      ],
+      "severity": "low",
+      "found": "2026-12-04",
+      "status": "open"
     }
   ]
 }

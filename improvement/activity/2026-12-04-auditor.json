@@ -1,0 +1,37 @@
+{
+  "agent": "auditor",
+  "day": "2026-12-04",
+  "startedAt": "2026-12-03T16:33:05Z",
+  "finishedAt": "2026-12-03T16:38:23Z",
+  "summary": "Main is green on every check. Wrote 18 video analyses across the six channels, reviewed the generator's new crowd scoring and the dashboard's data routes, and handed three owner notes to the improver.",
+  "decision": "nothing",
+  "why": "No code bug to fix tonight: pytest 795, workers 250 and both typechecks and lint pass; the one finding (dd-016) is low and logged. The data audit was 16 hours old, so the dashboard-vs-YouTube check was skipped for the third night.",
+  "findings": [
+    {
+      "title": "Data audit stale a third night",
+      "detail": "Newest audit 3 Dec 00:47 UTC, 16 hours old at the start; it lists no errors or warnings. Owner notification data-audit-stale updated."
+    },
+    {
+      "title": "dd-016: palette search can show fewer videos",
+      "detail": "api/search drops a deleted channel's videos after taking 20, so fewer results show than exist. Low; logged."
+    },
+    {
+      "title": "Closing comment questions cost viewers on three channels",
+      "detail": "Why Atlas' Qattara (−13.8 points), Craze & Crash's Crystal Pepsi (−21.2) and Naksha Bharat's Tropic of Cancer (−18.7) lost their biggest share on the closing question."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Analytics analysis",
+      "detail": "18 entries in channels/*/analysis/videos.json (all six channels).",
+      "branch": "agent/auditor/2026-12-04"
+    }
+  ],
+  "nextCheck": "2026-12-05",
+  "links": [
+    {
+      "label": "Report",
+      "url": "improvement/auditor/2026-12-04.md"
+    }
+  ]
+}
