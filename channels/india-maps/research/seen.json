@@ -1,8 +1,9 @@
 {
  "claudeCode": {
-  "latest": "2.1.334",
-  "checked": "2026-12-03",
+  "latest": "2.1.335",
+  "checked": "2026-12-04",
   "notes": [
+   "2.1.335: `claude mcp add --web` (remote MCP server as a claude.ai connector), an Interrupt hook event, /claude-api harness-audit, tab completion, Windows/VS Code/cloud fixes. Nothing for the pipeline (2026-12-04).",
    "2.1.334: /model search box, Windows Arm for /desktop, many CLI, plugin, worktree, web and Remote Control fixes. Nothing for the pipeline (2026-12-03).",
    "2.1.333: REVIEW.md in /code-review, stop one workflow agent while others continue, Runs list in plugin validate. Nothing for the pipeline (2026-12-02).",
    "2.1.332 still the newest on 2026-12-01.",
@@ -19,7 +20,7 @@
   "youtube-oembed": "youtube.com/oembed gives title and channel for a Short id; the watch page gives views until it throttles after ~5 requests, seen 2026-11-25",
   "wikipedia-api": "en.wikipedia.org/w/api.php extracts work for ~5 pages, then 'too many requests'; WebFetch of the article still works, seen 2026-11-25",
   "mha-gov-in": "403 to fetch; use the Lok Sabha answers on eparlib.sansad.in, seen 2026-11-25",
-  "youtube-watch": "watch pages answer 302 to google.com/sorry from the cloud container (throttled before the first request), and WebFetch of a Shorts page returns only the footer: use oEmbed for titles and the scan's numbers, seen 2026-11-26",
+  "youtube-watch": "youtube.com watch/shorts pages return no metadata to curl or WebFetch from the container (2026-12-04); use market.json for views",
   "coastline-official": "surveyofindia.gov.in PDF 503, moes.gov.in PDF 403, pmfias 403: the per-state revised coastline comes from Wikipedia Coastal India (citing MHA) and DeshGujarat, seen 2026-11-26",
   "vidiq-channel": "vidiq.com/youtube-stats/channel/@<handle>/videos/ gives a channel's subs and recent uploads with views, dates, lengths and ids (WebFetch works): the way round blocked watch pages, seen 2026-11-27",
   "pib-pdf": "static.pib.gov.in backgrounder PDFs: WebFetch can't read them, but the saved PDF extracts with pdftotext; nhsrcl.in answers 503, seen 2026-11-27",
