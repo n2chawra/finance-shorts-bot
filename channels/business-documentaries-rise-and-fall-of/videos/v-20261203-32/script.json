@@ -1,0 +1,870 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 61883,
+ "story": "rise_fall_short",
+ "shape": "three-blows",
+ "currency": "USD",
+ "style": {
+  "palette": "night",
+  "genre": "ledger",
+  "key": "G",
+  "bpm": 76
+ },
+ "arms": {
+  "length": "30-55",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "conflict",
+ "cta": "The doll or the computer: which sank Coleco? Comment",
+ "feed_id": "2026-12-03-coleco-cabbage-patch-short",
+ "facts": [
+  {
+   "label": "Coleco's loss in 1987",
+   "value": 105.4,
+   "unit": "money_million",
+   "currency": "USD",
+   "as_of": "1987-12-31",
+   "source": "UPI",
+   "url": "https://www.upi.com/Archives/1988/07/12/Coleco-seeks-bankruptcy-protection/3251584683200/",
+   "fixed": true
+  },
+  {
+   "label": "Coleco's sales in 1987",
+   "value": 504.5,
+   "unit": "money_million",
+   "currency": "USD",
+   "as_of": "1987-12-31",
+   "source": "UPI",
+   "url": "https://www.upi.com/Archives/1988/07/12/Coleco-seeks-bankruptcy-protection/3251584683200/",
+   "fixed": true
+  },
+  {
+   "label": "Debt Coleco defaulted on interest payments on",
+   "value": 335,
+   "unit": "money_million",
+   "currency": "USD",
+   "as_of": "1988-07-12",
+   "source": "UPI",
+   "url": "https://www.upi.com/Archives/1988/07/12/Coleco-seeks-bankruptcy-protection/3251584683200/",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.0,
+  "words": "Their maker went *bust*",
+  "angle": "reveal",
+  "references": [
+   {
+    "id": "2ZO_qUKDJUU",
+    "views": 11364549,
+    "what": "a Cabbage Patch doll's face big beside a short shock line"
+   }
+  ],
+  "pattern": "the covers put the doll's face big and close with a few heavy words; ours takes the doll held up big under three words"
+ },
+ "narrator": "am_fenrir",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "Parents fought over Cabbage Patch Kids. Their maker still went bust.",
+   "events": {
+    "parents": {
+     "word": "Parents"
+    },
+    "fought": {
+     "word": "fought"
+    },
+    "cabbage": {
+     "word": "Cabbage"
+    },
+    "maker": {
+     "word": "maker"
+    },
+    "bust": {
+     "word": "bust"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "bust",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "the Reagans with a Cabbage Patch doll at a California camp"
+    ],
+    "things": [
+     "Cabbage Patch doll",
+     "name label",
+     "bankrupt stamp"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "cabbage",
+      "size": "medium"
+     },
+     {
+      "at": "bust",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "fought",
+      "what": "the photo pushes to the doll"
+     },
+     {
+      "at": "cabbage",
+      "what": "a label names the Cabbage Patch Kid"
+     },
+     {
+      "at": "bust",
+      "what": "a stamp: BANKRUPT"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-president-ronald-reagan-and-nancy-reagan-holding-88ff56be.jpg",
+      "aspect": 1.49,
+      "focus": [
+       0.74,
+       0.45
+      ],
+      "move": "push",
+      "amount": 0.14,
+      "grade": "warm",
+      "fit": "focus"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Cabbage Patch Kids",
+      "sub": "the doll of the eighties",
+      "at": "cabbage"
+     },
+     {
+      "kind": "stamp",
+      "text": "Bankrupt",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.2
+      ],
+      "tilt": -6,
+      "at": "bust"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "papers",
+   "role": "promise",
+   "say": "Each doll came with its own name and adoption papers. So how did the company behind it go broke?",
+   "events": {
+    "doll": {
+     "word": "doll"
+    },
+    "name": {
+     "word": "name"
+    },
+    "adoption": {
+     "word": "adoption"
+    },
+    "company": {
+     "word": "company"
+    },
+    "broke": {
+     "word": "broke"
+    }
+   },
+   "params": {
+    "place": [
+     "the doll in Nancy Reagan's arms, cut out close"
+    ],
+    "things": [
+     "Cabbage Patch doll",
+     "adoption papers label",
+     "stamp"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "adoption",
+      "size": "medium"
+     },
+     {
+      "at": "broke",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "doll",
+      "what": "the photo pushes to the doll"
+     },
+     {
+      "at": "name",
+      "what": "a label: its own name"
+     },
+     {
+      "at": "adoption",
+      "what": "a stamp: ADOPTED"
+     },
+     {
+      "at": "broke",
+      "what": "a stamp: BROKE?"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "logo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-president-ronald-reagan-and-nancy-reagan-holding-88ff56be-cut.png",
+      "aspect": 1.49,
+      "plate": false,
+      "size": 2.4,
+      "pos": [
+       -0.124,
+       0.42
+      ],
+      "tilt": 0
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Its own name",
+      "sub": "and birth certificate",
+      "at": "name"
+     },
+     {
+      "kind": "stamp",
+      "text": "Adopted",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.2
+      ],
+      "tilt": -5,
+      "at": "adoption",
+      "out": "broke"
+     },
+     {
+      "kind": "stamp",
+      "text": "Broke?",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.2
+      ],
+      "tilt": 6,
+      "at": "broke"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "adam",
+   "role": "build",
+   "say": "Its maker, Coleco, bet big on a home computer, the Adam. It flopped.",
+   "events": {
+    "maker": {
+     "word": "maker"
+    },
+    "coleco": {
+     "word": "Coleco"
+    },
+    "bet": {
+     "word": "bet"
+    },
+    "computer": {
+     "word": "computer"
+    },
+    "adam": {
+     "word": "Adam"
+    },
+    "flopped": {
+     "word": "flopped"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "flopped",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "Coleco's factory sign",
+     "a museum shelf: Coleco's game console beside its Adam computer",
+     "a desk with the Adam"
+    ],
+    "things": [
+     "COLECO sign",
+     "ColecoVision",
+     "Coleco Adam",
+     "flop stamp"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "bet",
+      "size": "medium"
+     },
+     {
+      "at": "adam",
+      "size": "close"
+     },
+     {
+      "at": "flopped",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "coleco",
+      "what": "a label names Coleco on its sign"
+     },
+     {
+      "at": "bet",
+      "what": "cut to the console side"
+     },
+     {
+      "at": "computer",
+      "what": "the computer side lands"
+     },
+     {
+      "at": "adam",
+      "what": "the Adam wins the frame"
+     },
+     {
+      "at": "flopped",
+      "what": "cut to the Adam on a desk, a stamp: FLOPPED"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-coleco-logo-in-amsterdam-new-york-af3108a7.jpg",
+      "aspect": 1.5,
+      "fit": "contain",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc",
+      "out": "bet"
+     },
+     {
+      "kind": "split",
+      "left": {
+       "name": "ColecoVision",
+       "src": "media/business-documentaries-rise-and-fall-of/commons-photo-colecovision-7c2e8d80.jpg",
+       "fit": "cover",
+       "sub": "the game console"
+      },
+      "right": {
+       "name": "Coleco Adam",
+       "src": "media/business-documentaries-rise-and-fall-of/commons-photo-coleco-adam-adjusted-version-e7e709a5.jpg",
+       "fit": "cover",
+       "sub": "the home computer"
+      },
+      "leftAt": "bet",
+      "rightAt": "computer",
+      "win": "right",
+      "winAt": "adam",
+      "out": "flopped",
+      "at": "bet"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-coleco-adam-with-monitor-keyboard-printer-and-so-037d219b.jpg",
+      "aspect": 1.5,
+      "at": "flopped",
+      "focus": [
+       0.4,
+       0.5
+      ],
+      "move": "pull",
+      "amount": 0.12,
+      "grade": "cold"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Coleco",
+      "sub": "the toy maker",
+      "at": "coleco",
+      "out": "bet"
+     },
+     {
+      "kind": "stamp",
+      "text": "Flopped",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.2
+      ],
+      "tilt": -7,
+      "at": "flopped"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "cooled",
+   "role": "build",
+   "say": "Then the doll craze cooled, and doll sales fell after their peak. But the worst blow was the debt.",
+   "events": {
+    "doll": {
+     "word": "doll"
+    },
+    "cooled": {
+     "word": "cooled"
+    },
+    "sales": {
+     "word": "sales"
+    },
+    "worst": {
+     "word": "worst"
+    }
+   },
+   "params": {
+    "place": [
+     "a timeline of the doll years: Babyland, a toy superstore, Babyland's mansion"
+    ],
+    "things": [
+     "timeline",
+     "toy store photo",
+     "year marks"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "cooled",
+      "size": "medium"
+     },
+     {
+      "at": "sales",
+      "size": "close"
+     },
+     {
+      "at": "worst",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "doll",
+      "what": "the first mark lands with Babyland's cottage"
+     },
+     {
+      "at": "cooled",
+      "what": "the peak mark lands with the toy store"
+     },
+     {
+      "at": "sales",
+      "what": "the falling mark lands with the mansion"
+     },
+     {
+      "at": "worst",
+      "what": "the camera pulls back on the timeline"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "timeline",
+      "marks": [
+       {
+        "year": 1983,
+        "label": "the doll rush",
+        "at": "doll",
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-babyland-general-hospital-447680534-619c60c8.jpg"
+       },
+       {
+        "year": 1985,
+        "label": "doll sales peak",
+        "at": "cooled",
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-vintage-toys-r-us-boardman-ohio-d94b823f.jpg"
+       },
+       {
+        "year": 1986,
+        "label": "doll sales falling",
+        "at": "sales",
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-babyland-general-hospital-cleveland-b9e321bd.jpg"
+       }
+      ],
+      "y": 0.36
+     }
+    ],
+    "overlays": []
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "debt",
+   "role": "turn",
+   "say": "Then Coleco missed the interest on {fact3} of debt, and filed for bankruptcy.",
+   "events": {
+    "coleco": {
+     "word": "Coleco"
+    },
+    "missed": {
+     "word": "missed"
+    },
+    "interest": {
+     "word": "interest"
+    },
+    "filed": {
+     "word": "filed"
+    },
+    "bankruptcy": {
+     "word": "bankruptcy"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "filed",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "Coleco's brick plant building",
+     "the UPI wire report"
+    ],
+    "things": [
+     "Coleco building",
+     "UPI report",
+     "bankruptcy stamp"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "interest",
+      "size": "wide"
+     },
+     {
+      "at": "filed",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "coleco",
+      "what": "the Coleco plant pushes in"
+     },
+     {
+      "at": "interest",
+      "what": "the debt label lands"
+     },
+     {
+      "at": "filed",
+      "what": "the UPI report drops in"
+     },
+     {
+      "at": "bankruptcy",
+      "what": "a stamp: CHAPTER ELEVEN"
+     }
+    ],
+    "fig": {
+     "debt": "{fact3}"
+    },
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-coleco-building-amsterdam-new-york-134ca5d9.jpg",
+      "aspect": 1.5,
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "cold"
+     },
+     {
+      "kind": "headline",
+      "at": "filed",
+      "plate": false,
+      "items": [
+       {
+        "outlet": "UPI",
+        "date": "1988-07-12",
+        "title": "Coleco seeks bankruptcy protection",
+        "style": "paper"
+       }
+      ],
+      "on": [
+       "filed"
+      ]
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "{fact3}",
+      "sub": "of debt",
+      "at": "interest",
+      "out": "filed"
+     },
+     {
+      "kind": "stamp",
+      "text": "Chapter Eleven",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.15
+      ],
+      "tilt": -6,
+      "at": "bankruptcy"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "In the year before it filed, Coleco still sold {fact2}, and lost {fact1}. Hasbro later took what was left, Cabbage Patch Kids included.",
+   "events": {
+    "sold": {
+     "word": "sold"
+    },
+    "lost": {
+     "word": "lost"
+    },
+    "hasbro": {
+     "word": "Hasbro"
+    },
+    "included": {
+     "word": "included"
+    },
+    "year": {
+     "word": "year"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "lost",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "a Coleco poster card over Hasbro's headquarters",
+     "Hasbro's Pawtucket entrance with Mr. Potato Head"
+    ],
+    "things": [
+     "poster figure",
+     "Hasbro sign",
+     "Mr. Potato Head"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "lost",
+      "size": "close"
+     },
+     {
+      "at": "hasbro",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "year",
+      "what": "the poster is on, its date line settling"
+     },
+     {
+      "at": "sold",
+      "what": "the subline with the sales lands"
+     },
+     {
+      "at": "lost",
+      "what": "the loss figure kicks"
+     },
+     {
+      "at": "hasbro",
+      "what": "cut to Hasbro's sign and Mr. Potato Head"
+     },
+     {
+      "at": "included",
+      "what": "a label: Cabbage Patch Kids, now Hasbro's"
+     }
+    ],
+    "fig": {
+     "loss": "{fact1}",
+     "sales": "{fact2}"
+    },
+    "layers": [
+     {
+      "kind": "poster",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-hasbro-world-headquarters-41f6284a.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "date": "1987-12-31",
+      "title": "Coleco lost, in one year",
+      "figure": "loss",
+      "sub": "on {fact2} of sales",
+      "on": "start",
+      "enter": "cut",
+      "out": "hasbro"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-mr-potato-head-at-hasbro-pawtucket-headquarters-a4e0bbf8.jpg",
+      "aspect": 1.33,
+      "at": "hasbro",
+      "focus": [
+       0.25,
+       0.4
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "warm",
+      "fit": "focus"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Cabbage Patch Kids",
+      "sub": "later made by Hasbro",
+      "at": "included"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "say": "The doll or the computer: which sank Coleco? It all began with parents fighting over a doll.",
+   "events": {
+    "doll": {
+     "word": "doll"
+    },
+    "computer": {
+     "word": "computer"
+    },
+    "sank": {
+     "word": "sank"
+    },
+    "parents": {
+     "word": "parents"
+    },
+    "fighting": {
+     "word": "fighting"
+    }
+   },
+   "params": {
+    "place": [
+     "the Reagans' doll again, wide"
+    ],
+    "things": [
+     "Cabbage Patch doll",
+     "question label"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "sank",
+      "size": "medium"
+     },
+     {
+      "at": "fighting",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "doll",
+      "what": "a label: the doll or the computer?"
+     },
+     {
+      "at": "sank",
+      "what": "the photo pushes in"
+     },
+     {
+      "at": "fighting",
+      "what": "the doll fills the frame, as in frame one"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-president-ronald-reagan-and-nancy-reagan-holding-88ff56be.jpg",
+      "aspect": 1.49,
+      "focus": [
+       0.74,
+       0.45
+      ],
+      "move": "push",
+      "amount": 0.3,
+      "grade": "warm",
+      "fit": "focus"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "The doll or the computer?",
+      "at": "doll"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  }
+ ]
+}
