@@ -1,0 +1,874 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 30519,
+  "story": "machine_works",
+  "shape": "fix-by-fix",
+  "currency": "USD",
+  "style": {
+    "palette": "ember",
+    "genre": "datahall",
+    "key": "E",
+    "bpm": 64,
+    "look": {
+      "stage": "studio",
+      "header": "strip",
+      "holder": "box",
+      "entrance": "pop"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "question",
+  "cta": "One big cell or thousands of small ones: which would you build?",
+  "feed_id": "2026-11-18-ev-battery-cell",
+  "facts": [
+    {
+      "label": "Tesla 4680 cell diameter, in millimetres",
+      "value": 46,
+      "unit": "count",
+      "as_of": "2020-09-22",
+      "source": "Electrek",
+      "url": "https://electrek.co/2020/09/22/tesla-4680-battery-cell-bigger-power-energy/"
+    },
+    {
+      "label": "Tesla 4680 cell height, in millimetres",
+      "value": 80,
+      "unit": "count",
+      "as_of": "2020-09-22",
+      "source": "Electrek",
+      "url": "https://electrek.co/2020/09/22/tesla-4680-battery-cell-bigger-power-energy/"
+    },
+    {
+      "label": "Energy increase Tesla claimed for the bigger cell (times)",
+      "value": 5,
+      "unit": "count",
+      "as_of": "2020-09-22",
+      "source": "Electrek",
+      "url": "https://electrek.co/2020/09/22/tesla-4680-battery-cell-bigger-power-energy/"
+    },
+    {
+      "label": "Power increase Tesla claimed (times)",
+      "value": 6,
+      "unit": "count",
+      "as_of": "2020-09-22",
+      "source": "Electrek",
+      "url": "https://electrek.co/2020/09/22/tesla-4680-battery-cell-bigger-power-energy/"
+    },
+    {
+      "label": "Range increase Tesla claimed from the new cell",
+      "value": 16,
+      "unit": "percent",
+      "as_of": "2020-09-22",
+      "source": "Electrek",
+      "url": "https://electrek.co/2020/09/22/tesla-4680-battery-cell-bigger-power-energy/"
+    },
+    {
+      "label": "Year Tesla unveiled the 4680 at Battery Day",
+      "value": 2020,
+      "unit": "year",
+      "as_of": "2020-09-22",
+      "source": "Electrek",
+      "url": "https://electrek.co/2020/09/22/tesla-4680-battery-cell-bigger-power-energy/"
+    }
+  ],
+  "maths": [],
+  "narrator": "am_michael",
+  "thumbnail": {
+    "layout": "scene",
+    "at": "heat",
+    "sec": 4.6,
+    "words": "What's *inside* the can",
+    "tag": "Inside a Tesla cell",
+    "angle": "question",
+    "references": [
+      {
+        "id": "sYFEhrXqegY",
+        "views": 1417957,
+        "what": "the demand video: big shiny cylinder cells close up on a plain background with a few words"
+      }
+    ]
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "say": "Why does Tesla use thousands of small cans?",
+      "events": {
+        "why": {
+          "word": "Why"
+        },
+        "tesla": {
+          "word": "Tesla"
+        },
+        "use": {
+          "word": "use"
+        },
+        "thousands": {
+          "word": "thousands"
+        },
+        "small": {
+          "word": "small"
+        },
+        "cans": {
+          "word": "cans"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": [
+          "a dark studio stage with an electric car's x-ray body over its glowing floor pack"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "thousands",
+            "size": "close"
+          },
+          {
+            "at": "cans",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "why",
+            "what": "the car's x-ray body glows, its floor pack already lighting row by row"
+          },
+          {
+            "at": "tesla",
+            "what": "a label writes on: Tesla battery pack"
+          },
+          {
+            "at": "use",
+            "what": "rows of cells light across the pack"
+          },
+          {
+            "at": "thousands",
+            "what": "the whole pack lights and rises out of the floor as the camera dips close, a label: thousands of cells"
+          },
+          {
+            "at": "small",
+            "what": "one small can rises out of the pack toward the camera"
+          },
+          {
+            "at": "cans",
+            "what": "the single can turns to face us"
+          }
+        ],
+        "things": [
+          "electric car x-ray body",
+          "battery pack",
+          "cylinder cells",
+          "wheels",
+          "label"
+        ],
+        "fig": {}
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at": "why"
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "role": "promise",
+      "say": "Open one up, and inside, a long strip is rolled up tight. That's where the charge is stored.",
+      "events": {
+        "open": {
+          "word": "Open"
+        },
+        "inside": {
+          "word": "inside"
+        },
+        "strip": {
+          "word": "strip"
+        },
+        "rolled": {
+          "word": "rolled"
+        },
+        "tight": {
+          "word": "tight"
+        },
+        "charge": {
+          "word": "charge"
+        },
+        "stored": {
+          "word": "stored"
+        }
+      },
+      "params": {
+        "component": "Open",
+        "place": [
+          "the single cell on a turntable in the studio, its can splitting open"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "strip",
+            "size": "close"
+          },
+          {
+            "at": "stored",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "open",
+            "what": "the cap lifts and the front of the can slides away"
+          },
+          {
+            "at": "inside",
+            "what": "the rolled layers show inside the can"
+          },
+          {
+            "at": "strip",
+            "what": "a label writes on: the strip"
+          },
+          {
+            "at": "rolled",
+            "what": "the roll turns on the turntable"
+          },
+          {
+            "at": "tight",
+            "what": "the camera pushes in on the tight layers"
+          },
+          {
+            "at": "charge",
+            "what": "cyan charge dots sparkle in the layers"
+          },
+          {
+            "at": "stored",
+            "what": "the dots settle and glow in the roll"
+          }
+        ],
+        "things": [
+          "cylinder cell",
+          "can",
+          "cap",
+          "rolled strip",
+          "charge dots",
+          "turntable"
+        ],
+        "fig": {},
+        "shows": "the cap lifts, the front of the can slides away and the tightly rolled strip turns inside, charge dots glowing in its layers"
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "pop",
+          "at": "open"
+        }
+      ]
+    },
+    {
+      "id": "tab",
+      "role": "build",
+      "say": "To get out, the charge runs the whole length of that strip, to one small tab at the top.",
+      "events": {
+        "get": {
+          "word": "get"
+        },
+        "out": {
+          "word": "out"
+        },
+        "charge": {
+          "word": "charge"
+        },
+        "runs": {
+          "word": "runs"
+        },
+        "whole": {
+          "word": "whole"
+        },
+        "length": {
+          "word": "length"
+        },
+        "strip": {
+          "word": "strip"
+        },
+        "small": {
+          "word": "small"
+        },
+        "tab": {
+          "word": "tab"
+        },
+        "top": {
+          "word": "top"
+        }
+      },
+      "params": {
+        "component": "Tab",
+        "place": [
+          "a tall display rack where the strip hangs unrolled straight up from its roll, one tab at its top end"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "length",
+            "size": "wide"
+          },
+          {
+            "at": "tab",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "get",
+            "what": "the strip unrolls along the bench"
+          },
+          {
+            "at": "out",
+            "what": "a small tab lights at the strip's far end"
+          },
+          {
+            "at": "charge",
+            "what": "charge dots appear all along the strip"
+          },
+          {
+            "at": "runs",
+            "what": "the dots start running along the strip"
+          },
+          {
+            "at": "whole",
+            "what": "the camera pulls back along the strip"
+          },
+          {
+            "at": "length",
+            "what": "the full unrolled length is seen, dots streaming along it"
+          },
+          {
+            "at": "strip",
+            "what": "a long arrow draws along the strip's length"
+          },
+          {
+            "at": "small",
+            "what": "the dots bunch up at the far end"
+          },
+          {
+            "at": "tab",
+            "what": "the camera closes on the tab as the dots squeeze into it"
+          },
+          {
+            "at": "top",
+            "what": "the tab glows bright"
+          }
+        ],
+        "things": [
+          "unrolled strip",
+          "roll",
+          "tab",
+          "charge dots",
+          "path arrow",
+          "workbench"
+        ],
+        "fig": {},
+        "shows": "the strip stands up out of its roll and charge dots travel its whole length upward, squeezing into one small tab at the top end"
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "heat",
+      "role": "build",
+      "say": "And in a bigger can? The strip gets longer, so the trip gets longer, and the cell heats up.",
+      "events": {
+        "and": {
+          "word": "And"
+        },
+        "bigger": {
+          "word": "bigger"
+        },
+        "strip": {
+          "word": "strip"
+        },
+        "longer": {
+          "word": "longer"
+        },
+        "trip": {
+          "word": "trip"
+        },
+        "cell": {
+          "word": "cell"
+        },
+        "heats": {
+          "word": "heats"
+        }
+      },
+      "params": {
+        "component": "Heat",
+        "place": [
+          "a heat-test chamber: a tall cell on a stand under a thermal camera's orange glow"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "longer",
+            "size": "wide"
+          },
+          {
+            "at": "heats",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "and",
+            "what": "the cell on the stand grows wider and taller"
+          },
+          {
+            "at": "bigger",
+            "what": "the can stretches to its new size"
+          },
+          {
+            "at": "strip",
+            "what": "inside, the roll grows more turns"
+          },
+          {
+            "at": "longer",
+            "what": "the strip spills out longer behind it, the camera pulling back"
+          },
+          {
+            "at": "trip",
+            "what": "charge dots crawl the long strip toward its one tab"
+          },
+          {
+            "at": "cell",
+            "what": "the roll starts glowing orange"
+          },
+          {
+            "at": "heats",
+            "what": "the whole roll glows hot as the camera closes in"
+          }
+        ],
+        "things": [
+          "big cylinder cell",
+          "longer strip",
+          "one tab",
+          "charge dots",
+          "heat glow",
+          "test stand"
+        ],
+        "fig": {},
+        "shows": "the cell grows, its strip gets longer, charge dots crawl the long way to the one tab and the roll glows orange with heat"
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "tabless",
+      "role": "turn",
+      "say": "So Tesla got rid of the tab. The strip's whole edge touches the lid, and the charge takes the short way out.",
+      "events": {
+        "tesla": {
+          "word": "Tesla"
+        },
+        "rid": {
+          "word": "rid"
+        },
+        "tab": {
+          "word": "tab"
+        },
+        "whole": {
+          "word": "whole"
+        },
+        "edge": {
+          "word": "edge"
+        },
+        "touches": {
+          "word": "touches"
+        },
+        "lid": {
+          "word": "lid"
+        },
+        "charge": {
+          "word": "charge"
+        },
+        "short": {
+          "word": "short"
+        },
+        "out": {
+          "word": "out"
+        }
+      },
+      "params": {
+        "component": "Tabless",
+        "place": [
+          "the strip standing on a lit display rack, its long edge bared to copper beside a lid bar"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "edge",
+            "size": "close"
+          },
+          {
+            "at": "short",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "tesla",
+            "what": "the strip lies under a bright design lamp"
+          },
+          {
+            "at": "rid",
+            "what": "the single tab lifts off and fades away"
+          },
+          {
+            "at": "tab",
+            "what": "a cross stamps where the tab was"
+          },
+          {
+            "at": "whole",
+            "what": "a bare copper edge shows all down the strip's long side"
+          },
+          {
+            "at": "edge",
+            "what": "close on the bared copper edge running down the strip's side"
+          },
+          {
+            "at": "touches",
+            "what": "a lid bar slides in against the whole edge"
+          },
+          {
+            "at": "lid",
+            "what": "the whole edge glows where it meets the lid"
+          },
+          {
+            "at": "charge",
+            "what": "charge dots appear across the strip"
+          },
+          {
+            "at": "short",
+            "what": "each dot moves sideways straight to the edge"
+          },
+          {
+            "at": "out",
+            "what": "the lid glows as the dots pour out, the strip cool"
+          }
+        ],
+        "things": [
+          "strip",
+          "copper edge",
+          "lid",
+          "removed tab",
+          "charge dots"
+        ],
+        "fig": {},
+        "shows": "the single tab lifts away, the strip's long edge bares copper, a lid bar slides against it, and charge dots move sideways straight to that edge instead of climbing the whole length"
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "tick",
+          "at": "tab"
+        }
+      ]
+    },
+    {
+      "id": "grow",
+      "role": "build",
+      "say": "Now the can grows, to {fact1} millimetres wide and {fact2} tall.",
+      "events": {
+        "now": {
+          "word": "Now"
+        },
+        "can": {
+          "word": "can"
+        },
+        "grows": {
+          "word": "grows"
+        },
+        "millimetres": {
+          "word": "millimetres"
+        },
+        "wide": {
+          "word": "wide"
+        },
+        "tall": {
+          "word": "tall"
+        }
+      },
+      "params": {
+        "component": "Grow",
+        "place": [
+          "a machinist's measuring plate, the new big cell standing in steel calipers"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "millimetres",
+            "size": "close"
+          },
+          {
+            "at": "tall",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "now",
+            "what": "the cool new cell drops onto the measuring plate"
+          },
+          {
+            "at": "can",
+            "what": "steel calipers slide in around it"
+          },
+          {
+            "at": "grows",
+            "what": "the cell grows to its full size between the calipers"
+          },
+          {
+            "at": "millimetres",
+            "what": "the calipers' readout shows the width"
+          },
+          {
+            "at": "wide",
+            "what": "a width bracket writes on across the can"
+          },
+          {
+            "at": "tall",
+            "what": "a height bracket writes on up its side"
+          }
+        ],
+        "things": [
+          "big cylinder cell",
+          "calipers",
+          "measuring plate",
+          "width bracket",
+          "height bracket"
+        ],
+        "fig": {
+          "wide": "{fact1}",
+          "tall": "{fact2}"
+        }
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "payoff",
+      "role": "payoff",
+      "say": "Tesla says one of these holds {fact3} times the energy of its older cell, with {fact4} times the power.",
+      "events": {
+        "tesla": {
+          "word": "Tesla"
+        },
+        "says": {
+          "word": "says"
+        },
+        "holds": {
+          "word": "holds"
+        },
+        "energy": {
+          "word": "energy"
+        },
+        "older": {
+          "word": "older"
+        },
+        "cell": {
+          "word": "cell"
+        },
+        "power": {
+          "word": "power"
+        },
+        "one": {
+          "word": "one"
+        },
+        "these": {
+          "word": "these"
+        },
+        "with": {
+          "word": "with"
+        }
+      },
+      "params": {
+        "component": "Payoff",
+        "place": [
+          "a test bench with the big cell and Tesla's older, smaller cell side by side under two meters"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "energy",
+            "size": "close"
+          },
+          {
+            "at": "power",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "tesla",
+            "what": "the big cell stands on the test bench"
+          },
+          {
+            "at": "says",
+            "what": "a 'Tesla's claim' tag writes on"
+          },
+          {
+            "at": "one",
+            "what": "the big cell turns on the bench"
+          },
+          {
+            "at": "these",
+            "what": "a light sweeps down the big cell's can"
+          },
+          {
+            "at": "holds",
+            "what": "the big cell fills with glowing charge"
+          },
+          {
+            "at": "energy",
+            "what": "the energy meter over it counts up"
+          },
+          {
+            "at": "older",
+            "what": "the older, smaller cell slides in beside it"
+          },
+          {
+            "at": "cell",
+            "what": "the small cell fills with a little glow"
+          },
+          {
+            "at": "with",
+            "what": "a tag writes on by the small cell: and the power?"
+          },
+          {
+            "at": "power",
+            "what": "a power meter counts up and a bolt of light leaps from the big cell"
+          }
+        ],
+        "things": [
+          "big cylinder cell",
+          "older smaller cell",
+          "energy meter",
+          "power meter",
+          "test bench",
+          "claim tag"
+        ],
+        "fig": {
+          "energy": "{fact3}",
+          "power": "{fact4}"
+        }
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "swell",
+          "at": "power"
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "role": "loop",
+      "say": "Bigger cans, so fewer of them, packed under the floor.",
+      "events": {
+        "bigger": {
+          "word": "Bigger"
+        },
+        "cans": {
+          "word": "cans"
+        },
+        "fewer": {
+          "word": "fewer"
+        },
+        "packed": {
+          "word": "packed"
+        },
+        "floor": {
+          "word": "floor"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": [
+          "the dark studio stage, back at the car's x-ray body and its floor pack"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "fewer",
+            "size": "close"
+          },
+          {
+            "at": "floor",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "bigger",
+            "what": "big cells drop into the car's floor tray"
+          },
+          {
+            "at": "cans",
+            "what": "the tray fills row by row with the big cans"
+          },
+          {
+            "at": "fewer",
+            "what": "the camera dips over the fewer, bigger rows"
+          },
+          {
+            "at": "packed",
+            "what": "the pack lowers into the floor"
+          },
+          {
+            "at": "floor",
+            "what": "the car's x-ray body glows over the pack, framed as at the start"
+          }
+        ],
+        "things": [
+          "electric car x-ray body",
+          "battery pack",
+          "big cylinder cells",
+          "wheels"
+        ],
+        "fig": {}
+      },
+      "scene": "directed",
+      "transition": "cut"
+    }
+  ]
+}

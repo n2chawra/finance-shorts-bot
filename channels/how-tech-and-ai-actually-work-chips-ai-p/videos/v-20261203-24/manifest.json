@@ -1,0 +1,462 @@
+{
+  "id": "v-20261203-24",
+  "createdAt": "2026-12-03T17:48:54.681476+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "Why Tesla made its battery cells bigger, and the tabless edge that let the can grow",
+    "category": "machines",
+    "reach": "global",
+    "feed_id": "2026-11-18-ev-battery-cell",
+    "angle_vs_crowd": "The recent 4680 Shorts list the size and Tesla's 5x/6x claims; ours opens one cell and shows the cause: charge running the whole rolled strip to one tab heats a big can, and the tabless edge lets it out the short way, which is why the can could grow."
+  },
+  "title": "Inside the Can That Powers a Tesla",
+  "description": "Why is an electric car's battery thousands of small cans, and what stopped them from just growing?\nTesla's bigger cylinder cell, taken apart in 3D: the rolled strip inside, the single tab that heats it, and the tabless edge that let the can grow.\nSources: Electrek (Sep 2020).\nAnimations are simplified illustrations, not exact to scale.",
+  "hashtags": [
+    "#Shorts",
+    "#Tesla",
+    "#EVBattery",
+    "#HowItWorks",
+    "#Engineering"
+  ],
+  "hookStyle": "question",
+  "cta": "One big cell or thousands of small ones: which would you build?",
+  "seed": 30519,
+  "style": {
+    "palette": "ember",
+    "genre": "datahall",
+    "key": "E",
+    "bpm": 64,
+    "look": {
+      "stage": "studio",
+      "header": "strip",
+      "holder": "box",
+      "entrance": "pop"
+    },
+    "voice": "am_michael",
+    "arms": {
+      "length": "45-60",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "28"
+    }
+  },
+  "voice": {
+    "name": "am_michael",
+    "base_speed": 1.0,
+    "cast": {
+      "narrator": "am_michael",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "Why does Tesla use thousands of small cans?",
+        "start": 0.4,
+        "seconds": 3.12,
+        "window": 3.67,
+        "fill": 0.85
+      },
+      {
+        "scene": "open",
+        "text": "Open one up, and inside, a long strip is rolled up tight. That's where the charge is stored.",
+        "start": 3.97,
+        "seconds": 6.13,
+        "window": 6.67,
+        "fill": 0.919
+      },
+      {
+        "scene": "tab",
+        "text": "To get out, the charge runs the whole length of that strip, to one small tab at the top.",
+        "start": 10.63,
+        "seconds": 5.64,
+        "window": 6.13,
+        "fill": 0.92
+      },
+      {
+        "scene": "heat",
+        "text": "And in a bigger can? The strip gets longer, so the trip gets longer, and the cell heats up.",
+        "start": 16.77,
+        "seconds": 5.61,
+        "window": 6.13,
+        "fill": 0.915
+      },
+      {
+        "scene": "tabless",
+        "text": "So Tesla got rid of the tab. The strip's whole edge touches the lid, and the charge takes the short way out.",
+        "start": 22.9,
+        "seconds": 7.1,
+        "window": 7.47,
+        "fill": 0.95
+      },
+      {
+        "scene": "grow",
+        "text": "Now the can grows, to 46 millimetres wide and 80 tall.",
+        "start": 30.37,
+        "seconds": 4.4,
+        "window": 4.8,
+        "fill": 0.917
+      },
+      {
+        "scene": "payoff",
+        "text": "Tesla says one of these holds 5 times the energy of its older cell, with 6 times the power.",
+        "start": 35.17,
+        "seconds": 6.32,
+        "window": 6.8,
+        "fill": 0.929
+      },
+      {
+        "scene": "loop",
+        "text": "Bigger cans, so fewer of them, packed under the floor.",
+        "start": 41.97,
+        "seconds": 3.46,
+        "window": 3.83,
+        "fill": 0.903
+      }
+    ]
+  },
+  "durationSec": 46,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.4,
+    "lufs": -14.5,
+    "music_under_voice_db": 26.4,
+    "sfx_under_voice_db": 13.2
+  },
+  "experiments": {
+    "tech-title-how-it-works": "off"
+  },
+  "heard": {
+    "hookVoice": "am_michael",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-check after hook change: 'Why does Tesla use thousands of small cans?' is accurate (Model S/X 18650 and Model 3/Y 2170 packs hold thousands of cylinder cells); other lines unchanged and confirmed earlier on Electrek (2020-09-22) and CleanTechnica: 46x80mm, Tesla's 5x energy / 6x power claims. Description ends with disclaimer."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 3: 46 mm wide and 80 mm tall readouts are clear at 33.0/34.5 s; the tab and tabless beats read on mute (one tab, whole length, no tab, copper edge to lid, short way out); thumbnail 'What's INSIDE the can' over the opened cell matches.",
+        "[minor] 30.1-34.9 s: the Data: Electrek line now first appears in the payoff (36.7 s), one beat after the first sourced figures (46/80 mm); director.md asks for it on the first beat that says a fact. Place it clear of the readouts next time.",
+        "[minor] 39.3 s: older cell not in frame on 'older cell'; cut by the right edge at 41.3 s.",
+        "[minor] 0.0-2.0 s: the car's x-ray body from params.place isn't visible, only the pack and a wheel.",
+        "[minor] payoff 5x/6x are floating chips top-left rather than readouts on meters on the bench.",
+        "fingerprint: 061a8c3192e199a2.e7abc70efd577c79"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-03T16:48:33.856196+00:00",
+      "finishedAt": "2026-12-03T16:48:33.856196+00:00",
+      "notes": [
+        "feed topic '2026-11-18-ev-battery-cell' is a told story (6 same-story videos in 7 days, 26 in 30 (median 151 views; crowd +0.37)): set topic.angle_vs_crowd to what ours shows that the recent ones don't (a less-told turn, a different payoff fact)"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-03T16:48:38.230755+00:00",
+      "finishedAt": "2026-12-03T16:48:38.230755+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-03T16:49:44.590032+00:00",
+      "finishedAt": "2026-12-03T16:49:44.590032+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-03T16:49:45.297608+00:00",
+      "finishedAt": "2026-12-03T16:49:45.297608+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: 3 hedging words (can, could); at most 2: tell one concrete story with certainty (\"The dealer takes two thousand off.\", not \"some dealers can…\"); the disclaimer covers it",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 51 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-03T16:49:52.128821+00:00",
+      "finishedAt": "2026-12-03T16:49:52.128821+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-03T16:50:40.117392+00:00",
+      "finishedAt": "2026-12-03T16:50:40.117392+00:00",
+      "notes": [
+        "Facts confirmed on the cited Electrek page (2020-09-22 Battery Day): 46mm x 80mm cell, ~5x energy, 6x power vs previous cells, 16% range, 2020; 46 diameter / 80 length confirmed by CleanTechnica (2020-09-22) and Hackaday/vasa.org.au (tabless cuts electrical path ~250mm to ~50mm, matching the tab/heat/short-way-out explanation). 5x/6x framed as 'Tesla says' claims; no verify list on feed topic; description ends with disclaimer. Notes: title 'the can that powers a Tesla' slightly broad (4680 is in Cybertruck/some Model Y; most Teslas use 2170 or LFP); 'whole edge touches the lid' simplifies the collector plate (covered by disclaimer)."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-03T16:53:38.760632+00:00",
+      "finishedAt": "2026-12-03T16:53:38.760632+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-03T16:54:35.552014+00:00",
+      "finishedAt": "2026-12-03T16:54:35.552014+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-03T16:55:38.121499+00:00",
+      "finishedAt": "2026-12-03T16:55:38.121499+00:00",
+      "notes": [
+        "Re-check after hook change: 'Why does Tesla use thousands of small cans?' is accurate (Model S/X 18650 and Model 3/Y 2170 packs hold thousands of cylinder cells); other lines unchanged and confirmed earlier on Electrek (2020-09-22) and CleanTechnica: 46x80mm, Tesla's 5x energy / 6x power claims. Description ends with disclaimer."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-03T16:55:31.252221+00:00",
+      "finishedAt": "2026-12-03T16:57:52.018268+00:00",
+      "notes": [
+        "fingerprint: 0d2ab9f63a47d2e3.e3f5ddcf49042030",
+        "1.9 s with nothing new on screen in beat 'payoff' (at most 1.8 s): add an action on the phrase being said there",
+        "5 of 11 stills are mostly empty background (at 20 s, 25 s, 35 s, 40 s, 46 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the first figure appears at 30.1 s; one by 9 s",
+        "note: the turn starts at 49% of the video; between 50% and 85%",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-03T16:59:01.371941+00:00",
+      "finishedAt": "2026-12-03T16:59:01.371941+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-03T16:59:46.214028+00:00",
+      "finishedAt": "2026-12-03T17:01:52.144171+00:00",
+      "notes": [
+        "fingerprint: 3faf2678f05e1d90.53d22487a1980f81",
+        "1.9 s with nothing new on screen in beat 'payoff' (at most 1.8 s): add an action on the phrase being said there",
+        "6 of 11 stills are mostly empty background (at 15 s, 25 s, 30 s, 35 s, 40 s, 46 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the first figure appears at 30.1 s; one by 9 s",
+        "note: the turn starts at 49% of the video; between 50% and 85%",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-03T17:03:06.377253+00:00",
+      "finishedAt": "2026-12-03T17:05:15.085923+00:00",
+      "notes": [
+        "fingerprint: 608dc204a0a09b87.5ed68f72a38467ae",
+        "6 of 11 stills are mostly empty background (at 15 s, 25 s, 30 s, 35 s, 40 s, 46 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the first figure appears at 30.1 s; one by 9 s",
+        "note: the turn starts at 49% of the video; between 50% and 85%",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-03T17:06:44.926356+00:00",
+      "finishedAt": "2026-12-03T17:09:07.435255+00:00",
+      "notes": [
+        "fingerprint: 608dc204a0a09b87.1e85411d151d59ab",
+        "46 s, ember/datahall (preview only)",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the first figure appears at 30.1 s; one by 9 s",
+        "note: the turn starts at 49% of the video; between 50% and 85%",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-03T17:11:22.849867+00:00",
+      "finishedAt": "2026-12-03T17:11:22.849867+00:00",
+      "notes": [
+        "[script] 10.3-16.5 s (tab beat; stills 13.3, 14.7, 15.0): the strip is a dark slab seen edge-on with loose dots, no roll and no tab anywhere in frame while the line says 'to one small tab at the top'; within the first 20 s you can't tell what the slab is (qa rule 14, director rule 13: params.shows not seen). Frame it so the roll, the unrolled strip and the lit tab are all visible, closing on the tab at 'tab'.",
+        "[script] 22.6-30.1 s (tabless beat, the video's turn; stills 24.0, 25.0, 26.3, 28.3, 30.0): five stills of the same grey slab and a white bar; no tab lifting away, no cross, no copper edge folding, no lid you can recognise. On mute the key idea (tab removed, whole edge to the lid, short way out) doesn't read, and consecutive stills look like one picture. Show the strip on its roll with the tab, the tab lifting off, the copper edge and a recognisable lid lowering onto it.",
+        "[scene] 34.5 s (grow beat, Grow.tsx): the 'Data: Electrek · Sep 2020' source chip sits on top of the '80 mm tall' readout, hiding the figure the line is saying; move the height readout or the source chip so they never overlap.",
+        "[script] thumbnail.png (thumbnail.at 'tabless', sec 4.5): an empty grey slab on a grid floor under 'THE MISSING TAB', no cell, no tab, nothing to recognise. Pick a moment with the opened cell and its tab (e.g. open or tab beat once fixed, or the big cell in the calipers).",
+        "[minor] 39.3 s: on 'older cell' the older cell isn't in frame yet (only its shadow); at 41.3 s it is cut by the right edge. Bring it in on the word, fully in frame.",
+        "[minor] 0.0-2.0 s: the car's x-ray body from params.place isn't visible, only the pack and a wheel; the 'Tesla battery pack' label carries it, but the car outline would make the first frame clearer.",
+        "[minor] payoff 36.7-41.3 s: 5x / 6x sit as floating chips top-left rather than on meters on the bench; readable."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-03T17:13:18.388511+00:00",
+      "finishedAt": "2026-12-03T17:15:45.519776+00:00",
+      "notes": [
+        "fingerprint: b956be104324fa99.97bfb81ed648a2b8",
+        "46 s, ember/datahall (preview only)",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the first figure appears at 30.1 s; one by 9 s",
+        "note: the turn starts at 49% of the video; between 50% and 85%",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-03T17:16:43.444021+00:00",
+      "finishedAt": "2026-12-03T17:18:58.956222+00:00",
+      "notes": [
+        "fingerprint: b956be104324fa99.b8f983eeac182039",
+        "46 s, ember/datahall (preview only)",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the first figure appears at 30.1 s; one by 9 s",
+        "note: the turn starts at 49% of the video; between 50% and 85%",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-03T17:20:20.117053+00:00",
+      "finishedAt": "2026-12-03T17:20:20.117053+00:00",
+      "notes": [
+        "[scene] 30.1-34.9 s (grow beat, Grow.tsx; stills 33.0 and 34.5): the round-1 overlap is not fixed, only moved. The 'Data: Electrek · Sep 2020' pill now sits at the top (about 220 px) straight across the width readout, cutting through the '46' (and the counting '39') above 'mm wide' while the line says '46 millimetres wide'. The 80 mm tall readout is now clear. Put the source pill where neither readout is (e.g. low-left above the captions, or beside the calipers), or move the width readout below it.",
+        "[minor] tab beat (11.0-15.7 s) and tabless beat (23.3-29.3 s) now read on mute: upright strip, lit 'one tab', dots along 'the whole length', tab lifted and crossed, 'no tab', copper edge and lid bar, 'the short way out'. Fixed.",
+        "[minor] thumbnail 'Too HOT to grow' shows the opened cell on its turntable but no heat glow; a frame from 21 s with the orange roll would match the words better.",
+        "[minor] 39.3 s: older cell not yet in frame on 'older cell'; at 41.3 s cut by the right edge."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-03T17:21:22.808944+00:00",
+      "finishedAt": "2026-12-03T17:23:32.301813+00:00",
+      "notes": [
+        "fingerprint: b5c77a33e3b42c2c.e7abc70efd577c79",
+        "46 s, ember/datahall (preview only)",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the first figure appears at 30.1 s; one by 9 s",
+        "note: the turn starts at 49% of the video; between 50% and 85%",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-03T17:24:25.014889+00:00",
+      "finishedAt": "2026-12-03T17:26:25.024924+00:00",
+      "notes": [
+        "fingerprint: 061a8c3192e199a2.e7abc70efd577c79",
+        "46 s, ember/datahall (preview only)",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the first figure appears at 30.1 s; one by 9 s",
+        "note: the turn starts at 49% of the video; between 50% and 85%",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-03T17:27:13.034606+00:00",
+      "finishedAt": "2026-12-03T17:27:13.034606+00:00",
+      "notes": [
+        "Round 3: 46 mm wide and 80 mm tall readouts are clear at 33.0/34.5 s; the tab and tabless beats read on mute (one tab, whole length, no tab, copper edge to lid, short way out); thumbnail 'What's INSIDE the can' over the opened cell matches.",
+        "[minor] 30.1-34.9 s: the Data: Electrek line now first appears in the payoff (36.7 s), one beat after the first sourced figures (46/80 mm); director.md asks for it on the first beat that says a fact. Place it clear of the readouts next time.",
+        "[minor] 39.3 s: older cell not in frame on 'older cell'; cut by the right edge at 41.3 s.",
+        "[minor] 0.0-2.0 s: the car's x-ray body from params.place isn't visible, only the pack and a wheel.",
+        "[minor] payoff 5x/6x are floating chips top-left rather than readouts on meters on the bench.",
+        "fingerprint: 061a8c3192e199a2.e7abc70efd577c79"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-03T17:27:22.929988+00:00",
+      "finishedAt": "2026-12-03T17:48:46.807612+00:00",
+      "notes": [
+        "46 s, ember/datahall, peak -1.0 dB, mean -16.4 dB",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the first figure appears at 30.1 s; one by 9 s",
+        "note: the turn starts at 49% of the video; between 50% and 85%",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-03T17:48:54.681846+00:00",
+      "finishedAt": "2026-12-03T17:48:54.681846+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261203-24",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261203-24"
+  }
+}
