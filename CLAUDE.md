@@ -171,7 +171,9 @@ move to a VPS with BullMQ/Redis if free tiers get in the way.
 
 **Routine times** follow the Pro plan's 5-hour usage windows (IST; `workers/lib/schedule.ts`): window A
 23:00–04:00 holds non-critical work (auditor 23:00, research); the main video run at 04:07 opens window
-B, followed by improver 06:17 and dashboard 07:37; the spare video run at 09:07 opens window C. A new
+B, followed by improver 06:17 and dashboard 07:37; the spare video run at 09:07 opens window C. A channel's video run starts its lead before every Short slot it
+feeds (2 h; 6 h for a 3D channel): How Tech uploads at 03:37 and 07:37 (US evening, owner 2026-12-03), so its run is
+at 21:37. A new
 channel's routines come from `cd workers && npm run routines -- --add <slug>`; the Launch review refuses
 a channel that doesn't fit. Routines of a paused channel exit in seconds; those of a deleted channel
 disable themselves.

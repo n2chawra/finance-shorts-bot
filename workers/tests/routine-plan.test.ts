@@ -80,3 +80,11 @@ test("a channel's video run starts its lead time before its first Short slot (ow
   const geo = { id: "geo", name: "Geo", shortsPerDay: 2, longPerWeek: 0, uploadTimes: ["09:37", "20:37"] };
   assert.equal(planRoutines([geo]).slots.find((s) => s.routine === "video")!.ist, "04:07");
 });
+
+test("a run that would miss a later slot starts before the day's first slot (owner, 2026-12-03)", () => {
+  // 04:07 is 23.5 h before 03:37 but only 3.5 h before 07:37: the 3D run must start 6 h before 03:37
+  const tech = { id: "tech", name: "Tech", shortsPerDay: 2, longPerWeek: 3, uploadTimes: ["03:37", "07:37"], videoLeadMin: 360 };
+  const v = planRoutines([tech]).slots.find((s) => s.routine === "video")!;
+  assert.equal(v.ist, "21:37");
+  assert.equal(v.cron, "7 16 * * *");
+});

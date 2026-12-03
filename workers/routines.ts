@@ -30,8 +30,9 @@ export function planChannels(channels: Record<string, Entry>, platform: Record<s
     const pick = <T,>(k: string, d: T): T => (own[k] ?? platform[k] ?? d) as T;
     all[id] = { id, name: c.name, shortsPerDay: counts[id]?.shortsPerDay ?? pick("dailyVideoTarget", 3), longPerWeek: counts[id]?.longPerWeek ?? pick("longPerWeek", 0),
       uploadTimes: pick<string[]>("uploadTimes", []), longUploadTimes: pick<string[]>("longUploadTimes", []),
-      // a 3D channel's cloud renders have no GPU: its video run starts 4.5 h before its first Short
-      ...(is3D(id) ? { videoLeadMin: 270 } : {}) };
+      // a 3D channel's cloud renders have no GPU: its video run starts 6 h before its first Short
+      // (owner, 2026-12-03: runs take up to ~4.5 h; tech's slots moved to 03:37 and 07:37, run at 21:37)
+      ...(is3D(id) ? { videoLeadMin: 360 } : {}) };
   }
   const live = Object.entries(channels).filter(([, c]) => c.status === "active" || c.status === "paused").map(([id]) => all[id]!);
   return { live, all };
