@@ -30,7 +30,7 @@ export type PhotoProps = {
   inAt?: number;               // frame the framed print lands
   tilt?: number;               // degrees the print is turned
   pos?: [number, number];      // where a framed print lies (0..1 of the frame; right of centre leaves room for a lower third)
-  fit?: "cover" | "contain";   // full frame only: "contain" shows a much wider photo whole (a landscape photo in a Short) on a blurred copy of itself
+  fit?: "cover" | "contain" | "focus";   // full frame only: "contain" shows a much wider photo whole (a landscape photo in a Short) on a blurred copy of itself; "focus" crops the cover around `focus` instead of the centre
 };
 
 const TREAT: Record<Treatment, GradeName | null> = { none: null, sepia: "archive", bw: "bw", archive: "archive" };
@@ -96,7 +96,7 @@ export const PhotoPan: React.FC<PhotoProps> = ({
             <div style={{ width: w * 0.96, height: (w * 0.96) / aspect, boxShadow: "0 30px 80px rgba(0,0,0,0.6)" }}>
               <Picture src={src} filter={tone} />
             </div>
-          ) : <Picture src={src} filter={tone} />}
+          ) : <Picture src={src} filter={tone} style={fit === "focus" ? { objectPosition: `${focus[0] * 100}% ${focus[1] * 100}%` } : undefined} />}
         </AbsoluteFill>
         {treatment === "archive" ? <Scratches t={t} w={w} h={h} /> : null}
         <FilmGrain t={t} o={treatment === "none" ? 0.25 : 0.55} moving={treatment === "archive"} />
