@@ -32,3 +32,4 @@ export * from "./Cargo";
 export * from "./Codes";
 export * from "./Elevator";
 export * from "./Radio";
+export * from "./Battery";
