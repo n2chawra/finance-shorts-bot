@@ -93,6 +93,24 @@ every video look the same: one skyline, floating cards, a header of text. Never 
    feet), every screen, sign and labelled thing sits inside the frame with ~60 px to spare; point `cx`/`cy`
    so the thing being said is near the middle, never at an edge. Only a close shot may crop, and then
    only a body below the shoulders or the far side of the room: never a face, a figure or a sign.
+   **A route on a map is followed close, one stop at a time** (owner, 2026-12-03, on Naksha Bharat's bullet-train
+   Short v-20261203-62: "poorly shown, could have zoomed in on the map ... it looks congested on a big map. Great
+   topic spoiled by this animation style"; its stills at 20 and 30 s showed five station boards stacked along a thin
+   line over all of Gujarat, then the whole 508 km route as a short squiggle on India). So when a line names stops,
+   cities or points along a route (a train, a river, a road, a ship's course, a border walk): the camera rides with
+   the head of the line at a scale where the next stop is at least ~300 px away on screen, the stop named on the
+   word sits near the middle, and at most two boards show at once (the one just passed fades as the next pops). A
+   list of more than four names in one line is split across beats or shown as a moving dot that passes each one,
+   never all boards together on one framing. The whole route is shown once, for its length or the payoff, drawn
+   thick (14 px or more) with the stops as dots and the two ends labelled, never as the only picture of the route.
+   **On the 3D kit too** (owner, 2026-12-03, on How Tech Works' elevator Short v-20261203-21: "sometimes still
+   pictures were zoomed in, could have been zoomed out a little"; its stills at 0, 5, 10 and 30 s showed a rail's
+   teeth and half a car filling the frame). A held shot (the camera still or barely moving for 2 s or more) is
+   medium: the whole working part and what it belongs to (both ends of the spring, the car and its rail) inside
+   the frame with room to spare. A `close`/`extreme` push is for one moment on a word and comes back out within
+   ~2 s; set `to` so the part named fills about half the frame, never a surface edge to edge. And every camera
+   move starts where the last one ended or cuts on its word (`direct` turns a crane, orbit or fly that starts
+   elsewhere within 0.4 s into a cut, `remotion/src/three/Director.ts`); never two moves with a gap of a few frames.
 6. **Every change lands on a word.** Popcorn bursts on "spent", the clapper snaps on "year", the counter
    counts on "kept", the lights wave on across the city on "pays". Something new at least every 2.5 s.
 7. **Light and colour set the mood.** Night blue with a TV glow, warm vault gold, a bright day for the

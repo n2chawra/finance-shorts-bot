@@ -233,9 +233,10 @@
       "route": "adopt",
       "priority": "high",
       "found": "2026-12-03",
-      "status": "open",
+      "status": "done",
       "title": "Long videos rotate the narrator away from bm_lewis, though channel.json lists only bm_lewis for long videos",
-      "detail": "generator/run.py render (the long branch, around lines 651-678) replaces a script's narrator when it equals the previous long video's and picks next_narrator() from the whole voice set, ignoring channel.json voices.longNarrators. L-20261203-41 was written with bm_lewis and voiced af_bella; QA says am_michael and af_heart reached earlier long videos the same way. Improver: rotate long narrators only inside voices.longNarrators (one voice = no rotation), like the Shorts branch does with shortsNarrators."
+      "detail": "generator/run.py render (the long branch, around lines 651-678) replaces a script's narrator when it equals the previous long video's and picks next_narrator() from the whole voice set, ignoring channel.json voices.longNarrators. L-20261203-41 was written with bm_lewis and voiced af_bella; QA says am_michael and af_heart reached earlier long videos the same way. Improver: rotate long narrators only inside voices.longNarrators (one voice = no rotation), like the Shorts branch does with shortsNarrators.",
+      "note": "2026-12-03 improver c3336d8: long videos take their narrator only from voices.longNarrators (one listed voice: always it)"
     },
     {
       "id": "2026-12-03-space-failure-reference",

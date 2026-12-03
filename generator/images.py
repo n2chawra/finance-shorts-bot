@@ -70,6 +70,16 @@ def _text(v: str | None) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", v or ""))).strip()
 
 
+def author(v: str) -> str:
+    """Commons' Artist field can hold one name twice in nested HTML (a span inside a link with the same text), which
+    _text joins: 'Unknown authorUnknown author' reached v-20261130-22's description (research, 3 Dec). One copy."""
+    v = (v or "").strip()
+    half = len(v) // 2
+    if len(v) % 2 == 0 and half and v[:half] == v[half:]:
+        return v[:half].strip()
+    return v   # "Sirhan Sirhan" is a name: only a copy glued to itself is collapsed
+
+
 def licence_ok(lic: str) -> bool:
     """Free for a monetised channel with credit: public domain, CC0, CC BY, CC BY-SA."""
     lic = lic.strip()
@@ -82,7 +92,7 @@ def _entry(page: dict) -> dict:
     val = lambda k: _text((md.get(k) or {}).get("value"))
     return {"title": page["title"], "page": ii.get("descriptionurl"), "url": ii.get("thumburl") or ii["url"],
             "mime": ii.get("mime", ""), "width": ii.get("thumbwidth") or ii.get("width"), "height": ii.get("thumbheight") or ii.get("height"),
-            "license": val("LicenseShortName"), "licenseUrl": val("LicenseUrl"), "author": val("Artist") or val("Credit") or "Unknown author",
+            "license": val("LicenseShortName"), "licenseUrl": val("LicenseUrl"), "author": author(val("Artist") or val("Credit")) or "Unknown author",
             "restrictions": val("Restrictions")}
 
 
@@ -326,7 +336,7 @@ def credit_lines(script: dict, vid: str | None = None, root: Path = ROOT) -> lis
     for n in sorted(used(script.get("beats") or []) | (own_code_photos(vid, root) if vid else set())):
         c = credits.get(n)
         if c:
-            lines.append(f"{'Logo' if c.get('logo') else 'Photo'}: {c['author']}, {c['license']}, via Wikimedia Commons ({c['source']})")
+            lines.append(f"{'Logo' if c.get('logo') else 'Photo'}: {author(c['author'])}, {c['license']}, via Wikimedia Commons ({c['source']})")
     return lines
 
 

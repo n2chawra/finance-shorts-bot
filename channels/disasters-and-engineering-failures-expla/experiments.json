@@ -21,22 +21,22 @@
       "description": "Disaster Desk long videos: 'Rebuilt in 3D' after the event's name in the title, against the name-then-curiosity title (judged on views in 7 days)"
     },
     {
-      "id": "dd-stakes-first-hook",
-      "area": "hook",
+      "id": "dd-wide-to-medium",
+      "area": "camera",
       "format": "short",
       "status": "running",
-      "startedAt": "2026-11-29",
+      "startedAt": "2026-12-03",
       "templates": [
         "short_story"
       ],
       "share": 0.5,
       "prompt": {
-        "on": "First second (weekly loop, cycle 1, dd-stakes-first-hook, on): the Short's first spoken sentence pairs the small cause with what it led to ('One stuck rudder. Two minutes. A riverboat on its side.' / 'A fuel handle behind his shoulder. One small plane, into the sea.'), said over the part that fails; when the story has a toll it is stated once, plainly and without horror, in that first sentence, never in the title. The reason (the payoff) still waits for the payoff. Everything else as the recipe says.",
-        "off": "First second (weekly loop, cycle 1, dd-stakes-first-hook, off): the champion: the first spoken line is the question the Short answers, over the reconstruction, and the toll waits for the payoff (the recipe's 'A Short still keeps the toll for its payoff'). Everything else as the recipe says."
+        "on": "Look (weekly loop, cycle 2, dd-wide-to-medium, on): the reconstruction's wide or establishing shots last under 1.5 s and hand over to a medium shot on the part that fails (the valve, the wing, the bolt, the gauge) with that part and a figure or the story's live instrument in frame; never hold a wide view with no figure in it. The far wide after the failure stays, under 1.5 s. Give each beat's `params.camera` its wide step and the medium step within 1.5 s of it. Everything else as the recipe says.",
+        "off": "Look (weekly loop, cycle 2, dd-wide-to-medium, off): the champion: wide establishing shots are held as long as the line needs them, as the recipe directs (including the far wide after the failure); shot sizes as usual."
       },
-      "proposal": "cycle/backlog.json dd-stakes-first-hook (research 2026-11-23, owner note 22 Nov)",
-      "description": "Disaster Desk Shorts: the first sentence pairs the small cause with its scale (the toll once, plainly), against the question-first hook that keeps the toll for the payoff (judged on stayed to watch)",
-      "cycle": 1
+      "proposal": "cycle/backlog.json dd-wide-to-medium (auditor picture tally 2026-11-29)",
+      "description": "Disaster Desk Shorts: wide shots cut to a medium shot on the failing part within 1.5 s, against held wide shots (judged on held after the hook)",
+      "cycle": 2
     }
   ]
 }

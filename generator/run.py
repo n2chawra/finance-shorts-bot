@@ -360,6 +360,22 @@ def next_narrator(entries: list[dict], taken: set[str] = frozenset(), pool: list
     return min(last, key=lambda v: last[v])
 
 
+def long_narrator(current: str | None, previous: str | None, earlier: list[dict], taken: set[str], root: Path = ROOT) -> str:
+    """A long video's narrator, only from the channel's channel.json voices.longNarrators (Disaster Desk, 3 Dec:
+    L-20261203-41 was written for bm_lewis, its only long voice, and voiced af_bella, because the rotation picked from
+    every narrator voice). One listed voice: always it. Several: the script's is kept unless it repeats the previous
+    long video's or a cast member's, then the one used longest ago."""
+    pool = [v for v in (pack.load(root=root)["voices"].get("longNarrators") or []) if isinstance(v, str) and pack.voice_ok(v)]
+    free = [v for v in pool if v not in taken] or pool
+    if not free:   # no usable list: the old rotation over every narrator voice
+        return current if current and current != previous and current not in taken else next_narrator(earlier, taken)
+    if len(free) == 1:
+        return free[0]
+    if current in free and current != previous:
+        return current
+    return next_narrator(earlier, taken, free)
+
+
 def check_plan(vid: str, root: Path = ROOT) -> list[str]:
     plan = _read(_dir(vid, root) / "plan.json")
     missing = [k for k in PLAN_KEYS if k not in plan]
@@ -672,9 +688,11 @@ def render(vid: str, preview: bool = False, root: Path = ROOT, force: bool = Fal
             if script.get("narrator") != narrator:
                 script["narrator"] = narrator
                 _write(d / "script.json", script)
-        elif not script.get("narrator") or script["narrator"] == previous or script["narrator"] in taken:
-            script["narrator"] = next_narrator(earlier, taken)
-            _write(d / "script.json", script)
+        else:
+            narrator = long_narrator(script.get("narrator"), previous, earlier, taken, root)
+            if script.get("narrator") != narrator:
+                script["narrator"] = narrator
+                _write(d / "script.json", script)
         # the video's A/B variants travel in the timeline, so scenes can read them and ship records them
         script["experiments"] = experiments.for_video(vid, script.get("template"), root)
         # the channel's engine and the licence gate, before anything is drawn: every asset logged and

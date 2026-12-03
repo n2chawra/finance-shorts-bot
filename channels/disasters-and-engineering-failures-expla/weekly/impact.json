@@ -1,6 +1,6 @@
 {
  "note": "Written by python -m generator.impact (improver, nightly). weeks: Shorts by IST publish week; stayedToWatch = engaged views / views (did not swipe away); changes: Shorts 14 days before vs after each landed change (sameWeek = other changes within 3 days, so effects mix).",
- "updatedAt": "2026-12-02T16:57:39+00:00",
+ "updatedAt": "2026-12-03T17:01:33+00:00",
  "weeks": [
   {
    "week": "2026-11-16",
@@ -30,35 +30,35 @@
   },
   {
    "week": "2026-11-23",
-   "n": 5,
-   "medianViews48h": 465,
-   "avgViewPct": 55.9,
-   "stayedToWatch": 0.509,
-   "avgViewSec": 26.5,
+   "n": 6,
+   "medianViews48h": 361.0,
+   "avgViewPct": 55.1,
+   "stayedToWatch": 0.518,
+   "avgViewSec": 26.2,
    "videos": [
     {
      "id": "v-20261127-41",
      "title": "BP Texas City: The Gauge Said the Tower Was Nearly Empty",
      "day": "2026-11-28",
-     "views48h": 1144,
-     "avgViewPct": 56.2,
-     "stayedToWatch": 0.633
+     "views48h": 1142,
+     "avgViewPct": 56.3,
+     "stayedToWatch": 0.632
     },
     {
      "id": "v-20261126-41",
      "title": "Colgan Air: What Happened After the Stall Warning?",
      "day": "2026-11-27",
-     "views48h": 487,
-     "avgViewPct": 51.7,
-     "stayedToWatch": 0.441
+     "views48h": 485,
+     "avgViewPct": 51.5,
+     "stayedToWatch": 0.442
     },
     {
      "id": "v-20261123-41",
      "title": "Kobe Bryant's Helicopter: Why Did the Pilot Think He Was Climbing?",
      "day": "2026-11-23",
      "views48h": 465,
-     "avgViewPct": 62.1,
-     "stayedToWatch": 0.516
+     "avgViewPct": 61.9,
+     "stayedToWatch": 0.515
     },
     {
      "id": "v-20261125-41",
@@ -67,6 +67,14 @@
      "views48h": 257,
      "avgViewPct": 52.1,
      "stayedToWatch": 0.542
+    },
+    {
+     "id": "v-20261128-41",
+     "title": "Colgan Air: Why Didn't the Stick Pusher Save It?",
+     "day": "2026-11-29",
+     "views48h": 180,
+     "avgViewPct": 51.5,
+     "stayedToWatch": 0.561
     },
     {
      "id": "v-20261124-41",
@@ -79,5 +87,39 @@
    ]
   }
  ],
- "changes": []
+ "changes": [
+  {
+   "id": "dd-stakes-first-hook",
+   "area": "hook",
+   "status": "reverted",
+   "day": "2026-11-29",
+   "description": "A first sentence that says the small cause and what it led to makes more viewers stay than a question: the owner asked for it on long videos (22 Nov) and the niche's breakouts open on the scale at 0-1 s.",
+   "before": {
+    "n": 7,
+    "medianViews48h": 465,
+    "avgViewPct": 59.1,
+    "stayedToWatch": 0.508,
+    "avgViewSec": 28.2
+   },
+   "after": {
+    "n": 1,
+    "medianViews48h": 180,
+    "avgViewPct": 51.5,
+    "stayedToWatch": 0.561,
+    "avgViewSec": 25.2
+   },
+   "afterVideos": [
+    {
+     "id": "v-20261128-41",
+     "title": "Colgan Air: Why Didn't the Stick Pusher Save It?",
+     "day": "2026-11-29",
+     "views48h": 180,
+     "avgViewPct": 51.5,
+     "stayedToWatch": 0.561
+    }
+   ],
+   "viewsRatio": 0.39,
+   "sameWeek": 2
+  }
+ ]
 }
