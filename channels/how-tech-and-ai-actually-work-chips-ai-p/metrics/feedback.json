@@ -1,6 +1,6 @@
 {
   "note": "The owner's feedback from the dashboard (choices, stale videos, notes on a video or the channel). Written by the ingest workflow. Read by generator.run state (owner_feedback), the editor, the improver and research. Every agent answers the notes in its lane in improvement/feedback-acks/<agent>.json (agents/policy.md).",
-  "open": 3,
+  "open": 2,
   "notes": [
     {
       "id": "cmx76n0nl0001jt0910it9c3u",
@@ -22,25 +22,6 @@
       }
     },
     {
-      "id": "cmx70ial90001l409ahnfxa8t",
-      "kind": "general",
-      "area": null,
-      "text": "Loved this animation. But sometimes still pictures were zoomed in could have been zoomed out a little. Plus some jerk screen moves are still there when explain about it.",
-      "status": "open",
-      "response": "auditor handed → improver: Zoom on still pictures and jerky camera moves are how the video looks and moves, the improver's lane (3D kit camera); not a data or code bug. · waiting for improver",
-      "at": "2026-12-03T03:45:43.966Z",
-      "video": {
-        "id": "v-20261203-21",
-        "title": "How the First Elevator Safety Brake Stopped a Fall",
-        "format": "short",
-        "status": "published",
-        "story": "machine_works",
-        "shape": "chain-reaction",
-        "hookStyle": "question",
-        "hook": "This elevator's rope snapped. Why didn't it fall?"
-      }
-    },
-    {
       "id": "cmx5sj6oi0001l209k032uqrm",
       "kind": "improve",
       "area": "animation",
@@ -57,6 +38,25 @@
         "shape": null,
         "hookStyle": "myth",
         "hook": "The glass on your phone is made of atoms, and no light microscope on Earth can show you even one of them."
+      }
+    },
+    {
+      "id": "cmx70ial90001l409ahnfxa8t",
+      "kind": "general",
+      "area": null,
+      "text": "Loved this animation. But sometimes still pictures were zoomed in could have been zoomed out a little. Plus some jerk screen moves are still there when explain about it.",
+      "status": "addressed",
+      "response": "auditor handed → improver: Zoom on still pictures and jerky camera moves are how the video looks and moves, the improver's lane (3D kit camera); not a data or code bug. · improver fixed: Jerks: a camera move that started somewhere else a few frames after the last one swung there in 1-2 frames under heavy blur; it now cuts cleanly on its word (3D kit). Zoom: the director's rule now keeps a held 3D shot medium, the whole machine in frame, and a close push only for one word's moment. (44f1256)",
+      "at": "2026-12-03T03:45:43.966Z",
+      "video": {
+        "id": "v-20261203-21",
+        "title": "How the First Elevator Safety Brake Stopped a Fall",
+        "format": "short",
+        "status": "published",
+        "story": "machine_works",
+        "shape": "chain-reaction",
+        "hookStyle": "question",
+        "hook": "This elevator's rope snapped. Why didn't it fall?"
       }
     },
     {

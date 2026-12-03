@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-03T16:59:24.924065+00:00",
-  "cycle": 1,
-  "running": "dd-stakes-first-hook",
+  "generatedAt": "2026-12-03T17:09:12.060434+00:00",
+  "cycle": 2,
+  "running": "dd-wide-to-medium",
   "thresholds": {
     "keepPoints": 5,
     "revertPoints": -5,
@@ -64,23 +64,24 @@
         "value": 0.586,
         "views": 114
       }
-    ]
+    ],
+    "dd-wide-to-medium": []
   },
   "experiment": {
-    "id": "dd-stakes-first-hook",
-    "kind": "first-second",
-    "area": "hook",
-    "description": "Disaster Desk Shorts: the first sentence pairs the small cause with its scale (the toll once, plainly), against the question-first hook that keeps the toll for the payoff (judged on stayed to watch)",
-    "on": "First second (weekly loop, cycle 1, dd-stakes-first-hook, on): the Short's first spoken sentence pairs the small cause with what it led to ('One stuck rudder. Two minutes. A riverboat on its side.' / 'A fuel handle behind his shoulder. One small plane, into the sea.'), said over the part that fails; when the story has a toll it is stated once, plainly and without horror, in that first sentence, never in the title. The reason (the payoff) still waits for the payoff. Everything else as the recipe says.",
-    "off": "First second (weekly loop, cycle 1, dd-stakes-first-hook, off): the champion: the first spoken line is the question the Short answers, over the reconstruction, and the toll waits for the payoff (the recipe's 'A Short still keeps the toll for its payoff'). Everything else as the recipe says.",
-    "startedAt": "2026-11-29",
+    "id": "dd-wide-to-medium",
+    "kind": "look",
+    "area": "camera",
+    "description": "Disaster Desk Shorts: wide shots cut to a medium shot on the failing part within 1.5 s, against held wide shots (judged on held after the hook)",
+    "on": "Look (weekly loop, cycle 2, dd-wide-to-medium, on): the reconstruction's wide or establishing shots last under 1.5 s and hand over to a medium shot on the part that fails (the valve, the wing, the bolt, the gauge) with that part and a figure or the story's live instrument in frame; never hold a wide view with no figure in it. The far wide after the failure stays, under 1.5 s. Give each beat's `params.camera` its wide step and the medium step within 1.5 s of it. Everything else as the recipe says.",
+    "off": "Look (weekly loop, cycle 2, dd-wide-to-medium, off): the champion: wide establishing shots are held as long as the line needs them, as the recipe directs (including the far wide after the failure); shot sizes as usual.",
+    "startedAt": "2026-12-03",
     "metric": "stayed",
     "minPerArm": 8,
     "maxDays": 7,
     "extended": false,
     "published": {
-      "on": 2,
-      "off": 4
+      "on": 0,
+      "off": 0
     },
     "counted": {
       "on": 0,
@@ -92,64 +93,9 @@
     },
     "points": null,
     "pOnBetter": 0.5,
-    "days": 4,
-    "verdict": "revert",
-    "why": "QA/fact failures 60% with the change vs 0% without",
-    "videos": [
-      {
-        "id": "v-20261202-43",
-        "title": "Edenville Dam Didn't Overflow. It Turned to Liquid.",
-        "side": "off",
-        "publishAt": "2026-12-03T00:07:00.000Z",
-        "counted": false,
-        "value": null,
-        "views": 453
-      },
-      {
-        "id": "v-20261202-41",
-        "title": "El Faro: The Cargo Ship That Sailed Into a Hurricane",
-        "side": "off",
-        "publishAt": "2026-12-02T17:40:00.000Z",
-        "counted": false,
-        "value": null,
-        "views": 46
-      },
-      {
-        "id": "v-20261201-42",
-        "title": "Grayrigg: The Points Nothing Was Holding",
-        "side": "on",
-        "publishAt": "2026-12-02T00:07:00.000Z",
-        "counted": false,
-        "value": null,
-        "views": 394
-      },
-      {
-        "id": "v-20261201-41",
-        "title": "Air Midwest's Load Sheet Said the Plane Was Fine",
-        "side": "off",
-        "publishAt": "2026-12-01T17:25:00.000Z",
-        "counted": false,
-        "value": null,
-        "views": 198
-      },
-      {
-        "id": "v-20261130-42",
-        "title": "The Schoharie Creek Bridge Was Standing on Nothing",
-        "side": "on",
-        "publishAt": "2026-12-01T00:07:00.000Z",
-        "counted": false,
-        "value": 0.566,
-        "views": 1341
-      },
-      {
-        "id": "v-20261129-43",
-        "title": "The Herald of Free Enterprise Left Port With Its Doors Open",
-        "side": "off",
-        "publishAt": "2026-11-30T17:25:00.000Z",
-        "counted": false,
-        "value": 0.586,
-        "views": 114
-      }
-    ]
+    "days": 0,
+    "verdict": "wait",
+    "why": "0 of 8 Shorts a side have two days of data; day 0 of 7",
+    "videos": []
   }
 }
