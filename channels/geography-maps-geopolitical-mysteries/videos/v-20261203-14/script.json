@@ -1,0 +1,1338 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 38217,
+  "story": "what_if_world",
+  "shape": "the-biome-redraw",
+  "currency": "USD",
+  "style": {
+    "palette": "forest",
+    "genre": "atlas",
+    "key": "G",
+    "bpm": 90,
+    "look": {
+      "stage": "field",
+      "header": "ribbon",
+      "holder": "box",
+      "entrance": "draw"
+    }
+  },
+  "arms": {
+    "length": "60-80",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "27"
+  },
+  "hook_style": "secret",
+  "cta": "Forest or desert: which new country would you live in? Comment",
+  "feed_id": "2026-11-29-what-if-borders-followed-biomes",
+  "speed": 1.08,
+  "narrator": "bm_george",
+  "facts": [
+    {
+      "label": "Area of the taiga (boreal forest), the world's largest land biome, in square kilometres",
+      "value": 17000000,
+      "unit": "count",
+      "as_of": "2026-11-29",
+      "source": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Taiga",
+      "fixed": true
+    },
+    {
+      "label": "Share of Earth's land area covered by the taiga, in percent",
+      "value": 11.5,
+      "unit": "percent",
+      "as_of": "2026-11-29",
+      "source": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Taiga",
+      "fixed": true
+    },
+    {
+      "label": "Area of the Sahara in square kilometres",
+      "value": 9200000,
+      "unit": "count",
+      "as_of": "2026-11-29",
+      "source": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sahara",
+      "fixed": true
+    },
+    {
+      "label": "Area covered by the Amazon rainforest in square kilometres",
+      "value": 6000000,
+      "unit": "count",
+      "as_of": "2026-11-29",
+      "source": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Amazon_rainforest",
+      "fixed": true
+    },
+    {
+      "label": "Total area of Russia in square kilometres (UN Statistics Division)",
+      "value": 17098246,
+      "unit": "count",
+      "as_of": "2026-11-29",
+      "source": "UN Statistics Division",
+      "url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+      "fixed": true
+    },
+    {
+      "label": "Total area of China in square kilometres (UN Statistics Division)",
+      "value": 9596960,
+      "unit": "count",
+      "as_of": "2026-11-29",
+      "source": "UN Statistics Division",
+      "url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+      "fixed": true
+    }
+  ],
+  "maths": [
+    {
+      "name": "taiga",
+      "kind": "share",
+      "total": 17000000,
+      "parts": 1,
+      "per_year": 1,
+      "facts": {
+        "total": 1
+      }
+    },
+    {
+      "name": "rus",
+      "kind": "share",
+      "total": 17098246,
+      "parts": 1,
+      "per_year": 1,
+      "facts": {
+        "total": 5
+      }
+    },
+    {
+      "name": "sah",
+      "kind": "share",
+      "total": 9200000,
+      "parts": 1,
+      "per_year": 1,
+      "facts": {
+        "total": 3
+      }
+    },
+    {
+      "name": "chn",
+      "kind": "share",
+      "total": 9596960,
+      "parts": 1,
+      "per_year": 1,
+      "facts": {
+        "total": 6
+      }
+    },
+    {
+      "name": "ama",
+      "kind": "share",
+      "total": 6000000,
+      "parts": 1,
+      "per_year": 1,
+      "facts": {
+        "total": 4
+      }
+    }
+  ],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "taiga",
+    "sec": 3.5,
+    "words": "One forest, one *country*",
+    "tag": "Russia",
+    "angle": "what-if",
+    "who": "narrator",
+    "references": [
+      {
+        "id": "FiEDeA-8GYs",
+        "views": 231000,
+        "what": "the plan's demand video: the world map repainted by biome"
+      }
+    ],
+    "pattern": "a familiar world map with the borders swapped for forests and deserts and big words; ours on our vintage map with the northern forest as one country"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "directed",
+      "role": "hook",
+      "speaker": "narrator",
+      "say": "What if Russia's borders followed its forest instead?",
+      "events": {
+        "what": {
+          "word": "What"
+        },
+        "russia's": {
+          "word": "Russia's"
+        },
+        "borders": {
+          "word": "borders"
+        },
+        "followed": {
+          "word": "followed"
+        },
+        "forest": {
+          "word": "forest"
+        },
+        "instead": {
+          "word": "instead"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Hook",
+        "place": "on the map: Russia, its border being rubbed out as the dark northern forest spreads across Siberia",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "forest",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "what",
+            "what": "Russia glows with its flag inside it"
+          },
+          {
+            "at": "russia's",
+            "what": "RUSSIA writes on"
+          },
+          {
+            "at": "borders",
+            "what": "Russia's border traces bright"
+          },
+          {
+            "at": "followed",
+            "what": "an eraser rubs the border out"
+          },
+          {
+            "at": "forest",
+            "what": "dark green forest spreads across Siberia"
+          },
+          {
+            "at": "instead",
+            "what": "the forest spills past where the border was"
+          }
+        ],
+        "things": [
+          "russia",
+          "russia flag",
+          "eraser",
+          "forest"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "scribble",
+          "at": "followed"
+        }
+      ]
+    },
+    {
+      "id": "taiga",
+      "scene": "directed",
+      "role": "promise",
+      "speaker": "narrator",
+      "say": "Its forest, the taiga, spills right over the border, and all of it together covers {taiga_years} square kilometres.",
+      "events": {
+        "its": {
+          "word": "Its"
+        },
+        "forest": {
+          "word": "forest"
+        },
+        "taiga": {
+          "word": "taiga"
+        },
+        "spills": {
+          "word": "spills"
+        },
+        "border": {
+          "word": "border"
+        },
+        "together": {
+          "word": "together"
+        },
+        "covers": {
+          "word": "covers"
+        },
+        "square": {
+          "word": "square"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Taiga",
+        "place": "Russia up close, its northern forest spreading and spilling past its western border",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "taiga",
+            "size": "close"
+          },
+          {
+            "at": "spills",
+            "size": "medium"
+          },
+          {
+            "at": "together",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "its",
+            "what": "Russia stays on screen with its flag, the forest glowing across it"
+          },
+          {
+            "at": "forest",
+            "what": "pines pop up along the band"
+          },
+          {
+            "at": "taiga",
+            "what": "TAIGA writes on"
+          },
+          {
+            "at": "spills",
+            "what": "the forest pushes west past Russia's border into Finland"
+          },
+          {
+            "at": "border",
+            "what": "a ring flashes where it crosses the border"
+          },
+          {
+            "at": "together",
+            "what": "the whole band glows as one"
+          },
+          {
+            "at": "covers",
+            "what": "the sign drops in"
+          },
+          {
+            "at": "square",
+            "what": "the figure counts on the sign"
+          }
+        ],
+        "things": [
+          "russia",
+          "russia flag",
+          "forest band",
+          "pine trees",
+          "area sign"
+        ],
+        "fig": {
+          "taiga": "{taiga_years}"
+        }
+      },
+      "sfx": [
+        {
+          "kind": "pin",
+          "at": "new"
+        }
+      ]
+    },
+    {
+      "id": "russia",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "That's almost the size of Russia itself, at {rus_years}. So what happens to every other country?",
+      "events": {
+        "that's": {
+          "word": "That's"
+        },
+        "almost": {
+          "word": "almost"
+        },
+        "russia": {
+          "word": "Russia"
+        },
+        "itself": {
+          "word": "itself"
+        },
+        "so": {
+          "word": "So"
+        },
+        "happens": {
+          "word": "happens"
+        },
+        "other": {
+          "word": "other"
+        },
+        "country": {
+          "word": "country"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Russia",
+        "place": "Russia's outline laid over the forest band",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "russia",
+            "size": "medium"
+          },
+          {
+            "at": "itself",
+            "size": "medium"
+          },
+          {
+            "sec": 2.6,
+            "size": "medium"
+          },
+          {
+            "sec": 3.3,
+            "size": "medium"
+          },
+          {
+            "sec": 3.9,
+            "size": "medium"
+          },
+          {
+            "at": "other",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "that's",
+            "what": "Russia's outline draws over the forest band"
+          },
+          {
+            "at": "almost",
+            "what": "the two shapes pulse side by side"
+          },
+          {
+            "at": "russia",
+            "what": "the Russia sign drops in"
+          },
+          {
+            "at": "itself",
+            "what": "Russia's flag pops up and the camera pulls back"
+          },
+          {
+            "at": "so",
+            "what": "a question mark pops over the map"
+          },
+          {
+            "at": "happens",
+            "what": "the neighbours' borders flicker"
+          },
+          {
+            "at": "other",
+            "what": "the camera pulls back"
+          },
+          {
+            "at": "country",
+            "what": "every border glows once"
+          }
+        ],
+        "things": [
+          "russia outline",
+          "forest band",
+          "russia flag",
+          "russia sign"
+        ],
+        "fig": {
+          "russia": "{rus_years}"
+        }
+      },
+      "sfx": [
+        {
+          "kind": "thud",
+          "at": "border"
+        }
+      ]
+    },
+    {
+      "id": "redraw",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Now rub out every border on Earth and paint the land by what grows there: forest, desert and jungle. Every country you know is gone, even yours.",
+      "events": {
+        "now": {
+          "word": "Now"
+        },
+        "rub": {
+          "word": "rub"
+        },
+        "every": {
+          "word": "every"
+        },
+        "earth": {
+          "word": "Earth"
+        },
+        "paint": {
+          "word": "paint"
+        },
+        "grows": {
+          "word": "grows"
+        },
+        "forest": {
+          "word": "forest"
+        },
+        "desert": {
+          "word": "desert"
+        },
+        "jungle": {
+          "word": "jungle"
+        },
+        "gone": {
+          "word": "gone"
+        },
+        "yours": {
+          "word": "yours"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Redraw",
+        "place": "the whole world map, every border rubbed out, the land repainted",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "earth",
+            "size": "wide"
+          },
+          {
+            "at": "jungle",
+            "size": "wide"
+          },
+          {
+            "sec": 6.6,
+            "size": "wide"
+          },
+          {
+            "at": "yours",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "now",
+            "what": "the camera pulls back to the whole world"
+          },
+          {
+            "at": "rub",
+            "what": "the eraser sweeps across the world"
+          },
+          {
+            "at": "every",
+            "what": "every border fades"
+          },
+          {
+            "at": "earth",
+            "what": "the land turns plain"
+          },
+          {
+            "at": "paint",
+            "what": "a paint roller rolls in"
+          },
+          {
+            "at": "grows",
+            "what": "sprouts pop up across the land"
+          },
+          {
+            "at": "forest",
+            "what": "the north paints dark green"
+          },
+          {
+            "at": "desert",
+            "what": "the Sahara and Arabia paint yellow"
+          },
+          {
+            "at": "jungle",
+            "what": "the Amazon paints bright green"
+          },
+          {
+            "at": "gone",
+            "what": "the last country names fade off the map"
+          },
+          {
+            "at": "yours",
+            "what": "a pin drops with a little you-are-here marker"
+          }
+        ],
+        "things": [
+          "world map",
+          "eraser",
+          "paint roller",
+          "forest",
+          "desert",
+          "jungle"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "paper",
+          "at": "rub"
+        }
+      ]
+    },
+    {
+      "id": "spill",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "The forest becomes one country, from Finland, Sweden and Norway, over the sea to Alaska and Canada.",
+      "events": {
+        "forest": {
+          "word": "forest"
+        },
+        "one": {
+          "word": "one"
+        },
+        "finland": {
+          "word": "Finland"
+        },
+        "sweden": {
+          "word": "Sweden"
+        },
+        "norway": {
+          "word": "Norway"
+        },
+        "sea": {
+          "word": "sea"
+        },
+        "alaska": {
+          "word": "Alaska"
+        },
+        "canada": {
+          "word": "Canada"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Spill",
+        "place": "the top of the world: the forest band from Scandinavia over to Alaska and Canada",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "finland",
+            "size": "close"
+          },
+          {
+            "at": "sea",
+            "size": "wide"
+          },
+          {
+            "at": "canada",
+            "size": "wide"
+          },
+          {
+            "sec": 5.8,
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "forest",
+            "what": "the forest flag is planted, the band glows as one"
+          },
+          {
+            "at": "one",
+            "what": "a crown drops on the flag"
+          },
+          {
+            "at": "finland",
+            "what": "Finland turns forest green, FINLAND writes on"
+          },
+          {
+            "at": "sweden",
+            "what": "Sweden follows"
+          },
+          {
+            "at": "norway",
+            "what": "Norway follows"
+          },
+          {
+            "at": "sea",
+            "what": "the camera swings over the Bering Sea"
+          },
+          {
+            "at": "alaska",
+            "what": "Alaska turns forest green"
+          },
+          {
+            "at": "canada",
+            "what": "Canada's north fills with forest"
+          }
+        ],
+        "things": [
+          "finland",
+          "sweden",
+          "norway",
+          "alaska",
+          "canada",
+          "forest band"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "pin",
+          "at": "alaska"
+        }
+      ]
+    },
+    {
+      "id": "sahara",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "So who gets the desert? The Sahara becomes one country, {sah_years} square kilometres of sand, with no borders inside it.",
+      "events": {
+        "so": {
+          "word": "So"
+        },
+        "who": {
+          "word": "who"
+        },
+        "desert": {
+          "word": "desert"
+        },
+        "sahara": {
+          "word": "Sahara"
+        },
+        "one": {
+          "word": "one"
+        },
+        "square": {
+          "word": "square"
+        },
+        "sand": {
+          "word": "sand"
+        },
+        "borders": {
+          "word": "borders"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Sahara",
+        "place": "North Africa: the Sahara as one block of sand",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "sahara",
+            "size": "medium"
+          },
+          {
+            "at": "sand",
+            "size": "close"
+          },
+          {
+            "sec": 3.3,
+            "size": "medium"
+          },
+          {
+            "sec": 3.9,
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "so",
+            "what": "the camera flies south to Africa"
+          },
+          {
+            "at": "who",
+            "what": "a question mark pops over the desert"
+          },
+          {
+            "at": "desert",
+            "what": "heat shimmer over the sand"
+          },
+          {
+            "at": "sahara",
+            "what": "SAHARA writes on, the sand glows"
+          },
+          {
+            "at": "one",
+            "what": "a desert flag is planted"
+          },
+          {
+            "at": "square",
+            "what": "the sign drops in with the figure"
+          },
+          {
+            "at": "sand",
+            "what": "dunes roll across the block"
+          },
+          {
+            "at": "borders",
+            "what": "old border lines blow away like sand"
+          }
+        ],
+        "things": [
+          "sahara",
+          "desert flag",
+          "dunes",
+          "area sign",
+          "question mark"
+        ],
+        "fig": {
+          "sahara": "{sah_years}"
+        }
+      },
+      "sfx": [
+        {
+          "kind": "pin",
+          "at": "one"
+        }
+      ]
+    },
+    {
+      "id": "china",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "That's nearly as big as all of China, at {chn_years}: the biggest hot desert on Earth.",
+      "events": {
+        "that's": {
+          "word": "That's"
+        },
+        "nearly": {
+          "word": "nearly"
+        },
+        "big": {
+          "word": "big"
+        },
+        "china": {
+          "word": "China"
+        },
+        "biggest": {
+          "word": "biggest"
+        },
+        "hot": {
+          "word": "hot"
+        },
+        "earth": {
+          "word": "Earth"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "China",
+        "place": "China's real outline lifted and laid beside the Sahara",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "china",
+            "size": "medium"
+          },
+          {
+            "at": "hot",
+            "size": "close"
+          },
+          {
+            "at": "earth",
+            "size": "medium"
+          },
+          {
+            "sec": 2.2,
+            "size": "medium"
+          },
+          {
+            "sec": 2.9,
+            "size": "medium"
+          },
+          {
+            "sec": 3.5,
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "that's",
+            "what": "China's outline slides in beside the Sahara"
+          },
+          {
+            "at": "nearly",
+            "what": "the two shapes line up"
+          },
+          {
+            "at": "big",
+            "what": "China's flag fills it"
+          },
+          {
+            "at": "china",
+            "what": "the China sign drops in"
+          },
+          {
+            "at": "biggest",
+            "what": "the Sahara's sand glows hot orange"
+          },
+          {
+            "at": "hot",
+            "what": "heat shimmer rises off it"
+          },
+          {
+            "at": "earth",
+            "what": "the camera pulls back over Africa"
+          }
+        ],
+        "things": [
+          "china outline",
+          "sahara",
+          "china flag",
+          "china sign"
+        ],
+        "fig": {
+          "china": "{chn_years}"
+        }
+      },
+      "sfx": [
+        {
+          "kind": "thud",
+          "at": "nearly"
+        }
+      ]
+    },
+    {
+      "id": "nile",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Its neighbours shrink: Egypt, Libya and Algeria become thin green strips along the coast and the Nile.",
+      "events": {
+        "neighbours": {
+          "word": "neighbours"
+        },
+        "shrink": {
+          "word": "shrink"
+        },
+        "egypt": {
+          "word": "Egypt"
+        },
+        "libya": {
+          "word": "Libya"
+        },
+        "algeria": {
+          "word": "Algeria"
+        },
+        "thin": {
+          "word": "thin"
+        },
+        "coast": {
+          "word": "coast"
+        },
+        "nile": {
+          "word": "Nile"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Nile",
+        "place": "North Africa's coast and the Nile valley, squeezed by the sand",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "egypt",
+            "size": "close"
+          },
+          {
+            "at": "coast",
+            "size": "medium"
+          },
+          {
+            "at": "nile",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "neighbours",
+            "what": "the countries round the Sahara light up"
+          },
+          {
+            "at": "shrink",
+            "what": "the sand pushes north over them"
+          },
+          {
+            "at": "egypt",
+            "what": "Egypt shrinks to its Nile valley, EGYPT writes on"
+          },
+          {
+            "at": "libya",
+            "what": "Libya shrinks to its coast"
+          },
+          {
+            "at": "algeria",
+            "what": "Algeria shrinks to its coast"
+          },
+          {
+            "at": "thin",
+            "what": "the thin green strips glow"
+          },
+          {
+            "at": "coast",
+            "what": "waves lap the Mediterranean coast"
+          },
+          {
+            "at": "nile",
+            "what": "the Nile draws in, a felucca sails down it"
+          }
+        ],
+        "things": [
+          "egypt",
+          "libya",
+          "algeria",
+          "nile",
+          "mediterranean coast",
+          "felucca"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "pin",
+          "at": "egypt"
+        }
+      ]
+    },
+    {
+      "id": "amazon",
+      "scene": "directed",
+      "role": "turn",
+      "speaker": "narrator",
+      "say": "And the Amazon rainforest, {ama_years} square kilometres, breaks away as a country of its own, spilling from Brazil into Peru and Colombia.",
+      "events": {
+        "and": {
+          "word": "And"
+        },
+        "amazon": {
+          "word": "Amazon"
+        },
+        "rainforest": {
+          "word": "rainforest"
+        },
+        "square": {
+          "word": "square"
+        },
+        "breaks": {
+          "word": "breaks"
+        },
+        "own": {
+          "word": "own"
+        },
+        "brazil": {
+          "word": "Brazil"
+        },
+        "peru": {
+          "word": "Peru"
+        },
+        "colombia": {
+          "word": "Colombia"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Amazon",
+        "place": "South America: the Amazon rainforest painted bright green across Brazil, Peru and Colombia",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "rainforest",
+            "size": "medium"
+          },
+          {
+            "sec": 1.9,
+            "size": "medium"
+          },
+          {
+            "sec": 2.5,
+            "size": "medium"
+          },
+          {
+            "at": "breaks",
+            "size": "close"
+          },
+          {
+            "at": "colombia",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "and",
+            "what": "the camera crosses the Atlantic to South America"
+          },
+          {
+            "at": "amazon",
+            "what": "the Amazon river draws in"
+          },
+          {
+            "at": "rainforest",
+            "what": "the rainforest paints bright green"
+          },
+          {
+            "at": "square",
+            "what": "the sign drops in with the figure"
+          },
+          {
+            "at": "breaks",
+            "what": "a crack runs round the rainforest and it lifts"
+          },
+          {
+            "at": "own",
+            "what": "a jungle flag pops up"
+          },
+          {
+            "at": "brazil",
+            "what": "BRAZIL glows under it"
+          },
+          {
+            "at": "peru",
+            "what": "PERU glows"
+          },
+          {
+            "at": "colombia",
+            "what": "COLOMBIA glows"
+          }
+        ],
+        "things": [
+          "amazon",
+          "river",
+          "jungle flag",
+          "area sign",
+          "brazil",
+          "peru",
+          "colombia"
+        ],
+        "fig": {
+          "amazon": "{ama_years}"
+        }
+      },
+      "sfx": [
+        {
+          "kind": "thud",
+          "at": "breaks"
+        }
+      ]
+    },
+    {
+      "id": "payoff",
+      "scene": "directed",
+      "role": "payoff",
+      "speaker": "narrator",
+      "say": "But the forest still wins: one country covering {fact2} of all the land on Earth.",
+      "events": {
+        "but": {
+          "word": "But"
+        },
+        "forest": {
+          "word": "forest"
+        },
+        "wins": {
+          "word": "wins"
+        },
+        "one": {
+          "word": "one"
+        },
+        "land": {
+          "word": "land"
+        },
+        "earth": {
+          "word": "Earth"
+        },
+        "covering": {
+          "word": "covering"
+        },
+        "all": {
+          "word": "all"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Payoff",
+        "place": "the whole world map, the northern forest glowing across the top",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "wins",
+            "size": "medium"
+          },
+          {
+            "at": "earth",
+            "size": "wide"
+          },
+          {
+            "sec": 3.3,
+            "size": "medium"
+          },
+          {
+            "sec": 4.0,
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "but",
+            "what": "the camera pulls back to the whole world"
+          },
+          {
+            "at": "forest",
+            "what": "the northern forest glows across the top"
+          },
+          {
+            "at": "wins",
+            "what": "a crown drops onto the forest flag"
+          },
+          {
+            "at": "one",
+            "what": "the sign drops in with the share"
+          },
+          {
+            "at": "covering",
+            "what": "the share sign starts counting"
+          },
+          {
+            "at": "all",
+            "what": "the other land dims"
+          },
+          {
+            "at": "land",
+            "what": "all the land lights faintly"
+          },
+          {
+            "at": "earth",
+            "what": "the forest pulses against the rest"
+          }
+        ],
+        "things": [
+          "world map",
+          "forest band",
+          "crown",
+          "share sign"
+        ],
+        "fig": {
+          "share": "{fact2}"
+        }
+      },
+      "sfx": [
+        {
+          "kind": "chime",
+          "at": "one"
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "scene": "directed",
+      "role": "loop",
+      "speaker": "narrator",
+      "say": "Forest or desert: which would you live in, if Russia's borders followed its forest?",
+      "events": {
+        "forest": {
+          "word": "Forest"
+        },
+        "desert": {
+          "word": "desert"
+        },
+        "which": {
+          "word": "which"
+        },
+        "live": {
+          "word": "live"
+        },
+        "russia's": {
+          "word": "Russia's"
+        },
+        "followed": {
+          "word": "followed"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Loop",
+        "place": "back on Russia, the forest and the Sahara flags side by side, then Russia as at the start",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "which",
+            "size": "wide"
+          },
+          {
+            "at": "russia's",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "forest",
+            "what": "the forest flag waves"
+          },
+          {
+            "at": "desert",
+            "what": "the desert flag waves"
+          },
+          {
+            "at": "which",
+            "what": "a question mark pops between them"
+          },
+          {
+            "at": "live",
+            "what": "a little house pops up"
+          },
+          {
+            "at": "russia's",
+            "what": "the camera settles on Russia"
+          },
+          {
+            "at": "followed",
+            "what": "Russia's border traces again, as at the start"
+          }
+        ],
+        "things": [
+          "forest flag",
+          "desert flag",
+          "question mark",
+          "russia"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "paper",
+          "at": "which"
+        }
+      ]
+    }
+  ]
+}
