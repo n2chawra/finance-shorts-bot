@@ -39,11 +39,11 @@ const SHOTS: Record<string, Shot> = {
   hook: { a: [44, 46, 66], la: [0, 18, 0], b: [60, 50, 92], lb: [0, 16, 0], fov: 40, track: true },
   aftercloud: { a: [-190, -40, 230], la: [0, -90, 0], b: [-150, -30, 250], lb: [10, -100, 0], fov: 48 },
   fall: { a: [160, 120, 260], la: [20, -230, 40], b: [190, 110, 230], lb: [30, -240, 50], fov: 46 },
-  nozzles: { a: [9, -12, 13], la: [0, -4, 0], b: [12, -11, 9], lb: [0, -4, 0], fov: 48, track: true },
-  lift: { a: [80, 12, 120], la: [0, 30, 0], b: [84, 12, 118], fov: 40 },
-  climb: { a: [80, -25, 120], la: [0, 25, 0], b: [100, -10, 90], lb: [0, 30, 0], fov: 40, track: true },
-  side: { a: [0, 40, 120], la: [0, 22, 0], b: [-16, 40, 112], lb: [0, 22, 0], fov: 40, track: true },
-  joint: { a: [13, 5, 13], la: [4, 6, 0], b: [26, 12, 34], lb: [2, 14, 0], fov: 42, track: true },
+  nozzles: { a: [17, -3, 21], la: [0, -2, 0], b: [20, -2, 16], lb: [0, -2, 0], fov: 42, track: true },
+  lift: { a: [95, 30, 110], la: [0, 26, 0], b: [100, 34, 104], fov: 42 },
+  climb: { a: [85, 30, 100], la: [0, 24, 0], b: [100, 36, 80], lb: [0, 26, 0], fov: 42, track: true },
+  side: { a: [0, 30, 100], la: [0, 22, 0], b: [-14, 30, 94], lb: [0, 22, 0], fov: 42, track: true },
+  joint: { a: [22, 10, 30], la: [3, 10, 0], b: [36, 18, 52], lb: [2, 16, 0], fov: 42, track: true },
   farbelow: { a: [180, -260, 250], la: [0, 0, 0], b: [170, -255, 240], lb: [0, 5, 0], fov: 32 },
   // pad (metres, the rocket's base at PAD_Y)
   padwide: { a: [95, 20, 130], la: [0, 30, 0], b: [84, 18, 118], lb: [0, 30, 0], fov: 42 },
@@ -72,6 +72,7 @@ const SHOTS: Record<string, Shot> = {
   raceup: { a: [0, 90, 260], la: [10, 120, 0], b: [0, 130, 280], lb: [30, 160, 0], fov: 46 },
   // swamp
   swamp: { a: [7, 4.2, 19], la: [2, 0.6, 3], b: [4.2, 2.4, 9.5], lb: [2.3, 0.4, 3.2], fov: 44 },
+  aerial: { a: [24, 22, 46], la: [0, 6, -10], b: [16, 18, 40], lb: [0, 4, -12], fov: 50 },
   table: { a: [2.4, 2.0, 2.8], la: [-0.2, 1.2, 0], b: [1.7, 1.75, 2.1], lb: [0, 1.25, 0], fov: 42 },
 };
 
@@ -150,7 +151,7 @@ const Scene3D: React.FC<SceneProps> = (p) => {
   let keys = camKeys();
   // the liftoff shot looks up after the rising rocket
   if (P.shot === "liftoff" || P.shot === "lift") {
-    const rise = phase === "pad" ? (fly === "lift" ? 6 * lifting * lifting : 0) : altAt(T);
+    const rise = phase === "pad" ? (fly === "lift" ? 6 * lifting * lifting : 0) : 0;
     keys = keys.map((k) => ({ ...k, look: [k.look[0], k.look[1] + Math.min(rise, 160), k.look[2]] as V3 }));
   }
   const shakeK = (fly === "break" || fly === "late") && sep > 0 ? Math.max(0, 1 - (t - breakF) / 24) * 0.8 : swing > 0 && swing < 1 ? 0.15 : 0;
@@ -190,7 +191,7 @@ const Scene3D: React.FC<SceneProps> = (p) => {
 
   return (
     <DisasterStage look="nightGrid" floor={false} dof={0} shadowBox={phase === "bay" ? 6 : phase === "hall" || phase === "swamp" ? 30 : 120} light={phase === "bay" ? 0.5 : 0.9}
-      backdrop={backdrop} fog={fog} vignette={0.45} bloom={phase === "bay" ? 0.8 : 0.6}
+      backdrop={backdrop} fog={fog} vignette={0.45} bloom={phase === "bay" ? 0.8 : phase === "sky" ? 0.3 : 0.6}
       overlay={
         <Overlay text={tagText}>
           {P.caption === "date" && <MonoCaption t={t} at={-60} text={`KOUROU · FRENCH GUIANA · JUNE ${fig("year")}`} top={104} size={34} />}
@@ -251,6 +252,7 @@ const Scene3D: React.FC<SceneProps> = (p) => {
       {phase === "hall" && <Hall f={f} move={on(P.moveAt, 70)} settled={P.settled && on(P.moveAt, 50) > 0.5} pair={P.pairRings} stamp={on(P.stampAt, 6)} />}
       {phase === "twin" && <TwinWorld P={P} t={t} f={f} e={e} on={on} u={u} K={K} />}
       {phase === "swamp" && <Swamp f={f} team={on(P.teamAt, 40)} found={on(P.foundAt, 14)} table={P.shot === "table"} chip={on(P.chipAt, 12)} plug={on(P.plugAt, 14)} read={on(P.readAt, 40)} />}
+      {phase === "swamp" && P.shot === "aerial" && <BurningRain t={t} area={on(P.areaAt, 30)} gold={on(P.goldAt, 12)} />}
       {outdoor && null}
     </DisasterStage>
   );
@@ -287,7 +289,9 @@ const SkyWorld: React.FC<{ P: Params; t: number; f: number; e: (n?: string) => n
         <Ground area={area} />
         {/* the exhaust trail standing over the coast, from the pad up to the rocket (or the break-up) */}
         {Array.from({ length: 30 }, (_, i) => {
-          const Ti = ((gone ? 37.4 : T) * i) / 29;
+          const top = gone ? 37.4 : T - 4;
+          if (top < 6) return null;
+          const Ti = (top * i) / 29;
           if (Ti < 0.6) return null;
           const s = 18 + Ti * 2.2;
           return <mesh key={i} position={[driftAt(Ti) + Math.sin(i * 1.7) * 6, altAt(Ti), Math.cos(i * 1.3) * 6]} scale={[s, s * 1.6, s]}><sphereGeometry args={[1, 12, 10]} /><meshStandardMaterial color="#eeebe4" transparent opacity={0.75} depthWrite={false} roughness={1} /></mesh>;
@@ -310,11 +314,11 @@ const SkyWorld: React.FC<{ P: Params; t: number; f: number; e: (n?: string) => n
       ) : null)}
       {!gone && !lowShot && (
         <group rotation={[0, 0, -pitch]}>
-          <Ariane5 f={f} flame={flame} swing={Math.max(swing, mainSwing * 0.8)} sep={sep} wiggle={wiggle} strain={on(P.strainAt, 10)}
+          <Ariane5 f={f} flame={flame * (P.shot === "nozzles" || P.shot === "joint" ? 0.45 : 0.8)} swing={Math.max(swing, mainSwing * 0.8)} sep={sep} wiggle={wiggle} strain={on(P.strainAt, 10)}
             ring={P.offAt ? 1 - on(P.offAt, 12) : 0} green={P.offAt ? on(P.offAt, 12) : 0} />
           {/* exhaust trail below */}
-          {flame > 0.1 && Array.from({ length: 18 }, (_, i) => {
-            const d = 30 + i * 22 + ((f * 6) % 22);
+          {flame > 0.1 && P.shot !== "nozzles" && Array.from({ length: 18 }, (_, i) => {
+            const d = 45 + i * 22 + ((f * 6) % 22);
             const s = 4 + d * 0.06;
             return <mesh key={i} position={[(i % 3 - 1) * 2, -d, (i % 2) * 2]} scale={[s, s * 1.4, s]}><sphereGeometry args={[1, 10, 8]} /><meshStandardMaterial color="#f2efe8" transparent opacity={0.45 * (1 - i / 18)} depthWrite={false} roughness={1} /></mesh>;
           })}
@@ -390,6 +394,31 @@ const TwinWorld: React.FC<{ P: Params; t: number; f: number; e: (n?: string) => 
     </group>
   );
 };
+
+// ---------------------------------------------------------------- burning pieces falling into the mangroves
+const BurningRain: React.FC<{ t: number; area: number; gold: number }> = ({ t, area, gold }) => (
+  <group>
+    {Array.from({ length: 14 }, (_, i) => {
+      const x0 = -40 + 80 * ((i * 0.618) % 1), z0 = -45 + 40 * ((i * 0.377) % 1);
+      const u = ((t * 0.006 + i * 0.137) % 1);
+      const y = 70 - 66 * u, x = x0 + 10 * u, z = z0;
+      const isGold = gold > 0.05 && i < 4;
+      return (
+        <group key={i}>
+          <mesh position={[x, y, z]} rotation={[t * 0.05 + i, i, t * 0.03]}><boxGeometry args={[1.6, 0.3, 1]} /><meshStandardMaterial color={isGold ? "#c9962e" : "#3a3633"} metalness={0.6} roughness={0.4} emissive={isGold ? "#c08020" : "#ff6a1a"} emissiveIntensity={isGold ? 1.2 : 2} /></mesh>
+          <mesh position={[x, y, z]} material={glow(isGold ? "#ffd27a" : "#ff8a2a", 0.9)}><sphereGeometry args={[0.9, 10, 8]} /></mesh>
+          {Array.from({ length: 7 }, (_, j) => {
+            const uj = Math.max(0, u - j * 0.03);
+            return <mesh key={j} position={[x0 + 10 * uj, 70 - 66 * uj + 1, z]} scale={0.8 + j * 0.5}><sphereGeometry args={[1, 8, 6]} /><meshStandardMaterial color={j < 2 ? "#ffb060" : "#4a4744"} emissive={j < 2 ? "#ff7a1a" : "#000000"} emissiveIntensity={j < 2 ? 1.5 : 0} transparent opacity={0.7 * (1 - j / 7)} depthWrite={false} roughness={1} /></mesh>;
+          })}
+        </group>
+      );
+    })}
+    {area > 0.02 && <mesh position={[0, 0.2, -25]} rotation={[-Math.PI / 2, 0, 0]} material={glow(RED, 0.9)}><ringGeometry args={[44, 46, 64, 1, 0, Math.PI * 2 * area]} /></mesh>}
+    {area > 0.02 && <mesh position={[0, 0.15, -25]} rotation={[-Math.PI / 2, 0, 0]} material={glow(RED, 0.15)}><circleGeometry args={[45, 48, 0, Math.PI * 2 * area]} /></mesh>}
+    {Array.from({ length: 6 }, (_, i) => <mesh key={`s${i}`} position={[-30 + i * 12, 4 + ((t * 0.3 + i * 20) % 30), -30 + (i % 3) * 8]} scale={3 + ((t * 0.1 + i * 7) % 6)}><sphereGeometry args={[1, 10, 8]} /><meshStandardMaterial color="#5e5b57" transparent opacity={0.45} depthWrite={false} roughness={1} /></mesh>)}
+  </group>
+);
 
 // ---------------------------------------------------------------- small pieces
 const PadSmoke: React.FC<{ f: number; k: number }> = ({ f, k }) => k <= 0.02 ? null : (

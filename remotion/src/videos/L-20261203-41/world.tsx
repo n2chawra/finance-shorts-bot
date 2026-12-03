@@ -542,7 +542,7 @@ export const Hall: React.FC<{ f: number; move?: number; settled?: boolean; pair?
   const bx = -6 + 10 * k, by = 1.6 + 3.2 * Math.sin(Math.PI * k) + (settled ? 0 : 0) + (k > 0.98 ? 0 : 0), bz = 0;
   const ring = (x: number) => (
     <group position={[x, 0, 0]}>
-      <mesh position={[0, 1.2, 0]}><cylinderGeometry args={[2.7, 2.7, 1.7, 64, 1, true, Math.PI * 0.25, Math.PI * 1.5]} /><meshStandardMaterial color="#c9ccd0" roughness={0.35} metalness={0.6} side={DOUBLE} /></mesh>
+      <mesh position={[0, 1.2, 0]}><cylinderGeometry args={[2.7, 2.7, 1.7, 64, 1, true, Math.PI * 0.45, Math.PI * 1.1]} /><meshStandardMaterial color="#c9ccd0" roughness={0.35} metalness={0.6} side={DOUBLE} /></mesh>
       <mesh position={[0, 0.3, 0]}><cylinderGeometry args={[2.8, 2.8, 0.6, 48]} /><meshStandardMaterial color="#3b4045" roughness={0.6} metalness={0.5} /></mesh>
       <mesh position={[0, 0.65, -1.8]}><boxGeometry args={[3, 0.08, 1]} /><meshStandardMaterial color="#6b7176" metalness={0.7} roughness={0.4} /></mesh>
     </group>
@@ -552,7 +552,7 @@ export const Hall: React.FC<{ f: number; move?: number; settled?: boolean; pair?
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[80, 60]} /><meshStandardMaterial color="#7d837f" roughness={0.35} metalness={0.1} /></mesh>
       <mesh position={[0, 9, -14]}><planeGeometry args={[80, 18]} /><meshStandardMaterial color="#5f6a73" roughness={0.8} /></mesh>
       {Array.from({ length: 8 }, (_, i) => <mesh key={i} position={[-28 + i * 8, 17.5, -6]} material={glow("#f6f8ff", 0.9)}><boxGeometry args={[5, 0.2, 0.6]} /></mesh>)}
-      <mesh position={[-14, 7, -13.9]}><planeGeometry args={[9, 5.6]} /><meshStandardMaterial map={boardTex()} emissive="#ffffff" emissiveMap={boardTex()} emissiveIntensity={0.6} roughness={0.6} /></mesh>
+      <mesh position={[-6, 6.5, -13.9]}><planeGeometry args={[9, 5.6]} /><meshStandardMaterial map={boardTex()} emissive="#ffffff" emissiveMap={boardTex()} emissiveIntensity={0.6} roughness={0.6} /></mesh>
       {/* the crate */}
       <group position={[-6, 0, 0]}>
         <mesh position={[0, 0.7, 0]} {...sh}><boxGeometry args={[2.6, 1.4, 1.8]} /><meshStandardMaterial color="#6f6a55" roughness={0.85} /></mesh>
@@ -571,7 +571,7 @@ export const Hall: React.FC<{ f: number; move?: number; settled?: boolean; pair?
       {pair && ring(-10)}
       {pair && <group position={[-10, 1.0, -1.8]}><mesh {...sh}><boxGeometry args={[1.2, 0.7, 0.8]} /><meshStandardMaterial color="#3d4246" roughness={0.35} metalness={0.75} /></mesh><mesh position={[0.35, 0.2, 0.402]} material={glow("#39ff9a", 0.95)}><circleGeometry args={[0.04, 12]} /></mesh></group>}
       {/* technicians in white clean-room suits */}
-      {[[-7.5, 0, 1.6, 0.8], [-4.6, 0, 1.9, -0.4], [5.8, 0, 1.4, -0.9]].map(([x, y, z, yaw], i) => <Tech key={i} at={[x!, y!, z!]} yaw={yaw!} f={f + i * 30} />)}
+      {[[-8.6, 0, -0.8, 0.9], [-3.6, 0, 1.9, -0.4], [6.4, 0, 1.6, -0.9]].map(([x, y, z, yaw], i) => <Tech key={i} at={[x!, y!, z!]} yaw={yaw!} f={f + i * 30} />)}
     </group>
   );
 };

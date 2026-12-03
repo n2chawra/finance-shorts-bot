@@ -229,5 +229,33 @@
       "note: 30 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
       "note: the promise starts at 30.1 s; by 30 s, or viewers leave before they know why to stay"
     ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-03T06:10:11.339862+00:00",
+    "finishedAt": "2026-12-03T06:10:11.339862+00:00",
+    "notes": [
+      "[script] hook-alt 15.0-23.4 s (stills 15 s, 20 s): empty blue sky with only a grey smoke blob at the top edge (20 s adds the altitude box). The planned place, the mangrove coast with burning pieces falling, never shows, and this is inside the first 20 s. Frame the coast and swamp from low, with pieces trailing fire into it and the 12 km2 figure on a map tag in the place.",
+      "[script] s-nozzle 112.6-121.3 s (still 120 s): the camera sits inside the white exhaust cloud, so the frame is washed-out grey-white and you cannot see the nozzles or the actuators. This repeats lesson 5 (pale 3D). Keep the camera under the nozzles, clear of the plume (as the 115 s still does), and show each nozzle swivelling on 'this way, that way'.",
+      "[script] f-lift and f-climb 299.2-311.6 s (stills 300 s, 305 s): the rocket is buried in a white smoke dome. At 300 s only the nose tip shows over 'Ariane Five rises off the pad, clean'; at 305 s there is no rocket at all behind the status panel. Pull back or move off-axis so the whole rocket climbs clear of its plume, big in frame, with the coast below.",
+      "[script] f-swing, f-veer and f-loads 345.8-359.6 s (stills 350 s, 355 s): the failure moment is a white-out. The nozzles barely show through fog at 350 s, and at 355 s the frame is a pale white hull with nothing readable, so you see no swing, no pitch-over and no booster tearing from the main stage. This repeats lessons 5 and 7 (the failure is the hero shot): key-lit rocket against the sky, the nozzles slamming over, the rocket pitching side-on, then the booster joint going amber to red and tearing.",
+      "[script] f-rain 374.7-383.7 s (stills 375 s, 380 s): grey fog with a column of grey balls and scattered grey spheres. There is no mangrove, savanna, coast or burning debris, so the picture does not tell the line ('Burning pieces rain down over 12 km2 of mangrove swamp'). These are grey-ball particles, not kit pieces (rule 12). Use the swamp set from f-search (385 s) seen from above, with fiery debris trails arcing into the trees.",
+      "[minor] narrator is af_bella, while channel.json voices.longNarrators is only bm_lewis. The long-video rotation in generator/run.py ignores the channel's narrator list (am_michael and af_heart also slipped through on earlier long videos): for the improver.",
+      "[minor] 145 s i-hall: a crew figure stands in front of the crate label, so 'ARIANE 4' reads 'A..E 4'.",
+      "[minor] 150 s i-why: the Ariane 4 flights board sits behind the '3D reconstruction' tag at the top left, and the box settling into the ring is hidden behind the ring wall.",
+      "[minor] 205 s b-bh: 'BH · HORIZONTAL BIAS' runs into its bar meter, and a ghost 'THE BOX' chapter title shows behind the rows.",
+      "[minor] craft notes: four medium openings in a row from i-common; 30 s without a close-up.",
+      "[minor] thumbnails: A (pick) is readable small and promises the title's number; I would click A, which agrees with Studio's pick. The white disc clouds on the ground read as spots."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-03T06:11:32.524002+00:00",
+    "finishedAt": "2026-12-03T06:11:32.524002+00:00",
+    "notes": [
+      "9 figures computed from inputs; 9 cross-checked against closed-form formulas."
+    ]
   }
 ]

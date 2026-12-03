@@ -54,13 +54,13 @@ const Console: React.FC<SceneProps> = (p) => {
           const isBH = i === 2, lit = isBH ? ramp(t, at(1), 8) : 0;
           return (
             <g key={r} opacity={ramp(t, at(0) + i * 4, 8)}>
-              <rect x={220} y={240 + i * 120} width={900} height={92} rx={8} fill={isBH && lit > 0 ? "rgba(255,176,0,0.18)" : "rgba(57,255,154,0.06)"} stroke={isBH && lit > 0 ? AMBER : PHOS} strokeWidth={isBH ? 6 : 3} />
-              <text x={250} y={302 + i * 120} fontFamily={MONO} fontWeight={700} fontSize={isBH ? 50 : 42} fill={isBH && lit > 0 ? AMBER : INK}>{r}</text>
-              {Array.from({ length: 8 }, (_, j) => <rect key={j} x={830 + j * 34} y={268 + i * 120} width={22} height={36} fill={PHOS} opacity={0.2 + 0.6 * Math.abs(Math.sin(t * 0.11 + i * 1.7 + j))} />)}
+              <rect x={220} y={300 + i * 112} width={1000} height={88} rx={8} fill={isBH && lit > 0 ? "rgba(255,176,0,0.18)" : "rgba(57,255,154,0.06)"} stroke={isBH && lit > 0 ? AMBER : PHOS} strokeWidth={isBH ? 6 : 3} />
+              <text x={250} y={358 + i * 112} fontFamily={MONO} fontWeight={700} fontSize={isBH ? 46 : 40} fill={isBH && lit > 0 ? AMBER : INK}>{r}</text>
+              {Array.from({ length: 5 }, (_, j) => <rect key={j} x={1020 + j * 36} y={326 + i * 112} width={22} height={36} fill={PHOS} opacity={0.2 + 0.6 * Math.abs(Math.sin(t * 0.11 + i * 1.7 + j))} />)}
             </g>
           );
         })}
-        <PLine x1={1120} y1={526} x2={1330} y2={526} k={ramp(t, at(2), 12)} color={AMBER} />
+        <PLine x1={1220} y1={568} x2={1340} y2={568} k={ramp(t, at(2), 12)} color={AMBER} />
         <g transform="translate(1440 560)" opacity={ramp(t, at(2), 10)}>
           <path d="M -30 120 L -30 -110 Q 0 -190 30 -110 L 30 120 Z" fill="#d9ffe8" stroke={PHOS} strokeWidth={5} />
           <path d="M -30 120 L -60 170 L -30 150 Z M 30 120 L 60 170 L 30 150 Z" fill={PHOS} />
