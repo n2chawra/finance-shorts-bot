@@ -102,7 +102,7 @@ const Layer: React.FC<{ c: Ctx; l: Any }> = ({ c, l }) => {
         drawAt={ev(l.drawAt, 6)} drawLen={n(l.drawLen, 40)} figAt={l.figure ? ev(l.countAt, 46) : undefined} plate={l.plate !== false} t={t} end={end} w={w} h={h} />;
     case "timeline":
       return <Timeline marks={list(l.marks).map((mk, i) => ({ year: typeof mk.year === "number" ? mk.year : s(mk.year), label: s(mk.label), at: ev(mk.at, 6 + i * 30),
-        src: typeof mk.src === "string" ? mk.src : undefined } as YearMark))} t={t} end={end} w={w} h={h} />;
+        src: typeof mk.src === "string" ? mk.src : undefined } as YearMark))} t={t} end={end} w={w} h={h} y={typeof l.y === "number" ? l.y : undefined} />;
     case "split": {
       const side = (v: unknown): Side => {
         const o = (v && typeof v === "object" ? v : {}) as Any;
