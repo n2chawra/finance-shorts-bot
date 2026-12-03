@@ -1,0 +1,706 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 71354,
+ "story": "promo_how_it_works",
+ "shape": "the-slow-stretch",
+ "currency": "USD",
+ "style": {
+  "recipe": "night-grid",
+  "palette": "ember",
+  "genre": "brace",
+  "key": "E",
+  "bpm": 72
+ },
+ "arms": {
+  "length": "30-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "secret",
+ "cta": "The glue, or the weight that never let up: which mattered more? Comment",
+ "feed_id": "2026-12-03-big-dig-epoxy-creep",
+ "facts": [
+  {
+   "label": "Tons of concrete and hardware that fell (about)",
+   "value": 26,
+   "unit": "count",
+   "as_of": "2007-07-10",
+   "source": "NTSB",
+   "url": "https://www.ntsb.gov/investigations/Pages/HWY06MH024.aspx",
+   "fixed": true
+  },
+  {
+   "label": "Anchors that pulled out of the tunnel roof",
+   "value": 20,
+   "unit": "count",
+   "as_of": "2007-07-10",
+   "source": "CBS News",
+   "url": "https://www.cbsnews.com/news/probe-blames-epoxy-for-big-dig-collapse",
+   "fixed": true
+  },
+  {
+   "label": "Weight of each ceiling panel, in pounds",
+   "value": 4600,
+   "unit": "count",
+   "as_of": "2007-07-10",
+   "source": "CBS News",
+   "url": "https://www.cbsnews.com/news/probe-blames-epoxy-for-big-dig-collapse",
+   "fixed": true
+  },
+  {
+   "label": "People killed",
+   "value": 1,
+   "unit": "count",
+   "as_of": "2007-07-10",
+   "source": "NTSB",
+   "url": "https://www.ntsb.gov/investigations/Pages/HWY06MH024.aspx",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "narrator": "bm_lewis",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "payoff",
+  "sec": 1.2,
+  "words": "Held up by *glue*",
+  "tag": "Big Dig",
+  "angle": "reveal",
+  "pattern": "the niche's Big Dig covers show the fallen concrete in the tunnel under bold words; ours shows our 3D slabs across the lanes under the open ceiling, under four words"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "Big Dig's ceiling hung on glue. {fact4} person died.",
+   "events": {
+    "Big": {
+     "word": "Big"
+    },
+    "Dig's": {
+     "word": "Dig's"
+    },
+    "ceiling": {
+     "word": "ceiling"
+    },
+    "hung": {
+     "word": "hung"
+    },
+    "glue": {
+     "word": "glue"
+    },
+    "person": {
+     "word": "person"
+    },
+    "died": {
+     "word": "died"
+    }
+   },
+   "params": {
+    "component": "Tunnel",
+    "mode": "hook",
+    "place": "inside Boston's Big Dig connector tunnel at night, cars driving under a long ceiling of concrete panels",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "ceiling",
+      "size": "wide"
+     },
+     {
+      "at": "glue",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Big",
+      "what": "night traffic, drivers at the wheel, streams under the hanging ceiling panels, the date caption and the reconstruction tag on screen"
+     },
+     {
+      "at": "Dig's",
+      "what": "BIG DIG · I-NINETY CONNECTOR types on"
+     },
+     {
+      "at": "ceiling",
+      "what": "pull back down the long tunnel, the ceiling running into the distance"
+     },
+     {
+      "at": "glue",
+      "what": "push up to one glued bolt in the roof, an amber ring of glue round it, GLUED pinned on it"
+     },
+     {
+      "at": "person",
+      "what": "the KILLED plate lands with its figure"
+     },
+     {
+      "at": "died",
+      "what": "the KILLED plate settles; the camera holds on the glued bolt in the roof"
+     }
+    ],
+    "things": [
+     "tunnel",
+     "ceiling panels",
+     "cars with headlights",
+     "drivers in the night traffic",
+     "roof bolts",
+     "amber glue ring",
+     "KILLED plate",
+     "date caption"
+    ],
+    "fig": {
+     "killed": "{fact4}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "panel",
+   "role": "promise",
+   "say": "Its ceiling was made of concrete panels, each one weighing {fact3} pounds.",
+   "events": {
+    "ceiling": {
+     "word": "ceiling"
+    },
+    "concrete": {
+     "word": "concrete"
+    },
+    "panels": {
+     "word": "panels"
+    },
+    "each": {
+     "word": "each"
+    },
+    "weighing": {
+     "word": "weighing"
+    }
+   },
+   "params": {
+    "component": "Tunnel",
+    "mode": "panel",
+    "place": "under the tunnel's suspended ceiling, one concrete panel hanging over the traffic",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "each",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ceiling",
+      "what": "the camera rises toward the ceiling over passing cars"
+     },
+     {
+      "at": "concrete",
+      "what": "the panels' concrete edges catch the tunnel light"
+     },
+     {
+      "at": "panels",
+      "what": "one panel outlined in amber"
+     },
+     {
+      "at": "each",
+      "what": "push in on that panel, the WEIGHT plate on it"
+     },
+     {
+      "at": "weighing",
+      "what": "the plate counts up to its figure"
+     }
+    ],
+    "things": [
+     "suspended ceiling",
+     "concrete panel",
+     "passing cars",
+     "WEIGHT plate"
+    ],
+    "fig": {
+     "lb": "{fact3}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "hang",
+   "role": "build",
+   "say": "Steel rods hung them from bolts, glued into holes in the concrete roof.",
+   "events": {
+    "Steel": {
+     "word": "Steel"
+    },
+    "rods": {
+     "word": "rods"
+    },
+    "hung": {
+     "word": "hung"
+    },
+    "bolts": {
+     "word": "bolts"
+    },
+    "glued": {
+     "word": "glued"
+    },
+    "holes": {
+     "word": "holes"
+    },
+    "roof": {
+     "word": "roof"
+    }
+   },
+   "params": {
+    "component": "Tunnel",
+    "mode": "hang",
+    "place": "above the ceiling panels, in the dark gap under the tunnel roof",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "glued",
+      "size": "close"
+     },
+     {
+      "at": "roof",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Steel",
+      "what": "the camera slips up past the panels into the space above"
+     },
+     {
+      "at": "rods",
+      "what": "steel rods rise from the panels"
+     },
+     {
+      "at": "hung",
+      "what": "the rods' tension shows as a faint pull line"
+     },
+     {
+      "at": "bolts",
+      "what": "a row of bolts in the roof lights up"
+     },
+     {
+      "at": "glued",
+      "what": "close on one bolt: amber glue fills the hole around it"
+     },
+     {
+      "at": "holes",
+      "what": "GLUED IN types on"
+     },
+     {
+      "at": "roof",
+      "what": "pull back along the row of glued bolts"
+     }
+    ],
+    "things": [
+     "steel rods",
+     "roof bolts",
+     "amber glue",
+     "concrete roof",
+     "ceiling panels below"
+    ],
+    "fig": {},
+    "shows": "the panel's weight pulls down a steel rod that hangs from a bolt held in its roof hole only by the glue around it"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "creep",
+   "role": "build",
+   "say": "But under a weight that never let up, this glue slowly crept, year after year, until it cracked.",
+   "events": {
+    "weight": {
+     "word": "weight"
+    },
+    "never": {
+     "word": "never"
+    },
+    "glue": {
+     "word": "glue"
+    },
+    "slowly": {
+     "word": "slowly"
+    },
+    "crept": {
+     "word": "crept"
+    },
+    "year": {
+     "word": "year"
+    },
+    "after": {
+     "word": "after"
+    },
+    "cracked": {
+     "word": "cracked"
+    }
+   },
+   "params": {
+    "component": "Creep",
+    "mode": "creep",
+    "place": "a night-grid section through one bolt in the tunnel roof, the glue round it magnified",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "crept",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "weight",
+      "what": "a red WEIGHT arrow pulls down on the rod"
+     },
+     {
+      "at": "never",
+      "what": "the arrow stays on, pulsing"
+     },
+     {
+      "at": "glue",
+      "what": "the amber glue layer between the bolt and the hole is outlined"
+     },
+     {
+      "at": "slowly",
+      "what": "the glue begins to skew downward"
+     },
+     {
+      "at": "crept",
+      "what": "the bolt slides a little down out of its hole, CREEP marked on the glue"
+     },
+     {
+      "at": "year",
+      "what": "a YEARS bar starts filling"
+     },
+     {
+      "at": "after",
+      "what": "the bolt slides further, the gap at the top of the hole opening"
+     },
+     {
+      "at": "cracked",
+      "what": "red cracks split through the glue"
+     }
+    ],
+    "things": [
+     "roof section",
+     "bolt in its hole",
+     "amber glue",
+     "steel rod",
+     "WEIGHT arrow",
+     "YEARS bar"
+    ],
+    "fig": {},
+    "shows": "a constant weight pulls on the bolt, and the glue around it slowly skews so the bolt slides down out of its hole, until red cracks split the glue"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "pull",
+   "role": "turn",
+   "say": "One July night, {fact2} anchors pulled out of the roof.",
+   "events": {
+    "July": {
+     "word": "July"
+    },
+    "night": {
+     "word": "night"
+    },
+    "anchors": {
+     "word": "anchors"
+    },
+    "pulled": {
+     "word": "pulled"
+    },
+    "roof": {
+     "word": "roof"
+    }
+   },
+   "params": {
+    "component": "Tunnel",
+    "mode": "pull",
+    "place": "above the ceiling, the row of glued bolts, then down to the road",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "pulled",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "July",
+      "what": "close on the bolts in the roof, one already lower than the rest"
+     },
+     {
+      "at": "night",
+      "what": "a car's lights pass far below"
+     },
+     {
+      "at": "anchors",
+      "what": "the ANCHORS plate counts up"
+     },
+     {
+      "at": "pulled",
+      "what": "bolt after bolt slides out of the roof, rods dropping"
+     },
+     {
+      "at": "roof",
+      "what": "the panels below begin to tilt down"
+     }
+    ],
+    "things": [
+     "roof bolts",
+     "steel rods",
+     "ceiling panels",
+     "ANCHORS plate",
+     "car below"
+    ],
+    "fig": {
+     "anchors": "{fact2}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "fall",
+   "role": "turn",
+   "say": "",
+   "events": {
+    "near": {
+     "sec": 0.2
+    },
+    "drop": {
+     "sec": 0.9
+    },
+    "wide": {
+     "sec": 1.8
+    }
+   },
+   "params": {
+    "component": "Tunnel",
+    "mode": "fall",
+    "place": "in the tunnel as the ceiling section comes down, then far back down the tunnel",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "wide",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "near",
+      "what": "silence: the panels hang tilted over the road, a car's lights approaching"
+     },
+     {
+      "at": "drop",
+      "what": "the sub-boom: the panels fall and the frame dips to black before they reach the road"
+     },
+     {
+      "at": "wide",
+      "what": "wide down the tunnel: concrete across the lanes, dust, traffic stopped, hazard lights"
+     }
+    ],
+    "things": [
+     "falling panels",
+     "dust",
+     "stopped traffic",
+     "hazard lights",
+     "tunnel"
+    ],
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "sfx": [
+    {
+     "kind": "subboom",
+     "at": "drop",
+     "gain": 0.35
+    }
+   ],
+   "min_sec": 2.6
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "About {fact1} tons came down onto the road, years after the glue went in.",
+   "events": {
+    "came": {
+     "word": "came"
+    },
+    "down": {
+     "word": "down"
+    },
+    "road": {
+     "word": "road"
+    },
+    "years": {
+     "word": "years"
+    },
+    "glue": {
+     "word": "glue"
+    },
+    "went": {
+     "word": "went"
+    }
+   },
+   "params": {
+    "component": "Tunnel",
+    "mode": "payoff",
+    "place": "over the fallen ceiling across the lanes, emergency lights, then up to the empty bolt holes in the roof",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "road",
+      "size": "medium"
+     },
+     {
+      "at": "went",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "came",
+      "what": "the TONS plate counts up over the fallen concrete"
+     },
+     {
+      "at": "down",
+      "what": "dust settling over the slabs across the lanes"
+     },
+     {
+      "at": "road",
+      "what": "emergency lights flash off the walls, a fire truck's lights at the end"
+     },
+     {
+      "at": "years",
+      "what": "the plate clears; the camera rises to the roof"
+     },
+     {
+      "at": "glue",
+      "what": "the empty holes, cracked amber glue still lining them"
+     },
+     {
+      "at": "went",
+      "what": "CREPT, THEN CRACKED pinned on the holes"
+     }
+    ],
+    "things": [
+     "fallen ceiling slabs",
+     "dust",
+     "emergency lights",
+     "empty bolt holes",
+     "amber glue",
+     "TONS plate"
+    ],
+    "fig": {
+     "tons": "{fact1}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "say": "The glue, or the weight that never let up: which mattered more? Boston's Big Dig hung it all on glue.",
+   "events": {
+    "glue": {
+     "word": "glue"
+    },
+    "weight": {
+     "word": "weight"
+    },
+    "mattered": {
+     "word": "mattered"
+    },
+    "Dig": {
+     "word": "Dig"
+    },
+    "hung": {
+     "word": "hung"
+    }
+   },
+   "params": {
+    "component": "Tunnel",
+    "mode": "loop",
+    "place": "back in the tunnel at night, cars driving under the long ceiling",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "Dig",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "glue",
+      "what": "THE GLUE? types on in amber"
+     },
+     {
+      "at": "weight",
+      "what": "OR THE WEIGHT? types on in red"
+     },
+     {
+      "at": "mattered",
+      "what": "headlights stream under the ceiling"
+     },
+     {
+      "at": "Dig",
+      "what": "the camera settles toward the hook's opening framing"
+     },
+     {
+      "at": "hung",
+      "what": "the cars under the panels as in the first frame"
+     }
+    ],
+    "things": [
+     "tunnel",
+     "ceiling panels",
+     "cars",
+     "question tags"
+    ],
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  }
+ ]
+}
