@@ -1,0 +1,219 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-03T07:03:58.513443+00:00",
+    "finishedAt": "2026-12-03T07:03:58.513443+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-03T07:05:53.870758+00:00",
+    "finishedAt": "2026-12-03T07:05:53.870758+00:00",
+    "notes": [
+      "26 figures computed from inputs; 26 cross-checked against closed-form formulas.",
+      "warning: beat 'everyone' runs 7.4 s with 4.6 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+      "warning: beat 'india' runs 7.7 s with 4.9 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-03T07:06:24.884681+00:00",
+    "finishedAt": "2026-12-03T07:06:24.884681+00:00",
+    "notes": [
+      "beat 'leave': params.camera key at 'other' is not one of this beat's events"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-03T07:06:29.267033+00:00",
+    "finishedAt": "2026-12-03T07:06:29.267033+00:00",
+    "notes": [
+      "33 figures computed from inputs; 33 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-03T07:06:58.138266+00:00",
+    "finishedAt": "2026-12-03T07:06:58.138266+00:00",
+    "notes": [
+      "33 figures computed from inputs; 33 cross-checked against closed-form formulas.",
+      "the hook's first sentence names no famous person or company and no figure (got 'What if every country had the same number of people?'): the subject, or the price the viewer pays, is said first, as in \"Costco sells you a hot dog for {price}. So how does it make any money?\""
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-03T07:07:05.840741+00:00",
+    "finishedAt": "2026-12-03T07:07:05.840741+00:00",
+    "notes": [
+      "33 figures computed from inputs; 33 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-03T07:07:29.629425+00:00",
+    "finishedAt": "2026-12-03T07:07:29.629425+00:00",
+    "notes": [
+      "33 figures computed from inputs; 33 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-03T07:14:52.360731+00:00",
+    "finishedAt": "2026-12-03T07:16:55.500598+00:00",
+    "notes": [
+      "fingerprint: 4df2aa17e16a4992.83974dcdfa6a2915",
+      "2.1 s with nothing new on screen in beat 'leave' (at most 1.8 s): add an action on the phrase being said there",
+      "3 of 14 stills are mostly empty background (at 40 s, 45 s, 50 s): fill the frame (a set, the cast big, money as a thing)"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-03T07:17:23.608053+00:00",
+    "finishedAt": "2026-12-03T07:17:23.608053+00:00",
+    "notes": [
+      "Facts confirmed: world 8,215,424,893 and India 1,463,865,525 (2025) on the World Bank API pages themselves; Tuvalu 9,492 (2025): WB API WAF-blocked (5xx), confirmed on FRED's republication of the World Bank series POPTOTTVA647NWDB (2025-01-01: 9,492); 193 UN member states: un.org page 403, confirmed by search on un.org (About Us, research.un.org). India > China (WB 2025 China 1,406,585,000). Tuvalu is the least populous UN member, so it gains the most; nine islands correct. Verify list met: 'what if'/'new rule' framing as a thought experiment, 'member of the United Nations'. Disclaimer ends the description. Notes: description 'Sources: ... (Dec 2025)' fits the World Bank data, not the UN count; '4484.5x' could read '4,484.5x' on screen."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-03T07:18:19.932822+00:00",
+    "finishedAt": "2026-12-03T07:19:42.632257+00:00",
+    "notes": [
+      "fingerprint: 8c6af2e8312d8c27.07a4b983b5a04d0a",
+      "1.8 s with nothing new on screen in beat 'share' (at most 1.8 s): add an action on the phrase being said there",
+      "4 of 14 stills are mostly empty background (at 10 s, 40 s, 45 s, 50 s): fill the frame (a set, the cast big, money as a thing)",
+      "the cover looks like v-20261201-11's: pick another frame (`thumbnail.at`) or layout, so the channel page doesn't show the same picture twice"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-03T07:20:56.514227+00:00",
+    "finishedAt": "2026-12-03T07:22:28.553929+00:00",
+    "notes": [
+      "fingerprint: 8adece0f08fb020c.a5e9ffca336815e9",
+      "the cover looks like v-20261202-11's: pick another frame (`thumbnail.at`) or layout, so the channel page doesn't show the same picture twice"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-03T07:22:33.111024+00:00",
+    "finishedAt": "2026-12-03T07:23:51.366855+00:00",
+    "notes": [
+      "fingerprint: e6b7aab7be6890a3.a5e9ffca336815e9",
+      "64 s, sky/explorer (preview only)"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-03T07:25:13.491497+00:00",
+    "finishedAt": "2026-12-03T07:25:13.491497+00:00",
+    "notes": [
+      "[script] 0:04.6-0:05.6 (still 5.0s, beat 'everyone'): the PEOPLE ON EARTH sign pops on 'everyone' (frame 19) but only counts from 'all' (frame 47), so for about a second it reads '0.00B' people on Earth, a broken figure at the second beat where this channel loses its most viewers (lesson 1: the thing appears on its word). Fix in remotion/src/videos/v-20261203-13/Everyone.tsx: pop the sign on 'all' (m.pop(al, 12)), or show the full figure when it appears.",
+      "[script] whole video: the 'Data: World Bank · United Nations · Nov 2026' source line never appears on screen (hard rule for sourced facts). showsSource() picks the first beat whose line says a fact figure, which is 'tuvalu' ({fact3} = 9,492), but Tuvalu.tsx has no <SourceLine p={p} />; Everyone.tsx has one but is not the source beat, so it renders nothing (no Data line in any still). Add <SourceLine p={p} /> to Tuvalu.tsx (sign at top: check it doesn't collide with the PEOPLE IN TUVALU sign, e.g. pass y).",
+      "[minor] 0:00 India is orange and crowded but unlabelled until INDIA pops at ~1.0 s; the caption names it, still a label on frame 0 would be stronger (lesson 3).",
+      "[minor] 0:55 payoff figure '4484.5×' has no thousands separator and a decimal that is clumsy spoken; '4,484×' or 'about 4,500×' would read and sound cleaner.",
+      "[minor] 0:50 arrive beat: at the still the routes have finished and no boat is visible on them; keep a boat or two moving through 'full' so the line's 'boats keep coming' stays on screen.",
+      "[minor] 1:00 loop: Tuvalu is a few dark specks at the right edge, much smaller than India; overflowing crowd on it would sell the comparison."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-03T07:26:18.553294+00:00",
+    "finishedAt": "2026-12-03T07:27:48.711624+00:00",
+    "notes": [
+      "fingerprint: e6b7aab7be6890a3.adb4a570d3384f83",
+      "64 s, sky/explorer (preview only)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-03T07:28:44.006148+00:00",
+    "finishedAt": "2026-12-03T07:30:16.138811+00:00",
+    "notes": [
+      "fingerprint: e6b7aab7be6890a3.2d915844b32aae83",
+      "64 s, sky/explorer (preview only)"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-03T07:31:27.832552+00:00",
+    "finishedAt": "2026-12-03T07:31:27.832552+00:00",
+    "notes": [
+      "[script] 0:40.9-0:47.2 (beat 'tuvalu', still 45.0s / f01350): the 'Data: World Bank · United Nations · Nov 2026' line still does not appear. showsSource() does pick this beat (checked: sourceBeat = 1217 = tuvalu), but Tuvalu.tsx puts <SourceLine p={p} y={1250} /> INSIDE <Stage>, and flat/kit Stage wraps its children in an <svg>, so the HTML <div> is never drawn. Move it outside Stage as the reference videos do (v-20261202-12 Rule.tsx: return <><Stage ...>...</Stage><SourceLine p={p} y={1250} /></>; v-20261118-01 Trade.tsx: after </Stage> inside an AbsoluteFill), re-render the stills and check it sits clear of the atolls and the captions.",
+      "[minor] fixed: 0:05 the PEOPLE ON EARTH sign now appears on 'all' and no 0.00B is visible.",
+      "[minor] 0:00 India unlabelled until ~1.0 s; 0:55 '4484.5×' has no thousands separator and is clumsy spoken; 0:50 no boat visible on the finished routes; 1:00 Tuvalu only specks in the loop."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-03T07:32:29.154387+00:00",
+    "finishedAt": "2026-12-03T07:33:58.597244+00:00",
+    "notes": [
+      "fingerprint: e6b7aab7be6890a3.59e31bda115370c8",
+      "64 s, sky/explorer (preview only)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-03T07:34:57.258472+00:00",
+    "finishedAt": "2026-12-03T07:36:26.391418+00:00",
+    "notes": [
+      "fingerprint: e6b7aab7be6890a3.421fe3ee932e34cc",
+      "64 s, sky/explorer (preview only)"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-03T07:36:38.172288+00:00",
+    "finishedAt": "2026-12-03T07:36:38.172288+00:00",
+    "notes": [
+      "Both big problems fixed: no 0.00B at 0:05 (sign appears on 'all'), and the 'Data: World Bank · United Nations · Nov 2026' line now shows on the Tuvalu beat (0:41-0:47) between the sign and the atolls; directed map shots throughout, clear hook, loop and payoff.",
+      "[minor] 0:41-0:47 the Data line sits close under the PEOPLE IN TUVALU sign; readable, but a little crowded.",
+      "[minor] 0:00 India unlabelled until ~1.0 s; a label on frame 0 would be stronger (lesson 3).",
+      "[minor] 0:55 '4484.5×' has no thousands separator and is clumsy spoken; '4,484×' or 'about 4,500×' reads better.",
+      "[minor] 0:50 no boat visible on the finished routes; keep boats moving through 'full'.",
+      "[minor] 1:00 Tuvalu is only specks in the loop; an overflowing crowd there would sell the comparison.",
+      "fingerprint: e6b7aab7be6890a3.421fe3ee932e34cc"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-03T07:36:46.439432+00:00",
+    "finishedAt": "2026-12-03T07:47:58.715416+00:00",
+    "notes": [
+      "64 s, sky/explorer, peak -1.0 dB, mean -17.0 dB"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-03T07:48:03.475163+00:00",
+    "finishedAt": "2026-12-03T07:48:03.475163+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
