@@ -1,0 +1,734 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 31862,
+ "story": "every_state",
+ "shape": "countdown",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "forest",
+  "genre": "tanpura",
+  "key": "B",
+  "bpm": 100,
+  "look": {
+   "stage": "studio",
+   "header": "chalk",
+   "holder": "blackboard",
+   "entrance": "stamp"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "Aapka state kis High Court ke neeche hai? Comment",
+ "feed_id": "2026-11-27-high-courts",
+ "facts": [
+  {
+   "label": "High Courts in India",
+   "value": 25,
+   "unit": "count",
+   "as_of": "2026-11-27",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/High_courts_of_India",
+   "fixed": true
+  },
+  {
+   "label": "States under the Gauhati High Court",
+   "value": 4,
+   "unit": "count",
+   "as_of": "2026-11-27",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/High_courts_of_India",
+   "fixed": true
+  },
+  {
+   "label": "Year the Bombay, Calcutta and Madras High Courts were set up",
+   "value": 1862,
+   "unit": "year",
+   "as_of": "2026-11-27",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/High_courts_of_India",
+   "fixed": true
+  },
+  {
+   "label": "States of India",
+   "value": 28,
+   "unit": "count",
+   "as_of": "2026-11-27",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/States_and_union_territories_of_India",
+   "fixed": true
+  },
+  {
+   "label": "Union territories of India",
+   "value": 8,
+   "unit": "count",
+   "as_of": "2026-11-27",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/States_and_union_territories_of_India",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.0,
+  "words": "Goa ka *High Court*?",
+  "figure": "",
+  "tag": "Goa",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame of little Goa on the Konkan coast with a crossed-out court building"
+ },
+ "narrator": "hm_omega",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "गोवा का अपना हाई कोर्ट क्यों नहीं है?",
+   "events": {
+    "goa": {
+     "word": "गोवा"
+    },
+    "apna": {
+     "word": "अपना"
+    },
+    "high": {
+     "word": "हाई"
+    },
+    "court": {
+     "word": "कोर्ट"
+    },
+    "kyun": {
+     "word": "क्यों"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "the Konkan coast on the map: little Goa lit bright on the sea, an empty plot beside it where a court building should stand",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "kyun",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "goa",
+      "what": "Goa traces round its border and lifts, its tag गोवा pops"
+     },
+     {
+      "at": "apna",
+      "what": "a court building rises on Goa's coast"
+     },
+     {
+      "at": "high",
+      "what": "the court's columns light up"
+     },
+     {
+      "at": "court",
+      "what": "a red cross stamps over the court building"
+     },
+     {
+      "at": "kyun",
+      "what": "a question mark pops beside Goa as the camera pushes in"
+     }
+    ],
+    "things": [
+     "goa",
+     "court building",
+     "red cross",
+     "question mark"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "court"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "bombay",
+   "role": "promise",
+   "transition": "match",
+   "say": "भारत में {fact1} हाई कोर्ट हैं, पर गोवा का हाई कोर्ट है, बॉम्बे हाई कोर्ट।",
+   "events": {
+    "bharat": {
+     "word": "भारत"
+    },
+    "hain": {
+     "word": "हैं,"
+    },
+    "par": {
+     "word": "पर"
+    },
+    "goa": {
+     "word": "गोवा"
+    },
+    "bombay": {
+     "word": "बॉम्बे"
+    }
+   },
+   "params": {
+    "component": "Bombay",
+    "place": "Goa still lit, a court board on the sea beside it, then a line up the coast to Mumbai's court building",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "par",
+      "size": "medium"
+     },
+     {
+      "at": "bombay",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bharat",
+      "what": "a court count board stamps onto the sea beside Goa"
+     },
+     {
+      "at": "hain",
+      "what": "the board's figure pulses"
+     },
+     {
+      "at": "par",
+      "what": "the camera drifts up the coast from Goa"
+     },
+     {
+      "at": "goa",
+      "what": "Goa pulses and a dashed line starts from it up the coast"
+     },
+     {
+      "at": "bombay",
+      "what": "a big court building with बॉम्बे हाई कोर्ट on its sign rises at Mumbai, the line reaching it"
+     }
+    ],
+    "things": [
+     "goa",
+     "court count board",
+     "dashed line",
+     "bombay high court"
+    ],
+    "fig": {
+     "courts": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "bombay"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "bench",
+   "role": "build",
+   "transition": "match",
+   "say": "महाराष्ट्र और गोवा, दोनों का एक ही कोर्ट। गोवा में बस उसकी एक बेंच बैठती है।",
+   "events": {
+    "maharashtra": {
+     "word": "महाराष्ट्र"
+    },
+    "goa": {
+     "word": "गोवा,"
+    },
+    "ek": {
+     "word": "एक"
+    },
+    "court": {
+     "word": "कोर्ट।"
+    },
+    "bench": {
+     "word": "बेंच"
+    },
+    "baithti": {
+     "word": "बैठती"
+    }
+   },
+   "params": {
+    "component": "Bench",
+    "place": "Maharashtra and Goa painted one court colour, Mumbai's court in the north and a small bench building at Panaji in Goa",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "ek",
+      "size": "wide"
+     },
+     {
+      "at": "bench",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "maharashtra",
+      "what": "Maharashtra paints teal from Mumbai"
+     },
+     {
+      "at": "goa",
+      "what": "Goa paints the same teal"
+     },
+     {
+      "at": "ek",
+      "what": "the border between them glows as one, the camera pulls back"
+     },
+     {
+      "at": "court",
+      "what": "Mumbai's court building pulses"
+     },
+     {
+      "at": "bench",
+      "what": "the camera pushes down to Goa and a small bench building pops at Panaji"
+     },
+     {
+      "at": "baithti",
+      "what": "a judge's bench with a gavel taps inside it"
+     }
+    ],
+    "things": [
+     "maharashtra",
+     "goa",
+     "bombay high court",
+     "panaji bench",
+     "gavel"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "rule",
+   "role": "turn",
+   "transition": "match",
+   "say": "ऐसा क्यों? संविधान कहता है: कई स्टेट्स का एक हाई कोर्ट हो सकता है।",
+   "events": {
+    "aisa": {
+     "word": "ऐसा"
+    },
+    "samvidhan": {
+     "word": "संविधान"
+    },
+    "kehta": {
+     "word": "कहता"
+    },
+    "kai": {
+     "word": "कई"
+    },
+    "ek": {
+     "word": "एक"
+    },
+    "ho": {
+     "word": "हो"
+    }
+   },
+   "params": {
+    "component": "Rule",
+    "place": "an open Constitution book over the middle of India, arrows from several states into one court",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "samvidhan",
+      "size": "close"
+     },
+     {
+      "at": "kai",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aisa",
+      "what": "a question mark flips over Goa"
+     },
+     {
+      "at": "samvidhan",
+      "what": "the Constitution book drops open over central India"
+     },
+     {
+      "at": "kehta",
+      "what": "a line of its page glows"
+     },
+     {
+      "at": "kai",
+      "what": "the camera pulls back and several states pulse together"
+     },
+     {
+      "at": "ek",
+      "what": "their arrows bend into one court building"
+     },
+     {
+      "at": "ho",
+      "what": "the court stamps with a tick"
+     }
+    ],
+    "things": [
+     "constitution book",
+     "states",
+     "arrows",
+     "court building",
+     "tick"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "kai"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "punjab",
+   "role": "build",
+   "transition": "match",
+   "say": "जैसे पंजाब और हरियाणा: एक हाई कोर्ट, चंडीगढ़ में।",
+   "events": {
+    "jaise": {
+     "word": "जैसे"
+    },
+    "punjab": {
+     "word": "पंजाब"
+    },
+    "haryana": {
+     "word": "हरियाणा"
+    },
+    "ek": {
+     "word": "एक"
+    },
+    "chandigarh": {
+     "word": "चंडीगढ़"
+    }
+   },
+   "params": {
+    "component": "Punjab",
+    "place": "north-west India: Punjab and Haryana with Chandigarh between them, one court building on Chandigarh",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "punjab",
+      "size": "medium"
+     },
+     {
+      "at": "chandigarh",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "jaise",
+      "what": "the camera sweeps north to Punjab and Haryana"
+     },
+     {
+      "at": "punjab",
+      "what": "Punjab traces and paints amber"
+     },
+     {
+      "at": "haryana",
+      "what": "Haryana paints the same amber"
+     },
+     {
+      "at": "ek",
+      "what": "the two pulse as one"
+     },
+     {
+      "at": "chandigarh",
+      "what": "a court building rises on Chandigarh with its pin"
+     }
+    ],
+    "things": [
+     "punjab",
+     "haryana",
+     "chandigarh pin",
+     "court building"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "poorab",
+   "role": "build",
+   "transition": "match",
+   "say": "पर सबसे बड़ा परिवार किसका है? पूरब में।",
+   "events": {
+    "par": {
+     "word": "पर"
+    },
+    "sabse": {
+     "word": "सबसे"
+    },
+    "parivar": {
+     "word": "परिवार"
+    },
+    "kiska": {
+     "word": "किसका"
+    },
+    "poorab": {
+     "word": "पूरब"
+    }
+   },
+   "params": {
+    "component": "Poorab",
+    "place": "the camera travels across India to the north-east, its hills and rivers",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "parivar",
+      "size": "wide"
+     },
+     {
+      "at": "poorab",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "par",
+      "what": "Punjab and Haryana stay amber as the camera lifts"
+     },
+     {
+      "at": "sabse",
+      "what": "Goa and Maharashtra glow teal again on the far side"
+     },
+     {
+      "at": "parivar",
+      "what": "the camera pulls back to all of India"
+     },
+     {
+      "at": "kiska",
+      "what": "a question mark pops over the north-east"
+     },
+     {
+      "at": "poorab",
+      "what": "the camera glides east to the north-east states"
+     }
+    ],
+    "things": [
+     "india",
+     "punjab",
+     "maharashtra",
+     "north-east",
+     "question mark"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "transition": "match",
+   "say": "गौहाटी हाई कोर्ट: असम, अरुणाचल, नागालैंड और मिज़ोरम। {fact2} स्टेट्स, एक कोर्ट।",
+   "events": {
+    "gauhati": {
+     "word": "गौहाटी"
+    },
+    "assam": {
+     "word": "असम,"
+    },
+    "arunachal": {
+     "word": "अरुणाचल,"
+    },
+    "nagaland": {
+     "word": "नागालैंड"
+    },
+    "mizoram": {
+     "word": "मिज़ोरम।"
+    },
+    "states": {
+     "word": "स्टेट्स,"
+    },
+    "court": {
+     "word": "कोर्ट।"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": "the north-east: a court building at Guwahati in Assam and four states painting one colour around it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "nagaland",
+      "size": "close"
+     },
+     {
+      "at": "states",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "gauhati",
+      "what": "a big court building rises at Guwahati with its sign"
+     },
+     {
+      "at": "assam",
+      "what": "Assam paints violet from Guwahati"
+     },
+     {
+      "at": "arunachal",
+      "what": "Arunachal Pradesh paints violet"
+     },
+     {
+      "at": "nagaland",
+      "what": "Nagaland paints violet as the camera pushes in"
+     },
+     {
+      "at": "mizoram",
+      "what": "Mizoram paints violet"
+     },
+     {
+      "at": "states",
+      "what": "a count board stamps with the figure"
+     },
+     {
+      "at": "court",
+      "what": "the four states lift together and the court glows"
+     }
+    ],
+    "things": [
+     "gauhati high court",
+     "assam",
+     "arunachal pradesh",
+     "nagaland",
+     "mizoram",
+     "count board"
+    ],
+    "fig": {
+     "states": "{fact2}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "court"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "match",
+   "say": "आपके स्टेट का हाई कोर्ट कौन-सा है? कमेंट कीजिए। और हाँ,",
+   "events": {
+    "aapke": {
+     "word": "आपके"
+    },
+    "state": {
+     "word": "स्टेट"
+    },
+    "kaunsa": {
+     "word": "कौन-सा"
+    },
+    "comment": {
+     "word": "कमेंट"
+    },
+    "haan": {
+     "word": "हाँ,"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "all of India painted by court, then the camera glides back to Goa on the Konkan coast",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "comment",
+      "size": "wide"
+     },
+     {
+      "at": "haan",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aapke",
+      "what": "the camera pulls back to all of India, the shared courts painted"
+     },
+     {
+      "at": "state",
+      "what": "every other state fills its own pale colour"
+     },
+     {
+      "at": "kaunsa",
+      "what": "a court building on each shared group pulses"
+     },
+     {
+      "at": "comment",
+      "what": "a comment bubble pops over the sea"
+     },
+     {
+      "at": "haan",
+      "what": "the camera glides back to Goa as the colours fade"
+     }
+    ],
+    "things": [
+     "india",
+     "shared courts",
+     "comment bubble",
+     "goa"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "comment"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ]
+}
