@@ -1,0 +1,333 @@
+{
+  "id": "v-20261204-42",
+  "createdAt": "2026-12-04T16:31:27.113064+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "Imperial Sugar, Port Wentworth, 2008: sugar dust piled up through a packaging building until one spark set it off (CSB)",
+    "category": "industrial",
+    "reach": "global",
+    "feed_id": "2026-12-03-imperial-sugar-dust",
+    "angle_vs_crowd": "the recent copies retell the fireball; ours goes inside the cut-open building and shows the chain: a first blast in a covered conveyor shaking the dust off every beam so each new cloud feeds the next blast"
+  },
+  "title": "How Could Sugar Blow Up Imperial Sugar's Refinery?",
+  "description": "How could plain sugar blow up a refinery?\nWe rebuild Imperial Sugar's packaging building at Port Wentworth, Georgia, in 3D from the U.S. Chemical Safety Board's findings: the sugar dust on every beam, the first blast inside a covered conveyor, and the chain of explosions it set off through the building.\nSources: U.S. Chemical Safety Board (Sep 2009).\nBased on official investigation reports and published sources. 3D scenes are reconstructions, not actual footage.",
+  "hashtags": [
+    "#Shorts",
+    "#ImperialSugar",
+    "#DustExplosion",
+    "#Engineering",
+    "#CSB"
+  ],
+  "hookStyle": "myth",
+  "cta": "The dust left on the beams, or the covered conveyor: which mattered more? Comment",
+  "seed": 20808,
+  "style": {
+    "palette": "ember",
+    "genre": "brace",
+    "key": "C",
+    "bpm": 70,
+    "voice": "bm_lewis",
+    "arms": {
+      "length": "30-50",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "bm_lewis",
+    "base_speed": 1.0,
+    "cast": {
+      "narrator": "bm_lewis",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "How could sugar blow up Imperial Sugar's refinery?",
+        "start": 0.4,
+        "seconds": 3.37,
+        "window": 4.17,
+        "fill": 0.808
+      },
+      {
+        "scene": "dust",
+        "text": "Fine sugar dust lay thick on the beams and floors, all through its packaging building.",
+        "start": 4.47,
+        "seconds": 4.96,
+        "window": 5.63,
+        "fill": 0.881
+      },
+      {
+        "scene": "cloud",
+        "text": "A pile of sugar barely burns. Blown into a cloud, every grain catches at once.",
+        "start": 10.1,
+        "seconds": 5.62,
+        "window": 6.3,
+        "fill": 0.892
+      },
+      {
+        "scene": "conveyor",
+        "text": "That night, it started inside a covered steel conveyor under the sugar silos.",
+        "start": 16.4,
+        "seconds": 4.6,
+        "window": 5.27,
+        "fill": 0.873
+      },
+      {
+        "scene": "chain",
+        "text": "That blast shook the dust off every beam, and each new cloud fed a bigger blast, floor after floor.",
+        "start": 21.67,
+        "seconds": 6.49,
+        "window": 7.17,
+        "fill": 0.905
+      },
+      {
+        "scene": "payoff",
+        "text": "14 people died, and 36 were injured, many with severe burns.",
+        "start": 28.83,
+        "seconds": 4.79,
+        "window": 5.47,
+        "fill": 0.876
+      },
+      {
+        "scene": "loop",
+        "text": "All of it fed by the sugar it made.",
+        "start": 34.3,
+        "seconds": 2.18,
+        "window": 2.83,
+        "fill": 0.77
+      }
+    ]
+  },
+  "durationSec": 37,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -19.5,
+    "lufs": -17.3,
+    "music_under_voice_db": 20.8,
+    "sfx_under_voice_db": 10.4
+  },
+  "experiments": {
+    "dd-wide-to-medium": "off"
+  },
+  "heard": {
+    "hookVoice": "bm_lewis",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-review: payoff now '{fact1} people died, and {fact5} were injured, many with severe burns' = 14 died / 36 injured, both confirmed in the CSB final report PDF (title '14 Killed, 36 Injured'; exec summary) and the CSB final-report release; fact2 (38) and fact3 (14 burns) not used in any line, fig or beat code (could be pruned); 11 recs on CSB page; 7 Feb 2008 ~7:15 pm, first blast in enclosed steel conveyor under silos, dust on beams shaken loose feeding secondary blasts all per the report; disclaimer ends description."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 2: both big problems fixed. Chain beat now draws the event: a fireball out of the conveyor on 'blast', white dust clouds shaken off the beams on 'new cloud', burning floors stacked on 'floor after floor'. Dust beat's EVERY FLOOR is complete before the cut. Layout clean, 37 s, audio -1.0/-19.5 dB, disclaimer in the description.",
+        "[minor] 0:25 and thumbnail: the dust clouds read as smooth white balloons, not fine haze; the re-picked cover (chain @5.2 s) shows those clouds with only a soft amber glow, so a frame on the orange burning floors would sell THE SUGAR EXPLODED better.",
+        "[minor] 0:05-0:09 dust layer on the beams is still subtle at phone size.",
+        "[minor] 0:30-0:34 payoff fire engines are plain red boxes; the hook's amber glow on 'blow' is not visible; 16 s without a close shot; 0:10 'GENERAL PRINCIP' still typing.",
+        "fingerprint: 97df8d853064981d.8e461c70e0d9fdda"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-04T15:40:44.939699+00:00",
+      "finishedAt": "2026-12-04T15:40:44.939699+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-04T15:40:45.670405+00:00",
+      "finishedAt": "2026-12-04T15:40:45.670405+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-04T15:41:36.275759+00:00",
+      "finishedAt": "2026-12-04T15:41:36.275759+00:00",
+      "notes": [
+        "facts[1] 'People injured' = 38 is not confirmed: the CSB accident page shows 38, but the CSB final report it dates to (as_of 2009-09-24; Imperial Sugar Report Final updated.pdf, exec summary: 'Thirty six workers were treated for serious burns and injuries'; title '14 Killed, 36 Injured') and the CSB final-report news release ('fatally injured 14 workers and injured 36 others, many with life-threatening burns') both say 36. Use 36 with url https://www.csb.gov/UserFiles/file/Imperial%20Sugar%20Report%20Final%20updated.pdf (payoff line {fact2}).",
+        "facts[2] '14 with serious and life-threatening burns' appears only on the accident page; the final report gives no such split (36 treated for serious burns and injuries). It is not spoken or shown now; drop it or keep it off screen. Everything else checked against the CSB final report: 14 deaths (confirmed on page and report), 11 recommendations (page), 7 Feb 2008 ~7:15 pm (so 'that night' is right), first explosion in the enclosed steel belt conveyor under the silos, dust on ceiling beams/overhead surfaces shaken loose feeding secondary explosions, 'many with severe burns' matches the release; disclaimer present at end of description."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-04T15:41:58.952782+00:00",
+      "finishedAt": "2026-12-04T15:41:58.952782+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-04T15:42:13.174044+00:00",
+      "finishedAt": "2026-12-04T15:42:13.174044+00:00",
+      "notes": [
+        "Re-review: payoff now '{fact1} people died, and {fact5} were injured, many with severe burns' = 14 died / 36 injured, both confirmed in the CSB final report PDF (title '14 Killed, 36 Injured'; exec summary) and the CSB final-report release; fact2 (38) and fact3 (14 burns) not used in any line, fig or beat code (could be pruned); 11 recs on CSB page; 7 Feb 2008 ~7:15 pm, first blast in enclosed steel conveyor under silos, dust on beams shaken loose feeding secondary blasts all per the report; disclaimer ends description."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-04T15:44:14.322427+00:00",
+      "finishedAt": "2026-12-04T15:48:06.957540+00:00",
+      "notes": [
+        "fingerprint: 941e1c96cf8b727d.c297099806dba53d",
+        "text 'FEBRUARY · PORT WENTWORTH, GEORGIA' at 3.2 s is 42 px, below the 44 px minimum",
+        "the hook runs 4.6 s; keep it to 4 s or less",
+        "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the first figure appears at 28.9 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-04T15:48:48.752681+00:00",
+      "finishedAt": "2026-12-04T15:48:48.752681+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-04T15:49:39.895525+00:00",
+      "finishedAt": "2026-12-04T15:53:18.729586+00:00",
+      "notes": [
+        "fingerprint: b454275e4c4ce1bf.cae4e1b1d25708d8",
+        "2 of 9 stills are mostly empty background (at 10 s, 15 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the first figure appears at 28.5 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-04T15:54:26.305037+00:00",
+      "finishedAt": "2026-12-04T15:57:52.361755+00:00",
+      "notes": [
+        "fingerprint: b454275e4c4ce1bf.6d1f0256d6dbd1c4",
+        "37 s, ember/brace (preview only)",
+        "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the first figure appears at 28.5 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-04T15:58:49.085406+00:00",
+      "finishedAt": "2026-12-04T15:58:49.085406+00:00",
+      "notes": [
+        "[script] 0:22-0:28 chain beat (the failure, lesson 7 hero shot): its event is never drawn. motion.png 10%/50%/90%: 'That blast shook the dust' shows a calm interior with no burst or shudder, 'each new cloud' shows beams and a blue box with no dust lifting off them and no cloud, 'floor after floor' is a flat yellow glow over a window grid plus the DUST SHAKEN LOOSE / EACH CLOUD FEEDS THE NEXT / FLOOR AFTER FLOOR labels and stamp. The blast, the dust jumping off the beams into a white cloud, the flash and the fire racing up the cut-open floors must be drawn in the building (params.shows), not stood in for by labels, a stamp and a glow. The thumbnail (chain @3.0 s) inherits this: THE SUGAR EXPLODED over an empty interior with a blue box; re-pick it on the fireball once drawn.",
+        "[script] 0:09 dust beat (lesson 0): the beat ends with the label half typed, 'EVERY FL', on the cut; every label in the 3-8 s beat must be fully typed by 4.5 s into it (shorten to EVERY FLOOR earlier or drop it). Also make the thick white dust layer on the beams clearly visible on 'thick'/'beams'; at 0:05-0:09 the beams read as plain grey/white steel.",
+        "[minor] 0:30-0:34 payoff: fire engines are plain red boxes and the building doesn't read as burnt-out; acceptable, but below the BP Texas City reference.",
+        "[minor] 0:00-0:03 hook: the amber glow on 'blow' isn't visible in the stills; lesson 7 wants the first frame to hint the failing part already glowing.",
+        "[minor] craft note: 16 s without a close shot; 0:10 'GENERAL PRINCIP' still typing."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-04T16:00:30.411951+00:00",
+      "finishedAt": "2026-12-04T16:04:06.695513+00:00",
+      "notes": [
+        "fingerprint: 97df8d853064981d.8e461c70e0d9fdda",
+        "37 s, ember/brace (preview only)",
+        "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the first figure appears at 28.5 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-04T16:04:37.968205+00:00",
+      "finishedAt": "2026-12-04T16:04:37.968205+00:00",
+      "notes": [
+        "Round 2: both big problems fixed. Chain beat now draws the event: a fireball out of the conveyor on 'blast', white dust clouds shaken off the beams on 'new cloud', burning floors stacked on 'floor after floor'. Dust beat's EVERY FLOOR is complete before the cut. Layout clean, 37 s, audio -1.0/-19.5 dB, disclaimer in the description.",
+        "[minor] 0:25 and thumbnail: the dust clouds read as smooth white balloons, not fine haze; the re-picked cover (chain @5.2 s) shows those clouds with only a soft amber glow, so a frame on the orange burning floors would sell THE SUGAR EXPLODED better.",
+        "[minor] 0:05-0:09 dust layer on the beams is still subtle at phone size.",
+        "[minor] 0:30-0:34 payoff fire engines are plain red boxes; the hook's amber glow on 'blow' is not visible; 16 s without a close shot; 0:10 'GENERAL PRINCIP' still typing.",
+        "fingerprint: 97df8d853064981d.8e461c70e0d9fdda"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-04T16:04:46.655591+00:00",
+      "finishedAt": "2026-12-04T16:31:17.552045+00:00",
+      "notes": [
+        "37 s, ember/brace, peak -1.0 dB, mean -19.5 dB",
+        "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the first figure appears at 28.5 s; one by 9 s",
+        "warning: integrated loudness -17.3 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-04T16:31:27.113462+00:00",
+      "finishedAt": "2026-12-04T16:31:27.113462+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261204-42",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261204-42"
+  }
+}
