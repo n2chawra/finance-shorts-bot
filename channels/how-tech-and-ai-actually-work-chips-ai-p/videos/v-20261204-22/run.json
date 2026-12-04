@@ -1,0 +1,217 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-04T17:27:24.457896+00:00",
+    "finishedAt": "2026-12-04T17:27:24.457896+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-04T17:27:32.848594+00:00",
+    "finishedAt": "2026-12-04T17:27:32.848594+00:00",
+    "notes": [
+      "beat 'basins'.params.fig.reuse has a bad placeholder ('fact4'); allowed: fact1, fact2, fact3",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: 0 questions in about 45 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-04T17:27:39.598509+00:00",
+    "finishedAt": "2026-12-04T17:27:39.598509+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-04T17:28:17.708415+00:00",
+    "finishedAt": "2026-12-04T17:28:17.708415+00:00",
+    "notes": [
+      "basins beat: 'save {fact3} percent' renders as '60% percent' and is spoken 'sixty percent percent' (fact3 already carries the % sign); write 'save {fact3} to use again' or 'save {fact3} of the water to use again'. All three facts confirmed on the ASME page (85 ft in three steps to Gatun Lake; avg 52M gallons fresh water per transit, 22M to sea; 60% of each new lock's water reused via basins) and gravity-only/no-pumps confirmed on ASME + pancanal.com design-of-the-locks; content otherwise passes"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-04T17:29:00.943795+00:00",
+    "finishedAt": "2026-12-04T17:29:00.943795+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-04T17:29:01.701868+00:00",
+    "finishedAt": "2026-12-04T17:29:01.701868+00:00",
+    "notes": [
+      "facts[0] (85 count, 2020-08-19) is not one of the feed topic's facts; copy them exactly",
+      "facts[1] (52 count_million, 2020-08-19) is not one of the feed topic's facts; copy them exactly",
+      "facts[2] (60 percent, 2020-08-19) is not one of the feed topic's facts; copy them exactly"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-04T17:30:01.779837+00:00",
+    "finishedAt": "2026-12-04T17:30:01.779837+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-04T17:31:59.407942+00:00",
+    "finishedAt": "2026-12-04T17:31:59.407942+00:00",
+    "notes": [
+      "Re-review after fix: basins now 'save 60% of its water' (no doubled percent), payoff 'On average... about 52M gallons'; 85 ft in three steps, 52M gal avg per transit, 60% of each new lock's water reused confirmed on ASME page; gravity/no pumps confirmed on ASME + pancanal.com; verify list ok, disclaimer present. Note: ASME article is dated Aug 2020 (figures as of the 2016 expansion)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-04T17:31:53.183369+00:00",
+    "finishedAt": "2026-12-04T17:36:31.073348+00:00",
+    "notes": [
+      "fingerprint: 0b9229a21d9ca495.6a3bc322aa55e736",
+      "2.0 s with nothing new on screen in beat 'payoff' (at most 1.8 s): add an action on the phrase being said there",
+      "7 of 12 stills are mostly empty background (at 0 s, 5 s, 10 s, 15 s, 20 s, 45 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 24 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the first figure appears at 16.2 s; one by 9 s",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-04T17:37:27.903896+00:00",
+    "finishedAt": "2026-12-04T17:37:27.903896+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-04T17:38:23.705914+00:00",
+    "finishedAt": "2026-12-04T17:43:07.479422+00:00",
+    "notes": [
+      "fingerprint: 7fad89f073349fa9.c4842cfa4b39e2f4",
+      "52 s, sky/datahall (preview only)",
+      "note: 24 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the first figure appears at 16.2 s; one by 9 s",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-04T17:43:16.873455+00:00",
+    "finishedAt": "2026-12-04T17:48:07.078845+00:00",
+    "notes": [
+      "fingerprint: 7fad89f073349fa9.31a8c83515d97bd6",
+      "52 s, sky/datahall (preview only)",
+      "note: 24 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the first figure appears at 16.2 s; one by 9 s",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-04T17:49:05.082271+00:00",
+    "finishedAt": "2026-12-04T17:49:05.082271+00:00",
+    "notes": [
+      "[script] fill beat (3.5-11 s, 5.0/10.0 s stills; motion row 2): the line's event, lake water falling through tunnels under the floor into the chamber, is never drawn. The first two frames are the same ship-in-section with still floor ports; at 'into the chamber' the only change is a 'tunnel under the floor' tag on a flat floor. No water dots dropping from the upper pool, no lit culvert, no water welling up, no visible rise. This is the video's whole answer and it is stood in for by a label; it also repeats lesson 1 (line 2's one new part, the tunnel, must be on screen and moving as it is said). Show the cut-open wall with the culvert drawn, water running along it and up through the ports, the chamber level climbing on 'chamber'.",
+      "[script] basins beat (~33-41 s, 35.0/40.0 s stills; motion row 6): 'side basins ... save 60% of its water to use again' shows a ship sitting in a chamber and two dry white ledges on the hill tagged 'side basins', then a 60% chip. No water runs sideways into pipes, no basin fills, nothing pours back; the chamber level does not drop. The turn's event is only a tag and a chip; draw the basins beside the chamber filling from it as it drains, and emptying back on 'use again'.",
+      "[script] down beat (~24-33 s, 25.0/30.0 s stills; motion row 5): 'every chamber it empties pours lake water out to the sea' ends on a 'to the sea' tag at the top of the frame; no water is seen pouring out of the last gate or spreading into the sea. Draw the outflow at the gate on 'pours'.",
+      "[minor] rise beat 0:11-0:16: the ship's climb is slight between the first two frames (close, side-on); gate opening carried partly by a 'gate opens' tag.",
+      "[minor] payoff 0:45: lower third is a plain beige ground slab and the 'lake level drops' band/sheet of water is not visible; the 52M board itself reads well with its Data line.",
+      "[minor] craft note: 24 s without a close shot."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-04T17:50:53.810708+00:00",
+    "finishedAt": "2026-12-04T17:56:03.371372+00:00",
+    "notes": [
+      "fingerprint: 7fad89f073349fa9.df5eaaf33a22e8b0",
+      "52 s, sky/datahall (preview only)",
+      "note: 24 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the first figure appears at 16.2 s; one by 9 s",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-04T17:57:38.067940+00:00",
+    "finishedAt": "2026-12-04T18:02:39.370940+00:00",
+    "notes": [
+      "fingerprint: 7fad89f073349fa9.0195c5f4db91014c",
+      "52 s, sky/datahall (preview only)",
+      "note: 24 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the first figure appears at 16.2 s; one by 9 s",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-04T18:02:48.373354+00:00",
+    "finishedAt": "2026-12-04T18:07:39.011506+00:00",
+    "notes": [
+      "fingerprint: 7fad89f073349fa9.41e0b19cc96181ac",
+      "52 s, sky/datahall (preview only)",
+      "note: 24 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the first figure appears at 16.2 s; one by 9 s",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-04T18:09:00.865066+00:00",
+    "finishedAt": "2026-12-04T18:09:00.865066+00:00",
+    "notes": [
+      "Round 2: all three big problems are fixed. Fill now shows water dots running along the lit culvert under the floor and welling up into the chamber as it rises. Down shows a white stream spraying out of the sea gate on 'pours'. Basins show water running along the lit pipe into basins beside the chamber, flowing back on 'again'. layout_problems is empty, 52 s, peak -1.0 dB, mean -16.7 dB.",
+      "[minor] down 0:32-0:33 (f980): the outflow at the sea gate is small and far off at the top of the frame, half under the 'to the sea' tag; a closer shot on 'pours' would read better.",
+      "[minor] rise 0:11-0:16: the ship's climb is mild in the close side-on frames, and a 'gate opens' tag carries part of the gate swing.",
+      "[minor] fill 0:10: the 'tunnel under the floor' tag sits low in the frame next to the captions; readable.",
+      "[minor] craft note: 24 s without a close shot.",
+      "fingerprint: 7fad89f073349fa9.41e0b19cc96181ac"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-04T18:09:10.517024+00:00",
+    "finishedAt": "2026-12-04T18:35:07.777570+00:00",
+    "notes": [
+      "52 s, sky/datahall, peak -1.0 dB, mean -16.7 dB",
+      "note: 24 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the first figure appears at 16.2 s; one by 9 s",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-04T18:35:22.271648+00:00",
+    "finishedAt": "2026-12-04T18:35:22.271648+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

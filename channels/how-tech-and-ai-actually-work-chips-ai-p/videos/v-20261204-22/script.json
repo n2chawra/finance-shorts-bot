@@ -1,0 +1,827 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "currency": "USD",
+  "facts": [
+    {
+      "label": "Feet a ship is lifted at Gatun Locks, in three steps",
+      "value": 85,
+      "unit": "count",
+      "as_of": "2016-06-26",
+      "source": "ASME",
+      "url": "https://asme.org/topics-resources/content/panama-canal-expands-to-meet-demand"
+    },
+    {
+      "label": "Average gallons of fresh water used per transit",
+      "value": 52,
+      "unit": "count_million",
+      "as_of": "2016-06-26",
+      "source": "ASME",
+      "url": "https://asme.org/topics-resources/content/panama-canal-expands-to-meet-demand"
+    },
+    {
+      "label": "Share of water each new lock reuses through its water-saving basins",
+      "value": 60,
+      "unit": "percent",
+      "as_of": "2016-06-26",
+      "source": "ASME",
+      "url": "https://asme.org/topics-resources/content/panama-canal-expands-to-meet-demand"
+    }
+  ],
+  "maths": [],
+  "narrator": "am_michael",
+  "seed": 72815,
+  "story": "machine_works",
+  "shape": "follow-the-flow",
+  "style": {
+    "palette": "sky",
+    "genre": "datahall",
+    "key": "D",
+    "bpm": 64,
+    "look": {
+      "stage": "desert",
+      "header": "neon",
+      "holder": "receipt",
+      "entrance": "drop"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "myth",
+  "cta": "Gravity or pumps: which did you think lifted the ships?",
+  "feed_id": "2026-12-04-panama-locks-no-pumps",
+  "thumbnail": {
+    "layout": "scene",
+    "at": "fill",
+    "sec": 4.0,
+    "words": "No *pumps*",
+    "tag": "Panama Canal",
+    "angle": "question",
+    "references": [
+      {
+        "id": "tnVUdmd1Vng",
+        "views": 7234288,
+        "what": "the demand Short: a ship rising in a Panama lock, water filling the chamber"
+      }
+    ]
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "say": "The Panama Canal lifts ships uphill with no pumps.",
+      "events": {
+        "panama": {
+          "word": "Panama"
+        },
+        "lifts": {
+          "word": "lifts"
+        },
+        "ships": {
+          "word": "ships"
+        },
+        "uphill": {
+          "word": "uphill"
+        },
+        "pumps": {
+          "word": "pumps"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": [
+          "a Gatun lock chamber at dawn, a container ship rising as water fills it, the gate ahead still closed"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "uphill",
+            "size": "wide"
+          },
+          {
+            "at": "pumps",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "panama",
+            "what": "a Panama Canal label writes on over the lock"
+          },
+          {
+            "at": "lifts",
+            "what": "the ship rises in the filling chamber"
+          },
+          {
+            "at": "ships",
+            "what": "the ship's hull climbs past the wet marks on the wall"
+          },
+          {
+            "at": "uphill",
+            "what": "the camera rises to show the chambers stepping up to the lake"
+          },
+          {
+            "at": "pumps",
+            "what": "a crossed-out pump tag pops up on the wall"
+          }
+        ],
+        "things": [
+          "lock chamber",
+          "container ship",
+          "miter gates",
+          "Gatun Lake",
+          "jungle hills"
+        ],
+        "fig": {},
+        "shows": "water streams up through the chamber floor and lifts the ship toward the closed gate ahead"
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at": "uphill"
+        }
+      ]
+    },
+    {
+      "id": "fill",
+      "role": "promise",
+      "say": "Instead, the lake's own water just falls through tunnels under the floor, into the chamber.",
+      "events": {
+        "instead": {
+          "word": "Instead"
+        },
+        "lake's": {
+          "word": "lake's"
+        },
+        "falls": {
+          "word": "falls"
+        },
+        "tunnels": {
+          "word": "tunnels"
+        },
+        "floor": {
+          "word": "floor"
+        },
+        "chamber": {
+          "word": "chamber"
+        }
+      },
+      "params": {
+        "component": "Fill",
+        "place": [
+          "the lock cut open lengthwise, the ship in its chamber, the culvert tunnel in the wall's foot below"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "tunnels",
+            "size": "close"
+          },
+          {
+            "at": "chamber",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "instead",
+            "what": "the near wall slides away to show the chamber in section"
+          },
+          {
+            "at": "lake's",
+            "what": "the upper pool glints beyond the gate"
+          },
+          {
+            "at": "falls",
+            "what": "water dots drop from the upper pool into the wall"
+          },
+          {
+            "at": "tunnels",
+            "what": "the culvert under the floor lights as water rushes along it"
+          },
+          {
+            "at": "floor",
+            "what": "water wells up through the ports in the floor"
+          },
+          {
+            "at": "chamber",
+            "what": "the chamber's water starts to rise"
+          }
+        ],
+        "things": [
+          "cut-open lock",
+          "culvert tunnel",
+          "floor ports",
+          "water dots",
+          "container ship"
+        ],
+        "fig": {},
+        "shows": "water dots fall from the upper pool into the culvert, run along under the floor and well up through the ports, and the chamber's water rises"
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at": "falls"
+        }
+      ]
+    },
+    {
+      "id": "rise",
+      "role": "build",
+      "say": "No motors either: the ship simply floats up on it, until the gate ahead swings open.",
+      "events": {
+        "motors": {
+          "word": "motors"
+        },
+        "ship": {
+          "word": "ship"
+        },
+        "floats": {
+          "word": "floats"
+        },
+        "until": {
+          "word": "until"
+        },
+        "gate": {
+          "word": "gate"
+        },
+        "swings": {
+          "word": "swings"
+        }
+      },
+      "params": {
+        "component": "Rise",
+        "place": [
+          "inside the filling chamber, level with the ship's hull as the water climbs the lock wall"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "floats",
+            "size": "medium"
+          },
+          {
+            "at": "gate",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "motors",
+            "what": "a crossed-out motor tag flicks on the wall"
+          },
+          {
+            "at": "ship",
+            "what": "the hull rises past the wet marks on the wall"
+          },
+          {
+            "at": "floats",
+            "what": "the camera rises with the ship, the water now level with the next pool"
+          },
+          {
+            "at": "until",
+            "what": "the water stops at the top"
+          },
+          {
+            "at": "gate",
+            "what": "the gate ahead splits"
+          },
+          {
+            "at": "swings",
+            "what": "the two leaves swing open"
+          }
+        ],
+        "things": [
+          "lock wall",
+          "container ship",
+          "water line",
+          "miter gate",
+          "crossed pump sign"
+        ],
+        "fig": {},
+        "shows": "water climbs the chamber wall and lifts the ship until it is level with the next pool, then the gate ahead swings open"
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "thud",
+          "at": "swings"
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "role": "build",
+      "say": "So how high does it go? Three chambers like this, one after another, take it {fact1} feet up, onto Gatun Lake.",
+      "events": {
+        "high": {
+          "word": "high"
+        },
+        "three": {
+          "word": "Three"
+        },
+        "chambers": {
+          "word": "chambers"
+        },
+        "another": {
+          "word": "another"
+        },
+        "take": {
+          "word": "take"
+        },
+        "feet": {
+          "word": "feet"
+        },
+        "gatun": {
+          "word": "Gatun"
+        },
+        "lake": {
+          "word": "Lake"
+        }
+      },
+      "params": {
+        "component": "Steps",
+        "place": [
+          "the whole flight of three chambers from the side, stepping up the hill to the lake"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "feet",
+            "size": "medium"
+          },
+          {
+            "at": "lake",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "high",
+            "what": "the camera rises above the flight"
+          },
+          {
+            "at": "three",
+            "what": "the three chambers light one after another up the hill"
+          },
+          {
+            "at": "chambers",
+            "what": "the camera pulls back to the whole flight"
+          },
+          {
+            "at": "another",
+            "what": "the ship moves up into the next chamber"
+          },
+          {
+            "at": "take",
+            "what": "a height gauge on the top wall starts to climb"
+          },
+          {
+            "at": "feet",
+            "what": "the gauge lands on the figure"
+          },
+          {
+            "at": "gatun",
+            "what": "the ship sails out onto the lake"
+          },
+          {
+            "at": "lake",
+            "what": "the lake's surface glints wide"
+          }
+        ],
+        "things": [
+          "lock flight",
+          "height gauge",
+          "container ship",
+          "Gatun Lake"
+        ],
+        "fig": {
+          "lift": "{fact1}"
+        }
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "down",
+      "role": "build",
+      "say": "But where does all that water go? On the far side the ship steps back down, and every chamber it empties pours lake water out to the sea.",
+      "events": {
+        "where": {
+          "word": "where"
+        },
+        "far": {
+          "word": "far"
+        },
+        "steps": {
+          "word": "steps"
+        },
+        "down": {
+          "word": "down"
+        },
+        "every": {
+          "word": "every"
+        },
+        "chamber": {
+          "word": "chamber"
+        },
+        "empties": {
+          "word": "empties"
+        },
+        "go": {
+          "word": "go"
+        },
+        "pours": {
+          "word": "pours"
+        },
+        "lake": {
+          "word": "lake"
+        },
+        "sea": {
+          "word": "sea"
+        }
+      },
+      "params": {
+        "component": "Down",
+        "place": [
+          "the Pacific side of the canal, the ship stepping down a flight of chambers toward the sea"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "empties",
+            "size": "wide"
+          },
+          {
+            "at": "sea",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "where",
+            "what": "the ship waits in the top chamber on the far side"
+          },
+          {
+            "at": "far",
+            "what": "the ship's top chamber starts to drain"
+          },
+          {
+            "at": "steps",
+            "what": "the ship sinks a step as the water drains"
+          },
+          {
+            "at": "down",
+            "what": "its water drains and the ship sinks lower"
+          },
+          {
+            "at": "every",
+            "what": "each chamber's water drops in turn"
+          },
+          {
+            "at": "chamber",
+            "what": "the next chamber's gate opens"
+          },
+          {
+            "at": "empties",
+            "what": "the lowest chamber empties as the camera pulls back"
+          },
+          {
+            "at": "go",
+            "what": "the camera swings toward the far end"
+          },
+          {
+            "at": "pours",
+            "what": "water streams out of the last gate"
+          },
+          {
+            "at": "lake",
+            "what": "the stream spreads into the sea"
+          },
+          {
+            "at": "sea",
+            "what": "the sea surface swells"
+          }
+        ],
+        "things": [
+          "lock flight",
+          "container ship",
+          "outflow",
+          "sea"
+        ],
+        "fig": {},
+        "shows": "each chamber drains as the ship steps down, and the water pours out through the last gate into the sea"
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "basins",
+      "role": "turn",
+      "say": "So the newer, wider locks catch it: side basins beside each chamber save {fact3} of its water to use again.",
+      "events": {
+        "newer": {
+          "word": "newer"
+        },
+        "wider": {
+          "word": "wider"
+        },
+        "catch": {
+          "word": "catch"
+        },
+        "basins": {
+          "word": "basins"
+        },
+        "chamber": {
+          "word": "chamber"
+        },
+        "save": {
+          "word": "save"
+        },
+        "water": {
+          "word": "water"
+        },
+        "use": {
+          "word": "use"
+        },
+        "again": {
+          "word": "again"
+        }
+      },
+      "params": {
+        "component": "Basins",
+        "place": [
+          "a newer, wider lock chamber with three terraced basins along its side, pipes joining them"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "basins",
+            "size": "medium"
+          },
+          {
+            "at": "again",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "newer",
+            "what": "a wider chamber slides into view"
+          },
+          {
+            "at": "wider",
+            "what": "the chamber's width brackets out"
+          },
+          {
+            "at": "catch",
+            "what": "as it drains, water runs sideways into the pipes"
+          },
+          {
+            "at": "basins",
+            "what": "three terraced basins fill one after another"
+          },
+          {
+            "at": "chamber",
+            "what": "the chamber's level drops"
+          },
+          {
+            "at": "save",
+            "what": "a gauge on the basins counts up to the figure"
+          },
+          {
+            "at": "water",
+            "what": "the three basins glow full"
+          },
+          {
+            "at": "use",
+            "what": "the pipes light the other way"
+          },
+          {
+            "at": "again",
+            "what": "the basins pour back into the chamber"
+          }
+        ],
+        "things": [
+          "wider lock",
+          "terraced basins",
+          "pipes",
+          "reuse gauge"
+        ],
+        "fig": {
+          "reuse": "{fact3}"
+        },
+        "shows": "as the wide chamber drains, its water runs through pipes into three basins that fill, then pours back into the chamber"
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "swell",
+          "at": "basins"
+        }
+      ]
+    },
+    {
+      "id": "payoff",
+      "role": "payoff",
+      "say": "On average, one crossing still uses about {fact2} gallons of fresh water.",
+      "events": {
+        "average": {
+          "word": "average"
+        },
+        "crossing": {
+          "word": "crossing"
+        },
+        "still": {
+          "word": "still"
+        },
+        "uses": {
+          "word": "uses"
+        },
+        "about": {
+          "word": "about"
+        },
+        "mid": {
+          "word": 8
+        },
+        "gallons": {
+          "word": "gallons"
+        },
+        "fresh": {
+          "word": "fresh"
+        },
+        "water": {
+          "word": "water"
+        }
+      },
+      "params": {
+        "component": "Payoff",
+        "place": [
+          "Gatun Lake from above, a lake-level board on a post at the water's edge, a ship crossing"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "gallons",
+            "size": "medium"
+          },
+          {
+            "at": "water",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "average",
+            "what": "a ship crosses the wide lake"
+          },
+          {
+            "at": "crossing",
+            "what": "a dotted route traces behind it"
+          },
+          {
+            "at": "still",
+            "what": "the lake level board's marker slips down"
+          },
+          {
+            "at": "uses",
+            "what": "a sheet of water lifts out of the lake behind the ship"
+          },
+          {
+            "at": "about",
+            "what": "the board's screen flickers on"
+          },
+          {
+            "at": "mid",
+            "what": "the board starts counting"
+          },
+          {
+            "at": "gallons",
+            "what": "the board lands on the figure"
+          },
+          {
+            "at": "fresh",
+            "what": "the lake's edge shows a pale band where it dropped"
+          },
+          {
+            "at": "water",
+            "what": "the camera pushes in on the board"
+          }
+        ],
+        "things": [
+          "Gatun Lake",
+          "lake level board",
+          "container ship",
+          "drained band"
+        ],
+        "fig": {
+          "gallons": "{fact2}"
+        }
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "swell",
+          "at": "gallons"
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "role": "loop",
+      "say": "Every ship, every time, from that one lake.",
+      "events": {
+        "every": {
+          "word": "Every"
+        },
+        "ship": {
+          "word": "ship"
+        },
+        "time": {
+          "word": "time"
+        },
+        "lake": {
+          "word": "lake"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": [
+          "back above the Gatun locks, a new ship entering the bottom chamber"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "time",
+            "size": "medium"
+          },
+          {
+            "at": "lake",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "every",
+            "what": "a new ship glides toward the bottom chamber"
+          },
+          {
+            "at": "ship",
+            "what": "the gate behind it closes"
+          },
+          {
+            "at": "time",
+            "what": "the camera settles over the locks"
+          },
+          {
+            "at": "lake",
+            "what": "the lake glints beyond, framed as at the start"
+          }
+        ],
+        "things": [
+          "lock chambers",
+          "container ship",
+          "Gatun Lake"
+        ],
+        "fig": {}
+      },
+      "scene": "directed",
+      "transition": "cut"
+    }
+  ]
+}
