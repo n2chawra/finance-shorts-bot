@@ -508,7 +508,7 @@ export const VandeBharat: React.FC<VBProps> = ({ head, z = VBX.vbZ, n = 8, roll 
         const reach: V3[] = [[vbCoachX(head, left) + VBX.bogieAt, VBX.bodyLo + 0.25, z + 0.6], [vbCoachX(head, right) - VBX.bogieAt, VBX.bodyLo + 0.25, z + 0.6]];
         const rg = regen > power;
         const path: V3[] = rg ? [reach[1]!, reach[0]!, ...pts.slice().reverse()] : [...pts, reach[0]!, reach[1]!];
-        return <Current key={pi} pts={path} t={t} k={rg ? regen : power} color={rg ? ORANGE_I : BLUE_I} n={40} speed={0.01} r={0.11} />;
+        return <Current key={pi} pts={path} t={t} k={rg ? regen : power} color={rg ? ORANGE_I : BLUE_I} n={40} speed={0.01} r={0.17} />;
       })}
     </group>
   );
@@ -772,7 +772,10 @@ export const Cab: React.FC<{ head: number; z?: number; speed: number; lever: num
     g.fillStyle = "#06121c"; g.fillRect(0, 0, 1024, 600);
     g.strokeStyle = "#38a3ff"; g.lineWidth = 10; g.strokeRect(14, 14, 996, 572);
     g.fillStyle = "#9fd3ff"; g.textAlign = "center"; g.textBaseline = "middle";
-    g.font = "bold 88px Poppins, Arial, sans-serif"; g.fillText(label, 512, 110);
+    let lf = 88;
+    g.font = `bold ${lf}px Poppins, Arial, sans-serif`;
+    while (lf > 40 && g.measureText(label).width > 880) { lf -= 4; g.font = `bold ${lf}px Poppins, Arial, sans-serif`; }
+    g.fillText(label, 512, 110);
     g.fillStyle = "#ffffff";
     g.font = "bold 300px Poppins, Arial, sans-serif";
     const tw = g.measureText(text).width;
@@ -811,8 +814,8 @@ export const Cab: React.FC<{ head: number; z?: number; speed: number; lever: num
       {/* the desk screen with the figure */}
       <group position={[x0 + 2.05, deskTop + 0.38, z + CAB_SCREEN_Z]} rotation-y={-Math.PI / 2}>
         <group rotation-x={-0.35}>
-          <mesh position={[0, 0, -0.03]} material={mat("scrbox", std("#15181c", 0.5, 0.4))}><boxGeometry args={[0.86, 0.52, 0.04]} /></mesh>
-          <mesh><planeGeometry args={[0.8, 0.47]} /><meshBasicMaterial map={tex} toneMapped={false} color={new THREE.Color().setScalar(0.2 + 0.8 * clamp01(screen))} /></mesh>
+          <mesh position={[0, 0, -0.03]} renderOrder={9} material={mat("scrbox", std("#15181c", 0.5, 0.4))}><boxGeometry args={[0.86, 0.52, 0.04]} /></mesh>
+          <mesh renderOrder={10}><planeGeometry args={[0.8, 0.47]} /><meshBasicMaterial map={tex} toneMapped={false} depthTest={false} color={new THREE.Color().setScalar(0.2 + 0.8 * clamp01(screen))} /></mesh>
         </group>
       </group>
       {/* the power lever */}
