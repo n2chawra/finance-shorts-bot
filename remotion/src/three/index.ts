@@ -34,3 +34,4 @@ export * from "./Elevator";
 export * from "./Radio";
 export * from "./Battery";
 export * from "./Turbofan";
+export * from "./Locks";
