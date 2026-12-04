@@ -1,0 +1,37 @@
+{
+  "agent": "auditor",
+  "day": "2026-12-05",
+  "startedAt": "2026-12-04T16:33:02Z",
+  "finishedAt": "2026-12-04T16:38:03Z",
+  "summary": "All checks on main pass (817 Python, 263 workers tests, dashboard typecheck and lint). Wrote or refreshed 32 video analyses across six channels; reviewed the new study code and Study page and found no bugs.",
+  "decision": "nothing",
+  "why": "No code or data bug found: the data audit is 13 hours old (skipped a fourth night, owner notified) and lists no errors or warnings; the reviewed areas were clean, and the open refactors either change behaviour or touch code changed in the last 3 days.",
+  "findings": [
+    {
+      "title": "Data audit late a fourth night",
+      "detail": "Newest audit 4 Dec 03:23 UTC, 13 h old at the start; no errors or warnings in it. The data-audit-stale notification asks for a second cron or a heartbeat start."
+    },
+    {
+      "title": "The second line loses the most viewers",
+      "detail": "Across channels the line at 5-7 s cost 17-31 points (Tamagotchi 31.3, DLSS 26.9, Grayrigg 24.8, Mexico 20.2, most neighbours 19.5, Iquitos 17.5), most often a figure, date or list. Each entry's next step says what to show instead."
+    },
+    {
+      "title": "Container ship Short watched past its end",
+      "detail": "How Tech Works' container ship Short: 1,435 views, 108.4% viewed, held after the hook 45.4% vs a 26.5% median."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Analytics analysis",
+      "detail": "15 new entries and 17 refreshed in each channel's analysis/videos.json.",
+      "branch": "agent/auditor/2026-12-05"
+    }
+  ],
+  "nextCheck": "2026-12-06",
+  "links": [
+    {
+      "label": "Report",
+      "url": "improvement/auditor/2026-12-05.md"
+    }
+  ]
+}
