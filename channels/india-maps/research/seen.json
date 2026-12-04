@@ -1,8 +1,9 @@
 {
  "claudeCode": {
-  "latest": "2.1.335",
-  "checked": "2026-12-04",
+  "latest": "2.1.337",
+  "checked": "2026-12-05",
   "notes": [
+   "2.1.336-2.1.337: Enterprise hook settings, Bedrock sign-in, plugin validate warnings, fixes for lost cloud/Remote Control messages and large-edit freezes; mod panes, /plugin install from git, Run in background for skills in cloud sessions. Nothing to change in the pipeline (2026-12-05).",
    "2.1.335: `claude mcp add --web` (remote MCP server as a claude.ai connector), an Interrupt hook event, /claude-api harness-audit, tab completion, Windows/VS Code/cloud fixes. Nothing for the pipeline (2026-12-04).",
    "2.1.334: /model search box, Windows Arm for /desktop, many CLI, plugin, worktree, web and Remote Control fixes. Nothing for the pipeline (2026-12-03).",
    "2.1.333: REVIEW.md in /code-review, stop one workflow agent while others continue, Runs list in plugin validate. Nothing for the pipeline (2026-12-02).",
@@ -16,7 +17,7 @@
   ]
  },
  "sources": {
-  "market-data": "origin/market-data india-maps scan still 27 Nov 00:49 UTC (no newer scan by 30 Nov); seen 2026-11-30",
+  "market-data": "origin/market-data india-maps scan 4 Dec 09:03 UTC (new); seen 2026-12-05",
   "youtube-oembed": "youtube.com/oembed gives title and channel for a Short id; the watch page gives views until it throttles after ~5 requests, seen 2026-11-25",
   "wikipedia-api": "en.wikipedia.org/w/api.php extracts work for ~5 pages, then 'too many requests'; WebFetch of the article still works, seen 2026-11-25",
   "mha-gov-in": "403 to fetch; use the Lok Sabha answers on eparlib.sansad.in, seen 2026-11-25",
@@ -28,7 +29,8 @@
   "usgs-pubs": "pubs.usgs.gov answers 403 to fetch, seen 2026-11-28",
   "worldbank-api": "api.worldbank.org v2 JSON answers from curl (AG.SRF.TOTL.K2 etc.), seen 2026-11-28",
   "wikipedia-raw": "en.wikipedia.org/w/index.php?title=…&action=raw via curl gives the full wikitext table when WebFetch truncates, seen 2026-11-28",
-  "metrics-engaged-mismatch": "metrics/videos.json: state-birds Short has engagedViews 6 but stayed 0.353, and three Shorts show engagedViews 0 at ~1K views (likely sync lag); trust 'stayed' and recheck, seen 2026-11-30"
+  "metrics-engaged-mismatch": "metrics/videos.json: state-birds Short has engagedViews 6 but stayed 0.353, and three Shorts show engagedViews 0 at ~1K views (likely sync lag); trust 'stayed' and recheck, seen 2026-11-30",
+  "britannica": "britannica.com returns 403 to WebFetch, seen 2026-12-05"
  },
  "videos": [
   "8zRLN0xOtTU",
@@ -97,5 +99,8 @@
   "YouTube: from 1 Feb 2027 new YPP applicants need 20M Shorts views/90 days (or 8,000 h), and every member needs 10M Shorts views/90 days for a Shorts ad share (Tubefilter, 10 Aug 2026)",
   "India IT Rules amendment on synthetically generated information in force 20 Feb 2026 (labels for AI content that appears real)",
   "Six states have a Legislative Council in Nov 2026: AP 58, Bihar 75, Karnataka 75, Maharashtra 78, Telangana 40, UP 100 (Wikipedia)"
- ]
+ ],
+ "policy": {
+  "inauthentic-content": "support.google.com/youtube/answer/1311392 still 'last updated 15 Jul 2025'; Jul 2026 rewording is a clarification; 16-23 Nov 2026 demonetisation reports unconfirmed (revid.ai guide). Checked 2026-12-05."
+ }
 }
