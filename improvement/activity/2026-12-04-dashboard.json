@@ -1,0 +1,18 @@
+{
+  "agent": "dashboard",
+  "day": "2026-12-04",
+  "startedAt": "2026-12-04T17:31:32Z",
+  "finishedAt": "2026-12-04T17:42:49Z",
+  "summary": "Bug hunt on every page: the Overview's scorecard tiles cut off two metric names on a phone. They now wrap, and a smoke test covers it. Reviewed the video page and found no bug. Added one idea.",
+  "decision": "acted",
+  "why": "Phone screenshots showed 'Lost on the secon…' and 'Still watching at th…' on the Overview, the page the owner checks twice a day. The new test fails on the old code and passes now.",
+  "findings": [
+    {"title": "Overview scorecard labels cut off on a phone", "detail": "Two of the four metric names were truncated in the Daily scorecard card at phone width."},
+    {"title": "Video page: no bug", "detail": "Checks, run timeline, script view and publishing rows match the manifests on main."}
+  ],
+  "changes": [
+    {"title": "Overview scorecard labels wrap", "detail": "components/scorecard.tsx: labels wrap instead of truncating; smoke test added.", "branch": "agent/dashboard/2026-12-04"}
+  ],
+  "nextCheck": "2026-12-05",
+  "links": [{"label": "Report", "url": "improvement/dashboard/2026-12-04.md"}]
+}
