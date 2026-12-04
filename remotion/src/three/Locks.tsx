@@ -57,9 +57,9 @@ export const MiterGate: React.FC<{ x: number; bottom: number; top: number; open?
 };
 
 /** Water dots falling from the upper pool through the culvert under chamber i and welling up through the floor. */
-export function culvertDots(f: number, i: number, n: number, k: number, seed = "cv"): V3[] {
+export function culvertDots(f: number, i: number, n: number, k: number, seed = "cv", open = false): V3[] {
   const { L, H, depth, W } = LOCK;
-  const xUp = (i + 1) * L + 0.4, floor = i * H - depth, cy = floor - 0.25, zc = -W / 2 - 0.25;
+  const xUp = (i + 1) * L - 0.3, floor = i * H - depth, cy = open ? floor - 0.45 : floor - 0.25, zc = open ? W * 0.3 : -W / 2 - 0.25;
   const pts: V3[] = [];
   const legs: [V3, V3][] = [
     [[xUp, (i + 1) * H - 0.3, zc], [xUp, cy, zc]],
@@ -77,7 +77,7 @@ export function culvertDots(f: number, i: number, n: number, k: number, seed = "
       // rising through a floor port into the chamber
       const t = (u - 0.75) / 0.25;
       const px = i * L + 1 + rnd(seed, j + 300) * (L - 2);
-      pts.push([px, floor - 0.2 + t * 0.7, -W / 2 + 0.1 + rnd(seed, j + 400) * (W - 0.2)]);
+      pts.push([px, cy + t * (0.9 + (open ? 0.2 : 0)), -W / 2 + 0.1 + rnd(seed, j + 400) * (W - 0.2)]);
     }
   }
   return pts;
@@ -99,10 +99,12 @@ export type LockFlightProps = {
   f?: number;
   /** sea and lake length drawn past each end */
   reach?: number;
+  /** seeded trees on the ground beside the flight */
+  trees?: boolean;
 };
 
 /** The flight of chambers, the sea below it, the lake above it, the walls, culverts, gates and water. */
-export const LockFlight: React.FC<LockFlightProps> = ({ n = 3, levels, gates = [], flow = [], open = 0, culvert = [], f = 0, reach = 14 }) => {
+export const LockFlight: React.FC<LockFlightProps> = ({ n = 3, levels, gates = [], flow = [], open = 0, culvert = [], f = 0, reach = 14, trees = true }) => {
   const { L, W, H, depth, wall, top } = LOCK;
   const xEnd = n * L;
   const z0 = -W / 2, z1 = W / 2;
@@ -118,7 +120,7 @@ export const LockFlight: React.FC<LockFlightProps> = ({ n = 3, levels, gates = [
             <group key={s}>
               <mesh position={[(i + 0.5) * L, (i + 1) * H / 2 + top / 2 - depth / 2 - 0.05, s * 5.3]} material={mat("clay", "#5a7a43")}><boxGeometry args={[L, (i + 1) * H + top + depth, 8]} /></mesh>
               <mesh position={[(i + 0.5) * L, (i + 1) * H + top - 0.04, s * (W / 2 + wall + 0.35)]} material={mat("clay", "#8c8a80")}><boxGeometry args={[L, 0.02, 0.7]} /></mesh>
-              {Array.from({ length: 16 }, (_, k) => {
+              {trees && Array.from({ length: 16 }, (_, k) => {
                 const tx = i * L + 0.3 + rnd(`tr${i}${s}`, k) * (L - 0.6);
                 const tz = s * (W / 2 + wall + 1.2 + rnd(`tr${i}${s}`, k + 40) * 6.5);
                 const r = 0.35 + rnd(`tr${i}${s}`, k + 80) * 0.45;
@@ -140,10 +142,17 @@ export const LockFlight: React.FC<LockFlightProps> = ({ n = 3, levels, gates = [
         return (
           <group key={i}>
             {/* floor slab */}
-            <mesh position={[(x0 + x1) / 2, floor - 0.25, 0]} material={concrete()}><boxGeometry args={[L, 0.5, W + 2 * wall]} /></mesh>
+            {open < 0.5 ? (
+              <mesh position={[(x0 + x1) / 2, floor - 0.25, 0]} material={concrete()}><boxGeometry args={[L, 0.5, W + 2 * wall]} /></mesh>
+            ) : (
+              <group>
+                <mesh position={[(x0 + x1) / 2, floor - 0.05, 0]} material={concrete()}><boxGeometry args={[L, 0.1, W + 2 * wall]} /></mesh>
+                <mesh position={[(x0 + x1) / 2, floor - 0.95, -wall / 2]} material={concrete()}><boxGeometry args={[L, 0.3, W + wall]} /></mesh>
+              </group>
+            )}
             {/* far wall with the culvert in its foot */}
             <mesh position={[(x0 + x1) / 2, (floor + wallTop) / 2 + 0.25, z0 - wall / 2]} material={concrete()}><boxGeometry args={[L, wallTop - floor - 0.5, wall]} /></mesh>
-            <mesh position={[(x0 + x1) / 2, floor - 0.25, z0 - wall / 2]} material={cv > 0.05 ? glow("#38b6ff", q(0.25 + 0.5 * cv, 0.1)) : mat("glossy", "#1a2230")}><boxGeometry args={[L + 0.02, 0.34, wall * 0.7]} /></mesh>
+            <mesh position={[(x0 + x1) / 2, open < 0.5 ? floor - 0.25 : floor - 0.45, open < 0.5 ? z0 - wall / 2 : -0.35]} material={cv > 0.05 ? glow("#38b6ff", q(0.25 + 0.5 * cv, 0.1)) : mat("glossy", "#1a2230")}><boxGeometry args={[L + 0.02, open < 0.5 ? 0.34 : 0.6, open < 0.5 ? wall * 0.7 : W * 0.45]} /></mesh>
             {/* near wall (cut away with `open`) */}
             {open < 0.98 && (
               <mesh position={[(x0 + x1) / 2, (floor + wallTop) / 2, z1 + wall / 2]} material={concrete()} scale={[1, 1 - open, 1]}><boxGeometry args={[L, wallTop - floor, wall]} /></mesh>
@@ -160,7 +169,7 @@ export const LockFlight: React.FC<LockFlightProps> = ({ n = 3, levels, gates = [
               <mesh key={z} position={[(x0 + x1) / 2, wallTop + 0.03, z]} material={mat("brushed", "#7c838d")}><boxGeometry args={[L, 0.04, 0.06]} /></mesh>
             ))}
             <WaterBox x0={x0 + 0.06} x1={x1 - 0.06} z0={z0} z1={z1} bottom={floor} level={lev} f={f} seed={`ch${i}`} glints={6} />
-            {(flow[i] ?? 0) > 0.02 && <Dots3D points={culvertDots(f, i, 140, flow[i] ?? 0, `cv${i}`)} color="#bff3ff" size={0.07} />}
+            {(flow[i] ?? 0) > 0.02 && <Dots3D points={culvertDots(f, i, 220, flow[i] ?? 0, `cv${i}`, open >= 0.5)} color="#e6fbff" size={0.17} bright={1.8} />}
           </group>
         );
       })}
@@ -174,7 +183,7 @@ export const LockFlight: React.FC<LockFlightProps> = ({ n = 3, levels, gates = [
 
 /** Water-saving basins: three terraced open tanks beside a chamber (at x0..x1, on the -z side past `z`), each with its
  * water `levels[k]` 0..1 and a glowing pipe to the chamber lit by `flow[k]`. Basin k's floor sits at `base + k*step`. */
-export const SaveBasins: React.FC<{ x0: number; x1: number; z: number; base: number; step?: number; levels: number[]; flow?: number[]; f?: number }> = ({ x0, x1, z, base, step = 0.45, levels, flow = [], f = 0 }) => (
+export const SaveBasins: React.FC<{ x0: number; x1: number; z: number; base: number; step?: number; levels: number[]; flow?: number[]; f?: number; back?: boolean }> = ({ x0, x1, z, base, step = 0.45, levels, flow = [], f = 0, back = false }) => (
   <group>
     {levels.map((lv, k) => {
       const zc = z - 1.0 - k * 1.9;
@@ -186,9 +195,15 @@ export const SaveBasins: React.FC<{ x0: number; x1: number; z: number; base: num
             <mesh key={dz} position={[(x0 + x1) / 2, b + 0.25, zc + dz]} material={concrete()}><boxGeometry args={[x1 - x0, 0.5, 0.1]} /></mesh>
           ))}
           <WaterBox x0={x0 + 0.05} x1={x1 - 0.05} z0={zc - 0.83} z1={zc + 0.83} bottom={b} level={b + 0.02 + 0.45 * Math.min(1, Math.max(0, lv))} f={f} seed={`sb${k}`} glints={5} />
-          <mesh position={[(x0 + x1) / 2, b - 0.05, (z + zc) / 2 + 0.4]} material={(flow[k] ?? 0) > 0.05 ? glow("#38b6ff", q(0.3 + 0.6 * (flow[k] ?? 0), 0.1)) : mat("glossy", "#1a2230")}>
+          <mesh position={[(x0 + x1) / 2, b - 0.05, (z + zc) / 2 + 0.4]} material={(flow[k] ?? 0) > 0.05 ? glow("#38b6ff", q(0.3 + 0.6 * (flow[k] ?? 0), 0.1)) : mat("clay", "#8f8a80")}>
             <boxGeometry args={[0.35, 0.18, Math.abs(z - zc) + 0.2]} />
           </mesh>
+          {(flow[k] ?? 0) > 0.05 && (
+            <Dots3D points={Array.from({ length: 40 }, (_, j) => {
+              const t = (rnd(`bp${k}`, j) + f * 0.02) % 1;
+              return [(x0 + x1) / 2 + (rnd(`bp${k}`, j + 50) - 0.5) * 0.3, b + 0.08, z + 0.4 - t * (Math.abs(z - zc) + 0.2) * (back ? -1 : 1) - (back ? Math.abs(z - zc) + 0.2 : 0)] as V3;
+            })} color="#e6fbff" size={0.12} bright={1.5} />
+          )}
         </group>
       );
     })}
