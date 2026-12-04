@@ -16,7 +16,8 @@ import path from "node:path";
 import { type Prisma, PrismaClient } from "@prisma/client";
 import { z } from "zod";
 
-import { GeminiUnavailable, generate, parseJson } from "./lib/gemini.ts";
+import { FREE_MODELS, GeminiUnavailable, generate, parseJson } from "./lib/gemini.ts";
+import { remapChannel } from "./remap-rules.ts";
 import { type Measures, type Sheet, SHEET_PROMPT, SHEET_VERSION, SHEET_SCHEMA, cleanSheet, gapReport, measures, measuresFromTimeline } from "./lib/sheets.ts";
 import { cpath, videoFile } from "./lib/channels.ts";
 import { type Rule, buildChallenger, kitCatalog, measuredGaps, mergeRules, studiedRulesMarkdown, toRules } from "./lib/apply.ts";
@@ -31,7 +32,7 @@ const rulesFile = () => path.join(studyDir(), "rules.json");
 /** Frames a second Gemini samples: its default 1 fps misses word-timed animation; 4 catches it on a Short. */
 const FPS = 4;
 /** Tried in order; from the 13 Nov 2026 tests: 3.6 Flash answered every request, the newer ones were busy or had no free quota. */
-const MODELS = ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.7-flash", "gemini-3.8-flash"];
+const MODELS = FREE_MODELS;
 const PER_RUN = 4;
 /** Stop starting new studies after this long, so a busy Gemini can't run the job past its 40-minute limit. */
 const RUN_BUDGET_MS = 25 * 60_000;
@@ -165,7 +166,8 @@ async function main() {
         const rules = mergeRules(readJson<Rule[]>(rulesFile(), []), fresh);
         writeJson(rulesFile(), rules);
         const taken = { challengers: [...(backlog.challengers ?? []) as { id: string }[], ...(applied.challenger ? [applied.challenger] : [])], history: backlog.history };
-        const build = buildChallenger(rules, taken, day);
+        // a rule our kit can't draw is built by the improver on its next run (agents/improver.md), not queued as a test
+        const build = null as ReturnType<typeof buildChallenger>;
         const added = [applied.challenger, build].filter((c): c is NonNullable<typeof c> => !!c);
         if (added.length && existsSync(BACKLOG)) {
           backlog.challengers = [...(backlog.challengers ?? []), ...added];
@@ -197,14 +199,8 @@ async function main() {
         if (quota || busy) break;   // Gemini is out or busy for everyone: the rest wait for the next run
       }
     }
-    for (const slug of touched) {
-      process.env.CHANNEL = slug;
-      const DIR = studyDir();
-      const reports = existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith(".json") && f !== "rules.json").map((f) => readJson<{ writtenAt: string; title: string | null; note?: string | null; answer?: string[] }>(path.join(DIR, f), { writtenAt: "", title: null })) : [];
-      const rules = readJson<Rule[]>(rulesFile(), []);
-      const answers = reports.filter((r) => r.answer?.length).sort((a, b) => b.writtenAt.localeCompare(a.writtenAt)).map((r) => ({ title: r.title, note: r.note ?? null, answer: r.answer! }));
-      if (rules.length || answers.length) writeFileSync(studiedFile(), studiedRulesMarkdown(rules, answers));
-    }
+    // every touched channel: rules re-mapped onto the kit (Gemini confirms the matches), studied.md rewritten
+    for (const slug of touched) await remapChannel(slug, key);
   } finally {
     await prisma.$disconnect();
   }

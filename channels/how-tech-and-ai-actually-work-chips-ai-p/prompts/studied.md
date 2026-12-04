@@ -10,12 +10,12 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 
 ## Rules (most-seen first)
 
-- **R-literal-process-simulation** (3d, seen in 1 study): when when narrating functional states like boiling or voltage transmission: Animate particle emitters and surface displacement maps synced precisely to audio timestamps.. Our kit: SignalArc, SignalPath
-- **R-procedural-exploded-view** (3d, seen in 1 study): when when describing internal hardware components: Animate outer components translating along axes away from origin over 1.5s with linear easing to reveal sub-assemblies.. Our kit: Axe
-- **R-sub-nanometer-zoom-through** (camera, seen in 1 study): when when zooming into silicon scale from full board: Seamless camera push-in through geometric shells while cross-fading level-of-detail models.. Our kit: ScaleZoom, ShotCamera, ThumbCamera, LevelLine, PhonePartModel, camera push, camera zoom punch, transition zoom-through
-- **R-mechanical-assembly-fly-in** (3d, seen in 1 study): when when describing component accumulation: Snap parts into frame rapidly with snappy ease-out curves.. Our kit: PhonePartModel
+- **R-literal-process-simulation** (3d, seen in 1 study): when when narrating functional states like boiling or voltage transmission: Animate particle emitters and surface displacement maps synced precisely to audio timestamps.. Build first: A 3d piece in remotion/src/three/ that does "Physical Fluid & Signal Simulation": Animate particle emitters and surface displacement maps synced precisely to audio timestamps.
+- **R-procedural-exploded-view** (3d, seen in 1 study): when when describing internal hardware components: Animate outer components translating along axes away from origin over 1.5s with linear easing to reveal sub-assemblies.. Our kit: FibreBundle
+- **R-sub-nanometer-zoom-through** (camera, seen in 1 study): when when zooming into silicon scale from full board: Seamless camera push-in through geometric shells while cross-fading level-of-detail models.. Our kit: LevelLine, camera push, camera zoom punch, transition zoom-through
+- **R-mechanical-assembly-fly-in** (3d, seen in 1 study): when when describing component accumulation: Snap parts into frame rapidly with snappy ease-out curves.. Build first: A 3d piece in remotion/src/three/ that does "3D Rig Assembly": Snap parts into frame rapidly with snappy ease-out curves.
 - **R-physics-heap-collapse** (3d, seen in 1 study): when when demonstrating dramatic structural drop or collapse: Trigger gravity dynamics letting rigid shapes tumble and settle naturally.. Build first: A 3d piece in remotion/src/three/ that does "Rigid Body Collapse": Trigger gravity dynamics letting rigid shapes tumble and settle naturally.
-- **R-reverse-assembly-restock** (3d, seen in 1 study): when when visualising supply recovery: Animate components levitating upwards into open box slots smoothly.. Our kit: BoxGirder, LaserBox
+- **R-reverse-assembly-restock** (3d, seen in 1 study): when when visualising supply recovery: Animate components levitating upwards into open box slots smoothly.. Build first: A 3d piece in remotion/src/three/ that does "Reverse Flight Restock": Animate components levitating upwards into open box slots smoothly.
 
 ## Owner asked / Gemini answered
 

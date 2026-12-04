@@ -11,6 +11,8 @@
 import { z } from "zod";
 
 const BASE = "https://generativelanguage.googleapis.com/v1beta";
+/** Free-tier models, tried in order; from the 13 Nov 2026 tests: 3.6 Flash answered every request. */
+export const FREE_MODELS = ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.7-flash", "gemini-3.8-flash"];
 
 export type Part =
   | { text: string }

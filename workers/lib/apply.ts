@@ -12,7 +12,7 @@ import { COMPARED, fmtMeasure, median, type Measures, type Sheet } from "./sheet
 
 export type Area = "map" | "3d" | "figure" | "camera" | "transition" | "text" | "character" | "sound" | "pacing" | "hook" | "ending";
 export const AREAS: readonly Area[] = ["map", "3d", "figure", "camera", "transition", "text", "character", "sound", "pacing", "hook", "ending"];
-export type Catalog = { kit: string; kits: string[]; pieces: string[]; abilities: string[] };
+export type Catalog = { kit: string; kits: string[]; pieces: string[]; abilities: string[]; docs?: Record<string, string> };
 export type RuleFrom = { studyId: string; youtubeId: string; title: string | null; at?: string };
 export type Rule = {
   id: string; name: string; when: string; how: string; area: Area;
@@ -53,6 +53,19 @@ export function exportedPieces(dir: string): string[] {
   return [...names].sort();
 }
 
+/** The doc comment (or line comments) right above each exported piece: what it draws, in words. */
+export function pieceDocs(dir: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const f of filesUnder(dir)) {
+    const src = readFileSync(f, "utf8");
+    for (const m of src.matchAll(/((?:\/\*\*[\s\S]*?\*\/\s*)|(?:(?:\/\/[^\n]*\n\s*)+))?^export (?:const|function|class) ([A-Z][A-Za-z0-9]*[a-z][A-Za-z0-9]*)\b/gm)) {
+      const doc = (m[1] ?? "").replace(/\/\*\*|\*\/|^\s*\*|\/\//gm, " ").replace(/\s+/g, " ").trim();
+      if (doc && !out[m[2]!]) out[m[2]!] = doc.slice(0, 400);
+    }
+  }
+  return out;
+}
+
 /** What the channel's kit can draw: its pieces and the shared camera/transition abilities. */
 export function kitCatalog(root: string, slug: string): Catalog {
   const file = path.join(root, "channels", slug, "channel.json");
@@ -60,6 +73,7 @@ export function kitCatalog(root: string, slug: string): Catalog {
   const kits = channelKits(pack.look);
   if (kits.includes("three") && !kits.includes("disaster") && slug.startsWith("disasters")) kits.push("disaster");
   const pieces = [...new Set(kits.flatMap((k) => exportedPieces(path.join(root, "remotion", "src", KIT_DIRS[k]!))))].sort();
+  const docs = Object.assign({}, ...kits.map((k) => pieceDocs(path.join(root, "remotion", "src", KIT_DIRS[k]!)))) as Record<string, string>;
   const abilities = [...SHARED];
   const camera = path.join(root, "remotion", "src", "fx", "camera.tsx");
   if (existsSync(camera)) for (const m of readFileSync(camera, "utf8").matchAll(/"((?:zoom|whip|wipe|iris|match|slide|pan|push|pull|rise)[a-z-]*)"/g)) abilities.push(`fx ${m[1]}`);
@@ -68,7 +82,7 @@ export function kitCatalog(root: string, slug: string): Catalog {
     const m = /ENTERS = \[([^\]]+)\]/.exec(readFileSync(enters, "utf8"));
     for (const k of m?.[1]?.match(/"([a-z-]+)"/g) ?? []) abilities.push(`enter ${k.replaceAll('"', "")}`);
   }
-  return { kit: kits[0]!, kits, pieces, abilities: [...new Set(abilities)] };
+  return { kit: kits[0]!, kits, pieces, abilities: [...new Set(abilities)], docs };
 }
 
 /** Pieces we know serve an area, by name pattern (the keyword match below adds the rest). */
@@ -97,16 +111,48 @@ const slugOf = (x: string) => x.toLowerCase().replace(/[^a-z0-9]+/g, "-").replac
 /** Words in piece names too broad to prove a piece can do a technique (MapLabel doesn't draw a route). */
 const GENERIC = new Set("map maps label labels stage view layer state states line number figure figures text frame scene tag block plate ctx kit look core base demo item card cards title main".split(" "));
 
-/** Our pieces and abilities that can do a technique. A piece counts only on a distinctive word of the
- * technique's name or how (e.g. "route" → MapRoute); broad words alone never do: honest, unmatched → lack. */
+/** How well a piece fits a technique: a distinctive word of the technique in the piece's name counts 2,
+ * one in its doc comment 1. "Axe" for "translate along axes" scored before on a plural; now a name word
+ * must match whole and be 4+ letters, and a piece needs 3 (a name word and a doc word, or three doc words). */
+export function pieceScore(t: { name: string; how: string }, piece: string, doc = ""): number {
+  const w = words(`${t.name} ${t.how}`);
+  const strong = (x: string) => x.length >= 4 && !GENERIC.has(x);
+  const name = pieceWords(piece).filter((x) => strong(x) && (w.has(x) || w.has(`${x}s`) || (x.endsWith("s") && w.has(x.slice(0, -1))))).length;
+  const d = [...words(doc)].filter((x) => strong(x) && w.has(x)).length;
+  return 2 * name + d;
+}
+export const MATCH_SCORE = 3;
+
+/** Our pieces and abilities that can do a technique, best first; honest: nothing close → none. */
 export function matchKit(t: { name: string; when: string; how: string; area: Area }, catalog: Catalog): string[] {
   const w = words(`${t.name} ${t.how}`);
-  const hit = (x: string) => !GENERIC.has(x) && (w.has(x) || w.has(`${x}s`) || w.has(`${x}es`) || (x.endsWith("s") && w.has(x.slice(0, -1))));
-  const pieces = catalog.pieces.filter((p) => pieceWords(p).some(hit))
-    .sort((a, b) => Number(AREA_PIECES[t.area].test(b)) - Number(AREA_PIECES[t.area].test(a)));
-  const abilities = catalog.abilities.filter((a) => a.split(" ").slice(1).some((x) => x.split("-").some((y) => y.length > 2 && w.has(y))));
+  const pieces = catalog.pieces.map((p) => ({ p, s: pieceScore(t, p, catalog.docs?.[p]) })).filter((x) => x.s >= MATCH_SCORE)
+    .sort((a, b) => b.s - a.s || Number(AREA_PIECES[t.area].test(b.p)) - Number(AREA_PIECES[t.area].test(a.p))).map((x) => x.p);
+  const abilities = catalog.abilities.filter((a) => a.split(" ").slice(1).some((x) => x.split("-").some((y) => y.length > 3 && w.has(y))));
   if (!abilities.length && !pieces.length) abilities.push(...catalog.abilities.filter((a) => AREA_ABILITIES[t.area].test(a)).slice(0, 2));
   return [...new Set(pieces)].slice(0, 5).concat([...new Set(abilities)].slice(0, 3));
+}
+
+/** Pieces worth showing a judge for a technique (any overlap), best first. */
+export function candidates(t: { name: string; how: string }, catalog: Catalog, n = 8): string[] {
+  return catalog.pieces.map((p) => ({ p, s: pieceScore(t, p, catalog.docs?.[p]) })).filter((x) => x.s >= 1).sort((a, b) => b.s - a.s).slice(0, n).map((x) => x.p);
+}
+
+/** A rule fits the channel's look: a 3D technique only where the channel draws in 3D. */
+export function fitsLook(area: Area, catalog: Catalog): boolean {
+  return area !== "3d" || catalog.kits.some((k) => k === "three" || k === "disaster");
+}
+
+/** Re-map every rule onto the kit as it is now: a piece the improver built for a rule (study/built.json)
+ * wins, the rest are matched again, and rules that don't fit the channel's look are dropped. */
+export function remapRules(rules: Rule[], catalog: Catalog, built: Record<string, string> = {}): Rule[] {
+  return rules.filter((r) => fitsLook(r.area, catalog)).map((r) => {
+    const b = built[r.id];
+    if (b && catalog.pieces.includes(b)) return { ...r, kit: { have: [b], lack: null } };
+    const have = matchKit(r, catalog);
+    const lack = lackOf(r, catalog, have);
+    return { ...r, kit: { have: lack ? [] : have, lack } };
+  });
 }
 
 /** Techniques the kit has no piece for: say concretely what to build. */
@@ -122,7 +168,7 @@ function lackOf(t: { name: string; how: string; area: Area }, catalog: Catalog, 
 export function toRules(study: { id: string; youtubeId: string; title: string | null }, sheet: Pick<Sheet, "techniques" | "whyItWorks">, catalog: Catalog, at = new Date().toISOString()): Rule[] {
   const techniques = sheet.techniques?.length ? sheet.techniques.filter((t) => t.how || t.name)
     : (sheet.whyItWorks ?? []).map((w) => ({ id: slugOf(w), name: w.slice(0, 80), when: "any beat it fits", how: w, area: guessArea(w), seenAt: [] as number[] }));
-  return techniques.map((t) => {
+  return techniques.filter((t) => fitsLook((AREAS as readonly string[]).includes(t.area) ? (t.area as Area) : guessArea(`${t.name} ${t.how}`), catalog)).map((t) => {
     const area = (AREAS as readonly string[]).includes(t.area) ? (t.area as Area) : guessArea(`${t.name} ${t.how}`);
     const base = { name: t.name || t.how.slice(0, 80), when: t.when || "any beat it fits", how: t.how || t.name, area };
     const have = matchKit(base, catalog);
