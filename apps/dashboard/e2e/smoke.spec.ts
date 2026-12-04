@@ -973,3 +973,14 @@ test("videos sort by most proven demand puts the biggest reference video first",
   await expect(page).toHaveURL(/sort=demand/);
   await expect(page.locator("main ul > li").first().locator(`a[href="/videos/${top.id}"]`).first()).toBeAttached();
 });
+
+test("overview scorecard tiles show each metric's whole name, also on a phone", async ({ page }) => {
+  await signIn(page);
+  await page.goto("/");
+  const labels = page.getByTestId("scorecard-strip-label");
+  await expect(labels.first()).toBeVisible({ timeout: 30_000 });
+  // the labels were truncated on a phone: "Lost on the secon…", "Still watching at th…"
+  await expect(labels.filter({ hasText: "Lost on the second line" })).toBeVisible();
+  const cut = await labels.evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent));
+  expect(cut, "scorecard labels cut off").toEqual([]);
+});
