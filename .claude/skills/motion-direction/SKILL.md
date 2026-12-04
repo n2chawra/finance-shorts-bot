@@ -22,7 +22,7 @@ LITTLE BIT BETTER (2.5M), "How Rich Thinks" 2D Short (24M), TED-Ed (728K in 3 da
 Monkey Economics (1.2M, 7.6M), and Claude + Remotion builders (MoSidd, 233K). Notes:
 `channels/<channel>/style-study/`.
 
-## The seven rules
+## The eight rules
 
 1. **Fill the frame.** The subject is big: a character at least 45% of the frame height in a
    medium shot, the money object the size of the idea. Empty flat colour is a bug. If a frame
@@ -46,6 +46,16 @@ Monkey Economics (1.2M, 7.6M), and Claude + Remotion builders (MoSidd, 233K). No
 7. **Every set is lit, layered and alive.** Three depth layers (foreground props, the action,
    the background) moving at different speeds; a key light and soft shadows; ambient motion (a
    fan, traffic, steam, a screen flicker, dust). Close shots blur the foreground and background.
+
+8. **Every thing has a whole life, and the line's event is the picture** (owner, 2026-12-04: "some moments are
+   animated fantastically but other are not"). Studied on the Pangaea and Africa-split Shorts: the big moves
+   (camera, plates sliding) were good; the small things all popped in the same way and sat still, and the
+   line's event was stood in for (continents that "joined" only glowed, a sea "squeezed shut" was covered by
+   Africa sliding over it, an "inland sea" was a circle). Each thing enters with weight, acts on its word
+   (`hit`), lives while on screen and leaves (`out`): `remotion/src/flat/life.tsx`. The event itself is drawn
+   with `remotion/src/flat/moments.tsx` (Join, Collide, Squeeze, Rift, Flood, Enclose, DropOn, RouteBreak).
+   When you add to the kit, give the new piece the same life: an entrance with weight, a reaction on `hit`,
+   idle life, an exit on `out`. Check `motion.png` (each beat at 10/50/90%): the subject changes across its row.
 
 ## Transitions carry you somewhere
 

@@ -366,6 +366,42 @@ def sheet(paths: list[Path], fps: int, out: Path, cols: int = 6) -> Path:
     return out
 
 
+MOTION_AT = (0.1, 0.5, 0.9)   # where in each beat the motion strip looks
+
+
+def motion_frames(tl: dict) -> list[int]:
+    return sorted({bt["from"] + min(bt["frames"] - 1, round(bt["frames"]*f)) for bt in tl["beats"] for f in MOTION_AT})
+
+
+def motion_sheet(paths: list[Path], tl: dict, out: Path, tile_w: int = 240) -> Path:
+    """One row per beat (its id and words on the left), its stills at MOTION_AT across: what moved in the beat."""
+    from PIL import ImageDraw
+    by = {int(p.stem[1:]): p for p in paths}
+    w0, h0 = tl.get("width", 1080), tl.get("height", 1920)
+    th = round(tile_w*h0/w0)
+    label_w = 300
+    beats = tl["beats"]
+    img = Image.new("RGB", (label_w + tile_w*len(MOTION_AT), th*len(beats)), (24, 24, 28))
+    draw = ImageDraw.Draw(img)
+    for r, bt in enumerate(beats):
+        y = r*th
+        words, line = [], ""
+        for w in f"{bt.get('id', r)}: {bt.get('say', '')}".split():
+            if len(line) + len(w) > 34:
+                words.append(line)
+                line = ""
+            line += w + " "
+        words.append(line)
+        for i, ln in enumerate(words[:th//16]):
+            draw.text((8, y + 8 + i*16), ln, fill=(230, 230, 230))
+        for c, f in enumerate(MOTION_AT):
+            p = by.get(bt["from"] + min(bt["frames"] - 1, round(bt["frames"]*f)))
+            if p:
+                img.paste(Image.open(p).convert("RGB").resize((tile_w, th)), (label_w + c*tile_w, y))
+    img.save(out)
+    return out
+
+
 THUMB_SIZES = {"long": (1280, 720), "short": (1080, 1920)}   # YouTube's 16:9 thumbnail; a Short's 9:16 cover
 
 
@@ -427,6 +463,10 @@ def render_timeline(timeline: Path, out: Path, work: Path, *, preview: bool = Fa
     settled = [bt["from"] + round(bt["frames"]*0.7) for bt in tl["beats"]]
     stills(timeline, fresh(work/"probe"), frames=settled, bundle_dir=b, probe=probes)
     sheet(shots, tl["fps"], out/"preview.png")
+    # the motion strip (owner, 2026-12-04: "some moments are animated fantastically but other are not"): each beat
+    # at its start, middle and end in one row, so QA sees whether every thing moves and acts, not just arrives
+    strip = stills(timeline, fresh(work/"motion"), frames=motion_frames(tl), bundle_dir=b)
+    motion_sheet(strip, tl, out/"motion.png")
     if tl.get("thumbnail"):
         _node(["thumbnail", "--timeline", str(timeline), "--out", str(out/"thumbnail.png"), "--bundle", str(b)])
     else:

@@ -6,9 +6,9 @@
  * region out (channels/geography-maps-geopolitical-mysteries/profile.md).
  *
  *   <WorldMap>   the map: a projection framed on countries or a point, every country drawn, some coloured
- *   <MapLabel>   a place name pinned to a longitude/latitude
- *   <MapPin>     a pin that drops in
- *   <MapRoute>   a dashed route drawn along great circles as `k` goes 0 → 1 (a ship, a plane, a trade)
+ *   <MapLabel>   a place name pinned to a longitude/latitude: rises in, an underline sweeps under it; `hit`, `out`
+ *   <MapPin>     a pin that falls, lands with a squash, a bounce and a ripple, then bobs; `hit` hops it, `out`
+ *   <MapRoute>   a dashed route drawn along great circles as `k` goes 0 → 1, a glowing head on its tip, dashes marching
  *   <Lift>       one country's own shape laid over another place at the same scale (Chile over India)
  *
  * A country a line is about is highlighted with `colors[name].trace` (owner, 2026-11-19: "the borders
@@ -29,7 +29,9 @@ import world110 from "world-atlas/countries-110m.json";
 import world50 from "world-atlas/countries-50m.json";
 
 import { INK, STROKE, shade } from "./kit";
+import { textWidth } from "../design/fit";
 import { FlagArt, RATIO, hasFlag } from "./flags";
+import { ImpactRing, life, sinceOf, useClock } from "./life";
 
 
 type Country = Feature<Geometry, { name: string }>;
@@ -285,7 +287,7 @@ export const WorldMap: React.FC<{
         return (
           <g key={`flag${c.id ?? c.properties.name}`} opacity={Math.min(1, k * 1.6)}>
             <rect x={x + fw * 0.04} y={y + fh * 0.06} width={fw} height={fh} fill="#1d1a2b" opacity={0.3} />
-            <FlagArt name={f.flag} x={x} y={y} w={fw} h={fh} />
+            <FlagArt name={f.flag} x={x} y={y} w={fw} h={fh} wave={false} />
             <rect x={x} y={y} width={fw} height={fh} fill="none" stroke={INK} strokeWidth={Math.max(3, Math.min(STROKE * 0.7, fw * 0.025))} />
           </g>
         );
@@ -302,39 +304,125 @@ export const WorldMap: React.FC<{
   );
 };
 
-/** A place name at [lon, lat], Poppins with an ink halo so it reads over any land. */
-export const MapLabel: React.FC<{ at: [number, number]; text: string; size?: number; fill?: string; k?: number; dy?: number; type?: number }> = ({ at, text, size = 42, fill = "#ffffff", k = 1, dy = 0, type }) => {
+/** A place name at [lon, lat], Poppins with an ink halo so it reads over any land. As `k` goes 0 → 1 it rises a few
+ * px into place with a slight overshoot and fades in, and an underline sweeps under it and fades (when `k` is a
+ * `m.pop`, or `enter` is given); `type` writes it letter by letter instead. `hit` (a word's frame) punches it and
+ * flashes a glow, `out` shrinks it away; it bobs a pixel or two while it waits (`idle={false}` holds it still). At rest
+ * it is exactly `size`. */
+export const MapLabel: React.FC<{ at: [number, number]; text: string; size?: number; fill?: string; k?: number; dy?: number; type?: number; hit?: number; out?: number; idle?: boolean; enter?: number; underline?: boolean }> = ({
+  at, text, size = 42, fill = "#ffffff", k = 1, dy = 0, type, hit, out, idle = true, enter, underline = true,
+}) => {
   const xy = useAt()(at);
+  const { t, fps } = useClock();
   if (!xy || k <= 0) return null;
   // `type` writes the name on letter by letter (0 -> 1); the rest of the word holds its place, unseen
   const n = type === undefined ? text.length : Math.round(text.length * Math.max(0, Math.min(1, type)));
   if (n <= 0) return null;
+  const L = life(t, fps, { k, enter, hit, out, idle: idle ? 0.5 : 0, seed: text, punch: 0.12 });
+  if (L.o <= 0.001) return null;
+  const x = xy[0], y = xy[1] + dy;
+  const rise = (1 - Math.min(1.15, k)) * size * 0.35;           // up from below, past its place by a hair, back
+  const grow = type === undefined ? 0.8 + 0.2 * Math.min(1, k) : 1;
+  const sc = grow * L.pop;                                       // no breath: the resting size stays exactly `size`
+  // the underline: swept on just after it arrives, then gone; swept again on `hit`
+  const since = enter !== undefined ? t - enter : sinceOf(k);
+  let line = 0, lineO = 0;
+  if (underline && since !== undefined) {
+    line = Math.max(0, Math.min(1, (since - fps * 0.08) / (fps * 0.3)));
+    lineO = 1 - Math.max(0, Math.min(1, (since - fps * 0.6) / (fps * 0.25)));
+  }
+  if (underline && hit !== undefined && t >= hit && t < hit + fps * 0.9) {
+    const h = t - hit;
+    line = Math.min(1, h / (fps * 0.2));
+    lineO = 1 - Math.max(0, Math.min(1, (h - fps * 0.5) / (fps * 0.4)));
+  }
+  const tw = textWidth(text, size, false);
+  const ly = y + size * 0.58;
   return (
-    <text x={xy[0]} y={xy[1] + dy} fontFamily="Poppins" fontWeight={800} fontSize={size * (type === undefined ? Math.min(1, k * 1.2) : 1)} textAnchor="middle" dominantBaseline="middle"
-      fill={fill} stroke={INK} strokeWidth={size * 0.16} paintOrder="stroke" opacity={Math.min(1, k * 2)}>
-      {text.slice(0, n)}<tspan opacity={0}>{text.slice(n)}</tspan>
-    </text>
-  );
-};
-
-/** A pin that drops onto [lon, lat] as `k` goes 0 → 1. */
-export const MapPin: React.FC<{ at: [number, number]; k?: number; color?: string; r?: number }> = ({ at, k = 1, color = "#e8453c", r = 22 }) => {
-  const xy = useAt()(at);
-  if (!xy || k <= 0) return null;
-  const drop = (1 - Math.min(1, k)) * -120;
-  return (
-    <g transform={`translate(${xy[0]},${xy[1] + drop})`}>
-      <path d={`M0,0 C${-r},${-r * 1.4} ${-r},${-r * 2.6} 0,${-r * 2.6} C${r},${-r * 2.6} ${r},${-r * 1.4} 0,0 Z`} fill={color} stroke={INK} strokeWidth={STROKE * 0.7} />
-      <circle cx={0} cy={-r * 1.75} r={r * 0.38} fill="#ffffff" stroke={INK} strokeWidth={3} />
+    <g transform={`translate(${x} ${y + rise + L.dy}) scale(${sc}) rotate(${L.rot * 0.5}) translate(${-x} ${-y})`} opacity={Math.min(1, k * 2) * L.o}>
+      {line > 0 && lineO > 0 ? (
+        <g data-probe="skip" opacity={lineO}>
+          <line x1={x - tw / 2} y1={ly} x2={x - tw / 2 + tw * EASE_OUT(line)} y2={ly} stroke={INK} strokeWidth={size * 0.08 + 5} strokeLinecap="round" />
+          <line x1={x - tw / 2} y1={ly} x2={x - tw / 2 + tw * EASE_OUT(line)} y2={ly} stroke={fill} strokeWidth={size * 0.08} strokeLinecap="round" />
+        </g>
+      ) : null}
+      <text x={x} y={y} fontFamily="Poppins" fontWeight={800} fontSize={size} textAnchor="middle" dominantBaseline="middle"
+        fill={fill} stroke={INK} strokeWidth={size * 0.16} paintOrder="stroke"
+        style={L.bump > 0.01 ? { filter: `drop-shadow(0 0 ${size * 0.35 * L.bump}px ${fill})` } : undefined}>
+        {text.slice(0, n)}<tspan opacity={0}>{text.slice(n)}</tspan>
+      </text>
     </g>
   );
 };
 
-/** A route along great circles through `via` ([lon, lat] stops), drawn up to `k` (0 → 1); `mover` rides its tip. */
+const EASE_OUT = (v: number) => 1 - Math.pow(1 - v, 3);
+
+/** A pin that falls onto [lon, lat] as `k` goes 0 → 1: it accelerates down over a growing contact shadow, lands with
+ * a squash and two small bounces and sends a ripple across the map, then bobs a pixel or two. `hit` (a word's frame)
+ * hops it with another ripple; `out` shrinks it away; `idle={false}` holds it still. */
+export const MapPin: React.FC<{ at: [number, number]; k?: number; color?: string; r?: number; hit?: number; out?: number; idle?: boolean; enter?: number }> = ({
+  at, k = 1, color = "#e8453c", r = 22, hit, out, idle = true, enter,
+}) => {
+  const xy = useAt()(at);
+  const { t, fps } = useClock();
+  if (!xy || k <= 0) return null;
+  const L = life(t, fps, { k, enter, out, idle: 0 });
+  if (L.o <= 0.001) return null;
+  const since = L.since;
+  const H = 140 + r * 2;                  // the height it falls from
+  const F = Math.max(3, fps * 0.22);      // frames to fall
+  // fall: 0 up high .. 1 on the map; u: frames since it touched down (-1 while falling)
+  let fall: number, u: number;
+  if (since !== undefined) { fall = Math.min(1, Math.max(0, since / F)) ** 2; u = since >= F ? since - F : -1; }
+  else { fall = Math.min(1, k) ** 2.2; u = k >= 0.999 ? 1e6 : -1; }
+  const s = r / 22;
+  let hop = 0, sx = 1, sy = 1;
+  if (u < 0) { sy = 1 + 0.16 * fall; sx = 1 - 0.07 * fall; }   // stretched by speed
+  else {
+    const B1 = fps * 0.2, B2 = fps * 0.13, C = fps * 0.1;
+    if (u < B1) hop = 16 * s * Math.sin((Math.PI * u) / B1);
+    else if (u < B1 + B2) hop = 5 * s * Math.sin((Math.PI * (u - B1)) / B2);
+    const sq = u < C ? 0.28 * (1 - u / C) : u >= B1 && u < B1 + C * 0.8 ? 0.1 * (1 - (u - B1) / (C * 0.8)) : 0;
+    sx = 1 + sq; sy = 1 - sq;
+  }
+  // a hop on its word
+  let hitRing = 0;
+  if (hit !== undefined && t >= hit) {
+    const h = t - hit, HP = fps * 0.3, A = fps * 0.07;
+    if (h < A) { sx *= 1 + 0.15 * (1 - h / A); sy *= 1 - 0.15 * (1 - h / A); }
+    else if (h < A + HP) { hop += 26 * s * Math.sin((Math.PI * (h - A)) / HP); sy *= 1 + 0.08 * Math.sin((Math.PI * (h - A)) / HP); }
+    else if (h < A + HP + fps * 0.08) { const q = 1 - (h - A - HP) / (fps * 0.08); sx *= 1 + 0.15 * q; sy *= 1 - 0.15 * q; }
+    if (h >= A + HP && h < A + HP + fps * 0.5) hitRing = (h - A - HP) / (fps * 0.5);
+  }
+  // waiting: a tiny bob (it only ever lifts, the tip stays on its place)
+  if (idle && u > fps * 0.5) {
+    const ph = ((xy[0] * 7 + xy[1] * 3) % 100) / 100 * Math.PI * 2;
+    hop += 2.5 * s * Math.min(1, (u - fps * 0.5) / (fps * 0.4)) * (0.5 + 0.5 * Math.sin((Math.PI * 2 * t) / (fps * 2.3) + ph));
+  }
+  const landRing = u >= 0 && u < fps * 0.5 ? u / (fps * 0.5) : 0;
+  const lift = (1 - fall) * H + hop;
+  const op = (since !== undefined ? Math.min(1, since / Math.max(1, fps * 0.08)) : Math.min(1, k * 3)) * L.o;
+  const shadow = (0.35 + 0.65 * fall) * (1 - Math.min(0.5, hop / (r * 3)));
+  return (
+    <g opacity={op}>
+      <ellipse cx={xy[0]} cy={xy[1] + 2} rx={r * 0.75 * shadow} ry={r * 0.24 * shadow} fill={INK} opacity={0.3 * shadow} />
+      {landRing > 0 ? <ImpactRing x={xy[0]} y={xy[1]} r={r * 1.1} p={landRing} color="#ffffff" flat={0.38} width={5} /> : null}
+      {hitRing > 0 ? <ImpactRing x={xy[0]} y={xy[1]} r={r * 1.1} p={hitRing} color={color} flat={0.38} width={5} /> : null}
+      <g transform={`translate(${xy[0]},${xy[1] - lift}) scale(${sx * L.pop} ${sy * L.pop})`}>
+        <path d={`M0,0 C${-r},${-r * 1.4} ${-r},${-r * 2.6} 0,${-r * 2.6} C${r},${-r * 2.6} ${r},${-r * 1.4} 0,0 Z`} fill={color} stroke={INK} strokeWidth={STROKE * 0.7} />
+        <circle cx={0} cy={-r * 1.75} r={r * 0.38} fill="#ffffff" stroke={INK} strokeWidth={3} />
+      </g>
+    </g>
+  );
+};
+
+/** A route along great circles through `via` ([lon, lat] stops), drawn up to `k` (0 → 1); `mover` rides its tip.
+ * While it draws, a glowing head leads it with a soft glow trailing behind; its dashes march slowly along it. */
 export const MapRoute: React.FC<{ via: [number, number][]; k?: number; color?: string; width?: number; dash?: boolean; mover?: (x: number, y: number, angle: number) => React.ReactNode }> = ({
   via, k = 1, color = "#ffffff", width = 10, dash = true, mover,
 }) => {
   const at = useAt();
+  const { t } = useClock();
   const pts = useMemo(() => {
     const out: [number, number][] = [];
     for (let i = 0; i < via.length - 1; i++) {
@@ -349,10 +437,25 @@ export const MapRoute: React.FC<{ via: [number, number][]; k?: number; color?: s
   if (shown.length < 2) return null;
   const d = shown.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
   const [a, b] = [shown[shown.length - 2]!, shown[shown.length - 1]!];
+  const drawing = k > 0 && k < 1;
+  // the glow trailing the head: the last stretch of the line, brighter towards the tip
+  const tail = (frac: number) => {
+    const m = Math.max(2, Math.round(xy.length * frac));
+    return shown.slice(-m).map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+  };
   return (
     <g>
       <path d={d} fill="none" stroke={INK} strokeWidth={width + 8} strokeLinecap="round" strokeLinejoin="round" />
-      <path d={d} fill="none" stroke={color} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={dash ? `${width * 2.2} ${width * 1.6}` : undefined} />
+      <path d={d} fill="none" stroke={color} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={dash ? `${width * 2.2} ${width * 1.6}` : undefined}
+        strokeDashoffset={dash ? -((t * width * 0.15) % (width * 3.8)) : undefined} />
+      {drawing ? (
+        <g data-probe="skip">
+          <path d={tail(0.1)} fill="none" stroke={color} strokeOpacity={0.3} strokeWidth={width * 2.4} strokeLinecap="round" strokeLinejoin="round" />
+          <path d={tail(0.04)} fill="none" stroke={color} strokeOpacity={0.4} strokeWidth={width * 2.4} strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx={b[0]} cy={b[1]} r={width * 1.7} fill={color} opacity={0.35} />
+          <circle cx={b[0]} cy={b[1]} r={width * 0.8} fill="#ffffff" stroke={INK} strokeWidth={3} />
+        </g>
+      ) : null}
       {mover ? mover(b[0], b[1], (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI) : null}
     </g>
   );

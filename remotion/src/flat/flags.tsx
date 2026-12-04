@@ -11,7 +11,8 @@
  * `cover` fills a box (a country) with the flag at its own 3:2 shape, centred, never stretched.
  * Names are Natural Earth's (the map's own: "United States of America", "Faeroe Is.").
  */
-import React from "react";
+import React, { useId } from "react";
+import { useClock } from "./life";
 
 type Box = { x: number; y: number; w: number; h: number };
 type Draw = (b: Box) => React.ReactNode;
@@ -498,11 +499,46 @@ const FLAGS: Record<string, Draw> = {
 /** Whether the table can draw this country's flag. */
 export const hasFlag = (name: string): boolean => !!FLAGS[name];
 
-/** A country's flag filling a box (stretched to it). Nothing for a country the table doesn't have. */
-export const FlagArt: React.FC<{ name: string; x?: number; y?: number; w: number; h: number; opacity?: number; cover?: boolean }> = ({ name, x = 0, y = 0, w, h: hh, opacity = 1, cover = false }) => {
+/** A country's flag filling a box (stretched to it). Nothing for a country the table doesn't have.
+ * `wave` (default on for a flag 120 px wide or more, never with `cover`): the cloth ripples gently from the hoist (left)
+ * edge, which stays put, to the fly edge (at most 2.5 px, light and shade running along it), so a flag on a pole, a
+ * sign or a hand is never a dead rectangle. `k` (0..1) unfurls it from the hoist side, rippling harder as it opens. */
+export const FlagArt: React.FC<{ name: string; x?: number; y?: number; w: number; h: number; opacity?: number; cover?: boolean; wave?: boolean; k?: number }> = ({ name, x = 0, y = 0, w, h: hh, opacity = 1, cover = false, wave, k }) => {
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const { t, fps } = useClock();
   const d = FLAGS[name];
   if (!d) return null;
-  if (!cover) return <g opacity={opacity}>{d({ x, y, w, h: hh })}</g>;
+  if (!cover) {
+    const u = k === undefined ? 1 : Math.max(0, Math.min(1, k));
+    if (u <= 0) return null;
+    const unfurl = u < 1 ? `translate(${x} ${y + hh / 2}) scale(${u} ${0.85 + 0.15 * u}) translate(${-x} ${-(y + hh / 2)})` : undefined;
+    const art = d({ x, y, w, h: hh });
+    if (!(wave ?? w >= 120)) return <g opacity={opacity} transform={unfurl}>{art}</g>;
+    // the cloth in vertical strips, each lifted on a travelling sine that grows from the hoist to the fly
+    const N = Math.max(8, Math.min(16, Math.round(w / 14)));
+    const A = Math.min(2.5, hh * 0.025) * (1 + (1 - u) * 2);
+    let hs = 0;
+    for (const ch of name) hs = (hs * 31 + ch.charCodeAt(0)) % 997;
+    const ph = (hs / 997) * Math.PI * 2;
+    const om = (Math.PI * 2 * t) / (fps * 1.8);
+    const strips = Array.from({ length: N }, (_, i) => {
+      const f = (i + 0.5) / N;
+      const a = om - f * 3.2 + ph;
+      const off = A * f * Math.sin(a);
+      const lit = Math.cos(a) * f;
+      const sx = x + (w * i) / N, sw = w / N + 0.6;
+      return (
+        <g key={i}>
+          <clipPath id={`fw${uid}${i}`}><rect x={sx} y={y - 12} width={sw} height={hh + 24} /></clipPath>
+          <g clipPath={`url(#fw${uid}${i})`}>
+            <g transform={`translate(0 ${off.toFixed(2)})`}>{art}</g>
+            <rect x={sx} y={y + off} width={sw} height={hh} fill={lit > 0 ? "#ffffff" : "#000000"} opacity={Math.abs(lit) * 0.1} />
+          </g>
+        </g>
+      );
+    });
+    return <g opacity={opacity} transform={unfurl}>{strips}</g>;
+  }
   // cover a box (a country's outline) at the flag's own 3:2 shape, centred, never stretched. A tall, thin
   // country (Chile) gets the flag turned a quarter so its long side runs along the country, as map videos
   // do; otherwise only one stripe would show

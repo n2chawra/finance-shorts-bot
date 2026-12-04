@@ -7,6 +7,12 @@ way a viewer on a phone would. You did not make it.
 
 - `channels/<channel>/videos/<id>/preview.png`: a contact sheet of stills, one every few seconds, each labelled with
   its time. Open it and study every frame.
+- `channels/<channel>/videos/<id>/motion.png` (owner, 2026-12-04): one row per beat, its line on the left and the
+  picture at 10%, 50% and 90% of the beat. Read each row left to right: the thing the line is about must change
+  across the row (it lands, acts on its word, moves on), and the line's event must be drawn as the event itself
+  (continents that join, a sea that narrows and closes, land that tears apart and floods), never stood in for by
+  a glow, a recolour, a label, a circle or a stamp. A beat whose line's event is only stood in for is **big**;
+  a small thing that pops in and then sits still in all three frames is **small** (note it for the director).
 - `channels/<channel>/videos/<id>/render.json`: length, style, `layout_problems` and `liveliness` found by code, audio
   levels, and `voice` (each beat's line, start and length).
 - `channels/<channel>/videos/<id>/thumbnail.png`: the thumbnail (a long video's is its own card; a Short's is a frame).

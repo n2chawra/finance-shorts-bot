@@ -274,6 +274,31 @@ export default Vault;
   life). Everything is a function of `m.t`; key changes start at `m.at(...)` of the moment's word.
 - **Life in every frame**: breathing (`y + m.wave(60, 4)`), a camera drift or push, flicker on screens
   and lights, things that land with a spring and squash, a shake on an impact, a flash on a cut.
+- **Every thing animated its best way** (owner, 2026-12-04: "some moments are animated fantastically but other are
+  not ... every thing which is shown should get animated its best way possible"). Every thing on screen, however
+  small, has a whole life, not just an entrance:
+  1. **Enters with weight**: it lands, drops, writes on or unfurls (the kit's pieces do this by themselves).
+  2. **Acts on its word**: give the thing the line is about `hit={m.at("word")}` (pins bounce and ripple, labels
+     punch, arrows push, stamps slam, counters tick); your own hand-drawn shapes go inside `<Alive k hit out>`
+     (`remotion/src/flat/life.tsx`). Lint fails a beat where nothing acts on a word.
+  3. **Lives while it's on screen**: the kit's pieces idle by themselves (a bob, a breath, a flowing arrow, a waving
+     flag); don't freeze them.
+  4. **Leaves**: give `out={m.at("word")}` to whatever the next idea replaces, instead of letting things pile up.
+  Small pieces from `life.tsx`: `Stamp` (slams, shakes, dust), `Ring` (a circle drawn like a pen stroke),
+  `FlowArrow` (grows, then flows and pushes), `Sign` (drops and swings), `Ticker` (an odometer for a word or a
+  figure from params).
+- **The line's event is the picture** (same day): when a map line says what happens to the land or the sea,
+  draw the event itself with the piece for it in `remotion/src/flat/moments.tsx`, never a glow, a recolour, a
+  label, a circle or a stamp standing in for it: `Join` (plates meet, seams close, one coastline draws round),
+  `Collide` (a ridge rises at the seam, a shake, dust), `Squeeze` (a sea narrows to a sliver and closes),
+  `Rift` (land cracks, pulls apart and floods: crack, split, zipper), `Flood` (water pours in with a foam
+  front), `Enclose` (an ocean is closed into an inland sea), `DropOn` (a country lifted and dropped at true
+  scale), `RouteBreak` (a route that stops at its gap). Lint names the piece a line's words ask for; a beat
+  that truly isn't a map event sets `params.moment: "none: <why>"`. Each piece's props and a usage line are
+  in its JSDoc (`moments.tsx`, `momentsMore.tsx`); all go inside `<WorldMap>` with `t={m.t}` and `hit` on the
+  impact word. `Join` and `Collide` redraw their countries: `hide` those names on the WorldMap. A `Rift` line
+  starts and ends at a coast or off the frame (an inland end cuts a sliver), and gets `fills` on a political map. A piece the topic needs and the kit
+  lacks is added to `moments.tsx` additively during the run, like any kit piece.
 - **Characters** (`Char`): `who="rohan"|"priya"|"sharma"` for the cast; `face` (neutral, happy, grin,
   smirk, shock, worried, sad, angry), `look`, arm angles, `sit`, `back`, `phone`, `holdR`, `talk` (a cast
   member who speaks: `talkAt` from the kit drives the mouth from the words), `light` (a coloured light on
@@ -299,7 +324,8 @@ export default Vault;
 
 1. `python -m generator.run lint <id> --channel <channel>`: the script check (every directed beat's params), the code check
    (imports, no typed figure, every component file present, `tsc`). Fix until `ok`.
-2. The stills (`render <id> --preview`): open `preview.png` and look at every frame as a viewer. Each
+2. The stills (`render <id> --preview`): open `preview.png` and `motion.png` (each beat at 10%, 50% and 90%:
+   the thing the line is about must change across its row) and look at every frame as a viewer. Each
    must show a place, someone doing something, and the figure on a thing. A frame that is mostly text, a
    floating icon, an empty wall or a cut-off figure goes back to Step 2 before QA.
 

@@ -26,6 +26,11 @@ import { FONT } from "../design/fonts";
 import { minText } from "../design/fit";
 import { showsSource } from "../studio/source";
 import { maxZoomFor } from "./camera";
+import { ClockCtx, life, notePop, useClock } from "./life";
+
+/* Life for small things (life.tsx, owner 2026-12-04): Tag, Display (here) and MapPin, MapLabel, MapRoute (map.tsx)
+ * land with weight, react on `hit`, idle and leave on `out`; Alive, Stamp, Ring, FlowArrow, Sign and Ticker live there. */
+export { Alive, FlowArrow, ImpactRing, Ring, Sign, Stamp, Ticker, life, sinceOf, useClock } from "./life";
 
 export const INK = "#1d1a2b";
 export const STROKE = 6;
@@ -63,8 +68,12 @@ export function motion(p: SceneProps) {
     range[1] <= range[0] ? (t >= range[1] ? out[1] : out[0])
       : interpolate(t, range, out, { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing });
   /** A 0..1 spring that starts at frame `from` (0 before it). */
-  const pop = (from: number, damping = 11, stiffness = 170): number =>
-    t < from ? 0 : spring({ frame: t - from, fps, config: { damping, stiffness, mass: 0.6 } });
+  const pop = (from: number, damping = 11, stiffness = 170): number => {
+    if (t < from) return 0;
+    const k = spring({ frame: t - from, fps, config: { damping, stiffness, mass: 0.6 } });
+    notePop(k, t - from);   // so a thing given this k knows when it landed (life.tsx sinceOf)
+    return k;
+  };
   /** 1 at frame `c`, falling to 0 `w` frames either side (flashes, squashes). */
   const pulse = (c: number, w: number): number => Math.max(0, 1 - Math.abs(t - c) / w);
   /** A slow wave for idle life: breathing, bobbing, flicker. */
@@ -100,6 +109,7 @@ export const Stage: React.FC<{ p: SceneProps; bg: string; defs?: React.ReactNode
   const maxZoom = maxZoomFor(p.tl.id);
   return (
     <FrameCtx.Provider value={{ w, h, maxZoom }}>
+      <ClockCtx.Provider value={{ t: p.frame, fps: p.fps }}>
       <AbsoluteFill style={{ background: bg, overflow: "hidden" }}>
         <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} style={{ position: "absolute", inset: 0 }}>
           {defs ? <defs>{defs}</defs> : null}
@@ -107,6 +117,7 @@ export const Stage: React.FC<{ p: SceneProps; bg: string; defs?: React.ReactNode
         </svg>
         <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(10,6,30,${vignette}) 100%)` }} />
       </AbsoluteFill>
+      </ClockCtx.Provider>
     </FrameCtx.Provider>
   );
 };
@@ -226,15 +237,25 @@ export const Txt: React.FC<{ x: number; y: number; size: number; fill: string; c
 // ------------------------------------------------------------------ things that carry figures
 
 /** A label on a thing (a price tag, a stamp, "$139 / YEAR"): bold text on a coloured tab with a drop shadow.
- * `k` (0..1) stamps it in: it lands from big to its size. */
-export const Tag: React.FC<{ x: number; y: number; w: number; h: number; text: string; rot?: number; size?: number; bg?: string; fg?: string; k?: number }> = ({
-  x, y, w, h, text, rot = 0, size, bg = "#ffc43d", fg = INK, k = 1,
+ * `k` (0..1) stamps it in: it drops from big onto its place, squashes and rocks to a stop; `hit` (a word's frame)
+ * punches it, `out` sends it off; while it waits it sways a hair (`idle={false}` holds it still). */
+export const Tag: React.FC<{ x: number; y: number; w: number; h: number; text: string; rot?: number; size?: number; bg?: string; fg?: string; k?: number; hit?: number; out?: number; idle?: boolean }> = ({
+  x, y, w, h, text, rot = 0, size, bg = "#ffc43d", fg = INK, k = 1, hit, out, idle = true,
 }) => {
+  const { t, fps } = useClock();
   if (k <= 0) return null;
-  const s = 1 + (1 - Math.min(1, k)) * 1.3;
+  const L = life(t, fps, { k, hit, out, idle: idle ? 0.5 : 0, seed: text, punch: 0.14 });
+  if (L.o <= 0.001) return null;
+  const kk = Math.min(1, k);
+  const s = (1 + (1 - kk) * 1.3) * L.pop;
   const cx = x + w / 2, cy = y + h / 2;
+  const drop = -(1 - kk) * h * 0.6;
+  // the rock as it settles: a damped wobble after landing (or the spring's own overshoot when that isn't known)
+  const wob = L.landed >= 0 && L.landed !== Infinity
+    ? 5 * Math.exp(-L.landed / (fps * 0.3)) * Math.sin((Math.PI * 2 * L.landed) / (fps * 0.36))
+    : L.since === undefined ? Math.max(-5, Math.min(5, (k - 1) * 40)) : 0;
   return (
-    <g transform={`translate(${cx} ${cy}) scale(${s}) rotate(${rot}) translate(${-cx} ${-cy})`}>
+    <g transform={`translate(${cx + L.shake * 0.5} ${cy + drop + L.dy}) scale(${s * L.sx} ${s * L.sy}) rotate(${rot + wob + L.rot}) translate(${-cx} ${-cy})`} opacity={L.o < 1 ? L.o : undefined}>
       <rect x={x + 8} y={y + 10} width={w} height={h} rx={12} fill={shade(bg, -0.35)} />
       <rect x={x} y={y} width={w} height={h} rx={12} fill={bg} stroke={INK} strokeWidth={STROKE} />
       <Txt x={cx} y={cy + 2} size={size ?? h * 0.6} fill={fg}>{text}</Txt>
@@ -277,17 +298,26 @@ export const Card: React.FC<{ x: number; y: number; w?: number; h?: number; titl
   </g>
 );
 
-/** A glowing display (an LED counter, a billboard, a scoreboard): a label line and a big figure. */
-export const Display: React.FC<{ x: number; y: number; w: number; h: number; label?: string; value: string; color?: string; bg?: string; k?: number }> = ({
-  x, y, w, h, label, value, color = "#4dff9a", bg = "#0b0f14", k = 1,
-}) => (
-  <g opacity={Math.min(1, Math.max(0, k))}>
-    <Glow x={x + w / 2} y={y + h / 2} r={w * 0.7} color={color} o={0.25 * k} />
+/** A glowing display (an LED counter, a billboard, a scoreboard): a label line and a big figure. It lands with a
+ * bump as `k` reaches 1, its glow breathes while it's on, `hit` punches it and flashes the glow, `out` sends it off.
+ * For a value that rolls from one figure to another, use `Ticker` (life.tsx). */
+export const Display: React.FC<{ x: number; y: number; w: number; h: number; label?: string; value: string; color?: string; bg?: string; k?: number; hit?: number; out?: number }> = ({
+  x, y, w, h, label, value, color = "#4dff9a", bg = "#0b0f14", k = 1, hit, out,
+}) => {
+  const { t, fps } = useClock();
+  const L = life(t, fps, { k, hit, out, idle: 0, seed: label ?? value, punch: 0.08 });
+  const cx = x + w / 2, cy = y + h / 2;
+  const sc = L.pop * (1 + Math.max(0, k - 1) * 0.5);
+  const breathe = 1 + 0.3 * Math.sin((Math.PI * 2 * t) / (fps * 2.2));
+  return (
+  <g opacity={Math.min(1, Math.max(0, k)) * L.o} transform={sc !== 1 ? `translate(${cx} ${cy}) scale(${sc}) translate(${-cx} ${-cy})` : undefined}>
+    <Glow x={cx} y={cy} r={w * 0.7} color={color} o={0.25 * k * breathe + 0.35 * L.bump} />
     <Block x={x} y={y} w={w} h={h} fill={bg} r={10} shadow={false} />
     {label ? <Txt x={x + w / 2} y={y + h * 0.25} size={h * 0.18} fill={color} weight={700} glow={color} deco>{label}</Txt> : null}
     <Txt x={x + w / 2} y={label ? y + h * 0.63 : y + h / 2} size={h * (label ? 0.52 : 0.62)} fill={color} glow={color}>{value}</Txt>
   </g>
-);
+  );
+};
 
 /** A window onto a city (night: lit windows, moon; day: sky). A cheap way to say "in a city" inside a room. */
 export const CityWindow: React.FC<{ x: number; y: number; w: number; h: number; night?: boolean; seed?: string }> = ({ x, y, w, h, night = true, seed = "win" }) => {

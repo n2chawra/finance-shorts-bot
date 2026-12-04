@@ -32,7 +32,7 @@ import tempfile
 from datetime import datetime
 from pathlib import Path
 
-from renderer import advice, craft, remotion, thumbs
+from renderer import advice, craft, life, remotion, thumbs
 from renderer.engine.formatting import CURRENCIES
 from improvement import arms
 from renderer.timeline.build import CAST_VOICES, NARRATOR_VOICES, check_script, event_gaps
@@ -653,6 +653,8 @@ def lint(vid: str, root: Path = ROOT) -> list[str]:
     if not lo * 0.95 <= sec_ <= hi * 1.05:
         problems.append(f"length about {sec_:.0f} s on the estimated voice; it must land in {lo}–{hi} s")
     problems += remotion.custom_problems(vid)
+    # every thing animated its best way (owner, 2026-12-04): the line's event drawn, something acting on a word
+    problems += life.video_problems(vid, d)
     problems += engine_problems(script, root) + media_problems(script, vid, root, stage=False)
     problems, advice_ = advice.split(problems)
     for n in advice_:

@@ -136,3 +136,28 @@ v-20261130-12: "it looks very basic"). Use `Seabird` / `Flock` (flap, glide, `la
 the legs), `Sprout` (grows on `k`, leaves unfurl, optional `flower`), `Tuft` (grass), `StormCloud` (`rain`, `bolt`),
 `Rain` (or `snow`), `Breaker` (`crash` 0..1: swell, curl, crash with spray and foam) and `Debris` (chunks off a
 cliff, splashing). `NatureSheet` in `Root.tsx` shows them all for stills.
+
+## Every thing has a whole life (owner, 2026-12-04)
+
+"Some moments are animated fantastically but other are not." Every piece of the kit now enters with weight, acts on
+its word, idles and leaves, by default, in every video old and new (`life.tsx`):
+
+- `Stage` provides the story clock (`useClock()`), and `m.pop()` records each spring's age, so a plain
+  `k={m.pop(f)}` already lands with a squash, a ring and a settle.
+- Optional on the kit's pieces (`MapPin`, `MapLabel`, `Tag`, `Display`, and the new ones below): `hit={m.at("word")}`
+  (a punch, a hop, a ring on the spoken word), `out={m.at("word")}` (an anticipation dip, then away), `idle`.
+- `<Alive x y k hit out idle seed ring shadow>` gives the same life to your own shapes (x, y = where it rests).
+- New pieces: `Stamp` (slams, squashes, shakes, dust), `Ring` (a pen-stroke circle that overshoots its start, then
+  breathes), `FlowArrow` (grows, then chevrons flow along it; lunges on `hit`), `Sign` (drops, thuds, rocks on its
+  post), `Ticker` (Display's layout; digits roll like an odometer from `from` to `value` at `at`). `FlagArt` waves and
+  unfurls (`k`); `MapRoute` has a glowing head.
+- `life(t, fps, {k, enter, hit, out, idle, seed})` returns the numbers (scale, squash, dy, rot, opacity, ring, shake)
+  for anything else.
+
+## The line's event is the picture (moments.tsx)
+
+A map line that says what happens to land or sea draws that event: `Join`, `Collide`, `Squeeze`, `Rift`, `Flood`,
+`Enclose`, `DropOn`, `RouteBreak` (`moments.tsx`, `momentsMore.tsx`, geometry in `momentsGeo.ts`). `MOMENT_VERBS`
+lists the spoken stems each serves; `renderer/life.py` reads it, and `generator.run lint` fails a new map beat whose
+line says one of them but draws a stand-in (a glow, a recolour, a label, a circle, a stamp). A piece you add to the
+kit gets the same life: an entrance with weight, a reaction on `hit`, idle life, an exit on `out`.
