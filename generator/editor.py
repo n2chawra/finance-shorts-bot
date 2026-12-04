@@ -123,4 +123,18 @@ def rank(root: Path = ROOT, fmt: str = "short", ids: list[str] | None = None) ->
         except Exception:
             fit = None
     rows = [score(i, root, attrs, taste, fit=fit) for i in ids if (cpath(root, "videos") / i).is_dir()]
-    return sorted(rows, key=lambda r: -r["score"])
+    rows = sorted(rows, key=lambda r: -r["score"])
+    return alternate_first(rows) if fmt_ == "short" else rows
+
+
+def alternate_first(rows: list[dict], now: datetime | None = None) -> list[dict]:
+    """Which format opens the day (research adopt geo-format-hour-confound, 2026-12-04): a day's first
+    Short always went out in the same slot as one format, so a format's numbers were its hour's. When
+    the top two ready Shorts tell different formats, the one due first today goes first: by the IST
+    day's number, even days the format first in alphabetical order, odd days the other. Marked
+    `"alternated": true`; the editor keeps the pair in this order. Ordering only, never times or counts."""
+    if len(rows) < 2 or not rows[0].get("story") or not rows[1].get("story") or rows[0]["story"] == rows[1]["story"]:
+        return rows
+    day = (now or datetime.now(timezone.utc)).astimezone(history.IST).date().toordinal()
+    pair = sorted(rows[:2], key=lambda r: str(r["story"]), reverse=bool(day % 2))
+    return [{**r, "alternated": True} for r in pair] + rows[2:]

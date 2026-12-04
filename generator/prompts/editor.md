@@ -37,6 +37,9 @@ For the top 6 (or all, if fewer), open `channels/<channel>/videos/<id>/preview.p
 4. **The payoff**: does it answer the hook clearly, in one line?
 5. **The owner's taste**: what he picked and marked stale, and his open notes.
 Never rank a video up for being newer; never down for a reason the owner overruled.
+**Keep `rank`'s first two in their order when they carry `"alternated": true`** (research adopt, 2026-12-04):
+they tell two formats, and which opens the day alternates so each format is seen in both upload slots;
+otherwise our numbers can't tell a format from its hour. Reorder below them as you judge.
 
 ## 3. Write the ranking
 `channels/<channel>/editor/ranking.json` (replace the file each time):
