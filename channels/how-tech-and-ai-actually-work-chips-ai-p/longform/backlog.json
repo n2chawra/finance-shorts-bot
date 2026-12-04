@@ -1,6 +1,17 @@
 {
   "items": [
     {
+      "id": "tech-long-render-detached",
+      "kind": "bug",
+      "title": "Start the full render detached, never under a watcher job, and report progress every 15 minutes",
+      "detail": "Owner, 2026-12-04: 'Don't ever do this mistakes again. Don't waste time. Show me progress every 15 min. Everytime u make video so that it does not get killed.' L-20261204-21's full render (started with nohup inside the session) died at chunk 5 of 12 when its background watcher hit the 2-hour limit and was killed, costing about 15 minutes before a restart. Studio: start the full render with `setsid nohup /usr/bin/python3 -m generator.run render <id> --channel <slug> > /tmp/render-<id>.log 2>&1 < /dev/null & disown`, never inside a run_in_background watcher; check it with short commands only (pgrep, ls of the silent-parts folder, tail of the log); and send the owner one progress line every 15 minutes (a send_later check-in chain) until it ships.",
+      "where": "script",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-04",
+      "status": "open"
+    },
+    {
       "id": "tech-long-from-short-gate",
       "kind": "bug",
       "title": "The 'from_short' rule blocks every long topic on this long-first channel",
