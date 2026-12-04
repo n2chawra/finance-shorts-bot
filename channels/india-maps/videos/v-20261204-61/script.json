@@ -1,0 +1,759 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 20614,
+ "story": "state_formation",
+ "shape": "before-after",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "paper",
+  "genre": "monsoon",
+  "key": "C",
+  "bpm": 96,
+  "look": {
+   "stage": "night",
+   "header": "sticky",
+   "holder": "sign",
+   "entrance": "draw"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "secret",
+ "cta": "Telangana ya Andhra, aapka ghar kahan hai? Comment",
+ "feed_id": "2026-11-24-telangana-2014",
+ "facts": [
+  {
+   "label": "Year Telangana was formed",
+   "value": 2014,
+   "unit": "year",
+   "as_of": "2014-06-02",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Andhra_Pradesh_Reorganisation_Act,_2014",
+   "fixed": true
+  },
+  {
+   "label": "Districts Telangana was formed with",
+   "value": 10,
+   "unit": "count",
+   "as_of": "2014-06-02",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Andhra_Pradesh_Reorganisation_Act,_2014",
+   "fixed": true
+  },
+  {
+   "label": "Most years Hyderabad would stay the common capital",
+   "value": 10,
+   "unit": "count",
+   "as_of": "2014-06-02",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Andhra_Pradesh_Reorganisation_Act,_2014",
+   "fixed": true
+  },
+  {
+   "label": "Lok Sabha seats of undivided Andhra Pradesh",
+   "value": 42,
+   "unit": "count",
+   "as_of": "2014-06-02",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Andhra_Pradesh_Reorganisation_Act,_2014",
+   "fixed": true
+  },
+  {
+   "label": "Lok Sabha seats Telangana got",
+   "value": 17,
+   "unit": "count",
+   "as_of": "2014-06-02",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Andhra_Pradesh_Reorganisation_Act,_2014",
+   "fixed": true
+  },
+  {
+   "label": "Lok Sabha seats the new Andhra Pradesh kept",
+   "value": 25,
+   "unit": "count",
+   "as_of": "2014-06-02",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Andhra_Pradesh_Reorganisation_Act,_2014",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "coast",
+  "sec": 3.0,
+  "words": "Rajdhani *doosre* state mein?",
+  "figure": "",
+  "tag": "Andhra Pradesh",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame of Andhra Pradesh's coast with an empty capital star and an arrow to Hyderabad in Telangana"
+ },
+ "narrator": "hm_omega",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "आंध्र प्रदेश की राजधानी, सालों तक दूसरे स्टेट में थी।",
+   "events": {
+    "andhra": {
+     "word": "आंध्र"
+    },
+    "rajdhani": {
+     "word": "राजधानी,"
+    },
+    "saalon": {
+     "word": "सालों"
+    },
+    "doosre": {
+     "word": "दूसरे"
+    },
+    "state": {
+     "word": "स्टेट"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "south-east India on the map: today's Andhra Pradesh lit blue along the coast, Telangana inland with Hyderabad's capital star inside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "doosre",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "andhra",
+      "what": "Andhra Pradesh traces round its border and lifts, its tag pops"
+     },
+     {
+      "at": "rajdhani",
+      "what": "a capital star on Hyderabad pulses with a राजधानी flag"
+     },
+     {
+      "at": "saalon",
+      "what": "a dashed arrow runs from Andhra's tag across the border to the star"
+     },
+     {
+      "at": "doosre",
+      "what": "Telangana's border traces in green round the star as the camera pushes in"
+     },
+     {
+      "at": "state",
+      "what": "a question mark pops on the border between them"
+     }
+    ],
+    "things": [
+     "andhra pradesh",
+     "telangana",
+     "capital star",
+     "dashed arrow",
+     "question mark"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "rajdhani"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "hyderabad",
+   "role": "promise",
+   "transition": "match",
+   "say": "वो राजधानी थी हैदराबाद। और {fact1} में हैदराबाद तेलंगाना में चला गया।",
+   "events": {
+    "vo": {
+     "word": "वो"
+    },
+    "hyderabad": {
+     "word": "हैदराबाद।"
+    },
+    "aur": {
+     "word": "और"
+    },
+    "telangana": {
+     "word": "तेलंगाना"
+    },
+    "chala": {
+     "word": "चला"
+    }
+   },
+   "params": {
+    "component": "Hyderabad",
+    "place": "Hyderabad up close: the city's pin and the Charminar-style skyline on the Deccan, Telangana's new border closing round it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "aur",
+      "size": "medium"
+     },
+     {
+      "at": "chala",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "vo",
+      "what": "the camera stays on the capital star"
+     },
+     {
+      "at": "hyderabad",
+      "what": "a city pin with हैदराबाद drops on the star and a small skyline rises"
+     },
+     {
+      "at": "aur",
+      "what": "a big year tag stamps onto the map with a low hit"
+     },
+     {
+      "at": "telangana",
+      "what": "Telangana paints green from Hyderabad outward"
+     },
+     {
+      "at": "chala",
+      "what": "the star slides a little and settles inside green Telangana, Andhra's tag fades"
+     }
+    ],
+    "things": [
+     "capital star",
+     "hyderabad pin",
+     "skyline",
+     "year tag",
+     "telangana"
+    ],
+    "fig": {
+     "year": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "aur"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "ek",
+   "role": "build",
+   "transition": "match",
+   "say": "उससे पहले ये दोनों एक ही स्टेट थे: एक बड़ा आंध्र प्रदेश।",
+   "events": {
+    "pehle": {
+     "word": "पहले"
+    },
+    "donon": {
+     "word": "दोनों"
+    },
+    "ek": {
+     "word": "एक"
+    },
+    "bada": {
+     "word": "बड़ा"
+    },
+    "pradesh": {
+     "word": "प्रदेश।"
+    }
+   },
+   "params": {
+    "component": "Ek",
+    "place": "the whole of south-east India from the Godavari to the coast, one big orange Andhra Pradesh",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bada",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pehle",
+      "what": "a rewind sweep: the colours wash out"
+     },
+     {
+      "at": "donon",
+      "what": "Telangana and Andhra pulse together"
+     },
+     {
+      "at": "ek",
+      "what": "the border between them melts and both fill one orange"
+     },
+     {
+      "at": "bada",
+      "what": "the camera pulls back to show the one big state"
+     },
+     {
+      "at": "pradesh",
+      "what": "the tag एक आंध्र प्रदेश stamps on it, the star still on Hyderabad"
+     }
+    ],
+    "things": [
+     "united andhra pradesh",
+     "capital star",
+     "state tag"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "maang",
+   "role": "build",
+   "transition": "match",
+   "say": "पर ऊपर का इलाका, तेलंगाना, बरसों से अपना अलग स्टेट माँग रहा था। तो हैदराबाद किसका?",
+   "events": {
+    "upar": {
+     "word": "ऊपर"
+    },
+    "ilaka": {
+     "word": "इलाका,"
+    },
+    "telangana": {
+     "word": "तेलंगाना,"
+    },
+    "alag": {
+     "word": "अलग"
+    },
+    "maang": {
+     "word": "माँग"
+    },
+    "kiska": {
+     "word": "किसका?"
+    }
+   },
+   "params": {
+    "component": "Maang",
+    "place": "the inland north-west of the big state, the Deccan plateau round Hyderabad, crowds with placards",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "ilaka",
+      "size": "medium"
+     },
+     {
+      "at": "maang",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "upar",
+      "what": "the camera tilts up to the inland north-west"
+     },
+     {
+      "at": "ilaka",
+      "what": "the Telangana region glows inside the orange state"
+     },
+     {
+      "at": "telangana",
+      "what": "its name tag तेलंगाना pops"
+     },
+     {
+      "at": "alag",
+      "what": "a crowd rises and a placard with तेलंगाना goes up"
+     },
+     {
+      "at": "maang",
+      "what": "the crowd waves and a crack starts along the line"
+     },
+     {
+      "at": "kiska",
+      "what": "a question mark pops over the Hyderabad star"
+     }
+    ],
+    "things": [
+     "telangana region",
+     "crowd",
+     "placard",
+     "crack"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "line",
+   "role": "turn",
+   "transition": "match",
+   "say": "फिर {fact1} में लाइन खिंची: {fact2} ज़िले तेलंगाना को मिले, हैदराबाद समेत।",
+   "events": {
+    "phir": {
+     "word": "फिर"
+    },
+    "line": {
+     "word": "लाइन"
+    },
+    "khinchi": {
+     "word": "खिंची"
+    },
+    "zile": {
+     "word": "ज़िले"
+    },
+    "mile": {
+     "word": "मिले,"
+    },
+    "samet": {
+     "word": "समेत।"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "the line between the plateau and the coast, a red cut running along it, district pins dropping on the north side",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "line",
+      "size": "close"
+     },
+     {
+      "at": "mile",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "phir",
+      "what": "the year tag stamps on"
+     },
+     {
+      "at": "line",
+      "what": "a red dashed cut line starts along the border"
+     },
+     {
+      "at": "khinchi",
+      "what": "the cut runs on and the state shakes"
+     },
+     {
+      "at": "zile",
+      "what": "a district board shows the count, district dots pop across the north"
+     },
+     {
+      "at": "mile",
+      "what": "the north lifts and paints green as Telangana"
+     },
+     {
+      "at": "samet",
+      "what": "the capital star bounces inside green Telangana"
+     }
+    ],
+    "things": [
+     "year tag",
+     "cut line",
+     "district board",
+     "district dots",
+     "telangana",
+     "capital star"
+    ],
+    "fig": {
+     "year": "{fact1}",
+     "districts": "{fact2}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "scribble",
+     "at": "line"
+    },
+    {
+     "kind": "boom",
+     "at": "mile"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "coast",
+   "role": "build",
+   "transition": "match",
+   "say": "नीचे बचा आंध्र, पूरे समुद्र तट के साथ। पर उसकी राजधानी? वो तो अब दूसरे स्टेट में थी।",
+   "events": {
+    "neeche": {
+     "word": "नीचे"
+    },
+    "bacha": {
+     "word": "बचा"
+    },
+    "samudra": {
+     "word": "समुद्र"
+    },
+    "rajdhani": {
+     "word": "राजधानी?"
+    },
+    "doosre": {
+     "word": "दूसरे"
+    },
+    "thi": {
+     "word": "थी।"
+    }
+   },
+   "params": {
+    "component": "Coast",
+    "place": "the Bay of Bengal coast of Andhra Pradesh with waves, then the empty capital spot inside Andhra",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "samudra",
+      "size": "medium"
+     },
+     {
+      "at": "rajdhani",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "neeche",
+      "what": "the camera glides down to the coast"
+     },
+     {
+      "at": "bacha",
+      "what": "Andhra Pradesh paints blue and lifts"
+     },
+     {
+      "at": "samudra",
+      "what": "a bright line runs along its whole coast and surf rolls in"
+     },
+     {
+      "at": "rajdhani",
+      "what": "an empty dashed star outline blinks inside Andhra"
+     },
+     {
+      "at": "doosre",
+      "what": "an arrow from the empty star points across the border to Hyderabad's star"
+     },
+     {
+      "at": "thi",
+      "what": "a question mark pops on the empty star"
+     }
+    ],
+    "things": [
+     "andhra pradesh",
+     "coastline",
+     "surf",
+     "empty star",
+     "arrow",
+     "question mark"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "samudra"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "transition": "match",
+   "say": "तो कानून ने कहा: {fact3} साल तक हैदराबाद दोनों की राजधानी रहेगा। एक शहर, दो स्टेट्स की राजधानी।",
+   "events": {
+    "kanoon": {
+     "word": "कानून"
+    },
+    "kaha": {
+     "word": "कहा"
+    },
+    "saal": {
+     "word": "साल"
+    },
+    "donon": {
+     "word": "दोनों"
+    },
+    "ek": {
+     "word": "एक"
+    },
+    "shahar": {
+     "word": "शहर,"
+    },
+    "states": {
+     "word": "स्टेट्स"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": "Hyderabad on the border with both states lit, a law book open over the Deccan, two flags on one star",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "saal",
+      "size": "close"
+     },
+     {
+      "at": "shahar",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "kanoon",
+      "what": "a law book drops open over the map"
+     },
+     {
+      "at": "kaha",
+      "what": "a stamp thumps on its page"
+     },
+     {
+      "at": "saal",
+      "what": "a calendar board shows the years"
+     },
+     {
+      "at": "donon",
+      "what": "two arrows, green from Telangana and blue from Andhra, swing into Hyderabad's star"
+     },
+     {
+      "at": "ek",
+      "what": "the star grows and glows"
+     },
+     {
+      "at": "shahar",
+      "what": "the camera eases back to both states"
+     },
+     {
+      "at": "states",
+      "what": "two tags, तेलंगाना and आंध्र प्रदेश, pin onto the one star"
+     }
+    ],
+    "things": [
+     "law book",
+     "stamp",
+     "years board",
+     "two arrows",
+     "capital star",
+     "two tags"
+    ],
+    "fig": {
+     "years": "{fact3}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "ek"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "match",
+   "say": "आप तेलंगाना से हैं या आंध्र से? कमेंट कीजिए। क्योंकि सच में,",
+   "events": {
+    "aap": {
+     "word": "आप"
+    },
+    "telangana": {
+     "word": "तेलंगाना"
+    },
+    "andhra": {
+     "word": "आंध्र"
+    },
+    "comment": {
+     "word": "कमेंट"
+    },
+    "sach": {
+     "word": "सच"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "south-east India pulled back, both states lit, then back to the hook's framing on Andhra",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "aap",
+      "size": "wide"
+     },
+     {
+      "at": "sach",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aap",
+      "what": "the camera pulls back over both states"
+     },
+     {
+      "at": "telangana",
+      "what": "Telangana bobs up"
+     },
+     {
+      "at": "andhra",
+      "what": "Andhra bobs up"
+     },
+     {
+      "at": "comment",
+      "what": "a comment bubble pops over the sea"
+     },
+     {
+      "at": "sach",
+      "what": "the book and arrows fade and the camera glides back to the hook's framing"
+     }
+    ],
+    "things": [
+     "telangana",
+     "andhra pradesh",
+     "comment bubble"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "comment"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ]
+}
