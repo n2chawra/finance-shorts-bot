@@ -69,7 +69,7 @@ export function retryStudy(id: string): Study | { error: string } {
   studies ??= seed();
   const s = studies.find((x) => x.id === id);
   if (!s) return { error: "That study wasn't found" };
-  if (s.status !== "failed") return { error: "Only a failed study can be retried" };
-  Object.assign(s, { status: "queued", error: null, report: null, doneAt: null });
+  if (s.status !== "failed" && s.status !== "done") return { error: "Only a done or failed study can be studied again" };
+  Object.assign(s, s.status === "failed" ? { status: "queued", error: null, report: null, doneAt: null } : { status: "queued", error: null });
   return s;
 }

@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { ArrowRight, Check, ExternalLink, FlaskConical, GraduationCap, Link2, PenLine, RotateCcw, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, Check, ExternalLink, FlaskConical, GraduationCap, Hammer, Link2, MessageSquare, PenLine, RotateCcw, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -72,6 +72,8 @@ function Report({ s }: { s: Study }) {
   const r = s.report!;
   const gapKeys = new Set(r.gaps.map((g) => g.key));
   return (
+    <>
+    <Learned s={s} />
     <div className="mt-4 grid gap-5 xl:grid-cols-2">
       <div className="min-w-0">
         <h3 className="flex items-center gap-2 text-[13.5px] font-semibold"><Sparkles aria-hidden className="size-4 text-brand" />What they do</h3>
@@ -118,17 +120,78 @@ function Report({ s }: { s: Study }) {
         </ul>
       </div>
     </div>
+    </>
   );
 }
 
-/** A failed study goes back in the queue and Gemini watches it again (owner, 2026-12-01). */
-function RetryButton({ id }: { id: string }) {
+/** Newer reports (2026-12-04): Gemini's answer to the note, the rules mapped onto our kit, the tests queued. Old reports show none of it. */
+function Learned({ s }: { s: Study }) {
+  const r = s.report!;
+  const answer = r.answer ?? [], rules = r.rules ?? [];
+  const tests = [r.applied.challenger, r.build ?? null].filter((c): c is NonNullable<typeof c> => !!c);
+  if (!answer.length && !rules.length && !tests.length) return null;
+  return (
+    <div className="mt-4 grid gap-5 xl:grid-cols-2">
+      <div className="min-w-0">
+        {answer.length > 0 && (
+          <>
+            <h3 className="flex items-center gap-2 text-[13.5px] font-semibold"><MessageSquare aria-hidden className="size-4 text-brand" />Answer to your note</h3>
+            <ul className="mt-2 flex flex-col gap-1.5">
+              {answer.map((a, i) => <li key={i} className="flex gap-2 text-[13px] leading-relaxed"><ArrowRight aria-hidden className="mt-0.5 size-4 shrink-0 text-brand-text" />{a}</li>)}
+            </ul>
+          </>
+        )}
+        {tests.length > 0 && (
+          <>
+            <h3 className={`${answer.length ? "mt-4 " : ""}flex items-center gap-2 text-[13.5px] font-semibold`}><FlaskConical aria-hidden className="size-4 text-violet-text" />Applied</h3>
+            <ul className="mt-2 flex flex-col gap-2 text-[13px]">
+              {tests.map((c) => (
+                <li key={c.id} className="rounded-xl border border-line bg-surface-2 px-3.5 py-2.5">
+                  <span className="text-muted">Weekly test{"build" in c && c.build ? " (build first)" : ""}: </span><span className="font-medium">{c.test}</span>
+                </li>
+              ))}
+            </ul>
+            {r.ours && (
+              <p className="mt-2 text-[12.5px] text-muted">
+                Measured against <Link href={`/videos/${r.ours.videoId}`} className="font-medium text-ink2 hover:text-brand-text">{r.ours.title || r.ours.videoId}</Link>
+                {r.ours.matched ? ` (${r.ours.matched === "owner" ? "your pick" : r.ours.matched === "auto" ? "closest title" : r.ours.matched})` : ""}
+                {r.ours.measuredFrom ? ` · from ${r.ours.measuredFrom === "timeline" ? "its timeline" : r.ours.measuredFrom}` : ""}
+              </p>
+            )}
+          </>
+        )}
+      </div>
+      {rules.length > 0 && (
+        <div className="min-w-0">
+          <h3 className="flex items-center gap-2 text-[13.5px] font-semibold"><BookOpen aria-hidden className="size-4 text-brand" />Rules learned</h3>
+          <ul className="mt-2 flex flex-col gap-2 text-[13px]">
+            {rules.map((x) => (
+              <li key={x.id} className="rounded-xl border border-line bg-surface-2 px-3.5 py-2.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-medium">{x.name}</span>
+                  {x.kit.lack
+                    ? <Badge tone="warning" icon={Hammer}>Build first: {x.kit.lack}</Badge>
+                    : x.kit.have.length > 0 && <Badge tone="good">Our kit: {x.kit.have.join(", ")}</Badge>}
+                  {x.from && x.from.length > 0 && <span className="text-[12px] text-muted">seen in {x.from.length} {x.from.length === 1 ? "study" : "studies"}</span>}
+                </div>
+                {(x.when || x.how) && <p className="mt-1 leading-relaxed text-ink2">{x.when}{x.when && x.how ? " → " : ""}{x.how}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** A failed or done study goes back in the queue and Gemini watches it again (owner, 2026-12-01; "Study again" 2026-12-04). */
+function RetryButton({ id, label = "Retry" }: { id: string; label?: string }) {
   const retry = useRetryStudy();
   const toast = useToast();
   return (
     <Button size="sm" icon={RotateCcw} disabled={retry.isPending}
       onClick={() => retry.mutate(id, { onSuccess: () => toast("Back in the queue: Gemini watches it again in a few minutes"), onError: (err) => toast(err.message, "error") })}>
-      {retry.isPending ? "Retrying…" : "Retry"}
+      {retry.isPending ? "Queuing…" : label}
     </Button>
   );
 }
@@ -159,9 +222,10 @@ function StudyCard({ s }: { s: Study }) {
           {s.status === "failed" && (
             <div className="mt-2 flex flex-wrap items-center gap-3">
               {s.error && <p className="min-w-0 flex-1 text-[13px] text-critical-text">{s.error}</p>}
-              <RetryButton id={s.id} />
+              <RetryButton id={s.id} label="Study again" />
             </div>
           )}
+          {s.status === "done" && <div className="mt-2"><RetryButton id={s.id} label="Study again" /></div>}
           {(s.status === "queued" || s.status === "watching") && <p className="mt-2 text-[13px] text-muted">Gemini watches it in the next few minutes; this updates on its own.</p>}
         </div>
       </div>

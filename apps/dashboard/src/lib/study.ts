@@ -9,6 +9,12 @@ import { z } from "zod";
 const measureMap = z.record(z.string(), z.union([z.number(), z.string(), z.boolean(), z.null()])).catch({});
 const GapSchema = z.looseObject({ key: z.string(), label: z.string(), ours: z.string(), twins: z.string(), direction: z.enum(["more", "less"]) });
 
+const RuleSchema = z.looseObject({
+  id: z.string(), name: z.string(), when: z.string().catch(""), how: z.string().catch(""), area: z.string().catch(""),
+  from: z.array(z.looseObject({ studyId: z.string().catch(""), youtubeId: z.string().catch(""), title: z.string().nullable().catch(null), at: z.string().optional() })).optional().catch(undefined),
+  kit: z.looseObject({ have: z.array(z.string()).catch([]), lack: z.string().nullable().catch(null) }).catch({ have: [], lack: null }),
+});
+
 export const StudyReportSchema = z.looseObject({
   theirs: z.looseObject({
     artStyle: z.string().catch(""), durationSec: z.number().catch(0), measures: measureMap,
@@ -16,12 +22,19 @@ export const StudyReportSchema = z.looseObject({
     techniques: z.array(z.string()).catch([]),
     shots: z.array(z.looseObject({ start: z.number(), end: z.number(), picture: z.string() })).catch([]),
   }),
-  ours: z.looseObject({ videoId: z.string(), title: z.string().catch(""), measures: measureMap }).nullable().catch(null),
+  ours: z.looseObject({ videoId: z.string(), title: z.string().catch(""), measures: measureMap,
+    matched: z.string().optional().catch(undefined), measuredFrom: z.string().optional().catch(undefined) }).nullable().catch(null),
   gaps: z.array(GapSchema).catch([]),
   applied: z.looseObject({
     writer: z.array(z.string()).catch([]),
     challenger: z.looseObject({ id: z.string(), test: z.string(), why: z.string().catch("") }).nullable().catch(null),
   }).catch({ writer: [], challenger: null }),
+  /** Gemini's direct answers to the owner's note (newer reports only) */
+  answer: z.array(z.string()).catch([]).optional(),
+  /** techniques mapped onto our kit (workers/lib/apply.ts) */
+  rules: z.array(RuleSchema).catch([]).optional(),
+  /** a build-first challenger: a rule our kit can't draw yet */
+  build: z.looseObject({ id: z.string(), test: z.string(), why: z.string().catch(""), build: z.string().optional().catch(undefined) }).nullable().catch(null).optional(),
 });
 export type StudyReport = z.infer<typeof StudyReportSchema>;
 

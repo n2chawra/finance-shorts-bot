@@ -178,11 +178,11 @@ async function main() {
           ours: ours || hasExact ? { videoId: mine!.id, title: mine!.title, matched: s.video ? (s.matchedBy ?? "owner") : "latest", measures: hasExact ? exact : measures(ours!), measuredFrom: hasExact ? "timeline" : "gemini" } : null,
           gaps: gaps.map((g) => ({ key: g.key, label: g.label, ours: g.ours, twins: g.twins, direction: g.direction })),
           applied, writer: applied.writer, answer: theirs.answer,
-          rules: fresh.map((r) => ({ id: r.id, name: r.name, area: r.area, when: r.when, how: r.how, kit: r.kit })), build,
+          rules: fresh.map((r) => ({ id: r.id, name: r.name, area: r.area, when: r.when, how: r.how, kit: r.kit, from: rules.find((m) => m.id === r.id)?.from ?? r.from })), build,
         };
         writeJson(path.join(studyDir(), `${s.id}.json`), report);
         await prisma.study.update({ where: { id: s.id }, data: { status: "done", doneAt: new Date(), report: JSON.parse(JSON.stringify(report)) as Prisma.InputJsonValue } });
-        console.log(`${s.id}: learned (${applied.writer.length} for the writer${fresh.length} rules${added.length ? `, test ${added.map((c) => c.id).join(" + ")}` : ""})`);
+        console.log(`${s.id}: learned (${applied.writer.length} for the writer, ${fresh.length} rules${added.length ? `, test ${added.map((c) => c.id).join(" + ")}` : ""})`);
       } catch (e) {
         const quota = e instanceof GeminiUnavailable && e.quota;
         const busy = e instanceof GeminiUnavailable && e.busy;

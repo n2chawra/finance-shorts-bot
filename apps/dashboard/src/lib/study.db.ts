@@ -59,13 +59,14 @@ export async function addStudy(s: StudyCreate): Promise<Study | { error: string 
   return toStudy(row);
 }
 
-/** A failed study back in the queue (owner, 2026-12-01: "an option to retry any failed study"), watched now. */
+/** A failed or done study back in the queue (owner, 2026-12-01 retry; 2026-12-04 "Study again"), watched now. */
 export async function retryStudy(id: string): Promise<Study | { error: string }> {
   const s = await prisma.study.findUnique({ where: { id }, select: { status: true } });
   if (!s) return { error: "That study wasn't found" };
-  if (s.status !== "failed") return { error: "Only a failed study can be retried" };
+  if (s.status !== "failed" && s.status !== "done") return { error: "Only a done or failed study can be studied again" };
   const row = await prisma.study.update({
-    where: { id }, data: { status: "queued", error: null, report: Prisma.DbNull, doneAt: null },
+    // a done study keeps its last report until the new one replaces it
+    where: { id }, data: s.status === "failed" ? { status: "queued", error: null, report: Prisma.DbNull, doneAt: null } : { status: "queued", error: null },
     include: { video: { select: { title: true } } },
   });
   await dispatchWorkflow("study.yml").catch(() => null);
