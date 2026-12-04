@@ -11,3 +11,4 @@
 2026-12-01 acted: doc-document-first extended to 14 days because the evaluator saw no clear difference at day 7 (on 4, off 1); slot-story-confound rejected (upload slots are the owner's, and the 29 Nov note shows the hour isn't the driver). Re-check 2026-12-08.
 2026-12-02 waited: doc-document-first (on 4, off 1, day 8 of 14) because the off side has too few Shorts. Re-check 2026-12-06.
 2026-12-03 waited: doc-document-first (on 5, off 2 of 8, day 9 of 14) because the off side has too few Shorts; no owner notes. Re-check 2026-12-06.
+2026-12-04 waited: doc-document-first 3 of 8 a side, day 10 of 14; no owner notes, no adopt proposals for Shorts. Re-check 2026-12-06.

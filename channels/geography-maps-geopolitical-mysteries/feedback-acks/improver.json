@@ -76,6 +76,12 @@
    "action": "fixed",
    "note": "Geography Shorts now speak at 1.3 instead of 1.4 after the first line (about 7% slower, roughly 200 words a minute); the first line keeps its own slower start. Applied at once, no test.",
    "commit": "bd32108"
+  },
+  {
+   "id": "cmx8jq96j0001jr0965izmzxg",
+   "action": "fixed",
+   "note": "The map maker is now a kit piece (flat/mapmaker.tsx MapMaker + Quill): the sheet unrolls from a rolled edge on its word, each line inks on a spoken word with a feather quill whose nib rides the stroke, and the character holds the quill; the checklist tells the director to use it instead of hand-drawing a rectangle and a triangle.",
+   "commit": "c23084e"
   }
  ]
 }
