@@ -1,0 +1,22 @@
+{
+  "agent": "reviewer",
+  "day": "2026-12-04",
+  "startedAt": "2026-12-04T16:38:31Z",
+  "finishedAt": "2026-12-04T16:41:00Z",
+  "summary": "How Tech Works: watched 6 Shorts (Dyson, container ship, DLSS, maglev, power station, QR). Rewrote and raised lesson #3 (name the product; line 2 shows the real thing large), added the maglev to lesson #2 and the power station to lesson #1, and told the owner lesson #2 was repeated twice.",
+  "decision": "acted",
+  "why": "DLSS lost 26.9 points at 5.6 s over a nearly empty line 2 with no subject named (stayed 39.6%, channel worst); the maglev lost 18.9 points at 7.8 s after a lone question beat, the second repeat of lesson #2; the power station lost 18.7 points at 5.0 s cutting away from the hook.",
+  "findings": [
+    {"title": "DLSS: no name, empty line 2", "detail": "Two-question hook without NVIDIA or DLSS; line 2 a stamp-sized frame in a star field; -26.9 at 5.6 s, stayed 39.6%."},
+    {"title": "Maglev repeated lesson #2", "detail": "'So what holds it up?' beat 4.3-6.2 s, then -18.9 at 7.8 s. Second repeat after the lesson; owner notified. Shorts from 2-3 Dec comply."},
+    {"title": "Container ship is the model", "detail": "Question hook answered at 4 s, one place throughout, ending on the first frame: held after hook 45.4%, end hold 0.68, avg viewed 108%."},
+    {"title": "'X or Y next?' endings hold worst at the end", "detail": "End hold 0.08/0.19/0.24 against 0.42-0.70 for endings that return to the opening picture; added to the tech-end-on-the-picture challenger."},
+    {"title": "Count-up lag still live (improver)", "detail": "Ship 16,537 vs 24,346 spoken, Dyson 86M vs 100M, maglev 10.6 vs 10.8 at the 50 s stills."}
+  ],
+  "changes": [
+    {"title": "Lessons #1, #2, #3 updated", "detail": "channels/how-tech-and-ai-actually-work-chips-ai-p/prompts/lessons.md", "branch": "agent/reviewer/2026-12-04/how-tech-and-ai-actually-work-chips-ai-p"},
+    {"title": "Challenger evidence", "detail": "tech-end-on-the-picture in cycle/backlog.json", "branch": "agent/reviewer/2026-12-04/how-tech-and-ai-actually-work-chips-ai-p"}
+  ],
+  "nextCheck": "2026-12-08",
+  "links": [{"label": "Report", "url": "channels/how-tech-and-ai-actually-work-chips-ai-p/review/2026-12-04.md"}]
+}
