@@ -124,3 +124,65 @@ test("busy runs are counted from the reason kept on the study", () => {
   assert.equal(busyRuns("Gemini couldn't watch it: ... This model is currently experiencing high demand ..."), 1);
   assert.equal(busyRuns("Gemini was busy (high demand) on 3 runs; it tries again at the next run"), 3);
 });
+
+// ---------------- animation craft: moments, techniques, answer (sheet v2) ----------------
+import { entranceOf, measuresFromTimeline } from "../lib/sheets.ts";
+
+test("an old sheet without answer, moments or techniques still parses, with null craft measures", () => {
+  const s = cleanSheet(fast());
+  assert.deepEqual([s.answer, s.moments, s.techniques], [[], [], []]);
+  const m = measures(s);
+  assert.equal(m.momentsPerLine, null);
+  assert.equal(m.animatedEntranceShare, null);
+});
+
+test("craft measures from a sheet's moments", () => {
+  const raw = fast() as Record<string, unknown>;
+  raw.lines = [{ start: 0, end: 5, words: 12, job: "hook", gist: "a" }, { start: 5, end: 10, words: 12, job: "context", gist: "b" }];
+  raw.moments = [
+    { at: 1, word: "border", thing: "a border", event: "draws on", entrance: "draw-on", camera: "static" },
+    { at: 2, word: "map", thing: "a map", event: "appears", entrance: "pop", camera: "push in" },
+    { at: 3, word: "city", thing: "a dot", event: "turns into a city", entrance: "morph", camera: "zoom-through" },
+    { at: 4, word: "x", thing: "x", event: "x", entrance: "wobble", camera: "nope" }, // bad enums are caught
+    "junk", // dropped
+  ];
+  raw.techniques = [{ id: "Border Draws On!", name: "n", when: "when a border changes", how: "stroke 0.4 s", area: "map", seenAt: [1] }];
+  const s = cleanSheet(raw);
+  assert.equal(s.moments.length, 4);
+  assert.equal(s.moments[3]!.entrance, "none");
+  assert.equal(s.techniques[0]!.id, "border-draws-on");
+  const m = measures(s);
+  assert.equal(m.momentsPerLine, 2);
+  assert.equal(m.animatedEntranceShare, 0.5);
+  assert.equal(m.wordSyncShare, 0.5);
+  assert.equal(m.morphShare, round2(1 / 24));
+  assert.equal(m.momentsPerMin, 8);
+});
+const round2 = (x: number) => Math.round(x * 100) / 100;
+
+test("measuresFromTimeline reads our timeline.json exactly; an unknown shape gives {}", () => {
+  assert.deepEqual(measuresFromTimeline(null), {});
+  assert.deepEqual(measuresFromTimeline({ beats: "x" }), {});
+  const tl = {
+    fps: 30, durationInFrames: 180,
+    beats: [
+      { id: "hook", scene: "directed", from: 0, frames: 90, transition: "cut", say: "The river draws a border.",
+        params: { moments: [{ at: "river", what: "the river draws itself down the map" }, { at: "border", what: "a flag pops up" }] },
+        events: { start: 0, river: 15, border: 60 },
+        voice: { start: 6, words: [{ w: "The", s: 0, e: 0.2 }, { w: "river", s: 0.2, e: 0.6 }, { w: "draws", s: 0.6, e: 1 }, { w: "a", s: 1, e: 1.1 }, { w: "border.", s: 1.1, e: 1.8 }] } },
+      { id: "end", scene: "directed", from: 90, frames: 90, transition: "match", say: "It grows.",
+        params: { moments: [{ at: "grows", what: "the city grows" }] }, events: { grows: 30 },
+        voice: { start: 0, words: [{ w: "It", s: 0, e: 0.3 }, { w: "grows.", s: 0.3, e: 1 }] } },
+    ],
+  };
+  const m = measuresFromTimeline(tl);
+  assert.equal(m.durationSec, 6);
+  assert.equal(m.shots, 2);
+  assert.equal(m.secPerShot, 3);
+  assert.equal(m.momentsPerLine, 1.5);
+  assert.equal(m.animatedEntranceShare, round2(2 / 3));
+  assert.equal(m.wordSyncShare, 1);
+  assert.equal(m.morphShare, round2(1 / 4));
+  assert.equal(m.momentsPerMin, 30);
+  assert.equal(entranceOf("the camera pulls back"), "none");
+});

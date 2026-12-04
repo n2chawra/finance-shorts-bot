@@ -10,11 +10,21 @@ import { z } from "zod";
 
 // ---------------- the shot sheet ----------------
 
+/** Bumped when the prompt or schema changes: a cached sheet from an older version is decoded again. */
+export const SHEET_VERSION = 2;
+
 export const ART_STYLES = ["flat vector animation", "hand-drawn doodle", "3D animation", "kinetic text / motion graphics", "stick figures", "cut-out photos", "live action", "talking head", "stock footage", "mixed"] as const;
 export const SHOT_KINDS = ["character", "object", "chart", "text card", "photo", "footage", "map", "person on camera", "mixed"] as const;
-export const CAMERAS = ["static", "push in", "pull out", "pan", "zoom punch", "shake", "follow"] as const;
-export const TRANSITIONS = ["cut", "whip", "zoom", "morph", "wipe", "fade", "match cut", "none"] as const;
+export const CAMERAS = ["static", "push in", "pull out", "pan", "zoom punch", "shake", "follow", "zoom-through", "orbit"] as const;
+export const TRANSITIONS = ["cut", "whip", "zoom", "morph", "wipe", "fade", "match cut", "zoom-through", "none"] as const;
 export const JOBS = ["hook", "promise", "context", "stakes", "reveal", "turn", "payoff", "loop", "cta", "other"] as const;
+/** How a thing enters: animated (draw-on … highlight) or just there (pop, cut-in, fade, none). */
+export const ENTRANCES = ["draw-on", "grow", "fly-in", "slide", "morph", "build", "count-up", "fill", "highlight", "pop", "fade", "cut-in", "none"] as const;
+export type Entrance = (typeof ENTRANCES)[number];
+export const TECH_AREAS = ["map", "3d", "figure", "camera", "transition", "text", "character", "sound", "pacing", "hook", "ending"] as const;
+export type Area = (typeof TECH_AREAS)[number];
+/** Entrances that only appear (not animated in). */
+export const STATIC_ENTRANCES = new Set<string>(["pop", "cut-in", "none", "fade"]);
 export const ANIMATED = new Set<string>(["flat vector animation", "hand-drawn doodle", "3D animation", "kinetic text / motion graphics", "stick figures", "cut-out photos"]);
 
 const sec = z.coerce.number().min(0);
@@ -30,6 +40,30 @@ export const Shot = z.object({
   motion: z.coerce.number().int().min(0).max(3).catch(1),
 });
 export const Line = z.object({ start: sec, end: sec, words: z.coerce.number().int().min(0), job: z.enum(JOBS).catch("other"), gist: z.string().max(160) });
+const cut = (n: number) => z.string().transform((x) => x.slice(0, n));
+export const Moment = z.object({
+  at: sec,
+  word: cut(40).catch(""),
+  thing: cut(160).catch(""),
+  event: cut(240).catch(""),
+  entrance: z.enum(ENTRANCES).catch("none"),
+  camera: z.enum(CAMERAS).catch("static"),
+});
+export type Moment = z.infer<typeof Moment>;
+const slug = (x: string) => x.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+export const Technique = z.object({
+  id: z.string().transform(slug).catch(""),
+  name: cut(80).catch(""),
+  when: cut(200).catch(""),
+  how: cut(300).catch(""),
+  area: z.enum(TECH_AREAS).catch("pacing"),
+  seenAt: z.array(z.coerce.number().min(0)).catch([]),
+});
+export type Technique = z.infer<typeof Technique>;
+/** A list that keeps its good items and drops the bad ones (an old or odd sheet never fails on them). */
+const lenient = <T extends z.ZodTypeAny>(item: T, max: number) =>
+  z.array(z.unknown()).catch([]).default([]).transform((xs) =>
+    xs.flatMap((x) => { const r = item.safeParse(x); return r.success ? [r.data as z.infer<T>] : []; }).slice(0, max));
 export const Sheet = z.object({
   durationSec: sec,
   artStyle: z.enum(ART_STYLES).catch("mixed"),
@@ -50,6 +84,9 @@ export const Sheet = z.object({
   lines: z.array(Line).default([]),
   ending: z.object({ loops: z.boolean().catch(false), cta: z.string().max(120).nullish(), lastFrame: z.string().max(200).catch("") }),
   whyItWorks: z.array(z.string().max(200)).max(4).default([]),
+  answer: lenient(cut(300), 6),
+  moments: lenient(Moment, 400),
+  techniques: lenient(Technique, 8),
 });
 export type Sheet = z.infer<typeof Sheet>;
 
@@ -84,6 +121,18 @@ export const SHEET_SCHEMA = obj({
   lines: S("ARRAY", { items: obj({ start: num(), end: num(), words: S("INTEGER"), job: en(JOBS), gist: str("what this sentence does, at most 12 words, in your own words") }) }),
   ending: obj({ loops: S("BOOLEAN"), cta: str(), lastFrame: str() }),
   whyItWorks: S("ARRAY", { items: str("a technique, at most 25 words") }),
+  answer: S("ARRAY", { items: str("a direct, concrete answer to the owner's question (or an animation observation), at most 50 words") }),
+  moments: S("ARRAY", { items: obj({
+    at: num("second the change lands"), word: str("the spoken word it lands on, at most 3 words"),
+    thing: str("what changes on screen, at most 12 words"), event: str("what it does and how, at most 20 words"),
+    entrance: en(ENTRANCES), camera: en(CAMERAS),
+  }) }),
+  techniques: S("ARRAY", { items: obj({
+    id: str("short kebab-case name of the technique, e.g. border-draws-on-name"), name: str("at most 8 words"),
+    when: str("the kind of spoken line that triggers it, e.g. 'when the line names a count'"),
+    how: str("concrete steps with timings a motion designer could rebuild, at most 50 words"),
+    area: en(TECH_AREAS), seenAt: S("ARRAY", { items: num() }),
+  }) }),
 });
 
 export const SHEET_PROMPT = `You are a video editor studying how a YouTube video is made. Watch the whole video, picture and sound.
@@ -95,6 +144,9 @@ Return the shot sheet as JSON.
 - artStyle: the main look. captions: how spoken words appear as text. music and sfxPerMinute: an estimate.
 - ending: whether the last moment leads back into the first (a loop), any call to action, and the last frame.
 - whyItWorks: up to 4 techniques a creator could learn from (pace, camera, how numbers appear, story order), not the topic.
+- moments: EVERY picture change timed to a spoken word, in order: each spoken noun, figure or place that gets something new on screen. at = the second it lands, word = the word it lands on. entrance = how the thing arrives: draw-on (lines/borders drawn), grow, fly-in, slide, morph (one thing turns into another), build (assembles in parts), count-up, fill (colour spreading), highlight, or pop / cut-in / fade when it just appears without animation; none for a camera-only change. camera = the camera move at that moment (zoom-through flies into a detail, orbit circles a 3D object). Note the lag between word and change when there is one.
+- techniques: up to 8 reusable recipes about craft (how things enter, word sync, camera paths and pace, map treatment, 3D materials/lighting/exploded views), never the topic, never their words or characters. when = the kind of line that triggers it; how = steps with timings a motion designer could rebuild; seenAt = seconds where it shows.
+- answer: up to 6 direct, concrete answers to the owner's question below (or, with no question, the most useful animation observations).
 Be concrete and literal about what is on screen. Use null when unsure of a time.`;
 
 /** Repairs a parsed sheet: times inside the video, shots in order, ends after starts. */
@@ -103,7 +155,8 @@ export function cleanSheet(raw: unknown): Sheet {
   const dur = Math.max(s.durationSec, ...s.shots.map((x) => x.end), ...s.lines.map((x) => x.end), 1);
   const fix = <T extends { start: number; end: number }>(xs: T[]) =>
     xs.map((x) => ({ ...x, start: Math.min(x.start, dur), end: Math.min(Math.max(x.end, x.start), dur) })).sort((a, b) => a.start - b.start);
-  return { ...s, durationSec: dur, shots: fix(s.shots), lines: fix(s.lines) };
+  const moments = s.moments.map((m) => ({ ...m, at: Math.min(m.at, dur) })).sort((a, b) => a.at - b.at);
+  return { ...s, durationSec: dur, shots: fix(s.shots), lines: fix(s.lines), moments };
 }
 
 export const isAnimated = (s: Pick<Sheet, "artStyle">) => ANIMATED.has(s.artStyle);
@@ -128,7 +181,26 @@ export type Measures = {
   loops: boolean;
   captions: string;
   artStyle: string;
+  momentsPerLine: number | null;        // timed picture changes per spoken line
+  animatedEntranceShare: number | null; // share of moments animated in (not pop/cut-in/fade/none)
+  wordSyncShare: number | null;         // share of spoken lines with at least one moment inside them
+  morphShare: number | null;            // morph/build entrances and morph/match/zoom-through transitions, over moments + shots
+  momentsPerMin: number | null;
 };
+
+/** The animation-craft measures, from moments, lines (start/end) and shot transitions. Null without moments. */
+export function craftMeasures(moments: { at: number; entrance: string }[], lines: { start: number; end: number }[], transitions: string[], durationSec: number) {
+  if (!moments.length) return { momentsPerLine: null, animatedEntranceShare: null, wordSyncShare: null, morphShare: null, momentsPerMin: null };
+  const morphing = moments.filter((m) => m.entrance === "morph" || m.entrance === "build").length
+    + transitions.filter((t) => t === "morph" || t === "match cut" || t === "match" || t === "zoom-through").length;
+  return {
+    momentsPerLine: lines.length ? round(moments.length / lines.length) : null,
+    animatedEntranceShare: round(moments.filter((m) => !STATIC_ENTRANCES.has(m.entrance)).length / moments.length),
+    wordSyncShare: lines.length ? round(lines.filter((l) => moments.some((m) => m.at >= l.start && m.at <= l.end)).length / lines.length) : null,
+    morphShare: round(morphing / (moments.length + transitions.length)),
+    momentsPerMin: durationSec > 0 ? round((moments.length / durationSec) * 60, 1) : null,
+  };
+}
 
 const round = (x: number, d = 2) => Math.round(x * 10 ** d) / 10 ** d;
 const share = (s: Sheet, pick: (x: Sheet["shots"][number]) => boolean) =>
@@ -158,6 +230,7 @@ export function measures(s: Sheet): Measures {
     loops: s.ending.loops,
     captions: s.captions.style,
     artStyle: s.artStyle,
+    ...craftMeasures(s.moments ?? [], s.lines, s.shots.map((x) => x.transition), s.durationSec),
   };
 }
 
@@ -175,6 +248,11 @@ export const COMPARED: { key: keyof Measures; label: string; unit: "s" | "%" | "
   { key: "wordsPerMin", label: "spoken words a minute", unit: "wpm", minGap: 20 },
   { key: "payoffAt", label: "where the payoff lands", unit: "%", minGap: 0.15 },
   { key: "durationSec", label: "length", unit: "s", minGap: 6 },
+  { key: "momentsPerLine", label: "picture changes timed to words, per spoken line", unit: "", minGap: 0.5 },
+  { key: "animatedEntranceShare", label: "things animated in (drawn, grown, morphed) rather than just appearing", unit: "%", minGap: 0.15 },
+  { key: "wordSyncShare", label: "spoken lines with a change landing on a word", unit: "%", minGap: 0.15 },
+  { key: "morphShare", label: "changes that morph or build from what was there", unit: "%", minGap: 0.15 },
+  { key: "momentsPerMin", label: "timed picture changes a minute", unit: "", minGap: 4 },
 ];
 
 export const median = (xs: number[]) => {
@@ -236,4 +314,84 @@ export function gapReport(videoId: string, youtubeId: string, ours: Sheet, twins
 export function describeShot(x: Sheet["shots"][number]): string {
   const bits = [x.picture, x.onScreenText ? `text "${x.onScreenText}"` : "", x.camera !== "static" ? x.camera : "", x.figureOnScreen ? "figure on screen" : ""].filter(Boolean);
   return bits.join(" · ").slice(0, 200);
+}
+
+// ---------------- our side, exactly, from a rendered timeline.json ----------------
+
+const ENTRANCE_WORDS: [Entrance, RegExp][] = [
+  ["morph", /\b(morph|turns? into|becomes?|transforms?|reshap)/i],
+  ["build", /\b(builds?|assembl|stacks?|piece by piece|layers?)\b/i],
+  ["draw-on", /\b(draws?|drawn|traces?|writes?|sketch|inks?|strokes?)\b/i],
+  ["count-up", /\b(counts? up|ticks? up|tick|tally|counter|rolls? up|climbs? to)\b/i],
+  ["fill", /\b(fills?|floods?|spreads?|colou?rs? in|shades?|pours?)\b/i],
+  ["grow", /\b(grows?|rises?|swells?|expands?|scales? up|inflates?|stretch|lengthens?|widens?)\b/i],
+  ["fly-in", /\b(fl(y|ies)|swoops?|drops?|lands?|falls?|shoots?|launch)/i],
+  ["slide", /\b(slides?|rolls?|flows?|moves?|marches?|walks?|steps?|drives?|sails?|travels?|crawls?|creeps?|slips?)\b/i],
+  ["highlight", /\b(glows?|highlights?|pulses?|flashes?|lights? up|blinks?|circles?|underlin|rings?)\b/i],
+  ["fade", /\b(fades?|dissolves?)\b/i],
+  ["pop", /\b(pops?|appears?|snaps?|stamps?|slams?)\b/i],
+];
+/** Our moment text ("the Neman draws itself down the map") → the nearest entrance kind; camera-only lines → none. */
+export function entranceOf(what: string): Entrance {
+  for (const [e, re] of ENTRANCE_WORDS) if (re.test(what)) return e;
+  return "none";
+}
+
+type Obj = Record<string, unknown>;
+const isObj = (x: unknown): x is Obj => !!x && typeof x === "object" && !Array.isArray(x);
+const n = (x: unknown) => (typeof x === "number" && Number.isFinite(x) ? x : null);
+
+/**
+ * The craft measures and pace of one of OUR rendered videos, read exactly from its timeline.json
+ * (renderer/timeline/build.py): beats are shots and spoken lines, `params.moments` are the timed
+ * changes (their `at` names an event in `beat.events`, frames from the beat start), `voice.words`
+ * the spoken words. Unknown shape → {}.
+ */
+export function measuresFromTimeline(timeline: unknown): Partial<Measures> {
+  try {
+    if (!isObj(timeline) || !Array.isArray(timeline.beats)) return {};
+    const fps = n(timeline.fps) ?? 30;
+    const beats = timeline.beats.filter(isObj);
+    if (!beats.length) return {};
+    const total = n(timeline.durationInFrames) ?? Math.max(...beats.map((b) => (n(b.from) ?? 0) + (n(b.frames) ?? 0)));
+    const durationSec = total / fps;
+    if (!(durationSec > 0)) return {};
+    const moments: { at: number; entrance: string }[] = [];
+    const lines: { start: number; end: number }[] = [];
+    let words = 0, firstWord = Infinity, lastWord = -Infinity;
+    for (const b of beats) {
+      const from = n(b.from) ?? 0, frames = n(b.frames) ?? 0;
+      const events = isObj(b.events) ? b.events : {};
+      const voice = isObj(b.voice) ? b.voice : null;
+      const say = typeof b.say === "string" ? b.say.trim() : "";
+      if (say || (voice && Array.isArray(voice.words) && voice.words.length)) lines.push({ start: from / fps, end: (from + frames) / fps });
+      if (voice && Array.isArray(voice.words)) {
+        const vs = (from + (n(voice.start) ?? 0)) / fps;
+        for (const w of voice.words.filter(isObj)) {
+          words++;
+          firstWord = Math.min(firstWord, vs + (n(w.s) ?? 0));
+          lastWord = Math.max(lastWord, vs + (n(w.e) ?? n(w.s) ?? 0));
+        }
+      }
+      const params = isObj(b.params) ? b.params : {};
+      for (const m of Array.isArray(params.moments) ? params.moments.filter(isObj) : []) {
+        const at = typeof m.at === "string" ? n(events[m.at]) : n(m.at);
+        const offset = at ?? (n(m.sec) != null ? n(m.sec)! * fps : null);
+        if (offset == null) continue;
+        moments.push({ at: (from + offset) / fps, entrance: entranceOf(String(m.what ?? m.event ?? "")) });
+      }
+    }
+    moments.sort((a, b) => a.at - b.at);
+    const transitions = beats.slice(1).map((b) => String(b.transition ?? "cut"));
+    const speech = lastWord - firstWord;
+    return {
+      durationSec: round(durationSec, 1),
+      shots: beats.length,
+      secPerShot: round(durationSec / beats.length, 2),
+      wordsPerMin: words && speech > 0 ? Math.round((words / Math.max(1, speech)) * 60) : null,
+      ...craftMeasures(moments, lines, transitions, durationSec),
+    };
+  } catch {
+    return {};
+  }
 }

@@ -172,6 +172,15 @@ experiment is waiting only for data (Studio paused, or long videos not public).
   picked on the Study page (`channels/<channel>/study/<id>.json` has both shot sheets and the measured
   difference). Test it like any other. When it needs something our kit can't draw yet (a style, a
   camera move, a transition), build that behind a flag first and say so in your report.
+  Studies also write **rules** (`channels/<channel>/study/rules.json`, `workers/lib/apply.ts`): each
+  technique mapped onto our kit, `kit.have` (pieces the director uses today, recorded as
+  `params.studied` and checked by the lint) or `kit.lack` (what to build). A study challenger with
+  `build` (id `study-<rule id>`, `rule` names it): when its turn comes, first build `build` as an
+  additive kit piece in `remotion/src/<kit>/` behind a flag (export it so the next study maps it into
+  `kit.have`; never change an existing piece's default), check its stills, then run the test. Rules
+  with `kit.lack` and `from.length >= 2` (seen in two or more picked videos) are build priorities: build
+  them on a quiet night even before their test turn, flag on only through the challenger. Never edit
+  `rules.json` or `studied.md` yourself; the next study run remaps the kit.
 
 ## 4. The weekly loop: start the next Shorts challenger (owner, 2026-11-12)
 Shorts get **one** running experiment, never more (`scripts/guard.py` blocks a second). When none is

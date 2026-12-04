@@ -610,6 +610,51 @@ def loudness_warnings(audio: dict | None, fmt: str) -> list[str]:
     return out
 
 
+def load_study_rules(root: Path = ROOT, slug: str | None = None) -> list | None:
+    """The channel's studied rules (`channels/<slug>/study/rules.json`, written by the Study feature), or None
+    when it has none (old channels and videos are unaffected)."""
+    f = channels.channel_root(slug, root) / "study" / "rules.json"
+    if not f.is_file():
+        return None
+    try:
+        data = json.loads(f.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return data if isinstance(data, list) else None
+
+
+def _rule_id(v: object) -> str:
+    s = str(v or "").strip()
+    return s[2:] if s.startswith("R-") else s
+
+
+def studied_problems(script: dict, rules: list | None, require: bool = True) -> list[str]:
+    """A studied rule the director can build (non-empty kit.have) is used on some beat (`params.studied`),
+    or the script says why none fits (`studied_skip`); every `params.studied` names a rule that exists."""
+    rules = [r for r in (rules or []) if isinstance(r, dict)]
+    ids = {_rule_id(r.get("id")) for r in rules if r.get("id")}
+    buildable = [r for r in rules if ((r.get("kit") or {}).get("have") or [])]
+    out: list[str] = []
+    used = False
+    for i, b in enumerate(script.get("beats") or []):
+        p = (b or {}).get("params") if isinstance(b, dict) else None
+        sid = p.get("studied") if isinstance(p, dict) else None
+        if not sid:
+            continue
+        used = True
+        if rules is None or not ids:
+            out.append(f"beat {i + 1}: params.studied \"{sid}\" names a studied rule, but the channel has no study/rules.json")
+        elif _rule_id(sid) not in ids:
+            out.append(f"beat {i + 1}: params.studied \"{sid}\" is not a rule in study/rules.json "
+                       f"(one of: {', '.join(sorted(ids))})")
+    skip = script.get("studied_skip")
+    if require and buildable and not used and not (isinstance(skip, str) and skip.strip()):
+        out.append(f"no beat uses a studied rule: give the beat whose line fits a rule's `when` params.studied "
+                   f"(buildable: {', '.join(sorted(_rule_id(r.get('id')) for r in buildable))}), or set a top-level "
+                   f"\"studied_skip\" with the reason none fits (generator/prompts/director.md \"Studied rules\")")
+    return out
+
+
 def lint(vid: str, root: Path = ROOT) -> list[str]:
     """Every check that needs neither the voice nor a single frame, in seconds (2026-10-29: the last
     33 videos needed up to twelve failed steps each, most of them found only after a render). Builds
@@ -656,6 +701,9 @@ def lint(vid: str, root: Path = ROOT) -> list[str]:
     # every thing animated its best way (owner, 2026-12-04): the line's event drawn, something acting on a word
     problems += life.video_problems(vid, d)
     problems += engine_problems(script, root) + media_problems(script, vid, root, stage=False)
+    # studied techniques reach the video (2026-12-04); videos made before then are only checked for bad ids
+    made = re.search(r"-(\d{8})-", vid)
+    problems += studied_problems(script, load_study_rules(root), require=not made or made.group(1) >= "20261205")
     problems, advice_ = advice.split(problems)
     for n in advice_:
         print(n.upper()[:5] + n[5:])

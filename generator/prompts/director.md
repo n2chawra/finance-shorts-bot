@@ -196,6 +196,16 @@ every video look the same: one skyline, floating cards, a header of text. Never 
      word on paper with the ink line growing behind it, not only a section on a stand. A cut-away may
      follow, on the same paper.
 
+## Studied rules
+
+Read `channels/<channel>/study/rules.json` (techniques the Study page took from studied videos) and
+`prompts/studied.md` (where they appear as `R-<id>`). For each beat whose line matches a rule's `when`
+and whose rule has a non-empty `kit.have`, use that technique (`how`) with those pieces and record
+`"params": {"studied": "<rule id>"}` on the beat (the bare id; `R-` is accepted). Rules with only
+`kit.lack` are not yours: the improver builds them. If no rule fits any beat, set script-level
+`"studied_skip": "<reason>"`. `lint` fails a script that has buildable rules but neither, and a
+`params.studied` that names no rule. Lessons, the recipe and the hard rules win over a studied rule.
+
 ## Step 1: the shot list (in `script.json`)
 
 Every beat becomes `"scene": "directed"` with these `params` (the build rejects a beat without them):
