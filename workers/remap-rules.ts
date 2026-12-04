@@ -10,7 +10,9 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-import { type Catalog, type Rule, candidates, kitCatalog, remapRules, studiedRulesMarkdown } from "./lib/apply.ts";
+import { type Catalog, type Rule, candidates, kitCatalog, kitPrint, remapRules, studiedRulesMarkdown } from "./lib/apply.ts";
+
+type Judged = Rule & { judged?: string };
 import { FREE_MODELS, generate, parseJson } from "./lib/gemini.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
@@ -59,10 +61,17 @@ export async function remapChannel(slug: string, key = process.env.GEMINI_API_KE
   if (!existsSync(file)) return;
   const catalog = kitCatalog(ROOT, slug);
   const built = readJson<Record<string, string>>(path.join(dir, "built.json"), {});
-  let rules = remapRules(readJson<Rule[]>(file, []), catalog, built);
-  if (key) {
-    const judged = await judge(rules.filter((r) => !built[r.id]), catalog, key);   // a piece built for a rule needs no judge
-    rules = rules.map((r) => judged.find((x) => x.id === r.id) ?? r);
+  const before = readJson<Judged[]>(file, []);
+  const print = kitPrint(catalog);
+  // a rule Gemini already judged against this same kit keeps that verdict (no repeat calls, and a busy
+  // Gemini never swaps a checked mapping for the rougher word score)
+  const kept = new Map(before.filter((r) => r.judged === print && !built[r.id]).map((r) => [r.id, r]));
+  let rules: Judged[] = remapRules(before, catalog, built).map((r) => kept.get(r.id) ?? r);
+  const todo = rules.filter((r) => !built[r.id] && !kept.has(r.id));
+  if (key && todo.length) {
+    const judged = await judge(todo, catalog, key);
+    const ok = judged !== todo;   // judge returns its input unchanged when Gemini didn't answer
+    rules = rules.map((r) => { const j = judged.find((x) => x.id === r.id); return j ? { ...j, ...(ok ? { judged: print } : {}) } : r; });
   }
   writeFileSync(file, JSON.stringify(rules, null, 2) + "\n");
   writeStudied(slug);

@@ -13,6 +13,8 @@ import { COMPARED, fmtMeasure, median, type Measures, type Sheet } from "./sheet
 export type Area = "map" | "3d" | "figure" | "camera" | "transition" | "text" | "character" | "sound" | "pacing" | "hook" | "ending";
 export const AREAS: readonly Area[] = ["map", "3d", "figure", "camera", "transition", "text", "character", "sound", "pacing", "hook", "ending"];
 export type Catalog = { kit: string; kits: string[]; pieces: string[]; abilities: string[]; docs?: Record<string, string> };
+/** A short fingerprint of what the kit can draw: a rule judged against the same kit is not judged again. */
+export const kitPrint = (c: Catalog) => { let h = 0; for (const ch of [...c.pieces, ...c.abilities].join("|")) h = (h * 31 + ch.charCodeAt(0)) | 0; return (h >>> 0).toString(36); };
 export type RuleFrom = { studyId: string; youtubeId: string; title: string | null; at?: string };
 export type Rule = {
   id: string; name: string; when: string; how: string; area: Area;
