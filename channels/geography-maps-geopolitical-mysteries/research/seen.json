@@ -1,7 +1,7 @@
 {
   "claudeCode": {
-    "latest": "2.1.335",
-    "checked": "2026-12-04",
+    "latest": "2.1.336",
+    "checked": "2026-12-05",
     "notes": [
       "2.1.325: scheduled tasks ask before running a skill that declares allowed-tools or hooks unless Skill(name) is in permissions.allow",
       "2.1.328: auto mode on more cloud platforms; mcp_tool hooks can block on a failed call. Nothing for the pipeline.",
@@ -17,7 +17,8 @@
       "2026-12-01: 2.1.332 still the newest. Nothing to change in the pipeline.",
       "2.1.333: /code-review follows REVIEW.md, stop one agent of a workflow, many mod APIs. Nothing for the pipeline.",
       "2.1.334: /model search, folder-level REVIEW.md, gateway pricing keys. Nothing for the pipeline.",
-      "2.1.335: cloud sessions load plugins and mods from a repo's .claude/skills (a hook reaching out with ../ fails there; our 4 skills have no hooks); /claude-api harness-audit; Interrupt hook event. Nothing to change."
+      "2.1.335: cloud sessions load plugins and mods from a repo's .claude/skills (a hook reaching out with ../ fails there; our 4 skills have no hooks); /claude-api harness-audit; Interrupt hook event. Nothing to change.",
+      "2.1.336: Admin Console hooks/status line for enterprise orgs, BASH_DEFAULT_BACKGROUND_TIMEOUT_MS, a subagent retry-watchdog limit, fixes. Nothing for the pipeline."
     ]
   },
   "sources": {
@@ -38,7 +39,10 @@
     "youtube-watch-pages": "curl returned a 3 KB stub with no description or length, seen 2026-11-28",
     "ypp-2027-thresholds": "From 1 Feb 2027 new YPP applicants need 8,000 watch hours in 12 months or 20M Shorts views in 90 days (TechRepublic, Metricool, NewscastStudio, Nation Thailand), seen 2026-11-28",
     "youtube-channel-shorts-curl": "youtube.com/@<handle>/shorts fetched with curl lists ~11-48 Shorts with views in accessibilityText; /shorts/<id> pages give playabilityStatus (removed videos say 'Video unavailable'), seen 2026-11-29",
-    "geoforia-removed": "Geoforia (@GeoWorld21-z2c, 2.85K subs): both breakout Shorts (Hr2VmGT-odc, HRoQEKENJLg) unavailable and Shorts tab empty, seen 2026-11-29"
+    "geoforia-removed": "Geoforia (@GeoWorld21-z2c, 2.85K subs): both breakout Shorts (Hr2VmGT-odc, HRoQEKENJLg) unavailable and Shorts tab empty, seen 2026-11-29",
+    "yt-oct-2026-repost-reach": "YouTube cut reach of reposted/re-uploaded Shorts in Oct 2026 (Creator Insider, 1 Oct; Android Headlines, Digital Trends). Our Shorts are all original renders: no effect. Seen 2026-12-05",
+    "statcan-table-cloudflare": "www150.statcan.gc.ca data tables (tv.action) return a Cloudflare browser check to curl and 403 to WebFetch; The Daily pages are found by search. Seen 2026-12-05",
+    "iffy-atlas": "Iffy Atlas (6.95K subs): two 67-68 s what-if merge Shorts at 457K and 328K views in a week (27 Nov). Seen 2026-12-05"
   },
   "references": [
     "oTTBp0g4eXw",
@@ -70,7 +74,9 @@
     "https://youtube.com/shorts/AChdfTeQvJY",
     "https://youtube.com/shorts/YG0l6YpX-6w",
     "https://youtube.com/shorts/FiEDeA-8GYs",
-    "https://youtube.com/shorts/ihzovq3kRZ8"
+    "https://youtube.com/shorts/ihzovq3kRZ8",
+    "https://youtube.com/shorts/CY8CKqsncVc",
+    "https://youtube.com/shorts/OaUhoDqUbb8"
   ],
   "teardowns": {
     "2026-11-22": [
