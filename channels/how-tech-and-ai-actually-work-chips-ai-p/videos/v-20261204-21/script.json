@@ -1,0 +1,1003 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "currency": "USD",
+  "facts": [
+    {
+      "label": "GE9X front fan diameter, in inches",
+      "value": 134,
+      "unit": "count",
+      "as_of": "2020-09-25",
+      "source": "GE Aerospace",
+      "url": "https://www.geaerospace.com/propulsion/commercial/ge9x"
+    },
+    {
+      "label": "GE9X composite fan blades",
+      "value": 16,
+      "unit": "count",
+      "as_of": "2020-09-25",
+      "source": "GE Aerospace",
+      "url": "https://www.geaerospace.com/propulsion/commercial/ge9x"
+    },
+    {
+      "label": "GE9X bypass ratio: parts of air around the core for each part through it",
+      "value": 10,
+      "unit": "count",
+      "as_of": "2020-09-25",
+      "source": "GE Aerospace",
+      "url": "https://www.geaerospace.com/propulsion/commercial/ge9x"
+    },
+    {
+      "label": "GE9X world-record thrust reached on test (Peebles, Ohio, Nov 2017), in pounds",
+      "value": 134300,
+      "unit": "count",
+      "as_of": "2020-09-25",
+      "source": "GE Aerospace",
+      "url": "https://www.geaerospace.com/propulsion/commercial/ge9x"
+    },
+    {
+      "label": "GE9X overall pressure ratio",
+      "value": 60,
+      "unit": "count",
+      "as_of": "2020-09-25",
+      "source": "GE Aerospace",
+      "url": "https://www.geaerospace.com/propulsion/commercial/ge9x"
+    }
+  ],
+  "maths": [],
+  "narrator": "am_michael",
+  "seed": 61942,
+  "story": "zoom_inside",
+  "shape": "reveal",
+  "style": {
+    "palette": "ocean",
+    "genre": "circuit",
+    "key": "A",
+    "bpm": 70,
+    "look": {
+      "stage": "flat",
+      "header": "sticky",
+      "holder": "sign",
+      "entrance": "slide"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "secret",
+  "cta": "Fan or fire: which did you think pushed the plane?",
+  "feed_id": "2026-12-04-ge9x-fan-does-the-pushing",
+  "thumbnail": {
+    "layout": "scene",
+    "at": "core",
+    "sec": 5.0,
+    "words": "Mostly *fan*",
+    "tag": "Jet engine inside",
+    "angle": "question",
+    "references": [
+      {
+        "id": "tovJ9MUuMYo",
+        "views": 754348,
+        "what": "the demand Short: a jet engine cut open, its parts lit, a few words"
+      }
+    ]
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "say": "Why is the GE-Nine-X jet engine almost all fan?",
+      "events": {
+        "why": {
+          "word": "Why"
+        },
+        "ge-nine-x": {
+          "word": "GE-Nine-X"
+        },
+        "engine": {
+          "word": "engine"
+        },
+        "almost": {
+          "word": "almost"
+        },
+        "fan": {
+          "word": "fan"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": [
+          "the big GE engine hanging under a Boeing airliner's wing on a dark apron at night, seen from the front, its giant fan spinning"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "engine",
+            "size": "medium"
+          },
+          {
+            "at": "fan",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "why",
+            "what": "the fan face fills the frame, its swept blades already turning"
+          },
+          {
+            "at": "ge-nine-x",
+            "what": "a GE engine label writes on beside the intake"
+          },
+          {
+            "at": "engine",
+            "what": "the camera pulls back to the whole engine under the airliner's wing"
+          },
+          {
+            "at": "almost",
+            "what": "the nacelle's lip glints as the camera settles"
+          },
+          {
+            "at": "fan",
+            "what": "the blades light cyan and blur, a fan label writes on and the camera pushes toward the fan"
+          }
+        ],
+        "things": [
+          "GE engine engine",
+          "giant fan",
+          "airliner's wing",
+          "fuselage",
+          "apron"
+        ],
+        "fig": {}
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at": "spinning"
+        }
+      ]
+    },
+    {
+      "id": "fling",
+      "role": "promise",
+      "say": "Its blades fling the air straight back, shoving the whole engine forward.",
+      "events": {
+        "blades": {
+          "word": "blades"
+        },
+        "air": {
+          "word": "air"
+        },
+        "fling": {
+          "word": "fling"
+        },
+        "straight": {
+          "word": "straight"
+        },
+        "shoving": {
+          "word": "shoving"
+        },
+        "whole": {
+          "word": "whole"
+        },
+        "forward": {
+          "word": "forward"
+        }
+      },
+      "params": {
+        "component": "Fling",
+        "place": [
+          "the engine from the side on the dark apron, its skin turned to glass so the fan and the air are seen"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "fling",
+            "size": "wide"
+          },
+          {
+            "at": "forward",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "blades",
+            "what": "the fan blades light as they turn"
+          },
+          {
+            "at": "air",
+            "what": "a cloud of air dots is pulled into the intake"
+          },
+          {
+            "at": "fling",
+            "what": "the dots shoot out behind the engine in a fast stream"
+          },
+          {
+            "at": "straight",
+            "what": "the stream runs straight back past the tail"
+          },
+          {
+            "at": "shoving",
+            "what": "a glowing push arrow grows from the nose, pointing forward"
+          },
+          {
+            "at": "whole",
+            "what": "the engine nudges forward on its pylon"
+          },
+          {
+            "at": "forward",
+            "what": "the arrow pulses forward"
+          }
+        ],
+        "things": [
+          "glass nacelle",
+          "fan blades",
+          "air dots",
+          "push arrow"
+        ],
+        "fig": {},
+        "shows": "air dots drift into the intake, the spinning fan flings them out behind in a fast stream, and a push arrow grows forward from the engine's nose"
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at": "fling"
+        }
+      ]
+    },
+    {
+      "id": "core",
+      "role": "build",
+      "say": "Something has to turn it. Hidden behind sits a smaller jet engine: the core.",
+      "events": {
+        "something": {
+          "word": "Something"
+        },
+        "turn": {
+          "word": "turn"
+        },
+        "hidden": {
+          "word": "Hidden"
+        },
+        "behind": {
+          "word": "behind"
+        },
+        "smaller": {
+          "word": "smaller"
+        },
+        "core": {
+          "word": "core"
+        }
+      },
+      "params": {
+        "component": "Core",
+        "place": [
+          "the same engine cut open lengthwise on the apron, its near half of cowling sliding away"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "hidden",
+            "size": "medium"
+          },
+          {
+            "at": "core",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "something",
+            "what": "the fan slows, turning lazily"
+          },
+          {
+            "at": "turn",
+            "what": "a curved arrow circles the fan hub"
+          },
+          {
+            "at": "hidden",
+            "what": "the near half of the cowling slides away"
+          },
+          {
+            "at": "behind",
+            "what": "the camera glides past the fan to what is behind it"
+          },
+          {
+            "at": "smaller",
+            "what": "the narrow core casing lights up inside the big duct"
+          },
+          {
+            "at": "core",
+            "what": "the core's own cowling opens and a core label writes on"
+          }
+        ],
+        "things": [
+          "cut-open nacelle",
+          "fan",
+          "core casing",
+          "core label"
+        ],
+        "fig": {}
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "glass",
+          "at": "hidden"
+        }
+      ]
+    },
+    {
+      "id": "squeeze",
+      "role": "build",
+      "say": "Rows of spinning blades squeeze the air, and by the fire it is at {fact5} times its pressure.",
+      "events": {
+        "rows": {
+          "word": "Rows"
+        },
+        "spinning": {
+          "word": "spinning"
+        },
+        "squeeze": {
+          "word": "squeeze"
+        },
+        "air": {
+          "word": "air"
+        },
+        "fire": {
+          "word": "fire"
+        },
+        "times": {
+          "word": "times"
+        },
+        "pressure": {
+          "word": "pressure"
+        }
+      },
+      "params": {
+        "component": "Squeeze",
+        "place": [
+          "inside the core's front, a tunnel of compressor blade rows getting smaller toward the back"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "squeeze",
+            "size": "close"
+          },
+          {
+            "at": "pressure",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "rows",
+            "what": "the compressor's blade rows light one after another"
+          },
+          {
+            "at": "spinning",
+            "what": "the rows spin up"
+          },
+          {
+            "at": "squeeze",
+            "what": "core air dots crowd closer together as they pass each row"
+          },
+          {
+            "at": "air",
+            "what": "more air dots stream in from the fan"
+          },
+          {
+            "at": "fire",
+            "what": "the dots reach the glowing ring at the back of the rows"
+          },
+          {
+            "at": "times",
+            "what": "a pressure needle on the tag swings up"
+          },
+          {
+            "at": "pressure",
+            "what": "a pressure gauge tag above the rows counts up to the figure"
+          }
+        ],
+        "things": [
+          "compressor blade rows",
+          "core air dots",
+          "pressure gauge tag"
+        ],
+        "fig": {
+          "ratio": "{fact5}"
+        },
+        "shows": "air dots enter the spinning compressor rows and bunch tighter at each smaller row as a pressure tag counts up"
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "tick",
+          "at": "pressure"
+        }
+      ]
+    },
+    {
+      "id": "burn",
+      "role": "build",
+      "say": "Fuel burns in it, and the hot gas rushes through a turbine, spinning it.",
+      "events": {
+        "fuel": {
+          "word": "Fuel"
+        },
+        "burns": {
+          "word": "burns"
+        },
+        "hot": {
+          "word": "hot"
+        },
+        "rushes": {
+          "word": "rushes"
+        },
+        "turbine": {
+          "word": "turbine"
+        },
+        "spinning": {
+          "word": "spinning"
+        }
+      },
+      "params": {
+        "component": "Burn",
+        "place": [
+          "the combustion chamber in the middle of the core, a ring of burners, the turbine wheels behind it"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "burns",
+            "size": "close"
+          },
+          {
+            "at": "turbine",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "fuel",
+            "what": "small burner nozzles round the ring light"
+          },
+          {
+            "at": "burns",
+            "what": "the chamber glows orange"
+          },
+          {
+            "at": "hot",
+            "what": "the air dots turn amber as they leave the fire"
+          },
+          {
+            "at": "rushes",
+            "what": "the amber dots race back toward the turbine"
+          },
+          {
+            "at": "turbine",
+            "what": "the turbine wheels glow and a turbine label writes on"
+          },
+          {
+            "at": "spinning",
+            "what": "the turbine wheels spin faster"
+          }
+        ],
+        "things": [
+          "combustion chamber",
+          "burner flames",
+          "turbine wheels",
+          "hot gas dots"
+        ],
+        "fig": {},
+        "shows": "cool air dots enter the ring of flames, leave as amber hot gas and race through the turbine wheels, which spin faster"
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "swell",
+          "at": "burns"
+        }
+      ]
+    },
+    {
+      "id": "shaft",
+      "role": "build",
+      "say": "The turbine turns a shaft running forward, back to the fan.",
+      "events": {
+        "turbine": {
+          "word": "turbine"
+        },
+        "shaft": {
+          "word": "shaft"
+        },
+        "running": {
+          "word": "running"
+        },
+        "forward": {
+          "word": "forward"
+        },
+        "fan": {
+          "word": "fan"
+        }
+      },
+      "params": {
+        "component": "Shaft",
+        "place": [
+          "along the engine's centre line, a long shaft from the glowing turbine to the fan hub"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "running",
+            "size": "medium"
+          },
+          {
+            "at": "fan",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "turbine",
+            "what": "the turbine spins, glowing"
+          },
+          {
+            "at": "shaft",
+            "what": "the shaft lights green from the turbine end"
+          },
+          {
+            "at": "running",
+            "what": "the light runs forward along the shaft, the camera following it"
+          },
+          {
+            "at": "forward",
+            "what": "the light reaches the front of the core"
+          },
+          {
+            "at": "fan",
+            "what": "the fan hub lights and the big fan turns with it"
+          }
+        ],
+        "things": [
+          "turbine",
+          "shaft",
+          "fan hub",
+          "fan"
+        ],
+        "fig": {},
+        "shows": "the glowing turbine turns the shaft, a light runs forward along it to the fan hub, and the fan turns"
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "size",
+      "role": "build",
+      "say": "And that fan is huge: {fact1} inches across, with {fact2} composite blades.",
+      "events": {
+        "fan": {
+          "word": "fan"
+        },
+        "huge": {
+          "word": "huge"
+        },
+        "mid": {
+          "word": 6
+        },
+        "inches": {
+          "word": "inches"
+        },
+        "across": {
+          "word": "across"
+        },
+        "composite": {
+          "word": "composite"
+        },
+        "blades": {
+          "word": "blades"
+        }
+      },
+      "params": {
+        "component": "Size",
+        "place": [
+          "the engine's front low on a ground cradle on the apron, a ground worker standing beside the fan for scale"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "across",
+            "size": "medium"
+          },
+          {
+            "at": "blades",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "fan",
+            "what": "the fan's blades flash as the camera finds the worker"
+          },
+          {
+            "at": "huge",
+            "what": "a ground worker in a hi-vis vest walks up beside the fan, barely half its height"
+          },
+          {
+            "at": "mid",
+            "what": "a measuring bracket starts drawing across the fan"
+          },
+          {
+            "at": "inches",
+            "what": "the bracket reaches the far rim"
+          },
+          {
+            "at": "across",
+            "what": "the bracket's figure counts up"
+          },
+          {
+            "at": "composite",
+            "what": "the blades light one after another"
+          },
+          {
+            "at": "blades",
+            "what": "a parts tag with the blade count writes on"
+          }
+        ],
+        "things": [
+          "fan face",
+          "ground worker",
+          "measuring bracket",
+          "parts tag"
+        ],
+        "fig": {
+          "diameter": "{fact1}",
+          "blades": "{fact2}"
+        }
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "thud",
+          "at": "huge"
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "role": "turn",
+      "say": "So where's the push from? For every pound of air through the fire, about {fact3} go around it.",
+      "events": {
+        "where's": {
+          "word": "where's"
+        },
+        "push": {
+          "word": "push"
+        },
+        "every": {
+          "word": "every"
+        },
+        "pound": {
+          "word": "pound"
+        },
+        "fire": {
+          "word": "fire"
+        },
+        "around": {
+          "word": "around"
+        },
+        "go": {
+          "word": "go"
+        },
+        "it": {
+          "word": "it"
+        }
+      },
+      "params": {
+        "component": "Split",
+        "place": [
+          "the engine cut open from the side, a thin hot stream through the core and a wide cold stream round it"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "around",
+            "size": "wide"
+          },
+          {
+            "at": "it",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "where's",
+            "what": "the cut-open engine turns side-on, both streams dim"
+          },
+          {
+            "at": "push",
+            "what": "a faint arrow flickers at the nozzle"
+          },
+          {
+            "at": "every",
+            "what": "a single amber stream runs through the core"
+          },
+          {
+            "at": "pound",
+            "what": "one amber dot is circled as it passes the fire"
+          },
+          {
+            "at": "fire",
+            "what": "the combustion ring flares"
+          },
+          {
+            "at": "around",
+            "what": "a wide cyan stream pours round the core, many dots for each amber one"
+          },
+          {
+            "at": "go",
+            "what": "a tag with the ratio writes on over the cold stream"
+          },
+          {
+            "at": "it",
+            "what": "the core dims and the fan's cold stream keeps glowing pale blue"
+          }
+        ],
+        "things": [
+          "cut-open engine",
+          "hot core stream",
+          "cold bypass stream",
+          "ratio tag"
+        ],
+        "fig": {
+          "ratio": "{fact3}"
+        },
+        "shows": "a thin amber stream passes through the fire while a far wider cyan stream is flung round the core by the fan"
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "payoff",
+      "role": "payoff",
+      "say": "That cold air makes most of its record {fact4} pounds of test thrust. The fire mostly turns the fan.",
+      "events": {
+        "cold": {
+          "word": "cold"
+        },
+        "air": {
+          "word": "air"
+        },
+        "most": {
+          "word": "most"
+        },
+        "record": {
+          "word": "record"
+        },
+        "mid": {
+          "word": 11
+        },
+        "pounds": {
+          "word": "pounds"
+        },
+        "test": {
+          "word": "test"
+        },
+        "thrust": {
+          "word": "thrust"
+        },
+        "fire": {
+          "word": "fire"
+        },
+        "mostly": {
+          "word": "mostly"
+        },
+        "turns": {
+          "word": "turns"
+        },
+        "fan": {
+          "word": "fan"
+        }
+      },
+      "params": {
+        "component": "Payoff",
+        "place": [
+          "the big GE engine on an outdoor test stand at night, a thrust display on a pole beside it"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "thrust",
+            "size": "medium"
+          },
+          {
+            "at": "turns",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "cold",
+            "what": "the cold stream blasts out behind the engine on its test stand"
+          },
+          {
+            "at": "air",
+            "what": "the stand's frame strains"
+          },
+          {
+            "at": "most",
+            "what": "a big push arrow grows from the engine"
+          },
+          {
+            "at": "record",
+            "what": "a record plate on the stand lights"
+          },
+          {
+            "at": "mid",
+            "what": "the display starts ticking up"
+          },
+          {
+            "at": "pounds",
+            "what": "the stand shudders as the engine strains forward"
+          },
+          {
+            "at": "test",
+            "what": "the stand's floodlights flare"
+          },
+          {
+            "at": "thrust",
+            "what": "the thrust display counts up to the figure"
+          },
+          {
+            "at": "fire",
+            "what": "the small core glows inside the glass casing"
+          },
+          {
+            "at": "mostly",
+            "what": "the core flame flickers"
+          },
+          {
+            "at": "turns",
+            "what": "the shaft lights and the fan turns"
+          },
+          {
+            "at": "fan",
+            "what": "the camera closes on the spinning fan"
+          }
+        ],
+        "things": [
+          "test stand",
+          "GE engine",
+          "thrust display",
+          "push arrow",
+          "core glow"
+        ],
+        "fig": {
+          "thrust": "{fact4}"
+        },
+        "shows": "cold air blasts out behind the engine on its test stand, a push arrow grows forward and the thrust display counts up while the small core just turns the fan"
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "swell",
+          "at": "most"
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "role": "loop",
+      "say": "That's why the GE-Nine-X is almost all one giant fan.",
+      "events": {
+        "that's": {
+          "word": "That's"
+        },
+        "ge-nine-x": {
+          "word": "GE-Nine-X"
+        },
+        "almost": {
+          "word": "almost"
+        },
+        "giant": {
+          "word": "giant"
+        },
+        "fan": {
+          "word": "fan"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": [
+          "back under the airliner's wing at night, in front of the engine"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "ge-nine-x",
+            "size": "medium"
+          },
+          {
+            "at": "fan",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "that's",
+            "what": "the engine hangs under the wing, its fan spinning"
+          },
+          {
+            "at": "ge-nine-x",
+            "what": "the camera swings round to the front"
+          },
+          {
+            "at": "almost",
+            "what": "the fan blades light cyan"
+          },
+          {
+            "at": "giant",
+            "what": "the camera pushes toward the fan"
+          },
+          {
+            "at": "fan",
+            "what": "the fan face fills the frame as at the start"
+          }
+        ],
+        "things": [
+          "airliner's wing",
+          "GE engine",
+          "giant fan"
+        ],
+        "fig": {}
+      },
+      "scene": "directed",
+      "transition": "cut"
+    }
+  ]
+}
