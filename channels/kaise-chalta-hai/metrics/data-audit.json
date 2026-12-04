@@ -1,14 +1,14 @@
 {
   "note": "Nightly data audit: dashboard vs YouTube vs database. Written by the data-audit workflow; read by the auditor agent (agents/auditor.md).",
-  "generatedAt": "2026-12-03T00:47:00.422Z",
+  "generatedAt": "2026-12-04T03:23:47.137Z",
   "channel": "kaise-chalta-hai",
   "youtubeChecked": true,
   "summary": {
-    "videos": 6,
-    "checked": 4,
+    "videos": 8,
+    "checked": 5,
     "error": 0,
     "warning": 0,
-    "info": 3,
+    "info": 2,
     "owner": 0,
     "persistentErrors": 0
   },
@@ -16,36 +16,58 @@
     {
       "kind": "behind_youtube_stale",
       "severity": "info",
+      "videoId": "v-20261203-71",
+      "youtubeId": "d2m7CoUn4Eo",
+      "detail": "Dashboard shows 0 views, YouTube 1004; live counts last refreshed 827 min ago (they refresh while the dashboard is open)."
+    },
+    {
+      "kind": "behind_youtube_stale",
+      "severity": "info",
       "videoId": "v-20261202-71",
       "youtubeId": "22JdxrupA68",
-      "detail": "Dashboard shows 0 views, YouTube 26; live counts last refreshed never (they refresh while the dashboard is open)."
-    },
-    {
-      "kind": "behind_youtube_stale",
-      "severity": "info",
-      "videoId": "v-20261201-72",
-      "youtubeId": "JAGyIQEjSYI",
-      "detail": "Dashboard shows 950 views, YouTube 1253; live counts last refreshed 1027 min ago (they refresh while the dashboard is open)."
-    },
-    {
-      "kind": "behind_youtube_stale",
-      "severity": "info",
-      "videoId": "v-20261130-71",
-      "youtubeId": "At1yGsdc6vg",
-      "detail": "Dashboard shows 283 views, YouTube 418; live counts last refreshed 1027 min ago (they refresh while the dashboard is open)."
+      "detail": "Dashboard shows 96 views, YouTube 134; live counts last refreshed 827 min ago (they refresh while the dashboard is open)."
     }
   ],
   "videos": [
+    {
+      "id": "v-20261203-71",
+      "title": "The Machine That Walks Along India's Bullet Train Bridge (3D Animation)",
+      "youtubeId": "d2m7CoUn4Eo",
+      "state": "published",
+      "publishAt": "2026-12-03T13:30:00.000Z",
+      "dashboard": {
+        "views": 0,
+        "likes": 0,
+        "comments": 0,
+        "liveAt": "2026-12-03T13:37:15.810Z"
+      },
+      "youtube": {
+        "privacy": "public",
+        "views": 1004,
+        "likes": 7,
+        "comments": 0
+      },
+      "analytics": {
+        "views": 0,
+        "days": 0,
+        "lastDay": null
+      }
+    },
     {
       "id": "v-20261202-71",
       "title": "Why Does ISRO's Rocket Throw Away Its Own Parts? (3D Animation)",
       "youtubeId": "22JdxrupA68",
       "state": "published",
       "publishAt": "2026-12-02T13:30:00.000Z",
-      "dashboard": null,
+      "dashboard": {
+        "views": 96,
+        "likes": 0,
+        "comments": 0,
+        "liveAt": "2026-12-03T13:37:15.810Z"
+      },
       "youtube": {
         "privacy": "public",
-        "views": 26,
+        "views": 134,
         "likes": 0,
         "comments": 0
       },
@@ -62,14 +84,14 @@
       "state": "published",
       "publishAt": "2026-12-01T13:30:00.000Z",
       "dashboard": {
-        "views": 950,
-        "likes": 2,
+        "views": 1254,
+        "likes": 4,
         "comments": 0,
-        "liveAt": "2026-12-02T07:40:12.823Z"
+        "liveAt": "2026-12-03T13:37:15.810Z"
       },
       "youtube": {
         "privacy": "public",
-        "views": 1253,
+        "views": 1262,
         "likes": 4,
         "comments": 0
       },
@@ -86,21 +108,21 @@
       "state": "published",
       "publishAt": "2026-11-30T13:30:00.000Z",
       "dashboard": {
-        "views": 283,
+        "views": 418,
         "likes": 1,
         "comments": 0,
-        "liveAt": "2026-12-02T07:40:12.823Z"
+        "liveAt": "2026-12-03T13:37:15.810Z"
       },
       "youtube": {
         "privacy": "public",
-        "views": 418,
+        "views": 420,
         "likes": 1,
         "comments": 0
       },
       "analytics": {
-        "views": 0,
-        "days": 0,
-        "lastDay": null
+        "views": 114,
+        "days": 1,
+        "lastDay": "2026-11-30"
       }
     },
     {
@@ -110,21 +132,21 @@
       "state": "published",
       "publishAt": "2026-11-29T13:30:00.000Z",
       "dashboard": {
-        "views": 1297,
+        "views": 1314,
         "likes": 4,
         "comments": 0,
-        "liveAt": "2026-12-02T07:40:12.823Z"
+        "liveAt": "2026-12-03T13:37:15.810Z"
       },
       "youtube": {
         "privacy": "public",
-        "views": 1311,
+        "views": 1317,
         "likes": 4,
         "comments": 0
       },
       "analytics": {
-        "views": 1201,
-        "days": 1,
-        "lastDay": "2026-11-29"
+        "views": 1282,
+        "days": 2,
+        "lastDay": "2026-11-30"
       }
     }
   ]
