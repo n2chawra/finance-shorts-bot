@@ -1,0 +1,284 @@
+{
+  "writtenAt": "2026-12-04T14:32:23.860Z",
+  "studyId": "cmx1ebkw40001jt09yun3kl4z",
+  "youtubeId": "uUTEzqhX9LM",
+  "title": "How NVIDIA Built the RTX 5090?",
+  "channel": "Explainer monkee",
+  "note": "3d animation, pacing , animation of everything said on screen rather than just making things appear.",
+  "theirs": {
+    "artStyle": "3D animation",
+    "durationSec": 143,
+    "measures": {
+      "durationSec": 143,
+      "shots": 21,
+      "secPerShot": 6.81,
+      "cutsFirst3s": 1,
+      "firstFigureSec": null,
+      "subjectNamedSec": 0.8,
+      "figureShare": 0,
+      "characterShare": 0,
+      "textShare": 1,
+      "movingShare": 1,
+      "motion": 2.46,
+      "wordsPerMin": 158,
+      "payoffAt": 0.1,
+      "hookQuestion": false,
+      "loops": true,
+      "captions": "phrase",
+      "artStyle": "3D animation",
+      "momentsPerLine": 0.87,
+      "animatedEntranceShare": 0.92,
+      "wordSyncShare": 0.73,
+      "morphShare": 0.18,
+      "momentsPerMin": 5.5
+    },
+    "hook": {
+      "firstFrame": "Floating 3D model of RTX 5090 GPU on a solid blue background.",
+      "firstLine": "If you crack open NVIDIA's own RTX 5090,",
+      "question": false,
+      "subjectNamedAtSec": 0.75,
+      "figureShownAtSec": null,
+      "figureSpokenAtSec": null
+    },
+    "techniques": [
+      {
+        "id": "procedural-exploded-view",
+        "name": "Procedural Exploded 3D Assembly",
+        "when": "when describing internal hardware components",
+        "how": "Animate outer components translating along axes away from origin over 1.5s with linear easing to reveal sub-assemblies.",
+        "area": "3d",
+        "seenAt": [
+          1.5,
+          25,
+          139
+        ]
+      },
+      {
+        "id": "sub-nanometer-zoom-through",
+        "name": "Continuous Micro-Macro Zoom",
+        "when": "when zooming into silicon scale from full board",
+        "how": "Seamless camera push-in through geometric shells while cross-fading level-of-detail models.",
+        "area": "camera",
+        "seenAt": [
+          11,
+          62.5,
+          100
+        ]
+      },
+      {
+        "id": "literal-process-simulation",
+        "name": "Physical Fluid & Signal Simulation",
+        "when": "when narrating functional states like boiling or voltage transmission",
+        "how": "Animate particle emitters and surface displacement maps synced precisely to audio timestamps.",
+        "area": "3d",
+        "seenAt": [
+          21,
+          55,
+          114
+        ]
+      }
+    ],
+    "shots": [
+      {
+        "start": 0,
+        "end": 1.5,
+        "picture": "3D view of fully assembled RTX 5090 GPU floating."
+      },
+      {
+        "start": 1.5,
+        "end": 7,
+        "picture": "Card housing explodes outwards revealing split triple-board structure."
+      },
+      {
+        "start": 7,
+        "end": 11,
+        "picture": "Camera tilts down heatpipes into dense cooling fin array."
+      },
+      {
+        "start": 11,
+        "end": 15,
+        "picture": "Fan spins fast over heatsink, camera flies into GPU core."
+      },
+      {
+        "start": 15,
+        "end": 19,
+        "picture": "Liquid metal droplet spreads on GPU die inside triple gasket."
+      },
+      {
+        "start": 19,
+        "end": 25,
+        "picture": "Vapor chamber lowers over GPU, internal liquid boils into vapor bubbles."
+      },
+      {
+        "start": 25,
+        "end": 29.5,
+        "picture": "Heatsink and dual fans reassemble over the PCB."
+      },
+      {
+        "start": 29.5,
+        "end": 33,
+        "picture": "Power cable plugs into 12V-2x6 socket on PCB side."
+      },
+      {
+        "start": 33,
+        "end": 38.5,
+        "picture": "Camera tracks across rows of VRM inductors and capacitors."
+      },
+      {
+        "start": 38.5,
+        "end": 43,
+        "picture": "Close-up on micro capacitors surrounding central GPU die."
+      },
+      {
+        "start": 43,
+        "end": 52,
+        "picture": "Sixteen GDDR7 memory modules fly into place around main die."
+      },
+      {
+        "start": 52,
+        "end": 62.5,
+        "picture": "Microscopic view of PCB trace signals comparing GDDR6X and GDDR7."
+      }
+    ]
+  },
+  "ours": {
+    "videoId": "v-20261203-24",
+    "title": "Inside the Can That Powers a Tesla",
+    "matched": "latest",
+    "measures": {
+      "durationSec": 46.1,
+      "shots": 8,
+      "secPerShot": 5.76,
+      "wordsPerMin": 170,
+      "momentsPerLine": 7.63,
+      "animatedEntranceShare": 0.61,
+      "wordSyncShare": 1,
+      "morphShare": 0.04,
+      "momentsPerMin": 79.4
+    },
+    "measuredFrom": "timeline"
+  },
+  "gaps": [
+    {
+      "key": "secPerShot",
+      "label": "seconds per picture",
+      "ours": "5.8 s",
+      "twins": "6.8 s",
+      "direction": "more"
+    },
+    {
+      "key": "subjectNamedSec",
+      "label": "seconds until the subject is named",
+      "ours": "never",
+      "twins": "0.8 s",
+      "direction": "less"
+    },
+    {
+      "key": "durationSec",
+      "label": "length",
+      "ours": "46.1 s",
+      "twins": "143 s",
+      "direction": "more"
+    },
+    {
+      "key": "momentsPerLine",
+      "label": "picture changes timed to words, per spoken line",
+      "ours": "7.6",
+      "twins": "0.9",
+      "direction": "less"
+    },
+    {
+      "key": "animatedEntranceShare",
+      "label": "things animated in (drawn, grown, morphed) rather than just appearing",
+      "ours": "61%",
+      "twins": "92%",
+      "direction": "more"
+    },
+    {
+      "key": "wordSyncShare",
+      "label": "spoken lines with a change landing on a word",
+      "ours": "100%",
+      "twins": "73%",
+      "direction": "less"
+    },
+    {
+      "key": "momentsPerMin",
+      "label": "timed picture changes a minute",
+      "ours": "79.4",
+      "twins": "5.5",
+      "direction": "less"
+    }
+  ],
+  "applied": {
+    "writer": [
+      "Continuous mechanical exploded view reveals internal engineering synced directly to voiceover terms.",
+      "Seamless micro-to-macro camera zooms bridge physical hardware down to sub-nanometer logic gates.",
+      "Literal 3D motion simulations turn complex concepts like liquid boiling and signal voltage levels into visual events.",
+      "Seconds until the subject is named: theirs 0.8 s, ours never.",
+      "Length: theirs 143 s, ours 46.1 s."
+    ],
+    "challenger": null
+  },
+  "writer": [
+    "Continuous mechanical exploded view reveals internal engineering synced directly to voiceover terms.",
+    "Seamless micro-to-macro camera zooms bridge physical hardware down to sub-nanometer logic gates.",
+    "Literal 3D motion simulations turn complex concepts like liquid boiling and signal voltage levels into visual events.",
+    "Seconds until the subject is named: theirs 0.8 s, ours never.",
+    "Length: theirs 143 s, ours 46.1 s."
+  ],
+  "answer": [
+    "The video uses physical 3D procedural animation for every spoken concept instead of static graphic pop-ups.",
+    "Pacing matches visual motion to narrator keywords exactly when spoken.",
+    "Components physically disassemble, float, flow, boil, and snap back to visually explain technical functions."
+  ],
+  "rules": [
+    {
+      "id": "procedural-exploded-view",
+      "name": "Procedural Exploded 3D Assembly",
+      "area": "3d",
+      "when": "when describing internal hardware components",
+      "how": "Animate outer components translating along axes away from origin over 1.5s with linear easing to reveal sub-assemblies.",
+      "kit": {
+        "have": [
+          "Axe"
+        ],
+        "lack": null
+      }
+    },
+    {
+      "id": "sub-nanometer-zoom-through",
+      "name": "Continuous Micro-Macro Zoom",
+      "area": "camera",
+      "when": "when zooming into silicon scale from full board",
+      "how": "Seamless camera push-in through geometric shells while cross-fading level-of-detail models.",
+      "kit": {
+        "have": [
+          "ScaleZoom",
+          "ShotCamera",
+          "ThumbCamera",
+          "LevelLine",
+          "PhonePartModel",
+          "camera push",
+          "camera zoom punch",
+          "transition zoom-through"
+        ],
+        "lack": null
+      }
+    },
+    {
+      "id": "literal-process-simulation",
+      "name": "Physical Fluid & Signal Simulation",
+      "area": "3d",
+      "when": "when narrating functional states like boiling or voltage transmission",
+      "how": "Animate particle emitters and surface displacement maps synced precisely to audio timestamps.",
+      "kit": {
+        "have": [
+          "SignalArc",
+          "SignalPath"
+        ],
+        "lack": null
+      }
+    }
+  ],
+  "build": null
+}

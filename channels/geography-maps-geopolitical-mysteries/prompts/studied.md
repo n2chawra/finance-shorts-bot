@@ -1,75 +1,31 @@
-# Studied: what works in videos the owner picked
+# Studied: rules from videos the owner picked
 
-Written by `workers/study.ts` from the dashboard's Study page (owner, 2026-11-13); never edit by hand.
-Each entry is a technique Gemini saw in a video the owner chose, measured against ours. Use the
+Written by `workers/study.ts` from the dashboard's Study page and `study/rules.json`; never edit by hand.
+Each rule is a technique Gemini saw in a video the owner chose, mapped onto our kit. Use the
 technique in your own words, cast and pictures: never their words, characters, art or story beat
-for beat. A lesson in `lessons.md` or a hard rule wins over anything here.
+for beat. A lesson in `lessons.md`, the recipe or a hard rule wins over anything here.
 
-## 2026-12-04 · AMD Is Better, but Why People Still Use Intel? (Explainer monkee)
-- Clean 3D product animations visually simplify complex corporate antitrust topics.
-- Fast narrative progression maintains viewer engagement through high-stakes tech history.
-- On-screen financial figures highlight major statistics for immediate visual impact.
+The director uses a rule with `Our kit` on every beat whose line matches its `when` and records
+`params.studied: "<rule id>"`; a rule with only `Build first` waits for the improver to build the piece.
 
-## 2026-12-04 · Why Are Railway Tracks I-Shaped Instead of Square? 🤔 (3D Animation In Hindi) #shorts (Engineer Explain in hindi)
-- Colors highlight specific structural segments corresponding directly to spoken narration
-- Demonstrates counter-example square rail to prove engineering necessity visually
-- Mechanical flex animation illustrates invisible bending forces clearly to viewers
-- Seconds until the subject is named: theirs 1 s, ours 0 s.
-- Spoken words a minute: theirs 188, ours 129.
+## Rules (most-seen first)
 
-## 2026-12-04 · How the Steering Wheel Was Invented 😱 (3D Animation) #shorts (Engineer Explain in hindi)
-- Chronological problem-and-solution storytelling keeps viewers engaged through logical mechanical progression.
-- 3D animated visual breakdowns highlight internal components clearly alongside voiceover explanations.
-- Fast narration pace maintains high retention on short-form educational platforms.
+- **R-animated-country-counter** (text, seen in 1 study): when when narration lists or totals items: Display bold central counter digit, scale up 1.2x on each increment synced to vocal stress.. Our kit: Display, moments on a spoken word
+- **R-geographic-comparison-overlay** (map, seen in 1 study): when when comparing geographic area size to familiar entity: Slide secondary country/city vector polygon over base polygon with transparency overlay.. Our kit: CityWindow, Slide, fx slide, fx slide-up
+- **R-map-whip-transition** (transition, seen in 1 study): when when moving between distant geographic regions: Apply high speed horizontal pan blur combined with 15% quick zoom out and zoom in to smooth location cuts.. Our kit: CutLine, camera pan-left, camera pan-right, camera zoom punch
+- **R-textured-country-fill** (map, seen in 1 study): when when country or region is first named: Overlay semi-transparent colored pattern inside border vector with glowing stroke perimeter.. Our kit: BorderLine
+- **R-mechanical-cutaway-explain** (camera, seen in 1 study): when When explaining how internal components work: Macro depth-of-field shot focused on contacts. Animate metal arm rotation and spring compression on click.. Build first: A camera piece in remotion/src/flat/ that does "Extreme close-up mechanism preview": Macro depth-of-field shot focused on contacts. Animate metal arm rotation and spring compression on click.
+- **R-particle-flow-current** (3d, seen in 1 study): when When describing electricity or current travel: Animate emissive spherical particles along spline paths. Toggle path visibility based on mechanical contact.. Our kit: FlowArrow
+- **R-real-world-context-shift** (transition, seen in 1 study): when When transitioning from theoretical concept to daily use: Pan camera continuously off breadboard into textured 3D character bedroom environment.. Build first: A transition piece in remotion/src/flat/ that does "Abstract schema to narrative scene": Pan camera continuously off breadboard into textured 3D character bedroom environment.
 
-## 2026-12-04 · How Two Switches Control One Light (Infinite Desk)
-- Step-by-step visual progression builds simple concept into complex circuit seamlessly.
-- Animated glowing current visualization makes invisible electrical concepts instantly understandable.
-- Real-world scenario context at the end connects technical circuit theory to everyday experience.
-- Spoken words a minute: theirs 199, ours 175.
-- Length: theirs 51 s, ours 70.8 s.
+## Owner asked / Gemini answered
 
-## 2026-11-29 · Why Cyprus Is Divided 🇨🇾🤯 Europe’s Strangest Island 🇪🇺 (GeoGlobeTales)
-- Escalating hook moves from two to four divisions to build immediate curiosity.
-- Animated props like animated knives, guns, and flags keep historical narrative visually captivating.
-- Clear percentage labels and distinct color coding streamline complex geopolitical history for easy viewer understanding.
+### Spain’s Strangest Borders 🤯 Unexpected Hidden Neighbors 👀 (owner asked: Zoom in and out methods, pace, animation of things said on map , camera moves pace, how to depict things that are said dynamic to the video.)
+- Camera transitions use fast whip-pans and rapid scale punches tied directly to keyword spoken triggers.
+- Territories dynamically light up with textured color fills, glow strokes, and pop-in pin markers.
+- Quantitative claims are visually reinforced with animated counters and floating dimension callout lines.
 
-## 2026-11-29 · Oklahoma Panhandle 🇺🇸 Why Does Oklahoma Have It and Not Texas? 🤔 (GeoGlobeTales)
-- Uses clear animated map graphics with color-coded boundaries to simplify complex historical border changes.
-- Starts with an intriguing geographical anomaly question to immediately hook curious viewers.
-- Maintains fast pacing with clean textual and iconic graphic overlays every few seconds.
-
-## 2026-11-29 · How to Survive a Superintelligence! (Callam Ingram)
-- Step-by-step numbered framework creates a clear structure that keeps viewer hooked till the end.
-- High-stakes apocalyptic survival scenario taps into intense curiosity and fear.
-- Rapid visual pacing with sound effects every few seconds keeps audience engaged.
-- Clear visual contrast between modern high-tech traps and low-tech analog solutions.
-
-## 2026-11-29 · How Apple’s Face ID Works 🤔 (Zack D. Films)
-- 3D animation visually explains invisible tech like infrared facial scanning clearly.
-- Dynamic transitions between outside world and phone screen keep viewer engaged.
-- Relatable edge cases like wearing glasses or growing beards answer common curiosity.
-- Length: theirs 25.5 s, ours 58 s.
-
-## 2026-11-29 · How to Survive a Superintelligence! (Callam Ingram)
-- Step-by-step numbered framework creates a clear structure that keeps viewer hooked till the end.
-- High-stakes apocalyptic survival scenario taps into intense curiosity and fear.
-- Rapid visual pacing with sound effects every few seconds keeps audience engaged.
-- Clear visual contrast between modern high-tech traps and low-tech analog solutions.
-
-## 2026-11-29 · Spain’s Strangest Borders 🤯 Unexpected Hidden Neighbors 👀 (GeoGlobeTales)
-- Uses dynamic map visual effects and animations to keep viewer visual engagement high.
-- Presents geographical trivia in a crescendo format from common facts to bizarre anomalies.
-- Combines comparative graphic overlays like NYC city comparisons to convey scale clearly.
-
-## 2026-11-29 · How NVIDIA Built the RTX 5090? (Explainer monkee)
-- Exploded 3D CAD animations make abstract microscopic silicon architecture visually clear and engaging.
-- Fast narrative pace breaks down complex hardware engineering into digestible micro-level steps.
-- Relatable real-world analogies like transistor counts per person on Earth provide scale context.
-- Seamless visual assembly and disassembly creates satisfying loop mechanics and structural flow.
-
-## 2026-11-29 · How the 3080 sold out so fast (Explainer monkee)
-- Clean 3D visualizer style makes complex market dynamics visually engaging and easy to follow.
-- Dynamic text badges and price callouts immediately convey market stakes visually.
-- Fast narrative progression explains a multi-year economic story in under thirty seconds.
-- Satisfying assembly animations visually resolve the shortage narrative by looping back to retail availability.
+### How Two Switches Control One Light (owner asked: How 3d animation is done. This is how a 3d animation should look like in terms of animation , pace and feel.)
+- High quality 3D animation relies on clear mechanical physics, tangible materials (wood, copper, plastic), and expressive lighting.
+- Pacing matches narrative steps: slow close-ups during mechanism reveals, steady orbits during functional demonstrations.
+- Particle effects visually translate invisible forces like electricity.

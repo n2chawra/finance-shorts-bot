@@ -1,231 +1,253 @@
 {
- "note": "The weekly loop's first challengers, from the research (18 Nov 2026): what the research was unsure of, ranked, alternating first-second and look tests.",
- "candidates": [
-  {
-   "id": "tech-hook-shows-the-odd-thing",
-   "kind": "first-second",
-   "area": "hook",
-   "metric": "stayed",
-   "from": "owner note cmx5sai080001jq091bpg2l2r (2026-12-02, on v-20261202-22)",
-   "test": "the first second shows the odd thing happening (a QR code torn, tilted and upside down still beeping on a phone) and the line names the product and asks why, with the answer held until the payoff, instead of a bare question over a still product",
-   "on": "The first frame shows the product doing the surprising thing in the viewer's hands; line 1 names it and asks why; no beat before the turn answers that question.",
-   "off": "The champion hook: a question naming the product (\"Why does a QR code still read upside down?\") over the product, answered when the script reaches it.",
-   "why": "Owner, 2026-12-02: 'poor hook and poor script/story telling could have been much better / engaging / wow factor / animation.' The QR hook was answered in the very next line (the three corner squares).",
-   "status": "queued"
-  },
-  {
-   "id": "tech-calm-camera",
-   "kind": "look",
-   "area": "camera",
-   "metric": "heldAfterHook",
-   "from": "owner note cmwur7eyr0001l309janyxc2w (2026-11-24, on L-20261124-21)",
-   "test": "Shorts whose camera holds one shot size per idea and drifts, pans or orbits inside it, changing size only on the word that reveals something (about one change every 4 s, never a push in and straight back out), against the champion's size change on nearly every word",
-   "why": "The owner on the long video L-20261124-21: 'too many zoom in and zoom outs it was very difficult to actually keep an eye on whats happening'. That video changed size every 1.3 s; long videos now have a gate (renderer/craft.py camera_problems). Shorts change only through the loop, so this is the next look test. Research 2026-11-25 (pacing night): our last five Shorts give every 6 s beat 3 camera keys and 3 shot sizes (a size change about every 2 s) and a new place every beat (8-10 places a minute); the 13 reference Shorts under 100 s in research/sheets/ (Branch Education, Professor Of AI, Inside Decoded, AI Tech 3.7) hold a shot 4-6 s with one move or none (46% static, 33% push in), motion 1.5-1.9 of 3."
-  },
-  {
-   "id": "tech-end-on-the-picture",
-   "kind": "look",
-   "area": "ending",
-   "metric": "heldAfterHook",
-   "from": "research 2026-11-30",
-   "test": "Shorts whose last spoken line is at most 8 words, a plain statement that names the opening picture while the camera returns to it (Crossrail: 'A new line, threaded between the old ones.'), with no question, no 'X or Y next?', no address to the viewer and no new figure in the last 5 s (the plan's cta stays in the description and pinned comment; the payoff figure lands by two thirds as the recipe says), against the champion's ending",
-   "why": "Our own drop points (metrics/analytics.json, 9 Shorts with curves): four lost 8-19 points in their last 3 s, each on a last line that was a question or address or a long figure line: Airbus 54.9 s -19.1 ('At its heaviest take-off, that push holds up 575 tonnes...', end hold 11.7%), internet cable 57.1 s -11.1 ('Right now, your next video is racing through this cable', 16.7%), Hoover Dam 59.1 s -10.7 (a 30-word line with a figure, 14.3%), NVIDIA NV1 56.9 s -8.4 ('Curves or triangles: which would you pick?', 39.5%). Crossrail ended on 7 words naming its opening picture and lost nothing at the end: end hold 70.6%, the channel's best by 25 points; Paris Metro (a statement ending) 44.5%, no end drop. The last three Shorts (starter, ASML, iPhone) now all end on a spoken 'X or Y next?' question. Placed second among look tests, after the owner's calm-camera note: one channel's own curves, n=9, so medium confidence; the shared writer rule (pick-one question before the loop line) stays the champion until the loop judges it."
-  },
-  {
-   "id": "tech-figure-first",
-   "kind": "first-second",
-   "test": "the payoff's figure as a picture in the first 3 s (a line diving to a number) against the champion's picture-first open",
-   "why": "ColdFusion opens on the figure; only 11% of the niche's Shorts show a figure by 3 s",
-   "from": "research 2026-11-18"
-  },
-  {
-   "id": "tech-ai-skit",
-   "kind": "look",
-   "test": "a 3D character skit Short against the champion zoom/invention Short",
-   "why": "AI skits median 1.14M, but all 81 from one channel (Professor Of AI); needs the 3D character",
-   "from": "research 2026-11-18"
-  },
-  {
-   "id": "tech-length-35",
-   "kind": "first-second",
-   "test": "30-40 s Shorts against the 45-60 s champion",
-   "why": "the scan's 20-35 s band hits 21% vs 11-12% at 35-70 s; the references run 58-97 s",
-   "from": "research 2026-11-18"
-  },
-  {
-   "id": "tech-look-morph",
-   "kind": "look",
-   "test": "a look morph (textured -> wireframe -> clay -> textured) as the opening picture",
-   "why": "the owner's favourite reference opens on it",
-   "from": "research 2026-11-18"
-  },
-  {
-   "id": "tech-claim-hook",
-   "kind": "first-second",
-   "test": "a contradiction slammed in big at 0.5 s ('NO CHIPS') instead of the question line",
-   "why": "Inside Decoded's water-computer Short opens this way; 2 of 19 references",
-   "from": "research 2026-11-18"
-  },
-  {
-   "id": "tech-light-look",
-   "kind": "look",
-   "test": "a light, clean studio stage instead of the dark one",
-   "why": "Branch Education's Shorts mix light gradient stages; the dark stage is the champion from the long references",
-   "from": "research 2026-11-18"
-  },
-  {
-   "id": "tech-title-no-you",
-   "kind": "first-second",
-   "area": "title",
-   "metric": "stayed",
-   "from": "research 2026-11-19",
-   "test": "titles that name the thing in the third person, with no 'you' or 'your' ('Why Keyboards Aren't in ABC Order'), against titles that address the viewer ('Why Your Keyboard Isn't in ABC Order')",
-   "why": "Niche scan of 3,594 tech Shorts (niche-data 2026-11-18): titles with you/your have a median 0.81x their channel's median views and 20% hits (n=426) against 1.02x and 31% without; lower inside 19 of 29 channels that use both (Inside Decoded 0.46x vs 1.71x over 31 titles). Three of our open topics use 'Your'. Views are the evidence; the loop judges it on stayed to watch."
-  },
-  {
-   "id": "tech-title-series",
-   "kind": "first-second",
-   "area": "title",
-   "metric": "stayed",
-   "from": "research 2026-11-19",
-   "test": "invention Shorts titled as a numbered series ('The Inventions Inside Every Phone, Part 3: The Transistor') against the champion's single claim title",
-   "why": "Numbered-series titles: 1.46x channel median, 44% hits (n=25) against 1.0x and 30%; higher inside 4 of 5 channels that use them. Logibu's 'Most Important Invention In History, Part N' reached 5.35M and 3.96M on 36K subscribers. Mostly one channel, so low confidence."
-  },
-  {
-   "id": "tech-title-what-happens-inside",
-   "kind": "first-second",
-   "area": "title",
-   "metric": "stayed",
-   "from": "research 2026-12-03",
-   "test": "Shorts titled 'What Happens Inside <the named thing> When <it does its job>?' (e.g. 'What Happens Inside a Starter Motor When You Turn the Key?'), the thing named in the first 4 words, against the champion's titles. Everything else as the recipe says.",
-   "why": "In the 1 Dec market scan, 22 of the 30 breakout Shorts (3x+ their channel's subscribers, 24K-1.43M views) are titled 'What Happens Inside ...'; none of our 21 videos is. Caveat: 'what happens inside' is one of the scan's 5 queries, so the count is biased toward the shape, and half of those breakouts are about the human body; low confidence. Our only title signal so far: 'why does' titles 7.67x median views (n=3), questions 0.67x as hooks (n=4). Queue after tech-title-how-it-works (running, cycle 2) and the two older title candidates; never run with another title test."
-  },
-  {
-   "id": "tech-small-to-giant",
-   "kind": "first-second",
-   "area": "story",
-   "metric": "stayed",
-   "from": "research 2026-11-22",
-   "test": "Shorts told as the small-to-giant shape (an everyday thing the viewer holds, stepped up through real machines to the giant one) against the champion's one-thing-all-the-way-down story",
-   "why": "You Built A... (12K subscribers) runs every Short this way: 'How a Stack of Bricks Becomes a Skyscraper' 2.53M views (211x its subscribers), its next 11 at 62K-508K (5-42x) in the 18 Nov niche scan. One channel only and 100-130 s long, so low confidence; placed last among first-second tests."
-  },
-  {
-   "id": "tech-shorts-pulse-bed",
-   "kind": "look",
-   "area": "sound",
-   "metric": "heldAfterHook",
-   "from": "research 2026-12-01",
-   "test": "Shorts always on the circuit bed (70-75 BPM half-time pulse, felt 140-150), rotating only key and tempo inside its range, against the champion's alternation of circuit and datahall (60-66 BPM slow drone). The variety rule rotates the genre only when a channel's Shorts have more than one bed, so the test side needs sound.genres split by format (Shorts: circuit; long: circuit and datahall) rather than any change to generator/variety.py",
-   "why": "improvement.evaluate on 1 Dec ranks circuit 1.01x (n=5, 63.1% viewed, kept past the hook 126%) against datahall 0.13x (n=5, 55.1%, 115%), but the two are fully confounded: all 7 machine_works Shorts got circuit and all 8 invention_story and zoom_inside Shorts got datahall (render.json style.genre, 19 Nov-30 Nov), because both alternate in lockstep (two beds, never the same twice in a row; never the same story twice in a row). The loop can never separate the bed from the story as things stand. datahall was built as 'a slow drone for long chapters' (renderer/engine/music_constants.py), and the reference sheets put the niche's Shorts on low dark beds with a pulse (style-study 2026-11-18). Low confidence (the gap may be the story alone), but this is the only way to measure the bed, and the effort is S. Placed just before tech-sfx-dense, the other sound test."
-  },
-  {
-   "id": "tech-sfx-dense",
-   "kind": "look",
-   "area": "sound",
-   "metric": "heldAfterHook",
-   "from": "research 2026-11-24",
-   "test": "Shorts with about 20 machine sound effects a minute (channel.json sound.sfxPerMinute.short 20 on the test side; a tick, thud, glass or whoosh on every part that moves, clicks, lights or snaps, from the channel's own synthesized set) against the champion's cap of 12",
-   "why": "The two AI-voiced 3D Shorts with the biggest outliers in our shot sheets run far denser sound than we do: AI Tech 3.7's 'How a Dam Generates Electricity' (8.6M views on 11K subscribers) about 20 effects a minute, Inside Decoded's Shorts 30-32 a minute; Branch Education (2.8M subscribers) 8-12, Professor Of AI about 10. Our cap is 12 and our five Shorts mix effects at -29 to -31 dB mean, 12 dB under the voice. Our held-after-hook is low (end hold 11-30%). Sound counts were estimated by eye in the built-in browser, and the dam sheet's sound probe was cut short, so confidence is low; placed after the light and morph look tests."
-  },
-  {
-   "id": "tech-one-machine-one-place",
-   "kind": "look",
-   "area": "look",
-   "metric": "heldAfterHook",
-   "from": "reviewer 2026-11-24",
-   "test": "Shorts that keep one machine in one cut-open place for the whole explanation, the camera moving along and into it (Crossrail: the tunnel boring machine from wheel to chamber to conveyor to ring), against the champion, where beats may jump to a new place each line (microwave: kitchen, lab, tube, inside the tube, a popcorn kernel, a workshop, a showroom).",
-   "why": "Held after the hook: Crossrail, which stayed on one machine in one place, 46.5%; the transistor (bench, then chip, then oscilloscope, then graphics card) 26.4%; Hoover Dam (dam, intake, powerhouse, turbine pit, generator, control room) 13.1%; microwave (seven places) 10.7%. Four Shorts and different topics, so no lesson yet: a look test. Research 2026-11-25: Crossrail, the one-machine Short, held 0.73 of its post-hook audience to the end (endHold) against 0.11, 0.15 and 0.32 for the microwave, dam and transistor Shorts that change place every beat (metrics/analytics.json); four Shorts only, so a test, not a rule. Reviewer 2026-11-27: three more Shorts fit the order: Paris Metro (one train, mostly under its own car) held 35.4% after the hook; NVIDIA (stage, chip, drafting table, old PC, game shelf, data hall) 31.5%; Motorola brick (studio, workbench, city at night, sky, street, shop, timeline rail) 29.8%. Crossrail's 45.5% is still the best. Seven Shorts, still a test. Reviewer 2026-12-01: three more curves, and they don't sharpen the order: Airbus wing (runway, apron, blackboard, wind tunnel, office, sky, runway) held 9.8% after the hook, the worst; internet cable (seabed, inside a fibre, globe, seabed, ocean, globe) 17.4%; the starter motor (one machine, but a dashboard detour and a 1910s garage) 21.1%. Ten Shorts; still only Crossrail clearly above 40%, so it stays a test."
-  },
-  {
-   "id": "tech-move-not-cut",
-   "kind": "look",
-   "area": "motion",
-   "metric": "heldAfterHook",
-   "from": "research 2026-12-02",
-   "test": "Shorts where about half the beat changes are one continuous camera move instead of a hard cut (beat transition 'zoom-through' or 'match': the camera flies into the part the next line names, or the shape carries over), keeping cuts only for a change of place, against the champion's all-cut beats.",
-   "why": "Shot sheets of the 5 Branch Education Shorts we studied (504K-1.0M views): 23 of 55 shot changes are cuts (42%); the rest are zooms, morphs or the camera simply carrying on. Ours: 8-9 beats a Short and since 25 Nov every beat change is a cut (NV1, wing, starter, iPhone, maglev, power station, Dyson, DLSS: 0 non-cut). Our Shorts that had a zoom-through or match averaged 59.5% viewed (n=7, incl. Crossrail 92.3% with 2 match cuts) against 55.0% for all-cut ones (n=4): small, confounded by topic, so low confidence. Compatible with tech-one-machine-one-place (which keeps one place); this one changes only the joins. The kit already supports both transitions (remotion/src/fx/camera.tsx, director.md)."
-  },
-  {
-   "id": "tech-zoom-short-demand",
-   "kind": "format",
-   "area": "topic mix",
-   "metric": "stayed",
-   "from": "research 2026-11-19",
-   "test": "Keep zoom-inside Shorts at most 2 in 5 until one of ours proves the shape; their only Short references are Branch Education's (504K-1.0M views on 2.78M subscribers, 0.2-0.4x), which check-plan rejects as demand. Tonight's zoom topics now cite Silicon Up Close's 'What Happens Inside an AI Chip When You Ask a Question' (1.02M on 12.7K, 80.6x) and PROCESS BHARAT's chipmaking video (2.2M on 234K, 9.4x).",
-   "why": "plans built on zoom topics pass check-plan; the mix leans on invention Shorts, whose references are real breakouts"
-  },
-  {
-   "id": "tech-wpm-gap",
-   "kind": "look",
-   "area": "pacing",
-   "metric": "heldAfterHook",
-   "from": "research 2026-11-24",
-   "test": "Check why the owner's pace fix (voice speed 0.92 -> 1.0, 'about 164 words a minute', commit 8cae8f7) lands at 140-148 words a minute in the three Shorts made since (timeline.json words over duration: transistor 148, Crossrail 140, mobile phone 148; microwave at 0.92 was 130). The gap is likely the beat pads and pauses between beats (channel.json beatPad, TEMPOS short 1.2). If the owner's note meant the spoken pace, close it (shorter pads, not a faster voice); if a pace change beyond that is wanted, it is a weekly-loop test on TEMPOS.",
-   "why": "The owner's addressed pace note actually delivered; 5 of 16 reference Shorts in our sheets are 'fast' narrators. Update, research 2026-12-01: the 10 Shorts since 21 Nov speak at 152-167 words a minute while the voice is talking (render.json voice.lines: words over spoken seconds) but 138-154 over the whole Short, so the voice is on the owner's ~164 target and the 9-10% gap is the pauses between lines"
-  },
-  {
-   "id": "tech-fix-by-fix",
-   "kind": "first-second",
-   "area": "story",
-   "metric": "stayed",
-   "from": "research 2026-11-29",
-   "test": "invention Shorts told as the fix-by-fix shape (shapes.json: each real version fails on screen and the next real part fixes it, opening on the problem, not the inventor) against the champion invention Short",
-   "why": "Badream (19.8K subscribers) tells every invention as a chain of failures and fixes: typewriter 6.6M (333x), piano 507K (26x), film camera 293K (15x), steam engine 106K, clock 43K, all 118-164 s. Our invention_story runs 0.68x the median (n=4, 56% viewed) against machine_works 1.00x (66%); our worst three open on a person or an object before the mechanism. Placed after the other story tests: one channel, the 'you invented' framing is not allowed on a true-story channel, and their length is 2.5x ours, so confidence is low."
-  },
-  {
-   "id": "tech-figure-close-first",
-   "kind": "look",
-   "area": "camera",
-   "metric": "heldAfterHook",
-   "from": "auditor 2026-11-30",
-   "test": "a beat whose figure sits on a thing (a screen, a label, a gauge) opens close on that thing as the number is spoken, then pulls out to the machine, against the champion's wide shot with the figure already in frame",
-   "why": "Picture tally of 29 Nov (11 Shorts of the last 21 days): wide shots carrying a figure lost 17.6 points a drop (6 drops in 4 Shorts), the most of any picture; medium shots with a figure 14.1 (4 drops), medium shots without one 9.3 (5 drops)."
-  }
- ],
- "running": "tech-title-how-it-works",
- "cycle": 2,
- "history": [
-  {
-   "cycle": 1,
-   "id": "faster-voice",
-   "kind": "look",
-   "started": "2026-11-19",
-   "verdict": "adopted by the owner",
-   "from": "owner note 19 Nov on v-20261119-01: 'Just increase the pace a little bit'",
-   "ended": "2026-11-19"
-  },
-  {
-   "id": "tech-show-the-mechanism",
-   "kind": "look",
-   "started": "2026-11-28",
-   "verdict": "adopted by the owner",
-   "from": "research 2026-11-28 (owner note cmwz7z7mz0001js09h999iw76)",
-   "ended": "2026-11-28"
-  },
-  {
-   "id": "tech-mechanism-by-6s",
-   "kind": "first-second",
-   "area": "story",
-   "metric": "stayed",
-   "from": "research 2026-11-23",
-   "test": "Shorts whose second and third lines go straight into the machine working (the 'how' answered with a moving part by 6 s: 'How? Its machines were 150 metres long and built the tunnel as they dug'), with no year, inventor backstory or historical figure before 10 s, against the champion, where the line after the question may open on a date or a record ('In 1945, radar engineer Percy Spencer...', 'Historically, it made up to 2,074 megawatts')",
-   "why": "Our own retention: both Shorts with a curve lost their biggest share at 7.5 s, exactly on the line that turned to backstory: the microwave fell from 81% to 52% on 'In 1945, radar engineer Percy Spencer felt the chocolate...', Hoover Dam from 100% to 81% on 'Historically, it made up to 2,074 megawatts'. The Crossrail Short, whose second line was the machine itself, has 1,362 views in its first day, 5x our next best (284). References agree: 'How a Dam Generates Electricity' (AI Tech 3.7, 8.7M views on 11K subscribers, 41 s) is inside the intake at 0 s with no history; Inside Decoded's 'This computer had no chips' gives the twist at 2.4 s and the date only at 5-12 s. Two curves only, so medium confidence; placed first among first-second tests because it comes from our own drop points. Update research 2026-11-24: the transistor Short's curve is in and shows the same shape: its biggest drop, 24.5 points, is at 6.2 s on the second line 'The transistor. What did the very first one look like?', a re-asked question with no machine moving. Three curves of three now lose most at 6-8 s on a line that isn't the mechanism. Reviewer 2026-11-24: Crossrail's curve is in too: even it lost 15.4 points at 5.6 s on 'How? Its machines were 150 metres long', so four of four lose most at 5-8 s; a re-asked question there is now a lesson (lessons.md #1), the backstory half stays this test. Reviewer 2026-11-27: two more curves lost most on a backstory or date second line (Motorola brick −19 points at 5.5 s on 'Its engineers had just 6 weeks...'; Paris Metro −20.9 at 6.1 s on 'Paris first tried it in 1951. So what keeps it...'), on top of the microwave's −29.6. With three Shorts over 15 points, the backstory half is now lessons.md #1 too, so the writer already follows it; this test may be redundant (the improver decides whether to retire it).",
-   "verdict": "retired: redundant",
-   "ended": "2026-11-29",
-   "reason": "Its backstory half is lessons.md #1 since the reviewer's 24 and 27 Nov notes, so the writer already does the on side on every Short; an off side would have to break a lesson."
-  },
-  {
-   "id": "tech-title-how-it-works",
-   "kind": "first-second",
-   "area": "title",
-   "metric": "stayed",
-   "from": "research 2026-11-26",
-   "test": "Shorts titled as a plain statement that names the thing and promises the mechanism, with no question mark ('How Hoover Dam Makes Electricity', 'How the First Transistor Switched', 'Inside a Crossrail Tunnel Boring Machine'), against the champion's question title ('Why Does Hoover Dam Need Lake Mead to Be Full?'). The answer still waits: no figure and no payoff in either title.",
-   "why": "In this channel's formats.json, 16 of the 19 reference videos at 500K+ views use a statement title ('How Electrical Outlets Work' 77.3M, 'How a Dam Generates Electricity' 8.7M, 'How Starlink Actually Works' 4.6M, 'How GPUs Are Printed With Light' 1.0M) and 3 a question (median 4.6M against 2.1M); the week's biggest on-profile breakout is titled 'NVIDIA's First Chip' (1.78M on 29.8K subscribers). All 8 of our Shorts so far use a question title, following the shared planner rule that came from money Shorts (13 of 20 asked). Medium confidence: reference titles, not a test inside our channel.",
-   "cycle": 2,
-   "started": "2026-11-29",
-   "verdict": null
-  }
- ],
- "stayedByCycle": []
+  "note": "The weekly loop's first challengers, from the research (18 Nov 2026): what the research was unsure of, ranked, alternating first-second and look tests.",
+  "candidates": [
+    {
+      "id": "tech-hook-shows-the-odd-thing",
+      "kind": "first-second",
+      "area": "hook",
+      "metric": "stayed",
+      "from": "owner note cmx5sai080001jq091bpg2l2r (2026-12-02, on v-20261202-22)",
+      "test": "the first second shows the odd thing happening (a QR code torn, tilted and upside down still beeping on a phone) and the line names the product and asks why, with the answer held until the payoff, instead of a bare question over a still product",
+      "on": "The first frame shows the product doing the surprising thing in the viewer's hands; line 1 names it and asks why; no beat before the turn answers that question.",
+      "off": "The champion hook: a question naming the product (\"Why does a QR code still read upside down?\") over the product, answered when the script reaches it.",
+      "why": "Owner, 2026-12-02: 'poor hook and poor script/story telling could have been much better / engaging / wow factor / animation.' The QR hook was answered in the very next line (the three corner squares).",
+      "status": "queued"
+    },
+    {
+      "id": "tech-calm-camera",
+      "kind": "look",
+      "area": "camera",
+      "metric": "heldAfterHook",
+      "from": "owner note cmwur7eyr0001l309janyxc2w (2026-11-24, on L-20261124-21)",
+      "test": "Shorts whose camera holds one shot size per idea and drifts, pans or orbits inside it, changing size only on the word that reveals something (about one change every 4 s, never a push in and straight back out), against the champion's size change on nearly every word",
+      "why": "The owner on the long video L-20261124-21: 'too many zoom in and zoom outs it was very difficult to actually keep an eye on whats happening'. That video changed size every 1.3 s; long videos now have a gate (renderer/craft.py camera_problems). Shorts change only through the loop, so this is the next look test. Research 2026-11-25 (pacing night): our last five Shorts give every 6 s beat 3 camera keys and 3 shot sizes (a size change about every 2 s) and a new place every beat (8-10 places a minute); the 13 reference Shorts under 100 s in research/sheets/ (Branch Education, Professor Of AI, Inside Decoded, AI Tech 3.7) hold a shot 4-6 s with one move or none (46% static, 33% push in), motion 1.5-1.9 of 3."
+    },
+    {
+      "id": "tech-end-on-the-picture",
+      "kind": "look",
+      "area": "ending",
+      "metric": "heldAfterHook",
+      "from": "research 2026-11-30",
+      "test": "Shorts whose last spoken line is at most 8 words, a plain statement that names the opening picture while the camera returns to it (Crossrail: 'A new line, threaded between the old ones.'), with no question, no 'X or Y next?', no address to the viewer and no new figure in the last 5 s (the plan's cta stays in the description and pinned comment; the payoff figure lands by two thirds as the recipe says), against the champion's ending",
+      "why": "Our own drop points (metrics/analytics.json, 9 Shorts with curves): four lost 8-19 points in their last 3 s, each on a last line that was a question or address or a long figure line: Airbus 54.9 s -19.1 ('At its heaviest take-off, that push holds up 575 tonnes...', end hold 11.7%), internet cable 57.1 s -11.1 ('Right now, your next video is racing through this cable', 16.7%), Hoover Dam 59.1 s -10.7 (a 30-word line with a figure, 14.3%), NVIDIA NV1 56.9 s -8.4 ('Curves or triangles: which would you pick?', 39.5%). Crossrail ended on 7 words naming its opening picture and lost nothing at the end: end hold 70.6%, the channel's best by 25 points; Paris Metro (a statement ending) 44.5%, no end drop. The last three Shorts (starter, ASML, iPhone) now all end on a spoken 'X or Y next?' question. Placed second among look tests, after the owner's calm-camera note: one channel's own curves, n=9, so medium confidence; the shared writer rule (pick-one question before the loop line) stays the champion until the loop judges it."
+    },
+    {
+      "id": "tech-figure-first",
+      "kind": "first-second",
+      "test": "the payoff's figure as a picture in the first 3 s (a line diving to a number) against the champion's picture-first open",
+      "why": "ColdFusion opens on the figure; only 11% of the niche's Shorts show a figure by 3 s",
+      "from": "research 2026-11-18"
+    },
+    {
+      "id": "tech-ai-skit",
+      "kind": "look",
+      "test": "a 3D character skit Short against the champion zoom/invention Short",
+      "why": "AI skits median 1.14M, but all 81 from one channel (Professor Of AI); needs the 3D character",
+      "from": "research 2026-11-18"
+    },
+    {
+      "id": "tech-length-35",
+      "kind": "first-second",
+      "test": "30-40 s Shorts against the 45-60 s champion",
+      "why": "the scan's 20-35 s band hits 21% vs 11-12% at 35-70 s; the references run 58-97 s",
+      "from": "research 2026-11-18"
+    },
+    {
+      "id": "tech-look-morph",
+      "kind": "look",
+      "test": "a look morph (textured -> wireframe -> clay -> textured) as the opening picture",
+      "why": "the owner's favourite reference opens on it",
+      "from": "research 2026-11-18"
+    },
+    {
+      "id": "tech-claim-hook",
+      "kind": "first-second",
+      "test": "a contradiction slammed in big at 0.5 s ('NO CHIPS') instead of the question line",
+      "why": "Inside Decoded's water-computer Short opens this way; 2 of 19 references",
+      "from": "research 2026-11-18"
+    },
+    {
+      "id": "tech-light-look",
+      "kind": "look",
+      "test": "a light, clean studio stage instead of the dark one",
+      "why": "Branch Education's Shorts mix light gradient stages; the dark stage is the champion from the long references",
+      "from": "research 2026-11-18"
+    },
+    {
+      "id": "tech-title-no-you",
+      "kind": "first-second",
+      "area": "title",
+      "metric": "stayed",
+      "from": "research 2026-11-19",
+      "test": "titles that name the thing in the third person, with no 'you' or 'your' ('Why Keyboards Aren't in ABC Order'), against titles that address the viewer ('Why Your Keyboard Isn't in ABC Order')",
+      "why": "Niche scan of 3,594 tech Shorts (niche-data 2026-11-18): titles with you/your have a median 0.81x their channel's median views and 20% hits (n=426) against 1.02x and 31% without; lower inside 19 of 29 channels that use both (Inside Decoded 0.46x vs 1.71x over 31 titles). Three of our open topics use 'Your'. Views are the evidence; the loop judges it on stayed to watch."
+    },
+    {
+      "id": "tech-title-series",
+      "kind": "first-second",
+      "area": "title",
+      "metric": "stayed",
+      "from": "research 2026-11-19",
+      "test": "invention Shorts titled as a numbered series ('The Inventions Inside Every Phone, Part 3: The Transistor') against the champion's single claim title",
+      "why": "Numbered-series titles: 1.46x channel median, 44% hits (n=25) against 1.0x and 30%; higher inside 4 of 5 channels that use them. Logibu's 'Most Important Invention In History, Part N' reached 5.35M and 3.96M on 36K subscribers. Mostly one channel, so low confidence."
+    },
+    {
+      "id": "tech-title-what-happens-inside",
+      "kind": "first-second",
+      "area": "title",
+      "metric": "stayed",
+      "from": "research 2026-12-03",
+      "test": "Shorts titled 'What Happens Inside <the named thing> When <it does its job>?' (e.g. 'What Happens Inside a Starter Motor When You Turn the Key?'), the thing named in the first 4 words, against the champion's titles. Everything else as the recipe says.",
+      "why": "In the 1 Dec market scan, 22 of the 30 breakout Shorts (3x+ their channel's subscribers, 24K-1.43M views) are titled 'What Happens Inside ...'; none of our 21 videos is. Caveat: 'what happens inside' is one of the scan's 5 queries, so the count is biased toward the shape, and half of those breakouts are about the human body; low confidence. Our only title signal so far: 'why does' titles 7.67x median views (n=3), questions 0.67x as hooks (n=4). Queue after tech-title-how-it-works (running, cycle 2) and the two older title candidates; never run with another title test."
+    },
+    {
+      "id": "tech-small-to-giant",
+      "kind": "first-second",
+      "area": "story",
+      "metric": "stayed",
+      "from": "research 2026-11-22",
+      "test": "Shorts told as the small-to-giant shape (an everyday thing the viewer holds, stepped up through real machines to the giant one) against the champion's one-thing-all-the-way-down story",
+      "why": "You Built A... (12K subscribers) runs every Short this way: 'How a Stack of Bricks Becomes a Skyscraper' 2.53M views (211x its subscribers), its next 11 at 62K-508K (5-42x) in the 18 Nov niche scan. One channel only and 100-130 s long, so low confidence; placed last among first-second tests."
+    },
+    {
+      "id": "tech-shorts-pulse-bed",
+      "kind": "look",
+      "area": "sound",
+      "metric": "heldAfterHook",
+      "from": "research 2026-12-01",
+      "test": "Shorts always on the circuit bed (70-75 BPM half-time pulse, felt 140-150), rotating only key and tempo inside its range, against the champion's alternation of circuit and datahall (60-66 BPM slow drone). The variety rule rotates the genre only when a channel's Shorts have more than one bed, so the test side needs sound.genres split by format (Shorts: circuit; long: circuit and datahall) rather than any change to generator/variety.py",
+      "why": "improvement.evaluate on 1 Dec ranks circuit 1.01x (n=5, 63.1% viewed, kept past the hook 126%) against datahall 0.13x (n=5, 55.1%, 115%), but the two are fully confounded: all 7 machine_works Shorts got circuit and all 8 invention_story and zoom_inside Shorts got datahall (render.json style.genre, 19 Nov-30 Nov), because both alternate in lockstep (two beds, never the same twice in a row; never the same story twice in a row). The loop can never separate the bed from the story as things stand. datahall was built as 'a slow drone for long chapters' (renderer/engine/music_constants.py), and the reference sheets put the niche's Shorts on low dark beds with a pulse (style-study 2026-11-18). Low confidence (the gap may be the story alone), but this is the only way to measure the bed, and the effort is S. Placed just before tech-sfx-dense, the other sound test."
+    },
+    {
+      "id": "tech-sfx-dense",
+      "kind": "look",
+      "area": "sound",
+      "metric": "heldAfterHook",
+      "from": "research 2026-11-24",
+      "test": "Shorts with about 20 machine sound effects a minute (channel.json sound.sfxPerMinute.short 20 on the test side; a tick, thud, glass or whoosh on every part that moves, clicks, lights or snaps, from the channel's own synthesized set) against the champion's cap of 12",
+      "why": "The two AI-voiced 3D Shorts with the biggest outliers in our shot sheets run far denser sound than we do: AI Tech 3.7's 'How a Dam Generates Electricity' (8.6M views on 11K subscribers) about 20 effects a minute, Inside Decoded's Shorts 30-32 a minute; Branch Education (2.8M subscribers) 8-12, Professor Of AI about 10. Our cap is 12 and our five Shorts mix effects at -29 to -31 dB mean, 12 dB under the voice. Our held-after-hook is low (end hold 11-30%). Sound counts were estimated by eye in the built-in browser, and the dam sheet's sound probe was cut short, so confidence is low; placed after the light and morph look tests."
+    },
+    {
+      "id": "tech-one-machine-one-place",
+      "kind": "look",
+      "area": "look",
+      "metric": "heldAfterHook",
+      "from": "reviewer 2026-11-24",
+      "test": "Shorts that keep one machine in one cut-open place for the whole explanation, the camera moving along and into it (Crossrail: the tunnel boring machine from wheel to chamber to conveyor to ring), against the champion, where beats may jump to a new place each line (microwave: kitchen, lab, tube, inside the tube, a popcorn kernel, a workshop, a showroom).",
+      "why": "Held after the hook: Crossrail, which stayed on one machine in one place, 46.5%; the transistor (bench, then chip, then oscilloscope, then graphics card) 26.4%; Hoover Dam (dam, intake, powerhouse, turbine pit, generator, control room) 13.1%; microwave (seven places) 10.7%. Four Shorts and different topics, so no lesson yet: a look test. Research 2026-11-25: Crossrail, the one-machine Short, held 0.73 of its post-hook audience to the end (endHold) against 0.11, 0.15 and 0.32 for the microwave, dam and transistor Shorts that change place every beat (metrics/analytics.json); four Shorts only, so a test, not a rule. Reviewer 2026-11-27: three more Shorts fit the order: Paris Metro (one train, mostly under its own car) held 35.4% after the hook; NVIDIA (stage, chip, drafting table, old PC, game shelf, data hall) 31.5%; Motorola brick (studio, workbench, city at night, sky, street, shop, timeline rail) 29.8%. Crossrail's 45.5% is still the best. Seven Shorts, still a test. Reviewer 2026-12-01: three more curves, and they don't sharpen the order: Airbus wing (runway, apron, blackboard, wind tunnel, office, sky, runway) held 9.8% after the hook, the worst; internet cable (seabed, inside a fibre, globe, seabed, ocean, globe) 17.4%; the starter motor (one machine, but a dashboard detour and a 1910s garage) 21.1%. Ten Shorts; still only Crossrail clearly above 40%, so it stays a test."
+    },
+    {
+      "id": "tech-move-not-cut",
+      "kind": "look",
+      "area": "motion",
+      "metric": "heldAfterHook",
+      "from": "research 2026-12-02",
+      "test": "Shorts where about half the beat changes are one continuous camera move instead of a hard cut (beat transition 'zoom-through' or 'match': the camera flies into the part the next line names, or the shape carries over), keeping cuts only for a change of place, against the champion's all-cut beats.",
+      "why": "Shot sheets of the 5 Branch Education Shorts we studied (504K-1.0M views): 23 of 55 shot changes are cuts (42%); the rest are zooms, morphs or the camera simply carrying on. Ours: 8-9 beats a Short and since 25 Nov every beat change is a cut (NV1, wing, starter, iPhone, maglev, power station, Dyson, DLSS: 0 non-cut). Our Shorts that had a zoom-through or match averaged 59.5% viewed (n=7, incl. Crossrail 92.3% with 2 match cuts) against 55.0% for all-cut ones (n=4): small, confounded by topic, so low confidence. Compatible with tech-one-machine-one-place (which keeps one place); this one changes only the joins. The kit already supports both transitions (remotion/src/fx/camera.tsx, director.md)."
+    },
+    {
+      "id": "tech-zoom-short-demand",
+      "kind": "format",
+      "area": "topic mix",
+      "metric": "stayed",
+      "from": "research 2026-11-19",
+      "test": "Keep zoom-inside Shorts at most 2 in 5 until one of ours proves the shape; their only Short references are Branch Education's (504K-1.0M views on 2.78M subscribers, 0.2-0.4x), which check-plan rejects as demand. Tonight's zoom topics now cite Silicon Up Close's 'What Happens Inside an AI Chip When You Ask a Question' (1.02M on 12.7K, 80.6x) and PROCESS BHARAT's chipmaking video (2.2M on 234K, 9.4x).",
+      "why": "plans built on zoom topics pass check-plan; the mix leans on invention Shorts, whose references are real breakouts"
+    },
+    {
+      "id": "tech-wpm-gap",
+      "kind": "look",
+      "area": "pacing",
+      "metric": "heldAfterHook",
+      "from": "research 2026-11-24",
+      "test": "Check why the owner's pace fix (voice speed 0.92 -> 1.0, 'about 164 words a minute', commit 8cae8f7) lands at 140-148 words a minute in the three Shorts made since (timeline.json words over duration: transistor 148, Crossrail 140, mobile phone 148; microwave at 0.92 was 130). The gap is likely the beat pads and pauses between beats (channel.json beatPad, TEMPOS short 1.2). If the owner's note meant the spoken pace, close it (shorter pads, not a faster voice); if a pace change beyond that is wanted, it is a weekly-loop test on TEMPOS.",
+      "why": "The owner's addressed pace note actually delivered; 5 of 16 reference Shorts in our sheets are 'fast' narrators. Update, research 2026-12-01: the 10 Shorts since 21 Nov speak at 152-167 words a minute while the voice is talking (render.json voice.lines: words over spoken seconds) but 138-154 over the whole Short, so the voice is on the owner's ~164 target and the 9-10% gap is the pauses between lines"
+    },
+    {
+      "id": "tech-fix-by-fix",
+      "kind": "first-second",
+      "area": "story",
+      "metric": "stayed",
+      "from": "research 2026-11-29",
+      "test": "invention Shorts told as the fix-by-fix shape (shapes.json: each real version fails on screen and the next real part fixes it, opening on the problem, not the inventor) against the champion invention Short",
+      "why": "Badream (19.8K subscribers) tells every invention as a chain of failures and fixes: typewriter 6.6M (333x), piano 507K (26x), film camera 293K (15x), steam engine 106K, clock 43K, all 118-164 s. Our invention_story runs 0.68x the median (n=4, 56% viewed) against machine_works 1.00x (66%); our worst three open on a person or an object before the mechanism. Placed after the other story tests: one channel, the 'you invented' framing is not allowed on a true-story channel, and their length is 2.5x ours, so confidence is low."
+    },
+    {
+      "id": "tech-figure-close-first",
+      "kind": "look",
+      "area": "camera",
+      "metric": "heldAfterHook",
+      "from": "auditor 2026-11-30",
+      "test": "a beat whose figure sits on a thing (a screen, a label, a gauge) opens close on that thing as the number is spoken, then pulls out to the machine, against the champion's wide shot with the figure already in frame",
+      "why": "Picture tally of 29 Nov (11 Shorts of the last 21 days): wide shots carrying a figure lost 17.6 points a drop (6 drops in 4 Shorts), the most of any picture; medium shots with a figure 14.1 (4 drops), medium shots without one 9.3 (5 drops)."
+    }
+  ],
+  "running": "tech-title-how-it-works",
+  "cycle": 2,
+  "history": [
+    {
+      "cycle": 1,
+      "id": "faster-voice",
+      "kind": "look",
+      "started": "2026-11-19",
+      "verdict": "adopted by the owner",
+      "from": "owner note 19 Nov on v-20261119-01: 'Just increase the pace a little bit'",
+      "ended": "2026-11-19"
+    },
+    {
+      "id": "tech-show-the-mechanism",
+      "kind": "look",
+      "started": "2026-11-28",
+      "verdict": "adopted by the owner",
+      "from": "research 2026-11-28 (owner note cmwz7z7mz0001js09h999iw76)",
+      "ended": "2026-11-28"
+    },
+    {
+      "id": "tech-mechanism-by-6s",
+      "kind": "first-second",
+      "area": "story",
+      "metric": "stayed",
+      "from": "research 2026-11-23",
+      "test": "Shorts whose second and third lines go straight into the machine working (the 'how' answered with a moving part by 6 s: 'How? Its machines were 150 metres long and built the tunnel as they dug'), with no year, inventor backstory or historical figure before 10 s, against the champion, where the line after the question may open on a date or a record ('In 1945, radar engineer Percy Spencer...', 'Historically, it made up to 2,074 megawatts')",
+      "why": "Our own retention: both Shorts with a curve lost their biggest share at 7.5 s, exactly on the line that turned to backstory: the microwave fell from 81% to 52% on 'In 1945, radar engineer Percy Spencer felt the chocolate...', Hoover Dam from 100% to 81% on 'Historically, it made up to 2,074 megawatts'. The Crossrail Short, whose second line was the machine itself, has 1,362 views in its first day, 5x our next best (284). References agree: 'How a Dam Generates Electricity' (AI Tech 3.7, 8.7M views on 11K subscribers, 41 s) is inside the intake at 0 s with no history; Inside Decoded's 'This computer had no chips' gives the twist at 2.4 s and the date only at 5-12 s. Two curves only, so medium confidence; placed first among first-second tests because it comes from our own drop points. Update research 2026-11-24: the transistor Short's curve is in and shows the same shape: its biggest drop, 24.5 points, is at 6.2 s on the second line 'The transistor. What did the very first one look like?', a re-asked question with no machine moving. Three curves of three now lose most at 6-8 s on a line that isn't the mechanism. Reviewer 2026-11-24: Crossrail's curve is in too: even it lost 15.4 points at 5.6 s on 'How? Its machines were 150 metres long', so four of four lose most at 5-8 s; a re-asked question there is now a lesson (lessons.md #1), the backstory half stays this test. Reviewer 2026-11-27: two more curves lost most on a backstory or date second line (Motorola brick −19 points at 5.5 s on 'Its engineers had just 6 weeks...'; Paris Metro −20.9 at 6.1 s on 'Paris first tried it in 1951. So what keeps it...'), on top of the microwave's −29.6. With three Shorts over 15 points, the backstory half is now lessons.md #1 too, so the writer already follows it; this test may be redundant (the improver decides whether to retire it).",
+      "verdict": "retired: redundant",
+      "ended": "2026-11-29",
+      "reason": "Its backstory half is lessons.md #1 since the reviewer's 24 and 27 Nov notes, so the writer already does the on side on every Short; an off side would have to break a lesson."
+    },
+    {
+      "id": "tech-title-how-it-works",
+      "kind": "first-second",
+      "area": "title",
+      "metric": "stayed",
+      "from": "research 2026-11-26",
+      "test": "Shorts titled as a plain statement that names the thing and promises the mechanism, with no question mark ('How Hoover Dam Makes Electricity', 'How the First Transistor Switched', 'Inside a Crossrail Tunnel Boring Machine'), against the champion's question title ('Why Does Hoover Dam Need Lake Mead to Be Full?'). The answer still waits: no figure and no payoff in either title.",
+      "why": "In this channel's formats.json, 16 of the 19 reference videos at 500K+ views use a statement title ('How Electrical Outlets Work' 77.3M, 'How a Dam Generates Electricity' 8.7M, 'How Starlink Actually Works' 4.6M, 'How GPUs Are Printed With Light' 1.0M) and 3 a question (median 4.6M against 2.1M); the week's biggest on-profile breakout is titled 'NVIDIA's First Chip' (1.78M on 29.8K subscribers). All 8 of our Shorts so far use a question title, following the shared planner rule that came from money Shorts (13 of 20 asked). Medium confidence: reference titles, not a test inside our channel.",
+      "cycle": 2,
+      "started": "2026-11-29",
+      "verdict": null
+    }
+  ],
+  "stayedByCycle": [],
+  "challengers": [
+    {
+      "id": "study-secPerShot",
+      "kind": "look",
+      "area": "pacing",
+      "metric": "heldAfterHook",
+      "from": "study 2026-12-04",
+      "test": "Seconds per picture: 5 s as in \"How the 3080 sold out so fast\" (Explainer monkee), against our 5.8 s",
+      "why": "The owner picked \"How the 3080 sold out so fast\" (Explainer monkee) to learn from (cmx1e8y7r0001l2092p4zrx8g); measured from both videos' shot sheets."
+    },
+    {
+      "id": "study-physics-heap-collapse",
+      "kind": "look",
+      "area": "3d",
+      "metric": "heldAfterHook",
+      "from": "study 2026-12-04",
+      "test": "Rigid Body Collapse: when when demonstrating dramatic structural drop or collapse, Trigger gravity dynamics letting rigid shapes tumble and settle naturally.",
+      "why": "Seen in 1 video the owner picked (\"How the 3080 sold out so fast\"); our kit can't draw it yet.",
+      "build": "A 3d piece in remotion/src/three/ that does \"Rigid Body Collapse\": Trigger gravity dynamics letting rigid shapes tumble and settle naturally.",
+      "rule": "physics-heap-collapse"
+    }
+  ]
 }
