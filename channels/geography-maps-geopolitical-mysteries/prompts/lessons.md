@@ -3,13 +3,42 @@
 Each lesson is a mistake that cost viewers, written by the reviewer (agents/reviewer.md) from where viewers
 left. The writer follows them and QA enforces them. A new channel starts with channel #1's general ones.
 
-## 1. The second line delivers a thing you can see, not a setup (24 Nov 2026; repeated 3 times since, raised 1 Dec)
-Repeated again after the 27 Nov fix (1 Dec review):
+## 1. The first frame shows the odd thing big, not only the familiar country (new, 4 Dec 2026)
+Seen in: the two steepest first-second falls the channel has had, on its two lowest stayed-to-watch Shorts of
+the week:
+- v-20261130-12 (Iceland's new island, stayed 47.6%, 11.4 points under the 59.0% median) **18.4% at 1.5 s** on
+  "Who owns an island off Iceland that wasn't there yesterday?". Frame 0: Iceland's flag fills the top half of
+  the screen with ICELAND on it; the new island, the whole story, is a small dark blot under a small "?".
+- v-20261130-11 (Italy's seven states, stayed 49.7%, 9.3 points under) **16.6% at 1.6 s** on "Why was Italy,
+  the boot of Europe, once seven separate countries?". Frame 0: plain Italy in its tricolour, the map everyone
+  knows; the boot only cracks into its seven states on "seven" at 2.0 s, after the fall.
+Next steepest: Russia to Alaska (stayed 52.0%) 13.1% at 1.5 s on a frame covered in ice floes. Every other Short
+with drop points lost under 12% there; Sahara hole lost 6.5% with the hollow already marked on frame 0.
+Fix: frame 0 already shows the strange thing the title promises, and it is the biggest thing on screen (the boot
+already in seven colours, the new island large and steaming, the bridge already across the strait); the named
+country is its frame, not a flag filling the screen. The hook line says the oddity in the first five words, with
+no aside ("the boot of Europe") before it.
+
+## 2. The second line delivers a thing you can see, not a setup (24 Nov 2026; repeated 6 times since, raised 1 and 4 Dec)
+Repeated again (4 Dec review), all three made after this lesson:
+- v-20261130-12 (Iceland's island, made 30 Nov) **22.3% at 5.7 s**, the channel's steepest second-beat fall
+  after Dinorwig and Mekong: "In 1963, a fishing crew saw black smoke rising from the sea right here." A date and
+  a backstory instead of a fact about the island; at 5 s the frame is a stretch of coast, a YEAR 1963 sign and a
+  boat, and the smoke only rises on "smoke" at 5.7 s.
+- v-20261202-11 (Iquitos, made 2 Dec) **17.5% at 6.9 s** on an 18-word line with three places nobody pictures:
+  "Peru's highways climb from the coast over the Andes, then end at jungle river ports, far short of it."
+  At 5 s the camera has left the city for Lima and the whole coast of Peru; Iquitos is a small label at the top.
+- v-20261129-13 (Alps, made 29 Nov) **16.0% at 5.6 s** on "The Alps curve across its top like a bow, from
+  Monaco on the sea to Slovenia." No fact or figure, two unfamiliar end points, and at 5 s a bare arc of peaks
+  with Italy's flag and the ALPS label gone; the 1,200 km figure waits for the next beat (10.3% more at 10.9 s).
+Compare v-20261201-11 (Sahara hole, made 30 Nov, stayed 60.4%): "It's Egypt's Qattara Depression, and its
+floor sits 133 metres below the sea." (14.1%, under the bar), the place named, flagged and pinned at 5 s.
+Repeated after the 27 Nov fix (1 Dec review):
 - v-20261129-12 (Mekong, made 29 Nov 00:16 UTC; stayed 54.4%) **27.7% at 5.5 s**, the steepest second-beat fall
   since Dinorwig: "The Mekong starts as melting snow high on the Tibetan Plateau, inside China, far from any sea."
   The beat cuts from the whole river to a close-up of plain orange ground with five cartoon peaks and a pin: no
   border, no coast, no label (TIBETAN PLATEAU writes on at 5.3 s, China's border at 6.1 s). Bare land waiting
-  for its label, and closer than a region (lesson 4).
+  for its label, and closer than a region (lesson 5).
 - v-20261126-11 (Kaliningrad, made 26 Nov 00:01 UTC) **16.7% at 5.7 s** on the tease the Fix forbids: "It's
   Kaliningrad, squeezed between Poland and Lithuania. So how did Russia get here?" At 5 s Poland and Lithuania
   are still bare land; the question mark arrives at 6.6 s.
@@ -44,8 +73,13 @@ second fact in the third line either. Director: the second beat opens with its t
 wire, the cliff, the lane), drawn in on the beat's first word, never an empty sea, bare land or a dashed line
 waiting for its moment a second later.
 
-## 2. The second beat keeps the hook's picture and makes it bigger, never smaller (new, 1 Dec 2026)
-Seen in: the two steepest second-beat falls among Shorts that followed lesson 1 (one figure, on screen):
+## 3. The second beat keeps the hook's picture and makes it bigger, never smaller (1 Dec 2026; repeated once, raised 4 Dec)
+Repeated after it was written: v-20261202-11 (Iquitos, made 2 Dec 00:14 UTC) **17.5% at 6.9 s**: the hook shows
+the lit city alone in the jungle behind a road barrier; the second beat pulls out to Lima and the coast of Peru,
+and Iquitos shrinks to a label at the top. Held after the hook 12.4%, under half the channel's 23.4% median.
+Also (made before it): v-20261130-12 (Iceland's island) **22.3% at 5.7 s**: the hook's island leaves the screen
+for a coast, a boat and a 1963 sign.
+Seen in: the two steepest second-beat falls among Shorts that followed lesson 2 (one figure, on screen):
 - v-20261128-12 (Mexico on Spain) **21.5% at 6.5 s**: the hook shows Mexico lifted onto Spain; the second beat
   puts Mexico back in its own place with a "3.9× SPAIN" sign ("Mexico has 3.9× as much land as Spain..."), and
   the overlay the title promised only comes back at 25 s. Held after the hook was 8.5%, the channel's lowest.
@@ -57,7 +91,7 @@ Fix: the second beat stays on the place and picture the hook showed and adds the
 surprising (a size, a distance, a who). Don't cut back to the ordinary map, and don't open with a figure that
 shrinks the stakes (a slow rate, "it already happened"); save the scale-down for later beats, after the reveal.
 
-## 3. The first frame names the subject (general; raised 24 Nov 2026)
+## 4. The first frame names the subject (general; raised 24 Nov 2026)
 Seen in: channel #1's first month, 55-76% swiped away when the title and first second held the subject back.
 Here: v-20261122-11 "Why are English cities poorer in the east?" opens on a made-up diagram labelled "OLD
 ENGLISH CITY" (no real city is ever named or shown until 5 s), and stayed to watch was 48.9%, 10 points under
@@ -66,7 +100,7 @@ the channel's median of 59%; the Shorts whose first frame was a real named place
 Fix: the title and the first spoken sentence name who or what the video is about, and the first frame shows
 that real, named place on the map (a city by its name, not "an old city").
 
-## 4. The map must answer the question, not just sit under it (owner-marked wrong, 20 Nov 2026)
+## 5. The map must answer the question, not just sit under it (owner-marked wrong, 20 Nov 2026)
 Seen in: v-20261120-04 "Why did Britain hide a power station inside a mountain?" (20 Nov). Every beat was
 labelled "on the map", but the question was engineering (how a pumped-storage plant works), so the map was a
 close-up of one hill and the answer came from a cut-away of the rock (10–20 s), a battery cartoon (25 s) and a
@@ -79,39 +113,39 @@ route, where a place sits next to another). If the answer is a machine, a law or
 where, don't write the script: pick another topic. Zoom no closer than a region, and never cut away from
 the map to explain how something works.
 
-## 5. Only what is true (general)
+## 6. Only what is true (general)
 Seen in: channel #1, invented examples lost to real, named stories.
 Fix: a true channel tells sourced facts about real, named people or things; a fiction channel says so.
 
-## 6. No reaction shots (general)
+## 7. No reaction shots (general)
 Seen in: channel #1, shots of a character reacting were where viewers left.
 Fix: every picture shows the thing being said.
 
-## 7. The payoff is the most surprising fact (general)
+## 8. The payoff is the most surprising fact (general)
 Fix: hold the most surprising figure or fact for the payoff, and make the last line loop into the first.
 
-## 8. The map is the stage, not a backdrop between scenes
+## 9. The map is the stage, not a backdrop between scenes
 Seen in: our first sample (Gambia, 17 Nov 2026): 7 of 11 beats were cartoon scenes (a beach, a fort, a
 treaty room, a street) and the map showed up only between them; the owner stopped it before render.
 Fix: every beat but at most one is drawn on the map; the story's events and its small characters stand on
 their real spots on it, and the camera moves over the map.
 
-## 9. Narration is never slow (general)
+## 10. Narration is never slow (general)
 Seen in: the owner's notes on How Tech Works (Shorts), Disaster Desk (long) and Rise & Fall: "increase the pace".
 Fix: no channel's narrator speaks under about 164 words a minute in a Short or 189 in a long video (generator/pack.py MIN_SPEED enforces it).
 
-## 10. Show what happens, not only the count (general)
+## 11. Show what happens, not only the count (general)
 Seen in: Disaster Desk's Hyatt long video, 22 Nov: "only showing death counts is not enough. Make that scenes."
 Fix: when a line says what happened to people or things, the beat shows it happening in the place (the crowd under the walkway, the cars on the bridge), never gory (director.md).
 
-## 11. Every picture once (general)
+## 12. Every picture once (general)
 Seen in: Rise & Fall, 20 Nov: "the same 3 sneaker photos reused and almost no effects" (two Shorts marked stale).
 Fix: a photo or picture is in one beat of a Short (the loop beat may repeat the first), two of a long video at most; the code check fails a repeat (renderer/remotion.py picture_once_problems).
 
-## 12. A named place, company or person shows its real mark (general)
+## 13. A named place, company or person shows its real mark (general)
 Seen in: Geography's Russia Short, 23 Nov: "Where is the flag of Russia??" (its area grew in plain red); earlier notes on the first finance channel's Shorts.
 Fix: a country on the map shows its flag (the code check fails a map video whose named country never gets one), a company its logo, a person their photo head.
 
-## 13. A long video's first sentence states the stakes (general)
+## 14. A long video's first sentence states the stakes (general)
 Seen in: Disaster Desk's Hyatt long video, 22 Nov: the hook was "good only for people who want to see the full video".
 Fix: the first sentence says the small cause and how big it got, in plain words (agents/studio.md); the title stays free of it.
