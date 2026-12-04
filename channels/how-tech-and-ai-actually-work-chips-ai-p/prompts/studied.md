@@ -10,6 +10,8 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 
 ## Rules (most-seen first)
 
+- **R-hardware-data-plaque** (text, seen in 1 study): when when presenting monetary statistics or lawsuit fines: Snap a embossed metallic label onto the 3D model drive bay upon audio mention.. Our kit: RackDrive
+- **R-physical-string-metaphor** (3d, seen in 1 study): when when describing financial exclusivity payments between companies: Animate a realistic 3D string attaching a CPU component to PC chassis with elastic bounce physics.. Build first: A 3d piece in remotion/src/three/ that does "Physical Tied String Metaphor": Animate a realistic 3D string attaching a CPU component to PC chassis with elastic bounce physics.
 - **R-literal-process-simulation** (3d, seen in 1 study): when when narrating functional states like boiling or voltage transmission: Animate particle emitters and surface displacement maps synced precisely to audio timestamps.. Build first: A 3d piece in remotion/src/three/ that does "Physical Fluid & Signal Simulation": Animate particle emitters and surface displacement maps synced precisely to audio timestamps.
 - **R-procedural-exploded-view** (3d, seen in 1 study): when when describing internal hardware components: Animate outer components translating along axes away from origin over 1.5s with linear easing to reveal sub-assemblies.. Our kit: FibreBundle
 - **R-sub-nanometer-zoom-through** (camera, seen in 1 study): when when zooming into silicon scale from full board: Seamless camera push-in through geometric shells while cross-fading level-of-detail models.. Our kit: LevelLine, camera push, camera zoom punch, transition zoom-through
@@ -18,6 +20,11 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 - **R-reverse-assembly-restock** (3d, seen in 1 study): when when visualising supply recovery: Animate components levitating upwards into open box slots smoothly.. Build first: A 3d piece in remotion/src/three/ that does "Reverse Flight Restock": Animate components levitating upwards into open box slots smoothly.
 
 ## Owner asked / Gemini answered
+
+### AMD Is Better, but Why People Still Use Intel? (owner asked: Animation, story telling, script)
+- Clean 3D product visualizer style using physical string props to depict financial ties.
+- Pacing stays tight with literal word-to-object transitions.
+- Data plaques format financial statistics into concrete 3D plaques attached directly to PC hardware.
 
 ### How NVIDIA Built the RTX 5090? (owner asked: 3d animation, pacing , animation of everything said on screen rather than just making things appear.)
 - The video uses physical 3D procedural animation for every spoken concept instead of static graphic pop-ups.
