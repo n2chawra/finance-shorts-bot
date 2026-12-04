@@ -1,0 +1,125 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-04T00:40:50.371239+00:00",
+    "finishedAt": "2026-12-04T00:40:50.371239+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-04T00:44:16.914746+00:00",
+    "finishedAt": "2026-12-04T00:44:16.914746+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-04T00:45:59.617694+00:00",
+    "finishedAt": "2026-12-04T00:45:59.617694+00:00",
+    "notes": [
+      "beat 'parody'.say contains a typed number; use a placeholder: \"In 1989 Energizer launched its own pink bunny, a parody of Duracell's drummer, and it held the bunny trademark in America.\"",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the title 'Two Battery Rivals Own the Same Pink Bunny' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-04T00:46:20.832391+00:00",
+    "finishedAt": "2026-12-04T00:46:20.832391+00:00",
+    "notes": [
+      "1 figures computed from inputs; 1 cross-checked against closed-form formulas.",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: the title 'Two Battery Rivals Own the Same Pink Bunny' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-04T00:48:46.164471+00:00",
+    "finishedAt": "2026-12-04T00:48:46.164471+00:00",
+    "notes": [
+      "fact1 $4.2B of P&G stock confirmed on its url (investing.com Reuters 24 May 2016: Berkshire acquired Duracell Feb 29 for about $4.2B of P&G stock; poster date 2016-02-29 matches); 1989 bunny, Jan 1992 deal limiting Duracell's bunny in US/Canadian marketing and Energizer's trademark suit confirmed on the same page; parody of Duracell's drummer + Energizer US trademark confirmed by Wikipedia (Cross 2002, Adweek) and search; 2016 suit attributed as Energizer's claim; script never states 1973 or the 2017 ruling, so no outdated outcome claimed; no advice; disclaimer ends description. Note: 'the same pink bunny' is loose (two distinct characters under one territorial split), but the video shows both designs."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-04T00:48:55.927414+00:00",
+    "finishedAt": "2026-12-04T00:49:48.859831+00:00",
+    "notes": [
+      "fingerprint: 2f7643c84ec272e2.e3b0c44298fc1c14",
+      "text 'Energizer' at 9.7 s is 39.6 px, below the 44 px minimum",
+      "text 'Duracell' at 9.7 s is 39.6 px, below the 44 px minimum",
+      "text 'Duracell' at 9.7 s runs outside the frame",
+      "3 of 10 stills are mostly empty background (at 0 s, 10 s, 40 s): fill the frame (a set, the cast big, money as a thing)",
+      "the hook runs 4.7 s; keep it to 4 s or less",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: the first figure appears at 28.0 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-04T00:50:30.020743+00:00",
+    "finishedAt": "2026-12-04T00:51:02.604168+00:00",
+    "notes": [
+      "fingerprint: 5a306ba8b4a159d9.e3b0c44298fc1c14",
+      "42 s, ember/dossier (preview only)",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: the first figure appears at 27.2 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-04T00:51:26.959485+00:00",
+    "finishedAt": "2026-12-04T00:51:26.959485+00:00",
+    "notes": [
+      "Re-review after edits: hook 'Energizer and Duracell split one pink bunny at a border' matches the Jan 1992 territorial deal (Reuters 24 May 2016; Wikipedia: Energizer exclusive in US+Canada, Duracell everywhere else); map label 'Duracell's bunny / everywhere else' same source; payoff photos are Commons 'Warren Buffett KU Visit' (CC BY-SA 2.0) and 'Berkshire Hathaway Annual Meeting 2025' (CC0), labels match the files and claim no date; fact1 $4.2B of P&G stock still confirmed on its url; rest unchanged from earlier pass; disclaimer ends description."
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-04T00:51:50.793524+00:00",
+    "finishedAt": "2026-12-04T00:51:50.793524+00:00",
+    "notes": [
+      "Directed doc Short at the reference level: Energizer battery names the subject at 0 s, beat 2 stays on the bunny (parade balloon) then the map, parody stamp and arrow on the office bunny, Cleveland plant, Reuters headline over a Duracell, $4.2B on the Berkshire poster, split loop; captions clear, layout/craft empty, audio -1/-18 dB, 42 s in range, disclaimer in description",
+      "[minor] 0:20 the Cleveland plant photo is fit:contain, so the top and bottom thirds are blurred fill; emptier than our best stills",
+      "[minor] 0:23-0:27 the line says packs turned up on American shelves but the picture is a Duracell in a hand plus the headline; a store shelf would show it",
+      "[minor] 0:15 the line after 'So how...?' goes to Energizer's 1989 parody launch (origin, lesson 1 edge); it stays on the bunny so it holds, but a forward turn is safer",
+      "[minor] 0:41.8 the loop ends on the Energizer/Duracell split, not the single Energizer battery of frame 1; it still runs back by its words",
+      "[minor] thumbnail shows only Duracell batteries, no bunny and no Energizer, though its pattern promises both packs side by side",
+      "fingerprint: 5a306ba8b4a159d9.e3b0c44298fc1c14"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-04T00:52:00.719156+00:00",
+    "finishedAt": "2026-12-04T00:54:14.028463+00:00",
+    "notes": [
+      "42 s, ember/dossier, peak -1.0 dB, mean -18.0 dB",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: the first figure appears at 27.2 s; one by 9 s",
+      "warning: the music sits only 17.8 dB under the voice (at least 18 in a Short)"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-04T00:55:11.578268+00:00",
+    "finishedAt": "2026-12-04T00:55:11.578268+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
