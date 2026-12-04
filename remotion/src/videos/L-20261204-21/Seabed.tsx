@@ -23,7 +23,7 @@ const Seabed: React.FC<SceneProps> = (p) => {
     far: { look: [-8, 0.6, 0], dir: [0.9, 0.38, 0.55], d: 11 },
     plough: { look: [-7, 0.5, 0], dir: [0.4, 0.45, 1], d: 6 },
   };
-  const pos = (on: string): V3 => on === "hose" ? [0.6, 0.5, 1.3] : on === "end" ? [CABLE_END + 0.6, 0.8, 0.3] : on === "far" ? [-6, 1.6, 0] : [-1, 1.2, 0.2];
+  const pos = (on: string): V3 => on === "mid" ? [-0.2, 0.15, 1.2] : on === "hose" ? [0.6, 0.5, 1.3] : on === "end" ? [CABLE_END + 0.6, 0.8, 0.3] : on === "far" ? [-6, 1.6, 0] : [-1, 1.2, 0.2];
   // the message bubble falling through the water onto the sand
   const fall = k("fall", 40), land = k("land", 10);
   const by = has("fall") ? 6 - 5.4 * fall : 0.6;

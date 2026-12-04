@@ -301,5 +301,30 @@
       "note: set 'a beach at dusk in virginia beach, a concrete manhole in the sand and a cable landing station behind the dunes' in 3 shots in a row: move the story somewhere else",
       "note: Landing draws 62 s in a row (at most 60 s): cut to another component, place or device"
     ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-04T05:42:24.567414+00:00",
+    "finishedAt": "2026-12-04T05:42:24.567414+00:00",
+    "notes": [
+      "[scene] outro (end card, 454.1 s): the CTA title wraps to three lines and its last line 'next?' is drawn on top of 'Subscribe for the next teardown' (text over text). Fix: the end card must place the follow line below the title's measured height; or shorten outro params.cta to two lines, e.g. 'Which machine should we open next?'",
+      "[script] hook3 (25.0 s): the hook's key figure '16M' on the counter sits under the 'Data: TeleGeography · Wikipedia · Microsoft · Dec 2026' source chip at top centre; only its top edge shows. Fix in remotion/src/videos/L-20261204-21/Seabed.tsx: anchor the 'times' figure on the buoy/house in the middle third of the frame (not on the cable top), so it clears the source chip under the medium camera on 'end'",
+      "[script] r_erbium (305.0 s): the 'pump laser' label is drawn under the top-right ILLUSTRATION tag and cannot be read. Fix in Repeater.tsx: put the label's anchor lower (pos for 'laser' around y 1.0, or label on: 'inside') so it lands in the frame's middle, clear of the top-right tag",
+      "[script] w_count (395.0 s): the '600' counter plate sits under the NOT TO SCALE tag at the top-right corner; the beat's figure is unreadable. Fix in Globe.tsx: move the plate anchor lower and left (beside the globe at mid-height, as w_km's 1.5M at 400 s almost does) so it clears the tag",
+      "[minor] 172-207 s g_bounce..tease3: the same zigzag-in-fibre picture holds for six beats; colours and the copper line change, but a cut to a new place would help",
+      "[minor] 160-165 s g_core: core and cladding are not labelled and 165 s is mostly flat blue",
+      "[minor] 355 s k_cap: the '160' sign shows no unit at that moment; 85-95 s station rack screens are blank grey slabs; 50 s 'buried cable' label motion-blurred",
+      "[minor] description lists one chapter only (0:00); thumbnail A reads small and promises the cutaway the video shows, agree with pick a (B is an empty seabed)"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-04T05:42:53.755233+00:00",
+    "finishedAt": "2026-12-04T05:42:53.755233+00:00",
+    "notes": [
+      "24 figures computed from inputs; 24 cross-checked against closed-form formulas."
+    ]
   }
 ]

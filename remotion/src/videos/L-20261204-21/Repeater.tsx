@@ -30,7 +30,7 @@ const Repeater: React.FC<SceneProps> = (p) => {
     laser: { look: [0.5, 0.7, 0.1], dir: [0.1, 0.6, 1], d: 3.4 },
     chain: { look: [-14, 0.5, 0], dir: [0.8, 0.5, 0.7], d: 18 },
   };
-  const pos = (on: string): V3 => on === "rep" ? [0.4, 1.7, 0.4] : on === "inside" ? [-0.5, 1.3, 0.3] : on === "laser" ? [0.6, 1.4, 0.3] : [0, 1.5, 0];
+  const pos = (on: string): V3 => on === "rep" ? [0.4, 1.7, 0.4] : on === "inside" ? [-0.5, 1.3, 0.3] : on === "laser" ? [0.6, 0.9, 0.4] : [0, 1.5, 0];
   // the travelling flash: r_fade runs one flash toward the repeater, dimming; r_boost brings a faint one through the
   // coil and out bright; r_chain runs one down the line, dimming between repeaters and topped up at each
   let flash: { x: number; k: number } | null = null;

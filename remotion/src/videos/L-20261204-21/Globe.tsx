@@ -31,7 +31,7 @@ const Globe: React.FC<SceneProps> = (p) => {
     plate: { look: [0.6, 0.2, 0.4], dir: [0, 0.15, 1], d: 4.2 },
     sat: { look: [0.2, 0.6, 0], dir: [0, 0.3, 1], d: 3.6 },
   };
-  const pos = (on: string): V3 => on === "plate" ? [1.55, 0.55, 0.5] : [1.3, 0.9, 0.6];
+  const pos = (on: string): V3 => on === "plate" ? [0.95, -0.35, 0.75] : [1.1, 0.3, 0.6];
   const atl = ROUTES.slice(0, 3), pac = ROUTES.slice(3, 6), rest = ROUTES.slice(6);
   const lineK = (name: string, i: number) => allOn || id === "payoff" ? 1 : has(name) ? k(name, 18 + i * 5) : id === "turn" && name === "atl" ? k("others", 18 + i * 5) : 0;
   const pulse = has("pulse") && f >= at("pulse") ? 0.75 + 0.25 * Math.sin(f * 0.25) : 1;
