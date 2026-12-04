@@ -1,18 +1,18 @@
 {
   "notifications": [
     {
-      "key": "studio-buffett-test-compare",
+      "key": "studio-segway-test-compare",
       "severity": "info",
-      "title": "Buffett long video shipped: run Test & Compare on its 3 thumbnails",
-      "detail": "L-20261202-32 'Warren Buffett Has Died. How He Built Berkshire From a Dying Mill' is queued. Thumbnail A is picked; QA would click B ('$22M to $27B, PATIENCE PAID'). YouTube's Test & Compare has no API.",
-      "fix": "1. After it publishes, open it in YouTube Studio. 2. Thumbnail -> Test & compare. 3. Upload thumbnail.png, thumbnail-b.png and thumbnail-c.png from channels/business-documentaries-rise-and-fall-of/videos/L-20261202-32/."
+      "title": "Segway long video shipped: run Test & Compare on its 3 thumbnails",
+      "detail": "L-20261204-31 'Segway Was Supposed to Replace the Car. What Happened?' is queued. Thumbnail A ('ALL HYPE?') is picked; QA agreed. B ('DEAD?') has a small leftover edge from its cut-out, so don't pick it without a re-cut; C ('PRICED OUT') sells one detail. YouTube's Test & Compare has no API.",
+      "fix": "1. After it publishes, open it in YouTube Studio. 2. Thumbnail -> Test & compare. 3. Upload thumbnail.png and thumbnail-c.png (and thumbnail-b.png if you accept its edge) from channels/business-documentaries-rise-and-fall-of/videos/L-20261204-31/."
     },
     {
-      "key": "studio-nokia-interrupted",
-      "severity": "info",
-      "title": "Nokia long video (L-20261202-31) left unfinished",
-      "detail": "Its script passed lint and its fact-review fixes are done, but it never had QA or a full render. Its work is saved on the branch claude/bizdoc-studio-e2hsqy (never merged).",
-      "fix": "1. Nothing needed: the next Studio run picks the best feed topic again (Nokia is still usable_now). 2. To finish this exact script instead, ask a session to resume L-20261202-31 from that branch."
+      "key": "studio-commons-video-blocked",
+      "severity": "warning",
+      "title": "Commons video downloads hang in the cloud session, so long videos have no footage",
+      "detail": "On 4 Dec every Commons video fetch (generator.media fetch commons:video:...) stalled with no CPU for 5-15 minutes and never finished, while Commons photos downloaded fine. The Segway film is therefore all photos, documents and graphics (no footage); QA noted the photo-heavy mix. No Pexels or Pixabay key is set either.",
+      "fix": "1. Check the cloud environment's network allows upload.wikimedia.org for large files (Settings -> the environment -> network). 2. Or add PEXELS_API_KEY / PIXABAY_API_KEY to the environment so footage has a second source."
     }
   ]
 }

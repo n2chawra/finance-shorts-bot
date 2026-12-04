@@ -1,0 +1,45 @@
+{
+  "agent": "studio",
+  "day": "2026-12-04",
+  "startedAt": "2026-12-04T04:06:13Z",
+  "finishedAt": "2026-12-04T08:12:41Z",
+  "summary": "Made and shipped the Craze & Crash long video L-20261204-31, 'Segway Was Supposed to Replace the Car. What Happened?' (15:18, 148 doc beats, seven chapters), from Scout's high-priority Segway topic.",
+  "decision": "acted",
+  "why": "state --format long said video: 2 of 3 long videos made for upload week 2026-W49, backlog 0. The Segway topic was the first usable high-priority feed topic (1.38M-view reference, Company Man).",
+  "findings": [
+    {
+      "title": "Fact review passed on the third round",
+      "detail": "Round 1 failed 11 points: the 100,000 was an expectation, not a promise (now 'expected… as many as'); several quotes were in the narrator's voice (now on screen only); the 1.5% and Tony Ho came via CNN; Lisbon/Prague patrols were unsourced; Phillip Coates spelled right. Round 2 failed 4 (quote source, the USITC complainants, cut marks in the judgment, one 'promised'). 33 sourced facts; the 25 added during the run were appended to the feed topic with their URLs."
+    },
+    {
+      "title": "QA passed on the fourth round",
+      "detail": "Round 1: an empty desk frame, a near-black map, a wrong 'every Segway ever sold' label, a stamp over a figure, stamps over chapter cards, a split in the caption band, a 0.0% donut, wrapping chart labels, a made-up exact date. Rounds 2-3: the tally2 split and then stacked counts. All fixed; stills empty-frame gate fixed by putting photos under charts."
+    },
+    {
+      "title": "Commons video downloads hang here",
+      "detail": "Every commons:video fetch stalled for 5-15 minutes and never finished, so the film has no footage (photos, documents, headlines, charts, maps, montages); QA noted the photo-heavy mix. Raised to the owner."
+    },
+    {
+      "title": "Scene notes for the improver",
+      "detail": "The doc split layer draws its figures and subs at about 870-990 px on a 1080p long video, inside the caption band (QA rounds 1-2); bar-chart labels wrap to two lines into the captions. Both are in remotion/src/doc and are the improver's lane (longform backlog already has the split item)."
+    },
+    {
+      "title": "The video file is 1.1 GB",
+      "detail": "918 s rendered to 1.14 GB, pushed as 13 parts on media/L-20261204-31."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Long video L-20261204-31 shipped",
+      "detail": "Manifest, script, thumbnails (A 'ALL HYPE?' picked, B 'DEAD?', C 'PRICED OUT') and beat thumbnails committed to main; mp4 on media/L-20261204-31 for the release workflow.",
+      "branch": "main"
+    }
+  ],
+  "nextCheck": "2026-12-07",
+  "links": [
+    {
+      "label": "Video folder",
+      "url": "channels/business-documentaries-rise-and-fall-of/videos/L-20261204-31/"
+    }
+  ]
+}
