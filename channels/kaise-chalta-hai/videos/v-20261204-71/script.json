@@ -1,0 +1,859 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 51873,
+ "story": "why_shaped",
+ "shape": "versus",
+ "currency": "INR",
+ "style": {
+  "palette": "sky",
+  "genre": "acoustic",
+  "key": "G",
+  "bpm": 96,
+  "look": {
+   "stage": "city",
+   "header": "ribbon",
+   "holder": "phone",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "myth",
+ "cta": "Train or plane: what should we open up next?",
+ "feed_id": "2026-12-03-vande-bharat-no-engine",
+ "facts": [
+  {
+   "label": "Coaches in the original trainset",
+   "value": 16,
+   "unit": "count",
+   "as_of": "2026-01-16",
+   "source": "PIB",
+   "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jan/doc2026116759101.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Seconds to reach one hundred km/h (version 3.0), about",
+   "value": 52,
+   "unit": "count",
+   "as_of": "2026-01-16",
+   "source": "PIB",
+   "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jan/doc2026116759101.pdf",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "none",
+  "sec": 3.4,
+  "words": "No *engine*?",
+  "tag": "Vande Bharat",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "1lKEPhmeoXg",
+    "views": 293129,
+    "what": "the machine itself big in 3D with the power path drawn on it"
+   }
+  ],
+  "pattern": "the reference sells the drivetrain in 3D; ours shows the bare white nose of the Vande Bharat big beside a locomotive-hauled train, three words over it"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "बाकी ट्रेनों को इंजन खींचता है, वंदे भारत को कौन?",
+   "events": {
+    "ट्रेनों": {
+     "word": "ट्रेनों"
+    },
+    "इंजन": {
+     "word": "इंजन"
+    },
+    "खींचता": {
+     "word": "खींचता"
+    },
+    "वंदे": {
+     "word": "वंदे"
+    },
+    "कौन": {
+     "word": "कौन"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "two parallel broad-gauge tracks under overhead wires outside a city station on a bright morning: a red electric locomotive hauling brown coaches on the near track, the white-and-blue Vande Bharat gliding on the far one",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "इंजन",
+      "size": "medium"
+     },
+     {
+      "at": "वंदे",
+      "size": "medium"
+     },
+     {
+      "at": "कौन",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ट्रेनों",
+      "what": "both trains already roll toward the camera side by side, the red locomotive in front of its coaches"
+     },
+     {
+      "at": "इंजन",
+      "what": "the camera slides to the red locomotive at the head of its train, its pantograph on the wire"
+     },
+     {
+      "at": "खींचता",
+      "what": "the coupling behind the locomotive pulls taut and the coaches follow it"
+     },
+     {
+      "at": "वंदे",
+      "what": "the camera swings across to the Vande Bharat's white nose, nothing in front of it"
+     },
+     {
+      "at": "कौन",
+      "what": "close on the bare aerodynamic nose as it keeps coming, no engine pulling it"
+     }
+    ],
+    "things": [
+     "red electric locomotive",
+     "brown coaches",
+     "white-and-blue Vande Bharat",
+     "overhead wires",
+     "station buildings"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "clatter",
+     "at": "ट्रेनों"
+    }
+   ]
+  },
+  {
+   "id": "old",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "यहाँ आगे लगा एक इंजन, पूरी भारी ट्रेन को अकेले खींचता है।",
+   "events": {
+    "आगे": {
+     "word": "आगे"
+    },
+    "इंजन": {
+     "word": "इंजन"
+    },
+    "पूरी": {
+     "word": "पूरी"
+    },
+    "ट्रेन": {
+     "word": "ट्रेन"
+    },
+    "अकेले": {
+     "word": "अकेले"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Old",
+    "place": "beside the red locomotive's coupling at the head of the old train on the near track",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "पूरी",
+      "size": "wide"
+     },
+     {
+      "at": "अकेले",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "आगे",
+      "what": "cut to the red locomotive at the head of the old train, its side already half see-through"
+     },
+     {
+      "at": "इंजन",
+      "what": "the locomotive's side turns see-through: its traction motors spin over its six wheels"
+     },
+     {
+      "at": "पूरी",
+      "what": "the camera swings ahead of the train and looks back along the locomotive and its long line of coaches"
+     },
+     {
+      "at": "ट्रेन",
+      "what": "the couplings between the coaches pull taut one after another"
+     },
+     {
+      "at": "अकेले",
+      "what": "back on the locomotive: only its wheels turn with power, the coaches' wheels just roll"
+     }
+    ],
+    "things": [
+     "red locomotive cut open",
+     "traction motors over its wheels",
+     "coupling",
+     "long line of brown coaches"
+    ],
+    "shows": "the locomotive's motors turn only its own six wheels and the pull passes back through the couplings to the coaches, whose wheels just roll"
+   },
+   "sfx": [
+    {
+     "kind": "clink",
+     "at": "ट्रेन"
+    }
+   ]
+  },
+  {
+   "id": "weight",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "सारा ज़ोर बस इसके पहियों पर, तो रफ़्तार धीरे-धीरे बनती है।",
+   "events": {
+    "सारा": {
+     "word": "सारा"
+    },
+    "ज़ोर": {
+     "word": "ज़ोर"
+    },
+    "पहियों": {
+     "word": "पहियों"
+    },
+    "रफ़्तार": {
+     "word": "रफ़्तार"
+    },
+    "बनती": {
+     "word": "बनती"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Weight",
+    "place": "low at rail level beside the red locomotive's wheels on the near track",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "पहियों",
+      "size": "close"
+     },
+     {
+      "at": "बनती",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "सारा",
+      "what": "the camera drops to the locomotive's wheels on the rail"
+     },
+     {
+      "at": "ज़ोर",
+      "what": "the six powered wheels glow warm, the only driven wheels in the train"
+     },
+     {
+      "at": "पहियों",
+      "what": "close on one wheel straining on the rail, a few sparks at the contact"
+     },
+     {
+      "at": "रफ़्तार",
+      "what": "the camera pulls back: the whole heavy train creeps forward"
+     },
+     {
+      "at": "बनती",
+      "what": "a lineside speed board beside the track crawls past slowly"
+     }
+    ],
+    "things": [
+     "locomotive wheels lit warm",
+     "rail",
+     "sparks at the contact",
+     "heavy train creeping"
+    ],
+    "shows": "only the locomotive's six wheels glow and push on the rail while the long heavy train behind it gathers speed slowly"
+   },
+   "sfx": [
+    {
+     "kind": "creak",
+     "at": "पहियों"
+    }
+   ]
+  },
+  {
+   "id": "none",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "पर {fact1} डिब्बों की वंदे भारत में, इंजन वाला डिब्बा ही नहीं।",
+   "events": {
+    "पर": {
+     "word": "पर"
+    },
+    "डिब्बों": {
+     "word": "डिब्बों"
+    },
+    "वंदे": {
+     "word": "वंदे"
+    },
+    "इंजन": {
+     "word": "इंजन"
+    },
+    "डिब्बा": {
+     "word": "डिब्बा"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "None",
+    "place": "a long sunny station platform with a coach-position board, the white Vande Bharat standing along it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "डिब्बों",
+      "size": "medium"
+     },
+     {
+      "at": "डिब्बा",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पर",
+      "what": "cut to the platform: the white Vande Bharat stands along it, passengers walking by"
+     },
+     {
+      "at": "डिब्बों",
+      "what": "the coach-position board over the platform lights the coach count"
+     },
+     {
+      "at": "वंदे",
+      "what": "the camera flies along the train's side, coach after coach, all alike"
+     },
+     {
+      "at": "इंजन",
+      "what": "it reaches the front: a driver's cab and the nose, no separate engine coach"
+     },
+     {
+      "at": "डिब्बा",
+      "what": "the driver in the cab window raises a hand; nothing in front but rails"
+     }
+    ],
+    "things": [
+     "white Vande Bharat on the platform",
+     "coach-position board with the count",
+     "passengers",
+     "driver's cab at the nose"
+    ],
+    "fig": {
+     "coaches": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "डिब्बों"
+    }
+   ]
+  },
+  {
+   "id": "hide",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "तो इसकी ताकत छिपी कहाँ है? डिब्बों के फ़र्श के नीचे।",
+   "events": {
+    "ताकत": {
+     "word": "ताकत"
+    },
+    "छिपी": {
+     "word": "छिपी"
+    },
+    "कहाँ": {
+     "word": "कहाँ"
+    },
+    "डिब्बों": {
+     "word": "डिब्बों"
+    },
+    "फ़र्श": {
+     "word": "फ़र्श"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Hide",
+    "place": "down at the platform edge beside a Vande Bharat coach's underframe and bogie",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "डिब्बों",
+      "size": "medium"
+     },
+     {
+      "at": "फ़र्श",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ताकत",
+      "what": "the camera dips from the coach window toward the platform edge"
+     },
+     {
+      "at": "छिपी",
+      "what": "it slides under the coach's skirt toward the bogie"
+     },
+     {
+      "at": "कहाँ",
+      "what": "the coach floor turns see-through from above"
+     },
+     {
+      "at": "डिब्बों",
+      "what": "under the floor, boxes and cables appear along the underframe"
+     },
+     {
+      "at": "फ़र्श",
+      "what": "close on the bogie: a fat electric motor sits beside each axle"
+     }
+    ],
+    "things": [
+     "coach underframe",
+     "bogie",
+     "see-through coach floor",
+     "traction motors beside the axles"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "छिपी"
+    }
+   ]
+  },
+  {
+   "id": "motor",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "पहियों के पास लगी बिजली की मोटर, गियर से धुरा घुमाती है।",
+   "events": {
+    "पहियों": {
+     "word": "पहियों"
+    },
+    "बिजली": {
+     "word": "बिजली"
+    },
+    "मोटर": {
+     "word": "मोटर"
+    },
+    "गियर": {
+     "word": "गियर"
+    },
+    "घुमाती": {
+     "word": "घुमाती"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Motor",
+    "place": "inside the bogie of a Vande Bharat coach, cut open side-on at rail level",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "गियर",
+      "size": "extreme"
+     },
+     {
+      "at": "घुमाती",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पहियों",
+      "what": "the bogie's side frame turns to glass over its two wheelsets"
+     },
+     {
+      "at": "बिजली",
+      "what": "a blue spark of current runs down a cable into the motor"
+     },
+     {
+      "at": "मोटर",
+      "what": "the motor's rotor starts spinning inside its case"
+     },
+     {
+      "at": "गियर",
+      "what": "close on the small gear on the motor shaft turning the big gear on the axle"
+     },
+     {
+      "at": "घुमाती",
+      "what": "the axle and both wheels turn and the bogie rolls along the rail"
+     }
+    ],
+    "things": [
+     "bogie cut open",
+     "traction motor with spinning rotor",
+     "small pinion gear",
+     "big axle gear",
+     "wheelset"
+    ],
+    "shows": "current runs into the motor, its rotor spins a small gear, the small gear turns the big gear on the axle, and the wheels roll along the rail"
+   },
+   "sfx": [
+    {
+     "kind": "clink",
+     "at": "गियर"
+    }
+   ]
+  },
+  {
+   "id": "wire",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "ऊपर तार से बिजली आती है, और कई डिब्बों के पहिये साथ धकेलते हैं।",
+   "events": {
+    "ऊपर": {
+     "word": "ऊपर"
+    },
+    "तार": {
+     "word": "तार"
+    },
+    "बिजली": {
+     "word": "बिजली"
+    },
+    "कई": {
+     "word": "कई"
+    },
+    "धकेलते": {
+     "word": "धकेलते"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Wire",
+    "place": "side-on beside the whole Vande Bharat leaving the station on an open line between green fields, its skin see-through",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "तार",
+      "size": "medium"
+     },
+     {
+      "at": "धकेलते",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ऊपर",
+      "what": "wide and side-on, the Vande Bharat pulls away along the open line"
+     },
+     {
+      "at": "तार",
+      "what": "the camera rises to the pantograph pressing on the overhead wire, a spark at the contact"
+     },
+     {
+      "at": "बिजली",
+      "what": "blue current runs down from the pantograph into the train"
+     },
+     {
+      "at": "कई",
+      "what": "the current spreads along the floor and lights the motors under many coaches, one after another"
+     },
+     {
+      "at": "धकेलते",
+      "what": "wheels all along the train turn together and it surges forward"
+     }
+    ],
+    "things": [
+     "Vande Bharat see-through along its length",
+     "pantograph on the overhead wire",
+     "current flowing to motors under many coaches",
+     "green fields"
+    ],
+    "shows": "current comes down from the pantograph, spreads along the train and lights the motors under many coaches, and their wheels all push at once"
+   },
+   "sfx": [
+    {
+     "kind": "pop",
+     "at": "तार"
+    },
+    {
+     "kind": "swell",
+     "at": "धकेलते"
+    }
+   ]
+  },
+  {
+   "id": "fast",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "इसलिए नई वंदे भारत, लगभग {fact2} सेकंड में सौ की रफ़्तार पकड़ती है।",
+   "events": {
+    "इसलिए": {
+     "word": "इसलिए"
+    },
+    "नई": {
+     "word": "नई"
+    },
+    "लगभग": {
+     "word": "लगभग"
+    },
+    "सेकंड": {
+     "word": "सेकंड"
+    },
+    "पकड़ती": {
+     "word": "पकड़ती"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Fast",
+    "place": "inside the Vande Bharat's driver's cab looking out at the track ahead, the speed display on the desk",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "सेकंड",
+      "size": "close"
+     },
+     {
+      "at": "पकड़ती",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "इसलिए",
+      "what": "the camera moves in behind the driver as he pushes the power lever"
+     },
+     {
+      "at": "नई",
+      "what": "the track and wires rush toward the windscreen faster"
+     },
+     {
+      "at": "लगभग",
+      "what": "the speed dial on the desk sweeps up"
+     },
+     {
+      "at": "सेकंड",
+      "what": "close on the desk screen as the seconds figure lights"
+     },
+     {
+      "at": "पकड़ती",
+      "what": "outside again, the train flashes past the camera at speed"
+     }
+    ],
+    "things": [
+     "driver's cab",
+     "power lever",
+     "speed dial",
+     "desk screen with the seconds",
+     "track rushing ahead"
+    ],
+    "fig": {
+     "secs": "{fact2}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "rush",
+     "at": "पकड़ती"
+    }
+   ]
+  },
+  {
+   "id": "brake",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "और ब्रेक लगते ही यही मोटरें बिजली बनाकर, वापस तार में भेजती हैं।",
+   "events": {
+    "ब्रेक": {
+     "word": "ब्रेक"
+    },
+    "मोटरें": {
+     "word": "मोटरें"
+    },
+    "बिजली": {
+     "word": "बिजली"
+    },
+    "वापस": {
+     "word": "वापस"
+    },
+    "तार": {
+     "word": "तार"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Brake",
+    "place": "the Vande Bharat slowing into the city station, its skin see-through along its length",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "मोटरें",
+      "size": "close"
+     },
+     {
+      "at": "तार",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ब्रेक",
+      "what": "the train slows toward the platform, the driver pulls the lever back"
+     },
+     {
+      "at": "मोटरें",
+      "what": "close on a bogie: the turning wheels now spin the motor"
+     },
+     {
+      "at": "बिजली",
+      "what": "the motor glows orange as it makes current"
+     },
+     {
+      "at": "वापस",
+      "what": "orange current runs up from the motors along the train"
+     },
+     {
+      "at": "तार",
+      "what": "it climbs the pantograph and flows away along the overhead wire"
+     }
+    ],
+    "things": [
+     "Vande Bharat braking at the station",
+     "wheels turning the motors",
+     "current running back up",
+     "pantograph and overhead wire"
+    ],
+    "shows": "as the train slows, its turning wheels spin the motors, the motors glow and send orange current up through the pantograph back into the overhead wire"
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "वापस"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "इसीलिए इसके आगे, सिर्फ़ ड्राइवर का केबिन है, जबकि",
+   "events": {
+    "इसीलिए": {
+     "word": "इसीलिए"
+    },
+    "आगे": {
+     "word": "आगे"
+    },
+    "ड्राइवर": {
+     "word": "ड्राइवर"
+    },
+    "केबिन": {
+     "word": "केबिन"
+    },
+    "जबकि": {
+     "word": "जबकि"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": [
+     "at the Vande Bharat's nose at the platform end",
+     "back outside the station on the two parallel tracks, the first frame's view"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "केबिन",
+      "size": "medium"
+     },
+     {
+      "at": "जबकि",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "इसीलिए",
+      "what": "close on the Vande Bharat's nose easing out of the station"
+     },
+     {
+      "at": "आगे",
+      "what": "the camera glides along the nose, no engine in front"
+     },
+     {
+      "at": "ड्राइवर",
+      "what": "the driver in the cab window"
+     },
+     {
+      "at": "केबिन",
+      "what": "the camera pulls back from the cab"
+     },
+     {
+      "at": "जबकि",
+      "what": "it rises to the first frame's view: the red locomotive hauling its coaches on the near track beside it"
+     }
+    ],
+    "things": [
+     "Vande Bharat nose",
+     "driver's cab",
+     "red locomotive on the near track",
+     "two parallel tracks"
+    ]
+   }
+  }
+ ],
+ "narrator": "hm_omega"
+}
