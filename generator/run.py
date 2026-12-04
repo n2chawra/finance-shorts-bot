@@ -832,8 +832,8 @@ def ship(vid: str, commit: bool = False, release: bool = False, root: Path = ROO
     plan, script, report = _read(d / "plan.json"), _read(d / "script.json"), _read(d / "render.json")
     plan = numbers.fill_plan(plan, script)     # {placeholders} in the title and description become Python's figures
     # real photos (CC BY/BY-SA), licensed footage, photos and filings are credited, fitted to YouTube's 5000 bytes
-    base = plan["description"]
     lines = images.credit_lines(script, vid, root) + media_credit_lines(script, vid, root)
+    base = credits.fix_sources(plan["description"], script.get("facts"), credited=bool(lines))   # the Sources line from the facts
     plan["description"] = credits.fit(base, list(dict.fromkeys(lines)))
     steps = json.loads((d / "run.json").read_text(encoding="utf-8"))
     checks = _latest_checks(steps)
