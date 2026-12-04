@@ -562,3 +562,48 @@ export const Graticule: React.FC<{ step?: number; k?: number; color?: string; wi
     </g>
   );
 };
+
+/** The names of the countries whose middle lies in a box of longitudes and latitudes (for `Drift`: a plate's countries). */
+export function countriesIn(lon: [number, number], lat: [number, number], detail: "110m" | "50m" = "110m"): string[] {
+  return countries(detail).filter((c) => {
+    const [x, y] = geoCentroid(c);
+    return x >= lon[0] && x <= lon[1] && y >= lat[0] && y <= lat[1];
+  }).map((c) => c.properties.name);
+}
+
+/**
+ * A plate: several countries turned together over the globe (2026-12-04, v-20261204-12, Pangaea): one shared rotation
+ * carries the point `from` along the great circle to `to` as `k` goes 0 → 1, so the countries keep their places on the
+ * plate while it moves; drawn by the map's projection with an ink coast and a painted shadow. Hide the same names on
+ * the `WorldMap` (`hide`) so they don't show twice. `fill` (or `fills` per name) colours them; `edge` draws a glowing
+ * rim (0..1) round each country, for a plate on the move.
+ */
+export const Drift: React.FC<{ names: string[]; from: [number, number]; to: [number, number]; k?: number; fill?: string; fills?: Record<string, string>; edge?: number; edgeColor?: string; detail?: "110m" | "50m" }> = ({
+  names, from, to, k = 1, fill = "#e3b56f", fills = {}, edge = 0, edgeColor = "#ffd84a", detail = "110m",
+}) => {
+  const { proj } = useMap();
+  const t = Math.max(0, Math.min(1, k));
+  const here = geoInterpolate(from, to)(t) as [number, number];
+  const rFrom = geoRotation([-from[0], -from[1]]);
+  const rHere = geoRotation([-here[0], -here[1]]);
+  const pathOf = geoPath(proj);
+  const set = new Set(names.map((n) => n.toLowerCase()));
+  const list = countries(detail).filter((c) => set.has(c.properties.name.toLowerCase()));
+  const ds = list.map((c) => ({
+    name: c.properties.name,
+    d: pathOf({ type: "Feature", properties: {}, geometry: mapCoords(c.geometry, (p) => rHere.invert(rFrom(p)) as [number, number]) } as Feature<Geometry>) ?? undefined,
+  }));
+  return (
+    <g>
+      {ds.map(({ name, d }) => <path key={`s${name}`} d={d} fill={INK} opacity={0.28} transform="translate(7,9)" />)}
+      {ds.map(({ name, d }) => <path key={name} d={d} fill={fills[name] ?? fill} stroke={INK} strokeWidth={STROKE * 0.6} strokeLinejoin="round" />)}
+      {edge > 0 ? ds.map(({ name, d }) => <path key={`e${name}`} d={d} fill="none" stroke={edgeColor} strokeWidth={STROKE * 1.4} opacity={Math.min(1, edge) * 0.8} strokeLinejoin="round" />) : null}
+    </g>
+  );
+};
+
+/** Where a point riding on a `Drift` plate (same `from`, `to`, `k`) ends up, [lon, lat]: a pin or label that moves with the plate. */
+export function driftPoint(p: [number, number], from: [number, number], to: [number, number], k: number): [number, number] {
+  const here = geoInterpolate(from, to)(Math.max(0, Math.min(1, k))) as [number, number];
+  return geoRotation([-here[0], -here[1]]).invert(geoRotation([-from[0], -from[1]])(p)) as [number, number];
+}
