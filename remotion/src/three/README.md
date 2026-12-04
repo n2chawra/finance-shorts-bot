@@ -252,3 +252,9 @@ scale tools, overlays, look morph). Still open:
    `punch`, `EngineAir` (round dots through the engine: a wide cold bypass stream and a thin core stream that turns amber past the
    fire, `ratio` cold dots per core dot), `PushArrow3D`, `WideBody` (a wide-body's fuselage and swept wing with a folding tip),
    `ScaleCar`, `GroundWorker` (a hi-vis worker for scale). Illustrations, not to scale.
+8j. **Locks** — `Locks.tsx` (2026-12-04, for v-20261204-22): `LockFlight` (a canal lock flight: `n` chambers stepping up along +x,
+   `LOCK` dims, chamber i's water between i*H and (i+1)*H by `levels[i]`, the sea before x = 0 and the lake past the last chamber,
+   `gates[g]` swings miter gates, `flow[i]` drops water dots through the culvert under chamber i and up its floor ports, `culvert[i]`
+   lights it, `open` cuts the near wall and ground away; terraced ground with seeded trees), `WaterBox` (water with a glossy surface
+   and glints), `MiterGate`, `culvertDots`, `SaveBasins` (three terraced water-saving basins with pipes, `levels`, `flow`) and
+   `JungleHills`. Illustrations, not to scale.
