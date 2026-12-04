@@ -244,3 +244,11 @@ scale tools, overlays, look morph). Still open:
    sphere, drawn on by `u` with a bright head), `Kite` (diamond kite with a fluttering tail; `t`, `tug`), `SagWire` (a
    sagging wire with an optional travelling bead), `MastRing` (a ring of timber masts with a fan of wires), `SparkGap`
    (brass balls, a jittering spark on `fire`), `Earpiece` (an old telephone receiver), `Hut`. Illustrations, not to scale.
+8i. **Turbofan** — `Turbofan.tsx` (2026-12-04, for v-20261204-21): `Turbofan` (a high-bypass jet engine, GE9X-like proportions, fan
+   face at x = 0, flow toward +x, fan radius 1: nacelle with intake lip, spinner, `blades` swept fan blades turned by `spin`, `blur`
+   to a disc, the core casing, and inside it a shaft, eight compressor rows, a combustor ring with flames and four turbine rows;
+   `open` / `openCore` cut the near half away, `fan`, `squeeze`, `fire`, `turbine`, `shaft` light each part, `glass` x-rays the
+   skin, `pylon` a strut up to a wing, `hit` frames punch it on a word), `FAN` (the shared proportions), `coreR(x)`, `BladeRow`,
+   `punch`, `EngineAir` (round dots through the engine: a wide cold bypass stream and a thin core stream that turns amber past the
+   fire, `ratio` cold dots per core dot), `PushArrow3D`, `WideBody` (a wide-body's fuselage and swept wing with a folding tip),
+   `ScaleCar`, `GroundWorker` (a hi-vis worker for scale). Illustrations, not to scale.
