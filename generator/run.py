@@ -40,7 +40,7 @@ from renderer.timeline.build import CAST_VOICES, NARRATOR_VOICES, check_script, 
 from . import credits, editor, experiments, failures, feedback, formats, history, images, looks, numbers, reach, shapes, story, topics, variety
 from .numbers import number_check
 from .settings import ROOT, load as load_settings
-from . import channels, crosschannel, pack, planrules, promo, saturation
+from . import channels, crosschannel, pack, planrules, promo, saturation, topicfit
 from .channels import cpath
 
 CHECKERS = ("number_check", "fact_review", "qa_review")
@@ -421,7 +421,16 @@ def check_plan(vid: str, root: Path = ROOT) -> list[str]:
         # a Short has no end card any more, so the description always carries the channel's disclaimer
         if ch["disclaimer"] not in plan["description"]:
             problems.append(f"description must include the disclaimer: {ch['disclaimer']}")
-    log_step(vid, "planner", not problems, problems or ["Plan passes the variety rules."], root)
+    # topic fit (owner, 2026-12-04: "this should not be hard check"): notes only, logged and printed, never a failure
+    notes: list[str] = []
+    if not missing and plan_format(plan) == "short":
+        try:
+            notes = topicfit.plan_notes(plan, history.of_format(history.load(root), "short"), root)
+        except Exception as e:   # advice must never stop a run
+            notes = [f"note: topic fit unavailable: {e}"]
+        for n in notes:
+            print(n)
+    log_step(vid, "planner", not problems, (problems or ["Plan passes the variety rules."]) + notes, root)
     return problems
 
 

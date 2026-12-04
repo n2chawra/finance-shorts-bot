@@ -162,7 +162,11 @@ def context(entries: list[dict], root: Path = ROOT) -> dict:
     measured = [(v["id"], _views48(v), v.get("stayed") if isinstance(v.get("stayed"), (int, float)) else None) for v in vids]
     from . import saturation
     crowds = {e["id"]: saturation.group(e.get("crowd")) for e in entries if e.get("id")}
+    from . import topicfit
+    shorts = [e for e in entries if e.get("format", "short") == "short"]
     return {"recent": recent,
+            # what a topic is about (owner, 2026-12-04; generator/topicfit.py): facet values vs our stayed to watch
+            "fit": topicfit.model(shorts, root),
             # crowded stories, weighed against our own views (owner, 2026-12-03; generator/saturation.py)
             "crowd": saturation.load(root),
             "our_median": {f: saturation.our_median(root, f) for f in ("short", "long")},
@@ -251,6 +255,10 @@ def score_parts(topic: dict, today: str, ctx: dict | None = None) -> dict[str, f
         parts["explore"] = EXPLORE.get(told, OVERUSED[1] if told >= OVERUSED[0] else 0.0)
     if ctx and (c := (ctx.get("categories") or {}).get(topic.get("category") or "")):
         parts["ours_category"] = own_part(c, CATEGORY_WEIGHT)
+    # what the topic is about: its place, scale, fame and map change against our own viewers (generator/topicfit.py)
+    if ctx and ctx.get("fit") and topic.get("format", "short") != "long" and topic.get("facets"):
+        from . import topicfit
+        parts["fit"] = topicfit.part(topic.get("facets"), ctx["fit"])[0]
     # how many others told this story lately, against how their copies do next to ours (generator/saturation.py);
     # a proven event opportunity is exempt: there, many recent videos are the demand
     if ctx and "crowd" in ctx and not is_urgent(topic, today):
@@ -480,13 +488,15 @@ def for_state(entries: list[dict], today: str, blocked: list[str], allowed: list
     # usable topics first, so blocked ones never push them past the SHOWN cut
     shown = [t for t in open_ if t in usable][:SHOWN]
     shown += [t for t in open_ if t not in usable][:SHOWN - len(shown)]
-    from . import saturation
+    from . import saturation, topicfit
     crowd = saturation.load(root)
     keys = ("id", "title", "category", "kind", "priority", "templates", "angle", "why_now", "facts", "verify",
             "expires", "format", "outline", "sources", "reach", "reach_reason", "stories", "currency", "demand", "hook", "maths",
             "from_short", "pin", "opportunity")   # a long topic names the Short it expands (Scout, 2026-11-05)
     return {
         "topics": [{**{k: t.get(k) for k in keys}, "score": score(t, today, ctx), "why_score": score_parts(t, today, ctx),
+                    "facets": t.get("facets"), "why_fit": topicfit.part(t.get("facets"), ctx.get("fit"))[1] or None,
+                    "looks_like": topicfit.look_alikes(t, ctx.get("fit")) or None,
                     "found": t.get("found"), "usable_now": t in usable,
                     "saturation": {k: crowd[t["id"]].get(k) for k in ("recent7", "recent30", "median30", "top30", "breakouts30", "checkedAt")} if t["id"] in crowd else None, "blocked_by": blocked_reason(t, today, fmt, root), "event_problems": event_problems(t, today) or None} for t in shown],
         "open_total": len(open_),
@@ -498,6 +508,8 @@ def for_state(entries: list[dict], today: str, blocked: list[str], allowed: list
                        f"{saturation.ANGLE_BURST}+ copies this week sets topic.angle_vs_crowd: what ours shows that theirs don't."),
         # our own results (owner, 2026-11-27): which of our stories and categories got views and kept viewers
         "own_results": own_summary(ctx),
+        # what in a topic keeps our viewers (owner, 2026-12-04): facet values winning and losing, daily
+        "topic_fit": topicfit.summary(ctx["fit"]) if ctx.get("fit") else None,
     }
 
 

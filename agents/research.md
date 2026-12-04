@@ -210,6 +210,13 @@ removes it:
  "verify": ["claims the fact reviewer must confirm"], "sources": ["https://…"],
  "found": "<DAY>", "expires": "YYYY-MM-DD", "status": "new"}
 ```
+- **Facets** (the geography channel, owner 2026-12-04): every Shorts topic also carries `"facets"` as in
+  `generator/facets.py` — `places` (main named places, most important first), `region`, `scale`, `fame`
+  with `fame_views` (places[0]'s average monthly English Wikipedia pageviews over 12 months, from
+  wikimedia.org's pageviews API), `change` (what happens on the map), `stakes`, `era`, `anglo`. The topic
+  score's `fit` part learns from them daily (`generator/topicfit.py`, `analysis/topic-fit.json`): look at
+  `topic_feed.topic_fit` before searching and favour winning values; for a losing one, find the angle that
+  anchors it to a famous place or a bigger map change.
 - **Always the latest release** (2026-11-05: Costco's FY2025 fees sat in the feed after FY2026 was out,
   and the fact reviewer failed the Short twice). Before adding a company's or a country's figure, search
   for a newer annual or quarterly release and use that one. **Every night, re-check the feed's facts whose

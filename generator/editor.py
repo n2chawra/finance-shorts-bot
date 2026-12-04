@@ -14,6 +14,7 @@ The parts (each shown, so the editor can disagree with a reason):
   quality   motion score, craft problems and how many retries the checks needed
   length    inside the settings' range
   fresh     trending topics before they expire; older videos lose a little
+  topic_fit what the topic is about (place, scale, fame, map change) against our viewers (generator/topicfit.py)
 """
 from __future__ import annotations
 
@@ -22,7 +23,7 @@ import math
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import feedback, formats, history
+from . import feedback, formats, history, topicfit
 from .settings import ROOT, load as load_settings
 from .channels import cpath, rel
 
@@ -63,7 +64,8 @@ def _attribute_scores(root: Path, fmt: str) -> dict[str, float]:
     return out
 
 
-def score(vid: str, root: Path = ROOT, attrs: dict | None = None, taste: dict | None = None, now: datetime | None = None) -> dict:
+def score(vid: str, root: Path = ROOT, attrs: dict | None = None, taste: dict | None = None, now: datetime | None = None,
+          fit: dict | None = None) -> dict:
     """A ready video's predicted score out of 10 and the parts it is made of."""
     d = cpath(root, "videos") / vid
     plan = _read(d / "plan.json") or {}
@@ -81,6 +83,13 @@ def score(vid: str, root: Path = ROOT, attrs: dict | None = None, taste: dict | 
     tier = formats.tiers(root, fmt).get(story or "")
     parts["tier"] = {"core": 1.5, "low": -1.5}.get(tier or "", 0.0)
     parts["ours"] = round(sum(attrs.get(k, 0.0) for k in (f"story:{story}", f"shape:{shape}", f"hookStyle:{hook_style}")) * 0.6, 2)
+    # what the topic is about against our own viewers (generator/topicfit.py, owner 2026-12-04)
+    if fmt == "short":
+        try:
+            fit = fit if fit is not None else topicfit.model(history.of_format(history.load(root), "short"), root)
+            parts["topic_fit"] = topicfit.part((plan.get("topic") or {}).get("facets"), fit)[0]
+        except Exception:   # the editor still ranks without it
+            parts["topic_fit"] = 0.0
     parts["taste"] = round(max(-1.5, min(1.5, 0.5 * sum(taste.get(k, 0.0) for k in (f"story:{story}", f"shape:{shape}")))), 2)
     lively = (render.get("liveliness") or {}).get("median")
     craft = len(render.get("craft_problems") or []) + len(render.get("layout_problems") or [])
@@ -107,5 +116,11 @@ def rank(root: Path = ROOT, fmt: str = "short", ids: list[str] | None = None) ->
     ids = ready_ids(root, fmt) if ids is None else ids
     fmt_ = "long" if fmt == "long" else "short"
     attrs, taste = _attribute_scores(root, fmt_), feedback.taste_of(root)
-    rows = [score(i, root, attrs, taste) for i in ids if (cpath(root, "videos") / i).is_dir()]
+    fit = None
+    if fmt_ == "short":
+        try:
+            fit = topicfit.model(history.of_format(history.load(root), "short"), root)
+        except Exception:
+            fit = None
+    rows = [score(i, root, attrs, taste, fit=fit) for i in ids if (cpath(root, "videos") / i).is_dir()]
     return sorted(rows, key=lambda r: -r["score"])

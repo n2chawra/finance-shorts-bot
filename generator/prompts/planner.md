@@ -251,6 +251,17 @@ the map the answer is (a border, a route, a shape, a distance, where a place sit
 topic's own `map_answer` when it has one). If the answer is a machine, a law, a habit or a cut-away, pick
 another topic: check-plan fails it (`generator/planrules.py`).
 
+**Topic fit** (the geography channel, owner 2026-12-04: "not just the category but what is in the topic").
+Feed topics carry `facets` (`generator/facets.py`: the place's region, scale and fame, what happens on the map,
+who it affects, when, whether it touches the US/UK/Canada/Australia). Every day `generator/topicfit.py` learns
+what each facet value does to our stayed to watch and % viewed; `topic_feed.topic_fit` lists the values
+winning and losing, each topic's `why_score.fit` and `why_fit` show its part, and `looks_like` names our most
+similar Shorts with their stayed to watch. Between topics of similar score, take the one whose look-alikes kept
+more viewers. A topic with a losing value (so far: small, obscure places) can still be made: anchor it to a
+famous place or a bigger map change (Iquitos told on the South America map beside the Alaska–Argentina road)
+and set its facets to what the video now is. Copy the feed topic's `facets` into `topic.facets` (adjusted when
+you reframe it); check-plan only notes a missing or losing facet, it never fails the plan.
+
 Categories in use: `compounding`, `investing`, `index_funds`, `retirement`, `credit_card`, `debt`,
 `mortgage`, `loans`, `inflation`, `interest_rates`, `savings`, `emergency_fund`, `budgeting`,
 `spending`, `subscriptions`, `tax`, `insurance`, `housing`, `gold`, `salary`, `car`, `business`, `wealth`; India stories also `sip`, `fd`,
