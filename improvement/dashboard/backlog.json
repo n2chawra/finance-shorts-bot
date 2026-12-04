@@ -1074,6 +1074,29 @@
         "apps/dashboard/src/app/videos/page.tsx": "2026-12-03",
         "apps/dashboard/e2e/smoke.spec.ts": "2026-12-03"
       }
+    },
+    {
+      "id": "overview-scorecard-labels-cut",
+      "kind": "bug",
+      "title": "Overview: scorecard tile labels cut off on a phone",
+      "detail": "On a phone the Overview's Daily scorecard tiles truncated two metric names to 'Lost on the secon…' and 'Still watching at th…'. The labels now wrap to a second line; smoke test added.",
+      "page": "overview",
+      "found": "2026-12-04",
+      "status": "done",
+      "done": "2026-12-04",
+      "lastTouched": {
+        "apps/dashboard/src/components/scorecard.tsx": "2026-12-04",
+        "apps/dashboard/e2e/smoke.spec.ts": "2026-12-04"
+      }
+    },
+    {
+      "id": "overview-scorecard-tile-bars",
+      "kind": "idea",
+      "title": "Overview: show the last Shorts as tiny bars in each scorecard tile",
+      "detail": "KPI card guides (saasui.design KPI card patterns; Tabular Editor KPI card guide, 2026) pair the number with its shape: a median alone hides whether one Short pulled it or all did. The Scorecard page already draws one coloured bar per Short; reusing that row under each Overview tile's gauge would show it at a glance on the page the owner opens twice a day.",
+      "page": "overview",
+      "found": "2026-12-04",
+      "status": "open"
     }
   ]
 }

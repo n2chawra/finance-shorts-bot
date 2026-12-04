@@ -142,10 +142,11 @@ export function ScorecardStrip({ data }: { data: Scorecard }) {
           const value = s.now.medians[m.key];
           const band = bandOf(m, value);
           return (
-            <Link key={m.key} href="/scorecard" className="hover-raise group rounded-xl border border-ring bg-surface-2 p-3.5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="truncate text-[12.5px] font-medium text-ink2">{m.label}</span>
-                <span aria-hidden className={`size-2 shrink-0 rounded-full ${band ? BAND_DOT[band] : "bg-ring-strong"}`} />
+            <Link key={m.key} href="/scorecard" data-testid="scorecard-strip-tile" className="hover-raise group rounded-xl border border-ring bg-surface-2 p-3.5">
+              <div className="flex items-start justify-between gap-2">
+                {/* wraps on a phone rather than cutting "Lost on the second line" to "Lost on the secon…" */}
+                <span data-testid="scorecard-strip-label" className="min-w-0 text-[12.5px] font-medium leading-snug text-ink2">{m.label}</span>
+                <span aria-hidden className={`mt-1.5 size-2 shrink-0 rounded-full ${band ? BAND_DOT[band] : "bg-ring-strong"}`} />
               </div>
               <div className="mt-2 flex items-baseline justify-between gap-2">
                 <span className="text-[24px] font-semibold leading-none tracking-[-0.02em] tabular-nums">{value == null ? <span className="text-muted">—</span> : m.format(value)}</span>
