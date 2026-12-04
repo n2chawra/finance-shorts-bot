@@ -35,3 +35,5 @@ export * from "./Radio";
 export * from "./Battery";
 export * from "./Turbofan";
 export * from "./Locks";
+export * from "./Assembly";
+export * from "./Metaphor";
