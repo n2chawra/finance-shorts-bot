@@ -25,6 +25,18 @@ const BACKLOG = cpath(ROOT, "improvement", "cycle", "backlog.json");
 /** Tried in order; from the 13 Nov 2026 tests: 3.6 Flash answered every request, the newer ones were busy or had no free quota. */
 const MODELS = ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.7-flash", "gemini-3.8-flash"];
 const PER_RUN = 4;
+/** Stop starting new studies after this long, so a busy Gemini can't run the job past its 40-minute limit. */
+const RUN_BUDGET_MS = 25 * 60_000;
+/** A study Gemini was too busy for goes back in the queue; after this many busy runs (about a day) it fails. */
+const MAX_BUSY_RUNS = 12;
+/** Earlier runs failed busy studies for good (1 Dec 2026); those are picked up again. */
+const BUSY_FAILURE = "high demand";
+
+/** How many runs Gemini has already been too busy for this study, from the reason kept on it. */
+export function busyRuns(error: string | null): number {
+  const m = /busy \(high demand\) on (\d+) runs?/.exec(error ?? "");
+  return m ? Number(m[1]) : error?.includes(BUSY_FAILURE) ? 1 : 0;
+}
 
 const readJson = <T>(file: string, fallback: T): T => (existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as T) : fallback);
 const writeJson = (file: string, data: unknown) => { mkdirSync(path.dirname(file), { recursive: true }); writeFileSync(file, JSON.stringify(data, null, 2) + "\n"); };
@@ -88,12 +100,14 @@ async function main() {
     const stuck = new Date(Date.now() - 45 * 60_000);
     const todo = await prisma.study.findMany({
       // a study for a channel being deleted is left alone: delete-channel.yml removes it with the channel
-      where: { OR: [{ status: "queued" }, { status: "watching", createdAt: { lt: stuck } }], forChannel: { status: { in: ["active", "paused", "setup", "review"] } } },
+      where: { OR: [{ status: "queued" }, { status: "watching", createdAt: { lt: stuck } }, { status: "failed", error: { contains: BUSY_FAILURE } }], forChannel: { status: { in: ["active", "paused", "setup", "review"] } } },
       include: { video: { select: { id: true, title: true, format: true, upload: { select: { youtubeId: true } } } } },
       orderBy: { createdAt: "asc" }, take: PER_RUN,
     });
     console.log(`${todo.length} studies waiting`);
+    const started = Date.now();
     for (const s of todo) {
+      if (Date.now() - started > RUN_BUDGET_MS) { console.log("run time used up: the rest wait for the next run"); break; }
       await prisma.study.update({ where: { id: s.id }, data: { status: "watching", error: null } });
       try {
         const theirs = await sheetOf(key, s.youtubeId, false);
@@ -120,11 +134,16 @@ async function main() {
         console.log(`${s.id}: learned (${applied.writer.length} for the writer${applied.challenger ? `, test ${applied.challenger.id}` : ""})`);
       } catch (e) {
         const quota = e instanceof GeminiUnavailable && e.quota;
-        const why = quota ? "Gemini's free daily quota is used up; it tries again at the next run" : `Gemini couldn't watch it: ${String(e).split("\n").slice(0, 2).join(" ").slice(0, 300)}`;
-        // out of quota: back in the queue for the next run; anything else: failed, with the reason on the page
-        await prisma.study.update({ where: { id: s.id }, data: { status: quota ? "queued" : "failed", error: why } });
+        const busy = e instanceof GeminiUnavailable && e.busy;
+        const tries = busyRuns(s.error) + 1;
+        const retry = quota || (busy && tries < MAX_BUSY_RUNS);
+        const why = quota ? "Gemini's free daily quota is used up; it tries again at the next run"
+          : busy ? `Gemini was busy (${BUSY_FAILURE}) on ${tries} run${tries === 1 ? "" : "s"}${retry ? "; it tries again at the next run" : ", so it gave up: add the link again later"}`
+          : `Gemini couldn't watch it: ${String(e).split("\n").slice(0, 2).join(" ").slice(0, 300)}`;
+        // out of quota or busy: back in the queue for the next run; anything else: failed, with the reason on the page
+        await prisma.study.update({ where: { id: s.id }, data: { status: retry ? "queued" : "failed", error: why } });
         console.error(`${s.id}: ${why}`);
-        if (quota) break;
+        if (quota || busy) break;   // Gemini is out or busy for everyone: the rest wait for the next run
       }
     }
     const reports = existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith(".json")).map((f) => readJson<{ writtenAt: string; title: string | null; channel: string | null; writer?: string[] }>(path.join(DIR, f), { writtenAt: "", title: null, channel: null })) : [];

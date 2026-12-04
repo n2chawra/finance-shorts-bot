@@ -3,7 +3,7 @@ import test from "node:test";
 
 import { GeminiUnavailable, generate, parseJson } from "../lib/gemini.ts";
 import { cleanSheet, gapReport, measures } from "../lib/sheets.ts";
-import { studiedMarkdown, whatToApply } from "../study.ts";
+import { busyRuns, studiedMarkdown, whatToApply } from "../study.ts";
 
 /** A fast one: a figure in frame 0, a new picture every 1.5 s, a character throughout. */
 function fast(): unknown {
@@ -91,6 +91,36 @@ test("gemini falls through a busy model and one without free quota", async () =>
 });
 
 test("when every model is out of free quota it stops instead of paying", async () => {
-  await assert.rejects(generate([{ text: "hi" }], { key: "k", models: ["a", "b"], sleep: async () => {}, fetchImpl: (async () => new Response("quota", { status: 429 })) as typeof fetch }),
-    (e: unknown) => e instanceof GeminiUnavailable && e.quota);
+  await assert.rejects(generate([{ text: "hi" }], { key: "k", models: ["a", "b"], sleep: async () => {}, fetchImpl: (async () => new Response('{"quotaId":"GenerateRequestsPerDayPerProjectPerModel-FreeTier"}', { status: 429 })) as typeof fetch }),
+    (e: unknown) => e instanceof GeminiUnavailable && e.quota && !e.busy);
+});
+
+test("when every model stays busy it tries whole rounds again, then says busy (not failed)", async () => {
+  let calls = 0;
+  const waits: number[] = [];
+  await assert.rejects(generate([{ text: "hi" }], { key: "k", models: ["a", "b"], busyTries: 2, rounds: 3, random: () => 0.5,
+    sleep: async (ms) => { waits.push(ms); }, fetchImpl: (async () => { calls++; return new Response("high demand", { status: 503 }); }) as typeof fetch }),
+    (e: unknown) => e instanceof GeminiUnavailable && e.busy && !e.quota);
+  assert.equal(calls, 2 * 2 * 3);
+  assert.ok(waits.includes(90_000) && waits.includes(180_000));
+});
+
+test("a busy spell that passes is waited out with growing waits", async () => {
+  const replies = [new Response("busy", { status: 503 }), new Response("busy", { status: 503 }), new Response('{"retryDelay":"7s"}', { status: 429 }),
+    Response.json({ candidates: [{ content: { parts: [{ text: "{}" }] } }] })];
+  const waits: number[] = [];
+  const r = await generate([{ text: "hi" }], { key: "k", models: ["a"], random: () => 0.5, sleep: async (ms) => { waits.push(ms); }, fetchImpl: (async () => replies.shift()!) as typeof fetch });
+  assert.equal(r.model, "a");
+  assert.deepEqual(waits, [10_000, 20_000, 7_000]);
+});
+
+test("a bad request is not called busy", async () => {
+  await assert.rejects(generate([{ text: "hi" }], { key: "k", models: ["a"], sleep: async () => {}, fetchImpl: (async () => new Response("bad", { status: 400 })) as typeof fetch }),
+    (e: unknown) => e instanceof GeminiUnavailable && !e.busy && !e.quota);
+});
+
+test("busy runs are counted from the reason kept on the study", () => {
+  assert.equal(busyRuns(null), 0);
+  assert.equal(busyRuns("Gemini couldn't watch it: ... This model is currently experiencing high demand ..."), 1);
+  assert.equal(busyRuns("Gemini was busy (high demand) on 3 runs; it tries again at the next run"), 3);
 });
