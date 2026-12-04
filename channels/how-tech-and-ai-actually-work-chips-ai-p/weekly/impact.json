@@ -1,6 +1,6 @@
 {
  "note": "Written by python -m generator.impact (improver, nightly). weeks: Shorts by IST publish week; stayedToWatch = engaged views / views (did not swipe away); changes: Shorts 14 days before vs after each landed change (sameWeek = other changes within 3 days, so effects mix).",
- "updatedAt": "2026-12-03T17:01:33+00:00",
+ "updatedAt": "2026-12-04T16:57:29+00:00",
  "weeks": [
   {
    "week": "2026-11-16",
@@ -8,14 +8,14 @@
    "medianViews48h": 24.0,
    "avgViewPct": 58.0,
    "stayedToWatch": 0.557,
-   "avgViewSec": 34.4,
+   "avgViewSec": 34.5,
    "videos": [
     {
      "id": "v-20261122-21",
      "title": "How Did Crossrail Tunnel Past the Tube?",
      "day": "2026-11-22",
      "views48h": 134,
-     "avgViewPct": 92.2,
+     "avgViewPct": 92.3,
      "stayedToWatch": 0.585
     },
     {
@@ -49,8 +49,8 @@
    "n": 7,
    "medianViews48h": 105,
    "avgViewPct": 79.1,
-   "stayedToWatch": 0.559,
-   "avgViewSec": 45.8,
+   "stayedToWatch": 0.558,
+   "avgViewSec": 45.7,
    "videos": [
     {
      "id": "v-20261124-21",
@@ -97,8 +97,8 @@
      "title": "How Can a Motor This Small Start a Whole Engine?",
      "day": "2026-11-28",
      "views48h": 47,
-     "avgViewPct": 50.1,
-     "stayedToWatch": 0.601
+     "avgViewPct": 49.9,
+     "stayedToWatch": 0.599
     },
     {
      "id": "v-20261129-22",
@@ -109,9 +109,83 @@
      "stayedToWatch": 0.438
     }
    ]
+  },
+  {
+   "week": "2026-11-30",
+   "n": 2,
+   "medianViews48h": 126.0,
+   "avgViewPct": 75.4,
+   "stayedToWatch": 0.492,
+   "avgViewSec": 42.2,
+   "videos": [
+    {
+     "id": "v-20261130-21",
+     "title": "How Japan's Maglev Train Floats Above Its Track",
+     "day": "2026-11-30",
+     "views48h": 132,
+     "avgViewPct": 69.2,
+     "stayedToWatch": 0.492
+    },
+    {
+     "id": "v-20261130-22",
+     "title": "Where Does a Power Station's Electricity Come From?",
+     "day": "2026-11-30",
+     "views48h": 120,
+     "avgViewPct": 81.6,
+     "stayedToWatch": 0.492
+    }
+   ]
   }
  ],
  "changes": [
+  {
+   "id": "tech-sources-line-date",
+   "area": "pipeline",
+   "status": "adopted",
+   "day": "2026-12-04",
+   "description": "A fix from research's adopt route; no A/B.",
+   "before": {
+    "n": 12,
+    "medianViews48h": 107.5,
+    "avgViewPct": 75.2,
+    "stayedToWatch": 0.544,
+    "avgViewSec": 43.5
+   },
+   "after": {
+    "n": 0,
+    "medianViews48h": null,
+    "avgViewPct": null,
+    "stayedToWatch": null,
+    "avgViewSec": null
+   },
+   "afterVideos": [],
+   "viewsRatio": null,
+   "sameWeek": 1
+  },
+  {
+   "id": "tech-credit-author-doubled",
+   "area": "pipeline",
+   "status": "adopted",
+   "day": "2026-12-03",
+   "description": "",
+   "before": {
+    "n": 13,
+    "medianViews48h": 105,
+    "avgViewPct": 72.1,
+    "stayedToWatch": 0.548,
+    "avgViewSec": 41.7
+   },
+   "after": {
+    "n": 0,
+    "medianViews48h": null,
+    "avgViewPct": null,
+    "stayedToWatch": null,
+    "avgViewSec": null
+   },
+   "afterVideos": [],
+   "viewsRatio": null,
+   "sameWeek": 1
+  },
   {
    "id": "faster-voice",
    "area": "voice",
@@ -126,11 +200,11 @@
     "avgViewSec": null
    },
    "after": {
-    "n": 11,
-    "medianViews48h": 56,
-    "avgViewPct": 71.5,
-    "stayedToWatch": 0.558,
-    "avgViewSec": 41.6
+    "n": 13,
+    "medianViews48h": 105,
+    "avgViewPct": 72.1,
+    "stayedToWatch": 0.548,
+    "avgViewSec": 41.7
    },
    "afterVideos": [
     {
@@ -146,8 +220,24 @@
      "title": "How Did Crossrail Tunnel Past the Tube?",
      "day": "2026-11-22",
      "views48h": 134,
-     "avgViewPct": 92.2,
+     "avgViewPct": 92.3,
      "stayedToWatch": 0.585
+    },
+    {
+     "id": "v-20261130-21",
+     "title": "How Japan's Maglev Train Floats Above Its Track",
+     "day": "2026-11-30",
+     "views48h": 132,
+     "avgViewPct": 69.2,
+     "stayedToWatch": 0.492
+    },
+    {
+     "id": "v-20261130-22",
+     "title": "Where Does a Power Station's Electricity Come From?",
+     "day": "2026-11-30",
+     "views48h": 120,
+     "avgViewPct": 81.6,
+     "stayedToWatch": 0.492
     },
     {
      "id": "v-20261125-21",
@@ -180,22 +270,6 @@
      "views48h": 56,
      "avgViewPct": 54,
      "stayedToWatch": 0.575
-    },
-    {
-     "id": "v-20261128-21",
-     "title": "How Can a Motor This Small Start a Whole Engine?",
-     "day": "2026-11-28",
-     "views48h": 47,
-     "avgViewPct": 50.1,
-     "stayedToWatch": 0.601
-    },
-    {
-     "id": "v-20261121-21",
-     "title": "What Did the First Transistor Actually Look Like?",
-     "day": "2026-11-21",
-     "views48h": 40,
-     "avgViewPct": 59.1,
-     "stayedToWatch": 0.572
     }
    ],
    "viewsRatio": null,
