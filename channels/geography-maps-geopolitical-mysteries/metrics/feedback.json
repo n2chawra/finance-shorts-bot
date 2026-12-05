@@ -1,26 +1,7 @@
 {
   "note": "The owner's feedback from the dashboard (choices, stale videos, notes on a video or the channel). Written by the ingest workflow. Read by generator.run state (owner_feedback), the editor, the improver and research. Every agent answers the notes in its lane in improvement/feedback-acks/<agent>.json (agents/policy.md).",
-  "open": 2,
+  "open": 1,
   "notes": [
-    {
-      "id": "cmx8jq96j0001jr0965izmzxg",
-      "kind": "improve",
-      "area": "animation",
-      "text": "Map maker animation could have been better",
-      "status": "open",
-      "response": "auditor handed → improver: How the map maker animates in the Greenland Short is scene and kit code, the improver's lane; it is not a data or code bug. · dashboard noted: How the map maker animates is scene and kit code, not a dashboard page; the auditor already handed it to the improver. · reviewer handed → improver: How the map maker animates in the Greenland Short is scene and kit code, which is the improver's lane; the reviewer only writes lessons from where viewers leave, and this Short has no retention data yet. · waiting for improver",
-      "at": "2026-12-04T05:31:34.268Z",
-      "video": {
-        "id": "v-20261204-11",
-        "title": "Your map makes Greenland as big as Africa. It's a trick",
-        "format": "short",
-        "status": "published",
-        "story": "why_shaped",
-        "shape": "the-slide-down",
-        "hookStyle": "myth",
-        "hook": "Your map draws Greenland as big as Africa. It's a trick."
-      }
-    },
     {
       "id": "cmx7779p30001jy098k5nuo5i",
       "kind": "stale",
@@ -38,6 +19,25 @@
         "shape": "what-if",
         "hookStyle": "challenge",
         "hook": "What if Kiribati's sea zone turned into land?"
+      }
+    },
+    {
+      "id": "cmx8jq96j0001jr0965izmzxg",
+      "kind": "improve",
+      "area": "animation",
+      "text": "Map maker animation could have been better",
+      "status": "addressed",
+      "response": "auditor handed → improver: How the map maker animates in the Greenland Short is scene and kit code, the improver's lane; it is not a data or code bug. · dashboard noted: How the map maker animates is scene and kit code, not a dashboard page; the auditor already handed it to the improver. · improver fixed: The map maker is now a kit piece (flat/mapmaker.tsx MapMaker + Quill): the sheet unrolls from a rolled edge on its word, each line inks on a spoken word with a feather quill whose nib rides the stroke, and the character holds the quill; the checklist tells the director to use it instead of hand-drawing a rectangle and a triangle. (c23084e) · reviewer handed → improver: How the map maker animates in the Greenland Short is scene and kit code, which is the improver's lane; the reviewer only writes lessons from where viewers leave, and this Short has no retention data yet.",
+      "at": "2026-12-04T05:31:34.268Z",
+      "video": {
+        "id": "v-20261204-11",
+        "title": "Your map makes Greenland as big as Africa. It's a trick",
+        "format": "short",
+        "status": "published",
+        "story": "why_shaped",
+        "shape": "the-slide-down",
+        "hookStyle": "myth",
+        "hook": "Your map draws Greenland as big as Africa. It's a trick."
       }
     },
     {
