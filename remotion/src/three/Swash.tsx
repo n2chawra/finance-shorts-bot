@@ -89,8 +89,9 @@ export const RotorHead: React.FC<RotorHeadProps> = ({
   const gap = split * 0.35;
   const steel = mat("brushed", SWASH.steel);
   const rodM = rodLit > 0.05 ? glow(TECH.amber, qz(0.4 + 0.5 * rodLit)) : mat("brushed", "#c9cfd8");
-  const topM = topLit > 0.05 || plateLit > 0.05 ? glow(TECH.amber, qz(0.35 + 0.5 * Math.max(topLit, plateLit))) : mat("gold", SWASH.top, { roughness: 0.3 });
-  const botM = bottomLit > 0.05 || plateLit > 0.05 ? glow(TECH.cyan, qz(0.35 + 0.5 * Math.max(bottomLit, plateLit))) : mat("brushed", SWASH.bottom);
+  const topM = mat("gold", SWASH.top, { roughness: 0.3 });
+  const botM = mat("brushed", SWASH.bottom);
+  const topGlow = Math.max(topLit, plateLit), botGlow = Math.max(bottomLit, plateLit);
   const bladeOp = 1 - 0.8 * Math.min(1, Math.max(0, blur));
   const tiltRot: [number, number, number] = [tiltZ, 0, tiltX];
   return (
@@ -107,6 +108,11 @@ export const RotorHead: React.FC<RotorHeadProps> = ({
         <mesh position={[0, -gap - 0.035, 0]} rotation-x={-Math.PI / 2} material={botM}>
           <ringGeometry args={[0.12, SWASH.plateR + 0.06, 40]} />
         </mesh>
+        {botGlow > 0.05 && (
+          <mesh position={[0, -gap, 0]} rotation-x={Math.PI / 2} material={glow(TECH.cyan, qz(0.4 + 0.5 * botGlow))}>
+            <torusGeometry args={[SWASH.plateR + 0.07, 0.014, 6, 48]} />
+          </mesh>
+        )}
         <group rotation-y={psi * 0.5}>
           {Array.from({ length: 18 }, (_, i) => {
             const a = (i / 18) * Math.PI * 2;
@@ -124,6 +130,11 @@ export const RotorHead: React.FC<RotorHeadProps> = ({
           <mesh position={[0, 0.035, 0]} rotation-x={-Math.PI / 2} material={topM}>
             <ringGeometry args={[0.12, SWASH.plateR, 40]} />
           </mesh>
+          {topGlow > 0.05 && (
+            <mesh position={[0, 0.04, 0]} rotation-x={Math.PI / 2} material={glow(TECH.amber, qz(0.4 + 0.5 * topGlow))}>
+              <torusGeometry args={[SWASH.plateR + 0.01, 0.014, 6, 48]} />
+            </mesh>
+          )}
           {Array.from({ length: blades }, (_, i) => {
             const a = (i / blades) * Math.PI * 2;
             return (
@@ -160,7 +171,7 @@ export const RotorHead: React.FC<RotorHeadProps> = ({
             const th = bladePitch(a, tiltX, tiltZ, lift);
             const steep = Math.min(1, Math.max(0, (th - SWASH.pitch0) / 0.35));
             const col = i === mark ? "#ffffff" : heat > 0.05 ? (steep > 0.5 ? TECH.amber : TECH.cyan) : "#2d3138";
-            const m = i === mark ? glow("#fff3c8", 1) : heat > 0.05 ? glow(col, qz(0.25 + 0.5 * heat * Math.abs(steep - 0.5) * 2 + 0.1)) : mat("glossy", col);
+            const m = i === mark ? mat("white", "#f4f1e6", { emissive: "#fff3c8", emissiveIntensity: 0.25 }) : heat > 0.05 ? mat("white", col, { emissive: col, emissiveIntensity: qz(0.15 + 0.35 * heat, 4) }) : mat("glossy", col);
             return (
               <group key={i} rotation-y={a}>
                 <mesh position={[0.2, -0.12, 0]} material={mat("brushed", SWASH.steel)}>
