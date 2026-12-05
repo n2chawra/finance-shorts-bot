@@ -74,7 +74,7 @@
  "thumbnail": {
   "layout": "scene",
   "at": "smash",
-  "sec": 1.6,
+  "sec": 2.0,
   "words": "One *window*",
   "tag": "Ocean Ranger",
   "angle": "contradiction",
@@ -347,15 +347,19 @@
    "params": {
     "component": "Panel",
     "mode": "room",
-    "place": "inside one of the rig's legs: the ballast control room, its control panel of lights and switches, the portholes looking out at the sea",
+    "place": "the rig's leg cut open: the small ballast control room high inside it, its panel of lights and switches, the portholes on the sea side",
     "camera": [
      {
       "sec": 0,
-      "size": "medium"
+      "size": "wide"
      },
      {
       "at": "panel",
       "size": "close"
+     },
+     {
+      "at": "leg",
+      "size": "wide"
      },
      {
       "at": "portholes",
@@ -431,18 +435,14 @@
    "params": {
     "component": "Panel",
     "mode": "smash",
-    "place": "the ballast control room as the porthole gives way",
+    "place": "the broken porthole filling the frame, then the ballast control room's panel",
     "camera": [
      {
       "sec": 0,
-      "size": "medium"
-     },
-     {
-      "at": "smashed",
       "size": "close"
      },
      {
-      "at": "panel",
+      "at": "soaked",
       "size": "medium"
      }
     ],
