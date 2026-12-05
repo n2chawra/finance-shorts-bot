@@ -6,3 +6,4 @@
 2026-12-02 waited: kch-question-first (day 2 of 7, no Shorts with 48 h data) because the channel is new. Re-check 2026-12-05.
 2026-12-03 waited: kch-question-first (day 3 of 7, 0 of 8 a side with 48 h data) because the channel is new; no owner notes. Re-check 2026-12-07.
 2026-12-04 acted: built all 6 study rules as daylight 3D pieces (three/daylight/study.tsx; cd9b0c9); kch-big-builds-mix closed, nothing for the improver. waited: kch-question-first 0 of 8 a side, day 4 of 7. Re-check 2026-12-07.
+2026-12-05 waited: kch-question-first has 0 of 8 with data (day 5 of 7) because the evaluator says wait; expect extend on 7 Dec. Re-check 2026-12-07.
