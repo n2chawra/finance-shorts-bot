@@ -39,13 +39,14 @@ const Panel: React.FC<SceneProps> = (p) => {
     cy = 860 + 160 * med + 60 * close - 160 * back;
   } else if (mode === "room") {
     const close = cue(e("panel") - 2, 14), back = cue(e("leg") - 2, 16), port = cue(e("portholes") - 2, 14);
-    zoom = 1.06 + 0.22 * close - 0.24 * back + 0.1 * port + 0.012 * Math.sin(t / 30);
-    cx = W / 2 - 120 * close + 120 * back + 120 * port; cy = 820 + 60 * close - 60 * back;
+    zoom = 1.0 + 0.3 * close - 0.3 * back + 0.26 * port + 0.01 * Math.sin(t / 30);
+    cx = 540 - 88 * close + 88 * back + 110 * port; cy = 860 - 190 * close + 190 * back - 300 * port;
   } else {
-    const close = cue(e("smashed") - 2, 10), back = cue(e("panel") - 2, 14);
-    zoom = 1.08 + 0.2 * close - 0.18 * back + 0.012 * Math.sin(t / 30);
-    cx = W / 2 + 200 * close - 200 * back; cy = 800 - 40 * close + 40 * back;
+    const back = cue(e("panel") - 2, 14);
+    zoom = 1.12 - 0.08 * back + 0.012 * Math.sin(t / 30);
+    cx = 520; cy = 820;
   }
+  const inRoom = mode === "smash" && t >= e("soaked") - 4;
   const shake = mode === "smash" && t > e("smashed") && t < e("smashed") + 12 ? 8 * Math.sin(t * 3) : 0;
 
   // ------------------------------------------------ level: the rig in side cutaway
@@ -176,6 +177,60 @@ const Panel: React.FC<SceneProps> = (p) => {
     </g>
   );
 
+  // ------------------------------------------------ room: the leg cut open, the room inside it
+  const column = (
+    <g>
+      <rect x={-300} y={-400} width={1700} height={2700} fill="#0e1714" />
+      {Array.from({ length: 30 }, (_, i) => { const y = ((t * 22 + i * 97) % 1400) - 300; return <line key={`r${i}`} x1={(i * 61) % 1200 - 60} y1={y} x2={(i * 61) % 1200 - 80} y2={y + 40} stroke="rgba(220,232,242,0.22)" strokeWidth={3} />; })}
+      {/* the deck above and the sea below */}
+      <rect x={-300} y={60} width={1700} height={90} fill="#3d4a44" stroke={LINE} strokeWidth={4} />
+      <rect x={-300} y={60} width={1700} height={90} fill="url(#or-plate)" />
+      <path d={`M -300 1150 ${Array.from({ length: 18 }, (_, i) => `Q ${-250 + i * 100} ${1130 + 10 * Math.sin(t / 8 + i)} ${-200 + i * 100} 1150`).join(" ")} L 1500 2300 L -300 2300 Z`} fill={SEA} />
+      <rect x={-300} y={1160} width={1800} height={1400} fill="url(#or-ripple)" transform={`translate(${(t * 1.2) % 64} 0)`} />
+      {/* the column, cut open where the room is */}
+      <rect x={250} y={150} width={580} height={1600} rx={30} fill={HULL} stroke={LINE} strokeWidth={6} />
+      <rect x={250} y={150} width={580} height={1600} rx={30} fill="url(#or-plate)" opacity={0.6} />
+      <rect x={284} y={372} width={512} height={600} fill="#0b100e" stroke={AMBER} strokeWidth={5} strokeDasharray="18 10" />
+      <clipPath id="or-cut"><rect x={284} y={372} width={512} height={600} /></clipPath>
+      <g clipPath="url(#or-cut)"><g transform="translate(263 290) scale(0.45)">{room}</g></g>
+      <rect x={284} y={372} width={512} height={600} fill="none" stroke={AMBER} strokeWidth={5} strokeDasharray="18 10" />
+    </g>
+  );
+
+  // ------------------------------------------------ smash: the middle porthole filling the frame
+  const PX = 540, PY = 780, PR = 330;
+  const bigPort = (
+    <g transform={`translate(${shake} 0)`}>
+      <rect x={-300} y={-400} width={1700} height={2700} fill="#1d2622" />
+      <rect x={-300} y={-400} width={1700} height={2700} fill="url(#or-plate)" opacity={0.8} />
+      <clipPath id="or-big"><circle cx={PX} cy={PY} r={PR} /></clipPath>
+      <g clipPath="url(#or-big)">
+        <rect x={PX - PR} y={PY - PR} width={PR * 2} height={PR * 2} fill="#0a1824" />
+        {/* the sea outside, a dark wave climbing the glass */}
+        <path d={`M ${PX - PR - 60} ${PY + 120 - 520 * wave + 30 * Math.sin(t / 7)} q 120 -90 240 0 q 120 90 240 0 q 120 -90 240 0 L ${PX + PR + 60} ${PY + PR + 40} L ${PX - PR - 60} ${PY + PR + 40} Z`} fill={SEA} />
+        <path d={`M ${PX - PR - 60} ${PY + 120 - 520 * wave + 30 * Math.sin(t / 7)} q 120 -90 240 0 q 120 90 240 0 q 120 -90 240 0`} fill="none" stroke="#eef4f6" strokeWidth={10} opacity={0.8} />
+        {/* the glass: a sheen, then cracks, then gone */}
+        {burst < 0.2 ? <path d={`M ${PX - 200} ${PY - 180} L ${PX - 60} ${PY - 250}`} stroke="rgba(255,255,255,0.35)" strokeWidth={18} strokeLinecap="round" /> : null}
+        {crack > 0 && burst < 0.2 ? Array.from({ length: 9 }, (_, j) => <path key={j} d={`M ${PX + 30} ${PY - 20} l ${PR * Math.cos(j * 0.7) * crack} ${PR * Math.sin(j * 0.7) * crack} l ${30 * Math.sin(j)} ${30 * Math.cos(j)}`} fill="none" stroke="#ffffff" strokeWidth={5} />) : null}
+      </g>
+      {/* the rim and its bolts */}
+      <circle cx={PX} cy={PY} r={PR} fill="none" stroke="#9aa3ad" strokeWidth={46} />
+      <circle cx={PX} cy={PY} r={PR + 23} fill="none" stroke="#14171a" strokeWidth={6} />
+      {Array.from({ length: 12 }, (_, j) => <circle key={j} cx={PX + (PR + 2) * Math.cos(j * 0.5236)} cy={PY + (PR + 2) * Math.sin(j * 0.5236)} r={9} fill="#5a636c" />)}
+      {/* shards flying in toward the viewer and the sea bursting through */}
+      {burst > 0 ? Array.from({ length: 18 }, (_, j) => {
+        const a = j * 0.349 + 0.2, d = (40 + 520 * burst) * (0.5 + 0.5 * ((j * 37) % 10) / 10), s = 1 + 1.8 * burst;
+        return <polygon key={j} points="0,-22 18,14 -16,10" fill="#d8ecff" stroke="#ffffff" strokeWidth={2} transform={`translate(${PX + Math.cos(a) * d} ${PY + Math.sin(a) * d}) rotate(${j * 40 + t * 8}) scale(${s})`} opacity={1 - burst * 0.7} />;
+      }) : null}
+      {burst > 0 ? (
+        <g opacity={0.9}>
+          <circle cx={PX} cy={PY} r={PR * (0.6 + 0.6 * jet)} fill="#3aa0e0" opacity={0.55} />
+          {Array.from({ length: 16 }, (_, j) => { const a = j * 0.39, ph = ((t * 2 + j * 11) % 40) / 40; return <circle key={j} cx={PX + Math.cos(a) * (PR * 0.4 + 420 * ph)} cy={PY + Math.sin(a) * (PR * 0.4 + 420 * ph)} r={16 * (1 - ph) + 6} fill="#9fd8ff" opacity={1 - ph} />; })}
+        </g>
+      ) : null}
+    </g>
+  );
+
   const tag = mode === "level" ? "principle" : "reconstruction";
   return (
     <DisasterLookProvider value={RECIPE}>
@@ -187,13 +242,13 @@ const Panel: React.FC<SceneProps> = (p) => {
             <pattern id="or-ripple" width={64} height={40} patternUnits="userSpaceOnUse"><path d="M 0 20 q 16 -10 32 0 q 16 10 32 0" fill="none" stroke="rgba(220,236,250,0.28)" strokeWidth={3} /><path d="M 10 36 q 12 -6 24 0" fill="none" stroke="rgba(10,30,50,0.4)" strokeWidth={3} /></pattern>
           </defs>
           <g transform={`translate(${W / 2} ${H / 2 - 160}) scale(${Math.min(1.3, zoom)}) translate(${-cx} ${-cy})`}>
-            {mode === "level" ? rigSide : room}
+            {mode === "level" ? rigSide : mode === "room" ? column : inRoom ? room : bigPort}
             {mode === "level" && <Txt x={540} y={1410} t={t} at={e("hulls")} text="TWO HULLS" size={50} color={GREEN} anchor="middle" />}
             {mode === "level" && <Txt x={540} y={1170} t={t} at={e("pumps")} text="PUMP" size={46} color={INK} anchor="middle" />}
             {mode === "level" && <Txt x={740} y={420} t={t} at={e("level")} text="LEVEL" size={56} color={GREEN} anchor="middle" />}
-            {mode === "room" && <Txt x={500} y={420} t={t} at={e("room")} text="BALLAST CONTROL ROOM" size={46} color={INK} anchor="middle" />}
-            {mode === "room" && <Txt x={760} y={680} t={t} at={e("portholes")} text="PORTHOLES" size={46} color={AMBER} anchor="middle" />}
-            {mode === "smash" && <Txt x={720} y={680} t={t} at={e("porthole")} text="BROKEN PORTHOLE" size={46} color={RED} anchor="middle" />}
+            {mode === "room" && t < e("portholes") - 4 && <Txt x={540} y={340} t={t} at={e("room")} text="BALLAST CONTROL ROOM" size={46} color={INK} anchor="middle" />}
+            {mode === "room" && <Txt x={600} y={470} t={t} at={e("portholes")} text="PORTHOLES" size={44} color={AMBER} anchor="middle" />}
+            {mode === "smash" && !inRoom && <Txt x={540} y={340} t={t} at={e("porthole")} text="BROKEN PORTHOLE" size={50} color={RED} anchor="middle" />}
           </g>
         </svg>
         {mode === "smash" && t >= e("malfunction") ? (
