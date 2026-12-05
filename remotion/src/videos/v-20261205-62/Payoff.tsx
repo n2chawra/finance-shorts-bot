@@ -39,7 +39,7 @@ const Payoff: React.FC<SceneProps> = (p) => {
                   <Txt x={0} y={4} size={52} fill="#ffffff" weight={900}>सबसे नया</Txt>
                 </g>
               ) : null}
-              <SchoolBag x={x + 60} y={y + 60} k={m.pop(sc, 10)} hit={sc + 10} s={0.8} />
+              <SchoolBag x={x + 60} y={y + 60} k={m.pop(sc, 10)} hit={sc + 10} s={1.2} />
             </g>
           )}</OnTel>
         </MapView>

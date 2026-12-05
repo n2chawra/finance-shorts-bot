@@ -135,5 +135,29 @@
     "notes": [
       "Re-check after the hook edit: new hook 'आपका स्टेट कितना पुराना? सबसे नया तो अभी स्कूल में।' makes the same claim as before (Telangana, 2014, about 12 years old: school age), with no new figure; all 15 facts unchanged and confirmed earlier on en.wikipedia.org States_and_union_territories_of_India (MP 1956 also confirmed by search). Provenance note: the ten year facts in research/topics.json now say added_by 'fact_review v-20261205-62', but the fact reviewer did not add them; the writer did, from the topic's items. The fact review only confirmed them."
     ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-05T02:24:55.206728+00:00",
+    "finishedAt": "2026-12-05T02:24:55.206728+00:00",
+    "notes": [
+      "[script] 0:20-0:21 (y60, Sixties.tsx, end of beat after the swing to Punjab): tags of states now off-screen stay on, clamped to the frame edge by StateTag's x-clamp: 'नागालैण्ड' sits on UP/Bihar and 'गुजरात'/'महाराष्ट्र' sit at the left edge over the caption '1966 पंजाब और हरियाणा' (text on text, and a map label on the wrong state). Fade the earlier tags out on the swing (tagsOut at 'naga' for Gujarat/Maharashtra, at 'punjab' for Nagaland) so only Punjab and Haryana are labelled.",
+      "[script] 0:31-0:32 (turn, Turn.tsx, after the swing to the north-east): the 'अरुणाचल' tag is hidden behind the 1987 calendar (only 'अ' shows), so the state the line names can't be read; and the 'गोआ' tag is left clamped at the bottom-left edge in the caption band pointing at nothing. Place Arunachal's tag below the state (tagAt / dy) clear of the calendar, and fade Goa's tag when the camera leaves the west coast.",
+      "[script] thumbnail (thumbnail.at y71, sec 3.0): the frame is mid camera swing over Bihar/Bengal/Odisha with 'मणिपुर' clamped at the right edge pointing at Bangladesh, not the planned north-east hill states; pick a settled frame (e.g. y71 near 'tripura'/'sikkim', ~0:25) where the NE states and their tags are on screen.",
+      "[minor] 0:15 (y56 end) the 'तमिल नाडु' tag covers most of the 'केरलम' tag; offset one.",
+      "[minor] 0:40 payoff: the school bag on Telangana is small in the wide pull-back; could be bigger."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-05T02:26:17.426251+00:00",
+    "finishedAt": "2026-12-05T02:28:19.322317+00:00",
+    "notes": [
+      "fingerprint: 1ed2e0330fcc890a.9e3cfa87c3b243c4",
+      "45 s, ember/tanpura (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
   }
 ]
