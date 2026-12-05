@@ -275,3 +275,11 @@ scale tools, overlays, look morph). Still open:
    `ringX(slide)`, `sleeveTip(slide)` (for sparks and labels), `Tacho3D` (a dark tachometer dial, no numbers; `needle`, `color`,
    `mark` a green target band), `Stopwatch3D` (`sweep`, `press`, `lit`), `ClutchPedal` (`press`), `GEARBOX` (dimensions and
    colours). Illustrations, not to scale.
+8l. **Swash** — `Swash.tsx` (2026-12-05, for v-20261205-22): a helicopter's rotor head, mast up +y. `RotorHead` (the mast, the
+   swashplate as a still bottom ring on three control rods and a top ring turning with `psi` on a ring of balls, one pitch rod per
+   blade up to its horn, the hub and the blades; `tiltX` / `tiltZ` tip the plate, `lift` 0..1 raises it (collective), each blade's
+   pitch follows the plate's height at its place round the circle (`bladePitch`, exaggerated so the twist reads) and the disc tips
+   with the plate; `split` 0..1 lifts the plate off and parts its rings; `plateLit`, `topLit`, `bottomLit`, `rodLit`, `mark` a
+   blade painted white, `heat` colours blades amber steep / cyan flat, `blur`, `f` + `hit` punches), `plateRise`, `bladePitch`,
+   `Rod` (a rod from a to b), `CyclicStick` (`tilt`, `lit`), `CollectiveLever` (`raise`, `lit`), `LiftArrow` (`len`), `SWASH`.
+   Illustrations, not to scale.

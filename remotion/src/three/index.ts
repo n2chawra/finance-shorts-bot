@@ -38,3 +38,4 @@ export * from "./Locks";
 export * from "./Assembly";
 export * from "./Metaphor";
 export * from "./Gearbox";
+export * from "./Swash";
