@@ -1199,6 +1199,19 @@
       "severity": "low",
       "found": "2026-12-04",
       "status": "open"
+    },
+    {
+      "id": "gen-012",
+      "kind": "bug",
+      "title": "A topic test's check-plan compared facet values raw",
+      "detail": "generator/experiments.py plan_problems compared str(plan facet) with str(test value): ' Everyone' or 'Everyone' failed a test wanting 'everyone', and a true/false facet ('odd': true) never matched a test written as \"true\" (str(True) is 'True'), while generator/facets.py lowercases and trims. Fixed: both sides read as facets.py reads them; test in generator/tests/test_experiment_adherence.py. Latent tonight: the running test is on users and every feed value is lowercase.",
+      "files": [
+        "generator/experiments.py",
+        "generator/tests/test_experiment_adherence.py"
+      ],
+      "severity": "low",
+      "found": "2026-12-06",
+      "status": "fixed"
     }
   ]
 }

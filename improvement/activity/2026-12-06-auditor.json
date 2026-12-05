@@ -1,0 +1,42 @@
+{
+  "agent": "auditor",
+  "day": "2026-12-06",
+  "startedAt": "2026-12-05T16:32:58Z",
+  "finishedAt": "2026-12-05T16:40:13Z",
+  "summary": "Main is green and tonight's data audit is fresh with no errors for any channel. Fixed one small check-plan bug in the topic-test check and wrote 17 video analyses across the six channels.",
+  "decision": "acted",
+  "why": "The data audit (5 Dec 10:58 UTC, 5.6 h old) lists no errors or warnings; the generator review found the topic test compared facet values raw (gen-012), fixed with a test that fails on the old code.",
+  "findings": [
+    {
+      "title": "Data audit clean and on time",
+      "detail": "First audit inside the 6-hour window in five nights; 10 info items about live counters only. The stale-audit notification is dropped."
+    },
+    {
+      "title": "The 5-6 second line keeps costing viewers",
+      "detail": "A figure or list as the second line lost 17-35 points: Sega's 63.1% (−34.5), Edenville's 5.5 feet (−25.4), Greenland's area (−20.8), Spain's regions (−18.1)."
+    },
+    {
+      "title": "Stale 'main's tests fail' alert on How Tech Works",
+      "detail": "Main passes every check; the database alert still needs resolving on the dashboard (info notification kept)."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Topic test reads facet values like the facets module (gen-012)",
+      "detail": "generator/experiments.py plan_problems: lowercase, trimmed, true/false for yes/no facets; new test in generator/tests/test_experiment_adherence.py. How Tech Works's topic test.",
+      "branch": "agent/auditor/2026-12-06"
+    },
+    {
+      "title": "17 AI analyses on the Analytics page",
+      "detail": "12 new and 5 refreshed entries in each channel's analysis/videos.json.",
+      "branch": "agent/auditor/2026-12-06"
+    }
+  ],
+  "nextCheck": "2026-12-07",
+  "links": [
+    {
+      "label": "Report",
+      "url": "improvement/auditor/2026-12-06.md"
+    }
+  ]
+}
