@@ -266,3 +266,12 @@ scale tools, overlays, look morph). Still open:
    lights it, `open` cuts the near wall and ground away; terraced ground with seeded trees), `WaterBox` (water with a glossy surface
    and glints), `MiterGate`, `culvertDots`, `SaveBasins` (three terraced water-saving basins with pipes, `levels`, `flow`) and
    `JungleHills`. Illustrations, not to scale.
+8k. **Gearbox** — `Gearbox.tsx` (2026-12-05, for v-20261205-21): a manual gearbox's synchromesh, main shaft along x. `GearboxCut`
+   (the whole synchro cut open: splined shaft, `SynchroSleeve` with its fork groove and teeth on the +x face, the brass `BlockerRing`
+   with an inner cone and chamfered teeth facing -x, the `SpeedGear` with slanted outer teeth, a cone toward -x and dog teeth on its
+   -x face, a `LayGear` below, the `ShiftFork` on its rail, a `GearStick` and an x-ray case; `slide` 0 out → 0.5 teeth resting on
+   the ring's → 1 locked into the gear, `shaft` / `gear` angles, `ringLead` half a tooth = blocking, `coneHot`, `sleeveLit`,
+   `ringLit`, `dogLit` with `litColor`, `forkLit`, `stick` tilt, `caseShell`, `ring`, `lay`, `fork`), `ToothRing`, `sleeveX(slide)`,
+   `ringX(slide)`, `sleeveTip(slide)` (for sparks and labels), `Tacho3D` (a dark tachometer dial, no numbers; `needle`, `color`,
+   `mark` a green target band), `Stopwatch3D` (`sweep`, `press`, `lit`), `ClutchPedal` (`press`), `GEARBOX` (dimensions and
+   colours). Illustrations, not to scale.

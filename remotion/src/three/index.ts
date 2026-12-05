@@ -37,3 +37,4 @@ export * from "./Turbofan";
 export * from "./Locks";
 export * from "./Assembly";
 export * from "./Metaphor";
+export * from "./Gearbox";
