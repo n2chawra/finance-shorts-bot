@@ -39,6 +39,19 @@ fix any beat near a limit as well.
 - No line opens like a line in the last ten scripts (the error quotes it). Write your own openings
   and skip stock ones ("to be fair", "so the money", "that's more than").
 
+- **A camera key sits on one of the beat's `events`** (2026-12-05: 9 videos in 14 days): `params.camera`
+  keys name an event of that beat, never a word that has no event.
+- **Copy the feed topic's facts exactly** (11 videos): value, unit and date as the feed has them; a fact the feed
+  doesn't have fails the number check. The same for `plan.topic.facets` (10 plans failed with it empty).
+- **The first figure by 9 s** (37 videos): a `{figure}` on a thing in the place in the hook or the promise.
+- **A question every 20 s or so** (37 videos): say the viewer's next question out loud and answer it.
+
+## Plan values (planner; 2026-12-05)
+- Copy `arms` and the style options (palette, bpm, genre) from `state`; the error lists the allowed values
+  (29 plans failed on one).
+- Rotate what the last videos used: story, hook style, music genre, the description's opening words
+  (63 plans failed on a repeat). `state` lists them; check before writing the plan, not after.
+
 ## Claims (fact review)
 - **Assumptions are said as assumptions.** A return, a growth rate, a depreciation or a card's APR is
   "if it grows 7% a year" / "at a 22% card rate", and it appears on screen or on the end card. A
