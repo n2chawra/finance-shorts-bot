@@ -48,10 +48,42 @@ export function countries(detail: "110m" | "50m" = "110m"): Country[] {
   return fc.features;
 }
 
-/** A country by its Natural Earth name ("Chile", "India", "Gambia", "Bosnia and Herz."). */
+/** A country by its Natural Earth name ("Chile", "India", "Gambia", "Bosnia and Herz."), or a region of one
+ * (`REGIONS`: "Alaska"). */
 export function country(name: string, detail: "110m" | "50m" = "50m"): Country | undefined {
   const n = name.toLowerCase();
-  return countries(detail).find((c) => c.properties.name.toLowerCase() === n);
+  return countries(detail).find((c) => c.properties.name.toLowerCase() === n) ?? region(name, detail);
+}
+
+/**
+ * Regions Natural Earth keeps inside a country, cut out of it by where each of its polygons lies (2026-12-06,
+ * v-20261206-11: Alaska sold by Russia needs Alaska on its own). A region works wherever a country name does:
+ * `colors` (fill, trace, flag, lift…), `only`, `Lift`, `Slide`; it is drawn over its country, which stays whole.
+ */
+export const REGIONS: Record<string, { of: string; keep: (lon: number, lat: number) => boolean }> = {
+  // the mainland, the panhandle and the islands, the Aleutians past the date line included; not Washington's islands
+  alaska: { of: "United States of America", keep: (lon, lat) => lat > 51 && (lon < -129 || lon > 170) },
+};
+const regionCache = new Map<string, Country | null>();
+export function region(name: string, detail: "110m" | "50m" = "50m"): Country | undefined {
+  const key = `${name.toLowerCase()}|${detail}`;
+  if (regionCache.has(key)) return regionCache.get(key) ?? undefined;
+  const r = REGIONS[name.toLowerCase()];
+  const of = r ? countries(detail).find((c) => c.properties.name.toLowerCase() === r.of.toLowerCase()) : undefined;
+  let out: Country | null = null;
+  if (r && of && (of.geometry.type === "MultiPolygon" || of.geometry.type === "Polygon")) {
+    const polys = of.geometry.type === "Polygon" ? [of.geometry.coordinates] : of.geometry.coordinates;
+    const kept = polys.filter((poly) => {
+      const ring = poly[0] ?? [];
+      if (!ring.length) return false;
+      const lon = ring.reduce((a, p) => a + p[0]!, 0) / ring.length, lat = ring.reduce((a, p) => a + p[1]!, 0) / ring.length;
+      return r.keep(lon, lat);
+    });
+    const nice = name.charAt(0).toUpperCase() + name.slice(1);
+    if (kept.length) out = { type: "Feature", id: `region-${name.toLowerCase()}`, properties: { name: nice }, geometry: { type: "MultiPolygon", coordinates: kept } };
+  }
+  regionCache.set(key, out);
+  return out ?? undefined;
 }
 
 type Ctx = { proj: GeoProjection; path: ReturnType<typeof geoPath> };
@@ -128,7 +160,10 @@ export const WorldMap: React.FC<{
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const det = detail ?? (fit && fit.length <= 6 ? "50m" : "110m");
   const keep = only ? new Set(only.map((n) => n.toLowerCase())) : null;
-  const all = keep ? countries(det).filter((c) => keep.has(c.properties.name.toLowerCase())) : countries(det);
+  const base = keep ? countries(det).filter((c) => keep.has(c.properties.name.toLowerCase())) : countries(det);
+  // a region (REGIONS) is drawn only when the video names it in `only` or `colors`, over its whole country
+  const regionNames = Object.keys(REGIONS).filter((r) => keep?.has(r) || Object.keys(colors).some((k) => k.toLowerCase() === r));
+  const all = regionNames.length ? [...base, ...regionNames.map((r) => region(r, det)).filter((c): c is Country => !!c)] : base;
   const proj = useMemo(() => {
     if (kind === "polar") {
       // the South Pole in the middle, meridian `lon0` pointing up; `center` is framed by moving the map under it
