@@ -10,12 +10,12 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 
 ## Rules (most-seen first)
 
-- **R-counter-example-morph** (3d, seen in 1 study): when When addressing common misconceptions: Morph primary model into alternative geometry and apply force simulation.. Build first: A 3d piece in remotion/src/three/ that does "Alternative Model Comparison": Morph primary model into alternative geometry and apply force simulation.
-- **R-cross-section-highlight** (3d, seen in 1 study): when When explaining specific mechanical parts: Isolate model segment, colorize with bright solid shader while darkening surroundings.. Build first: A 3d piece in remotion/src/three/ that does "Color-Coded Cross Section": Isolate model segment, colorize with bright solid shader while darkening surroundings.
-- **R-particle-stress-visualization** (3d, seen in 1 study): when When discussing contact forces: Spawn small red sphere particles at contact point moving downwards.. Build first: A 3d piece in remotion/src/three/ that does "Pressure Particle Emitters": Spawn small red sphere particles at contact point moving downwards.
-- **R-internal-cutaway-reveal** (camera, seen in 1 study): when when explaining hidden mechanical operations: Hide vehicle body parts while zooming camera into internal gear systems.. Build first: A camera piece in remotion/src/three/ that does "3D Cutaway Mechanical Reveal": Hide vehicle body parts while zooming camera into internal gear systems.
-- **R-mechanical-evolution-timeline** (3d, seen in 1 study): when when explaining historical technical progression: Animate key historical iterations in sequence, morphing components sequentially.. Build first: A 3d piece in remotion/src/three/ that does "Chronological Mechanical Evolution": Animate key historical iterations in sequence, morphing components sequentially.
-- **R-problem-highlighting-animation** (3d, seen in 1 study): when when explaining why old technology failed: Highlight friction or fluid leaks in bright colors before introducing solutions.. Build first: A 3d piece in remotion/src/three/ that does "Visual Defect Staging": Highlight friction or fluid leaks in bright colors before introducing solutions.
+- **R-counter-example-morph** (3d, seen in 1 study): when When addressing common misconceptions: Morph primary model into alternative geometry and apply force simulation.. Our kit: MisconceptionMorph
+- **R-cross-section-highlight** (3d, seen in 1 study): when When explaining specific mechanical parts: Isolate model segment, colorize with bright solid shader while darkening surroundings.. Our kit: SegmentSpotlight
+- **R-particle-stress-visualization** (3d, seen in 1 study): when When discussing contact forces: Spawn small red sphere particles at contact point moving downwards.. Our kit: ContactStress
+- **R-internal-cutaway-reveal** (camera, seen in 1 study): when when explaining hidden mechanical operations: Hide vehicle body parts while zooming camera into internal gear systems.. Our kit: CutawayReveal
+- **R-mechanical-evolution-timeline** (3d, seen in 1 study): when when explaining historical technical progression: Animate key historical iterations in sequence, morphing components sequentially.. Our kit: EvolutionTimeline
+- **R-problem-highlighting-animation** (3d, seen in 1 study): when when explaining why old technology failed: Highlight friction or fluid leaks in bright colors before introducing solutions.. Our kit: FaultHighlight
 
 ## Owner asked / Gemini answered
 
