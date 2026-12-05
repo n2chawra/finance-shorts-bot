@@ -1,0 +1,1158 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 73104,
+  "story": "what_if_world",
+  "shape": "the-merge",
+  "currency": "USD",
+  "style": {
+    "palette": "sky",
+    "genre": "atlas",
+    "key": "D",
+    "bpm": 92,
+    "look": {
+      "stage": "city",
+      "header": "neon",
+      "holder": "sign",
+      "entrance": "draw"
+    }
+  },
+  "arms": {
+    "length": "60-80",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "27"
+  },
+  "hook_style": "question",
+  "cta": "Washington, Ottawa or Mexico City: which should be the capital? Comment",
+  "feed_id": "2026-12-05-usa-canada-mexico-one-country",
+  "facts": [
+    {
+      "label": "Canada's total area, land and freshwater, square km",
+      "value": 9984670,
+      "unit": "km2",
+      "as_of": "2012-01-01",
+      "source": "Statistics Canada",
+      "url": "https://www150.statcan.gc.ca/n1/pub/11-402-x/2012000/chap/geo/geo-eng.htm",
+      "fixed": true
+    },
+    {
+      "label": "United States total area, square km",
+      "value": 9833517,
+      "unit": "km2",
+      "as_of": "2023-01-01",
+      "source": "CIA World Factbook",
+      "url": "https://www.cia.gov/the-world-factbook/about/archives/2023/countries/united-states",
+      "fixed": true
+    },
+    {
+      "label": "Mexico total area, square km",
+      "value": 1964375,
+      "unit": "km2",
+      "as_of": "2023-01-01",
+      "source": "CIA World Factbook",
+      "url": "https://www.cia.gov/the-world-factbook/about/archives/2023/countries/mexico",
+      "fixed": true
+    },
+    {
+      "label": "Russia total area, square km",
+      "value": 17098242,
+      "unit": "km2",
+      "as_of": "2023-01-01",
+      "source": "CIA World Factbook",
+      "url": "https://www.cia.gov/the-world-factbook/about/archives/2023/countries/russia",
+      "fixed": true
+    },
+    {
+      "label": "United States population, 1 July 2025, million",
+      "value": 341.8,
+      "unit": "count_million",
+      "as_of": "2025-07-01",
+      "source": "US Census Bureau",
+      "url": "https://census.gov/newsroom/press-releases/2026/population-growth-slows.html",
+      "latest": true,
+      "checked": "2026-12-05"
+    }
+  ],
+  "maths": [
+    {
+      "name": "cap",
+      "kind": "rate",
+      "part": 9984670,
+      "whole": 17098242,
+      "facts": {
+        "part": 1,
+        "whole": 4
+      }
+    },
+    {
+      "name": "mxp",
+      "kind": "rate",
+      "part": 1964375,
+      "whole": 17098242,
+      "facts": {
+        "part": 3,
+        "whole": 4
+      }
+    }
+  ],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "payoff",
+    "sec": 3.2,
+    "words": "Russia *loses* its crown",
+    "tag": "One country",
+    "angle": "question",
+    "figure": "{cap_pct}",
+    "who": "narrator",
+    "references": [
+      {
+        "id": "CY8CKqsncVc",
+        "views": 457504,
+        "what": "the demand Short: North America drawn as one country in one colour with its new flag"
+      }
+    ],
+    "pattern": "North America merged into one colour on a map; ours shows the crown flying from Russia to the merged continent on our old map"
+  },
+  "narrator": "bm_fable",
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "directed",
+      "role": "hook",
+      "speaker": "narrator",
+      "say": "Erase two borders here: would Russia lose its crown?",
+      "events": {
+        "erase": {
+          "word": "Erase"
+        },
+        "borders": {
+          "word": "borders"
+        },
+        "here": {
+          "word": "here"
+        },
+        "russia": {
+          "word": "Russia"
+        },
+        "crown": {
+          "word": "crown"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Hook",
+        "place": "on the map: North America with Russia across the top of the globe",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "russia",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "erase",
+            "what": "a giant eraser starts rubbing at the US-Canada border"
+          },
+          {
+            "at": "borders",
+            "what": "the two borders glow"
+          },
+          {
+            "at": "here",
+            "what": "the USA, Canada and Mexico flash in their flags"
+          },
+          {
+            "at": "russia",
+            "what": "the camera tilts up to Russia across the Arctic, its flag lit"
+          },
+          {
+            "at": "crown",
+            "what": "a gold crown drops onto Russia"
+          }
+        ],
+        "things": [
+          "eraser",
+          "usa flag",
+          "canada flag",
+          "mexico flag",
+          "russia",
+          "gold crown"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "pin",
+          "at": "crown"
+        }
+      ]
+    },
+    {
+      "id": "border1",
+      "scene": "directed",
+      "role": "promise",
+      "speaker": "narrator",
+      "say": "First goes the longest border on Earth, the line between Canada and the USA, from the Pacific to the Atlantic.",
+      "events": {
+        "first": {
+          "word": "First"
+        },
+        "longest": {
+          "word": "longest"
+        },
+        "border": {
+          "word": "border"
+        },
+        "canada": {
+          "word": "Canada"
+        },
+        "usa": {
+          "word": "USA"
+        },
+        "pacific": {
+          "word": "Pacific"
+        },
+        "atlantic": {
+          "word": "Atlantic"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "BorderNorth",
+        "place": "on the map: the Canada-US border from the Pacific to the Atlantic",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "border",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "first",
+            "what": "the eraser lands on the Pacific end of the border"
+          },
+          {
+            "at": "longest",
+            "what": "a bright line runs the whole border coast to coast"
+          },
+          {
+            "at": "border",
+            "what": "the eraser rubs it out, crumbs flying"
+          },
+          {
+            "at": "canada",
+            "what": "Canada's colour floods south over the old line"
+          },
+          {
+            "at": "usa",
+            "what": "the USA's colour meets it"
+          },
+          {
+            "at": "pacific",
+            "what": "PACIFIC writes on the western sea"
+          },
+          {
+            "at": "atlantic",
+            "what": "ATLANTIC writes on the eastern sea as the eraser reaches it"
+          }
+        ],
+        "things": [
+          "eraser",
+          "canada-us border",
+          "eraser crumbs",
+          "canada",
+          "usa"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "scribble",
+          "at": "border"
+        }
+      ]
+    },
+    {
+      "id": "border2",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Then the Mexican border, and one country now runs from the Arctic all the way to Guatemala.",
+      "events": {
+        "then": {
+          "word": "Then"
+        },
+        "mexican": {
+          "word": "Mexican"
+        },
+        "border": {
+          "word": "border"
+        },
+        "country": {
+          "word": "country"
+        },
+        "runs": {
+          "word": "runs"
+        },
+        "arctic": {
+          "word": "Arctic"
+        },
+        "way": {
+          "word": "way"
+        },
+        "guatemala": {
+          "word": "Guatemala"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "BorderSouth",
+        "place": "on the map: the US-Mexico border and then the whole continent from the Arctic to Guatemala",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "arctic",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "then",
+            "what": "the eraser slides south to the Rio Grande"
+          },
+          {
+            "at": "mexican",
+            "what": "the US-Mexico border glows"
+          },
+          {
+            "at": "border",
+            "what": "the eraser rubs it out"
+          },
+          {
+            "at": "country",
+            "what": "Mexico turns the merged colour"
+          },
+          {
+            "at": "runs",
+            "what": "a bright line starts running up the new country"
+          },
+          {
+            "at": "arctic",
+            "what": "the camera pulls back as one colour floods the continent up to the Arctic"
+          },
+          {
+            "at": "way",
+            "what": "the line runs back south down the continent"
+          },
+          {
+            "at": "guatemala",
+            "what": "a pin drops at Guatemala's border as the new country's outline traces round"
+          }
+        ],
+        "things": [
+          "eraser",
+          "us-mexico border",
+          "one-colour continent",
+          "guatemala pin"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "scribble",
+          "at": "border"
+        }
+      ]
+    },
+    {
+      "id": "russia",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "The biggest country on the map today is Russia, from Europe all the way to the Pacific.",
+      "events": {
+        "biggest": {
+          "word": "biggest"
+        },
+        "map": {
+          "word": "map"
+        },
+        "today": {
+          "word": "today"
+        },
+        "russia": {
+          "word": "Russia"
+        },
+        "europe": {
+          "word": "Europe"
+        },
+        "pacific": {
+          "word": "Pacific"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Russia",
+        "place": "on the map: Russia across Europe and Asia, the crown on it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "russia",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "biggest",
+            "what": "the camera swings over the pole to Russia"
+          },
+          {
+            "at": "map",
+            "what": "Russia's border traces in light"
+          },
+          {
+            "at": "today",
+            "what": "its flag fills it"
+          },
+          {
+            "at": "russia",
+            "what": "the crown bounces on Russia"
+          },
+          {
+            "at": "europe",
+            "what": "EUROPE writes on its western end"
+          },
+          {
+            "at": "pacific",
+            "what": "a bright line runs east across it to the Pacific"
+          }
+        ],
+        "things": [
+          "russia",
+          "russian flag",
+          "crown",
+          "width line"
+        ]
+      }
+    },
+    {
+      "id": "canada",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Canada comes second, but it's only {cap_pct} of Russia's size. Can anything make up the rest?",
+      "events": {
+        "canada": {
+          "word": "Canada"
+        },
+        "second": {
+          "word": "second"
+        },
+        "only": {
+          "word": "only"
+        },
+        "size": {
+          "word": "size"
+        },
+        "make": {
+          "word": "make"
+        },
+        "rest": {
+          "word": "rest"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Canada",
+        "place": "on the map: Canada and Russia across the Arctic, a size meter hanging between them",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "size",
+            "size": "close"
+          },
+          {
+            "at": "rest",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "canada",
+            "what": "Canada traces with its flag"
+          },
+          {
+            "at": "second",
+            "what": "a silver runner-up medal hangs on Canada"
+          },
+          {
+            "at": "only",
+            "what": "a meter labelled RUSSIA appears, Canada's share filling part of it"
+          },
+          {
+            "at": "size",
+            "what": "the meter's share pulses with its figure"
+          },
+          {
+            "at": "make",
+            "what": "the empty rest of the meter flashes red"
+          },
+          {
+            "at": "rest",
+            "what": "a question mark drops into the empty part"
+          }
+        ],
+        "things": [
+          "canada",
+          "silver medal",
+          "size meter",
+          "question mark"
+        ],
+        "fig": {
+          "ca": "{cap_pct}"
+        }
+      }
+    },
+    {
+      "id": "pour",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Now pour in the USA, every state from Maine to Hawaii, and watch the meter fill.",
+      "events": {
+        "pour": {
+          "word": "pour"
+        },
+        "usa": {
+          "word": "USA"
+        },
+        "state": {
+          "word": "state"
+        },
+        "maine": {
+          "word": "Maine"
+        },
+        "hawaii": {
+          "word": "Hawaii"
+        },
+        "meter": {
+          "word": "meter"
+        },
+        "fill": {
+          "word": "fill"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Pour",
+        "place": "on the map: the USA lifted off the continent and poured into the meter",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "meter",
+            "size": "close"
+          },
+          {
+            "at": "fill",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "pour",
+            "what": "the USA lifts off the map with its flag"
+          },
+          {
+            "at": "usa",
+            "what": "it tips toward the meter"
+          },
+          {
+            "at": "state",
+            "what": "its colour starts pouring into the meter"
+          },
+          {
+            "at": "maine",
+            "what": "a pin pops on Maine"
+          },
+          {
+            "at": "hawaii",
+            "what": "a pin pops on Hawaii"
+          },
+          {
+            "at": "meter",
+            "what": "the meter's level climbs"
+          },
+          {
+            "at": "fill",
+            "what": "the meter fills past the Russia line"
+          }
+        ],
+        "things": [
+          "usa outline",
+          "size meter",
+          "state pins"
+        ],
+        "fig": {
+          "ca": "{cap_pct}"
+        },
+        "moment": "none: the pour is into a size meter, not water on the map"
+      }
+    },
+    {
+      "id": "turn",
+      "scene": "directed",
+      "role": "turn",
+      "speaker": "narrator",
+      "say": "That's more than one whole Russia, with only two of the three countries in.",
+      "events": {
+        "more": {
+          "word": "more"
+        },
+        "whole": {
+          "word": "whole"
+        },
+        "russia": {
+          "word": "Russia"
+        },
+        "two": {
+          "word": "two"
+        },
+        "three": {
+          "word": "three"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Turn",
+        "place": "on the map: the merged Canada and USA next to Russia, the crown wobbling",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "whole",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "more",
+            "what": "the meter overflows in green"
+          },
+          {
+            "at": "whole",
+            "what": "a BIGGER stamp slams on the merged shape"
+          },
+          {
+            "at": "russia",
+            "what": "the crown on Russia wobbles and tilts"
+          },
+          {
+            "at": "two",
+            "what": "Canada and the USA glow as one"
+          },
+          {
+            "at": "three",
+            "what": "Mexico waits, still unlit, below them"
+          }
+        ],
+        "things": [
+          "overflowing meter",
+          "bigger stamp",
+          "wobbling crown",
+          "merged canada and usa"
+        ],
+        "fig": {
+          "ca": "{cap_pct}"
+        }
+      },
+      "sfx": [
+        {
+          "kind": "thud",
+          "at": "whole"
+        }
+      ]
+    },
+    {
+      "id": "mexico",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "And Mexico adds another {mxp_pct}, from the Sonora desert down to the jungles of Yucatan.",
+      "events": {
+        "mexico": {
+          "word": "Mexico"
+        },
+        "adds": {
+          "word": "adds"
+        },
+        "another": {
+          "word": "another"
+        },
+        "sonora": {
+          "word": "Sonora"
+        },
+        "desert": {
+          "word": "desert"
+        },
+        "jungles": {
+          "word": "jungles"
+        },
+        "yucatan": {
+          "word": "Yucatan"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Mexico",
+        "place": "on the map: Mexico from Sonora in the north to Yucatan in the south",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "sonora",
+            "size": "close"
+          },
+          {
+            "at": "yucatan",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "mexico",
+            "what": "Mexico traces with its flag"
+          },
+          {
+            "at": "adds",
+            "what": "its share sign drops"
+          },
+          {
+            "at": "another",
+            "what": "the sign's figure pulses"
+          },
+          {
+            "at": "sonora",
+            "what": "the camera slides to Sonora and SONORA writes on"
+          },
+          {
+            "at": "desert",
+            "what": "cacti spring up across the desert"
+          },
+          {
+            "at": "jungles",
+            "what": "the camera slides south and trees spring up"
+          },
+          {
+            "at": "yucatan",
+            "what": "YUCATAN writes on the peninsula"
+          }
+        ],
+        "things": [
+          "mexico",
+          "share sign",
+          "cacti",
+          "jungle trees",
+          "sonora label",
+          "yucatan label"
+        ],
+        "fig": {
+          "mx": "{mxp_pct}"
+        }
+      }
+    },
+    {
+      "id": "pop",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "And who would live there? {fact5} people from the USA alone, before a single Canadian or Mexican joins.",
+      "events": {
+        "who": {
+          "word": "who"
+        },
+        "live": {
+          "word": "live"
+        },
+        "people": {
+          "word": "people"
+        },
+        "from": {
+          "word": "from"
+        },
+        "usa": {
+          "word": "USA"
+        },
+        "alone": {
+          "word": "alone"
+        },
+        "single": {
+          "word": "single"
+        },
+        "canadian": {
+          "word": "Canadian"
+        },
+        "mexican": {
+          "word": "Mexican"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Pop",
+        "place": "on the map: the merged country, a population board rising over the American Midwest",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "sec": 2.6,
+            "size": "medium"
+          },
+          {
+            "at": "usa",
+            "size": "close"
+          },
+          {
+            "at": "canadian",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "who",
+            "what": "crowds of tiny people pop up across the USA"
+          },
+          {
+            "at": "live",
+            "what": "houses pop up among them"
+          },
+          {
+            "at": "people",
+            "what": "a population board drops over the Midwest"
+          },
+          {
+            "at": "from",
+            "what": "the board starts rolling"
+          },
+          {
+            "at": "usa",
+            "what": "the board rolls up to the figure"
+          },
+          {
+            "at": "alone",
+            "what": "a USA ALONE tag flashes on the board"
+          },
+          {
+            "at": "single",
+            "what": "one tiny figure waits at the old Canadian line"
+          },
+          {
+            "at": "canadian",
+            "what": "Canadians stream south into the country"
+          },
+          {
+            "at": "mexican",
+            "what": "Mexicans stream north into it"
+          }
+        ],
+        "things": [
+          "tiny people",
+          "houses",
+          "population board",
+          "streams of people"
+        ],
+        "fig": {
+          "pop": "{fact5}"
+        },
+        "studied": "animated-country-counter",
+        "moment": "none: people arrive, nothing on the map joins"
+      }
+    },
+    {
+      "id": "people",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Together they would speak English, Spanish and French, from Alaska to Quebec to Oaxaca.",
+      "events": {
+        "together": {
+          "word": "Together"
+        },
+        "english": {
+          "word": "English"
+        },
+        "spanish": {
+          "word": "Spanish"
+        },
+        "french": {
+          "word": "French"
+        },
+        "alaska": {
+          "word": "Alaska"
+        },
+        "quebec": {
+          "word": "Quebec"
+        },
+        "oaxaca": {
+          "word": "Oaxaca"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "People",
+        "place": "on the map: the merged country, speech bubbles rising from its regions",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "alaska",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "together",
+            "what": "the merged country glows as one"
+          },
+          {
+            "at": "english",
+            "what": "an ENGLISH bubble rises over the middle"
+          },
+          {
+            "at": "spanish",
+            "what": "a SPANISH bubble rises over Mexico"
+          },
+          {
+            "at": "french",
+            "what": "a FRENCH bubble rises over Quebec"
+          },
+          {
+            "at": "alaska",
+            "what": "a pin drops in Alaska"
+          },
+          {
+            "at": "quebec",
+            "what": "a pin drops in Quebec"
+          },
+          {
+            "at": "oaxaca",
+            "what": "a pin drops in Oaxaca"
+          }
+        ],
+        "things": [
+          "tiny people",
+          "language bubbles",
+          "three pins"
+        ]
+      }
+    },
+    {
+      "id": "payoff",
+      "scene": "directed",
+      "role": "payoff",
+      "speaker": "narrator",
+      "say": "And Russia, the giant of every world map, would slip to second place, behind a country that has never existed.",
+      "events": {
+        "russia": {
+          "word": "Russia"
+        },
+        "giant": {
+          "word": "giant"
+        },
+        "world": {
+          "word": "world"
+        },
+        "slip": {
+          "word": "slip"
+        },
+        "second": {
+          "word": "second"
+        },
+        "behind": {
+          "word": "behind"
+        },
+        "existed": {
+          "word": "existed"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Payoff",
+        "place": "on the map: the globe with the new country and Russia, the crown flying across the Arctic",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "slip",
+            "size": "medium"
+          },
+          {
+            "at": "second",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "russia",
+            "what": "Russia glows with its flag"
+          },
+          {
+            "at": "giant",
+            "what": "Russia's crown shines"
+          },
+          {
+            "at": "world",
+            "what": "the camera pulls back to show both on the globe"
+          },
+          {
+            "at": "slip",
+            "what": "the crown slides off Russia and flies over the Arctic onto the new country"
+          },
+          {
+            "at": "second",
+            "what": "a silver medal drops onto Russia"
+          },
+          {
+            "at": "behind",
+            "what": "the new country glows gold"
+          },
+          {
+            "at": "existed",
+            "what": "the crown settles on it"
+          }
+        ],
+        "things": [
+          "russia",
+          "crown",
+          "new country",
+          "silver medal"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "chime",
+          "at": "slip"
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "scene": "directed",
+      "role": "loop",
+      "speaker": "narrator",
+      "say": "Washington, Ottawa or Mexico City: which should be the capital? First, erase the borders.",
+      "events": {
+        "washington": {
+          "word": "Washington"
+        },
+        "ottawa": {
+          "word": "Ottawa"
+        },
+        "mexico": {
+          "word": "Mexico"
+        },
+        "city": {
+          "word": "City"
+        },
+        "capital": {
+          "word": "capital"
+        },
+        "first": {
+          "word": "First"
+        },
+        "erase": {
+          "word": "erase"
+        },
+        "borders": {
+          "word": "borders"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Loop",
+        "place": "on the map: the merged North America with three capital stars, then the old borders",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "first",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "washington",
+            "what": "a star pops at Washington"
+          },
+          {
+            "at": "ottawa",
+            "what": "a star pops at Ottawa"
+          },
+          {
+            "at": "mexico",
+            "what": "the camera glides south"
+          },
+          {
+            "at": "city",
+            "what": "a star pops at Mexico City"
+          },
+          {
+            "at": "capital",
+            "what": "the three stars pulse in turn"
+          },
+          {
+            "at": "first",
+            "what": "the camera pulls back to the hook's framing"
+          },
+          {
+            "at": "erase",
+            "what": "the eraser rises again"
+          },
+          {
+            "at": "borders",
+            "what": "the old borders glow back in, ready to be rubbed out"
+          }
+        ],
+        "things": [
+          "capital stars",
+          "eraser",
+          "borders"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "pin",
+          "at": "capital"
+        }
+      ]
+    }
+  ]
+}
