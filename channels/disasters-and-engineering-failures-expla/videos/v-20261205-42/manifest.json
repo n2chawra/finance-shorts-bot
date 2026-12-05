@@ -1,0 +1,347 @@
+{
+  "id": "v-20261205-42",
+  "createdAt": "2026-12-05T16:56:47.087639+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "Ocean Ranger, February 1982: a wave broke a porthole in the ballast control room, seawater shorted the panel that kept the world's largest semisubmersible rig level, and it capsized with all 84 aboard (Royal Commission)",
+    "category": "offshore",
+    "reach": "global",
+    "feed_id": "2026-12-05-ocean-ranger-porthole",
+    "angle_vs_crowd": "the recent copies retell the storm and the toll; ours opens the leg of the rig and shows the machine: the ballast pumps that kept it level, the panel behind the portholes, the wet panel failing and a crew with no training to pump by hand"
+  },
+  "title": "How Could One Window Sink the Biggest Rig of Its Kind?",
+  "description": "How could one window sink the Ocean Ranger, the biggest rig of its kind?\nWe rebuild the oil rig's last night off Newfoundland in February 1982 in 3D from the official findings: the ballast pumps that kept it level, the control room behind its portholes, and what happened when a wave broke one.\nSources: The Canadian Encyclopedia; Royal Commission on the Ocean Ranger Marine Disaster (1984).\nBased on official investigation reports and published sources. 3D scenes are reconstructions, not actual footage.",
+  "hashtags": [
+    "#Shorts",
+    "#OceanRanger",
+    "#OilRig",
+    "#Engineering",
+    "#Newfoundland"
+  ],
+  "hookStyle": "challenge",
+  "cta": "The wet panel, or a crew never trained to pump by hand: which mattered more? Comment",
+  "seed": 63284,
+  "style": {
+    "palette": "night",
+    "genre": "brace",
+    "key": "E",
+    "bpm": 66,
+    "voice": "bm_lewis",
+    "arms": {
+      "length": "30-50",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "bm_lewis",
+    "base_speed": 1.0,
+    "cast": {
+      "narrator": "bm_lewis",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "How could one window sink the Ocean Ranger?",
+        "start": 0.4,
+        "seconds": 2.71,
+        "window": 3.5,
+        "fill": 0.774
+      },
+      {
+        "scene": "seas",
+        "text": "That February night, waves up to 18 m were hitting it.",
+        "start": 3.8,
+        "seconds": 3.7,
+        "window": 4.37,
+        "fill": 0.847
+      },
+      {
+        "scene": "level",
+        "text": "It floated on two huge hulls, and pumps moved seawater between tanks to keep it level.",
+        "start": 8.17,
+        "seconds": 5.23,
+        "window": 5.9,
+        "fill": 0.886
+      },
+      {
+        "scene": "room",
+        "text": "Those pumps were run from a panel in a small room inside one leg, behind portholes.",
+        "start": 14.07,
+        "seconds": 5.28,
+        "window": 5.97,
+        "fill": 0.884
+      },
+      {
+        "scene": "smash",
+        "text": "A wave smashed a porthole. Seawater soaked the panel, and it began to malfunction.",
+        "start": 20.03,
+        "seconds": 5.59,
+        "window": 6.27,
+        "fill": 0.892
+      },
+      {
+        "scene": "tilt",
+        "text": "The rig began to tilt, and its crew had no training to work the valves by hand.",
+        "start": 26.3,
+        "seconds": 5.04,
+        "window": 5.7,
+        "fill": 0.884
+      },
+      {
+        "scene": "payoff",
+        "text": "It rolled over and sank. All 84 men aboard were lost.",
+        "start": 32.0,
+        "seconds": 3.9,
+        "window": 4.5,
+        "fill": 0.867
+      },
+      {
+        "scene": "loop",
+        "text": "It started with one window.",
+        "start": 36.5,
+        "seconds": 1.71,
+        "window": 2.37,
+        "fill": 0.722
+      }
+    ]
+  },
+  "durationSec": 39,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -18.6,
+    "lufs": -16.4,
+    "music_under_voice_db": 22.0,
+    "sfx_under_voice_db": 11.0
+  },
+  "experiments": {
+    "dd-wide-to-medium": "off"
+  },
+  "heard": {
+    "hookVoice": "bm_lewis",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: \"level\" is said 1 times in a 'the-wet-panel' video: the word is for the levels shape"
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-review after fix: seas now spoken 'waves up to eighteen metres' (fact5, Canadian Encyclopedia, fetched); tilt 'crew had no training to work the valves by hand' matches USCG Marine Board ('none of the employees present were trained to do so'), NTSB MAR-83-2 and the Royal Commission's no-formal-training finding; rig code puts the ballast control room on the aft port column and dips the bow, as the record has it; all five facts and the disclaimer confirmed earlier. Note: the tilt params' 'valves sit untouched' is not drawn and should stay so (the crew did try the brass rods)."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 2: both big problems are fixed. smash now opens on the porthole filling the frame: a wave rises on the glass, the glass bursts inward with shards and spray, then it cuts to the panel as its lights turn red. room is a wide cutaway of the yellow leg with the control room inside, pushing in to the panel and the portholes, and reads apart from smash. The thumbnail is the burst porthole.",
+        "[minor] 26.0s smash end: the panel shot is still the flat grid look, and the porthole row is cut by the right edge; readable.",
+        "[minor] thumbnail: the shards and spray are soft or blurred, and the porthole reads as a blue disc more than a broken window at a small size.",
+        "[minor] 8.2-14.1s level beat: the flat 'GENERAL PRINCIPLE' diagram starts before 10 s (lessons #0).",
+        "[minor] 26.3-32.0s tilt beat: the crew stands still beside the 'NO TRAINING' tag.",
+        "[minor] 32.0s payoff: 'STANDBY SHIP BOARD' tag is still typing when 84 lands.",
+        "fingerprint: 9b34955b864e18e9.8811970df0cd4148"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-05T16:08:20.232720+00:00",
+      "finishedAt": "2026-12-05T16:08:20.232720+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-05T16:09:08.209428+00:00",
+      "finishedAt": "2026-12-05T16:09:08.209428+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: \"level\" is said 1 times in a 'the-wet-panel' video: the word is for the levels shape"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-05T16:16:04.034940+00:00",
+      "finishedAt": "2026-12-05T16:16:04.034940+00:00",
+      "notes": [
+        "Beat 'seas': say 'waves up to 18 m metres' is spoken 'eighteen metres metres' (fact5 already renders with its unit 'm'); drop the word 'metres' after {fact5} so voice and screen say 'up to eighteen metres'. Everything else confirmed: fact1 84 lost, fact2 56 Newfoundlanders, fact3 315 km, fact4 145 km/h, fact5 18 m waves, 15 Feb 1982, broken porthole -> seawater in ballast control room -> electrical malfunction in the ballast panel, world's largest semisubmersible all shown on thecanadianencyclopedia.ca/en/article/ocean-ranger (fetched); two pontoons (Wikipedia/ODECO) and crew untrained to work the ballast panel manually (USCG Marine Board 'none of the employees present were trained to do so', NTSB MAR-83-2 training finding, Royal Commission no formal training required) confirmed by search; disclaimer ends the description."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-05T16:14:55.918447+00:00",
+      "finishedAt": "2026-12-05T16:17:54.595843+00:00",
+      "notes": [
+        "fingerprint: 9bbd424ab18a2cba.95604ef35de3d1fd",
+        "text 'BROKEN PORTHOLE' at 24.6 s runs outside the frame",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: \"level\" is said 1 times in a 'the-wet-panel' video: the word is for the levels shape"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-05T16:18:19.249652+00:00",
+      "finishedAt": "2026-12-05T16:18:19.249652+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: \"level\" is said 1 times in a 'the-wet-panel' video: the word is for the levels shape"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-05T16:19:20.537236+00:00",
+      "finishedAt": "2026-12-05T16:19:20.537236+00:00",
+      "notes": [
+        "Re-review after fix: seas now spoken 'waves up to eighteen metres' (fact5, Canadian Encyclopedia, fetched); tilt 'crew had no training to work the valves by hand' matches USCG Marine Board ('none of the employees present were trained to do so'), NTSB MAR-83-2 and the Royal Commission's no-formal-training finding; rig code puts the ballast control room on the aft port column and dips the bow, as the record has it; all five facts and the disclaimer confirmed earlier. Note: the tilt params' 'valves sit untouched' is not drawn and should stay so (the crew did try the brass rods)."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-05T16:19:06.360432+00:00",
+      "finishedAt": "2026-12-05T16:22:02.161452+00:00",
+      "notes": [
+        "fingerprint: d504bfe078ea256d.1c9c2442ddacb17e",
+        "39 s, night/brace (preview only)",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: \"level\" is said 1 times in a 'the-wet-panel' video: the word is for the levels shape"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-05T16:22:08.115141+00:00",
+      "finishedAt": "2026-12-05T16:25:02.799989+00:00",
+      "notes": [
+        "fingerprint: 71adacf879bf67c5.1c9c2442ddacb17e",
+        "39 s, night/brace (preview only)",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: \"level\" is said 1 times in a 'the-wet-panel' video: the word is for the levels shape"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-05T16:26:54.203497+00:00",
+      "finishedAt": "2026-12-05T16:29:52.367106+00:00",
+      "notes": [
+        "fingerprint: 71adacf879bf67c5.063be08eb6bdd522",
+        "39 s, night/brace (preview only)",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: \"level\" is said 1 times in a 'the-wet-panel' video: the word is for the levels shape"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-05T16:30:56.515987+00:00",
+      "finishedAt": "2026-12-05T16:30:56.515987+00:00",
+      "notes": [
+        "[script] 20.0-26.3s smash beat (the hero shot the hook promises: 'one window'): the wave smashing the porthole is never drawn. No wave reaches the glass and no porthole shatters; the three portholes stay intact small circles at the top right (the third cut off by the right edge at 20s), and only a 'BROKEN PORTHOLE' label plus a dotted blue stream say it broke. motion.png row 'smash' 10% looks the same as the 'room' row. Per lessons.md #7 the failing part fills the frame: push in on the one porthole big and whole, show a wave hitting it and the glass giving way (cracks, shards, then the jet), then the water reaching the panel and its lights dying. Today the panel's lights turning red and the sparks are drawn; the break itself is only a label.",
+        "[script] 14.1-20.0s room beat and 20s still: the same flat panel-on-grid picture as the smash beat that follows (15.0s and 20.0s stills almost identical). Nothing happens in the beat except labels typing, and the portholes run off the right edge. It should read as a small room inside a rig leg (curved leg wall, sea through the portholes), and the shot size should change from the smash beat so the two beats don't look like one picture.",
+        "[minor] thumbnail.png is that pre-break panel frame: panel cut off on the left, blurred portholes, no burst. The plan asked for the moment the porthole bursts onto the panel; take the frame after the break once it is drawn.",
+        "[minor] 8.2-14.1s level beat: the flat 'GENERAL PRINCIPLE' diagram starts before 10 s (lessons #0 say diagrams come after 10 s); mild, and the tank-to-tank pumping does play.",
+        "[minor] 26.3-32.0s tilt beat: the crew stands still beside a 'NO TRAINING' tag; a hand on a valve wheel that doesn't turn would show it.",
+        "[minor] 32.0s payoff: 'STANDBY SHIP BOARD' tag is still typing ('ST') when 84 lands; readable by 90%."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-05T16:33:32.400552+00:00",
+      "finishedAt": "2026-12-05T16:36:30.077231+00:00",
+      "notes": [
+        "fingerprint: 71adacf879bf67c5.819decd53e449f1d",
+        "39 s, night/brace (preview only)",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: \"level\" is said 1 times in a 'the-wet-panel' video: the word is for the levels shape"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-05T16:37:26.520421+00:00",
+      "finishedAt": "2026-12-05T16:40:18.971265+00:00",
+      "notes": [
+        "fingerprint: 9b34955b864e18e9.8811970df0cd4148",
+        "39 s, night/brace (preview only)",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: \"level\" is said 1 times in a 'the-wet-panel' video: the word is for the levels shape"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-05T16:40:28.784414+00:00",
+      "finishedAt": "2026-12-05T16:40:28.784414+00:00",
+      "notes": [
+        "Round 2: both big problems are fixed. smash now opens on the porthole filling the frame: a wave rises on the glass, the glass bursts inward with shards and spray, then it cuts to the panel as its lights turn red. room is a wide cutaway of the yellow leg with the control room inside, pushing in to the panel and the portholes, and reads apart from smash. The thumbnail is the burst porthole.",
+        "[minor] 26.0s smash end: the panel shot is still the flat grid look, and the porthole row is cut by the right edge; readable.",
+        "[minor] thumbnail: the shards and spray are soft or blurred, and the porthole reads as a blue disc more than a broken window at a small size.",
+        "[minor] 8.2-14.1s level beat: the flat 'GENERAL PRINCIPLE' diagram starts before 10 s (lessons #0).",
+        "[minor] 26.3-32.0s tilt beat: the crew stands still beside the 'NO TRAINING' tag.",
+        "[minor] 32.0s payoff: 'STANDBY SHIP BOARD' tag is still typing when 84 lands.",
+        "fingerprint: 9b34955b864e18e9.8811970df0cd4148"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-05T16:40:41.838524+00:00",
+      "finishedAt": "2026-12-05T16:56:42.489121+00:00",
+      "notes": [
+        "39 s, night/brace, peak -1.0 dB, mean -18.6 dB",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: \"level\" is said 1 times in a 'the-wet-panel' video: the word is for the levels shape",
+        "warning: integrated loudness -16.4 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-05T16:56:47.087928+00:00",
+      "finishedAt": "2026-12-05T16:56:47.087928+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261205-42",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261205-42"
+  }
+}
