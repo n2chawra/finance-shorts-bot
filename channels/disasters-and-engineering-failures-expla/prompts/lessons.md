@@ -3,8 +3,34 @@
 Each lesson is a mistake that cost viewers, written by the reviewer (agents/reviewer.md) from where viewers
 left. The writer follows them and QA enforces them. A new channel starts with channel #1's general ones.
 
-## 0. The second beat stays on the whole thing, in plain words (reviewer, 2026-11-25; raised 2026-11-28, 2026-12-02)
+## 16. A counter lands on its word, never at the end of the beat (reviewer, 2026-12-05)
+Seen in:
+- v-20261202-43 (Edenville Dam; stayed 44.5%, 10 points under the 54.6% median): the `record` beat (8.5–12.0 s) says
+  "Its old record was only 2.5" at about 9.4 s, but the OLD RECORD plate still reads 0.4 in the 10 s still, because its
+  counter runs to the end of the beat (`cnt("old", w("old"), m.end - 8)` in `remotion/src/videos/v-20261202-43/Dam.tsx`);
+  −7.5% at 9.45 s. In `lake` the 5.5 plate wasn't up in the 5 s still either (−25.4% at 5.25 s).
+- v-20261201-41 (Air Midwest): the REAL WEIGHT · LB box is blank in the 10 s still while the voice says "It really
+  weighed about"; 17,700 lands around 12.5 s, where viewers left (−13% at 12.5 s).
+- Earlier: Lac-Mégantic (dial read 3 while the voice said 65), Kobe Bryant (`toll` counter at 0 while the voice said
+  "two minutes").
+Fix (director): a counting figure finishes counting on the frame its word is spoken (end the count at `w("<word>")`,
+never at `m.end`), and its box is on screen, with a label fully typed, before that word starts. A figure the line
+doesn't say yet isn't counted yet.
+
+## 0. The second beat stays on the whole thing, in plain words (reviewer, 2026-11-25; raised 2026-11-28, 2026-12-02, 2026-12-05)
 Seen in 9 of 9 measured Shorts: the 3–8 s beat is the channel's biggest drop every time (outside the old promo ending).
+**Since 2 Dec** (made 29 Nov–2 Dec): the questions are gone from beat 2, but the drop is not, and two broke the rest:
+- v-20261202-43 (Edenville Dam; stayed 44.5%, 10 points under median), −25.4% at 5.25 s, the channel's biggest at that
+  point: the hook names the sand, then beat 2 (`lake`, 3.6–8.5 s) leaves the dam for a bare lake gauge on the upstream
+  face, opens on a setup ("In a May storm,") and the 5.5 plate isn't up in the 5 s still. The sand returns at 12 s.
+- v-20261130-42 (Schoharie Creek; 1,344 views, 56.3%), −16.8% at 5.5 s: `slab` (4.0–11.0 s, 7 s) opens on the toll
+  ("10 people died.") then describes the footing ("That pier sat on a concrete slab… ringed with heavy stones").
+- v-20261129-43 (Herald of Free Enterprise), −17.5% at 5.4 s on "None of them did." over the glowing open bow door.
+- v-20261201-42 (Grayrigg) followed every clause and still lost −25% at 5.4 s: the cut at 4 s went from the head-on
+  train to a side close of two intact coaches with the 95 board; the derailment it names ("all 9 of its coaches left
+  the rails") isn't on screen until later (another −7.3% at 9 s).
+- v-20261201-41 (Air Midwest) lost least, −10.2% at 5.5 s: beat 2 shows the failure starting on the hook's own plane
+  ("But seconds after takeoff, its nose pitched up and wouldn't come down"), the plane big and climbing wrong.
 **Repeated after it was written** (made 26–29 Nov, all ending or opening beat 2 with a question):
 - v-20261126-41 (Colgan Air, stall warning; stayed 44.1%, the channel's lowest of 100+ views), −19.5% at 5.5 s:
   the `wing` beat (4.1–11.8 s) pulled out to a small airliner in the cloud with a half-typed "COL" label, restated
@@ -36,8 +62,21 @@ reaches its value by that word, never after).
 The beat is one or two short statements, at most about 6 s, with no "?" anywhere in it and no "So what/why/how…"
 opener; it never restates the hook or explains how a system works (that comes after 10 s, if at all). No beat
 before the loop ends on a question. Every label in the beat is fully typed by 4.5 s, and the figure box is on screen
-on its word. Grayrigg (v-20261201-42) does this: "It reached them at 95 miles an hour, and all 9 of its coaches left
-the rails" over the train with the speed board.
+on its word. Never open beat 2 on a setup clause ("In a May storm,", "None of them did.") or the toll; the toll belongs to the
+payoff. The best beat 2 shows the failure starting, on the hook's own subject, as the words say it: Air Midwest
+(v-20261201-41, −10.2%): "But seconds after takeoff, its nose pitched up and wouldn't come down" over the plane climbing
+wrong. When the line says something happened (coaches left the rails), it happens on screen on those words.
+
+## 7. The failure moment is the hero shot (2026-11-21; raised 2026-12-05)
+Seen in (raised 2026-12-05): v-20261201-41 (Air Midwest), −17.6% at 1.5 s: frame 1 is the plane parked fine on the
+runway under a green "LOAD SHEET: UNDER LIMIT ✓" plate, over "On paper, Air Midwest's plane was under its limit": an
+all-clear, nothing wrong in the picture. v-20261130-42 (Schoharie Creek), −12.3% at 1.4 s: "One pier… stood on a hole"
+over the whole bridge with no hole or scour in sight. Frames that showed the danger lost little in the first 2 s
+(Grayrigg's amber moving rail, −6.9%; Herald and Edenville, no drop before 5 s).
+Earlier: the Short's failure was invisible, and the long's first cut was a small orange block.
+Fix: the failing part fills the frame in 3D cutaway: stress grey to amber to red on the exact part, 0.6–1 s
+silence, the part giving way (shear, hinge, tear) with metal debris and sparks, the sub-boom, then the wide
+shot of the consequence (no bodies). The Short's first frame is this part a second before failure, already amber.
 
 ## 1. The first frame names the subject (general)
 Seen in: channel #1's first month, 55–76% swiped away when the title and first second held the subject back.
@@ -68,12 +107,6 @@ Seen in: the long sample spent most of its time on flat blue blueprint diagrams.
 Fix: at least half of every video's runtime is in the lit 3D world (the place, the vehicle or structure, the
 failure). Diagrams are quick inserts of 3–6 s that explain one thing and cut back to the 3D. The same look
 never covers more than ~30 s in a row.
-
-## 7. The failure moment is the hero shot (2026-11-21)
-Seen in: the Short's failure was invisible, and the long's first cut was a small orange block.
-Fix: the failing part fills the frame in 3D cutaway: stress grey to amber to red on the exact part, 0.6–1 s
-silence, the part giving way (shear, hinge, tear) with metal debris and sparks, the sub-boom, then the wide
-shot of the consequence (no bodies). The Short's first frame is this part a second before failure, already amber.
 
 ## 8. Nothing collides, nothing is cut (2026-11-21)
 Seen in: the Short's captions sat on diagram labels ("hanger ran through" over "2ND FLOOR WALKWAY"), labels
