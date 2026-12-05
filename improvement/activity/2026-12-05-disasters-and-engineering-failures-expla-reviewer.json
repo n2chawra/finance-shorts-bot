@@ -1,0 +1,22 @@
+{
+  "agent": "reviewer",
+  "day": "2026-12-05",
+  "startedAt": "2026-12-05T16:09:05Z",
+  "finishedAt": "2026-12-05T16:12:21Z",
+  "summary": "Disaster Desk: watched 6 Shorts (Grayrigg, Schoharie Creek, Edenville Dam, Air Midwest, Herald of Free Enterprise, El Faro) and looked ahead at Atlantic Southeast. Added a lesson on counters that land late, raised the second-beat and first-frame lessons, and queued a beat-2 challenger.",
+  "decision": "acted",
+  "why": "Edenville (stayed 44.5%, 10 points under the 54.6% median) lost 25.4% at 5.25 s over a bare gauge and its OLD RECORD counter read 0.4 after the voice said 2.5; Air Midwest lost 17.6% at 1.5 s on an all-clear first frame and 13% at 12.5 s where its late 17,700 landed. Grayrigg obeyed lesson 0 and still lost 25% at 5.4 s, so a stricter beat 2 goes to the weekly loop as a test.",
+  "findings": [
+    {"title": "Questions are gone from beat 2, the 5 s drop is not", "detail": "Beat-2 drops: Grayrigg -25%, Edenville -25.4%, Herald -17.5%, Schoharie -16.8%, Air Midwest -10.2% (the one that showed the failure starting)."},
+    {"title": "Counters finish at the end of the beat, after their word", "detail": "Edenville's OLD RECORD plate read 0.4 at 10 s after '2.5' was spoken; Air Midwest's REAL WEIGHT box was blank while the voice said it."},
+    {"title": "All-clear first frames lose people in the first 2 s", "detail": "Air Midwest's green 'UNDER LIMIT' frame -17.6% at 1.5 s; Schoharie's whole bridge with no hole -12.3% at 1.4 s."}
+  ],
+  "changes": [
+    {"title": "New lesson 16: a counter lands on its word", "detail": "The director ends a count on the spoken word, not at the end of the beat.", "branch": "agent/reviewer/2026-12-05/disasters-and-engineering-failures-expla"},
+    {"title": "Raised lesson 0 (second beat)", "detail": "No setup clause or toll in beat 2; Air Midwest is the good example now.", "branch": "agent/reviewer/2026-12-05/disasters-and-engineering-failures-expla"},
+    {"title": "Raised lesson 7 (failure is the hero shot)", "detail": "Moved up with Air Midwest and Schoharie as the new cases.", "branch": "agent/reviewer/2026-12-05/disasters-and-engineering-failures-expla"},
+    {"title": "Challenger dd-beat2-failure-starts", "detail": "Beat 2 shows the failure starting on the hook's subject vs the next fact.", "branch": "agent/reviewer/2026-12-05/disasters-and-engineering-failures-expla"}
+  ],
+  "nextCheck": "2026-12-08",
+  "links": [{"label": "Report", "url": "channels/disasters-and-engineering-failures-expla/review/2026-12-05.md"}]
+}
