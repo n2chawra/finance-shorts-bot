@@ -1,0 +1,18 @@
+{
+  "agent": "dashboard",
+  "day": "2026-12-05",
+  "startedAt": "2026-12-05T17:31:32Z",
+  "finishedAt": "2026-12-05T17:39:59Z",
+  "summary": "Bug hunt on every page. The Agents page said the auditor, improver and dashboard agents were 'not for this channel' on every channel. They now show their times everywhere, and a smoke test covers it.",
+  "decision": "acted",
+  "why": "These three agents work on every active or paused channel (CLAUDE.md), but lib/agent-times.ts listed them as null for all six channels. All checks pass: tsc, lint, build, and 159 smoke tests.",
+  "findings": [
+    {"title": "Shared agents marked 'not for this channel'", "detail": "Agents page, every channel: Auditor, Improver and Dashboard cards. Fixed."},
+    {"title": "Research/reviewer times known only for the geography channel", "detail": "The other five channels still show their own research as 'not for this channel'. Added to the backlog until their routine times are recorded."}
+  ],
+  "changes": [
+    {"title": "Shared agents show their times on every channel", "detail": "lib/agent-times.ts adds the shared times to every channel; the Agents subtitle says so; smoke test added.", "branch": "agent/dashboard/2026-12-05"}
+  ],
+  "nextCheck": "2026-12-06",
+  "links": [{"label": "Report", "url": "improvement/dashboard/2026-12-05.md"}]
+}

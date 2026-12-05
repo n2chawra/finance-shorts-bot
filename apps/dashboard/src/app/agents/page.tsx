@@ -370,7 +370,7 @@ export default function AgentsPage() {
 
   return (
     <Stagger>
-      <PageHeader title="Agents" sub="The agents that run this channel, when, and what they did, found, changed or waited on. An agent marked “not for this channel” serves another channel or isn't needed here.">
+      <PageHeader title="Agents" sub="The agents that run this channel, when, and what they did, found, changed or waited on. The auditor, improver and dashboard agents work on every channel; one marked “not for this channel” serves another channel or isn't needed here.">
         {paused ? <Badge tone="warning" dot>Paused in settings</Badge> : <Badge tone="good" dot>Running nightly</Badge>}
         <Link href="/settings#agents" className="panel-sm hover-raise inline-flex h-8 items-center bg-surface px-2.5 text-[11.5px] font-semibold">Settings</Link>
       </PageHeader>

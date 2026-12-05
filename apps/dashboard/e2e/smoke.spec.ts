@@ -984,3 +984,17 @@ test("overview scorecard tiles show each metric's whole name, also on a phone", 
   const cut = await labels.evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent));
   expect(cut, "scorecard labels cut off").toEqual([]);
 });
+
+test("agents page shows the shared agents' times on every channel, not 'not for this channel'", async ({ page, context }) => {
+  await signIn(page);
+  // the auditor, improver and dashboard agents work on every channel; their cards once read "not for this channel" everywhere
+  for (const slug of ["geography-maps-geopolitical-mysteries", "india-maps"]) {
+    await context.addCookies([{ name: "channel", value: slug, url: "http://localhost:3200" }]);
+    await page.goto("/agents");
+    for (const [name, time] of [["Auditor", "23:00"], ["Improver", "06:17"], ["Dashboard", "07:37"]]) {
+      const card = page.locator(".panel").filter({ has: page.getByText(name, { exact: true }) }).first();
+      await expect(card).toContainText(time);
+      await expect(card).not.toContainText(/not for this channel/i);
+    }
+  }
+});

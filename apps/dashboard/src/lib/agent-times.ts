@@ -9,15 +9,23 @@ export type AgentTime = { label: string; days?: number[]; hour?: number; minute?
 
 const t = (label: string, hour: number, minute: number, days?: number[]): AgentTime => ({ label, hour, minute, days });
 
-const TIMES: Record<string, Record<AgentKey, AgentTime>> = {
+/**
+ * The shared agents work on every active or paused channel in turn (CLAUDE.md, "Self-improving agents";
+ * workers/lib/schedule.ts), so every channel shows their times. They once read "not for this channel"
+ * everywhere. The monthly review is off unless the owner turns it on (Settings shows that).
+ */
+const SHARED: Pick<Record<AgentKey, AgentTime>, "auditor" | "improver" | "dashboard" | "monthly"> = {
+  auditor: t("23:00", 23, 0), improver: t("06:17", 6, 17), dashboard: t("07:37", 7, 37), monthly: { label: "monthly" },
+};
+
+const TIMES: Record<string, Partial<Record<AgentKey, AgentTime>>> = {
   "geography-maps-geopolitical-mysteries": {
     // its own routines (created 18 Nov 2026); it makes no long videos (no scout or studio)
     research: t("00:12", 0, 12), reviewer: t("21:37 Tue, Fri", 21, 37, [2, 5]),
-    auditor: null, improver: null, dashboard: null, scout: null, studio: null, monthly: null,
   },
 };
 
-/** The channel's agent times; a channel not listed yet has none of its own. */
+/** The channel's agent times: the shared agents' times plus its own; a channel not listed yet has no own routines here. */
 export function agentTimes(channel: string): Record<AgentKey, AgentTime> {
-  return TIMES[channel] ?? { auditor: null, scout: null, studio: null, research: null, improver: null, dashboard: null, reviewer: null, monthly: null };
+  return { scout: null, studio: null, research: null, reviewer: null, ...SHARED, ...TIMES[channel] };
 }
