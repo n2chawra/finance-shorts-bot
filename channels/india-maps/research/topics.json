@@ -3314,8 +3314,9 @@
    ],
    "found": "2026-11-25",
    "expires": "2027-02-23",
-   "status": "new",
-   "note": "reach.py now lets an India-only channel tell India topics (im-reach-india-channel, done 2026-11-25)."
+   "status": "rejected",
+   "note": "reach.py now lets an India-only channel tell India topics (im-reach-india-channel, done 2026-11-25).",
+   "reason": "Rail-route fills lost: the bullet-train route Short (3 Dec) has 103 views, under every other kind; research 2026-12-06"
   },
   {
    "id": "2026-11-26-coastline-11098",
@@ -6143,6 +6144,238 @@
    },
    "found": "2026-12-05",
    "expires": "2027-03-05",
+   "status": "new"
+  },
+  {
+   "id": "2026-12-06-kutch-bigger-than-estonia",
+   "format": "short",
+   "title": "Gujarat's Kutch district is bigger than Kerala, Haryana and the country of Estonia",
+   "category": "state-vs-country",
+   "kind": "evergreen",
+   "priority": "normal",
+   "stories": [
+    "state_vs_country"
+   ],
+   "subject": [
+    "Kutch",
+    "कच्छ"
+   ],
+   "currency": "INR",
+   "reach": "local",
+   "reach_reason": {
+    "kind": "demand"
+   },
+   "demand": {
+    "title": "How Many Pakistans Fit Inside India? #shorts #geography",
+    "views": 137885,
+    "url": "https://youtube.com/shorts/-69TQhwzYVo",
+    "channel": "Drowsy Atlas",
+    "channelSubs": 2690,
+    "outlier": 51.3
+   },
+   "hook": "गुजरात का एक ज़िला पूरे केरल से बड़ा?",
+   "templates": [
+    "any"
+   ],
+   "angle": "Kutch lit alone on India's official map. Kerala lifts off the south and lands on Kutch at the same scale: it fits with room left (gap by code). Then Haryana, closer, still smaller (gap by code). Payoff: Estonia, a whole country in the EU, laid on Kutch, is a little smaller too (gap by code), and Kutch also has more people than Estonia (code compares). One district, one move per beat; sizes only, no ranking of people. Ends 'aapka zila kitna bada?'",
+   "why_now": "Our one-move size answers lead (india_and_world 2.17x median views, Tropic of Cancer 71.5% viewed), and the 4 Dec scan's size Shorts beat their channels 50x (Drowsy Atlas 138K on 2.7K, 27 s). Two searches found no Short on Kutch vs Kerala or Estonia: the story is open.",
+   "maths": {
+    "kerala_gap_km2": "Kutch area - Kerala area",
+    "haryana_gap_km2": "Kutch area - Haryana area",
+    "estonia_gap_km2": "Kutch area - Estonia area",
+    "people_ratio": "Kutch population / Estonia population"
+   },
+   "facts": [
+    {
+     "label": "Kutch district's area, km2",
+     "value": 45674,
+     "unit": "count",
+     "as_of": "2026-12-06",
+     "source": "Wikipedia, Kutch district (citing Government of Gujarat)",
+     "url": "https://en.wikipedia.org/wiki/Kutch_district",
+     "fixed": true
+    },
+    {
+     "label": "Kerala's area, km2",
+     "value": 38863,
+     "unit": "count",
+     "as_of": "2011-03-01",
+     "source": "Wikipedia (citing Census of India 2011)",
+     "url": "https://en.wikipedia.org/wiki/States_and_union_territories_of_India",
+     "fixed": true
+    },
+    {
+     "label": "Haryana's area, km2",
+     "value": 44212,
+     "unit": "count",
+     "as_of": "2011-03-01",
+     "source": "Wikipedia (citing Census of India 2011)",
+     "url": "https://en.wikipedia.org/wiki/States_and_union_territories_of_India",
+     "fixed": true
+    },
+    {
+     "label": "Estonia's surface area, km2",
+     "value": 45340,
+     "unit": "count",
+     "as_of": "2024-12-31",
+     "source": "World Bank",
+     "url": "https://api.worldbank.org/v2/country/EST/indicator/AG.SRF.TOTL.K2?format=json&date=2024",
+     "fixed": true
+    },
+    {
+     "label": "Kutch district's population, Census 2011",
+     "value": 2092371,
+     "unit": "count",
+     "as_of": "2011-03-01",
+     "source": "Kutch district administration (Census 2011)",
+     "url": "https://en.wikipedia.org/wiki/Kutch_district",
+     "latest": true,
+     "checked": "2026-12-06"
+    },
+    {
+     "label": "Estonia's population",
+     "value": 1372341,
+     "unit": "count",
+     "as_of": "2024-12-31",
+     "source": "World Bank",
+     "url": "https://api.worldbank.org/v2/country/EST/indicator/SP.POP.TOTL?format=json&date=2024",
+     "latest": true,
+     "checked": "2026-12-06"
+    }
+   ],
+   "verify": [
+    "Kutch 45,674 km2 and 'largest district of India': Wikipedia cites a Vibrant Gujarat PDF; confirm on kutch.gujarat.gov.in or Census 2011 District Census Handbook (other sources give 45,652 km2; either keeps Kutch above Estonia's 45,340)",
+    "Kerala 38,863 and Haryana 44,212 km2 (Census 2011)",
+    "Estonia 45,340 km2 and 1,372,341 people (World Bank 2024)",
+    "Compare Kutch's 2011 census count with Estonia's 2024 figure only as 'more people', with both years in the source line"
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kutch_district",
+    "https://en.wikipedia.org/wiki/States_and_union_territories_of_India",
+    "https://data.worldbank.org/country/estonia",
+    "https://youtube.com/shorts/-69TQhwzYVo"
+   ],
+   "facets": {
+    "places": [
+     "Kutch",
+     "Kerala",
+     "Haryana",
+     "Estonia"
+    ],
+    "region": "south_asia",
+    "scale": "country",
+    "fame": "known",
+    "change": "overlay",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   },
+   "found": "2026-12-06",
+   "expires": "2027-03-06",
+   "status": "new"
+  },
+  {
+   "id": "2026-12-06-australia-vs-india",
+   "format": "short",
+   "title": "Australia is more than twice India's size, yet India has about 53 times its people",
+   "category": "india-and-world",
+   "kind": "evergreen",
+   "priority": "normal",
+   "stories": [
+    "india_and_world"
+   ],
+   "subject": [
+    "Australia",
+    "ऑस्ट्रेलिया"
+   ],
+   "currency": "INR",
+   "reach": "global",
+   "demand": {
+    "title": "ऑस्ट्रेलिया इतना विशाल है कि भारत समेत कई देश इसमें समा सकते हैं! 😱🇦🇺🌏",
+    "views": 156162,
+    "url": "https://youtube.com/shorts/9ntfzEzoJZQ",
+    "channel": "Kafeel map",
+    "channelSubs": 2870,
+    "outlier": 54.4
+   },
+   "hook": "ऑस्ट्रेलिया बड़ा या भारत?",
+   "templates": [
+    "any"
+   ],
+   "angle": "India lit on its official map. Australia lifts off at true scale (equal-area, never Mercator) and lands on India: it spills far past every border; a second India fits in, then part of a third (ratio by code). Then the turn: one dot per million people, India's dots pour in and fill the map, Australia's barely mark its coast (people ratio by code). Payoff: the bigger land is the emptier one: how many Indians share each square km against Australians (density by code). Sizes and counts only; no 'capture' or swap what-if.",
+   "why_now": "4 Dec scan: Kafeel map's Hindi Australia Short has 156K on 2.9K subscribers (54x), and Inspector Monkey's 'Australia and India vs every country in Europe' 267K (99x): Australia-vs-India copies still get views, so the story is demand, not a dead pile. Our own Greenland true-size Short got 1,076 views in a week when every other Short since 1 Dec stayed under 300.",
+   "maths": {
+    "area_ratio": "Australia area / India area",
+    "people_ratio": "India population / Australia population",
+    "india_density": "India population / India area",
+    "australia_density": "Australia population / Australia area"
+   },
+   "facts": [
+    {
+     "label": "Australia's surface area, km2",
+     "value": 7741220,
+     "unit": "count",
+     "as_of": "2024-12-31",
+     "source": "World Bank",
+     "url": "https://api.worldbank.org/v2/country/AUS/indicator/AG.SRF.TOTL.K2?format=json&date=2024",
+     "fixed": true
+    },
+    {
+     "label": "India's surface area, km2",
+     "value": 3287263,
+     "unit": "count",
+     "as_of": "2024-12-31",
+     "source": "World Bank",
+     "url": "https://api.worldbank.org/v2/country/IND/indicator/AG.SRF.TOTL.K2?format=json&date=2024",
+     "fixed": true
+    },
+    {
+     "label": "Australia's population",
+     "value": 27194286,
+     "unit": "count",
+     "as_of": "2024-12-31",
+     "source": "World Bank",
+     "url": "https://api.worldbank.org/v2/country/AUS/indicator/SP.POP.TOTL?format=json&date=2024",
+     "latest": true,
+     "checked": "2026-12-06"
+    },
+    {
+     "label": "India's population",
+     "value": 1450935791,
+     "unit": "count",
+     "as_of": "2024-12-31",
+     "source": "World Bank",
+     "url": "https://api.worldbank.org/v2/country/IND/indicator/SP.POP.TOTL?format=json&date=2024",
+     "latest": true,
+     "checked": "2026-12-06"
+    }
+   ],
+   "verify": [
+    "All four figures on the World Bank's 2024 series (surface area AG.SRF.TOTL.K2, population SP.POP.TOTL)",
+    "Overlay at true scale on an equal-area projection; India drawn only with remotion/src/flat/india.tsx",
+    "Distinct from open topic 2026-11-24-seventh-largest: this one is one country and turns on people, not the size ranking"
+   ],
+   "sources": [
+    "https://data.worldbank.org/country/australia",
+    "https://data.worldbank.org/country/india",
+    "https://youtube.com/shorts/9ntfzEzoJZQ",
+    "https://youtube.com/shorts/F9Gn_fZBamU"
+   ],
+   "facets": {
+    "places": [
+     "Australia",
+     "India"
+    ],
+    "region": "oceania",
+    "scale": "continent",
+    "fame": "famous",
+    "change": "overlay",
+    "stakes": "local",
+    "era": "now",
+    "anglo": true
+   },
+   "found": "2026-12-06",
+   "expires": "2027-03-06",
    "status": "new"
   }
  ]
