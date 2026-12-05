@@ -2,7 +2,8 @@
   "base": {
     "stayed": 0.554,
     "viewed": 71.7,
-    "views": 504
+    "views": 504,
+    "like_rate": 0.0212
   },
   "vocab": "tech",
   "measured": 18,
@@ -28,7 +29,8 @@
       "viewed": -7.5,
       "market_lift": null,
       "verdict": "winning",
-      "reach": 1.04
+      "reach": 1.04,
+      "likes": 0.07
     },
     {
       "value": "scale=vehicle",
@@ -39,7 +41,8 @@
       "viewed": -8.0,
       "market_lift": null,
       "verdict": "winning",
-      "reach": 1.02
+      "reach": 1.02,
+      "likes": 0.25
     },
     {
       "value": "users=many",
@@ -50,7 +53,8 @@
       "viewed": -11.5,
       "market_lift": null,
       "verdict": "winning",
-      "reach": 0.55
+      "reach": 0.55,
+      "likes": -0.38
     },
     {
       "value": "odd=yes",
@@ -61,7 +65,8 @@
       "viewed": 4.1,
       "market_lift": null,
       "verdict": null,
-      "reach": 0.48
+      "reach": 0.48,
+      "likes": 0.06
     },
     {
       "value": "users=few",
@@ -72,7 +77,8 @@
       "viewed": 5.4,
       "market_lift": null,
       "verdict": null,
-      "reach": 0.46
+      "reach": 0.46,
+      "likes": 0.15
     },
     {
       "value": "anglo=no",
@@ -83,7 +89,8 @@
       "viewed": 9.6,
       "market_lift": null,
       "verdict": null,
-      "reach": 0.41
+      "reach": 0.41,
+      "likes": 0.29
     },
     {
       "value": "era=now",
@@ -94,7 +101,8 @@
       "viewed": 7.6,
       "market_lift": null,
       "verdict": null,
-      "reach": 0.13
+      "reach": 0.13,
+      "likes": -0.04
     },
     {
       "value": "scale=megastructure",
@@ -105,7 +113,8 @@
       "viewed": 5.6,
       "market_lift": null,
       "verdict": null,
-      "reach": -0.02
+      "reach": -0.02,
+      "likes": 0.2
     },
     {
       "value": "era=past",
@@ -116,7 +125,8 @@
       "viewed": -8.9,
       "market_lift": null,
       "verdict": null,
-      "reach": -0.12
+      "reach": -0.12,
+      "likes": 0.14
     },
     {
       "value": "scale=handheld",
@@ -127,7 +137,8 @@
       "viewed": 11.6,
       "market_lift": null,
       "verdict": null,
-      "reach": -0.19
+      "reach": -0.19,
+      "likes": -0.47
     },
     {
       "value": "anglo=yes",
@@ -138,7 +149,8 @@
       "viewed": -3.6,
       "market_lift": null,
       "verdict": null,
-      "reach": -0.23
+      "reach": -0.23,
+      "likes": -0.19
     },
     {
       "value": "odd=no",
@@ -149,7 +161,8 @@
       "viewed": -0.7,
       "market_lift": null,
       "verdict": "losing",
-      "reach": -0.53
+      "reach": -0.53,
+      "likes": -0.04
     },
     {
       "value": "users=everyone",
@@ -160,7 +173,8 @@
       "viewed": 8.3,
       "market_lift": null,
       "verdict": "losing",
-      "reach": -0.54
+      "reach": -0.54,
+      "likes": 0.26
     },
     {
       "value": "scale=room",
@@ -171,7 +185,8 @@
       "viewed": -9.3,
       "market_lift": null,
       "verdict": "losing",
-      "reach": -0.64
+      "reach": -0.64,
+      "likes": 0.44
     },
     {
       "value": "visible=signal",
@@ -182,11 +197,12 @@
       "viewed": 19.7,
       "market_lift": null,
       "verdict": "losing",
-      "reach": -1.8
+      "reach": -1.8,
+      "likes": -0.29
     }
   ],
-  "note": "stayed = facet value's effect on stayed to watch vs our average (0.03 = 3 points), shrunk toward the market prior while we have few Shorts of it; viewed = effect on % viewed. Advice, not a rule: a topic with a losing value can still be made, anchored to a winning one. reach = effect on views, log2 of views over our average (1 = twice the views); it decides the verdicts here.",
-  "madeAt": "2026-12-05T07:10:09+00:00",
+  "note": "stayed = facet value's effect on stayed to watch vs our average (0.03 = 3 points), shrunk toward the market prior while we have few Shorts of it; viewed = effect on % viewed. Advice, not a rule: a topic with a losing value can still be made, anchored to a winning one. reach = effect on views, log2 of views over our average (1 = twice the views); it decides the verdicts here; likes = effect on like rate the same way (Shorts with 300+ views), a smaller tiebreaker.",
+  "madeAt": "2026-12-05T07:15:20+00:00",
   "shorts": [
     {
       "id": "v-20261119-01",

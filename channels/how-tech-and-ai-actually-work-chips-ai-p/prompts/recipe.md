@@ -12,7 +12,7 @@ sourced `facts` entry; one narrator; captions of every word. Sources: `research/
   causal step. If a step can't be shown accurately, the video doesn't promise it.
 - **Topic kinds (Shorts)** (owner, 2026-12-05; our 20 Shorts: things that visibly move land at 1–1.7K
   views, invisible ones at 20–300). This mix is the **starting point, not a rule**: the topic score learns
-  every day from our own Shorts' views by facet and category (`state`'s `topic_feed.topic_fit`), so whatever
+  every day from our own Shorts' views (and, as a smaller tiebreaker, likes per view) by facet and category (`state`'s `topic_feed.topic_fit`), so whatever
   works best gets more Shorts and whatever stops working gets fewer, machines included:
   - **3 in 5: machine and vehicle oddities**, our best group (Paris Metro on rubber tyres, maglev, container
     ship stacks, a tunnel boring machine, a starter motor, an elevator brake).

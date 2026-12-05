@@ -114,3 +114,19 @@ def test_require_facets_learns_never_blocks(root: Path, chan) -> None:
     assert run(make_plan(topic={"title": "x", "category": "chips", "feed_id": "sig", "facets": {"visible": "signal"}})) == []
     assert any("facets.visible is missing" in p for p in run(make_plan(topic={"title": "x", "category": "chips", "feed_id": "sig"})))
     assert topics.blocked_reason(topic("sig", facets={"visible": "signal"}), TODAY, "short", root) is None
+
+
+def test_like_rate_is_a_small_tiebreaker() -> None:
+    """Likes per view (owner, 2026-12-05): from Shorts with 300+ views only, per category, at most a third of views."""
+    from generator import topicfit
+    assert topicfit.like_rate(5, 120) is None            # too few views to read
+    assert topicfit.like_rate(40, 1000) > topicfit.like_rate(4, 1000)
+    rows = [("buildings", 46, 1140), ("chips", 4, 1014), ("cars", 28, 1153), ("ships", 3, 125)]
+    cl = topics.category_likes(rows)
+    assert "ships" not in cl and cl["buildings"]["lift"] > 0 > cl["chips"]["lift"]
+    up = topics.score_parts(topic("a", category="buildings"), TODAY, {**ctx({**RULES, "likes": True}), "category_likes": cl})
+    down = topics.score_parts(topic("b", category="chips"), TODAY, {**ctx({**RULES, "likes": True}), "category_likes": cl})
+    assert 0 < up["likes_category"] <= topicfit.LIKES_CLAMP * topicfit.LIKES_W
+    assert down["likes_category"] < 0
+    # off without the flag
+    assert "likes_category" not in topics.score_parts(topic("a", category="buildings"), TODAY, {**ctx(RULES), "category_likes": cl})

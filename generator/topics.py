@@ -108,6 +108,7 @@ BIG_CHANNEL_PENALTY = -0.6                           # fewer views than the chan
 #   "demand": "gate"      the reference only proves people watch the subject: GATE_PASS at GATE_VIEWS+, else
 #                         GATE_FAIL (the same rough size as log10 views, so other parts weigh as before); no breakout
 #   "categoryWeight": x   our own results per topic category count x instead of CATEGORY_WEIGHT
+#   "likes": true          our like rate per category is a small part too (topicfit has it per facet value)
 #   "requireFacets": true  a Short's plan carries its topic's facets, so topic fit learns from every Short
 #                         (owner, 2026-12-05: "don't make it a hard rule": what works is learned, not fixed)
 #   "requireVisible": true a Short whose payoff is invisible (`facets.visible` "signal") can't be made (no channel uses it)
@@ -204,7 +205,32 @@ def context(entries: list[dict], root: Path = ROOT) -> dict:
             "our_median": {f: saturation.our_median(root, f) for f in ("short", "long")},
             "ours": _results([(stories.get(i), x, y) for i, x, y in measured]),
             "categories": _results([(cats.get(i), x, y) for i, x, y in measured]),
+            # like rate per category (channel.json topics.likes; owner, 2026-12-05): a small tiebreaker after views
+            "category_likes": category_likes([(cats.get(v["id"]), v.get("likes"), v.get("views")) for v in vids]),
             "crowd_groups": _results([(crowds.get(i), x, y) for i, x, y in measured])}
+
+
+def category_likes(rows: list[tuple[str | None, object, object]]) -> dict[str, dict]:
+    """Per category: like rate (likes per view) against ours, log2, from Shorts with topicfit.LIKES_MIN_VIEWS+ views."""
+    from . import topicfit
+    rated = [(g, r) for g, likes, views in rows if (r := topicfit.like_rate(likes, views)) is not None]
+    if not rated:
+        return {}
+    base = sum(r for _, r in rated) / len(rated)
+    by: dict[str, list[float]] = {}
+    for g, r in rated:
+        if g:
+            by.setdefault(g, []).append(r - base)
+    return {g: {"n": len(xs), "lift": round(sum(xs) / len(xs), 2)} for g, xs in by.items()}
+
+
+def likes_part(o: dict | None) -> float:
+    """A category's like-rate lift as a score: topicfit.LIKES_W a doubling, clamped, shrunk while it has few Shorts."""
+    from . import topicfit
+    if not o or not o.get("n"):
+        return 0.0
+    lift = max(-topicfit.LIKES_CLAMP, min(topicfit.LIKES_CLAMP, o["lift"]))
+    return round(lift * topicfit.LIKES_W * o["n"] / (o["n"] + 1), 2)
 
 
 def own_part(o: dict | None, weight: float) -> float:
@@ -293,6 +319,8 @@ def score_parts(topic: dict, today: str, ctx: dict | None = None) -> dict[str, f
     if ctx and (c := (ctx.get("categories") or {}).get(topic.get("category") or "")):
         w = conf.get("categoryWeight")
         parts["ours_category"] = own_part(c, float(w) if isinstance(w, (int, float)) and not isinstance(w, bool) else CATEGORY_WEIGHT)
+    if ctx and conf.get("likes") and (lc := (ctx.get("category_likes") or {}).get(topic.get("category") or "")):
+        parts["likes_category"] = likes_part(lc)
     # what the topic is about: its place, scale, fame and map change against our own viewers (generator/topicfit.py)
     if ctx and ctx.get("fit") and topic.get("format", "short") != "long" and topic.get("facets"):
         from . import topicfit

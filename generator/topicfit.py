@@ -54,6 +54,19 @@ REACH_W = 0.50            # score per doubling of views (owner, 2026-12-05: view
                           # every day, so a facet value that stops working sinks and one that starts rises)
 REACH_CLAMP = 4.0         # a Short counts at most 16x above or below the median
 VERDICT_REACH = 0.5       # log2: about 40% more or fewer views
+# Likes (owner, 2026-12-05: "topics that bring the most viewers and likes"): a REACH_VOCABS vocabulary also learns each
+# value's effect on like rate (likes per view), log2 over our recent average, as a tiebreaker worth at most about a
+# third of views. Only Shorts with LIKES_MIN_VIEWS+ count: on 120 views one like moves the rate a whole point.
+LIKES_W = 0.15            # score per doubling of like rate
+LIKES_CLAMP = 2.0         # a Short counts at most 4x above or below our like rate
+LIKES_MIN_VIEWS = 300
+
+
+def like_rate(likes: object, views: object) -> float | None:
+    """log2 of likes per view (half a like added so 0 likes stays finite); None under LIKES_MIN_VIEWS views."""
+    if not isinstance(likes, (int, float)) or not isinstance(views, (int, float)) or views < LIKES_MIN_VIEWS:
+        return None
+    return math.log2((likes + 0.5) / views)
 
 
 def _read(path: Path, default):
@@ -130,7 +143,7 @@ def measured(entries: list[dict], root: Path = ROOT, kind: str | None = None) ->
             continue
         rows.append({"id": e["id"], "title": e.get("title") or v.get("title"), "facets": facets_of_entry(e, feed, kind),
                      "stayed": stayed, "pct": min(pct, 150.0) if pct is not None else None, "views": v.get("views"),
-                     "day": _day(v.get("publishAt") or e.get("created_at"))})
+                     "likes": v.get("likes"), "day": _day(v.get("publishAt") or e.get("created_at"))})
     return rows
 
 
@@ -153,6 +166,8 @@ def model(entries: list[dict], root: Path = ROOT, today: str | None = None) -> d
     # our recent average, log2, weighted like the Shorts themselves: a value is judged against how we do now
     vw = [(math.log2(r["views"]), _weight(r["day"], t)) for r in rows if isinstance(r["views"], (int, float)) and r["views"] > 0]
     base_v = sum(x * w for x, w in vw) / sum(w for _, w in vw) if reach_on and vw and sum(w for _, w in vw) > 0 else None
+    lw = [(lr, _weight(r["day"], t)) for r in rows if (lr := like_rate(r.get("likes"), r.get("views"))) is not None]
+    base_l = sum(x * w for x, w in lw) / sum(w for _, w in lw) if reach_on and lw and sum(w for _, w in lw) > 0 else None
     market = (_read(cpath(root, MARKET), {}) or {}).get("values") or {}
     groups: dict[str, list[dict]] = {}
     for r in rows:
@@ -173,6 +188,9 @@ def model(entries: list[dict], root: Path = ROOT, today: str | None = None) -> d
         v_rows = [(max(-REACH_CLAMP, min(REACH_CLAMP, math.log2(max(1, r["views"])) - base_v)), w) for r, w in ws
                   if base_v is not None and isinstance(r["views"], (int, float))]
         reach = sum(d * w for d, w in v_rows) / (sum(w for _, w in v_rows) + SHRINK) if v_rows else None
+        l_rows = [(max(-LIKES_CLAMP, min(LIKES_CLAMP, lr - base_l)), w) for r, w in ws
+                  if base_l is not None and (lr := like_rate(r.get("likes"), r.get("views"))) is not None]
+        likes = sum(d * w for d, w in l_rows) / (sum(w for _, w in l_rows) + SHRINK) if l_rows else None
         raw = statistics.mean(d for d, _ in s_rows) if s_rows else None
         n_week = sum(1 for r in rs if r["day"] and (t - r["day"]).days <= VERDICT_DAYS and r["stayed"] is not None)
         n = len(s_rows)
@@ -188,11 +206,13 @@ def model(entries: list[dict], root: Path = ROOT, today: str | None = None) -> d
                        "shorts": [r["id"] for r in rs]}
         if reach_on:
             values[key]["reach"] = round(reach, 2) if reach is not None else 0.0
+            values[key]["likes"] = round(likes, 2) if likes is not None else 0.0
     return {"madeAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "today": t.isoformat(), "vocab": kind,
             "measured": len(rows), "tagged": sum(1 for r in rows if r["facets"]),
             "base": {"stayed": round(base_s, 3) if base_s is not None else None,
                      "viewed": round(base_p, 1) if base_p is not None else None,
-                     **({"views": round(2 ** base_v) if base_v is not None else None} if reach_on else {})},
+                     **({"views": round(2 ** base_v) if base_v is not None else None,
+                         "like_rate": round(2 ** base_l, 4) if base_l is not None else None} if reach_on else {})},
             "values": values, "rows": rows}
 
 
@@ -209,7 +229,7 @@ def part(topic_facets: object, m: dict | None) -> tuple[float, dict]:
         if not v:
             explore += EXPLORE_EACH
             continue
-        s = v["stayed"] / STAY_UNIT * STAY_W + v["viewed"] / VIEW_UNIT * VIEW_W + (v.get("reach") or 0.0) * REACH_W
+        s = v["stayed"] / STAY_UNIT * STAY_W + v["viewed"] / VIEW_UNIT * VIEW_W + (v.get("reach") or 0.0) * REACH_W             + (v.get("likes") or 0.0) * LIKES_W
         if v.get("market_lift") is not None:
             s += v["market_lift"] * MARKET_W * SHRINK / (SHRINK + v["n"])
         if v["n"] == 0:
@@ -252,7 +272,7 @@ def look_alikes(topic: dict, m: dict | None, k: int = 3) -> list[dict]:
 def summary(m: dict) -> dict:
     """The planner's view: winning and losing facet values, best first."""
     vals = [{"value": k, **{x: v[x] for x in ("n", "n_week", "stayed", "stayed_raw", "viewed", "market_lift", "verdict")},
-             **({"reach": v["reach"]} if "reach" in v else {})}
+             **({"reach": v["reach"]} if "reach" in v else {}), **({"likes": v["likes"]} if "likes" in v else {})}
             for k, v in (m.get("values") or {}).items() if v["n"] or v.get("market_lift") is not None]
     vals.sort(key=lambda v: -(v["reach"] if "reach" in v else v["stayed"]))
     return {"base": m.get("base"), "vocab": m.get("vocab") or "geo", "measured": m.get("measured"), "tagged": m.get("tagged"),
@@ -263,7 +283,8 @@ def summary(m: dict) -> dict:
                      "the market prior while we have few Shorts of it; viewed = effect on % viewed. Advice, not a rule: "
                      "a topic with a losing value can still be made, anchored to a winning one."
                      + (" reach = effect on views, log2 of views over our average (1 = twice the views); it decides the "
-                        "verdicts here." if m.get("vocab") in REACH_VOCABS else ""))}
+                        "verdicts here; likes = effect on like rate the same way (Shorts with 300+ views), a smaller tiebreaker."
+                        if m.get("vocab") in REACH_VOCABS else ""))}
 
 
 def plan_notes(plan: dict, entries: list[dict], root: Path = ROOT) -> list[str]:
@@ -311,7 +332,7 @@ def main() -> None:
     for v in doc["values"]:
         print(f"{v['value']:32} n={v['n']:<3} wk={v['n_week']:<2} stayed {v['stayed']:+.3f}  viewed {v['viewed']:+5.1f}"
               f"  market {v['market_lift'] if v['market_lift'] is not None else '-':>5}"
-              + (f"  reach {v['reach']:+.2f}" if "reach" in v else "") + f"  {v['verdict'] or ''}")
+              + (f"  reach {v['reach']:+.2f}" if "reach" in v else "") + (f"  likes {v['likes']:+.2f}" if "likes" in v else "") + f"  {v['verdict'] or ''}")
 
 
 if __name__ == "__main__":
