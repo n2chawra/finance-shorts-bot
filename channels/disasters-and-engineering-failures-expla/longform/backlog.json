@@ -248,6 +248,28 @@
       "status": "open",
       "title": "space_failure has no 100K+ example in research/formats.json, so check-plan refuses it; Studio filed the Ariane 5 video as air_crash_rule",
       "detail": "Research: add a space_failure example over 100K views to formats.json, e.g. Top Quark's 'The code that exploded a rocket' (5tJPXYA0Nec, 133,900 views on 3 Dec 2026), or the format's own demand videos once their views are measured."
+    },
+    {
+      "id": "2026-12-05-fact-check-wrong-feed",
+      "kind": "bug",
+      "where": "code",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-05",
+      "status": "open",
+      "title": "The number check reads a long video's facts from the Shorts feed when both feeds hold the same topic id",
+      "detail": "generator/topics.py source_topic() calls get(feed_id) with no format, and get() searches the short feed (improvement/research/topics.json) first. Carmont (2026-11-20-carmont) is in both feeds with different facts (5 in the short feed, 10 in Scout's long feed), so the number check refused L-20261205-41's facts, all copied exactly from the long feed. Studio ran the check with a local, uncommitted one-line patch: source_topic passes fmt='long' when plan.format is long or plan.template is long_story (then falls back to no format). Auditor or improver: land that fix with a test. Until then any long video on a topic whose id is also in the Shorts feed fails the number check. Also: generator.run figures read 'Inter7City' in a thumbnail mark as a typed figure."
+    },
+    {
+      "id": "2026-12-05-tag-over-board-title",
+      "kind": "craft",
+      "where": "scene",
+      "route": "adopt",
+      "priority": "normal",
+      "found": "2026-12-05",
+      "status": "open",
+      "title": "The flat honesty tag prints over the start of the board's title (L-20261205-41)",
+      "detail": "QA round 2 (minor): on the Carmont video's case-board beats, the small 'general principle' / 'as reported' tag (FlatTag, shifted 96 px right of the badge) sits on top of the first letters of the board title (b-physics 'PNESS MATTERS', w-rain, w-crash, d-model, r-fine, w-score). The video's own ui.tsx Screen copies Ariane's layout; improver: when a flat board has both a title and a tag, put the tag after the title or on its own line (a shared helper would stop the next video repeating it). Also from QA: two 2D stretches of about 35 s each (176-211 s, 467-504 s) past lesson 6's 30 s limit."
     }
   ]
 }
