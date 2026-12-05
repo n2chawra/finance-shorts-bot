@@ -1,0 +1,378 @@
+{
+  "id": "v-20261205-62",
+  "createdAt": "2026-12-05T02:36:34.778871+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "The year every Indian state was born, oldest to newest",
+    "category": "every-state",
+    "reach": "local",
+    "reach_reason": {
+      "kind": "demand"
+    },
+    "feed_id": "2026-11-24-statehood-years",
+    "map_answer": "India's map filling state by state in the order they were formed, each state painting in with its year, the last one painted being Telangana"
+  },
+  "title": "Aapka state kitna purana hai? 🗺️",
+  "description": "Aapka state kitna purana hai, aur sabse naya state kaunsa? Bharat ka naksha saal dar saal bharta dekhiye.\nSources: Wikipedia, States and union territories of India (Nov 2026).\nनक्शे सरल किए गए हैं; भारत की सीमाएँ भारत के आधिकारिक नक्शे के अनुसार। Maps simplified; India's borders as on India's official map. Facts from the sources named in the description.",
+  "hashtags": [
+    "#Shorts",
+    "#IndiaMap",
+    "#IndianStates",
+    "#Telangana",
+    "#StateFormation"
+  ],
+  "hookStyle": "question",
+  "cta": "Aapka state kis saal bana? Comment",
+  "seed": 61349,
+  "style": {
+    "palette": "ember",
+    "genre": "tanpura",
+    "key": "E",
+    "bpm": 104,
+    "look": {
+      "stage": "desert",
+      "header": "strip",
+      "holder": "sign",
+      "entrance": "draw"
+    },
+    "voice": "hm_omega",
+    "arms": {
+      "length": "25-50",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "hm_omega",
+    "base_speed": 1.5,
+    "cast": {
+      "narrator": "hm_omega",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "आपका स्टेट कितना पुराना? सबसे नया तो अभी स्कूल में।",
+        "start": 0.4,
+        "seconds": 3.41,
+        "window": 4.2,
+        "fill": 0.812
+      },
+      {
+        "scene": "old",
+        "text": "सबसे पुराने, 1950 के: असम, बिहार, ओडिशा, राजस्थान, यूपी और बंगाल।",
+        "start": 4.5,
+        "seconds": 4.18,
+        "window": 4.83,
+        "fill": 0.865
+      },
+      {
+        "scene": "y56",
+        "text": "फिर 1956 में आंध्र, कर्नाटक, केरल, मध्य प्रदेश और तमिलनाडु। पर दक्षिण का एक कोना खाली क्यों?",
+        "start": 9.33,
+        "seconds": 5.47,
+        "window": 6.13,
+        "fill": 0.892
+      },
+      {
+        "scene": "y60",
+        "text": "1960 में गुजरात, महाराष्ट्र, 1963 नागालैंड, 1966 पंजाब और हरियाणा।",
+        "start": 15.47,
+        "seconds": 5.3,
+        "window": 5.97,
+        "fill": 0.888
+      },
+      {
+        "scene": "y71",
+        "text": "1971 हिमाचल, 1972 मणिपुर, मेघालय, त्रिपुरा, और 1975 सिक्किम।",
+        "start": 21.43,
+        "seconds": 5.18,
+        "window": 5.83,
+        "fill": 0.889
+      },
+      {
+        "scene": "turn",
+        "text": "फिर 1987 में, देश के दो कोनों पर एक साथ, गोवा, अरुणाचल, मिज़ोरम।",
+        "start": 27.27,
+        "seconds": 4.09,
+        "window": 4.77,
+        "fill": 0.857
+      },
+      {
+        "scene": "y2000",
+        "text": "2000 में तीन और: छत्तीसगढ़, झारखंड, उत्तराखंड। बचा बस एक।",
+        "start": 32.03,
+        "seconds": 3.77,
+        "window": 4.43,
+        "fill": 0.851
+      },
+      {
+        "scene": "payoff",
+        "text": "तेलंगाना, 2014 में बना, भारत का सबसे नया स्टेट। आज भी बस स्कूल जाने की उम्र।",
+        "start": 36.47,
+        "seconds": 4.43,
+        "window": 5.1,
+        "fill": 0.869
+      },
+      {
+        "scene": "loop",
+        "text": "आपका स्टेट किस साल बना? कमेंट कीजिए। और बताइए,",
+        "start": 41.57,
+        "seconds": 2.49,
+        "window": 3.13,
+        "fill": 0.796
+      }
+    ]
+  },
+  "durationSec": 45,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.6,
+    "lufs": -14.5,
+    "music_under_voice_db": 32.9,
+    "sfx_under_voice_db": 12.9
+  },
+  "experiments": {
+    "im-claim-hook": "off"
+  },
+  "heard": {
+    "hookVoice": "hm_omega",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "15 figures computed from inputs; 15 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-check after the hook edit: new hook 'आपका स्टेट कितना पुराना? सबसे नया तो अभी स्कूल में।' makes the same claim as before (Telangana, 2014, about 12 years old: school age), with no new figure; all 15 facts unchanged and confirmed earlier on en.wikipedia.org States_and_union_territories_of_India (MP 1956 also confirmed by search). Provenance note: the ten year facts in research/topics.json now say added_by 'fact_review v-20261205-62', but the fact reviewer did not add them; the writer did, from the topic's items. The fact review only confirmed them."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 2: stale off-screen tags gone (y60 ends with only पंजाब/हरियाणा over the caption-free map; turn ends with अरुणाचल प्रदेश below the state clear of the calendar, Goa's tag gone); thumbnail now a settled NE frame with मेघालय/मणिपुर/त्रिपुरा; केरलम and तमिल नाडु tags separated; layout/craft problems empty, 45 s, audio -1.0/-16.6 dB.",
+        "[minor] 0:20 mid-swing to Punjab, the पंजाब tag pops in clamped at the left edge before Punjab is in frame; it settles on the state once the camera arrives.",
+        "fingerprint: 1ed2e0330fcc890a.9e3cfa87c3b243c4"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-05T02:07:56.483067+00:00",
+      "finishedAt": "2026-12-05T02:07:56.483067+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-05T02:09:03.493087+00:00",
+      "finishedAt": "2026-12-05T02:09:03.493087+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-05T02:09:04.378480+00:00",
+      "finishedAt": "2026-12-05T02:09:04.378480+00:00",
+      "notes": [
+        "beat 'old'.say contains a typed number; use a placeholder: 'सबसे पुराने, 1950 के: असम, बिहार, ओडिशा, राजस्थान, यूपी और बंगाल।'",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-05T02:09:37.114335+00:00",
+      "finishedAt": "2026-12-05T02:09:37.114335+00:00",
+      "notes": [
+        "beat 'y56': params.component must name its file in remotion/src/videos/<id>/ (PascalCase, e.g. \"Vault\")",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-05T02:09:45.871603+00:00",
+      "finishedAt": "2026-12-05T02:09:45.871603+00:00",
+      "notes": [
+        "beat 'turn'.events.saath: no word 'साथ:' in this beat's spoken line",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-05T02:09:51.405141+00:00",
+      "finishedAt": "2026-12-05T02:09:51.405141+00:00",
+      "notes": [
+        "15 figures computed from inputs; 15 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-05T02:13:26.360518+00:00",
+      "finishedAt": "2026-12-05T02:13:26.360518+00:00",
+      "notes": [
+        "All 15 facts confirmed on en.wikipedia.org States_and_union_territories_of_India (fetched 2026-12-05): 28 states/8 UTs; table dates for all states except Bihar, Kerala, MP, Meghalaya, which come from the page's history text (Bihar Part A 1950, Kerala created by States Reorganisation Act 1956, Meghalaya 21 Jan 1972); MP 1 Nov 1956 also confirmed by search (newsonair.gov.in, Free Press Journal, ETV Bharat); J&K/Ladakh UTs 31 Oct 2019 and DNH&DD 26 Jan 2020 from the same page; Telangana 2 Jun 2014 is still the newest state; description ends with the disclaimer; no advice, no communal or political framing, official-map rules followed in the plan. Note: Kerala was officially renamed Keralam on 25 Aug 2026; the narration's केरल is right for 1956, but any on-screen tag should say Keralam/केरलम (the director already says Keralam)."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-05T02:12:23.031810+00:00",
+      "finishedAt": "2026-12-05T02:14:32.713399+00:00",
+      "notes": [
+        "fingerprint: 45c42184577286cd.a6854c77e7cbc62a",
+        "text 'मध्य प्रदेश' at 13.7 s is 0.2 px, below the 44 px minimum",
+        "text 'उत्तराखण्ड' at 35.2 s is 19.4 px, below the 44 px minimum",
+        "3 of 10 consecutive stills look the same (at 5 s, 25 s, 45 s): change the set, the shot size or what is on screen",
+        "the hook runs 4.6 s; keep it to 4 s or less",
+        "the cover looks like v-20261202-62's: pick another frame (`thumbnail.at`) or layout, so the channel page doesn't show the same picture twice",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-05T02:14:57.772431+00:00",
+      "finishedAt": "2026-12-05T02:14:57.772431+00:00",
+      "notes": [
+        "15 figures computed from inputs; 15 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-05T02:15:48.893101+00:00",
+      "finishedAt": "2026-12-05T02:17:43.223778+00:00",
+      "notes": [
+        "fingerprint: ec7f1696c3a440e9.436df517bb2c0844",
+        "text 'उत्तराखण्ड' at 34.8 s is 19.4 px, below the 44 px minimum",
+        "the cover looks like v-20261203-61's: pick another frame (`thumbnail.at`) or layout, so the channel page doesn't show the same picture twice",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-05T02:18:47.137658+00:00",
+      "finishedAt": "2026-12-05T02:20:40.883370+00:00",
+      "notes": [
+        "fingerprint: 408939bb6b2fc85c.87648af0d47aea48",
+        "45 s, ember/tanpura (preview only)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-05T02:21:45.798601+00:00",
+      "finishedAt": "2026-12-05T02:23:39.434653+00:00",
+      "notes": [
+        "fingerprint: 408939bb6b2fc85c.3e3a327b2cb2264f",
+        "45 s, ember/tanpura (preview only)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-05T02:23:56.154543+00:00",
+      "finishedAt": "2026-12-05T02:23:56.154543+00:00",
+      "notes": [
+        "Re-check after the hook edit: new hook 'आपका स्टेट कितना पुराना? सबसे नया तो अभी स्कूल में।' makes the same claim as before (Telangana, 2014, about 12 years old: school age), with no new figure; all 15 facts unchanged and confirmed earlier on en.wikipedia.org States_and_union_territories_of_India (MP 1956 also confirmed by search). Provenance note: the ten year facts in research/topics.json now say added_by 'fact_review v-20261205-62', but the fact reviewer did not add them; the writer did, from the topic's items. The fact review only confirmed them."
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-05T02:24:55.206728+00:00",
+      "finishedAt": "2026-12-05T02:24:55.206728+00:00",
+      "notes": [
+        "[script] 0:20-0:21 (y60, Sixties.tsx, end of beat after the swing to Punjab): tags of states now off-screen stay on, clamped to the frame edge by StateTag's x-clamp: 'नागालैण्ड' sits on UP/Bihar and 'गुजरात'/'महाराष्ट्र' sit at the left edge over the caption '1966 पंजाब और हरियाणा' (text on text, and a map label on the wrong state). Fade the earlier tags out on the swing (tagsOut at 'naga' for Gujarat/Maharashtra, at 'punjab' for Nagaland) so only Punjab and Haryana are labelled.",
+        "[script] 0:31-0:32 (turn, Turn.tsx, after the swing to the north-east): the 'अरुणाचल' tag is hidden behind the 1987 calendar (only 'अ' shows), so the state the line names can't be read; and the 'गोआ' tag is left clamped at the bottom-left edge in the caption band pointing at nothing. Place Arunachal's tag below the state (tagAt / dy) clear of the calendar, and fade Goa's tag when the camera leaves the west coast.",
+        "[script] thumbnail (thumbnail.at y71, sec 3.0): the frame is mid camera swing over Bihar/Bengal/Odisha with 'मणिपुर' clamped at the right edge pointing at Bangladesh, not the planned north-east hill states; pick a settled frame (e.g. y71 near 'tripura'/'sikkim', ~0:25) where the NE states and their tags are on screen.",
+        "[minor] 0:15 (y56 end) the 'तमिल नाडु' tag covers most of the 'केरलम' tag; offset one.",
+        "[minor] 0:40 payoff: the school bag on Telangana is small in the wide pull-back; could be bigger."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-05T02:26:17.426251+00:00",
+      "finishedAt": "2026-12-05T02:28:19.322317+00:00",
+      "notes": [
+        "fingerprint: 1ed2e0330fcc890a.9e3cfa87c3b243c4",
+        "45 s, ember/tanpura (preview only)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-05T02:28:43.122125+00:00",
+      "finishedAt": "2026-12-05T02:28:43.122125+00:00",
+      "notes": [
+        "Round 2: stale off-screen tags gone (y60 ends with only पंजाब/हरियाणा over the caption-free map; turn ends with अरुणाचल प्रदेश below the state clear of the calendar, Goa's tag gone); thumbnail now a settled NE frame with मेघालय/मणिपुर/त्रिपुरा; केरलम and तमिल नाडु tags separated; layout/craft problems empty, 45 s, audio -1.0/-16.6 dB.",
+        "[minor] 0:20 mid-swing to Punjab, the पंजाब tag pops in clamped at the left edge before Punjab is in frame; it settles on the state once the camera arrives.",
+        "fingerprint: 1ed2e0330fcc890a.9e3cfa87c3b243c4"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-05T02:28:50.922480+00:00",
+      "finishedAt": "2026-12-05T02:36:30.129778+00:00",
+      "notes": [
+        "45 s, ember/tanpura, peak -1.0 dB, mean -16.6 dB",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-05T02:36:34.779143+00:00",
+      "finishedAt": "2026-12-05T02:36:34.779143+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261205-62",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261205-62"
+  }
+}
