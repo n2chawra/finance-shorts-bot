@@ -35,7 +35,7 @@ from pathlib import Path
 from renderer import advice, craft, life, remotion, thumbs
 from renderer.engine.formatting import CURRENCIES
 from improvement import arms
-from renderer.timeline.build import CAST_VOICES, NARRATOR_VOICES, check_script, event_gaps
+from renderer.timeline.build import CAST_VOICES, NARRATOR_VOICES, check_script, event_gaps, repeated_event_words
 
 from . import credits, editor, experiments, failures, feedback, formats, history, images, looks, numbers, reach, shapes, story, topics, variety
 from .numbers import number_check
@@ -687,6 +687,7 @@ def lint(vid: str, root: Path = ROOT) -> list[str]:
     if ((pack.load(root=root).get("look") or {}).get("engine")) == "three":   # explainers show it working (owner, 2026-11-27)
         problems += story.mechanism_problems(script)
     problems += experiments.adherence_problems(vid, script, root)   # the video follows its arm of each test
+    problems += repeated_event_words(script.get("beats") or [])   # an event on a repeated word lands on the first (doc-event-nth-word)
     if plan_format(script) == "long" and script.get("thumbnail"):
         for k, th in thumbs.specs(script):   # A, B and C (owner, 2026-11-11: three to pick from)
             problems += [f"thumbnail {k.upper()}: {p}" for p in thumbs.spec_problems(th, plan_.get("title", script.get("title", "")), script.get("story") or plan_.get("story"))]

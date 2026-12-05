@@ -26,6 +26,8 @@ fix any beat near a limit as well.
   keys when one is wrong.
 - An event's `word` is spelled exactly as in `say`. A figure is spoken as words, so put events on
   the words around it, never on the figure.
+- A word said twice in the line: the event lands on the first. For a later one add `"nth": 2`
+  (`{"word": "toys", "nth": 2}`); lint notes every event on a repeated word without it.
 - Ids may be anything (`y1`, `c6-worth`): they are never shown.
 - **Say every figure the picture shows** (`spoken_figure_problems`, owner 2026-11-11 on the Ohtani
   Short: "animation were showing numbers difference but voice speaking was very little to understand"):
