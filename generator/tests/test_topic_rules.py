@@ -102,3 +102,15 @@ def test_channels_without_the_block_are_unchanged(root: Path, chan) -> None:
     assert topics.check_plan(make_plan(topic={"title": "x", "category": "chips", "feed_id": "sig"}), [], TODAY, [], TEMPLATES, root) == []
     p = topics.for_state([], TODAY, [], TEMPLATES, root)["topics"][0]["why_score"]
     assert p["demand"] == 6.48 and p["breakout"] == 1.0
+
+
+def test_require_facets_learns_never_blocks(root: Path, chan) -> None:
+    """How Tech Works since the owner's 2026-12-05 follow-up: an invisible payoff is never a hard rule; the plan
+    only has to carry its facets so topic fit keeps learning (and an invisible one ranks lower while data says so)."""
+    soft = {**{k: v for k, v in RULES.items() if k != "requireVisible"}, "requireFacets": True}
+    feed = chan(soft)
+    feed(topic("sig", facets={"visible": "signal"}))
+    run = lambda plan: topics.check_plan(plan, [], TODAY, [], TEMPLATES, root, "short")  # noqa: E731
+    assert run(make_plan(topic={"title": "x", "category": "chips", "feed_id": "sig", "facets": {"visible": "signal"}})) == []
+    assert any("facets.visible is missing" in p for p in run(make_plan(topic={"title": "x", "category": "chips", "feed_id": "sig"})))
+    assert topics.blocked_reason(topic("sig", facets={"visible": "signal"}), TODAY, "short", root) is None

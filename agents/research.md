@@ -221,8 +221,9 @@ removes it:
   vocabulary (no key: the geography one above). With `"tech"`, every new feed topic carries
   `"facets": {"visible": "motion|signal", "users": "everyone|many|few", "scale": "handheld|room|vehicle|megastructure",
   "odd": true|false, "era": "past|now", "anglo": true|false}` (`generator/facets.py`) and an `"oddity"`: one
-  line on what looks wrong in frame 0. With `topics.requireVisible`, never add a Shorts topic whose
-  `visible` is `"signal"` (check-plan fails it). With `topics.demand` `"gate"`, judge a topic by our own
+  line on what looks wrong in frame 0. Mostly add what `topic_fit` says is winning, but keep about 1 in 5 Shorts
+  topics on a losing or untried value (a different subject, scale or a `"signal"` payoff with a strong angle)
+  so the score keeps learning: what works changes, and only a Short we make can show it. With `topics.demand` `"gate"`, judge a topic by our own
   results by subject (`topic_feed.topic_fit` in `state`); a reference video's views are only a yes/no
   (100K or more), never a ranking.
 - **Always the latest release** (2026-11-05: Costco's FY2025 fees sat in the feed after FY2026 was out,

@@ -18,7 +18,8 @@ a lock, a fridge); how famous machines and inventions came to be. The thing expl
 Long videos: how chips and computers work and how they are made; how AI models turn a question into an
 answer, on real hardware, and what that costs; how the internet's physical machinery works (cables,
 satellites, wifi, data centres); how big machines (power plants, EVs, rockets) work. Chips, AI and the
-internet make a Short only when the payoff is something visibly moving, never an invisible signal alone.
+internet make Shorts too, best when the payoff is something visibly moving. The mix follows what our own
+Shorts show works (the topic score learns it daily), not a fixed rule.
 
 **What it never covers.** Product reviews or buying advice; hacking or bypass how-tos; AI hype stated as
 fact ("AI will replace…" predictions); rumours, leaks and unreleased products; chip politics or company

@@ -108,7 +108,9 @@ BIG_CHANNEL_PENALTY = -0.6                           # fewer views than the chan
 #   "demand": "gate"      the reference only proves people watch the subject: GATE_PASS at GATE_VIEWS+, else
 #                         GATE_FAIL (the same rough size as log10 views, so other parts weigh as before); no breakout
 #   "categoryWeight": x   our own results per topic category count x instead of CATEGORY_WEIGHT
-#   "requireVisible": true a Short whose payoff is invisible (`facets.visible` "signal") can't be made
+#   "requireFacets": true  a Short's plan carries its topic's facets, so topic fit learns from every Short
+#                         (owner, 2026-12-05: "don't make it a hard rule": what works is learned, not fixed)
+#   "requireVisible": true a Short whose payoff is invisible (`facets.visible` "signal") can't be made (no channel uses it)
 # A channel without the block ranks exactly as before.
 GATE_VIEWS, GATE_PASS, GATE_FAIL = 100_000, 5.0, 4.0
 INVISIBLE = ("its payoff is invisible (facets.visible signal): How Tech Works Shorts must show something visibly "
@@ -604,10 +606,11 @@ def check_plan(plan: dict, entries: list[dict], today: str, blocked: list[str], 
 
 
 def visible_problems(plan: dict, root: Path = ROOT, fmt: str = "short") -> list[str]:
-    """On a channel with `requireVisible`, a Short's plan says what its payoff looks like (`topic.facets.visible`,
-    copied from the feed topic) and it is not an invisible one. Long videos are exempt."""
+    """On a channel with `requireFacets` or `requireVisible`, a Short's plan says what its payoff looks like
+    (`topic.facets.visible`, copied from the feed topic), so topic fit can learn from it; with `requireVisible` it also
+    must not be an invisible one. Long videos are exempt."""
     conf = rules(root)
-    if fmt == "long" or not conf.get("requireVisible"):
+    if fmt == "long" or not (conf.get("requireVisible") or conf.get("requireFacets")):
         return []
     topic = plan.get("topic") if isinstance(plan.get("topic"), dict) else {}
     vis = (topic.get("facets") or {}).get("visible") if isinstance(topic.get("facets"), dict) else None

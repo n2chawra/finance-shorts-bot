@@ -47,10 +47,11 @@ LIKE_MIN = 0.5            # a look-alike must share a place or most facets, not 
 VERDICT_N, VERDICT_DAYS, VERDICT_STAY = 3, 7, 0.02
 # Reach (owner, 2026-12-05): on the tech channel stayed to watch barely moves with the topic, but views do, tenfold
 # (a visibly moving payoff 1-1.7K, an invisible one 20-300), so its vocabulary also learns each value's effect on
-# views: log2 of a Short's views over our average (geometric mean), clamped. A vocabulary in REACH_VOCABS gets this part and
+# views: log2 of a Short's views over our recent average (geometric mean, recency-weighted), clamped. A vocabulary in REACH_VOCABS gets this part and
 # its verdicts come from reach. Other channels are scored exactly as before.
 REACH_VOCABS = ("tech",)
-REACH_W = 0.15            # score per doubling of views
+REACH_W = 0.50            # score per doubling of views (owner, 2026-12-05: views decide what to make more of, learned
+                          # every day, so a facet value that stops working sinks and one that starts rises)
 REACH_CLAMP = 4.0         # a Short counts at most 16x above or below the median
 VERDICT_REACH = 0.5       # log2: about 40% more or fewer views
 
@@ -149,8 +150,9 @@ def model(entries: list[dict], root: Path = ROOT, today: str | None = None) -> d
     base_s = statistics.mean(stays) if stays else None
     base_p = statistics.mean(pcts) if pcts else None
     reach_on = kind in REACH_VOCABS
-    views = [r["views"] for r in rows if isinstance(r["views"], (int, float)) and r["views"] > 0]
-    base_v = statistics.mean(math.log2(x) for x in views) if reach_on and views else None   # our average, log2
+    # our recent average, log2, weighted like the Shorts themselves: a value is judged against how we do now
+    vw = [(math.log2(r["views"]), _weight(r["day"], t)) for r in rows if isinstance(r["views"], (int, float)) and r["views"] > 0]
+    base_v = sum(x * w for x, w in vw) / sum(w for _, w in vw) if reach_on and vw and sum(w for _, w in vw) > 0 else None
     market = (_read(cpath(root, MARKET), {}) or {}).get("values") or {}
     groups: dict[str, list[dict]] = {}
     for r in rows:
