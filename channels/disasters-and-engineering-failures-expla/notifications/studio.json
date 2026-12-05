@@ -1,18 +1,11 @@
 {
   "notifications": [
     {
-      "key": "long-L-20261203-41-test-compare",
+      "key": "long-L-20261205-41-test-compare",
       "severity": "info",
-      "title": "Ariane 5 long video shipped: optional thumbnail test",
-      "detail": "L-20261203-41 'The Ariane 5 Explosion: Code Built for Another Rocket' (508 s) is shipped with thumbnail A (scored 8/10). B (6) and C (7) are in its video folder.",
-      "fix": "1. Optional: in YouTube Studio open the video, Test & Compare, add thumbnail-b.png and thumbnail-c.png from channels/disasters-and-engineering-failures-expla/videos/L-20261203-41/."
-    },
-    {
-      "key": "long-narrator-rotation",
-      "severity": "warning",
-      "title": "Long videos are voiced by other narrators, not the channel's bm_lewis",
-      "detail": "The render's long-video voice rotation ignores channel.json voices.longNarrators (bm_lewis only), so L-20261203-41 went out in af_bella's voice; QA says earlier long videos got am_michael and af_heart the same way. It is on the long-form backlog for the improver (2026-12-03-long-narrator-rotation).",
-      "fix": "1. Nothing to do if the improver fixes the long narrator rotation in generator/run.py (backlog item 2026-12-03-long-narrator-rotation). 2. If this video must be in bm_lewis's voice, leave a 'wrong' note on it on the dashboard before it publishes."
+      "title": "Carmont long video: optional thumbnail test",
+      "detail": "L-20261205-41 'The Carmont Train Crash: A Drain Never Built to Its Plan' (8:40) goes up with thumbnail C (CARMONT over the storm-dark cutting, scored 9/10). A ('The line was fine', 8) and B ('One drain', 7) are in its video folder; QA thought B promised the video most clearly.",
+      "fix": "1. Optional: pick a different thumbnail on the dashboard (video page, Pick the thumbnail) before it publishes. 2. Optional, after publishing: YouTube Studio, the video, Test & Compare with thumbnail.png, thumbnail-b.png and thumbnail-c.png from channels/disasters-and-engineering-failures-expla/videos/L-20261205-41/."
     }
   ]
 }
