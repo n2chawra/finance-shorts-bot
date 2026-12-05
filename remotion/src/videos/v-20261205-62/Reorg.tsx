@@ -14,8 +14,8 @@ const Blank: React.FC<{ k: number }> = ({ k }) => {
 
 const Reorg: React.FC<SceneProps> = (p) => (
   <FillBeat p={p} id="y56" names={G56} events={["andhra", "karnataka", "kerala", "mp", "tn"]} hit={"phir"}
-    keys={[["start", F.north], ["andhra", F.south]]} years={[["y1956", "phir"]]}
-    tagAt={{ "Madhya Pradesh": [77.0, 22.2], Kerala: [76.3, 10.6], "Tamil Nadu": [78.6, 11.0], "Andhra Pradesh": [80.5, 15.6] }}>
+    keys={[["start", F.north], ["andhra", F.south]]} tagDy={{ Kerala: 40, "Tamil Nadu": -70 }} years={[["y1956", "phir"]]}
+    tagAt={{ "Madhya Pradesh": [77.0, 22.2], Kerala: [76.3, 10.6], "Tamil Nadu": [78.9, 10.6], "Andhra Pradesh": [80.5, 15.6] }}>
     {(m) => <Blank k={m.pop(m.at("khali", 200), 10)} />}
   </FillBeat>
 );

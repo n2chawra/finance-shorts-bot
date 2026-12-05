@@ -22,7 +22,7 @@ const Arc: React.FC<{ k: number; glow: number }> = ({ k, glow }) => {
 };
 
 const Turn: React.FC<SceneProps> = (p) => (
-  <FillBeat p={p} id="turn" names={G87} events={["goa", "arunachal", "mizoram"]} hit={"phir"} bg="#1d1430"
+  <FillBeat p={p} id="turn" names={G87} events={["goa", "arunachal", "mizoram"]} hit={"phir"} bg="#1d1430" tagAt={{ "Arunachal Pradesh": [93.0, 27.6] }} tagDy={{ "Arunachal Pradesh": 110, Mizoram: 90 }}
     keys={[["start", F.mid], ["desh", F.band], ["goa", F.goa], ["arunachal", F.ne]]} years={[["y1987", "phir"]]}>
     {(m) => <Arc k={m.lerp([m.at("saath", 60), m.at("saath", 60) + 14], [0, 1]) * (1 - m.lerp([m.at("goa", 80) - 6, m.at("goa", 80)], [0, 1]))} glow={m.pulse(m.at("kono", 50) + 6, 16)} />}
   </FillBeat>
