@@ -1,0 +1,762 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 47519,
+ "story": "promo_failure_moment",
+ "shape": "the-clamped-hatches",
+ "currency": "USD",
+ "style": {
+  "recipe": "clay-studio",
+  "palette": "ocean",
+  "genre": "undertow",
+  "key": "D",
+  "bpm": 56
+ },
+ "arms": {
+  "length": "30-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "Loose hatch clamps, or a shoal: which do you believe? Comment",
+ "feed_id": "2026-12-05-edmund-fitzgerald-freeboard",
+ "facts": [
+  {
+   "label": "Crew lost, no survivors",
+   "value": 29,
+   "unit": "count",
+   "as_of": "2026-12-05",
+   "source": "The Maritime Executive",
+   "url": "https://maritime-executive.com/article/anniversary-edmund-fitzgerald-sinking-29-lives-lost",
+   "fixed": true
+  },
+  {
+   "label": "Ship length in feet",
+   "value": 729,
+   "unit": "count",
+   "as_of": "2026-12-05",
+   "source": "The Maritime Executive",
+   "url": "https://maritime-executive.com/article/anniversary-edmund-fitzgerald-sinking-29-lives-lost",
+   "fixed": true
+  },
+  {
+   "label": "Water depth at the wreck, feet",
+   "value": 530,
+   "unit": "count",
+   "as_of": "2026-12-05",
+   "source": "The Maritime Executive",
+   "url": "https://maritime-executive.com/article/anniversary-edmund-fitzgerald-sinking-29-lives-lost",
+   "fixed": true
+  },
+  {
+   "label": "Miles from Whitefish Bay (about)",
+   "value": 17,
+   "unit": "count",
+   "as_of": "2026-12-05",
+   "source": "The Maritime Executive",
+   "url": "https://maritime-executive.com/article/anniversary-edmund-fitzgerald-sinking-29-lives-lost",
+   "fixed": true
+  },
+  {
+   "label": "Wave height in feet (up to)",
+   "value": 35,
+   "unit": "count",
+   "as_of": "2026-12-05",
+   "source": "The Maritime Executive",
+   "url": "https://maritime-executive.com/article/anniversary-edmund-fitzgerald-sinking-29-lives-lost",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "narrator": "bm_lewis",
+ "studied_skip": "the channel has no study rules yet",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "fail",
+  "sec": 2.5,
+  "words": "The lake *got in*",
+  "tag": "Edmund Fitzgerald",
+  "angle": "question",
+  "pattern": "the niche's covers on this story show the ship's wreck or the ship on a calm lake with a big title; ours shows our 3D laker in the storm at the moment a hatch cover gives way, the cover in red",
+  "references": [
+   {
+    "id": "wIg90sVSwSE",
+    "views": 5911977,
+    "what": "the ore carrier in heavy seas with the title words"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "How did Lake Superior flood the Edmund Fitzgerald?",
+   "events": {
+    "How": {
+     "word": "How"
+    },
+    "Lake": {
+     "word": "Lake"
+    },
+    "flood": {
+     "word": "flood"
+    },
+    "Edmund": {
+     "word": "Edmund"
+    }
+   },
+   "params": {
+    "component": "Lake",
+    "mode": "hook",
+    "place": "Lake Superior on a November night, the long ore carrier ploughing through grey seas, its row of hatch covers along the deck",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "flood",
+      "size": "medium"
+     },
+     {
+      "at": "Edmund",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "How",
+      "what": "the ore carrier in the storm, waves breaking along its deck, the date caption, the reconstruction tag and its length on a hull plate"
+     },
+     {
+      "at": "Lake",
+      "what": "a sea rolls along the hull"
+     },
+     {
+      "at": "flood",
+      "what": "push along the deck onto the row of hatch covers as water runs over them"
+     },
+     {
+      "at": "Edmund",
+      "what": "close on one cover and its clamps, EDMUND FITZGERALD types on"
+     }
+    ],
+    "things": [
+     "ore carrier",
+     "hatch covers",
+     "hatch clamps",
+     "storm waves",
+     "pilothouse",
+     "hull length plate",
+     "date caption"
+    ],
+    "fig": {
+     "len": "{fact2}"
+    }
+   }
+  },
+  {
+   "id": "seas",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "Waves up to {fact5} feet high were breaking right over its deck.",
+   "events": {
+    "Waves": {
+     "word": "Waves"
+    },
+    "high": {
+     "word": "high"
+    },
+    "breaking": {
+     "word": "breaking"
+    },
+    "right": {
+     "word": "right"
+    },
+    "deck": {
+     "word": "deck"
+    }
+   },
+   "params": {
+    "component": "Lake",
+    "mode": "seas",
+    "place": "beside the ship's bow at deck height as a big sea rises out of the dark and comes over the rail",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "breaking",
+      "size": "close"
+     },
+     {
+      "at": "deck",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Waves",
+      "what": "a wave rises beside the hull, a height staff on the bow measuring it"
+     },
+     {
+      "at": "high",
+      "what": "the staff's marker climbs to the wave's height, the figure on it"
+     },
+     {
+      "at": "breaking",
+      "what": "the crest curls and breaks over the rail"
+     },
+     {
+      "at": "right",
+      "what": "green water sweeps across the hatch covers"
+     },
+     {
+      "at": "deck",
+      "what": "pull out along the deck, water streaming off both sides, OVER THE DECK types on"
+     }
+    ],
+    "things": [
+     "ship's bow",
+     "rising wave",
+     "wave height staff",
+     "rail",
+     "hatch covers",
+     "green water"
+    ],
+    "fig": {
+     "wave": "{fact5}"
+    }
+   }
+  },
+  {
+   "id": "covers",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Steel covers sat over its cargo hatches, each held down by a row of clamps.",
+   "events": {
+    "Steel": {
+     "word": "Steel"
+    },
+    "covers": {
+     "word": "covers"
+    },
+    "cargo": {
+     "word": "cargo"
+    },
+    "hatches": {
+     "word": "hatches"
+    },
+    "held": {
+     "word": "held"
+    },
+    "row": {
+     "word": "row"
+    },
+    "clamps": {
+     "word": "clamps"
+    }
+   },
+   "params": {
+    "component": "Hatch",
+    "mode": "covers",
+    "place": "a cut-open drawing of one hatch on the deck: the steel cover over its rim, the cargo hold of iron ore pellets below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "hatches",
+      "size": "wide"
+     },
+     {
+      "at": "clamps",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Steel",
+      "what": "the hatch opening in the deck and the hold below"
+     },
+     {
+      "at": "covers",
+      "what": "the steel cover lowers onto the rim, HATCH COVER types on"
+     },
+     {
+      "at": "cargo",
+      "what": "iron ore pellets fill the hold"
+     },
+     {
+      "at": "hatches",
+      "what": "CARGO HOLD types on, the cover settles"
+     },
+     {
+      "at": "held",
+      "what": "the cover punches down onto its rim"
+     },
+     {
+      "at": "row",
+      "what": "the clamps start to swing up"
+     },
+     {
+      "at": "clamps",
+      "what": "one after another the clamps bite down on the cover's edge, a ring traces round them"
+     }
+    ],
+    "things": [
+     "hatch cover",
+     "hatch rim",
+     "hatch clamps",
+     "cargo hold",
+     "iron ore pellets"
+    ],
+    "shows": "a steel lid lowers onto the hatch opening, and a row of clamps swings up one after another and bites down on its edge to hold it on"
+   }
+  },
+  {
+   "id": "seep",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Investigators found many clamps loose or badly set. Water seeped in with every wave.",
+   "events": {
+    "Investigators": {
+     "word": "Investigators"
+    },
+    "found": {
+     "word": "found"
+    },
+    "clamps": {
+     "word": "clamps"
+    },
+    "loose": {
+     "word": "loose"
+    },
+    "set": {
+     "word": "set"
+    },
+    "Water": {
+     "word": "Water"
+    },
+    "seeped": {
+     "word": "seeped"
+    },
+    "every": {
+     "word": "every"
+    },
+    "wave": {
+     "word": "wave"
+    }
+   },
+   "params": {
+    "component": "Hatch",
+    "mode": "seep",
+    "place": "close on the cover's edge in cutaway: some clamps hanging loose, gaps along the rim, the hold below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "loose",
+      "size": "close"
+     },
+     {
+      "at": "seeped",
+      "size": "medium"
+     },
+     {
+      "at": "wave",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Investigators",
+      "what": "the investigators' findings page slides in beside the hatch"
+     },
+     {
+      "at": "found",
+      "what": "its finding line highlights"
+     },
+     {
+      "at": "clamps",
+      "what": "the clamps along the edge light up"
+     },
+     {
+      "at": "loose",
+      "what": "close on the edge: several clamps swing loose off the cover, gaps open, CLAMPS LOOSE stamps on"
+     },
+     {
+      "at": "set",
+      "what": "a badly set clamp wobbles"
+     },
+     {
+      "at": "Water",
+      "what": "a wave washes over the cover"
+     },
+     {
+      "at": "seeped",
+      "what": "water trickles through the gaps into the hold"
+     },
+     {
+      "at": "wave",
+      "what": "wide: the water in the hold rises a step with each wave over the pellets"
+     }
+    ],
+    "things": [
+     "hatch cover edge",
+     "loose clamps",
+     "gaps along the rim",
+     "findings page",
+     "trickling water",
+     "cargo hold",
+     "water level"
+    ],
+    "shows": "several clamps hang loose off the cover's edge, a wave washes over it, water trickles through the gaps and drips into the hold, and the level in the hold steps up with each wave"
+   }
+  },
+  {
+   "id": "ride",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "And newer load rules let it ride deeper, so its deck sat closer to the waves.",
+   "events": {
+    "newer": {
+     "word": "newer"
+    },
+    "load": {
+     "word": "load"
+    },
+    "rules": {
+     "word": "rules"
+    },
+    "ride": {
+     "word": "ride"
+    },
+    "deeper": {
+     "word": "deeper"
+    },
+    "deck": {
+     "word": "deck"
+    },
+    "closer": {
+     "word": "closer"
+    },
+    "waves": {
+     "word": "waves"
+    }
+   },
+   "params": {
+    "component": "Hatch",
+    "mode": "ride",
+    "place": "the ship's side drawn as an elevation at the waterline, the load line mark on the hull and the gap up to the deck",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "deeper",
+      "size": "close"
+     },
+     {
+      "at": "waves",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "newer",
+      "what": "the hull's side elevation, the load line disc on it"
+     },
+     {
+      "at": "rules",
+      "what": "the load line mark slides up the hull, NEWER RULES types on"
+     },
+     {
+      "at": "ride",
+      "what": "the hull settles lower into the water"
+     },
+     {
+      "at": "deeper",
+      "what": "the waterline climbs the side"
+     },
+     {
+      "at": "deck",
+      "what": "the gap from water to deck shrinks, a bracket marks it"
+     },
+     {
+      "at": "closer",
+      "what": "the bracket turns red, LESS FREEBOARD types on"
+     },
+     {
+      "at": "waves",
+      "what": "waves now lap over the deck edge"
+     }
+    ],
+    "things": [
+     "hull side",
+     "load line mark",
+     "waterline",
+     "deck edge",
+     "freeboard bracket",
+     "waves"
+    ],
+    "shows": "the load line mark slides up the hull, the hull sinks lower until the water meets the new mark, and the gap between the water and the deck shrinks until waves lap over it"
+   }
+  },
+  {
+   "id": "fail",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "The NTSB concluded a hatch cover then gave way, and the lake poured into the hold.",
+   "events": {
+    "NTSB": {
+     "word": "NTSB"
+    },
+    "concluded": {
+     "word": "concluded"
+    },
+    "cover": {
+     "word": "cover"
+    },
+    "gave": {
+     "word": "gave"
+    },
+    "lake": {
+     "word": "lake"
+    },
+    "poured": {
+     "word": "poured"
+    },
+    "hold": {
+     "word": "hold"
+    }
+   },
+   "params": {
+    "component": "Lake",
+    "mode": "fail",
+    "place": "on the ship's deck at a hatch in cutaway, the sea coming over, the holds below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "gave",
+      "size": "close"
+     },
+     {
+      "at": "poured",
+      "size": "medium"
+     },
+     {
+      "at": "hold",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "NTSB",
+      "what": "silence: the ship low in the water, a big sea rising beside the deck, NTSB FINDING types on"
+     },
+     {
+      "at": "cover",
+      "what": "the sea comes down on one hatch cover"
+     },
+     {
+      "at": "gave",
+      "what": "the cover buckles red and drops into the hold, a sub-boom, COVER GAVE WAY types on"
+     },
+     {
+      "at": "lake",
+      "what": "the lake pours through the open hatch"
+     },
+     {
+      "at": "poured",
+      "what": "see-through hull: the hold filling with water"
+     },
+     {
+      "at": "hold",
+      "what": "pull out: the bow dips under the waves"
+     }
+    ],
+    "things": [
+     "hatch cover",
+     "boarding sea",
+     "cutaway hull",
+     "cargo holds",
+     "floodwater",
+     "ship's bow"
+    ],
+    "shows": "a wave lands on a hatch cover, the cover buckles and falls into the hold, and lake water pours through the opening into the see-through holds until the bow dips under"
+   },
+   "sfx": [
+    {
+     "kind": "subboom",
+     "at": "gave"
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "It sank so fast that no one sent a distress call. All {fact1} crew were lost.",
+   "events": {
+    "sank": {
+     "word": "sank"
+    },
+    "fast": {
+     "word": "fast"
+    },
+    "distress": {
+     "word": "distress"
+    },
+    "call": {
+     "word": "call"
+    },
+    "All": {
+     "word": "All"
+    },
+    "crew": {
+     "word": "crew"
+    },
+    "lost": {
+     "word": "lost"
+    }
+   },
+   "params": {
+    "component": "Lake",
+    "mode": "payoff",
+    "place": "the empty storm lake where the ship was, a search ship's lights sweeping the water, the radio room's silent handset",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "fast",
+      "size": "medium"
+     },
+     {
+      "at": "call",
+      "size": "close"
+     },
+     {
+      "at": "crew",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sank",
+      "what": "the stern slides under and foam spreads where the ship was"
+     },
+     {
+      "at": "fast",
+      "what": "the empty water, a search ship's searchlight sweeping it"
+     },
+     {
+      "at": "distress",
+      "what": "the radio handset hangs silent, NO DISTRESS CALL types on"
+     },
+     {
+      "at": "call",
+      "what": "the radio's light stays dark"
+     },
+     {
+      "at": "All",
+      "what": "the toll on the search ship's board"
+     },
+     {
+      "at": "lost",
+      "what": "the board's figure punches as the searchlight passes"
+     }
+    ],
+    "things": [
+     "foam on the lake",
+     "search ship",
+     "searchlight",
+     "radio handset",
+     "crew board"
+    ],
+    "fig": {
+     "lost": "{fact1}"
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "The shipowners blamed a shoal instead.",
+   "events": {
+    "shipowners": {
+     "word": "shipowners"
+    },
+    "blamed": {
+     "word": "blamed"
+    },
+    "shoal": {
+     "word": "shoal"
+    },
+    "instead": {
+     "word": "instead"
+    }
+   },
+   "params": {
+    "component": "Lake",
+    "mode": "loop",
+    "place": "Lake Superior on the November night again, the ship whole and ploughing on past a shallow shoal under the waves",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "shoal",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "shipowners",
+      "what": "the ship whole again in the storm, SHIPOWNERS types on"
+     },
+     {
+      "at": "blamed",
+      "what": "the label punches"
+     },
+     {
+      "at": "shoal",
+      "what": "pull back: a pale shoal shows under the water near the ship, A SHOAL? types on"
+     },
+     {
+      "at": "instead",
+      "what": "the ship in the storm as in the first frame"
+     }
+    ],
+    "things": [
+     "ore carrier",
+     "hatch covers",
+     "shoal under the water",
+     "storm waves"
+    ]
+   }
+  }
+ ]
+}
