@@ -217,6 +217,19 @@
       "on": "Topic (weekly loop, tech-category-weight, on): skip a feed topic whose category is in the state's own-results 'losing' list (2+ measured Shorts well under our median) whenever another usable topic is in the feed; take the best-scored of the rest. Everything else as the recipe says.",
       "off": "Topic (weekly loop, tech-category-weight, off): take the feed's best-scored usable topic as the planner always does, whatever its category's own results. Everything else as the recipe says.",
       "why": "Median views by category on 3 Dec: transport 1583, ships 1426 … internet 153, power 120, codes 100; the topic score weighs our own category results at only 0.3, so 3 chips topics and 1 power topic sat in the feed's top 5."
+    },
+    {
+      "id": "tech-sound-at-real-rate",
+      "kind": "look",
+      "area": "sound",
+      "metric": "heldAfterHook",
+      "priority": "normal",
+      "status": "queued",
+      "from": "research 2026-12-06 (Sunday teardown: Glass Piston)",
+      "test": "In the mechanism beat, the explained machine's own sound is synthesized in code at the rate its sourced figures give (an engine's firing pulses from its rpm, a rotor's whine, a gear's mesh, a chain's clatter), panned to the part on screen and ducked under the voice, against the champion's generic machine effects. 8 Shorts a side, judged on held after the hook.",
+      "on": "Sound (weekly loop, tech-sound-at-real-rate, on): during the beat where the mechanism moves, synthesize the machine's own sound at the rate its figures give (pulses per second from rpm, mesh rate from gear teeth), in time with the picture, instead of a generic whoosh or tick there. All sound stays synthesized in code; levels and ducking as the pack says.",
+      "off": "Sound (weekly loop, tech-sound-at-real-rate, off): the pack's machine effects as now.",
+      "why": "Glass Piston (847 subscribers) builds Shorts around the machine's sound: 'Why Some V8s Have an X Under the Car' 65K (77x), 'Why a Big Cam Makes a V8 Idle Like That' 32K (38x), against 1-7K for most of its 23 Shorts; its biggest, the gearbox shift (49K), is mechanism-led. Low confidence: one small channel, and the sound-led titles promise a sound. Our sound has never been tested (every Short: music 20+ dB under the voice, n=17)."
     }
   ],
   "running": "tech-title-how-it-works",
