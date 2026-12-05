@@ -1,34 +1,6 @@
 {
   "merges": [
     {
-      "at": "2026-11-03T16:43:32+00:00",
-      "dayIst": "2026-11-03",
-      "agent": "auditor",
-      "branch": "agent/auditor/2026-11-04",
-      "result": "blocked",
-      "reasons": [
-        "tests or build failed"
-      ],
-      "files": [
-        "apps/dashboard/src/lib/queue-actions.ts",
-        "apps/dashboard/src/lib/store.db.ts",
-        "apps/dashboard/src/lib/store.sample.ts",
-        "apps/dashboard/src/lib/studio-calc.ts",
-        "apps/dashboard/src/lib/studio.db.ts",
-        "improvement/activity/2026-11-04-auditor.json",
-        "improvement/analysis/channel.json",
-        "improvement/analysis/videos.json",
-        "improvement/auditor/2026-11-04.md",
-        "improvement/auditor/backlog.json",
-        "improvement/auditor/state.json",
-        "improvement/notifications/auditor.json",
-        "workers/tests/dashboard-queue-actions.test.ts",
-        "workers/tests/dashboard-studio-calc.test.ts"
-      ],
-      "commit": "",
-      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/41676898068"
-    },
-    {
       "at": "2026-11-03T17:10:26+00:00",
       "dayIst": "2026-11-03",
       "agent": "research",
@@ -6651,6 +6623,23 @@
       ],
       "commit": "5eca039ead809e2d8afe8a72b5cc0fcacb5371c7",
       "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/47511454100"
+    },
+    {
+      "at": "2026-12-05T15:41:09+00:00",
+      "dayIst": "2026-12-05",
+      "agent": "reviewer",
+      "branch": "agent/reviewer/2026-12-05/business-documentaries-rise-and-fall-of",
+      "result": "merged",
+      "reasons": [],
+      "files": [
+        "channels/business-documentaries-rise-and-fall-of/cycle/backlog.json",
+        "channels/business-documentaries-rise-and-fall-of/notifications/reviewer.json",
+        "channels/business-documentaries-rise-and-fall-of/prompts/lessons.md",
+        "channels/business-documentaries-rise-and-fall-of/review/2026-12-05.md",
+        "improvement/activity/2026-12-05-business-documentaries-rise-and-fall-of-reviewer.json"
+      ],
+      "commit": "03673028da1eadc3c1ae19e64d13fd5240c8ee0e",
+      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/47537525620"
     }
   ]
 }
