@@ -1,34 +1,6 @@
 {
   "merges": [
     {
-      "at": "2026-11-04T03:50:34+00:00",
-      "dayIst": "2026-11-04",
-      "agent": "studio",
-      "branch": "claude/agent-studio-lcnq9x",
-      "result": "blocked",
-      "reasons": [
-        "9221 changed lines of code; the studio agent may change at most 4000 per merge",
-        "remotion/src/videos/L-20261104-01/Hook.tsx: outside what the studio agent may change",
-        "remotion/src/videos/L-20261104-01/Payoff.tsx: outside what the studio agent may change",
-        "remotion/src/videos/L-20261104-01/Thumb.tsx: outside what the studio agent may change",
-        "remotion/src/videos/L-20261104-01/Turn.tsx: outside what the studio agent may change",
-        "remotion/src/videos/L-20261104-01/props.tsx: outside what the studio agent may change",
-        "videos/L-20261104-01/plan.json: protected file; no agent may change it",
-        "videos/L-20261104-01/script.json: protected file; no agent may change it"
-      ],
-      "files": [
-        "remotion/src/videos/L-20261104-01/Hook.tsx",
-        "remotion/src/videos/L-20261104-01/Payoff.tsx",
-        "remotion/src/videos/L-20261104-01/Thumb.tsx",
-        "remotion/src/videos/L-20261104-01/Turn.tsx",
-        "remotion/src/videos/L-20261104-01/props.tsx",
-        "videos/L-20261104-01/plan.json",
-        "videos/L-20261104-01/script.json"
-      ],
-      "commit": "",
-      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/41769553624"
-    },
-    {
       "at": "2026-11-04T04:13:14+00:00",
       "dayIst": "2026-11-04",
       "agent": "studio",
@@ -6628,6 +6600,24 @@
       ],
       "commit": "cdccfeb75accebedb56833aa05505612bcc4200b",
       "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/47558592824"
+    },
+    {
+      "at": "2026-12-05T19:38:49+00:00",
+      "dayIst": "2026-12-06",
+      "agent": "research",
+      "branch": "agent/research/2026-12-06/business-documentaries-rise-and-fall-of",
+      "result": "merged",
+      "reasons": [],
+      "files": [
+        "channels/business-documentaries-rise-and-fall-of/cycle/backlog.json",
+        "channels/business-documentaries-rise-and-fall-of/notifications/research.json",
+        "channels/business-documentaries-rise-and-fall-of/research/2026-12-06.md",
+        "channels/business-documentaries-rise-and-fall-of/research/seen.json",
+        "channels/business-documentaries-rise-and-fall-of/research/topics.json",
+        "improvement/activity/2026-12-06-business-documentaries-rise-and-fall-of-research.json"
+      ],
+      "commit": "38fb940171cb0c96853820c76f5615e1e12fb45b",
+      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/47560728945"
     }
   ]
 }
