@@ -324,7 +324,7 @@ const Roller: React.FC<{ at: V3; r: number; len: number; rot: number; m: THREE.M
  * 0..1 sends the leaves up into the hood; `t` the frame */
 const Inside: React.FC<{ t: number; feed: number; mix: number; lift: number; stalk: boolean }> = ({ t, feed, mix, lift, stalk }) => {
   const piece = mat("piece", () => new THREE.MeshStandardMaterial({ map: caneTex(), roughness: 0.55 }));
-  const leaf = mat("loose-leaf", () => new THREE.MeshStandardMaterial({ color: "#a9b766", roughness: 0.8, side: THREE.DoubleSide }));
+  const leaf = mat("loose-leaf", () => new THREE.MeshStandardMaterial({ color: "#6fae3e", roughness: 0.8, side: THREE.DoubleSide }));
   const air = mat("air", () => new THREE.MeshStandardMaterial({ color: "#eaf4ff", roughness: 0.3, emissive: "#cfe6ff", emissiveIntensity: 0.6 }), 0.55);
   // the fed stalk: lies along the throat, butt first, sliding back by `feed`
   const sx = HV.cutX - 0.2 - feed * 2.7;
