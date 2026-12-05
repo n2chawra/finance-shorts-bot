@@ -1,5 +1,6 @@
 """The owner's feedback reaching the routine, and the editor's scores (2026-10-30)."""
 import json
+from datetime import datetime, timezone
 
 from generator import editor, feedback
 
@@ -48,7 +49,9 @@ def test_the_editor_prefers_big_money_and_the_owner_s_taste(tmp_path):
         write(tmp_path / "videos" / vid / "plan.json", {"story": story, "shape": shape, "title": vid})
         write(tmp_path / "videos" / vid / "script.json", {"format": "short", "shape": shape, "beats": [{"say": "Hook line here."}]})
         write(tmp_path / "videos" / vid / "render.json", {"duration_sec": 55, "liveliness": {"median": 8}})
-    rows = editor.rank(tmp_path, ids=["v-b", "v-a"])
+    # an even IST day, so the top pair's alternation (geo-format-hour-confound) keeps the scored order; on 5 Dec,
+    # an odd day, it put v-b first and failed main's tests
+    rows = editor.rank(tmp_path, ids=["v-b", "v-a"], now=datetime(2026, 12, 4, 6, tzinfo=timezone.utc))
     assert [r["id"] for r in rows] == ["v-a", "v-b"]
     best = rows[0]
     assert best["parts"]["tier"] > 0 and best["parts"]["taste"] > 0 and best["hook"] == "Hook line here."

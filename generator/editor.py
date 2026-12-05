@@ -111,8 +111,9 @@ def score(vid: str, root: Path = ROOT, attrs: dict | None = None, taste: dict | 
             "shape": shape, "hook": hook, "seconds": sec, "preview": rel(root, f"videos/{vid}/preview.png"), "thumbnail": rel(root, f"videos/{vid}/thumbnail.png")}
 
 
-def rank(root: Path = ROOT, fmt: str = "short", ids: list[str] | None = None) -> list[dict]:
-    """Every ready video of a format, best first, with its score and parts."""
+def rank(root: Path = ROOT, fmt: str = "short", ids: list[str] | None = None, now: datetime | None = None) -> list[dict]:
+    """Every ready video of a format, best first, with its score and parts. `now` fixes the IST day the
+    top pair's alternation reads (tests; the run uses the clock)."""
     ids = ready_ids(root, fmt) if ids is None else ids
     fmt_ = "long" if fmt == "long" else "short"
     attrs, taste = _attribute_scores(root, fmt_), feedback.taste_of(root)
@@ -124,7 +125,7 @@ def rank(root: Path = ROOT, fmt: str = "short", ids: list[str] | None = None) ->
             fit = None
     rows = [score(i, root, attrs, taste, fit=fit) for i in ids if (cpath(root, "videos") / i).is_dir()]
     rows = sorted(rows, key=lambda r: -r["score"])
-    return alternate_first(rows) if fmt_ == "short" else rows
+    return alternate_first(rows, now) if fmt_ == "short" else rows
 
 
 def alternate_first(rows: list[dict], now: datetime | None = None) -> list[dict]:
