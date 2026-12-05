@@ -1,0 +1,130 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-05T02:07:56.483067+00:00",
+    "finishedAt": "2026-12-05T02:07:56.483067+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-05T02:09:03.493087+00:00",
+    "finishedAt": "2026-12-05T02:09:03.493087+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-05T02:09:04.378480+00:00",
+    "finishedAt": "2026-12-05T02:09:04.378480+00:00",
+    "notes": [
+      "beat 'old'.say contains a typed number; use a placeholder: 'सबसे पुराने, 1950 के: असम, बिहार, ओडिशा, राजस्थान, यूपी और बंगाल।'",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-05T02:09:37.114335+00:00",
+    "finishedAt": "2026-12-05T02:09:37.114335+00:00",
+    "notes": [
+      "beat 'y56': params.component must name its file in remotion/src/videos/<id>/ (PascalCase, e.g. \"Vault\")",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-05T02:09:45.871603+00:00",
+    "finishedAt": "2026-12-05T02:09:45.871603+00:00",
+    "notes": [
+      "beat 'turn'.events.saath: no word 'साथ:' in this beat's spoken line",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-05T02:09:51.405141+00:00",
+    "finishedAt": "2026-12-05T02:09:51.405141+00:00",
+    "notes": [
+      "15 figures computed from inputs; 15 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-05T02:13:26.360518+00:00",
+    "finishedAt": "2026-12-05T02:13:26.360518+00:00",
+    "notes": [
+      "All 15 facts confirmed on en.wikipedia.org States_and_union_territories_of_India (fetched 2026-12-05): 28 states/8 UTs; table dates for all states except Bihar, Kerala, MP, Meghalaya, which come from the page's history text (Bihar Part A 1950, Kerala created by States Reorganisation Act 1956, Meghalaya 21 Jan 1972); MP 1 Nov 1956 also confirmed by search (newsonair.gov.in, Free Press Journal, ETV Bharat); J&K/Ladakh UTs 31 Oct 2019 and DNH&DD 26 Jan 2020 from the same page; Telangana 2 Jun 2014 is still the newest state; description ends with the disclaimer; no advice, no communal or political framing, official-map rules followed in the plan. Note: Kerala was officially renamed Keralam on 25 Aug 2026; the narration's केरल is right for 1956, but any on-screen tag should say Keralam/केरलम (the director already says Keralam)."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-05T02:12:23.031810+00:00",
+    "finishedAt": "2026-12-05T02:14:32.713399+00:00",
+    "notes": [
+      "fingerprint: 45c42184577286cd.a6854c77e7cbc62a",
+      "text 'मध्य प्रदेश' at 13.7 s is 0.2 px, below the 44 px minimum",
+      "text 'उत्तराखण्ड' at 35.2 s is 19.4 px, below the 44 px minimum",
+      "3 of 10 consecutive stills look the same (at 5 s, 25 s, 45 s): change the set, the shot size or what is on screen",
+      "the hook runs 4.6 s; keep it to 4 s or less",
+      "the cover looks like v-20261202-62's: pick another frame (`thumbnail.at`) or layout, so the channel page doesn't show the same picture twice",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-05T02:14:57.772431+00:00",
+    "finishedAt": "2026-12-05T02:14:57.772431+00:00",
+    "notes": [
+      "15 figures computed from inputs; 15 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-05T02:15:48.893101+00:00",
+    "finishedAt": "2026-12-05T02:17:43.223778+00:00",
+    "notes": [
+      "fingerprint: ec7f1696c3a440e9.436df517bb2c0844",
+      "text 'उत्तराखण्ड' at 34.8 s is 19.4 px, below the 44 px minimum",
+      "the cover looks like v-20261203-61's: pick another frame (`thumbnail.at`) or layout, so the channel page doesn't show the same picture twice",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-05T02:18:47.137658+00:00",
+    "finishedAt": "2026-12-05T02:20:40.883370+00:00",
+    "notes": [
+      "fingerprint: 408939bb6b2fc85c.87648af0d47aea48",
+      "45 s, ember/tanpura (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-05T02:21:45.798601+00:00",
+    "finishedAt": "2026-12-05T02:23:39.434653+00:00",
+    "notes": [
+      "fingerprint: 408939bb6b2fc85c.3e3a327b2cb2264f",
+      "45 s, ember/tanpura (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  }
+]
