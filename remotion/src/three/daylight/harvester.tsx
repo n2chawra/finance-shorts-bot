@@ -100,8 +100,8 @@ const caneTex = () => canvasTex("cane-skin", 64, 512, (g) => {
   }
 }, [1, 4]);
 const leafTex = () => canvasTex("cane-leaves", 256, 256, (g) => {
-  g.fillStyle = "#4f7a2a"; g.fillRect(0, 0, 256, 256);
-  for (let i = 0; i < 220; i++) {
+  g.fillStyle = "#5c8a32"; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 160; i++) {
     const x = random(`lx${i}`) * 256;
     g.strokeStyle = random(`lc${i}`) > 0.5 ? "rgba(150,190,80,0.8)" : "rgba(40,70,25,0.8)";
     g.lineWidth = 2 + random(`lw${i}`) * 3;
@@ -165,7 +165,7 @@ const StalkSet: React.FC<{ list: Stalk[]; count?: number; sway?: number }> = ({ 
       o.rotation.set(0, 0, -lean);
       o.scale.set(1, k.h, 1);
       o.updateMatrix(); s.setMatrixAt(i, o.matrix);
-      o.position.set(k.x + Math.sin(lean) * (k.h + 0.25), k.h + 0.25, k.z);
+      o.position.set(k.x + Math.sin(lean) * (k.h - 0.1), k.h - 0.1, k.z);
       o.rotation.set(0, k.yaw, -lean);
       o.scale.set(1, 1, 1);
       o.updateMatrix(); c.setMatrixAt(i, o.matrix);
@@ -179,7 +179,7 @@ const StalkSet: React.FC<{ list: Stalk[]; count?: number; sway?: number }> = ({ 
         <cylinderGeometry args={[0.024, 0.03, 1, 5]} />
       </instancedMesh>
       <instancedMesh ref={cRef} args={[undefined, undefined, list.length]} castShadow receiveShadow material={crown}>
-        <coneGeometry args={[0.55, 1.5, 6, 1, true]} />
+        <coneGeometry args={[0.8, 0.75, 7, 1, true]} />
       </instancedMesh>
     </group>
   );
@@ -249,7 +249,7 @@ export const CaneStalk: React.FC<{ at: V3; tilt?: number; len?: number; bare?: b
     <group position={at} rotation-y={yaw}>
       <group rotation-z={tilt + jolt(t, hit, 0.12)} rotation-x={roll}>
         <mesh position={[0, len / 2, 0]} castShadow material={skin}><cylinderGeometry args={[0.035, 0.042, len, 8]} /></mesh>
-        {!bare && <mesh position={[0, len + 0.3, 0]} castShadow material={crown}><coneGeometry args={[0.5, 1.4, 7, 1, true]} /></mesh>}
+        {!bare && <mesh position={[0, len - 0.1, 0]} castShadow material={crown}><coneGeometry args={[0.75, 0.7, 7, 1, true]} /></mesh>}
         {!bare && [0.45, 0.75].map((y, i) => (
           <mesh key={i} position={[0.15 * (i ? -1 : 1), len * y, 0]} rotation-z={(i ? 1 : -1) * 0.9} castShadow material={crown}><boxGeometry args={[0.7, 0.01, 0.06]} /></mesh>
         ))}
@@ -453,8 +453,8 @@ export const Harvester: React.FC<{
       {/* exhaust */}
       <mesh position={[-2.2, by1 + 0.45, -0.75]} castShadow material={dark}><cylinderGeometry args={[0.06, 0.06, 0.9, 10]} /></mesh>
       {/* crop dividers and the knock-down roller */}
-      <Divider z={-HV.dividerZ} spin={rot} m={{ red: redSolid, steel }} />
-      <Divider z={HV.dividerZ} spin={rot} m={{ red: redSolid, steel }} />
+      <Divider z={-HV.dividerZ} spin={rot} m={{ red, steel }} />
+      <Divider z={HV.dividerZ} spin={rot} m={{ red, steel }} />
       <Roller at={[3.35, 0.95, 0]} r={0.12} len={1.4} rot={-rot} m={yellow} rib={steel} />
       {/* base cutters */}
       <Disc at={[HV.cutX, 0.14, -HV.cutterZ]} spin={cutters} m={{ steel, blade, dark }} />
