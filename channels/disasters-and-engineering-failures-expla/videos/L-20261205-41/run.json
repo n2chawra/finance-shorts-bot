@@ -1,0 +1,326 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-05T04:53:44.625029+00:00",
+    "finishedAt": "2026-12-05T04:53:44.625029+00:00",
+    "notes": [
+      "a global video is told in USD; rupees, pounds or euros make it local"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-05T04:53:47.457259+00:00",
+    "finishedAt": "2026-12-05T04:53:47.457259+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-05T04:59:11.968988+00:00",
+    "finishedAt": "2026-12-05T04:59:11.968988+00:00",
+    "notes": [
+      "beat 'hook'.params.chips[0].text has a bad placeholder ('n'); allowed: fact1, fact10, fact2, fact3, fact4, fact5, fact6, fact7, fact8, fact9",
+      "note: 3 questions in about 432 s of speech; at least 14 (one every 30 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+      "note: beat 'title' opens like a line in one of the last scripts ('from here we'): new words",
+      "note: beat 'b-told' opens like a line in one of the last scripts ('the investigators found'): new words",
+      "note: beat 'recap1' opens like a line in one of the last scripts ('so far a'): new words",
+      "note: beat 's-rain' opens like a line in one of the last scripts ('on the morning'): new words",
+      "note: beat 's-gully' opens like a line in one of the last scripts ('up on the'): new words"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-05T04:59:34.919375+00:00",
+    "finishedAt": "2026-12-05T04:59:34.919375+00:00",
+    "notes": [
+      "beat 'd-why'.params.board.text has a bad placeholder ('year'); allowed: fact1, fact10, fact2, fact3, fact4, fact5, fact6, fact7, fact8, fact9",
+      "note: beat 'b-bund' opens like a line in one of the last scripts ('so what was'): new words"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-05T04:59:40.045815+00:00",
+    "finishedAt": "2026-12-05T04:59:40.045815+00:00",
+    "notes": [
+      "beat 'f-raib'.say contains a typed number; use a placeholder: 'The Rail Accident Investigation Branch published its report in March 2022.'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-05T04:59:45.651608+00:00",
+    "finishedAt": "2026-12-05T04:59:45.651608+00:00",
+    "notes": [
+      "beat 'outro'.params.assumption contains a typed number; use a placeholder: 'From the RAIB report on the Carmont derailment (report 02/2022). The scenes are reconstructions, not actual footage; the drain drawings are simplified.'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-05T04:59:49.840483+00:00",
+    "finishedAt": "2026-12-05T04:59:49.840483+00:00",
+    "notes": [
+      "description mentions '02', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact10}, {fact2}, {fact3}, {fact4}, {fact5}…) or drop it",
+      "facts[0] (2020 year, 2022-03-10) is not one of the feed topic's facts; copy them exactly",
+      "facts[1] (73 count, 2022-03-10) is not one of the feed topic's facts; copy them exactly",
+      "facts[2] (9 count, 2022-03-10) is not one of the feed topic's facts; copy them exactly",
+      "facts[3] (3 count, 2022-03-10) is not one of the feed topic's facts; copy them exactly",
+      "facts[4] (51.5 count, 2022-03-10) is not one of the feed topic's facts; copy them exactly",
+      "facts[5] (15 count, 2022-03-10) is not one of the feed topic's facts; copy them exactly",
+      "facts[6] (170 count, 2022-03-10) is not one of the feed topic's facts; copy them exactly",
+      "facts[7] (2011 year, 2022-03-10) is not one of the feed topic's facts; copy them exactly",
+      "facts[8] (4 count, 2022-03-10) is not one of the feed topic's facts; copy them exactly",
+      "facts[9] (20 count, 2022-03-10) is not one of the feed topic's facts; copy them exactly",
+      "the source line 'Data: RAIB report 02/2022 · RAIB report 02/2022 synopsis · RAIB report 02/2022 synopsis (Met Office radar) · Mar 2022' is too wide for the frame (2023 of 1784 px at 30 px): shorten each facts[].source to the publisher (e.g. 'RAIB report'), one name per publisher"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-05T05:01:13.000513+00:00",
+    "finishedAt": "2026-12-05T05:01:13.000513+00:00",
+    "notes": [
+      "description mentions '02', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact10}, {fact2}, {fact3}, {fact4}, {fact5}…) or drop it"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-05T05:01:16.697380+00:00",
+    "finishedAt": "2026-12-05T05:01:16.697380+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-05T05:01:17.708109+00:00",
+    "finishedAt": "2026-12-05T05:01:17.708109+00:00",
+    "notes": [
+      "10 figures computed from inputs; 10 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-05T05:25:11.566419+00:00",
+    "finishedAt": "2026-12-05T05:25:11.566419+00:00",
+    "notes": [
+      "promise, turn, w-score, w-loop (and their chips 'A DRAIN NOBODY INSPECTED' / 'ONE WORD · FINE'), recap1 (chip 'NOBODY INSPECTING', line 'nobody watching'), and the description's chain: two of the 'five links it took to put that train off the rails' are not causes in the RAIB report. The missing inspection of the upper drain is listed under 'other issues' that are NOT causal (synopsis S86b: no evidence an inspection would have changed the outcome). The operations cause is that route control, signaller and driver were not REQUIRED to slow the train (S85a-c, S32/S36), not the signaller's word 'fine'. Calling 'one word on a phone line' a link blames a real signaller beyond the report (profile: report's words only). Replace these links with report causes, e.g. link 3 'a warning nobody acted on' (the 2012 erosion photo, S84c) or 'a change nobody passed on' (S84a/b), and link 5 'no rule to slow down' (S85). 'Fine' can stay as a fact in hook-fine and r-fine, but not as a cause. The CTA in w-loop then refers to the corrected links.",
+      "turn: 'Each one alone was survivable.' is not in the report. Drop it or use the report's words (S83: built as designed, the drain is highly likely to have safely carried that morning's water).",
+      "w-payoff: 'And for years, nobody looked.' is the payoff, so it implies the missing inspection caused the washout, which RAIB does not find (S86b). End on a report cause instead, e.g. that nobody passed the bank on to the designer (S14/S16).",
+      "b-visit chip 'SIGNED OFF': the synopsis says only that railway and contractor staff inspected the completed works in March 2013 (S21/S23). Nothing shows a sign-off. Change it to e.g. 'WORKS INSPECTED · MARCH' or drop it.",
+      "b-photo: 'water already scouring the gravel' overstates the report, which says 'slight erosion to the gravel surface' (S21). Say 'slight erosion' / 'already wearing the gravel'."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-05T05:25:54.547560+00:00",
+    "finishedAt": "2026-12-05T05:25:54.547560+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-05T05:25:55.590132+00:00",
+    "finishedAt": "2026-12-05T05:25:55.590132+00:00",
+    "notes": [
+      "10 figures computed from inputs; 10 cross-checked against closed-form formulas.",
+      "note: 15 questions in about 491 s of speech; at least 16 (one every 30 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-05T05:26:15.576392+00:00",
+    "finishedAt": "2026-12-05T05:26:15.576392+00:00",
+    "notes": [
+      "Re-review after fixes: all 10 facts confirmed on the RAIB gov.uk page and synopsis PDF (S1-S10, S35); the five links now match RAIB causal/possible-causal factors (S83, S84c, S85); turn uses S83; w-payoff uses S14/S16; b-visit/b-photo match S21; w-rain confirmed on networkrail.co.uk (Convective Alerting Tool); disclaimer ends the description."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-05T05:38:07.466610+00:00",
+    "finishedAt": "2026-12-05T05:57:16.759526+00:00",
+    "notes": [
+      "fingerprint: 432ac1b6e81f77d1.7c3dd2021146118c",
+      "text '0' at 5.6 s is 18 px, below the 30 px minimum",
+      "text '25' at 5.6 s is 18 px, below the 30 px minimum",
+      "text '50' at 5.6 s is 18 px, below the 30 px minimum",
+      "text '75' at 5.6 s is 18 px, below the 30 px minimum",
+      "text '100' at 5.6 s is 18 px, below the 30 px minimum",
+      "text '125' at 5.6 s is 18 px, below the 30 px minimum",
+      "text 'MPH' at 5.6 s is 16.5 px, below the 30 px minimum",
+      "text 'SPEED' at 5.6 s is 19.5 px, below the 30 px minimum",
+      "text 'LOCAL TIME' at 74.0 s is 27.1 px, below the 30 px minimum",
+      "text 'NORTH SEA' at 93.9 s is 26.5 px, below the 30 px minimum",
+      "text 'ABERDEEN' at 93.9 s is 24.2 px, below the 30 px minimum",
+      "text 'DUNDEE' at 93.9 s is 24.1 px, below the 30 px minimum",
+      "text 'TERMINATES HERE' at 93.9 s is 21.7 px, below the 30 px minimum",
+      "text 'FIELD' at 180.7 s runs outside the frame",
+      "text 'RAILWAY' at 180.7 s runs outside the frame",
+      "text 'NORTH SEA' at 239.5 s runs outside the frame",
+      "text '400× SPEED' at 256.4 s is 21.5 px, below the 30 px minimum",
+      "text 'RAIN GAUGE' at 262.2 s is 24.7 px, below the 30 px minimum",
+      "text 'MM OF RAIN' at 262.2 s is 16.5 px, below the 30 px minimum",
+      "text 'STONEHAVEN' at 274.1 s is 24 px, below the 30 px minimum",
+      "text 'NEWTONHILL' at 274.1 s is 24 px, below the 30 px minimum",
+      "text 'LAURENCEKIRK' at 274.1 s is 24 px, below the 30 px minimum",
+      "text 'CARMONT' at 274.1 s is 24 px, below the 30 px minimum",
+      "text 'LANDSLIP' at 274.1 s is 18.1 px, below the 30 px minimum",
+      "text 'FLOODING' at 274.1 s is 18.1 px, below the 30 px minimum",
+      "text '60× SPEED' at 302.1 s is 21.6 px, below the 30 px minimum",
+      "text 'STOPPED · WAITING' at 326.3 s runs outside the frame",
+      "text 'CLEARED · BACK NORTH' at 326.3 s runs outside the frame",
+      "5.4 s with nothing new on screen in beat 'turn' (at most 4.0 s): add an action on the phrase being said there",
+      "39 of 104 stills are mostly empty background (at 20 s, 25 s, 40 s, 45 s, 50 s, 60 s): fill the frame (a set, the cast big, money as a thing)",
+      "thumbnail-b.png is flat at phone size (contrast 34.9, at least 45.0): bolder colours, darker outlines",
+      "thumbnail-b.png is empty at phone size (edges 0.077, 0.15-0.5): fill it with the story",
+      "thumbnail-c.png is flat at phone size (contrast 35.6, at least 45.0): bolder colours, darker outlines",
+      "thumbnail-c.png is empty at phone size (edges 0.097, 0.15-0.5): fill it with the story",
+      "thumbnails: thumbnail A: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+      "thumbnails: thumbnail B: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+      "thumbnails: thumbnail C: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+      "note: four shots in a row open medium (from 'f-tool'): vary the shot size",
+      "note: 40 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: directed:Line is 44 of 75 composed beats (at most 40%): vary how each idea is shown",
+      "note: 15 questions in about 491 s of speech; at least 16 (one every 30 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-05T06:02:41.969559+00:00",
+    "finishedAt": "2026-12-05T06:21:16.102956+00:00",
+    "notes": [
+      "fingerprint: 7f513225ea6f8de9.c3c2cf042d0ddbd3",
+      "4.2 s with nothing new on screen in beat 'w-rain' (at most 4.0 s): add an action on the phrase being said there",
+      "thumbnail-b.png is flat at phone size (contrast 33.0, at least 45.0): bolder colours, darker outlines",
+      "thumbnail-b.png is empty at phone size (edges 0.086, 0.15-0.5): fill it with the story",
+      "thumbnail-c.png is flat at phone size (contrast 34.1, at least 45.0): bolder colours, darker outlines",
+      "thumbnail-c.png is empty at phone size (edges 0.09, 0.15-0.5): fill it with the story",
+      "note: four shots in a row open medium (from 'f-tool'): vary the shot size",
+      "note: 40 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: directed:Line is 44 of 75 composed beats (at most 40%): vary how each idea is shown",
+      "note: 15 questions in about 491 s of speech; at least 16 (one every 30 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-05T06:31:09.967910+00:00",
+    "finishedAt": "2026-12-05T06:52:23.233781+00:00",
+    "notes": [
+      "fingerprint: b1f6af82a5ca0299.7052a9b8bee64a17",
+      "4.1 s with nothing new on screen in beat 'f-team' (at most 4.0 s): add an action on the phrase being said there",
+      "note: four shots in a row open medium (from 'f-tool'): vary the shot size",
+      "note: 40 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: directed:Line is 44 of 75 composed beats (at most 40%): vary how each idea is shown",
+      "note: 15 questions in about 491 s of speech; at least 16 (one every 30 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-05T06:55:44.586755+00:00",
+    "finishedAt": "2026-12-05T06:55:44.586755+00:00",
+    "notes": [
+      "[scene] s-four 270-276 s (Control map, 275 s still): the incident tags land on each other and on the station names - the LANDSLIP tag is under a FLOODING tag on top of CARMONT, another FLOODING tag covers ABERDEEN. Carmont is unreadable and only 3 of the 4 blockages the line counts can be read (lesson 8, repeated). Offset each tag to the sea side with a leader line, never over a station label or another tag.",
+      "[scene] w-rain 479-487 s (485 s still): the rain gauge's 'MM OF RAIN' prints on top of 'NORTH SEA', and 'RAIN OVER THE LIMIT -> PRECAUTIONS' (the beat's point) is struck through by the railway line just above the captions. Move the gauge and its label clear of the sea label, and the limit label off the line.",
+      "[scene] b-spot 176.9-182.8 s (180 s still): the red 'BANK · NOT ON DRAWING' label sits under the three blue water arrows and the red bank line, red on blue, hard to read; the same label is cut by the bank line in b-other (205-210 s). Put the label in clear space beside the bank, with a dark plate.",
+      "[scene] b-gravel 182.8-188.7 s (185 s still): 'ABOUT ONE IN THREE' is a gradient typed into remotion/src/videos/L-20261205-41/Drawing.tsx (Wash, line 206). It is not in the script's facts, is not spoken and was not fact-reviewed. Remove it, or make it a sourced fact shown through params.fig.",
+      "[scene] r-empty 392.3-400.2 s (395 s still; motion 10/50/90%): every frame is only the grass bank and the embankment wall. No overturned coach, no empty seats, nothing happens for about 8 s. The 'coach' shot's camera has to frame the overturned coach (moving along its broken windows, as params.moments say).",
+      "[scene] r-bridge 367.8-371.9 s (370 s still): a wide shot where the express is a speck, well under a fifth of the frame's height. On 'scattered' (370 s) the power car is still upright on the track short of the parapet, and by 90% no vehicles can be seen going down the bank, so the strike and the scattering are never shown on their words. Land the hit on 'struck' (hitAt) and the coaches sliding down on 'scattered', and go in to a medium shot on the parapet.",
+      "[minor] l-nine 75.7-82.7 s: the ON BOARD counter reads 7 on 'only 9 people'. Land it by the word.",
+      "[minor] r-fine 330 s: the border of the transcript box cuts across 'THE EXPRESS · CAB'.",
+      "[minor] l-dundee 95 s: 'TERMINATES HERE' is tiny dark red just above the captions, hard to read.",
+      "[minor] 0 s: the first caption words are white over the light gravel, low contrast until they are spoken.",
+      "[minor] d-pipe 118 s: the drawing is blank blue for its first second.",
+      "[minor] 2D stretches of about 34 s (176.9-211.4 s, drawings and report) and 37 s (467-503.8 s) run past lesson 6's ~30 s. Cut back to the 3D once in each.",
+      "[minor] f-tool 460 s: the control desks are three blank slabs.",
+      "[minor] thumbnails: all three read at feed size. B (ONE DRAIN, gravel on the rails under the red drain) promises the video most clearly and is the one I would click. C (Studio's pick, score 9) names the place and shows the train and drain, but the rain makes it busy and the train is small. A shows no hazard, only the irony, so it is the weakest. Pick C is acceptable."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-05T07:20:30.552684+00:00",
+    "finishedAt": "2026-12-05T07:39:56.922187+00:00",
+    "notes": [
+      "fingerprint: 10c6cc1696a8424b.61fab44df24d860f",
+      "520 s, ocean/undertow (preview only)",
+      "note: four shots in a row open medium (from 'r-run'): vary the shot size",
+      "note: 40 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: directed:Line is 44 of 75 composed beats (at most 40%): vary how each idea is shown",
+      "note: 15 questions in about 491 s of speech; at least 16 (one every 30 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-05T07:40:13.141998+00:00",
+    "finishedAt": "2026-12-05T07:40:13.141998+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-05T07:40:14.269675+00:00",
+    "finishedAt": "2026-12-05T07:40:14.269675+00:00",
+    "notes": [
+      "10 figures computed from inputs; 10 cross-checked against closed-form formulas.",
+      "note: 15 questions in about 491 s of speech; at least 16 (one every 30 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-05T07:41:02.394411+00:00",
+    "finishedAt": "2026-12-05T07:41:02.394411+00:00",
+    "notes": [
+      "Round 2: all six big problems are fixed. s-four's tags sit on the sea side with leader lines. w-rain's limit label is on a plate and clear of the line. b-spot's and b-other's bank label is on a dark plate. b-gravel shows no figure. r-empty rides along the overturned coach. r-bridge shows the strike and the coaches going down the bank in a medium shot. layout_problems is empty, the length is 520 s and audio is on target.",
+      "[minor] Screen header tag overlap (present in round 1 too, not raised then): the small 'general principle' or 'as reported' tag in Drawing.tsx and Control.tsx Screen prints over the left of the chapter title. It reads 'PNESS MATTERS' in b-physics (190 s), 'RMONT · RAINFALL LIMITS' in w-rain (480 s), 'OACH · SIDE VIEW' in w-crash (490 s), 'ON · FLOW MODEL' in d-model (150 s), 'AL BOX · CAB' in r-fine (330 s) and 'ORY · CAUSE SCORECARD' in w-score (495 s). The Screen kit should put the tag after the title or on its own line.",
+      "[minor] b-other 210 s: the change rows sit on top of the drain line at the bend. They are readable.",
+      "[minor] 2D stretches of about 34 s (176.9-211.4 s) and 37 s (467-503.8 s) run past lesson 6's ~30 s.",
+      "[minor] f-tool 460 s: the control desks are three blank slabs.",
+      "[minor] thumbnails are unchanged: B (ONE DRAIN) is the clearest promise; Studio's pick C (CARMONT) is acceptable; A shows no hazard.",
+      "fingerprint: 10c6cc1696a8424b.61fab44df24d860f"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-05T07:42:25.104876+00:00",
+    "finishedAt": "2026-12-05T10:42:38.066402+00:00",
+    "notes": [
+      "520 s, ocean/undertow, peak -1.0 dB, mean -18.4 dB",
+      "note: four shots in a row open medium (from 'r-run'): vary the shot size",
+      "note: 40 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: directed:Line is 44 of 75 composed beats (at most 40%): vary how each idea is shown",
+      "note: 15 questions in about 491 s of speech; at least 16 (one every 30 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+      "warning: integrated loudness -16.3 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-05T10:42:58.623516+00:00",
+    "finishedAt": "2026-12-05T10:42:58.623516+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
