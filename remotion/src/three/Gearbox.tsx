@@ -7,6 +7,7 @@
 import React from "react";
 import { TECH, type V3 } from "./core";
 import { glow, mat, xray } from "./Proc";
+import { punch } from "./Turbofan";
 
 type Group = React.JSX.IntrinsicElements["group"];
 const qz = (x: number, n = 10) => Math.round(Math.min(1, Math.max(0, x)) * n) / n;
@@ -235,14 +236,20 @@ export type GearboxCutProps = Group & {
   ring?: boolean;
   lay?: boolean;
   fork?: boolean;
+  /** the frame (story clock) and the spoken words' frames the named part punches on (a quick scale kick) */
+  f?: number;
+  hit?: number | number[];
+  hitPart?: "sleeve" | "ring" | "gear" | "stick" | "all";
 };
 
 /** The whole synchro on its shaft, cut open: shaft, sleeve, ring, speed gear, lay gear, fork, stick and case. */
 export const GearboxCut: React.FC<GearboxCutProps> = ({
   slide = 0, shaft = 0, gear = 0, ringLead = 0, coneHot = 0, sleeveLit = 0, ringLit = 0, dogLit = 0, litColor, forkLit = 0, stick = 0, stickLit = 0,
-  caseShell = true, ring = true, lay = true, fork = true, ...g
+  caseShell = true, ring = true, lay = true, fork = true, f = 0, hit, hitPart = "all", ...g
 }) => {
   const sx = sleeveX(slide);
+  const kick = 1 + 0.06 * punch(f, hit);
+  const k = (part: string) => (hitPart === "all" || hitPart === part ? kick : 1);
   return (
     <group {...g}>
       {/* the main shaft with its splines */}
@@ -258,9 +265,9 @@ export const GearboxCut: React.FC<GearboxCutProps> = ({
           </group>
         ))}
       </group>
-      <SynchroSleeve position={[sx, 0, 0]} angle={shaft} lit={sleeveLit} litColor={litColor} />
-      {ring && <BlockerRing position={[ringX(slide), 0, 0]} angle={shaft + ringLead} hot={coneHot} lit={ringLit} litColor={litColor} />}
-      <SpeedGear position={[GEARBOX.gearX, 0, 0]} angle={gear} hot={coneHot * 0.8} lit={dogLit} litColor={litColor} />
+      <SynchroSleeve position={[sx, 0, 0]} scale={k("sleeve")} angle={shaft} lit={sleeveLit} litColor={litColor} />
+      {ring && <BlockerRing position={[ringX(slide), 0, 0]} scale={k("ring")} angle={shaft + ringLead} hot={coneHot} lit={ringLit} litColor={litColor} />}
+      <SpeedGear position={[GEARBOX.gearX, 0, 0]} scale={k("gear")} angle={gear} hot={coneHot * 0.8} lit={dogLit} litColor={litColor} />
       {lay && <LayGear position={[GEARBOX.gearX, -1.62, 0]} angle={-gear * (GEARBOX.gearR / 0.62)} />}
       {fork && <ShiftFork x={sx} lit={forkLit} />}
       {caseShell && (
@@ -269,7 +276,7 @@ export const GearboxCut: React.FC<GearboxCutProps> = ({
           <mesh position={[0.3, -0.35, 0]} rotation-z={Math.PI / 2} rotation-y={Math.PI} material={xray("#6fb6ff", 0.55)}>
             <cylinderGeometry args={[1.75, 1.75, 3.6, 48, 1, true, 0, Math.PI]} />
           </mesh>
-          <GearStick position={[sx, 1.85, 0]} tilt={stick} lit={stickLit} />
+          <GearStick position={[sx, 1.85, 0]} scale={k("stick")} len={1.0} tilt={stick} lit={stickLit} />
           <mesh position={[sx, 1.6, 0]} material={mat("brushed", GEARBOX.dark)}>
             <cylinderGeometry args={[0.05, 0.05, 0.5, 12]} />
           </mesh>
@@ -281,12 +288,14 @@ export const GearboxCut: React.FC<GearboxCutProps> = ({
 
 /** A dark tachometer dial facing +z: a ring scale, a needle at `needle` 0..1 in `color`, an optional `mark` 0..1
  * band drawn in green (the target), and `lit` brightening the rim. No numbers are drawn on it. */
-export const Tacho3D: React.FC<Group & { needle?: number; color?: string; mark?: number; r?: number; lit?: number }> = ({
-  needle = 0, color = TECH.cyan, mark, r = 0.5, lit = 0, ...g
+export const Tacho3D: React.FC<Group & { needle?: number; color?: string; mark?: number; r?: number; lit?: number; f?: number; hit?: number | number[] }> = ({
+  needle = 0, color = TECH.cyan, mark, r = 0.5, lit = 0, f = 0, hit, ...g
 }) => {
   const a = 2.2 - 4.4 * Math.min(1, Math.max(0, needle));
+  const kick = 1 + 0.08 * punch(f, hit);
   return (
     <group {...g}>
+     <group scale={kick}>
       <mesh rotation-x={Math.PI / 2} material={mat("brushed", "#3a404b")} castShadow>
         <cylinderGeometry args={[r, r, 0.1, 48]} />
       </mesh>
@@ -317,6 +326,7 @@ export const Tacho3D: React.FC<Group & { needle?: number; color?: string; mark?:
       <mesh position={[0, 0, 0.064]} material={mat("brushed", "#9aa3b0")}>
         <circleGeometry args={[0.05, 16]} />
       </mesh>
+     </group>
     </group>
   );
 };
