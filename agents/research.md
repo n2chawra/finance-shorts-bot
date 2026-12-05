@@ -217,6 +217,14 @@ removes it:
   score's `fit` part learns from them daily (`generator/topicfit.py`, `analysis/topic-fit.json`): look at
   `topic_feed.topic_fit` before searching and favour winning values; for a losing one, find the angle that
   anchors it to a famous place or a bigger map change.
+- **Channel vocabularies** (owner, 2026-12-05): a channel's `channel.json` `topics.facets` names its
+  vocabulary (no key: the geography one above). With `"tech"`, every new feed topic carries
+  `"facets": {"visible": "motion|signal", "users": "everyone|many|few", "scale": "handheld|room|vehicle|megastructure",
+  "odd": true|false, "era": "past|now", "anglo": true|false}` (`generator/facets.py`) and an `"oddity"`: one
+  line on what looks wrong in frame 0. With `topics.requireVisible`, never add a Shorts topic whose
+  `visible` is `"signal"` (check-plan fails it). With `topics.demand` `"gate"`, judge a topic by our own
+  results by subject (`topic_feed.topic_fit` in `state`); a reference video's views are only a yes/no
+  (100K or more), never a ranking.
 - **Always the latest release** (2026-11-05: Costco's FY2025 fees sat in the feed after FY2026 was out,
   and the fact reviewer failed the Short twice). Before adding a company's or a country's figure, search
   for a newer annual or quarterly release and use that one. **Every night, re-check the feed's facts whose

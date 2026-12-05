@@ -103,6 +103,34 @@ TIER_BONUS = 0.8      # core formats up, personal-budget (low) formats down
 BREAKOUT = ((10.0, 1.0), (3.0, 0.6), (1.0, 0.0))   # views per subscriber at least -> bonus
 BIG_CHANNEL_PENALTY = -0.6                           # fewer views than the channel has subscribers
 
+# A channel's own topic rules (channel.json `topics`; owner, 2026-12-05, How Tech Works: the reference's views
+# correlated -0.02 with our own views, and Shorts whose payoff is invisible flopped):
+#   "demand": "gate"      the reference only proves people watch the subject: GATE_PASS at GATE_VIEWS+, else
+#                         GATE_FAIL (the same rough size as log10 views, so other parts weigh as before); no breakout
+#   "categoryWeight": x   our own results per topic category count x instead of CATEGORY_WEIGHT
+#   "requireVisible": true a Short whose payoff is invisible (`facets.visible` "signal") can't be made
+# A channel without the block ranks exactly as before.
+GATE_VIEWS, GATE_PASS, GATE_FAIL = 100_000, 5.0, 4.0
+INVISIBLE = ("its payoff is invisible (facets.visible signal): How Tech Works Shorts must show something visibly "
+             "moving (owner, 2026-12-05)")
+
+
+def rules(root: Path = ROOT) -> dict:
+    """The active channel's `topics` block from channel.json ({} when it has none)."""
+    from . import pack
+    try:
+        c = pack.load(root=root).get("topics")
+    except (OSError, ValueError):
+        return {}
+    return c if isinstance(c, dict) else {}
+
+
+def invisible(topic: dict | None, fmt: str, conf: dict) -> bool:
+    """A Shorts topic whose payoff is invisible, on a channel that requires a visible one."""
+    if fmt == "long" or not conf.get("requireVisible") or not isinstance(topic, dict):
+        return False
+    return ((topic.get("facets") or {}) if isinstance(topic.get("facets"), dict) else {}).get("visible") == "signal"
+
 
 def _story(topic: dict) -> str | None:
     s = topic.get("stories") or []
@@ -165,6 +193,8 @@ def context(entries: list[dict], root: Path = ROOT) -> dict:
     from . import topicfit
     shorts = [e for e in entries if e.get("format", "short") == "short"]
     return {"recent": recent,
+            # the channel's own topic rules (channel.json `topics`)
+            "rules": rules(root),
             # what a topic is about (owner, 2026-12-04; generator/topicfit.py): facet values vs our stayed to watch
             "fit": topicfit.model(shorts, root),
             # crowded stories, weighed against our own views (owner, 2026-12-03; generator/saturation.py)
@@ -233,8 +263,13 @@ def score_parts(topic: dict, today: str, ctx: dict | None = None) -> dict[str, f
     views = (topic.get("demand") or {}).get("views") or 0
     if not isinstance(views, (int, float)):
         views = 0
-    parts = {"demand": round(min(DEMAND_CAP, math.log10(max(views, 10_000))), 2)}
-    outlier = breakout_of(topic.get("demand"))
+    conf = (ctx or {}).get("rules") or {}
+    gate = conf.get("demand") == "gate"
+    if gate:   # a yes/no: the reference proves people watch the subject, nothing more (owner, 2026-12-05)
+        parts = {"demand": GATE_PASS if views >= GATE_VIEWS else GATE_FAIL}
+    else:
+        parts = {"demand": round(min(DEMAND_CAP, math.log10(max(views, 10_000))), 2)}
+    outlier = None if gate else breakout_of(topic.get("demand"))
     if outlier is not None:
         parts["breakout"] = next((b for r, b in BREAKOUT if outlier >= r), BIG_CHANNEL_PENALTY)
     if (tr := traction(topic.get("demand"))) > 0:
@@ -254,7 +289,8 @@ def score_parts(topic: dict, today: str, ctx: dict | None = None) -> dict[str, f
         told = ctx["recent"].get(story, 0)
         parts["explore"] = EXPLORE.get(told, OVERUSED[1] if told >= OVERUSED[0] else 0.0)
     if ctx and (c := (ctx.get("categories") or {}).get(topic.get("category") or "")):
-        parts["ours_category"] = own_part(c, CATEGORY_WEIGHT)
+        w = conf.get("categoryWeight")
+        parts["ours_category"] = own_part(c, float(w) if isinstance(w, (int, float)) and not isinstance(w, bool) else CATEGORY_WEIGHT)
     # what the topic is about: its place, scale, fame and map change against our own viewers (generator/topicfit.py)
     if ctx and ctx.get("fit") and topic.get("format", "short") != "long" and topic.get("facets"):
         from . import topicfit
@@ -405,6 +441,8 @@ def blocked_reason(topic: dict, today: str, fmt: str, root: Path = ROOT) -> str 
     scripts/guard.py refuses a branch that brings a views gate back."""
     if (old := stale_facts(topic, today)):
         return "facts may be out of date (research must confirm the latest release): " + "; ".join(old[:3])
+    if invisible(topic, fmt, rules(root)):
+        return INVISIBLE
     # A crowded story is never blocked (owner, 2026-12-03, undoing the 28 Nov block): it ranks lower through the
     # score's `crowd` part when its copies do worse than our own videos, and a plan on it names its own angle.
     return None
@@ -492,7 +530,7 @@ def for_state(entries: list[dict], today: str, blocked: list[str], allowed: list
     crowd = saturation.load(root)
     keys = ("id", "title", "category", "kind", "priority", "templates", "angle", "why_now", "facts", "verify",
             "expires", "format", "outline", "sources", "reach", "reach_reason", "stories", "currency", "demand", "hook", "maths",
-            "from_short", "pin", "opportunity")   # a long topic names the Short it expands (Scout, 2026-11-05)
+            "from_short", "pin", "opportunity", "oddity")   # a long topic names the Short it expands (Scout, 2026-11-05)
     return {
         "topics": [{**{k: t.get(k) for k in keys}, "score": score(t, today, ctx), "why_score": score_parts(t, today, ctx),
                     "facets": t.get("facets"), "why_fit": topicfit.part(t.get("facets"), ctx.get("fit"))[1] or None,
@@ -561,7 +599,24 @@ def check_plan(plan: dict, entries: list[dict], today: str, blocked: list[str], 
                            "shows that the recent ones don't (a less-told turn, a different payoff fact)")
     elif (trend := (plan.get("topic") or {}).get("trend")) is not None:
         out += check_trend(trend, today)
+    out += [p for p in visible_problems(plan, root, fmt) if p not in out and not (INVISIBLE in p and any(INVISIBLE in o for o in out))]
     return out
+
+
+def visible_problems(plan: dict, root: Path = ROOT, fmt: str = "short") -> list[str]:
+    """On a channel with `requireVisible`, a Short's plan says what its payoff looks like (`topic.facets.visible`,
+    copied from the feed topic) and it is not an invisible one. Long videos are exempt."""
+    conf = rules(root)
+    if fmt == "long" or not conf.get("requireVisible"):
+        return []
+    topic = plan.get("topic") if isinstance(plan.get("topic"), dict) else {}
+    vis = (topic.get("facets") or {}).get("visible") if isinstance(topic.get("facets"), dict) else None
+    if vis is None:
+        return ["plan.topic.facets.visible is missing: copy the feed topic's facets (and oddity) into plan.topic; "
+                'visible is "motion" when the payoff is something visibly moving, "signal" when it is invisible']
+    if invisible(topic, fmt, conf):
+        return [f"plan topic can't be made as a Short: {INVISIBLE}"]
+    return []
 
 
 def check_trend(trend: dict, today: str) -> list[str]:

@@ -45,6 +45,14 @@ EXPLORE_EACH, EXPLORE_MAX = 0.08, 0.24   # an untried facet value gets a small t
 CAP = 1.5                 # the whole fit part stays within ±CAP: demand still matters
 LIKE_MIN = 0.5            # a look-alike must share a place or most facets, not just a word
 VERDICT_N, VERDICT_DAYS, VERDICT_STAY = 3, 7, 0.02
+# Reach (owner, 2026-12-05): on the tech channel stayed to watch barely moves with the topic, but views do, tenfold
+# (a visibly moving payoff 1-1.7K, an invisible one 20-300), so its vocabulary also learns each value's effect on
+# views: log2 of a Short's views over our average (geometric mean), clamped. A vocabulary in REACH_VOCABS gets this part and
+# its verdicts come from reach. Other channels are scored exactly as before.
+REACH_VOCABS = ("tech",)
+REACH_W = 0.15            # score per doubling of views
+REACH_CLAMP = 4.0         # a Short counts at most 16x above or below the median
+VERDICT_REACH = 0.5       # log2: about 40% more or fewer views
 
 
 def _read(path: Path, default):
@@ -64,12 +72,12 @@ def _day(s: object) -> date | None:
             return None
 
 
-def facets_of_entry(e: dict, feed: dict[str, dict]) -> dict:
+def facets_of_entry(e: dict, feed: dict[str, dict], kind: str | None = None) -> dict:
     """A history entry's facets: its own (plan.topic.facets), else its feed topic's."""
     t = e.get("topic") if isinstance(e.get("topic"), dict) else {}
-    f = F.normalize(t.get("facets"))
+    f = F.normalize(t.get("facets"), kind)
     if not f and t.get("feed_id") in feed:
-        f = F.normalize(feed[t["feed_id"]].get("facets"))
+        f = F.normalize(feed[t["feed_id"]].get("facets"), kind)
     return f
 
 
@@ -101,7 +109,7 @@ def _arm_offsets(vids: list[dict]) -> dict[tuple[str, str], float]:
     return out
 
 
-def measured(entries: list[dict], root: Path = ROOT) -> list[dict]:
+def measured(entries: list[dict], root: Path = ROOT, kind: str | None = None) -> list[dict]:
     """Our measured Shorts: id, title, facets, stayed (arm-adjusted), % viewed, views, day."""
     vids = _read(cpath(root, "metrics/videos.json"), {}).get("videos", [])
     vids = [v for v in vids if v.get("format", "short") == "short" and v.get("id")]
@@ -119,7 +127,7 @@ def measured(entries: list[dict], root: Path = ROOT) -> list[dict]:
         pct = v.get("avgViewPct") if isinstance(v.get("avgViewPct"), (int, float)) else None
         if stayed is None and pct is None:
             continue
-        rows.append({"id": e["id"], "title": e.get("title") or v.get("title"), "facets": facets_of_entry(e, feed),
+        rows.append({"id": e["id"], "title": e.get("title") or v.get("title"), "facets": facets_of_entry(e, feed, kind),
                      "stayed": stayed, "pct": min(pct, 150.0) if pct is not None else None, "views": v.get("views"),
                      "day": _day(v.get("publishAt") or e.get("created_at"))})
     return rows
@@ -134,15 +142,19 @@ def _weight(day: date | None, today: date) -> float:
 def model(entries: list[dict], root: Path = ROOT, today: str | None = None) -> dict:
     """Every facet value's effect on stayed to watch and % viewed, shrunk toward the market prior."""
     t = date.fromisoformat(today) if today else datetime.now(timezone.utc).date()
-    rows = measured(entries, root)
+    kind = F.kind_of(root)
+    rows = measured(entries, root, kind)
     stays = [r["stayed"] for r in rows if r["stayed"] is not None]
     pcts = [r["pct"] for r in rows if r["pct"] is not None]
     base_s = statistics.mean(stays) if stays else None
     base_p = statistics.mean(pcts) if pcts else None
+    reach_on = kind in REACH_VOCABS
+    views = [r["views"] for r in rows if isinstance(r["views"], (int, float)) and r["views"] > 0]
+    base_v = statistics.mean(math.log2(x) for x in views) if reach_on and views else None   # our average, log2
     market = (_read(cpath(root, MARKET), {}) or {}).get("values") or {}
     groups: dict[str, list[dict]] = {}
     for r in rows:
-        for p in F.pairs(r["facets"]):
+        for p in F.pairs(r["facets"], kind):
             groups.setdefault(p, []).append(r)
     values: dict[str, dict] = {}
     for key in sorted(set(groups) | {k for k, m in market.items() if isinstance(m, dict)}):
@@ -156,36 +168,46 @@ def model(entries: list[dict], root: Path = ROOT, today: str | None = None) -> d
         sw, pw = sum(w for _, w in s_rows), sum(w for _, w in p_rows)
         stay = (sum(d * w for d, w in s_rows) + SHRINK * prior_s) / (sw + SHRINK)
         view = sum(d * w for d, w in p_rows) / (pw + SHRINK) if p_rows else 0.0
+        v_rows = [(max(-REACH_CLAMP, min(REACH_CLAMP, math.log2(max(1, r["views"])) - base_v)), w) for r, w in ws
+                  if base_v is not None and isinstance(r["views"], (int, float))]
+        reach = sum(d * w for d, w in v_rows) / (sum(w for _, w in v_rows) + SHRINK) if v_rows else None
         raw = statistics.mean(d for d, _ in s_rows) if s_rows else None
         n_week = sum(1 for r in rs if r["day"] and (t - r["day"]).days <= VERDICT_DAYS and r["stayed"] is not None)
         n = len(s_rows)
         verdict = None
-        if (n >= VERDICT_N or n_week >= VERDICT_N) and abs(stay) >= VERDICT_STAY:
+        if reach_on:
+            if (len(v_rows) >= VERDICT_N or n_week >= VERDICT_N) and reach is not None and abs(reach) >= VERDICT_REACH:
+                verdict = "winning" if reach > 0 else "losing"
+        elif (n >= VERDICT_N or n_week >= VERDICT_N) and abs(stay) >= VERDICT_STAY:
             verdict = "winning" if stay > 0 else "losing"
         values[key] = {"n": n, "n_week": n_week, "stayed_raw": round(raw, 3) if raw is not None else None,
                        "stayed": round(stay, 3), "viewed": round(view, 1),
                        "market_lift": round(lift, 2) if lift is not None else None, "verdict": verdict,
                        "shorts": [r["id"] for r in rs]}
-    return {"madeAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "today": t.isoformat(),
+        if reach_on:
+            values[key]["reach"] = round(reach, 2) if reach is not None else 0.0
+    return {"madeAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "today": t.isoformat(), "vocab": kind,
             "measured": len(rows), "tagged": sum(1 for r in rows if r["facets"]),
             "base": {"stayed": round(base_s, 3) if base_s is not None else None,
-                     "viewed": round(base_p, 1) if base_p is not None else None},
+                     "viewed": round(base_p, 1) if base_p is not None else None,
+                     **({"views": round(2 ** base_v) if base_v is not None else None} if reach_on else {})},
             "values": values, "rows": rows}
 
 
 def part(topic_facets: object, m: dict | None) -> tuple[float, dict]:
     """A topic's fit score and the facet values behind it."""
-    f = F.normalize(topic_facets)
+    kind = (m or {}).get("vocab")
+    f = F.normalize(topic_facets, kind)
     if not f or not m:
         return 0.0, {}
     why: dict[str, float] = {}
     explore = 0.0
-    for key in F.pairs(f):
+    for key in F.pairs(f, kind):
         v = (m.get("values") or {}).get(key)
         if not v:
             explore += EXPLORE_EACH
             continue
-        s = v["stayed"] / STAY_UNIT * STAY_W + v["viewed"] / VIEW_UNIT * VIEW_W
+        s = v["stayed"] / STAY_UNIT * STAY_W + v["viewed"] / VIEW_UNIT * VIEW_W + (v.get("reach") or 0.0) * REACH_W
         if v.get("market_lift") is not None:
             s += v["market_lift"] * MARKET_W * SHRINK / (SHRINK + v["n"])
         if v["n"] == 0:
@@ -204,9 +226,10 @@ def look_alikes(topic: dict, m: dict | None, k: int = 3) -> list[dict]:
     """Our measured Shorts most like a topic (shared places count most, then facets, then words), with results."""
     if not m:
         return []
-    f = F.normalize(topic.get("facets"))
+    kind = m.get("vocab")
+    f = F.normalize(topic.get("facets"), kind)
     places = {p.lower() for p in f.get("places", [])}
-    pairs = set(F.pairs(f))
+    pairs = set(F.pairs(f, kind))
     words = set(_WORD.findall(" ".join(str(topic.get(x) or "") for x in ("title", "angle")).lower()))
     scored = []
     for r in m.get("rows") or []:
@@ -214,7 +237,7 @@ def look_alikes(topic: dict, m: dict | None, k: int = 3) -> list[dict]:
             continue
         rp = {p.lower() for p in r["facets"].get("places", [])}
         rw = set(_WORD.findall(str(r["title"] or "").lower()))
-        sim = 2.0 * len(places & rp) + len(pairs & set(F.pairs(r["facets"]))) / max(1, len(pairs)) * 2 \
+        sim = 2.0 * len(places & rp) + len(pairs & set(F.pairs(r["facets"], kind))) / max(1, len(pairs)) * 2 \
             + len(words & rw) / max(1, len(words | rw)) * 2
         scored.append((sim, r))
     scored.sort(key=lambda x: -x[0])
@@ -226,16 +249,19 @@ def look_alikes(topic: dict, m: dict | None, k: int = 3) -> list[dict]:
 
 def summary(m: dict) -> dict:
     """The planner's view: winning and losing facet values, best first."""
-    vals = [{"value": k, **{x: v[x] for x in ("n", "n_week", "stayed", "stayed_raw", "viewed", "market_lift", "verdict")}}
+    vals = [{"value": k, **{x: v[x] for x in ("n", "n_week", "stayed", "stayed_raw", "viewed", "market_lift", "verdict")},
+             **({"reach": v["reach"]} if "reach" in v else {})}
             for k, v in (m.get("values") or {}).items() if v["n"] or v.get("market_lift") is not None]
-    vals.sort(key=lambda v: -v["stayed"])
-    return {"base": m.get("base"), "measured": m.get("measured"), "tagged": m.get("tagged"),
+    vals.sort(key=lambda v: -(v["reach"] if "reach" in v else v["stayed"]))
+    return {"base": m.get("base"), "vocab": m.get("vocab") or "geo", "measured": m.get("measured"), "tagged": m.get("tagged"),
             "winning": [v["value"] for v in vals if v["verdict"] == "winning"],
             "losing": [v["value"] for v in vals if v["verdict"] == "losing"],
             "values": vals,
             "note": ("stayed = facet value's effect on stayed to watch vs our average (0.03 = 3 points), shrunk toward "
                      "the market prior while we have few Shorts of it; viewed = effect on % viewed. Advice, not a rule: "
-                     "a topic with a losing value can still be made, anchored to a winning one.")}
+                     "a topic with a losing value can still be made, anchored to a winning one."
+                     + (" reach = effect on views, log2 of views over our average (1 = twice the views); it decides the "
+                        "verdicts here." if m.get("vocab") in REACH_VOCABS else ""))}
 
 
 def plan_notes(plan: dict, entries: list[dict], root: Path = ROOT) -> list[str]:
@@ -246,12 +272,14 @@ def plan_notes(plan: dict, entries: list[dict], root: Path = ROOT) -> list[str]:
         f = (_feed(root).get(topic["feed_id"]) or {}).get("facets")
     if not f:
         return ["note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"]
-    out = [f"note: topic fit: {p}" for p in F.problems(f)]
+    kind = F.kind_of(root)
+    out = [f"note: topic fit: {p}" for p in F.problems(f, kind)]
     m = model(entries, root)
-    losing = [k for k in F.pairs(F.normalize(f)) if ((m["values"].get(k) or {}).get("verdict") == "losing")]
+    losing = [k for k in F.pairs(F.normalize(f, kind), kind) if ((m["values"].get(k) or {}).get("verdict") == "losing")]
     if losing:
-        out.append(f"note: topic fit: {', '.join(losing)} keeps fewer viewers on this channel; anchor it to a "
-                   "famous place or a bigger map change if you can")
+        tip = ("make the payoff a thing the viewer sees move, or one they have used" if kind == "tech"
+               else "anchor it to a famous place or a bigger map change")
+        out.append(f"note: topic fit: {', '.join(losing)} keeps fewer viewers on this channel; {tip} if you can")
     return out
 
 
@@ -277,10 +305,11 @@ def main() -> None:
         channels.use(a.channel)
     entries = history.of_format(history.load(ROOT), "short")
     doc = write(entries, ROOT)
-    print(f"base stayed {doc['base']['stayed']}  viewed {doc['base']['viewed']}  measured {doc['measured']}  tagged {doc['tagged']}")
+    print(f"vocab {doc['vocab']}  base stayed {doc['base']['stayed']}  viewed {doc['base']['viewed']}  measured {doc['measured']}  tagged {doc['tagged']}")
     for v in doc["values"]:
         print(f"{v['value']:32} n={v['n']:<3} wk={v['n_week']:<2} stayed {v['stayed']:+.3f}  viewed {v['viewed']:+5.1f}"
-              f"  market {v['market_lift'] if v['market_lift'] is not None else '-':>5}  {v['verdict'] or ''}")
+              f"  market {v['market_lift'] if v['market_lift'] is not None else '-':>5}"
+              + (f"  reach {v['reach']:+.2f}" if "reach" in v else "") + f"  {v['verdict'] or ''}")
 
 
 if __name__ == "__main__":

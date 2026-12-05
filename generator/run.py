@@ -416,6 +416,8 @@ def check_plan(vid: str, root: Path = ROOT) -> list[str]:
         problems += crosschannel.problems(plan, root)
         # the channel's own plan rules (cycle/plan-rules.json; geography: the answer is on the map)
         problems += planrules.check_plan(plan, root)
+        # a running topic test's side picks its kind of topic (owner, 2026-12-05: tech-topic-everyone-used)
+        problems += experiments.plan_problems(vid, plan, root)
         # a promo channel's Short names the long video it promotes (generator/promo.py)
         problems += promo.check_plan(plan, history.load(root), history.now(), fmt, root)
         # a Short has no end card any more, so the description always carries the channel's disclaimer

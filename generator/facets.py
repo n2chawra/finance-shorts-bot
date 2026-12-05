@@ -9,8 +9,17 @@ a note, never a failed plan.
     "facets": {"places": ["Greenland", "Denmark"], "region": "polar", "scale": "region",
                "fame": "famous", "fame_views": 412000, "change": "ownership",
                "stakes": "powers", "era": "past", "anglo": true}
+
+Each channel picks its vocabulary in channel.json `topics.facets` (VOCABS; no key: "geo"). The tech channel's
+(owner, 2026-12-05: Shorts whose payoff visibly moves land at 1-1.7K views, invisible ones at 20-300):
+
+    "facets": {"visible": "motion", "users": "everyone", "scale": "vehicle", "odd": true, "era": "now",
+               "anglo": false}
 """
 from __future__ import annotations
+
+import json
+from pathlib import Path
 
 # the vocabulary of each facet (the geo channel's; another channel may add its own later)
 VOCAB: dict[str, tuple[str, ...]] = {
@@ -37,6 +46,36 @@ VOCAB: dict[str, tuple[str, ...]] = {
     "era": ("past", "now", "future"),
 }
 BOOL = ("anglo",)   # touches the US, UK, Canada or Australia (83% of Greenland's viewers were in the US)
+
+TECH: dict[str, tuple[str, ...]] = {
+    # the payoff: a physical thing visibly moving on screen (wheels, hull, brake, fan, piston, a frame being
+    # drawn) or something invisible (electricity, data, light in a fibre, radio, codes, electrons, IR dots)
+    "visible": ("motion", "signal"),
+    # who has used or touched it: almost everyone (lift, car key, toilet, phone), many (planes, trains), few (TBM)
+    "users": ("everyone", "many", "few"),
+    "scale": ("handheld", "room", "vehicle", "megastructure"),
+    "era": ("past", "now"),
+}
+TECH_BOOL = ("odd",     # frame 0 can show something that looks wrong (a metro on rubber tyres, a floating train)
+             "anglo")   # anchored in the US, UK, Canada or Australia
+
+VOCABS: dict[str, tuple[dict[str, tuple[str, ...]], tuple[str, ...]]] = {"geo": (VOCAB, BOOL), "tech": (TECH, TECH_BOOL)}
+
+
+def kind_of(root: Path | None = None, slug: str | None = None) -> str:
+    """The active channel's facet vocabulary: channel.json `topics.facets`, else "geo"."""
+    from .channels import channel_root
+    from .settings import ROOT
+    try:
+        doc = json.loads((channel_root(slug, root or ROOT) / "channel.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return "geo"
+    k = ((doc.get("topics") or {}) if isinstance(doc, dict) else {}).get("facets")
+    return k if isinstance(k, str) and k in VOCABS else "geo"
+
+
+def _vocab(kind: str | None) -> tuple[dict[str, tuple[str, ...]], tuple[str, ...]]:
+    return VOCABS.get(kind or "geo", VOCABS["geo"])
 FAME_BANDS = ((300_000, "famous"), (30_000, "known"), (0, "obscure"))   # Wikipedia monthly pageviews
 
 
@@ -46,18 +85,19 @@ def fame_of(views: object) -> str | None:
     return next(name for floor, name in FAME_BANDS if views >= floor)
 
 
-def normalize(raw: object) -> dict:
-    """The facets we can use: known values only, fame from fame_views when it's given."""
+def normalize(raw: object, kind: str | None = None) -> dict:
+    """The facets we can use: known values only, fame from fame_views when it's given (geo)."""
     if not isinstance(raw, dict):
         return {}
+    vocab, bools = _vocab(kind)
     out: dict = {}
-    for k, allowed in VOCAB.items():
+    for k, allowed in vocab.items():
         v = raw.get(k)
         if isinstance(v, str) and v.strip().lower() in allowed:
             out[k] = v.strip().lower()
-    if (f := fame_of(raw.get("fame_views"))):
+    if "fame" in vocab and (f := fame_of(raw.get("fame_views"))):
         out["fame"] = f
-    for k in BOOL:
+    for k in bools:
         if isinstance(raw.get(k), bool):
             out[k] = raw[k]
     places = raw.get("places")
@@ -66,22 +106,27 @@ def normalize(raw: object) -> dict:
     return out
 
 
-def problems(raw: object) -> list[str]:
+def problems(raw: object, kind: str | None = None) -> list[str]:
     """Notes on a topic's facets (never a failure)."""
     if not isinstance(raw, dict) or not raw:
         return ["no facets: topic fit can't score it (see generator/facets.py)"]
+    vocab, bools = _vocab(kind)
     out = []
-    for k, allowed in VOCAB.items():
+    for k, allowed in vocab.items():
         v = raw.get(k)
         if v is None:
             out.append(f"facets.{k} missing")
         elif not (isinstance(v, str) and v.strip().lower() in allowed):
             out.append(f"facets.{k} '{v}' is not one of {', '.join(allowed)}")
+    for k in bools:
+        if k in raw and not isinstance(raw[k], bool):
+            out.append(f"facets.{k} '{raw[k]}' should be true or false")
     return out
 
 
-def pairs(f: dict) -> list[str]:
+def pairs(f: dict, kind: str | None = None) -> list[str]:
     """`key=value` strings a topic fit groups by."""
-    out = [f"{k}={f[k]}" for k in VOCAB if k in f]
-    out += [f"{k}={'yes' if f[k] else 'no'}" for k in BOOL if k in f]
+    vocab, bools = _vocab(kind)
+    out = [f"{k}={f[k]}" for k in vocab if k in f]
+    out += [f"{k}={'yes' if f[k] else 'no'}" for k in bools if k in f]
     return out

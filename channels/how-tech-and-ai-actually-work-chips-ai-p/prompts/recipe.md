@@ -10,9 +10,22 @@ sourced `facts` entry; one narrator; captions of every word. Sources: `research/
 - **One thing, all the way down.** Every video follows one real thing (a chip, a phone, a cable, a model)
   or one everyday action (tap to pay, ask an AI, send a message) down to the mechanism, never skipping a
   causal step. If a step can't be shown accurately, the video doesn't promise it.
-- **Topic kinds (Shorts):** zoom inside (2 in 5, cut from the week's long video), how a thing you use was
-  invented (2 in 5), how a tech machine works (1 in 5). Gadget-inside Shorts only for a strong topic; AI
-  skits are a weekly-loop test.
+- **Topic kinds (Shorts)** (owner, 2026-12-05; our 20 Shorts: things that visibly move land at 1–1.7K
+  views, invisible ones at 20–300):
+  - **3 in 5: machine and vehicle oddities**, our best group (Paris Metro on rubber tyres, maglev, container
+    ship stacks, a tunnel boring machine, a starter motor, an elevator brake).
+  - **1 in 5: an everyday object nearly everyone has used** (elevator, car key, toilet flush, outlet,
+    zipper, lock, fridge): the mass-reach bet; the niche's biggest Shorts are outlets (77M) and starter
+    motors (280M).
+  - **At most 1 in 5: chips and AI**, only when the payoff passes the visible-motion rule.
+  - No zoom-inside quota and no Shorts cut from the week's long video (all three got 18–153 views). AI
+    skits are a weekly-loop test.
+- **Visible motion rule** (owner, 2026-12-05): the thing the Short explains physically moves on screen
+  (wheels, a hull, a brake, a fan, a piston). An invisible signal (electricity, data, light in a fibre,
+  radio, codes, IR dots) never carries a Short on its own; a topic with `facets.visible` "signal" fails
+  check-plan.
+- **Every topic carries an `oddity`**: what looks wrong in frame 0 (a metro on rubber tyres, a train
+  floating above its track). The first frame shows it.
 - **Topic kinds (long):** what happens inside X when you Y (2 in 4), how AI actually works (1 in 4), how
   the internet's hidden machinery works (1 in 4).
 - **True:** every figure is a sourced fact (transistor counts, sizes, speeds, energy, dates) or computed

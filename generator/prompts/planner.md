@@ -260,7 +260,9 @@ similar Shorts with their stayed to watch. Between topics of similar score, take
 more viewers. A topic with a losing value (so far: small, obscure places) can still be made: anchor it to a
 famous place or a bigger map change (Iquitos told on the South America map beside the Alaska–Argentina road)
 and set its facets to what the video now is. Copy the feed topic's `facets` into `topic.facets` (adjusted when
-you reframe it); check-plan only notes a missing or losing facet, it never fails the plan.
+you reframe it) and its `oddity` into `topic.oddity`; check-plan only notes a missing or losing facet, it never fails
+the plan, except on a channel whose channel.json `topics.requireVisible` is true (How Tech Works, owner 2026-12-05):
+there a Short's plan must carry `topic.facets.visible`, and a `"signal"` one (an invisible payoff) fails.
 
 Categories in use: `compounding`, `investing`, `index_funds`, `retirement`, `credit_card`, `debt`,
 `mortgage`, `loans`, `inflation`, `interest_rates`, `savings`, `emergency_fund`, `budgeting`,

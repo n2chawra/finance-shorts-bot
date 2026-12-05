@@ -84,3 +84,55 @@ def test_plan_notes_never_fail(tmp_path):
     assert notes and all(n.startswith("note:") for n in notes)
     assert any("scale=local" in n for n in notes)
     assert topicfit.plan_notes({"topic": {}}, entries, tmp_path)[0].startswith("note:")
+
+
+# the tech channel's own vocabulary (owner, 2026-12-05): a visibly moving payoff vs an invisible one
+TECH_SLUG = "how-tech-and-ai-actually-work-chips-ai-p"
+
+
+def _tech(visible, users="many", odd=False):
+    return {"visible": visible, "users": users, "scale": "vehicle", "odd": odd, "era": "now", "anglo": False}
+
+
+def _tech_setup(tmp_path, monkeypatch, shorts):
+    from generator.channels import cpath
+    monkeypatch.setenv("CHANNEL", TECH_SLUG)
+    d = tmp_path / "channels" / TECH_SLUG
+    d.mkdir(parents=True)
+    (d / "channel.json").write_text(json.dumps({"topics": {"facets": "tech"}}))
+    vids = cpath(tmp_path, "metrics/videos.json")
+    vids.parent.mkdir(parents=True, exist_ok=True)
+    vids.write_text(json.dumps({"videos": [
+        {"id": i, "format": "short", "stayed": 0.55, "avgViewPct": 60, "views": v, "publishAt": "2026-12-02T10:00:00Z"}
+        for i, _, v in shorts]}))
+    return [{"id": i, "format": "short", "title": f"Short {i}", "created_at": "2026-12-02T00:00:00+00:00",
+             "topic": {"title": f"t {i}", "facets": f}} for i, f, _ in shorts]
+
+
+def test_channel_picks_its_vocabulary(tmp_path, monkeypatch):
+    assert facets.kind_of(tmp_path) == "geo"                     # no channel.json: the geo vocabulary
+    _tech_setup(tmp_path, monkeypatch, [])
+    assert facets.kind_of(tmp_path) == "tech"
+    f = facets.normalize({"visible": "Motion", "users": "everyone", "odd": True, "region": "europe", "scale": "huge"}, "tech")
+    assert f == {"visible": "motion", "users": "everyone", "odd": True}
+    assert facets.pairs(f, "tech") == ["visible=motion", "users=everyone", "odd=yes"]
+    notes = facets.problems({"visible": "sparkly", "odd": "maybe"}, "tech")
+    assert any("visible 'sparkly'" in n for n in notes) and any("odd" in n for n in notes)
+    assert facets.normalize({"region": "europe"}) == {"region": "europe"}   # geo unchanged by default
+
+
+def test_tech_signal_topic_scores_below_motion_topic(tmp_path, monkeypatch):
+    shorts = [(f"m{i}", _tech("motion"), 1400) for i in range(4)]
+    shorts += [(f"s{i}", _tech("signal"), 120) for i in range(4)]
+    entries = _tech_setup(tmp_path, monkeypatch, shorts)
+    m = topicfit.model(entries, tmp_path, DAY)
+    assert m["vocab"] == "tech"
+    assert m["values"]["visible=signal"]["verdict"] == "losing"
+    assert m["values"]["visible=motion"]["verdict"] == "winning"
+    good, why = topicfit.part(_tech("motion"), m)
+    bad, _ = topicfit.part(_tech("signal"), m)
+    assert bad < 0 < good and "visible=motion" in why
+    assert "visible=signal" in topicfit.summary(m)["losing"]
+    notes = topicfit.plan_notes({"topic": {"facets": _tech("signal")}}, entries, tmp_path)
+    assert any("visible=signal" in n for n in notes) and all(n.startswith("note:") for n in notes)
+    assert topicfit.look_alikes({"title": "x", "facets": _tech("signal")}, m)[0]["id"].startswith("s")
