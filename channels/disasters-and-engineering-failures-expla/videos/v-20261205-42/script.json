@@ -1,0 +1,696 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 63284,
+ "story": "promo_how_it_works",
+ "shape": "the-wet-panel",
+ "currency": "USD",
+ "style": {
+  "recipe": "instrument-panel",
+  "palette": "night",
+  "genre": "brace",
+  "key": "E",
+  "bpm": 66
+ },
+ "arms": {
+  "length": "30-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "challenge",
+ "cta": "The wet panel, or a crew never trained to pump by hand: which mattered more? Comment",
+ "feed_id": "2026-12-05-ocean-ranger-porthole",
+ "facts": [
+  {
+   "label": "Crew members lost, all aboard",
+   "value": 84,
+   "unit": "count",
+   "as_of": "2026-12-05",
+   "source": "The Canadian Encyclopedia",
+   "url": "https://www.thecanadianencyclopedia.ca/en/article/ocean-ranger",
+   "fixed": true
+  },
+  {
+   "label": "Of them, Newfoundlanders",
+   "value": 56,
+   "unit": "count",
+   "as_of": "2026-12-05",
+   "source": "The Canadian Encyclopedia",
+   "url": "https://www.thecanadianencyclopedia.ca/en/article/ocean-ranger",
+   "fixed": true
+  },
+  {
+   "label": "Distance east of St John's, km",
+   "value": 315,
+   "unit": "km",
+   "as_of": "2026-12-05",
+   "source": "The Canadian Encyclopedia",
+   "url": "https://www.thecanadianencyclopedia.ca/en/article/ocean-ranger",
+   "fixed": true
+  },
+  {
+   "label": "Storm wind speed, km per hour",
+   "value": 145,
+   "unit": "count",
+   "as_of": "2026-12-05",
+   "source": "The Canadian Encyclopedia",
+   "url": "https://www.thecanadianencyclopedia.ca/en/article/ocean-ranger",
+   "fixed": true
+  },
+  {
+   "label": "Wave height in metres",
+   "value": 18,
+   "unit": "m",
+   "as_of": "2026-12-05",
+   "source": "The Canadian Encyclopedia",
+   "url": "https://www.thecanadianencyclopedia.ca/en/article/ocean-ranger",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "narrator": "bm_lewis",
+ "studied_skip": "the channel has no study rules yet",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "smash",
+  "sec": 1.6,
+  "words": "One *window*",
+  "tag": "Ocean Ranger",
+  "angle": "contradiction",
+  "pattern": "the niche's covers show the rig in a storm or a giant wave with big words; ours shows our cut-open control room the moment the porthole bursts onto the panel",
+  "references": [
+   {
+    "id": "dcvLUZ2TQF4",
+    "views": 8620110,
+    "what": "a huge wave over the rig with the title words"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "How could one window sink the Ocean Ranger?",
+   "events": {
+    "How": {
+     "word": "How"
+    },
+    "window": {
+     "word": "window"
+    },
+    "sink": {
+     "word": "sink"
+    },
+    "Ocean": {
+     "word": "Ocean"
+    },
+    "Ranger": {
+     "word": "Ranger"
+    }
+   },
+   "params": {
+    "component": "Rig",
+    "mode": "hook",
+    "place": "the North Atlantic at night, the giant Ocean Ranger rig standing on its legs in a storm",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "window",
+      "size": "medium"
+     },
+     {
+      "at": "Ranger",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "How",
+      "what": "the rig in the storm, its deck lights on, waves bursting on its legs, the date caption, the reconstruction tag and the wave height on a plate"
+     },
+     {
+      "at": "window",
+      "what": "push in on one leg: a row of lit portholes glows near the waves"
+     },
+     {
+      "at": "sink",
+      "what": "a wave bursts against the portholes"
+     },
+     {
+      "at": "Ocean",
+      "what": "OCEAN RANGER types on"
+     },
+     {
+      "at": "Ranger",
+      "what": "close on the portholes, spray running down the glass"
+     }
+    ],
+    "things": [
+     "semisubmersible rig",
+     "rig legs",
+     "drilling derrick",
+     "portholes",
+     "storm waves",
+     "date caption"
+    ],
+    "fig": {
+     "wave": "{fact5}"
+    }
+   }
+  },
+  {
+   "id": "seas",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "That February night, waves up to {fact5} were hitting it.",
+   "events": {
+    "February": {
+     "word": "February"
+    },
+    "night": {
+     "word": "night"
+    },
+    "waves": {
+     "word": "waves"
+    },
+    "hitting": {
+     "word": "hitting"
+    }
+   },
+   "params": {
+    "component": "Rig",
+    "mode": "seas",
+    "place": "beside the rig's front legs at sea level as big seas roll in under its deck",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "waves",
+      "size": "close"
+     },
+     {
+      "at": "hitting",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "February",
+      "what": "the rig's legs rising out of the sea, a height staff on a leg"
+     },
+     {
+      "at": "night",
+      "what": "rain sweeps across the deck lights"
+     },
+     {
+      "at": "waves",
+      "what": "a sea climbs the leg as the staff's marker rises to the figure"
+     },
+     {
+      "at": "hitting",
+      "what": "the wave slams the leg and bursts up toward the deck, THE STORM types on"
+     }
+    ],
+    "things": [
+     "rig legs",
+     "wave height staff",
+     "breaking wave",
+     "deck lights",
+     "rain"
+    ],
+    "fig": {
+     "wave": "{fact5}"
+    }
+   }
+  },
+  {
+   "id": "level",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "It floated on two huge hulls, and pumps moved seawater between tanks to keep it level.",
+   "events": {
+    "floated": {
+     "word": "floated"
+    },
+    "hulls": {
+     "word": "hulls"
+    },
+    "pumps": {
+     "word": "pumps"
+    },
+    "seawater": {
+     "word": "seawater"
+    },
+    "tanks": {
+     "word": "tanks"
+    },
+    "level": {
+     "word": "level"
+    }
+   },
+   "params": {
+    "component": "Panel",
+    "mode": "level",
+    "place": "the rig cut open from the side: the deck on its legs, the two long hulls under the water with their tanks",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "pumps",
+      "size": "medium"
+     },
+     {
+      "at": "tanks",
+      "size": "close"
+     },
+     {
+      "at": "level",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "floated",
+      "what": "the rig floats in cutaway, the waterline across its legs"
+     },
+     {
+      "at": "hulls",
+      "what": "the two hulls under the water light up, HULLS types on"
+     },
+     {
+      "at": "pumps",
+      "what": "a pump in the hull starts to spin"
+     },
+     {
+      "at": "seawater",
+      "what": "seawater flows along the pipe from one tank to another"
+     },
+     {
+      "at": "tanks",
+      "what": "one tank's level falls while the other's rises"
+     },
+     {
+      "at": "level",
+      "what": "the tilted deck swings back level, a spirit level on the deck centres, LEVEL types on"
+     }
+    ],
+    "things": [
+     "rig cutaway",
+     "two hulls",
+     "ballast tanks",
+     "pump",
+     "pipe",
+     "seawater",
+     "spirit level"
+    ],
+    "shows": "a pump in the hull pushes seawater along a pipe from one tank to another, one tank empties as the other fills, and the tilted deck above swings back level"
+   }
+  },
+  {
+   "id": "room",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Those pumps were run from a panel in a small room inside one leg, behind portholes.",
+   "events": {
+    "pumps": {
+     "word": "pumps"
+    },
+    "panel": {
+     "word": "panel"
+    },
+    "small": {
+     "word": "small"
+    },
+    "room": {
+     "word": "room"
+    },
+    "leg": {
+     "word": "leg"
+    },
+    "portholes": {
+     "word": "portholes"
+    }
+   },
+   "params": {
+    "component": "Panel",
+    "mode": "room",
+    "place": "inside one of the rig's legs: the ballast control room, its control panel of lights and switches, the portholes looking out at the sea",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "panel",
+      "size": "close"
+     },
+     {
+      "at": "portholes",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pumps",
+      "what": "the leg cuts open to show a small room high in it"
+     },
+     {
+      "at": "panel",
+      "what": "close on the control panel: rows of lights and switches, a tank diagram on it"
+     },
+     {
+      "at": "small",
+      "what": "an operator's chair and the panel's lights blink"
+     },
+     {
+      "at": "room",
+      "what": "BALLAST CONTROL ROOM types on"
+     },
+     {
+      "at": "leg",
+      "what": "pull back: the room sits inside the leg"
+     },
+     {
+      "at": "portholes",
+      "what": "the portholes behind the panel light up, waves rolling past outside"
+     }
+    ],
+    "things": [
+     "rig leg",
+     "ballast control room",
+     "control panel",
+     "switches and lights",
+     "operator's chair",
+     "portholes",
+     "waves outside"
+    ]
+   }
+  },
+  {
+   "id": "smash",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "A wave smashed a porthole. Seawater soaked the panel, and it began to malfunction.",
+   "events": {
+    "wave": {
+     "word": "wave"
+    },
+    "smashed": {
+     "word": "smashed"
+    },
+    "porthole": {
+     "word": "porthole"
+    },
+    "Seawater": {
+     "word": "Seawater"
+    },
+    "soaked": {
+     "word": "soaked"
+    },
+    "panel": {
+     "word": "panel"
+    },
+    "malfunction": {
+     "word": "malfunction"
+    }
+   },
+   "params": {
+    "component": "Panel",
+    "mode": "smash",
+    "place": "the ballast control room as the porthole gives way",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "smashed",
+      "size": "close"
+     },
+     {
+      "at": "panel",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "wave",
+      "what": "silence, a dark wave rises outside the porthole"
+     },
+     {
+      "at": "smashed",
+      "what": "the glass shatters inward, a sub-boom"
+     },
+     {
+      "at": "porthole",
+      "what": "BROKEN PORTHOLE types on"
+     },
+     {
+      "at": "Seawater",
+      "what": "seawater jets in across the room"
+     },
+     {
+      "at": "soaked",
+      "what": "the water sprays over the panel, sparks fly"
+     },
+     {
+      "at": "panel",
+      "what": "the panel's lights flicker"
+     },
+     {
+      "at": "malfunction",
+      "what": "the lights turn red one after another, MALFUNCTION stamps on"
+     }
+    ],
+    "things": [
+     "porthole",
+     "shattered glass",
+     "seawater jet",
+     "control panel",
+     "sparks",
+     "red lights"
+    ],
+    "shows": "a wave shatters the porthole, seawater jets across the room onto the control panel, sparks fly and its lights flicker and turn red one by one"
+   },
+   "sfx": [
+    {
+     "kind": "subboom",
+     "at": "smashed"
+    }
+   ]
+  },
+  {
+   "id": "tilt",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "The rig began to tilt, and its crew had no training to work the valves by hand.",
+   "events": {
+    "rig": {
+     "word": "rig"
+    },
+    "tilt": {
+     "word": "tilt"
+    },
+    "crew": {
+     "word": "crew"
+    },
+    "training": {
+     "word": "training"
+    },
+    "valves": {
+     "word": "valves"
+    },
+    "hand": {
+     "word": "hand"
+    }
+   },
+   "params": {
+    "component": "Rig",
+    "mode": "tilt",
+    "place": "the rig in the storm from the side as its front sinks lower, the crew on the sloping deck",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "tilt",
+      "size": "medium"
+     },
+     {
+      "at": "crew",
+      "size": "close"
+     },
+     {
+      "at": "hand",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rig",
+      "what": "the whole rig in the storm"
+     },
+     {
+      "at": "tilt",
+      "what": "its bow end dips, the deck slopes, a tilt gauge swings"
+     },
+     {
+      "at": "crew",
+      "what": "crew members on the sloping deck hold on to the rails"
+     },
+     {
+      "at": "training",
+      "what": "NO TRAINING types on"
+     },
+     {
+      "at": "valves",
+      "what": "close on the crew at the rails as the tilt holds"
+     },
+     {
+      "at": "hand",
+      "what": "the tilt grows, waves reach the front of the deck"
+     }
+    ],
+    "things": [
+     "tilting rig",
+     "sloping deck",
+     "crew at the rails",
+     "tilt gauge",
+     "waves"
+    ]
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "It rolled over and sank. All {fact1} men aboard were lost.",
+   "events": {
+    "rolled": {
+     "word": "rolled"
+    },
+    "sank": {
+     "word": "sank"
+    },
+    "All": {
+     "word": "All"
+    },
+    "men": {
+     "word": "men"
+    },
+    "lost": {
+     "word": "lost"
+    }
+   },
+   "params": {
+    "component": "Rig",
+    "mode": "payoff",
+    "place": "the storm sea where the rig stood, a standby ship's searchlight on the empty water",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "sank",
+      "size": "medium"
+     },
+     {
+      "at": "men",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rolled",
+      "what": "the rig rolls onto its side"
+     },
+     {
+      "at": "sank",
+      "what": "it slides under, foam spreading"
+     },
+     {
+      "at": "All",
+      "what": "a standby ship's light sweeps the empty sea, the toll on its board"
+     },
+     {
+      "at": "lost",
+      "what": "the board's figure punches"
+     }
+    ],
+    "things": [
+     "capsizing rig",
+     "foam",
+     "standby ship",
+     "searchlight",
+     "crew board"
+    ],
+    "fig": {
+     "lost": "{fact1}"
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "It started with one window.",
+   "events": {
+    "started": {
+     "word": "started"
+    },
+    "window": {
+     "word": "window"
+    }
+   },
+   "params": {
+    "component": "Rig",
+    "mode": "loop",
+    "place": "the North Atlantic at night again, the rig whole and lit, the portholes on its leg",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "window",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "started",
+      "what": "the rig whole again in the storm"
+     },
+     {
+      "at": "window",
+      "what": "the portholes glow, pull back to the hook's first framing"
+     }
+    ],
+    "things": [
+     "semisubmersible rig",
+     "portholes",
+     "storm waves"
+    ]
+   }
+  }
+ ]
+}
