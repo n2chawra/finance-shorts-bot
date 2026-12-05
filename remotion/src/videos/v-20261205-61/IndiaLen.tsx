@@ -25,7 +25,7 @@ const IndiaLen: React.FC<SceneProps> = (p) => {
           <OnMap at={KANYA}>{(x, y) => <><Pin x={x} y={y} k={m.pop(kk, 10)} hit={m.pulse(kk + 8, 8)} /><Tag x={x + 260} y={y - 30} k={m.pop(kk + 2, 10)} text="कन्याकुमारी" /></>}</OnMap>
         </IndiaView>
       </View>
-      <Board x={560} y={330} w={600} k={m.pop(km, 12)} label="भारत · किमी" value={m.t >= km + 36 ? len : countText(len, m.lerp([km + 4, km + 36], [0, 1]))} bg="#b5651d" pulse={m.pulse(km + 40, 10)} />
+      <Board x={560} y={330} w={600} k={m.pop(tk, 12)} label="भारत · किमी" value={m.t >= tk + 22 ? len : countText(len, m.lerp([tk + 2, tk + 22], [0, 1]))} bg="#b5651d" pulse={m.pulse(km + 4, 10)} />
     </Stage>
   );
 };
