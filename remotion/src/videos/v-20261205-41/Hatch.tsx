@@ -148,7 +148,7 @@ const Hatch: React.FC<SceneProps> = (p) => {
   const page = mode === "seep" ? cue(e("Investigators") - 4, 12) * (1 - cue(e("loose") - 4, 10)) : 0;
   const hi = mode === "seep" ? cue(e("found"), 10) : 0;
   const report = page > 0 ? (
-    <g transform={`translate(${140 + 60 * (1 - page)} ${180}) rotate(${-3 * (1 - page)})`} opacity={page}>
+    <g transform={`translate(${140 + 60 * (1 - page)} ${290}) rotate(${-3 * (1 - page)})`} opacity={page}>
       <rect x={0} y={0} width={800} height={560} fill="#f2ede2" stroke="#14171a" strokeWidth={4} />
       <rect x={0} y={0} width={800} height={80} fill="#1f2a3a" />
       <text x={30} y={56} fontFamily={MONO} fontWeight={700} fontSize={44} fill="#f2ede2" letterSpacing={3}>INVESTIGATION FINDINGS</text>
@@ -231,8 +231,8 @@ const Hatch: React.FC<SceneProps> = (p) => {
               <ellipse cx={540} cy={deckY - 60} rx={330} ry={70} fill="none" stroke={BLUE} strokeWidth={7} strokeDasharray={`${2200 * k01((t - e("clamps") - 18) / 12)} 2400`} />
             ) : null}
             {mode === "seep" && t >= e("seeped") && <Txt x={540} y={980} t={t} at={e("seeped")} text="WATER IN THE HOLD" size={48} color={BLUE} anchor="middle" />}
-            {mode === "ride" && <Txt x={700} y={markY - 80} t={t} at={e("rules")} text="NEWER RULES" size={48} color="#f2d16b" anchor="middle" />}
-            {mode === "ride" && <Txt x={360} y={(deckE + waterY) / 2 + 16} t={t} at={e("closer")} text="LESS FREEBOARD" size={48} color={red > 0.5 ? RED : INK} />}
+            {mode === "ride" && t < e("deck") - 4 && <Txt x={700} y={markY - 80} t={t} at={e("rules")} text="NEWER RULES" size={48} color="#f2d16b" anchor="middle" />}
+            {mode === "ride" && <Txt x={360} y={(deckE + waterY) / 2 + 16} t={t} at={e("closer")} text="DECK NEARER WATER" size={48} color={red > 0.5 ? RED : INK} />}
             {report}
           </g>
         </svg>
