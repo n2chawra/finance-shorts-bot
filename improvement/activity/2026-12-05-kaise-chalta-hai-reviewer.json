@@ -1,0 +1,19 @@
+{
+  "agent": "reviewer",
+  "day": "2026-12-05",
+  "startedAt": "2026-12-05T16:37:50Z",
+  "finishedAt": "2026-12-05T16:39:31Z",
+  "summary": "Kaise Chalta Hai: watched 3 Shorts with retention (Ooty, pen, rocket) plus the bullet-train frames; added one lesson and raised one.",
+  "decision": "acted",
+  "why": "Two Shorts lost over 20% on a setup beat before the inside of the machine appeared: Ooty -24.9% at 7.35 s on a gradient-figure line, pen -22.8% at 8.05 s on a 'they say' marbles legend; the rocket repeated lesson 2 (-19% at 4.49 s on a second question line, 55 views).",
+  "findings": [
+    {"title": "Figure and legend beats before the inside lose a quarter of viewers", "detail": "v-20261130-71 -24.9% at 7.35 s; v-20261201-72 -22.8% at 8.05 s; v-20261202-71 -14.3% at 8.8 s on a '640 t' board."},
+    {"title": "Second question line repeated", "detail": "v-20261202-71 restated the hook's question at 4.0-7.2 s over the same picture: -19.0% at 4.49 s."}
+  ],
+  "changes": [
+    {"title": "Lesson #1 added: no figure-only or legend beat before the inside", "detail": "channels/kaise-chalta-hai/prompts/lessons.md", "branch": "agent/reviewer/2026-12-05/kaise-chalta-hai"},
+    {"title": "Lesson #2 raised with v-20261202-71", "detail": "A second question line is not the new event.", "branch": "agent/reviewer/2026-12-05/kaise-chalta-hai"}
+  ],
+  "nextCheck": "2026-12-08",
+  "links": [{"label": "Report", "url": "channels/kaise-chalta-hai/review/2026-12-05.md"}]
+}
