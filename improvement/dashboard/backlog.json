@@ -1097,6 +1097,30 @@
       "page": "overview",
       "found": "2026-12-04",
       "status": "open"
+    },
+    {
+      "id": "agents-shared-not-for-channel",
+      "kind": "bug",
+      "title": "Agents: auditor, improver and dashboard cards read 'not for this channel' on every channel",
+      "detail": "lib/agent-times.ts only listed research and reviewer for the geography channel and null for everything else, so the shared agents (which work on every active or paused channel) were labelled 'not for this channel' on all six channels. Fixed: shared times (23:00, 06:17, 07:37, monthly) apply to every channel; per-channel research/reviewer times are still only known for the geography channel.",
+      "page": "agents",
+      "found": "2026-12-05",
+      "status": "done",
+      "done": "2026-12-05",
+      "lastTouched": {
+        "lib/agent-times.ts": "2026-12-05",
+        "app/agents/page.tsx": "2026-12-05"
+      },
+      "commit": "5ce9bf5"
+    },
+    {
+      "id": "agents-times-other-channels",
+      "kind": "bug",
+      "title": "Agents: research and reviewer times missing for five channels",
+      "detail": "lib/agent-times.ts has research/reviewer times only for geography-maps-geopolitical-mysteries; the other five live channels show 'not for this channel' for their own research (and reviewer, where they have one). Needs each channel's routine times (claude.ai → Code → Routines, or workers/lib/schedule.ts once it lists per-channel runs) before they can be filled in honestly.",
+      "page": "agents",
+      "found": "2026-12-05",
+      "status": "open"
     }
   ]
 }
