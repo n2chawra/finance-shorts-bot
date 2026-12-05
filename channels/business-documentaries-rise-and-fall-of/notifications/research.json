@@ -4,7 +4,7 @@
       "key": "market-query-what-happened-to",
       "severity": "info",
       "title": "The market scan's 'what happened to' search brings back off-niche Shorts",
-      "detail": "Still true in the 4 Dec market feed: the bare 'what happened to' search fills the breakout list with off-niche Shorts (a school-life skit at 9.1M, a dog clip, a grocery-store prank, K-pop). The useful breakouts came from the other searches. The improver can't change the channel's market.json (outside every agent's files in scripts/guard.py), so the change is yours.",
+      "detail": "Still true in the 4 Dec market feed (re-read 6 Dec): the bare 'what happened to' search fills the breakout list with off-niche Shorts (a school-life skit at 9.1M, a dog clip, a grocery-store prank, K-pop). The useful breakouts came from the other searches. The improver can't change the channel's market.json (outside every agent's files in scripts/guard.py), so the change is yours.",
       "fix": "1. Open channels/business-documentaries-rise-and-fall-of/market.json. 2. Replace \"what happened to\" in queries with \"what happened to the brand\" and \"what happened to the company\". 3. Commit to main; the next market.yml run uses them."
     },
     {
@@ -18,7 +18,7 @@
       "key": "upload-slot-gap",
       "severity": "info",
       "title": "Shorts at 17:47 IST get far more views than Shorts at 22:17 IST",
-      "detail": "improvement.evaluate on 5 Dec: Shorts uploaded 17:00-17:59 IST get 1.55x the median 48 h views (n=11), Shorts at 22:00-22:59 IST 0.47x (n=9). The slot also carries different stories, so it is not proof on its own, but the gap has held for two weeks.",
+      "detail": "improvement.evaluate on 6 Dec: Shorts uploaded 17:00-17:59 IST get 2.66x the median 48 h views (n=13), Shorts at 22:00-22:59 IST 0.70x (n=12). The slot also carries different stories, so it is not proof on its own, but the gap has held for over two weeks.",
       "fix": "1. Nothing to do yet. 2. Look again after a week of crowd-checked topics (check-plan now refuses crowded ones) and alternated slots. 3. If the 22:17 slot still trails, move it earlier on the Channels page (Craze & Crash > settings > upload times)."
     }
   ]
