@@ -1,7 +1,7 @@
 {
  "claudeCode": {
   "latest": "2.1.337",
-  "checked": "2026-12-05",
+  "checked": "2026-12-06",
   "notes": [
    "2.1.336-2.1.337: Enterprise hook settings, Bedrock sign-in, plugin validate warnings, fixes for lost cloud/Remote Control messages and large-edit freezes; mod panes, /plugin install from git, Run in background for skills in cloud sessions. Nothing to change in the pipeline (2026-12-05).",
    "2.1.335: `claude mcp add --web` (remote MCP server as a claude.ai connector), an Interrupt hook event, /claude-api harness-audit, tab completion, Windows/VS Code/cloud fixes. Nothing for the pipeline (2026-12-04).",
@@ -27,10 +27,12 @@
   "pib-pdf": "static.pib.gov.in backgrounder PDFs: WebFetch can't read them, but the saved PDF extracts with pdftotext; nhsrcl.in answers 503, seen 2026-11-27",
   "niche-outlier": "scan.json scores are views ÷ the channel's median Shorts views (workers/lib/niche.ts), not ÷ subscribers: not a demand.outlier, seen 2026-11-27",
   "usgs-pubs": "pubs.usgs.gov answers 403 to fetch, seen 2026-11-28",
-  "worldbank-api": "api.worldbank.org v2 JSON answers from curl (AG.SRF.TOTL.K2 etc.), seen 2026-11-28",
+  "worldbank-api": "api.worldbank.org v2 JSON works from the container (AG.SRF.TOTL.K2, SP.POP.TOTL, 2024); France's surface area includes overseas regions (606,410 km2), seen 2026-12-06",
   "wikipedia-raw": "en.wikipedia.org/w/index.php?title=…&action=raw via curl gives the full wikitext table when WebFetch truncates, seen 2026-11-28",
   "metrics-engaged-mismatch": "metrics/videos.json: state-birds Short has engagedViews 6 but stayed 0.353, and three Shorts show engagedViews 0 at ~1K views (likely sync lag); trust 'stayed' and recheck, seen 2026-11-30",
-  "britannica": "britannica.com returns 403 to WebFetch, seen 2026-12-05"
+  "britannica": "britannica.com returns 403 to WebFetch, seen 2026-12-05",
+  "wikimedia-pageviews": "wikimedia.org REST pageviews API answered 'too many requests' to the container on the first call, seen 2026-12-06; set fame by judgment when it does",
+  "vidiq-channel-guess": "vidiq channel pages need the exact handle: @geoventra 404, @FarmanGeo 301, seen 2026-12-06"
  },
  "videos": [
   "8zRLN0xOtTU",
