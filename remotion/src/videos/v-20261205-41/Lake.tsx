@@ -22,9 +22,8 @@ const COVER: Pose = { pos: [0.3, 1.9, -2.2], look: [0.24, 0.65, 0], fov: 44 };
 const BOW: Pose = { pos: [5.2, 1.5, -4.8], look: [2.2, 0.8, 0], fov: 48 };
 const BOW_IN: Pose = { pos: [3.6, 1.5, -2.9], look: [2.0, 0.9, 0], fov: 46 };
 const ALONG: Pose = { pos: [5.0, 2.4, -2.6], look: [-1.5, 0.6, 0], fov: 48 };
-const HATCH_MED: Pose = { pos: [-0.6, 2.6, -3.8], look: [1.7, 0.6, 0], fov: 46 };
-const HATCH_IN: Pose = { pos: [0.7, 2.2, -2.9], look: [1.7, 0.5, 0], fov: 44 };
-const XRAY: Pose = { pos: [0.5, 1.4, -6.2], look: [0.8, 0.0, 0], fov: 48 };
+const HATCH_MED: Pose = { pos: [0.4, 2.9, -3.9], look: [1.85, 0.5, 0], fov: 46 };
+const HATCH_IN: Pose = { pos: [1.5, 2.0, -1.8], look: [1.85, 0.55, 0], fov: 44 };
 const FAR: Pose = { pos: [-9, 5, -12], look: [1, -0.2, 0], fov: 48 };
 const EMPTY: Pose = { pos: [-6, 3.2, -10], look: [1, 0.2, 2], fov: 48 };
 const SEARCH: Pose = { pos: [-3.5, 2.2, -6.5], look: [0.5, 0.3, 2], fov: 46 };
@@ -95,14 +94,13 @@ const LakeBeat: React.FC<SceneProps> = (p) => {
     sink = 0.12;
     rise = cue(t, 0, 20) * (1 - cue(t, e("gave") + 6, 14));
     curl = cue(t, e("cover") - 6, 12);
-    broke = cue(t, e("gave") - 2, 14);
-    xray = t >= e("poured") - 2 ? 1 : 0;
-    flood = cue(t, e("poured"), 50);
+    broke = cue(t, e("gave") - 6, 22);
+    flood = cue(t, e("lake") - 2, 50);
     dip = 0.12 * cue(t, e("hold") - 4, 40);
     green = k01f((t - e("gave") + 2) / 30);
-    keys = [k(HATCH_MED, 0), k(HATCH_MED, e("gave") - 4), k(HATCH_IN, e("gave") + 10), k(HATCH_IN, e("poured") - 3), k(XRAY, e("poured")), k(XRAY, e("hold") - 3), k(FAR, e("hold") + 18), k(FAR, end + 10)];
+    keys = [k(HATCH_MED, 0), k(HATCH_MED, e("gave") - 4), k(HATCH_IN, e("gave") + 10), k(HATCH_IN, e("hold") - 3), k(HATCH_MED, e("hold") + 18), k(HATCH_MED, end + 10)];
   } else if (mode === "payoff") {
-    sink = 0.12 + 2.4 * cue(t, -10, Math.max(30, e("fast")));
+    sink = 0.7 + 2.4 * cue(t, -24, 34);
     dip = 0.25;
     wake = 0;
     ship = t < e("fast") + 10;
@@ -135,7 +133,7 @@ const LakeBeat: React.FC<SceneProps> = (p) => {
         </>
       }>
       <Camera3D keys={orbit(keys, 0.0022, mode === "seas" ? -1 : 1)} frame={t} drift={0.04} />
-      <Focus at={mode === "hook" ? [0.2, 0.6, 0] : mode === "seas" ? [2.2, 0.8, 0] : mode === "fail" ? [1.7, 0.5, 0] : [0.5, 0.3, 1]} range={10} />
+      <Focus at={mode === "hook" ? [0.2, 0.6, 0] : mode === "seas" ? [2.2, 0.8, 0] : mode === "fail" ? [1.85, 0.5, 0] : [0.5, 0.3, 1]} range={10} />
       <LakeWorld t={t} />
       {mode === "loop" && <Shoal k={cue(t, e("shoal") - 4, 14)} />}
       {ship ? (
@@ -143,7 +141,7 @@ const LakeBeat: React.FC<SceneProps> = (p) => {
           <LakerAt t={t} sink={sink} dip={dip} clamp={clamp} broke={broke} xray={xray} flood={flood} wake={wake} />
         </group>
       ) : null}
-      {(mode === "seas" || mode === "fail") && <Breaker k={rise} curl={curl} x={mode === "seas" ? L * 0.22 : coverX(BROKEN)} len={mode === "seas" ? L * 0.4 : L * 0.3} t={t} />}
+      {(mode === "seas" || (mode === "fail" && t < e("gave") + 20)) && <Breaker k={rise} curl={curl} x={mode === "seas" ? L * 0.22 : coverX(BROKEN)} len={mode === "seas" ? L * 0.4 : L * 0.3} t={t} />}
       {green > 0 && green < 1 ? <GreenWater k={green} x0={mode === "seas" ? L * 0.05 : mode === "fail" ? coverX(BROKEN) - 1.2 : -L * 0.2} x1={mode === "seas" ? L * 0.4 : mode === "fail" ? coverX(BROKEN) + 1.2 : L * 0.25} t={t} /> : null}
       {/* foam spreading where the ship went down */}
       {mode === "payoff" ? Array.from({ length: 26 }, (_, i) => {

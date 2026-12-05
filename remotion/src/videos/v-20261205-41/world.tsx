@@ -103,29 +103,48 @@ const AftHouse: React.FC = () => {
 };
 
 /** One hatch cover on its coaming with clamps along both long edges. */
-const Cover: React.FC<{ i: number; clamp: number; broke: number; t: number }> = ({ i, clamp, broke, t }) => {
+const Cover: React.FC<{ i: number; clamp: number; broke: number; t: number; pour: number; rise: number }> = ({ i, clamp, broke, t, pour, rise }) => {
   const { paint } = useDLook();
   const isB = i === BROKEN;
   const b = isB ? broke : 0;
-  const coverMat = isB && b > 0.05 ? paint("accent", RED) : paint("accent", "#5d6a62");
+  const coverMat = isB && b > 0.05 ? paint("accent", RED) : paint("accent", "#97a39c");
   const x = coverX(i);
   const w = BEAM * 0.66;
   const clampN = 5;
   return (
     <group position={[x, TOP, 0]}>
       {/* the coaming: a raised rim round the opening */}
-      <mesh position={[0, 0.05, 0]} material={paint("dark", "#3a3f44")} castShadow receiveShadow><boxGeometry args={[CW * 1.08, 0.1, w * 1.06]} /></mesh>
-      {b > 0.4 ? <mesh position={[0, 0.101, 0]} rotation-x={-Math.PI / 2} material={paint("dark", "#07090b")}><planeGeometry args={[CW, w]} /></mesh> : null}
-      {/* the cover: buckles (bends in the middle) and drops into the hold */}
-      <group position={[0, 0.12 - 0.9 * sm((b - 0.35) / 0.65), 0]} rotation-x={0.5 * sm((b - 0.35) / 0.65)}>
-        {[-1, 1].map((s) => (
-          <mesh key={s} position={[0, -0.04 * sm(b / 0.4), s * w * 0.25]} rotation-x={s * 0.25 * sm(b / 0.4)} material={coverMat} castShadow receiveShadow>
-            <boxGeometry args={[CW, 0.035, w * 0.52]} />
+      <mesh position={[0, isB ? 0.1 : 0.05, 0]} material={isB && b > 0.15 ? paint("accent", RED) : paint("dark", "#3a3f44")} castShadow receiveShadow><boxGeometry args={[CW * 1.12, isB ? 0.2 : 0.1, w * 1.08]} /></mesh>
+      {b > 0.15 ? <mesh position={[0, 0.205, 0]} rotation-x={-Math.PI / 2} material={paint("dark", "#07090b")}><planeGeometry args={[CW, w]} /></mesh> : null}
+      {isB && b > 0.15 && pour > 0 ? (
+        <group>
+          {/* the lake pouring over the far coaming into the hold, and the water inside rising toward the deck */}
+          <mesh position={[0, 0.3, w * 0.42]} rotation-x={0.25}>
+            <boxGeometry args={[CW * 0.95, 0.5, 0.05]} />
+            <meshPhysicalMaterial color="#5aa0c8" transparent opacity={0.75} roughness={0.1} />
           </mesh>
+          <mesh position={[0, 0.21 + 0.03 * rise, 0]} rotation-x={-Math.PI / 2}>
+            <planeGeometry args={[CW * 0.98, w * 0.98]} />
+            <meshPhysicalMaterial color={BLUE} transparent opacity={0.6} roughness={0.1} />
+          </mesh>
+          {Array.from({ length: 8 }, (_, j) => {
+            const ph = ((t + j * 5) % 24) / 24;
+            return <mesh key={j} position={[(j - 3.5) * CW / 8, 0.42 - 0.2 * ph, w * 0.42 - 0.3 * ph]} rotation-x={-Math.PI / 2}><circleGeometry args={[0.05, 10]} /><meshBasicMaterial color="#eef4f6" transparent opacity={1 - ph} /></mesh>;
+          })}
+        </group>
+      ) : null}
+      {/* the cover: buckles (bends in the middle) and drops into the hold */}
+      <group position={[0, isB ? 0.24 : 0.12, 0]}>
+        {[-1, 1].map((s) => (
+          <group key={s} position={[0, 0, s * w * 0.5]} rotation-x={-s * 0.35 * sm(b)}>
+            <mesh position={[0, 0, -s * w * 0.25]} material={coverMat} castShadow receiveShadow>
+              <boxGeometry args={[CW, 0.035, w * 0.52]} />
+            </mesh>
+          </group>
         ))}
       </group>
       {/* clamps: small dogs that swing down onto the cover's edge */}
-      {b < 0.4 ? [1, -1].map((s) => Array.from({ length: clampN }, (_, k) => {
+      {b < 0.15 ? [1, -1].map((s) => Array.from({ length: clampN }, (_, k) => {
         const kk = k01(clamp * (clampN + 2) - k - (s > 0 ? 0 : 0.5));
         return (
           <group key={`${s}${k}`} position={[(k - (clampN - 1) / 2) * CW / clampN, 0.11, s * w * 0.53]} rotation-x={s * (1.3 - 1.3 * kk)}>
@@ -173,12 +192,12 @@ const XrayHull: React.FC<{ flood: number; t: number }> = ({ flood, t }) => {
 export const Laker: React.FC<{ clamp?: number; broke?: number; xray?: number; flood?: number; t?: number }> = ({ clamp = 1, broke = 0, xray = 0, flood = 0, t = 0 }) => (
   <group>
     <Ship hull="cargo" length={L} decks={1} funnels={1} seed="fitz"
-      livery={{ hull: "#2b2d31", bottom: "#8f2c25", boot: "#121417", band: "#2b2d31", deck: "#7a3a2c", funnel: "#2a2c30", window: "#ffcf87" }}
+      livery={{ hull: "#2b2d31", bottom: "#8f2c25", boot: "#121417", band: "#2b2d31", deck: "#596058", funnel: "#2a2c30", window: "#ffcf87" }}
       wrap={{
         hull: (el) => (xray > 0.5 ? <XrayHull flood={flood} t={t} /> : el),
         superstructure: () => <group><Pilothouse /><AftHouse /></group>,
         funnel: () => null,
-        cargo: () => <group>{Array.from({ length: N_COVERS }, (_, i) => <Cover key={i} i={i} clamp={clamp} broke={broke} t={t} />)}</group>,
+        cargo: () => <group>{Array.from({ length: N_COVERS }, (_, i) => <Cover key={i} i={i} clamp={clamp} broke={broke} t={t} pour={flood > 0 ? 1 : 0} rise={flood} />)}</group>,
       }} />
   </group>
 );
@@ -208,18 +227,18 @@ export const LakerAt: React.FC<{ t: number; x?: number; yaw?: number; sink?: num
 /** Green water over the deck: a sheet sweeping across from the near side (`k` 0..1), foam riding on it. */
 export const GreenWater: React.FC<{ k: number; x0?: number; x1?: number; t: number }> = ({ k, x0 = -L * 0.3, x1 = L * 0.35, t }) => {
   if (k <= 0 || k >= 1) return null;
-  const z = -BEAM * 0.9 + BEAM * 1.8 * k;
+  const z = BEAM * 0.9 - BEAM * 1.8 * k;
   const o = Math.sin(Math.PI * k);
   return (
     <group position={[0, TOP + 0.12, 0]}>
-      <mesh position={[(x0 + x1) / 2, 0.05 + 0.15 * o, z - 0.35]} scale={[1, 0.6 + 0.6 * o, 1]}>
+      <mesh position={[(x0 + x1) / 2, 0.05 + 0.12 * o, z + 0.35]} scale={[1, 0.6 + 0.6 * o, 1]}>
         <boxGeometry args={[x1 - x0, 0.25, 0.7]} />
         <meshPhysicalMaterial color="#3f7f86" transparent opacity={0.7 * o} roughness={0.1} />
       </mesh>
       {Array.from({ length: 26 }, (_, i) => (
-        <mesh key={i} position={[x0 + (i + 0.5) * (x1 - x0) / 26, 0.22 + 0.18 * o + 0.05 * Math.sin(t / 3 + i), z + 0.05 * Math.sin(i * 2.3)]}>
-          <sphereGeometry args={[0.07 + 0.04 * (i % 3), 8, 6]} />
-          <meshStandardMaterial color="#eef4f6" transparent opacity={0.8 * o} roughness={0.6} />
+        <mesh key={i} position={[x0 + (i + 0.5) * (x1 - x0) / 26, 0.2 + 0.12 * o + 0.02 * Math.sin(t / 3 + i), z + 0.08 * Math.sin(i * 2.3)]} rotation-x={-Math.PI / 2}>
+          <circleGeometry args={[0.06 + 0.03 * (i % 3), 12]} />
+          <meshBasicMaterial color="#eef4f6" transparent opacity={0.75 * o} />
         </mesh>
       ))}
     </group>
@@ -230,16 +249,16 @@ export const GreenWater: React.FC<{ k: number; x0?: number; x1?: number; t: numb
  * toward the deck as `curl` 0..1, foam on its crest. */
 export const Breaker: React.FC<{ k: number; curl?: number; x?: number; len?: number; t: number }> = ({ k, curl = 0, x = L * 0.15, len = L * 0.6, t }) => {
   if (k <= 0) return null;
-  const y = -0.75 + 1.05 * k;
+  const y = -0.85 + 0.9 * k;
   return (
-    <group position={[x, 0, -BEAM * 0.5 - 0.75 + 0.55 * curl]} rotation-x={0.45 * curl}>
+    <group position={[x, 0, BEAM * 0.5 + 0.75 - 0.55 * curl]} rotation-x={-0.45 * curl}>
       <mesh position={[0, y, 0]} rotation-z={Math.PI / 2} scale={[1, 1, 0.55]}>
         <cylinderGeometry args={[0.8, 0.8, len, 28]} />
-        <meshStandardMaterial color="#20414b" roughness={0.25} metalness={0.1} />
+        <meshPhysicalMaterial color="#2c5562" roughness={0.3} transparent opacity={0.88} />
       </mesh>
       {Array.from({ length: 24 }, (_, i) => (
-        <mesh key={i} position={[-len / 2 + (i + 0.5) * len / 24, y + 0.72 + 0.05 * Math.sin(t / 3 + i), 0.08 * Math.sin(i * 1.9)]}>
-          <sphereGeometry args={[0.1 + 0.05 * (i % 3), 8, 6]} />
+        <mesh key={i} position={[-len / 2 + (i + 0.5) * len / 24, y + 0.74 + 0.03 * Math.sin(t / 3 + i), 0.08 * Math.sin(i * 1.9)]} scale={[1.8, 0.3, 1.2]}>
+          <sphereGeometry args={[0.07 + 0.03 * (i % 3), 10, 6]} />
           <meshStandardMaterial color="#eef4f6" roughness={0.6} transparent opacity={0.9 * k} />
         </mesh>
       ))}
