@@ -1,34 +1,6 @@
 {
   "merges": [
     {
-      "at": "2026-11-04T03:33:50+00:00",
-      "dayIst": "2026-11-04",
-      "agent": "studio",
-      "branch": "claude/agent-studio-lcnq9x",
-      "result": "blocked",
-      "reasons": [
-        "9214 changed lines of code; the studio agent may change at most 4000 per merge",
-        "remotion/src/videos/L-20261104-01/Hook.tsx: outside what the studio agent may change",
-        "remotion/src/videos/L-20261104-01/Payoff.tsx: outside what the studio agent may change",
-        "remotion/src/videos/L-20261104-01/Thumb.tsx: outside what the studio agent may change",
-        "remotion/src/videos/L-20261104-01/Turn.tsx: outside what the studio agent may change",
-        "remotion/src/videos/L-20261104-01/props.tsx: outside what the studio agent may change",
-        "videos/L-20261104-01/plan.json: protected file; no agent may change it",
-        "videos/L-20261104-01/script.json: protected file; no agent may change it"
-      ],
-      "files": [
-        "remotion/src/videos/L-20261104-01/Hook.tsx",
-        "remotion/src/videos/L-20261104-01/Payoff.tsx",
-        "remotion/src/videos/L-20261104-01/Thumb.tsx",
-        "remotion/src/videos/L-20261104-01/Turn.tsx",
-        "remotion/src/videos/L-20261104-01/props.tsx",
-        "videos/L-20261104-01/plan.json",
-        "videos/L-20261104-01/script.json"
-      ],
-      "commit": "",
-      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/41767870432"
-    },
-    {
       "at": "2026-11-04T03:44:37+00:00",
       "dayIst": "2026-11-04",
       "agent": "studio",
@@ -6651,6 +6623,22 @@
       ],
       "commit": "602c13686a911bc3301285a45d6aec766f904701",
       "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/47549161651"
+    },
+    {
+      "at": "2026-12-05T18:48:29+00:00",
+      "dayIst": "2026-12-06",
+      "agent": "research",
+      "branch": "agent/research/2026-12-06/geography-maps-geopolitical-mysteries",
+      "result": "merged",
+      "reasons": [],
+      "files": [
+        "channels/geography-maps-geopolitical-mysteries/research/2026-12-06.md",
+        "channels/geography-maps-geopolitical-mysteries/research/seen.json",
+        "channels/geography-maps-geopolitical-mysteries/research/topics.json",
+        "improvement/activity/2026-12-06-geography-maps-geopolitical-mysteries-research.json"
+      ],
+      "commit": "fd133fa9c45bea03cf8aaaaf6171eb28f6c8cbb4",
+      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/47555825096"
     }
   ]
 }
