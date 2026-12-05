@@ -1,7 +1,7 @@
 {
   "claudeCode": {
-    "latest": "2.1.336",
-    "checked": "2026-12-05",
+    "latest": "2.1.337",
+    "checked": "2026-12-06",
     "notes": [
       "2.1.325: scheduled tasks ask before running a skill that declares allowed-tools or hooks unless Skill(name) is in permissions.allow",
       "2.1.328: auto mode on more cloud platforms; mcp_tool hooks can block on a failed call. Nothing for the pipeline.",
@@ -18,7 +18,8 @@
       "2.1.333: /code-review follows REVIEW.md, stop one agent of a workflow, many mod APIs. Nothing for the pipeline.",
       "2.1.334: /model search, folder-level REVIEW.md, gateway pricing keys. Nothing for the pipeline.",
       "2.1.335: cloud sessions load plugins and mods from a repo's .claude/skills (a hook reaching out with ../ fails there; our 4 skills have no hooks); /claude-api harness-audit; Interrupt hook event. Nothing to change.",
-      "2.1.336: Admin Console hooks/status line for enterprise orgs, BASH_DEFAULT_BACKGROUND_TIMEOUT_MS, a subagent retry-watchdog limit, fixes. Nothing for the pipeline."
+      "2.1.336: Admin Console hooks/status line for enterprise orgs, BASH_DEFAULT_BACKGROUND_TIMEOUT_MS, a subagent retry-watchdog limit, fixes. Nothing for the pipeline.",
+      "2.1.337: 'Run in background' for skills in cloud/Remote Control sessions, /plugin install <git address>, mod UI additions, fixes. Nothing for the pipeline."
     ]
   },
   "sources": {
@@ -42,7 +43,10 @@
     "geoforia-removed": "Geoforia (@GeoWorld21-z2c, 2.85K subs): both breakout Shorts (Hr2VmGT-odc, HRoQEKENJLg) unavailable and Shorts tab empty, seen 2026-11-29",
     "yt-oct-2026-repost-reach": "YouTube cut reach of reposted/re-uploaded Shorts in Oct 2026 (Creator Insider, 1 Oct; Android Headlines, Digital Trends). Our Shorts are all original renders: no effect. Seen 2026-12-05",
     "statcan-table-cloudflare": "www150.statcan.gc.ca data tables (tv.action) return a Cloudflare browser check to curl and 403 to WebFetch; The Daily pages are found by search. Seen 2026-12-05",
-    "iffy-atlas": "Iffy Atlas (6.95K subs): two 67-68 s what-if merge Shorts at 457K and 328K views in a week (27 Nov). Seen 2026-12-05"
+    "iffy-atlas": "Iffy Atlas (6.95K subs): 49 Shorts; famous-power merges and collapses; Russia collapse 2.7M, Russia+China 1.8M; plain what-if titles median 340K vs twist titles 157K. Torn down 2026-12-06",
+    "meridian-anatomy": "Meridian Anatomy (47K subs): one fiction template ('What If <country> Took Over the World in 1000 years?') ~40 times, 15-20 s, 60K-475K. Not usable. Seen 2026-12-06",
+    "factbook-archive-empty": "cia.gov Factbook archive country pages (2023) now load an empty shell with no figures to curl and WebFetch. Seen 2026-12-06",
+    "rosstat-2026-missing": "Rosstat has not published Russia's population for 1 Jan 2026 (search 2026-12-06)"
   },
   "references": [
     "oTTBp0g4eXw",
@@ -76,7 +80,10 @@
     "https://youtube.com/shorts/FiEDeA-8GYs",
     "https://youtube.com/shorts/ihzovq3kRZ8",
     "https://youtube.com/shorts/CY8CKqsncVc",
-    "https://youtube.com/shorts/OaUhoDqUbb8"
+    "https://youtube.com/shorts/OaUhoDqUbb8",
+    "https://youtube.com/shorts/YpETW9YvDYM",
+    "https://youtube.com/shorts/sD1KfYiT5ZQ",
+    "https://youtube.com/shorts/axHQYagb8dA"
   ],
   "teardowns": {
     "2026-11-22": [
@@ -86,6 +93,10 @@
     "2026-11-29": [
       "Geoberry",
       "60SecondClub"
+    ],
+    "2026-12-06": [
+      "Iffy Atlas",
+      "Meridian Anatomy"
     ]
   }
 }
