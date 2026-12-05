@@ -1,3 +1,11 @@
 {
-  "notifications": []
+ "notifications": [
+  {
+   "key": "guard-blocks-study-built",
+   "severity": "warning",
+   "title": "The guard blocks study/built.json, which agents/improver.md now asks the improver to write",
+   "detail": "scripts/guard.py allows improvement/study/built.json for the improver, but FORBID lists improvement/study/* and is checked first, so any built.json change blocks the whole branch. 16 pieces now wait for it: Geography MapWhip, TexturedTerritory; How Tech DataPlaque, StringTie, ProcessSim, ExplodedView, AssemblyFlyIn, HeapCollapse, RestockBox, and ScaleZoom (already in the kit, given a doc comment on 5 Dec for sub-nanometer-zoom-through); Kaise Chalta Hai MisconceptionMorph, SegmentSpotlight, ContactStress, CutawayReveal, EvolutionTimeline, FaultHighlight. The 4 Dec branch that built them was blocked by a merge conflict and landed only with the 5 Dec improver branch. The Study remap can match them through their doc comments, but it isn't certain to. Agents may not edit scripts/.",
+   "fix": "1. In scripts/guard.py, exempt improvement/study/built.json from FORBID (e.g. add it to UNLOCK['improver'] and keep it out of LOCKED). 2. The next improver run writes each channel's study/built.json for the pieces above."
+  }
+ ]
 }

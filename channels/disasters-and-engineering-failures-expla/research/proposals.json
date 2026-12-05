@@ -185,9 +185,12 @@
       "effort": "S",
       "risk": "A false alarm if the moments inside the beat already cut the shot; the check then closes with no change.",
       "metric": "qa_failures",
-      "status": "new",
+      "status": "adopted",
       "route": "adopt",
-      "priority": "normal"
+      "priority": "normal",
+      "resolution": "v-20261201-41: the 9.3 s and 9.4 s beats change shot size within 3.2 s (fine), but \"heavy\" held medium for 6 s. renderer/craft.py hold_problems: a note for a Short beat holding one size over 6 s; checklist line.",
+      "resolvedAt": "2026-12-04",
+      "commit": "861cc58"
     },
     {
       "id": "dd-title-contradiction",

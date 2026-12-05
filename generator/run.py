@@ -35,7 +35,7 @@ from pathlib import Path
 from renderer import advice, craft, life, remotion, thumbs
 from renderer.engine.formatting import CURRENCIES
 from improvement import arms
-from renderer.timeline.build import CAST_VOICES, NARRATOR_VOICES, check_script, event_gaps
+from renderer.timeline.build import CAST_VOICES, NARRATOR_VOICES, check_script, event_gaps, repeated_event_words
 
 from . import credits, editor, experiments, failures, feedback, formats, history, images, looks, numbers, reach, shapes, story, topics, variety
 from .numbers import number_check
@@ -687,6 +687,7 @@ def lint(vid: str, root: Path = ROOT) -> list[str]:
     if ((pack.load(root=root).get("look") or {}).get("engine")) == "three":   # explainers show it working (owner, 2026-11-27)
         problems += story.mechanism_problems(script)
     problems += experiments.adherence_problems(vid, script, root)   # the video follows its arm of each test
+    problems += repeated_event_words(script.get("beats") or [])   # an event on a repeated word lands on the first (doc-event-nth-word)
     if plan_format(script) == "long" and script.get("thumbnail"):
         for k, th in thumbs.specs(script):   # A, B and C (owner, 2026-11-11: three to pick from)
             problems += [f"thumbnail {k.upper()}: {p}" for p in thumbs.spec_problems(th, plan_.get("title", script.get("title", "")), script.get("story") or plan_.get("story"))]
@@ -832,8 +833,8 @@ def ship(vid: str, commit: bool = False, release: bool = False, root: Path = ROO
     plan, script, report = _read(d / "plan.json"), _read(d / "script.json"), _read(d / "render.json")
     plan = numbers.fill_plan(plan, script)     # {placeholders} in the title and description become Python's figures
     # real photos (CC BY/BY-SA), licensed footage, photos and filings are credited, fitted to YouTube's 5000 bytes
-    base = plan["description"]
     lines = images.credit_lines(script, vid, root) + media_credit_lines(script, vid, root)
+    base = credits.fix_sources(plan["description"], script.get("facts"), credited=bool(lines))   # the Sources line from the facts
     plan["description"] = credits.fit(base, list(dict.fromkeys(lines)))
     steps = json.loads((d / "run.json").read_text(encoding="utf-8"))
     checks = _latest_checks(steps)

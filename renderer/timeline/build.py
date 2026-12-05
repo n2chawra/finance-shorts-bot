@@ -244,14 +244,41 @@ def _event_time(spec, words: list[tuple[str, float, float]], speech_start: float
         i = max(0, min(len(words) - 1, w if w >= 0 else len(words) + w))   # -1 is the last word
         return speech_start + words[i][1]
     if isinstance(w, str):
-        target = w.lower().strip(".,!?")
+        # `nth` picks a later occurrence of the same word (doc-event-nth-word, L-20261127-31: "So why toys? ...
+        # came back for toys" cut on the first 'toys')
+        target, nth = w.lower().strip(".,!?"), int(spec.get("nth", 1))
+        seen = 0
         for text, a, _ in words:
             if text.lower().strip(".,!?;:\"'") == target:
-                return speech_start + a
+                seen += 1
+                if seen == nth:
+                    return speech_start + a
+        if seen:
+            raise ValueError(f"{where}: the word {w!r} is said {seen} time(s) in this beat's line, not {nth}")
         raise ValueError(f"{where}: no word {w!r} in this beat's line")
     if "end" in spec:
         return max(0.0, duration - float(spec["end"])/tempo)
     raise ValueError(f"{where}: an event is {{'word': n}}, {{'word': 'text'}}, {{'sec': x}} or {{'end': x}}")
+
+
+def word_count(spoken: str, word: str) -> int:
+    """How many times a word is said in a spoken line (punctuation and case ignored)."""
+    target = word.lower().strip(".,!?;:\"'")
+    return sum(1 for t in spoken.split() if t.lower().strip(".,!?;:\"'") == target)
+
+
+def repeated_event_words(beats: list[dict]) -> list[str]:
+    """Notes for events on a word said more than once in the line without `nth` (doc-event-nth-word): the event
+    lands on the first one, which is often not the one meant."""
+    out = []
+    for b in beats:
+        spoken = b.get("spoken") or b.get("say") or ""
+        for name, spec in (b.get("events") or {}).items():
+            w = spec.get("word") if isinstance(spec, dict) else None
+            if isinstance(w, str) and "nth" not in spec and (n := word_count(spoken, w)) > 1:
+                out.append(f"note: beat {b.get('id')!r} event {name!r}: {w!r} is said {n} times in the line and the event "
+                           f"lands on the first; add \"nth\": 2 (or later) if it means a later one")
+    return out
 
 
 _PUNCT_ONLY = re.compile(r"^[^\w₹$£€]+$")
@@ -850,6 +877,11 @@ def check_script(script: dict) -> dict:
             w = spec.get("word") if isinstance(spec, dict) else None
             if isinstance(w, str) and w.lower().strip(".,!?") not in words:
                 raise ValueError(f"{where}.events.{name}: no word {w!r} in this beat's spoken line")
+            nth = spec.get("nth", 1) if isinstance(spec, dict) else 1
+            if not isinstance(nth, int) or isinstance(nth, bool) or nth < 1:
+                raise ValueError(f"{where}.events.{name}: nth is the occurrence of the word, 1 or more")
+            if isinstance(w, str) and nth > (said := word_count(spoken, w)):
+                raise ValueError(f"{where}.events.{name}: the word {w!r} is said {said} time(s) in this beat's line, not {nth}")
         for sfx in b.sfx:
             if sfx.get("kind") not in SFX:
                 raise ValueError(f"{where}: sfx kind must be one of {', '.join(SFX)}")

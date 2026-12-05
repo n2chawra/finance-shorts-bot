@@ -256,9 +256,10 @@
       "route": "adopt",
       "priority": "high",
       "found": "2026-12-05",
-      "status": "open",
+      "status": "done",
       "title": "The number check reads a long video's facts from the Shorts feed when both feeds hold the same topic id",
-      "detail": "generator/topics.py source_topic() calls get(feed_id) with no format, and get() searches the short feed (improvement/research/topics.json) first. Carmont (2026-11-20-carmont) is in both feeds with different facts (5 in the short feed, 10 in Scout's long feed), so the number check refused L-20261205-41's facts, all copied exactly from the long feed. Studio ran the check with a local, uncommitted one-line patch: source_topic passes fmt='long' when plan.format is long or plan.template is long_story (then falls back to no format). Auditor or improver: land that fix with a test. Until then any long video on a topic whose id is also in the Shorts feed fails the number check. Also: generator.run figures read 'Inter7City' in a thumbnail mark as a typed figure."
+      "detail": "generator/topics.py source_topic() calls get(feed_id) with no format, and get() searches the short feed (improvement/research/topics.json) first. Carmont (2026-11-20-carmont) is in both feeds with different facts (5 in the short feed, 10 in Scout's long feed), so the number check refused L-20261205-41's facts, all copied exactly from the long feed. Studio ran the check with a local, uncommitted one-line patch: source_topic passes fmt='long' when plan.format is long or plan.template is long_story (then falls back to no format). Auditor or improver: land that fix with a test. Until then any long video on a topic whose id is also in the Shorts feed fails the number check. Also: generator.run figures read 'Inter7City' in a thumbnail mark as a typed figure.",
+      "doneNote": "2026-12-05 improver: generator/topics.py source_topic: a long plan (format long or template long_story) reads Scout's long feed first, then both; test in generator/tests/test_topics.py. (ffbd150)"
     },
     {
       "id": "2026-12-05-tag-over-board-title",

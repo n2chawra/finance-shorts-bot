@@ -688,7 +688,10 @@ def source_topic(plan: dict, root: Path = ROOT) -> dict | None:
     """Where a plan's sourced facts come from: its feed topic, or the trend it carries."""
     topic = plan.get("topic") or {}
     if topic.get("feed_id"):
-        return get(topic["feed_id"], root)
+        # a long plan reads Scout's long feed first: the same id can sit in both feeds with different facts
+        # (2026-12-05, Carmont L-20261205-41; 2026-11-27, L-20261127-21 shipped without its facts)
+        long = plan.get("format") == "long" or plan.get("template") == "long_story"
+        return (get(topic["feed_id"], root, "long") if long else None) or get(topic["feed_id"], root)
     return topic.get("trend")
 
 

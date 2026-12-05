@@ -231,3 +231,15 @@ def test_a_channel_caps_its_line_length(monkeypatch):
     assert "b 7.4 s" in _pace_problems({"fps": 30, "beats": [beat("a", 4.0), beat("b", 7.5)]})[0]
     monkeypatch.setattr(pack, "load", lambda *a, **k: {})
     assert _pace_problems({"fps": 30, "beats": [beat("b", 7.5)]}) == []
+
+
+def test_a_short_beat_holding_one_size_past_six_seconds_gets_a_note():
+    from renderer.craft import hold_problems
+    beat = {"id": "heavy", "scene": "directed", "frames": 201, "events": {"steel": 30, "close": 195},
+            "params": {"camera": [{"sec": 0, "size": "medium"}, {"at": "steel", "size": "medium"}, {"at": "close", "size": "close"}]}}
+    tl = {"format": "short", "fps": 30, "beats": [beat]}
+    (msg,) = hold_problems(tl)
+    assert "'heavy'" in msg and "6.5 s" in msg and "holds one shot size" in msg
+    beat["events"]["close"] = 150                                   # a change at 5 s: fine
+    assert hold_problems(tl) == []
+    assert hold_problems({**tl, "format": "long"}) == []

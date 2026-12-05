@@ -12,6 +12,7 @@
 import React from "react";
 import type { Timeline } from "../contract/timeline";
 import { FONT } from "../design/fonts";
+import { LONG_CAPTION_TOP } from "./captionZone";
 import { ChunkCaptions, chunkTokens, type ChunkToken } from "./chunkCaptions";
 
 interface Token { t: string; s: number; e: number; who?: string; board?: boolean }   // real seconds from the start of the video
@@ -57,7 +58,7 @@ export function captionGroups(tokens: Token[]): Token[][] {
  * of [top, top + CAPTION_BAND] (QA, 2026-10-28: captions sat on the stack labels). */
 export function captionTop(w: number, h: number, scene: string): number {
   // a Short's box is anchored by its bottom edge (SHORT_UI_BOTTOM) and grows upward
-  return h > w ? h - SHORT_UI_BOTTOM - captionBand(w, h, scene) : h * (scene === "board" ? 0.87 : 0.84);
+  return h > w ? h - SHORT_UI_BOTTOM - captionBand(w, h, scene) : h * (scene === "board" ? 0.87 : LONG_CAPTION_TOP);
 }
 /** YouTube draws the channel row, the title and the sound row over the bottom of a Short. Seen on the
  * live channel on 2026-11-11: the caption box was cut off by the channel name and Subscribe button in

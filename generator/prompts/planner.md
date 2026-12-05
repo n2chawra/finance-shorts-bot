@@ -195,7 +195,9 @@ millions is curiosity, awe, envy and the fear of being cheated, in the shapes th
   Must not open with any phrase in `recent_openings` and must not share a shape with the last
   3 videos. No promise of returns, no "guaranteed". The description's first line restates the
   hook as a question; the line before the disclaimer names where the facts come from:
-  "Sources: <each fact's `source`, once each> (<month year of the newest `as_of`>). The characters are
+  "Sources: <each fact's `source`, once each> (<month year of the newest `as_of`>)." (ship rebuilds this line from
+  the script's facts: no date when every fact is `fixed`, since a fixed fact's as_of is the event; never type
+  a photo credit, ship adds each real photo's credit with its link). "The characters are
   not advisers." (research adopt, 2026-11-14: every Short is true since 12 Nov, so "illustrative
   numbers" was untrue, and the same boilerplate on every upload reads as mass-produced). Only a video
   with no `facts` keeps "An animated story with illustrative numbers; the characters are not

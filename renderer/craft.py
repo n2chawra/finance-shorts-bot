@@ -234,6 +234,34 @@ def camera_problems(tl: dict) -> list[str]:
     return out
 
 
+# ---------------- a new picture every 3-5 s in a Short (research adopt dd-short-long-beat-check, 2026-12-04) ----------------
+# Disaster Desk's newest Shorts had beats of 9.3-9.4 s; the best-held ones had the shortest beats. A long directed
+# beat keeps the rule when its camera changes size inside it; one that holds a size past HOLD_MAX gets a note.
+HOLD_MAX = 6.0
+
+
+def hold_problems(tl: dict) -> list[str]:
+    """Directed Shorts beats that hold one shot size (params.camera) for more than HOLD_MAX seconds."""
+    if tl.get("format") == "long":
+        return []
+    fps, out = tl["fps"], []
+    for b in tl["beats"]:
+        if b.get("scene") not in PLACED or not b.get("frames"):
+            continue
+        ev, keys = b.get("events") or {}, []
+        for c in (b.get("params") or {}).get("camera") or []:
+            if isinstance(c, dict):
+                f = ev.get(c["at"]) if isinstance(c.get("at"), str) else None
+                keys.append(((f if isinstance(f, (int, float)) else float(c.get("sec") or 0) * fps) / fps, c.get("size", "medium")))
+        keys.sort(key=lambda k: k[0])
+        cuts = [0.0] + [t for (t, z), (_, a) in zip(keys[1:], keys) if z != a] + [b["frames"] / fps]
+        held = max(y - x for x, y in zip(cuts, cuts[1:]))
+        if held > HOLD_MAX:
+            out.append(note(f"beat {b['id']!r} holds one shot size for {held:.1f} s (at most {HOLD_MAX:.0f} s in a Short): "
+                            f"change size on a word inside it, or split the line into two beats"))
+    return out
+
+
 # approved directed videos kept as teaching examples (videos/<id>/script.json of the current channel). Empty since
 # 2026-11-23: the first one (v-directed-netflix) went with its channel.
 REFERENCES: tuple[str, ...] = ()

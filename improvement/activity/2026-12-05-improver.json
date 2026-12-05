@@ -1,0 +1,77 @@
+{
+  "agent": "improver",
+  "day": "2026-12-05",
+  "startedAt": "2026-12-05T16:51:55Z",
+  "finishedAt": "2026-12-05T17:07:42Z",
+  "summary": "Recovered last night's blocked branch (15 study-rule kit pieces, the map-maker piece for your note, 3 fixes) by rebasing it onto main, fixed a day-dependent editor test it would have broken, adopted three long-video fixes, and taught the failures report the fix for 14 common notes. Every weekly-loop test is still waiting for data.",
+  "decision": "acted",
+  "why": "The 4 Dec improver branch was blocked by a merge conflict (remotion/src/three/index.ts), not by tests; fixing the last block comes first. The evaluator says wait on all six channels' Shorts tests, so no verdict and no new challenger tonight.",
+  "findings": [
+    {
+      "title": "Weekly-loop tests (all wait)",
+      "detail": "Geography geo-claim-hook 8/8 a side with data, day 11 of 14; How Tech tech-title-how-it-works 2/8, day 6 of 7; Craze & Crash doc-document-first 4/8, day 11 of 14; Disaster Desk dd-wide-to-medium 0/8, day 2 of 7 (long dd-long-title-3d 0/4); Naksha Bharat im-claim-hook 5/8, day 8 of 14; Kaise Chalta Hai kch-question-first 0/8, day 5 of 7."
+    },
+    {
+      "title": "Impact, week of 30 Nov",
+      "detail": "Stayed to watch: Geography 53.9% (n 4), How Tech 53.7% (n 4), Craze & Crash 45.3% (n 4), Disaster Desk 49.6% (n 4), Naksha Bharat 41.9% (n 4), Kaise Chalta Hai 53.2% (n 2). Median 48 h views 377, 126, 284, 77, 166, 776."
+    },
+    {
+      "title": "Why the 4 Dec branch was blocked",
+      "detail": "Both it and the Locks/Turbofan pieces added exports at the end of remotion/src/three/index.ts; the merge-log says 'tests or build failed' but the log shows a merge conflict. Rebased: both sets of exports kept; Remotion typecheck and 4190 tests pass."
+    },
+    {
+      "title": "A day-dependent editor test",
+      "detail": "The 4 Dec 'formats alternate which opens the day' change made test_the_editor_prefers_big_money... pass on even IST days and fail on odd ones (it would have failed main today). rank() now takes the day; the test pins an even day, same assertion."
+    },
+    {
+      "title": "study/built.json still blocked by the guard",
+      "detail": "FORBID improvement/study/* wins over the improver's allow-list entry, so 16 pieces are recorded nowhere; owner notification kept (Geography)."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Rebased the 4 Dec improver branch",
+      "detail": "Geography: MapMaker + Quill (owner note), MapWhip, TexturedTerritory. How Tech: DataPlaque, StringTie, ProcessSim, ExplodedView, AssemblyFlyIn, HeapCollapse, RestockBox. Kaise Chalta Hai: MisconceptionMorph, SegmentSpotlight, ContactStress, CutawayReveal, EvolutionTimeline, FaultHighlight. Plus its three adopts (Sources line from facts, format alternation, 6 s shot-size note) and im-claim-hook's extension.",
+      "branch": "agent/improver/2026-12-05"
+    },
+    {
+      "title": "Editor ranking test no longer depends on the day",
+      "detail": "All channels: generator/editor.py rank(now=...). 27517c2.",
+      "branch": "agent/improver/2026-12-05"
+    },
+    {
+      "title": "Long plans read the long feed's facts first",
+      "detail": "Disaster Desk and How Tech (all channels): generator/topics.py source_topic. Adopts 2026-12-05-fact-check-wrong-feed and tech-long-feed-id-shadowed. ffbd150.",
+      "branch": "agent/improver/2026-12-05",
+      "experiment": "2026-12-05-fact-check-wrong-feed"
+    },
+    {
+      "title": "Doc split clear of the captions",
+      "detail": "Craze & Crash (doc kit): in a long video the split's names and figures end above the captions band; still checked. Adopt doc-split-caption-band. bfe04f7.",
+      "branch": "agent/improver/2026-12-05",
+      "experiment": "doc-split-caption-band"
+    },
+    {
+      "title": "Events can name a later occurrence of a word",
+      "detail": "Craze & Crash (all channels): {\"word\": \"toys\", \"nth\": 2}; check_script fails an nth past the count; lint notes an event on a repeated word. Adopt doc-event-nth-word. 9a017a6.",
+      "branch": "agent/improver/2026-12-05",
+      "experiment": "doc-event-nth-word"
+    },
+    {
+      "title": "Failures report names 14 more fixes",
+      "detail": "All channels: generator/failures.py routes the commonest 'other' notes (planner repeats, facets, arms and style values, camera keys, first figure late, too few questions, statement titles, source line, feed facts, long hook, cover pattern) to a fix; checklist lines added. fe07a93.",
+      "branch": "agent/improver/2026-12-05"
+    },
+    {
+      "title": "ScaleZoom described for Study",
+      "detail": "How Tech: the existing ScaleZoom piece already draws 'Continuous Micro-Macro Zoom'; its export now has a doc comment the Study remap reads. d3c6690.",
+      "branch": "agent/improver/2026-12-05"
+    },
+    {
+      "title": "tech-category-weight queued",
+      "detail": "How Tech: research's topic-score proposal went onto the challenger list as a first-second topic test with explicit on/off sides.",
+      "branch": "agent/improver/2026-12-05"
+    }
+  ],
+  "nextCheck": "2026-12-06"
+}

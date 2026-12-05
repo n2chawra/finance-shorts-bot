@@ -43,6 +43,10 @@ export function zoomProgress(at: number[], frame: number, ease: (t: number) => n
 
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
+/** Continuous micro-macro zoom: one seamless camera push-in from the full board (or the phone) down to
+ * silicon scale, through nested geometric shells (board → chip → core → transistor), cross-fading each
+ * level-of-detail model into the next as the camera passes through it. Use when the line zooms from the
+ * whole device into something nanometres small; each level fills the frame on its own spoken word (`at`). */
 export const ScaleZoom: React.FC<ScaleZoomProps> = ({ levels, ratio = 8, at, fadeIn = [-0.75, -0.35], fadeOut = [0.3, 0.6] }) => {
   const frame = useCurrentFrame();
   const t = zoomProgress(at, frame);

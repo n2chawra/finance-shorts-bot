@@ -89,6 +89,21 @@
    "proposal": "geo-voice-rotation-never-rotates",
    "description": "Render keeps a Short's narrator only once the video was voiced with it, so the owner's six-voice pool (cycle/voices.json) finally rotates; every Short from 21 to 30 Nov was bm_george.",
    "evidence": "history.json style.voice bm_george on every Short v-20261121-03 to v-20261130-12; evaluate shows voice bm_george n=20 and no other"
+  },
+  {
+   "id": "geo-format-hour-confound",
+   "area": "pipeline",
+   "format": "short",
+   "status": "adopted",
+   "startedAt": "2026-12-04",
+   "adoptedAt": "2026-12-04",
+   "templates": [
+    "short_story"
+   ],
+   "proposal": "geo-format-hour-confound",
+   "evidence": "generator/editor.py alternate_first: when the top two ready Shorts tell different formats, which opens the day alternates by IST day; editor.md keeps that pair.",
+   "commit": "012764b",
+   "hypothesis": "A fix from research's adopt route; no A/B."
   }
  ]
 }

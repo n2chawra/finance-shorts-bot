@@ -22,6 +22,22 @@ KINDS: list[tuple[str, str, str]] = [
     ("render", r"runs outside the frame|inside the bottom", "text off the frame: keep words short, labels ≤ 3 words; custom code uses design/fit.ts"),
     ("render", r"below the \d+ px minimum", "text under the minimum size: custom code never sets a font below minText(w, h)"),
     ("render", r"nothing new on screen", "a gap with nothing new: an action on every phrase, at most 2.5 s apart"),
+    # 2026-12-05: the commonest notes that fell into "other" (or the wrong kind) across the channels
+    ("render", r"cover", "the cover: say what the topic's hit covers share (`thumbnail.pattern`) and pick a frame unlike the channel's last covers"),
+    ("render", r"first figure appears", "the first figure late: a {figure} on a thing in the place by 9 s (the hook or the promise)"),
+    ("render", r"the hook runs", "a long hook: one sentence for the hook, the question in it; the rest goes to the next beat"),
+    ("render", r"open a new question|turn starts at|says no figure|`build` beats", "the story spine: promise early, rising stakes, a turn, the payoff"),
+    ("render", r"assigned length", "length outside the settings' range: count the words (about 175 a minute for Shorts, 180 long)"),
+    ("render", r"asks the viewer nothing", "an ending that asks nothing: close on the lesson and a question to the viewer"),
+    ("number_check", r"asks the viewer nothing", "an ending that asks nothing: close on the lesson and a question to the viewer"),
+    ("number_check", r"questions in about", "too few questions: say the viewer's next question out loud every 20 s or so, and answer it"),
+    ("number_check", r"is a statement", "a statement title: the money Shorts that won asked a question ('How much…', 'Why is…')"),
+    ("number_check", r"source line .* too wide", "the source line too wide: each facts[].source is the publisher's short name"),
+    ("number_check", r"not one of the feed topic's facts", "a fact that isn't the feed's: copy the feed topic's facts exactly (value, unit, date)"),
+    ("number_check", r"camera key at .* not one of this beat's events", "a camera key on a word that isn't an event: key the camera only on this beat's `events`"),
+    ("planner", r"facets", "plan.topic.facets: copy the feed topic's facets (generator/facets.py)"),
+    ("planner", r"used by the previous video|told in the last|already used by|opens with", "variety: rotate what the last videos used (story, hook style, music genre, opening words); `state` lists them"),
+    ("planner", r"arms must be|style\.\w+ must be|must be one of", "plan values from the channel's own lists: copy arms and style options from `state`, the error lists them"),
     ("render", r"picture|shows|don't show|literal", "the picture doesn't show what is said: each action fires on the word that names it"),
     ("render", r"close or extreme|shot size|same size|in a row", "camera variety: a close shot at least every few seconds, never four of one size in a row"),
     ("render", r"props? of its own|were in v-|were in L-", "props: draw 8+ of the story's own things, not the last videos'"),
@@ -54,6 +70,10 @@ KINDS: list[tuple[str, str, str]] = [
 ]
 
 
+# a passing summary line the number check prints inside a failed step: not a failure
+PASS_LINE = re.compile(r"^\d+ figures computed from inputs")
+
+
 def _kind(agent: str, note: str) -> str:
     for a, pat, advice in KINDS:
         if a == agent and re.search(pat, note, re.IGNORECASE):
@@ -84,7 +104,7 @@ def recent(root: Path, days: int = 14, fmt: str | None = None, now: datetime | N
                 continue
             for n in s.get("notes") or []:
                 n = str(n).strip()
-                if not n or n.lower().startswith(("verify item checked", "confirmed ok", "minor")):
+                if not n or n.lower().startswith(("verify item checked", "confirmed ok", "minor")) or PASS_LINE.search(n):
                     continue
                 g = groups[(s["agent"], _kind(s["agent"], n))]
                 g["count"] += 1

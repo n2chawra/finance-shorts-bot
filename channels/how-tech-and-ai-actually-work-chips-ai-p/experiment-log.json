@@ -58,6 +58,36 @@
       "status": "adopted",
       "startedAt": "2026-12-03",
       "evidence": "v-20261130-22 credited \"Unknown authorUnknown author\""
+    },
+    {
+      "id": "tech-sources-line-date",
+      "area": "pipeline",
+      "format": "short",
+      "status": "adopted",
+      "startedAt": "2026-12-04",
+      "adoptedAt": "2026-12-04",
+      "templates": [
+        "short_story"
+      ],
+      "proposal": "tech-sources-line-date",
+      "evidence": "Ship rebuilds the Sources line from script.facts (no month when every fact is fixed) and drops a typed Wikimedia photo line when real credits are added; planner.md says so.",
+      "commit": "d056c8f",
+      "hypothesis": "A fix from research's adopt route; no A/B."
+    },
+    {
+      "id": "tech-long-feed-id-shadowed",
+      "area": "script",
+      "format": "long",
+      "status": "adopted",
+      "startedAt": "2026-12-05",
+      "adoptedAt": "2026-12-05",
+      "templates": [
+        "long_story"
+      ],
+      "proposal": "tech-long-feed-id-shadowed",
+      "evidence": "Same fix as Disaster Desk's 2026-12-05-fact-check-wrong-feed: a long plan's facts are traced to the long feed first.",
+      "commit": "ffbd150",
+      "hypothesis": "A fix from Scout's adopt route; no A/B."
     }
   ]
 }

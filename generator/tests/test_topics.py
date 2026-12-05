@@ -353,3 +353,21 @@ def test_no_metrics_means_no_own_results(root: Path) -> None:
     ctx = topics.context([entry(1)], root)
     assert ctx["ours"] == {} and ctx["categories"] == {}
     assert "ours_category" not in topics.score_parts(topic("d"), TODAY, ctx)
+
+
+def test_long_plan_reads_the_long_feed_first(root: Path) -> None:
+    # 2026-12-05 (Carmont, L-20261205-41): the same id in both feeds with different facts; a long plan's
+    # number check must trace its facts to Scout's long feed, a Short's to the Shorts feed
+    long_fact = {**FACT, "value": 99, "url": "https://example.org/long"}
+    feed(root, topic("both"))
+    (root / "improvement" / "longform").mkdir(parents=True, exist_ok=True)
+    (root / "improvement" / "longform" / "topics.json").write_text(
+        json.dumps({"topics": [topic("both", facts=[long_fact])]}), encoding="utf-8")
+    short_plan = {"format": "short", "template": "short_story", "topic": {"feed_id": "both"}}
+    long_plan = {"format": "long", "template": "long_story", "topic": {"feed_id": "both"}}
+    assert topics.source_topic(short_plan, root)["facts"] == [FACT]
+    assert topics.source_topic(long_plan, root)["facts"] == [long_fact]
+    assert topics.source_topic({"template": "long_story", "topic": {"feed_id": "both"}}, root)["facts"] == [long_fact]
+    # a long plan on a topic only the Shorts feed has still finds it
+    feed(root, topic("short-only"))
+    assert topics.source_topic({**long_plan, "topic": {"feed_id": "short-only"}}, root)["id"] == "short-only"

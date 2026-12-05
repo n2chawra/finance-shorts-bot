@@ -40,3 +40,20 @@ def test_split_finds_the_credit_block_even_with_brackets_in_links():
     desc = BASE + "\n\n" + commons("Ann", "CC BY 4.0", 3) + "\n" + commons("Bo", "CC0", 4)
     base, lines = credits.split(desc)
     assert base == BASE and len(lines) == 2
+
+
+def test_sources_line_takes_the_month_only_from_facts_that_change():
+    fixed = {"source": "US Energy Information Administration", "as_of": "1831-09-01", "fixed": True}
+    assert credits.sources_line([fixed, dict(fixed, as_of="1804-01-01")]) == "Sources: US Energy Information Administration."
+    live = {"source": "IEA", "as_of": "2026-10-15"}
+    assert credits.sources_line([fixed, live, dict(live, as_of="2025-03-01")]) == "Sources: US Energy Information Administration, IEA (Oct 2026)."
+    assert credits.sources_line([]) is None and credits.sources_line(None) is None
+
+
+def test_fix_sources_rewrites_the_typed_line_and_drops_a_typed_photo_credit():
+    desc = "Hook?\nSources: US Energy Information Administration (Sep 1831).\nPhoto: Masahiro Hara (Wikimedia Commons)\nDisclaimer."
+    facts = [{"source": "US Energy Information Administration", "as_of": "1831-09-01", "fixed": True}]
+    out = credits.fix_sources(desc, facts, credited=True)
+    assert out == "Hook?\nSources: US Energy Information Administration.\nDisclaimer."
+    assert credits.fix_sources(desc, facts, credited=False).count("Photo:") == 1          # no real credit added: keep it
+    assert credits.fix_sources("No sources line.", facts) == "No sources line."            # never adds one

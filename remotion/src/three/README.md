@@ -206,6 +206,14 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    open, shaft along z: a ring of copper coils lit by `coil(i)`, a rotor with north/south poles at `angle`, `open`
    lifts the casing's top half), `PowerLine` (pylons and three sagging wires, `pulse(u)` runs current), `DYNAMO`
    colours. Illustrations, not to scale.
+8i. **Study pieces** (2026-12-04, study rules): `Assembly.tsx`: `ExplodedView` (outer parts slide straight out along
+   their axes over `dur` frames, linear; `core` parts stay; `explodedOffset`), `AssemblyFlyIn` (parts snap in one by one on a
+   snappy back-out, squash and flash on landing; `flyInPose`), `HeapCollapse` (a stack falls, tumbles, bounces once and
+   settles flat on a heap; closed form per frame, `heapPoses`), `RestockBox` (an open slotted box; parts levitate up into the
+   slots, each slot lights when filled). `Metaphor.tsx`: `DataPlaque` (an embossed brushed-metal plaque, text from props,
+   snaps onto a model with a sheen), `StringTie` (a twisted string tying one part to another, draws out, settles with an
+   elastic bounce, `tugs` yank it; `elastic`), `ProcessSim` (`boil`: a displaced liquid surface, rising bubbles, steam;
+   `current`: charge glows streaming along a wire whose surface bulges as they pass; level from word `cues`, `cueLevel`).
 9. **The cast** — `Character3D` "Byte" (poses `idle | point | pointLeft | shrug | surprised | wave |
    think`, faces, seeded blinks, `talk` ranges).
 
