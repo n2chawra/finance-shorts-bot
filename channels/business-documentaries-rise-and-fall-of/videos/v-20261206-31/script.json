@@ -1,0 +1,1045 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 41907,
+ "story": "rise_fall_short",
+ "shape": "three-blows",
+ "currency": "USD",
+ "style": {
+  "palette": "ember",
+  "genre": "dossier",
+  "key": "D",
+  "bpm": 80
+ },
+ "arms": {
+  "length": "30-55",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "secret",
+ "cta": "Real Slap Wrap or a knockoff: which one did you snap on? Comment",
+ "feed_id": "2026-12-03-slap-bracelet-knockoffs-short",
+ "facts": [
+  {
+   "label": "Slap Wraps Main Street Toy sold in its first three months",
+   "value": 1,
+   "unit": "count_million",
+   "as_of": "2020-03-26",
+   "source": "Mental Floss",
+   "url": "https://www.mentalfloss.com/article/620529/slap-bracelet-phenomenon-1990",
+   "fixed": true
+  },
+  {
+   "label": "Price of one Slap Wrap",
+   "value": 2.5,
+   "unit": "money",
+   "currency": "USD",
+   "as_of": "2020-03-26",
+   "source": "Mental Floss",
+   "url": "https://www.mentalfloss.com/article/620529/slap-bracelet-phenomenon-1990",
+   "fixed": true
+  },
+  {
+   "label": "Further orders Main Street Toy had",
+   "value": 5,
+   "unit": "count_million",
+   "as_of": "2020-03-26",
+   "source": "Mental Floss",
+   "url": "https://www.mentalfloss.com/article/620529/slap-bracelet-phenomenon-1990",
+   "fixed": true
+  },
+  {
+   "label": "Counterfeit slap bracelets sold, low end of the estimate",
+   "value": 10,
+   "unit": "count_million",
+   "as_of": "2020-03-26",
+   "source": "Mental Floss",
+   "url": "https://www.mentalfloss.com/article/620529/slap-bracelet-phenomenon-1990",
+   "fixed": true
+  },
+  {
+   "label": "Unsold Slap Wraps left in the warehouse",
+   "value": 2.5,
+   "unit": "count_million",
+   "as_of": "2020-03-26",
+   "source": "Mental Floss",
+   "url": "https://www.mentalfloss.com/article/620529/slap-bracelet-phenomenon-1990",
+   "fixed": true
+  },
+  {
+   "label": "KB Toys' first order",
+   "value": 250,
+   "unit": "count_thousand",
+   "as_of": "2020-03-26",
+   "source": "Mental Floss",
+   "url": "https://www.mentalfloss.com/article/620529/slap-bracelet-phenomenon-1990",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "rush",
+  "sec": 3.0,
+  "words": "Every kid wanted *one*",
+  "angle": "product"
+ },
+ "narrator": "am_fenrir",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "Main Street Toy sold the slap bracelet every kid wanted.",
+   "events": {
+    "main": {
+     "word": "Main"
+    },
+    "sold": {
+     "word": "sold"
+    },
+    "slap": {
+     "word": "slap"
+    },
+    "kid": {
+     "word": "kid"
+    },
+    "wanted": {
+     "word": "wanted"
+    }
+   },
+   "sfx": [],
+   "params": {
+    "place": [
+     "the classic animal-print slap bracelets of the craze"
+    ],
+    "things": [
+     "zebra-print slap bracelet",
+     "wrist",
+     "leopard-print bracelets"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "slap",
+      "size": "close"
+     },
+     {
+      "at": "wanted",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sold",
+      "what": "a label: Main Street Toy, the seller"
+     },
+     {
+      "at": "slap",
+      "what": "an arrow to the bracelet"
+     },
+     {
+      "at": "wanted",
+      "what": "a stamp: EVERY KID"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-slapbracelet-612eaf81.jpg",
+      "focus": [
+       0.5,
+       0.4
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "warm",
+      "fit": "contain"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Main Street Toy",
+      "at": "sold",
+      "out": "slap"
+     },
+     {
+      "kind": "arrow",
+      "from": [
+       0.75,
+       0.18
+      ],
+      "to": [
+       0.55,
+       0.36
+      ],
+      "label": "The slap bracelet",
+      "at": "slap",
+      "out": "wanted"
+     },
+     {
+      "kind": "stamp",
+      "text": "Every kid",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.15
+      ],
+      "tilt": -5,
+      "at": "wanted"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "rush",
+   "role": "build",
+   "say": "It sold {fact1} of them in just three months, at {fact2} each.",
+   "events": {
+    "sold": {
+     "word": "sold"
+    },
+    "just": {
+     "word": "just"
+    },
+    "months": {
+     "word": "months"
+    },
+    "each": {
+     "word": "each"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "sold",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "a wall of slap bracelet photos under a count-up"
+    ],
+    "things": [
+     "slap bracelet",
+     "the sales figure"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "sold",
+      "size": "medium"
+     },
+     {
+      "at": "each",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sold",
+      "what": "the figure counts up over the bracelet"
+     },
+     {
+      "at": "months",
+      "what": "a source chip: Mental Floss"
+     },
+     {
+      "at": "each",
+      "what": "a label with the price"
+     }
+    ],
+    "fig": {
+     "sold": "{fact1}"
+    },
+    "layers": [
+     {
+      "kind": "montage",
+      "mode": "grid",
+      "items": [
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-neon-green-slap-bracelet-rolled-up-and-seen-from-057db545.jpg",
+        "focus": [
+         0.5,
+         0.45
+        ]
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-neon-green-slap-bracelet-rolled-up-and-seen-from-0d531097.jpg",
+        "focus": [
+         0.5,
+         0.5
+        ]
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-neon-green-slap-bracelet-rolled-up-and-seen-from-f2697e3e.jpg",
+        "focus": [
+         0.5,
+         0.5
+        ]
+       }
+      ],
+      "grade": "doc"
+     },
+     {
+      "kind": "count",
+      "figure": "sold",
+      "unit": "sold in three months",
+      "eyebrow": "Slap Wrap",
+      "countAt": "sold",
+      "tone": "gold",
+      "pos": "center",
+      "at": "sold",
+      "dim": 0.3,
+      "blur": 0
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "source",
+      "form": "REPORT",
+      "text": "Mental Floss",
+      "at": "months",
+      "out": "each"
+     },
+     {
+      "kind": "label",
+      "text": "{fact2} each",
+      "at": "each"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "orders",
+   "role": "promise",
+   "say": "Stores wanted {fact3} more. So how does a hit that big go wrong?",
+   "events": {
+    "stores": {
+     "word": "Stores"
+    },
+    "wanted": {
+     "word": "wanted"
+    },
+    "more": {
+     "word": "more"
+    },
+    "how": {
+     "word": "how"
+    },
+    "hit": {
+     "word": "hit"
+    },
+    "wrong": {
+     "word": "wrong"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "paper",
+     "at": "stores",
+     "gain": 0.28
+    },
+    {
+     "kind": "boom",
+     "at": "warehouse",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "the Slap Wrap on a paper backdrop with the orders figure"
+    ],
+    "things": [
+     "Slap Wrap",
+     "the orders figure"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "more",
+      "size": "close"
+     },
+     {
+      "at": "hit",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "stores",
+      "what": "the Slap Wrap slides in"
+     },
+     {
+      "at": "more",
+      "what": "the orders figure counts up"
+     },
+     {
+      "at": "hit",
+      "what": "the camera pulls back"
+     },
+     {
+      "at": "wrong",
+      "what": "a stamp: WHY?"
+     }
+    ],
+    "fig": {
+     "more": "{fact3}"
+    },
+    "layers": [
+     {
+      "kind": "products",
+      "mode": "stage",
+      "items": [],
+      "backdrop": "paper"
+     },
+     {
+      "kind": "logo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-neon-green-slap-bracelet-rolled-up-and-seen-from-0d531097-cut.png",
+      "aspect": 1.333,
+      "plate": false,
+      "pos": [
+       0.5,
+       0.3
+      ],
+      "size": 0.7,
+      "tilt": -5
+     },
+     {
+      "kind": "count",
+      "figure": "more",
+      "unit": "more on order",
+      "eyebrow": "Stores wanted",
+      "countAt": "more",
+      "tone": "gold",
+      "pos": "low",
+      "at": "more",
+      "dim": 0,
+      "blur": 0
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "stamp",
+      "text": "Why?",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.14
+      ],
+      "tilt": 5,
+      "at": "wrong"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "copies",
+   "role": "build",
+   "say": "First came the copies. Knockoffs hit the shelves at a fraction of the price, made with cheap steel that rusted.",
+   "events": {
+    "copies": {
+     "word": "copies"
+    },
+    "knockoffs": {
+     "word": "Knockoffs"
+    },
+    "shelves": {
+     "word": "shelves"
+    },
+    "fraction": {
+     "word": "fraction"
+    },
+    "cheap": {
+     "word": "cheap"
+    },
+    "steel": {
+     "word": "steel"
+    },
+    "rusted": {
+     "word": "rusted"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "knockoffs",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "the real Slap Wrap beside shelves of knockoffs"
+    ],
+    "things": [
+     "Slap Wrap",
+     "knockoff shelves",
+     "price"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "shelves",
+      "size": "medium"
+     },
+     {
+      "at": "steel",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "copies",
+      "what": "the real Slap Wrap with its price opens"
+     },
+     {
+      "at": "knockoffs",
+      "what": "the knockoff shelves open beside it, a stamp: KNOCKOFFS"
+     },
+     {
+      "at": "fraction",
+      "what": "the knockoff side wins"
+     },
+     {
+      "at": "steel",
+      "what": "a label: cheap steel that rusted"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "split",
+      "left": {
+       "name": "The Slap Wrap",
+       "src": "media/business-documentaries-rise-and-fall-of/commons-photo-neon-green-slap-bracelet-rolled-up-and-seen-from-057db545-cut.png",
+       "fit": "contain",
+       "figure": "price",
+       "sub": "each"
+      },
+      "right": {
+       "name": "The knockoffs",
+       "src": "media/business-documentaries-rise-and-fall-of/commons-photo-warehouse-filled-with-stacked-pallets-showcasing-a075c444.jpg",
+       "fit": "cover",
+       "sub": "a fraction of the price"
+      },
+      "leftAt": "copies",
+      "rightAt": "knockoffs",
+      "win": "right",
+      "winAt": "fraction"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "stamp",
+      "text": "Knockoffs",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.14
+      ],
+      "tilt": -5,
+      "at": "knockoffs",
+      "out": "fraction"
+     },
+     {
+      "kind": "label",
+      "text": "Cheap steel",
+      "at": "steel"
+     }
+    ],
+    "fig": {
+     "price": "{fact2}"
+    }
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "banned",
+   "role": "build",
+   "say": "Then some schools banned the bracelets from their classrooms. So where did all the real ones go?",
+   "events": {
+    "schools": {
+     "word": "schools"
+    },
+    "banned": {
+     "word": "banned"
+    },
+    "bracelets": {
+     "word": "bracelets"
+    },
+    "classrooms": {
+     "word": "classrooms"
+    },
+    "where": {
+     "word": "where"
+    },
+    "go": {
+     "word": "go"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "banned",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "a school hallway",
+     "a row of school lockers",
+     "a classroom",
+     "empty rows of desks"
+    ],
+    "things": [
+     "school hallway",
+     "lockers",
+     "classroom desks",
+     "ban stamp"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "banned",
+      "size": "medium"
+     },
+     {
+      "at": "classrooms",
+      "size": "close"
+     },
+     {
+      "at": "where",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "schools",
+      "what": "a print of a school hallway lands on the desk"
+     },
+     {
+      "at": "banned",
+      "what": "lockers land on top, a stamp: BANNED"
+     },
+     {
+      "at": "classrooms",
+      "what": "a classroom print lands"
+     },
+     {
+      "at": "where",
+      "what": "empty rows of desks land last"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "montage",
+      "mode": "grid",
+      "items": [
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-hallway-of-school-6968832c.jpg",
+        "focus": [
+         0.5,
+         0.5
+        ],
+        "at": "schools"
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-boxwood-lockers-in-the-hallway-7372ebe4.jpg",
+        "focus": [
+         0.5,
+         0.5
+        ],
+        "at": "banned"
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-classroom-142604-e269692b.jpg",
+        "focus": [
+         0.5,
+         0.5
+        ],
+        "at": "classrooms"
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-rows-of-desks-in-lecture-theatre-f5bcbc1c.jpg",
+        "focus": [
+         0.5,
+         0.85
+        ],
+        "at": "where"
+       }
+      ],
+      "grade": "cold"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "stamp",
+      "text": "Banned",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.18
+      ],
+      "tilt": -6,
+      "at": "banned",
+      "out": "where"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "outsold",
+   "role": "turn",
+   "say": "Copies sold an estimated {fact4} or more, and Main Street Toy was all but broke.",
+   "events": {
+    "copies": {
+     "word": "Copies"
+    },
+    "estimated": {
+     "word": "estimated"
+    },
+    "more": {
+     "word": "more"
+    },
+    "main": {
+     "word": "Main"
+    },
+    "broke": {
+     "word": "broke"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "estimated",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "a table of seized knockoff goods under a count-up"
+    ],
+    "things": [
+     "knockoff goods",
+     "the copies figure"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "main",
+      "size": "wide"
+     },
+     {
+      "at": "broke",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "copies",
+      "what": "the seized knockoffs push in"
+     },
+     {
+      "at": "estimated",
+      "what": "the copies figure counts up"
+     },
+     {
+      "at": "main",
+      "what": "a quote card from the Mental Floss article lands over the seized goods"
+     },
+     {
+      "at": "broke",
+      "what": "the highlighter marks: all but insolvent"
+     }
+    ],
+    "fig": {
+     "fakes": "{fact4}"
+    },
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-cbp-officers-seize-counterfeit-goods-48536232982-057fa532.jpg",
+      "focus": [
+       0.3,
+       0.55
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "cold"
+     },
+     {
+      "kind": "count",
+      "figure": "fakes",
+      "unit": "copies sold, estimated",
+      "eyebrow": "Knockoffs",
+      "countAt": "estimated",
+      "tone": "gold",
+      "pos": "center",
+      "at": "estimated",
+      "dim": 0.3,
+      "blur": 0,
+      "out": "main"
+     },
+     {
+      "kind": "headline",
+      "items": [
+       {
+        "outlet": "Mental Floss",
+        "date": "2020-03-26",
+        "title": "\u201cMain Street Toy Company was all but insolvent\u2026\u201d",
+        "deck": "Quoted from the article's text",
+        "style": "paper",
+        "hi": "all but insolvent"
+       }
+      ],
+      "on": [
+       "main"
+      ],
+      "markAt": "broke",
+      "plate": false,
+      "at": "main"
+     }
+    ],
+    "overlays": []
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "Philip Bart, whose company made the bracelets, said {fact5} real ones sat in a warehouse and would never sell.",
+   "events": {
+    "philip": {
+     "word": "Philip"
+    },
+    "company": {
+     "word": "company"
+    },
+    "said": {
+     "word": "said"
+    },
+    "real": {
+     "word": "real"
+    },
+    "warehouse": {
+     "word": "warehouse"
+    },
+    "never": {
+     "word": "never"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "left",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "a cluttered warehouse aisle under the gold poster"
+    ],
+    "things": [
+     "warehouse",
+     "unsold Slap Wraps",
+     "the poster figure"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "said",
+      "size": "close"
+     },
+     {
+      "at": "real",
+      "size": "wide"
+     },
+     {
+      "at": "never",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "philip",
+      "what": "the gold poster opens, a lower third: Philip Bart"
+     },
+     {
+      "at": "said",
+      "what": "the poster's figure lands"
+     },
+     {
+      "at": "never",
+      "what": "a stamp: HIS CLAIM"
+     }
+    ],
+    "fig": {
+     "unsold": "{fact5}"
+    },
+    "layers": [
+     {
+      "kind": "poster",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-dsc-9549-a-cluttered-warehouse-aisle-filled-with-0e208873.jpg",
+      "focus": [
+       0.6,
+       0.5
+      ],
+      "title": "Slap Wraps Bart said would never sell",
+      "figure": "unsold",
+      "sub": "his claim \u00b7 Mental Floss",
+      "on": "philip",
+      "at": "philip"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "lowerThird",
+      "name": "Philip Bart",
+      "role": "his company made the Slap Wrap",
+      "at": "philip",
+      "out": "said"
+     },
+     {
+      "kind": "stamp",
+      "text": "His claim",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.14
+      ],
+      "tilt": -6,
+      "at": "never"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "ending",
+   "role": "loop",
+   "say": "So that slap bracelet you snapped on as a kid: the real one, or a copy?",
+   "events": {
+    "slap": {
+     "word": "slap"
+    },
+    "snapped": {
+     "word": "snapped"
+    },
+    "kid": {
+     "word": "kid"
+    },
+    "real": {
+     "word": "real"
+    },
+    "copy": {
+     "word": "copy"
+    }
+   },
+   "sfx": [],
+   "params": {
+    "place": [
+     "the animal-print slap bracelets from the first frame"
+    ],
+    "things": [
+     "slap bracelet",
+     "wrist"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "kid",
+      "size": "medium"
+     },
+     {
+      "at": "copy",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "snapped",
+      "what": "the wrist pushes in"
+     },
+     {
+      "at": "real",
+      "what": "a label: real or copy?"
+     },
+     {
+      "at": "copy",
+      "what": "a stamp: COPY?"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-slapbracelet-612eaf81.jpg",
+      "focus": [
+       0.5,
+       0.4
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "warm",
+      "fit": "contain"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Real or copy?",
+      "at": "real",
+      "out": "copy"
+     },
+     {
+      "kind": "stamp",
+      "text": "Copy?",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.18
+      ],
+      "tilt": -5,
+      "at": "copy"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  }
+ ]
+}
