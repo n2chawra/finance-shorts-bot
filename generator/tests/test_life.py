@@ -39,3 +39,32 @@ def test_something_must_act_on_a_word():
 def test_figures_in_braces_are_not_words():
     assert life.needed_pieces("In {split_year} it moved.", VERBS) == []
     assert life.needed_pieces("Then it cracked open.", VERBS) == [("Rift", "cracked")]
+
+
+# rule 3 (owner, 2026-12-06, v-20261206-12): the Earth turns on a globe, and water moves like water
+def test_a_spinning_earth_on_a_flat_map_fails_even_with_an_opt_out():
+    flat = MAP + 'const Med = () => <WorldMap kind="world" lon0={m.t} hit={m.at("earth")} />;'
+    out = life.problems("v", [beat("If Earth stopped spinning, what then?", moment="none: the hook")], {"Med": flat}, verbs=VERBS)
+    assert len(out) == 1 and 'kind="globe"' in out[0]
+    globe = flat.replace('kind="world"', 'kind="globe"')
+    assert life.problems("v", [beat("If Earth stopped spinning, what then?")], {"Med": globe}, verbs=VERBS) == []
+    # a figure in braces and an unrelated "turning" are not the planet spinning
+    assert life.problems("v", [beat("The world is turning to {fuel} solar.")], {"Med": flat}, verbs=VERBS) == []
+
+
+def test_moving_water_needs_map_water_or_the_flood_piece():
+    band = MAP + 'import { Band } from "./props";\nconst Med = () => <Band hit={m.at("slides")} />;'
+    props = 'export const Band = () => <path d="M0 0" />;\nexport const Sea = () => <MapWater k={1} />;\n'
+    out = life.problems("v", [beat("So the water slides toward the poles.")], {"Med": band, "props": props}, verbs=VERBS)
+    assert len(out) == 1 and "<MapWater>" in out[0]
+    # a props helper this beat doesn't use doesn't count; one it uses does
+    used = band.replace("<Band", "<Sea")
+    assert life.problems("v", [beat("So the water slides toward the poles.")], {"Med": used, "props": props}, verbs=VERBS) == []
+    assert life.problems("v", [beat("So the water slides toward the poles.", moment="none: a diagram")], {"Med": band, "props": props}, verbs=VERBS) == []
+    still = MAP + 'const Med = () => <MapLabel hit={m.at("sea")} />;'
+    assert life.problems("v", [beat("Here is the sea.")], {"Med": still}, verbs=VERBS) == []
+
+
+def test_map_water_counts_for_the_flood_moment():
+    code = MAP + 'const Med = () => <MapWater k={1} hit={m.at("floods")} />;'
+    assert life.problems("v", [beat("The basin floods.")], {"Med": code}, verbs={"Flood": ["flood"]}) == []
