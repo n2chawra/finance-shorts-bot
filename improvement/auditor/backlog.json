@@ -1212,6 +1212,21 @@
       "severity": "low",
       "found": "2026-12-06",
       "status": "fixed"
+    },
+    {
+      "id": "wrk-016",
+      "kind": "bug",
+      "title": "Channel health reads its own buffer notice back as an outside critical problem",
+      "detail": "syncHealth (workers/lib/health-sync.ts) passed every open critical notification of the channel to health() as 'critical', including the 'buffer:<channel>' notice health itself raised on the previous ingest. The reason then said 'under a day of Shorts ready' twice, and after the queue refilled the channel stayed red until the ingest after (the notice is resolved only after health is computed). Fixed: outsideCritical() in workers/lib/health.ts drops the channel's own buffer notice; also '1 days' now reads '1 day'. Tests in workers/tests/health.test.ts fail on the old code.",
+      "files": [
+        "workers/lib/health.ts",
+        "workers/lib/health-sync.ts",
+        "workers/tests/health.test.ts"
+      ],
+      "severity": "low",
+      "found": "2026-12-07",
+      "status": "fixed",
+      "fixed": "2026-12-07"
     }
   ]
 }

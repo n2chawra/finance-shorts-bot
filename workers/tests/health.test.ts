@@ -72,3 +72,23 @@ test("channel #1: no buffer alarm while generation is paused, and the stop rule'
   assert.deepEqual(pp.notices, []);
   assert.match(pp.reason, /7 weeks under 45%/);
 });
+
+test("one day of Shorts ready reads as a day, not days", () => {
+  const h = health(base({ queuedShorts: 3 }));
+  assert.equal(h.color, "amber");
+  assert.equal(h.reason, "1 day of Shorts ready");
+  assert.match(health(base({ queuedShorts: 4 })).reason, /^1\.3 days of Shorts ready$/);
+});
+
+test("a channel's own buffer notice is not read back as an outside critical problem", async () => {
+  const { outsideCritical } = await import("../lib/health.ts");
+  const open = [
+    { dedupeKey: "buffer:c", title: "Chan: under a day of Shorts ready" },
+    { dedupeKey: "token:c", title: "Chan: YouTube sign-in expired" },
+    { dedupeKey: "buffer:other", title: "Other: under a day of Shorts ready" },
+  ];
+  assert.deepEqual(outsideCritical(open, "c"), ["Chan: YouTube sign-in expired", "Other: under a day of Shorts ready"]);
+  // the queue refilled: the open notice from the last ingest no longer keeps the channel red
+  const h = health(base({ queuedShorts: 9, critical: outsideCritical([open[0]!], "c") }));
+  assert.equal(h.color, "green");
+});
