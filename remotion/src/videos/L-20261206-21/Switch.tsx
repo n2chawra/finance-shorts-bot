@@ -7,7 +7,7 @@
 import React from "react";
 import type { SceneProps } from "../../scenes/kit";
 import { FinFET, glow, InstancedField, mat, TECH, Wafer, type V3 } from "../../three/index";
-import { Ask, Dots, EBLUE, grainTexture, q, Hit, Shot, useBeat, VIOLET, Words, type Anchor } from "./kit";
+import { Ask, BoardFloor, Dots, EBLUE, q, Hit, Shot, useBeat, VIOLET, Words, type Anchor } from "./kit";
 
 const COLS = 36, ROWS = 30, SP = 0.32;
 
@@ -30,10 +30,10 @@ const Switch: React.FC<SceneProps> = (p) => {
   const zoomout = hot("zoomout", 30);
   const people = hot("people", 20);
   const anchors: Record<string, Anchor> = {
-    city: { look: [1.5, 0.3, -1], dir: [0.25, 0.62, 1], d: 15 + 3 * zoomout },
+    city: { look: [1.5, 0.3, -1], dir: [0.25, 0.62, 1], d: 11 + 2 * zoomout },
     fin: { look: [0, 1.0, 3.2], dir: [0.6, 0.55, 1], d: close ? 6.2 : 7.6 },
     gate: { look: [0, 1.0, 3.2], dir: [0.75, 0.6, 1], d: 5.2 },
-    wafer: { look: [0, 0.4, 0], dir: [0.2, 0.85, 1], d: 9 },
+    wafer: { look: [0, 0.4, 0], dir: [0.2, 0.85, 1], d: 7 },
     globe: { look: [-4, 1.2, 2], dir: [0.2, 0.5, 1], d: 10 },
   };
   if (close) { anchors.fin = { look: [0, 0.65, 0], dir: [0.7, 0.55, 1], d: 6.4 }; anchors.gate = { look: [0, 0.75, 0], dir: [0.8, 0.6, 1], d: 5.4 }; }
@@ -57,7 +57,7 @@ const Switch: React.FC<SceneProps> = (p) => {
       {!waferShot && (
         <group>
           {/* the die's surface */}
-          <mesh rotation-x={-Math.PI / 2} position={[4, -0.02, -3]}><planeGeometry args={[60, 40]} /><meshStandardMaterial map={grainTexture("diefloor", "#1a1530", 30, 6000, "rgba(150,130,255,0.25)", 1024, 1024, 0.5, 1.2, 6)} roughness={0.5} metalness={0.4} /></mesh>
+          <BoardFloor seed="die" tint="#221a3c" y={-0.02} size={60} rep={10} />
           {(!close || true) && (
             <group position={close ? [0, -0.05, -8] : [0, 0, 0]} scale={close ? 0.7 : 1}>
               <InstancedField cols={COLS} rows={ROWS} spacing={SP} shape="transistor" start={has("city") && id === "w_city" ? at("city") : -60} reveal={30}

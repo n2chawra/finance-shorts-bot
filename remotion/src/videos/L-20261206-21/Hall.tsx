@@ -29,10 +29,10 @@ const Hall: React.FC<SceneProps> = (p) => {
   const tY = trayY(OUT_I);
   const tz = RACK_H.d / 2 + out * 2.6;
   const anchors: Record<string, Anchor> = {
-    hall: { look: [0, 3.2, -6], dir: [0.25, 0.32, 1], d: 15.5 },
-    rows: { look: [0, 3.0, -10], dir: [0.3, 0.42, 1], d: 17 },
-    far: { look: [0, 3.0, -16], dir: [0.18, 0.55, 1], d: 22 },
-    rack: { look: [0, 3.2, 0], dir: [0.3, 0.18, 1], d: 10.5 },
+    hall: { look: [0, 3.2, -6], dir: [0.25, 0.32, 1], d: 12.5 },
+    rows: { look: [0, 3.0, -10], dir: [0.3, 0.42, 1], d: 14 },
+    far: { look: [0, 3.0, -16], dir: [0.18, 0.55, 1], d: 18 },
+    rack: { look: [0, 3.2, 0], dir: [0.3, 0.18, 1], d: 9 },
     tray: { look: [0, tY, 1.8], dir: [0.55, 0.5, 1], d: 6.6 },
     side: { look: [0.6, 3.1, 0], dir: [1, 0.2, 0.7], d: 10 },
     line: { look: [1, 3.2, 0], dir: [0.15, 0.35, 1], d: 22 },
@@ -49,7 +49,7 @@ const Hall: React.FC<SceneProps> = (p) => {
   // the grid of tiny lights on the pulled-out tray: thousands of sums at once
   const grid = hot("grid"), sums = hot("sums");
   return (
-    <Shot p={p} b={b} anchors={anchors} seed="hall" backdrop={NIGHT} floor="reflect" bloom={1.15} light={0.9}
+    <Shot p={p} b={b} anchors={anchors} seed="hall" wall={false} backdrop={NIGHT} floor="reflect" bloom={1.15} light={0.9}
       dust={{ c: [0, 4, -8], r0: 6, r1: 22, size: 0.08, color: "#9cc4ff" }} fog={{ color: "#03050c", near: 18, far: 70 }}>
       {/* floor tiles and the ceiling's light strips */}
       <mesh rotation-x={-Math.PI / 2} position={[0, 0.002, -20]}><planeGeometry args={[60, 90]} /><meshStandardMaterial map={grainTexture("hallfloor", "#10141c", 30, 9000, "rgba(140,170,220,0.25)", 1024, 1024, 0.5, 1.2, 10)} roughness={0.6} transparent opacity={0.7} /></mesh>

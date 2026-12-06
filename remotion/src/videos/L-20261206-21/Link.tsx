@@ -8,7 +8,7 @@ import React from "react";
 import type { SceneProps } from "../../scenes/kit";
 import { Die, glow, InstancedField, mat, TECH, type V3 } from "../../three/index";
 import { GREEN, HBMStack } from "./chip";
-import { Beam, q, Hit, Shot, useBeat, VIOLET, Words, type Anchor } from "./kit";
+import { Beam, BoardFloor, q, Hit, Shot, useBeat, VIOLET, Words, type Anchor } from "./kit";
 
 const DW = 3.0, DD = 4.0, GAP = 0.22, H = 0.6; // die size, gap, the dies' top height
 const LX = -(DW / 2 + GAP / 2), RX = DW / 2 + GAP / 2;
@@ -34,11 +34,11 @@ const Link: React.FC<SceneProps> = (p) => {
   const city = Math.max(hot("grid"), hot("city"));
   const lit = 0.45 + 0.4 * hot("dies") + 0.25 * glowK;
   const anchors: Record<string, Anchor> = {
-    both: { look: [0.6, H, 0], dir: [0.15, 0.9, 1], d: 10.5 },
+    both: { look: [0.6, H, 0], dir: [0.15, 0.9, 1], d: 8.4 },
     seam: { look: [0, H, 0], dir: [0.35, 0.7, 1], d: 6.2 },
     left: { look: [LX, H, 0], dir: [0.1, 1.1, 0.7], d: 6.4 },
-    cable: { look: [RX + 2.2, H, 0.2], dir: [0.2, 0.85, 1], d: 10 },
-    mem: { look: [RX + 0.8, H, -1.4], dir: [0.15, 0.9, 1], d: 10 },
+    cable: { look: [RX + 2.2, H, 0.2], dir: [0.2, 0.85, 1], d: 8.4 },
+    mem: { look: [RX + 0.8, H, -1.4], dir: [0.15, 0.9, 1], d: 8.4 },
   };
   const pos = (on: string): V3 => ({
     seam: [0.2, H + 0.5, 1.6], both: [0.4, H + 1.4, 1.2], cable: [RX + DW / 2 + 2.6, H + 0.4, 0.4], mem: [RX + DW / 2 - 0.2, H + 1.6, -2.4],
@@ -63,6 +63,7 @@ const Link: React.FC<SceneProps> = (p) => {
   return (
     <Shot p={p} b={b} anchors={anchors} seed="link" backdrop={VIOLET} floor="reflect" bloom={1.2} light={0.95}
       dust={{ c: [0, 1.5, 0], r0: 3, r1: 10, size: 0.05, color: "#c9b8ff" }} fog={{ color: "#05030c", near: 12, far: 36 }}>
+      <BoardFloor seed="link" tint="#1c1430" y={-0.01} rep={6} />
       {/* the package underneath: a dark slab with amber wiring */}
       <mesh position={[0.8, 0.12, 0]} material={mat("ceramic", "#3b3528", { emissive: "#ffb340", emissiveIntensity: q(0.08 + 0.4 * hot("under") + 0.3 * hot("bridge"), 10) })} receiveShadow><boxGeometry args={[12, 0.24, 8]} /></mesh>
       {/* the two dies */}

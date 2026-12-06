@@ -24,7 +24,7 @@ const Tray: React.FC<SceneProps> = (p) => {
   const under = hot("under") * 0.5;
   const pick = hot("pick", 26);
   const anchors: Record<string, Anchor> = {
-    tray: { look: [0, 0.4, 0], dir: [0.25, 0.95, 1], d: 13 },
+    tray: { look: [0, 0.4, 0], dir: [0.25, 0.95, 1], d: 10.5 },
     plates: { look: [-1.2, 0.6, 0], dir: [0.3, 0.8, 1], d: 9.5 },
     grace: { look: [-1.2, 0.4, 0], dir: [0.2, 1.0, 0.9], d: 7.6 },
     gpus: { look: [-2.6, 0.4, 0], dir: [0.2, 1.0, 0.9], d: 7.8 },

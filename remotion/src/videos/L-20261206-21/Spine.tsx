@@ -8,7 +8,7 @@ import React from "react";
 import type { SceneProps } from "../../scenes/kit";
 import { glow, TECH, type V3 } from "../../three/index";
 import { BWPackage, GREEN, HeroRack, RACK_H, switchY, trayY } from "./chip";
-import { FloorGrid, NIGHT, q, Hit, Shot, useBeat, Words, type Anchor } from "./kit";
+import { BoardFloor, NIGHT, q, Hit, Shot, useBeat, Words, type Anchor } from "./kit";
 
 const Spine: React.FC<SceneProps> = (p) => {
   const b = useBeat(p);
@@ -25,11 +25,11 @@ const Spine: React.FC<SceneProps> = (p) => {
   const grow = hot("grow", 20);
   const { w, d, h } = RACK_H;
   const anchors: Record<string, Anchor> = {
-    back: { look: [0, 3.2, 0], dir: [0.3, 0.2, 1], d: 11 },
+    back: { look: [0, 3.2, 0], dir: [0.3, 0.2, 1], d: 8.6 },
     switch: { look: [0, switchY(4), 0.6], dir: [0.35, 0.25, 1], d: 7.4 },
     top: { look: [0, 5.2, 0.6], dir: [0.3, 0.2, 1], d: 7.4 },
-    all: { look: [-1.2, 3.2, 0], dir: [0.15, 0.25, 1], d: 13 },
-    front: { look: [0, 3.2, 1.2], dir: [0.35, 0.2, 1], d: 12.5 },
+    all: { look: [-1.2, 3.2, 0], dir: [0.15, 0.25, 1], d: 10.5 },
+    front: { look: [0, 3.2, 1.2], dir: [0.35, 0.2, 1], d: 10 },
   };
   const pos = (on: string): V3 => ({
     spine: [0.6, 4.2, d / 2 + 0.4], switch: [1.3, switchY(4) + 0.3, d / 2 + 0.3], top: [1.3, h + 0.9, 0.6],
@@ -42,7 +42,7 @@ const Spine: React.FC<SceneProps> = (p) => {
   return (
     <Shot p={p} b={b} anchors={anchors} seed={front ? "spine-front" : "spine"} backdrop={NIGHT} floor="reflect" bloom={1.15} light={0.95}
       dust={{ c: [0, 3, 0], r0: 5, r1: 16, size: 0.07, color: "#ffd6a0" }} fog={{ color: "#03050c", near: 16, far: 46 }}>
-      <FloorGrid x0={-10} x1={10} z0={-8} z1={8} y={0.01} step={1} color="#2a2f44" o={0.5} />
+      <BoardFloor seed="spine" tint="#161b2a" y={0.0} rep={6} />
       <Hit f={f} hit={b.hit0} amp={0.02}><group rotation-y={Math.PI * turn}>
         <HeroRack f={f} lit={q(0.4 + 0.4 * hot("blink"), 10)} sw={q(sw, 10)} cables={q(cables, 20)} hop={q(hop, 10)} one={q(one, 10)} cool={0.3}
           out={0} outAt={-1} />

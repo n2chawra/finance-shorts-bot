@@ -7,7 +7,7 @@
 import React from "react";
 import type { SceneProps } from "../../scenes/kit";
 import { Die, glow, mat, TECH, type V3 } from "../../three/index";
-import { Ask, Beam, Cone, FloorGrid, LAB, q, Hit, Shot, useBeat, Words, type Anchor } from "./kit";
+import { Ask, Beam, BoardFloor, Cone, LAB, q, Hit, Shot, useBeat, Words, type Anchor } from "./kit";
 
 const WW = 0.78, WH = 0.99; // the printing window's sides, in the ratio of the real field (an illustration)
 const R = 3.2; // wafer radius
@@ -49,7 +49,7 @@ const Scanner: React.FC<SceneProps> = (p) => {
   const dx = WW + 0.06 - join * 0.06 + sepK * 1.6;
   const big = hot("big"), cross = hot("cross", 8), fit = hot("fit");
   const anchors: Record<string, Anchor> = {
-    all: { look: [0, 3.6, 0], dir: [0.4, 0.25, 1], d: 15 },
+    all: { look: [0, 4.2, 0], dir: [0.4, 0.25, 1], d: 11 },
     mask: { look: [0, 7.6, 0], dir: [0.4, 0.2, 1], d: 8 },
     wafer: { look: [0, 0.6, 0], dir: [0.3, 0.75, 1], d: 9 },
     window: { look: [0.4, 0.6, 0], dir: [0.35, 1.3, 1], d: 5.6 },
@@ -62,7 +62,7 @@ const Scanner: React.FC<SceneProps> = (p) => {
   return (
     <Shot p={p} b={b} anchors={anchors} seed={top ? "scanner-top" : "scanner"} backdrop={LAB} floor="reflect" bloom={1.15} light={0.95}
       dust={{ c: [0, 4, 0], r0: 4, r1: 14, size: 0.06, color: "#a8f0ff" }} fog={{ color: "#020609", near: 16, far: 46 }}>
-      <FloorGrid x0={-10} x1={10} z0={-8} z1={8} y={0.005} step={1} color="#1c3a44" o={0.5} />
+      <BoardFloor seed="scan" tint="#12262c" y={0.0} rep={6} />
       {/* the wafer stage and the blank wafer */}
       <Hit f={f} hit={b.hit0} amp={0.02}><group position={[-shift, 0, 0]}>
         <mesh position={[0, 0.25, 0]} material={mat("brushed", "#59616d")} castShadow><boxGeometry args={[7.4, 0.5, 7.4]} /></mesh>

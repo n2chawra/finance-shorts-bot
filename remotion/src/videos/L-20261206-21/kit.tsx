@@ -6,7 +6,7 @@ import React from "react";
 import { Easing, Freeze } from "remotion";
 import type { SceneProps } from "../../scenes/kit";
 import { motion, SourceLine } from "../../flat/kit";
-import { Block, Camera3D, canvasTexture, cue, Dots3D, useFontReady, FigLabel3D, glow, glowTexture, Label3D, mat, rnd, Stage3D, TECH, type CamKey, type V3 } from "../../three/index";
+import { Block, Camera3D, canvasTexture, pcbTexture, cue, Dots3D, useFontReady, FigLabel3D, glow, glowTexture, Label3D, mat, rnd, Stage3D, TECH, type CamKey, type V3 } from "../../three/index";
 
 type Group = React.JSX.IntrinsicElements["group"];
 
@@ -55,7 +55,7 @@ const along = (look: V3, dir: V3, d: number, yaw = 0): V3 => {
   const l = Math.hypot(dx, dir[1], dz) || 1;
   return [look[0] + (dx / l) * d, look[1] + (dir[1] / l) * d, look[2] + (dz / l) * d];
 };
-const SIZE = { wide: 2.0, medium: 1.12, close: 0.62, extreme: 0.36 } as const;
+const SIZE = { wide: 1.5, medium: 1.0, close: 0.6, extreme: 0.36 } as const;
 const DIVE = Easing.bezier(0.7, 0, 0.2, 1);
 
 /** The camera keys from params.camera: on each word it moves to its anchor at that shot size, then keeps
@@ -143,7 +143,7 @@ export const Dust: React.FC<{ f: number; spec: DustSpec }> = ({ f, spec }) => {
 };
 
 export const Shot: React.FC<{ p: SceneProps; b: BeatCtx; anchors: Record<string, Anchor>; children: React.ReactNode; backdrop?: typeof BACK; floor?: boolean | "reflect";
-  fog?: { color?: string; near: number; far: number }; bloom?: number; fov?: number; seed: string; shadowBox?: number; light?: number; dust?: DustSpec }> = ({ p, b, anchors, children, backdrop = BACK, floor = "reflect", fog, bloom = 1.1, fov = 38, seed, shadowBox = 10, light, dust }) => {
+  fog?: { color?: string; near: number; far: number }; bloom?: number; fov?: number; seed: string; shadowBox?: number; light?: number; dust?: DustSpec; wall?: boolean }> = ({ p, b, anchors, children, backdrop = BACK, floor = "reflect", fog, bloom = 1.1, fov = 38, seed, shadowBox = 10, light, dust, wall = true }) => {
   // hold the shot until the label fonts are loaded, so painted words show from a render tab's first frame
   const f6 = useFontReady(600), f7 = useFontReady(700), f8 = useFontReady(800);
   if (!(f6 && f7 && f8)) return null;
@@ -154,6 +154,7 @@ export const Shot: React.FC<{ p: SceneProps; b: BeatCtx; anchors: Record<string,
       <Camera3D keys={camKeys(b, anchors, fov)} seed={`L0621-${seed}-${p.beat.id}`} />
       {dust && <Dust f={b.f} spec={{ ...dust, size: dust.size * 2.2, r0: dust.r0 * 0.8, r1: dust.r1 * 2.2, n: 9000 }} />}
       <SkyDome tint={backdrop.top} key2={seed} spin={b.f * 0.0004} />
+      {wall && <StudioWall tint={backdrop.top} f={b.f} />}
       <Accents b={b} anchors={anchors} />
       {children}
     </Stage3D>
@@ -161,11 +162,46 @@ export const Shot: React.FC<{ p: SceneProps; b: BeatCtx; anchors: Record<string,
   );
 };
 
+/** A wide floor printed like a dark circuit board (traces, pads, vias), so the ground under a set is never a flat
+ * colour; `tint` its mask colour, `rep` how often the pattern repeats. */
+export const BoardFloor: React.FC<{ seed: string; tint: string; size?: number; y?: number; rep?: number; o?: number }> = ({ seed, tint, size = 40, y = -0.2, rep = 6, o = 1 }) => {
+  const tex = React.useMemo(() => {
+    const t = pcbTexture(`L0621-floor-${seed}`, "map", tint, 1024);
+    t.wrapS = t.wrapT = 1000; t.repeat.set(rep, rep); t.needsUpdate = true;
+    return t;
+  }, [seed, tint, rep]);
+  return (
+    <mesh rotation-x={-Math.PI / 2} position={[0, y, 0]} receiveShadow userData={{ noClip: true }}>
+      <planeGeometry args={[size, size]} />
+      <meshStandardMaterial map={tex} roughness={0.55} metalness={0.3} transparent={o < 1} opacity={o} />
+    </mesh>
+  );
+};
+
+/** A ring of tall, dim light panels round the set (a studio's softboxes and server-room light strips), so the dark
+ * stage behind every thing has structure instead of a flat void. */
+const StudioWall: React.FC<{ tint: string; f: number }> = ({ tint, f }) => (
+  <group rotation-y={f * 0.0003} userData={{ noClip: true, noFade: true }}>
+    {Array.from({ length: 18 }, (_, i) => {
+      const a = (i / 18) * Math.PI * 2, r = 15 + 4 * rnd("wall", i);
+      const h = 9 + 8 * rnd("wallh", i);
+      return (
+        <group key={i} position={[Math.cos(a) * r, h / 2 - 1, Math.sin(a) * r]} rotation-y={-a - Math.PI / 2}>
+          <mesh material={glow(i % 3 ? "#9fb8e0" : "#ffcf9a", 0.16 + 0.1 * rnd("wallo", i))}><planeGeometry args={[1.6 + 1.6 * rnd("wallw", i), h]} /></mesh>
+          <mesh position={[0, 0, -0.05]} material={mat("clay", tint)}><planeGeometry args={[4.2, h + 2]} /></mesh>
+        </group>
+      );
+    })}
+  </group>
+);
+
 /** The "accent" moments: on its word, a soft glint sweeps over the thing the camera is on (a warm light that swells
  * and fades over half a second, and a ring of light that opens round it), so the picture answers every word. */
 const Accents: React.FC<{ b: BeatCtx; anchors: Record<string, Anchor> }> = ({ b, anchors }) => {
   const cams = (b.prm.camera ?? []).map((c) => ({ on: c.on, f: b.fr(c.at, c.sec) })).sort((x, y) => x.f - y.f);
   const out: React.ReactNode[] = [];
+  // one light, always mounted (a light that comes and goes recompiles every shader and can drop a frame to black)
+  let lightK = 0, lightAt: V3 = [0, 0, 0], lightD = 1;
   (b.prm.moments ?? []).forEach((mo, i) => {
     if (mo.do !== "accent") return;
     const s = b.fr(mo.at);
@@ -178,12 +214,12 @@ const Accents: React.FC<{ b: BeatCtx; anchors: Record<string, Anchor> }> = ({ b,
     const at: V3 = [a.look[0] + (a.dir[0] / l) * d, a.look[1] + (a.dir[1] / l) * d, a.look[2] + (a.dir[2] / l) * d];
     out.push(
       <group key={i}>
-        <pointLight position={at} intensity={q(k, 10) * 4} distance={a.d * 1.4} color="#ffe6c0" />
         <mesh position={a.look} rotation-x={-Math.PI / 2} material={glow("#bfe6ff", q(0.35 * (1 - u), 10))}><ringGeometry args={[a.d * (0.05 + 0.12 * u), a.d * (0.055 + 0.12 * u), 48]} /></mesh>
       </group>,
     );
+    if (k > lightK) { lightK = k; lightAt = at; lightD = a.d * 1.4; }
   });
-  return <>{out}</>;
+  return <>{out}<pointLight position={lightAt} intensity={q(lightK, 10) * 4} distance={lightD} color="#ffe6c0" /></>;
 };
 
 /** A seeded value-noise canvas: soft blotches (`amp` 0..255 around `base`) plus fine specks, for skies, water and
@@ -208,7 +244,7 @@ export function grainTexture(key: string, base: string, amp = 26, specks = 1400,
 /** A textured dome round the whole place (inside of a big sphere), tinted like the backdrop: soft clouds and
  * specks, unaffected by fog, so the background is never a flat gradient. */
 export const SkyDome: React.FC<{ tint: string; key2: string; o?: number; r?: number; specks?: number; spin?: number }> = ({ tint, key2, o = 1, r = 90, specks = 2600, spin = 0 }) => {
-  const tex = React.useMemo(() => grainTexture(`dome-${key2}`, tint, 46, specks, "rgba(200,220,255,0.6)", 2048, 1024, 0.4, 1.0, 1, [3, 14]), [tint, key2, specks]);
+  const tex = React.useMemo(() => grainTexture(`dome-${key2}`, tint, 120, specks, "rgba(200,220,255,0.6)", 2048, 1024, 0.4, 1.0, 1, [30, 150]), [tint, key2, specks]);
   return (
     <mesh rotation-y={spin} userData={{ noClip: true, noFade: true }}>
       <sphereGeometry args={[r, 48, 24]} />

@@ -8,7 +8,7 @@ import React from "react";
 import type { SceneProps } from "../../scenes/kit";
 import { Block, glow, mat, TECH, Wafer, type V3 } from "../../three/index";
 import { BWPackage, DIE, dieX, GREEN, HBM_AT } from "./chip";
-import { Ask, Beam, Cone, FloorGrid, q, Hit, Shot, useBeat, Words, WARM, type Anchor } from "./kit";
+import { Ask, Beam, BoardFloor, Cone, q, Hit, Shot, useBeat, Words, WARM, type Anchor } from "./kit";
 
 const Package: React.FC<SceneProps> = (p) => {
   const b = useBeat(p);
@@ -28,12 +28,12 @@ const Package: React.FC<SceneProps> = (p) => {
   const turnY = has("turn") ? 0.18 * Math.sin((f - 0) * 0.012) : 0.05 * Math.sin(f * 0.01);
   const yDie = 0.1 + 0.05 + explode * 0.5 + 0.05 + explode * 0.55;
   const anchors: Record<string, Anchor> = {
-    all: { look: [0, 0.35 + explode * 0.6, 0], dir: [0.15, 0.85, 1], d: 7.4 },
-    dies: { look: [0, yDie, 0], dir: [0.1, 1.2, 0.85], d: 4.6 },
+    all: { look: [0, 0.35 + explode * 0.6, 0], dir: [0.15, 0.85, 1], d: 5.6 },
+    dies: { look: [0, yDie, 0], dir: [0.1, 1.2, 0.85], d: 3.9 },
     seam: { look: [0, yDie, 0], dir: [0.05, 1.3, 0.7], d: 3.4 },
     hbm: { look: [0.9, yDie, 0.6], dir: [0.4, 0.9, 1], d: 4.2 },
-    stack: { look: [0, 0.9, 0], dir: [0.35, 0.45, 1], d: 7.8 },
-    left: { look: [-1.2, 0.6, 0], dir: [0.1, 0.6, 1], d: 7.4 },
+    stack: { look: [0, 0.9, 0], dir: [0.35, 0.45, 1], d: 6.2 },
+    left: { look: [-1.2, 0.6, 0], dir: [0.1, 0.6, 1], d: 6.4 },
   };
   const pos = (on: string): V3 => ({
     dies: [0.2, yDie + 0.3, 0.75], hbm: [1.4, yDie + 0.9 * explode + 0.4, 1.0], sub: [-1.5, 0.15 + explode * 0.5, 1.2],
@@ -67,9 +67,9 @@ const Package: React.FC<SceneProps> = (p) => {
     <Shot p={p} b={b} anchors={anchors} seed="package" backdrop={WARM} floor="reflect" bloom={1.15} light={1.0}
       dust={{ c: [0, 1.5, 0], r0: 3, r1: 9, size: 0.05, color: "#ffd6a0" }} fog={{ color: "#070403", near: 12, far: 34 }}>
       {/* the plinth */}
-      <mesh position={[0, -0.12, 0]} material={mat("glossy", "#14110e")} receiveShadow><cylinderGeometry args={[2.6, 2.75, 0.22, 64]} /></mesh>
+      <mesh position={[0, -0.12, 0]} material={mat("brushed", "#3a3430")} receiveShadow><cylinderGeometry args={[2.6, 2.75, 0.22, 64]} /></mesh>
       <mesh position={[0, 0.0, 0]} rotation-x={-Math.PI / 2} material={glow("#ffb340", 0.18)}><ringGeometry args={[2.55, 2.62, 64]} /></mesh>
-      <FloorGrid x0={-8} x1={8} z0={-6} z1={6} y={-0.22} step={0.8} color="#3a2c1c" o={0.45} />
+      <BoardFloor seed="pkg" tint="#2a1f14" y={-0.23} rep={5} />
       <Hit f={f} hit={b.hit0}><group rotation-y={turnY}>
         <BWPackage lit={q(lit)} seam={q(seam)} hbm={q(hbm)} sub={q(sub)} explode={explode} sep={sep} one={q(Math.max(hot("one"), hot("ring")))} lid={q(lid)} f={f} />
         {feedPulses}
@@ -118,7 +118,7 @@ const Package: React.FC<SceneProps> = (p) => {
         </group>
       )}
       <Ask b={b} at={[0, yDie + 1.3, 0]} />
-      <Words b={b} pos={pos} signAt={() => [0, 2.6, -1.6]} px={44} off={[0.5, 0.5, 0]} signH={0.45} />
+      <Words b={b} pos={pos} signAt={() => [0, 1.6, -2.0]} px={44} off={[0.5, 0.5, 0]} signH={0.45} />
     </Shot>
   );
 };
