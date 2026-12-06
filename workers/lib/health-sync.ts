@@ -9,7 +9,7 @@ import path from "node:path";
 import type { Prisma, PrismaClient } from "@prisma/client";
 
 import { CHANNEL_ONE, layout, liveInRepo } from "./channels.ts";
-import { type Week, digest, health, istWeek } from "./health.ts";
+import { type Week, digest, health, istWeek, outsideCritical } from "./health.ts";
 import { notify, resolve } from "./notify.ts";
 import { loadSettings } from "./settings.ts";
 
@@ -57,7 +57,7 @@ export async function syncHealth(prisma: PrismaClient, root: string, now = new D
     }
     const thisWeek = istWeek(now);
     if (!byWeek.has(thisWeek)) byWeek.set(thisWeek, { week: thisWeek, views: 0, engaged: 0 });
-    const critical = (await prisma.notification.findMany({ where: { channelId: ch.id, severity: "critical", resolvedAt: null }, select: { title: true } })).map((n) => n.title);
+    const critical = outsideCritical(await prisma.notification.findMany({ where: { channelId: ch.id, severity: "critical", resolvedAt: null }, select: { dedupeKey: true, title: true } }), ch.id);
     const h = health({
       channel: ch.id, name: ch.name, status: ch.status,
       queuedShorts: await prisma.video.count({ where: { channelId: ch.id, status: "queued", format: "short", deletedAt: null } }),

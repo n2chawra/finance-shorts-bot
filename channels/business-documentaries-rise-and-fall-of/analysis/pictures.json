@@ -1,49 +1,79 @@
 {
-  "writtenAt": "2026-11-29T17:30:00Z",
+  "writtenAt": "2026-12-06T17:50:00Z",
   "lossByPicture": [
     {
       "kind": "wide shot, a figure on a thing",
-      "drops": 5,
-      "shorts": 5,
-      "avgDrop": 18.1
+      "drops": 12,
+      "shorts": 11,
+      "avgDrop": 19.6
     },
     {
       "kind": "wide shot, no figure",
-      "drops": 5,
-      "shorts": 5,
-      "avgDrop": 14.6
+      "drops": 12,
+      "shorts": 11,
+      "avgDrop": 17.0
     },
     {
       "kind": "medium shot, no figure",
-      "drops": 5,
-      "shorts": 4,
-      "avgDrop": 14.2
+      "drops": 7,
+      "shorts": 6,
+      "avgDrop": 14.8
     },
     {
       "kind": "close shot, no figure",
+      "drops": 5,
+      "shorts": 5,
+      "avgDrop": 18.9
+    },
+    {
+      "kind": "medium shot, a figure on a thing",
+      "drops": 6,
+      "shorts": 6,
+      "avgDrop": 11.0
+    },
+    {
+      "kind": "medium shot, no figure (the hook)",
       "drops": 4,
-      "shorts": 3,
+      "shorts": 4,
       "avgDrop": 11.4
     }
   ],
   "options": [
     {
+      "by": "palette",
+      "value": "night",
+      "n": 6,
+      "heldAfterHook": 26.1
+    },
+    {
       "by": "genre",
       "value": "ledger",
-      "n": 6,
-      "heldAfterHook": 21.8
+      "n": 12,
+      "heldAfterHook": 24.9
     },
     {
       "by": "palette",
-      "value": "night",
+      "value": "forest",
       "n": 4,
-      "heldAfterHook": 21.1
+      "heldAfterHook": 24.0
+    },
+    {
+      "by": "genre",
+      "value": "dossier",
+      "n": 9,
+      "heldAfterHook": 22.1
+    },
+    {
+      "by": "palette",
+      "value": "ember",
+      "n": 7,
+      "heldAfterHook": 21.5
     }
   ],
-  "worst": "None retired: only ledger (21.8%, 6 Shorts) and night (21.1%, 4 Shorts) have 4+ Shorts. The biggest loss is a wide shot with the figure on a thing: 5 drops in 5 Shorts, 18.1 points each.",
+  "worst": "None retired: the options run from 21.5% (palette: ember, 7 Shorts) to 26.1% (palette: night) held after the hook, no one 10 points below the rest. The biggest loss is the wide shot with a figure on a thing (12 drops in 11 Shorts, 19.6 points each); doc-figure-close-first already tests it.",
   "reference": [
+    "v-20261201-33",
     "v-20261123-31",
-    "v-20261122-32",
-    "v-20261125-32"
+    "v-20261122-32"
   ]
 }

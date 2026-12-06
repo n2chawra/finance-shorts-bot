@@ -65,7 +65,7 @@ export function health(h: HealthInput): Health {
       notices.push({ key: `buffer:${h.channel}`, severity: "critical", title: `${h.name}: under a day of Shorts ready`,
         detail: `${h.queuedShorts} ready at ${h.shortsPostedPerDay} a day. A slot with nothing ready stays empty.`,
         fix: "The spare run (09:07) makes up the shortfall. If it repeats, check the channel's video runs on the Agents page." });
-    } else if (bufferDays < 2) reasons.push({ level: 1, text: `${bufferDays} days of Shorts ready` });
+    } else if (bufferDays < 2) reasons.push({ level: 1, text: `${bufferDays} day${bufferDays === 1 ? "" : "s"} of Shorts ready` });
   }
   if (stayed != null && stayedBefore != null && stayedBefore - stayed >= DROP_POINTS) {
     // the auditor diagnoses it tonight (agents/auditor.md); the owner hears only if a decision is needed
@@ -88,6 +88,13 @@ export function health(h: HealthInput): Health {
     usageShare: h.allUsageMinutes > 0 ? Math.round((h.usageMinutes / h.allUsageMinutes) * 100) / 100 : null,
     notices, dialDown,
   };
+}
+
+/** The open critical notifications that are a channel's outside problems (a broken sign-in, failing uploads). Its own
+ * buffer notice is left out: health raises it from the same queue count it checks again, so reading it back
+ * repeated the reason and kept the channel red for one more ingest after its Shorts were ready again. */
+export function outsideCritical(open: { dedupeKey: string; title: string }[], channel: string): string[] {
+  return open.filter((n) => n.dedupeKey !== `buffer:${channel}`).map((n) => n.title);
 }
 
 /** The weekly digest for one channel: what was tested, the verdict, what's next, stayed to watch week on week. */
