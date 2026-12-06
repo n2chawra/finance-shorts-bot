@@ -283,3 +283,14 @@ scale tools, overlays, look morph). Still open:
    blade painted white, `heat` colours blades amber steep / cyan flat, `blur`, `f` + `hit` punches), `plateRise`, `bladePitch`,
    `Rod` (a rod from a to b), `CyclicStick` (`tilt`, `lit`), `CollectiveLever` (`raise`, `lit`), `LiftArrow` (`len`), `SWASH`.
    Illustrations, not to scale.
+8m. **Desmo** — `Desmo.tsx` (2026-12-06, for v-20261206-21): a valve train cut open side-on, camshaft along z, valve vertical at
+   x = 0 opening downward. `DesmoHead` (Ducati's desmodromic train: one camshaft at `DESMO.cam` with an opening lobe under the top
+   rocker and a bigger closing lobe with a dip over the forked bottom rocker, both cut from one lift curve so the valve follows
+   `desmoLift(angle)` exactly; the top rocker presses the tip down, the fork lifts a collar on the stem; `openLit` cyan / `closeLit`
+   amber, `valveLit`, `flash` the seat, `gap` glows the opening, `piston`, `closing={false}` drops the closing half, `f` + `hit`),
+   `SpringHead` (an ordinary bucket-and-spring train: cam above the valve, a `CoilSpring` round the stem; `lift` overrides the
+   valve so it can lag the cam and float, `hot` reds it, `springLit`, `camLit`, `blur`), `CamLobe`, `Valve3D`, `HeadSlice` (back
+   wall, seat ring, cylinder walls, piston), `camBump`, `Superbike` (red sport bike with a trellis frame and an L-twin, `spin`,
+   `lean`, `see` x-rays the bodywork, `engine` glows the heads, `BIKE.head`), `VintageRacer` (a small silver 1950s racer with a
+   round number plate), `NightTrack` (asphalt, scrolling kerbs and floodlights; `shift`), `Dyno` (`spin`), `PitBoard` (`drop`),
+   `DraftBoard` (a drafting board with the two-cam head drawn in light; `k`, `lit`), `Strut`. Illustrations, not to scale.

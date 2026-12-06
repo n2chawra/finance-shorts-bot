@@ -39,3 +39,4 @@ export * from "./Assembly";
 export * from "./Metaphor";
 export * from "./Gearbox";
 export * from "./Swash";
+export * from "./Desmo";
