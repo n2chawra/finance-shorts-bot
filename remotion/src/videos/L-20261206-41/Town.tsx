@@ -64,7 +64,7 @@ const SHOTS: Record<string, Shot> = {
   park: { a: [40, 10, -30], la: [22, 0.5, -14], b: [36, 9, -26], lb: [12, 2, -8], fov: 44 },
   parkroad: { a: [34, 5, -8], la: [24, 0.5, -14], b: [33, 5, -10], lb: [24, 0.5, -14], fov: 44 },
   engines: { a: [18, 6, 4], la: [3, 1, -6], b: [12, 4, -2], lb: [3, 1.2, -7], fov: 42 },
-  ems: { a: [-18, 7, 34], la: [-26, 1, 24], b: [-16, 8, 30], lb: [-14, 1, 14], fov: 44 },
+  ems: { a: [-17, 2.4, 33], la: [-24, 1.1, 26], b: [-16, 2.6, 31], lb: [-17, 1.4, 21], fov: 44 },
   shedside: { a: [16, 7, -14], la: [0, 4, -4], b: [14, 7, -10], lb: [0, 5, -4], fov: 42 },
   binfire: { a: [8, 8, 2], la: [0, 2, -3.2], b: [6, 6.5, 0], lb: [0, 1.5, -3.2], fov: 42 },
   hose: { a: [60, 70, 120], la: [32, 0, 50], b: [50, 80, 110], lb: [25, 0, 35], fov: 46 },
@@ -221,8 +221,7 @@ const Town: React.FC<SceneProps> = (p) => {
                 {ga && gaK > 0 && <Alive x={1640} y={420} hit={e(ga.at)} idle={0.2}><g opacity={Math.min(1, gaK * 2)}>
                   <WaterLevel x={1560} y={200} size={430} value={gaV} max={Math.max(1, num(fig(ga.fig)) * 1.5)} unit="" label="" t={t} />
                   <text x={1560} y={690} fontFamily={MONO} fontWeight={700} fontSize={34} fill="#f4f1e6">{ga.label}</text>
-                  <text x={1560} y={180} fontFamily={MONO} fontWeight={700} fontSize={56} fill={AMBER}>{countText(fig(ga.fig), smooth((t - e(ga.at)) / 24))}</text>
-                </g></Alive>}
+                                  </g></Alive>}
                 {P.tank && tankK > 0 && <Alive x={1640} y={420} hit={e(P.tank)} idle={0.2}><g opacity={Math.min(1, tankK * 2)}>
                   <WaterLevel x={1560} y={200} size={430} value={Math.max(0.05, 1 - 0.9 * smooth((t - e(P.tank)) / Math.max(30, end - e(P.tank))))} max={1} unit="" label="" t={t} danger={0.3} />
                   <text x={1560} y={690} fontFamily={MONO} fontWeight={700} fontSize={34} fill="#f4f1e6">ENGINE'S WATER</text>
@@ -280,7 +279,7 @@ const Town: React.FC<SceneProps> = (p) => {
       {P.police && <Car kind="police" f={f} lights at={P.police === "drive" ? [30 - 10 * smooth(t / Math.max(1, e(P.policeStop))), 0, -6] : [30, 0, -8.5]} yaw={P.police === "drive" ? Math.PI / 2 : Math.PI / 2 + Math.PI / 2 * on(P.policeAt, 20)} />}
       {P.police === "block" && <group>{Array.from({ length: 3 }, (_, i) => <mesh key={i} position={[30, 1.2 + i * 0.4 * ((t / 6 + i) % 3), -8.5]} rotation={[-Math.PI / 2, 0, 0]} material={glow(AMBER, Math.max(0, 0.6 - ((t / 6 + i) % 3) * 0.2))}><ringGeometry args={[0.6 + ((t / 6 + i) % 3) * 1.2, 0.75 + ((t / 6 + i) % 3) * 1.2, 32]} /></mesh>)}</group>}
       {P.crowdLeave && <Crowd3D count={9} area={[5, 3]} height={0.55} position={[26, 0, -16]} scatterAt={e(P.crowdLeave)} from={[-8, 0, 4]} scatterDist={9} seed="park" />}
-      {P.runners && <Crowd3D count={7} area={[3, 2]} height={0.55} position={[-24, 0, 22]} scatterAt={e(P.runners) - 20} from={[-6, 0, 6]} scatterDist={7} seed="ems" />}
+      {P.runners && <Crowd3D count={6} area={[2.4, 1.4]} height={0.62} position={[-22.5, 0, 28]} scatterAt={e("Volunteers") + 10} from={[-6, 0, 8]} scatterDist={8} seed="ems" />}
       {P.emsSign && <Board3D at={[-23, 0, 26.5]} k={on(P.emsSign, 10)} w={3.4} color="#7b1f1a" />}
       {P.emsSign && on(P.emsSign) > 0.3 && <Label3D at={[-23, 2.3, 26.6]} offset={[0, 0, 0.1]} text="EMT CLASS" start={K(e(P.emsSign))} color="#ffffff" px={40} />}
       {(P.runners || P.emsSign) && Array.from({ length: 3 }, (_, i) => { const r = ((t / 10 + i) % 3) * 8 + 2; return <mesh key={`sr${i}`} position={[6.5, 3, -6]} rotation={[-Math.PI / 2, 0, 0]} material={glow(RED, Math.max(0, 0.5 - r / 50))}><ringGeometry args={[r, r + 0.5, 48]} /></mesh>; })}
@@ -299,8 +298,8 @@ const Town: React.FC<SceneProps> = (p) => {
       {P.kids && <Truck at={[-30 + 6 * (1 - on("school", 30)), 0, 56]} yaw={Math.PI / 2} color="#f2b51c" f={f} />}
       {/* labels and boards */}
       {(P.labels ?? []).map((l, i) => t >= e(l.at) ? <Label3D key={i} at={AT[l.anchor ?? "shed"] ?? AT.shed!} offset={camD > 60 ? [2, 6, 2] : [0.6, 1.2, 0.6]} text={l.text} start={K(e(l.at))} color="#ffffff" px={camD > 60 ? 40 : 42} /> : null)}
-      {P.board && <Board3D at={P.shot === "satellite" ? [-100, 0, 130] : P.shot === "rule" ? [5, 0, 2] : P.shot === "fields" || P.shot === "grow" ? [8, 0, 18] : [9, 0, 8]} k={on(P.board.at, 12)} w={P.shot === "satellite" ? 40 : P.shot === "fields" || P.shot === "grow" ? 8 : 5} yaw={P.shot === "satellite" ? 0 : -0.5} />}
-      {P.board && on(P.board.at, 12) > 0.3 && <Label3D at={P.shot === "satellite" ? [-100, 14, 131] : P.shot === "rule" ? [5, 2.2, 2.1] : P.shot === "fields" || P.shot === "grow" ? [8, 2.2, 18.1] : [9, 2.2, 8.1]} offset={[0, 0.1, 0.1]} text={P.board.text.replace(/\{(\w+)\}/g, () => year || fig("pop"))} start={K(e(P.board.at))} color="#ffffff" px={40} align="left" />}
+      {P.board && <Board3D at={P.shot === "dive" ? [-16, 0, 12] : P.shot === "satellite" ? [-100, 0, 130] : P.shot === "rule" ? [5, 0, 2] : P.shot === "fields" || P.shot === "grow" ? [8, 0, 18] : [9, 0, 8]} k={on(P.board.at, 12)} w={P.shot === "satellite" ? 40 : P.shot === "fields" || P.shot === "grow" ? 8 : 5} yaw={P.shot === "satellite" ? 0 : -0.5} />}
+      {P.board && on(P.board.at, 12) > 0.3 && <Label3D at={P.shot === "dive" ? [-16, 2.2, 12.1] : P.shot === "satellite" ? [-100, 14, 131] : P.shot === "rule" ? [5, 2.2, 2.1] : P.shot === "fields" || P.shot === "grow" ? [8, 2.2, 18.1] : [9, 2.2, 8.1]} offset={[0, 0.1, 0.1]} text={P.board.text.replace(/\{(\w+)\}/g, () => year || fig("pop"))} start={K(e(P.board.at))} color="#ffffff" px={40} align="left" />}
       {ms && msK > 0 && <>
         <Line3D pts={msPts} to={msK} color={AMBER} w={camD > 60 ? 1.2 : 0.4} />
         {msK > 0.8 && <Label3D at={pathPoint(msPts, 0.5)} offset={[0, camD > 60 ? 4 : 1, 0]} text={`${fig(ms.fig)} FT`} start={K(e(ms.at) + 18)} color={AMBER} px={46} />}

@@ -165,7 +165,7 @@ export const Screen: React.FC<{ t: number; zoom?: number; cx?: number; cy?: numb
 );
 
 const ScreenTitle: React.FC<{ t: number; text: string }> = ({ t, text }) => (
-  <div style={{ position: "absolute", left: 246, top: 40, fontFamily: MONO, fontWeight: 700, fontSize: 38, letterSpacing: 5, color: AMBER, whiteSpace: "nowrap", background: "rgba(12,18,14,0.8)", padding: "4px 14px" }}>
+  <div style={{ position: "absolute", left: 150, top: 96, fontFamily: MONO, fontWeight: 700, fontSize: 38, letterSpacing: 5, color: AMBER, whiteSpace: "nowrap", background: "rgba(12,18,14,0.8)", padding: "4px 14px" }}>
     {typed(text, t, 0, 2)}
   </div>
 );

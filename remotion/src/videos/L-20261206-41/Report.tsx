@@ -9,7 +9,7 @@ import type { SceneProps } from "../../scenes/kit";
 import { countText, motion, SourceLine } from "../../flat/kit";
 import { Alive, ClockCtx } from "../../flat/life";
 import { DisasterLookProvider, LookBackground, ReportPage, Texture } from "../../disaster/index";
-import { AMBER, ANTON, ChapterCard, figOf, FlatTag, momentList, MONO, Patchwork, ramp, RECIPE, RED, sm, StampHtml } from "./ui";
+import { AMBER, ANTON, ChapterCard, figOf, momentList, MONO, Patchwork, ramp, RECIPE, RED, sm, StampHtml } from "./ui";
 
 type Page = { lines: string[]; hi: number; phrase: string; quote: string; page: number };
 const REPORT = "West Fertilizer Company Fire and Explosion";
@@ -73,7 +73,7 @@ const Report: React.FC<SceneProps> = (p) => {
       </div>
       {mode === "cover" && year && <StampHtml t={t} at={at(2)} text={`FINAL REPORT · ${year}`} x={1300} y={720} size={50} color={AMBER} />}
       {P.chapter && <ChapterCard t={t} text={P.chapter} top={236} />}
-      <FlatTag t={t} tag="the real report" at={0} />
+      <div style={{ position: "absolute", left: 1330, top: 180, fontFamily: MONO, fontWeight: 700, fontSize: 30, letterSpacing: 3, color: "#f4f1e6", background: "rgba(12,18,14,0.88)", padding: "6px 14px", borderLeft: `6px solid ${RED}` }}>THE REAL REPORT</div>
       <SourceLine p={p} y={980} />
       <Texture t={t} />
     </DisasterLookProvider>

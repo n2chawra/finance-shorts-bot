@@ -4914,6 +4914,68 @@
    }
   },
   {
+   "id": "r-town",
+   "scene": "directed",
+   "role": "level",
+   "say": "And the town? The board found West had grown towards the plant, and that this closeness made the harm far worse.",
+   "events": {
+    "town": {
+     "word": "town"
+    },
+    "grown": {
+     "word": "grown"
+    },
+    "closeness": {
+     "word": "closeness"
+    },
+    "worse": {
+     "word": "worse"
+    }
+   },
+   "params": {
+    "component": "Town",
+    "place": "high above West by day, before the blast, rings around the plant",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "worse",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "town",
+      "what": "the town and the plant from above"
+     },
+     {
+      "at": "grown",
+      "what": "the town's growth lines creep towards the plant"
+     },
+     {
+      "at": "closeness",
+      "what": "a red ring tightens round the plant"
+     },
+     {
+      "at": "worse",
+      "what": "the buildings inside the ring light red"
+     }
+    ],
+    "things": [
+     "the town",
+     "the plant",
+     "red ring"
+    ],
+    "shot": "ringtown",
+    "time": "day",
+    "fire": "none",
+    "ringAt": "closeness",
+    "hitRing": "worse"
+   }
+  },
+  {
    "id": "r-rules",
    "scene": "directed",
    "role": "level",
@@ -5027,68 +5089,6 @@
      "quote"
     ],
     "mode": "fire"
-   }
-  },
-  {
-   "id": "r-town",
-   "scene": "directed",
-   "role": "level",
-   "say": "And the town? The board found West had grown towards the plant, and that this closeness made the harm far worse.",
-   "events": {
-    "town": {
-     "word": "town"
-    },
-    "grown": {
-     "word": "grown"
-    },
-    "closeness": {
-     "word": "closeness"
-    },
-    "worse": {
-     "word": "worse"
-    }
-   },
-   "params": {
-    "component": "Town",
-    "place": "high above West by day, before the blast, rings around the plant",
-    "camera": [
-     {
-      "sec": 0,
-      "size": "wide"
-     },
-     {
-      "at": "worse",
-      "size": "medium"
-     }
-    ],
-    "moments": [
-     {
-      "at": "town",
-      "what": "the town and the plant from above"
-     },
-     {
-      "at": "grown",
-      "what": "the town's growth lines creep towards the plant"
-     },
-     {
-      "at": "closeness",
-      "what": "a red ring tightens round the plant"
-     },
-     {
-      "at": "worse",
-      "what": "the buildings inside the ring light red"
-     }
-    ],
-    "things": [
-     "the town",
-     "the plant",
-     "red ring"
-    ],
-    "shot": "ringtown",
-    "time": "day",
-    "fire": "none",
-    "ringAt": "closeness",
-    "hitRing": "worse"
    }
   },
   {
@@ -5396,7 +5396,7 @@
      {
       "at": "departments",
       "text": "FIRE DEPT · PRE-PLAN",
-      "anchor": "door"
+      "anchor": "sidedoor"
      }
     ],
     "board": {
