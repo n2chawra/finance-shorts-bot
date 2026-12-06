@@ -303,3 +303,4 @@ scale tools, overlays, look morph). Still open:
    seals white; `spark`, `intakeLit`, `exhaustLit`, `chamber` strength, `rotorLit`, `shaft` shows the fixed gear and the eccentric
    shaft's marker turning 3θ), `RotorStack` (four units along z, a quarter-stroke apart, `fire(i)`), `RaceProto` (a 1990s Le Mans
    prototype in green and orange, `spin`, `see`, `engine`, `PROTO.engine`) and `TimingTower` (`lit`). Illustrations, not to scale.
+   2026-12-06 add: `RaceProto` `name` paints the maker's name on its side; `ChequeredFlag` (`t`, `wave`), `FinishLine` (`w`); `TimingTower` default height 3.6.

@@ -12,6 +12,7 @@ import * as THREE from "three";
 import { TECH, type V3 } from "./core";
 import { glow, mat, xray } from "./Proc";
 import { punch } from "./Turbofan";
+import { FigLabel3D } from "./Figures";
 import { Strut } from "./Desmo";
 
 type Group = React.JSX.IntrinsicElements["group"];
@@ -228,7 +229,7 @@ export const PROTO = { engine: [-0.95, 0.62, 0] as V3, length: 4.6 };
 
 /** A 1990s Le Mans prototype side-on (nose +x, wheels on y = 0): a low closed body in green and orange, a glass
  * canopy, a big rear wing, gold wheels at `spin`; `see` 0..1 turns the body to an x-ray shell; `engine` glows the bay. */
-export const RaceProto: React.FC<Group & { spin?: number; see?: number; engine?: number; f?: number; hit?: number | number[] }> = ({ spin = 0, see = 0, engine = 0, f = 0, hit, ...g }) => {
+export const RaceProto: React.FC<Group & { spin?: number; see?: number; engine?: number; f?: number; hit?: number | number[]; name?: string }> = ({ spin = 0, see = 0, engine = 0, f = 0, hit, name, ...g }) => {
   const xr = see > 0.5;
   const green = xr ? xray(TECH.cyan, 0.8) : mat("glossy", ROTARY.green, { clearcoat: 1, roughness: 0.25, metalness: 0.2 });
   const orange = xr ? xray(TECH.cyan, 0.8) : mat("glossy", ROTARY.orange, { clearcoat: 1, roughness: 0.25, metalness: 0.2 });
@@ -263,6 +264,8 @@ export const RaceProto: React.FC<Group & { spin?: number; see?: number; engine?:
             <boxGeometry args={[0.8, 0.3, 0.6]} />
           </mesh>
         )}
+        {/* the maker's name painted on the side */}
+        {name && !xr && <FigLabel3D fig={name} at={[0.3, 0.52, 0.86]} face="front" height={0.26} count={0} color={TECH.white} plate={false} />}
         {/* the rear wing on two posts */}
         <Strut a={[-1.85, 0.7, 0.4]} b={[-2.0, 1.25, 0.4]} r={0.03} m={mat("blackPlastic")} />
         <Strut a={[-1.85, 0.7, -0.4]} b={[-2.0, 1.25, -0.4]} r={0.03} m={mat("blackPlastic")} />
@@ -274,8 +277,41 @@ export const RaceProto: React.FC<Group & { spin?: number; see?: number; engine?:
   );
 };
 
+/** A chequered flag on a pole, waving with `t` (frames); `wave` 0..1 how hard. */
+export const ChequeredFlag: React.FC<Group & { t?: number; wave?: number }> = ({ t = 0, wave = 1, ...g }) => (
+  <group {...g}>
+    <mesh position={[0, 1.2, 0]} material={mat("brushed", "#cfd4dc")}>
+      <cylinderGeometry args={[0.03, 0.03, 2.4, 10]} />
+    </mesh>
+    {Array.from({ length: 24 }, (_, i) => {
+      const cx = i % 6, cy = Math.floor(i / 6);
+      const x = 0.1 + cx * 0.17;
+      const z = wave * 0.12 * Math.sin(t * 0.3 - cx * 0.9) * (cx / 5);
+      return (
+        <mesh key={i} position={[x, 2.25 - cy * 0.17, z]} rotation-y={wave * 0.4 * Math.cos(t * 0.3 - cx * 0.9) * (cx / 5)} material={mat("white", (cx + cy) % 2 ? "#111216" : "#f2f2f4")}>
+          <planeGeometry args={[0.17, 0.17]} />
+        </mesh>
+      );
+    })}
+  </group>
+);
+
+/** A chequered finish line across the track along z at x = 0. */
+export const FinishLine: React.FC<Group & { w?: number }> = ({ w = 6, ...g }) => (
+  <group {...g}>
+    {Array.from({ length: Math.round(w / 0.25) * 2 }, (_, i) => {
+      const row = i % 2, col = Math.floor(i / 2);
+      return (
+        <mesh key={i} position={[row * 0.25 - 0.125, 0.006, -w / 2 + col * 0.25 + 0.125]} rotation-x={-Math.PI / 2} material={mat("white", (row + col) % 2 ? "#111216" : "#f2f2f4")}>
+          <planeGeometry args={[0.25, 0.25]} />
+        </mesh>
+      );
+    })}
+  </group>
+);
+
 /** A timing tower: a tall dark column with a glowing board facing +z (figures go on it from the beat). */
-export const TimingTower: React.FC<Group & { lit?: number; h?: number }> = ({ lit = 0, h = 5, ...g }) => (
+export const TimingTower: React.FC<Group & { lit?: number; h?: number }> = ({ lit = 0, h = 3.6, ...g }) => (
   <group {...g}>
     <mesh position={[0, h / 2, -0.2]} material={mat("brushed", "#1f232a")} castShadow>
       <boxGeometry args={[1.6, h, 0.4]} />
