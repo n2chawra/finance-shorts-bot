@@ -1,27 +1,26 @@
-// Thumbnail B (3D, playbook P6 THE SCALE OF IT): the fireball and the white shock dome rising over West's rooftops
-// at dusk, the grain silos silhouetted at its foot, the apartments and the school in the foreground: the size of it,
-// no people.
+// Thumbnail B (3D, playbook P5 THE PART THAT FAILED): the fertilizer building cut open while it burns, the main
+// plywood bin's pile of ammonium nitrate glowing red-hot under the burning rafters, the flames above it: the one
+// thing that detonated, shown in its bin.
 import React from "react";
 import type { ThumbProps } from "../../studio/thumb";
 import { DLookProvider, ThumbCamera } from "../../three/index";
-import { Blast, Ground, Houses, Plant, Railway, Roads, TownBuildings, Trees } from "./world";
+import { Flames, Ground, Plant, Railway, Roads, Shed, ShedSmoke } from "./world";
 
 export default function ThumbB(_: ThumbProps) {
   return (
     <DLookProvider look="nightGrid">
-      <ThumbCamera target={[-4, 10, -3]} dist={44} yaw={-0.9} pitch={0.08} fov={40} shift={0.18} range={60} />
-      <mesh><sphereGeometry args={[400, 32, 16]} /><meshBasicMaterial color="#1c2238" side={1} fog={false} /></mesh>
-      <fog attach="fog" args={["#4a3a3a", 80, 300]} />
+      <ThumbCamera target={[0, 1.2, -3.2]} dist={7} yaw={1.57} pitch={0.22} fov={40} shift={0.22} range={6} />
+      <mesh><sphereGeometry args={[400, 32, 16]} /><meshBasicMaterial color="#140f18" side={1} fog={false} /></mesh>
+      <fog attach="fog" args={["#120e12", 30, 140]} />
       <Ground />
       <Roads />
       <Railway />
-      <Trees />
-      <Houses />
-      <TownBuildings lit={1} f={40} />
-      <Plant f={40} />
-      <Blast age={14} f={40} ringSpeed={1.6} />
-      <directionalLight position={[-160, 14, 20]} intensity={0.8} color="#ff9a5a" castShadow />
-      <ambientLight intensity={0.3} color="#8a8aa8" />
+      <Shed f={60} cut={1} burn={0.9} dirty={0.8} hot={1} />
+      <Plant f={60} />
+      <Flames f={60} level={1.1} at={[[0, 3.6, -4.6], [1.6, 3.2, -6], [-1.4, 3.4, -2.4]]} scale={1.1} />
+      <ShedSmoke f={60} kind="dark" />
+      <directionalLight position={[-160, 14, 20]} intensity={0.3} color="#ff9a5a" />
+      <ambientLight intensity={0.12} color="#8a8aa8" />
     </DLookProvider>
   );
 }

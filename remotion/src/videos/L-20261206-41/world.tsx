@@ -638,11 +638,19 @@ export const Blast: React.FC<{ age: number; f: number; ringSpeed?: number }> = (
       {flash > 0 && <mesh position={[0, 3, -3]} material={glow("#fff7e0", flash)}><sphereGeometry args={[4 + age * 2.2, 24, 16]} /></mesh>}
       {flash > 0 && <pointLight position={[0, 8, -3]} intensity={4000 * flash} distance={400} color="#fff1d0" />}
       {/* the fireball, rising and darkening into smoke */}
-      <mesh position={[0, 3 + fb * 9, -3]} scale={[1, 0.8, 1]} material={glow(mixHex("#ffd27a", "#7a2a10", fb), 0.85 * (1 - clamp01((age - 30) / 50)))}><sphereGeometry args={[3 + fb * 9, 28, 18]} /></mesh>
+      {Array.from({ length: 16 }, (_, i) => {
+        const ang = rnd("fbA", i) * Math.PI * 2, el = rnd("fbE", i) * 0.9, rr = (2 + fb * 8) * (0.35 + 0.5 * rnd("fbR", i));
+        const pos: V3 = [Math.cos(ang) * Math.cos(el) * rr, 3 + fb * 9 + Math.sin(el) * rr * 0.8, -3 + Math.sin(ang) * Math.cos(el) * rr];
+        const core = i < 4;
+        const c = core ? mixHex("#fff0b0", "#ff8a20", fb) : mixHex("#ff7a1a", "#3a2620", clamp01(fb * 0.8 + rnd("fbC", i) * 0.4));
+        const fade = 1 - clamp01((age - 40) / 60);
+        return <mesh key={`fb${i}`} position={pos} material={core ? glow(c, 0.9 * fade) : undefined}><sphereGeometry args={[(1.5 + fb * 5) * (0.6 + 0.5 * rnd("fbS", i)), 20, 14]} />
+          {!core && <meshStandardMaterial color={c} emissive="#ff5a10" emissiveIntensity={1.2 * (1 - fb * 0.7)} roughness={1} transparent opacity={0.92 * fade} />}</mesh>;
+      })}
       {age < 120 && <pointLight position={[0, 6, -3]} intensity={300 * (1 - clamp01(age / 120))} distance={120} color="#ff8a2a" />}
       {/* the shock ring on the ground and its pale dome */}
       {ringO > 0 && <mesh position={[0, 0.25, -3]} rotation={[-Math.PI / 2, 0, 0]} material={glow("#fff4dc", 0.9 * ringO)}><ringGeometry args={[Math.max(0.1, R - 1.6), R, 96]} /></mesh>}
-      {ringO > 0 && <mesh position={[0, 0, -3]} material={glow("#f4e6c8", 0.14 * ringO)}><sphereGeometry args={[R, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2]} /></mesh>}
+      {ringO > 0 && <mesh position={[0, 0, -3]} material={glow("#f4e6c8", 0.04 * ringO)}><sphereGeometry args={[R, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2]} /></mesh>}
       {/* debris thrown out on ballistic paths */}
       {age < 140 && Array.from({ length: 70 }, (_, i) => {
         const a = rnd("db", i) * Math.PI * 2, v = 0.4 + rnd("dv", i) * 0.9, up = 0.3 + rnd("du", i) * 0.7;
@@ -650,7 +658,7 @@ export const Blast: React.FC<{ age: number; f: number; ringSpeed?: number }> = (
         const x = Math.cos(a) * v * tt, z = -3 + Math.sin(a) * v * tt, y = Math.max(0.1, 2 + up * tt - 0.012 * tt * tt);
         return <mesh key={i} position={[x, y, z]} rotation={[tt * 0.2 * rnd("dr", i), tt * 0.15, 0]} castShadow><boxGeometry args={[0.3 + rnd("ds", i) * 0.5, 0.12, 0.25 + rnd("dz", i) * 0.4]} /><meshStandardMaterial color={i % 3 ? "#5a4c3c" : "#8b7457"} roughness={0.9} /></mesh>;
       })}
-      <Smoke frame={age} at={[0, 1, -3]} height={30 * clamp01(age / 60) + 6} width={22} count={46} life={160} wind={[1.6, 0, 0.8]} color="#6a625a" opacity={0.8 * clamp01(age / 12)} seed="dome" glow="#ff8a2a" />
+      <Smoke frame={age} at={[0, 1, -3]} height={30 * clamp01(age / 60) + 6} width={22} count={46} life={160} wind={[1.6, 0, 0.8]} color="#3a3430" opacity={0.8 * clamp01(age / 12)} seed="dome" glow="#ff8a2a" />
     </group>
   );
 };
