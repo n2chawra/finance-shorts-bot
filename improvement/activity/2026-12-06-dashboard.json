@@ -1,0 +1,18 @@
+{
+  "agent": "dashboard",
+  "day": "2026-12-06",
+  "startedAt": "2026-12-06T17:31:49Z",
+  "finishedAt": "2026-12-06T17:43:30Z",
+  "summary": "Bug hunt on every page: all checks pass. Reviewed the Analytics page and fixed two bugs: engagement charts dated How Tech's early-morning Shorts a day early, and the realtime top list showed an empty card.",
+  "decision": "acted",
+  "why": "Both are bugs the owner would see on Analytics; each now has a smoke test that fails on the old code.",
+  "findings": [
+    {"title": "Engagement charts used the UTC day", "detail": "Uploads between 00:00 and 05:29 IST (How Tech at 03:37) were labelled the day before."},
+    {"title": "Empty realtime top list", "detail": "With no views in 48 hours the card rendered an empty frame."}
+  ],
+  "changes": [
+    {"title": "Analytics dates engagement points by IST day; empty realtime list says so", "detail": "app/analytics/page.tsx plus two smoke tests", "branch": "agent/dashboard/2026-12-06"}
+  ],
+  "nextCheck": "2026-12-07",
+  "links": [{"label": "Report", "url": "improvement/dashboard/2026-12-06.md"}]
+}

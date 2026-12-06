@@ -13,7 +13,7 @@ import { Donut, Funnel, HourlyBars, MirrorBars, RankList, RetentionChart, WorldM
 import { ContentTable } from "@/components/content-table";
 import { AiChannelCard, AiDoNext, AiRefresh, AiVideoCard, HeroStat, MiniStat, StudioSkeleton, Tabs, VerdictBadge, Waiting } from "@/components/studio-parts";
 import { Card, ErrorNote, PageHeader, Segmented, Stagger } from "@/components/ui";
-import { fmtCompact, fmtDayKey, fmtNum, fmtRelative } from "@/lib/format";
+import { fmtCompact, fmtDayKey, fmtNum, fmtRelative, istDay } from "@/lib/format";
 import { label, viewedPct } from "@/lib/labels";
 import { useStudio } from "@/lib/queries";
 import { useYtTitles } from "@/lib/yt-titles";
@@ -118,7 +118,7 @@ function Overview({ d, onJump }: { d: Studio; onJump: (t: string) => void }) {
   const published = useMemo(() => {
     const by = new Map<string, Studio["content"]>();
     for (const c of d.content) {
-      const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date(c.publishAt));
+      const day = istDay(c.publishAt);
       by.set(day, [...(by.get(day) ?? []), c]);
     }
     return by;
@@ -223,7 +223,7 @@ function RealtimeTab({ d }: { d: Studio }) {
         <HourlyBars values={r.hours.map((h) => h.views)} hours={labels} height={190} live={!stale} />
       </Card>
       <Card title="Top videos right now" icon={TrendingUp} description={stale ? `Views in the 48 hours up to the last read, ${ago}` : "Views in the last 48 hours"}>
-        <ul className="divide-y divide-line">
+        {r.top.length ? <ul className="divide-y divide-line">
           {r.top.map((v) => (
             <li key={v.videoId}>
               <Link href={`/videos/${v.videoId}`} className="flex items-center gap-4 py-2.5 hover:bg-wash">
@@ -234,7 +234,7 @@ function RealtimeTab({ d }: { d: Studio }) {
               </Link>
             </li>
           ))}
-        </ul>
+        </ul> : <Waiting icon={TrendingUp} title="No views in these 48 hours">A video shows here once its public counter moves.</Waiting>}
       </Card>
     </>
   );
@@ -325,13 +325,13 @@ function Engagement({ d }: { d: Studio }) {
       </Card>
       <div className="grid gap-4 lg:grid-cols-2">
         <Card title="Hook hold, video by video" icon={Timer} description="Share still watching at 3 s (Shorts) or 30 s (long), oldest to newest">
-          <LineChart data={trend.map((h) => ({ label: fmtDayKey(h.publishAt.slice(0, 10)), value: h.hookHold! * 100 }))} fmt={(x) => `${x.toFixed(0)}%`} fmtFull={(x) => `${x.toFixed(1)}% still watching`} color="var(--c2)"
+          <LineChart data={trend.map((h) => ({ label: fmtDayKey(h.publishAt), value: h.hookHold! * 100 }))} fmt={(x) => `${x.toFixed(0)}%`} fmtFull={(x) => `${x.toFixed(1)}% still watching`} color="var(--c2)"
             refLines={lines(hookTarget, hookMed, true)} href={(i) => `/videos/${trend[i]!.videoId}`} ariaLabel="Hook hold per video; Enter opens the video"
             detail={(i) => <div className="mt-1 max-w-56 truncate text-muted">{trend[i]?.title}</div>} />
           {hookMax > 1 && <p className="mt-1 text-xs text-muted">🔁 Above 100% = replays: people who loop the Short count again. Click a point to open that video.</p>}
         </Card>
         <Card title="Engaged views, video by video" icon={MousePointerClick} description="Engaged ÷ all views: the API's stand-in for Studio's stayed-to-watch">
-          <LineChart data={engaged.map((h) => ({ label: fmtDayKey(h.publishAt.slice(0, 10)), value: h.engagedRatio! * 100 }))} fmt={(x) => `${x.toFixed(0)}%`} fmtFull={(x) => `${x.toFixed(1)}% engaged`} color="var(--c3)"
+          <LineChart data={engaged.map((h) => ({ label: fmtDayKey(h.publishAt), value: h.engagedRatio! * 100 }))} fmt={(x) => `${x.toFixed(0)}%`} fmtFull={(x) => `${x.toFixed(1)}% engaged`} color="var(--c3)"
             refLines={lines(stayedTarget, engMed, false)} href={(i) => `/videos/${engaged[i]!.videoId}`} ariaLabel="Engaged views per video; Enter opens the video"
             detail={(i) => <div className="mt-1 max-w-56 truncate text-muted">{engaged[i]?.title}</div>} />
           <p className="mt-1 text-xs text-muted">Target {stayedTarget.toFixed(0)}% is the Scorecard&apos;s stayed-to-watch goal. Click a point to open that video.</p>
