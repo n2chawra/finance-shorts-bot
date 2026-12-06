@@ -917,7 +917,11 @@
       "verify": [
         "208 billion transistors, TSMC 4NP, two reticle-limited dies, 10 TB/s link",
         "NVLink 1.8 TB/s, 130 TB/s in NVL72, up to 576 GPUs",
-        "no claims on why rivals can't copy it beyond sourced facts"
+        "no claims on why rivals can't copy it beyond sourced facts",
+        "GB200 NVL72: 36 Grace CPUs and 72 Blackwell GPUs (NVIDIA Blackwell page)",
+        "1.8 TB/s NVLink per Blackwell GPU (NVIDIA NVLink page, spec table)",
+        "largest exposure field 26 x 33 mm (ASML TWINSCAN NXT:2050i)",
+        "world population 8.2 billion in 2024 (UN WPP 2024 press release)"
       ],
       "facts": [
         {
@@ -951,9 +955,9 @@
           "label": "NVLink bandwidth per GPU, in terabytes per second",
           "value": 1.8,
           "unit": "count",
-          "as_of": "2026-11-19",
-          "source": "NVIDIA (Blackwell architecture)",
-          "url": "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/",
+          "as_of": "2026-12-06",
+          "source": "NVIDIA (NVLink)",
+          "url": "https://www.nvidia.com/en-us/data-center/nvlink/",
           "fixed": true
         },
         {
@@ -972,6 +976,51 @@
           "as_of": "2026-11-19",
           "source": "NVIDIA (Blackwell architecture)",
           "url": "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/",
+          "fixed": true
+        },
+        {
+          "label": "Blackwell GPUs in one GB200 NVL72 rack",
+          "value": 72,
+          "unit": "count",
+          "as_of": "2026-12-06",
+          "source": "NVIDIA (Blackwell architecture)",
+          "url": "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/",
+          "fixed": true
+        },
+        {
+          "label": "Grace CPUs in one GB200 NVL72 rack",
+          "value": 36,
+          "unit": "count",
+          "as_of": "2026-12-06",
+          "source": "NVIDIA (Blackwell architecture)",
+          "url": "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/",
+          "fixed": true
+        },
+        {
+          "label": "Width of the largest field one exposure prints, in millimetres",
+          "value": 26,
+          "unit": "count",
+          "as_of": "2026-12-06",
+          "source": "ASML (TWINSCAN NXT:2050i)",
+          "url": "https://www.asml.com/en/products/duv-lithography-systems/twinscan-nxt2050i",
+          "fixed": true
+        },
+        {
+          "label": "Length of the largest field one exposure prints, in millimetres",
+          "value": 33,
+          "unit": "count",
+          "as_of": "2026-12-06",
+          "source": "ASML (TWINSCAN NXT:2050i)",
+          "url": "https://www.asml.com/en/products/duv-lithography-systems/twinscan-nxt2050i",
+          "fixed": true
+        },
+        {
+          "label": "World population in 2024, in billions",
+          "value": 8.2,
+          "unit": "count_billion",
+          "as_of": "2024-07-11",
+          "source": "United Nations (World Population Prospects 2024)",
+          "url": "https://www.un.org/sustainabledevelopment/blog/2024/07/press-release-wpp2024/",
           "fixed": true
         }
       ],
