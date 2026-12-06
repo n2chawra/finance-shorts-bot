@@ -1,7 +1,7 @@
 {
   "claudeCode": {
     "latest": "2.1.337",
-    "checked": "2026-12-06",
+    "checked": "2026-12-07",
     "notes": [
       "2.1.330: WebFetch no longer freezes or returns empty on some pages; built-in chart mod; Enterprise sign-in. Nothing to change in the pipeline (read by tonight's geography research run, not fetched again to keep the run lean).",
       "2026-11-23: still 2.1.330 (30-day scheduled tasks, subagent and WebFetch fixes); nothing for the pipeline.",
@@ -17,13 +17,14 @@
       "2026-12-03: 2.1.334 adds a /model search box, an auto-compact window setting, folder-level REVIEW.md for /code-review, and fixes for worktrees and resumed sessions; nothing for the pipeline.",
       "2026-12-04: still 2.1.334 by search; nothing for the pipeline.",
       "2026-12-05: 2.1.336 (scheduled tasks no longer shift an hour at daylight-saving changes, WebFetch gives up after 30 s of silence, subagent retry-watchdog limit) and 2.1.337 (skills can run in the background in cloud sessions, /plugin install from a git address, fixes for scheduled tasks running twice after a fork). Read by tonight's other research runs, not fetched again. Nothing for the pipeline.",
-      "2026-12-06: still 2.1.337 (raw CHANGELOG.md read); nothing for the pipeline."
+      "2026-12-06: still 2.1.337 (raw CHANGELOG.md read); nothing for the pipeline.",
+      "2026-12-07: still 2.1.337 (raw CHANGELOG.md read); nothing for the pipeline."
     ]
   },
   "sources": {
     "jtsb-pdf": "jtsb.mlit.go.jp report PDFs fetch as binary; extract text locally (pdftotext), seen 2026-11-22",
     "aol-ap": "aol.com AP article URLs return 404 to fetch; use a station republication (abc11, wafb), seen 2026-11-22",
-    "ntsb-pages": "ntsb.gov investigation pages fetch fine and carry the dated updates, seen 2026-11-22",
+    "ntsb-pages": "ntsb.gov investigation pages read fine with curl (HWY07MH024, 2026-12-07)",
     "ntsb-press": "www-s.ntsb.gov press releases fetch fine with the figures; the UNT web archive of old NTSB summaries comes back empty, seen 2026-11-23",
     "yt-watch": "youtube.com/watch pages redirect to a captcha after a few fetches; the results page (ytInitialData), oembed (channel) and the channel page (subscribers) still work, seen 2026-11-24",
     "cpsc-pdf": "cpsc.gov letter PDFs come back as binary in WebFetch; pdftotext on the saved file reads them, seen 2026-11-24",
@@ -35,7 +36,8 @@
     "yt-oembed": "youtube.com/oembed returns title and channel (no views) while watch pages hit a captcha; i.ytimg.com thumbnails fetch fine, seen 2026-11-29",
     "yt-watch-2026-12-05": "youtube.com/watch now answers 429 (Google 'sorry' page) at the first fetch; the results page and the channel-filter search (sp=EgIQAg) give subscriber counts, seen 2026-12-05",
     "havtil": "havtil.no English feature pages fetch fine (Kielland figures), seen 2026-12-05",
-    "heritage-nl": "heritage.nf.ca returned 503; thecanadianencyclopedia.ca fetches fine, seen 2026-12-05"
+    "heritage-nl": "heritage.nf.ca returned 503; thecanadianencyclopedia.ca fetches fine, seen 2026-12-05",
+    "youtube-results": "youtube.com/results parsed from ytInitialData with curl works for views, age and channel; channel search (sp=EgIQAg) gives subscriber counts (2026-12-07)"
   },
   "references": [
     "4kkNl2yl1Lw",
@@ -58,7 +60,10 @@
     "-5idPqAlLGU",
     "dcvLUZ2TQF4",
     "_TWEYDqKRFc",
-    "wIg90sVSwSE"
+    "wIg90sVSwSE",
+    "iijHgqUmah8",
+    "IPA2wDbo--4",
+    "r8OSHlGfoL8"
   ],
   "teardowns": {
     "2026-11-22": [
@@ -81,20 +86,22 @@
     "mindbender-1986": "2026-12-03: 0 Shorts this month, Coaster College 1,432,249 on 157K (9.1x). No citable figures (CBC archive 403, CTV page has none); needs the Alberta inquiry or a CBC page before it can be a topic",
     "lambiance-plaza-1987": "2026-12-03: 1 Short this month, Structural 3D 30,354 on 830 (6 days old). NIST NBSIR 87-3640 abstract gives the jack-support cause and 3 slabs; needs the toll and storeys from the report PDF",
     "kegworth": "2026-12-03: 3 Shorts this month; every reference is below its channel's subscribers",
-    "philadelphia-energy-solutions": "2026-12-03: 8 Shorts this month by my count; USCSB 2.26M on 432K; recheck"
+    "philadelphia-energy-solutions": "2026-12-03: 8 Shorts this month by my count; USCSB 2.26M on 432K; recheck",
+    "hartford-civic-center": "2026-12-07: low demand (biggest 441K on a news channel; 6 copies this month at 1-38 views): skip"
   },
   "crowded": {
     "apollo-13-oxygen-tank": "2026-11-24: 20+ Shorts on the tank and its 28 V switch, none above 3.6K views: crowded, skip",
-    "challenger-o-ring": "2026-11-25: 15+ Shorts on the O-ring, none above 2.3K views: crowded, skip",
-    "st-francis-dam": "2026-11-25: Shorts top out at 84K, most under 16K: weak, skip",
+    "challenger-o-ring": "2026-11-25: 15+ Shorts on the O-ring, none above 2.3K views: crowded, skip. 2026-12-07: still dead this month (6 copies, 16-343 views): skip",
+    "st-francis-dam": "2026-11-25: Shorts top out at 84K, most under 16K: weak, skip. 2026-12-07: re-judged under the 3 Dec rule (16K is far above our ~205 median; a 3:31 Short got 23K in 9 days); added as a topic",
     "tokaimura": "2026-12-03: 13 same-story Shorts this month: crowded, skip",
     "sl-1-reactor": "2026-12-03: 20 same-story Shorts this month: crowded, skip",
     "hubble-mirror": "2026-12-03: 24 same-story Shorts this month: crowded, skip",
     "air-transat-236": "2026-12-03: 12 Shorts this month (one at 52K): crowded, skip",
     "ronan-point": "2026-12-03: 7 this month, 4 in the last 2 days: crowded, skip",
-    "smiler": "2026-12-03: 8 Shorts this month: skip",
+    "smiler": "2026-12-03: 8 Shorts this month: skip. 2026-12-07: re-judged under the 3 Dec rule: Mentour's Black Box 234K (1.4x) and LADbible 567K this month, Ben Frost 13K in a week; copies beat our median, added as a topic",
     "chapecoense-lamia-2933": "2026-12-05: 10-year anniversary (28 Nov) brought 8+ English Shorts this month at 63-3.7K views and several long copies at 1-202 views; the big views are Portuguese/Spanish documentaries. Skip unless a less-told turn",
     "ms-estonia": "2026-12-05: 12+ same-story Shorts this month, 23-1.5K views (one channel made 3): crowded, skip",
-    "marine-electric": "2026-12-05: 12+ copies this month (mostly long, 0-2.8K views), biggest reference 1.35M on 403K (3.3x) at 3 h: crowded, skip"
+    "marine-electric": "2026-12-05: 12+ copies this month (mostly long, 0-2.8K views), biggest reference 1.35M on 403K (3.3x) at 3 h: crowded, skip",
+    "i-35w": "2026-12-07: 5 long copies this month at 6-17 views all lead with the half-inch plate (one survivor story 14K): added with a less-told turn (the construction pile staged at 2:30)"
   }
 }
