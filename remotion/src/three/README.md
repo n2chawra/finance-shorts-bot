@@ -169,7 +169,7 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
 8. **Words and figures** — `Label3D` (leader line + label, fixed screen size, kept inside the safe
    frame), `FigLabel3D` (a figure counting up on a thing; billboard or painted on a surface),
    `Bracket3D` (dimension bracket with its figure); overlays `LowerThird` (long videos),
-   `TopPill` (Shorts), `Tag` (`recreation` "3D RECREATION", `illustration`, `notToScale`).
+   `TopPill` (Shorts), `Tag` (`recreation` "3D RECREATION", `illustration`, `notToScale`; `corner` bottomLeft, topLeft or topRight: a long video with chapter signs at the top left puts it top right, tech-long-badge-vs-sign).
    **Every figure is a string from `p.beat.params.fig`** (Python formats it); the kit only counts it
    up (`countText`). `renderer/remotion.py` fails a beat file with a typed figure.
 8b. **Air** — `Aero.tsx` (2026-11-26): `Airfoil` (a NACA 4-digit wing section extruded along z, flow
