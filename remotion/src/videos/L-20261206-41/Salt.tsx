@@ -203,7 +203,7 @@ const Other: React.FC<{ t: number; at: At }> = ({ t, at }) => {
             <g opacity={Math.max(0.3, k)}>
               {smokeK > 0 && Array.from({ length: 8 }, (_, j) => { const u = ((t * 0.01 + j / 8) % 1); return <circle key={j} cx={x + 60 * u + 10 * Math.sin(t / 9 + j)} cy={y - 30 - 260 * u} r={14 + 34 * u} fill={s.black ? "#111111" : "#e8e4da"} opacity={0.7 * smokeK * (1 - u)} />; })}
               <circle cx={x} cy={y} r={16} fill={s.black ? RED : AMBER} stroke="#0d130f" strokeWidth={4} />
-              <text x={x + 26} y={y + 50} fontFamily={MONO} fontWeight={700} fontSize={40} fill={INK}>{s.n}</text>
+              <text x={s.n === "WEST" ? x - 150 : x + 26} y={s.n === "ATHENS" ? y - 24 : s.n === "WEST" ? y - 24 : y + 54} fontFamily={MONO} fontWeight={700} fontSize={40} fill={INK}>{s.n}</text>
             </g>
           </Alive>
         );

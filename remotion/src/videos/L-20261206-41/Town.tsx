@@ -116,7 +116,7 @@ const Town: React.FC<SceneProps> = (p) => {
   const blastF = P.blastAt ? e(P.blastAt) : P.blast === "go" ? e(P.waveAt) : -1e9;
   const slowK = P.slow ? 0.35 : 1;
   const age = P.blast === "done" ? (P.blastAge ?? 2000) + t : (t - blastF) * slowK;
-  const blasted = age >= 0;
+  const blasted = P.blast === "done" || (blastF > -1e8 && blastF < 1e8 && age >= 0);
   const gone = blasted ? 1 : 0;
   const waveR = P.blast === "done" ? 999 : blasted ? 2 + age * 2.2 : 0;
   const wreckK = P.blast === "done" ? 1 : 0;
@@ -285,7 +285,7 @@ const Town: React.FC<SceneProps> = (p) => {
       {(P.runners || P.emsSign) && Array.from({ length: 3 }, (_, i) => { const r = ((t / 10 + i) % 3) * 8 + 2; return <mesh key={`sr${i}`} position={[6.5, 3, -6]} rotation={[-Math.PI / 2, 0, 0]} material={glow(RED, Math.max(0, 0.5 - r / 50))}><ringGeometry args={[r, r + 0.5, 48]} /></mesh>; })}
       {P.truck && <Truck at={[5.4, 0, 3.8 - 2 * (1 - on("Farmers", 30))]} color="#3a5f8a" bed="#6b5c47" f={f} />}
       {P.truck && t > e("loaded") && Array.from({ length: 10 }, (_, i) => { const k = ((t * 0.05 + i / 10) % 1); return <mesh key={`fz${i}`} position={[5.4, 1.6 - 1.0 * k, 3.8]} material={glow("#f4efe0", 0.8)}><sphereGeometry args={[0.06, 6, 4]} /></mesh>; })}
-      {P.truck && <group position={[7.4, 0, 4]}><mesh position={[0, 1.1, 0]} rotation={[0, 0, (t / 8) % (Math.PI * 2)]} castShadow><cylinderGeometry args={[0.6, 0.45, 1.4, 14]} /><meshStandardMaterial color="#b8bcc0" metalness={0.6} roughness={0.4} /></mesh></group>}
+      {P.truck && <group position={[8.2, 0, 6.2]}><mesh position={[0, 1.0, 0]} rotation={[0, (t / 8) % (Math.PI * 2), 0.5]} castShadow><cylinderGeometry args={[0.5, 0.38, 1.1, 14]} /><meshStandardMaterial color="#b8bcc0" metalness={0.6} roughness={0.4} /></mesh></group>}
       {P.watchers && <>
         {Array.from({ length: 10 }, (_, i) => <Car key={`c${i}`} f={f} at={[46 + (i % 5) * 2.4, 0, 98 + Math.floor(i / 5) * 3 + 6 * (1 - on("parked", 20)) * (i % 2)]} yaw={Math.PI} color={["#5b6b82", "#8a7a68", "#4f6b5c", "#a3927d", "#6e5b7a"][i % 5]} />)}
         <Crowd3D count={14} area={[12, 3]} height={0.55} position={[52, 0, 95]} mood="lookUp" seed="hsw" />
