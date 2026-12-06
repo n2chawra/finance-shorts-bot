@@ -40,3 +40,4 @@ export * from "./Metaphor";
 export * from "./Gearbox";
 export * from "./Swash";
 export * from "./Desmo";
+export * from "./Rotary";
