@@ -211,6 +211,8 @@ const Other: React.FC<{ t: number; at: At }> = ({ t, at }) => {
       <Stamp x={1480} y={420} t={t} at={at(3)} text="NO BLAST" color="#7fd1ff" size={58} rot={-6} />
       <PText x={1300} y={560} t={t} at={at(3) + 4} text="BRYAN · ATHENS" size={42} color={DIM} glow={false} />
       <PText x={1300} y={700} t={t} at={at(4)} text="CLEANER SMOKE" size={46} color={AMBER} glow={false} />
+      <PText x={1300} y={300} t={t} at={at(5)} text="YES" size={64} color="#7fd1ff" glow={false} />
+      <PText x={1300} y={360} t={t} at={at(6)} text="TWO TEXAS SITES" size={42} color={INK} glow={false} />
     </g>
   );
 };

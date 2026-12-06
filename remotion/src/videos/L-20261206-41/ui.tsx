@@ -67,7 +67,6 @@ export const Grain: React.FC<{ o?: number; seed?: number }> = ({ o = 0.32, seed 
 /** The overlay over every 3D beat: the honesty tag (reconstruction, or the beat's own), then the beat's chips. */
 export const Overlay: React.FC<{ children?: React.ReactNode; text?: string }> = ({ children, text }) => (
   <AbsoluteFill style={{ pointerEvents: "none" }}>
-    <Grain o={0.16} />
     <Tag3D kind="reconstruction" text={text} at={-20} top={40} left={150} size={32} />
     {children}
   </AbsoluteFill>
@@ -147,6 +146,7 @@ export const Screen: React.FC<{ t: number; zoom?: number; cx?: number; cy?: numb
           {Array.from({ length: 9 }, (_, i) => (
             <path key={i} d={`M -300 ${120 + i * 130} C 300 ${60 + i * 130 + 40 * Math.sin(i)}, 900 ${200 + i * 120}, ${W + 300} ${100 + i * 135}`} fill="none" stroke="#9fbf86" strokeOpacity={0.1} strokeWidth={3} />
           ))}
+          <Patchwork />
           {paper && <rect x={60} y={40} width={1800} height={1000} rx={8} fill="url(#wf-paper)" stroke="#f4f1e6" strokeOpacity={0.5} strokeWidth={4} />}
           <rect x={-300} y={-300} width={W + 600} height={H + 600} fill="url(#wf-grid)" />
           <ClockCtx.Provider value={{ t, fps: 30 }}>{children}</ClockCtx.Provider>
@@ -222,3 +222,17 @@ export function hrnd(seed: string, i: number): number {
   h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909);
   return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
 }
+
+/** the satellite-atlas table's ground: a patchwork of fields in olive tones with field roads (map texture, no figures) */
+export const Patchwork: React.FC<{ o?: number }> = ({ o = 1 }) => (
+  <g opacity={o}>
+    {Array.from({ length: 26 * 15 }, (_, i) => {
+      const cx = i % 26, cy = Math.floor(i / 26);
+      const v = hrnd("pw", i);
+      const c = v < 0.33 ? "#3d4c33" : v < 0.66 ? "#2c3826" : "#4a5638";
+      return <rect key={i} x={-300 + cx * 96} y={-300 + cy * 112} width={94} height={110} fill={c} opacity={0.55 + 0.35 * hrnd("po", i)} />;
+    })}
+    {Array.from({ length: 9 }, (_, i) => <line key={`r${i}`} x1={-300} y1={-100 + i * 224} x2={2300} y2={-60 + i * 224} stroke="#6b6a55" strokeOpacity={0.45} strokeWidth={6} />)}
+    {Array.from({ length: 8 }, (_, i) => <line key={`c${i}`} x1={-100 + i * 384} y1={-300} x2={-140 + i * 384} y2={1400} stroke="#6b6a55" strokeOpacity={0.45} strokeWidth={6} />)}
+  </g>
+);

@@ -9,7 +9,7 @@ import { Blast, Ground, Houses, Plant, Railway, Roads, TownBuildings, Trees } fr
 export default function ThumbB(_: ThumbProps) {
   return (
     <DLookProvider look="nightGrid">
-      <ThumbCamera target={[-6, 9, -3]} dist={70} yaw={-0.9} pitch={0.12} fov={36} shift={0.18} range={60} />
+      <ThumbCamera target={[-4, 10, -3]} dist={44} yaw={-0.9} pitch={0.08} fov={40} shift={0.18} range={60} />
       <mesh><sphereGeometry args={[400, 32, 16]} /><meshBasicMaterial color="#1c2238" side={1} fog={false} /></mesh>
       <fog attach="fog" args={["#4a3a3a", 80, 300]} />
       <Ground />

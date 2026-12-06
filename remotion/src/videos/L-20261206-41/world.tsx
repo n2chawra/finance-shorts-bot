@@ -160,7 +160,7 @@ function groundColor(x: number, z: number): [number, number, number] {
   const n = 0.5 + 0.5 * Math.sin(x * 0.11 + z * 0.07) * Math.cos(z * 0.13 - x * 0.05);
   const town = z > -22 && x > -112 && x < 70;
   const plant = Math.abs(x) < 17 && Math.abs(z - 2) < 19;
-  if (plant) return [0.36 + 0.04 * n, 0.33 + 0.04 * n, 0.27];                                      // gravel yard
+  if (plant) return [0.24 + 0.04 * n, 0.22 + 0.04 * n, 0.18];                                      // gravel yard
   if (town) return [0.20 + 0.05 * n, 0.30 + 0.05 * n, 0.13];                                      // lawns
   // fields: crop strips in blocks
   const fx = Math.floor((x + 400) / 48), fz = Math.floor((z + 400) / 40);
@@ -603,9 +603,9 @@ export const Flames: React.FC<{ f: number; level: number; at: V3[]; scale?: numb
         const ph = rnd("fl", i + j * 9) * 6.28;
         const h = (0.8 + 0.6 * Math.abs(Math.sin(f / (3 + i % 3) + ph))) * level * scale * (1 + 0.3 * (i % 3));
         const r = (0.35 + 0.15 * (i % 3)) * Math.min(1.4, level) * scale;
-        const col = level > 1.2 ? (i % 2 ? "#fff1b8" : "#ffd25a") : i % 2 ? "#ff9a2a" : "#ff5a14";
+        const col = level > 1.2 ? (i % 3 === 0 ? "#ffc040" : i % 2 ? "#ff8a20" : "#ff5a10") : i % 2 ? "#ff8a20" : "#ff4a10";
         return <mesh key={`${j}-${i}`} position={[p[0] + Math.sin(ph) * 0.45 * scale, p[1] + h / 2, p[2] + Math.cos(ph) * 0.45 * scale]} rotation={[0.1 * Math.sin(f / 7 + ph), 0, 0.1 * Math.cos(f / 6 + ph)]}
-          material={glow(col, 0.75)}><coneGeometry args={[r, h, 8]} /></mesh>;
+          material={glow(col, 0.6)}><coneGeometry args={[r, h, 8]} /></mesh>;
       }))}
       <pointLight position={[at[0]![0], at[0]![1] + 2, at[0]![2] + 1]} intensity={(60 + 25 * Math.sin(f / 2.3)) * level} distance={40} color="#ff8a2a" />
     </group>

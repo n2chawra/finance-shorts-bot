@@ -180,7 +180,8 @@ const Town: React.FC<SceneProps> = (p) => {
   const ckS = ck ? ck.from + Math.max(0, t - e(ck.at)) / 30 * (ck.rate ?? 1) : 0;
   const rd = P.readout;
   const instruments = !!(ga || ck || P.tank);
-  const chipX = instruments ? 150 : 1180;
+  const maxChip = Math.max(0, ...(P.chips ?? []).map((c) => c.text.length));
+  const chipX = instruments ? 150 : Math.min(1180, 1860 - maxChip * 26);
   const chipY = P.caption ? 250 : P.chapter ? 200 : 150;
   const flash = blasted && age < 12 && P.blast !== "done" ? 0.9 * (1 - age / 12) : flashed && t < flashF + 10 ? 0.9 * (1 - (t - flashF) / 10) : 0;
   const tagText = P.tag ?? (P.slow ? "3D reconstruction · slow motion" : undefined);
@@ -227,7 +228,7 @@ const Town: React.FC<SceneProps> = (p) => {
                   <text x={1560} y={690} fontFamily={MONO} fontWeight={700} fontSize={34} fill="#f4f1e6">ENGINE'S WATER</text>
                 </g></Alive>}
                 {ck && ckK > 0 && <Alive x={ga ? 1210 : 1650} y={ga ? 220 : 250} hit={e(ck.at)} idle={0.2}><g opacity={Math.min(1, ckK * 2)}>
-                  <MissionClock x={ga ? 1000 : 1440} y={ga ? 160 : 190} size={420} seconds={ckS} label="local time" t={t} flag={(ck.rate ?? 1) > 1 ? "speed" : undefined} />
+                  <MissionClock x={ga ? 1000 : 1440} y={ga ? 160 : 190} size={420} seconds={ckS} label="local time" t={t} />
                 </g></Alive>}
               </ClockCtx.Provider></svg>
             )}
@@ -258,7 +259,7 @@ const Town: React.FC<SceneProps> = (p) => {
       <Plant f={f} gone={gone} ringTanks={on(P.ringTanks, 20)} cloud={P.ammoniaCloud ? on(P.ammoniaCloud, 20) : 0} />
       <Railcar over={P.blast === "done" ? 1 : blasted ? clamp01(age / 20) : 0} />
       {/* the fire */}
-      {gone < 1 && fireKind !== "none" && <Flames f={f} level={flameLevel} at={flameLevel > 1.2 ? [[0, 7.2, -5], [0, 4.6, -7]] : [[0, 4.4, -7], [1.6, 3.6, -6]]} scale={flameLevel > 1.2 ? 1.6 : 1} />}
+      {gone < 1 && fireKind !== "none" && <Flames f={f} level={flameLevel} at={flameLevel > 1.2 ? [[0, 7.2, -5], [0, 4.6, -7]] : [[0, 4.4, -7], [1.6, 3.6, -6]]} scale={flameLevel > 1.2 ? 1.3 : 1} />}
       {gone < 1 && smokeKind && <ShedSmoke f={f} kind={smokeKind as "smoke" | "dark" | "flare"} />}
       {blasted && P.blast !== "done" && <Blast age={age} f={f} />}
       {P.blast === "done" && <Rubble f={f} />}

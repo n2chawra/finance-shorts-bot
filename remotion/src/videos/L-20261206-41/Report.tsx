@@ -9,7 +9,7 @@ import type { SceneProps } from "../../scenes/kit";
 import { countText, motion, SourceLine } from "../../flat/kit";
 import { Alive, ClockCtx } from "../../flat/life";
 import { DisasterLookProvider, LookBackground, ReportPage, Texture } from "../../disaster/index";
-import { AMBER, ANTON, ChapterCard, figOf, FlatTag, momentList, MONO, ramp, RECIPE, RED, sm, StampHtml } from "./ui";
+import { AMBER, ANTON, ChapterCard, figOf, FlatTag, momentList, MONO, Patchwork, ramp, RECIPE, RED, sm, StampHtml } from "./ui";
 
 type Page = { lines: string[]; hi: number; phrase: string; quote: string; page: number };
 const REPORT = "West Fertilizer Company Fire and Explosion";
@@ -48,6 +48,8 @@ const Report: React.FC<SceneProps> = (p) => {
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
         <defs><radialGradient id="wf-desk" cx="0.4" cy="0.4" r="0.8"><stop offset="0" stopColor="#3a4734" /><stop offset="1" stopColor="#0d130f" /></radialGradient></defs>
         <rect x={0} y={0} width={1920} height={1080} fill="url(#wf-desk)" />
+        <Patchwork o={0.8} />
+        <rect x={0} y={0} width={1920} height={1080} fill="url(#wf-desk)" opacity={0.55} />
         <ClockCtx.Provider value={{ t, fps: 30 }}><Alive x={1580} y={800} hit={ha} idle={0.3}>{[0, 1, 2].map((i) => <rect key={i} x={1380 + i * 36} y={680 + i * 24} width={400} height={240} rx={6} fill="rgba(244,241,230,0.08)" stroke="#ffe7a3" strokeOpacity={0.25} strokeWidth={3} transform={`rotate(${-4 + i * 3} 1580 800)`} />)}</Alive></ClockCtx.Provider>
       </svg>
       <div style={{ position: "absolute", inset: 0, transform: "translate(-290px, 24px)" }}>
