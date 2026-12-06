@@ -52,8 +52,8 @@ const Scanner: React.FC<SceneProps> = (p) => {
     all: { look: [0, 3.6, 0], dir: [0.4, 0.25, 1], d: 15 },
     mask: { look: [0, 7.6, 0], dir: [0.4, 0.2, 1], d: 8 },
     wafer: { look: [0, 0.6, 0], dir: [0.3, 0.75, 1], d: 9 },
-    window: { look: [0.4, 0.6, 0], dir: [0.05, 1.6, 0.6], d: 5.2 },
-    grid: { look: [0, 0.6, 0], dir: [0.05, 1.6, 0.6], d: 9.5 },
+    window: { look: [0.4, 0.6, 0], dir: [0.35, 1.3, 1], d: 5.6 },
+    grid: { look: [0, 0.6, 0], dir: [0.3, 1.3, 1], d: 9.5 },
   };
   const pos = (on: string): V3 => ({
     mask: [1.8, 7.9, 0.4], wafer: [2.6, 0.9, 1.6], w: [0, 0.75, WH / 2 + 0.35], h: [WW / 2 + 0.4, 0.75, 0], window: [0.6, 0.9, 0.6],
@@ -69,11 +69,11 @@ const Scanner: React.FC<SceneProps> = (p) => {
         <mesh position={[0, 0.52, 0]} material={mat("silicon", "#4a4f7a")}><cylinderGeometry args={[R, R, 0.04, 96]} /></mesh>
         {/* printed windows: the pattern, glowing faintly once printed */}
         {GRID.slice(0, nFill).map(([x, z], i) => (
-          <mesh key={i} position={[x, 0.545, z]} rotation-x={-Math.PI / 2} material={glow(i === 0 ? "#bff4ff" : "#7fd6ff", q((i === 0 ? win : 0.55) * (i === 0 ? 0.6 + 0.4 * flash : 1) * 0.55, 10))}>
+          <mesh key={i} position={[x, 0.545, z]} rotation-x={-Math.PI / 2} material={glow(i === 0 ? "#bff4ff" : "#7fd6ff", q((i === 0 ? win : 0.4) * (i === 0 ? 0.6 + 0.4 * flash : 1) * 0.32, 10))}>
             <planeGeometry args={[WW, WH]} />
           </mesh>
         ))}
-        {GRID.slice(0, nFill).map(([x, z], i) => <Rect key={`r${i}`} at={[x, 0.55, z]} w={WW} h={WH} color="#dff8ff" o={(i === 0 ? win : 0.4) * 0.9} t={0.02} />)}
+        {GRID.slice(0, nFill).map(([x, z], i) => <Rect key={`r${i}`} at={[x, 0.55, z]} w={WW} h={WH} color="#dff8ff" o={(i === 0 ? win : 0.3) * 0.7} t={0.02} />)}
         {/* the die in the window, and the second die beside it */}
         {die1 > 0.02 && <Die size={1} seed="bw--1" cores={[3, 4]} lit={q(0.4 + 0.5 * die1)} thick={0.05} scale={[WW * 0.97, 1, WH * 0.97]} position={[sepK * -0.8, 0.56 + (1 - die1) * 0.6, 0]} />}
         {die2 > 0.02 && <Die size={1} seed="bw-1" cores={[3, 4]} lit={q(0.4 + 0.5 * die2)} thick={0.05} scale={[WW * 0.97, 1, WH * 0.97]} position={[dx - sepK * 0.8, 0.56 + (1 - die2) * 0.6, 0]} />}
@@ -99,26 +99,26 @@ const Scanner: React.FC<SceneProps> = (p) => {
         })()}
       </group></Hit>
       {/* the lens column */}
-      {lensY.map((y, i) => (
+      {!top && lensY.map((y, i) => (
         <group key={i} position={[0, y, 0]}>
           <mesh material={mat("brushed", "#7c8592", { transparent: top, opacity: top ? 0.35 : 1 })}><cylinderGeometry args={[1.1 - i * 0.05, 1.1 - i * 0.05, 0.45, 48, 1, true]} /></mesh>
           <mesh material={mat("glass")}><cylinderGeometry args={[0.95, 0.95, 0.12, 48]} /></mesh>
         </group>
       ))}
       {/* the mask, above the lens */}
-      <group position={[0, 7.7, 0]}>
+      {!top && <group position={[0, 7.7, 0]}>
         <mesh material={mat("glass", "#d8f3ff")}><boxGeometry args={[3.2, 0.06, 3.2]} /></mesh>
         {Array.from({ length: 9 }, (_, i) => (
           <mesh key={i} position={[-1.1 + (i % 3) * 1.1, 0.04, -1.1 + Math.floor(i / 3) * 1.1]} rotation-x={-Math.PI / 2} material={glow(i % 2 ? "#7fd6ff" : "#bff4ff", q(0.15 + 0.75 * Math.max(hot("mask"), early ? 0 : 0.6), 10))}>
             <planeGeometry args={[0.9, 0.9]} />
           </mesh>
         ))}
-      </group>
+      </group>}
       {/* the lamp and the light */}
-      <mesh position={[0, 9.6, 0]} material={mat("brushed", "#4a525e")}><boxGeometry args={[2.4, 0.6, 2.4]} /></mesh>
-      {beam > 0.02 && <Beam a={[0, 9.3, 0]} b={[0, 7.7, 0]} r={1.5} color="#cff6ff" o={q(0.12 * beam * flash, 10)} />}
-      {beam > 0.02 && <Cone a={[0, 7.6, 0]} b={[0, 6.2, 0]} r={1.5} color="#cff6ff" o={q(0.12 * beam * flash, 10)} />}
-      {beam > 0.02 && <Cone a={[0, 0.6, 0]} b={[0, 4.0, 0]} r={0.9 - 0.35 * Math.max(hot("shrink"), early ? 0 : 1)} color="#e6fbff" o={q(0.22 * beam * flash, 10)} />}
+      {!top && <mesh position={[0, 9.6, 0]} material={mat("brushed", "#4a525e")}><boxGeometry args={[2.4, 0.6, 2.4]} /></mesh>}
+      {beam > 0.02 && !top && <Beam a={[0, 9.3, 0]} b={[0, 7.7, 0]} r={1.5} color="#cff6ff" o={q(0.12 * beam * flash, 10)} />}
+      {beam > 0.02 && !top && <Cone a={[0, 7.6, 0]} b={[0, 6.2, 0]} r={1.5} color="#cff6ff" o={q(0.12 * beam * flash, 10)} />}
+      {beam > 0.02 && <Cone a={[0, 0.6, 0]} b={[0, 4.0, 0]} r={0.9 - 0.35 * Math.max(hot("shrink"), early ? 0 : 1)} color="#e6fbff" o={q((top ? 0.12 : 0.22) * beam * flash, 10)} />}
       <Ask b={b} at={[0.6, 2.4, 0]} />
       <Words b={b} pos={pos} signAt={() => [-3.6, 6.4, -1]} px={44} off={[0.5, 0.5, 0]} signH={0.6} />
     </Shot>

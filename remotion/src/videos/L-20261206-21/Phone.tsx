@@ -21,9 +21,9 @@ const Phone: React.FC<SceneProps> = (p) => {
   const parted = split > 0 ? 0.12 * Math.sin(Math.min(1, (f - at("split")) / 30) * Math.PI) : 0;
   const back = has("back") ? Math.max(0, Math.min(1, (f - at("back")) / 22)) : 1;
   const anchors: Record<string, Anchor> = {
-    phone: { look: [0, 1.75, 0.6], dir: [0.12, 0.18, 1], d: 7.2 },
-    both: { look: [0, 2.3, -0.6], dir: [0.12, 0.15, 1], d: 10.5 },
-    chip: { look: [0, 3.0, -2.2], dir: [0.08, 0.12, 1], d: 8.6 },
+    phone: { look: [0, 1.8, 0.6], dir: [0.12, 0.16, 1], d: 4.4 },
+    both: { look: [0, 2.5, -0.8], dir: [0.12, 0.14, 1], d: 7.0 },
+    chip: { look: [0, 3.0, -2.2], dir: [0.08, 0.12, 1], d: 6.6 },
   };
   const pos = (on: string): V3 => ({ chip: [1.9, 4.3, -2.0], phone: [1.0, 3.0, 0.7] } as Record<string, V3>)[on] ?? [0, 3, 0];
   const chipY = -1.5 + 4.5 * chip;
@@ -31,14 +31,14 @@ const Phone: React.FC<SceneProps> = (p) => {
     <Shot p={p} b={b} anchors={anchors} seed="phone" backdrop={WARM} floor={false} bloom={1.15} light={0.9}
       dust={{ c: [0, 2, -1], r0: 3, r1: 10, size: 0.05, color: "#ffcf9a" }} fog={{ color: "#070403", near: 14, far: 36 }}>
       {/* the café table */}
-      <mesh position={[0, -0.05, 0]} receiveShadow><boxGeometry args={[12, 0.1, 6]} /><meshStandardMaterial map={grainTexture("table", "#3a2618", 40, 3000, "rgba(30,18,10,0.5)", 1024, 512, 0.5, 1.5, 2, [10, 60])} roughness={0.55} /></mesh>
+      <mesh position={[0, -0.05, 0]} receiveShadow><boxGeometry args={[12, 0.1, 6]} /><meshStandardMaterial color="#5a3a24" map={grainTexture("table", "#6b4528", 30, 2000, "rgba(30,18,10,0.5)", 1024, 512, 0.5, 1.5, 2, [10, 60])} roughness={0.75} /></mesh>
       <mesh position={[3.4, 0.35, 0.8]} material={mat("white", "#e8e2d8")}><cylinderGeometry args={[0.32, 0.25, 0.7, 32]} /></mesh>
       <mesh position={[3.4, 0.68, 0.8]} material={mat("clay", "#2a170c")}><cylinderGeometry args={[0.28, 0.28, 0.02, 32]} /></mesh>
       {/* the phone, leaning on a little stand */}
       <Hit f={f} hit={b.hit0}><group position={[0, 0.1, 0.6]} rotation-x={-0.12} rotation-y={0.04 * Math.sin(f * 0.01)}>
         <group position={[0, 1.65, 0]}>
           <Block size={[1.6, 3.3, 0.12]} radius={0.16} material={mat("glossy", "#14161c")} castShadow />
-          <mesh position={[0, 0, 0.065]} material={glow("#0e1626", 1)}><planeGeometry args={[1.48, 3.16]} /></mesh>
+          <mesh position={[0, 0, 0.065]} material={glow("#1a2f5a", 1)}><planeGeometry args={[1.48, 3.16]} /></mesh>
           {/* header bar */}
           <mesh position={[0, 1.38, 0.07]} material={glow("#22324e", q(glowS, 10))}><planeGeometry args={[1.48, 0.28]} /></mesh>
           {/* chat bubbles: the question, then the answer typing in */}
@@ -47,7 +47,7 @@ const Phone: React.FC<SceneProps> = (p) => {
             if (show <= 0.02) return null;
             return (
               <mesh key={i} position={[bb.x - (1 - show) * bb.w * 0.5 * (bb.me ? -1 : 1), 0.95 - i * 0.42, 0.075]} scale={[show, 1, 1]}
-                material={glow(bb.me ? "#3a78ff" : "#2b3343", q(glowS * (0.75 + 0.25 * back), 10))}>
+                material={glow(bb.me ? "#4a8cff" : "#dfe8f7", q(glowS * (0.75 + 0.25 * back), 10))}>
                 <planeGeometry args={[bb.w, i === 0 ? 0.3 : 0.32]} />
               </mesh>
             );
