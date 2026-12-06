@@ -998,3 +998,30 @@ test("agents page shows the shared agents' times on every channel, not 'not for 
     }
   }
 });
+
+test("analytics engagement charts date each video by its IST day, not its UTC day", async ({ page }) => {
+  await signIn(page);
+  // How Tech uploads at 03:37 IST, which is 22:07 UTC the day before: the charts sliced the UTC date and showed a day early
+  await page.route("**/api/analytics/studio**", async (route) => {
+    const res = await route.fetch();
+    const body = await res.json();
+    const row = { videoId: "v030", title: "Late-UTC upload", publishAt: "2026-12-05T22:07:00.000Z", hookHold: 0.9, engagedRatio: 0.6, avgViewPct: 80 };
+    await route.fulfill({ response: res, json: { ...body, hookTrend: [row, { ...row, publishAt: "2026-12-07T01:37:00.000Z" }] } });
+  });
+  await page.goto("/analytics#engagement");
+  const hook = page.getByRole("listbox", { name: /Hook hold per video/ });
+  await expect(hook.locator('[aria-label^="6 Dec:"]')).toHaveCount(1, { timeout: 30_000 });
+  await expect(hook.locator('[aria-label^="5 Dec:"]')).toHaveCount(0);
+});
+
+test("analytics realtime says so when no video moved in 48 hours, instead of an empty card", async ({ page }) => {
+  await signIn(page);
+  await page.route("**/api/analytics/studio**", async (route) => {
+    const res = await route.fetch();
+    const body = await res.json();
+    await route.fulfill({ response: res, json: { ...body, realtime: { ...body.realtime, snapshotAt: new Date().toISOString(), top: [] } } });
+  });
+  await page.goto("/analytics#realtime");
+  const card = page.locator(".panel").filter({ has: page.getByText("Top videos right now", { exact: true }) }).first();
+  await expect(card).toContainText("No views in these 48 hours", { timeout: 30_000 });
+});
