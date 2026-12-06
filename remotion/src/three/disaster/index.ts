@@ -11,3 +11,4 @@ export * from "./Rotorcraft";
 export * from "./Suspension";
 export * from "./Space";
 export * from "./Earth";
+export * from "./Skin";
