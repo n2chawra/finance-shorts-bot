@@ -1,0 +1,124 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-06T17:08:49.347122+00:00",
+    "finishedAt": "2026-12-06T17:08:49.347122+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-06T17:09:15.155083+00:00",
+    "finishedAt": "2026-12-06T17:09:15.155083+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-06T17:12:33.290268+00:00",
+    "finishedAt": "2026-12-06T17:12:33.290268+00:00",
+    "notes": [
+      "beat 'history'.params.place[0] contains a typed number; use a placeholder: 'a 1950s racing paddock at dusk: a small silver Ducati racer on its stand, a wooden pit board beside it'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-06T17:12:36.071001+00:00",
+    "finishedAt": "2026-12-06T17:12:36.071001+00:00",
+    "notes": [
+      "beat 'history'.params.things[0] contains a typed number; use a placeholder: '1950s paddock'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-06T17:12:39.499142+00:00",
+    "finishedAt": "2026-12-06T17:12:39.499142+00:00",
+    "notes": [
+      "10 figures computed from inputs; 10 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-06T17:23:59.607889+00:00",
+    "finishedAt": "2026-12-06T17:28:59.522751+00:00",
+    "notes": [
+      "fingerprint: 996863151a243ff7.bb626e3656ca7b5e",
+      "2.2 s with nothing new on screen in beat 'history' (at most 1.8 s): add an action on the phrase being said there",
+      "2 of 13 stills are mostly empty background (at 30 s, 60 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: beat 'history' holds one shot size for 7.3 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: the first figure appears at 29.9 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-06T17:32:07.412498+00:00",
+    "finishedAt": "2026-12-06T17:32:07.412498+00:00",
+    "notes": [
+      "Facts 1956 / 124.6 cc / 19 hp at 13,000 rpm confirmed via Ducati's own heritage pages in search results (ducati.com ww/us/jp 125-gp-desmo; direct fetch 403); 1956 Swedish GP debut and Taglioni credit confirmed (Ducati, Wikipedia); 108/s = 13000/60/2 correct for a four-stroke; valve float stated as general engineering; disclaimer ends description. Notes: modern Ducati desmo heads carry a small return spring on the closing rocker (not a valve spring, hook still true); the 1956 Trialbero head had three camshafts (closing cams on the central shaft), so the redline/history pictures should not draw it as one shared two-lobe camshaft."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-06T17:31:00.621537+00:00",
+    "finishedAt": "2026-12-06T17:35:16.854173+00:00",
+    "notes": [
+      "fingerprint: a205c621f6ed74e4.4dcf1533728222a5",
+      "2 of 13 stills are mostly empty background (at 30 s, 55 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: the first figure appears at 29.9 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-06T17:37:03.280963+00:00",
+    "finishedAt": "2026-12-06T17:40:59.849040+00:00",
+    "notes": [
+      "fingerprint: 71d4d6264e7df942.6b5e7e55a1367410",
+      "60 s, ember/circuit (preview only)",
+      "note: the first figure appears at 29.9 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-06T17:42:38.257594+00:00",
+    "finishedAt": "2026-12-06T17:42:38.257594+00:00",
+    "notes": [
+      "Directed and readable throughout: Ducati on the night track names the subject at 0 s, line 2 answers inside the cut-open head (second cam lit and labelled at 10 s), rockers open and pull the valve shut on their words, spring then float drawn as the valve lagging open, 1956/19 hp on the paddock pit board, dyno + tacho to 13,000, 108/s counter on the slow-motion valve, loop back to the same bike; length 60 s, layout/craft clean, disclaimer in description, figures from placeholders (108 = 13,000/60/2, four-stroke).",
+      "[minor] 0 s hook / thumbnail: the superbike is crude (blob tank and fairing, white rod across the front wheel) and stands upright rather than leaning through a corner; no Ducati mark on the bike (only a floating 'Ducati' label ~1 s), lesson 10 prefers its real mark",
+      "[minor] 30 s history: Fabio Taglioni is named but only a label on a drafting board shows; a photo head if a freely licensed Commons photo exists (lesson 10)",
+      "[minor] 5 s promise and 11-15 s rockers open on nearly the same cut-away composition (cam, rocker, valve, piston); 20 s spring and 25 s float likewise share one head; a different angle or shot size at each cut would separate them",
+      "[minor] thumbnail 'No springs?' never names Ducati; the 1956 head was a three-camshaft Trialbero but is drawn as one shared two-lobe camshaft (simplification, covered by the disclaimer)",
+      "fingerprint: 71d4d6264e7df942.6b5e7e55a1367410"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-06T17:42:52.922944+00:00",
+    "finishedAt": "2026-12-06T18:05:15.462737+00:00",
+    "notes": [
+      "60 s, ember/circuit, peak -1.0 dB, mean -16.3 dB",
+      "note: the first figure appears at 29.9 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-06T18:05:23.180088+00:00",
+    "finishedAt": "2026-12-06T18:05:23.180088+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

@@ -1,0 +1,1134 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 56123,
+ "story": "zoom_inside",
+ "shape": "dive-and-surface",
+ "currency": "USD",
+ "style": {
+  "palette": "ember",
+  "genre": "circuit",
+  "key": "E",
+  "bpm": 72,
+  "look": {
+   "stage": "night",
+   "header": "strip",
+   "holder": "sign",
+   "entrance": "pop"
+  }
+ },
+ "arms": {
+  "length": "45-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "conflict",
+ "cta": "Spring or second cam: which would you trust at full revs?",
+ "feed_id": "2026-12-06-ducati-desmo-no-springs",
+ "facts": [
+  {
+   "label": "Year the Ducati 125 GP Desmo debuted, the first Ducati with desmodromic valves",
+   "value": 1956,
+   "unit": "year",
+   "as_of": "1956-12-31",
+   "source": "Ducati",
+   "url": "https://www.ducati.com/ww/en/heritage/bikes/125-gp-desmo",
+   "fixed": true
+  },
+  {
+   "label": "Displacement of the 125 GP Desmo in cc",
+   "value": 124.6,
+   "unit": "count",
+   "as_of": "1956-12-31",
+   "source": "Ducati",
+   "url": "https://www.ducati.com/ww/en/heritage/bikes/125-gp-desmo",
+   "fixed": true
+  },
+  {
+   "label": "Maximum power of the 125 GP Desmo in hp",
+   "value": 19,
+   "unit": "count",
+   "as_of": "1956-12-31",
+   "source": "Ducati",
+   "url": "https://www.ducati.com/ww/en/heritage/bikes/125-gp-desmo",
+   "fixed": true
+  },
+  {
+   "label": "Engine speed in rpm at the 125 GP Desmo's maximum power",
+   "value": 13000,
+   "unit": "count",
+   "as_of": "1956-12-31",
+   "source": "Ducati",
+   "url": "https://www.ducati.com/ww/en/heritage/bikes/125-gp-desmo",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "open",
+   "kind": "share",
+   "total": 13000,
+   "parts": 1,
+   "per_year": 120,
+   "facts": {
+    "total": 4
+   }
+  }
+ ],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.2,
+  "words": "No *springs?*",
+  "tag": "Ducati desmo",
+  "angle": "question",
+  "references": [
+   {
+    "id": "mOdKdUsNOOk",
+    "views": 154000,
+    "what": "a Ducati desmo cylinder head cut open, the two-cam valve train and its rockers in close-up"
+   }
+  ],
+  "pattern": "the valve train itself filling the frame, the cams and rockers visible; ours takes the glowing x-rayed head inside the red Ducati on our dark stage and asks the question in two words"
+ },
+ "studied_skip": "every studied rule is build-first (kit.lack only) or about money and hardware boxes; none fits a valve train",
+ "narrator": "am_michael",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "This Ducati engine has no valve springs.",
+   "events": {
+    "this": {
+     "word": "This"
+    },
+    "ducati": {
+     "word": "Ducati"
+    },
+    "engine": {
+     "word": "engine"
+    },
+    "valve": {
+     "word": "valve"
+    },
+    "springs": {
+     "word": "springs"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": [
+     "a red Ducati superbike leaning through a night corner on a floodlit track, its engine x-rayed so the cylinder head glows"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "engine",
+      "size": "close"
+     },
+     {
+      "at": "springs",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "this",
+      "what": "the red Ducati sweeps through the corner, wheels spinning, kerbs streaming past"
+     },
+     {
+      "at": "ducati",
+      "what": "its label writes on over the bike"
+     },
+     {
+      "at": "engine",
+      "what": "the bodywork turns to glass and the camera pushes into the glowing cylinder head"
+     },
+     {
+      "at": "valve",
+      "what": "a valve hammers open and shut inside, lit amber"
+     },
+     {
+      "at": "springs",
+      "what": "a red ring flashes round the valve stem where a spring would be: nothing there"
+     }
+    ],
+    "things": [
+     "red Ducati superbike",
+     "night race track with kerbs",
+     "x-rayed engine",
+     "cylinder head",
+     "valve"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "ducati"
+    }
+   ]
+  },
+  {
+   "id": "promise",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "cut",
+   "say": "So what slams its valves shut thousands of times a minute? A second cam, right beside the first.",
+   "events": {
+    "slams": {
+     "word": "slams"
+    },
+    "valves": {
+     "word": "valves"
+    },
+    "shut": {
+     "word": "shut"
+    },
+    "thousands": {
+     "word": "thousands"
+    },
+    "minute": {
+     "word": "minute"
+    },
+    "second": {
+     "word": "second"
+    },
+    "cam": {
+     "word": "cam"
+    },
+    "beside": {
+     "word": "beside"
+    },
+    "first": {
+     "word": "first"
+    }
+   },
+   "params": {
+    "component": "Answer",
+    "place": [
+     "inside the Ducati's cylinder head, cut open: the camshaft turning above the valve"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "second",
+      "size": "close"
+     },
+     {
+      "at": "first",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "slams",
+      "what": "the valve snaps shut against its seat with a flash"
+     },
+     {
+      "at": "valves",
+      "what": "the valve punches as it is named"
+     },
+     {
+      "at": "shut",
+      "what": "the seat ring flashes"
+     },
+     {
+      "at": "thousands",
+      "what": "the camshaft whirls faster"
+     },
+     {
+      "at": "minute",
+      "what": "a tachometer needle above swings up"
+     },
+     {
+      "at": "second",
+      "what": "the camera pushes in on the camshaft; the second cam lights amber"
+     },
+     {
+      "at": "cam",
+      "what": "its label writes on"
+     },
+     {
+      "at": "beside",
+      "what": "the first cam lights cyan next to it"
+     },
+     {
+      "at": "first",
+      "what": "the camera eases back to show both cams over the valve"
+     }
+    ],
+    "things": [
+     "cut-open cylinder head",
+     "camshaft with two cams",
+     "valve",
+     "tachometer"
+    ],
+    "fig": {},
+    "shows": "The camshaft turns two cams side by side above the valve; the second one, lit amber, is the one that brings the valve back shut."
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "slams"
+    }
+   ]
+  },
+  {
+   "id": "rockers",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The first cam pushes the valve open. The second swings a rocker that pulls it back shut.",
+   "events": {
+    "first": {
+     "word": "first"
+    },
+    "pushes": {
+     "word": "pushes"
+    },
+    "open": {
+     "word": "open"
+    },
+    "second": {
+     "word": "second"
+    },
+    "swings": {
+     "word": "swings"
+    },
+    "rocker": {
+     "word": "rocker"
+    },
+    "pulls": {
+     "word": "pulls"
+    },
+    "back": {
+     "word": "back"
+    },
+    "shut": {
+     "word": "shut"
+    }
+   },
+   "params": {
+    "component": "Rockers",
+    "place": [
+     "side-on slice through the head: two rockers, one above the camshaft and one below, the valve between them and the piston under it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "rocker",
+      "size": "close"
+     },
+     {
+      "at": "shut",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "first",
+      "what": "the cyan opening cam's bump rolls up under the top rocker"
+     },
+     {
+      "at": "pushes",
+      "what": "the top rocker tips and presses the valve's tip down"
+     },
+     {
+      "at": "open",
+      "what": "the valve opens into the cylinder, a gap glowing under its head"
+     },
+     {
+      "at": "second",
+      "what": "the amber closing cam's bump comes round"
+     },
+     {
+      "at": "swings",
+      "what": "it presses the lower rocker's arm down"
+     },
+     {
+      "at": "rocker",
+      "what": "the forked rocker lights, its label writing on"
+     },
+     {
+      "at": "pulls",
+      "what": "its fork lifts the collar on the valve stem"
+     },
+     {
+      "at": "back",
+      "what": "the valve rises"
+     },
+     {
+      "at": "shut",
+      "what": "the valve seals against its seat with a flash"
+     }
+    ],
+    "things": [
+     "opening cam",
+     "closing cam",
+     "opening rocker",
+     "forked closing rocker",
+     "valve with collar",
+     "piston"
+    ],
+    "fig": {},
+    "shows": "The cyan cam tips the top rocker, which pushes the valve down open; then the amber cam tips the forked rocker below, which lifts the valve's collar and pulls it back up shut."
+   }
+  },
+  {
+   "id": "spring",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Most engines just use a spring, which snaps the valve back once the cam lets go.",
+   "events": {
+    "most": {
+     "word": "Most"
+    },
+    "engines": {
+     "word": "engines"
+    },
+    "spring": {
+     "word": "spring"
+    },
+    "snaps": {
+     "word": "snaps"
+    },
+    "back": {
+     "word": "back"
+    },
+    "once": {
+     "word": "once"
+    },
+    "cam": {
+     "word": "cam"
+    },
+    "lets": {
+     "word": "lets"
+    },
+    "go": {
+     "word": "go"
+    }
+   },
+   "params": {
+    "component": "Spring",
+    "place": [
+     "an ordinary car engine's cylinder head on a steel workshop stand, one valve with a coil spring, lit cold blue"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "spring",
+      "size": "medium"
+     },
+     {
+      "at": "go",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "most",
+      "what": "a row of ordinary engine heads slides in on the stand"
+     },
+     {
+      "at": "engines",
+      "what": "the camera picks one out"
+     },
+     {
+      "at": "spring",
+      "what": "the coil spring around its valve stem lights, its label writing on"
+     },
+     {
+      "at": "snaps",
+      "what": "the spring springs back and the valve slams up"
+     },
+     {
+      "at": "back",
+      "what": "the valve seals with a flash"
+     },
+     {
+      "at": "once",
+      "what": "the cam's bump presses the valve down again"
+     },
+     {
+      "at": "cam",
+      "what": "the cam lights"
+     },
+     {
+      "at": "lets",
+      "what": "the bump rolls past"
+     },
+     {
+      "at": "go",
+      "what": "the spring snaps the valve back up again"
+     }
+    ],
+    "things": [
+     "ordinary engine heads",
+     "coil valve spring",
+     "cam",
+     "valve",
+     "workshop stand"
+    ],
+    "fig": {},
+    "shows": "The cam's bump pushes the valve down and squashes the coil spring; as the bump rolls past, the spring stretches and pushes the valve back up shut."
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "snaps"
+    }
+   ]
+  },
+  {
+   "id": "float",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "But at very high revs, a spring can be too slow to follow the cam, and the valve hangs open.",
+   "events": {
+    "but": {
+     "word": "But"
+    },
+    "high": {
+     "word": "high"
+    },
+    "revs": {
+     "word": "revs"
+    },
+    "slow": {
+     "word": "slow"
+    },
+    "follow": {
+     "word": "follow"
+    },
+    "cam": {
+     "word": "cam"
+    },
+    "valve": {
+     "word": "valve"
+    },
+    "hangs": {
+     "word": "hangs"
+    },
+    "open": {
+     "word": "open"
+    },
+    "very": {
+     "word": "very"
+    },
+    "spring": {
+     "word": "spring"
+    },
+    "too": {
+     "word": "too"
+    },
+    "and": {
+     "word": "and"
+    }
+   },
+   "params": {
+    "component": "Float",
+    "place": [
+     "the same ordinary head at full revs, a red-lit tachometer behind it, the spring a blur"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "slow",
+      "size": "close"
+     },
+     {
+      "at": "open",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "but",
+      "what": "the camshaft spins faster"
+     },
+     {
+      "at": "high",
+      "what": "the tachometer needle sweeps into the red"
+     },
+     {
+      "at": "revs",
+      "what": "the dial flashes red"
+     },
+     {
+      "at": "slow",
+      "what": "the camera pushes in on the spring, lagging behind the cam"
+     },
+     {
+      "at": "follow",
+      "what": "a gap opens between the cam and the valve"
+     },
+     {
+      "at": "cam",
+      "what": "the cam whips round, already gone"
+     },
+     {
+      "at": "valve",
+      "what": "the valve turns red"
+     },
+     {
+      "at": "hangs",
+      "what": "the valve hangs down, still open"
+     },
+     {
+      "at": "open",
+      "what": "a red glow fills the open gap under its head"
+     },
+     {
+      "at": "very",
+      "what": "the tachometer punches"
+     },
+     {
+      "at": "spring",
+      "what": "the coil spring lights cyan"
+     },
+     {
+      "at": "too",
+      "what": "the spring punches, straining"
+     },
+     {
+      "at": "and",
+      "what": "the valve jolts, out of step with the cam"
+     }
+    ],
+    "things": [
+     "ordinary cylinder head",
+     "coil spring",
+     "cam",
+     "valve",
+     "red tachometer"
+    ],
+    "fig": {},
+    "shows": "The cam spins faster and faster; the spring can't push the valve back in time, so a gap opens between cam and valve and the valve hangs open, glowing red."
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "revs"
+    }
+   ]
+  },
+  {
+   "id": "history",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Fabio Taglioni designed it for Ducati's racers. It first raced in {fact1}, on a tiny bike making {fact3} horsepower.",
+   "events": {
+    "fabio": {
+     "word": "Fabio"
+    },
+    "taglioni": {
+     "word": "Taglioni"
+    },
+    "designed": {
+     "word": "designed"
+    },
+    "racers": {
+     "word": "racers"
+    },
+    "first": {
+     "word": "first"
+    },
+    "raced": {
+     "word": "raced"
+    },
+    "tiny": {
+     "word": "tiny"
+    },
+    "bike": {
+     "word": "bike"
+    },
+    "horsepower": {
+     "word": "horsepower"
+    },
+    "it": {
+     "word": "It",
+     "nth": 2
+    },
+    "on": {
+     "word": "on"
+    },
+    "making": {
+     "word": "making"
+    },
+    "for": {
+     "word": "for"
+    },
+    "in": {
+     "word": "in"
+    }
+   },
+   "params": {
+    "component": "History",
+    "place": [
+     "an old-time racing paddock at dusk: a small silver Ducati racer on its stand, a wooden pit board beside it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "raced",
+      "size": "medium"
+     },
+     {
+      "at": "tiny",
+      "size": "medium"
+     },
+     {
+      "at": "horsepower",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "fabio",
+      "what": "warm dusk light comes up over the paddock"
+     },
+     {
+      "at": "taglioni",
+      "what": "a drafting board with a sketch of the desmo head slides in, his name on a label"
+     },
+     {
+      "at": "designed",
+      "what": "the sketch's cams light"
+     },
+     {
+      "at": "racers",
+      "what": "the small silver racer rolls onto its stand"
+     },
+     {
+      "at": "first",
+      "what": "the pit board drops in beside it"
+     },
+     {
+      "at": "raced",
+      "what": "the year chalks onto the pit board"
+     },
+     {
+      "at": "tiny",
+      "what": "the camera moves in on the little bike, its wheel spinning"
+     },
+     {
+      "at": "bike",
+      "what": "the bike's number plate punches"
+     },
+     {
+      "at": "horsepower",
+      "what": "the power figure writes onto the pit board"
+     },
+     {
+      "at": "for",
+      "what": "the drafting board's sketch glows brighter"
+     },
+     {
+      "at": "it",
+      "what": "the little racer's engine coughs, its head glowing"
+     },
+     {
+      "at": "on",
+      "what": "the racer's wheel starts to turn"
+     },
+     {
+      "at": "making",
+      "what": "the pit board shakes as the power figure arrives"
+     },
+     {
+      "at": "in",
+      "what": "the pit board rattles as the year lands"
+     }
+    ],
+    "things": [
+     "old-time paddock",
+     "small silver Ducati racer",
+     "pit board",
+     "drafting board with a desmo head sketch"
+    ],
+    "fig": {
+     "year": "{fact1}",
+     "hp": "{fact3}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "pop",
+     "at": "raced"
+    }
+   ]
+  },
+  {
+   "id": "redline",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "cut",
+   "say": "With both cams in charge, that little engine kept its valves in step all the way to {fact4} revs a minute.",
+   "events": {
+    "with": {
+     "word": "With"
+    },
+    "both": {
+     "word": "both"
+    },
+    "cams": {
+     "word": "cams"
+    },
+    "charge": {
+     "word": "charge"
+    },
+    "little": {
+     "word": "little"
+    },
+    "engine": {
+     "word": "engine"
+    },
+    "valves": {
+     "word": "valves"
+    },
+    "step": {
+     "word": "step"
+    },
+    "revs": {
+     "word": "revs"
+    },
+    "minute": {
+     "word": "minute"
+    },
+    "kept": {
+     "word": "kept"
+    },
+    "all": {
+     "word": "all"
+    },
+    "way": {
+     "word": "way"
+    }
+   },
+   "params": {
+    "component": "Redline",
+    "place": [
+     "the small silver racer strapped on a test dyno, a big tachometer over it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "valves",
+      "size": "close"
+     },
+     {
+      "at": "minute",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "with",
+      "what": "the dyno rollers start turning"
+     },
+     {
+      "at": "both",
+      "what": "the racer's head pulses cyan, then amber"
+     },
+     {
+      "at": "cams",
+      "what": "the pulses quicken"
+     },
+     {
+      "at": "charge",
+      "what": "the bike punches"
+     },
+     {
+      "at": "little",
+      "what": "the little engine shakes on the rollers"
+     },
+     {
+      "at": "engine",
+      "what": "its exhaust glows"
+     },
+     {
+      "at": "valves",
+      "what": "the camera pushes onto the head, pulsing in a steady beat"
+     },
+     {
+      "at": "kept",
+      "what": "a green ring of light appears round the head"
+     },
+     {
+      "at": "step",
+      "what": "the ring holds while the pulses keep time"
+     },
+     {
+      "at": "all",
+      "what": "the dyno rollers blur"
+     },
+     {
+      "at": "way",
+      "what": "the tachometer punches as its needle starts to climb"
+     },
+     {
+      "at": "revs",
+      "what": "the needle climbs, the figure counting up on the dial"
+     },
+     {
+      "at": "minute",
+      "what": "the camera pulls back to the bike and the dial"
+     }
+    ],
+    "things": [
+     "test dyno",
+     "small silver racer",
+     "glowing cylinder head",
+     "big tachometer"
+    ],
+    "fig": {
+     "rpm": "{fact4}"
+    },
+    "shows": "The racer runs on the dyno rollers while its head pulses cyan and amber in a steady beat, the opening and closing cams taking turns, as the tachometer climbs to the figure."
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "revs"
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "That's each valve shoved open and yanked shut about {open_years} times every second.",
+   "events": {
+    "each": {
+     "word": "each"
+    },
+    "valve": {
+     "word": "valve"
+    },
+    "shoved": {
+     "word": "shoved"
+    },
+    "open": {
+     "word": "open"
+    },
+    "yanked": {
+     "word": "yanked"
+    },
+    "shut": {
+     "word": "shut"
+    },
+    "times": {
+     "word": "times"
+    },
+    "every": {
+     "word": "every"
+    },
+    "second": {
+     "word": "second"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": [
+     "the desmo valve in slow motion under a single spotlight, a counter on a steel plate beside it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "yanked",
+      "size": "medium"
+     },
+     {
+      "at": "second",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "each",
+      "what": "one valve is singled out under the spotlight"
+     },
+     {
+      "at": "valve",
+      "what": "the valve punches"
+     },
+     {
+      "at": "shoved",
+      "what": "the top rocker shoves it down"
+     },
+     {
+      "at": "open",
+      "what": "a cyan flash at the open gap"
+     },
+     {
+      "at": "yanked",
+      "what": "the forked rocker yanks it up"
+     },
+     {
+      "at": "shut",
+      "what": "an amber flash at the seat"
+     },
+     {
+      "at": "times",
+      "what": "the counter on the steel plate counts up"
+     },
+     {
+      "at": "every",
+      "what": "the valve blurs as the cams spin up to speed"
+     },
+     {
+      "at": "second",
+      "what": "the camera pulls back to the whole head"
+     }
+    ],
+    "things": [
+     "desmo valve",
+     "two rockers",
+     "steel counter plate",
+     "spotlight"
+    ],
+    "fig": {
+     "opens": "{open_years}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "glass",
+     "at": "shut"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "Spring or second cam: which would you trust at full revs, on this Ducati?",
+   "events": {
+    "spring": {
+     "word": "Spring"
+    },
+    "second": {
+     "word": "second"
+    },
+    "cam": {
+     "word": "cam"
+    },
+    "which": {
+     "word": "which"
+    },
+    "trust": {
+     "word": "trust"
+    },
+    "full": {
+     "word": "full"
+    },
+    "revs": {
+     "word": "revs"
+    },
+    "ducati": {
+     "word": "Ducati"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": [
+     "back on the floodlit night track, the red Ducati coming round the corner"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "trust",
+      "size": "medium"
+     },
+     {
+      "at": "ducati",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "spring",
+      "what": "a coil spring fades out on the left"
+     },
+     {
+      "at": "second",
+      "what": "the two cams glow in the bike's engine"
+     },
+     {
+      "at": "cam",
+      "what": "the cams punch"
+     },
+     {
+      "at": "which",
+      "what": "the bike leans into the corner"
+     },
+     {
+      "at": "trust",
+      "what": "the camera glides toward the bike"
+     },
+     {
+      "at": "full",
+      "what": "the rear wheel spins up"
+     },
+     {
+      "at": "revs",
+      "what": "the engine glows brighter"
+     },
+     {
+      "at": "ducati",
+      "what": "the camera settles on the hook's opening framing"
+     }
+    ],
+    "things": [
+     "red Ducati superbike",
+     "night race track",
+     "coil spring",
+     "two-cam head"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "ducati"
+    }
+   ]
+  }
+ ]
+}

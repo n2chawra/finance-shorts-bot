@@ -1,0 +1,316 @@
+{
+  "id": "v-20261206-21",
+  "createdAt": "2026-12-06T18:05:23.179817+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "Why Ducati's engines shut their valves with a second cam instead of a spring: the desmodromic valve, from the 1956 125 GP Desmo",
+    "category": "motorcycles",
+    "reach": "global",
+    "feed_id": "2026-12-06-ducati-desmo-no-springs",
+    "facets": {
+      "visible": "motion",
+      "users": "few",
+      "scale": "vehicle",
+      "odd": true,
+      "era": "past",
+      "anglo": false
+    },
+    "oddity": "A valve yanked shut by a second cam, no spring in sight"
+  },
+  "title": "Inside Ducati's Desmo: The Valve Pulled Shut",
+  "description": "No valve springs in this Ducati engine. So what slams its valves shut?\nA 3D dive from a Ducati into its cylinder head: the valve, the cam that opens it, and the second cam and rocker that pull it shut, from Fabio Taglioni's 1956 125 GP Desmo.\nSources: Ducati.\nAnimations are simplified illustrations, not exact to scale.",
+  "hashtags": [
+    "#Shorts",
+    "#Ducati",
+    "#Desmo",
+    "#HowItWorks",
+    "#Engineering"
+  ],
+  "hookStyle": "conflict",
+  "cta": "Spring or second cam: which would you trust at full revs?",
+  "seed": 56123,
+  "style": {
+    "palette": "ember",
+    "genre": "circuit",
+    "key": "E",
+    "bpm": 72,
+    "look": {
+      "stage": "night",
+      "header": "strip",
+      "holder": "sign",
+      "entrance": "pop"
+    },
+    "voice": "am_michael",
+    "arms": {
+      "length": "45-60",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "28"
+    }
+  },
+  "voice": {
+    "name": "am_michael",
+    "base_speed": 1.0,
+    "cast": {
+      "narrator": "am_michael",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "This Ducati engine has no valve springs.",
+        "start": 0.4,
+        "seconds": 3.36,
+        "window": 3.93,
+        "fill": 0.855
+      },
+      {
+        "scene": "promise",
+        "text": "So what slams its valves shut thousands of times a minute? A second cam, right beside the first.",
+        "start": 4.23,
+        "seconds": 6.5,
+        "window": 7.0,
+        "fill": 0.929
+      },
+      {
+        "scene": "rockers",
+        "text": "The first cam pushes the valve open. The second swings a rocker that pulls it back shut.",
+        "start": 11.23,
+        "seconds": 5.66,
+        "window": 6.17,
+        "fill": 0.917
+      },
+      {
+        "scene": "spring",
+        "text": "Most engines just use a spring, which snaps the valve back once the cam lets go.",
+        "start": 17.4,
+        "seconds": 5.39,
+        "window": 5.87,
+        "fill": 0.918
+      },
+      {
+        "scene": "float",
+        "text": "But at very high revs, a spring can be too slow to follow the cam, and the valve hangs open.",
+        "start": 23.27,
+        "seconds": 6.49,
+        "window": 6.9,
+        "fill": 0.941
+      },
+      {
+        "scene": "history",
+        "text": "Fabio Taglioni designed it for Ducati's racers. It first raced in 1956, on a tiny bike making 19 horsepower.",
+        "start": 30.17,
+        "seconds": 9.73,
+        "window": 10.23,
+        "fill": 0.951
+      },
+      {
+        "scene": "redline",
+        "text": "With both cams in charge, that little engine kept its valves in step all the way to 13,000 revs a minute.",
+        "start": 40.4,
+        "seconds": 7.4,
+        "window": 7.97,
+        "fill": 0.928
+      },
+      {
+        "scene": "payoff",
+        "text": "That's each valve shoved open and yanked shut about 108 times every second.",
+        "start": 48.37,
+        "seconds": 5.48,
+        "window": 5.83,
+        "fill": 0.94
+      },
+      {
+        "scene": "loop",
+        "text": "Spring or second cam: which would you trust at full revs, on this Ducati?",
+        "start": 54.2,
+        "seconds": 4.96,
+        "window": 5.4,
+        "fill": 0.919
+      }
+    ]
+  },
+  "durationSec": 60,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.3,
+    "lufs": -14.5,
+    "music_under_voice_db": 26.2,
+    "sfx_under_voice_db": 13.5
+  },
+  "experiments": {
+    "tech-title-how-it-works": "on"
+  },
+  "heard": {
+    "hookVoice": "am_michael",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "10 figures computed from inputs; 10 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Facts 1956 / 124.6 cc / 19 hp at 13,000 rpm confirmed via Ducati's own heritage pages in search results (ducati.com ww/us/jp 125-gp-desmo; direct fetch 403); 1956 Swedish GP debut and Taglioni credit confirmed (Ducati, Wikipedia); 108/s = 13000/60/2 correct for a four-stroke; valve float stated as general engineering; disclaimer ends description. Notes: modern Ducati desmo heads carry a small return spring on the closing rocker (not a valve spring, hook still true); the 1956 Trialbero head had three camshafts (closing cams on the central shaft), so the redline/history pictures should not draw it as one shared two-lobe camshaft."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Directed and readable throughout: Ducati on the night track names the subject at 0 s, line 2 answers inside the cut-open head (second cam lit and labelled at 10 s), rockers open and pull the valve shut on their words, spring then float drawn as the valve lagging open, 1956/19 hp on the paddock pit board, dyno + tacho to 13,000, 108/s counter on the slow-motion valve, loop back to the same bike; length 60 s, layout/craft clean, disclaimer in description, figures from placeholders (108 = 13,000/60/2, four-stroke).",
+        "[minor] 0 s hook / thumbnail: the superbike is crude (blob tank and fairing, white rod across the front wheel) and stands upright rather than leaning through a corner; no Ducati mark on the bike (only a floating 'Ducati' label ~1 s), lesson 10 prefers its real mark",
+        "[minor] 30 s history: Fabio Taglioni is named but only a label on a drafting board shows; a photo head if a freely licensed Commons photo exists (lesson 10)",
+        "[minor] 5 s promise and 11-15 s rockers open on nearly the same cut-away composition (cam, rocker, valve, piston); 20 s spring and 25 s float likewise share one head; a different angle or shot size at each cut would separate them",
+        "[minor] thumbnail 'No springs?' never names Ducati; the 1956 head was a three-camshaft Trialbero but is drawn as one shared two-lobe camshaft (simplification, covered by the disclaimer)",
+        "fingerprint: 71d4d6264e7df942.6b5e7e55a1367410"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-06T17:08:49.347122+00:00",
+      "finishedAt": "2026-12-06T17:08:49.347122+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-06T17:09:15.155083+00:00",
+      "finishedAt": "2026-12-06T17:09:15.155083+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-06T17:12:33.290268+00:00",
+      "finishedAt": "2026-12-06T17:12:33.290268+00:00",
+      "notes": [
+        "beat 'history'.params.place[0] contains a typed number; use a placeholder: 'a 1950s racing paddock at dusk: a small silver Ducati racer on its stand, a wooden pit board beside it'"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-06T17:12:36.071001+00:00",
+      "finishedAt": "2026-12-06T17:12:36.071001+00:00",
+      "notes": [
+        "beat 'history'.params.things[0] contains a typed number; use a placeholder: '1950s paddock'"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-06T17:12:39.499142+00:00",
+      "finishedAt": "2026-12-06T17:12:39.499142+00:00",
+      "notes": [
+        "10 figures computed from inputs; 10 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-06T17:23:59.607889+00:00",
+      "finishedAt": "2026-12-06T17:28:59.522751+00:00",
+      "notes": [
+        "fingerprint: 996863151a243ff7.bb626e3656ca7b5e",
+        "2.2 s with nothing new on screen in beat 'history' (at most 1.8 s): add an action on the phrase being said there",
+        "2 of 13 stills are mostly empty background (at 30 s, 60 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: beat 'history' holds one shot size for 7.3 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: the first figure appears at 29.9 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-06T17:32:07.412498+00:00",
+      "finishedAt": "2026-12-06T17:32:07.412498+00:00",
+      "notes": [
+        "Facts 1956 / 124.6 cc / 19 hp at 13,000 rpm confirmed via Ducati's own heritage pages in search results (ducati.com ww/us/jp 125-gp-desmo; direct fetch 403); 1956 Swedish GP debut and Taglioni credit confirmed (Ducati, Wikipedia); 108/s = 13000/60/2 correct for a four-stroke; valve float stated as general engineering; disclaimer ends description. Notes: modern Ducati desmo heads carry a small return spring on the closing rocker (not a valve spring, hook still true); the 1956 Trialbero head had three camshafts (closing cams on the central shaft), so the redline/history pictures should not draw it as one shared two-lobe camshaft."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-06T17:31:00.621537+00:00",
+      "finishedAt": "2026-12-06T17:35:16.854173+00:00",
+      "notes": [
+        "fingerprint: a205c621f6ed74e4.4dcf1533728222a5",
+        "2 of 13 stills are mostly empty background (at 30 s, 55 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: the first figure appears at 29.9 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-06T17:37:03.280963+00:00",
+      "finishedAt": "2026-12-06T17:40:59.849040+00:00",
+      "notes": [
+        "fingerprint: 71d4d6264e7df942.6b5e7e55a1367410",
+        "60 s, ember/circuit (preview only)",
+        "note: the first figure appears at 29.9 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-06T17:42:38.257594+00:00",
+      "finishedAt": "2026-12-06T17:42:38.257594+00:00",
+      "notes": [
+        "Directed and readable throughout: Ducati on the night track names the subject at 0 s, line 2 answers inside the cut-open head (second cam lit and labelled at 10 s), rockers open and pull the valve shut on their words, spring then float drawn as the valve lagging open, 1956/19 hp on the paddock pit board, dyno + tacho to 13,000, 108/s counter on the slow-motion valve, loop back to the same bike; length 60 s, layout/craft clean, disclaimer in description, figures from placeholders (108 = 13,000/60/2, four-stroke).",
+        "[minor] 0 s hook / thumbnail: the superbike is crude (blob tank and fairing, white rod across the front wheel) and stands upright rather than leaning through a corner; no Ducati mark on the bike (only a floating 'Ducati' label ~1 s), lesson 10 prefers its real mark",
+        "[minor] 30 s history: Fabio Taglioni is named but only a label on a drafting board shows; a photo head if a freely licensed Commons photo exists (lesson 10)",
+        "[minor] 5 s promise and 11-15 s rockers open on nearly the same cut-away composition (cam, rocker, valve, piston); 20 s spring and 25 s float likewise share one head; a different angle or shot size at each cut would separate them",
+        "[minor] thumbnail 'No springs?' never names Ducati; the 1956 head was a three-camshaft Trialbero but is drawn as one shared two-lobe camshaft (simplification, covered by the disclaimer)",
+        "fingerprint: 71d4d6264e7df942.6b5e7e55a1367410"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-06T17:42:52.922944+00:00",
+      "finishedAt": "2026-12-06T18:05:15.462737+00:00",
+      "notes": [
+        "60 s, ember/circuit, peak -1.0 dB, mean -16.3 dB",
+        "note: the first figure appears at 29.9 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:05:23.180088+00:00",
+      "finishedAt": "2026-12-06T18:05:23.180088+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261206-21",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261206-21"
+  }
+}
