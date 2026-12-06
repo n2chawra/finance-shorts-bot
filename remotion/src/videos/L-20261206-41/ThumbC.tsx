@@ -3,7 +3,7 @@
 import React from "react";
 import type { ThumbProps } from "../../studio/thumb";
 import { DLookProvider, ThumbCamera } from "../../three/index";
-import { FireEngine, Flames, Ground, Houses, Plant, Railway, Roads, Shed, ShedSmoke, Trees } from "./world";
+import { Flames, Ground, Houses, Plant, Railway, Roads, Shed, ShedSmoke, Trees } from "./world";
 
 export default function ThumbC(_: ThumbProps) {
   return (
@@ -20,7 +20,6 @@ export default function ThumbC(_: ThumbProps) {
       <Plant f={60} />
       <Flames f={60} level={1.6} at={[[0, 7.2, -5], [0, 4.6, -7]]} scale={1.8} />
       <ShedSmoke f={60} kind="flare" />
-      <FireEngine at={[6.5, 0, -6]} f={0} />
       <directionalLight position={[-160, 14, 20]} intensity={0.7} color="#ff9a5a" castShadow />
       <ambientLight intensity={0.28} color="#8a8aa8" />
     </DLookProvider>
