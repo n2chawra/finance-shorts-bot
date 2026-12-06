@@ -68,6 +68,15 @@
    "why": "4 Dec scan: the size-comparison breakouts all run 11-27 s: Inspector Monkey 13 s (895K on 2.7K subs) and 20 s (267K), Map Duel 11 s (111K on 211), Mapsnap 17 s (592K on 2.8K), Geoventra 15-17 s (140K and 120K on 358), Drowsy Atlas 27 s (138K). Our size Shorts run 30-34 s and our worst viewed is one (Rajasthan vs Germany 41.8%). Only size topics: every-state fills keep their length (im-length-60 tests the other way on fills, so the two never touch the same Shorts)."
   },
   {
+   "id": "im-school-map-myth-hook",
+   "kind": "first-second",
+   "area": "hook",
+   "metric": "stayed",
+   "from": "research 2026-12-07",
+   "test": "the first spoken line contradicts a fact the viewer learnt from the school map, naming the place in its first two words ('केरल का नाम अब केरल नहीं', 'कन्याकुमारी सबसे दक्षिणी कोना नहीं'), against the champion's open question",
+   "why": "Our 21 Shorts with stayed data: the four whose first line overturns a school-map fact average 56.2% stayed (Kerala name 59.9%, coastline 55.4%, Greenland on the school map 55.0%, Kanyakumari 54.4%) against the channel's 49.9%; the three that open on an institution or a code average 38.4% (Vidhan Parishad 36.2%, Telangana TS to TG 39.0%, Andhra's capital 40.0%). Myth hooks run 1.54x median views (n=4), question hooks 1.02x (n=9). Low-medium confidence: n=4, and it overlaps im-claim-hook (running), so it should wait for that verdict; if claim-hook is kept, test this as its narrower form."
+  },
+  {
    "id": "im-medium-gets-a-label",
    "kind": "look",
    "area": "picture",
