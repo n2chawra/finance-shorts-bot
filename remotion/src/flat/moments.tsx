@@ -39,7 +39,7 @@ export const MOMENT_VERBS: Record<string, string[]> = {
   Collide: ["collid", "collision", "crash", "hit", "press", "ram", "smash", "slam", "crush", "push", "shov", "bump", "plough", "plow"],
   Squeeze: ["squeez", "shut", "clos", "pinch", "narrow", "shrink", "seal", "vanish", "disappear", "dry"],
   Rift: ["crack", "split", "rift", "tear", "tore", "torn", "open", "zipper", "zip", "rip", "separat", "apart", "divid", "break apart"],
-  Flood: ["flood", "fill", "pour", "drown", "sink", "submerg", "spill", "overflow", "inundat"],
+  Flood: ["flood", "fill", "pour", "drown", "sink", "submerg", "spill", "overflow", "inundat", "swallow"],
   Enclose: ["enclos", "inland", "trapp", "landlock", "surround", "cut off"],
   DropOn: ["drop", "overlay", "lay ", "laid", "fits", "true size"],
   RouteBreak: ["break", "gap", "stops", "ends", "dead end", "blocked"],

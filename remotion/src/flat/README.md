@@ -66,7 +66,7 @@ Natural Earth country outlines (public domain, `world-atlas`) drawn in the house
 
 | Piece | What it draws |
 |---|---|
-| `WorldMap` | the map: `fit` (country names to frame) or `center` + `scale`; `kind` "world" (Natural Earth projection) or "flat" (Mercator, a region); `colors` ({ Chile: { fill, k } }, `k` fades a recolour in on a word; `draw` outlines it, `paint` brushes the colour in, `lift` raises it; `trace` (0 → 1) runs a bright line with a glowing head round its border until it closes, `traceColor` sets it; `flag: "<name>"` puts the whole flag, true to its 3:2 shape, inside the country as big as fits, over its colour, kept in frame; a flag the table lacks: just `fill`); `hide` (a disputed region a video can't show); `lon0` the central meridian (a map centred across the date line keeps Russia and Alaska whole; v-20261127-12) |
+| `WorldMap` | the map: `fit` (country names to frame) or `center` + `scale`; `kind` "world" (Natural Earth projection), "flat" (Mercator, a region) or "globe" (the Earth as a lit ball in space; the face toward the camera is `center` [lon, lat] plus `lon0`, `scale` its radius: **the Earth spinning, slowing or stopping is this globe turned by moving `lon0` with `m.t`**, never a flat map panned sideways; owner, 2026-12-06); `colors` ({ Chile: { fill, k } }, `k` fades a recolour in on a word; `draw` outlines it, `paint` brushes the colour in, `lift` raises it; `trace` (0 → 1) runs a bright line with a glowing head round its border until it closes, `traceColor` sets it; `flag: "<name>"` puts the whole flag, true to its 3:2 shape, inside the country as big as fits, over its colour, kept in frame; a flag the table lacks: just `fill`); `hide` (a disputed region a video can't show); `lon0` the central meridian (a map centred across the date line keeps Russia and Alaska whole; v-20261127-12) |
 | `FlagArt` (`flags.tsx`) | a country's flag in a box (Kiribati added for v-20261203-12, Papua New Guinea and Morocco added for v-20261202-12, Kuwait added for v-20261201-11, Libya and Algeria for v-20261203-14, Liechtenstein, Uzbekistan, Kazakhstan, Kyrgyzstan, Tajikistan and Mongolia added for v-20261129-11, Laos and Cambodia for v-20261129-12, Slovenia for v-20261129-13, South Africa and Lesotho added for v-20261124-11, Panama for v-20261124-12, Ethiopia, Somalia, Kenya and Tanzania for v-20261125-12, Nepal, Bhutan and Myanmar for v-20261125-62) (`name`, `x`, `y`, `w`, `h`): stripes, crosses, discs, stars, simplified; `cover` fills a country's box at 3:2; `hasFlag(name)`, `FLAG_NAMES` (a planted flag, a sign; `FlagSheet` in Root shows them all) |
 | `WorldMap kind="arctic"` | the north-pole twin of `kind="polar"`: azimuthal equal-area looking down on the North Pole, `lon0` pointing down; Canada and Europe on one true-area map (v-20261207-12; the `European Union` flag was added for it too) |
 | `MapLabel` | a place name at [lon, lat] with an ink halo |
@@ -85,7 +85,7 @@ Natural Earth country outlines (public domain, `world-atlas`) drawn in the house
 
 Country names are Natural Earth's ("Chile", "Gambia", "Bosnia and Herz."). Borders are as controlled; a
 video about a disputed border follows that country's official map or uses `hide`. `MapSheet` (Root) is a
-test reel: `npx remotion still src/index.ts MapSheet out.png --frame=105` (`--frame=320` for `MapWater`).
+test reel: `npx remotion still src/index.ts MapSheet out.png --frame=105` (`--frame=320` for `MapWater`, `--frame=400` for the globe).
 
 ## `cast.tsx`
 
