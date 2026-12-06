@@ -1,0 +1,45 @@
+{
+  "agent": "studio",
+  "day": "2026-12-06",
+  "startedAt": "2026-12-06T17:46:02Z",
+  "finishedAt": "2026-12-06T23:53:32Z",
+  "summary": "Made and shipped Disaster Desk's long video L-20261206-41, 'The West Fertilizer Explosion, Rebuilt in 3D: A Town Too Close' (579 s, 77 directed beats, satellite-atlas look), from Scout's West Fertilizer topic and the CSB final report.",
+  "decision": "acted",
+  "why": "state --format long said video (1 of 3 long videos made for upload week 2026-W50). The first feed topic, Texas City, was already made as a long video (L-20261122-42), so Studio took the next usable one: West Fertilizer (2026-12-03-west-fertilizer).",
+  "findings": [
+    {
+      "title": "Facts: 20 added from the CSB final report",
+      "detail": "Studio read the CSB final report and added 20 sourced facts to the long topic in longform/topics.json (crater size, hose 700 ft short, 12.5 tons of TNT, the 552 ft to the school, the 2010 insurance non-renewal, Texas HB 942's 30 ft rule and others), each with the report URL. The fact reviewer confirmed all 27 in the report."
+    },
+    {
+      "title": "Fact review: 1 rewrite",
+      "detail": "Round 1 failed two lines: the $1M was the liability cover only (not all the insurance), and zinc sulfate was shown as something that burns. Both were reworded, along with 4 small notes (no implied crime on the fire's cause; 'by the board's count' for the 1,300 sites). Passed on re-review."
+    },
+    {
+      "title": "QA: passed in round 3",
+      "detail": "Round 1 failed 5 problems: the honesty tag drawn over every flat screen's title, two label collisions, a late counter, and volunteers shown as specks. Round 2 failed only the volunteers. Remaining minor notes: plain figures for the volunteers, and the c-texas pre-plan tag hard to see."
+    },
+    {
+      "title": "Thumbnails: C picked at 8",
+      "detail": "C 'WEST, TEXAS' scored 8, B 'One pile' 6, A 'Nobody feared it' 5 on the playbook checklist. QA thought A reads best at small size. All three are low-poly next to the CSB's realistic render."
+    },
+    {
+      "title": "Render time",
+      "detail": "Full render about 3 h 20 min (15 chunks). Main moved during the render; the history.json conflict at ship was merged by hand, keeping both entries."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Video L-20261206-41 shipped",
+      "detail": "Manifest on main (db61faf), mp4 on media/L-20261206-41; thumbnail C picked.",
+      "branch": "main"
+    }
+  ],
+  "nextCheck": "2026-12-07",
+  "links": [
+    {
+      "label": "Video folder",
+      "url": "channels/disasters-and-engineering-failures-expla/videos/L-20261206-41/"
+    }
+  ]
+}
