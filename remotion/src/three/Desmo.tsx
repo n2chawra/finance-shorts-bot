@@ -377,16 +377,16 @@ export const Superbike: React.FC<Group & { spin?: number; lean?: number; see?: n
           </mesh>
         </group>
         {/* tank, seat, tail, fairing, screen */}
-        <mesh position={[0.2, 1.78, 0]} scale={[1, 0.55, 0.7]} material={body} castShadow>
+        <mesh position={[0.2, 1.62, 0]} scale={[1, 0.55, 0.7]} material={body} castShadow>
           <sphereGeometry args={[0.5, 28, 18]} />
         </mesh>
         <mesh position={[-0.65, 1.66, 0]} material={xr ? body : mat("rubber", "#141418")}>
           <boxGeometry args={[0.7, 0.1, 0.32]} />
         </mesh>
-        <mesh position={[-1.15, 1.75, 0]} rotation-z={0.25} scale={[1, 0.35, 0.4]} material={body}>
+        <mesh position={[-1.1, 1.66, 0]} rotation-z={0.25} scale={[1, 0.35, 0.4]} material={body}>
           <sphereGeometry args={[0.42, 24, 14]} />
         </mesh>
-        <mesh position={[1.05, 1.45, 0]} rotation-z={-0.5} scale={[0.6, 1, 0.55]} material={body} castShadow>
+        <mesh position={[1.0, 1.4, 0]} rotation-z={-0.5} scale={[0.6, 1, 0.55]} material={body} castShadow>
           <sphereGeometry args={[0.45, 24, 16]} />
         </mesh>
         <mesh position={[0.95, 1.95, 0]} rotation-z={-0.9} material={mat("glass")}>
