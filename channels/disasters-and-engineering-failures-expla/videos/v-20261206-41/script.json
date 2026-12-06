@@ -1,0 +1,786 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 24388,
+ "story": "promo_failure_moment",
+ "shape": "the-peeled-seam",
+ "currency": "USD",
+ "style": {
+  "recipe": "night-grid",
+  "palette": "sky",
+  "genre": "undertow",
+  "key": "G",
+  "bpm": 54
+ },
+ "arms": {
+  "length": "30-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "Unseen glue, or checks on the wrong seam: which failed first? Comment",
+ "feed_id": "2026-12-06-aloha-243-crack-at-boarding",
+ "facts": [
+  {
+   "label": "Length of upper fuselage section that tore away, feet",
+   "value": 18,
+   "unit": "count",
+   "as_of": "2026-12-06",
+   "source": "FAA Lessons Learned",
+   "url": "https://www.faa.gov/lessons_learned/transport_airplane/accidents/N73711",
+   "fixed": true
+  },
+  {
+   "label": "Flight cycles the airplane had flown",
+   "value": 89680,
+   "unit": "count",
+   "as_of": "2026-12-06",
+   "source": "FAA Lessons Learned",
+   "url": "https://www.faa.gov/lessons_learned/transport_airplane/accidents/N73711",
+   "fixed": true
+  },
+  {
+   "label": "Flight hours the airplane had flown",
+   "value": 35496,
+   "unit": "count",
+   "as_of": "2026-12-06",
+   "source": "FAA Lessons Learned",
+   "url": "https://www.faa.gov/lessons_learned/transport_airplane/accidents/N73711",
+   "fixed": true
+  },
+  {
+   "label": "Altitude when the section tore away, feet",
+   "value": 24000,
+   "unit": "count",
+   "as_of": "2026-12-06",
+   "source": "FAA Lessons Learned",
+   "url": "https://www.faa.gov/lessons_learned/transport_airplane/accidents/N73711",
+   "fixed": true
+  },
+  {
+   "label": "People on board",
+   "value": 95,
+   "unit": "count",
+   "as_of": "2026-12-06",
+   "source": "FAA Lessons Learned",
+   "url": "https://www.faa.gov/lessons_learned/transport_airplane/accidents/N73711",
+   "fixed": true
+  },
+  {
+   "label": "Fatalities",
+   "value": 1,
+   "unit": "count",
+   "as_of": "2026-12-06",
+   "source": "FAA Lessons Learned",
+   "url": "https://www.faa.gov/lessons_learned/transport_airplane/accidents/N73711",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "narrator": "bm_lewis",
+ "studied_skip": "the channel has no study rules yet",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "tear",
+  "sec": 5.4,
+  "words": "The roof *came off*",
+  "tag": "Aloha Airlines",
+  "angle": "question",
+  "pattern": "the niche's covers on this story show the Boeing with its open roof over the sea with a few bold words; ours shows our 3D Boeing at the moment its red seam blows open",
+  "references": [
+   {
+    "id": "YYa7Fq5Ec6c",
+    "views": 12732340,
+    "what": "the Boeing with its roof torn open in flight"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "How did an Aloha Airlines jet lose its roof?",
+   "events": {
+    "How": {
+     "word": "How"
+    },
+    "Aloha": {
+     "word": "Aloha"
+    },
+    "roof": {
+     "word": "roof"
+    }
+   },
+   "params": {
+    "component": "Sky",
+    "mode": "hook",
+    "place": "high over the Pacific between the Hawaiian islands, the Aloha Boeing jet cruising above the clouds, the seam along its upper fuselage amber",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "roof",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "How",
+      "what": "medium on the upper fuselage of the Boeing over the sea, the rivet row of its seam already glowing amber above the clouds, the date-place caption, the reconstruction tag and the altimeter plate with the altitude"
+     },
+     {
+      "at": "Aloha",
+      "what": "push in on the jet, ALOHA AIRLINES types on"
+     },
+     {
+      "at": "roof",
+      "what": "close on the upper fuselage: a row of rivets along a seam glowing amber, the altimeter plate punches"
+     }
+    ],
+    "things": [
+     "Boeing jet",
+     "upper fuselage seam",
+     "rivet rows",
+     "cloud deck",
+     "Pacific Ocean",
+     "altimeter plate",
+     "date caption"
+    ],
+    "fig": {
+     "alt": "{fact4}"
+    }
+   }
+  },
+  {
+   "id": "tear",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "{fact1} feet of its upper skin tore away, and the cabin sat open to the sky.",
+   "events": {
+    "upper": {
+     "word": "upper"
+    },
+    "tore": {
+     "word": "tore"
+    },
+    "cabin": {
+     "word": "cabin"
+    },
+    "sky": {
+     "word": "sky"
+    }
+   },
+   "params": {
+    "component": "Sky",
+    "mode": "tear",
+    "place": "on top of the Boeing's fuselage at cruise as the skin peels off behind the cockpit, the rows of seats open to the sky",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "tore",
+      "size": "close"
+     },
+     {
+      "at": "cabin",
+      "size": "medium"
+     },
+     {
+      "at": "sky",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "upper",
+      "what": "the amber seam splits along its rivets"
+     },
+     {
+      "at": "tore",
+      "what": "the skin panel peels up and whips away behind the jet, metal flakes and sparks, a length bracket shows the figure"
+     },
+     {
+      "at": "cabin",
+      "what": "the open cabin: rows of seats under the open sky"
+     },
+     {
+      "at": "sky",
+      "what": "pull back: the jet flies on with the gap in its roof"
+     }
+    ],
+    "things": [
+     "Boeing fuselage",
+     "peeling skin panel",
+     "open cabin",
+     "rows of seats",
+     "length bracket",
+     "metal debris"
+    ],
+    "fig": {
+     "len": "{fact1}"
+    }
+   }
+  },
+  {
+   "id": "joint",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Its skin overlapped at seams, held by glue and rivets.",
+   "events": {
+    "Its": {
+     "word": "Its"
+    },
+    "overlapped": {
+     "word": "overlapped"
+    },
+    "glue": {
+     "word": "glue"
+    },
+    "rivets": {
+     "word": "rivets"
+    }
+   },
+   "params": {
+    "component": "Seam",
+    "mode": "joint",
+    "place": "a cut-open drawing of one lap joint in the fuselage skin: two aluminium panels overlapping, the glue layer between them, the rivets through both",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "glue",
+      "size": "close"
+     },
+     {
+      "at": "rivets",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Its",
+      "what": "the upper skin panel slides in from the left"
+     },
+     {
+      "at": "overlapped",
+      "what": "the lower panel slides under it so the two overlap, LAP JOINT types on"
+     },
+     {
+      "at": "glue",
+      "what": "a yellow glue layer spreads between them, GLUE types on"
+     },
+     {
+      "at": "rivets",
+      "what": "rivets punch down through both panels one by one, RIVETS types on"
+     }
+    ],
+    "things": [
+     "skin panels",
+     "lap joint",
+     "glue layer",
+     "rivets",
+     "fuselage frame"
+    ],
+    "shows": "two skin panels slide together and overlap, a yellow glue layer spreads between them, and rivets punch through both one after another to hold the seam"
+   }
+  },
+  {
+   "id": "glue",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "But on this jet, the glue had let go.",
+   "events": {
+    "But": {
+     "word": "But"
+    },
+    "glue": {
+     "word": "glue"
+    },
+    "go": {
+     "word": "go"
+    }
+   },
+   "params": {
+    "component": "Seam",
+    "mode": "glue",
+    "place": "the same lap joint in cutaway, close on the glue layer between the two panels",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "glue",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "But",
+      "what": "the joint again, the glue layer in place"
+     },
+     {
+      "at": "glue",
+      "what": "the glue layer cracks and peels away, a gap opens between the panels"
+     },
+     {
+      "at": "go",
+      "what": "GLUE GONE stamps on"
+     }
+    ],
+    "things": [
+     "lap joint",
+     "peeling glue",
+     "gap between panels"
+    ],
+    "shows": "the yellow glue between the two panels cracks and peels away, and a dark gap opens between them"
+   }
+  },
+  {
+   "id": "pump",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "It flew {fact2} flights, each one pumping the cabin up like a balloon.",
+   "events": {
+    "flew": {
+     "word": "flew"
+    },
+    "flights": {
+     "word": "flights"
+    },
+    "pumping": {
+     "word": "pumping"
+    },
+    "balloon": {
+     "word": "balloon"
+    }
+   },
+   "params": {
+    "component": "Seam",
+    "mode": "pump",
+    "place": "the whole fuselage drawn as a ring in cross-section, a flight counter on the cabin wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "flights",
+      "size": "medium"
+     },
+     {
+      "at": "balloon",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "flew",
+      "what": "the fuselage ring with the cabin inside, the flight counter starts"
+     },
+     {
+      "at": "flights",
+      "what": "the flight counter lands on the figure"
+     },
+     {
+      "at": "pumping",
+      "what": "the fuselage ring swells outward with pressure arrows, then shrinks back"
+     },
+     {
+      "at": "balloon",
+      "what": "wide: the ring breathes in and out with each flight, the unglued seam at the top flexing"
+     }
+    ],
+    "things": [
+     "fuselage ring",
+     "flight counter",
+     "pressure arrows",
+     "seam at the top"
+    ],
+    "fig": {
+     "flights": "{fact2}"
+    },
+    "shows": "the fuselage ring swells out under pressure arrows and shrinks back again and again, the unglued seam at its top flexing each time"
+   }
+  },
+  {
+   "id": "crack",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Every pump pushed tiny cracks further, from rivet to rivet.",
+   "events": {
+    "Every": {
+     "word": "Every"
+    },
+    "pushed": {
+     "word": "pushed"
+    },
+    "cracks": {
+     "word": "cracks"
+    },
+    "rivet": {
+     "word": "rivet",
+     "nth": 2
+    }
+   },
+   "params": {
+    "component": "Seam",
+    "mode": "crack",
+    "place": "close along the row of rivets in the upper seam, hairline cracks growing out from each rivet hole",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "cracks",
+      "size": "extreme"
+     },
+     {
+      "at": "rivet",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Every",
+      "what": "the seam flexes with a pressure pulse"
+     },
+     {
+      "at": "pushed",
+      "what": "a crack grows from the first rivet hole"
+     },
+     {
+      "at": "cracks",
+      "what": "close: hairline cracks reach out from every hole, red"
+     },
+     {
+      "at": "rivet",
+      "what": "the cracks link from one rivet to the next along the row"
+     }
+    ],
+    "things": [
+     "rivet row",
+     "rivet holes",
+     "hairline cracks",
+     "skin panel"
+    ],
+    "shows": "each pressure pulse flexes the seam and red hairline cracks grow out of the rivet holes until they link from one rivet to the next"
+   }
+  },
+  {
+   "id": "check",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "Why did nobody catch it? The required checks looked at a different seam.",
+   "events": {
+    "Why": {
+     "word": "Why"
+    },
+    "catch": {
+     "word": "catch"
+    },
+    "required": {
+     "word": "required"
+    },
+    "checks": {
+     "word": "checks"
+    },
+    "different": {
+     "word": "different"
+    }
+   },
+   "params": {
+    "component": "Hangar",
+    "mode": "check",
+    "place": "a maintenance hangar at night, the Boeing's side drawn big with its seam lines, an inspector on a lift shining a torch",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "catch",
+      "size": "medium"
+     },
+     {
+      "at": "checks",
+      "size": "medium"
+     },
+     {
+      "at": "different",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Why",
+      "what": "the Boeing in the hangar, an inspector rides the lift up"
+     },
+     {
+      "at": "catch",
+      "what": "the inspector shines a torch along the fuselage"
+     },
+     {
+      "at": "required",
+      "what": "the safety order page slides in, its line highlighted"
+     },
+     {
+      "at": "checks",
+      "what": "the torch beam lands on a seam near the top of the fuselage, it lights green, CHECKED types on"
+     },
+     {
+      "at": "different",
+      "what": "close: a seam lower down the side stays dark with its cracks, NOT CHECKED stamps on in red"
+     }
+    ],
+    "things": [
+     "hangar",
+     "Boeing side",
+     "seam lines",
+     "inspector on lift",
+     "torch beam",
+     "safety order page"
+    ],
+    "shows": "the inspector's torch beam sweeps along a seam near the top and it lights green, while a seam lower down the side, the cracked one, stays dark"
+   }
+  },
+  {
+   "id": "fail",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "At cruise, the cracks joined, and the pressure blew the panel off. {fact6} flight attendant was lost.",
+   "events": {
+    "cruise": {
+     "word": "cruise"
+    },
+    "joined": {
+     "word": "joined"
+    },
+    "pressure": {
+     "word": "pressure"
+    },
+    "blew": {
+     "word": "blew"
+    },
+    "flight": {
+     "word": "flight"
+    },
+    "lost": {
+     "word": "lost"
+    }
+   },
+   "params": {
+    "component": "Sky",
+    "mode": "fail",
+    "place": "on the Boeing's upper fuselage at cruise in cutaway, the cracked seam over the cabin, then far behind the jet",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "joined",
+      "size": "close"
+     },
+     {
+      "at": "blew",
+      "size": "close"
+     },
+     {
+      "at": "flight",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "cruise",
+      "what": "silence: the jet at cruise, the seam red"
+     },
+     {
+      "at": "joined",
+      "what": "the cracks run together along the whole seam"
+     },
+     {
+      "at": "pressure",
+      "what": "pressure arrows push out from inside the cabin"
+     },
+     {
+      "at": "blew",
+      "what": "the panel blows off, a sub-boom, debris and sparks"
+     },
+     {
+      "at": "flight",
+      "what": "far wide: the jet flies on with its roof open, the toll on a plate"
+     },
+     {
+      "at": "lost",
+      "what": "the plate punches"
+     }
+    ],
+    "things": [
+     "Boeing fuselage",
+     "red seam",
+     "pressure arrows",
+     "torn skin",
+     "debris",
+     "toll plate"
+    ],
+    "fig": {
+     "toll": "{fact6}"
+    },
+    "shows": "the red cracks run together along the seam, arrows of cabin pressure push out from inside, and the whole panel blows off and tumbles away"
+   },
+   "sfx": [
+    {
+     "kind": "subboom",
+     "at": "blew"
+    }
+   ]
+  },
+  {
+   "id": "stairs",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "Before take-off, a passenger saw a crack in that seam as she boarded.",
+   "events": {
+    "Before": {
+     "word": "Before"
+    },
+    "passenger": {
+     "word": "passenger"
+    },
+    "crack": {
+     "word": "crack"
+    },
+    "seam": {
+     "word": "seam"
+    },
+    "boarded": {
+     "word": "boarded"
+    }
+   },
+   "params": {
+    "component": "Stairs",
+    "mode": "payoff",
+    "place": "the boarding stairs at the Boeing's front door on the ramp at Hilo in the morning, passengers climbing",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "passenger",
+      "size": "medium"
+     },
+     {
+      "at": "crack",
+      "size": "close"
+     },
+     {
+      "at": "boarded",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Before",
+      "what": "the jet on the ramp, passengers climbing the stairs"
+     },
+     {
+      "at": "passenger",
+      "what": "one passenger on the stairs looks up"
+     },
+     {
+      "at": "crack",
+      "what": "close: a crack along the seam above the door, a ring draws round it"
+     },
+     {
+      "at": "seam",
+      "what": "SAME SEAM types on"
+     },
+     {
+      "at": "boarded",
+      "what": "she steps inside the door"
+     }
+    ],
+    "things": [
+     "boarding stairs",
+     "Boeing front door",
+     "passengers",
+     "crack in the seam",
+     "ramp"
+    ]
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "And the jet climbed to cruise.",
+   "events": {
+    "jet": {
+     "word": "jet"
+    },
+    "climbed": {
+     "word": "climbed"
+    },
+    "cruise": {
+     "word": "cruise"
+    }
+   },
+   "params": {
+    "component": "Sky",
+    "mode": "loop",
+    "place": "the Aloha Boeing climbing away over the Pacific to cruise, as in the first frame",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "cruise",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "jet",
+      "what": "the Boeing climbs out over the sea, roof whole"
+     },
+     {
+      "at": "climbed",
+      "what": "the jet climbs higher, the clouds falling away below"
+     },
+     {
+      "at": "cruise",
+      "what": "the jet levels above the clouds as in the first frame"
+     }
+    ],
+    "things": [
+     "Boeing jet",
+     "Pacific Ocean",
+     "cloud deck"
+    ]
+   }
+  }
+ ]
+}
