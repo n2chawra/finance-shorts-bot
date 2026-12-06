@@ -187,8 +187,8 @@ const StudioWall: React.FC<{ tint: string; f: number }> = ({ tint, f }) => (
       const h = 9 + 8 * rnd("wallh", i);
       return (
         <group key={i} position={[Math.cos(a) * r, h / 2 - 1, Math.sin(a) * r]} rotation-y={-a - Math.PI / 2}>
-          <mesh material={glow(i % 3 ? "#9fb8e0" : "#ffcf9a", 0.16 + 0.1 * rnd("wallo", i))}><planeGeometry args={[1.6 + 1.6 * rnd("wallw", i), h]} /></mesh>
-          <mesh position={[0, 0, -0.05]} material={mat("clay", tint)}><planeGeometry args={[4.2, h + 2]} /></mesh>
+          <mesh material={glow(i % 3 ? "#9fb8e0" : "#ffcf9a", q(0.07 + 0.06 * rnd("wallo", i), 50))}><planeGeometry args={[0.5 + 0.9 * rnd("wallw", i), h]} /></mesh>
+          <mesh position={[0, 0, -0.05]} material={mat("glossy", "#07090e")}><planeGeometry args={[4.2, h + 2]} /></mesh>
         </group>
       );
     })}

@@ -8,7 +8,7 @@ import React from "react";
 import type { SceneProps } from "../../scenes/kit";
 import { glow, mat, RACK, ServerRack, TECH, type V3 } from "../../three/index";
 import { GREEN, HeroRack, RACK_H, trayY } from "./chip";
-import { Beam, FloorGrid, grainTexture, NIGHT, q, Ripples, Hit, Shot, useBeat, Words, type Anchor } from "./kit";
+import { Beam, BoardFloor, FloorGrid, NIGHT, q, Ripples, Hit, Shot, useBeat, Words, type Anchor } from "./kit";
 
 const ROWS = 9; // racks along each side of the aisle
 const LINE = [-3, -2, -1, 1, 2, 3, 4]; // the extra racks beside ours, beyond the rack
@@ -49,10 +49,10 @@ const Hall: React.FC<SceneProps> = (p) => {
   // the grid of tiny lights on the pulled-out tray: thousands of sums at once
   const grid = hot("grid"), sums = hot("sums");
   return (
-    <Shot p={p} b={b} anchors={anchors} seed="hall" wall={false} backdrop={NIGHT} floor="reflect" bloom={1.15} light={0.9}
+    <Shot p={p} b={b} anchors={anchors} seed="hall" wall={false} backdrop={NIGHT} floor={false} bloom={1.15} light={0.9}
       dust={{ c: [0, 4, -8], r0: 6, r1: 22, size: 0.08, color: "#9cc4ff" }} fog={{ color: "#03050c", near: 18, far: 70 }}>
       {/* floor tiles and the ceiling's light strips */}
-      <mesh rotation-x={-Math.PI / 2} position={[0, 0.002, -20]}><planeGeometry args={[60, 90]} /><meshStandardMaterial map={grainTexture("hallfloor", "#10141c", 30, 9000, "rgba(140,170,220,0.25)", 1024, 1024, 0.5, 1.2, 10)} roughness={0.6} transparent opacity={0.7} /></mesh>
+      <group position={[0, 0, -20]}><BoardFloor seed="hall" tint="#141a24" y={0.0} size={90} rep={14} /></group>
       <FloorGrid x0={-14} x1={14} z0={-60} z1={10} y={0.01} step={1.2} color="#26324a" o={0.5} />
       {Array.from({ length: 12 }, (_, i) => (
         <mesh key={i} position={[0, 11, 4 - i * 5.5]} material={glow("#bcd6ff", q(lights * (i * 0.08 < lights + 0.1 ? 0.55 : 0.1), 10))}><boxGeometry args={[1.2, 0.06, 3.2]} /></mesh>
