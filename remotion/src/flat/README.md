@@ -165,3 +165,14 @@ A map line that says what happens to land or sea draws that event: `Join`, `Coll
 lists the spoken stems each serves; `renderer/life.py` reads it, and `generator.run lint` fails a new map beat whose
 line says one of them but draws a stand-in (a glow, a recolour, a label, a circle, a stamp). A piece you add to the
 kit gets the same life: an entrance with weight, a reaction on `hit`, idle life, an exit on `out`.
+
+## `space.tsx` (spacecraft, 2026-12-07, v-20261207-11)
+
+| Piece | What it draws |
+|---|---|
+| `Spacecraft` | a cargo capsule (cone, heat shield, panel stub) nose along `angle`; `burn` 0..1 grows a flickering plasma trail (`trail` lengths) |
+| `SpaceStation` | the space station from above: truss, four pairs of solar wings that glint, modules; `heat` 0..1 reddens it with a re-entry trail; `crew` two waving figures |
+| `Wreck` | a sunken `capsule`, `module` or `panel` on the sea floor, tinted by `depth`, settling in as `k` goes 0 → 1 |
+| `Bubbles` | bubbles rising from a point on the story clock |
+| `Splash` | a splash crown and foam rings as `p` goes 0 → 1 |
+| `Submarine` | a small submarine surfacing (`k`), its hatch opening (`hatch`) |
