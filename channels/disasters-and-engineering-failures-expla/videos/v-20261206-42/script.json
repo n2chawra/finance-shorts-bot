@@ -1,0 +1,687 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 39806,
+ "story": "promo_how_it_works",
+ "shape": "the-hidden-ring",
+ "currency": "USD",
+ "style": {
+  "recipe": "blueprint",
+  "palette": "ember",
+  "genre": "brace",
+  "key": "A",
+  "bpm": 68
+ },
+ "arms": {
+  "length": "30-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "secret",
+ "cta": "The rubber ring, or a crack nobody could see: which should have been caught? Comment",
+ "feed_id": "2026-12-06-eschede-rubber-wheel",
+ "facts": [
+  {
+   "label": "Speed when the train derailed, km per hour",
+   "value": 200,
+   "unit": "count",
+   "as_of": "2026-12-06",
+   "source": "NTNU ICE pages",
+   "url": "https://ystenes.folk.ntnu.no/div/bilder/sidesp/eschede/eschede.html",
+   "fixed": true
+  },
+  {
+   "label": "Distance the train ran after the tyre broke, km",
+   "value": 6,
+   "unit": "km",
+   "as_of": "2026-12-06",
+   "source": "NTNU ICE pages",
+   "url": "https://ystenes.folk.ntnu.no/div/bilder/sidesp/eschede/eschede.html",
+   "fixed": true
+  },
+  {
+   "label": "Distance before the bridge where the tyre caught the switch, m",
+   "value": 200,
+   "unit": "m",
+   "as_of": "2026-12-06",
+   "source": "NTNU ICE pages",
+   "url": "https://ystenes.folk.ntnu.no/div/bilder/sidesp/eschede/eschede.html",
+   "fixed": true
+  },
+  {
+   "label": "Speed the Bochum 84 wheel was designed for, km per hour",
+   "value": 284,
+   "unit": "count",
+   "as_of": "2026-12-06",
+   "source": "NTNU ICE pages",
+   "url": "https://ystenes.folk.ntnu.no/div/bilder/sidesp/eschede/eschede.html",
+   "fixed": true
+  },
+  {
+   "label": "New minimum wheel diameter after the accident, mm",
+   "value": 890,
+   "unit": "count",
+   "as_of": "2026-12-06",
+   "source": "NTNU ICE pages",
+   "url": "https://ystenes.folk.ntnu.no/div/bilder/sidesp/eschede/eschede.html",
+   "fixed": true
+  },
+  {
+   "label": "Old minimum wheel diameter, mm",
+   "value": 854,
+   "unit": "count",
+   "as_of": "2026-12-06",
+   "source": "NTNU ICE pages",
+   "url": "https://ystenes.folk.ntnu.no/div/bilder/sidesp/eschede/eschede.html",
+   "fixed": true
+  },
+  {
+   "label": "People killed",
+   "value": 101,
+   "unit": "count",
+   "as_of": "2026-12-06",
+   "source": "Deutsche Welle via Daily News Egypt",
+   "url": "https://www.dailynewsegypt.com/?p=661421",
+   "fixed": true,
+   "added_by": "fact_review v-20261206-42"
+  }
+ ],
+ "maths": [],
+ "narrator": "bm_lewis",
+ "studied_skip": "the channel has no study rules yet",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "tyre",
+  "sec": 3.4,
+  "words": "Rubber in the *wheels*",
+  "tag": "Eschede",
+  "angle": "question",
+  "pattern": "the niche's covers on this story show the wrecked coaches at the bridge with a few bold words; ours shows our 3D express at the switch with the broken tyre glowing red and the bridge ahead",
+  "references": [
+   {
+    "id": "ca2kOgIZYlc",
+    "views": 2613430,
+    "what": "the ICE wreck at the bridge"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Germany's ICE had rubber inside its wheels.",
+   "events": {
+    "Germany's": {
+     "word": "Germany's"
+    },
+    "ICE": {
+     "word": "ICE"
+    },
+    "rubber": {
+     "word": "rubber"
+    },
+    "wheels": {
+     "word": "wheels"
+    }
+   },
+   "params": {
+    "component": "Rail",
+    "mode": "hook",
+    "place": "beside the line in the north German countryside on a June morning, the white ICE express racing past, low by its wheels",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "ICE",
+      "size": "medium"
+     },
+     {
+      "at": "wheels",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Germany's",
+      "what": "the ICE races past through green fields, the date-place caption, the reconstruction tag and the speed plate"
+     },
+     {
+      "at": "ICE",
+      "what": "push in beside the train, ICE EXPRESS types on"
+     },
+     {
+      "at": "rubber",
+      "what": "down to the first coach's wheels, one wheel's rim glowing amber"
+     },
+     {
+      "at": "wheels",
+      "what": "close on the spinning wheel, its hidden ring glowing"
+     }
+    ],
+    "things": [
+     "ICE express",
+     "coach wheels",
+     "rails",
+     "green fields",
+     "speed plate",
+     "date caption"
+    ],
+    "fig": {
+     "speed": "{fact1}"
+    }
+   }
+  },
+  {
+   "id": "tyre",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "At {fact1} kilometres an hour, one wheel's steel tyre broke and peeled away.",
+   "events": {
+    "At": {
+     "word": "At"
+    },
+    "steel": {
+     "word": "steel"
+    },
+    "broke": {
+     "word": "broke"
+    },
+    "peeled": {
+     "word": "peeled"
+    }
+   },
+   "params": {
+    "component": "Rail",
+    "mode": "tyre",
+    "place": "low beside the bogie of the first coach as the train runs at full speed, sparks under the wheel",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "broke",
+      "size": "close"
+     },
+     {
+      "at": "peeled",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "At",
+      "what": "the bogie at speed, the speed plate on its figure"
+     },
+     {
+      "at": "steel",
+      "what": "the wheel's outer steel ring glows red"
+     },
+     {
+      "at": "broke",
+      "what": "the ring snaps with a flash of sparks"
+     },
+     {
+      "at": "peeled",
+      "what": "the broken ring unwinds off the wheel and flaps against the bogie, BROKEN TYRE types on"
+     }
+    ],
+    "things": [
+     "bogie",
+     "wheel",
+     "steel tyre",
+     "sparks",
+     "rails",
+     "speed plate"
+    ],
+    "fig": {
+     "speed": "{fact1}"
+    },
+    "shows": "the outer steel ring of one wheel glows red, snaps with sparks and unwinds off the wheel, flapping against the bogie"
+   }
+  },
+  {
+   "id": "layers",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Each wheel was a steel core, a ring of rubber, and a thin steel tyre.",
+   "events": {
+    "Each": {
+     "word": "Each"
+    },
+    "core": {
+     "word": "core"
+    },
+    "rubber": {
+     "word": "rubber"
+    },
+    "tyre": {
+     "word": "tyre"
+    }
+   },
+   "params": {
+    "component": "Wheel",
+    "mode": "layers",
+    "place": "a blueprint drawing of the wheel cut open on the drafting board, its layers coming apart and back together",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "core",
+      "size": "medium"
+     },
+     {
+      "at": "tyre",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Each",
+      "what": "the whole wheel on the rail, drawn in white lines"
+     },
+     {
+      "at": "core",
+      "what": "the steel core lights, STEEL CORE types on"
+     },
+     {
+      "at": "rubber",
+      "what": "the rubber ring slides on round it, RUBBER types on"
+     },
+     {
+      "at": "tyre",
+      "what": "the thin steel tyre presses on over the rubber, THIN TYRE types on"
+     }
+    ],
+    "things": [
+     "wheel cutaway",
+     "steel core",
+     "rubber ring",
+     "thin steel tyre",
+     "rail"
+    ],
+    "shows": "the wheel comes apart into three rings, then the rubber ring slides round the steel core and the thin steel tyre presses on over it"
+   }
+  },
+  {
+   "id": "flex",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Why rubber? It stopped a hum in the cars. But the thin tyre flexed on every turn.",
+   "events": {
+    "rubber": {
+     "word": "rubber"
+    },
+    "hum": {
+     "word": "hum"
+    },
+    "thin": {
+     "word": "thin"
+    },
+    "flexed": {
+     "word": "flexed"
+    },
+    "turn": {
+     "word": "turn"
+    }
+   },
+   "params": {
+    "component": "Rail",
+    "mode": "flex",
+    "place": "low beside the coach's wheel in the fields, the glowing tyre squashing flat where it meets the rail",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "hum",
+      "size": "close"
+     },
+     {
+      "at": "flexed",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rubber",
+      "what": "the rubber ring pulses"
+     },
+     {
+      "at": "hum",
+      "what": "QUIET CABIN types on over the coach"
+     },
+     {
+      "at": "thin",
+      "what": "the thin tyre lights amber"
+     },
+     {
+      "at": "flexed",
+      "what": "where it meets the rail the tyre squashes flat, then springs back as the wheel turns"
+     },
+     {
+      "at": "turn",
+      "what": "the tyre keeps flexing on every turn"
+     }
+    ],
+    "things": [
+     "rolling wheel",
+     "thin tyre",
+     "rail",
+     "coach underside",
+     "contact flash"
+    ],
+    "shows": "the wheel rolls on the rail, and at the contact patch the thin tyre squashes flat into the rubber, then springs back as that spot turns away"
+   }
+  },
+  {
+   "id": "crack",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "So where did it break? A crack grew from its inside, where no one could see.",
+   "events": {
+    "crack": {
+     "word": "crack"
+    },
+    "grew": {
+     "word": "grew"
+    },
+    "inside": {
+     "word": "inside"
+    },
+    "see": {
+     "word": "see"
+    }
+   },
+   "params": {
+    "component": "Wheel",
+    "mode": "crack",
+    "place": "close on the tyre's inner face against the rubber, inside the wheel",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "grew",
+      "size": "extreme"
+     },
+     {
+      "at": "see",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "crack",
+      "what": "a red crack starts on the tyre's inner face"
+     },
+     {
+      "at": "grew",
+      "what": "it grows outward through the steel with each flex"
+     },
+     {
+      "at": "inside",
+      "what": "the rubber layer is drawn over it, the crack still glowing under it"
+     },
+     {
+      "at": "see",
+      "what": "pull back: the wheel's outside looks whole, HIDDEN types on"
+     }
+    ],
+    "things": [
+     "tyre inner face",
+     "fatigue crack",
+     "rubber ring",
+     "wheel outside"
+    ],
+    "shows": "a red crack starts on the tyre's inner face next to the rubber and grows outward with every flex, while the wheel's outside stays whole"
+   }
+  },
+  {
+   "id": "switch",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "The loose tyre caught a switch {fact3} before a road bridge, and the coaches slammed into it. In all, {fact7} people died.",
+   "events": {
+    "loose": {
+     "word": "loose"
+    },
+    "switch": {
+     "word": "switch"
+    },
+    "before": {
+     "word": "before"
+    },
+    "bridge": {
+     "word": "bridge"
+    },
+    "coaches": {
+     "word": "coaches"
+    },
+    "slammed": {
+     "word": "slammed"
+    },
+    "died": {
+     "word": "died"
+    }
+   },
+   "params": {
+    "component": "Rail",
+    "mode": "switch",
+    "place": "the line at Eschede: a switch in the track and a concrete road bridge just beyond it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "switch",
+      "size": "close"
+     },
+     {
+      "at": "bridge",
+      "size": "wide"
+     },
+     {
+      "at": "slammed",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "loose",
+      "what": "the flapping tyre under the coach"
+     },
+     {
+      "at": "switch",
+      "what": "it catches the switch rail, a jolt, sparks"
+     },
+     {
+      "at": "before",
+      "what": "a distance board beside the track shows the figure"
+     },
+     {
+      "at": "bridge",
+      "what": "pull out: the road bridge ahead"
+     },
+     {
+      "at": "coaches",
+      "what": "the coaches swing off the track"
+     },
+     {
+      "at": "slammed",
+      "what": "they hit the bridge pier, a sub-boom, dust, the bridge sags"
+     },
+     {
+      "at": "died",
+      "what": "rescuers with lamps walk in by the wrecked coaches under rescue lights, the toll on the rescue board"
+     }
+    ],
+    "things": [
+     "switch",
+     "road bridge",
+     "bridge pier",
+     "coaches",
+     "distance board",
+     "dust",
+     "rescuers with lamps",
+     "rescue board"
+    ],
+    "fig": {
+     "dist": "{fact3}",
+     "toll": "{fact7}"
+    },
+    "shows": "the loose tyre hooks the switch rail, the coaches behind swing off the track and slam into the bridge's pier, which gives way"
+   },
+   "sfx": [
+    {
+     "kind": "subboom",
+     "at": "slammed"
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "That broken tyre had already ridden along for {fact2}.",
+   "events": {
+    "That": {
+     "word": "That"
+    },
+    "broken": {
+     "word": "broken"
+    },
+    "ridden": {
+     "word": "ridden"
+    },
+    "along": {
+     "word": "along"
+    }
+   },
+   "params": {
+    "component": "Route",
+    "mode": "payoff",
+    "place": "a strip map of the line drawn on the blueprint board, from where the tyre broke to the bridge",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "broken",
+      "size": "medium"
+     },
+     {
+      "at": "ridden",
+      "size": "medium"
+     },
+     {
+      "at": "along",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "That",
+      "what": "the strip map of the line, the bridge at its end"
+     },
+     {
+      "at": "broken",
+      "what": "a red dot marks where the tyre broke"
+     },
+     {
+      "at": "ridden",
+      "what": "a train marker runs along the line from it, a red trail behind"
+     },
+     {
+      "at": "along",
+      "what": "the distance counter beside the trail counts up to the figure as the marker reaches the bridge"
+     }
+    ],
+    "things": [
+     "strip map",
+     "track line",
+     "train marker",
+     "red trail",
+     "distance counter",
+     "bridge mark"
+    ],
+    "fig": {
+     "km": "{fact2}"
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "Now those trains run on solid steel wheels, with no rubber.",
+   "events": {
+    "trains": {
+     "word": "trains"
+    },
+    "solid": {
+     "word": "solid"
+    },
+    "rubber": {
+     "word": "rubber"
+    }
+   },
+   "params": {
+    "component": "Rail",
+    "mode": "loop",
+    "place": "beside the line in the countryside again, the white express racing past as in the first frame",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "solid",
+      "size": "close"
+     },
+     {
+      "at": "rubber",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "trains",
+      "what": "the ICE races past again"
+     },
+     {
+      "at": "solid",
+      "what": "close on a solid steel wheel, SOLID STEEL types on"
+     },
+     {
+      "at": "rubber",
+      "what": "pull out to the train in the fields as in the first frame"
+     }
+    ],
+    "things": [
+     "ICE express",
+     "solid steel wheel",
+     "green fields"
+    ]
+   }
+  }
+ ]
+}
