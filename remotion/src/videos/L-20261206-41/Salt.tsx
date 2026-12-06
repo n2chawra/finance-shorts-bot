@@ -22,7 +22,7 @@ const Salt: React.FC<SceneProps> = (p) => {
   const zoom = 1 + 0.06 * sm(t / Math.max(1, m.end)) + (mode === "detonate" ? 0.04 * ramp(t, at(4), 20) : 0);
   return (
     <Screen t={t} zoom={zoom} cx={960} cy={540} title={TITLE[mode] ?? "AMMONIUM NITRATE"} tag={P.tag}
-      html={<>{P.chapter && <ChapterCard t={t} text={P.chapter} top={110} />}<SourceLine p={p} y={980} /></>}>
+      html={<>{P.chapter && <ChapterCard t={t} text={P.chapter} top={170} />}<SourceLine p={p} y={980} /></>}>
       {mode === "what" && <What t={t} at={at} />}
       {(mode === "heat" || mode === "mix") && <Heat t={t} at={at} mix={mode === "mix"} />}
       {mode === "detonate" && <Detonate t={t} at={at} />}
@@ -165,9 +165,9 @@ const Detonate: React.FC<{ t: number; at: At }> = ({ t, at }) => {
       <Alive x={960} y={700} hit={at(2)} ring={RED} ringR={200}>
         <rect x={260} y={650} width={1400} height={110} rx={10} fill="#d8d2c2" opacity={1 - goneK} />
       </Alive>
-      {t > at(2) && shockK < 1 && <>
+      {t > at(2) && goneK < 1 && <>
         <rect x={260} y={650} width={Math.max(0, shockX - 260)} height={110} rx={10} fill="#fff3d0" opacity={0.95} />
-        <rect x={shockX - 14} y={630} width={28} height={150} fill="#ffffff" style={{ filter: "drop-shadow(0 0 18px #ffffff)" }} />
+        {shockK < 1 && <rect x={shockX - 14} y={630} width={28} height={150} fill="#ffffff" style={{ filter: "drop-shadow(0 0 18px #ffffff)" }} />}
       </>}
       {goneK > 0 && <rect x={200} y={600} width={1520} height={210} fill="#fff3d0" opacity={0.9 * (1 - ramp(t, at(4) + 6, 20))} />}
       {/* the speed-of-sound marker, left behind */}

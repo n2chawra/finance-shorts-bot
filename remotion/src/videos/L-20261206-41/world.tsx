@@ -37,7 +37,7 @@ export const AT: Record<string, V3> = {
   shed: [0, 3, -1], pile: [0, 1.6, -3.2], bin: [0, 1.6, -3.2], cupola: [0, 7, -6], door: [2.4, 1, -7.6], roof: [0, 4, -6.5],
   silos: [-9, 6, -7], tanks: [2.5, 1.4, 11], liquid: [-3, 1.5, 12], office: [-8, 1.5, 6], railcar: [12.5, 1.2, -4],
   apts: [-46, 2.2, -3], nursing: [-56, 1.3, 15], school: [-40, 1.8, 44], hs: [56, 2, 110], park: [26, 0.5, -16],
-  ems: [-26, 1.2, 24], station: [-22, 1.4, 74], hydrant: [62, 0.4, 126], highway: [-122, 0.3, 40], north: [0, 1, -120],
+  ems: [-26, 1.2, 24], sidedoor: [3.2, 1, 4], station: [-22, 1.4, 74], hydrant: [62, 0.4, 126], highway: [-122, 0.3, 40], north: [0, 1, -120],
   seed: [0, 1.0, -7.2], twine: [-1.8, 1.0, -6.6], conveyor: [1.6, 3.0, 1], pipes: [0.6, 3.6, -3.4], walls: [3.0, 2, 2], water: [-70, 9, 70],
 };
 export const PLANT: V3 = [0, 0, 0];

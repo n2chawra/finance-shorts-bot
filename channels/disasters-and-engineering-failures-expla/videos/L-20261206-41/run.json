@@ -220,5 +220,22 @@
       "note: directed:Town is 55 of 77 composed beats (at most 40%): vary how each idea is shown",
       "note: Town draws 69 s in a row (at most 60 s): cut to another component, place or device"
     ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-06T20:03:32.870000+00:00",
+    "finishedAt": "2026-12-06T20:03:32.870000+00:00",
+    "notes": [
+      "[scene] Every flat Screen beat (title 0:42-0:50, s-what/s-heat/s-mix/s-detonate/s-other 1:58-2:44, k-osha 3:48, k-osha2 4:00, k-state 4:17, k-form 4:24, k-guide 4:42, r-csb..r-fire 7:30-8:06, r-lit/c-recs/c-list 8:25-8:40, c-enough, c-still 8:57, c-texas19 9:06, c-score 9:14): the honesty tag (FlatTag, translateX 96 px) is drawn on top of the ScreenTitle (left 246, top 40), so the header is garbled text on text: 2:20 reads 'GENERAL PRINCIPLE EL' for 'HOT + FUEL', 9:05 'DOTS ILLUSTRATIVE ORING THIS FERTILIZER', 9:10 'POSITIONS ILLUSTRATIVE R SCHOOLS...', report pages '...EPORT'. Repeats lesson 8 (nothing collides). Fix in remotion/src/videos/L-20261206-41/ui.tsx Screen: start ScreenTitle after the tag (measure the tag, or put the title at top ~104 under the tag and move ChapterCard below it).",
+      "[script] 1:05 t-plant (57.0-66.0 s): the AMMONIA TANKS label sits on the WEST FERTILIZER CO. board, which reads 'AMMONIA TANKST FERTILIZER CO.' - the company the line names is unreadable. Repeats lesson 8. Fix: anchor the board away from the tanks (e.g. at the gate/road north of the shed) or lift the tanks label above the tanks so the two boxes never overlap.",
+      "[script] 8:50 c-texas (520.3-530.6 s): the AMMONIUM NITRATE label (anchor pile) runs into FIRE DEPT · PRE-PLAN (anchor door): 'AMMONIUM NITRATEFIRE DEPT'. Repeats lesson 8. Fix: anchor the pre-plan tag lower on the door/outside the ring, or the pile label to the left of the pile.",
+      "[script] 9:05 c-still (537.3-545.9 s): the SITES counter only appears on the last word ('fertilizer') and is still counting (reads '135+', half faded) at 9:05 though the voice said 'more than 1,300' a second earlier; it lands with ~0.3 s of beat left. Repeats lesson 16 (a counter lands on its word). Fix: put the count moment at 'sites' (the word right after the figure) and have it land within ~10 frames.",
+      "[script] 5:30 f-class (326.0-333.0 s): an almost empty lawn with six pin-sized figures (under 1/20 of frame height); no EMS building, no class, no one running - the line's volunteers are specks (director rule 11/QA 12). Fix: medium/close shot of the EMS building's door with volunteers in gear running out towards the smoke, the figures at least a fifth of frame height.",
+      "[minor] 0:15 hook-name: the TONS IN THE BIN label is crossed by the hose stream and firefighters, and the gauge shows 30 twice (above and beside it).",
+      "[minor] s-detonate 2:25-2:34: after the shock front passes (under 1 s) the detonation strip goes back to plain grey until 'once'; keep it blown/bright so the 50% and 90% stills show it went off.",
+      "[minor] flat runs over lesson 6's ~30 s: Salt 2:11-2:44 (33 s), report pages 7:30-8:06 (36 s), 8:50-9:24 (34 s). Town is 55 of 77 beats (craft note); 5:15 f-park is also mostly bare grass.",
+      "[minor] Thumbnails: A ('Nobody feared it', burning plant + smoke + engine) reads best small and matches the title/story; I would click A, but thumbnail_pick is c ('WEST, TEXAS', good too). B ('One pile') reads as a diagram at phone size, agreeing with its score. A's shed walls are teal, unlike the brown shed in the video."
+    ]
   }
 ]

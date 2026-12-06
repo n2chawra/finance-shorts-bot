@@ -27,7 +27,7 @@ const Rules: React.FC<SceneProps> = (p) => {
   const tag = mode === "usmap" ? "dots illustrative" : mode === "txmap" ? "positions illustrative" : "as reported";
   return (
     <Screen t={t} zoom={zoom} cx={cx} cy={cy} title={TITLE[mode] ?? "CASE TABLE"} tag={tag}
-      html={<>{P.chapter && <ChapterCard t={t} text={P.chapter} top={110} />}<SourceLine p={p} y={980} /></>}>
+      html={<>{P.chapter && <ChapterCard t={t} text={P.chapter} top={170} />}<SourceLine p={p} y={980} /></>}>
       {mode === "osha" && <Osha t={t} at={at} />}
       {mode === "oldrule" && <OldRule t={t} at={at} />}
       {mode === "state" && <State t={t} at={at} />}
@@ -259,9 +259,9 @@ const UsMap: React.FC<{ t: number; at: At; sites: string }> = ({ t, at, sites })
       <path d={d} fill="#2c3a2f" stroke="#ffe7a3" strokeWidth={5} strokeDasharray={`${9000 * k} 9000`} />
       <Alive x={westP[0]} y={westP[1]} hit={at(1)} ring={RED} ringR={50}><circle cx={westP[0]} cy={westP[1]} r={14} fill={RED} opacity={1 - ramp(t, at(1) + 10, 20) * 0.85} /></Alive>
       {dots.map(([x, y], i) => ramp(t, at(2) + (i / dots.length) * 40, 6) > 0 ? <circle key={i} cx={x} cy={y} r={7} fill={AMBER} opacity={0.85 * ramp(t, at(2) + (i / dots.length) * 40, 6)} /> : null)}
-      {t >= at(3) - 4 && <g opacity={ramp(t, at(3) - 4, 8)}>
+      {t >= at(2) && <g opacity={ramp(t, at(2), 6)}>
         <rect x={1340} y={760} width={420} height={190} rx={10} fill="rgba(12,18,14,0.9)" stroke={AMBER} strokeWidth={4} />
-        <text x={1370} y={870} fontFamily={ANTON} fontSize={110} fill={AMBER}>{countText(sites, sm((t - at(3) + 4) / 20))}+</text>
+        <text x={1370} y={870} fontFamily={ANTON} fontSize={110} fill={AMBER}>{countText(sites, sm((t - at(2)) / 10))}+</text>
         <text x={1370} y={930} fontFamily={MONO} fontWeight={700} fontSize={36} fill={INK}>SITES</text>
       </g>}
     </g>
