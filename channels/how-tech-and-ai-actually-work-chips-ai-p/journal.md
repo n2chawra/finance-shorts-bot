@@ -19,3 +19,4 @@
 2026-12-05 waited: tech-title-how-it-works has 2 of 8 a side (day 6 of 7) because the evaluator says wait; expect extend tomorrow. Re-check 2026-12-06.
 2026-12-05 acted: a long plan's number check reads Scout's long feed first (tech-long-feed-id-shadowed done) because the same id in both feeds lost L-20261127-21's facts. Re-check 2026-12-12.
 2026-12-05 acted: ScaleZoom got a doc comment so Study maps sub-nanometer-zoom-through onto it (the piece already draws it); queued research's tech-category-weight as a topic challenger, because a topic-score change is a recipe change. Re-check 2026-12-06.
+2026-12-06 acted: tech-title-how-it-works extended to 14 days because the evaluator saw no clear difference at day 7 (on 6, off 3); adopted tech-long-badge-vs-sign (3D Tag top-right corner). Re-check 2026-12-13.
