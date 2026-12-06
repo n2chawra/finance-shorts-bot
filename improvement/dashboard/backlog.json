@@ -1121,6 +1121,34 @@
       "page": "agents",
       "found": "2026-12-05",
       "status": "open"
+    },
+    {
+      "id": "analytics-engagement-utc-day",
+      "kind": "bug",
+      "title": "Analytics: engagement charts dated each video by its UTC day",
+      "detail": "Hook hold and Engaged views charts sliced publishAt to its UTC date, so a video uploaded 00:00–05:29 IST (How Tech's 03:37 slot) showed a day early. Now formatted as the IST day like the Over time chart.",
+      "page": "analytics",
+      "found": "2026-12-06",
+      "status": "done",
+      "done": "2026-12-06",
+      "lastTouched": {
+        "apps/dashboard/src/app/analytics/page.tsx": "2026-12-06",
+        "apps/dashboard/e2e/smoke.spec.ts": "2026-12-06"
+      }
+    },
+    {
+      "id": "analytics-realtime-top-empty",
+      "kind": "bug",
+      "title": "Analytics: Realtime 'Top videos right now' was an empty card when nothing moved in 48 h",
+      "detail": "The API drops videos with 0 views in 48 h; with none left the card rendered a bare frame. Now a waiting note says no video's counter moved.",
+      "page": "analytics",
+      "found": "2026-12-06",
+      "status": "done",
+      "done": "2026-12-06",
+      "lastTouched": {
+        "apps/dashboard/src/app/analytics/page.tsx": "2026-12-06",
+        "apps/dashboard/e2e/smoke.spec.ts": "2026-12-06"
+      }
     }
   ]
 }
