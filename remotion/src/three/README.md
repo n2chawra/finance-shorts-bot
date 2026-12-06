@@ -295,3 +295,12 @@ scale tools, overlays, look morph). Still open:
    `lean`, `see` x-rays the bodywork, `engine` glows the heads, `BIKE.head`), `VintageRacer` (a small silver 1950s racer with a
    round number plate), `NightTrack` (asphalt, scrolling kerbs and floodlights; `shift`), `Dyno` (`spin`), `PitBoard` (`drop`),
    `DraftBoard` (a drafting board with the two-cam head drawn in light; `k`, `lit`), `Strut`. Illustrations, not to scale.
+8n. **Rotary** — `Rotary.tsx` (2026-12-06, for v-20261206-22): a Wankel rotary engine cut open face-on (xy plane, facing +z) with true
+   kinematics: the rotor turns `angle` θ about its centre, which orbits at the eccentricity at 3θ, so its tips ride the housing's
+   epitrochoid (`housingPt`, `rotorCentre`). Waists top (spark plugs) and bottom (intake port right, exhaust left); anticlockwise, a
+   chamber goes intake (right) → squeeze/spark (top) → power (left) → exhaust (bottom): `faceAngle(θ, k)`, `rotaryStage(c)`,
+   `stageColor`. `RotaryCut` (`faces` colours every chamber by its stroke, else only face `follow`'s; `mark` paints that face's tip
+   seals white; `spark`, `intakeLit`, `exhaustLit`, `chamber` strength, `rotorLit`, `shaft` shows the fixed gear and the eccentric
+   shaft's marker turning 3θ), `RotorStack` (four units along z, a quarter-stroke apart, `fire(i)`), `RaceProto` (a 1990s Le Mans
+   prototype in green and orange, `spin`, `see`, `engine`, `PROTO.engine`) and `TimingTower` (`lit`). Illustrations, not to scale.
+   2026-12-06 add: `RaceProto` `name` paints the maker's name on its side; `ChequeredFlag` (`t`, `wave`), `FinishLine` (`w`); `TimingTower` default height 3.6.

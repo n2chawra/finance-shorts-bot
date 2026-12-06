@@ -1,0 +1,1124 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 61877,
+ "story": "machine_works",
+ "shape": "follow-the-flow",
+ "currency": "USD",
+ "style": {
+  "palette": "ocean",
+  "genre": "datahall",
+  "key": "D",
+  "bpm": 62,
+  "look": {
+   "stage": "space",
+   "header": "sticky",
+   "holder": "box",
+   "entrance": "draw"
+  }
+ },
+ "arms": {
+  "length": "45-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "myth",
+ "cta": "Pistons or a spinning triangle: which would you race?",
+ "feed_id": "2026-12-06-787b-rotary-le-mans",
+ "facts": [
+  {
+   "label": "Rotors in the Mazda R26B engine",
+   "value": 4,
+   "unit": "count",
+   "as_of": "1991-06-23",
+   "source": "Mazda",
+   "url": "https://www.mazda.com/en/experience/mspr/motorsports/lemans/r26b/",
+   "fixed": true
+  },
+  {
+   "label": "Displacement of each R26B rotor in cc",
+   "value": 654,
+   "unit": "count",
+   "as_of": "1991-06-23",
+   "source": "Mazda",
+   "url": "https://www.mazda.com/en/experience/mspr/motorsports/lemans/r26b/",
+   "fixed": true
+  },
+  {
+   "label": "R26B maximum output in PS",
+   "value": 700,
+   "unit": "count",
+   "as_of": "1991-06-23",
+   "source": "Mazda",
+   "url": "https://www.mazda.com/en/experience/mspr/motorsports/lemans/r26b/",
+   "fixed": true
+  },
+  {
+   "label": "Engine speed in rpm at the R26B's maximum output",
+   "value": 9000,
+   "unit": "count",
+   "as_of": "1991-06-23",
+   "source": "Mazda",
+   "url": "https://www.mazda.com/en/experience/mspr/motorsports/lemans/r26b/",
+   "fixed": true
+  },
+  {
+   "label": "Laps the winning Mazda 787B completed at the 1991 24 Hours of Le Mans",
+   "value": 362,
+   "unit": "count",
+   "as_of": "1991-06-23",
+   "source": "Mazda",
+   "url": "https://www.mazda.com/en/experience/mspr/motorsports/lemans/mazda787b/",
+   "fixed": true
+  },
+  {
+   "label": "Year the Mazda 787B won the 24 Hours of Le Mans",
+   "value": 1991,
+   "unit": "year",
+   "as_of": "1991-06-23",
+   "source": "Mazda",
+   "url": "https://www.mazda.com/en/experience/mspr/motorsports/lemans/mazda787b/",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "fires",
+   "kind": "share",
+   "total": 9000,
+   "parts": 1,
+   "per_year": 15,
+   "facts": {
+    "total": 4
+   }
+  }
+ ],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "promise",
+  "sec": 2.0,
+  "words": "No *pistons?*",
+  "tag": "Mazda rotary",
+  "angle": "question",
+  "references": [
+   {
+    "id": "IP7Ks7PzOvk",
+    "views": 3300000,
+    "what": "the rotary engine's housing cut open, the triangle rotor inside with its chambers coloured"
+   }
+  ],
+  "pattern": "the rotor in its oval housing filling the frame with coloured chambers; ours takes our lit cutaway on the dark stage and asks in two words"
+ },
+ "studied_skip": "every studied rule is build-first (kit.lack only) or about hardware money stories; none fits a rotary engine",
+ "narrator": "am_michael",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "This Mazda race engine has no pistons.",
+   "events": {
+    "this": {
+     "word": "This"
+    },
+    "mazda": {
+     "word": "Mazda"
+    },
+    "race": {
+     "word": "race"
+    },
+    "engine": {
+     "word": "engine"
+    },
+    "pistons": {
+     "word": "pistons"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": [
+     "a green and orange Mazda race car on a floodlit straight at night, its engine bay x-rayed, a rotor whirling inside"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "engine",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "this",
+      "what": "the race car streaks along the straight, gold wheels spinning"
+     },
+     {
+      "at": "mazda",
+      "what": "its label writes on"
+     },
+     {
+      "at": "race",
+      "what": "the kerbs stream past"
+     },
+     {
+      "at": "engine",
+      "what": "the bodywork turns to glass and the camera pushes into the glowing engine bay"
+     },
+     {
+      "at": "pistons",
+      "what": "a red cross flashes where pistons would be"
+     },
+     {
+      "at": "pistons",
+      "what": "the rotary engine's housing grows big in the bay, its rotor whirling"
+     }
+    ],
+    "things": [
+     "Mazda race car",
+     "night straight",
+     "x-rayed engine bay",
+     "rotary engine",
+     "rotor"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "mazda"
+    }
+   ]
+  },
+  {
+   "id": "promise",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "cut",
+   "say": "Just a spinning triangle: a rotor, rounded on every side, turning inside an oval housing.",
+   "events": {
+    "just": {
+     "word": "Just"
+    },
+    "spinning": {
+     "word": "spinning"
+    },
+    "triangle": {
+     "word": "triangle"
+    },
+    "rotor": {
+     "word": "rotor"
+    },
+    "rounded": {
+     "word": "rounded"
+    },
+    "side": {
+     "word": "side"
+    },
+    "turning": {
+     "word": "turning"
+    },
+    "inside": {
+     "word": "inside"
+    },
+    "oval": {
+     "word": "oval"
+    },
+    "housing": {
+     "word": "housing"
+    }
+   },
+   "params": {
+    "component": "Rotor",
+    "place": [
+     "the rotary engine cut open face-on on a dark stage, cold blue light"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "side",
+      "size": "close"
+     },
+     {
+      "at": "housing",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "just",
+      "what": "the eccentric shaft's marker whirls round"
+     },
+     {
+      "at": "spinning",
+      "what": "the rotor spins, the shaft punching"
+     },
+     {
+      "at": "triangle",
+      "what": "its three tips flash white"
+     },
+     {
+      "at": "rotor",
+      "what": "the rotor lights amber, its label writing on"
+     },
+     {
+      "at": "rounded",
+      "what": "the camera pushes onto its curved face"
+     },
+     {
+      "at": "side",
+      "what": "each face's curve catches the light"
+     },
+     {
+      "at": "turning",
+      "what": "it turns, its centre circling the shaft"
+     },
+     {
+      "at": "inside",
+      "what": "its tips trace the housing wall"
+     },
+     {
+      "at": "oval",
+      "what": "the housing's wall lights in a sweep"
+     },
+     {
+      "at": "housing",
+      "what": "the camera eases back to the whole housing"
+     }
+    ],
+    "things": [
+     "rotary housing",
+     "rotor",
+     "eccentric shaft",
+     "fixed gear"
+    ],
+    "fig": {},
+    "shows": "The rounded triangle turns inside the oval housing, its centre circling the shaft, its three tips always touching the wall."
+   }
+  },
+  {
+   "id": "intake",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Follow one face. Sweeping past the inlet, its gap grows and draws in air and fuel.",
+   "events": {
+    "follow": {
+     "word": "Follow"
+    },
+    "face": {
+     "word": "face"
+    },
+    "sweeping": {
+     "word": "Sweeping"
+    },
+    "inlet": {
+     "word": "inlet"
+    },
+    "gap": {
+     "word": "gap"
+    },
+    "grows": {
+     "word": "grows"
+    },
+    "draws": {
+     "word": "draws"
+    },
+    "air": {
+     "word": "air"
+    },
+    "fuel": {
+     "word": "fuel"
+    }
+   },
+   "params": {
+    "component": "Intake",
+    "place": [
+     "the housing's lower right, the intake port open, blue light"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "inlet",
+      "size": "close"
+     },
+     {
+      "at": "fuel",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "follow",
+      "what": "one face's tip seals turn white"
+     },
+     {
+      "at": "face",
+      "what": "a dot marks the face"
+     },
+     {
+      "at": "sweeping",
+      "what": "the face sweeps down past the bottom"
+     },
+     {
+      "at": "inlet",
+      "what": "the camera pushes in on the intake port, lit blue"
+     },
+     {
+      "at": "gap",
+      "what": "the gap in front of the face glows blue"
+     },
+     {
+      "at": "grows",
+      "what": "the blue gap widens"
+     },
+     {
+      "at": "draws",
+      "what": "blue mist streams in through the port"
+     },
+     {
+      "at": "air",
+      "what": "the port punches"
+     },
+     {
+      "at": "fuel",
+      "what": "the gap fills deep blue"
+     }
+    ],
+    "things": [
+     "rotor face",
+     "intake port",
+     "blue chamber",
+     "housing wall"
+    ],
+    "fig": {},
+    "shows": "The marked face sweeps past the intake port; the gap in front of it grows and fills blue as air and fuel pour in."
+   }
+  },
+  {
+   "id": "squeeze",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Turning on, the gap shrinks, squeezing that mix up against the wall.",
+   "events": {
+    "turning": {
+     "word": "Turning"
+    },
+    "gap": {
+     "word": "gap"
+    },
+    "shrinks": {
+     "word": "shrinks"
+    },
+    "squeezing": {
+     "word": "squeezing"
+    },
+    "mix": {
+     "word": "mix"
+    },
+    "wall": {
+     "word": "wall"
+    }
+   },
+   "params": {
+    "component": "Squeeze",
+    "place": [
+     "the housing's top, under the spark plugs, the chamber turning cyan"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "squeezing",
+      "size": "close"
+     },
+     {
+      "at": "wall",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "turning",
+      "what": "the rotor carries the blue gap up the right side"
+     },
+     {
+      "at": "gap",
+      "what": "the gap glows cyan"
+     },
+     {
+      "at": "shrinks",
+      "what": "it narrows to a sliver"
+     },
+     {
+      "at": "squeezing",
+      "what": "the camera pushes in on the sliver under the plugs"
+     },
+     {
+      "at": "mix",
+      "what": "the mix glows brighter"
+     },
+     {
+      "at": "wall",
+      "what": "the face presses close to the wall"
+     }
+    ],
+    "things": [
+     "rotor face",
+     "cyan chamber",
+     "spark plugs",
+     "housing wall"
+    ],
+    "fig": {},
+    "shows": "The rotor carries the filled gap up to the top, where the face closes on the wall and squeezes it to a thin bright sliver."
+   }
+  },
+  {
+   "id": "fire",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The spark plugs fire, and the blast shoves the rotor round. That push is the power.",
+   "events": {
+    "spark": {
+     "word": "spark"
+    },
+    "plugs": {
+     "word": "plugs"
+    },
+    "fire": {
+     "word": "fire"
+    },
+    "blast": {
+     "word": "blast"
+    },
+    "shoves": {
+     "word": "shoves"
+    },
+    "rotor": {
+     "word": "rotor"
+    },
+    "round": {
+     "word": "round"
+    },
+    "push": {
+     "word": "push"
+    },
+    "power": {
+     "word": "power"
+    }
+   },
+   "params": {
+    "component": "Fire",
+    "place": [
+     "the top of the housing, the spark plugs, the chamber exploding orange"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "shoves",
+      "size": "medium"
+     },
+     {
+      "at": "power",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "spark",
+      "what": "the plugs light"
+     },
+     {
+      "at": "plugs",
+      "what": "the plugs punch"
+     },
+     {
+      "at": "fire",
+      "what": "a spark jumps and the sliver bursts orange"
+     },
+     {
+      "at": "blast",
+      "what": "the orange gap swells"
+     },
+     {
+      "at": "shoves",
+      "what": "the rotor lurches round, the camera pulling back"
+     },
+     {
+      "at": "rotor",
+      "what": "the rotor punches"
+     },
+     {
+      "at": "round",
+      "what": "the eccentric shaft's marker whips round"
+     },
+     {
+      "at": "push",
+      "what": "an orange arrow pushes on the face"
+     },
+     {
+      "at": "power",
+      "what": "the shaft glows"
+     }
+    ],
+    "things": [
+     "spark plugs",
+     "orange burning chamber",
+     "rotor",
+     "eccentric shaft"
+    ],
+    "fig": {},
+    "shows": "The plugs spark, the squeezed mix bursts orange and swells, pushing on the face so the rotor and the shaft turn."
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "fire"
+    }
+   ]
+  },
+  {
+   "id": "exhaust",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Then it opens onto the exhaust, and the face sweeps the burnt gas out.",
+   "events": {
+    "then": {
+     "word": "Then"
+    },
+    "opens": {
+     "word": "opens"
+    },
+    "exhaust": {
+     "word": "exhaust"
+    },
+    "face": {
+     "word": "face"
+    },
+    "sweeps": {
+     "word": "sweeps"
+    },
+    "burnt": {
+     "word": "burnt"
+    },
+    "gas": {
+     "word": "gas"
+    },
+    "out": {
+     "word": "out"
+    }
+   },
+   "params": {
+    "component": "Exhaust",
+    "place": [
+     "the housing's lower left, the exhaust port, grey smoke"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "exhaust",
+      "size": "close"
+     },
+     {
+      "at": "out",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "then",
+      "what": "the orange gap cools to grey as it swings down the left"
+     },
+     {
+      "at": "opens",
+      "what": "the exhaust port lights"
+     },
+     {
+      "at": "exhaust",
+      "what": "the camera pushes in on the port"
+     },
+     {
+      "at": "face",
+      "what": "the marked face punches"
+     },
+     {
+      "at": "sweeps",
+      "what": "the face pushes the grey gap toward the port"
+     },
+     {
+      "at": "burnt",
+      "what": "grey smoke curls"
+     },
+     {
+      "at": "gas",
+      "what": "smoke streams out of the port"
+     },
+     {
+      "at": "out",
+      "what": "the gap shrinks to nothing"
+     }
+    ],
+    "things": [
+     "exhaust port",
+     "grey chamber",
+     "rotor face",
+     "smoke"
+    ],
+    "fig": {},
+    "shows": "The cooled grey gap swings down to the exhaust port and the face, still turning, pushes the burnt gas out through it."
+   }
+  },
+  {
+   "id": "turn",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "cut",
+   "say": "And the clever part? The other two faces do the same, right now, each a stroke apart.",
+   "events": {
+    "other": {
+     "word": "other"
+    },
+    "two": {
+     "word": "two"
+    },
+    "faces": {
+     "word": "faces"
+    },
+    "same": {
+     "word": "same"
+    },
+    "right": {
+     "word": "right"
+    },
+    "now": {
+     "word": "now"
+    },
+    "stroke": {
+     "word": "stroke"
+    },
+    "apart": {
+     "word": "apart"
+    },
+    "clever": {
+     "word": "clever"
+    },
+    "part": {
+     "word": "part"
+    }
+   },
+   "params": {
+    "component": "AllThree",
+    "place": [
+     "the whole housing, every chamber lit in its own colour"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "faces",
+      "size": "close"
+     },
+     {
+      "at": "apart",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "clever",
+      "what": "the rotor slows"
+     },
+     {
+      "at": "part",
+      "what": "the whole rotor flashes"
+     },
+     {
+      "at": "other",
+      "what": "a second face lights"
+     },
+     {
+      "at": "two",
+      "what": "the third face lights"
+     },
+     {
+      "at": "faces",
+      "what": "all three gaps glow, blue, orange and grey"
+     },
+     {
+      "at": "same",
+      "what": "each colour moves on round"
+     },
+     {
+      "at": "right",
+      "what": "the plugs spark on one face"
+     },
+     {
+      "at": "now",
+      "what": "the intake fills another"
+     },
+     {
+      "at": "stroke",
+      "what": "the camera pulls back"
+     },
+     {
+      "at": "apart",
+      "what": "the three colours chase each other round the housing"
+     }
+    ],
+    "things": [
+     "rotor",
+     "three coloured chambers",
+     "rotary housing"
+    ],
+    "fig": {},
+    "shows": "All three gaps light at once in different colours, one drawing in, one burning, one emptying, chasing each other round as the rotor turns."
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "faces"
+    }
+   ]
+  },
+  {
+   "id": "history",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Mazda stacked four of these in its race car, and in {fact6} it won Le Mans after {fact5} laps.",
+   "events": {
+    "mazda": {
+     "word": "Mazda"
+    },
+    "stacked": {
+     "word": "stacked"
+    },
+    "four": {
+     "word": "four"
+    },
+    "these": {
+     "word": "these"
+    },
+    "won": {
+     "word": "won"
+    },
+    "le": {
+     "word": "Le"
+    },
+    "mans": {
+     "word": "Mans"
+    },
+    "after": {
+     "word": "after"
+    },
+    "laps": {
+     "word": "laps"
+    },
+    "car": {
+     "word": "car"
+    },
+    "and": {
+     "word": "and"
+    },
+    "in2": {
+     "word": "in",
+     "nth": 2
+    },
+    "it": {
+     "word": "it"
+    }
+   },
+   "params": {
+    "component": "LeMans",
+    "place": [
+     "the Le Mans pit straight at dawn, the green and orange Mazda race car in front of a timing tower"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "won",
+      "size": "medium"
+     },
+     {
+      "at": "laps",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "mazda",
+      "what": "dawn light rises over the pit straight, the Mazda race car with its name on the side"
+     },
+     {
+      "at": "stacked",
+      "what": "four rotary units hang big above the car, sliding into a stack"
+     },
+     {
+      "at": "four",
+      "what": "the four light one after another"
+     },
+     {
+      "at": "these",
+      "what": "the stack punches"
+     },
+     {
+      "at": "car",
+      "what": "the stack drops into the car's engine bay"
+     },
+     {
+      "at": "and",
+      "what": "the stack settles into the bay with a glow"
+     },
+     {
+      "at": "in2",
+      "what": "the timing tower flickers on"
+     },
+     {
+      "at": "it",
+      "what": "the engine bay pulses orange"
+     },
+     {
+      "at": "won",
+      "what": "the car crosses the chequered line and the chequered flag waves"
+     },
+     {
+      "at": "le",
+      "what": "the car's wheels spin"
+     },
+     {
+      "at": "mans",
+      "what": "the year lands on the timing tower"
+     },
+     {
+      "at": "after",
+      "what": "the car punches"
+     },
+     {
+      "at": "laps",
+      "what": "the camera pushes in as the laps figure lands on the tower"
+     }
+    ],
+    "things": [
+     "Le Mans pit straight",
+     "Mazda race car",
+     "four-rotor stack",
+     "chequered flag",
+     "finish line",
+     "timing tower"
+    ],
+    "fig": {
+     "year": "{fact6}",
+     "laps": "{fact5}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "pop",
+     "at": "won"
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "At {fact4} revs a minute, its four rotors fire {fires_years} times every second.",
+   "events": {
+    "revs": {
+     "word": "revs"
+    },
+    "minute": {
+     "word": "minute"
+    },
+    "four": {
+     "word": "four"
+    },
+    "rotors": {
+     "word": "rotors"
+    },
+    "fire": {
+     "word": "fire"
+    },
+    "times": {
+     "word": "times"
+    },
+    "every": {
+     "word": "every"
+    },
+    "second": {
+     "word": "second"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": [
+     "the four-rotor engine on a test stand, every chamber flashing, a counter beside it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "fire",
+      "size": "close"
+     },
+     {
+      "at": "second",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "revs",
+      "what": "the stack spins up, a tachometer needle climbing"
+     },
+     {
+      "at": "minute",
+      "what": "the rpm figure on the dial"
+     },
+     {
+      "at": "four",
+      "what": "the four units light in turn"
+     },
+     {
+      "at": "rotors",
+      "what": "the rotors punch"
+     },
+     {
+      "at": "fire",
+      "what": "orange flashes ripple through all four"
+     },
+     {
+      "at": "times",
+      "what": "the counter beside the stack counts up"
+     },
+     {
+      "at": "every",
+      "what": "the flashes blur into one glow"
+     },
+     {
+      "at": "second",
+      "what": "the camera pulls back to the whole engine"
+     }
+    ],
+    "things": [
+     "four-rotor engine",
+     "test stand",
+     "tachometer",
+     "counter plate"
+    ],
+    "fig": {
+     "rpm": "{fact4}",
+     "fires": "{fires_years}"
+    },
+    "shows": "The four rotors spin up together and orange flashes ripple through every chamber faster and faster while the counter climbs."
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "Pistons or a spinning triangle: which would you race?",
+   "events": {
+    "pistons": {
+     "word": "Pistons"
+    },
+    "spinning": {
+     "word": "spinning"
+    },
+    "triangle": {
+     "word": "triangle"
+    },
+    "which": {
+     "word": "which"
+    },
+    "race": {
+     "word": "race"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": [
+     "back on the floodlit straight at night, the green and orange Mazda coming past"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "which",
+      "size": "medium"
+     },
+     {
+      "at": "race",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pistons",
+      "what": "a piston fades out on the left"
+     },
+     {
+      "at": "spinning",
+      "what": "the rotor glows in the car's engine bay"
+     },
+     {
+      "at": "triangle",
+      "what": "its three tips flash"
+     },
+     {
+      "at": "which",
+      "what": "the camera glides toward the car"
+     },
+     {
+      "at": "race",
+      "what": "the camera settles on the hook's opening framing"
+     }
+    ],
+    "things": [
+     "Mazda race car",
+     "night straight",
+     "rotor",
+     "piston"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "race"
+    }
+   ]
+  }
+ ]
+}
