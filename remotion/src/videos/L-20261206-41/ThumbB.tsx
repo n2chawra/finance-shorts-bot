@@ -9,7 +9,7 @@ import { Flames, Ground, Plant, Railway, Roads, Shed, ShedSmoke } from "./world"
 export default function ThumbB(_: ThumbProps) {
   return (
     <DLookProvider look="nightGrid">
-      <ThumbCamera target={[0, 1.2, -3.2]} dist={7} yaw={1.57} pitch={0.22} fov={40} shift={0.22} range={6} />
+      <ThumbCamera target={[0, 1.2, -3.2]} dist={8.5} yaw={1.4} pitch={0.3} fov={40} shift={0.22} range={6} />
       <mesh><sphereGeometry args={[400, 32, 16]} /><meshBasicMaterial color="#140f18" side={1} fog={false} /></mesh>
       <fog attach="fog" args={["#120e12", 30, 140]} />
       <Ground />
