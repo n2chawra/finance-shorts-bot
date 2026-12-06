@@ -67,7 +67,8 @@
           "unit": "year",
           "as_of": "1889-08-10",
           "source": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/The_Gambia%E2%80%93Senegal_border"
+          "url": "https://en.wikipedia.org/wiki/The_Gambia%E2%80%93Senegal_border",
+          "fixed": true
         },
         {
           "label": "The border runs about this far from the river's north bank",
@@ -84,7 +85,8 @@
           "unit": "year",
           "as_of": "1965-02-18",
           "source": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/The_Gambia%E2%80%93Senegal_border"
+          "url": "https://en.wikipedia.org/wiki/The_Gambia%E2%80%93Senegal_border",
+          "fixed": true
         },
         {
           "label": "Year the Senegambia Confederation began",
@@ -92,7 +94,8 @@
           "unit": "year",
           "as_of": "1982-02-01",
           "source": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/The_Gambia%E2%80%93Senegal_border"
+          "url": "https://en.wikipedia.org/wiki/The_Gambia%E2%80%93Senegal_border",
+          "fixed": true
         },
         {
           "label": "Year the Senegambia Confederation ended",
@@ -100,7 +103,8 @@
           "unit": "year",
           "as_of": "1989-09-30",
           "source": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/The_Gambia%E2%80%93Senegal_border"
+          "url": "https://en.wikipedia.org/wiki/The_Gambia%E2%80%93Senegal_border",
+          "fixed": true
         }
       ],
       "facets": {
@@ -548,7 +552,8 @@
           "unit": "year",
           "as_of": "1869-11-17",
           "source": "The National",
-          "url": "https://www.thenationalnews.com/mena/egypt/suez-canal-blocked-all-you-need-to-know-about-the-ever-given-accident-1.1190504"
+          "url": "https://www.thenationalnews.com/mena/egypt/suez-canal-blocked-all-you-need-to-know-about-the-ever-given-accident-1.1190504",
+          "fixed": true
         }
       ],
       "facets": {
@@ -5349,6 +5354,207 @@
         "stakes": "powers",
         "era": "now",
         "anglo": true
+      }
+    },
+    {
+      "id": "2026-12-07-every-country-opposite-side",
+      "title": "What if every country moved to the other side of the Earth?",
+      "category": "antipodes",
+      "kind": "evergreen",
+      "priority": "normal",
+      "stories": [
+        "what_if_world"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "format": "short",
+      "subject": [
+        "opposite side",
+        "dig straight"
+      ],
+      "demand": {
+        "title": "What If Every Country Swapped Size With Its Opposite?",
+        "views": 420039,
+        "url": "https://youtube.com/shorts/Mot4sYNoAdc",
+        "channel": "Geoberry",
+        "channelSubs": 8120,
+        "outlier": 51.7
+      },
+      "hook": "Move every country to the exact opposite side of the Earth, and almost all of them land in the sea.",
+      "templates": [
+        "any"
+      ],
+      "angle": "Where does your country land if you flip it through the middle of the Earth? Most land sits opposite ocean, so nearly every country sinks; Spain lands on New Zealand and the tip of South America on China. The flip is computed by code on the Natural Earth map (latitude negated, longitude plus 180).",
+      "angle_vs_crowd": "A burst this week: about 12 copies ('dig straight down from…'), 24 views to 29K, and one whole-world version at 151K in its first day, so copies still beat our ~1K and it is demand. Ours is the whole map flipped at once, every landing computed, not one city's hole.",
+      "why_now": "The opposite-side what-if is this week's fastest geography Short (151K in 20 h, YouTube search 7 Dec) and Geoberry's 'swapped with its opposite' made 420K; whole-world what-ifs are our best format (1.27x).",
+      "map_answer": "the world map and its own flipped copy laid over it: every country's outline drops onto its antipode, most into blue sea, with the few land-on-land overlaps (Spain on New Zealand, Argentina and Chile on China and Mongolia) lit up",
+      "facts": [
+        {
+          "label": "Earth's volumetric mean radius, km",
+          "value": 6371.0,
+          "unit": "km",
+          "as_of": "2024-01-01",
+          "source": "NASA NSSDCA, Earth Fact Sheet",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "fixed": true
+        },
+        {
+          "label": "Earth's equatorial radius, km",
+          "value": 6378.137,
+          "unit": "km",
+          "as_of": "2024-01-01",
+          "source": "NASA NSSDCA, Earth Fact Sheet",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "fixed": true
+        },
+        {
+          "label": "Earth's polar radius, km",
+          "value": 6356.752,
+          "unit": "km",
+          "as_of": "2024-01-01",
+          "source": "NASA NSSDCA, Earth Fact Sheet",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "fixed": true
+        },
+        {
+          "label": "Share of Earth's surface the ocean covers, more than",
+          "value": 70,
+          "unit": "percent",
+          "as_of": "2024-01-01",
+          "source": "NOAA National Ocean Service",
+          "url": "https://oceanservice.noaa.gov/facts/oceanwater.html",
+          "fixed": true
+        }
+      ],
+      "verify": [
+        "The tunnel length through the centre is twice the mean radius, computed by code",
+        "Which countries land on land comes from the code's flip of Natural Earth shapes (lat -> -lat, lon -> lon+180), never typed; Spain/New Zealand and Argentina-Chile/China-Mongolia must appear in that computation",
+        "NOAA says 'more than 70 percent'; say 'more than seventy percent', not 71",
+        "Fun premise only: nobody can dig through the Earth; say it once, no fake physics"
+      ],
+      "sources": [
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+        "https://oceanservice.noaa.gov/facts/oceanwater.html",
+        "https://youtube.com/shorts/Gqlm9ijFCuw"
+      ],
+      "found": "2026-12-07",
+      "expires": "2027-03-07",
+      "status": "new",
+      "facets": {
+        "places": [
+          "Spain",
+          "New Zealand",
+          "China",
+          "Argentina"
+        ],
+        "region": "world",
+        "scale": "world",
+        "fame": "famous",
+        "change": "rule",
+        "stakes": "world",
+        "era": "now",
+        "anglo": false
+      }
+    },
+    {
+      "id": "2026-12-07-japan-germany-swap",
+      "title": "What if Japan and Germany swapped places?",
+      "category": "size",
+      "kind": "evergreen",
+      "priority": "normal",
+      "stories": [
+        "what_if_world"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "format": "short",
+      "subject": [
+        "Japan",
+        "Germany"
+      ],
+      "demand": {
+        "title": "What If Germany And Japan Switched Places?",
+        "views": 604771,
+        "url": "https://youtube.com/shorts/pc8joI25hDE",
+        "channel": "60SecondClub",
+        "channelSubs": 539000,
+        "outlier": 1.1
+      },
+      "hook": "Drop Japan onto Europe at its real size, and it doesn't stay inside Germany.",
+      "templates": [
+        "any"
+      ],
+      "angle": "Japan looks small beside China, but it has more land than Germany; laid on Europe at true size its long arc runs far past Germany's borders, and its biggest island prefecture, Hokkaido, outweighs Bavaria. All ratios from code.",
+      "angle_vs_crowd": "Japan true-size copies this month: 33K, 8.1K, 2.5K, several under 500; 60SecondClub's swap has 604K. Copies at or above our ~1K views, so demand. Ours is the swap both ways: Germany dropped into the Pacific next to Japan's arc as well.",
+      "why_now": "Country-swap and true-size Shorts are this fortnight's breakouts (Portugal moved to India 625K on 11.8K subs; Germany-Japan 604K); our own true-size overlay, Mexico on Spain, had our best stayed-to-watch (64%).",
+      "map_answer": "Japan's outline lifted off Asia and laid on Germany at true size, its arc spilling over the neighbours; then Germany's outline set beside Japan in the Pacific; Hokkaido and Bavaria lit side by side with their sizes on signs",
+      "facts": [
+        {
+          "label": "Japan's national area, square km (1 April 2026)",
+          "value": 377974.87,
+          "unit": "km2",
+          "as_of": "2026-04-01",
+          "source": "Geospatial Information Authority of Japan (GSI), prefecture area ranking",
+          "url": "https://www.gsi.go.jp/KOKUJYOHO/MENCHO/backnumber/R8_04_sanko.pdf",
+          "latest": true,
+          "checked": "2026-12-07"
+        },
+        {
+          "label": "Hokkaido's area, square km (1 April 2026)",
+          "value": 83422.22,
+          "unit": "km2",
+          "as_of": "2026-04-01",
+          "source": "Geospatial Information Authority of Japan (GSI), prefecture area ranking",
+          "url": "https://www.gsi.go.jp/KOKUJYOHO/MENCHO/backnumber/R8_04_sanko.pdf",
+          "latest": true,
+          "checked": "2026-12-07"
+        },
+        {
+          "label": "Germany's total area, square km",
+          "value": 357683,
+          "unit": "km2",
+          "as_of": "2024-12-31",
+          "source": "Destatis, land use by Land",
+          "url": "https://www.destatis.de/EN/Themes/Economic-Sectors-Enterprises/Agriculture-Forestry-Fisheries/Land-Use/Tables/areas-laender.html",
+          "latest": true,
+          "checked": "2026-12-07"
+        },
+        {
+          "label": "Bavaria's total area, square km",
+          "value": 70542,
+          "unit": "km2",
+          "as_of": "2024-12-31",
+          "source": "Destatis, land use by Land",
+          "url": "https://www.destatis.de/EN/Themes/Economic-Sectors-Enterprises/Agriculture-Forestry-Fisheries/Land-Use/Tables/areas-laender.html",
+          "latest": true,
+          "checked": "2026-12-07"
+        }
+      ],
+      "verify": [
+        "GSI's national total includes the Northern Territories (its notes count their six villages); draw Japan as Japan's official map shows it, or leave those islands out and say the area is GSI's figure",
+        "Destatis table's reference date (the land-use survey date) before quoting 'as of'",
+        "Japan minus Germany and Hokkaido minus Bavaria computed by code",
+        "Where Japan's arc reaches on Europe comes from the overlay code, never typed"
+      ],
+      "sources": [
+        "https://www.gsi.go.jp/KOKUJYOHO/MENCHO/backnumber/R8_04_sanko.pdf",
+        "https://www.destatis.de/EN/Themes/Economic-Sectors-Enterprises/Agriculture-Forestry-Fisheries/Land-Use/Tables/areas-laender.html"
+      ],
+      "found": "2026-12-07",
+      "expires": "2027-03-07",
+      "status": "new",
+      "facets": {
+        "places": [
+          "Japan",
+          "Germany"
+        ],
+        "region": "east_asia",
+        "scale": "country",
+        "fame": "famous",
+        "change": "overlay",
+        "stakes": "powers",
+        "era": "now",
+        "anglo": false
       }
     }
   ]
