@@ -554,7 +554,7 @@ const RIVETS: { x: number; y: number; row: number }[] = (() => {
 /** a big gusset plate where three members meet, facing +z at `at` (about 2.4 units across); `rivets` 0..1
  * punches the rows in (each glows red-hot, then cools by `cool`); `bolt` 0..1 drops a nut and bolt that turn grey
  * and fall away; a bronze plaque beside it whose label and figure are props */
-export const JointPlate: React.FC<{ at: V3; f: number; rivets: number; bolt: number; plaque?: { label: string; text: string; k: number } }> = ({ at, f, rivets, bolt, plaque }) => {
+export const JointPlate: React.FC<{ at: V3; f: number; rivets: number; bolt: number; plaque?: { label: string; text: string; k: number }; plaqueX?: number }> = ({ at, f, rivets, bolt, plaque, plaqueX = 0 }) => {
   const plate = useMemo(() => new THREE.MeshStandardMaterial({ map: paintedIron("#a7b0b3", "hbplate"), color: STEEL, roughness: 0.5, metalness: 0.35 }), []);
   const bronze = useMemo(() => {
     const c = document.createElement("canvas");
@@ -602,7 +602,7 @@ export const JointPlate: React.FC<{ at: V3; f: number; rivets: number; bolt: num
         </group>
       )}
       {plaque && plaque.k > 0.01 && (
-        <group position={[-2.9, 1.2, 0.02]} scale={[1, sm(plaque.k), 1]}>
+        <group position={[plaqueX, 2.25, 0.06]} scale={[1, sm(plaque.k), 1]}>
           <mesh position={[0, 0, -0.04]} material={grey}><boxGeometry args={[2.05, 1.33, 0.06]} /></mesh>
           <mesh material={bronze} position={[0, 0, 0.0]}><planeGeometry args={[1.95, 1.22]} /></mesh>
           <pointLight position={[0.4, 0.3, 1.2]} intensity={0.6 * plaque.k * (1 + 0.15 * Math.sin(f * 0.2))} distance={4} color="#ffd9a0" />
