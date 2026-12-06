@@ -279,7 +279,7 @@ const Town: React.FC<SceneProps> = (p) => {
       {P.police && <Car kind="police" f={f} lights at={P.police === "drive" ? [30 - 10 * smooth(t / Math.max(1, e(P.policeStop))), 0, -6] : [30, 0, -8.5]} yaw={P.police === "drive" ? Math.PI / 2 : Math.PI / 2 + Math.PI / 2 * on(P.policeAt, 20)} />}
       {P.police === "block" && <group>{Array.from({ length: 3 }, (_, i) => <mesh key={i} position={[30, 1.2 + i * 0.4 * ((t / 6 + i) % 3), -8.5]} rotation={[-Math.PI / 2, 0, 0]} material={glow(AMBER, Math.max(0, 0.6 - ((t / 6 + i) % 3) * 0.2))}><ringGeometry args={[0.6 + ((t / 6 + i) % 3) * 1.2, 0.75 + ((t / 6 + i) % 3) * 1.2, 32]} /></mesh>)}</group>}
       {P.crowdLeave && <Crowd3D count={9} area={[5, 3]} height={0.55} position={[26, 0, -16]} scatterAt={e(P.crowdLeave)} from={[-8, 0, 4]} scatterDist={9} seed="park" />}
-      {P.runners && <Crowd3D count={6} area={[2.4, 1.4]} height={0.62} position={[-22.5, 0, 28]} scatterAt={e("Volunteers") + 10} from={[-6, 0, 8]} scatterDist={8} seed="ems" />}
+      {P.runners && <Crowd3D count={5} area={[1.8, 1.0]} height={0.62} position={[-21.8, 0, 29.6]} scatterAt={e("sirens")} from={[-5, 0, 7]} scatterDist={3.5} seed="ems" />}
       {P.emsSign && <Board3D at={[-23, 0, 26.5]} k={on(P.emsSign, 10)} w={3.4} color="#7b1f1a" />}
       {P.emsSign && on(P.emsSign) > 0.3 && <Label3D at={[-23, 2.3, 26.6]} offset={[0, 0, 0.1]} text="EMT CLASS" start={K(e(P.emsSign))} color="#ffffff" px={40} />}
       {(P.runners || P.emsSign) && Array.from({ length: 3 }, (_, i) => { const r = ((t / 10 + i) % 3) * 8 + 2; return <mesh key={`sr${i}`} position={[6.5, 3, -6]} rotation={[-Math.PI / 2, 0, 0]} material={glow(RED, Math.max(0, 0.5 - r / 50))}><ringGeometry args={[r, r + 0.5, 48]} /></mesh>; })}
