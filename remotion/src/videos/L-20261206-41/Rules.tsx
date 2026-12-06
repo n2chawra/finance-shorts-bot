@@ -190,7 +190,7 @@ const Guide: React.FC<{ t: number; at: At }> = ({ t, at }) => {
       })}
       {/* the line of earlier ammonium nitrate blasts, stopping short of a small station */}
       <PLine x1={220} y1={700} x2={1500} y2={700} k={line} color={SKYB} w={8} />
-      {[260, 520, 780, 1040, 1300].map((x, i) => ramp(t, at(2) + i * 6, 8) > 0 ? <g key={x} opacity={ramp(t, at(2) + i * 6, 8)}><circle cx={x} cy={700} r={22} fill={RED} /><circle cx={x} cy={700} r={36} fill="none" stroke={RED} strokeWidth={4} /></g> : null)}
+      {[260, 520, 780, 1040, 1300].map((x, i) => ramp(t, at(4) - 12 + i * 4, 8) > 0 ? <g key={x} opacity={ramp(t, at(4) - 12 + i * 4, 8)}><circle cx={x} cy={700} r={22} fill={RED} /><circle cx={x} cy={700} r={36} fill="none" stroke={RED} strokeWidth={4} /></g> : null)}
       <text x={220} y={780} fontFamily={MONO} fontWeight={700} fontSize={40} fill={SKYB} opacity={line}>EARLIER BLASTS · LESSONS</text>
       <Alive x={1700} y={680} hit={at(3)} ring={RED} ringR={80}><g opacity={ramp(t, at(3) - 10, 10)}>
         <rect x={1620} y={640} width={160} height={110} rx={6} fill="#b4513f" />
@@ -198,7 +198,7 @@ const Guide: React.FC<{ t: number; at: At }> = ({ t, at }) => {
         <rect x={1650} y={680} width={100} height={70} fill="#e9e6de" />
         <text x={1560} y={810} fontFamily={MONO} fontWeight={700} fontSize={36} fill={INK}>VOLUNTEER DEPT</text>
       </g></Alive>
-      {t > at(3) && <g opacity={ramp(t, at(3), 8)}><line x1={1510} y1={680} x2={1590} y2={720} stroke={RED} strokeWidth={8} /><line x1={1510} y1={720} x2={1590} y2={680} stroke={RED} strokeWidth={8} /></g>}
+      {t > Math.min(at(3), at(5)) && <g opacity={ramp(t, Math.min(at(3), at(5)), 8)}><line x1={1510} y1={680} x2={1590} y2={720} stroke={RED} strokeWidth={8} /><line x1={1510} y1={720} x2={1590} y2={680} stroke={RED} strokeWidth={8} /></g>}
     </g>
   );
 };
