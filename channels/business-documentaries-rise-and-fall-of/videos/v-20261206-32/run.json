@@ -1,0 +1,190 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-06T01:14:19.849095+00:00",
+    "finishedAt": "2026-12-06T01:14:19.849095+00:00",
+    "notes": [
+      "demand.views 93,000 is under 100,000: pick a reference video that shows real demand",
+      "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:14:26.185504+00:00",
+    "finishedAt": "2026-12-06T01:14:26.185504+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:21:23.901086+00:00",
+    "finishedAt": "2026-12-06T01:21:23.901086+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: the title 'Ray Kroc Bet His Pineapple Burger Against a Fish Sandwich' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:22:00.151136+00:00",
+    "finishedAt": "2026-12-06T01:22:00.151136+00:00",
+    "notes": [
+      "All 4 facts confirmed on the NCRegister page (2019-03-07): 'Hula Burger, 6; Filet-O-Fish, 350', 'Fridays averaged only $75 a day', '87% of the Cincinnati population being Catholic', Frisch's sold a fish sandwich, same-day contest with the winner added to the menu. Grilled pineapple + cheese confirmed by Tasting Table/The Takeout/Mashed. No year stated (sources disagree 1962/1963/1965), Kroc not accused of anything, disclaimer ends description. Notes: 'founder' in description is the common label for Kroc (he founded the corporation, not the first restaurant); tally attributed as 'Groen's own count' on the poster."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-06T01:21:31.482075+00:00",
+    "finishedAt": "2026-12-06T01:22:36.250424+00:00",
+    "notes": [
+      "fingerprint: 5c45b44de0c84216.e3b0c44298fc1c14",
+      "text 'No meat on Fridays' at 14.4 s runs outside the frame",
+      "2 of 9 stills are mostly empty background (at 5 s, 20 s): fill the frame (a set, the cast big, money as a thing)",
+      "the hook runs 5.0 s; keep it to 4 s or less",
+      "note: four shots in a row open wide (from 'catholic'): vary the shot size",
+      "note: the promise starts at 11.4 s; by 6 s, or viewers leave before they know why to stay",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video Xj6Ua-We71M is one: {\"id\": \"Xj6Ua-We71M\", \"views\": 7629102, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:23:06.943222+00:00",
+    "finishedAt": "2026-12-06T01:23:06.943222+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: the title 'Ray Kroc Bet His Pineapple Burger Against a Fish Sandwich' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:23:09.939531+00:00",
+    "finishedAt": "2026-12-06T01:23:51.415237+00:00",
+    "notes": [
+      "fingerprint: 9cf3b2cafac6dddb.e3b0c44298fc1c14",
+      "38 s, ocean/ledger (preview only)",
+      "note: four shots in a row open wide (from 'catholic'): vary the shot size",
+      "note: the promise starts at 10.3 s; by 6 s, or viewers leave before they know why to stay",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video Xj6Ua-We71M is one: {\"id\": \"Xj6Ua-We71M\", \"views\": 7629102, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:24:01.246138+00:00",
+    "finishedAt": "2026-12-06T01:24:43.347066+00:00",
+    "notes": [
+      "fingerprint: 26128e6166385966.e3b0c44298fc1c14",
+      "38 s, ocean/ledger (preview only)",
+      "note: four shots in a row open wide (from 'catholic'): vary the shot size",
+      "note: the promise starts at 10.3 s; by 6 s, or viewers leave before they know why to stay",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video Xj6Ua-We71M is one: {\"id\": \"Xj6Ua-We71M\", \"views\": 7629102, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-06T01:25:23.457955+00:00",
+    "finishedAt": "2026-12-06T01:25:23.457955+00:00",
+    "notes": [
+      "ending beat, map layer: 'hi' lights up India and Brazil on 'sold around the world', so the picture says the Filet-O-Fish is sold there today. Not confirmed: McDonald's Brasil took McFish off its fixed menu in 2019 and has only brought it back in limited editions since (Exame, Meio & Mensagem); for McDonald's India I found only an undated menu page and no current source. Fix: limit 'hi' to the United States, Japan and France, which match the three pins (Cincinnati, Tokyo, Paris). Everything else rechecked passes: the new hook line ('bet his pineapple burger against a fish sandwich') is accurate; the 4 facts are still confirmed on NCRegister (350, 6, $75, 87%); the Hula Burger side of the payoff split has no picture, which is fine. Notes, not grounds to fail: the hook's 'The fish sandwich' label is over a modern Double Filet-O-Fish, while the original was a single fillet, so the single-sandwich photo would be more faithful; the kroc beat's 'pineapple' shot uses candied rings, not grilled; the description calls Kroc 'founder'."
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:25:29.720986+00:00",
+    "finishedAt": "2026-12-06T01:25:29.720986+00:00",
+    "notes": [
+      "Directed doc Short at the bar of our best (Toyota, Krispy Kreme): pineapple ring named in frame 1, fish sandwich held in beat 2 with the $75 count, cathedral, Frisch's sign, Kroc portrait, menu board, 350 poster and split, Tokyo store and world map, loop back to the pineapple with LOST; 38 s, no layout problems, audio -1.0/-18.7 dB, disclaimer in the description.",
+      "[minor] 0:05 beat 2 'That fish sandwich became the Filet-O-Fish' tells the viewer which side won long before 'Which one won?' at 0:28; next time keep the winner's name back until the payoff and let the surprise be the 350 vs 6 margin",
+      "[minor] 0:29.8 payoff opens on a near-black frame with only the caption for about half a second before the 350 poster lands",
+      "[minor] 0:32 payoff split: the Hula Burger side is an empty dark half with just '6'; show the pineapple burger there too",
+      "[minor] 0:10-0:20 four shots in a row open wide (code note); vary the first shot size",
+      "fingerprint: 26128e6166385966.e3b0c44298fc1c14"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:25:34.150286+00:00",
+    "finishedAt": "2026-12-06T01:25:34.150286+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:25:43.022152+00:00",
+    "finishedAt": "2026-12-06T01:25:43.022152+00:00",
+    "notes": [
+      "Recheck: the ending map now lights only the US, Japan and France, matching the Cincinnati, Tokyo and Paris pins (Filet-O-Fish is on the permanent menus there). The description's 'Ray Kroc, who built McDonald's into a chain' is accurate and still ends with the disclaimer. Spoken lines are unchanged apart from the hook, which is accurate. The 4 facts are still confirmed on NCRegister (350, 6, $75, 87%). Notes: the original sandwich was a single fillet, so the single photo would suit the hook better than the double; the pineapple shot uses candied rings, while the line says grilled."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:25:45.516074+00:00",
+    "finishedAt": "2026-12-06T01:26:25.728865+00:00",
+    "notes": [
+      "fingerprint: d6d0fb7cbb347cfc.e3b0c44298fc1c14",
+      "38 s, ocean/ledger (preview only)",
+      "note: four shots in a row open wide (from 'catholic'): vary the shot size",
+      "note: the promise starts at 10.3 s; by 6 s, or viewers leave before they know why to stay",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video Xj6Ua-We71M is one: {\"id\": \"Xj6Ua-We71M\", \"views\": 7629102, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:26:48.605099+00:00",
+    "finishedAt": "2026-12-06T01:26:48.605099+00:00",
+    "notes": [
+      "Re-review after the fact-review change: the ending map now lights only the US and France in frame (Japan's highlight and the Tokyo pin are off the right edge at 0:35-0:37; Tokyo is covered by the photo just before). Spoken lines, other stills and thumbnail unchanged; 38 s, no layout problems, audio -1.0/-18.7 dB; the new description opening ('Ray Kroc, who built McDonald's into a chain…') still ends with the disclaimer.",
+      "[minor] 0:36 ending map: centred at -20 longitude, so Japan's highlight and the Tokyo pin fall off the right edge; under 'sold around the world' only two lit countries show. Centre or zoom out so all three are in frame",
+      "[minor] 0:05 beat 2 'That fish sandwich became the Filet-O-Fish' gives the winner away before 'Which one won?' at 0:28",
+      "[minor] 0:29.8 payoff opens on a near-black frame with only the caption for about half a second",
+      "[minor] 0:32 payoff split: the Hula Burger half is empty dark with just '6'",
+      "[minor] 0:10-0:20 four shots in a row open wide (code note)",
+      "fingerprint: d6d0fb7cbb347cfc.e3b0c44298fc1c14"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:26:58.937746+00:00",
+    "finishedAt": "2026-12-06T01:29:49.038859+00:00",
+    "notes": [
+      "38 s, ocean/ledger, peak -1.0 dB, mean -18.7 dB",
+      "note: four shots in a row open wide (from 'catholic'): vary the shot size",
+      "note: the promise starts at 10.3 s; by 6 s, or viewers leave before they know why to stay",
+      "warning: integrated loudness -16.7 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)",
+      "warning: the music sits only 17.1 dB under the voice (at least 18 in a Short)",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video Xj6Ua-We71M is one: {\"id\": \"Xj6Ua-We71M\", \"views\": 7629102, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:29:50.914210+00:00",
+    "finishedAt": "2026-12-06T01:29:50.914210+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
