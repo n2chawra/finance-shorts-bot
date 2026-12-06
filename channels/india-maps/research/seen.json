@@ -1,7 +1,7 @@
 {
  "claudeCode": {
   "latest": "2.1.337",
-  "checked": "2026-12-06",
+  "checked": "2026-12-07",
   "notes": [
    "2.1.336-2.1.337: Enterprise hook settings, Bedrock sign-in, plugin validate warnings, fixes for lost cloud/Remote Control messages and large-edit freezes; mod panes, /plugin install from git, Run in background for skills in cloud sessions. Nothing to change in the pipeline (2026-12-05).",
    "2.1.335: `claude mcp add --web` (remote MCP server as a claude.ai connector), an Interrupt hook event, /claude-api harness-audit, tab completion, Windows/VS Code/cloud fixes. Nothing for the pipeline (2026-12-04).",
@@ -31,8 +31,9 @@
   "wikipedia-raw": "en.wikipedia.org/w/index.php?title=…&action=raw via curl gives the full wikitext table when WebFetch truncates, seen 2026-11-28",
   "metrics-engaged-mismatch": "metrics/videos.json: state-birds Short has engagedViews 6 but stayed 0.353, and three Shorts show engagedViews 0 at ~1K views (likely sync lag); trust 'stayed' and recheck, seen 2026-11-30",
   "britannica": "britannica.com returns 403 to WebFetch, seen 2026-12-05",
-  "wikimedia-pageviews": "wikimedia.org REST pageviews API answered 'too many requests' to the container on the first call, seen 2026-12-06; set fame by judgment when it does",
-  "vidiq-channel-guess": "vidiq channel pages need the exact handle: @geoventra 404, @FarmanGeo 301, seen 2026-12-06"
+  "wikimedia-pageviews": "wikimedia.org REST pageviews API: 'too many requests' on 2026-12-06 and a non-JSON answer on 2026-12-07; set fame by judgment when it does",
+  "vidiq-channel-guess": "vidiq channel pages need the exact handle: @geoventra 404, @FarmanGeo 301, seen 2026-12-06",
+  "youtube-watch-curl": "curl of youtube.com watch pages returns a 437-byte stub from the container and WebFetch gets only the footer, seen 2026-12-07: demand references come from market.json"
  },
  "videos": [
   "8zRLN0xOtTU",
@@ -93,7 +94,10 @@
   "E46YE4jAcCw",
   "OWwa0-pnkco",
   "Pn8iYv8kGcQ",
-  "9ntfzEzoJZQ"
+  "9ntfzEzoJZQ",
+  "Y7s6dupnyzI",
+  "q3F40iGd38g",
+  "Tgmj8ohG2LU"
  ],
  "news": [
   "Kerala renamed Keralam, Aug 2026",
