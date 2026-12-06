@@ -1,0 +1,50 @@
+{
+  "agent": "auditor",
+  "day": "2026-12-07",
+  "startedAt": "2026-12-06T17:32:38Z",
+  "finishedAt": "2026-12-06T17:42:24Z",
+  "summary": "Fixed channel health counting its own 'under a day of Shorts ready' notice as a second critical problem, and wrote the analytics for all six channels: 30 video entries, the Monday channel reviews and the Sunday picture tally with three new look challengers.",
+  "decision": "acted",
+  "why": "Main is green (838 Python, 265 workers tests). The data audit was 6.9 h old at the start, over the 6 h rule, so the data duty was skipped; its contents had no errors or warnings.",
+  "findings": [
+    {
+      "title": "Health repeated its own buffer notice (wrk-016, all channels)",
+      "detail": "The previous ingest's 'under a day of Shorts ready' notice was read back as an outside critical reason: shown twice, and the channel stayed red one ingest longer after its queue refilled. Fixed with tests."
+    },
+    {
+      "title": "Second line costs the most viewers (all channels)",
+      "detail": "In most Shorts the steepest fall is at 4-9 s, worst on a number said aloud (Naksha Bharat −28.5 on 1950, Disaster Desk −25.3 on 5.5 feet)."
+    },
+    {
+      "title": "No look option retired (all channels)",
+      "detail": "No option is 10 points under the rest; How Tech Works' box holder is closest at 9.5."
+    },
+    {
+      "title": "Data audit late by rule",
+      "detail": "Ran 10:39 UTC, 6.9 h before the auditor; info notification with two ways to stop the skips."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Channel health: own buffer notice left out of critical reasons; '1 day' not '1 days'",
+      "detail": "workers/lib/health.ts, health-sync.ts, tests",
+      "branch": "agent/auditor/2026-12-07"
+    },
+    {
+      "title": "Look challengers queued",
+      "detail": "dd-second-beat-event-first (Disaster Desk), im-second-beat-on-the-map (Naksha Bharat), kch-figure-close-first (Kaise Chalta Hai)",
+      "branch": "agent/auditor/2026-12-07"
+    },
+    {
+      "title": "Owner note on v-20261206-12 handed to the improver (Why Atlas)",
+      "detail": "About the Earth spinner and the rising water: animation, the improver's lane."
+    }
+  ],
+  "nextCheck": "2026-12-08",
+  "links": [
+    {
+      "label": "Report",
+      "url": "improvement/auditor/2026-12-07.md"
+    }
+  ]
+}
