@@ -1,0 +1,250 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-05T23:21:30.193257+00:00",
+    "finishedAt": "2026-12-05T23:21:30.193257+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: era=past keeps fewer viewers on this channel; anchor it to a famous place or a bigger map change if you can"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-05T23:22:36.690341+00:00",
+    "finishedAt": "2026-12-05T23:22:36.690341+00:00",
+    "notes": [
+      "the source line 'Data: Office of the Historian · Office of the Historian, US State Department · Wikipedia, Alaska Purchase · Nov 2026' is too wide for the frame (2835 of 930 px at 44 px): shorten each facts[].source to the publisher (e.g. 'Office of the Historian'), one name per publisher",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-05T23:22:42.115239+00:00",
+    "finishedAt": "2026-12-05T23:22:42.115239+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-05T23:22:56.404230+00:00",
+    "finishedAt": "2026-12-05T23:22:56.404230+00:00",
+    "notes": [
+      "beat 'payoff'.say contains a typed number; use a placeholder: 'In 1867, America paid {fact1} for it: about {fact3} cents an acre.'",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-05T23:23:01.641706+00:00",
+    "finishedAt": "2026-12-05T23:23:01.641706+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-05T23:23:46.878289+00:00",
+    "finishedAt": "2026-12-05T23:23:46.878289+00:00",
+    "notes": [
+      "Facts confirmed: $7.2M and 1867 on history.state.gov Office of the Historian and Wikipedia Alaska_Purchase; 2 cents/acre and 586,412 sq mi on Wikipedia Alaska_Purchase and Britannica (britannica.com/summary/Alaska-Purchase). Reasons (Crimean War defeat, otter/fur decline, hard to defend vs British forces next door, sale to US to offset Britain) match State Dept + Wikipedia; fear line attributed 'historians say'; 'about 2 cents' approximate; no present-day equivalents; evergreen, not superseded; disclaimer ends description. Notes: consider 'Britannica' over 'Wikipedia' as on-screen source for fact3/fact4; next-door land in 1867 was British North America (Colony of British Columbia / HBC land), so a 'Canada' label is loose; Crimean War allies also incl. Ottomans/Sardinia (line is fine); 'The characters are not advisers' in description is unnecessary on this channel."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-05T23:26:41.268416+00:00",
+    "finishedAt": "2026-12-05T23:26:41.268416+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-05T23:27:35.466985+00:00",
+    "finishedAt": "2026-12-05T23:27:35.466985+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-05T23:33:14.355226+00:00",
+    "finishedAt": "2026-12-05T23:36:39.371308+00:00",
+    "notes": [
+      "fingerprint: 5a498ac06083ba2a.ccff2be71652fedd",
+      "text 'ST PETERSBURG' at 18.7 s runs outside the frame",
+      "text 'ALASKA' at 18.7 s runs outside the frame",
+      "text 'UNITED STATES' at 49.5 s runs outside the frame",
+      "3 of 14 stills are mostly empty background (at 15 s, 20 s, 62 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-05T23:38:16.285199+00:00",
+    "finishedAt": "2026-12-05T23:41:07.964766+00:00",
+    "notes": [
+      "fingerprint: 5a498ac06083ba2a.8b9e1766eb576760",
+      "text 'RUSSIA' at 60.2 s runs outside the frame",
+      "4 of 14 stills are mostly empty background (at 0 s, 15 s, 20 s, 62 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-05T23:42:26.800034+00:00",
+    "finishedAt": "2026-12-05T23:43:09.954489+00:00",
+    "notes": [
+      "the video's own code: it does not type-check: src/videos/v-20261206-12/Model.tsx(25,70): error TS2322: Type 'Element' is not assignable to type '(hand: [number, number]) => ReactNode'."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-05T23:46:19.438405+00:00",
+    "finishedAt": "2026-12-05T23:49:09.970304+00:00",
+    "notes": [
+      "fingerprint: 5a498ac06083ba2a.8064754991bf424b",
+      "text 'ALASKA' at 2.2 s runs outside the frame",
+      "text '?' at 60.2 s runs outside the frame",
+      "4 of 14 stills are mostly empty background (at 15 s, 20 s, 60 s, 62 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-05T23:53:08.789021+00:00",
+    "finishedAt": "2026-12-05T23:56:03.278133+00:00",
+    "notes": [
+      "fingerprint: 5a498ac06083ba2a.92b64d962f4ff0b7",
+      "62 s, paper/explorer (preview only)",
+      "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-05T23:58:55.632099+00:00",
+    "finishedAt": "2026-12-06T00:01:35.088838+00:00",
+    "notes": [
+      "fingerprint: 5a498ac06083ba2a.30da6fd458c0c088",
+      "62 s, paper/explorer (preview only)",
+      "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-06T00:05:56.437397+00:00",
+    "finishedAt": "2026-12-06T00:05:56.437397+00:00",
+    "notes": [
+      "[script] 0:04-0:10 (Size) and 0:51-0:57 (Payoff): the sourced figures 586,412 square miles and $7.2M are on screen with no 'Data: Office of the Historian · Wikipedia · Nov 2026' line anywhere in the video (hard rule for sourced facts). No component in remotion/src/videos/v-20261206-11/ renders <SourceLine p={p} /> from ../../flat/kit; add it to Size.tsx (the first beat that says a fact, which showsSource picks) clear of the counter sign.",
+      "[script] 0:16-0:20 (Capital): the beat's named place is cut off and then covered: the label reads 'ST PETERSBU' against the left frame edge at 50%, and at 90% the OTHER SIDE OF THE WORLD sign sits over it ('ST PE...'). Frame the camera so St Petersburg's pin and label sit fully inside the frame and plant the sign below the route, off the label.",
+      "[minor] 0:34-0:35 (Border): the 'redcoat' is a generic cast member in a red hoodie and stands over the Russian flag on Alaska rather than on the border; reads, but a soldier on the border line would be clearer.",
+      "[minor] 0:03-0:10 second line is 16 words / 6.1 s (lesson 2 asks ~15 words under 5 s); it keeps and grows the hook's Alaska, so it passes lesson 3.",
+      "[minor] 0:10.0 and 1:00.0 stills are bare map for a moment (overlay before Alaska lifts; loop before the flags return); craft note: 15 s without a close shot."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-06T00:07:38.211735+00:00",
+    "finishedAt": "2026-12-06T00:07:38.211735+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-06T00:10:03.330441+00:00",
+    "finishedAt": "2026-12-06T00:12:58.332715+00:00",
+    "notes": [
+      "fingerprint: 7288f526faa5712b.016f6d37708cf893",
+      "62 s, paper/explorer (preview only)",
+      "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-06T00:18:04.806428+00:00",
+    "finishedAt": "2026-12-06T00:18:04.806428+00:00",
+    "notes": [
+      "[script] 0:03-0:09 (Size), round 2: the 'Data: Office of the Historian · Wikipedia · Nov 2026' line is still not on screen. It does not show in the 5.0 s still or in any of the Size row's three motion frames, and no other beat shows it either. Cause: Size.tsx puts <SourceLine p={p} /> inside <Stage>, but Stage draws its children inside an <svg>, so this HTML <div> never renders. Move it out of Stage and make it a sibling in a fragment, as v-20261125-12/Afar.tsx does: return (<><Stage ...>...</Stage><SourceLine p={p} /></>). The line sits at top 190 px, near the ALASKA label at about 180 px, so move the label or pass y so the two don't overlap.",
+      "[minor] 0:16-0:20 (Capital): fixed at the end of the beat (ST PETERSBURG shown in full, sign moved out into the sea off the label). Mid-pan, at 50% of the beat, the label still reads 'ST PETERSBU' at the left edge for a moment.",
+      "[minor] 0:34-0:35 (Border): the redcoat is a cast member in a red hoodie standing over the Russian flag, not on the border.",
+      "[minor] the 1:00 loop opens on Alaska bare before the flags return; craft note: 15 s without a close shot."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-06T00:19:41.638345+00:00",
+    "finishedAt": "2026-12-06T00:22:24.310695+00:00",
+    "notes": [
+      "fingerprint: 7288f526faa5712b.102cc97d46b6978e",
+      "62 s, paper/explorer (preview only)",
+      "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-06T00:24:56.015115+00:00",
+    "finishedAt": "2026-12-06T00:27:37.123386+00:00",
+    "notes": [
+      "fingerprint: 7288f526faa5712b.df4c706ed20f9da7",
+      "62 s, paper/explorer (preview only)",
+      "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-06T00:27:57.991918+00:00",
+    "finishedAt": "2026-12-06T00:27:57.991918+00:00",
+    "notes": [
+      "Round 3: the Data: Office of the Historian · Wikipedia · Nov 2026 line now shows on the Size beat above the counter, and St Petersburg's label and sign are fixed; 12 directed map beats with each event drawn, the hook names Russia and Alaska and holds the answer back, the payoff is 2 cents an acre, it loops back to the Russian flag, layout_problems is empty, 62 s, peak -1.0 / mean -17.9 dB, the disclaimer is in the description.",
+      "[minor] 0:03-0:09 (Size): the moved ALASKA label sits behind the counter: covered as the counter pops in at 10% of the beat, hidden at 5.0 s, half covered at 90%. Alaska is already named, so it reads, but put the label clear of the Display.",
+      "[minor] 0:16-0:20 (Capital): mid-pan, at 50% of the beat, the label still reads 'ST PETERSBU' at the left edge for a moment; in full by the end of the beat.",
+      "[minor] 0:34-0:35 (Border): the redcoat is a cast member in a red hoodie standing over the Russian flag, not on the border.",
+      "[minor] the 1:00 loop opens on Alaska bare before the flags return; craft note: 15 s without a close shot.",
+      "fingerprint: 7288f526faa5712b.df4c706ed20f9da7"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-06T00:34:29.318502+00:00",
+    "finishedAt": "2026-12-06T00:53:05.431215+00:00",
+    "notes": [
+      "62 s, paper/explorer, peak -1.0 dB, mean -17.9 dB",
+      "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "warning: integrated loudness -16.3 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-06T00:53:15.825993+00:00",
+    "finishedAt": "2026-12-06T00:53:15.825993+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
