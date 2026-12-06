@@ -22,8 +22,8 @@ export const SkinCut: React.FC<{ box: SkinBox; open?: boolean; children: React.R
     a.constant = box.x[0];
     b.constant = -box.x[1];
     c.constant = open ? box.yAbove : 1e5;
-    d.constant = box.z ? box.z[0] : 1e5;
-    e.constant = box.z ? -box.z[1] : 1e5;
+    d.constant = box.z ? box.z[0] : -1e5; // no z range: always on the clipped side, so it never vetoes the cut
+    e.constant = box.z ? -box.z[1] : -1e5;
     ref.current?.traverse((o) => {
       const mesh = o as THREE.Mesh;
       if (!mesh.isMesh || !mesh.material || Array.isArray(mesh.material)) return;
