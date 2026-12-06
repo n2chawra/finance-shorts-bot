@@ -64,7 +64,7 @@ const Package: React.FC<SceneProps> = (p) => {
   // the code window: lines of code that say "one GPU"
   const sw = hot("sw");
   return (
-    <Shot p={p} b={b} anchors={anchors} seed="package" backdrop={WARM} floor="reflect" bloom={1.15} light={1.0}
+    <Shot p={p} b={b} anchors={anchors} seed="package" backdrop={WARM} floor={false} bloom={1.15} light={1.0}
       dust={{ c: [0, 1.5, 0], r0: 3, r1: 9, size: 0.05, color: "#ffd6a0" }} fog={{ color: "#070403", near: 12, far: 34 }}>
       {/* the plinth */}
       <mesh position={[0, -0.12, 0]} material={mat("brushed", "#3a3430")} receiveShadow><cylinderGeometry args={[2.6, 2.75, 0.22, 64]} /></mesh>

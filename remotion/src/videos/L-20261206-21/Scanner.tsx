@@ -60,7 +60,7 @@ const Scanner: React.FC<SceneProps> = (p) => {
   } as Record<string, V3>)[on] ?? [0, 2, 0];
   const lensY = [4.2, 4.8, 5.4, 6.0];
   return (
-    <Shot p={p} b={b} anchors={anchors} seed={top ? "scanner-top" : "scanner"} backdrop={LAB} floor="reflect" bloom={1.15} light={0.95}
+    <Shot p={p} b={b} anchors={anchors} seed={top ? "scanner-top" : "scanner"} backdrop={LAB} floor={false} bloom={1.15} light={0.95}
       dust={{ c: [0, 4, 0], r0: 4, r1: 14, size: 0.06, color: "#a8f0ff" }} fog={{ color: "#020609", near: 16, far: 46 }}>
       <BoardFloor seed="scan" tint="#12262c" y={0.0} rep={6} />
       {/* the wafer stage and the blank wafer */}

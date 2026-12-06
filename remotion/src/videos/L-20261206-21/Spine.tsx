@@ -40,9 +40,9 @@ const Spine: React.FC<SceneProps> = (p) => {
   // the model block (front view)
   const model = hot("model", 20), split = hot("split", 20), into = hot("into", 30);
   return (
-    <Shot p={p} b={b} anchors={anchors} seed={front ? "spine-front" : "spine"} backdrop={NIGHT} floor="reflect" bloom={1.15} light={0.95}
+    <Shot p={p} b={b} anchors={anchors} seed={front ? "spine-front" : "spine"} backdrop={NIGHT} floor={false} bloom={1.15} light={0.95}
       dust={{ c: [0, 3, 0], r0: 5, r1: 16, size: 0.07, color: "#ffd6a0" }} fog={{ color: "#03050c", near: 16, far: 46 }}>
-      <BoardFloor seed="spine" tint="#161b2a" y={0.0} rep={6} />
+      <BoardFloor seed="spine" tint="#161b2a" y={-0.01} rep={6} />
       <Hit f={f} hit={b.hit0} amp={0.02}><group rotation-y={Math.PI * turn}>
         <HeroRack f={f} lit={q(0.4 + 0.4 * hot("blink"), 10)} sw={q(sw, 10)} cables={q(cables, 20)} hop={q(hop, 10)} one={q(one, 10)} cool={0.3}
           out={0} outAt={-1} />

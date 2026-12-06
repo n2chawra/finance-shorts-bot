@@ -61,7 +61,7 @@ const Link: React.FC<SceneProps> = (p) => {
   const packet = has("packet") ? Math.max(0, Math.min(1, (f - at("cross")) / 24)) : 0;
   const packetPos: V3 = has("packet") ? (f < at("cross") ? [LX + 0.4, H + 0.1, -0.8] : packet < 1 ? [LX + 0.4 + (RX + 0.9 - LX - 0.4) * packet, H + 0.1 + 0.6 * Math.sin(packet * Math.PI) * 0.3, -0.8 - 1.4 * packet] : [RX + 0.9, H + 0.1 - 0.4 * hot("mem", 10), -2.4]) : [0, 0, 0];
   return (
-    <Shot p={p} b={b} anchors={anchors} seed="link" backdrop={VIOLET} floor="reflect" bloom={1.2} light={0.95}
+    <Shot p={p} b={b} anchors={anchors} seed="link" backdrop={VIOLET} floor={false} bloom={1.2} light={0.95}
       dust={{ c: [0, 1.5, 0], r0: 3, r1: 10, size: 0.05, color: "#c9b8ff" }} fog={{ color: "#05030c", near: 12, far: 36 }}>
       <BoardFloor seed="link" tint="#1c1430" y={-0.01} rep={6} />
       {/* the package underneath: a dark slab with amber wiring */}
