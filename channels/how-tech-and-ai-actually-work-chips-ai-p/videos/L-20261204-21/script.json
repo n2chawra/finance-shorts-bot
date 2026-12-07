@@ -1,0 +1,7233 @@
+{
+ "template": "long_story",
+ "format": "long",
+ "seed": 120421,
+ "story": "how_network_works",
+ "currency": "USD",
+ "style": {
+  "palette": "sky",
+  "genre": "circuit",
+  "key": "E",
+  "bpm": 72
+ },
+ "hook_style": "secret",
+ "cta": "Which hidden machine of the internet should we open next?",
+ "feed_id": "2026-11-18-message-crosses-ocean",
+ "title": "How Does the Internet Cross the Ocean? (Inside a Sea Cable)",
+ "facts": [
+  {
+   "label": "Kilometres of submarine cable in service worldwide, over",
+   "value": 1.5,
+   "unit": "count_million",
+   "as_of": "2026-01-01",
+   "source": "TeleGeography",
+   "url": "https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions"
+  },
+  {
+   "label": "Active and planned submarine cables TeleGeography tracks, more than",
+   "value": 600,
+   "unit": "count",
+   "as_of": "2026-01-01",
+   "source": "TeleGeography",
+   "url": "https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions"
+  },
+  {
+   "label": "Length of the MAREA cable, Virginia Beach to Bilbao",
+   "value": 6605,
+   "unit": "km",
+   "as_of": "2018-02-01",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/MAREA",
+   "fixed": true
+  },
+  {
+   "label": "MAREA's fibre pairs",
+   "value": 8,
+   "unit": "count",
+   "as_of": "2018-02-01",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/MAREA",
+   "fixed": true
+  },
+  {
+   "label": "MAREA's capacity at completion, in terabits per second, up to",
+   "value": 160,
+   "unit": "count",
+   "as_of": "2017-09-23",
+   "source": "Microsoft",
+   "url": "https://news.microsoft.com/apac/2017/09/23/microsoft-facebook-telxius-complete-advanced-cable-cross-atlantic/",
+   "fixed": true
+  },
+  {
+   "label": "How many times faster than the average home connection MAREA is, more than",
+   "value": 16,
+   "unit": "count_million",
+   "as_of": "2017-09-23",
+   "source": "Microsoft",
+   "url": "https://news.microsoft.com/apac/2017/09/23/microsoft-facebook-telxius-complete-advanced-cable-cross-atlantic/",
+   "fixed": true
+  },
+  {
+   "label": "Speed a signal travels in optical fibre, in kilometres per second, around",
+   "value": 200000,
+   "unit": "count",
+   "as_of": "2026-12-01",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Optical_fiber",
+   "fixed": true
+  },
+  {
+   "label": "Speed of light in a vacuum, in kilometres per second, about",
+   "value": 300000,
+   "unit": "count",
+   "as_of": "2026-12-01",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Optical_fiber",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "cross",
+   "kind": "rate",
+   "part": 6605,
+   "whole": 200000,
+   "facts": {
+    "part": 3,
+    "whole": 7
+   }
+  },
+  {
+   "name": "laps",
+   "kind": "compare",
+   "a": "cross.whole",
+   "b": "cross.part"
+  },
+  {
+   "name": "slow",
+   "kind": "rate",
+   "part": 200000,
+   "whole": 300000,
+   "facts": {
+    "part": 7,
+    "whole": 8
+   }
+  },
+  {
+   "name": "spd",
+   "kind": "compare",
+   "a": "slow.whole",
+   "b": "slow.part"
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "When you send a message across an ocean, almost nobody guesses where it really goes. It almost certainly never goes anywhere near space.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "ocean": {
+     "word": "ocean"
+    },
+    "space": {
+     "word": "space"
+    },
+    "send": {
+     "word": "send"
+    },
+    "nobody": {
+     "word": "nobody"
+    },
+    "guesses": {
+     "word": "guesses"
+    },
+    "really": {
+     "word": "really"
+    },
+    "never": {
+     "word": "never"
+    },
+    "almost": {
+     "word": 16
+    }
+   },
+   "params": {
+    "component": "Phone",
+    "place": [
+     "a phone on a dark desk by a night window, its screen lit",
+     "the night sky over the house, a satellite crossed out"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "phone"
+     },
+     {
+      "at": "ocean",
+      "size": "medium",
+      "on": "sky"
+     },
+     {
+      "at": "space",
+      "size": "wide",
+      "on": "sky"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "glow",
+      "what": "the phone's screen glows on the desk"
+     },
+     {
+      "at": "send",
+      "do": "send",
+      "what": "a message bubble lifts off the screen"
+     },
+     {
+      "at": "ocean",
+      "do": "rise",
+      "what": "the bubble rises out of the window toward the night sky"
+     },
+     {
+      "at": "nobody",
+      "do": "sat",
+      "what": "a satellite drifts into view above"
+     },
+     {
+      "at": "guesses",
+      "do": "ask",
+      "what": "a question mark lights over the bubble's path"
+     },
+     {
+      "at": "really",
+      "do": "aim",
+      "what": "the bubble heads for the satellite"
+     },
+     {
+      "at": "never",
+      "do": "cross",
+      "what": "a red cross snaps over the satellite"
+     },
+     {
+      "at": "space",
+      "do": "drop",
+      "what": "the bubble turns and falls toward the ground"
+     },
+     {
+      "at": "almost",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'almost' is said"
+     }
+    ],
+    "things": [
+     "phone",
+     "message bubble",
+     "satellite",
+     "night window"
+    ],
+    "labels": [
+     {
+      "at": "start",
+      "text": "your phone",
+      "on": "phone"
+     }
+    ],
+    "tag": "illustration",
+    "shows": "a message bubble lifts off the phone's screen, rises out of the window toward a satellite, a red cross lands on the satellite and the bubble turns and falls toward the ground"
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "send"
+    },
+    {
+     "kind": "thud",
+     "at": "never"
+    }
+   ]
+  },
+  {
+   "id": "hook2",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "It drops to the bottom of the sea, into a cable about as wide as a garden hose, lying in the dark on the sand.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "cable": {
+     "word": "cable"
+    },
+    "hose": {
+     "word": "hose"
+    },
+    "dark": {
+     "word": "dark"
+    },
+    "bottom": {
+     "word": "bottom"
+    },
+    "wide": {
+     "word": "wide"
+    },
+    "sand": {
+     "word": "sand"
+    },
+    "sea": {
+     "word": 7
+    },
+    "drops": {
+     "word": 1
+    }
+   },
+   "params": {
+    "component": "Seabed",
+    "place": "the floor of the Atlantic, dark sand kilometres down, the cable lying across it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "cable"
+     },
+     {
+      "at": "cable",
+      "size": "close",
+      "on": "cable"
+     },
+     {
+      "at": "hose",
+      "size": "close",
+      "on": "end"
+     },
+     {
+      "at": "dark",
+      "size": "close",
+      "on": "cable"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "fall",
+      "what": "the message falls through dark water onto the sea floor"
+     },
+     {
+      "at": "bottom",
+      "do": "land",
+      "what": "it lands on the sand beside the cable"
+     },
+     {
+      "at": "cable",
+      "do": "pulse",
+      "what": "light pulses start running along the cable"
+     },
+     {
+      "at": "wide",
+      "do": "bracket",
+      "what": "a width bracket opens across the cable"
+     },
+     {
+      "at": "hose",
+      "do": "hose",
+      "what": "a garden hose rests beside it, the same width"
+     },
+     {
+      "at": "dark",
+      "do": "fish",
+      "what": "a few deep-sea fish drift past"
+     },
+     {
+      "at": "sand",
+      "do": "silt",
+      "what": "silt puffs up off the sand"
+     },
+     {
+      "at": "sea",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'sea' is said"
+     },
+     {
+      "at": "drops",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'drops' is said"
+     }
+    ],
+    "things": [
+     "sea cable",
+     "seabed",
+     "garden hose",
+     "light pulses"
+    ],
+    "labels": [
+     {
+      "at": "hose",
+      "text": "garden hose",
+      "on": "hose"
+     },
+     {
+      "at": "cable",
+      "text": "sea cable",
+      "on": "cable"
+     }
+    ],
+    "tag": "illustration"
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "bottom"
+    }
+   ]
+  },
+  {
+   "id": "hook3",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "Yet this hose of a cable carries more than {fact6} times what your home internet does. How can something so thin carry so much? The trick is hidden in glass.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "home": {
+     "word": "home"
+    },
+    "trick": {
+     "word": "trick"
+    },
+    "glass": {
+     "word": "glass"
+    },
+    "carries": {
+     "word": "carries"
+    },
+    "times": {
+     "word": "times"
+    },
+    "thin": {
+     "word": "thin"
+    },
+    "hidden": {
+     "word": "hidden"
+    },
+    "hose": {
+     "word": 2
+    },
+    "can": {
+     "word": 18
+    },
+    "than": {
+     "word": 8
+    },
+    "much": {
+     "word": 24
+    }
+   },
+   "params": {
+    "component": "Seabed",
+    "place": "the floor of the Atlantic, dark sand kilometres down, the cable lying across it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "cable"
+     },
+     {
+      "at": "home",
+      "size": "medium",
+      "on": "cable"
+     },
+     {
+      "at": "trick",
+      "size": "medium",
+      "on": "end"
+     },
+     {
+      "at": "glass",
+      "size": "medium",
+      "on": "end"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "pulse",
+      "what": "pulses race along the cable"
+     },
+     {
+      "at": "carries",
+      "do": "flood",
+      "what": "the pulses multiply into a flood of light"
+     },
+     {
+      "at": "times",
+      "do": "counter",
+      "what": "a counter on a buoy line climbs to the figure"
+     },
+     {
+      "at": "home",
+      "do": "house",
+      "what": "a tiny house with one lit wire sits beside it for scale"
+     },
+     {
+      "at": "trick",
+      "do": "cut",
+      "what": "the cable's end is sliced open"
+     },
+     {
+      "at": "thin",
+      "do": "glint",
+      "what": "a glint runs through the cut end"
+     },
+     {
+      "at": "hidden",
+      "do": "fibres",
+      "what": "glass threads glow inside it"
+     },
+     {
+      "at": "glass",
+      "do": "glow",
+      "what": "the glass threads blaze"
+     },
+     {
+      "at": "hose",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'hose' is said"
+     },
+     {
+      "at": "can",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'can' is said"
+     },
+     {
+      "at": "than",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'than' is said"
+     },
+     {
+      "at": "much",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'much' is said"
+     }
+    ],
+    "things": [
+     "sea cable",
+     "counter on a buoy line",
+     "tiny house",
+     "glass threads"
+    ],
+    "labels": [
+     {
+      "at": "times",
+      "text": "times a home connection",
+      "on": "mid",
+      "fig": "times"
+     }
+    ],
+    "fig": {
+     "times": "{fact6}"
+    },
+    "tag": "illustration",
+    "shows": "pulses run along the cable and multiply into a flood while a counter climbs beside a tiny house with one thin wire; then the cable's end is sliced open on glowing glass threads"
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "trick"
+    }
+   ]
+  },
+  {
+   "id": "route",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "cut",
+   "say": "This one is called MAREA. It crosses the Atlantic from Virginia Beach, in the United States, to Bilbao, in Spain.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "virginia": {
+     "word": "virginia"
+    },
+    "bilbao": {
+     "word": "bilbao"
+    },
+    "spain": {
+     "word": "spain"
+    },
+    "marea": {
+     "word": "marea"
+    },
+    "crosses": {
+     "word": "crosses"
+    },
+    "atlantic": {
+     "word": "atlantic"
+    },
+    "states": {
+     "word": "states"
+    },
+    "united": {
+     "word": 14
+    },
+    "one": {
+     "word": 1
+    }
+   },
+   "params": {
+    "component": "Map",
+    "place": "a dark relief map of the North Atlantic on a table, two coasts lit",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "virginia",
+      "size": "close",
+      "on": "west"
+     },
+     {
+      "at": "bilbao",
+      "size": "close",
+      "on": "east"
+     },
+     {
+      "at": "spain",
+      "size": "close",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "map",
+      "what": "the Atlantic map lights on the table"
+     },
+     {
+      "at": "marea",
+      "do": "name",
+      "what": "the name MAREA writes on along the ocean"
+     },
+     {
+      "at": "crosses",
+      "do": "line",
+      "what": "a glowing line starts out from the American coast"
+     },
+     {
+      "at": "atlantic",
+      "do": "draw",
+      "what": "the line draws across the ocean"
+     },
+     {
+      "at": "virginia",
+      "do": "west",
+      "what": "a pin drops on Virginia Beach"
+     },
+     {
+      "at": "states",
+      "do": "flag",
+      "what": "a small US flag rises at the pin"
+     },
+     {
+      "at": "bilbao",
+      "do": "east",
+      "what": "a pin drops on Bilbao"
+     },
+     {
+      "at": "spain",
+      "do": "flagb",
+      "what": "a small Spanish flag rises at the far pin"
+     },
+     {
+      "at": "united",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'united' is said"
+     },
+     {
+      "at": "one",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'one' is said"
+     }
+    ],
+    "things": [
+     "relief map of the Atlantic",
+     "cable route",
+     "pins",
+     "flags"
+    ],
+    "labels": [
+     {
+      "at": "virginia",
+      "text": "Virginia Beach",
+      "on": "west"
+     },
+     {
+      "at": "bilbao",
+      "text": "Bilbao",
+      "on": "east"
+     }
+    ],
+    "tag": "notToScale"
+   }
+  },
+  {
+   "id": "route2",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "cut",
+   "say": "From your phone, the message goes to a station on a beach, into the cable, across the sea floor, and up onto the far shore, where light turns back into words.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "beach": {
+     "word": "beach"
+    },
+    "floor": {
+     "word": "floor"
+    },
+    "shore": {
+     "word": "shore"
+    },
+    "words": {
+     "word": "words"
+    },
+    "message": {
+     "word": "message"
+    },
+    "station": {
+     "word": "station"
+    },
+    "cable": {
+     "word": "cable"
+    },
+    "across": {
+     "word": "across"
+    },
+    "far": {
+     "word": "far"
+    },
+    "light": {
+     "word": "light"
+    }
+   },
+   "params": {
+    "component": "Map",
+    "place": "a dark relief map of the North Atlantic on a table, two coasts lit",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "all"
+     },
+     {
+      "at": "beach",
+      "size": "wide",
+      "on": "west"
+     },
+     {
+      "at": "floor",
+      "size": "wide",
+      "on": "mid"
+     },
+     {
+      "at": "shore",
+      "size": "wide",
+      "on": "east"
+     },
+     {
+      "at": "words",
+      "size": "wide",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "phone",
+      "what": "a little phone glows inland from Virginia Beach"
+     },
+     {
+      "at": "message",
+      "do": "dot",
+      "what": "a dot of light leaves the phone"
+     },
+     {
+      "at": "station",
+      "do": "station",
+      "what": "the dot reaches a small station on the beach"
+     },
+     {
+      "at": "cable",
+      "do": "enter",
+      "what": "it slips into the cable at the shore"
+     },
+     {
+      "at": "across",
+      "do": "run",
+      "what": "it runs out along the line"
+     },
+     {
+      "at": "floor",
+      "do": "deep",
+      "what": "the map dips to show the line on the deep sea floor"
+     },
+     {
+      "at": "far",
+      "do": "arrive",
+      "what": "it reaches the Spanish coast"
+     },
+     {
+      "at": "shore",
+      "do": "stationb",
+      "what": "a second station lights on the far beach"
+     },
+     {
+      "at": "light",
+      "do": "flash",
+      "what": "the dot flashes"
+     },
+     {
+      "at": "words",
+      "do": "bubble",
+      "what": "a message bubble pops up over Spain"
+     }
+    ],
+    "things": [
+     "relief map",
+     "phone",
+     "beach stations",
+     "light dot",
+     "message bubble"
+    ],
+    "shows": "a dot of light leaves a phone, enters a beach station, runs along the cable line across the sea floor, and pops out in Spain as a message bubble",
+    "tag": "notToScale"
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "across"
+    }
+   ]
+  },
+  {
+   "id": "l_beach",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Where does a cable like this leave the land? Usually from a quiet beach. MAREA comes ashore near Virginia Beach.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "quiet": {
+     "word": "quiet"
+    },
+    "ashore": {
+     "word": "ashore"
+    },
+    "leave": {
+     "word": "leave"
+    },
+    "land": {
+     "word": "land"
+    },
+    "marea": {
+     "word": "marea"
+    },
+    "cable": {
+     "word": 3
+    },
+    "beach": {
+     "word": 19
+    },
+    "usually": {
+     "word": 9
+    }
+   },
+   "params": {
+    "component": "Landing",
+    "place": "a beach at dusk in Virginia Beach, a concrete manhole in the sand and a cable landing station behind the dunes",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "beach"
+     },
+     {
+      "at": "quiet",
+      "size": "medium",
+      "on": "beach"
+     },
+     {
+      "at": "ashore",
+      "size": "medium",
+      "on": "surf"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "dusk",
+      "what": "waves roll in at dusk on an empty beach"
+     },
+     {
+      "at": "leave",
+      "do": "gull",
+      "what": "a gull glides across"
+     },
+     {
+      "at": "land",
+      "do": "trace",
+      "what": "a faint line traces under the sand to the water"
+     },
+     {
+      "at": "quiet",
+      "do": "waves",
+      "what": "the surf rolls in"
+     },
+     {
+      "at": "marea",
+      "do": "sign",
+      "what": "a small cable-warning post lights at the dunes"
+     },
+     {
+      "at": "ashore",
+      "do": "glow",
+      "what": "the buried cable glows where it meets the surf"
+     },
+     {
+      "at": "cable",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'cable' is said"
+     },
+     {
+      "at": "beach",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'beach' is said"
+     },
+     {
+      "at": "usually",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'usually' is said"
+     }
+    ],
+    "things": [
+     "beach",
+     "surf",
+     "cable-warning post",
+     "dunes"
+    ],
+    "labels": [
+     {
+      "at": "ashore",
+      "text": "buried cable",
+      "on": "surf"
+     }
+    ],
+    "sign": {
+     "text": "THE BEACH",
+     "at": "start",
+     "on": "sign"
+    },
+    "tag": "illustration"
+   }
+  },
+  {
+   "id": "l_manhole",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Under the sand sits a concrete vault called a beach manhole. Here the thick sea cable is joined to a land cable.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "vault": {
+     "word": "vault"
+    },
+    "joined": {
+     "word": "joined"
+    },
+    "manhole": {
+     "word": "manhole"
+    },
+    "sea": {
+     "word": "sea"
+    },
+    "land": {
+     "word": "land"
+    },
+    "sits": {
+     "word": 3
+    },
+    "here": {
+     "word": 11
+    }
+   },
+   "params": {
+    "component": "Landing",
+    "place": "a beach at dusk in Virginia Beach, a concrete manhole in the sand and a cable landing station behind the dunes",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "manhole"
+     },
+     {
+      "at": "vault",
+      "size": "close",
+      "on": "manhole"
+     },
+     {
+      "at": "joined",
+      "size": "close",
+      "on": "joint"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "dig",
+      "what": "the sand slides away from a concrete vault"
+     },
+     {
+      "at": "vault",
+      "do": "lid",
+      "what": "its lid lifts off"
+     },
+     {
+      "at": "manhole",
+      "do": "open",
+      "what": "the vault's inside lights up"
+     },
+     {
+      "at": "sea",
+      "do": "seaend",
+      "what": "the thick sea cable comes in from the waterside"
+     },
+     {
+      "at": "joined",
+      "do": "join",
+      "what": "a joint box clamps the two cables together"
+     },
+     {
+      "at": "land",
+      "do": "landend",
+      "what": "the thinner land cable leaves toward the dunes"
+     },
+     {
+      "at": "sits",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'sits' is said"
+     },
+     {
+      "at": "here",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'here' is said"
+     }
+    ],
+    "things": [
+     "concrete beach manhole",
+     "joint box",
+     "sea cable",
+     "land cable"
+    ],
+    "labels": [
+     {
+      "at": "vault",
+      "text": "beach manhole",
+      "on": "manhole"
+     },
+     {
+      "at": "joined",
+      "text": "joint",
+      "on": "joint"
+     }
+    ],
+    "shows": "the vault opens, the thick sea cable enters from one side, a joint box clamps it to the thinner land cable, which leaves the other side"
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "joined"
+    }
+   ]
+  },
+  {
+   "id": "l_station",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The land cable runs inland to a building called a cable landing station, packed with racks of equipment.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "building": {
+     "word": "building"
+    },
+    "racks": {
+     "word": "racks"
+    },
+    "inland": {
+     "word": "inland"
+    },
+    "landing": {
+     "word": "landing"
+    },
+    "equipment": {
+     "word": "equipment"
+    },
+    "packed": {
+     "word": 13
+    },
+    "cable": {
+     "word": 2
+    }
+   },
+   "params": {
+    "component": "Landing",
+    "place": "a beach at dusk in Virginia Beach, a concrete manhole in the sand and a cable landing station behind the dunes",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "station"
+     },
+     {
+      "at": "building",
+      "size": "medium",
+      "on": "station"
+     },
+     {
+      "at": "racks",
+      "size": "medium",
+      "on": "racks"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "run",
+      "what": "the land cable glows as it runs under the dunes"
+     },
+     {
+      "at": "inland",
+      "do": "path",
+      "what": "the glow reaches a low building"
+     },
+     {
+      "at": "building",
+      "do": "lights",
+      "what": "the building's windows light up"
+     },
+     {
+      "at": "landing",
+      "do": "xray",
+      "what": "its walls turn see-through"
+     },
+     {
+      "at": "racks",
+      "do": "racks",
+      "what": "rows of equipment racks blink inside"
+     },
+     {
+      "at": "equipment",
+      "do": "blink",
+      "what": "status lights ripple along the racks"
+     },
+     {
+      "at": "packed",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'packed' is said"
+     },
+     {
+      "at": "cable",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'cable' is said"
+     }
+    ],
+    "things": [
+     "cable landing station",
+     "equipment racks",
+     "land cable"
+    ],
+    "labels": [
+     {
+      "at": "building",
+      "text": "landing station",
+      "on": "station"
+     }
+    ],
+    "tag": "illustration"
+   }
+  },
+  {
+   "id": "l_why",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Why a quiet beach, and not a busy harbour? Harbours are full of ships dropping anchors, and soft sand lets the cable be buried safely.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "harbour": {
+     "word": "harbour"
+    },
+    "sand": {
+     "word": "sand"
+    },
+    "busy": {
+     "word": "busy"
+    },
+    "anchors": {
+     "word": "anchors"
+    },
+    "soft": {
+     "word": "soft"
+    },
+    "buried": {
+     "word": "buried"
+    },
+    "safely": {
+     "word": "safely"
+    },
+    "beach": {
+     "word": 3
+    },
+    "full": {
+     "word": 11
+    },
+    "cable": {
+     "word": 21
+    }
+   },
+   "params": {
+    "component": "Landing",
+    "place": "a beach at dusk in Virginia Beach, a concrete manhole in the sand and a cable landing station behind the dunes",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "beach"
+     },
+     {
+      "at": "harbour",
+      "size": "close",
+      "on": "sea"
+     },
+     {
+      "at": "sand",
+      "size": "close",
+      "on": "surf"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "dusk",
+      "what": "the quiet beach at dusk"
+     },
+     {
+      "at": "busy",
+      "do": "ships",
+      "what": "far out, ships crowd a harbour mouth"
+     },
+     {
+      "at": "harbour",
+      "do": "harbour",
+      "what": "harbour lights blink on the horizon"
+     },
+     {
+      "at": "anchors",
+      "do": "anchor",
+      "what": "an anchor splashes down by the ships"
+     },
+     {
+      "at": "soft",
+      "do": "trace",
+      "what": "the sand by the surf glows over the buried cable"
+     },
+     {
+      "at": "buried",
+      "do": "bury",
+      "what": "sand settles back over the cable"
+     },
+     {
+      "at": "safely",
+      "do": "glow",
+      "what": "the buried cable glows steady"
+     },
+     {
+      "at": "beach",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'beach' is said"
+     },
+     {
+      "at": "full",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'full' is said"
+     },
+     {
+      "at": "cable",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'cable' is said"
+     }
+    ],
+    "things": [
+     "beach",
+     "distant harbour ships",
+     "anchor",
+     "buried cable"
+    ],
+    "shows": "ships far out drop an anchor, while on the quiet beach sand settles over the buried cable"
+   }
+  },
+  {
+   "id": "l_laser",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Your message reaches it as electrical signals. A laser turns them into flashes of light. In the simplest form, on for a one, off for a zero; modern cables also shape each flash's phase and strength to pack in more.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "laser": {
+     "word": "laser"
+    },
+    "one": {
+     "word": "one"
+    },
+    "zero": {
+     "word": "zero"
+    },
+    "pack": {
+     "word": "pack"
+    },
+    "electrical": {
+     "word": "electrical"
+    },
+    "flashes": {
+     "word": "flashes"
+    },
+    "on": {
+     "word": "on"
+    },
+    "off": {
+     "word": "off"
+    },
+    "modern": {
+     "word": "modern"
+    },
+    "phase": {
+     "word": "phase"
+    },
+    "strength": {
+     "word": "strength"
+    },
+    "reaches": {
+     "word": 2
+    },
+    "simplest": {
+     "word": 17
+    },
+    "shape": {
+     "word": 30
+    },
+    "light": {
+     "word": 14
+    },
+    "turns": {
+     "word": 9
+    }
+   },
+   "params": {
+    "component": "Landing",
+    "place": "a beach at dusk in Virginia Beach, a concrete manhole in the sand and a cable landing station behind the dunes",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "laser"
+     },
+     {
+      "at": "laser",
+      "size": "medium",
+      "on": "laser"
+     },
+     {
+      "at": "one",
+      "size": "medium",
+      "on": "fibre"
+     },
+     {
+      "at": "zero",
+      "size": "medium",
+      "on": "laser"
+     },
+     {
+      "at": "pack",
+      "size": "medium",
+      "on": "laser"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "wire",
+      "what": "electric pulses arrive down a wire into a laser box"
+     },
+     {
+      "at": "electrical",
+      "do": "spark",
+      "what": "the pulses flicker blue on the wire"
+     },
+     {
+      "at": "laser",
+      "do": "laser",
+      "what": "the laser box lights"
+     },
+     {
+      "at": "flashes",
+      "do": "flash",
+      "what": "flashes of light leave it into a glass fibre"
+     },
+     {
+      "at": "on",
+      "do": "on",
+      "what": "a bright flash: a lit one on the box"
+     },
+     {
+      "at": "one",
+      "do": "bitone",
+      "what": "a one rides the flash"
+     },
+     {
+      "at": "off",
+      "do": "off",
+      "what": "a dark gap: a zero"
+     },
+     {
+      "at": "zero",
+      "do": "bitzero",
+      "what": "a zero rides the gap"
+     },
+     {
+      "at": "modern",
+      "do": "shape",
+      "what": "the flashes start to change shape and brightness"
+     },
+     {
+      "at": "phase",
+      "do": "phase",
+      "what": "each flash ripples as its wave shifts"
+     },
+     {
+      "at": "strength",
+      "do": "strength",
+      "what": "the flashes come in several brightnesses"
+     },
+     {
+      "at": "pack",
+      "do": "pack",
+      "what": "the flashes pack tighter together"
+     },
+     {
+      "at": "reaches",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'reaches' is said"
+     },
+     {
+      "at": "simplest",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'simplest' is said"
+     },
+     {
+      "at": "shape",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'shape' is said"
+     },
+     {
+      "at": "light",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'light' is said"
+     },
+     {
+      "at": "turns",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'turns' is said"
+     }
+    ],
+    "things": [
+     "laser box",
+     "glass fibre",
+     "flashes of light",
+     "wire"
+    ],
+    "labels": [
+     {
+      "at": "laser",
+      "text": "laser",
+      "on": "laser"
+     }
+    ],
+    "shows": "blue electric pulses run down a wire into the laser box, which turns each one into a flash of light for a one or a dark gap for a zero, going out into the fibre"
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "on"
+    },
+    {
+     "kind": "tick",
+     "at": "off"
+    }
+   ]
+  },
+  {
+   "id": "l_power",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The station also sends electric power down the cable, at a high voltage, for machines waiting far out on the sea floor.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "power": {
+     "word": "power"
+    },
+    "floor": {
+     "word": "floor"
+    },
+    "cable": {
+     "word": "cable"
+    },
+    "high": {
+     "word": "high"
+    },
+    "machines": {
+     "word": "machines"
+    },
+    "sends": {
+     "word": 3
+    },
+    "far": {
+     "word": 16
+    },
+    "sea": {
+     "word": 20
+    }
+   },
+   "params": {
+    "component": "Landing",
+    "place": "a beach at dusk in Virginia Beach, a concrete manhole in the sand and a cable landing station behind the dunes",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "racks"
+     },
+     {
+      "at": "power",
+      "size": "close",
+      "on": "power"
+     },
+     {
+      "at": "floor",
+      "size": "close",
+      "on": "surf"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "feed",
+      "what": "a big power unit hums at the back of the station"
+     },
+     {
+      "at": "power",
+      "do": "power",
+      "what": "it lights orange"
+     },
+     {
+      "at": "cable",
+      "do": "current",
+      "what": "an orange glow runs out along the land cable"
+     },
+     {
+      "at": "high",
+      "do": "meter",
+      "what": "a voltage meter's needle swings high"
+     },
+     {
+      "at": "machines",
+      "do": "out",
+      "what": "the orange glow runs under the beach into the sea"
+     },
+     {
+      "at": "floor",
+      "do": "far",
+      "what": "it fades out over the water toward the horizon"
+     },
+     {
+      "at": "sends",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'sends' is said"
+     },
+     {
+      "at": "far",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'far' is said"
+     },
+     {
+      "at": "sea",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'sea' is said"
+     }
+    ],
+    "things": [
+     "power feed unit",
+     "voltage meter",
+     "land cable",
+     "sea"
+    ],
+    "labels": [
+     {
+      "at": "power",
+      "text": "power feed",
+      "on": "power"
+     }
+    ],
+    "shows": "the power unit lights orange and the glow runs from it along the cable, under the beach and out to sea"
+   }
+  },
+  {
+   "id": "tease1",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "The light is ready to go, and the power is on its way. But what is actually inside a cable this thin, that lets it carry so much?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "inside": {
+     "word": "inside"
+    },
+    "light": {
+     "word": "light"
+    },
+    "ready": {
+     "word": "ready"
+    },
+    "power": {
+     "word": "power"
+    },
+    "way": {
+     "word": "way"
+    },
+    "thin": {
+     "word": "thin"
+    },
+    "carry": {
+     "word": "carry"
+    },
+    "what": {
+     "word": 14
+    }
+   },
+   "params": {
+    "component": "Landing",
+    "place": "a beach at dusk in Virginia Beach, a concrete manhole in the sand and a cable landing station behind the dunes",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "surf"
+     },
+     {
+      "at": "inside",
+      "size": "medium",
+      "on": "surf"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "glow",
+      "what": "flashes run out of the station into the surf"
+     },
+     {
+      "at": "light",
+      "do": "trace",
+      "what": "the buried line glows brighter"
+     },
+     {
+      "at": "ready",
+      "do": "wave",
+      "what": "a wave washes over the buried cable"
+     },
+     {
+      "at": "power",
+      "do": "current",
+      "what": "an orange glow runs along it too"
+     },
+     {
+      "at": "way",
+      "do": "far",
+      "what": "the orange glow fades out to sea"
+     },
+     {
+      "at": "inside",
+      "do": "ask",
+      "what": "a question mark lights over the cable's end"
+     },
+     {
+      "at": "thin",
+      "do": "end",
+      "what": "the cable's cut end rises out of the sand"
+     },
+     {
+      "at": "carry",
+      "do": "shine",
+      "what": "its end shines"
+     },
+     {
+      "at": "what",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'what' is said"
+     }
+    ],
+    "things": [
+     "surf",
+     "cable end",
+     "question mark"
+    ],
+    "shows": "flashes and an orange power glow run from the station under the beach into the surf, and the cable's cut end rises out of the sand, shining"
+   }
+  },
+  {
+   "id": "c_cut",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Cut it open. The outside is a tough plastic jacket that keeps the sea out.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "open": {
+     "word": "open"
+    },
+    "jacket": {
+     "word": "jacket"
+    },
+    "cut": {
+     "word": "cut"
+    },
+    "outside": {
+     "word": "outside"
+    },
+    "plastic": {
+     "word": "plastic"
+    },
+    "sea": {
+     "word": "sea"
+    }
+   },
+   "params": {
+    "component": "Slice",
+    "place": "the sea cable cut open on a dark workbench, its layers sliding apart",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "open",
+      "size": "close",
+      "on": "end"
+     },
+     {
+      "at": "jacket",
+      "size": "close",
+      "on": "jacket"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "cable",
+      "what": "the cable lies on the bench, a blade above it"
+     },
+     {
+      "at": "cut",
+      "do": "cut",
+      "what": "the blade slices it"
+     },
+     {
+      "at": "open",
+      "do": "open",
+      "what": "the layers slide apart like a telescope"
+     },
+     {
+      "at": "outside",
+      "do": "jacket",
+      "what": "the black jacket lights at its edge"
+     },
+     {
+      "at": "plastic",
+      "do": "label",
+      "what": "the jacket tilts toward the camera"
+     },
+     {
+      "at": "sea",
+      "do": "drops",
+      "what": "water drops bead and roll off it"
+     }
+    ],
+    "things": [
+     "sea cable",
+     "blade",
+     "plastic jacket",
+     "water drops"
+    ],
+    "labels": [
+     {
+      "at": "jacket",
+      "text": "plastic jacket",
+      "on": "jacket"
+     }
+    ],
+    "sign": {
+     "text": "INSIDE THE CABLE",
+     "at": "start",
+     "on": "sign"
+    },
+    "tag": "illustration",
+    "shows": "a blade comes down through the cable and its layers slide apart like a telescope, the black outer jacket nearest"
+   },
+   "sfx": [
+    {
+     "kind": "glass",
+     "at": "cut"
+    }
+   ]
+  },
+  {
+   "id": "c_armour",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Near the coast, where anchors and fishing nets can drag across it, the cable gets extra steel wires wrapped round it as armour.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "anchors": {
+     "word": "anchors"
+    },
+    "armour": {
+     "word": "armour"
+    },
+    "coast": {
+     "word": "coast"
+    },
+    "nets": {
+     "word": "nets"
+    },
+    "steel": {
+     "word": "steel"
+    },
+    "cable": {
+     "word": 13
+    },
+    "round": {
+     "word": 19
+    },
+    "across": {
+     "word": 10
+    }
+   },
+   "params": {
+    "component": "Slice",
+    "place": "the sea cable cut open on a dark workbench, its layers sliding apart",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "all"
+     },
+     {
+      "at": "anchors",
+      "size": "medium",
+      "on": "armour"
+     },
+     {
+      "at": "armour",
+      "size": "medium",
+      "on": "armour"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "jacket",
+      "what": "the jacket sits apart from the rest"
+     },
+     {
+      "at": "coast",
+      "do": "coast",
+      "what": "a strip of shoreline glows behind the bench"
+     },
+     {
+      "at": "anchors",
+      "do": "anchor",
+      "what": "an anchor swings down past the cable"
+     },
+     {
+      "at": "nets",
+      "do": "net",
+      "what": "a fishing net drags over it"
+     },
+     {
+      "at": "steel",
+      "do": "armour",
+      "what": "steel wires spiral round the cable"
+     },
+     {
+      "at": "armour",
+      "do": "shine",
+      "what": "the armour wires shine"
+     },
+     {
+      "at": "cable",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'cable' is said"
+     },
+     {
+      "at": "round",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'round' is said"
+     },
+     {
+      "at": "across",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'across' is said"
+     }
+    ],
+    "things": [
+     "armour wires",
+     "anchor",
+     "fishing net"
+    ],
+    "labels": [
+     {
+      "at": "steel",
+      "text": "steel armour",
+      "on": "armour"
+     }
+    ],
+    "shows": "an anchor and a net drag over the cable, then steel armour wires spiral round it"
+   }
+  },
+  {
+   "id": "c_copper",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Deeper in sits a layer of copper. That is the path for the electric power from the station.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "copper": {
+     "word": "copper"
+    },
+    "station": {
+     "word": "station"
+    },
+    "deeper": {
+     "word": "deeper"
+    },
+    "path": {
+     "word": "path"
+    },
+    "power": {
+     "word": "power"
+    },
+    "layer": {
+     "word": 4
+    }
+   },
+   "params": {
+    "component": "Slice",
+    "place": "the sea cable cut open on a dark workbench, its layers sliding apart",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "copper"
+     },
+     {
+      "at": "copper",
+      "size": "close",
+      "on": "copper"
+     },
+     {
+      "at": "station",
+      "size": "close",
+      "on": "copper"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "slide",
+      "what": "the next layer slides out"
+     },
+     {
+      "at": "deeper",
+      "do": "copper",
+      "what": "a copper sleeve gleams"
+     },
+     {
+      "at": "copper",
+      "do": "shine",
+      "what": "the copper catches the light"
+     },
+     {
+      "at": "path",
+      "do": "current",
+      "what": "an orange glow runs along the copper"
+     },
+     {
+      "at": "power",
+      "do": "glow",
+      "what": "the copper glows warm"
+     },
+     {
+      "at": "station",
+      "do": "arrow",
+      "what": "an arrow shows the power coming from the shore side"
+     },
+     {
+      "at": "layer",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'layer' is said"
+     }
+    ],
+    "things": [
+     "copper sleeve",
+     "power glow"
+    ],
+    "labels": [
+     {
+      "at": "copper",
+      "text": "copper",
+      "on": "copper"
+     }
+    ],
+    "shows": "an orange glow of power travels along the copper sleeve from the shore end"
+   }
+  },
+  {
+   "id": "c_steel",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Under the copper, a ring of strong steel strands takes the strain when a ship lowers the cable kilometres down.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "steel": {
+     "word": "steel"
+    },
+    "ship": {
+     "word": "ship"
+    },
+    "ring": {
+     "word": "ring"
+    },
+    "strong": {
+     "word": "strong"
+    },
+    "strain": {
+     "word": "strain"
+    },
+    "lowers": {
+     "word": "lowers"
+    },
+    "down": {
+     "word": "down"
+    },
+    "copper": {
+     "word": 2
+    }
+   },
+   "params": {
+    "component": "Slice",
+    "place": "the sea cable cut open on a dark workbench, its layers sliding apart",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "strands"
+     },
+     {
+      "at": "steel",
+      "size": "wide",
+      "on": "strands"
+     },
+     {
+      "at": "ship",
+      "size": "wide",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "slide",
+      "what": "the copper slides back"
+     },
+     {
+      "at": "ring",
+      "do": "strands",
+      "what": "a ring of steel strands shows"
+     },
+     {
+      "at": "strong",
+      "do": "twist",
+      "what": "the strands twist tight"
+     },
+     {
+      "at": "strain",
+      "do": "pull",
+      "what": "they stretch under a pull"
+     },
+     {
+      "at": "ship",
+      "do": "ship",
+      "what": "a cable ship's stern rises behind the bench"
+     },
+     {
+      "at": "lowers",
+      "do": "lower",
+      "what": "the cable pays out over the stern"
+     },
+     {
+      "at": "down",
+      "do": "sink",
+      "what": "it sinks out of sight"
+     },
+     {
+      "at": "copper",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'copper' is said"
+     }
+    ],
+    "things": [
+     "steel strands",
+     "cable ship",
+     "stern sheave"
+    ],
+    "labels": [
+     {
+      "at": "steel",
+      "text": "steel strands",
+      "on": "strands"
+     }
+    ],
+    "shows": "the steel strands twist and stretch as the cable pays out over a ship's stern and sinks"
+   }
+  },
+  {
+   "id": "c_tube",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And in the very middle, in a small protective tube, is the reason the whole thing exists: the optical fibres.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "middle": {
+     "word": "middle"
+    },
+    "fibres": {
+     "word": "fibres"
+    },
+    "protective": {
+     "word": "protective"
+    },
+    "reason": {
+     "word": "reason"
+    },
+    "whole": {
+     "word": "whole"
+    },
+    "optical": {
+     "word": "optical"
+    },
+    "very": {
+     "word": 3
+    }
+   },
+   "params": {
+    "component": "Slice",
+    "place": "the sea cable cut open on a dark workbench, its layers sliding apart",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "core"
+     },
+     {
+      "at": "middle",
+      "size": "extreme",
+      "on": "core"
+     },
+     {
+      "at": "fibres",
+      "size": "extreme",
+      "on": "fibres"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "slide",
+      "what": "the last layers slide back"
+     },
+     {
+      "at": "middle",
+      "do": "tube",
+      "what": "a thin metal tube shows at the centre"
+     },
+     {
+      "at": "protective",
+      "do": "open",
+      "what": "the tube opens"
+     },
+     {
+      "at": "reason",
+      "do": "dim",
+      "what": "the room dims"
+     },
+     {
+      "at": "whole",
+      "do": "glint",
+      "what": "a glint runs along the tube"
+     },
+     {
+      "at": "optical",
+      "do": "fibres",
+      "what": "bright threads of glass fan out of it"
+     },
+     {
+      "at": "fibres",
+      "do": "glow",
+      "what": "the fibres blaze with light"
+     },
+     {
+      "at": "very",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'very' is said"
+     }
+    ],
+    "things": [
+     "protective tube",
+     "optical fibres"
+    ],
+    "labels": [
+     {
+      "at": "fibres",
+      "text": "optical fibres",
+      "on": "fibres"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "optical"
+    }
+   ]
+  },
+  {
+   "id": "c_pairs",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "MAREA carries {fact4} pairs of them. In each pair, one fibre carries light one way, and its partner carries light back.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "pairs": {
+     "word": "pairs"
+    },
+    "back": {
+     "word": "back"
+    },
+    "carries": {
+     "word": "carries"
+    },
+    "each": {
+     "word": "each"
+    },
+    "one": {
+     "word": "one"
+    },
+    "way": {
+     "word": "way"
+    },
+    "partner": {
+     "word": "partner"
+    },
+    "light": {
+     "word": 12
+    }
+   },
+   "params": {
+    "component": "Slice",
+    "place": "the sea cable cut open on a dark workbench, its layers sliding apart",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "extreme",
+      "on": "fibres"
+     },
+     {
+      "at": "pairs",
+      "size": "medium",
+      "on": "fibres"
+     },
+     {
+      "at": "back",
+      "size": "medium",
+      "on": "fibres"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "fibres",
+      "what": "the fibres fan out in a row"
+     },
+     {
+      "at": "carries",
+      "do": "count",
+      "what": "a tag on the bench counts the pairs"
+     },
+     {
+      "at": "pairs",
+      "do": "pairs",
+      "what": "the fibres light two by two"
+     },
+     {
+      "at": "each",
+      "do": "pick",
+      "what": "one pair lifts forward"
+     },
+     {
+      "at": "one",
+      "do": "east",
+      "what": "light runs one way down one fibre"
+     },
+     {
+      "at": "way",
+      "do": "eastb",
+      "what": "the flashes keep going east"
+     },
+     {
+      "at": "partner",
+      "do": "west",
+      "what": "its partner lights up"
+     },
+     {
+      "at": "back",
+      "do": "westb",
+      "what": "light runs the other way down it"
+     },
+     {
+      "at": "light",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'light' is said"
+     }
+    ],
+    "things": [
+     "fibre pairs",
+     "pair tag",
+     "light flashes"
+    ],
+    "labels": [
+     {
+      "at": "pairs",
+      "text": "fibre pairs",
+      "on": "fibres",
+      "fig": "pairs"
+     }
+    ],
+    "fig": {
+     "pairs": "{fact4}"
+    },
+    "shows": "the fibres light two by two, then one pair lifts forward: flashes run one way down one fibre and the other way down its partner"
+   }
+  },
+  {
+   "id": "c_hair",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Each fibre is made of glass, about as thin as a human hair, and coated in a thin layer of plastic to protect it.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "glass": {
+     "word": "glass"
+    },
+    "hair": {
+     "word": "hair"
+    },
+    "fibre": {
+     "word": "fibre"
+    },
+    "thin": {
+     "word": "thin"
+    },
+    "coated": {
+     "word": "coated"
+    },
+    "protect": {
+     "word": "protect"
+    },
+    "layer": {
+     "word": 18
+    }
+   },
+   "params": {
+    "component": "Slice",
+    "place": "the sea cable cut open on a dark workbench, its layers sliding apart",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "fibres"
+     },
+     {
+      "at": "glass",
+      "size": "close",
+      "on": "hair"
+     },
+     {
+      "at": "hair",
+      "size": "close",
+      "on": "hair"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "one",
+      "what": "one fibre lifts out of the row"
+     },
+     {
+      "at": "fibre",
+      "do": "glint",
+      "what": "light glints along it"
+     },
+     {
+      "at": "glass",
+      "do": "clear",
+      "what": "it turns clear as glass"
+     },
+     {
+      "at": "thin",
+      "do": "hairin",
+      "what": "a human hair floats in beside it"
+     },
+     {
+      "at": "hair",
+      "do": "match",
+      "what": "the two line up, the same width"
+     },
+     {
+      "at": "coated",
+      "do": "coat",
+      "what": "a thin plastic coat slides over the fibre"
+     },
+     {
+      "at": "protect",
+      "do": "shine",
+      "what": "the coated fibre catches the light"
+     },
+     {
+      "at": "layer",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'layer' is said"
+     }
+    ],
+    "things": [
+     "glass fibre",
+     "human hair"
+    ],
+    "labels": [
+     {
+      "at": "hair",
+      "text": "human hair",
+      "on": "hair"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tease2",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "So how does a hair of glass hold on to light for thousands of kilometres?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "light": {
+     "word": "light"
+    },
+    "hold": {
+     "word": "hold"
+    },
+    "thousands": {
+     "word": "thousands"
+    },
+    "kilometres": {
+     "word": "kilometres"
+    },
+    "hair": {
+     "word": 4
+    }
+   },
+   "params": {
+    "component": "Slice",
+    "place": "the sea cable cut open on a dark workbench, its layers sliding apart",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "hair"
+     },
+     {
+      "at": "light",
+      "size": "medium",
+      "on": "fibres"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "glint",
+      "what": "light runs along the fibre"
+     },
+     {
+      "at": "hold",
+      "do": "leak",
+      "what": "light starts to leak out of its side"
+     },
+     {
+      "at": "light",
+      "do": "ask",
+      "what": "a question mark lights over it"
+     },
+     {
+      "at": "thousands",
+      "do": "long",
+      "what": "the fibre stretches away into the dark"
+     },
+     {
+      "at": "kilometres",
+      "do": "far",
+      "what": "its end vanishes far off"
+     },
+     {
+      "at": "hair",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'hair' is said"
+     }
+    ],
+    "things": [
+     "glass fibre",
+     "question mark"
+    ]
+   }
+  },
+  {
+   "id": "g_core",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Every fibre is two kinds of glass: a tiny core in the middle, wrapped in a layer called the cladding.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "core": {
+     "word": "core"
+    },
+    "cladding": {
+     "word": "cladding"
+    },
+    "two": {
+     "word": "two"
+    },
+    "tiny": {
+     "word": "tiny"
+    },
+    "middle": {
+     "word": "middle"
+    },
+    "wrapped": {
+     "word": "wrapped"
+    },
+    "layer": {
+     "word": 16
+    },
+    "glass": {
+     "word": 6
+    }
+   },
+   "params": {
+    "component": "Fibre",
+    "place": "inside one glass fibre: a glowing core wrapped in cladding",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "core",
+      "size": "extreme",
+      "on": "core"
+     },
+     {
+      "at": "cladding",
+      "size": "extreme",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "fibre",
+      "what": "the glass fibre lies across the frame, cut open along its length"
+     },
+     {
+      "at": "two",
+      "do": "split",
+      "what": "it splits into two layers"
+     },
+     {
+      "at": "tiny",
+      "do": "core",
+      "what": "the thin core lights blue in the middle"
+     },
+     {
+      "at": "middle",
+      "do": "shine",
+      "what": "the core shines"
+     },
+     {
+      "at": "wrapped",
+      "do": "clad",
+      "what": "the outer cladding turns pale"
+     },
+     {
+      "at": "cladding",
+      "do": "both",
+      "what": "both layers hold their colours"
+     },
+     {
+      "at": "layer",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'layer' is said"
+     },
+     {
+      "at": "glass",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'glass' is said"
+     }
+    ],
+    "things": [
+     "glass fibre cut lengthwise",
+     "core",
+     "cladding"
+    ],
+    "labels": [
+     {
+      "at": "core",
+      "text": "core",
+      "on": "core"
+     },
+     {
+      "at": "cladding",
+      "text": "cladding",
+      "on": "clad"
+     }
+    ],
+    "sign": {
+     "text": "THE GLASS",
+     "at": "start",
+     "on": "sign"
+    },
+    "tag": "notToScale"
+   }
+  },
+  {
+   "id": "g_bend",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The cladding bends light a little less than the core does. So light that hits the boundary at a shallow angle can't get out.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "boundary": {
+     "word": "boundary"
+    },
+    "out": {
+     "word": "out"
+    },
+    "cladding": {
+     "word": "cladding"
+    },
+    "bends": {
+     "word": "bends"
+    },
+    "core": {
+     "word": "core"
+    },
+    "hits": {
+     "word": "hits"
+    },
+    "less": {
+     "word": "less"
+    },
+    "shallow": {
+     "word": "shallow"
+    }
+   },
+   "params": {
+    "component": "Fibre",
+    "place": "inside one glass fibre: a glowing core wrapped in cladding",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "extreme",
+      "on": "all"
+     },
+     {
+      "at": "boundary",
+      "size": "medium",
+      "on": "edge"
+     },
+     {
+      "at": "out",
+      "size": "medium",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "beam",
+      "what": "a ray of light enters the core"
+     },
+     {
+      "at": "cladding",
+      "do": "clad",
+      "what": "the cladding glows pale"
+     },
+     {
+      "at": "bends",
+      "do": "bend",
+      "what": "a second ray bends as it crosses into the cladding"
+     },
+     {
+      "at": "core",
+      "do": "core",
+      "what": "the core glows blue"
+     },
+     {
+      "at": "hits",
+      "do": "flash",
+      "what": "the boundary flashes where light hits it"
+     },
+     {
+      "at": "less",
+      "do": "less",
+      "what": "it bends less there"
+     },
+     {
+      "at": "boundary",
+      "do": "edge",
+      "what": "the boundary between the two glows"
+     },
+     {
+      "at": "shallow",
+      "do": "angle",
+      "what": "a ray strikes it at a shallow angle"
+     },
+     {
+      "at": "out",
+      "do": "bounce",
+      "what": "it bounces back in, an arc marks the angle"
+     }
+    ],
+    "things": [
+     "light rays",
+     "core boundary",
+     "angle arc"
+    ],
+    "labels": [
+     {
+      "at": "shallow",
+      "text": "shallow angle",
+      "on": "edge"
+     }
+    ],
+    "shows": "a ray in the core strikes the boundary at a shallow angle and bounces back in instead of passing into the cladding"
+   }
+  },
+  {
+   "id": "g_bounce",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "It reflects back in, again and again, all the way down the glass. Physicists call this total internal reflection.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "again": {
+     "word": "again"
+    },
+    "reflection": {
+     "word": "reflection"
+    },
+    "reflects": {
+     "word": "reflects"
+    },
+    "way": {
+     "word": "way"
+    },
+    "physicists": {
+     "word": "physicists"
+    },
+    "total": {
+     "word": "total"
+    },
+    "and": {
+     "word": 5
+    },
+    "glass": {
+     "word": 12
+    }
+   },
+   "params": {
+    "component": "Fibre",
+    "place": "inside one glass fibre: a glowing core wrapped in cladding",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "again",
+      "size": "close",
+      "on": "far"
+     },
+     {
+      "at": "reflection",
+      "size": "close",
+      "on": "far"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "zig",
+      "what": "the ray zigzags down the core"
+     },
+     {
+      "at": "reflects",
+      "do": "flash",
+      "what": "each bounce flashes at the wall"
+     },
+     {
+      "at": "again",
+      "do": "more",
+      "what": "more bounces flash along"
+     },
+     {
+      "at": "way",
+      "do": "run",
+      "what": "the ray runs out of sight down the fibre"
+     },
+     {
+      "at": "physicists",
+      "do": "words",
+      "what": "a label writes on above the fibre"
+     },
+     {
+      "at": "total",
+      "do": "glow",
+      "what": "the core glows along its length"
+     },
+     {
+      "at": "and",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'and' is said"
+     },
+     {
+      "at": "glass",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'glass' is said"
+     }
+    ],
+    "things": [
+     "zigzag light ray",
+     "core",
+     "bounce flashes"
+    ],
+    "labels": [
+     {
+      "at": "total",
+      "text": "total internal reflection",
+      "on": "far"
+     }
+    ],
+    "shows": "the ray zigzags down the core, each bounce off the boundary flashing, and runs on down the glass"
+   }
+  },
+  {
+   "id": "g_pure",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And the glass has to be extraordinarily pure, because any speck of dirt in it would soak up a little of the light.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "speck": {
+     "word": "speck"
+    },
+    "light": {
+     "word": "light"
+    },
+    "glass": {
+     "word": "glass"
+    },
+    "pure": {
+     "word": "pure"
+    },
+    "dirt": {
+     "word": "dirt"
+    },
+    "soak": {
+     "word": "soak"
+    },
+    "little": {
+     "word": 19
+    }
+   },
+   "params": {
+    "component": "Fibre",
+    "place": "inside one glass fibre: a glowing core wrapped in cladding",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "all"
+     },
+     {
+      "at": "speck",
+      "size": "medium",
+      "on": "speck"
+     },
+     {
+      "at": "light",
+      "size": "medium",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "zig",
+      "what": "flashes run down the core"
+     },
+     {
+      "at": "glass",
+      "do": "clear",
+      "what": "the glass turns crystal clear"
+     },
+     {
+      "at": "pure",
+      "do": "sparkle",
+      "what": "the glass sparkles"
+     },
+     {
+      "at": "speck",
+      "do": "speck",
+      "what": "a dark speck appears in the core"
+     },
+     {
+      "at": "dirt",
+      "do": "hit",
+      "what": "a flash hits it"
+     },
+     {
+      "at": "soak",
+      "do": "dim",
+      "what": "the flash dims after the speck"
+     },
+     {
+      "at": "light",
+      "do": "remove",
+      "what": "the speck fades away and the flashes run bright"
+     },
+     {
+      "at": "little",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'little' is said"
+     }
+    ],
+    "things": [
+     "glass core",
+     "dirt speck",
+     "light flashes"
+    ],
+    "labels": [
+     {
+      "at": "speck",
+      "text": "impurity",
+      "on": "speck"
+     }
+    ],
+    "shows": "a flash runs into a dark speck in the core and comes out dimmer; the speck fades and the flashes run bright"
+   }
+  },
+  {
+   "id": "g_colours",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Better still, one fibre can carry many colours of light at once, and each colour is its own stream of flashes.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "colours": {
+     "word": "colours"
+    },
+    "stream": {
+     "word": "stream"
+    },
+    "fibre": {
+     "word": "fibre"
+    },
+    "many": {
+     "word": "many"
+    },
+    "once": {
+     "word": "once"
+    },
+    "each": {
+     "word": "each"
+    },
+    "own": {
+     "word": 17
+    }
+   },
+   "params": {
+    "component": "Fibre",
+    "place": "inside one glass fibre: a glowing core wrapped in cladding",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "colours",
+      "size": "close",
+      "on": "all"
+     },
+     {
+      "at": "stream",
+      "size": "close",
+      "on": "core"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "zig",
+      "what": "white flashes run down the core"
+     },
+     {
+      "at": "fibre",
+      "do": "split",
+      "what": "the flashes split apart"
+     },
+     {
+      "at": "many",
+      "do": "red",
+      "what": "a red stream appears"
+     },
+     {
+      "at": "colours",
+      "do": "green",
+      "what": "a green stream joins"
+     },
+     {
+      "at": "once",
+      "do": "blue",
+      "what": "a blue stream joins, all three side by side"
+     },
+     {
+      "at": "each",
+      "do": "pick",
+      "what": "the green stream brightens"
+     },
+     {
+      "at": "stream",
+      "do": "bits",
+      "what": "its flashes spell ones and zeros"
+     },
+     {
+      "at": "own",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'own' is said"
+     }
+    ],
+    "things": [
+     "coloured light streams",
+     "glass core"
+    ],
+    "labels": [
+     {
+      "at": "colours",
+      "text": "colours of light",
+      "on": "far"
+     }
+    ],
+    "shows": "the white flashes split into red, green and blue streams that run side by side down the same core"
+   }
+  },
+  {
+   "id": "g_why",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Why glass, and not copper wire like old phone lines? Electric signals in copper fade much faster, and light can be switched on and off far more quickly.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "copper": {
+     "word": "copper"
+    },
+    "light": {
+     "word": "light"
+    },
+    "phone": {
+     "word": "phone"
+    },
+    "fade": {
+     "word": "fade"
+    },
+    "switched": {
+     "word": "switched"
+    },
+    "quickly": {
+     "word": "quickly"
+    },
+    "signals": {
+     "word": 11
+    },
+    "off": {
+     "word": 24
+    },
+    "glass": {
+     "word": 1
+    }
+   },
+   "params": {
+    "component": "Fibre",
+    "place": "inside one glass fibre: a glowing core wrapped in cladding",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "all"
+     },
+     {
+      "at": "copper",
+      "size": "medium",
+      "on": "wire"
+     },
+     {
+      "at": "light",
+      "size": "medium",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "zig",
+      "what": "flashes run down the core"
+     },
+     {
+      "at": "copper",
+      "do": "wire",
+      "what": "a copper wire slides in beside the fibre"
+     },
+     {
+      "at": "phone",
+      "do": "spark",
+      "what": "electric pulses start down the wire"
+     },
+     {
+      "at": "fade",
+      "do": "wirefade",
+      "what": "the pulses in the copper fade out quickly"
+     },
+     {
+      "at": "light",
+      "do": "fast",
+      "what": "the flashes in the glass run on bright"
+     },
+     {
+      "at": "switched",
+      "do": "blink",
+      "what": "the flashes blink faster and faster"
+     },
+     {
+      "at": "quickly",
+      "do": "dense",
+      "what": "the flashes pack tight together"
+     },
+     {
+      "at": "signals",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'signals' is said"
+     },
+     {
+      "at": "off",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'off' is said"
+     },
+     {
+      "at": "glass",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'glass' is said"
+     }
+    ],
+    "things": [
+     "glass fibre",
+     "copper wire",
+     "electric pulses",
+     "light flashes"
+    ],
+    "shows": "pulses in a copper wire beside the fibre fade out while the light flashes in the glass run on, blinking faster and faster"
+   }
+  },
+  {
+   "id": "tease3",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "Now send that light out to sea. How fast does it really go?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "fast": {
+     "word": "fast"
+    },
+    "sea": {
+     "word": "sea"
+    },
+    "really": {
+     "word": "really"
+    },
+    "light": {
+     "word": 3
+    }
+   },
+   "params": {
+    "component": "Fibre",
+    "place": "inside one glass fibre: a glowing core wrapped in cladding",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "fast",
+      "size": "close",
+      "on": "core"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "zig",
+      "what": "the streams run down the core"
+     },
+     {
+      "at": "sea",
+      "do": "blue",
+      "what": "the fibre's glass turns sea blue"
+     },
+     {
+      "at": "fast",
+      "do": "speed",
+      "what": "speed lines streak past"
+     },
+     {
+      "at": "really",
+      "do": "ask",
+      "what": "a question mark lights"
+     },
+     {
+      "at": "light",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'light' is said"
+     }
+    ],
+    "things": [
+     "glass core",
+     "speed lines",
+     "question mark"
+    ],
+    "shows": "red, green and blue streams of flashes race down the glass core while speed lines streak past"
+   }
+  },
+  {
+   "id": "x_len",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "MAREA runs {fact3} across the floor of the Atlantic, one continuous cable from beach to beach.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "across": {
+     "word": "across"
+    },
+    "atlantic": {
+     "word": "atlantic"
+    },
+    "beach": {
+     "word": "beach"
+    },
+    "runs": {
+     "word": "runs"
+    },
+    "floor": {
+     "word": "floor"
+    },
+    "ticka": {
+     "sec": 1.98
+    },
+    "cable": {
+     "word": 16
+    },
+    "tickb": {
+     "sec": 3.04
+    },
+    "to": {
+     "word": 19
+    }
+   },
+   "params": {
+    "component": "Seabed",
+    "place": "the floor of the Atlantic, dark sand kilometres down, the cable lying across it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "cable"
+     },
+     {
+      "at": "across",
+      "size": "wide",
+      "on": "far"
+     },
+     {
+      "at": "atlantic",
+      "size": "wide",
+      "on": "cable"
+     },
+     {
+      "at": "beach",
+      "size": "wide",
+      "on": "cable"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "pulse",
+      "what": "pulses run along the cable on the sand"
+     },
+     {
+      "at": "runs",
+      "do": "run",
+      "what": "the cable glows on into the distance"
+     },
+     {
+      "at": "across",
+      "do": "marker",
+      "what": "a seabed marker post counts the kilometres"
+     },
+     {
+      "at": "floor",
+      "do": "silt",
+      "what": "silt drifts over the sand"
+     },
+     {
+      "at": "atlantic",
+      "do": "fish",
+      "what": "a deep-sea fish glides by"
+     },
+     {
+      "at": "ticka",
+      "do": "accent",
+      "what": "the figure's plate glints as it counts"
+     },
+     {
+      "at": "cable",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'cable' is said"
+     },
+     {
+      "at": "tickb",
+      "do": "accent",
+      "what": "the figure's plate glints as it counts"
+     },
+     {
+      "at": "to",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'to' is said"
+     }
+    ],
+    "things": [
+     "sea cable",
+     "seabed marker post",
+     "deep-sea fish"
+    ],
+    "labels": [
+     {
+      "at": "across",
+      "text": "km",
+      "on": "far",
+      "fig": "km"
+     }
+    ],
+    "sign": {
+     "text": "THE CROSSING",
+     "at": "start",
+     "on": "sign"
+    },
+    "fig": {
+     "km": "{fact3}"
+    },
+    "tag": "illustration"
+   }
+  },
+  {
+   "id": "x_deep",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Out at sea it lies on the sand, kilometres down, in total darkness, where sunlight never reaches.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "down": {
+     "word": "down"
+    },
+    "reaches": {
+     "word": "reaches"
+    },
+    "sea": {
+     "word": "sea"
+    },
+    "sand": {
+     "word": "sand"
+    },
+    "darkness": {
+     "word": "darkness"
+    },
+    "sunlight": {
+     "word": "sunlight"
+    },
+    "lies": {
+     "word": 4
+    }
+   },
+   "params": {
+    "component": "Seabed",
+    "place": "the floor of the Atlantic, dark sand kilometres down, the cable lying across it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "cable"
+     },
+     {
+      "at": "down",
+      "size": "medium",
+      "on": "far"
+     },
+     {
+      "at": "reaches",
+      "size": "medium",
+      "on": "cable"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "pulse",
+      "what": "the cable glows on the sand"
+     },
+     {
+      "at": "sea",
+      "do": "fish",
+      "what": "a fish glides by"
+     },
+     {
+      "at": "sand",
+      "do": "silt",
+      "what": "silt puffs off the sand"
+     },
+     {
+      "at": "down",
+      "do": "sun",
+      "what": "a dim shaft of sunlight fades out high above"
+     },
+     {
+      "at": "darkness",
+      "do": "dark",
+      "what": "the water goes darker"
+     },
+     {
+      "at": "sunlight",
+      "do": "fade",
+      "what": "the last sunlight vanishes"
+     },
+     {
+      "at": "reaches",
+      "do": "pulseb",
+      "what": "only the cable's own light is left"
+     },
+     {
+      "at": "lies",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'lies' is said"
+     }
+    ],
+    "things": [
+     "sea cable",
+     "fading sunlight",
+     "deep-sea fish"
+    ]
+   }
+  },
+  {
+   "id": "x_lay",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "How did it get down there? A cable ship paid it out over its stern as it sailed, and near the coast a plough on the seabed buried it.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "ship": {
+     "word": "ship"
+    },
+    "plough": {
+     "word": "plough"
+    },
+    "down": {
+     "word": "down"
+    },
+    "paid": {
+     "word": "paid"
+    },
+    "stern": {
+     "word": "stern"
+    },
+    "sailed": {
+     "word": "sailed"
+    },
+    "coast": {
+     "word": "coast"
+    },
+    "buried": {
+     "word": "buried"
+    }
+   },
+   "params": {
+    "component": "Seabed",
+    "place": "the floor of the Atlantic, dark sand kilometres down, the cable lying across it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "cable"
+     },
+     {
+      "at": "ship",
+      "size": "close",
+      "on": "far"
+     },
+     {
+      "at": "plough",
+      "size": "close",
+      "on": "plough"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "pulse",
+      "what": "the cable glows on the sand"
+     },
+     {
+      "at": "down",
+      "do": "lay",
+      "what": "cable sinks down through the water from above"
+     },
+     {
+      "at": "ship",
+      "do": "ship",
+      "what": "a ship's hull glides far overhead"
+     },
+     {
+      "at": "paid",
+      "do": "payout",
+      "what": "the cable pays out from its stern"
+     },
+     {
+      "at": "stern",
+      "do": "stern",
+      "what": "the ship's stern glows with work lights"
+     },
+     {
+      "at": "sailed",
+      "do": "sail",
+      "what": "the ship sails on"
+     },
+     {
+      "at": "coast",
+      "do": "slope",
+      "what": "the sea floor rises toward the coast"
+     },
+     {
+      "at": "plough",
+      "do": "plough",
+      "what": "a sled-like plough cuts a trench"
+     },
+     {
+      "at": "buried",
+      "do": "bury",
+      "what": "sand covers the cable behind it"
+     }
+    ],
+    "things": [
+     "cable ship",
+     "seabed plough",
+     "sea cable"
+    ],
+    "shows": "the cable sinks from a ship's stern overhead while a plough on the seabed cuts a trench and sand covers it",
+    "tag": "illustration"
+   }
+  },
+  {
+   "id": "x_catch",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Now for the part most people miss. Light in glass is slower than light in empty space.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "glass": {
+     "word": "glass"
+    },
+    "space": {
+     "word": "space"
+    },
+    "part": {
+     "word": "part"
+    },
+    "miss": {
+     "word": "miss"
+    },
+    "slower": {
+     "word": "slower"
+    },
+    "light": {
+     "word": 13
+    }
+   },
+   "params": {
+    "component": "Race",
+    "place": "two lanes side by side, empty space above and a glass fibre below, a pulse of light in each",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "all"
+     },
+     {
+      "at": "glass",
+      "size": "medium",
+      "on": "glass"
+     },
+     {
+      "at": "space",
+      "size": "medium",
+      "on": "space"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "lanes",
+      "what": "two lanes light: space above, a glass fibre below"
+     },
+     {
+      "at": "part",
+      "do": "ready",
+      "what": "a pulse of light waits at the start of each"
+     },
+     {
+      "at": "miss",
+      "do": "go",
+      "what": "both pulses set off"
+     },
+     {
+      "at": "glass",
+      "do": "glasslane",
+      "what": "the glass lane's pulse lags"
+     },
+     {
+      "at": "slower",
+      "do": "lag",
+      "what": "a gap opens between the two pulses"
+     },
+     {
+      "at": "space",
+      "do": "ahead",
+      "what": "the space pulse pulls ahead"
+     },
+     {
+      "at": "light",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'light' is said"
+     }
+    ],
+    "things": [
+     "race lanes",
+     "light pulses",
+     "glass fibre",
+     "empty space"
+    ],
+    "labels": [
+     {
+      "at": "glass",
+      "text": "in glass",
+      "on": "glass"
+     },
+     {
+      "at": "space",
+      "text": "in space",
+      "on": "space"
+     }
+    ],
+    "shows": "two pulses race side by side; the one in the glass fibre lags behind the one in empty space",
+    "tag": "notToScale"
+   }
+  },
+  {
+   "id": "x_speeds",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "In a vacuum, light covers about {fact8} kilometres every second. In fibre, a signal travels at around {fact7} kilometres a second.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "fibre": {
+     "word": "fibre"
+    },
+    "travels": {
+     "word": "travels"
+    },
+    "vacuum": {
+     "word": "vacuum"
+    },
+    "covers": {
+     "word": "covers"
+    },
+    "second": {
+     "word": "second"
+    },
+    "signal": {
+     "word": "signal"
+    },
+    "kilometres": {
+     "word": 9
+    },
+    "kilometresx": {
+     "word": 22
+    },
+    "around": {
+     "word": 18
+    },
+    "about": {
+     "word": 5
+    },
+    "ticka": {
+     "sec": 3.46
+    }
+   },
+   "params": {
+    "component": "Race",
+    "place": "two lanes side by side, empty space above and a glass fibre below, a pulse of light in each",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "space"
+     },
+     {
+      "at": "fibre",
+      "size": "close",
+      "on": "glass"
+     },
+     {
+      "at": "travels",
+      "size": "close",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "lanes",
+      "what": "the two lanes run side by side"
+     },
+     {
+      "at": "vacuum",
+      "do": "spacego",
+      "what": "the space pulse streaks along"
+     },
+     {
+      "at": "covers",
+      "do": "spacecount",
+      "what": "a sign over the top lane counts up"
+     },
+     {
+      "at": "second",
+      "do": "tick",
+      "what": "a clock ticks one second"
+     },
+     {
+      "at": "fibre",
+      "do": "glassgo",
+      "what": "the glass pulse streaks along below"
+     },
+     {
+      "at": "signal",
+      "do": "glasscount",
+      "what": "a sign over the glass lane counts up"
+     },
+     {
+      "at": "travels",
+      "do": "gap",
+      "what": "the glass pulse slides along the fibre behind the space pulse, the gap between them growing"
+     },
+     {
+      "at": "kilometres",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'kilometres' is said"
+     },
+     {
+      "at": "kilometresx",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'kilometres' is said"
+     },
+     {
+      "at": "around",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'around' is said"
+     },
+     {
+      "at": "about",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'about' is said"
+     },
+     {
+      "at": "ticka",
+      "do": "accent",
+      "what": "the figure's plate glints as it counts"
+     }
+    ],
+    "things": [
+     "race lanes",
+     "speed signs",
+     "clock"
+    ],
+    "labels": [
+     {
+      "at": "covers",
+      "text": "km per second",
+      "on": "space",
+      "fig": "vac"
+     },
+     {
+      "at": "signal",
+      "text": "km per second",
+      "on": "glass",
+      "fig": "glass"
+     }
+    ],
+    "fig": {
+     "vac": "{fact8}",
+     "glass": "{fact7}"
+    },
+    "shows": "each lane's pulse runs for one tick of the clock; the sign over each lane counts up to how far it got"
+   }
+  },
+  {
+   "id": "x_ratio",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So light in space is about {spd_ratio} as fast. The glass holds it back.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "glass": {
+     "word": "glass"
+    },
+    "light": {
+     "word": "light"
+    },
+    "space": {
+     "word": "space"
+    },
+    "fast": {
+     "word": "fast"
+    },
+    "holds": {
+     "word": "holds"
+    },
+    "about": {
+     "word": 5
+    },
+    "as": {
+     "word": 10
+    },
+    "ticka": {
+     "sec": 2.94
+    }
+   },
+   "params": {
+    "component": "Race",
+    "place": "two lanes side by side, empty space above and a glass fibre below, a pulse of light in each",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "all"
+     },
+     {
+      "at": "glass",
+      "size": "medium",
+      "on": "glass"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "lanes",
+      "what": "the two pulses sit at their finish marks"
+     },
+     {
+      "at": "light",
+      "do": "bar",
+      "what": "a bracket spans the gap between them"
+     },
+     {
+      "at": "space",
+      "do": "ahead",
+      "what": "the space pulse glows"
+     },
+     {
+      "at": "fast",
+      "do": "ratio",
+      "what": "a plate between the lanes shows the ratio"
+     },
+     {
+      "at": "glass",
+      "do": "drag",
+      "what": "the glass lane's pulse strains"
+     },
+     {
+      "at": "holds",
+      "do": "hold",
+      "what": "glass rings tug at it"
+     },
+     {
+      "at": "about",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'about' is said"
+     },
+     {
+      "at": "as",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'as' is said"
+     },
+     {
+      "at": "ticka",
+      "do": "accent",
+      "what": "the figure's plate glints as it counts"
+     }
+    ],
+    "things": [
+     "race lanes",
+     "ratio plate",
+     "bracket"
+    ],
+    "labels": [
+     {
+      "at": "fast",
+      "text": "faster in space",
+      "on": "mid",
+      "fig": "ratio"
+     }
+    ],
+    "fig": {
+     "ratio": "{spd_ratio}"
+    }
+   }
+  },
+  {
+   "id": "x_time",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Even so, the whole crossing takes the light only about {cross_pct} of a second.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "crossing": {
+     "word": "crossing"
+    },
+    "second": {
+     "word": "second"
+    },
+    "whole": {
+     "word": "whole"
+    },
+    "light": {
+     "word": "light"
+    },
+    "only": {
+     "word": "only"
+    },
+    "of": {
+     "word": 14
+    },
+    "about": {
+     "word": 9
+    },
+    "ticka": {
+     "sec": 4.98
+    }
+   },
+   "params": {
+    "component": "Map",
+    "place": "a dark relief map of the North Atlantic on a table, two coasts lit",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "crossing",
+      "size": "close",
+      "on": "mid"
+     },
+     {
+      "at": "second",
+      "size": "close",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "map",
+      "what": "the Atlantic map again, the cable line lit"
+     },
+     {
+      "at": "whole",
+      "do": "dot",
+      "what": "a dot of light leaves Virginia Beach"
+     },
+     {
+      "at": "crossing",
+      "do": "run",
+      "what": "it crosses the ocean in a flash"
+     },
+     {
+      "at": "light",
+      "do": "arrive",
+      "what": "it lands in Bilbao"
+     },
+     {
+      "at": "only",
+      "do": "clock",
+      "what": "a stopwatch on the map's edge shows the time"
+     },
+     {
+      "at": "second",
+      "do": "repeat",
+      "what": "another dot shoots across"
+     },
+     {
+      "at": "of",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'of' is said"
+     },
+     {
+      "at": "about",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'about' is said"
+     },
+     {
+      "at": "ticka",
+      "do": "accent",
+      "what": "the figure's plate glints as it counts"
+     }
+    ],
+    "things": [
+     "relief map",
+     "stopwatch",
+     "light dot"
+    ],
+    "labels": [
+     {
+      "at": "only",
+      "text": "of a second",
+      "on": "mid",
+      "fig": "pct"
+     }
+    ],
+    "fig": {
+     "pct": "{cross_pct}"
+    },
+    "tag": "notToScale"
+   }
+  },
+  {
+   "id": "x_laps",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Put another way: in a single second, light in that glass could run the length of MAREA about {laps_ratio}, end to end.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "single": {
+     "word": "single"
+    },
+    "marea": {
+     "word": "marea"
+    },
+    "way": {
+     "word": "way"
+    },
+    "light": {
+     "word": "light"
+    },
+    "glass": {
+     "word": "glass"
+    },
+    "length": {
+     "word": "length"
+    },
+    "end": {
+     "word": "end"
+    },
+    "about": {
+     "word": 17
+    },
+    "ticka": {
+     "sec": 7.42
+    }
+   },
+   "params": {
+    "component": "Map",
+    "place": "a dark relief map of the North Atlantic on a table, two coasts lit",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "all"
+     },
+     {
+      "at": "single",
+      "size": "wide",
+      "on": "mid"
+     },
+     {
+      "at": "marea",
+      "size": "wide",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "map",
+      "what": "the cable line glows"
+     },
+     {
+      "at": "way",
+      "do": "dot",
+      "what": "a dot shoots across"
+     },
+     {
+      "at": "single",
+      "do": "clock",
+      "what": "the stopwatch starts a second"
+     },
+     {
+      "at": "light",
+      "do": "laps",
+      "what": "dots bounce back and forth along the line, faster and faster"
+     },
+     {
+      "at": "glass",
+      "do": "streak",
+      "what": "the line fills with streaks"
+     },
+     {
+      "at": "length",
+      "do": "counter",
+      "what": "a lap counter on the stopwatch climbs"
+     },
+     {
+      "at": "marea",
+      "do": "done",
+      "what": "the stopwatch stops at one second"
+     },
+     {
+      "at": "end",
+      "do": "flash",
+      "what": "both ends of the line flash"
+     },
+     {
+      "at": "about",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'about' is said"
+     },
+     {
+      "at": "ticka",
+      "do": "accent",
+      "what": "the figure's plate glints as it counts"
+     }
+    ],
+    "things": [
+     "relief map",
+     "stopwatch",
+     "lap counter"
+    ],
+    "labels": [
+     {
+      "at": "length",
+      "text": "lengths a second",
+      "on": "mid",
+      "fig": "laps"
+     }
+    ],
+    "fig": {
+     "laps": "{laps_ratio}"
+    },
+    "shows": "a dot of light bounces back and forth along the cable line on the map while the stopwatch runs one second and a counter adds up the lengths",
+    "tag": "notToScale"
+   }
+  },
+  {
+   "id": "x_why",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And why should that speed matter? Every click, call and video waits on the round trip, and a short, fast path is what makes it feel instant.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "trip": {
+     "word": "trip"
+    },
+    "instant": {
+     "word": "instant"
+    },
+    "speed": {
+     "word": "speed"
+    },
+    "click": {
+     "word": "click"
+    },
+    "call": {
+     "word": "call"
+    },
+    "video": {
+     "word": "video"
+    },
+    "round": {
+     "word": "round"
+    },
+    "path": {
+     "word": "path"
+    },
+    "makes": {
+     "word": 23
+    },
+    "short": {
+     "word": 18
+    },
+    "should": {
+     "word": 2
+    }
+   },
+   "params": {
+    "component": "Map",
+    "place": "a dark relief map of the North Atlantic on a table, two coasts lit",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "all"
+     },
+     {
+      "at": "trip",
+      "size": "medium",
+      "on": "mid"
+     },
+     {
+      "at": "instant",
+      "size": "medium",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "map",
+      "what": "the cable line glows"
+     },
+     {
+      "at": "speed",
+      "do": "dot",
+      "what": "a dot leaves Virginia Beach"
+     },
+     {
+      "at": "click",
+      "do": "click",
+      "what": "a cursor clicks at the west pin"
+     },
+     {
+      "at": "call",
+      "do": "call",
+      "what": "a phone icon rings at the west pin"
+     },
+     {
+      "at": "video",
+      "do": "video",
+      "what": "a play button lights at the west pin"
+     },
+     {
+      "at": "round",
+      "do": "round",
+      "what": "the dot crosses and comes straight back"
+     },
+     {
+      "at": "path",
+      "do": "streak",
+      "what": "the line streaks"
+     },
+     {
+      "at": "instant",
+      "do": "flash",
+      "what": "both pins flash at once"
+     },
+     {
+      "at": "makes",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'makes' is said"
+     },
+     {
+      "at": "short",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'short' is said"
+     },
+     {
+      "at": "should",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'should' is said"
+     }
+    ],
+    "things": [
+     "relief map",
+     "click, call and video icons",
+     "light dot"
+    ],
+    "shows": "a click, a call and a video send a dot across the cable line and straight back again",
+    "tag": "notToScale"
+   }
+  },
+  {
+   "id": "tease4",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "But glass is never perfectly clear. Over thousands of kilometres the flashes start to fade. So what keeps them alive?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "fade": {
+     "word": "fade"
+    },
+    "alive": {
+     "word": "alive"
+    },
+    "clear": {
+     "word": "clear"
+    },
+    "thousands": {
+     "word": "thousands"
+    },
+    "flashes": {
+     "word": "flashes"
+    },
+    "keeps": {
+     "word": "keeps"
+    },
+    "never": {
+     "word": 3
+    },
+    "kilometres": {
+     "word": 9
+    }
+   },
+   "params": {
+    "component": "Seabed",
+    "place": "the floor of the Atlantic, dark sand kilometres down, the cable lying across it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "cable"
+     },
+     {
+      "at": "fade",
+      "size": "close",
+      "on": "far"
+     },
+     {
+      "at": "alive",
+      "size": "close",
+      "on": "cable"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "pulse",
+      "what": "pulses run along the cable"
+     },
+     {
+      "at": "clear",
+      "do": "fadeon",
+      "what": "the pulses dim the further they go"
+     },
+     {
+      "at": "thousands",
+      "do": "far",
+      "what": "the cable stretches into the dark"
+     },
+     {
+      "at": "flashes",
+      "do": "dimmer",
+      "what": "the far pulses are only faint"
+     },
+     {
+      "at": "fade",
+      "do": "out",
+      "what": "they flicker out"
+     },
+     {
+      "at": "keeps",
+      "do": "hint",
+      "what": "far off, a steel shape glints on the cable"
+     },
+     {
+      "at": "alive",
+      "do": "ask",
+      "what": "a question mark lights over it"
+     },
+     {
+      "at": "never",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'never' is said"
+     },
+     {
+      "at": "kilometres",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'kilometres' is said"
+     }
+    ],
+    "things": [
+     "sea cable",
+     "fading pulses",
+     "steel shape"
+    ]
+   }
+  },
+  {
+   "id": "r_fade",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Every kilometre, the glass soaks up a little of the light. After a long enough run, a flash would be too faint to read.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "light": {
+     "word": "light"
+    },
+    "faint": {
+     "word": "faint"
+    },
+    "kilometre": {
+     "word": "kilometre"
+    },
+    "soaks": {
+     "word": "soaks"
+    },
+    "run": {
+     "word": "run"
+    },
+    "flash": {
+     "word": "flash"
+    },
+    "read": {
+     "word": "read"
+    },
+    "little": {
+     "word": 7
+    }
+   },
+   "params": {
+    "component": "Repeater",
+    "place": "a steel repeater spliced into the cable on the sea floor",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "cable"
+     },
+     {
+      "at": "light",
+      "size": "medium",
+      "on": "cable"
+     },
+     {
+      "at": "faint",
+      "size": "medium",
+      "on": "pulse"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "pulse",
+      "what": "a bright pulse runs along the cable"
+     },
+     {
+      "at": "kilometre",
+      "do": "post",
+      "what": "a kilometre post passes"
+     },
+     {
+      "at": "soaks",
+      "do": "dim",
+      "what": "the pulse loses a little brightness"
+     },
+     {
+      "at": "light",
+      "do": "dimmer",
+      "what": "it dims again"
+     },
+     {
+      "at": "run",
+      "do": "far",
+      "what": "it runs on and on"
+     },
+     {
+      "at": "flash",
+      "do": "faint",
+      "what": "the pulse is now a faint glimmer"
+     },
+     {
+      "at": "read",
+      "do": "lost",
+      "what": "it flickers, almost gone"
+     },
+     {
+      "at": "little",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'little' is said"
+     }
+    ],
+    "things": [
+     "sea cable",
+     "fading pulse",
+     "kilometre post"
+    ],
+    "sign": {
+     "text": "THE REPEATERS",
+     "at": "start",
+     "on": "sign"
+    },
+    "shows": "a bright pulse runs along the cable and grows dimmer past each kilometre post until it barely shows",
+    "tag": "illustration"
+   }
+  },
+  {
+   "id": "r_box",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So every so often along the sea floor, a sealed steel canister is spliced into the cable. It is called a repeater.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "steel": {
+     "word": "steel"
+    },
+    "repeater": {
+     "word": "repeater"
+    },
+    "often": {
+     "word": "often"
+    },
+    "floor": {
+     "word": "floor"
+    },
+    "spliced": {
+     "word": "spliced"
+    },
+    "cable": {
+     "word": 16
+    },
+    "called": {
+     "word": 19
+    }
+   },
+   "params": {
+    "component": "Repeater",
+    "place": "a steel repeater spliced into the cable on the sea floor",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "rep"
+     },
+     {
+      "at": "steel",
+      "size": "close",
+      "on": "rep"
+     },
+     {
+      "at": "repeater",
+      "size": "close",
+      "on": "rep"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "approach",
+      "what": "a steel canister sits in the cable on the sand"
+     },
+     {
+      "at": "often",
+      "do": "chain",
+      "what": "more canisters glint far down the line"
+     },
+     {
+      "at": "floor",
+      "do": "silt",
+      "what": "silt settles round it"
+     },
+     {
+      "at": "steel",
+      "do": "shine",
+      "what": "its steel shell catches the light"
+     },
+     {
+      "at": "spliced",
+      "do": "seams",
+      "what": "its joins to the cable light"
+     },
+     {
+      "at": "repeater",
+      "do": "label",
+      "what": "it glows softly"
+     },
+     {
+      "at": "cable",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'cable' is said"
+     },
+     {
+      "at": "called",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'called' is said"
+     }
+    ],
+    "things": [
+     "seabed repeater",
+     "sea cable",
+     "distant repeaters"
+    ],
+    "labels": [
+     {
+      "at": "repeater",
+      "text": "repeater",
+      "on": "rep"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r_erbium",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Inside is a short length of special fibre laced with a rare-earth element called erbium. A small pump laser keeps it charged with energy.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "inside": {
+     "word": "inside"
+    },
+    "laser": {
+     "word": "laser"
+    },
+    "special": {
+     "word": "special"
+    },
+    "erbium": {
+     "word": "erbium"
+    },
+    "pump": {
+     "word": "pump"
+    },
+    "charged": {
+     "word": "charged"
+    },
+    "short": {
+     "word": 3
+    },
+    "element": {
+     "word": 12
+    },
+    "laced": {
+     "word": 8
+    },
+    "small": {
+     "word": 16
+    },
+    "energy": {
+     "word": 23
+    }
+   },
+   "params": {
+    "component": "Repeater",
+    "place": "a steel repeater spliced into the cable on the sea floor",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "rep"
+     },
+     {
+      "at": "inside",
+      "size": "medium",
+      "on": "inside"
+     },
+     {
+      "at": "laser",
+      "size": "medium",
+      "on": "inside"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "open",
+      "what": "the repeater's shell opens"
+     },
+     {
+      "at": "inside",
+      "do": "board",
+      "what": "the amplifier inside lights"
+     },
+     {
+      "at": "special",
+      "do": "coil",
+      "what": "a coil of fibre glows pink"
+     },
+     {
+      "at": "erbium",
+      "do": "erbium",
+      "what": "the coil sparkles with erbium"
+     },
+     {
+      "at": "pump",
+      "do": "pump",
+      "what": "a small pump laser fires into the coil"
+     },
+     {
+      "at": "charged",
+      "do": "charge",
+      "what": "the coil glows brighter, charged"
+     },
+     {
+      "at": "short",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'short' is said"
+     },
+     {
+      "at": "element",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'element' is said"
+     },
+     {
+      "at": "laced",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'laced' is said"
+     },
+     {
+      "at": "small",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'small' is said"
+     },
+     {
+      "at": "energy",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'energy' is said"
+     }
+    ],
+    "things": [
+     "repeater cutaway",
+     "erbium fibre coil",
+     "pump laser"
+    ],
+    "labels": [
+     {
+      "at": "erbium",
+      "text": "erbium fibre",
+      "on": "inside"
+     },
+     {
+      "at": "pump",
+      "text": "pump laser",
+      "on": "laser"
+     }
+    ],
+    "shows": "the shell opens on a coil of pink fibre; the pump laser fires into it and the coil glows brighter",
+    "tag": "illustration"
+   }
+  },
+  {
+   "id": "r_boost",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "When a faint flash passes through, the charged fibre adds light to it. It comes out bright again, without ever becoming electricity.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "flash": {
+     "word": "flash"
+    },
+    "bright": {
+     "word": "bright"
+    },
+    "faint": {
+     "word": "faint"
+    },
+    "passes": {
+     "word": "passes"
+    },
+    "adds": {
+     "word": "adds"
+    },
+    "electricity": {
+     "word": "electricity"
+    },
+    "comes": {
+     "word": 14
+    },
+    "charged": {
+     "word": 7
+    },
+    "without": {
+     "word": 18
+    }
+   },
+   "params": {
+    "component": "Repeater",
+    "place": "a steel repeater spliced into the cable on the sea floor",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "inside"
+     },
+     {
+      "at": "flash",
+      "size": "close",
+      "on": "inside"
+     },
+     {
+      "at": "bright",
+      "size": "close",
+      "on": "rep"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "charge",
+      "what": "the coil glows"
+     },
+     {
+      "at": "faint",
+      "do": "in",
+      "what": "a faint flash enters the coil"
+     },
+     {
+      "at": "passes",
+      "do": "through",
+      "what": "it runs through the coil"
+     },
+     {
+      "at": "adds",
+      "do": "boost",
+      "what": "the coil gives up its glow to the flash"
+     },
+     {
+      "at": "bright",
+      "do": "out",
+      "what": "the flash leaves big and bright"
+     },
+     {
+      "at": "electricity",
+      "do": "nowire",
+      "what": "a crossed-out wire spark shows: no electricity"
+     },
+     {
+      "at": "comes",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'comes' is said"
+     },
+     {
+      "at": "charged",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'charged' is said"
+     },
+     {
+      "at": "without",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'without' is said"
+     }
+    ],
+    "things": [
+     "erbium fibre coil",
+     "faint flash",
+     "bright flash"
+    ],
+    "shows": "a faint flash runs into the glowing coil, the coil's glow pours into it, and it leaves the far side bright"
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "bright"
+    }
+   ]
+  },
+  {
+   "id": "r_why",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Why not turn the light into electricity and back? Older sea cables did exactly that. Boosting the light itself is simpler, and it lifts every colour in the fibre at once.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "older": {
+     "word": "older"
+    },
+    "colour": {
+     "word": "colour"
+    },
+    "electricity": {
+     "word": "electricity"
+    },
+    "exactly": {
+     "word": "exactly"
+    },
+    "boosting": {
+     "word": "boosting"
+    },
+    "simpler": {
+     "word": "simpler"
+    },
+    "turn": {
+     "word": 2
+    },
+    "fibre": {
+     "word": 28
+    },
+    "itself": {
+     "word": 18
+    },
+    "lifts": {
+     "word": 23
+    }
+   },
+   "params": {
+    "component": "Repeater",
+    "place": "a steel repeater spliced into the cable on the sea floor",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "inside"
+     },
+     {
+      "at": "older",
+      "size": "medium",
+      "on": "inside"
+     },
+     {
+      "at": "colour",
+      "size": "medium",
+      "on": "rep"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "charge",
+      "what": "the coil glows"
+     },
+     {
+      "at": "electricity",
+      "do": "oldbox",
+      "what": "an old box with wires appears beside the coil"
+     },
+     {
+      "at": "older",
+      "do": "convert",
+      "what": "a flash turns to a spark and back in the old box"
+     },
+     {
+      "at": "exactly",
+      "do": "slow",
+      "what": "the old box flickers, one flash at a time"
+     },
+     {
+      "at": "boosting",
+      "do": "boost",
+      "what": "the coil brightens"
+     },
+     {
+      "at": "simpler",
+      "do": "dropold",
+      "what": "the old box fades away"
+     },
+     {
+      "at": "colour",
+      "do": "colours",
+      "what": "red, green and blue flashes all brighten together"
+     },
+     {
+      "at": "turn",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'turn' is said"
+     },
+     {
+      "at": "fibre",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'fibre' is said"
+     },
+     {
+      "at": "itself",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'itself' is said"
+     },
+     {
+      "at": "lifts",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'lifts' is said"
+     }
+    ],
+    "things": [
+     "erbium fibre coil",
+     "old electronic regenerator",
+     "coloured flashes"
+    ],
+    "shows": "an old box turns a flash into a spark and back, one at a time; then the glowing coil brightens red, green and blue flashes all at once"
+   }
+  },
+  {
+   "id": "r_power",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And the power for that pump laser? It comes all the way from the beach, along the copper layer inside the cable.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "beach": {
+     "word": "beach"
+    },
+    "copper": {
+     "word": "copper"
+    },
+    "power": {
+     "word": "power"
+    },
+    "laser": {
+     "word": "laser"
+    },
+    "comes": {
+     "word": "comes"
+    },
+    "way": {
+     "word": 11
+    },
+    "cable": {
+     "word": 21
+    }
+   },
+   "params": {
+    "component": "Repeater",
+    "place": "a steel repeater spliced into the cable on the sea floor",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "rep"
+     },
+     {
+      "at": "beach",
+      "size": "close",
+      "on": "cable"
+     },
+     {
+      "at": "copper",
+      "size": "close",
+      "on": "rep"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "charge",
+      "what": "the coil glows"
+     },
+     {
+      "at": "power",
+      "do": "power",
+      "what": "an orange glow lights the copper layer"
+     },
+     {
+      "at": "laser",
+      "do": "pump",
+      "what": "the pump laser flickers"
+     },
+     {
+      "at": "comes",
+      "do": "current",
+      "what": "orange light runs in along the cable"
+     },
+     {
+      "at": "beach",
+      "do": "shore",
+      "what": "far back, a beach glows at the cable's end"
+     },
+     {
+      "at": "copper",
+      "do": "copper",
+      "what": "the copper layer of the cable lights orange"
+     },
+     {
+      "at": "way",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'way' is said"
+     },
+     {
+      "at": "cable",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'cable' is said"
+     }
+    ],
+    "things": [
+     "repeater",
+     "copper layer",
+     "power glow"
+    ],
+    "shows": "orange power runs along the cable's copper layer from the distant beach into the repeater and lights its pump laser"
+   }
+  },
+  {
+   "id": "r_chain",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Repeater after repeater, the light is topped up, all the way across the ocean.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "after": {
+     "word": "after"
+    },
+    "ocean": {
+     "word": "ocean"
+    },
+    "repeater": {
+     "word": "repeater"
+    },
+    "light": {
+     "word": "light"
+    },
+    "topped": {
+     "word": "topped"
+    },
+    "way": {
+     "word": 10
+    }
+   },
+   "params": {
+    "component": "Repeater",
+    "place": "a steel repeater spliced into the cable on the sea floor",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "rep"
+     },
+     {
+      "at": "after",
+      "size": "wide",
+      "on": "chain"
+     },
+     {
+      "at": "ocean",
+      "size": "wide",
+      "on": "chain"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "out",
+      "what": "a bright pulse leaves the repeater"
+     },
+     {
+      "at": "repeater",
+      "do": "chain",
+      "what": "the camera rises and more repeaters show down the line"
+     },
+     {
+      "at": "after",
+      "do": "dimchain",
+      "what": "the pulse dims, then the next repeater brightens it"
+     },
+     {
+      "at": "light",
+      "do": "boost",
+      "what": "each repeater flashes as it passes"
+     },
+     {
+      "at": "topped",
+      "do": "again",
+      "what": "the pulse stays bright"
+     },
+     {
+      "at": "ocean",
+      "do": "far",
+      "what": "the line of repeaters fades into the far dark"
+     },
+     {
+      "at": "way",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'way' is said"
+     }
+    ],
+    "things": [
+     "repeater chain",
+     "sea cable"
+    ],
+    "shows": "a pulse runs down a line of repeaters, dimming between them and flashing bright again at each"
+   }
+  },
+  {
+   "id": "recap",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "Three pieces are in place: a laser on a beach, a hair of glass that traps light, and repeaters that keep it bright. One question is left. How much can a single cable carry?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "laser": {
+     "word": "laser"
+    },
+    "repeaters": {
+     "word": "repeaters"
+    },
+    "carry": {
+     "word": "carry"
+    },
+    "hair": {
+     "word": "hair"
+    },
+    "traps": {
+     "word": "traps"
+    },
+    "bright": {
+     "word": "bright"
+    },
+    "question": {
+     "word": "question"
+    },
+    "place": {
+     "word": 4
+    },
+    "can": {
+     "word": 29
+    },
+    "left": {
+     "word": 26
+    },
+    "beach": {
+     "word": 9
+    }
+   },
+   "params": {
+    "component": "Map",
+    "place": "a dark relief map of the North Atlantic on a table, two coasts lit",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "all"
+     },
+     {
+      "at": "laser",
+      "size": "medium",
+      "on": "west"
+     },
+     {
+      "at": "repeaters",
+      "size": "medium",
+      "on": "mid"
+     },
+     {
+      "at": "carry",
+      "size": "medium",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "map",
+      "what": "the map lights"
+     },
+     {
+      "at": "laser",
+      "do": "station",
+      "what": "the beach station lights at Virginia Beach"
+     },
+     {
+      "at": "hair",
+      "do": "line",
+      "what": "the cable line draws out"
+     },
+     {
+      "at": "traps",
+      "do": "run",
+      "what": "a dot of light runs along it"
+     },
+     {
+      "at": "repeaters",
+      "do": "reps",
+      "what": "repeater dots light along the line"
+     },
+     {
+      "at": "bright",
+      "do": "flash",
+      "what": "they flash one after another"
+     },
+     {
+      "at": "question",
+      "do": "ask",
+      "what": "a question mark rises over the ocean"
+     },
+     {
+      "at": "carry",
+      "do": "pour",
+      "what": "dots pour along the line"
+     },
+     {
+      "at": "place",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'place' is said"
+     },
+     {
+      "at": "can",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'can' is said"
+     },
+     {
+      "at": "left",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'left' is said"
+     },
+     {
+      "at": "beach",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'beach' is said"
+     }
+    ],
+    "things": [
+     "relief map",
+     "landing station",
+     "repeater dots",
+     "question mark"
+    ],
+    "tag": "notToScale",
+    "shows": "a dot of light leaves the beach station, runs along the cable line across the map past repeater dots that flash in turn, then many dots pour along it"
+   }
+  },
+  {
+   "id": "k_cap",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "When it was finished, MAREA could carry up to {fact5} terabits every second.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "carry": {
+     "word": "carry"
+    },
+    "second": {
+     "word": "second"
+    },
+    "finished": {
+     "word": "finished"
+    },
+    "terabits": {
+     "word": "terabits"
+    },
+    "to": {
+     "word": 8
+    },
+    "marea": {
+     "word": 4
+    }
+   },
+   "params": {
+    "component": "Homes",
+    "place": "a night town of small houses, each with a lit window, spread out behind the cable's end",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "cable"
+     },
+     {
+      "at": "carry",
+      "size": "close",
+      "on": "sign"
+     },
+     {
+      "at": "second",
+      "size": "close",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "cable",
+      "what": "the cable's end comes ashore in front of a dark town"
+     },
+     {
+      "at": "finished",
+      "do": "sign",
+      "what": "a big sign on a pole lights up"
+     },
+     {
+      "at": "carry",
+      "do": "flood",
+      "what": "light slides out of the cable's end and pours along the ground into the town"
+     },
+     {
+      "at": "terabits",
+      "do": "count",
+      "what": "the figure counts up on the sign"
+     },
+     {
+      "at": "second",
+      "do": "power",
+      "what": "the cable's end flashes"
+     },
+     {
+      "at": "to",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'to' is said"
+     },
+     {
+      "at": "marea",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'marea' is said"
+     }
+    ],
+    "things": [
+     "cable end",
+     "sign on a pole",
+     "dark town"
+    ],
+    "labels": [
+     {
+      "at": "terabits",
+      "text": "terabits a second",
+      "on": "sign",
+      "fig": "tbps"
+     }
+    ],
+    "sign": {
+     "text": "HOW MUCH",
+     "at": "start",
+     "on": "sign"
+    },
+    "fig": {
+     "tbps": "{fact5}"
+    },
+    "tag": "illustration",
+    "shows": "the cable's end lights and light pours out of it toward the dark town while the sign on the pole counts up"
+   }
+  },
+  {
+   "id": "k_tera",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "A terabit is a million million ones and zeros. Every photo, call and message is made of them.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "ones": {
+     "word": "ones"
+    },
+    "terabit": {
+     "word": "terabit"
+    },
+    "million": {
+     "word": "million"
+    },
+    "zeros": {
+     "word": "zeros"
+    },
+    "photo": {
+     "word": "photo"
+    },
+    "call": {
+     "word": "call"
+    },
+    "message": {
+     "word": "message"
+    },
+    "made": {
+     "word": 15
+    }
+   },
+   "params": {
+    "component": "Homes",
+    "place": "a night town of small houses, each with a lit window, spread out behind the cable's end",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "sign"
+     },
+     {
+      "at": "ones",
+      "size": "medium",
+      "on": "bits"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "sign",
+      "what": "the sign glows"
+     },
+     {
+      "at": "terabit",
+      "do": "bits",
+      "what": "a stream of ones and zeros pours out of the cable"
+     },
+     {
+      "at": "million",
+      "do": "grow",
+      "what": "the stream widens"
+     },
+     {
+      "at": "ones",
+      "do": "ones",
+      "what": "the ones light up"
+     },
+     {
+      "at": "zeros",
+      "do": "zeros",
+      "what": "the zeros light up"
+     },
+     {
+      "at": "photo",
+      "do": "photo",
+      "what": "a little photo frame rides the stream"
+     },
+     {
+      "at": "call",
+      "do": "call",
+      "what": "a ringing phone icon rides it"
+     },
+     {
+      "at": "message",
+      "do": "msg",
+      "what": "a message bubble rides it"
+     },
+     {
+      "at": "made",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'made' is said"
+     }
+    ],
+    "things": [
+     "stream of ones and zeros",
+     "sign"
+    ]
+   }
+  },
+  {
+   "id": "k_homes",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Microsoft said that was more than {fact6} times faster than the average home internet connection.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "faster": {
+     "word": "faster"
+    },
+    "connection": {
+     "word": "connection"
+    },
+    "microsoft": {
+     "word": "microsoft"
+    },
+    "said": {
+     "word": "said"
+    },
+    "times": {
+     "word": "times"
+    },
+    "average": {
+     "word": "average"
+    },
+    "home": {
+     "word": "home"
+    },
+    "than": {
+     "word": 5
+    }
+   },
+   "params": {
+    "component": "Homes",
+    "place": "a night town of small houses, each with a lit window, spread out behind the cable's end",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "faster",
+      "size": "close",
+      "on": "town"
+     },
+     {
+      "at": "connection",
+      "size": "close",
+      "on": "house"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "cable",
+      "what": "the cable's end glows at the shore"
+     },
+     {
+      "at": "microsoft",
+      "do": "name",
+      "what": "a small Microsoft label writes on"
+     },
+     {
+      "at": "said",
+      "do": "flood",
+      "what": "light keeps pouring out of the cable"
+     },
+     {
+      "at": "times",
+      "do": "count",
+      "what": "the sign counts up to the figure"
+     },
+     {
+      "at": "faster",
+      "do": "town",
+      "what": "the town's windows light up street after street"
+     },
+     {
+      "at": "average",
+      "do": "one",
+      "what": "one small house sits apart, a thin wire to it"
+     },
+     {
+      "at": "home",
+      "do": "trickle",
+      "what": "a thin trickle of light runs down its wire"
+     },
+     {
+      "at": "connection",
+      "do": "compare",
+      "what": "it glows faintly next to the flood"
+     },
+     {
+      "at": "than",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'than' is said"
+     }
+    ],
+    "things": [
+     "town of houses",
+     "one house",
+     "sign"
+    ],
+    "labels": [
+     {
+      "at": "microsoft",
+      "text": "Microsoft",
+      "on": "cable"
+     },
+     {
+      "at": "times",
+      "text": "times faster",
+      "on": "sign",
+      "fig": "times"
+     }
+    ],
+    "fig": {
+     "times": "{fact6}"
+    },
+    "shows": "the flood from the cable lights the town street after street, while one house's thin wire carries a trickle"
+   }
+  },
+  {
+   "id": "k_pairs",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And it does all that with only {fact4} pairs of hair-thin glass, many colours of light running in each.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "glass": {
+     "word": "glass"
+    },
+    "each": {
+     "word": "each"
+    },
+    "does": {
+     "word": "does"
+    },
+    "pairs": {
+     "word": "pairs"
+    },
+    "colours": {
+     "word": "colours"
+    },
+    "only": {
+     "word": 6
+    }
+   },
+   "params": {
+    "component": "Homes",
+    "place": "a night town of small houses, each with a lit window, spread out behind the cable's end",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "cable"
+     },
+     {
+      "at": "glass",
+      "size": "medium",
+      "on": "cable"
+     },
+     {
+      "at": "each",
+      "size": "medium",
+      "on": "cable"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "cut",
+      "what": "the cable's end opens"
+     },
+     {
+      "at": "does",
+      "do": "fibres",
+      "what": "its fibres fan out"
+     },
+     {
+      "at": "pairs",
+      "do": "pairs",
+      "what": "they light two by two"
+     },
+     {
+      "at": "glass",
+      "do": "glint",
+      "what": "the glass glints"
+     },
+     {
+      "at": "colours",
+      "do": "colours",
+      "what": "each fibre fills with red, green and blue streams"
+     },
+     {
+      "at": "each",
+      "do": "pour",
+      "what": "the streams pour toward the town"
+     },
+     {
+      "at": "only",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'only' is said"
+     }
+    ],
+    "things": [
+     "fibre pairs",
+     "coloured streams",
+     "cable end"
+    ],
+    "labels": [
+     {
+      "at": "pairs",
+      "text": "fibre pairs",
+      "on": "cable",
+      "fig": "pairs"
+     }
+    ],
+    "fig": {
+     "pairs": "{fact4}"
+    }
+   }
+  },
+  {
+   "id": "k_how",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "How can glass carry that much? The flashes come billions of times every second, and every colour and every fibre adds its own stream on top.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "billions": {
+     "word": "billions"
+    },
+    "stream": {
+     "word": "stream"
+    },
+    "glass": {
+     "word": "glass"
+    },
+    "flashes": {
+     "word": "flashes"
+    },
+    "colour": {
+     "word": "colour"
+    },
+    "fibre": {
+     "word": "fibre"
+    },
+    "second": {
+     "word": 13
+    },
+    "much": {
+     "word": 5
+    }
+   },
+   "params": {
+    "component": "Homes",
+    "place": "a night town of small houses, each with a lit window, spread out behind the cable's end",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "cable"
+     },
+     {
+      "at": "billions",
+      "size": "close",
+      "on": "bits"
+     },
+     {
+      "at": "stream",
+      "size": "close",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "pour",
+      "what": "streams pour out of the cable"
+     },
+     {
+      "at": "glass",
+      "do": "glint",
+      "what": "the glass glints"
+     },
+     {
+      "at": "flashes",
+      "do": "blink",
+      "what": "the flashes blink in a blur"
+     },
+     {
+      "at": "billions",
+      "do": "bits",
+      "what": "the bits become a solid beam"
+     },
+     {
+      "at": "colour",
+      "do": "colours",
+      "what": "red, green and blue beams stack up"
+     },
+     {
+      "at": "fibre",
+      "do": "fibres",
+      "what": "more fibres join"
+     },
+     {
+      "at": "stream",
+      "do": "flood",
+      "what": "the town lights up"
+     },
+     {
+      "at": "second",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'second' is said"
+     },
+     {
+      "at": "much",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'much' is said"
+     }
+    ],
+    "things": [
+     "coloured streams",
+     "fibres",
+     "town"
+    ],
+    "shows": "flashes pour out of the cable and blur into a solid beam, red, green and blue streams stack on it, more fibres join and the town lights"
+   }
+  },
+  {
+   "id": "turn",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "cut",
+   "say": "And here is the surprise. For all that, MAREA is only one cable among hundreds.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "surprise": {
+     "word": "surprise"
+    },
+    "cable": {
+     "word": "cable"
+    },
+    "here": {
+     "word": "here"
+    },
+    "only": {
+     "word": "only"
+    },
+    "marea": {
+     "word": 8
+    },
+    "for": {
+     "word": 5
+    },
+    "hundreds": {
+     "word": 14
+    }
+   },
+   "params": {
+    "component": "Globe",
+    "place": "the Earth from space, with the world's sea cables glowing across the oceans",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "atlantic"
+     },
+     {
+      "at": "surprise",
+      "size": "wide",
+      "on": "atlantic"
+     },
+     {
+      "at": "cable",
+      "size": "wide",
+      "on": "earth"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "earth",
+      "what": "the Earth turns, the Atlantic facing us"
+     },
+     {
+      "at": "here",
+      "do": "marea",
+      "what": "MAREA glows alone across the Atlantic"
+     },
+     {
+      "at": "surprise",
+      "do": "pulse",
+      "what": "the line pulses"
+     },
+     {
+      "at": "only",
+      "do": "others",
+      "what": "other lines start to draw on beside it"
+     },
+     {
+      "at": "cable",
+      "do": "pull",
+      "what": "the Earth grows smaller in frame"
+     },
+     {
+      "at": "marea",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'marea' is said"
+     },
+     {
+      "at": "for",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'for' is said"
+     },
+     {
+      "at": "hundreds",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'hundreds' is said"
+     }
+    ],
+    "things": [
+     "Earth",
+     "MAREA route"
+    ],
+    "tag": "notToScale"
+   }
+  },
+  {
+   "id": "w_count",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "TeleGeography, a company that maps them, tracks more than {fact2} undersea cables, working or planned.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "maps": {
+     "word": "maps"
+    },
+    "cables": {
+     "word": "cables"
+    },
+    "telegeography": {
+     "word": "telegeography"
+    },
+    "tracks": {
+     "word": "tracks"
+    },
+    "undersea": {
+     "word": "undersea"
+    },
+    "working": {
+     "word": "working"
+    },
+    "planned": {
+     "word": "planned"
+    },
+    "than": {
+     "word": 8
+    },
+    "company": {
+     "word": 2
+    }
+   },
+   "params": {
+    "component": "Globe",
+    "place": "the Earth from space, with the world's sea cables glowing across the oceans",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "earth"
+     },
+     {
+      "at": "maps",
+      "size": "medium",
+      "on": "atlantic"
+     },
+     {
+      "at": "cables",
+      "size": "medium",
+      "on": "earth"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "earth",
+      "what": "the Earth turns slowly"
+     },
+     {
+      "at": "telegeography",
+      "do": "atl",
+      "what": "more cables draw across the Atlantic"
+     },
+     {
+      "at": "maps",
+      "do": "pac",
+      "what": "cables draw across the Pacific"
+     },
+     {
+      "at": "tracks",
+      "do": "count",
+      "what": "a plate beside the Earth counts up"
+     },
+     {
+      "at": "undersea",
+      "do": "rest",
+      "what": "cables wrap round Africa and Asia"
+     },
+     {
+      "at": "working",
+      "do": "pulse",
+      "what": "the working ones pulse"
+     },
+     {
+      "at": "planned",
+      "do": "planned",
+      "what": "dashed planned routes draw on"
+     },
+     {
+      "at": "than",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'than' is said"
+     },
+     {
+      "at": "company",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'company' is said"
+     }
+    ],
+    "things": [
+     "Earth",
+     "cable routes",
+     "counter plate"
+    ],
+    "labels": [
+     {
+      "at": "tracks",
+      "text": "cables",
+      "on": "plate",
+      "fig": "cables"
+     }
+    ],
+    "sign": {
+     "text": "THE WEB",
+     "at": "start",
+     "on": "sign"
+    },
+    "fig": {
+     "cables": "{fact2}"
+    },
+    "tag": "notToScale"
+   }
+  },
+  {
+   "id": "w_km",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Laid end to end, the cables in service stretch over {fact1} kilometres.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "end": {
+     "word": "end"
+    },
+    "kilometres": {
+     "word": "kilometres"
+    },
+    "laid": {
+     "word": "laid"
+    },
+    "service": {
+     "word": "service"
+    },
+    "stretch": {
+     "word": "stretch"
+    },
+    "cables": {
+     "word": 5
+    },
+    "over": {
+     "word": 9
+    },
+    "ticka": {
+     "sec": 5.06
+    }
+   },
+   "params": {
+    "component": "Globe",
+    "place": "the Earth from space, with the world's sea cables glowing across the oceans",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "earth"
+     },
+     {
+      "at": "end",
+      "size": "close",
+      "on": "plate"
+     },
+     {
+      "at": "kilometres",
+      "size": "close",
+      "on": "earth"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "pulse",
+      "what": "the cables pulse round the Earth"
+     },
+     {
+      "at": "laid",
+      "do": "landings",
+      "what": "landing points light on every coast"
+     },
+     {
+      "at": "end",
+      "do": "unroll",
+      "what": "the cables peel off the globe into one long line"
+     },
+     {
+      "at": "service",
+      "do": "wind",
+      "what": "the line winds round and round the Earth"
+     },
+     {
+      "at": "stretch",
+      "do": "count",
+      "what": "a plate counts the kilometres"
+     },
+     {
+      "at": "cables",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'cables' is said"
+     },
+     {
+      "at": "over",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'over' is said"
+     },
+     {
+      "at": "ticka",
+      "do": "accent",
+      "what": "the figure's plate glints as it counts"
+     }
+    ],
+    "things": [
+     "Earth",
+     "cable routes",
+     "landing points",
+     "counter plate"
+    ],
+    "labels": [
+     {
+      "at": "stretch",
+      "text": "km of cable",
+      "on": "plate",
+      "fig": "km"
+     }
+    ],
+    "fig": {
+     "km": "{fact1}"
+    },
+    "shows": "the cables lift off the oceans and wind round the Earth as one line while the plate counts the length"
+   }
+  },
+  {
+   "id": "w_most",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And they, not satellites, carry the vast majority of the data that crosses an ocean.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "satellites": {
+     "word": "satellites"
+    },
+    "ocean": {
+     "word": "ocean"
+    },
+    "they": {
+     "word": "they"
+    },
+    "vast": {
+     "word": "vast"
+    },
+    "data": {
+     "word": "data"
+    },
+    "crosses": {
+     "word": 12
+    }
+   },
+   "params": {
+    "component": "Globe",
+    "place": "the Earth from space, with the world's sea cables glowing across the oceans",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "earth"
+     },
+     {
+      "at": "satellites",
+      "size": "wide",
+      "on": "sat"
+     },
+     {
+      "at": "ocean",
+      "size": "wide",
+      "on": "atlantic"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "pulse",
+      "what": "the cables pulse"
+     },
+     {
+      "at": "they",
+      "do": "flood",
+      "what": "light pours along every cable"
+     },
+     {
+      "at": "satellites",
+      "do": "sat",
+      "what": "a few satellites orbit above, carrying thin threads of light"
+     },
+     {
+      "at": "vast",
+      "do": "compare",
+      "what": "the cables' glow swells next to the satellites' threads"
+     },
+     {
+      "at": "data",
+      "do": "stream",
+      "what": "streams of data race along the seabed lines"
+     },
+     {
+      "at": "ocean",
+      "do": "atlantic",
+      "what": "the Atlantic's cables glow brightest"
+     },
+     {
+      "at": "crosses",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'crosses' is said"
+     }
+    ],
+    "things": [
+     "Earth",
+     "cables",
+     "satellites"
+    ],
+    "shows": "thick streams of light run along the seabed cables while a few satellites above carry only thin threads"
+   }
+  },
+  {
+   "id": "w_break",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And when one breaks? Anchors and fishing gear damage cables every year. The data switches to other cables while a repair ship mends the broken one.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "damage": {
+     "word": "damage"
+    },
+    "ship": {
+     "word": "ship"
+    },
+    "breaks": {
+     "word": "breaks"
+    },
+    "anchors": {
+     "word": "anchors"
+    },
+    "switches": {
+     "word": "switches"
+    },
+    "repair": {
+     "word": "repair"
+    },
+    "mends": {
+     "word": "mends"
+    },
+    "year": {
+     "word": 11
+    },
+    "cables": {
+     "word": 17
+    },
+    "one": {
+     "word": 25
+    },
+    "data": {
+     "word": 13
+    }
+   },
+   "params": {
+    "component": "Globe",
+    "place": "the Earth from space, with the world's sea cables glowing across the oceans",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "atlantic"
+     },
+     {
+      "at": "damage",
+      "size": "medium",
+      "on": "atlantic"
+     },
+     {
+      "at": "ship",
+      "size": "medium",
+      "on": "atlantic"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "pulse",
+      "what": "the Atlantic cables pulse"
+     },
+     {
+      "at": "breaks",
+      "do": "break",
+      "what": "one line flashes red and goes dark"
+     },
+     {
+      "at": "anchors",
+      "do": "anchor",
+      "what": "a small anchor marker drops on the line"
+     },
+     {
+      "at": "damage",
+      "do": "red",
+      "what": "the break glows red"
+     },
+     {
+      "at": "switches",
+      "do": "reroute",
+      "what": "the light swings over onto the neighbouring cables"
+     },
+     {
+      "at": "repair",
+      "do": "ship",
+      "what": "a small repair ship sails to the break"
+     },
+     {
+      "at": "mends",
+      "do": "mend",
+      "what": "the broken line lights again"
+     },
+     {
+      "at": "year",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'year' is said"
+     },
+     {
+      "at": "cables",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'cables' is said"
+     },
+     {
+      "at": "one",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'one' is said"
+     },
+     {
+      "at": "data",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'data' is said"
+     }
+    ],
+    "things": [
+     "Earth",
+     "Atlantic cables",
+     "repair ship marker"
+    ],
+    "shows": "one cable flashes red at a break, the light jumps to the neighbouring cables, a ship sails to the break and the line lights again"
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "So when your message crosses the world in the blink of an eye, it is not riding a satellite. It is a beam of light, held inside glass, on the bottom of the sea.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "satellite": {
+     "word": "satellite"
+    },
+    "glass": {
+     "word": "glass"
+    },
+    "sea": {
+     "word": "sea"
+    },
+    "crosses": {
+     "word": "crosses"
+    },
+    "blink": {
+     "word": "blink"
+    },
+    "riding": {
+     "word": "riding"
+    },
+    "beam": {
+     "word": "beam"
+    },
+    "light": {
+     "word": "light"
+    },
+    "held": {
+     "word": "held"
+    },
+    "bottom": {
+     "word": "bottom"
+    },
+    "eye": {
+     "word": 12
+    },
+    "when": {
+     "word": 1
+    },
+    "world": {
+     "word": 6
+    }
+   },
+   "params": {
+    "component": "Seabed",
+    "place": "the floor of the Atlantic, dark sand kilometres down, the cable lying across it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "cable"
+     },
+     {
+      "at": "satellite",
+      "size": "close",
+      "on": "cable"
+     },
+     {
+      "at": "glass",
+      "size": "close",
+      "on": "end"
+     },
+     {
+      "at": "sea",
+      "size": "close",
+      "on": "cable"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "pulse",
+      "what": "pulses race along the cable"
+     },
+     {
+      "at": "crosses",
+      "do": "fall",
+      "what": "a message bubble sinks onto the sand"
+     },
+     {
+      "at": "blink",
+      "do": "flash",
+      "what": "the cable flashes"
+     },
+     {
+      "at": "riding",
+      "do": "sat",
+      "what": "a satellite's faint outline far above fades"
+     },
+     {
+      "at": "beam",
+      "do": "cut",
+      "what": "the cable end opens"
+     },
+     {
+      "at": "light",
+      "do": "fibres",
+      "what": "the glass fibres blaze"
+     },
+     {
+      "at": "held",
+      "do": "zig",
+      "what": "a ray zigzags inside one"
+     },
+     {
+      "at": "bottom",
+      "do": "silt",
+      "what": "silt settles over the cable"
+     },
+     {
+      "at": "eye",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'eye' is said"
+     },
+     {
+      "at": "when",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'when' is said"
+     },
+     {
+      "at": "world",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'world' is said"
+     }
+    ],
+    "things": [
+     "sea cable",
+     "message bubble",
+     "glowing fibres"
+    ],
+    "tag": "illustration"
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "beam"
+    }
+   ]
+  },
+  {
+   "id": "back",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "On the far shore, near Bilbao, another landing station catches the light, and a sensor turns the flashes back into electrical signals.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "station": {
+     "word": "station"
+    },
+    "sensor": {
+     "word": "sensor"
+    },
+    "signals": {
+     "word": "signals"
+    },
+    "shore": {
+     "word": "shore"
+    },
+    "bilbao": {
+     "word": "bilbao"
+    },
+    "catches": {
+     "word": "catches"
+    },
+    "flashes": {
+     "word": "flashes"
+    },
+    "light": {
+     "word": 11
+    },
+    "far": {
+     "word": 2
+    },
+    "electrical": {
+     "word": 20
+    }
+   },
+   "params": {
+    "component": "Landing",
+    "place": [
+     "a beach at Sopelana near Bilbao at dawn, a landing station behind it",
+     "the station's light receiver"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "beach"
+     },
+     {
+      "at": "station",
+      "size": "medium",
+      "on": "station"
+     },
+     {
+      "at": "sensor",
+      "size": "medium",
+      "on": "laser"
+     },
+     {
+      "at": "signals",
+      "size": "medium",
+      "on": "laser"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "dawn",
+      "what": "dawn light over a Spanish beach, the surf rolling in"
+     },
+     {
+      "at": "shore",
+      "do": "trace",
+      "what": "the cable glows up out of the surf"
+     },
+     {
+      "at": "bilbao",
+      "do": "flag",
+      "what": "a Spanish flag flies at the station"
+     },
+     {
+      "at": "station",
+      "do": "lights",
+      "what": "the landing station's windows light"
+     },
+     {
+      "at": "catches",
+      "do": "flashin",
+      "what": "flashes arrive along the fibre"
+     },
+     {
+      "at": "sensor",
+      "do": "sensor",
+      "what": "a light sensor box lights"
+     },
+     {
+      "at": "flashes",
+      "do": "convert",
+      "what": "each flash turns into a blue electric pulse"
+     },
+     {
+      "at": "signals",
+      "do": "wireout",
+      "what": "the pulses run off along a wire"
+     },
+     {
+      "at": "light",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'light' is said"
+     },
+     {
+      "at": "far",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'far' is said"
+     },
+     {
+      "at": "electrical",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'electrical' is said"
+     }
+    ],
+    "things": [
+     "Spanish beach",
+     "landing station",
+     "light sensor",
+     "wire"
+    ],
+    "labels": [
+     {
+      "at": "bilbao",
+      "text": "Bilbao",
+      "on": "station"
+     },
+     {
+      "at": "sensor",
+      "text": "light sensor",
+      "on": "laser"
+     }
+    ],
+    "shows": "flashes arrive along the fibre into the sensor box, and blue electric pulses leave it along a wire",
+    "tag": "illustration"
+   }
+  },
+  {
+   "id": "back2",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And a fraction of a second after you pressed send, a phone on the other side of the ocean lights up with your message.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "phone": {
+     "word": "phone"
+    },
+    "message": {
+     "word": "message"
+    },
+    "fraction": {
+     "word": "fraction"
+    },
+    "pressed": {
+     "word": "pressed"
+    },
+    "ocean": {
+     "word": "ocean"
+    },
+    "second": {
+     "word": 5
+    },
+    "side": {
+     "word": 15
+    }
+   },
+   "params": {
+    "component": "Phone",
+    "place": [
+     "a phone on a café table in Spain, its screen lit"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "phone"
+     },
+     {
+      "at": "phone",
+      "size": "close",
+      "on": "phone"
+     },
+     {
+      "at": "message",
+      "size": "close",
+      "on": "screen"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "glow",
+      "what": "a phone lies dark on a café table"
+     },
+     {
+      "at": "fraction",
+      "do": "dot",
+      "what": "a dot of light drops in from above"
+     },
+     {
+      "at": "pressed",
+      "do": "press",
+      "what": "a tap ring flashes"
+     },
+     {
+      "at": "phone",
+      "do": "wake",
+      "what": "the phone lights up"
+     },
+     {
+      "at": "ocean",
+      "do": "bubble",
+      "what": "a message bubble pops onto its screen"
+     },
+     {
+      "at": "message",
+      "do": "type",
+      "what": "the bubble's dots pulse"
+     },
+     {
+      "at": "second",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'second' is said"
+     },
+     {
+      "at": "side",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'side' is said"
+     }
+    ],
+    "things": [
+     "phone",
+     "café table",
+     "message bubble"
+    ],
+    "shows": "a dot of light drops onto a dark phone on a café table, a tap ring flashes, the phone wakes and a message bubble pops onto its screen"
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "Which hidden machine of the internet should we open next? Tell us. And the next time you hit send, picture the sea floor.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "tell": {
+     "word": "tell"
+    },
+    "floor": {
+     "word": "floor"
+    },
+    "hidden": {
+     "word": "hidden"
+    },
+    "internet": {
+     "word": "internet"
+    },
+    "send": {
+     "word": "send"
+    },
+    "next": {
+     "word": 14
+    },
+    "open": {
+     "word": 8
+    }
+   },
+   "params": {
+    "component": "Phone",
+    "place": [
+     "a phone on a dark desk by a night window, its screen lit"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "phone"
+     },
+     {
+      "at": "tell",
+      "size": "medium",
+      "on": "phone"
+     },
+     {
+      "at": "floor",
+      "size": "medium",
+      "on": "screen"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "glow",
+      "what": "back at the first desk, the phone glows"
+     },
+     {
+      "at": "hidden",
+      "do": "bubble",
+      "what": "a message bubble rises"
+     },
+     {
+      "at": "internet",
+      "do": "type",
+      "what": "dots pulse in the bubble"
+     },
+     {
+      "at": "tell",
+      "do": "send",
+      "what": "it flies off the screen"
+     },
+     {
+      "at": "send",
+      "do": "drop",
+      "what": "it drops through the desk"
+     },
+     {
+      "at": "floor",
+      "do": "glowfloor",
+      "what": "a faint blue line of a cable glows far below"
+     },
+     {
+      "at": "next",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'next' is said"
+     },
+     {
+      "at": "open",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'open' is said"
+     }
+    ],
+    "things": [
+     "phone",
+     "message bubble",
+     "desk"
+    ],
+    "shows": "a message bubble rises off the glowing phone, flies off the screen and drops through the desk toward a faint cable glowing far below"
+   }
+  },
+  {
+   "id": "outro",
+   "scene": "end",
+   "transition": "fade",
+   "params": {
+    "cta": "Which machine should we open next?",
+    "follow": "Subscribe for the next teardown",
+    "assumption": "A simplified illustration: real cables, fibres and light pulses are far smaller and travel far longer distances than shown."
+   }
+  }
+ ],
+ "thumbnail": {
+  "layout": "custom",
+  "engine": "3d",
+  "component": "ThumbCable",
+  "pattern_id": "P1",
+  "words": "JUST *THIS*?",
+  "things": [
+   "sea cable cut open",
+   "glowing glass fibres"
+  ],
+  "pattern": "the sea cable sliced open in steps, its armour, copper and steel showing, the glass fibres fanned out and blazing at the cut",
+  "mark": "the subsea cable's real layers: armour wires, copper sleeve, steel strands, the tube of fibres",
+  "references": [
+   {
+    "id": "IiccMHqXxVo",
+    "views": 2419580,
+    "what": "a deep-sea cable cut open in steps, armour wires, copper and the fibre core, held up big with scissors and one heavy word"
+   },
+   {
+    "id": "S7xi_H3rIW8",
+    "views": 611174,
+    "what": "a long black cable in a factory, its coloured fibres fanned out of the cut end"
+   },
+   {
+    "id": "Pz5XRyo5fiw",
+    "views": 1313181,
+    "what": "the cable's cut end held up as the hero in a presenter's hand, a stacked white claim"
+   }
+  ],
+  "score": 8,
+  "why": "1,2,3,4,5,6,7,8,10 = 9, less one for 9: the fanned fibres run close to the bottom-right timestamp corner, so 8. In the feed it is the only dark, lit cutaway among bright photos; the cut-open cable is Cleo Abram's 2.4M pattern without a presenter, and it shows the layers the video opens"
+ },
+ "thumbnails": [
+  {
+   "layout": "custom",
+   "engine": "3d",
+   "component": "ThumbSeabed",
+   "pattern_id": "P3",
+   "words": "ON THE *SEABED*",
+   "things": [
+    "thin glowing cable",
+    "vast sea floor",
+    "tiny ship far above"
+   ],
+   "pattern": "scale: one thin cable glowing across a vast dark sea floor, a tiny ship on the surface far above",
+   "mark": "the cable lying on the sand of the deep sea floor",
+   "references": [
+    {
+     "id": "yd1JhZzoS6A",
+     "views": 11886016,
+     "what": "a huge coil of sea cable seen from above, the cable dwarfing the hall around it, two-word title"
+    },
+    {
+     "id": "pJU-KYMREbQ",
+     "views": 3383597,
+     "what": "a world map of cable routes with a thin cable held up against it, a red tag and arrow"
+    },
+    {
+     "id": "cKnwkxItL2M",
+     "views": 5803842,
+     "what": "a giant spool of cable with one tag and an arrow pointing at it"
+    }
+   ],
+   "score": 6,
+   "why": "1,3,4,6,8,10 = 6; missed 2 (the cable is a thin line, well under 40% of the frame), 5 (a cable on sand poses no question), 7 (it reads as a dark floor next to VISION's coil) and 9 (seabed props near the bottom edge)"
+  },
+  {
+   "layout": "custom",
+   "engine": "3d",
+   "component": "ThumbBeam",
+   "pattern_id": "P2",
+   "words": "NOT *SPACE*",
+   "things": [
+    "cable end blazing",
+    "dim satellite"
+   ],
+   "pattern": "the hero object glowing plus a verdict: the cable's cut end blazing with light over dark water, a satellite dim behind it",
+   "mark": "the subsea cable's cut end, light pouring out of its fibres",
+   "references": [
+    {
+     "id": "Pz5XRyo5fiw",
+     "views": 1313181,
+     "what": "the cable's cut end held up as the hero in a presenter's hand, a stacked white claim"
+    },
+    {
+     "id": "yd1JhZzoS6A",
+     "views": 11886016,
+     "what": "a huge coil of sea cable seen from above, the cable dwarfing the hall around it, two-word title"
+    },
+    {
+     "id": "IiccMHqXxVo",
+     "views": 2419580,
+     "what": "a deep-sea cable cut open in steps, armour wires, copper and the fibre core, held up big with scissors and one heavy word"
+    }
+   ],
+   "score": 7,
+   "why": "1,3,4,5,6,8,10 = 7; missed 2 (the cable end fills about a third), 7 (the beam-and-grid look is close to generic AI explainers) and 9 (a warm flare blooms at the left edge)"
+  }
+ ],
+ "thumbnail_pick": "a",
+ "narrator": "am_michael"
+}

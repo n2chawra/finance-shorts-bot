@@ -67,6 +67,7 @@ export const getScorecard = async (): Promise<Scorecard> => (useDb ? scoreDb.get
 // the Study page (owner, 2026-11-13): YouTube videos the owner links, watched by Gemini and compared with ours
 export const listStudies = async (): Promise<Study[]> => (useDb ? studyDb.listStudies() : studySample.listStudies());
 export const addStudy = async (s: StudyCreate): Promise<Study | { error: string }> => (useDb ? studyDb.addStudy(s) : studySample.addStudy(s));
+export const retryStudy = async (id: string): Promise<Study | { error: string }> => (useDb ? studyDb.retryStudy(id) : studySample.retryStudy(id));
 
 // ---------------- channels (docs/plans/multi-channel.md) ----------------
 

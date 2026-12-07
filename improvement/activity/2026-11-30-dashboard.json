@@ -1,0 +1,34 @@
+{
+  "agent": "dashboard",
+  "day": "2026-11-30",
+  "startedAt": "2026-11-30T17:32:56Z",
+  "finishedAt": "2026-11-30T17:43:24Z",
+  "summary": "Bug hunt on every page (147 smoke tests pass after fixes). Fixed a calendar smoke test that failed on the month's last day and put the Calendar's month cards 2x2 on phones.",
+  "decision": "acted",
+  "why": "Two smoke tests failed on main tonight (date-dependent, not an app bug); the 2x2 cards were the top open phone-layout item and the calendar page was free after its 7-day wait.",
+  "findings": [
+    {
+      "title": "Calendar smoke test failed on 30 Nov",
+      "detail": "After the day's last slot every planned upload falls next month, so the test found none in November."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Calendar smoke test checks next month at month end",
+      "detail": "8e00fdd",
+      "branch": "agent/dashboard/2026-11-30"
+    },
+    {
+      "title": "Calendar month cards 2x2 on phones",
+      "detail": "The calendar now starts on the first screen; smoke test added (e6531ed).",
+      "branch": "agent/dashboard/2026-11-30"
+    }
+  ],
+  "nextCheck": "2026-12-01",
+  "links": [
+    {
+      "label": "Report",
+      "url": "improvement/dashboard/2026-11-30.md"
+    }
+  ]
+}

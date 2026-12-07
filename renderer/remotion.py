@@ -25,12 +25,33 @@ from generator.channels import cpath
 from renderer import advice
 from renderer.engine.mux import find_ffmpeg
 from renderer.engine.preview import contact_sheet
-from renderer.craft import camera_problems, clause_problems, device_problems, frame_problems, mark_problems, picture_problems, shot_problems, stage_problems
+from renderer.craft import camera_problems, clause_problems, hold_problems, device_problems, frame_problems, mark_problems, picture_problems, shot_problems, stage_problems
 from renderer.gates import check_liveliness, layout_problems
 
 REMOTION = Path(__file__).resolve().parent.parent/"remotion"
 # survives a render's work folder: the bundle (per source version) and silent videos (per picture),
 # so a re-render after a script, sound or gate fix redoes only what changed
+def _chapter_title(t: str) -> str:
+    """A chapter card's words for YouTube's list: "THE LAST HALF MINUTE" reads as "The Last Half Minute"."""
+    t = " ".join(str(t).split())
+    return t.title() if t.isupper() else t
+
+
+def chapters(tl: dict) -> list[dict]:
+    """YouTube chapters, the first at 0:00: a `chapter` scene's title, or a directed or doc beat's `params.chapter`
+    (directed long videos have no chapter scenes; until 2026-12-02 every one listed only "0:00 Intro", Disaster Desk
+    L-20261128-41)."""
+    out = []
+    for bt in tl.get("beats") or []:
+        p = bt.get("params") or {}
+        title = p.get("title", "") if bt.get("scene") == "chapter" else p.get("chapter")
+        if bt.get("scene") == "chapter" or (isinstance(title, str) and title.strip()):
+            out.append({"title": _chapter_title(title or ""), "start": round(bt["from"] / tl["fps"], 1)})
+    if not out or out[0]["start"] > 0:
+        out.insert(0, {"title": "Intro", "start": 0.0})
+    return out
+
+
 def _work_root() -> Path:
     """Where renders keep their work and cache: RENDER_WORK, else E:\\render-work on the owner's PC (C: had
     6.8 GB free on 2026-11-19 and a 4K clip failed to load), else the system temp folder (the cloud)."""
@@ -253,6 +274,17 @@ def bundle() -> Path:
     return cached
 
 
+SFX_UNDER_VOICE_MIN = 10.0   # dB: effects louder than this drown the narration (owner, 2026-11-29)
+
+
+def sound_problems(tl: dict) -> list[str]:
+    """The voice must carry: effects at least SFX_UNDER_VOICE_MIN dB under it (timeline audio.sfx_under_voice_db)."""
+    under = (tl.get("audio") or {}).get("sfx_under_voice_db")
+    if under is not None and under < SFX_UNDER_VOICE_MIN:
+        return [f"the effects sit only {under:.1f} dB under the voice (at least {SFX_UNDER_VOICE_MIN:.0f}): lower their gains or use fewer"]
+    return []
+
+
 def stills(timeline: Path, out: Path, *, frames: list[int] | None = None, every: float = 5.0,
            bundle_dir: Path | None = None, probe: list[dict] | None = None) -> list[Path]:
     """Stills as f<frame>.jpg, several at once. Pass a list as `probe` to also collect the layout
@@ -334,6 +366,42 @@ def sheet(paths: list[Path], fps: int, out: Path, cols: int = 6) -> Path:
     return out
 
 
+MOTION_AT = (0.1, 0.5, 0.9)   # where in each beat the motion strip looks
+
+
+def motion_frames(tl: dict) -> list[int]:
+    return sorted({bt["from"] + min(bt["frames"] - 1, round(bt["frames"]*f)) for bt in tl["beats"] for f in MOTION_AT})
+
+
+def motion_sheet(paths: list[Path], tl: dict, out: Path, tile_w: int = 240) -> Path:
+    """One row per beat (its id and words on the left), its stills at MOTION_AT across: what moved in the beat."""
+    from PIL import ImageDraw
+    by = {int(p.stem[1:]): p for p in paths}
+    w0, h0 = tl.get("width", 1080), tl.get("height", 1920)
+    th = round(tile_w*h0/w0)
+    label_w = 300
+    beats = tl["beats"]
+    img = Image.new("RGB", (label_w + tile_w*len(MOTION_AT), th*len(beats)), (24, 24, 28))
+    draw = ImageDraw.Draw(img)
+    for r, bt in enumerate(beats):
+        y = r*th
+        words, line = [], ""
+        for w in f"{bt.get('id', r)}: {bt.get('say', '')}".split():
+            if len(line) + len(w) > 34:
+                words.append(line)
+                line = ""
+            line += w + " "
+        words.append(line)
+        for i, ln in enumerate(words[:th//16]):
+            draw.text((8, y + 8 + i*16), ln, fill=(230, 230, 230))
+        for c, f in enumerate(MOTION_AT):
+            p = by.get(bt["from"] + min(bt["frames"] - 1, round(bt["frames"]*f)))
+            if p:
+                img.paste(Image.open(p).convert("RGB").resize((tile_w, th)), (label_w + c*tile_w, y))
+    img.save(out)
+    return out
+
+
 THUMB_SIZES = {"long": (1280, 720), "short": (1080, 1920)}   # YouTube's 16:9 thumbnail; a Short's 9:16 cover
 
 
@@ -395,6 +463,10 @@ def render_timeline(timeline: Path, out: Path, work: Path, *, preview: bool = Fa
     settled = [bt["from"] + round(bt["frames"]*0.7) for bt in tl["beats"]]
     stills(timeline, fresh(work/"probe"), frames=settled, bundle_dir=b, probe=probes)
     sheet(shots, tl["fps"], out/"preview.png")
+    # the motion strip (owner, 2026-12-04: "some moments are animated fantastically but other are not"): each beat
+    # at its start, middle and end in one row, so QA sees whether every thing moves and acts, not just arrives
+    strip = stills(timeline, fresh(work/"motion"), frames=motion_frames(tl), bundle_dir=b)
+    motion_sheet(strip, tl, out/"motion.png")
     if tl.get("thumbnail"):
         _node(["thumbnail", "--timeline", str(timeline), "--out", str(out/"thumbnail.png"), "--bundle", str(b)])
     else:
@@ -421,15 +493,13 @@ def render_timeline(timeline: Path, out: Path, work: Path, *, preview: bool = Fa
         "voice": {"name": tl["voices"]["narrator"], "base_speed": tl["speed"], "cast": tl["voices"], "lines": lines},
         "layout_problems": layout_problems(probes, tl["format"], tl["width"], tl["height"], tl["fps"]),
         "experiments": tl.get("experiments") or {},
-        # YouTube chapters: the first must be 0:00
-        "chapters": ([] if any(bt["from"] == 0 for bt in tl["beats"] if bt["scene"] == "chapter") else [{"title": "Intro", "start": 0.0}])
-        + [{"title": bt["params"].get("title", ""), "start": round(bt["from"]/tl["fps"], 1)} for bt in tl["beats"] if bt["scene"] == "chapter"],
+        "chapters": chapters(tl),
     }
     report["audio"] = {"peak_db": tl["audio"]["peak_db"], "mean_db": tl["audio"]["mean_db"],
-                       **{k: tl["audio"][k] for k in ("lufs", "music_under_voice_db") if k in tl["audio"]}}
+                       **{k: tl["audio"][k] for k in ("lufs", "music_under_voice_db", "sfx_under_voice_db") if k in tl["audio"]}}
     # a video that looks templated (empty frames, the same picture, one shot size, one set) fails
     # here, on the stills, before the video is drawn (renderer/craft.py)
-    report["craft_problems"] = shot_problems(tl) + camera_problems(tl) + picture_problems(tl) + clause_problems(tl) + mark_problems(tl) + stage_problems(tl) + device_problems(tl) + frame_problems(_not_end_cards(shots, tl), tl["fps"])
+    report["craft_problems"] = sound_problems(tl) + shot_problems(tl) + camera_problems(tl) + hold_problems(tl) + picture_problems(tl) + clause_problems(tl) + mark_problems(tl) + stage_problems(tl) + device_problems(tl) + frame_problems(_not_end_cards(shots, tl), tl["fps"])
     # no point rendering a video the gates will reject: a layout problem, or one `stop_if` finds in
     # the report (length, sound levels), skips it
     # a note (renderer/advice.py) never stops a render

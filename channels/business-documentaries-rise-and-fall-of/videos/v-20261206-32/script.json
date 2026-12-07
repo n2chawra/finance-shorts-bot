@@ -1,0 +1,1061 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 26114,
+ "story": "business_war_short",
+ "shape": "versus",
+ "currency": "USD",
+ "style": {
+  "palette": "ocean",
+  "genre": "ledger",
+  "key": "G",
+  "bpm": 77
+ },
+ "arms": {
+  "length": "30-55",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "conflict",
+ "cta": "Fish sandwich or pineapple burger: which would you have ordered? Comment",
+ "feed_id": "2026-12-06-filet-o-fish-friday-bet-short",
+ "facts": [
+  {
+   "label": "Filet-O-Fish sandwiches sold on the contest Friday",
+   "value": 350,
+   "unit": "count",
+   "as_of": "2019-03-07",
+   "source": "National Catholic Register",
+   "url": "https://ncregister.com/features/how-a-catholic-businessman-put-the-filet-o-fish-on-the-mcdonald-s-menu",
+   "fixed": true
+  },
+  {
+   "label": "Hula Burgers sold on the same Friday",
+   "value": 6,
+   "unit": "count",
+   "as_of": "2019-03-07",
+   "source": "National Catholic Register",
+   "url": "https://ncregister.com/features/how-a-catholic-businessman-put-the-filet-o-fish-on-the-mcdonald-s-menu",
+   "fixed": true
+  },
+  {
+   "label": "Average Friday takings at Groen's restaurant before the fish sandwich",
+   "value": 75,
+   "unit": "money",
+   "currency": "USD",
+   "as_of": "2019-03-07",
+   "source": "National Catholic Register",
+   "url": "https://ncregister.com/features/how-a-catholic-businessman-put-the-filet-o-fish-on-the-mcdonald-s-menu",
+   "fixed": true
+  },
+  {
+   "label": "Share of Cincinnati's population that was Catholic",
+   "value": 87,
+   "unit": "percent",
+   "as_of": "2019-03-07",
+   "source": "National Catholic Register",
+   "url": "https://ncregister.com/features/how-a-catholic-businessman-put-the-filet-o-fish-on-the-mcdonald-s-menu",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 0.8,
+  "words": "Kroc vs the *fish*",
+  "angle": "product"
+ },
+ "narrator": "am_fenrir",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "Ray Kroc bet his pineapple burger against a fish sandwich.",
+   "events": {
+    "ray": {
+     "word": "Ray"
+    },
+    "pineapple": {
+     "word": "pineapple"
+    },
+    "against": {
+     "word": "against"
+    },
+    "fish": {
+     "word": "fish"
+    },
+    "sandwich": {
+     "word": "sandwich"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "fish",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "a grilled pineapple ring on a plate",
+     "a fish sandwich close up"
+    ],
+    "things": [
+     "pineapple ring",
+     "Filet-O-Fish"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "against",
+      "size": "medium"
+     },
+     {
+      "at": "fish",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ray",
+      "what": "a label: Ray Kroc's pick"
+     },
+     {
+      "at": "against",
+      "what": "a stamp: VS"
+     },
+     {
+      "at": "fish",
+      "what": "cut to the fish sandwich"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-pineapple-ring-48136639367-0e692631.jpg",
+      "focus": [
+       0.45,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "warm",
+      "out": "fish"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-double-filet-o-fish-mcdonald-s-worthing-2026-08-2a860885.jpg",
+      "focus": [
+       0.3,
+       0.4
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc",
+      "at": "fish"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Ray Kroc's pick: pineapple",
+      "at": "ray",
+      "out": "fish"
+     },
+     {
+      "kind": "stamp",
+      "text": "Vs",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.15
+      ],
+      "tilt": -5,
+      "at": "against",
+      "out": "fish"
+     },
+     {
+      "kind": "label",
+      "text": "The fish sandwich",
+      "at": "sandwich"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "friday",
+   "role": "build",
+   "say": "That fish sandwich became the Filet-O-Fish. It began at one McDonald's in Cincinnati, where Fridays took in just {fact3}.",
+   "events": {
+    "filetofish": {
+     "word": "Filet-O-Fish"
+    },
+    "began": {
+     "word": "began"
+    },
+    "cincinnati": {
+     "word": "Cincinnati"
+    },
+    "fridays": {
+     "word": "Fridays"
+    },
+    "just": {
+     "word": "just"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "fridays",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "a Filet-O-Fish on a tray under a count-up"
+    ],
+    "things": [
+     "Filet-O-Fish",
+     "the Friday takings figure"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "cincinnati",
+      "size": "medium"
+     },
+     {
+      "at": "just",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "filetofish",
+      "what": "a label: Filet-O-Fish"
+     },
+     {
+      "at": "cincinnati",
+      "what": "a label: Cincinnati"
+     },
+     {
+      "at": "fridays",
+      "what": "the Friday takings count up"
+     }
+    ],
+    "fig": {
+     "friday": "{fact3}"
+    },
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-mcdonald-s-filet-o-fish-sandwich-3-2c4d3518.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc"
+     },
+     {
+      "kind": "count",
+      "figure": "friday",
+      "unit": "on a Friday",
+      "eyebrow": "Lou Groen's McDonald's",
+      "countAt": "fridays",
+      "tone": "gold",
+      "pos": "center",
+      "at": "fridays",
+      "dim": 0.3,
+      "blur": 0
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Filet-O-Fish",
+      "at": "filetofish",
+      "out": "cincinnati"
+     },
+     {
+      "kind": "source",
+      "form": "REPORT",
+      "text": "National Catholic Register",
+      "at": "just"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "catholic",
+   "role": "promise",
+   "say": "Why so little? {fact4} of the city was Catholic, and skipped meat on Fridays.",
+   "events": {
+    "why": {
+     "word": "Why"
+    },
+    "little": {
+     "word": "little"
+    },
+    "city": {
+     "word": "city"
+    },
+    "catholic": {
+     "word": "Catholic"
+    },
+    "skipped": {
+     "word": "skipped"
+    },
+    "meat": {
+     "word": "meat"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "catholic",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "Cincinnati's cathedral, St. Peter in Chains"
+    ],
+    "things": [
+     "cathedral",
+     "the Catholic share"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "catholic",
+      "size": "medium"
+     },
+     {
+      "at": "meat",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "why",
+      "what": "a stamp: WHY?"
+     },
+     {
+      "at": "catholic",
+      "what": "the Catholic share counts up"
+     },
+     {
+      "at": "skipped",
+      "what": "a stamp: NO MEAT ON FRIDAYS"
+     }
+    ],
+    "fig": {
+     "share": "{fact4}"
+    },
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-st-peter-in-chains-cincinnati-11-f5966b0f.jpg",
+      "focus": [
+       0.5,
+       0.4
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "cold"
+     },
+     {
+      "kind": "count",
+      "figure": "share",
+      "unit": "of Cincinnati was Catholic",
+      "eyebrow": "In the city",
+      "countAt": "catholic",
+      "tone": "gold",
+      "pos": "center",
+      "at": "catholic",
+      "out": "skipped",
+      "dim": 0.3,
+      "blur": 0
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "stamp",
+      "text": "Why?",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.15
+      ],
+      "tilt": 5,
+      "at": "why",
+      "out": "catholic"
+     },
+     {
+      "kind": "stamp",
+      "text": "No meat",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.15
+      ],
+      "tilt": -5,
+      "at": "skipped"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "frisch",
+   "role": "build",
+   "say": "So on Fridays they went to Frisch's, a rival that sold a fish sandwich.",
+   "events": {
+    "fridays": {
+     "word": "Fridays"
+    },
+    "frischs": {
+     "word": "Frisch's"
+    },
+    "rival": {
+     "word": "rival"
+    },
+    "fish": {
+     "word": "fish"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "pop",
+     "at": "frischs",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "a Frisch's Big Boy sign"
+    ],
+    "things": [
+     "Frisch's sign",
+     "rival"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "frischs",
+      "size": "medium"
+     },
+     {
+      "at": "fish",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "frischs",
+      "what": "the Frisch's sign pushes in"
+     },
+     {
+      "at": "rival",
+      "what": "a label: the rival"
+     },
+     {
+      "at": "fish",
+      "what": "an arrow: it sold fish"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-old-frisch-s-big-boy-sign-in-anderson-indiana-1d39ebe2.jpg",
+      "focus": [
+       0.5,
+       0.3
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "The rival",
+      "at": "rival",
+      "out": "fish"
+     },
+     {
+      "kind": "arrow",
+      "from": [
+       0.75,
+       0.62
+      ],
+      "to": [
+       0.5,
+       0.42
+      ],
+      "label": "It sold fish",
+      "at": "fish"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "kroc",
+   "role": "build",
+   "say": "Franchisee Lou Groen made his own fish sandwich. Ray Kroc wanted his Hula Burger instead: grilled pineapple and cheese on a bun.",
+   "events": {
+    "groen": {
+     "word": "Groen"
+    },
+    "made": {
+     "word": "made"
+    },
+    "ray": {
+     "word": "Ray"
+    },
+    "hula": {
+     "word": "Hula"
+    },
+    "pineapple": {
+     "word": "pineapple"
+    },
+    "bun": {
+     "word": "bun"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "pop",
+     "at": "hula",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "a Cincinnati street",
+     "a portrait of Ray Kroc",
+     "pineapple rings"
+    ],
+    "things": [
+     "Cincinnati street",
+     "Ray Kroc photo",
+     "Hula Burger"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "ray",
+      "size": "medium"
+     },
+     {
+      "at": "pineapple",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "groen",
+      "what": "a Cincinnati street pushes in"
+     },
+     {
+      "at": "ray",
+      "what": "cut to Ray Kroc's portrait"
+     },
+     {
+      "at": "hula",
+      "what": "a lower third: the Hula Burger"
+     },
+     {
+      "at": "pineapple",
+      "what": "cut to pineapple rings, a stamp: PINEAPPLE + CHEESE"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-findlay-street-west-end-cincinnati-oh-2722953993-6c04e7db.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc",
+      "out": "ray"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-ray-kroc-1976-22a80dac.jpg",
+      "focus": [
+       0.45,
+       0.35
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "bw",
+      "at": "ray",
+      "out": "pineapple"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-candied-pineapple-rings-f56259cb.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "warm",
+      "at": "pineapple"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "lowerThird",
+      "name": "Ray Kroc",
+      "role": "ran McDonald's",
+      "at": "ray",
+      "out": "hula"
+     },
+     {
+      "kind": "stamp",
+      "text": "Pineapple and cheese",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.15
+      ],
+      "tilt": -4,
+      "at": "pineapple"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "menu",
+   "role": "turn",
+   "say": "So both went on the menu for one Friday, and whichever sold more would stay. Which one won?",
+   "events": {
+    "both": {
+     "word": "both"
+    },
+    "menu": {
+     "word": "menu"
+    },
+    "friday": {
+     "word": "Friday"
+    },
+    "whichever": {
+     "word": "whichever"
+    },
+    "stay": {
+     "word": "stay"
+    },
+    "won": {
+     "word": "won"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "won",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "a McDonald's counter and menu board"
+    ],
+    "things": [
+     "menu board",
+     "counter"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "friday",
+      "size": "medium"
+     },
+     {
+      "at": "won",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "menu",
+      "what": "an arrow to the menu board"
+     },
+     {
+      "at": "friday",
+      "what": "a stamp: ONE FRIDAY"
+     },
+     {
+      "at": "won",
+      "what": "a stamp: WHICH ONE?"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-retro-menu-board-loki-activation-at-mcdonalds-f195fec9.jpg",
+      "focus": [
+       0.55,
+       0.3
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "arrow",
+      "from": [
+       0.25,
+       0.15
+      ],
+      "to": [
+       0.5,
+       0.3
+      ],
+      "label": "Both on the menu",
+      "at": "menu",
+      "out": "friday"
+     },
+     {
+      "kind": "stamp",
+      "text": "One Friday",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.15
+      ],
+      "tilt": -5,
+      "at": "friday",
+      "out": "won"
+     },
+     {
+      "kind": "stamp",
+      "text": "Which one?",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.15
+      ],
+      "tilt": 5,
+      "at": "won"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "The Filet-O-Fish sold {fact1}. Kroc's Hula Burger sold {fact2}.",
+   "events": {
+    "filetofish": {
+     "word": "Filet-O-Fish"
+    },
+    "sold": {
+     "word": "sold"
+    },
+    "krocs": {
+     "word": "Kroc's"
+    },
+    "hula": {
+     "word": "Hula"
+    },
+    "burger": {
+     "word": "Burger"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "sold",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "a Filet-O-Fish held up on a tray under the gold poster",
+     "the two sandwiches side by side"
+    ],
+    "things": [
+     "Filet-O-Fish",
+     "Hula Burger",
+     "the two counts"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "krocs",
+      "size": "wide"
+     },
+     {
+      "at": "burger",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "filetofish",
+      "what": "the gold poster lands with the fish sandwich's count"
+     },
+     {
+      "at": "krocs",
+      "what": "the split opens: pineapple against fish"
+     },
+     {
+      "at": "burger",
+      "what": "the fish side wins"
+     }
+    ],
+    "fig": {
+     "fish": "{fact1}",
+     "hula": "{fact2}"
+    },
+    "layers": [
+     {
+      "kind": "poster",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-mcdonald-s-filet-o-fish-sandwich-1-baec76ec.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "title": "Filet-O-Fish sold in one Friday",
+      "figure": "fish",
+      "sub": "Groen's own count",
+      "on": "filetofish",
+      "out": "krocs"
+     },
+     {
+      "kind": "split",
+      "left": {
+       "name": "Hula Burger",
+       "figure": "hula"
+      },
+      "right": {
+       "name": "Filet-O-Fish",
+       "src": "media/business-documentaries-rise-and-fall-of/commons-photo-filet-o-fish-transparent-bf446b6d.png",
+       "fit": "contain",
+       "figure": "fish"
+      },
+      "leftAt": "krocs",
+      "rightAt": "krocs",
+      "win": "right",
+      "winAt": "burger",
+      "at": "krocs"
+     }
+    ],
+    "overlays": []
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "ending",
+   "role": "loop",
+   "say": "Today the Filet-O-Fish is sold around the world, because Ray Kroc's pineapple burger lost.",
+   "events": {
+    "today": {
+     "word": "Today"
+    },
+    "world": {
+     "word": "world"
+    },
+    "because": {
+     "word": "because"
+    },
+    "pineapple": {
+     "word": "pineapple"
+    },
+    "lost": {
+     "word": "lost"
+    }
+   },
+   "sfx": [],
+   "params": {
+    "place": [
+     "a McDonald's in Tokyo",
+     "the pineapple ring from the first frame"
+    ],
+    "things": [
+     "McDonald's in Tokyo",
+     "news card",
+     "pineapple ring"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "because",
+      "size": "medium"
+     },
+     {
+      "at": "pineapple",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "world",
+      "what": "a world map with pins from Cincinnati out"
+     },
+     {
+      "at": "because",
+      "what": "the National Catholic Register card lands"
+     },
+     {
+      "at": "pineapple",
+      "what": "back to the pineapple ring from the first frame"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-mcdonald-s-in-tokyo-e6207561.jpg",
+      "focus": [
+       0.5,
+       0.3
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc",
+      "out": "world"
+     },
+     {
+      "kind": "map",
+      "center": [
+       -20,
+       38
+      ],
+      "scale": 300,
+      "hi": [
+       "United States of America",
+       "Japan",
+       "France"
+      ],
+      "pins": [
+       {
+        "lonlat": [
+         -84.5,
+         39.1
+        ],
+        "label": "Cincinnati",
+        "on": "world"
+       },
+       {
+        "lonlat": [
+         139.7,
+         35.7
+        ],
+        "on": "world"
+       },
+       {
+        "lonlat": [
+         2.35,
+         48.85
+        ],
+        "on": "world"
+       }
+      ],
+      "at": "world",
+      "out": "because"
+     },
+     {
+      "kind": "headline",
+      "items": [
+       {
+        "outlet": "National Catholic Register",
+        "date": "2019-03-07",
+        "title": "How a Catholic Businessman Put the Filet-O-Fish on the McDonald's Menu",
+        "style": "web",
+        "hi": "Filet-O-Fish"
+       }
+      ],
+      "on": [
+       "because"
+      ],
+      "plate": false,
+      "at": "because",
+      "out": "pineapple"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-pineapple-ring-48136639367-0e692631.jpg",
+      "focus": [
+       0.55,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "warm",
+      "at": "pineapple"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "McDonald's in Tokyo",
+      "at": "today",
+      "out": "world"
+     },
+     {
+      "kind": "stamp",
+      "text": "Lost",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.15
+      ],
+      "tilt": -5,
+      "at": "lost"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  }
+ ]
+}

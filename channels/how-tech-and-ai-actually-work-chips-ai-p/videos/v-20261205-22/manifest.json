@@ -1,0 +1,502 @@
+{
+  "id": "v-20261205-22",
+  "createdAt": "2026-12-05T19:48:32.681050+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "How a Bell 407 helicopter leans and turns: the stick tilts a plate under the rotor, rods twist each blade steeper on one side of its circle and flatter on the other",
+    "category": "helicopters",
+    "reach": "global",
+    "feed_id": "2026-12-05-bell407-swashplate",
+    "facets": {
+      "visible": "motion",
+      "users": "few",
+      "scale": "vehicle",
+      "odd": true,
+      "era": "now",
+      "anglo": true
+    },
+    "oddity": "A helicopter steering by tilting one plate under its spinning blades"
+  },
+  "title": "How a Helicopter Leans Without Wings",
+  "description": "No wings, no rudder: so how does a Bell helicopter turn?\nThe rotor head cut open in 3D: the pilot tips the swashplate, pitch rods twist each blade steeper on one side of its circle and flatter on the other, and the whole helicopter leans after its rotor.\nSources: FlightGlobal (Jan 1997).\nAnimations are simplified illustrations, not exact to scale.",
+  "hashtags": [
+    "#Shorts",
+    "#Helicopter",
+    "#BellHelicopter",
+    "#HowItWorks",
+    "#Engineering"
+  ],
+  "hookStyle": "secret",
+  "cta": "Tip the plate or lift it: which would you try first?",
+  "seed": 40795,
+  "style": {
+    "palette": "sky",
+    "genre": "datahall",
+    "key": "A",
+    "bpm": 64,
+    "look": {
+      "stage": "field",
+      "header": "chalk",
+      "holder": "box",
+      "entrance": "slide"
+    },
+    "voice": "am_michael",
+    "arms": {
+      "length": "45-60",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "28"
+    }
+  },
+  "voice": {
+    "name": "am_michael",
+    "base_speed": 1.0,
+    "cast": {
+      "narrator": "am_michael",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "No wings: so how does a Bell helicopter turn?",
+        "start": 0.4,
+        "seconds": 3.51,
+        "window": 4.03,
+        "fill": 0.871
+      },
+      {
+        "scene": "plate",
+        "text": "Its pilot tips one plate under the spinning rotor.",
+        "start": 4.33,
+        "seconds": 3.05,
+        "window": 3.47,
+        "fill": 0.879
+      },
+      {
+        "scene": "rods",
+        "text": "Rods ride on that plate, one for each of its 4 blades.",
+        "start": 7.8,
+        "seconds": 4.01,
+        "window": 4.53,
+        "fill": 0.885
+      },
+      {
+        "scene": "twist",
+        "text": "Where the plate sits high, a rod twists its blade steeper, so it bites more air.",
+        "start": 12.33,
+        "seconds": 5.31,
+        "window": 5.8,
+        "fill": 0.916
+      },
+      {
+        "scene": "lean",
+        "text": "On the low side it flattens and bites less. The spinning disc tips, and the helicopter leans after it. But how do spinning rods ride a plate that tilts?",
+        "start": 18.13,
+        "seconds": 10.55,
+        "window": 11.1,
+        "fill": 0.95
+      },
+      {
+        "scene": "bearing",
+        "text": "Here's the odd part: the plate is two rings. The top one spins with the blades, the bottom one never turns.",
+        "start": 29.23,
+        "seconds": 7.23,
+        "window": 7.83,
+        "fill": 0.923
+      },
+      {
+        "scene": "climb",
+        "text": "Pull the lever by the seat, the collective, and the whole plate rises. Every blade bites more, and it climbs.",
+        "start": 37.07,
+        "seconds": 7.12,
+        "window": 7.67,
+        "fill": 0.928
+      },
+      {
+        "scene": "payoff",
+        "text": "And at 413 turns a minute, every blade twists steeper and flatter on every single turn.",
+        "start": 44.73,
+        "seconds": 6.71,
+        "window": 7.23,
+        "fill": 0.928
+      },
+      {
+        "scene": "loop",
+        "text": "Tip the plate or lift it: which would you try first?",
+        "start": 51.97,
+        "seconds": 3.3,
+        "window": 3.73,
+        "fill": 0.885
+      }
+    ]
+  },
+  "durationSec": 56,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.2,
+    "lufs": -14.4,
+    "music_under_voice_db": 26.8,
+    "sfx_under_voice_db": 16.4
+  },
+  "experiments": {
+    "tech-title-how-it-works": "off"
+  },
+  "heard": {
+    "hookVoice": "am_michael",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-review after QA edits: plate ('Its pilot tips one plate under the spinning rotor'), climb (collective lever by the seat raises the whole plate, every blade bites more, it climbs), loop/CTA ('Tip the plate or lift it') and hook ('No wings') are all accurate and match their pictures; description ('the pilot tips the swashplate', ends with disclaimer) accurate. fact3 as_of now 1997-01-29 matching the FlightGlobal 'Winning number' article (413 rpm confirmed); facts 1-2 still confirmed on FlightGlobal 9 Aug 1995. Note: description credit reads 'FlightGlobal (Jan 1997)' though two facts come from the Aug 1995 article."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 2: all three big problems fixed. Plate beat now on the cabin roof under the rotor, one new part tipping as named; twist beat shows the blade end-on over the field, rod pushing, blade steepening, air streaks down; 413 is painted on the tachometer face above the captions. Hook, loop pick-one, layout, length 56 s and audio OK.",
+        "[minor] 5.5-6 s the 'swashplate' label types in over the caption ('under the') for a moment; readable once settled.",
+        "[minor] ~51 s a passing blade crosses the 413 on the tachometer for a moment during 'every single turn'.",
+        "[minor] 8-12 s 'Data: FlightGlobal · Jan 1997' sits over the 4-blade fact dated Aug 1995 (same source).",
+        "[minor] thumbnail: nose still cut at the right edge; rotor shown only as a faint disc.",
+        "[minor] craft note: 17 s without a close shot.",
+        "fingerprint: 675ac14fa56b4539.b50e22422749709d"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-05T18:27:17.382841+00:00",
+      "finishedAt": "2026-12-05T18:27:17.382841+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-05T18:27:51.583109+00:00",
+      "finishedAt": "2026-12-05T18:27:51.583109+00:00",
+      "notes": [
+        "beat 'hook'.params.place[0] contains a typed number; use a placeholder: 'a dark field at night, a white Bell 407 hovering low under its spinning rotor'",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-05T18:27:58.045892+00:00",
+      "finishedAt": "2026-12-05T18:27:58.045892+00:00",
+      "notes": [
+        "beat 'hook'.say contains a typed number; use a placeholder: 'No wings, no rudder: so how does a Bell 407 turn?'",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-05T18:28:04.187781+00:00",
+      "finishedAt": "2026-12-05T18:28:04.187781+00:00",
+      "notes": [
+        "description mentions '407', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}…) or drop it",
+        "hashtags mentions '407', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}…) or drop it",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-05T18:28:13.259612+00:00",
+      "finishedAt": "2026-12-05T18:28:13.259612+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-05T18:28:14.011043+00:00",
+      "finishedAt": "2026-12-05T18:28:14.011043+00:00",
+      "notes": [
+        "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-05T18:30:05.062572+00:00",
+      "finishedAt": "2026-12-05T18:30:05.062572+00:00",
+      "notes": [
+        "Facts confirmed on source pages: 4-blade main rotor and >240,000 OH-58D rotor hours (FlightGlobal 'Ringing in the new', 9 Aug 1995, fetched); 413 rpm rotor speed for the Bell 407 (FlightGlobal 'Winning number', fetched; article dated 29 Jan 1997 so fact3 as_of 1995-01-01 is misdated, value unaffected, spec still current). Swashplate mechanics (cyclic tilts plate, two rings one rotating one stationary, pitch links per blade, collective raises whole plate) correct; disclaimer ends description; no advice or hype. Note: lean beat simplifies the 90-degree phase lag between max pitch and max flap; keep the lift arrows/disc tilt from contradicting it."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-05T18:30:24.135237+00:00",
+      "finishedAt": "2026-12-05T18:30:24.135237+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-05T18:30:24.910365+00:00",
+      "finishedAt": "2026-12-05T18:30:24.910365+00:00",
+      "notes": [
+        "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-05T18:33:04.724080+00:00",
+      "finishedAt": "2026-12-05T18:33:04.724080+00:00",
+      "notes": [
+        "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-05T18:38:32.158781+00:00",
+      "finishedAt": "2026-12-05T18:41:50.284388+00:00",
+      "notes": [
+        "fingerprint: 2b7d0485119b63ea.78b658f304654f67",
+        "7 of 13 stills are mostly empty background (at 0 s, 20 s, 25 s, 30 s, 40 s, 55 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-05T18:44:14.435910+00:00",
+      "finishedAt": "2026-12-05T18:47:21.803503+00:00",
+      "notes": [
+        "fingerprint: 2b7d0485119b63ea.77fa847a10b1119a",
+        "7 of 13 stills are mostly empty background (at 0 s, 20 s, 25 s, 30 s, 40 s, 55 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-05T18:48:32.986564+00:00",
+      "finishedAt": "2026-12-05T18:51:37.442894+00:00",
+      "notes": [
+        "fingerprint: 2b7d0485119b63ea.c700e377ab1c9286",
+        "5 of 13 stills are mostly empty background (at 0 s, 20 s, 40 s, 55 s, 56 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-05T18:52:42.223417+00:00",
+      "finishedAt": "2026-12-05T18:55:54.449850+00:00",
+      "notes": [
+        "fingerprint: 2b7d0485119b63ea.c154411a35590ff0",
+        "4 of 13 stills are mostly empty background (at 20 s, 40 s, 55 s, 56 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-05T18:56:58.354184+00:00",
+      "finishedAt": "2026-12-05T19:00:11.159407+00:00",
+      "notes": [
+        "fingerprint: 2b7d0485119b63ea.d7b2c325329506b6",
+        "4 of 13 stills are mostly empty background (at 0 s, 20 s, 55 s, 56 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-05T19:00:22.632611+00:00",
+      "finishedAt": "2026-12-05T19:03:55.777957+00:00",
+      "notes": [
+        "fingerprint: 2b7d0485119b63ea.a6cc0dd014c7cb05",
+        "2 of 13 stills are mostly empty background (at 55 s, 56 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-05T19:04:03.135314+00:00",
+      "finishedAt": "2026-12-05T19:07:25.413424+00:00",
+      "notes": [
+        "fingerprint: 2b7d0485119b63ea.3f7f41ebe5af96d2",
+        "56 s, sky/datahall (preview only)",
+        "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-05T19:08:13.111642+00:00",
+      "finishedAt": "2026-12-05T19:08:13.111642+00:00",
+      "notes": [
+        "[script] 4.3-8.3 s (plate beat, 5 s still): repeats lesson 1. Line 2 cuts from the hovering helicopter to a mechanism standing on a white table/plinth with the stick in a box below it (a setup stand, the helicopter gone from the frame), and the line names three parts (stick, plate, rotor) before 10 s. Keep the helicopter's own rotor head in frame (cutaway on the cabin top, as params.place says) and name one new part: e.g. 'Push the stick, and the plate under its rotor tilts' over the stick and plate moving on the real machine, no table.",
+        "[script] 12.9-18.7 s (twist beat, motion row frames 2-3 and after 15 s): the picture is only glowing light bars on black, no place, no rod, no blade twisting steeper, no air thrown down. The line's event (rod pushes the root up, blade pitches steeper, more air) is stood in for by a glow. Show the blade end-on beside the plate's high side with the rod pushing its root up, the blade's angle visibly steepening and air streaks driven down.",
+        "[script] 45-52 s (payoff beat, 50 s still and motion row frames 2-3): the 413 figure is a floating tag beside the mast, not on the tachometer (whose dial shows no number), and its 'turns a minute' text sits under/over the caption ('flatter on') at 50 s. Put {fact3} on the tachometer's face, clear of the caption band.",
+        "[minor] 8-13 s rods beat shows 'Data: FlightGlobal · Jan 1997' over the 4-blade fact, which is dated Aug 1995 (same source).",
+        "[minor] thumbnail: the helicopter is cut off at the right, a glowing white ball crowds its nose and the rotor is barely visible; the reference pattern wants the rotor and mechanism on show.",
+        "[minor] craft note: 17 s without a close shot."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-05T19:09:00.485420+00:00",
+      "finishedAt": "2026-12-05T19:09:00.485420+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-05T19:09:01.239406+00:00",
+      "finishedAt": "2026-12-05T19:09:01.239406+00:00",
+      "notes": [
+        "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-05T19:09:44.531945+00:00",
+      "finishedAt": "2026-12-05T19:09:44.531945+00:00",
+      "notes": [
+        "Re-review after QA edits: plate ('Its pilot tips one plate under the spinning rotor'), climb (collective lever by the seat raises the whole plate, every blade bites more, it climbs), loop/CTA ('Tip the plate or lift it') and hook ('No wings') are all accurate and match their pictures; description ('the pilot tips the swashplate', ends with disclaimer) accurate. fact3 as_of now 1997-01-29 matching the FlightGlobal 'Winning number' article (413 rpm confirmed); facts 1-2 still confirmed on FlightGlobal 9 Aug 1995. Note: description credit reads 'FlightGlobal (Jan 1997)' though two facts come from the Aug 1995 article."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-05T19:12:13.005786+00:00",
+      "finishedAt": "2026-12-05T19:15:38.863715+00:00",
+      "notes": [
+        "fingerprint: 675ac14fa56b4539.4b1011bd60388fda",
+        "3 of 13 stills are mostly empty background (at 15 s, 50 s, 56 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-05T19:16:59.236409+00:00",
+      "finishedAt": "2026-12-05T19:20:27.967381+00:00",
+      "notes": [
+        "fingerprint: 675ac14fa56b4539.823ebc8354d039b5",
+        "2 of 13 stills are mostly empty background (at 50 s, 56 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-05T19:21:16.600968+00:00",
+      "finishedAt": "2026-12-05T19:24:47.307660+00:00",
+      "notes": [
+        "fingerprint: 675ac14fa56b4539.a35a2ae6f8ac3ed3",
+        "56 s, sky/datahall (preview only)",
+        "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-05T19:24:58.786730+00:00",
+      "finishedAt": "2026-12-05T19:28:20.820349+00:00",
+      "notes": [
+        "fingerprint: 675ac14fa56b4539.b50e22422749709d",
+        "56 s, sky/datahall (preview only)",
+        "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-05T19:28:43.592279+00:00",
+      "finishedAt": "2026-12-05T19:28:43.592279+00:00",
+      "notes": [
+        "Round 2: all three big problems fixed. Plate beat now on the cabin roof under the rotor, one new part tipping as named; twist beat shows the blade end-on over the field, rod pushing, blade steepening, air streaks down; 413 is painted on the tachometer face above the captions. Hook, loop pick-one, layout, length 56 s and audio OK.",
+        "[minor] 5.5-6 s the 'swashplate' label types in over the caption ('under the') for a moment; readable once settled.",
+        "[minor] ~51 s a passing blade crosses the 413 on the tachometer for a moment during 'every single turn'.",
+        "[minor] 8-12 s 'Data: FlightGlobal · Jan 1997' sits over the 4-blade fact dated Aug 1995 (same source).",
+        "[minor] thumbnail: nose still cut at the right edge; rotor shown only as a faint disc.",
+        "[minor] craft note: 17 s without a close shot.",
+        "fingerprint: 675ac14fa56b4539.b50e22422749709d"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-05T19:28:52.969978+00:00",
+      "finishedAt": "2026-12-05T19:47:16.858646+00:00",
+      "notes": [
+        "56 s, sky/datahall, peak -1.0 dB, mean -16.2 dB",
+        "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-05T19:48:32.681275+00:00",
+      "finishedAt": "2026-12-05T19:48:32.681275+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261205-22",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261205-22"
+  }
+}

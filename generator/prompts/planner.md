@@ -149,7 +149,13 @@ millions is curiosity, awe, envy and the fear of being cheated, in the shapes th
    stories and categories best first, with `winning` and `losing`: **our own viewers outrank another
    channel's reference video** (owner, 2026-11-27). Between topics of similar score, take the one in a
    winning category; take a losing one only with a clearly different angle, and say why in the plan.
-   A group with one or two Shorts is a hint, not a verdict. Judge the whole list, not just
+   A group with one or two Shorts is a hint, not a verdict. **Crowded stories** (owner, 2026-12-03):
+   `why_score.crowd` weighs how many other channels told the story lately (`saturation`: recent7, recent30)
+   against how their copies do next to our own median views. A told story whose copies still beat us is
+   demand, not a reason to skip it; a burst of copies with few views ranks low. Between topics of similar
+   score take the less crowded one. When `topic_feed.crowd_rule` applies (crowd below 0, or 5+ copies this
+   week), set `topic.angle_vs_crowd`: one line on what ours shows that the recent ones don't (a less-told
+   turn, a different payoff fact); check-plan refuses the plan without it. Judge the whole list, not just
    the newest night's: an older topic with a stronger reference is often the better video. Pick the
    one with the biggest proven demand that fits today's rules (reach, category, format), put its id
    in `topic.feed_id`; none is forced. A `breaking` or `trending` topic is worth
@@ -189,7 +195,9 @@ millions is curiosity, awe, envy and the fear of being cheated, in the shapes th
   Must not open with any phrase in `recent_openings` and must not share a shape with the last
   3 videos. No promise of returns, no "guaranteed". The description's first line restates the
   hook as a question; the line before the disclaimer names where the facts come from:
-  "Sources: <each fact's `source`, once each> (<month year of the newest `as_of`>). The characters are
+  "Sources: <each fact's `source`, once each> (<month year of the newest `as_of`>)." (ship rebuilds this line from
+  the script's facts: no date when every fact is `fixed`, since a fixed fact's as_of is the event; never type
+  a photo credit, ship adds each real photo's credit with its link). "The characters are
   not advisers." (research adopt, 2026-11-14: every Short is true since 12 Nov, so "illustrative
   numbers" was untrue, and the same boilerplate on every upload reads as mass-produced). Only a video
   with no `facts` keeps "An animated story with illustrative numbers; the characters are not
@@ -244,6 +252,20 @@ topics that are explained not in the map are wrong") also writes `topic.map_answ
 the map the answer is (a border, a route, a shape, a distance, where a place sits next to another; a feed
 topic's own `map_answer` when it has one). If the answer is a machine, a law, a habit or a cut-away, pick
 another topic: check-plan fails it (`generator/planrules.py`).
+
+**Topic fit** (the geography channel, owner 2026-12-04: "not just the category but what is in the topic").
+Feed topics carry `facets` (`generator/facets.py`: the place's region, scale and fame, what happens on the map,
+who it affects, when, whether it touches the US/UK/Canada/Australia). Every day `generator/topicfit.py` learns
+what each facet value does to our stayed to watch and % viewed; `topic_feed.topic_fit` lists the values
+winning and losing, each topic's `why_score.fit` and `why_fit` show its part, and `looks_like` names our most
+similar Shorts with their stayed to watch. Between topics of similar score, take the one whose look-alikes kept
+more viewers. A topic with a losing value (so far: small, obscure places) can still be made: anchor it to a
+famous place or a bigger map change (Iquitos told on the South America map beside the Alaska–Argentina road)
+and set its facets to what the video now is. Copy the feed topic's `facets` into `topic.facets` (adjusted when
+you reframe it) and its `oddity` into `topic.oddity`; check-plan only notes a missing or losing facet, it never fails
+the plan, except on a channel whose channel.json `topics.requireFacets` is true (How Tech Works, owner 2026-12-05):
+there a Short's plan must carry `topic.facets.visible` so topic fit learns from it (a `"signal"` one is allowed,
+it only ranks lower while our Shorts say so; `requireVisible`, which no channel uses, would fail it).
 
 Categories in use: `compounding`, `investing`, `index_funds`, `retirement`, `credit_card`, `debt`,
 `mortgage`, `loans`, `inflation`, `interest_rates`, `savings`, `emergency_fund`, `budgeting`,

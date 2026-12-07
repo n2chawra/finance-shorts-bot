@@ -63,3 +63,33 @@ def test_promise_place_check(tmp_path):
     assert any("(on)" in p for p in adherence_problems(on, script("the city from above", "match"), root))
     assert adherence_problems(off, script("the city from above", "whip"), root) == []
     assert any("(off)" in p for p in adherence_problems(off, script("The back seat of the car", "cut"), root))
+
+
+def test_topic_facet_check_at_plan(tmp_path):
+    """A topic test's side picks its kind of topic at check-plan (owner, 2026-12-05: tech-topic-everyone-used)."""
+    from generator.experiments import plan_problems
+    root = _root(tmp_path, {"kind": "topic-facet", "facet": "users", "on": ["everyone"], "off": ["many", "few"]})
+    on, off = _ids("on"), _ids("off")
+    plan = lambda u: {"template": "short_story", "topic": {"facets": {"users": u}}}  # noqa: E731
+    assert plan_problems(on, plan("everyone"), root) == []
+    assert any("(on)" in p for p in plan_problems(on, plan("few"), root))
+    assert plan_problems(off, plan("many"), root) == []
+    assert any("(off)" in p for p in plan_problems(off, plan("everyone"), root))
+    waived = {**plan("few"), "experimentWaivers": {"t-photo": "no such topic tonight"}}
+    assert plan_problems(on, waived, root) == []
+
+
+def test_topic_facet_check_reads_values_like_facets_do(tmp_path):
+    """The facet is compared the way generator/facets.py reads it (auditor, 2026-12-06): case and spaces don't
+    matter, and a true/false facet ("odd") matches "true"/"false" in the test as well as a JSON boolean."""
+    from generator.experiments import plan_problems
+    root = _root(tmp_path, {"kind": "topic-facet", "facet": "users", "on": ["everyone"], "off": ["many", "few"]})
+    on = _ids("on")
+    assert plan_problems(on, {"template": "short_story", "topic": {"facets": {"users": " Everyone"}}}, root) == []
+    (root / "config" / "experiments.json").write_text(json.dumps({"experiments": [
+        {"id": "t-photo", "status": "running", "share": 0.5,
+         "check": {"kind": "topic-facet", "facet": "odd", "on": ["true"], "off": [False]}}]}))
+    off = _ids("off")
+    assert plan_problems(on, {"topic": {"facets": {"odd": True}}}, root) == []
+    assert any("(on)" in p for p in plan_problems(on, {"topic": {"facets": {"odd": False}}}, root))
+    assert plan_problems(off, {"topic": {"facets": {"odd": False}}}, root) == []

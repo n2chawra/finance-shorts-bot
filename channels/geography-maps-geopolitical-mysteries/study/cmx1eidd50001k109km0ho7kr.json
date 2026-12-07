@@ -1,5 +1,5 @@
 {
-  "writtenAt": "2026-11-29T05:33:27.755Z",
+  "writtenAt": "2026-12-04T14:32:57.805Z",
   "studyId": "cmx1eidd50001k109km0ho7kr",
   "youtubeId": "f3DnZlduEoE",
   "title": "Spain’s Strangest Borders 🤯 Unexpected Hidden Neighbors 👀",
@@ -7,110 +7,303 @@
   "note": "Zoom in and out methods, pace, animation of things said on map , camera moves pace, how to depict things that are said dynamic to the video.",
   "theirs": {
     "artStyle": "mixed",
-    "durationSec": 97,
+    "durationSec": 136.25,
     "measures": {
-      "durationSec": 97,
-      "shots": 11,
-      "secPerShot": 8.82,
+      "durationSec": 136.3,
+      "shots": 10,
+      "secPerShot": 13.63,
       "cutsFirst3s": 0,
       "firstFigureSec": null,
-      "subjectNamedSec": 0,
-      "figureShare": 0,
-      "characterShare": 0,
+      "subjectNamedSec": 0.3,
+      "figureShare": 0.63,
+      "characterShare": 0.12,
       "textShare": 1,
-      "movingShare": 0.91,
-      "motion": 1.96,
-      "wordsPerMin": 142,
-      "payoffAt": 0.23,
+      "movingShare": 0.9,
+      "motion": 2,
+      "wordsPerMin": 145,
+      "payoffAt": 0.1,
       "hookQuestion": true,
       "loops": false,
       "captions": "phrase",
-      "artStyle": "mixed"
+      "artStyle": "mixed",
+      "momentsPerLine": 2.27,
+      "animatedEntranceShare": 0.64,
+      "wordSyncShare": 0.82,
+      "morphShare": 0,
+      "momentsPerMin": 11
     },
     "hook": {
-      "firstFrame": "A satellite map view of Europe and Africa highlighting Spain in orange.",
+      "firstFrame": "Satellite view of Europe and Africa centered on the Atlantic ocean and Mediterranean region",
       "firstLine": "Did you know Spain is the country with the strangest borders?",
       "question": true,
-      "subjectNamedAtSec": 0,
+      "subjectNamedAtSec": 0.25,
       "figureShownAtSec": null,
       "figureSpokenAtSec": null
     },
     "techniques": [
-      "Uses dynamic map visual effects and animations to keep viewer visual engagement high.",
-      "Presents geographical trivia in a crescendo format from common facts to bizarre anomalies.",
-      "Combines comparative graphic overlays like NYC city comparisons to convey scale clearly."
+      {
+        "id": "map-whip-transition",
+        "name": "Map Whip Transition",
+        "when": "when moving between distant geographic regions",
+        "how": "Apply high speed horizontal pan blur combined with 15% quick zoom out and zoom in to smooth location cuts.",
+        "area": "transition",
+        "seenAt": [
+          3.75,
+          26,
+          43
+        ]
+      },
+      {
+        "id": "animated-country-counter",
+        "name": "Spoken Count Increment",
+        "when": "when narration lists or totals items",
+        "how": "Display bold central counter digit, scale up 1.2x on each increment synced to vocal stress.",
+        "area": "text",
+        "seenAt": [
+          5,
+          8
+        ]
+      },
+      {
+        "id": "textured-country-fill",
+        "name": "Textured Territory Highlight",
+        "when": "when country or region is first named",
+        "how": "Overlay semi-transparent colored pattern inside border vector with glowing stroke perimeter.",
+        "area": "map",
+        "seenAt": [
+          0.25,
+          6,
+          6.75,
+          54.75,
+          121.25
+        ]
+      },
+      {
+        "id": "geographic-comparison-overlay",
+        "name": "Shape Overlay Comparison",
+        "when": "when comparing geographic area size to familiar entity",
+        "how": "Slide secondary country/city vector polygon over base polygon with transparency overlay.",
+        "area": "map",
+        "seenAt": [
+          50.5
+        ]
+      }
     ],
     "shots": [
       {
         "start": 0,
-        "end": 3.5,
-        "picture": "Satellite map zoomed out on Europe and Africa with Spain highlighted in orange."
+        "end": 3.75,
+        "picture": "Satellite map zooms toward Spain while orange highlight and label reveal"
       },
       {
-        "start": 3.5,
-        "end": 9.5,
-        "picture": "Dark map showing Spain highlighted with numbers 1 to 5 appearing for neighbors."
+        "start": 3.75,
+        "end": 9.8,
+        "picture": "Dark vector map showing Spain with counter incrementing for neighbors"
       },
       {
-        "start": 9.5,
+        "start": 9.8,
         "end": 13,
-        "picture": "Zoomed map of the border between Spain and France with question marks."
+        "picture": "Satellite map zoomed in on Pyrenees border between Spain and France with question icons"
       },
       {
         "start": 13,
-        "end": 22,
-        "picture": "Map showing Llivia enclave surrounded by French territory with 2 km distance marker."
+        "end": 20.8,
+        "picture": "Close zoom on Llivia enclave surrounded by French territory with distance line"
       },
       {
-        "start": 22,
-        "end": 27.5,
-        "picture": "Map panning west along the border towards Pheasant Island."
+        "start": 20.8,
+        "end": 26,
+        "picture": "Pan along the Pyrenean border showing Enclave callout text card"
       },
       {
-        "start": 27.5,
-        "end": 41,
-        "picture": "Satellite view of Pheasant Island with animated flags switching back and forth."
+        "start": 26,
+        "end": 43,
+        "picture": "Satellite zoom on Pheasant Island with illustrated flags holding ropes on river border"
       },
       {
-        "start": 41,
+        "start": 43,
         "end": 52,
-        "picture": "Map highlighting Andorra between Spain and France with population and size comparison."
+        "picture": "Map zoom into Andorra highlighted in green with population and size overlay comparison"
       },
       {
         "start": 52,
-        "end": 61,
-        "picture": "Map showing United Kingdom and Gibraltar with distance line of 706 km."
+        "end": 101.2,
+        "picture": "Map zooming out to Europe then down to Gibraltar showing UK connection line"
       },
       {
-        "start": 61,
-        "end": 72,
-        "picture": "Close up map of Gibraltar at the tip of Spain and Strait of Gibraltar."
+        "start": 101.2,
+        "end": 123,
+        "picture": "Global map highlighting Spain and arrows pointing to African enclaves"
       },
       {
-        "start": 72,
-        "end": 83,
-        "picture": "Map showing Spain's borders with Africa and Morocco highlighted in turquoise."
-      },
-      {
-        "start": 83,
-        "end": 97,
-        "picture": "Close up map of Ceuta, Melilla, and Peñón de Vélez de la Gomera with 85m measurement."
+        "start": 123,
+        "end": 136.25,
+        "picture": "Detailed view of Peñón de Vélez de la Gomera border with measurement callout"
       }
     ]
   },
-  "ours": null,
-  "gaps": [],
+  "ours": {
+    "videoId": "v-20261203-14",
+    "title": "What if Russia's borders followed its forest instead?",
+    "matched": "latest",
+    "measures": {
+      "durationSec": 71.2,
+      "shots": 11,
+      "secPerShot": 6.47,
+      "wordsPerMin": 175,
+      "momentsPerLine": 7.91,
+      "animatedEntranceShare": 0.52,
+      "wordSyncShare": 1,
+      "morphShare": 0.07,
+      "momentsPerMin": 73.3
+    },
+    "measuredFrom": "timeline"
+  },
+  "gaps": [
+    {
+      "key": "secPerShot",
+      "label": "seconds per picture",
+      "ours": "6.5 s",
+      "twins": "13.6 s",
+      "direction": "more"
+    },
+    {
+      "key": "subjectNamedSec",
+      "label": "seconds until the subject is named",
+      "ours": "never",
+      "twins": "0.3 s",
+      "direction": "less"
+    },
+    {
+      "key": "wordsPerMin",
+      "label": "spoken words a minute",
+      "ours": "175",
+      "twins": "145",
+      "direction": "less"
+    },
+    {
+      "key": "durationSec",
+      "label": "length",
+      "ours": "71.2 s",
+      "twins": "136.3 s",
+      "direction": "more"
+    },
+    {
+      "key": "momentsPerLine",
+      "label": "picture changes timed to words, per spoken line",
+      "ours": "7.9",
+      "twins": "2.3",
+      "direction": "less"
+    },
+    {
+      "key": "wordSyncShare",
+      "label": "spoken lines with a change landing on a word",
+      "ours": "100%",
+      "twins": "82%",
+      "direction": "less"
+    },
+    {
+      "key": "momentsPerMin",
+      "label": "timed picture changes a minute",
+      "ours": "73.3",
+      "twins": "11",
+      "direction": "less"
+    }
+  ],
   "applied": {
     "writer": [
-      "Uses dynamic map visual effects and animations to keep viewer visual engagement high.",
-      "Presents geographical trivia in a crescendo format from common facts to bizarre anomalies.",
-      "Combines comparative graphic overlays like NYC city comparisons to convey scale clearly."
+      "Whip transitions snap between graphic vector maps and realistic satellite imagery.",
+      "Text overlays match voice timing using dynamic scale animations.",
+      "Playful animated doodles depict abstract historical treaties intuitively.",
+      "Dynamic map zooms pull back for global context before driving into specific locations.",
+      "Seconds until the subject is named: theirs 0.3 s, ours never.",
+      "Spoken words a minute: theirs 145, ours 175."
     ],
     "challenger": null
   },
   "writer": [
-    "Uses dynamic map visual effects and animations to keep viewer visual engagement high.",
-    "Presents geographical trivia in a crescendo format from common facts to bizarre anomalies.",
-    "Combines comparative graphic overlays like NYC city comparisons to convey scale clearly."
-  ]
+    "Whip transitions snap between graphic vector maps and realistic satellite imagery.",
+    "Text overlays match voice timing using dynamic scale animations.",
+    "Playful animated doodles depict abstract historical treaties intuitively.",
+    "Dynamic map zooms pull back for global context before driving into specific locations.",
+    "Seconds until the subject is named: theirs 0.3 s, ours never.",
+    "Spoken words a minute: theirs 145, ours 175."
+  ],
+  "answer": [
+    "Camera transitions use fast whip-pans and rapid scale punches tied directly to keyword spoken triggers.",
+    "Territories dynamically light up with textured color fills, glow strokes, and pop-in pin markers.",
+    "Quantitative claims are visually reinforced with animated counters and floating dimension callout lines."
+  ],
+  "rules": [
+    {
+      "id": "map-whip-transition",
+      "name": "Map Whip Transition",
+      "area": "transition",
+      "when": "when moving between distant geographic regions",
+      "how": "Apply high speed horizontal pan blur combined with 15% quick zoom out and zoom in to smooth location cuts.",
+      "kit": {
+        "have": [
+          "CutLine",
+          "camera pan-left",
+          "camera pan-right",
+          "camera zoom punch"
+        ],
+        "lack": null
+      }
+    },
+    {
+      "id": "animated-country-counter",
+      "name": "Spoken Count Increment",
+      "area": "text",
+      "when": "when narration lists or totals items",
+      "how": "Display bold central counter digit, scale up 1.2x on each increment synced to vocal stress.",
+      "kit": {
+        "have": [
+          "Display",
+          "moments on a spoken word"
+        ],
+        "lack": null
+      }
+    },
+    {
+      "id": "textured-country-fill",
+      "name": "Textured Territory Highlight",
+      "area": "map",
+      "when": "when country or region is first named",
+      "how": "Overlay semi-transparent colored pattern inside border vector with glowing stroke perimeter.",
+      "kit": {
+        "have": [
+          "BorderLine"
+        ],
+        "lack": null
+      }
+    },
+    {
+      "id": "geographic-comparison-overlay",
+      "name": "Shape Overlay Comparison",
+      "area": "map",
+      "when": "when comparing geographic area size to familiar entity",
+      "how": "Slide secondary country/city vector polygon over base polygon with transparency overlay.",
+      "kit": {
+        "have": [
+          "CityWindow",
+          "Slide",
+          "fx slide",
+          "fx slide-up"
+        ],
+        "lack": null
+      }
+    }
+  ],
+  "build": {
+    "id": "study-real-world-context-shift",
+    "kind": "look",
+    "area": "transition",
+    "metric": "heldAfterHook",
+    "from": "study 2026-12-04",
+    "test": "Abstract schema to narrative scene: when When transitioning from theoretical concept to daily use, Pan camera continuously off breadboard into textured 3D character bedroom environment.",
+    "why": "Seen in 1 video the owner picked (\"How Two Switches Control One Light\"); our kit can't draw it yet.",
+    "build": "A transition piece in remotion/src/flat/ that does \"Abstract schema to narrative scene\": Pan camera continuously off breadboard into textured 3D character bedroom environment.",
+    "rule": "real-world-context-shift"
+  }
 }

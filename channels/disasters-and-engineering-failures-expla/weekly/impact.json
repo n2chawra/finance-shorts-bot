@@ -1,14 +1,14 @@
 {
  "note": "Written by python -m generator.impact (improver, nightly). weeks: Shorts by IST publish week; stayedToWatch = engaged views / views (did not swipe away); changes: Shorts 14 days before vs after each landed change (sameWeek = other changes within 3 days, so effects mix).",
- "updatedAt": "2026-11-28T17:03:48+00:00",
+ "updatedAt": "2026-12-05T17:07:03+00:00",
  "weeks": [
   {
    "week": "2026-11-16",
    "n": 2,
    "medianViews48h": 708.0,
-   "avgViewPct": 67.3,
-   "stayedToWatch": 0.507,
-   "avgViewSec": 32.7,
+   "avgViewPct": 67.2,
+   "stayedToWatch": 0.508,
+   "avgViewSec": 32.6,
    "videos": [
     {
      "id": "v-20261122-41",
@@ -23,37 +23,225 @@
      "title": "How Did a Train With No One Aboard Reach Lac-Mégantic?",
      "day": "2026-11-21",
      "views48h": 252,
-     "avgViewPct": 75.8,
-     "stayedToWatch": 0.464
+     "avgViewPct": 75.5,
+     "stayedToWatch": 0.466
     }
    ]
   },
   {
    "week": "2026-11-23",
-   "n": 2,
-   "medianViews48h": 252.0,
-   "avgViewPct": 60.7,
-   "stayedToWatch": 0.464,
-   "avgViewSec": 28.2,
+   "n": 6,
+   "medianViews48h": 361.0,
+   "avgViewPct": 55.2,
+   "stayedToWatch": 0.517,
+   "avgViewSec": 26.3,
    "videos": [
+    {
+     "id": "v-20261127-41",
+     "title": "BP Texas City: The Gauge Said the Tower Was Nearly Empty",
+     "day": "2026-11-28",
+     "views48h": 1142,
+     "avgViewPct": 56.1,
+     "stayedToWatch": 0.633
+    },
+    {
+     "id": "v-20261126-41",
+     "title": "Colgan Air: What Happened After the Stall Warning?",
+     "day": "2026-11-27",
+     "views48h": 485,
+     "avgViewPct": 51.6,
+     "stayedToWatch": 0.444
+    },
     {
      "id": "v-20261123-41",
      "title": "Kobe Bryant's Helicopter: Why Did the Pilot Think He Was Climbing?",
      "day": "2026-11-23",
      "views48h": 465,
-     "avgViewPct": 62.7,
-     "stayedToWatch": 0.517
+     "avgViewPct": 61.9,
+     "stayedToWatch": 0.515
+    },
+    {
+     "id": "v-20261125-41",
+     "title": "Titan's Last Message Was Routine. Then the Sub Went Silent.",
+     "day": "2026-11-25",
+     "views48h": 257,
+     "avgViewPct": 52.1,
+     "stayedToWatch": 0.542
+    },
+    {
+     "id": "v-20261128-41",
+     "title": "Colgan Air: Why Didn't the Stick Pusher Save It?",
+     "day": "2026-11-29",
+     "views48h": 180,
+     "avgViewPct": 52.3,
+     "stayedToWatch": 0.557
     },
     {
      "id": "v-20261124-41",
      "title": "Why Did the Tacoma Narrows Bridge Twist Itself Apart?",
      "day": "2026-11-24",
      "views48h": 39,
-     "avgViewPct": 58.6,
-     "stayedToWatch": 0.41
+     "avgViewPct": 57.5,
+     "stayedToWatch": 0.413
+    }
+   ]
+  },
+  {
+   "week": "2026-11-30",
+   "n": 4,
+   "medianViews48h": 76.5,
+   "avgViewPct": 55.2,
+   "stayedToWatch": 0.496,
+   "avgViewSec": 25.7,
+   "videos": [
+    {
+     "id": "v-20261201-41",
+     "title": "Air Midwest's Load Sheet Said the Plane Was Fine",
+     "day": "2026-12-01",
+     "views48h": 205,
+     "avgViewPct": 67.3,
+     "stayedToWatch": 0.527
+    },
+    {
+     "id": "v-20261129-43",
+     "title": "The Herald of Free Enterprise Left Port With Its Doors Open",
+     "day": "2026-11-30",
+     "views48h": 113,
+     "avgViewPct": 64.8,
+     "stayedToWatch": 0.553
+    },
+    {
+     "id": "v-20261130-42",
+     "title": "The Schoharie Creek Bridge Was Standing on Nothing",
+     "day": "2026-12-01",
+     "views48h": 40,
+     "avgViewPct": 65.8,
+     "stayedToWatch": 0.563
+    },
+    {
+     "id": "v-20261129-41",
+     "title": "How Did NASA Lose the Mars Climate Orbiter?",
+     "day": "2026-11-30",
+     "views48h": 18,
+     "avgViewPct": 22.9,
+     "stayedToWatch": 0.34
     }
    ]
   }
  ],
- "changes": []
+ "changes": [
+  {
+   "id": "dd-short-long-beat-check",
+   "area": "pacing",
+   "status": "adopted",
+   "day": "2026-12-04",
+   "description": "A fix from research's adopt route; no A/B.",
+   "before": {
+    "n": 12,
+    "medianViews48h": 228.5,
+    "avgViewPct": 57.2,
+    "stayedToWatch": 0.509,
+    "avgViewSec": 27.2
+   },
+   "after": {
+    "n": 0,
+    "medianViews48h": null,
+    "avgViewPct": null,
+    "stayedToWatch": null,
+    "avgViewSec": null
+   },
+   "afterVideos": [],
+   "viewsRatio": null,
+   "sameWeek": 3
+  },
+  {
+   "id": "2026-12-03-long-narrator-rotation",
+   "area": "pipeline",
+   "status": "adopted",
+   "day": "2026-12-03",
+   "description": "",
+   "before": {
+    "n": 12,
+    "medianViews48h": 228.5,
+    "avgViewPct": 57.2,
+    "stayedToWatch": 0.509,
+    "avgViewSec": 27.2
+   },
+   "after": {
+    "n": 0,
+    "medianViews48h": null,
+    "avgViewPct": null,
+    "stayedToWatch": null,
+    "avgViewSec": null
+   },
+   "afterVideos": [],
+   "viewsRatio": null,
+   "sameWeek": 3
+  },
+  {
+   "id": "dd-stakes-first-hook",
+   "area": "hook",
+   "status": "reverted",
+   "day": "2026-11-29",
+   "description": "A first sentence that says the small cause and what it led to makes more viewers stay than a question: the owner asked for it on long videos (22 Nov) and the niche's breakouts open on the scale at 0-1 s.",
+   "before": {
+    "n": 7,
+    "medianViews48h": 465,
+    "avgViewPct": 59.1,
+    "stayedToWatch": 0.509,
+    "avgViewSec": 28.2
+   },
+   "after": {
+    "n": 5,
+    "medianViews48h": 113,
+    "avgViewPct": 54.6,
+    "stayedToWatch": 0.508,
+    "avgViewSec": 25.7
+   },
+   "afterVideos": [
+    {
+     "id": "v-20261201-41",
+     "title": "Air Midwest's Load Sheet Said the Plane Was Fine",
+     "day": "2026-12-01",
+     "views48h": 205,
+     "avgViewPct": 67.3,
+     "stayedToWatch": 0.527
+    },
+    {
+     "id": "v-20261128-41",
+     "title": "Colgan Air: Why Didn't the Stick Pusher Save It?",
+     "day": "2026-11-29",
+     "views48h": 180,
+     "avgViewPct": 52.3,
+     "stayedToWatch": 0.557
+    },
+    {
+     "id": "v-20261129-43",
+     "title": "The Herald of Free Enterprise Left Port With Its Doors Open",
+     "day": "2026-11-30",
+     "views48h": 113,
+     "avgViewPct": 64.8,
+     "stayedToWatch": 0.553
+    },
+    {
+     "id": "v-20261130-42",
+     "title": "The Schoharie Creek Bridge Was Standing on Nothing",
+     "day": "2026-12-01",
+     "views48h": 40,
+     "avgViewPct": 65.8,
+     "stayedToWatch": 0.563
+    },
+    {
+     "id": "v-20261129-41",
+     "title": "How Did NASA Lose the Mars Climate Orbiter?",
+     "day": "2026-11-30",
+     "views48h": 18,
+     "avgViewPct": 22.9,
+     "stayedToWatch": 0.34
+    }
+   ],
+   "viewsRatio": 0.24,
+   "sameWeek": 2
+  }
+ ]
 }

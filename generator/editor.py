@@ -14,6 +14,7 @@ The parts (each shown, so the editor can disagree with a reason):
   quality   motion score, craft problems and how many retries the checks needed
   length    inside the settings' range
   fresh     trending topics before they expire; older videos lose a little
+  topic_fit what the topic is about (place, scale, fame, map change) against our viewers (generator/topicfit.py)
 """
 from __future__ import annotations
 
@@ -22,7 +23,7 @@ import math
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import feedback, formats, history
+from . import feedback, formats, history, topicfit
 from .settings import ROOT, load as load_settings
 from .channels import cpath, rel
 
@@ -63,7 +64,8 @@ def _attribute_scores(root: Path, fmt: str) -> dict[str, float]:
     return out
 
 
-def score(vid: str, root: Path = ROOT, attrs: dict | None = None, taste: dict | None = None, now: datetime | None = None) -> dict:
+def score(vid: str, root: Path = ROOT, attrs: dict | None = None, taste: dict | None = None, now: datetime | None = None,
+          fit: dict | None = None) -> dict:
     """A ready video's predicted score out of 10 and the parts it is made of."""
     d = cpath(root, "videos") / vid
     plan = _read(d / "plan.json") or {}
@@ -81,6 +83,13 @@ def score(vid: str, root: Path = ROOT, attrs: dict | None = None, taste: dict | 
     tier = formats.tiers(root, fmt).get(story or "")
     parts["tier"] = {"core": 1.5, "low": -1.5}.get(tier or "", 0.0)
     parts["ours"] = round(sum(attrs.get(k, 0.0) for k in (f"story:{story}", f"shape:{shape}", f"hookStyle:{hook_style}")) * 0.6, 2)
+    # what the topic is about against our own viewers (generator/topicfit.py, owner 2026-12-04)
+    if fmt == "short":
+        try:
+            fit = fit if fit is not None else topicfit.model(history.of_format(history.load(root), "short"), root)
+            parts["topic_fit"] = topicfit.part((plan.get("topic") or {}).get("facets"), fit)[0]
+        except Exception:   # the editor still ranks without it
+            parts["topic_fit"] = 0.0
     parts["taste"] = round(max(-1.5, min(1.5, 0.5 * sum(taste.get(k, 0.0) for k in (f"story:{story}", f"shape:{shape}")))), 2)
     lively = (render.get("liveliness") or {}).get("median")
     craft = len(render.get("craft_problems") or []) + len(render.get("layout_problems") or [])
@@ -102,10 +111,31 @@ def score(vid: str, root: Path = ROOT, attrs: dict | None = None, taste: dict | 
             "shape": shape, "hook": hook, "seconds": sec, "preview": rel(root, f"videos/{vid}/preview.png"), "thumbnail": rel(root, f"videos/{vid}/thumbnail.png")}
 
 
-def rank(root: Path = ROOT, fmt: str = "short", ids: list[str] | None = None) -> list[dict]:
-    """Every ready video of a format, best first, with its score and parts."""
+def rank(root: Path = ROOT, fmt: str = "short", ids: list[str] | None = None, now: datetime | None = None) -> list[dict]:
+    """Every ready video of a format, best first, with its score and parts. `now` fixes the IST day the
+    top pair's alternation reads (tests; the run uses the clock)."""
     ids = ready_ids(root, fmt) if ids is None else ids
     fmt_ = "long" if fmt == "long" else "short"
     attrs, taste = _attribute_scores(root, fmt_), feedback.taste_of(root)
-    rows = [score(i, root, attrs, taste) for i in ids if (cpath(root, "videos") / i).is_dir()]
-    return sorted(rows, key=lambda r: -r["score"])
+    fit = None
+    if fmt_ == "short":
+        try:
+            fit = topicfit.model(history.of_format(history.load(root), "short"), root)
+        except Exception:
+            fit = None
+    rows = [score(i, root, attrs, taste, fit=fit) for i in ids if (cpath(root, "videos") / i).is_dir()]
+    rows = sorted(rows, key=lambda r: -r["score"])
+    return alternate_first(rows, now) if fmt_ == "short" else rows
+
+
+def alternate_first(rows: list[dict], now: datetime | None = None) -> list[dict]:
+    """Which format opens the day (research adopt geo-format-hour-confound, 2026-12-04): a day's first
+    Short always went out in the same slot as one format, so a format's numbers were its hour's. When
+    the top two ready Shorts tell different formats, the one due first today goes first: by the IST
+    day's number, even days the format first in alphabetical order, odd days the other. Marked
+    `"alternated": true`; the editor keeps the pair in this order. Ordering only, never times or counts."""
+    if len(rows) < 2 or not rows[0].get("story") or not rows[1].get("story") or rows[0]["story"] == rows[1]["story"]:
+        return rows
+    day = (now or datetime.now(timezone.utc)).astimezone(history.IST).date().toordinal()
+    pair = sorted(rows[:2], key=lambda r: str(r["story"]), reverse=bool(day % 2))
+    return [{**r, "alternated": True} for r in pair] + rows[2:]

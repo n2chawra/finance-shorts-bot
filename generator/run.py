@@ -32,15 +32,15 @@ import tempfile
 from datetime import datetime
 from pathlib import Path
 
-from renderer import advice, craft, remotion, thumbs
+from renderer import advice, craft, life, remotion, thumbs
 from renderer.engine.formatting import CURRENCIES
 from improvement import arms
-from renderer.timeline.build import CAST_VOICES, NARRATOR_VOICES, check_script, event_gaps
+from renderer.timeline.build import CAST_VOICES, NARRATOR_VOICES, check_script, event_gaps, repeated_event_words
 
 from . import credits, editor, experiments, failures, feedback, formats, history, images, looks, numbers, reach, shapes, story, topics, variety
 from .numbers import number_check
 from .settings import ROOT, load as load_settings
-from . import channels, crosschannel, pack, planrules, promo
+from . import channels, crosschannel, pack, planrules, promo, saturation, topicfit
 from .channels import cpath
 
 CHECKERS = ("number_check", "fact_review", "qa_review")
@@ -196,8 +196,10 @@ def state(root: Path = ROOT, fmt: str = "short") -> dict:
     n_templates = len(TEMPLATES)
     room = n_templates < tw["maxTemplates"]
 
-    week = history.ist_week(history.now().isoformat())
-    made_week = sum(1 for e in entries if history.ist_week(e["created_at"]) == week)
+    # long videos count toward the week they go out in (history.upload_week), Shorts' weekly figure as before
+    upload_days = settings.get("longUploadDays") if fmt == "long" else None
+    week = history.upload_week(history.now().isoformat(), upload_days)
+    made_week = sum(1 for e in entries if history.upload_week(e["created_at"], upload_days) == week)
     per_week, long_cap = settings["longPerWeek"], settings["longBacklogCap"]
     sample = settings.get("channelStatus") == "setup"
     if sample:
@@ -224,7 +226,11 @@ def state(root: Path = ROOT, fmt: str = "short") -> dict:
         elif backlog >= long_cap:
             mode, why = "idle", f"{backlog} long videos are already waiting (cap {long_cap})"
         elif made_week < per_week:
-            mode, why = "video", f"{made_week} of {per_week} long videos made this week ({week}); backlog {backlog}"
+            mode, why = "video", f"{made_week} of {per_week} long videos made for the upload week {week}; backlog {backlog}"
+        elif backlog == 0:
+            # never a gap (CLAUDE.md): nothing is waiting for the next long slot, so make one even when the
+            # week's count is reached (Studio runs only the day before an upload day, so this can't run away)
+            mode, why = "video", f"no long video is waiting for the next slot (the {per_week} of {week} are made): never a gap"
         else:
             mode, why = "idle", f"this week's {per_week} long videos are made"
     elif full:
@@ -333,6 +339,15 @@ def shorts_narrators(voices: dict, root: Path = ROOT) -> list[str]:
             and pack.KOKORO_LANG[v[0]].split("-")[0] == lang]
 
 
+def _voiced_narrator(d: Path) -> str | None:
+    """The narrator this video was already voiced with (its timeline.json from the stills or an earlier render)."""
+    f = d / "timeline.json"
+    try:
+        return ((json.loads(f.read_text(encoding="utf-8")).get("voices") or {}).get("narrator")) if f.exists() else None
+    except (ValueError, OSError, AttributeError):
+        return None
+
+
 def next_narrator(entries: list[dict], taken: set[str] = frozenset(), pool: list[str] | None = None) -> str:
     """The narrator voice these videos used longest ago (a never-used one first), never one in `taken`.
     `pool`: the voices to rotate through (default every narrator voice)."""
@@ -343,6 +358,22 @@ def next_narrator(entries: list[dict], taken: set[str] = frozenset(), pool: list
         if voice in last:
             last[voice] = i
     return min(last, key=lambda v: last[v])
+
+
+def long_narrator(current: str | None, previous: str | None, earlier: list[dict], taken: set[str], root: Path = ROOT) -> str:
+    """A long video's narrator, only from the channel's channel.json voices.longNarrators (Disaster Desk, 3 Dec:
+    L-20261203-41 was written for bm_lewis, its only long voice, and voiced af_bella, because the rotation picked from
+    every narrator voice). One listed voice: always it. Several: the script's is kept unless it repeats the previous
+    long video's or a cast member's, then the one used longest ago."""
+    pool = [v for v in (pack.load(root=root)["voices"].get("longNarrators") or []) if isinstance(v, str) and pack.voice_ok(v)]
+    free = [v for v in pool if v not in taken] or pool
+    if not free:   # no usable list: the old rotation over every narrator voice
+        return current if current and current != previous and current not in taken else next_narrator(earlier, taken)
+    if len(free) == 1:
+        return free[0]
+    if current in free and current != previous:
+        return current
+    return next_narrator(earlier, taken, free)
 
 
 def check_plan(vid: str, root: Path = ROOT) -> list[str]:
@@ -385,12 +416,23 @@ def check_plan(vid: str, root: Path = ROOT) -> list[str]:
         problems += crosschannel.problems(plan, root)
         # the channel's own plan rules (cycle/plan-rules.json; geography: the answer is on the map)
         problems += planrules.check_plan(plan, root)
+        # a running topic test's side picks its kind of topic (owner, 2026-12-05: tech-topic-everyone-used)
+        problems += experiments.plan_problems(vid, plan, root)
         # a promo channel's Short names the long video it promotes (generator/promo.py)
         problems += promo.check_plan(plan, history.load(root), history.now(), fmt, root)
         # a Short has no end card any more, so the description always carries the channel's disclaimer
         if ch["disclaimer"] not in plan["description"]:
             problems.append(f"description must include the disclaimer: {ch['disclaimer']}")
-    log_step(vid, "planner", not problems, problems or ["Plan passes the variety rules."], root)
+    # topic fit (owner, 2026-12-04: "this should not be hard check"): notes only, logged and printed, never a failure
+    notes: list[str] = []
+    if not missing and plan_format(plan) == "short":
+        try:
+            notes = topicfit.plan_notes(plan, history.of_format(history.load(root), "short"), root)
+        except Exception as e:   # advice must never stop a run
+            notes = [f"note: topic fit unavailable: {e}"]
+        for n in notes:
+            print(n)
+    log_step(vid, "planner", not problems, (problems or ["Plan passes the variety rules."]) + notes, root)
     return problems
 
 
@@ -570,6 +612,51 @@ def loudness_warnings(audio: dict | None, fmt: str) -> list[str]:
     return out
 
 
+def load_study_rules(root: Path = ROOT, slug: str | None = None) -> list | None:
+    """The channel's studied rules (`channels/<slug>/study/rules.json`, written by the Study feature), or None
+    when it has none (old channels and videos are unaffected)."""
+    f = channels.channel_root(slug, root) / "study" / "rules.json"
+    if not f.is_file():
+        return None
+    try:
+        data = json.loads(f.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return data if isinstance(data, list) else None
+
+
+def _rule_id(v: object) -> str:
+    s = str(v or "").strip()
+    return s[2:] if s.startswith("R-") else s
+
+
+def studied_problems(script: dict, rules: list | None, require: bool = True) -> list[str]:
+    """A studied rule the director can build (non-empty kit.have) is used on some beat (`params.studied`),
+    or the script says why none fits (`studied_skip`); every `params.studied` names a rule that exists."""
+    rules = [r for r in (rules or []) if isinstance(r, dict)]
+    ids = {_rule_id(r.get("id")) for r in rules if r.get("id")}
+    buildable = [r for r in rules if ((r.get("kit") or {}).get("have") or [])]
+    out: list[str] = []
+    used = False
+    for i, b in enumerate(script.get("beats") or []):
+        p = (b or {}).get("params") if isinstance(b, dict) else None
+        sid = p.get("studied") if isinstance(p, dict) else None
+        if not sid:
+            continue
+        used = True
+        if rules is None or not ids:
+            out.append(f"beat {i + 1}: params.studied \"{sid}\" names a studied rule, but the channel has no study/rules.json")
+        elif _rule_id(sid) not in ids:
+            out.append(f"beat {i + 1}: params.studied \"{sid}\" is not a rule in study/rules.json "
+                       f"(one of: {', '.join(sorted(ids))})")
+    skip = script.get("studied_skip")
+    if require and buildable and not used and not (isinstance(skip, str) and skip.strip()):
+        out.append(f"no beat uses a studied rule: give the beat whose line fits a rule's `when` params.studied "
+                   f"(buildable: {', '.join(sorted(_rule_id(r.get('id')) for r in buildable))}), or set a top-level "
+                   f"\"studied_skip\" with the reason none fits (generator/prompts/director.md \"Studied rules\")")
+    return out
+
+
 def lint(vid: str, root: Path = ROOT) -> list[str]:
     """Every check that needs neither the voice nor a single frame, in seconds (2026-10-29: the last
     33 videos needed up to twelve failed steps each, most of them found only after a render). Builds
@@ -600,6 +687,7 @@ def lint(vid: str, root: Path = ROOT) -> list[str]:
     if ((pack.load(root=root).get("look") or {}).get("engine")) == "three":   # explainers show it working (owner, 2026-11-27)
         problems += story.mechanism_problems(script)
     problems += experiments.adherence_problems(vid, script, root)   # the video follows its arm of each test
+    problems += repeated_event_words(script.get("beats") or [])   # an event on a repeated word lands on the first (doc-event-nth-word)
     if plan_format(script) == "long" and script.get("thumbnail"):
         for k, th in thumbs.specs(script):   # A, B and C (owner, 2026-11-11: three to pick from)
             problems += [f"thumbnail {k.upper()}: {p}" for p in thumbs.spec_problems(th, plan_.get("title", script.get("title", "")), script.get("story") or plan_.get("story"))]
@@ -613,7 +701,12 @@ def lint(vid: str, root: Path = ROOT) -> list[str]:
     if not lo * 0.95 <= sec_ <= hi * 1.05:
         problems.append(f"length about {sec_:.0f} s on the estimated voice; it must land in {lo}–{hi} s")
     problems += remotion.custom_problems(vid)
+    # every thing animated its best way (owner, 2026-12-04): the line's event drawn, something acting on a word
+    problems += life.video_problems(vid, d)
     problems += engine_problems(script, root) + media_problems(script, vid, root, stage=False)
+    # studied techniques reach the video (2026-12-04); videos made before then are only checked for bad ids
+    made = re.search(r"-(\d{8})-", vid)
+    problems += studied_problems(script, load_study_rules(root), require=not made or made.group(1) >= "20261205")
     problems, advice_ = advice.split(problems)
     for n in advice_:
         print(n.upper()[:5] + n[5:])
@@ -649,13 +742,19 @@ def render(vid: str, preview: bool = False, root: Path = ROOT, force: bool = Fal
             # its weekly loop's cycle/voices.json: its Shorts rotate through them, the one used longest ago
             # first, kept on a re-render
             if pool := [v for v in shorts_narrators(voices, root) if v not in taken]:
-                narrator = script["narrator"] if script.get("narrator") in pool else next_narrator(earlier, taken, pool)
+                # the script's narrator is kept only once this video has been voiced with it (a re-render, or the
+                # full render after the stills); a narrator a new script arrives with (copied from an earlier one)
+                # is not a choice: from 21 to 30 Nov every geography Short came in as bm_george and never rotated
+                kept = script.get("narrator") in pool and script["narrator"] == _voiced_narrator(d)
+                narrator = script["narrator"] if kept else next_narrator(earlier, taken, pool)
             if script.get("narrator") != narrator:
                 script["narrator"] = narrator
                 _write(d / "script.json", script)
-        elif not script.get("narrator") or script["narrator"] == previous or script["narrator"] in taken:
-            script["narrator"] = next_narrator(earlier, taken)
-            _write(d / "script.json", script)
+        else:
+            narrator = long_narrator(script.get("narrator"), previous, earlier, taken, root)
+            if script.get("narrator") != narrator:
+                script["narrator"] = narrator
+                _write(d / "script.json", script)
         # the video's A/B variants travel in the timeline, so scenes can read them and ship records them
         script["experiments"] = experiments.for_video(vid, script.get("template"), root)
         # the channel's engine and the licence gate, before anything is drawn: every asset logged and
@@ -734,8 +833,8 @@ def ship(vid: str, commit: bool = False, release: bool = False, root: Path = ROO
     plan, script, report = _read(d / "plan.json"), _read(d / "script.json"), _read(d / "render.json")
     plan = numbers.fill_plan(plan, script)     # {placeholders} in the title and description become Python's figures
     # real photos (CC BY/BY-SA), licensed footage, photos and filings are credited, fitted to YouTube's 5000 bytes
-    base = plan["description"]
     lines = images.credit_lines(script, vid, root) + media_credit_lines(script, vid, root)
+    base = credits.fix_sources(plan["description"], script.get("facts"), credited=bool(lines))   # the Sources line from the facts
     plan["description"] = credits.fit(base, list(dict.fromkeys(lines)))
     steps = json.loads((d / "run.json").read_text(encoding="utf-8"))
     checks = _latest_checks(steps)
@@ -793,6 +892,9 @@ def ship(vid: str, commit: bool = False, release: bool = False, root: Path = ROO
         "description": plan["description"], "hook_style": plan["hook_style"], "cta": plan["cta"], "style": style, "format": fmt,
         "story": plan.get("story"), "shape": shapes.shape_id(plan.get("shape")),
         **({"promo_of": plan["promo_of"]} if promo.kin(plan) else {}),
+        # how crowded its story was, so our results can be read by crowd (generator/saturation.py)
+        **({"crowd": snap} if (snap := saturation.snapshot((plan.get("topic") or {}).get("feed_id"),
+                                                          history.ist_day(created), fmt, root)) else {}),
     }, root)
 
     if release:

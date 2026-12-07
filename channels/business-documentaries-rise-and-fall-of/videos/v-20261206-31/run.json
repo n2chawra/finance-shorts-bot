@@ -1,0 +1,513 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-06T00:44:04.718207+00:00",
+    "finishedAt": "2026-12-06T00:44:04.718207+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-06T00:49:45.350064+00:00",
+    "finishedAt": "2026-12-06T00:49:45.350064+00:00",
+    "notes": [
+      "beat 'hook'.say contains a typed number; use a placeholder: 'In 1990 every kid wanted a slap bracelet, and the company that made it ended up with a warehouse full.'",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the title 'Every Kid Had a Slap Bracelet. Its Maker Was Left With a Warehouse' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-06T00:49:51.156528+00:00",
+    "finishedAt": "2026-12-06T00:49:51.156528+00:00",
+    "notes": [
+      "beat 'orders'.params.layers[0].header.title contains a typed number; use a placeholder: 'Slap Wrap, 1990'",
+      "the hook's first sentence names no famous person or company and no figure (got 'Every kid wanted a slap bracelet, and the company that made it ended up with a warehouse full.'): the subject, or the price the viewer pays, is said first, as in \"Costco sells you a hot dog for {price}. So how does it make any money?\"",
+      "note: the title 'Every Kid Had a Slap Bracelet. Its Maker Was Left With a Warehouse' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-06T00:50:02.404649+00:00",
+    "finishedAt": "2026-12-06T00:50:02.404649+00:00",
+    "notes": [
+      "doc video: 8 different pictures for 8 beats; a Short needs at least 11 (about one per cut)",
+      "note: the title 'Every Kid Had a Slap Bracelet. Its Maker Was Left With a Warehouse' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-06T00:50:30.194144+00:00",
+    "finishedAt": "2026-12-06T00:50:30.194144+00:00",
+    "notes": [
+      "hashtags mentions '9', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}, {fact6}…) or drop it",
+      "note: the title 'Every Kid Had a Slap Bracelet. Its Maker Was Left With a Warehouse' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-06T00:50:33.452287+00:00",
+    "finishedAt": "2026-12-06T00:50:33.452287+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-06T00:50:34.275691+00:00",
+    "finishedAt": "2026-12-06T00:50:34.275691+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+      "note: the title 'Every Kid Had a Slap Bracelet. Its Maker Was Left With a Warehouse' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-06T00:50:58.592501+00:00",
+    "finishedAt": "2026-12-06T00:50:58.592501+00:00",
+    "notes": [
+      "doc video: 11 different pictures for 9 beats; a Short needs at least 12 (about one per cut)",
+      "note: the title 'Every Kid Had a Slap Bracelet. Its Maker Was Left With a Warehouse' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-06T00:51:13.425085+00:00",
+    "finishedAt": "2026-12-06T00:51:13.425085+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+      "note: the title 'Every Kid Had a Slap Bracelet. Its Maker Was Left With a Warehouse' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-06T00:52:14.225155+00:00",
+    "finishedAt": "2026-12-06T00:52:14.225155+00:00",
+    "notes": [
+      "payoff/warehouse beats + title/description: wrong entity and unattributed claim. Mental Floss says Philip Bart (Main Street Industries, the manufacturer) 'contended' he had 2.5 million Slap Wraps in a warehouse that would never sell; that is Bart's claim in his dispute with Murtha, not Main Street Toy's stock. 'So Main Street Toy was left with 2.5M real Slap Wraps' and 'Then it ended up with a warehouse full of them' (it = Main Street Toy) are false; the description's 'The slap bracelet's maker, Main Street Toy' is also wrong (Main Street Toy sold them, Bart's company made them). Fix: name the manufacturer Philip Bart and attribute the figure on screen and in voice ('Bart said he was left with...'); fact5's label must say so.",
+      "payoff causal framing misleads: the script presents the copies and bans as why the warehouse filled ('So Main Street Toy was left with...'). The source says Bart blamed Murtha going to another manufacturer for his unsold inventory; Main Street Toy was all but insolvent. Do not tie the 2.5M to the knockoffs unless a source does.",
+      "copies beat: 'with thinner steel inside' is not in the source. Mental Floss says knockoffs typically used carbon steel that rusted easily and lower-quality fabric that exposed the steel (and had sharp edges); it says the genuine bracelet's steel was thickened from 0.004 to 0.006 in. Replace with what the source says (e.g. 'cheaper steel that rusted, and thin fabric'), and the 'thinner steel' arrow.",
+      "outsold + ending beats: comparison misleads. It sets the copies' total estimate (10-15M) against only the real bracelet's first three months (1M), then concludes 'Odds are it was a copy'. The source gives no total for genuine sales, so 'odds are it was a copy' is not supported. Either say only what the source says ('an estimated 10 to 15 million copies were sold') or soften the ending so it doesn't claim odds.",
+      "Confirmed on the Mental Floss page (Jake Rossen, 26 Mar 2020): 1M moved in three months at $2.50 each, orders for 5M more, KB Toys 250,000-unit order, 10-15M counterfeits (some $0.70), some schools banned them (Colonial School, Siwanoy School NY, Lehigh Township PA). 2.5M is on the page but as Bart's claim. Web search found no second source; NYT/Time cross-check not reached."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-06T00:52:52.860612+00:00",
+    "finishedAt": "2026-12-06T00:52:52.860612+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-06T00:52:53.761049+00:00",
+    "finishedAt": "2026-12-06T00:52:53.761049+00:00",
+    "notes": [
+      "doc video: commons-photo-neon-green-slap-bracelet-rolled-up-and-seen-from-0d531097.jpg is shown 2 times: a Short shows each picture once (the last beat may repeat the opening picture for the loop); fetch another",
+      "note: the title 'Every Kid Had a Slap Bracelet. Its Maker Said Millions Never Sold' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-06T00:53:04.340052+00:00",
+    "finishedAt": "2026-12-06T00:53:04.340052+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+      "note: the title 'Every Kid Had a Slap Bracelet. Its Maker Said Millions Never Sold' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-06T00:53:26.708705+00:00",
+    "finishedAt": "2026-12-06T00:53:26.708705+00:00",
+    "notes": [
+      "Rewrite 1 rechecked against Mental Floss (Rossen, 26 Mar 2020, page opened): Main Street Toy sold 1M in three months at $2.50, orders for 5M more, KB Toys 250K, est. 10-15M counterfeits (low end 10M shown as 'estimated ... or more'), carbon steel that rusted, some schools banned them, Main Street Toy all but insolvent, Philip Bart (Main Street Industries made them) said 2.5M sat in a warehouse that would never sell, now attributed in voice, lower third, poster and HIS CLAIM stamp. Title/description/disclaimer OK; verify items met (no $4M vs $25M claim, 'some schools'). No second source found by search; NYT/Time not reached.",
+      "Style notes, not blocking: thumbnail words 'Stuck with a *warehouse*' don't attribute, prefer 'Millions never sold?'; fact5 label 'Unsold Slap Wraps left in the warehouse' should read as Bart's claim; payoff document card paraphrases the article under a 'Mental Floss' header, fine as long as it isn't styled as a direct quote; outsold split compares unlike periods but labels say so."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-06T00:53:13.460719+00:00",
+    "finishedAt": "2026-12-06T00:54:38.321675+00:00",
+    "notes": [
+      "fingerprint: 1062b5415b134378.e3b0c44298fc1c14",
+      "5 of 9 stills are mostly empty background (at 15 s, 20 s, 25 s, 30 s, 35 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video BzY0RY_uadU is one: {\"id\": \"BzY0RY_uadU\", \"views\": 36000000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-06T00:55:28.917867+00:00",
+    "finishedAt": "2026-12-06T00:55:28.917867+00:00",
+    "notes": [
+      "doc video: the video uses 2 device kinds (document, split); use at least 3 of document, headline, chart, timeline, split, map, polaroids, products, listing, ticker, sink, donut, montage, depth: photos, count-ups and the poster alone read as a slideshow",
+      "note: the title 'Every Kid Had a Slap Bracelet. Its Maker Said Millions Never Sold' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-06T00:55:37.755946+00:00",
+    "finishedAt": "2026-12-06T00:55:37.755946+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+      "note: the title 'Every Kid Had a Slap Bracelet. Its Maker Said Millions Never Sold' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-06T00:55:40.578502+00:00",
+    "finishedAt": "2026-12-06T00:56:31.471466+00:00",
+    "notes": [
+      "fingerprint: be6110ed4b6e4833.e3b0c44298fc1c14",
+      "4 of 9 stills are mostly empty background (at 10 s, 15 s, 25 s, 30 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video BzY0RY_uadU is one: {\"id\": \"BzY0RY_uadU\", \"views\": 36000000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-06T00:56:44.074860+00:00",
+    "finishedAt": "2026-12-06T00:57:25.499091+00:00",
+    "notes": [
+      "fingerprint: d06195e7bb70c881.e3b0c44298fc1c14",
+      "3 of 9 stills are mostly empty background (at 10 s, 15 s, 30 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video BzY0RY_uadU is one: {\"id\": \"BzY0RY_uadU\", \"views\": 36000000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-06T00:57:57.997299+00:00",
+    "finishedAt": "2026-12-06T00:57:57.997299+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+      "note: the title 'Every Kid Had a Slap Bracelet. Its Maker Said Millions Never Sold' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-06T00:58:00.808739+00:00",
+    "finishedAt": "2026-12-06T00:58:41.302931+00:00",
+    "notes": [
+      "fingerprint: ac28d50405857845.e3b0c44298fc1c14",
+      "40 s, ember/dossier (preview only)",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video BzY0RY_uadU is one: {\"id\": \"BzY0RY_uadU\", \"views\": 36000000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-06T00:59:21.830587+00:00",
+    "finishedAt": "2026-12-06T00:59:21.830587+00:00",
+    "notes": [
+      "[script] 3.5-7.5 s (beat 'warehouse'): repeats lesson 3 - beat 2 leaves the slap bracelet for a generic stock photo of warehouse pallet shelves (a building/stock picture as the main layer) and the line turns to the maker ('the man who made them'). Keep the bracelet on screen and give beat 2 a plain surprise about it (e.g. the 1M sold in three months, lesson 1), with any warehouse as an overlay.",
+      "[script] Title and beat 2 give the payoff away (check 6): the title 'Its Maker Said Millions Never Sold' and the 4-7 s line 'a whole warehouse of them would never sell' both state the payoff's twist (2.5M real ones stuck in a warehouse) before 8 s. Hold the warehouse back for the payoff; the title names the bracelet and asks.",
+      "[script] 0.0 s, 35.5-39.5 s and the thumbnail: the bracelet shown is a 'Wiki loves EARTH' promotional band (its logo and text read clearly), labelled 'Main Street Toy' - a picture of another organisation's bracelet passed off as the Slap Wrap (lesson 11). Use a plain or period Slap Wrap photo, or the green neon bracelet cut-out already used at 10 s and 20 s.",
+      "[script] 25.3-29.7 s (beat 'outsold', split): the frame is mostly dark empty background with two small text figures ('The copies 10M', 'Real ones 1M'); clearly emptier than our best (v-20261123-31's truck, doughnut box, poster) - show the figures on things (a heap of copies vs a small real stack, or the split over photos).",
+      "[minor] 15-17 s: the animal-print bracelet photo is low-resolution and visibly pixelated.",
+      "[minor] 20 s: the 'CHEAP STEEL' arrow label is small and thin red on a busy photo; readable but weak.",
+      "[minor] 7.5 s and 20.8 s: the first instant of the 'rush' and 'banned' beats is an empty dark frame before the montage lands."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:00:07.463085+00:00",
+    "finishedAt": "2026-12-06T01:00:07.463085+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-06T01:00:08.381163+00:00",
+    "finishedAt": "2026-12-06T01:00:08.381163+00:00",
+    "notes": [
+      "beat 'hook'.params.place[0] contains a typed number; use a placeholder: 'the classic animal-print slap bracelets of 1990'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-06T01:00:12.714982+00:00",
+    "finishedAt": "2026-12-06T01:00:12.714982+00:00",
+    "notes": [
+      "doc video: commons-photo-neon-green-slap-bracelet-rolled-up-and-seen-from-057db545-cut.png is shown 2 times: a Short shows each picture once (the last beat may repeat the opening picture for the loop); fetch another"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:00:23.581089+00:00",
+    "finishedAt": "2026-12-06T01:00:23.581089+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-06T01:00:26.286857+00:00",
+    "finishedAt": "2026-12-06T01:01:16.695252+00:00",
+    "notes": [
+      "fingerprint: 93867384e05b81b4.e3b0c44298fc1c14",
+      "the effects sit only 9.6 dB under the voice (at least 10): lower their gains or use fewer",
+      "2 of 9 stills are mostly empty background (at 5 s, 25 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: the promise starts at 7.8 s; by 6 s, or viewers leave before they know why to stay",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video BzY0RY_uadU is one: {\"id\": \"BzY0RY_uadU\", \"views\": 36000000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:01:45.883655+00:00",
+    "finishedAt": "2026-12-06T01:01:45.883655+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:01:48.485534+00:00",
+    "finishedAt": "2026-12-06T01:02:29.001072+00:00",
+    "notes": [
+      "fingerprint: 5304e16c96c1d03f.e3b0c44298fc1c14",
+      "36 s, ember/dossier (preview only)",
+      "note: the promise starts at 7.8 s; by 6 s, or viewers leave before they know why to stay",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video BzY0RY_uadU is one: {\"id\": \"BzY0RY_uadU\", \"views\": 36000000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:02:41.871856+00:00",
+    "finishedAt": "2026-12-06T01:03:22.070219+00:00",
+    "notes": [
+      "fingerprint: 30d424f330b64a0a.e3b0c44298fc1c14",
+      "36 s, ember/dossier (preview only)",
+      "note: the promise starts at 7.8 s; by 6 s, or viewers leave before they know why to stay",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video BzY0RY_uadU is one: {\"id\": \"BzY0RY_uadU\", \"views\": 36000000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:03:40.260440+00:00",
+    "finishedAt": "2026-12-06T01:03:40.260440+00:00",
+    "notes": [
+      "Post-QA changes rechecked against Mental Floss (26 Mar 2020): warehouse beat removed; orders 'Stores wanted 5M more... how does a hit that big go wrong?' (source: orders for 5 million more); copies split Slap Wrap $2.50 each vs knockoffs 'a fraction of the price' (source: some as little as $0.70), 'Cheap steel' (carbon steel that rusted); outsold 'an estimated 10M or more' count labelled 'copies sold, estimated' (source: 10-15M), Main Street Toy all but insolvent; payoff still attributed to Philip Bart. New title/description accurate and end with the disclaimer.",
+      "Style notes, not blocking: the knockoffs side of the copies split uses a generic pallet-warehouse photo and the outsold count sits over a modern CBP counterfeit seizure, both read as illustration, not as the 1990 bracelets; the hook's 'Main Street Toy' label over the animal-print bracelet photo shouldn't be read as their exact product; thumbnail 'Every kid had one' is headline hyperbole (voice says 'wanted')."
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-06T01:03:58.926769+00:00",
+    "finishedAt": "2026-12-06T01:03:58.926769+00:00",
+    "notes": [
+      "[script] 8.1-11.9 s (beat 'orders', whole beat) and 26.0-~29 s (beat 'payoff', before the poster): the beat's whole frame is a document page of small type ('Sold in the first rush: 1M / Still on order: 5M'; Mental Floss page under the Philip Bart lower third) that cannot be read on a phone - repeats lesson 2 (a filing is an overlay with its one line large and highlighted over a picture, never the whole frame of small type). This was already there in round 1 and I missed it then. Fix: show the 5M orders as a large figure on the bracelets or a store shelf, and open the payoff on the warehouse poster with Philip Bart's lower third over it.",
+      "[script] Thumbnail (rush beat at 1.2 s): mid-transition - two of the three tiles are still blurred, and the bottom half is empty dark background. Move thumbnail.sec to when all three tiles have landed (about 3 s into rush) or pick the outsold beat's 10M over the seized goods.",
+      "[minor] Round-1 notes fixed: beat 2 is now the bracelets with 1M, title no longer gives the twist away, no Wiki-logo band, outsold is 10M over the seized goods.",
+      "[minor] 11.9-17 s (copies split): the top half is dark with a small Slap Wrap cut-out; 'a fraction of the price' and 'Cheap steel' are small grey/white text; readable but weaker than the rest.",
+      "[minor] ~12.4 s and ~17.5 s: the copies and banned beats open on an empty dark frame for about half a second before their pictures land.",
+      "[minor] 0 s and 31.7-35.7 s: the animal-print bracelet photo is low-resolution, with blurred fill bands above and below."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:04:42.410831+00:00",
+    "finishedAt": "2026-12-06T01:04:42.410831+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:04:45.220001+00:00",
+    "finishedAt": "2026-12-06T01:05:25.362971+00:00",
+    "notes": [
+      "fingerprint: 039b47b2ed35f555.e3b0c44298fc1c14",
+      "36 s, ember/dossier (preview only)",
+      "note: the promise starts at 7.8 s; by 6 s, or viewers leave before they know why to stay",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video BzY0RY_uadU is one: {\"id\": \"BzY0RY_uadU\", \"views\": 36000000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:05:44.033139+00:00",
+    "finishedAt": "2026-12-06T01:06:25.549784+00:00",
+    "notes": [
+      "fingerprint: fda9e65c2b735390.e3b0c44298fc1c14",
+      "36 s, ember/dossier (preview only)",
+      "note: the promise starts at 7.8 s; by 6 s, or viewers leave before they know why to stay",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video BzY0RY_uadU is one: {\"id\": \"BzY0RY_uadU\", \"views\": 36000000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:06:40.001036+00:00",
+    "finishedAt": "2026-12-06T01:07:23.855782+00:00",
+    "notes": [
+      "fingerprint: 2c5ed741933404e8.e3b0c44298fc1c14",
+      "36 s, ember/dossier (preview only)",
+      "note: the promise starts at 7.8 s; by 6 s, or viewers leave before they know why to stay",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video BzY0RY_uadU is one: {\"id\": \"BzY0RY_uadU\", \"views\": 36000000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-06T01:07:46.771032+00:00",
+    "finishedAt": "2026-12-06T01:07:46.771032+00:00",
+    "notes": [
+      "outsold beat, headline layer at 'Main': the card is styled as a Mental Floss web headline ('style: web', outlet + date + title) but 'Main Street Toy Company was all but insolvent...' is a clause from the article body, not its headline. Showing it as the outlet's headline misrepresents the source. Fix: show it as a quote from the article body, in quotation marks, credited 'Mental Floss, 26 Mar 2020'. Or, if the card must look like a headline, use the article's real title and put the quoted clause beneath it as body text. The wording itself is verbatim and correct (rest of the sentence: ', however, and no payment would be forthcoming.').",
+      "Rest of round 2 confirmed: orders count 'Stores wanted 5M more on order' matches 'had orders for 5 million more'; the count '10M copies sold, estimated' matches the 10-15M estimate; payoff poster and lower third keep Bart's claim attributed ('his claim · Mental Floss', HIS CLAIM); the thumbnail 'Every kid wanted one' matches the voice; spoken lines unchanged and confirmed earlier."
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:07:54.677117+00:00",
+    "finishedAt": "2026-12-06T01:07:54.677117+00:00",
+    "notes": [
+      "Round 3: round-2 bigs fixed - orders is the Slap Wrap cut-out with a large 5M count-up, payoff opens on the warehouse poster, no full-frame small-type pages left, Mental Floss card large and readable; thumbnail now shows the landed 1M. Hook names Main Street Toy and the bracelet, beat 2 stays on it with 1M sold, payoff held to the end, loop runs back to the wrist.",
+      "[minor] ~26.0-27.5 s (payoff): Philip Bart's lower third sits over the poster's 2.5M while it shows, and the figure appears before it is spoken; it reads clearly from 'real' on. Next time bring the poster figure in on its word, with the lower third clear of it.",
+      "[minor] Thumbnail: the 1M and 'sold in three months' read well, but the top tiles are dimmed and the bottom third is empty dark background.",
+      "[minor] ~12.4 s and ~17.5 s: the copies and banned beats open on an empty dark frame for about half a second before their pictures land.",
+      "[minor] 11.9-17 s (copies split): the top half is dark around a small Slap Wrap cut-out; 'a fraction of the price' and 'Cheap steel' are small.",
+      "[minor] 0 s and 31.7-35.7 s: the animal-print bracelet photo is low-resolution, with blurred fill bands above and below.",
+      "fingerprint: 2c5ed741933404e8.e3b0c44298fc1c14"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:08:06.341507+00:00",
+    "finishedAt": "2026-12-06T01:08:06.341507+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:08:12.672019+00:00",
+    "finishedAt": "2026-12-06T01:08:56.400667+00:00",
+    "notes": [
+      "fingerprint: 27c938d08988c80f.e3b0c44298fc1c14",
+      "36 s, ember/dossier (preview only)",
+      "note: the promise starts at 7.8 s; by 6 s, or viewers leave before they know why to stay",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video BzY0RY_uadU is one: {\"id\": \"BzY0RY_uadU\", \"views\": 36000000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:09:06.588870+00:00",
+    "finishedAt": "2026-12-06T01:09:06.588870+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:09:09.436657+00:00",
+    "finishedAt": "2026-12-06T01:09:51.859759+00:00",
+    "notes": [
+      "fingerprint: 08d7efa43518a0ea.e3b0c44298fc1c14",
+      "36 s, ember/dossier (preview only)",
+      "note: the promise starts at 7.8 s; by 6 s, or viewers leave before they know why to stay",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video BzY0RY_uadU is one: {\"id\": \"BzY0RY_uadU\", \"views\": 36000000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:10:06.545445+00:00",
+    "finishedAt": "2026-12-06T01:10:06.545445+00:00",
+    "notes": [
+      "Outsold card rechecked on still f00750: the clause is in quotation marks, verbatim from the Mental Floss article body (Rossen, 26 Mar 2020; sentence continues ', however, and no payment would be forthcoming.'). It is credited to Mental Floss with the date and subtitled 'Quoted from the article's text', so it no longer poses as a headline. Everything else was confirmed in the earlier reviews of this video.",
+      "Style notes, not blocking: the card's 'paper' styling, a newspaper-like masthead with dummy column lines, suggests print when Mental Floss is a website; a plain web or quote card would be more faithful. The background is a modern seizure of counterfeit electronics (SUPER BASS headsets, ECLIPSE), so it reads as illustration only."
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:10:10.482774+00:00",
+    "finishedAt": "2026-12-06T01:10:10.482774+00:00",
+    "notes": [
+      "Round 4: only the outsold card changed - now a paper quote card ('\"Main Street Toy Company was all but insolvent...\"', Mental Floss, Mar 26 2020, 'Quoted from the article's text'), large, readable, over the seized-goods photo and clear of the captions; everything else as passed in round 3.",
+      "[minor] 'Quoted from the article's text' is small italic under the quote; readable but light.",
+      "[minor] ~26.0-27.5 s (payoff): Philip Bart's lower third sits over the poster's 2.5M before the figure is spoken; it reads clearly from 'real' on.",
+      "[minor] Thumbnail: the top tiles are dimmed and the bottom third is empty dark background.",
+      "[minor] ~12.4 s and ~17.5 s: the copies and banned beats open on an empty dark frame for about half a second.",
+      "[minor] 0 s and 31.7-35.7 s: the animal-print bracelet photo is low-resolution.",
+      "fingerprint: 08d7efa43518a0ea.e3b0c44298fc1c14"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:10:15.091883+00:00",
+    "finishedAt": "2026-12-06T01:13:44.699890+00:00",
+    "notes": [
+      "36 s, ember/dossier, peak -1.0 dB, mean -17.9 dB",
+      "note: the promise starts at 7.8 s; by 6 s, or viewers leave before they know why to stay",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video BzY0RY_uadU is one: {\"id\": \"BzY0RY_uadU\", \"views\": 36000000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-06T01:13:50.371151+00:00",
+    "finishedAt": "2026-12-06T01:13:50.371151+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

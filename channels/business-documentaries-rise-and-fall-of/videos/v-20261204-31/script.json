@@ -1,0 +1,986 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 40517,
+ "story": "business_war_short",
+ "shape": "versus",
+ "currency": "USD",
+ "style": {
+  "palette": "ember",
+  "genre": "dossier",
+  "key": "A",
+  "bpm": 80
+ },
+ "arms": {
+  "length": "30-55",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "myth",
+ "cta": "Drummer or the one that keeps going: which bunny is on your batteries? Comment",
+ "feed_id": "2026-12-04-energizer-duracell-bunny-short",
+ "facts": [
+  {
+   "label": "P&G stock Berkshire Hathaway exchanged for Duracell",
+   "value": 4.2,
+   "unit": "money_billion",
+   "currency": "USD",
+   "as_of": "2016-05-24",
+   "source": "Reuters",
+   "url": "https://investing.com/news/stock-market-news/energizer-lawsuit-over-duracell's-pink-bunny-can-keep-going-404171",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.0,
+  "words": "Same bunny, *two* owners",
+  "angle": "reveal",
+  "references": [
+   {
+    "id": "QKE-vi9zn9w",
+    "views": 376000,
+    "what": "the two brands' bunnies side by side with a few words"
+   }
+  ],
+  "pattern": "the covers put the two battery brands side by side; ours takes the split of both packs with three words over it"
+ },
+ "narrator": "am_fenrir",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "Energizer and Duracell split one pink bunny at a border.",
+   "events": {
+    "energizer": {
+     "word": "Energizer"
+    },
+    "duracell": {
+     "word": "Duracell"
+    },
+    "bunny": {
+     "word": "bunny"
+    },
+    "border": {
+     "word": "border"
+    }
+   },
+   "params": {
+    "place": [
+     "an Energizer battery on a table",
+     "Duracell batteries on black"
+    ],
+    "things": [
+     "Energizer battery",
+     "Duracell batteries",
+     "label"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "duracell",
+      "size": "close"
+     },
+     {
+      "at": "border",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "energizer",
+      "what": "a label names Energizer on its battery"
+     },
+     {
+      "at": "duracell",
+      "what": "cut to the Duracell batteries"
+     },
+     {
+      "at": "bunny",
+      "what": "a label: one pink bunny"
+     },
+     {
+      "at": "border",
+      "what": "a stamp: SPLIT BY A BORDER"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-energizer-battery-5d5e264b.jpg",
+      "focus": [
+       0.5,
+       0.45
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "warm",
+      "out": "duracell"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-duracell-batteries-2184022784-a0fdc0ac.jpg",
+      "at": "duracell",
+      "focus": [
+       0.45,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Energizer",
+      "sub": "the battery",
+      "at": "energizer",
+      "out": "duracell",
+      "pos": "top"
+     },
+     {
+      "kind": "label",
+      "text": "One pink bunny",
+      "sub": "two owners",
+      "at": "bunny",
+      "out": "border",
+      "pos": "top"
+     },
+     {
+      "kind": "stamp",
+      "text": "Split by a border",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.18
+      ],
+      "tilt": -6,
+      "at": "border"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "split",
+   "role": "promise",
+   "say": "In the US and Canada, the bunny is Energizer's. Everywhere else, from Europe to India, it's Duracell's. So how do two rivals share one rabbit?",
+   "events": {
+    "canada": {
+     "word": "Canada"
+    },
+    "energizers": {
+     "word": "Energizer's"
+    },
+    "everywhere": {
+     "word": "Everywhere"
+    },
+    "europe": {
+     "word": "Europe"
+    },
+    "india": {
+     "word": "India"
+    },
+    "rivals": {
+     "word": "rivals"
+    },
+    "rabbit": {
+     "word": "rabbit"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "rabbit",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "the Thanksgiving parade in New York",
+     "a world map"
+    ],
+    "things": [
+     "Energizer bunny balloon",
+     "world map",
+     "pins",
+     "stamp"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "energizers",
+      "size": "close"
+     },
+     {
+      "at": "everywhere",
+      "size": "wide"
+     },
+     {
+      "at": "india",
+      "size": "medium"
+     },
+     {
+      "at": "rabbit",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "canada",
+      "what": "the parade balloon pushes in"
+     },
+     {
+      "at": "energizers",
+      "what": "a label: Energizer's bunny"
+     },
+     {
+      "at": "everywhere",
+      "what": "cut to the world map, the US and Canada lit"
+     },
+     {
+      "at": "europe",
+      "what": "a Duracell pin drops on Europe"
+     },
+     {
+      "at": "india",
+      "what": "a Duracell pin drops on India"
+     },
+     {
+      "at": "rabbit",
+      "what": "a stamp: ONE RABBIT"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-thanksgiving-day-nyc-2008-3067030042-f869abee.jpg",
+      "focus": [
+       0.5,
+       0.4
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc",
+      "out": "everywhere"
+     },
+     {
+      "kind": "map",
+      "at": "everywhere",
+      "center": [
+       -20,
+       38
+      ],
+      "scale": 300,
+      "hi": [
+       "United States of America",
+       "Canada"
+      ],
+      "pins": [
+       {
+        "lonlat": [
+         -98,
+         40
+        ],
+        "on": "everywhere"
+       },
+       {
+        "lonlat": [
+         10,
+         50
+        ],
+        "on": "europe"
+       },
+       {
+        "lonlat": [
+         78,
+         22
+        ],
+        "on": "india"
+       }
+      ]
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Energizer's bunny",
+      "sub": "New York, Thanksgiving",
+      "at": "energizers",
+      "out": "everywhere",
+      "pos": "top"
+     },
+     {
+      "kind": "label",
+      "text": "Duracell's bunny",
+      "sub": "everywhere else",
+      "at": "europe",
+      "out": "rabbit",
+      "pos": "top"
+     },
+     {
+      "kind": "stamp",
+      "text": "One rabbit",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.2
+      ],
+      "tilt": -5,
+      "at": "rabbit"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "parody",
+   "role": "build",
+   "say": "Then Energizer launched its own pink bunny, a parody of Duracell's drummer, and it held the bunny trademark in America.",
+   "events": {
+    "launched": {
+     "word": "launched"
+    },
+    "pink": {
+     "word": "pink"
+    },
+    "parody": {
+     "word": "parody"
+    },
+    "drummer": {
+     "word": "drummer"
+    },
+    "trademark": {
+     "word": "trademark"
+    },
+    "america": {
+     "word": "America"
+    }
+   },
+   "params": {
+    "place": [
+     "an office with a pink bunny at the window",
+     "a row of Energizer batteries"
+    ],
+    "things": [
+     "pink bunny with a drum",
+     "Energizer batteries",
+     "trademark label"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "parody",
+      "size": "close"
+     },
+     {
+      "at": "trademark",
+      "size": "wide"
+     },
+     {
+      "at": "america",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "launched",
+      "what": "the office bunny pushes in"
+     },
+     {
+      "at": "parody",
+      "what": "a stamp: PARODY"
+     },
+     {
+      "at": "drummer",
+      "what": "an arrow points at the drum"
+     },
+     {
+      "at": "trademark",
+      "what": "cut to the Energizer batteries"
+     },
+     {
+      "at": "america",
+      "what": "a label: US trademark, Energizer"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-bunny-meeting-67e31e22.jpg",
+      "focus": [
+       0.72,
+       0.62
+      ],
+      "move": "push",
+      "amount": 0.14,
+      "grade": "warm",
+      "out": "trademark"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-energizer-nimh-rechargeable-aa-batteries-four-ve-2ebfefd8.jpg",
+      "at": "trademark",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "pull",
+      "amount": 0.1,
+      "grade": "doc",
+      "fit": "contain"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "stamp",
+      "text": "Parody",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.18
+      ],
+      "tilt": -7,
+      "at": "parody",
+      "out": "trademark"
+     },
+     {
+      "kind": "arrow",
+      "from": [
+       0.3,
+       0.3
+      ],
+      "to": [
+       0.62,
+       0.55
+      ],
+      "label": "the drum",
+      "at": "drummer",
+      "out": "trademark"
+     },
+     {
+      "kind": "label",
+      "text": "US trademark",
+      "sub": "Energizer",
+      "at": "america",
+      "pos": "top"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "deal",
+   "role": "build",
+   "say": "Later the two signed a deal that limits Duracell's bunny in American and Canadian marketing. But would the border hold?",
+   "events": {
+    "two": {
+     "word": "two"
+    },
+    "signed": {
+     "word": "signed"
+    },
+    "deal": {
+     "word": "deal"
+    },
+    "limits": {
+     "word": "limits"
+    },
+    "duracells": {
+     "word": "Duracell's"
+    },
+    "marketing": {
+     "word": "marketing"
+    },
+    "hold": {
+     "word": "hold"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "limits",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "a timeline of the bunny war",
+     "Duracell's battery plant in Cleveland, Tennessee"
+    ],
+    "things": [
+     "timeline",
+     "Duracell plant",
+     "stamp"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "deal",
+      "size": "medium"
+     },
+     {
+      "at": "duracells",
+      "size": "close"
+     },
+     {
+      "at": "marketing",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "two",
+      "what": "the first mark: Energizer's bunny"
+     },
+     {
+      "at": "deal",
+      "what": "the second mark: the deal"
+     },
+     {
+      "at": "duracells",
+      "what": "cut to Duracell's US plant, a label"
+     },
+     {
+      "at": "marketing",
+      "what": "a stamp: LIMITED"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "timeline",
+      "y": 0.36,
+      "marks": [
+       {
+        "year": 1989,
+        "label": "Energizer's bunny",
+        "at": "two"
+       },
+       {
+        "year": 1992,
+        "label": "The deal",
+        "at": "deal"
+       }
+      ],
+      "out": "duracells"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-a-duracell-battery-factory-in-cleveland-tennesse-4baee62b.jpg",
+      "at": "duracells",
+      "focus": [
+       0.35,
+       0.55
+      ],
+      "move": "drift-right",
+      "amount": 0.12,
+      "grade": "cold",
+      "fit": "contain"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Duracell",
+      "sub": "Cleveland, Tennessee",
+      "at": "duracells",
+      "out": "marketing",
+      "pos": "top"
+     },
+     {
+      "kind": "stamp",
+      "text": "Limited",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.2
+      ],
+      "tilt": -6,
+      "at": "marketing"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "sued",
+   "role": "turn",
+   "say": "Years later, Energizer sued, saying Duracell bunny packs had turned up on American shelves.",
+   "events": {
+    "sued": {
+     "word": "sued"
+    },
+    "saying": {
+     "word": "saying"
+    },
+    "packs": {
+     "word": "packs"
+    },
+    "american": {
+     "word": "American"
+    },
+    "shelves": {
+     "word": "shelves"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "paper",
+     "at": "sued",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "a Duracell battery in a hand",
+     "a Reuters report"
+    ],
+    "things": [
+     "Duracell battery",
+     "Reuters headline",
+     "stamp"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "sued",
+      "size": "medium"
+     },
+     {
+      "at": "shelves",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sued",
+      "what": "the Reuters headline card lands"
+     },
+     {
+      "at": "packs",
+      "what": "the highlighter swipes the headline"
+     },
+     {
+      "at": "shelves",
+      "what": "a stamp: SUED"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-duracell-quantum-powercheck-88d1ed84.jpg",
+      "focus": [
+       0.5,
+       0.45
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "cold"
+     },
+     {
+      "kind": "headline",
+      "at": "sued",
+      "plate": false,
+      "items": [
+       {
+        "outlet": "Reuters",
+        "date": "2016-05-24",
+        "title": "Energizer lawsuit over Duracell's pink bunny can keep going",
+        "style": "web"
+       }
+      ],
+      "on": [
+       "sued"
+      ],
+      "markAt": "packs"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "stamp",
+      "text": "Sued",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.15
+      ],
+      "tilt": -7,
+      "at": "shelves"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "That same year, Warren Buffett's Berkshire Hathaway took Duracell for {fact1} of P&G stock, and the pink bunny came with it, except in the US and Canada.",
+   "events": {
+    "warren": {
+     "word": "Warren"
+    },
+    "berkshire": {
+     "word": "Berkshire"
+    },
+    "duracell": {
+     "word": "Duracell"
+    },
+    "stock": {
+     "word": "stock"
+    },
+    "came": {
+     "word": "came"
+    },
+    "canada": {
+     "word": "Canada"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "duracell",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "Warren Buffett at a summit",
+     "P&G's headquarters in Cincinnati"
+    ],
+    "things": [
+     "Buffett photo",
+     "name label",
+     "poster figure"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "berkshire",
+      "size": "close"
+     },
+     {
+      "at": "duracell",
+      "size": "wide"
+     },
+     {
+      "at": "stock",
+      "size": "close"
+     },
+     {
+      "at": "canada",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "warren",
+      "what": "a label names Warren Buffett"
+     },
+     {
+      "at": "berkshire",
+      "what": "cut to Berkshire's packed annual meeting"
+     },
+     {
+      "at": "duracell",
+      "what": "the poster and its figure cut in"
+     },
+     {
+      "at": "stock",
+      "what": "the figure kicks as it is said"
+     },
+     {
+      "at": "came",
+      "what": "the subline settles"
+     },
+     {
+      "at": "canada",
+      "what": "the photo keeps pushing"
+     }
+    ],
+    "fig": {
+     "deal": "{fact1}"
+    },
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-warren-buffett-ku-visit-93c6f2fe.jpg",
+      "focus": [
+       0.55,
+       0.3
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc",
+      "out": "berkshire"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-berkshire-hathaway-annual-meeting-2025-b5edcd3f.jpg",
+      "at": "berkshire",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "drift-left",
+      "amount": 0.12,
+      "grade": "doc",
+      "out": "duracell"
+     },
+     {
+      "kind": "poster",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-procter-and-gamble-world-headquarters-cincinnati-4ad6bd87.jpg",
+      "at": "duracell",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "date": "2016-02-29",
+      "title": "Berkshire takes Duracell",
+      "figure": "deal",
+      "sub": "in P&G stock · bunny included",
+      "on": "duracell",
+      "enter": "cut"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Warren Buffett",
+      "sub": "Berkshire Hathaway",
+      "at": "warren",
+      "out": "berkshire"
+     },
+     {
+      "kind": "label",
+      "text": "Berkshire Hathaway",
+      "sub": "annual meeting",
+      "at": "berkshire",
+      "out": "duracell",
+      "pos": "top"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "say": "Drummer or the one that keeps going: which bunny is on your batteries? Energizer and Duracell both own one.",
+   "events": {
+    "drummer": {
+     "word": "Drummer"
+    },
+    "going": {
+     "word": "going"
+    },
+    "batteries": {
+     "word": "batteries"
+    },
+    "energizer": {
+     "word": "Energizer"
+    },
+    "duracell": {
+     "word": "Duracell"
+    }
+   },
+   "params": {
+    "place": [
+     "the two batteries side by side again"
+    ],
+    "things": [
+     "Energizer battery",
+     "Duracell batteries",
+     "label"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "batteries",
+      "size": "medium"
+     },
+     {
+      "at": "energizer",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "drummer",
+      "what": "a label: drummer or keeps going?"
+     },
+     {
+      "at": "batteries",
+      "what": "the two sides push in"
+     },
+     {
+      "at": "energizer",
+      "what": "the Energizer side lights"
+     },
+     {
+      "at": "duracell",
+      "what": "the Duracell side lights"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "split",
+      "left": {
+       "name": "Energizer",
+       "src": "media/business-documentaries-rise-and-fall-of/commons-photo-energizer-battery-5d5e264b.jpg",
+       "sub": "keeps going"
+      },
+      "right": {
+       "name": "Duracell",
+       "src": "media/business-documentaries-rise-and-fall-of/commons-photo-duracell-batteries-2184022784-a0fdc0ac.jpg",
+       "sub": "the drummer"
+      },
+      "leftAt": "drummer",
+      "rightAt": "going"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Drummer or keeps going?",
+      "at": "drummer",
+      "out": "energizer",
+      "pos": "top"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  }
+ ]
+}

@@ -132,9 +132,10 @@
       "route": "adopt",
       "priority": "high",
       "found": "2026-11-28",
-      "status": "open",
+      "status": "done",
       "title": "Directed long videos get only '0:00 Intro' as chapters",
-      "detail": "renderer/remotion.py (about line 425) builds render.json chapters only from 'chapter' scene beats, and directed long videos have none, so every Disaster Desk long video so far lists one chapter (QA, L-20261128-41). Studio wrote L-20261128-41's chapters into the description by hand from the beats that open each part. Improver: take chapters from directed beats that carry params.chapter (the chapter card), first beat at 0:00."
+      "detail": "renderer/remotion.py (about line 425) builds render.json chapters only from 'chapter' scene beats, and directed long videos have none, so every Disaster Desk long video so far lists one chapter (QA, L-20261128-41). Studio wrote L-20261128-41's chapters into the description by hand from the beats that open each part. Improver: take chapters from directed beats that carry params.chapter (the chapter card), first beat at 0:00.",
+      "resolution": "2026-12-02 improver: render.json chapters now come from directed and doc beats with params.chapter (renderer/remotion.py chapters), first at 0:00; commit 63bb559."
     },
     {
       "id": "2026-11-28-cpsc-reports",
@@ -157,6 +158,119 @@
       "status": "open",
       "title": "A long video drawn mostly in 3D takes 3-4 hours to render in the cloud",
       "detail": "Measured on L-20261128-41 (4 cores, swangle software WebGL): a 3D frame costs about 2.7 s with depth of field on and about 1.6 s with it off, whatever the scene's size (a bare workshop beat costs the same as the full fairground); a flat frame costs about 0.25 s. With lesson 6 asking for half the runtime in 3D, an 8-minute video is 3-4 hours of rendering, and Studio had to turn depth of field off after QA. Improver: a cloud render path for the 3D stage (no DOF, cheaper shadows, or rendering the 3D at a lower internal resolution and upscaling), behind a flag, timed on a 120-frame range of a 3D beat."
+    },
+    {
+      "id": "2026-11-30-instrument-every-chapter",
+      "kind": "craft",
+      "where": "script",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-11-30",
+      "status": "open",
+      "title": "Every long-video chapter puts its key figure on a disaster-kit instrument, and the failure chapter runs live telemetry",
+      "detail": "Our last three long videos (Titan L-20261124-41, Colgan L-20261126-41, Fire Ball L-20261128-41) used the kit's instruments once in total: one MissionClock in Colgan, no AltimeterTape, SpeedDial, LoadGauge, WaterLevel or ListAngle. Their figures sat on ReportPage and CauseBoard cards. The references do the opposite: Fault Lines' Learjet (1.94M) spends 171 of 608 s on charts and instruments (an altitude/speed label on the jet, comparison bars, a storm cross-section); Inside Decoded's Learjet Short (1.9M) keeps a telemetry panel (clock, altitude, rate, data source) on screen and flags 'TIME PAUSED' or 'SPEED UP 2x' whenever the story leaves real time. Studio: in every long video, (1) each chapter's headline figure lands on the instrument that measures it (time on MissionClock, height on AltimeterTape, speed on SpeedDial, load on LoadGauge, water on WaterLevel, list on ListAngle), from params.fig, on its spoken word; (2) the failure chapter keeps one instrument cluster on screen and moving with MissionClock's paused/speed flag and the HonestyTag; (3) at least 4 instrument beats per video. Check: count instrument components in remotion/src/videos/<id>/ before render (4+), and compare held-through-chapter retention against the three videos above once views allow."
+    },
+    {
+      "id": "2026-11-30-trace-and-compare-pieces",
+      "kind": "craft",
+      "where": "scene",
+      "route": "template",
+      "priority": "normal",
+      "found": "2026-11-30",
+      "status": "open",
+      "title": "Disaster kit: a TraceChart (a value over time crossing a limit line) and CompareBars (normal vs this case)",
+      "detail": "The kit can show a value now (gauges) but not a value changing over time against its limit, which is the core picture of most of our stories: Mars Climate Orbiter's closest approach falling 226 -> 110 -> 57 km under the 80 km survival line, Ariane 5's horizontal bias crossing the 16-bit ceiling (2^15 - 1, from code) at H0+36.7 s, Texas City's tower level rising past the gauge's top. Fault Lines uses the second shape at 258 s: a small blue square for a normal descent next to a long red bar for this jet, with an 'as reported' chip. Improver: add to remotion/src/disaster/ (1) TraceChart: series from the script's maths (numbers computed in Python), a dashed red limit line with its label from params.fig, the line drawing between two spoken words and turning red where it crosses the limit (reuse the drawing logic of remotion/src/flat/tech/chart.tsx LineChart, which already takes series and endLabel and never computes a figure); (2) CompareBars: two or three bars, normal vs this case, labels and values from params.fig, an optional HonestyTag chip. Both added to DisasterKitDemo and the README table. Done when stills of the demo pass the layout gate and Studio can use them on Ariane 5 or Mars Climate Orbiter."
+    },
+    {
+      "id": "2026-11-30-value-graded-path",
+      "kind": "idea",
+      "where": "scene",
+      "route": "experiment",
+      "priority": "normal",
+      "found": "2026-11-30",
+      "status": "open",
+      "title": "Colour the 3D path or track by the value that killed it (blue -> amber -> red)",
+      "detail": "Inside Decoded's Learjet Short ends on the whole flight path as a colour-graded curtain (blue to orange to red by descent rate) over the terrain, and World explained's version turns the route orange where the descent starts: the chart is drawn on the place itself, so the viewer reads the number without leaving the reconstruction. Improver, behind a flag (e.g. dd-graded-path): let the three kit's path/ribbon and the rail track take a per-point value 0..1 from params and grade it along the kit's stress colours (grey -> amber -> red, as Elevation's stress already does), revealed as the vehicle moves. Judge as a look challenger on held after the hook, or on the next two long videos' chapter retention."
+    },
+    {
+      "id": "2026-12-01-silver-bridge-qa-fails",
+      "kind": "craft",
+      "where": "scene",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-01",
+      "status": "done",
+      "title": "L-20261201-41 (Silver Bridge) failed QA on 5 small picture notes; script and beat code are on main, ready for a re-run",
+      "detail": "Fact review passed (after one rewrite: no doubled 'seconds' after a {fact} with unit s; 'fracture critical' is now NSTM in the 2022 federal rule). Number check, lint, layout, length (498 s) and audio pass. QA round 2 left: (1) h-look: frame the deck inspector close, with a face, the beam ending at the covered eye; (2) Person3D faces are too small to read at deck scale (h 0.6): use a closer figure or Bust3D in deck shots (hook-pass, h-why, h-look); (3) h-apart label collides with its heading; (4) f-face: tilt down onto the fracture face so the dark old zone and bright new zone fill the frame, contrast the eyebar with the bench; (5) c-wire's 'A FEW BREAK' sits on the frame edge. Lessons for every long video: the empty-background gate (craft.py, tile std < 7) fails smooth skies, black studio voids and plain chalkboards; clouds, a backdrop behind close-ups and a grid on boards fixed 40 of 100 stills down to under 15. The chalk-site look and the 3D bridge world (remotion/src/videos/L-20261201-41/world.tsx) can be reused for the topic's re-run.",
+      "done": "2026-12-01: fixed, QA passed in round 3, shipped (b87934f)"
+    },
+    {
+      "id": "2026-12-03-long-thumb-3d-hero",
+      "kind": "craft",
+      "title": "Long-video thumbnails: the hero object drawn in the 3D kit, filling the frame, never a flat drawing",
+      "detail": "Our six long thumbnails, side by side: the three flat ones (Texas City, Colgan, Fire Ball) read as children's cartoons next to the niche's 3D hits this week (MERIDIAN's Challenger 3D, 576K in a week; Refez em 3D's Chapecoense, 146K; CauseFrame's Learjet 3D). Long CTR so far: Titan 2.5% (406 impressions; one object huge, its damage ringed), Hyatt 1.3% (317; a busy, dim scene), Texas City 1.0% (299; flat). The recipe already says 'the vehicle or structure at its moment of failure in our 3D'. Studio: draw the long thumbnail from the disaster kit's 3D model, the one object at 40%+ of the frame, the failing part in red, at most 3 words; never a flat-kit drawing. Worked if the next four long videos reach 2.5%+ CTR on their first 300 impressions (metrics/analytics.json).",
+      "where": "thumbnail",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-03",
+      "status": "open"
+    },
+    {
+      "id": "2026-12-03-long-thumb-name",
+      "kind": "idea",
+      "title": "Long-video thumbnail test: name the event on the thumbnail (e.g. 'SILVER BRIDGE') vs the current hook words",
+      "detail": "About three in four of our long views with a known source (35 of 47) come from RELATED_VIDEO and SUBSCRIBER, where a viewer recognises a story by its name and object; Titan, whose object is instantly recognisable, has double the CTR of the rest. The Silver Bridge thumbnail's own self-score missed 'the event isn't named'. Test on long videos only, via Studio's three thumbnail variants: variant B puts the event's searched name (1-2 words) as the top line and keeps the hook words under it (still at most 3-4 words total), A keeps the current pattern. Judge on impressions CTR per variant once each has 1,000 impressions. Needs the improver to define the flag; separate from the running dd-long-title-3d title test.",
+      "where": "thumbnail",
+      "route": "experiment",
+      "priority": "normal",
+      "found": "2026-12-03",
+      "status": "open"
+    },
+    {
+      "id": "2026-12-03-long-narrator-rotation",
+      "kind": "craft",
+      "where": "code",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-03",
+      "status": "done",
+      "title": "Long videos rotate the narrator away from bm_lewis, though channel.json lists only bm_lewis for long videos",
+      "detail": "generator/run.py render (the long branch, around lines 651-678) replaces a script's narrator when it equals the previous long video's and picks next_narrator() from the whole voice set, ignoring channel.json voices.longNarrators. L-20261203-41 was written with bm_lewis and voiced af_bella; QA says am_michael and af_heart reached earlier long videos the same way. Improver: rotate long narrators only inside voices.longNarrators (one voice = no rotation), like the Shorts branch does with shortsNarrators.",
+      "note": "2026-12-03 improver c3336d8: long videos take their narrator only from voices.longNarrators (one listed voice: always it)"
+    },
+    {
+      "id": "2026-12-03-space-failure-reference",
+      "kind": "research",
+      "where": "formats",
+      "route": "adopt",
+      "priority": "normal",
+      "found": "2026-12-03",
+      "status": "open",
+      "title": "space_failure has no 100K+ example in research/formats.json, so check-plan refuses it; Studio filed the Ariane 5 video as air_crash_rule",
+      "detail": "Research: add a space_failure example over 100K views to formats.json, e.g. Top Quark's 'The code that exploded a rocket' (5tJPXYA0Nec, 133,900 views on 3 Dec 2026), or the format's own demand videos once their views are measured."
+    },
+    {
+      "id": "2026-12-05-fact-check-wrong-feed",
+      "kind": "bug",
+      "where": "code",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-05",
+      "status": "done",
+      "title": "The number check reads a long video's facts from the Shorts feed when both feeds hold the same topic id",
+      "detail": "generator/topics.py source_topic() calls get(feed_id) with no format, and get() searches the short feed (improvement/research/topics.json) first. Carmont (2026-11-20-carmont) is in both feeds with different facts (5 in the short feed, 10 in Scout's long feed), so the number check refused L-20261205-41's facts, all copied exactly from the long feed. Studio ran the check with a local, uncommitted one-line patch: source_topic passes fmt='long' when plan.format is long or plan.template is long_story (then falls back to no format). Auditor or improver: land that fix with a test. Until then any long video on a topic whose id is also in the Shorts feed fails the number check. Also: generator.run figures read 'Inter7City' in a thumbnail mark as a typed figure.",
+      "doneNote": "2026-12-05 improver: generator/topics.py source_topic: a long plan (format long or template long_story) reads Scout's long feed first, then both; test in generator/tests/test_topics.py. (ffbd150)"
+    },
+    {
+      "id": "2026-12-05-tag-over-board-title",
+      "kind": "craft",
+      "where": "scene",
+      "route": "adopt",
+      "priority": "normal",
+      "found": "2026-12-05",
+      "status": "open",
+      "title": "The flat honesty tag prints over the start of the board's title (L-20261205-41)",
+      "detail": "QA round 2 (minor): on the Carmont video's case-board beats, the small 'general principle' / 'as reported' tag (FlatTag, shifted 96 px right of the badge) sits on top of the first letters of the board title (b-physics 'PNESS MATTERS', w-rain, w-crash, d-model, r-fine, w-score). The video's own ui.tsx Screen copies Ariane's layout; improver: when a flat board has both a title and a tag, put the tag after the title or on its own line (a shared helper would stop the next video repeating it). Also from QA: two 2D stretches of about 35 s each (176-211 s, 467-504 s) past lesson 6's 30 s limit."
     }
   ]
 }

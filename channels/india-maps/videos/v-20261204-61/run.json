@@ -1,0 +1,105 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-04T01:39:13.889728+00:00",
+    "finishedAt": "2026-12-04T01:39:13.889728+00:00",
+    "notes": [
+      "style.bpm must be 92–104 for monsoon",
+      "the description's first two lines must name the subject 'Telangana' (\"Elon Musk's record pay deal...\"): YouTube reads it to know who the video is about, even when the title keeps the name back"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-04T01:39:16.472235+00:00",
+    "finishedAt": "2026-12-04T01:39:16.472235+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-04T01:40:48.794884+00:00",
+    "finishedAt": "2026-12-04T01:40:48.794884+00:00",
+    "notes": [
+      "beat 'line'.events.khinchi: no word 'खिंची:' in this beat's spoken line",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-04T01:40:54.446785+00:00",
+    "finishedAt": "2026-12-04T01:40:54.446785+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-04T01:44:44.961651+00:00",
+    "finishedAt": "2026-12-04T01:44:44.961651+00:00",
+    "notes": [
+      "All 6 facts confirmed on the Wikipedia page for the AP Reorganisation Act, 2014: appointed day 2 June 2014, Telangana formed with 10 districts, Hyderabad common capital for not more than 10 years, Lok Sabha seats 42/17/25. The story is still current: the shared capital ended on 2 June 2024 (Deccan Herald, ThePrint, The Week, Tribune), which fits the past-tense hook. The coast and 10-districts-with-Hyderabad lines are accurate, there are no parties or blame, and the description ends with the disclaimer. Note: the law said 'up to' 10 years, but the arrangement did run the full 10. AP's government had moved to Amaravati by 2016-17, so the hook is true in law."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-04T01:44:09.145694+00:00",
+    "finishedAt": "2026-12-04T01:45:28.364058+00:00",
+    "notes": [
+      "fingerprint: 8abbf6b220c5156d.db003789b11aa23d",
+      "38 s, paper/monsoon (preview only)",
+      "note: the turn starts at 47% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-04T01:46:11.300828+00:00",
+    "finishedAt": "2026-12-04T01:47:07.821944+00:00",
+    "notes": [
+      "fingerprint: 8abbf6b220c5156d.7b1808dcca8734e9",
+      "38 s, paper/monsoon (preview only)",
+      "note: the turn starts at 47% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-04T01:48:36.970766+00:00",
+    "finishedAt": "2026-12-04T01:48:36.970766+00:00",
+    "notes": [
+      "Telangana/Andhra split: frame 0 shows Andhra lit with the राजधानी star inside Telangana, beat 2 stays on Hyderabad (pin, skyline, 2014 tag), crowd with placard, red cut line with 10 district dots and ज़िले board, law book + 10-year board on the shared star, loop back to the hook framing; 38 s, layout/craft clean, disclaimer in description",
+      "[minor] 0:16 the crowd's heads and placard pole cover the green तेलंगाना region tag (the placard above says the same word, so it still reads)",
+      "[minor] 0:36 the आपका स्टेट? bubble overlaps the right end of the आन्ध्र प्रदेश tag; place the bubble clear of the state tags",
+      "[minor] 0:12 and 0:14 the एक आंध्र प्रदेश and तेलंगाना tags are still tiny/faded mid-pop for about a second; pop them faster on their word",
+      "[minor] 0:28 coast beat ends on the bare two-state map; the empty capital spot in Andhra is barely visible",
+      "[minor] audio mean -16.4 dB, a little louder than the -18 dB target",
+      "fingerprint: 8abbf6b220c5156d.7b1808dcca8734e9"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-04T01:48:47.020109+00:00",
+    "finishedAt": "2026-12-04T01:51:24.604458+00:00",
+    "notes": [
+      "38 s, paper/monsoon, peak -1.0 dB, mean -16.4 dB",
+      "note: the turn starts at 47% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-04T01:51:28.622758+00:00",
+    "finishedAt": "2026-12-04T01:51:28.622758+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

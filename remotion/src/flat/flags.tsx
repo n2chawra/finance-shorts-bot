@@ -11,7 +11,8 @@
  * `cover` fills a box (a country) with the flag at its own 3:2 shape, centred, never stretched.
  * Names are Natural Earth's (the map's own: "United States of America", "Faeroe Is.").
  */
-import React from "react";
+import React, { useId } from "react";
+import { useClock } from "./life";
 
 type Box = { x: number; y: number; w: number; h: number };
 type Draw = (b: Box) => React.ReactNode;
@@ -211,6 +212,21 @@ const FLAGS: Record<string, Draw> = {
     return <path d={`M${cx - s * 1.4},${cy - s * 0.5} L${cx - s * 0.5},${cy - s * 0.2} L${cx},${cy - s} L${cx + s * 0.5},${cy - s * 0.2} L${cx + s * 1.4},${cy - s * 0.5} L${cx + s * 0.5},${cy + s * 0.9} L${cx - s * 0.5},${cy + s * 0.9} Z`} fill="#c09300" />;
   }),
   Yemen: h(["#ce1126", W, K]),
+  // Papua New Guinea (v-20261202-12): red over black split on the diagonal, the Southern Cross in white on the black,
+  // a yellow bird of paradise on the red (simplified)
+  "Papua New Guinea": both(h(["#ce1126"]), ({ x, y, w, h: hh }) => (
+    <g>
+      <polygon points={`${x},${y} ${x + w},${y + hh} ${x},${y + hh}`} fill={K} />
+      {([[0.22, 0.42, 0.06], [0.12, 0.6, 0.055], [0.32, 0.6, 0.055], [0.22, 0.84, 0.06], [0.27, 0.7, 0.035]] as const).map(([sx, sy, r], i) => star(x + w * sx, y + hh * sy, hh * r, W, i))}
+      <ellipse cx={x + w * 0.66} cy={y + hh * 0.3} rx={w * 0.09} ry={hh * 0.07} fill="#fcd116" transform={`rotate(-25 ${x + w * 0.66} ${y + hh * 0.3})`} />
+      <path d={`M${x + w * 0.58},${y + hh * 0.36} q${w * 0.06},${hh * 0.18} ${w * 0.2},${hh * 0.2} q${-w * 0.1},${-hh * 0.08} ${-w * 0.12},${-hh * 0.22} Z`} fill="#fcd116" />
+      <circle cx={x + w * 0.75} cy={y + hh * 0.22} r={hh * 0.035} fill="#fcd116" />
+    </g>
+  )),
+  // Morocco (v-20261202-12): red with a green star
+  Morocco: both(h(["#c1272d"]), ({ x, y, w, h: hh }) => star(x + w / 2, y + hh / 2, hh * 0.22, "#006233")),
+  // Kuwait (v-20261201-11): green, white, red stripes, a black trapezoid at the hoist
+  Kuwait: both(h(["#007a3d", W, "#ce1126"]), ({ x, y, w, h: hh }) => <polygon points={`${x},${y} ${x + w * 0.25},${y + hh / 3} ${x + w * 0.25},${y + hh * 2 / 3} ${x},${y + hh}`} fill={K} />),
   Sudan: both(h(["#d21034", W, K]), ({ x, y, w, h: hh }) => <polygon points={`${x},${y} ${x + w * 0.33},${y + hh / 2} ${x},${y + hh}`} fill="#007229" />),
   Chad: v(["#002664", "#fecb00", "#c60c30"]),
   Mali: v(["#14b53a", "#fcd116", "#ce1126"]),
@@ -246,6 +262,27 @@ const FLAGS: Record<string, Draw> = {
       {star(x + hh * 0.85, y + hh / 2, hh * 0.12, W)}
     </g>
   )),
+  // Libya and Algeria (for v-20261203-14, the Sahara's neighbours), simplified like the rest
+  Libya: both(h(["#e70013", K, "#239e46"], [1, 2, 1]), ({ x, y, w, h: hh }) => (
+    <g>
+      <circle cx={x + w * 0.49} cy={y + hh / 2} r={hh * 0.17} fill={W} />
+      <circle cx={x + w * 0.515} cy={y + hh / 2} r={hh * 0.135} fill={K} />
+      {star(x + w * 0.58, y + hh / 2, hh * 0.08, W)}
+    </g>
+  )),
+  Algeria: both(v(["#006233", W]), ({ x, y, w, h: hh }) => {
+    const id = `dz${Math.round(x)}${Math.round(y)}${Math.round(w)}`, cx = x + w * 0.5, cy = y + hh / 2;
+    return (
+      <g>
+        <defs><mask id={id} maskUnits="userSpaceOnUse" x={x} y={y} width={w} height={hh}>
+          <rect x={x} y={y} width={w} height={hh} fill="#fff" />
+          <circle cx={cx + hh * 0.06} cy={cy} r={hh * 0.2} fill="#000" />
+        </mask></defs>
+        <circle cx={cx} cy={cy} r={hh * 0.25} fill="#d21034" mask={`url(#${id})`} />
+        {star(cx + hh * 0.12, cy, hh * 0.1, "#d21034")}
+      </g>
+    );
+  }),
   Pakistan: both(v([W, "#01411c"], [1, 3]), ({ x, y, w, h: hh }) => (
     <g>
       <circle cx={x + w * 0.62} cy={y + hh / 2} r={hh * 0.27} fill={W} />
@@ -279,6 +316,10 @@ const FLAGS: Record<string, Draw> = {
       {star(x + w * 0.85, y + hh * 0.45, hh * 0.06, W)}
       {star(x + w * 0.75, y + hh * 0.8, hh * 0.06, W)}
     </g>
+  )),
+  // the European Union (for v-20261207-12): twelve gold stars in a ring on blue
+  "European Union": both(h(["#003399"]), ({ x, y, w, h: hh }) => (
+    <g>{Array.from({ length: 12 }, (_, i) => star(x + w / 2 + Math.sin((i * Math.PI) / 6) * hh / 3, y + hh / 2 - Math.cos((i * Math.PI) / 6) * hh / 3, hh / 18, "#ffcc00", i))}</g>
   )),
   // New Zealand (for v-20261128-11): the blue ensign with the Union Jack canton and four red stars edged white
   "New Zealand": both(h(["#012169"]), ({ x, y, w, h: hh }) => union({ x, y, w: w / 2, h: hh / 2 }), ({ x, y, w, h: hh }) => (
@@ -428,6 +469,27 @@ const FLAGS: Record<string, Draw> = {
   Tajikistan: both(h(["#cc0000", W, "#006600"], [2, 3, 2]), ({ x, y, w, h: hh }) => (
     <path d={`M${x + w * 0.44},${y + hh * 0.56} L${x + w * 0.44},${y + hh * 0.46} L${x + w * 0.47},${y + hh * 0.5} L${x + w * 0.5},${y + hh * 0.43} L${x + w * 0.53},${y + hh * 0.5} L${x + w * 0.56},${y + hh * 0.46} L${x + w * 0.56},${y + hh * 0.56} Z`} fill="#f8c300" />
   )),
+  // Kiribati (v-20261203-12): red sky with the rising sun and a gold frigatebird, blue sea with white waves
+  Kiribati: ({ x, y, w, h: hh }) => {
+    const sy = y + hh * 0.5, sx = x + w / 2, r = hh * 0.2;
+    const id = `ki${Math.round(x)}${Math.round(y)}${Math.round(w)}`;
+    return (
+      <g>
+        <defs><clipPath id={id}><rect x={x} y={y} width={w} height={hh} /></clipPath></defs>
+        <g clipPath={`url(#${id})`}>
+          <rect x={x} y={y} width={w} height={hh} fill="#ce1126" />
+          {Array.from({ length: 9 }).map((_, i) => {
+            const a = Math.PI + (Math.PI * (i + 0.5)) / 9;
+            return <path key={i} d={`M${sx},${sy} L${sx + Math.cos(a - 0.08) * r * 2},${sy + Math.sin(a - 0.08) * r * 2} L${sx + Math.cos(a + 0.08) * r * 2},${sy + Math.sin(a + 0.08) * r * 2} Z`} fill="#fcd116" />;
+          })}
+          <circle cx={sx} cy={sy} r={r} fill="#fcd116" />
+          <path d={`M${sx - w * 0.2},${y + hh * 0.2} Q${sx - w * 0.08},${y + hh * 0.08} ${sx},${y + hh * 0.2} Q${sx + w * 0.08},${y + hh * 0.08} ${sx + w * 0.2},${y + hh * 0.2} Q${sx},${y + hh * 0.16} ${sx - w * 0.2},${y + hh * 0.2} Z`} fill="#fcd116" />
+          <rect x={x} y={sy} width={w} height={hh / 2} fill="#003f87" />
+          {[0.6, 0.75, 0.9].map((u) => <path key={u} d={`M${x},${y + hh * u} q${w / 12},${-hh * 0.05} ${w / 6},0 t${w / 6},0 t${w / 6},0 t${w / 6},0 t${w / 6},0 t${w / 6},0`} fill="none" stroke={W} strokeWidth={hh * 0.045} />)}
+        </g>
+      </g>
+    );
+  },
   Chile: ({ x, y, w, h: hh }) => (
     <g>
       <rect x={x} y={y} width={w} height={hh / 2} fill={W} />
@@ -441,11 +503,46 @@ const FLAGS: Record<string, Draw> = {
 /** Whether the table can draw this country's flag. */
 export const hasFlag = (name: string): boolean => !!FLAGS[name];
 
-/** A country's flag filling a box (stretched to it). Nothing for a country the table doesn't have. */
-export const FlagArt: React.FC<{ name: string; x?: number; y?: number; w: number; h: number; opacity?: number; cover?: boolean }> = ({ name, x = 0, y = 0, w, h: hh, opacity = 1, cover = false }) => {
+/** A country's flag filling a box (stretched to it). Nothing for a country the table doesn't have.
+ * `wave` (default on for a flag 120 px wide or more, never with `cover`): the cloth ripples gently from the hoist (left)
+ * edge, which stays put, to the fly edge (at most 2.5 px, light and shade running along it), so a flag on a pole, a
+ * sign or a hand is never a dead rectangle. `k` (0..1) unfurls it from the hoist side, rippling harder as it opens. */
+export const FlagArt: React.FC<{ name: string; x?: number; y?: number; w: number; h: number; opacity?: number; cover?: boolean; wave?: boolean; k?: number }> = ({ name, x = 0, y = 0, w, h: hh, opacity = 1, cover = false, wave, k }) => {
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const { t, fps } = useClock();
   const d = FLAGS[name];
   if (!d) return null;
-  if (!cover) return <g opacity={opacity}>{d({ x, y, w, h: hh })}</g>;
+  if (!cover) {
+    const u = k === undefined ? 1 : Math.max(0, Math.min(1, k));
+    if (u <= 0) return null;
+    const unfurl = u < 1 ? `translate(${x} ${y + hh / 2}) scale(${u} ${0.85 + 0.15 * u}) translate(${-x} ${-(y + hh / 2)})` : undefined;
+    const art = d({ x, y, w, h: hh });
+    if (!(wave ?? w >= 120)) return <g opacity={opacity} transform={unfurl}>{art}</g>;
+    // the cloth in vertical strips, each lifted on a travelling sine that grows from the hoist to the fly
+    const N = Math.max(8, Math.min(16, Math.round(w / 14)));
+    const A = Math.min(2.5, hh * 0.025) * (1 + (1 - u) * 2);
+    let hs = 0;
+    for (const ch of name) hs = (hs * 31 + ch.charCodeAt(0)) % 997;
+    const ph = (hs / 997) * Math.PI * 2;
+    const om = (Math.PI * 2 * t) / (fps * 1.8);
+    const strips = Array.from({ length: N }, (_, i) => {
+      const f = (i + 0.5) / N;
+      const a = om - f * 3.2 + ph;
+      const off = A * f * Math.sin(a);
+      const lit = Math.cos(a) * f;
+      const sx = x + (w * i) / N, sw = w / N + 0.6;
+      return (
+        <g key={i}>
+          <clipPath id={`fw${uid}${i}`}><rect x={sx} y={y - 12} width={sw} height={hh + 24} /></clipPath>
+          <g clipPath={`url(#fw${uid}${i})`}>
+            <g transform={`translate(0 ${off.toFixed(2)})`}>{art}</g>
+            <rect x={sx} y={y + off} width={sw} height={hh} fill={lit > 0 ? "#ffffff" : "#000000"} opacity={Math.abs(lit) * 0.1} />
+          </g>
+        </g>
+      );
+    });
+    return <g opacity={opacity} transform={unfurl}>{strips}</g>;
+  }
   // cover a box (a country's outline) at the flag's own 3:2 shape, centred, never stretched. A tall, thin
   // country (Chile) gets the flag turned a quarter so its long side runs along the country, as map videos
   // do; otherwise only one stripe would show

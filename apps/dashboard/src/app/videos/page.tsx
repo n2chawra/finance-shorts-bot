@@ -7,9 +7,16 @@ import { Suspense, useEffect, useState } from "react";
 import { Card, Empty, ErrorNote, Loading, PageHeader, SelectField, fieldClass } from "@/components/ui";
 import { titleCase } from "@/lib/format";
 import { useOverview, useTemplates, useVideos } from "@/lib/queries";
+import type { Video } from "@/lib/schemas";
 import { onTabListKeyDown, tabIndexFor } from "@/lib/tab-keys";
 
 import { VideoCard } from "./video-card";
+
+const SORTS = [
+  { value: "demand", label: "Most proven demand" },
+];
+/** The list API returns at most this many videos, newest first (store.db.ts listVideos). */
+const LIST_CAP = 300;
 
 const TABS = [
   { value: "", label: "All" },
@@ -26,7 +33,11 @@ function Videos() {
   const urlQ = params.get("q") ?? "";
   useEffect(() => setQ(urlQ), [urlQ]);   // Back/Forward change the URL: keep the box in step with the list it filters
   const filters = { status: params.get("status") ?? "", template: params.get("template") ?? "", category: params.get("category") ?? "", q: params.get("q") ?? "" };
-  const { data, error, isLoading } = useVideos(filters);
+  const sort = params.get("sort") === "demand" ? "demand" : "";
+  const { data: listed, error, isLoading } = useVideos(filters);
+  // "Most proven demand": the reference video's views, highest first; videos without one keep their order at the end
+  const demandOf = (v: Video) => v.origin?.demand?.views ?? -1;
+  const data = listed && sort === "demand" ? [...listed].sort((a, b) => demandOf(b) - demandOf(a)) : listed;
   const templates = useTemplates();
   const counts = useOverview().data?.counts;
   // topic options come from the videos themselves: a fixed list missed every category added since
@@ -67,7 +78,7 @@ function Videos() {
         })}
       </div>
 
-      <form className="mb-6 grid grid-cols-2 gap-2.5 md:grid-cols-[1fr_220px_220px]" onSubmit={(e) => { e.preventDefault(); set("q", q.trim()); }}>
+      <form className="mb-6 grid grid-cols-2 gap-2.5 md:grid-cols-[1fr_200px_200px_200px]" onSubmit={(e) => { e.preventDefault(); set("q", q.trim()); }}>
         <label className="relative col-span-2 md:col-span-1">
           <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} onBlur={() => set("q", q.trim())} placeholder="Search by title, topic or id"
@@ -75,6 +86,9 @@ function Videos() {
         </label>
         <SelectField label="Template" all="All templates" value={filters.template} onChange={(v) => set("template", v)} options={(templates.data ?? []).filter((t) => used.has(t.id) || t.id === filters.template).map((t) => ({ value: t.id, label: t.name }))} />
         <SelectField label="Topic" all="All topics" value={filters.category} onChange={(v) => set("category", v)} options={categories.map((c) => ({ value: c, label: everything.data ? `${titleCase(c)} (${perCategory.get(c) ?? 0})` : titleCase(c) }))} />
+        <div className="col-span-2 md:col-span-1">
+          <SelectField label="Sort" all="Newest first" value={sort} onChange={(v) => set("sort", v)} options={SORTS} />
+        </div>
       </form>
 
       {isLoading ? <Loading /> : error || !data ? <ErrorNote error={error} /> : data.length === 0 ? <Card><Empty icon={Film} title="No videos match">Try another status, template or search.</Empty></Card> : (
@@ -84,7 +98,13 @@ function Videos() {
           ))}
         </ul>
       )}
-      {data && data.length > 0 && <p className="mt-5 text-xs text-muted">{data.length} shown</p>}
+      {data && data.length > 0 && (
+        <p className="mt-5 text-xs text-muted">
+          {data.length} shown
+          {/* the list stops at the newest LIST_CAP: say so, or the tab's count and the grid disagree without a word */}
+          {data.length >= LIST_CAP && " · only the newest are listed; search or filter to find older videos"}
+        </p>
+      )}
     </>
   );
 }

@@ -3,8 +3,41 @@
 Each lesson is a mistake that cost viewers, written by the reviewer (agents/reviewer.md) from where viewers
 left. The writer follows them and QA enforces them. A new channel starts with channel #1's general ones.
 
-## 1. The second beat stays on the thing from frame 1 and adds a surprise (reviewer, 2026-11-25; raised 2026-11-28)
-Seen in: every Short with drop points loses the most at its second beat, and the more beat 2 leaves the hook's thing,
+## 1. Beat 2's surprise is a plain figure about the thing itself; never a share price, a premium or what the company was worth (reviewer, 2026-12-05)
+Seen in: v-20261202-33 Sega/Angry Birds, −34.5% at 5.8 s, tied with Marvel as the channel's worst drop: the red bird stayed on
+screen (lesson 3 followed) but the line opened on a stock-market idea: "63.1% over its January share price, for Rovio, the Finnish
+company behind that red bird. So why did its shares need a bonus that big?"; stayed 33.7%, 14.5 points under the channel's 48.2%
+median (86 views). v-20261130-33 Novo Nordisk, −20.5% at 5.4 s (412 views): the pen box with "$631B" and "The company behind that
+pen was once worth more than $650B, more than any other company in Europe". Beat 2s that held best said what people bought or did
+with the thing: v-20261201-33 HD DVD −13.2% ("Toshiba's HD DVD sold 1M players"; 452 views, held after hook 37.6%, the channel's
+second best), v-20261129-31 BowFlex −11.5% (the dumbbells with $552.6M of sales).
+Fix: beat 2's figure is something a viewer can picture about the hook's thing: how many were sold, bought, fed, lost, paid by a
+customer. A premium over a share price, a market value ("was worth", "valued at") or a percentage of a price comes later, if at
+all, and is said as what it bought ("Sega paid $775M for the birds"), not as finance.
+
+## 2. After "So how…?", the next line moves forward on the thing; never back to the start, never a page of small type (reviewer, 2026-12-02)
+Seen in: the three Shorts made since lesson 3 below landed kept beat 2 on the subject, and the big drop moved one beat later,
+to the line that answers the beat-2 question. v-20261127-31 Lipton, −25.0% at 10.7 s: "So how does a grocer get tea gardens?"
+was answered by "He opened his first Glasgow shop in 1871…" over a sepia archive photo of Glasgow quays, then three more sepia
+archive photos to 25 s. v-20261127-32 Crocs, −23.5% at 13.0 s: "So how is this clog still on so many feet?" was answered by
+going back to the craze ("At the height of the craze, Crocs sold $847.4M…"). v-20261129-31 BowFlex, −17.3% at 12.4 s: "So how did
+it end up in court?" was answered by a full-frame 10-K page of small type (15 s still) with "$91.5M of orders were still waiting";
+the same device as Marvel's −34.4% (lesson 3). Lipton and Crocs have under 50 views, BowFlex 119.
+Fix: the line after a "So how…?" / "So what…?" question gives the next turn forward in time (what happened next, with its figure),
+on the hook's thing or the turn's own thing; the founding, the first shop and "at the height of" come later or not at all.
+Director: a filing or report is an overlay with its one line large and highlighted over a picture, never the beat's whole frame
+of small type; no more than one archive or black-and-white photo in a row.
+
+## 3. The second beat stays on the thing from frame 1 and adds a surprise (reviewer, 2026-11-25; raised 2026-11-28; repeated 2026-12-02 and 2026-12-05)
+Seen in: repeated again after it was written, in two more Shorts: v-20261201-32 Automat, −27.6% at 5.25 s and another −13.8% at
+9.5 s in the same beat (56 views): beat 2's whole frame was a sepia archive photo of a woman at the wall ("Horn & Hardart's Automats
+fed 800,000 people a day…"), the first of four sepia photos in the first 25 s; v-20261130-33 Novo Nordisk, −20.5% at 5.4 s: "was once
+worth more than $650B", a peak walk-back (also lesson 1). Second and third repeats after the lesson was written (Kodak, 29 Nov, was the first).
+v-20261129-32 Kodak (made 29 Nov, after this lesson), −24.7% at 5.2 s, the biggest drop since the lesson: the picture
+stayed on the Brownie but the line went back a century ("Its fortune started with a little box camera, the Brownie, sold for just
+$1. But the camera was never the business."); stayed 47.3%, 6.5 points under the channel's 53.8% median (100+ views). The ones
+that followed the fix lost less at beat 2: v-20261129-31 BowFlex −11.5% at 5.4 s (the dumbbells with $552.6M), Crocs and Lipton
+under 13%. Before the lesson: every Short with drop points loses the most at its second beat, and the more beat 2 leaves the hook's thing,
 the steeper the fall. v-20261124-32 Marvel, −34.4% at 5.6 s, the channel's worst drop: Captain America left the screen
 for a 1997 10-K page of small type while the line went back in time ("The decade before, Marvel had gone bankrupt").
 v-20261122-33 Tamagotchi, −31.2% at 5.4 s: Bandai's glass head office and a launch date ("Bandai put it on sale in Japan
@@ -21,22 +54,22 @@ launch date, no maker or head office, no "not new / barely sold" walk-back, no "
 main layer is never a document page of small type, a building, a black-and-white or archive photo, or a generic stock
 picture; a document may come in as an overlay on the hook's thing.
 
-## 2. The first frame names the subject (general)
+## 4. The first frame names the subject (general)
 Seen in: channel #1's first month, 55–76% swiped away when the title and first second held the subject back.
 Fix: the title and the first spoken sentence name who or what the video is about.
 
-## 3. Only what is true (general)
+## 5. Only what is true (general)
 Seen in: channel #1, invented examples lost to real, named stories.
 Fix: a true channel tells sourced facts about real, named people or things; a fiction channel says so.
 
-## 4. No reaction shots (general)
+## 6. No reaction shots (general)
 Seen in: channel #1, shots of a character reacting were where viewers left.
 Fix: every picture shows the thing being said.
 
-## 5. The payoff is the most surprising fact (general)
+## 7. The payoff is the most surprising fact (general)
 Fix: hold the most surprising figure or fact for the payoff, and make the last line loop into the first.
 
-## 6. Every picture once, and things arrive with motion (owner, 2026-11-20)
+## 8. Every picture once, and things arrive with motion (owner, 2026-11-20)
 Seen in: v-20261120-07 (Stanley: 6 photos across 17 cuts, the shop shelf 4 times) and v-20261120-08 (Nike: 3
 sneaker photos 5 times); both had no overlay, no document and only plain hard cuts. Owner: "same images are
 being used many times… effects are very less".
@@ -45,18 +78,18 @@ beyond photos (document or headline always, then depth, montage, polaroids, list
 map, products…); an overlay on every other beat (arrow, stamp, date, label, lowerThird; never a red ring, owner 20 Nov); leave `enter`
 out so every layer arrives with a whip, zoom, focus, drop or glitch. Code: `doc_video_problems`.
 
-## 7. Narration is never slow (general)
+## 9. Narration is never slow (general)
 Seen in: the owner's notes on How Tech Works (Shorts), Disaster Desk (long) and Rise & Fall: "increase the pace".
 Fix: no channel's narrator speaks under about 164 words a minute in a Short or 189 in a long video (generator/pack.py MIN_SPEED enforces it).
 
-## 8. Show what happens, not only the count (general)
+## 10. Show what happens, not only the count (general)
 Seen in: Disaster Desk's Hyatt long video, 22 Nov: "only showing death counts is not enough. Make that scenes."
 Fix: when a line says what happened to people or things, the beat shows it happening in the place (the crowd under the walkway, the cars on the bridge), never gory (director.md).
 
-## 9. A named place, company or person shows its real mark (general)
+## 11. A named place, company or person shows its real mark (general)
 Seen in: Geography's Russia Short, 23 Nov: "Where is the flag of Russia??" (its area grew in plain red); earlier notes on the first finance channel's Shorts.
 Fix: a country on the map shows its flag (the code check fails a map video whose named country never gets one), a company its logo, a person their photo head.
 
-## 10. A long video's first sentence states the stakes (general)
+## 12. A long video's first sentence states the stakes (general)
 Seen in: Disaster Desk's Hyatt long video, 22 Nov: the hook was "good only for people who want to see the full video".
 Fix: the first sentence says the small cause and how big it got, in plain words (agents/studio.md); the title stays free of it.

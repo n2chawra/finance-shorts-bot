@@ -1,0 +1,917 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 52917,
+ "story": "how_it_works",
+ "shape": "the-sinking-well",
+ "currency": "INR",
+ "style": {
+  "palette": "mint",
+  "genre": "acoustic",
+  "key": "A",
+  "bpm": 96,
+  "look": {
+   "stage": "field",
+   "header": "strip",
+   "holder": "sign",
+   "entrance": "draw"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "question",
+ "cta": "Train or tunnel: which one should we cut open next?",
+ "feed_id": "2026-12-07-narmada-well-foundation",
+ "facts": [
+  {
+   "label": "Depth of the deepest well foundation in the Narmada river, well cap top to founding level, metres",
+   "value": 77.11,
+   "unit": "count",
+   "as_of": "2024-08-23",
+   "source": "NHSRCL",
+   "url": "https://nhsrcl.in/en/media/press-release/bridge-over-narmada-river-gujarat-making-swift-progress-mumbai-ahmedabad-bullet"
+  },
+  {
+   "label": "Number of well foundations of the Narmada river bridge",
+   "value": 25,
+   "unit": "count",
+   "as_of": "2024-08-23",
+   "source": "NHSRCL",
+   "url": "https://nhsrcl.in/en/media/press-release/bridge-over-narmada-river-gujarat-making-swift-progress-mumbai-ahmedabad-bullet"
+  },
+  {
+   "label": "Diameter of each well foundation, metres",
+   "value": 10,
+   "unit": "count",
+   "as_of": "2024-08-23",
+   "source": "NHSRCL",
+   "url": "https://nhsrcl.in/en/media/press-release/bridge-over-narmada-river-gujarat-making-swift-progress-mumbai-ahmedabad-bullet"
+  },
+  {
+   "label": "Depth of the other well foundations in the river, about, metres",
+   "value": 60,
+   "unit": "count",
+   "as_of": "2024-08-23",
+   "source": "NHSRCL",
+   "url": "https://nhsrcl.in/en/media/press-release/bridge-over-narmada-river-gujarat-making-swift-progress-mumbai-ahmedabad-bullet"
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "depth",
+  "sec": 5.1,
+  "words": "Sinks on *purpose*?",
+  "tag": "Narmada Bridge",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "yjWYgiy8RsM",
+    "views": 3558040,
+    "what": "the pillar under the river in 3D, the hidden part lit"
+   }
+  ],
+  "pattern": "the reference sells the hidden pillar in 3D; ours shows the bridge's well cut open deep under the river with Qutub Minar standing beside it to scale, three words over the sky"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "नर्मदा में डूबता ये खंभा, कोई गलती नहीं है।",
+   "events": {
+    "नर्मदा": {
+     "word": "नर्मदा"
+    },
+    "डूबता": {
+     "word": "डूबता"
+    },
+    "गलती": {
+     "word": "गलती"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "the brown Narmada river at dawn, beside a huge hollow concrete ring standing out of the water, a crane barge moored next to it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "डूबता",
+      "size": "close"
+     },
+     {
+      "at": "गलती",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "नर्मदा",
+      "what": "the ring is already lurching down into the river with a ring of muddy water bursting up round it, two workers on its rim holding the rail"
+     },
+     {
+      "at": "डूबता",
+      "what": "a second jolt: the ring drops again, a gush of brown water and foam spreads, the crane's grab swings up out of it"
+     },
+     {
+      "at": "गलती",
+      "what": "the camera pulls back: a long row of finished bridge piers marches across the river into the haze behind the ring"
+     }
+    ],
+    "things": [
+     "hollow concrete well ring",
+     "crane barge with a grab",
+     "two workers on the rim",
+     "muddy gush",
+     "row of bridge piers in the haze"
+    ]
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "rush",
+     "at": "नर्मदा"
+    },
+    {
+     "kind": "thud",
+     "at": "डूबता"
+    }
+   ]
+  },
+  {
+   "id": "ask",
+   "role": "promise",
+   "say": "बुलेट ट्रेन का पुल, ऐसे खोखले कुओं पर क्यों खड़ा है?",
+   "events": {
+    "बुलेट": {
+     "word": "बुलेट"
+    },
+    "पुल": {
+     "word": "पुल"
+    },
+    "खोखले": {
+     "word": "खोखले"
+    },
+    "कुओं": {
+     "word": "कुओं"
+    },
+    "खड़ा": {
+     "word": "खड़ा"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Ask",
+    "place": "over the Narmada along the half-built bullet train bridge, from the finished spans to the open wells",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "खोखले",
+      "size": "close"
+     },
+     {
+      "at": "कुओं",
+      "size": "medium"
+     },
+     {
+      "at": "खड़ा",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "बुलेट",
+      "what": "a pale see-through future bullet train (the line is not open yet) glides across the finished spans at the far end of the bridge"
+     },
+     {
+      "at": "पुल",
+      "what": "the camera flows along the row of piers toward the open wells still in the water"
+     },
+     {
+      "at": "खोखले",
+      "what": "the camera cranes over the ring's rim and looks straight down into it: a hollow shaft of water, the grab's cable going down into it"
+     },
+     {
+      "at": "कुओं",
+      "what": "the camera lifts: three more open wells stand in a line across the river, each with its crane"
+     },
+     {
+      "at": "खड़ा",
+      "what": "a finished pier stands on a capped well, the camera settling on it"
+     }
+    ],
+    "things": [
+     "pale future bullet train",
+     "box girder spans",
+     "bridge piers",
+     "open hollow wells",
+     "crane barges"
+    ],
+    "shows": "the camera looks into an open well and sees it is hollow, then along the line of wells to a finished pier standing on one"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "बुलेट"
+    }
+   ]
+  },
+  {
+   "id": "scour",
+   "role": "build",
+   "say": "तल पर रेत है, बाढ़ में खंभे के नीचे की रेत बह जाती है।",
+   "events": {
+    "तल": {
+     "word": "तल"
+    },
+    "रेत": {
+     "word": "रेत"
+    },
+    "बाढ़": {
+     "word": "बाढ़"
+    },
+    "खंभे": {
+     "word": "खंभे"
+    },
+    "बह": {
+     "word": "बह"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Scour",
+    "place": "a cut-away side section of the riverbed under the water: brown water above, deep sand below, a plain pillar standing on a shallow footing on the sand",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "बाढ़",
+      "size": "medium"
+     },
+     {
+      "at": "खंभे",
+      "size": "close"
+     },
+     {
+      "at": "बह",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "तल",
+      "what": "the section opens: the river's water above, a deep bed of sand below with grains glinting"
+     },
+     {
+      "at": "रेत",
+      "what": "sand ripples shift along the bed"
+     },
+     {
+      "at": "बाढ़",
+      "what": "the flood comes: the water turns fast and dark, streaks race across, the water rises"
+     },
+     {
+      "at": "खंभे",
+      "what": "close on the footing of the plain pillar on the sand, sand grains tumbling past it"
+     },
+     {
+      "at": "बह",
+      "what": "the sand around the footing washes out into a hole, the pillar tips over and glows red"
+     }
+    ],
+    "things": [
+     "riverbed section",
+     "sand layer",
+     "flood current",
+     "plain pillar on a shallow footing",
+     "scour hole"
+    ],
+    "shows": "the fast flood current lifts the sand from around the pillar's footing and carries it away, the hole grows under it and the pillar tips over",
+    "studied": "problem-highlighting-animation"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "rush",
+     "at": "बाढ़"
+    }
+   ]
+  },
+  {
+   "id": "ring",
+   "role": "build",
+   "say": "इसलिए नदी में {fact3} मीटर चौड़ा, खोखला कुआँ ढाला जाता है।",
+   "events": {
+    "इसलिए": {
+     "word": "इसलिए"
+    },
+    "नदी": {
+     "word": "नदी"
+    },
+    "चौड़ा": {
+     "word": "चौड़ा"
+    },
+    "खोखला": {
+     "word": "खोखला"
+    },
+    "ढाला": {
+     "word": "ढाला"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Ring",
+    "place": "a sand island built in the Narmada at noon, workers and steel formwork round the first ring of a well",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "चौड़ा",
+      "size": "medium"
+     },
+     {
+      "at": "खोखला",
+      "size": "close"
+     },
+     {
+      "at": "ढाला",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "इसलिए",
+      "what": "cut to a sand island in the river: a sharp steel cutting edge ring lies on it, workers around"
+     },
+     {
+      "at": "नदी",
+      "what": "the camera circles the island, the river flowing past"
+     },
+     {
+      "at": "चौड़ा",
+      "what": "a measuring tape line runs across the ring's top and the width paints on the concrete beside it"
+     },
+     {
+      "at": "खोखला",
+      "what": "the camera looks down the open middle of the ring: hollow, sand at the bottom"
+     },
+     {
+      "at": "ढाला",
+      "what": "concrete pours from a bucket into the formwork, the wall rising grey round the whole ring"
+     }
+    ],
+    "things": [
+     "sand island",
+     "steel cutting edge",
+     "well ring formwork",
+     "concrete bucket",
+     "width painted on the ring",
+     "workers"
+    ],
+    "shows": "concrete pours into the circular formwork on the steel cutting edge and the ring's wall rises, its width painted on it",
+    "fig": {
+     "dia": "{fact3}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "squelch",
+     "at": "ढाला"
+    }
+   ]
+  },
+  {
+   "id": "grab",
+   "role": "build",
+   "say": "फिर अंदर से एक ग्रैब, नीचे की रेत खोदकर बाहर निकालता है।",
+   "events": {
+    "फिर": {
+     "word": "फिर"
+    },
+    "अंदर": {
+     "word": "अंदर"
+    },
+    "ग्रैब": {
+     "word": "ग्रैब"
+    },
+    "खोदकर": {
+     "word": "खोदकर"
+    },
+    "बाहर": {
+     "word": "बाहर"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Grab",
+    "place": "a cut-away section through the well and the riverbed: the hollow inside of the well full of water, sand at its bottom, the crane's grab on its cable",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "ग्रैब",
+      "size": "close"
+     },
+     {
+      "at": "खोदकर",
+      "size": "close"
+     },
+     {
+      "at": "बाहर",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "फिर",
+      "what": "cut to the section: the well cut in half, red cut faces, water inside, sand at the bottom"
+     },
+     {
+      "at": "अंदर",
+      "what": "the open grab drops down the middle of the well through the water"
+     },
+     {
+      "at": "ग्रैब",
+      "what": "the grab's two jaws hit the sand at the bottom"
+     },
+     {
+      "at": "खोदकर",
+      "what": "the jaws close and bite a load of sand, a crater left behind"
+     },
+     {
+      "at": "बाहर",
+      "what": "the grab rises out of the top and swings over to dump the sand onto the barge"
+     }
+    ],
+    "things": [
+     "well cut in half",
+     "clamshell grab",
+     "cable",
+     "sand at the bottom",
+     "barge heap"
+    ],
+    "shows": "the open grab drops inside the well, its jaws close on the sand at the bottom, and it lifts the sand up and out onto the barge",
+    "studied": "internal-cutaway-reveal"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "clatter",
+     "at": "ग्रैब"
+    }
+   ]
+  },
+  {
+   "id": "sink",
+   "role": "build",
+   "say": "नीचे की रेत हटी, तो कुआँ अपने ही वज़न से नीचे सरकता है।",
+   "events": {
+    "रेत": {
+     "word": "रेत"
+    },
+    "हटी": {
+     "word": "हटी"
+    },
+    "वज़न": {
+     "word": "वज़न"
+    },
+    "सरकता": {
+     "word": "सरकता"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Sink",
+    "place": "the same section, close on the well's sharp cutting edge resting on the sand",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "वज़न",
+      "size": "close"
+     },
+     {
+      "at": "सरकता",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "रेत",
+      "what": "the grab bites the last sand from the middle, leaving the edge on a thin rim"
+     },
+     {
+      "at": "हटी",
+      "what": "the rim of sand under the cutting edge crumbles away"
+     },
+     {
+      "at": "वज़न",
+      "what": "red weight beads stream down through the concrete wall onto the edge"
+     },
+     {
+      "at": "सरकता",
+      "what": "the whole well slides down a step, the sharp edge cutting into the sand, muddy water puffing up"
+     }
+    ],
+    "things": [
+     "cutting edge",
+     "sand under the edge",
+     "the well's heavy wall",
+     "weight beads",
+     "muddy puff"
+    ],
+    "shows": "once the sand under the sharp edge is gone, the weight of the concrete wall pushes the whole well down into the sand",
+    "studied": "particle-stress-visualization"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "सरकता"
+    }
+   ]
+  },
+  {
+   "id": "lift",
+   "role": "build",
+   "say": "ऊपर नया हिस्सा ढलता है, और कुआँ फिर धँसता है।",
+   "events": {
+    "ऊपर": {
+     "word": "ऊपर"
+    },
+    "नया": {
+     "word": "नया"
+    },
+    "ढलता": {
+     "word": "ढलता"
+    },
+    "फिर": {
+     "word": "फिर"
+    },
+    "धँसता": {
+     "word": "धँसता"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Lift",
+    "place": "the whole section from above the river down to deep in the sand: the well, the water, the sand layers",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "नया",
+      "size": "medium"
+     },
+     {
+      "at": "धँसता",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ऊपर",
+      "what": "the camera rises up the section to the top of the well, just above the water"
+     },
+     {
+      "at": "नया",
+      "what": "a new ring of formwork stands on top"
+     },
+     {
+      "at": "ढलता",
+      "what": "concrete fills it and the well grows taller"
+     },
+     {
+      "at": "फिर",
+      "what": "the grab drops in again"
+     },
+     {
+      "at": "धँसता",
+      "what": "the taller well sinks again, the lifts stacking down into the sand"
+     }
+    ],
+    "things": [
+     "new lift of formwork",
+     "the well's stacked lifts",
+     "grab",
+     "river surface",
+     "sand layers"
+    ],
+    "shows": "a new ring is cast on top of the well, it grows taller, the grab digs again and the heavier well sinks down another step"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "धँसता"
+    }
+   ]
+  },
+  {
+   "id": "tilt",
+   "role": "turn",
+   "say": "और अगर ये झुकने लगे? तो जैक दबाकर इसे सीधा करते हैं।",
+   "events": {
+    "अगर": {
+     "word": "अगर"
+    },
+    "झुकने": {
+     "word": "झुकने"
+    },
+    "जैक": {
+     "word": "जैक"
+    },
+    "दबाकर": {
+     "word": "दबाकर"
+    },
+    "सीधा": {
+     "word": "सीधा"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Tilt",
+    "place": "on the river beside the well's top at evening, a steel frame of hydraulic jacks on its rim tied down with cables",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "झुकने",
+      "size": "wide"
+     },
+     {
+      "at": "जैक",
+      "size": "close"
+     },
+     {
+      "at": "सीधा",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "अगर",
+      "what": "cut back above the water to the well's top"
+     },
+     {
+      "at": "झुकने",
+      "what": "the well leans to one side, a level line on the rim turning red"
+     },
+     {
+      "at": "जैक",
+      "what": "close: steel jacks on the high side's rim, tied by cables to anchors"
+     },
+     {
+      "at": "दबाकर",
+      "what": "the jacks' rams push down, the cables pull taut"
+     },
+     {
+      "at": "सीधा",
+      "what": "the well swings upright again, the level line turns green"
+     }
+    ],
+    "things": [
+     "tilting well",
+     "hydraulic jacks",
+     "steel cables to anchors",
+     "level line on the rim",
+     "workers"
+    ],
+    "shows": "the jacks on the high side press the rim down and the cables pull it back until the leaning well stands straight"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "creak",
+     "at": "झुकने"
+    },
+    {
+     "kind": "thud",
+     "at": "सीधा"
+    }
+   ]
+  },
+  {
+   "id": "plug",
+   "role": "build",
+   "say": "पक्की ज़मीन पर पहुँचकर, नीचे कंक्रीट का प्लग, ऊपर ढक्कन लगता है।",
+   "events": {
+    "पक्की": {
+     "word": "पक्की"
+    },
+    "ज़मीन": {
+     "word": "ज़मीन"
+    },
+    "प्लग": {
+     "word": "प्लग"
+    },
+    "ऊपर": {
+     "word": "ऊपर"
+    },
+    "ढक्कन": {
+     "word": "ढक्कन"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Plug",
+    "place": "the section deep down where the sand ends on hard grey ground, the well's cutting edge arriving on it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "प्लग",
+      "size": "close"
+     },
+     {
+      "at": "ढक्कन",
+      "size": "wide"
+     },
+     {
+      "sec": 1.6,
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पक्की",
+      "what": "the well's edge reaches the dark hard layer under the sand and stops"
+     },
+     {
+      "at": "ज़मीन",
+      "what": "the hard ground's face glints as the edge settles on it"
+     },
+     {
+      "at": "प्लग",
+      "what": "concrete pours down a pipe into the bottom and fills it, a solid grey plug"
+     },
+     {
+      "at": "ऊपर",
+      "what": "the camera rises up the shaft to the top of the well"
+     },
+     {
+      "at": "ढक्कन",
+      "what": "a thick concrete cap slides over the top and the pier begins to rise on it"
+     }
+    ],
+    "things": [
+     "hard ground layer",
+     "tremie pipe",
+     "concrete plug",
+     "well cap",
+     "pier"
+    ],
+    "shows": "at the hard layer, concrete pours down a pipe and fills the well's bottom as a plug, then a cap closes the top and the pier rises on it"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "squelch",
+     "at": "प्लग"
+    },
+    {
+     "kind": "thud",
+     "at": "ढक्कन"
+    }
+   ]
+  },
+  {
+   "id": "depth",
+   "role": "payoff",
+   "say": "सबसे गहरा कुआँ {fact1} मीटर नीचे है, क़ुतुब मीनार जितना।",
+   "events": {
+    "सबसे": {
+     "word": "सबसे"
+    },
+    "गहरा": {
+     "word": "गहरा"
+    },
+    "मीटर": {
+     "word": "मीटर"
+    },
+    "नीचे": {
+     "word": "नीचे"
+    },
+    "क़ुतुब": {
+     "word": "क़ुतुब"
+    },
+    "मीनार": {
+     "word": "मीनार"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Depth",
+    "place": "the whole river and riverbed in section, from the bridge down to the bottom of the deepest well, a Qutub Minar standing beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "गहरा",
+      "size": "medium"
+     },
+     {
+      "at": "क़ुतुब",
+      "size": "wide"
+     },
+     {
+      "at": "मीनार",
+      "size": "medium"
+     },
+     {
+      "sec": 1.65,
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "सबसे",
+      "what": "the camera pulls far back: the pier and girder above, the river, and the finished well going down and down"
+     },
+     {
+      "at": "गहरा",
+      "what": "a yellow depth staff starts running down the well's side from the top of its cap"
+     },
+     {
+      "at": "मीटर",
+      "what": "the staff reaches deep and a striped board beside the well paints the figure"
+     },
+     {
+      "at": "नीचे",
+      "what": "the camera rides down the staff to the bottom of the well"
+     },
+     {
+      "at": "क़ुतुब",
+      "what": "a red sandstone Qutub Minar rises beside the well from its founding level up to the top of its cap"
+     },
+     {
+      "at": "मीनार",
+      "what": "the camera rises up past the tower's balconies to the river's surface, where the next ring is lurching down (the first frame)"
+     }
+    ],
+    "things": [
+     "deepest well",
+     "depth marker",
+     "Qutub Minar",
+     "pier and girder",
+     "pale future bullet train",
+     "the next ring sinking"
+    ],
+    "fig": {
+     "depth": "{fact1}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "गहरा"
+    },
+    {
+     "kind": "swell",
+     "at": "क़ुतुब"
+    }
+   ]
+  }
+ ],
+ "narrator": "hm_omega"
+}

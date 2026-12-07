@@ -67,13 +67,21 @@ Natural Earth country outlines (public domain, `world-atlas`) drawn in the house
 | Piece | What it draws |
 |---|---|
 | `WorldMap` | the map: `fit` (country names to frame) or `center` + `scale`; `kind` "world" (Natural Earth projection) or "flat" (Mercator, a region); `colors` ({ Chile: { fill, k } }, `k` fades a recolour in on a word; `draw` outlines it, `paint` brushes the colour in, `lift` raises it; `trace` (0 → 1) runs a bright line with a glowing head round its border until it closes, `traceColor` sets it; `flag: "<name>"` puts the whole flag, true to its 3:2 shape, inside the country as big as fits, over its colour, kept in frame; a flag the table lacks: just `fill`); `hide` (a disputed region a video can't show); `lon0` the central meridian (a map centred across the date line keeps Russia and Alaska whole; v-20261127-12) |
-| `FlagArt` (`flags.tsx`) | a country's flag in a box (Liechtenstein, Uzbekistan, Kazakhstan, Kyrgyzstan, Tajikistan and Mongolia added for v-20261129-11, Laos and Cambodia for v-20261129-12, Slovenia for v-20261129-13, South Africa and Lesotho added for v-20261124-11, Panama for v-20261124-12, Ethiopia, Somalia, Kenya and Tanzania for v-20261125-12, Nepal, Bhutan and Myanmar for v-20261125-62) (`name`, `x`, `y`, `w`, `h`): stripes, crosses, discs, stars, simplified; `cover` fills a country's box at 3:2; `hasFlag(name)`, `FLAG_NAMES` (a planted flag, a sign; `FlagSheet` in Root shows them all) |
+| `FlagArt` (`flags.tsx`) | a country's flag in a box (Kiribati added for v-20261203-12, Papua New Guinea and Morocco added for v-20261202-12, Kuwait added for v-20261201-11, Libya and Algeria for v-20261203-14, Liechtenstein, Uzbekistan, Kazakhstan, Kyrgyzstan, Tajikistan and Mongolia added for v-20261129-11, Laos and Cambodia for v-20261129-12, Slovenia for v-20261129-13, South Africa and Lesotho added for v-20261124-11, Panama for v-20261124-12, Ethiopia, Somalia, Kenya and Tanzania for v-20261125-12, Nepal, Bhutan and Myanmar for v-20261125-62) (`name`, `x`, `y`, `w`, `h`): stripes, crosses, discs, stars, simplified; `cover` fills a country's box at 3:2; `hasFlag(name)`, `FLAG_NAMES` (a planted flag, a sign; `FlagSheet` in Root shows them all) |
+| `WorldMap kind="arctic"` | the north-pole twin of `kind="polar"`: azimuthal equal-area looking down on the North Pole, `lon0` pointing down; Canada and Europe on one true-area map (v-20261207-12; the `European Union` flag was added for it too) |
 | `MapLabel` | a place name at [lon, lat] with an ink halo |
 | `MapPin` | a pin that drops onto [lon, lat] |
 | `MapRoute` | a great-circle route through stops, drawn as `k` goes 0 → 1; `mover` rides its tip (a ship, a plane) |
 | `Lift` | a country's own shape laid over another place at true scale (Chile over India), sliding as `k` goes 0 → 1; `flag` (+ `flagK`) fills it with its whole flag clipped to its outline, `sx` stretches it east-west to match the map's projection (on `IndiaMap`, equirectangular: `1 / cos(lat)`) (v-20261126-62) |
+| `Slide` | a country turned over the globe so its middle runs from home to `to` as `k` goes 0 → 1, redrawn by the map's own projection at every step: on a Mercator map (`kind="flat"`) it shrinks or swells with latitude and lands at its true size (Greenland dragged to the equator); `ghost` leaves its home outline dashed, `flag`, `label`, `opacity` (v-20261204-11) |
+| `Graticule` | the map's meridians and parallels every `step` degrees, drawn on with `k`; `equator` draws the equator thick in `equatorColor`; `stretch` tints each band by how much the projection stretches it (1 / cos lat), the Mercator stretch made visible (v-20261204-11) |
+| `Drift`, `countriesIn`, `driftPoint` | a plate: several countries turned together over the globe by one shared rotation (`from` → `to` along a great circle as `k` goes 0 → 1), keeping their places on the plate, with shadow, ink coast and an optional glowing `edge`; hide the same names on the `WorldMap`. `countriesIn(lon, lat)` lists the countries whose middle lies in a box, for a plate's names; `driftPoint(p, from, to, k)` is where a point riding the plate ends up (a pin that moves with it) (v-20261204-12) |
+| `REGIONS`, `region(name)` | a region Natural Earth keeps inside a country, cut out by where its polygons lie ("Alaska"); works wherever a country name does (`colors`, `only`, `Lift`, `Slide`) and is drawn over its whole country (v-20261206-11) |
 | `useAt()` | [lon, lat] → [x, y] on the current map, to stand a character or a sign on a place |
 | `MapWater` (`water.tsx`) | water that moves (owner, 2026-11-25): a sea, flood or lake spreading over `area` ([lon, lat] ring) or a country `name` from `from` as `k` goes 0 → 1: a wavy front with a rolling foam line and spray, a shallow band, ripples drifting on deep water, waves lapping the new shore once full; pass `t` (`m.t`). Works inside `WorldMap` and `IndiaMap` |
+| `TexturedTerritory` (`texture.tsx`) | a country or region when it is first named (study rule `textured-country-fill`): a semi-transparent coloured `pattern` ("hatch", "dots", "cross") inside its border over a faint tint, a glowing perimeter that draws round from frame `at` over `dur` and pulses once as it closes, then breathes; `hit` pulses again, `out` fades; `name` (inside the map; `detail` as the map's) or a path `d` |
+| `MapWhip`, `whip()` (`whip.tsx`) | the whip between distant places (study rule `map-whip-transition`): around frame `at` a high-speed horizontal pan blur, speed streaks and a quick ~15% zoom out and back in; `children` may be `(k, z) => …` to drive the camera with the whip's eased `k` (`zoomOn="map"` on a vintage map: multiply the map's `scale` by `z`); `cut` slides the old place out and the new one in |
+| `MapMaker`, `Quill`, `sheetGrid`, `nibAt`, `reach` (`mapmaker.tsx`) | a map maker at work (owner, 2026-12-04, on v-20261204-11's crude sheet and triangle quill): a parchment sheet drops in rolled on frame `at` and unrolls from a travelling roll (shadow, ink border, settle), then a feather `Quill` inks each of `lines` (`d` or `pts`, each its own `at`/`dur`, so each lands on a word), the nib riding the stroke with an ink blot, lifting and gliding between lines; `sheetGrid` makes a timed grid; `children(nib)` draws a hand under the quill: `<Char armR={reach(x, y, s, nib.grip)} />`; `out` rolls it up |
 
 Country names are Natural Earth's ("Chile", "Gambia", "Bosnia and Herz."). Borders are as controlled; a
 video about a disputed border follows that country's official map or uses `hide`. `MapSheet` (Root) is a
@@ -125,3 +133,47 @@ On `WorldMap kind="polar"` (azimuthal equal-area looking down on the South Pole;
 | `Station` | a research station hut on stilts with a dish and a blinking lamp, popping in with `k` |
 
 Flags added for it: New Zealand, Soviet Union (a 1959 signer).
+
+## Nature and weather (`nature.tsx`, owner 2026-11-30)
+
+A bird, a plant, a storm or a breaking wave is never a single stroke, a green ball or grey balls (owner, on
+v-20261130-12: "it looks very basic"). Use `Seabird` / `Flock` (flap, glide, `land` 0..1 folds the wings and drops
+the legs), `Sprout` (grows on `k`, leaves unfurl, optional `flower`), `Tuft` (grass), `StormCloud` (`rain`, `bolt`),
+`Rain` (or `snow`), `Breaker` (`crash` 0..1: swell, curl, crash with spray and foam) and `Debris` (chunks off a
+cliff, splashing). `NatureSheet` in `Root.tsx` shows them all for stills.
+
+## Every thing has a whole life (owner, 2026-12-04)
+
+"Some moments are animated fantastically but other are not." Every piece of the kit now enters with weight, acts on
+its word, idles and leaves, by default, in every video old and new (`life.tsx`):
+
+- `Stage` provides the story clock (`useClock()`), and `m.pop()` records each spring's age, so a plain
+  `k={m.pop(f)}` already lands with a squash, a ring and a settle.
+- Optional on the kit's pieces (`MapPin`, `MapLabel`, `Tag`, `Display`, and the new ones below): `hit={m.at("word")}`
+  (a punch, a hop, a ring on the spoken word), `out={m.at("word")}` (an anticipation dip, then away), `idle`.
+- `<Alive x y k hit out idle seed ring shadow>` gives the same life to your own shapes (x, y = where it rests).
+- New pieces: `Stamp` (slams, squashes, shakes, dust), `Ring` (a pen-stroke circle that overshoots its start, then
+  breathes), `FlowArrow` (grows, then chevrons flow along it; lunges on `hit`), `Sign` (drops, thuds, rocks on its
+  post), `Ticker` (Display's layout; digits roll like an odometer from `from` to `value` at `at`). `FlagArt` waves and
+  unfurls (`k`); `MapRoute` has a glowing head.
+- `life(t, fps, {k, enter, hit, out, idle, seed})` returns the numbers (scale, squash, dy, rot, opacity, ring, shake)
+  for anything else.
+
+## The line's event is the picture (moments.tsx)
+
+A map line that says what happens to land or sea draws that event: `Join`, `Collide`, `Squeeze`, `Rift`, `Flood`,
+`Enclose`, `DropOn`, `RouteBreak` (`moments.tsx`, `momentsMore.tsx`, geometry in `momentsGeo.ts`). `MOMENT_VERBS`
+lists the spoken stems each serves; `renderer/life.py` reads it, and `generator.run lint` fails a new map beat whose
+line says one of them but draws a stand-in (a glow, a recolour, a label, a circle, a stamp). A piece you add to the
+kit gets the same life: an entrance with weight, a reaction on `hit`, idle life, an exit on `out`.
+
+## `space.tsx` (spacecraft, 2026-12-07, v-20261207-11)
+
+| Piece | What it draws |
+|---|---|
+| `Spacecraft` | a cargo capsule (cone, heat shield, panel stub) nose along `angle`; `burn` 0..1 grows a flickering plasma trail (`trail` lengths) |
+| `SpaceStation` | the space station from above: truss, four pairs of solar wings that glint, modules; `heat` 0..1 reddens it with a re-entry trail; `crew` two waving figures |
+| `Wreck` | a sunken `capsule`, `module` or `panel` on the sea floor, tinted by `depth`, settling in as `k` goes 0 → 1 |
+| `Bubbles` | bubbles rising from a point on the story clock |
+| `Splash` | a splash crown and foam rings as `p` goes 0 → 1 |
+| `Submarine` | a small submarine surfacing (`k`), its hatch opening (`hatch`) |

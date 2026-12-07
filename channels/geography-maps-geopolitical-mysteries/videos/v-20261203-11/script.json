@@ -1,0 +1,1233 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 38217,
+  "story": "why_shaped",
+  "shape": "the-assembly",
+  "currency": "USD",
+  "style": {
+    "palette": "forest",
+    "genre": "explorer",
+    "key": "D",
+    "bpm": 76,
+    "look": {
+      "stage": "field",
+      "header": "chalk",
+      "holder": "sign",
+      "entrance": "stamp"
+    }
+  },
+  "arms": {
+    "length": "60-80",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "27"
+  },
+  "hook_style": "question",
+  "cta": "The wedding or the war: which one really made Spain? Comment",
+  "feed_id": "2026-11-28-how-spain-became-one",
+  "facts": [
+    {
+      "label": "Year Isabella of Castile married Ferdinand of Aragon",
+      "value": 1469,
+      "unit": "year",
+      "as_of": "1469-10-19",
+      "source": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Catholic_Monarchs_of_Spain",
+      "fixed": true
+    },
+    {
+      "label": "Year the Granada War ended",
+      "value": 1492,
+      "unit": "year",
+      "as_of": "1492-01-02",
+      "source": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Catholic_Monarchs_of_Spain",
+      "fixed": true
+    },
+    {
+      "label": "Year the conquest of Iberian Navarre began",
+      "value": 1512,
+      "unit": "year",
+      "as_of": "1512-07-01",
+      "source": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Spanish_conquest_of_Iberian_Navarre",
+      "fixed": true
+    },
+    {
+      "label": "First year of the Nueva Planta decrees",
+      "value": 1707,
+      "unit": "year",
+      "as_of": "1707-06-29",
+      "source": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Catholic_Monarchs_of_Spain",
+      "fixed": true
+    }
+  ],
+  "maths": [],
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "directed",
+      "role": "hook",
+      "speaker": "narrator",
+      "say": "How did two kingdoms become one Spain?",
+      "events": {
+        "how": {
+          "word": "How"
+        },
+        "two": {
+          "word": "two"
+        },
+        "kingdoms": {
+          "word": "kingdoms"
+        },
+        "one": {
+          "word": "one"
+        },
+        "spain": {
+          "word": "Spain"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Hook",
+        "place": "on the map: the whole of Iberia, Spain in its flag, cracking down the middle into two kingdoms",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "kingdoms",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "how",
+            "what": "Spain's border traces round, its flag filling it"
+          },
+          {
+            "at": "two",
+            "what": "a crack runs down Spain from the Pyrenees to the south coast"
+          },
+          {
+            "at": "kingdoms",
+            "what": "the two halves split apart, a crown popping over each"
+          },
+          {
+            "at": "one",
+            "what": "the halves pull back together a little"
+          },
+          {
+            "at": "spain",
+            "what": "SPAIN writes across the map"
+          }
+        ],
+        "things": [
+          "spanish flag",
+          "iberia",
+          "crack",
+          "two crowns",
+          "portugal"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "thud",
+          "at": "two"
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "scene": "directed",
+      "role": "promise",
+      "speaker": "narrator",
+      "say": "Castile held the big middle of Spain, and Aragon held the east coast and islands.",
+      "events": {
+        "castile": {
+          "word": "Castile"
+        },
+        "middle": {
+          "word": "middle"
+        },
+        "spain": {
+          "word": "Spain"
+        },
+        "aragon": {
+          "word": "Aragon"
+        },
+        "east": {
+          "word": "east"
+        },
+        "islands": {
+          "word": "islands"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Split",
+        "place": "on the map: the same Iberia, Castile's red over the middle and Aragon's gold over the east coast",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "aragon",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "castile",
+            "what": "Castile's red paints across the middle and its border traces"
+          },
+          {
+            "at": "middle",
+            "what": "CASTILE writes across the middle, a castle stands on it"
+          },
+          {
+            "at": "spain",
+            "what": "the red glows from coast to coast"
+          },
+          {
+            "at": "aragon",
+            "what": "Aragon's gold paints the east coast at once, ARAGON writes on"
+          },
+          {
+            "at": "east",
+            "what": "Aragon's border traces down the coast"
+          },
+          {
+            "at": "islands",
+            "what": "the Balearic islands light gold one after another"
+          }
+        ],
+        "things": [
+          "castile",
+          "aragon",
+          "castle",
+          "balearic islands",
+          "old border"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "pin",
+          "at": "aragon"
+        }
+      ]
+    },
+    {
+      "id": "wedding",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Then, in {fact1}, two teenagers married: Isabella, heir to Castile, and Ferdinand, heir to Aragon, the kingdom next door.",
+      "events": {
+        "then": {
+          "word": "Then"
+        },
+        "teenagers": {
+          "word": "teenagers"
+        },
+        "married": {
+          "word": "married"
+        },
+        "isabella": {
+          "word": "Isabella"
+        },
+        "castile": {
+          "word": "Castile"
+        },
+        "ferdinand": {
+          "word": "Ferdinand"
+        },
+        "aragon": {
+          "word": "Aragon"
+        },
+        "door": {
+          "word": "door"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Wedding",
+        "place": "on the map: Valladolid in Castile, close to the old border, where the two meet",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "sec": 1.3,
+            "size": "medium"
+          },
+          {
+            "at": "married",
+            "size": "close"
+          },
+          {
+            "at": "aragon",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "then",
+            "what": "the year sign drops in"
+          },
+          {
+            "at": "teenagers",
+            "what": "two gold rings drop in over Valladolid"
+          },
+          {
+            "at": "married",
+            "what": "the rings close together and glow"
+          },
+          {
+            "at": "isabella",
+            "what": "Isabella steps onto Castile's side, ISABELLA writes under her"
+          },
+          {
+            "at": "castile",
+            "what": "Castile's red glows behind her"
+          },
+          {
+            "at": "ferdinand",
+            "what": "Ferdinand walks across the border from Aragon, FERDINAND writes under him"
+          },
+          {
+            "at": "aragon",
+            "what": "Aragon's gold glows behind him"
+          },
+          {
+            "at": "door",
+            "what": "they join hands across the border"
+          }
+        ],
+        "things": [
+          "year sign",
+          "isabella",
+          "ferdinand",
+          "wedding rings",
+          "valladolid"
+        ],
+        "fig": {
+          "year": "{fact1}"
+        }
+      },
+      "sfx": [
+        {
+          "kind": "chime",
+          "at": "married"
+        }
+      ]
+    },
+    {
+      "id": "line",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "But the wedding didn't join the kingdoms. Each kept its own crown, and the line between Castile and Aragon stayed on the map.",
+      "events": {
+        "but": {
+          "word": "But"
+        },
+        "wedding": {
+          "word": "wedding"
+        },
+        "join": {
+          "word": "join"
+        },
+        "kept": {
+          "word": "kept"
+        },
+        "crown": {
+          "word": "crown"
+        },
+        "line": {
+          "word": "line"
+        },
+        "castile": {
+          "word": "Castile"
+        },
+        "aragon": {
+          "word": "Aragon"
+        },
+        "stayed": {
+          "word": "stayed"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Line",
+        "place": "on the map: the old border between Castile and Aragon, drawn the length of Spain",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "line",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "but",
+            "what": "the two halves sit side by side"
+          },
+          {
+            "at": "wedding",
+            "what": "the rings over the border shrink away"
+          },
+          {
+            "at": "join",
+            "what": "the two colours try to blend and spring back"
+          },
+          {
+            "at": "kept",
+            "what": "a crown pops over each side"
+          },
+          {
+            "at": "crown",
+            "what": "the two crowns bob"
+          },
+          {
+            "at": "line",
+            "what": "the border runs bright from the Pyrenees to the south"
+          },
+          {
+            "at": "castile",
+            "what": "a Castile banner plants on the west side"
+          },
+          {
+            "at": "aragon",
+            "what": "an Aragon banner plants on the east side"
+          },
+          {
+            "at": "stayed",
+            "what": "a border post stands on the line, its barrier dropping"
+          }
+        ],
+        "things": [
+          "old border",
+          "border post",
+          "castile banner",
+          "aragon banner",
+          "two crowns"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "scribble",
+          "at": "line"
+        }
+      ]
+    },
+    {
+      "id": "granada",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Together, Isabella and Ferdinand led their armies south, to Granada, the last kingdom in the south outside their rule. It fell in {fact2}, and the south was theirs.",
+      "events": {
+        "together": {
+          "word": "Together"
+        },
+        "granada": {
+          "word": "Granada"
+        },
+        "last": {
+          "word": "last"
+        },
+        "outside": {
+          "word": "outside"
+        },
+        "rule": {
+          "word": "rule"
+        },
+        "fell": {
+          "word": "fell"
+        },
+        "theirs": {
+          "word": "theirs"
+        },
+        "isabella": {
+          "word": "Isabella"
+        },
+        "ferdinand": {
+          "word": "Ferdinand"
+        },
+        "led": {
+          "word": "led"
+        },
+        "was": {
+          "word": "was"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Granada",
+        "place": "on the map: the south coast, the kingdom of Granada between the mountains and the sea",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "sec": 6.0,
+            "size": "close"
+          },
+          {
+            "at": "granada",
+            "size": "close"
+          },
+          {
+            "at": "fell",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "together",
+            "what": "the red and gold armies line up side by side"
+          },
+          {
+            "at": "isabella",
+            "what": "Isabella steps up at the head of the red army"
+          },
+          {
+            "at": "ferdinand",
+            "what": "Ferdinand steps up beside her at the head of the gold army"
+          },
+          {
+            "at": "led",
+            "what": "they march south along a route drawn on the map"
+          },
+          {
+            "at": "granada",
+            "what": "Granada lights green and its border traces"
+          },
+          {
+            "at": "last",
+            "what": "the Alhambra stands up on its hill"
+          },
+          {
+            "at": "outside",
+            "what": "GRANADA writes on the coast"
+          },
+          {
+            "at": "rule",
+            "what": "the red and gold soldiers ring Granada's border"
+          },
+          {
+            "at": "fell",
+            "what": "the year sign flips to the figure and Granada turns red"
+          },
+          {
+            "at": "was",
+            "what": "Granada's border flashes red"
+          },
+          {
+            "at": "theirs",
+            "what": "a red and gold banner rises over the Alhambra"
+          }
+        ],
+        "things": [
+          "isabella",
+          "ferdinand",
+          "soldiers",
+          "march route",
+          "granada",
+          "alhambra",
+          "year sign",
+          "banner"
+        ],
+        "fig": {
+          "year": "{fact2}"
+        }
+      },
+      "sfx": [
+        {
+          "kind": "thud",
+          "at": "fell"
+        }
+      ]
+    },
+    {
+      "id": "navarre",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "In {fact3}, Ferdinand's army crossed into Navarre, the little kingdom high in the Pyrenees, right on the border with France.",
+      "events": {
+        "ferdinand's": {
+          "word": "Ferdinand's"
+        },
+        "army": {
+          "word": "army"
+        },
+        "crossed": {
+          "word": "crossed"
+        },
+        "navarre": {
+          "word": "Navarre"
+        },
+        "little": {
+          "word": "little"
+        },
+        "pyrenees": {
+          "word": "Pyrenees"
+        },
+        "border": {
+          "word": "border"
+        },
+        "france": {
+          "word": "France"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Navarre",
+        "place": "on the map: the Pyrenees in the north, Navarre sitting on the mountains next to France",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "sec": 0.1,
+            "size": "medium"
+          },
+          {
+            "sec": 1.2,
+            "size": "medium"
+          },
+          {
+            "at": "navarre",
+            "size": "close"
+          },
+          {
+            "at": "pyrenees",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "ferdinand's",
+            "what": "Ferdinand stands at the border"
+          },
+          {
+            "at": "army",
+            "what": "a column of soldiers lines up behind him"
+          },
+          {
+            "at": "crossed",
+            "what": "they march across the border into the hills"
+          },
+          {
+            "at": "navarre",
+            "what": "Navarre lights blue and its border traces"
+          },
+          {
+            "at": "little",
+            "what": "NAVARRE writes on, the camera pushes in"
+          },
+          {
+            "at": "pyrenees",
+            "what": "snowy peaks rise along the mountains and Navarre turns gold"
+          },
+          {
+            "at": "border",
+            "what": "the French border glows along the peaks"
+          },
+          {
+            "at": "france",
+            "what": "FRANCE writes on beyond the mountains"
+          }
+        ],
+        "things": [
+          "ferdinand",
+          "soldiers",
+          "navarre",
+          "pyrenees peaks",
+          "year sign"
+        ],
+        "fig": {
+          "year": "{fact3}"
+        }
+      },
+      "sfx": [
+        {
+          "kind": "pin-high",
+          "at": "navarre"
+        }
+      ]
+    },
+    {
+      "id": "shape",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Now the map looked almost like the Spain we know today, every piece under the same royal family. Only Portugal, out west, was still on its own.",
+      "events": {
+        "now": {
+          "word": "Now"
+        },
+        "map": {
+          "word": "map"
+        },
+        "almost": {
+          "word": "almost"
+        },
+        "spain": {
+          "word": "Spain"
+        },
+        "family": {
+          "word": "family"
+        },
+        "portugal": {
+          "word": "Portugal"
+        },
+        "west": {
+          "word": "west"
+        },
+        "own": {
+          "word": "own"
+        },
+        "know": {
+          "word": "know"
+        },
+        "piece": {
+          "word": "piece"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Shape",
+        "place": "on the map: the whole peninsula, every piece but Portugal under the same crowns",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "portugal",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "now",
+            "what": "the camera pulls back to the whole peninsula"
+          },
+          {
+            "at": "map",
+            "what": "the pieces settle in their colours"
+          },
+          {
+            "at": "almost",
+            "what": "today's Spain outline glows round them"
+          },
+          {
+            "at": "spain",
+            "what": "a dotted outline of Spain traces round all of it"
+          },
+          {
+            "at": "family",
+            "what": "a crown pops over the middle of the peninsula"
+          },
+          {
+            "at": "portugal",
+            "what": "Portugal fills with its own flag"
+          },
+          {
+            "at": "west",
+            "what": "PORTUGAL writes on"
+          },
+          {
+            "at": "own",
+            "what": "a Portuguese flag waves on Lisbon"
+          },
+          {
+            "at": "know",
+            "what": "the Spain outline glows brighter"
+          },
+          {
+            "at": "piece",
+            "what": "each piece pulses in turn"
+          }
+        ],
+        "things": [
+          "peninsula",
+          "spain outline",
+          "portugal",
+          "portuguese flag",
+          "lisbon"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "pin",
+          "at": "portugal"
+        }
+      ]
+    },
+    {
+      "id": "notyet",
+      "scene": "directed",
+      "role": "turn",
+      "speaker": "narrator",
+      "say": "So, by then, was Spain one country? Not yet. Aragon still kept its own laws, its own coins and its own parliament.",
+      "events": {
+        "so": {
+          "word": "So"
+        },
+        "spain": {
+          "word": "Spain"
+        },
+        "country": {
+          "word": "country"
+        },
+        "not": {
+          "word": "Not"
+        },
+        "aragon": {
+          "word": "Aragon"
+        },
+        "laws": {
+          "word": "laws"
+        },
+        "coins": {
+          "word": "coins"
+        },
+        "parliament": {
+          "word": "parliament"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "NotYet",
+        "place": "on the map: Zaragoza, Aragon's capital, beside the old border",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "not",
+            "size": "close"
+          },
+          {
+            "at": "parliament",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "so",
+            "what": "the old border glows between the two colours"
+          },
+          {
+            "at": "spain",
+            "what": "a question mark pops over Spain"
+          },
+          {
+            "at": "country",
+            "what": "the colours flicker as if to merge"
+          },
+          {
+            "at": "not",
+            "what": "a red stamp NOT YET slams onto the border"
+          },
+          {
+            "at": "aragon",
+            "what": "the camera slides east to Zaragoza"
+          },
+          {
+            "at": "laws",
+            "what": "a book of laws drops onto Aragon"
+          },
+          {
+            "at": "coins",
+            "what": "a stack of Aragon coins clinks down beside it"
+          },
+          {
+            "at": "parliament",
+            "what": "a small parliament hall stands up on Zaragoza"
+          }
+        ],
+        "things": [
+          "question mark",
+          "stamp",
+          "law book",
+          "coins",
+          "parliament hall",
+          "zaragoza"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "thud",
+          "at": "not"
+        }
+      ]
+    },
+    {
+      "id": "war",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Then the king in Madrid left no child, and a war broke out over who would sit on the throne. So which side did Aragon back? The one that lost.",
+      "events": {
+        "then": {
+          "word": "Then"
+        },
+        "madrid": {
+          "word": "Madrid"
+        },
+        "child": {
+          "word": "child"
+        },
+        "war": {
+          "word": "war"
+        },
+        "side": {
+          "word": "side"
+        },
+        "aragon": {
+          "word": "Aragon"
+        },
+        "back": {
+          "word": "back"
+        },
+        "lost": {
+          "word": "lost"
+        },
+        "throne": {
+          "word": "throne"
+        },
+        "broke": {
+          "word": "broke"
+        },
+        "sit": {
+          "word": "sit"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "War",
+        "place": "on the map: the plain between Madrid and Aragon, two armies facing each other across the old border",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "war",
+            "size": "wide"
+          },
+          {
+            "at": "lost",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "then",
+            "what": "the throne glows over Madrid"
+          },
+          {
+            "at": "madrid",
+            "what": "MADRID writes on under the throne"
+          },
+          {
+            "at": "child",
+            "what": "the crown slips off the empty throne"
+          },
+          {
+            "at": "war",
+            "what": "smoke puffs rise and two lines of soldiers face off across the border"
+          },
+          {
+            "at": "throne",
+            "what": "the crown rises and hovers between the armies"
+          },
+          {
+            "at": "side",
+            "what": "the two armies raise their spears"
+          },
+          {
+            "at": "aragon",
+            "what": "Aragon's soldiers raise their banners"
+          },
+          {
+            "at": "back",
+            "what": "they charge west"
+          },
+          {
+            "at": "lost",
+            "what": "they fall back and their banner drops, a broken sword lands on Aragon"
+          },
+          {
+            "at": "broke",
+            "what": "a second burst of smoke rises over the border"
+          },
+          {
+            "at": "sit",
+            "what": "the empty throne glows"
+          }
+        ],
+        "things": [
+          "soldiers",
+          "smoke",
+          "throne",
+          "crown",
+          "banner",
+          "broken sword"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "thud",
+          "at": "lost"
+        }
+      ]
+    },
+    {
+      "id": "payoff",
+      "scene": "directed",
+      "role": "payoff",
+      "speaker": "narrator",
+      "say": "From {fact4}, the new king, Philip, scrapped Aragon's own laws, and the two crowns finally became one, more than two centuries after that wedding.",
+      "events": {
+        "from": {
+          "word": "From"
+        },
+        "king": {
+          "word": "king"
+        },
+        "philip": {
+          "word": "Philip"
+        },
+        "scrapped": {
+          "word": "scrapped"
+        },
+        "laws": {
+          "word": "laws"
+        },
+        "crowns": {
+          "word": "crowns"
+        },
+        "finally": {
+          "word": "finally"
+        },
+        "became": {
+          "word": "became"
+        },
+        "centuries": {
+          "word": "centuries"
+        },
+        "wedding": {
+          "word": "wedding"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Payoff",
+        "place": "on the map: the old border between Castile and Aragon being rubbed out, Spain filling with one flag",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "sec": 1.3,
+            "size": "medium"
+          },
+          {
+            "at": "philip",
+            "size": "close"
+          },
+          {
+            "at": "became",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "from",
+            "what": "the year sign drops in"
+          },
+          {
+            "at": "king",
+            "what": "a crown stamps onto Madrid"
+          },
+          {
+            "at": "philip",
+            "what": "Philip stands on Madrid, PHILIP writes under him"
+          },
+          {
+            "at": "scrapped",
+            "what": "the law book over Aragon tears and falls"
+          },
+          {
+            "at": "laws",
+            "what": "its pages scatter"
+          },
+          {
+            "at": "crowns",
+            "what": "the two crowns slide together"
+          },
+          {
+            "at": "became",
+            "what": "an eraser rubs the old border off and Spain fills with one flag"
+          },
+          {
+            "at": "centuries",
+            "what": "the year sign shows the wedding year sliding up to the new year"
+          },
+          {
+            "at": "wedding",
+            "what": "the two rings glow on the year sign"
+          }
+        ],
+        "things": [
+          "year sign",
+          "philip",
+          "law book",
+          "eraser",
+          "spanish flag",
+          "rings"
+        ],
+        "fig": {
+          "year": "{fact4}",
+          "wed": "{fact1}"
+        }
+      },
+      "sfx": [
+        {
+          "kind": "chime",
+          "at": "became"
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "scene": "directed",
+      "role": "loop",
+      "speaker": "narrator",
+      "say": "Because before all of that, this whole map, from the Pyrenees to the sea, was split in two.",
+      "events": {
+        "because": {
+          "word": "Because"
+        },
+        "before": {
+          "word": "before"
+        },
+        "whole": {
+          "word": "whole"
+        },
+        "map": {
+          "word": "map"
+        },
+        "pyrenees": {
+          "word": "Pyrenees"
+        },
+        "sea": {
+          "word": "sea"
+        },
+        "split": {
+          "word": "split"
+        },
+        "two": {
+          "word": "two"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Loop",
+        "place": "on the map: the whole of Iberia in Spain's flag, the old line showing through",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "split",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "because",
+            "what": "the year sign spins back"
+          },
+          {
+            "at": "before",
+            "what": "the flag fades to the old colours"
+          },
+          {
+            "at": "whole",
+            "what": "the camera eases to the whole peninsula"
+          },
+          {
+            "at": "map",
+            "what": "the old border shows through as a seam"
+          },
+          {
+            "at": "pyrenees",
+            "what": "the seam glows at the Pyrenees"
+          },
+          {
+            "at": "sea",
+            "what": "the glow runs down to the sea"
+          },
+          {
+            "at": "split",
+            "what": "the seam cracks open"
+          },
+          {
+            "at": "two",
+            "what": "red and gold pull apart, back to the first frame"
+          }
+        ],
+        "things": [
+          "spanish flag",
+          "old seam",
+          "iberia",
+          "year sign"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "paper",
+          "at": "because"
+        }
+      ]
+    }
+  ],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "hook",
+    "sec": 1.6,
+    "words": "*Two* kingdoms, one Spain",
+    "tag": "Spain",
+    "angle": "question",
+    "who": "narrator",
+    "references": [
+      {
+        "id": "AChdfTeQvJY",
+        "views": 138913,
+        "what": "the plan's demand video: Iberia split into coloured kingdoms that join"
+      }
+    ],
+    "pattern": "the familiar shape of Spain cracked into two bright kingdoms with big words; ours in our vintage map look"
+  },
+  "narrator": "bf_isabella"
+}

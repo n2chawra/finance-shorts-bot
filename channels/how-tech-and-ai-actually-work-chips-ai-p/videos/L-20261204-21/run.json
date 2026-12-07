@@ -1,0 +1,379 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-04T03:23:20.091552+00:00",
+    "finishedAt": "2026-12-04T03:23:20.091552+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-04T03:26:58.607025+00:00",
+    "finishedAt": "2026-12-04T03:26:58.607025+00:00",
+    "notes": [
+      "beat 'route'.params.moments[7].do contains a typed number; use a placeholder: 'flag2'",
+      "note: 8 questions in about 331 s of speech; at least 11 (one every 30 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+      "note: beat 'l_beach' opens like a line in one of the last scripts ('so where does'): new words",
+      "note: beat 'x_catch' opens like a line in one of the last scripts ('here is the'): new words",
+      "note: beat 'recap' opens like a line in one of the last scripts ('so far a'): new words"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-04T03:27:37.000362+00:00",
+    "finishedAt": "2026-12-04T03:27:37.000362+00:00",
+    "notes": [
+      "beat 'route2'.params.moments[7].do contains a typed number; use a placeholder: 'station2'",
+      "note: beat 'x_why' opens like a line in one of the last scripts ('why does that'): new words"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-04T03:27:41.639973+00:00",
+    "finishedAt": "2026-12-04T03:27:41.639973+00:00",
+    "notes": [
+      "beat 'l_laser'.params.moments[4].what contains a typed number; use a placeholder: 'a bright flash: a lit 1 on the box'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-04T03:27:57.938726+00:00",
+    "finishedAt": "2026-12-04T03:27:57.938726+00:00",
+    "notes": [
+      "facts[6] (200000 count, 2026-12-01) is not one of the feed topic's facts; copy them exactly",
+      "facts[7] (300000 count, 2026-12-01) is not one of the feed topic's facts; copy them exactly",
+      "the source line 'Data: TeleGeography Submarine Cable FAQs · Wikipedia (MAREA) · Microsoft News · Wikipedia (Optical fiber) · Dec 2026' is too wide for the frame (1996 of 1784 px at 30 px): shorten each facts[].source to the publisher (e.g. 'TeleGeography Submarine Cable FAQs'), one name per publisher"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-04T03:28:09.700718+00:00",
+    "finishedAt": "2026-12-04T03:28:09.700718+00:00",
+    "notes": [
+      "24 figures computed from inputs; 24 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-04T03:30:16.527406+00:00",
+    "finishedAt": "2026-12-04T03:30:16.527406+00:00",
+    "notes": [
+      "x_len: the voice says 'six thousand six hundred five kilometres kilometres' because {fact3} already renders as '6,605 km' and the line adds 'kilometres'. Fix: say 'MAREA runs 6,605 km across the floor of the Atlantic, one continuous cable from beach to beach.' (drop the extra 'kilometres').",
+      "hook: 'It never goes anywhere near space.' is an absolute claim that is false: TeleGeography says satellites still carry a very small share of international traffic, and w_most itself says 'the vast majority'. Fix: 'It almost certainly never goes anywhere near space.'",
+      "l_laser: 'on for a one, off for a zero' presented as how MAREA works; a 160 Tbps coherent cable encodes data in the light's phase and strength, not simple on/off, and this channel's expert audience will correct it. Fix: 'A laser turns them into flashes of light. In the simplest form, on for a one, off for a zero; modern cables also shape each flash's phase and strength to pack in more.'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-04T03:31:03.338306+00:00",
+    "finishedAt": "2026-12-04T03:31:03.338306+00:00",
+    "notes": [
+      "24 figures computed from inputs; 24 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-04T03:31:15.277204+00:00",
+    "finishedAt": "2026-12-04T03:31:15.277204+00:00",
+    "notes": [
+      "Re-review after fixes: x_len unit doubled-word gone, hook hedged ('almost certainly never'), l_laser qualified (simplest form on/off; modern cables shape phase and strength), r_erbium 'rare-earth'; all 8 facts confirmed (TeleGeography FAQ page; Wikipedia MAREA and Optical fiber pages; Microsoft 160 Tbps / 16M x by search of news.microsoft.com plus Windows Central, GeekWire, Fox Business); verify list covered; disclaimer ends description."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-04T03:48:12.161025+00:00",
+    "finishedAt": "2026-12-04T03:48:12.161025+00:00",
+    "notes": [
+      "24 figures computed from inputs; 24 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-04T03:49:07.411116+00:00",
+    "finishedAt": "2026-12-04T03:49:07.411116+00:00",
+    "notes": [
+      "24 figures computed from inputs; 24 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-04T03:50:11.117510+00:00",
+    "finishedAt": "2026-12-04T03:50:11.117510+00:00",
+    "notes": [
+      "24 figures computed from inputs; 24 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-04T03:51:15.495733+00:00",
+    "finishedAt": "2026-12-04T03:51:15.495733+00:00",
+    "notes": [
+      "24 figures computed from inputs; 24 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-04T03:52:18.287407+00:00",
+    "finishedAt": "2026-12-04T03:52:18.287407+00:00",
+    "notes": [
+      "24 figures computed from inputs; 24 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-04T03:56:54.861977+00:00",
+    "finishedAt": "2026-12-04T03:56:54.861977+00:00",
+    "notes": [
+      "24 figures computed from inputs; 24 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-04T03:59:01.891652+00:00",
+    "finishedAt": "2026-12-04T03:59:01.891652+00:00",
+    "notes": [
+      "24 figures computed from inputs; 24 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-04T04:00:54.638461+00:00",
+    "finishedAt": "2026-12-04T04:00:54.638461+00:00",
+    "notes": [
+      "24 figures computed from inputs; 24 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-04T04:02:39.141237+00:00",
+    "finishedAt": "2026-12-04T04:02:39.141237+00:00",
+    "notes": [
+      "24 figures computed from inputs; 24 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-04T04:04:09.195017+00:00",
+    "finishedAt": "2026-12-04T04:04:09.195017+00:00",
+    "notes": [
+      "24 figures computed from inputs; 24 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-04T04:06:45.285778+00:00",
+    "finishedAt": "2026-12-04T04:17:43.607737+00:00",
+    "notes": [
+      "fingerprint: d759809fee1ff4af.312c842a7f6213eb",
+      "2.3 s with nothing new on screen in beat 'x_laps' (at most 1.8 s): add an action on the phrase being said there",
+      "32 of 91 stills are mostly empty background (at 30 s, 35 s, 40 s, 45 s, 55 s, 65 s): fill the frame (a set, the cast big, money as a thing)",
+      "thumbnail.png is empty at phone size (edges 0.131, 0.15-0.5): fill it with the story",
+      "thumbnail-c.png is empty at phone size (edges 0.088, 0.15-0.5): fill it with the story",
+      "the cover looks like L-20261123-21's: pick another frame (`thumbnail.at`) or layout, so the channel page doesn't show the same picture twice",
+      "note: 18 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'a beach at dusk in virginia beach, a concrete manhole in the sand and a cable landing station behind the dunes' in 3 shots in a row: move the story somewhere else",
+      "note: Landing draws 62 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-04T04:21:49.669100+00:00",
+    "finishedAt": "2026-12-04T04:21:49.669100+00:00",
+    "notes": [
+      "24 figures computed from inputs; 24 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-04T04:22:42.203598+00:00",
+    "finishedAt": "2026-12-04T04:31:54.336680+00:00",
+    "notes": [
+      "fingerprint: 46844004d5335df5.bb6fd819bc2b189e",
+      "39 of 91 stills are mostly empty background (at 10 s, 15 s, 30 s, 35 s, 40 s, 45 s): fill the frame (a set, the cast big, money as a thing)",
+      "thumbnail.png is empty at phone size (edges 0.114, 0.15-0.5): fill it with the story",
+      "thumbnail-b.png is empty at phone size (edges 0.13, 0.15-0.5): fill it with the story",
+      "thumbnail-c.png is empty at phone size (edges 0.076, 0.15-0.5): fill it with the story",
+      "note: 18 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'a beach at dusk in virginia beach, a concrete manhole in the sand and a cable landing station behind the dunes' in 3 shots in a row: move the story somewhere else",
+      "note: Landing draws 62 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-04T04:35:44.792119+00:00",
+    "finishedAt": "2026-12-04T04:45:31.059332+00:00",
+    "notes": [
+      "fingerprint: 46844004d5335df5.755d1614bda11953",
+      "17 of 91 stills are mostly empty background (at 35 s, 40 s, 55 s, 120 s, 145 s, 165 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 18 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'a beach at dusk in virginia beach, a concrete manhole in the sand and a cable landing station behind the dunes' in 3 shots in a row: move the story somewhere else",
+      "note: Landing draws 62 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-04T04:47:16.428534+00:00",
+    "finishedAt": "2026-12-04T04:56:54.733136+00:00",
+    "notes": [
+      "fingerprint: 46844004d5335df5.3cd2d86d240dc833",
+      "15 of 91 stills are mostly empty background (at 120 s, 145 s, 155 s, 165 s, 235 s, 240 s): fill the frame (a set, the cast big, money as a thing)",
+      "thumbnail-b.png is empty at phone size (edges 0.142, 0.15-0.5): fill it with the story",
+      "thumbnail-c.png is empty at phone size (edges 0.118, 0.15-0.5): fill it with the story",
+      "note: 18 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'a beach at dusk in virginia beach, a concrete manhole in the sand and a cable landing station behind the dunes' in 3 shots in a row: move the story somewhere else",
+      "note: Landing draws 62 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-04T04:59:31.983447+00:00",
+    "finishedAt": "2026-12-04T05:09:11.384778+00:00",
+    "notes": [
+      "fingerprint: 46844004d5335df5.6ead26348a1559b9",
+      "19 of 91 stills are mostly empty background (at 10 s, 55 s, 90 s, 145 s, 165 s, 215 s): fill the frame (a set, the cast big, money as a thing)",
+      "thumbnail.png is empty at phone size (edges 0.115, 0.15-0.5): fill it with the story",
+      "thumbnail-b.png is empty at phone size (edges 0.124, 0.15-0.5): fill it with the story",
+      "thumbnail-c.png is empty at phone size (edges 0.086, 0.15-0.5): fill it with the story",
+      "note: 18 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'a beach at dusk in virginia beach, a concrete manhole in the sand and a cable landing station behind the dunes' in 3 shots in a row: move the story somewhere else",
+      "note: Landing draws 62 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-04T05:11:02.919189+00:00",
+    "finishedAt": "2026-12-04T05:19:34.061057+00:00",
+    "notes": [
+      "fingerprint: 46844004d5335df5.e65ed5d5e9eefb01",
+      "thumbnail.png is empty at phone size (edges 0.126, 0.15-0.5): fill it with the story",
+      "thumbnail-b.png is empty at phone size (edges 0.139, 0.15-0.5): fill it with the story",
+      "thumbnail-c.png is empty at phone size (edges 0.098, 0.15-0.5): fill it with the story",
+      "note: 18 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'a beach at dusk in virginia beach, a concrete manhole in the sand and a cable landing station behind the dunes' in 3 shots in a row: move the story somewhere else",
+      "note: Landing draws 62 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-04T05:26:47.341378+00:00",
+    "finishedAt": "2026-12-04T05:26:47.341378+00:00",
+    "notes": [
+      "Re-review after picture-gap edits: payoff 'held inside glass', x_speeds now gives the unit (200,000 km a second, Wikipedia Optical fiber), x_laps 'about 30.3x, end to end' all accurate; k_homes 'Microsoft' is a plain attribution label for its own sourced 16M claim; fig labels draw only the code figure (kit.tsx). Facts unchanged and confirmed earlier (TeleGeography FAQ; Wikipedia MAREA/Optical fiber; Microsoft by search + Windows Central, GeekWire, Fox Business); verify list covered; disclaimer ends description."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-04T05:26:12.725964+00:00",
+    "finishedAt": "2026-12-04T05:38:45.952939+00:00",
+    "notes": [
+      "fingerprint: 46844004d5335df5.b073cae0b5bd6f73",
+      "454 s, sky/circuit (preview only)",
+      "note: 18 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'a beach at dusk in virginia beach, a concrete manhole in the sand and a cable landing station behind the dunes' in 3 shots in a row: move the story somewhere else",
+      "note: Landing draws 62 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-04T05:42:24.567414+00:00",
+    "finishedAt": "2026-12-04T05:42:24.567414+00:00",
+    "notes": [
+      "[scene] outro (end card, 454.1 s): the CTA title wraps to three lines and its last line 'next?' is drawn on top of 'Subscribe for the next teardown' (text over text). Fix: the end card must place the follow line below the title's measured height; or shorten outro params.cta to two lines, e.g. 'Which machine should we open next?'",
+      "[script] hook3 (25.0 s): the hook's key figure '16M' on the counter sits under the 'Data: TeleGeography · Wikipedia · Microsoft · Dec 2026' source chip at top centre; only its top edge shows. Fix in remotion/src/videos/L-20261204-21/Seabed.tsx: anchor the 'times' figure on the buoy/house in the middle third of the frame (not on the cable top), so it clears the source chip under the medium camera on 'end'",
+      "[script] r_erbium (305.0 s): the 'pump laser' label is drawn under the top-right ILLUSTRATION tag and cannot be read. Fix in Repeater.tsx: put the label's anchor lower (pos for 'laser' around y 1.0, or label on: 'inside') so it lands in the frame's middle, clear of the top-right tag",
+      "[script] w_count (395.0 s): the '600' counter plate sits under the NOT TO SCALE tag at the top-right corner; the beat's figure is unreadable. Fix in Globe.tsx: move the plate anchor lower and left (beside the globe at mid-height, as w_km's 1.5M at 400 s almost does) so it clears the tag",
+      "[minor] 172-207 s g_bounce..tease3: the same zigzag-in-fibre picture holds for six beats; colours and the copper line change, but a cut to a new place would help",
+      "[minor] 160-165 s g_core: core and cladding are not labelled and 165 s is mostly flat blue",
+      "[minor] 355 s k_cap: the '160' sign shows no unit at that moment; 85-95 s station rack screens are blank grey slabs; 50 s 'buried cable' label motion-blurred",
+      "[minor] description lists one chapter only (0:00); thumbnail A reads small and promises the cutaway the video shows, agree with pick a (B is an empty seabed)"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-04T05:42:53.755233+00:00",
+    "finishedAt": "2026-12-04T05:42:53.755233+00:00",
+    "notes": [
+      "24 figures computed from inputs; 24 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-04T05:43:55.490958+00:00",
+    "finishedAt": "2026-12-04T05:55:56.148130+00:00",
+    "notes": [
+      "fingerprint: 55ff940c441b7783.54fcc0774897c709",
+      "454 s, sky/circuit (preview only)",
+      "note: 18 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'a beach at dusk in virginia beach, a concrete manhole in the sand and a cable landing station behind the dunes' in 3 shots in a row: move the story somewhere else",
+      "note: Landing draws 62 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-04T05:56:34.949868+00:00",
+    "finishedAt": "2026-12-04T05:56:34.949868+00:00",
+    "notes": [
+      "Round 2: all four big problems fixed. End card CTA is on two lines and clear of the follow line (454.1 s); hook3's 16M sits mid-frame clear of the source chip (25 s); r_erbium 'pump laser' label is clear below the tag (305 s); w_count '600' is clear of the corner tag (395 s). layout_problems empty, audio -1.0/-16.9 dB, 454 s. Thumbnail A reads small and matches the video.",
+      "[minor] 25 s hook3: '16M' sits over the cable and is motion-blurred in this still, but readable",
+      "[minor] 172-207 s g_bounce..tease3: same zigzag-in-fibre picture holds for six beats",
+      "[minor] 160-165 s g_core: core and cladding unlabelled, 165 s mostly flat blue",
+      "[minor] 355 s k_cap: '160' sign shows no unit; 85-95 s rack screens blank grey; 50 s 'buried cable' label blurred",
+      "[minor] description lists one chapter only (0:00)",
+      "fingerprint: 55ff940c441b7783.54fcc0774897c709"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-04T08:45:49.922562+00:00",
+    "finishedAt": "2026-12-04T11:03:06.011610+00:00",
+    "notes": [
+      "454 s, sky/circuit, peak -1.0 dB, mean -16.9 dB",
+      "note: 18 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'a beach at dusk in virginia beach, a concrete manhole in the sand and a cable landing station behind the dunes' in 3 shots in a row: move the story somewhere else",
+      "note: Landing draws 62 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-04T11:03:59.593108+00:00",
+    "finishedAt": "2026-12-04T11:03:59.593108+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

@@ -1,0 +1,817 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 51427,
+ "story": "india_and_world",
+ "shape": "the-full-and-empty",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "forest",
+  "genre": "monsoon",
+  "key": "A",
+  "bpm": 92,
+  "look": {
+   "stage": "space",
+   "header": "sticky",
+   "holder": "sign",
+   "entrance": "pop"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "myth",
+ "cta": "Bada desh ya bhara desh, aap kahan rehna chahenge? Comment",
+ "feed_id": "2026-12-06-australia-vs-india",
+ "facts": [
+  {
+   "label": "Australia's surface area, km2",
+   "value": 7741220,
+   "unit": "count",
+   "as_of": "2024-12-31",
+   "source": "World Bank",
+   "url": "https://api.worldbank.org/v2/country/AUS/indicator/AG.SRF.TOTL.K2?format=json&date=2024",
+   "fixed": true
+  },
+  {
+   "label": "India's surface area, km2",
+   "value": 3287263,
+   "unit": "count",
+   "as_of": "2024-12-31",
+   "source": "World Bank",
+   "url": "https://api.worldbank.org/v2/country/IND/indicator/AG.SRF.TOTL.K2?format=json&date=2024",
+   "fixed": true
+  },
+  {
+   "label": "Australia's population",
+   "value": 27614411,
+   "unit": "count",
+   "as_of": "2025-12-31",
+   "source": "World Bank",
+   "url": "https://api.worldbank.org/v2/country/AUS/indicator/SP.POP.TOTL?format=json&date=2025",
+   "latest": true,
+   "checked": "2026-12-07",
+   "added_by": "fact_review v-20261207-61"
+  },
+  {
+   "label": "India's population",
+   "value": 1463865525,
+   "unit": "count",
+   "as_of": "2025-12-31",
+   "source": "World Bank",
+   "url": "https://api.worldbank.org/v2/country/IND/indicator/SP.POP.TOTL?format=json&date=2025",
+   "latest": true,
+   "checked": "2026-12-07",
+   "added_by": "fact_review v-20261207-61"
+  }
+ ],
+ "maths": [
+  {
+   "name": "ar",
+   "kind": "rate",
+   "part": 3287263,
+   "whole": 7741220,
+   "facts": {
+    "part": 2,
+    "whole": 1
+   }
+  },
+  {
+   "name": "arc",
+   "kind": "compare",
+   "a": "ar.whole",
+   "b": "ar.part"
+  },
+  {
+   "name": "pp",
+   "kind": "rate",
+   "part": 27614411,
+   "whole": 1463865525,
+   "facts": {
+    "part": 3,
+    "whole": 4
+   }
+  },
+  {
+   "name": "pc",
+   "kind": "compare",
+   "a": "pp.whole",
+   "b": "pp.part"
+  },
+  {
+   "name": "di",
+   "kind": "share",
+   "total": 1463865525,
+   "parts": 3287263,
+   "facts": {
+    "total": 4,
+    "parts": 2
+   }
+  },
+  {
+   "name": "da",
+   "kind": "share",
+   "total": 27614411,
+   "parts": 7741220,
+   "facts": {
+    "total": 3,
+    "parts": 1
+   }
+  },
+  {
+   "name": "dc",
+   "kind": "compare",
+   "a": "di.per_part",
+   "b": "da.per_part"
+  }
+ ],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "lift",
+  "sec": 3.0,
+  "words": "Phir bhi *khaali*?",
+  "figure": "{arc_ratio}",
+  "tag": "Australia",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame of Australia lifted at true size over India's official map, spilling past its borders"
+ },
+ "narrator": "hm_omega",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "ऑस्ट्रेलिया भारत से बड़ा है, फिर भी लगभग खाली पड़ा है।",
+   "events": {
+    "aus": {
+     "word": "ऑस्ट्रेलिया"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "bada": {
+     "word": "बड़ा"
+    },
+    "phir": {
+     "word": "फिर"
+    },
+    "khali": {
+     "word": "खाली"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "the dark globe from space, India painted saffron on its official map and Australia lit red to its south-east, both at true scale",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "bada",
+      "size": "medium"
+     },
+     {
+      "at": "khali",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aus",
+      "what": "Australia traces bright red round its coast with its tag ऑस्ट्रेलिया"
+     },
+     {
+      "at": "bharat",
+      "what": "India pulses saffron with its tag भारत"
+     },
+     {
+      "at": "bada",
+      "what": "Australia swells a little and its shadow grows"
+     },
+     {
+      "at": "phir",
+      "what": "the camera pushes in on Australia's empty red middle"
+     },
+     {
+      "at": "khali",
+      "what": "a tumbleweed rolls across the empty outback and a question mark pops"
+     }
+    ],
+    "things": [
+     "globe",
+     "india",
+     "australia",
+     "tumbleweed",
+     "question mark"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "aus"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "land",
+   "role": "promise",
+   "transition": "match",
+   "say": "ज़मीन में ऑस्ट्रेलिया, भारत से {arc_ratio} बड़ा है।",
+   "events": {
+    "zameen": {
+     "word": "ज़मीन"
+    },
+    "aus": {
+     "word": "ऑस्ट्रेलिया,"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "bada": {
+     "word": "बड़ा"
+    }
+   },
+   "params": {
+    "component": "Land",
+    "place": "the Indian Ocean between the two countries, a surveyor's area signboard planted between them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bharat",
+      "size": "wide"
+     },
+     {
+      "at": "bada",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "zameen",
+      "what": "a square-km grid sweeps across Australia's red land"
+     },
+     {
+      "at": "aus",
+      "what": "Australia's grid glows and its tag bobs"
+     },
+     {
+      "at": "bharat",
+      "what": "the camera pulls back to India, its grid glowing smaller"
+     },
+     {
+      "at": "bada",
+      "what": "the area signboard drops between them with the times figure"
+     }
+    ],
+    "things": [
+     "australia",
+     "india",
+     "grid",
+     "area signboard"
+    ],
+    "fig": {
+     "ratio": "{arc_ratio}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "aur"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "lift",
+   "role": "build",
+   "transition": "match",
+   "say": "अब ऑस्ट्रेलिया को उठाकर, असली साइज़ में भारत पर रखिए। ये हर बॉर्डर से बाहर निकल जाता है।",
+   "events": {
+    "ab": {
+     "word": "अब"
+    },
+    "uthakar": {
+     "word": "उठाकर,"
+    },
+    "asli": {
+     "word": "असली"
+    },
+    "rakhiye": {
+     "word": "रखिए।"
+    },
+    "har": {
+     "word": "हर"
+    },
+    "bahar": {
+     "word": "बाहर"
+    }
+   },
+   "params": {
+    "component": "Lift",
+    "place": "Australia lifting off the southern ocean and gliding onto India's official map",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "rakhiye",
+      "size": "medium"
+     },
+     {
+      "at": "bahar",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ab",
+      "what": "Australia glows at the bottom of the frame"
+     },
+     {
+      "at": "uthakar",
+      "what": "Australia lifts off with its shadow"
+     },
+     {
+      "at": "asli",
+      "what": "a ruler tag reads असली साइज़ as it glides north"
+     },
+     {
+      "at": "rakhiye",
+      "what": "Australia lands on India with a bump"
+     },
+     {
+      "at": "har",
+      "what": "its edges spill over the sea and the neighbours"
+     },
+     {
+      "at": "bahar",
+      "what": "arrows point out past India's border on every side"
+     }
+    ],
+    "things": [
+     "australia",
+     "shadow",
+     "ruler tag",
+     "india",
+     "spill arrows"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "rakhiye"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "fit",
+   "role": "build",
+   "transition": "match",
+   "say": "भारत पूरा अंदर आ जाता है, और आसपास ढेर सारी ज़मीन बची रहती है। तो लोग कहाँ हैं?",
+   "events": {
+    "bharat": {
+     "word": "भारत"
+    },
+    "andar": {
+     "word": "अंदर"
+    },
+    "aaspaas": {
+     "word": "आसपास"
+    },
+    "zameen": {
+     "word": "ज़मीन"
+    },
+    "log": {
+     "word": "लोग"
+    },
+    "kahan": {
+     "word": "कहाँ"
+    }
+   },
+   "params": {
+    "component": "Fit",
+    "place": "Australia's red land seen from above, India's saffron shape lying inside it with bare land all round",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "aaspaas",
+      "size": "wide"
+     },
+     {
+      "at": "log",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bharat",
+      "what": "India's saffron shape glows inside Australia"
+     },
+     {
+      "at": "andar",
+      "what": "India sinks into Australia's land and its border traces bright"
+     },
+     {
+      "at": "aaspaas",
+      "what": "the uncovered red land all round pulses"
+     },
+     {
+      "at": "zameen",
+      "what": "tumbleweeds roll across the bare outback"
+     },
+     {
+      "at": "log",
+      "what": "a people icon pops above the empty land"
+     },
+     {
+      "at": "kahan",
+      "what": "a question mark bobs over it"
+     }
+    ],
+    "things": [
+     "australia",
+     "india",
+     "tumbleweed",
+     "people icon",
+     "question mark"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "count",
+   "role": "turn",
+   "transition": "match",
+   "say": "अब लोगों को गिनिए। भारत में लोग भरते ही जाते हैं, पूरा मैप चमक उठता है।",
+   "events": {
+    "ab": {
+     "word": "अब"
+    },
+    "ginie": {
+     "word": "गिनिए।"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "bharte": {
+     "word": "भरते"
+    },
+    "map": {
+     "word": "मैप"
+    },
+    "chamak": {
+     "word": "चमक"
+    }
+   },
+   "params": {
+    "component": "Count",
+    "place": "India's official map at night, glowing people dots pouring onto every state",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bharat",
+      "size": "close"
+     },
+     {
+      "at": "map",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ab",
+      "what": "Australia slides off and India's map goes dark"
+     },
+     {
+      "at": "ginie",
+      "what": "a tally counter sign appears on the map's corner"
+     },
+     {
+      "at": "bharat",
+      "what": "the first glowing dots rain onto the Ganga plain"
+     },
+     {
+      "at": "bharte",
+      "what": "dots pour into every state and the tally spins"
+     },
+     {
+      "at": "map",
+      "what": "the camera pulls back to all of India"
+     },
+     {
+      "at": "chamak",
+      "what": "the dots fill the whole map and it glows"
+     }
+    ],
+    "things": [
+     "india",
+     "people dots",
+     "tally counter"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "ab"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "coast",
+   "role": "build",
+   "transition": "match",
+   "say": "और ऑस्ट्रेलिया में? भारत में उससे {pc_ratio} ज़्यादा लोग हैं, और वहाँ के ज़्यादातर बस समंदर के किनारे।",
+   "events": {
+    "aur": {
+     "word": "और",
+     "nth": 1
+    },
+    "aus": {
+     "word": "ऑस्ट्रेलिया"
+    },
+    "zyada": {
+     "word": "ज़्यादा"
+    },
+    "wahan": {
+     "word": "वहाँ"
+    },
+    "samandar": {
+     "word": "समंदर"
+    },
+    "kinare": {
+     "word": "किनारे।"
+    },
+    "bharat": {
+     "word": "भारत"
+    }
+   },
+   "params": {
+    "component": "Coast",
+    "place": "Australia at night, its red outback dark and a thin string of lit dots along the south-east coast",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bharat",
+      "size": "wide"
+     },
+     {
+      "sec": 2.4,
+      "size": "wide"
+     },
+     {
+      "at": "samandar",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aur",
+      "what": "the camera crosses the ocean to a dark Australia"
+     },
+     {
+      "at": "aus",
+      "what": "a few dots fall onto Australia"
+     },
+     {
+      "at": "bharat",
+      "what": "India's dark map slides in at the frame's top-left edge"
+     },
+     {
+      "at": "zyada",
+      "what": "India slides in beside it, packed with dots, and a times board stamps between them"
+     },
+     {
+      "at": "wahan",
+      "what": "Australia's few dots slide to its edges"
+     },
+     {
+      "at": "samandar",
+      "what": "the coast's surf line shimmers"
+     },
+     {
+      "at": "kinare",
+      "what": "the dots gather in a thin glowing string along the south-east coast"
+     }
+    ],
+    "things": [
+     "australia",
+     "people dots",
+     "india",
+     "times board",
+     "surf line"
+    ],
+    "fig": {
+     "ratio": "{pc_ratio}"
+    }
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "transition": "match",
+   "say": "यानी एक वर्ग किलोमीटर पर, भारत में ऑस्ट्रेलिया से {dc_ratio} ज़्यादा लोग रहते हैं।",
+   "events": {
+    "yani": {
+     "word": "यानी"
+    },
+    "ek": {
+     "word": "एक"
+    },
+    "varg": {
+     "word": "वर्ग"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "aus": {
+     "word": "ऑस्ट्रेलिया"
+    },
+    "zyada": {
+     "word": "ज़्यादा"
+    },
+    "rehte": {
+     "word": "रहते"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": "one square-kilometre plot cut from each country side by side: India's packed with people dots, Australia's almost bare",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "varg",
+      "size": "medium"
+     },
+     {
+      "sec": 3.9,
+      "size": "close"
+     },
+     {
+      "at": "rehte",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "yani",
+      "what": "both countries glow on the dark globe"
+     },
+     {
+      "at": "ek",
+      "what": "a square tile lifts out of each country"
+     },
+     {
+      "at": "varg",
+      "what": "the two tiles land side by side"
+     },
+     {
+      "at": "bharat",
+      "what": "India's tile fills with dots"
+     },
+     {
+      "at": "aus",
+      "what": "Australia's tile gets a lone dot or two"
+     },
+     {
+      "at": "zyada",
+      "what": "a big times board stamps between them with a low hit"
+     },
+     {
+      "at": "rehte",
+      "what": "India's crowded tile punches with a ring and the camera eases back to both tiles"
+     }
+    ],
+    "things": [
+     "globe",
+     "square tile",
+     "square tile",
+     "people dots",
+     "times board"
+    ],
+    "fig": {
+     "ratio": "{dc_ratio}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "zyada"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "match",
+   "say": "बड़ा देश या भरा देश, आप कहाँ रहना चाहेंगे? कमेंट कीजिए। क्योंकि,",
+   "events": {
+    "bada": {
+     "word": "बड़ा"
+    },
+    "bhara": {
+     "word": "भरा"
+    },
+    "aap": {
+     "word": "आप"
+    },
+    "comment": {
+     "word": "कमेंट"
+    },
+    "kyunki": {
+     "word": "क्योंकि,"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "back out to the dark globe, India and Australia side by side as in the first frame",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "aap",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bada",
+      "what": "Australia bobs up red"
+     },
+     {
+      "at": "bhara",
+      "what": "India bobs up saffron, glowing with dots"
+     },
+     {
+      "at": "aap",
+      "what": "the camera pulls back to both countries on the globe"
+     },
+     {
+      "at": "comment",
+      "what": "a comment bubble pops"
+     },
+     {
+      "at": "kyunki",
+      "what": "the dots fade and the picture settles into the first frame"
+     }
+    ],
+    "things": [
+     "globe",
+     "australia",
+     "india",
+     "comment bubble"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "comment"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ]
+}

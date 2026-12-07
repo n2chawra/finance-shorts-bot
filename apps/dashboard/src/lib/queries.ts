@@ -49,6 +49,7 @@ export const useStudies = () => useQuery({ queryKey: ["studies"], queryFn: () =>
   // while a study is being watched, look again every 20 s
   refetchInterval: (q) => (q.state.data?.some((s) => s.status === "queued" || s.status === "watching") ? 20_000 : false) });
 export const useAddStudy = () => useWrite((s: { url: string; videoId?: string; note?: string }) => send("POST", "/api/study", s));
+export const useRetryStudy = () => useWrite((id: string) => send("POST", `/api/study/${id}/retry`));
 export const useFeedback = (videoId?: string) => useQuery({ queryKey: ["feedback", videoId ?? "all"],
   queryFn: () => getJson(`/api/feedback${videoId ? `?videoId=${encodeURIComponent(videoId)}` : ""}`, z.array(FeedbackSchema)) });
 export const useAddFeedback = () => useWrite((f: Partial<FeedbackCreate> & Pick<FeedbackCreate, "kind" | "text">) => send("POST", "/api/feedback", f));
@@ -87,9 +88,9 @@ export function useSwitchChannel() {
 }
 export const useDecideChannel = () => useWrite(({ id, ...body }: { id: string; choice: "continue" | "stop"; note?: string }) => send("POST", `/api/channels/${id}/decision`, body));
 const SampleSchema = z.object({ id: z.string(), title: z.string(), format: z.string(), status: z.string(), durationSec: z.number() });
-/** The channel's pack fields the video page shows (its YouTube upload category). */
+/** The channel's pack fields the dashboard shows (the video page's YouTube upload category, Settings' disclaimer). */
 export const useChannelPack = (id: string | undefined) => useQuery({ queryKey: ["channel-pack", id], enabled: !!id, staleTime: 10 * 60_000,
-  queryFn: () => getJson(`/api/channels/${id}/pack`, z.object({ uploadCategory: z.string().nullable(), categoryName: z.string().nullable(), language: z.string().nullable() })) });
+  queryFn: () => getJson(`/api/channels/${id}/pack`, z.object({ uploadCategory: z.string().nullable(), categoryName: z.string().nullable(), language: z.string().nullable(), disclaimer: z.string().nullable().default(null) })) });
 export const useChannelSamples = (id: string, enabled: boolean) => useQuery({ queryKey: ["channel-samples", id], queryFn: () => getJson(`/api/channels/${id}/review`, z.array(SampleSchema)), enabled });
 export const useReviewChannel = () => useWrite(({ id, ...body }: { id: string } & import("./channels").ReviewAction) => send("POST", `/api/channels/${id}/review`, body));
 export const useLaunchChannel = () => useWrite((id: string) => send("POST", `/api/channels/${id}/launch`));

@@ -19,6 +19,24 @@
       },
       "proposal": "dd-long-title-event-3d",
       "description": "Disaster Desk long videos: 'Rebuilt in 3D' after the event's name in the title, against the name-then-curiosity title (judged on views in 7 days)"
+    },
+    {
+      "id": "dd-wide-to-medium",
+      "area": "camera",
+      "format": "short",
+      "status": "running",
+      "startedAt": "2026-12-03",
+      "templates": [
+        "short_story"
+      ],
+      "share": 0.5,
+      "prompt": {
+        "on": "Look (weekly loop, cycle 2, dd-wide-to-medium, on): the reconstruction's wide or establishing shots last under 1.5 s and hand over to a medium shot on the part that fails (the valve, the wing, the bolt, the gauge) with that part and a figure or the story's live instrument in frame; never hold a wide view with no figure in it. The far wide after the failure stays, under 1.5 s. Give each beat's `params.camera` its wide step and the medium step within 1.5 s of it. Everything else as the recipe says.",
+        "off": "Look (weekly loop, cycle 2, dd-wide-to-medium, off): the champion: wide establishing shots are held as long as the line needs them, as the recipe directs (including the far wide after the failure); shot sizes as usual."
+      },
+      "proposal": "cycle/backlog.json dd-wide-to-medium (auditor picture tally 2026-11-29)",
+      "description": "Disaster Desk Shorts: wide shots cut to a medium shot on the failing part within 1.5 s, against held wide shots (judged on held after the hook)",
+      "cycle": 2
     }
   ]
 }

@@ -663,7 +663,12 @@
       "detail": "Now that each video carries its reference video's views, a 'Most proven demand' sort on the Videos list would let the owner pick the next upload by demand in one tap. Small: client-side sort on origin.demand.views.",
       "page": "videos",
       "found": "2026-11-11",
-      "status": "open"
+      "status": "done",
+      "done": "2026-12-03",
+      "lastTouched": {
+        "apps/dashboard/src/app/videos/page.tsx": "2026-12-03",
+        "apps/dashboard/e2e/smoke.spec.ts": "2026-12-03"
+      }
     },
     {
       "id": "study-thumb-link-nameless",
@@ -801,7 +806,13 @@
       "detail": "Guides on confirming destructive actions recommend stating the count ('Delete 50 contacts?') next to type-to-confirm. The dialog lists what is removed but not how much. Adding '64 videos, 6 ready, 2 scheduled uploads' from the card's existing numbers costs nothing and catches choosing the wrong channel (saasui.design, destructive-action confirmation patterns).",
       "page": "channels",
       "found": "2026-11-23",
-      "status": "open"
+      "status": "done",
+      "done": "2026-12-01",
+      "lastTouched": {
+        "component": "channels/delete-channel.tsx",
+        "day": "2026-12-01"
+      },
+      "commit": "87f9cdb"
     },
     {
       "id": "scorecard-ring-alone-phone",
@@ -865,7 +876,12 @@
       "detail": "Since today's subscribers card, the four month cards stack one per row on a phone (about 650 px), so the calendar itself starts below the first screen. A compact 2x2 grid on phones keeps the month at a glance and the calendar in view. Mobile dashboard guides say the same: phones get a reworked layout, not a stacked desktop one (Toptal, setproduct.com 'Dashboard UI design'). Calendar page was touched on 11-22, so after 11-29 unless the owner asks.",
       "page": "calendar",
       "found": "2026-11-25",
-      "status": "open"
+      "status": "done",
+      "done": "2026-11-30",
+      "lastTouched": {
+        "apps/dashboard/src/app/calendar/page.tsx": "2026-11-30",
+        "apps/dashboard/e2e/smoke.spec.ts": "2026-11-30"
+      }
     },
     {
       "id": "agents-experiment-result-views",
@@ -914,11 +930,16 @@
     {
       "id": "media-channel-dirs-india",
       "kind": "bug",
-      "title": "Media route: fallback channel list leaves out india-maps",
-      "detail": "api/media/[id]/[kind] CHANNEL_DIRS is a hard-coded list of four channels; when the database doesn't name a video's channel (sample data, local dev) an india-maps thumbnail isn't found. Read the list from config/channels.json instead. Low impact: the deployed path uses the video's own channelId first.",
+      "title": "Media route: fallback channel list left out india-maps and kaise-chalta-hai",
+      "detail": "api/media/[id]/[kind] CHANNEL_DIRS is a hard-coded list of four channels; when the database doesn't name a video's channel (sample data, local dev) an india-maps thumbnail isn't found. Read the list from config/channels.json instead. Low impact: the deployed path uses the video's own channelId first. Fixed: the list now comes from config/channels.json (CHANNELS env still wins, a fixed list when there is no checkout). Smoke test asks for one thumbnail from every channel folder.",
       "page": "video",
       "found": "2026-11-27",
-      "status": "open"
+      "status": "done",
+      "done": "2026-11-29",
+      "lastTouched": {
+        "apps/dashboard/src/app/api/media/[id]/[kind]/route.ts": "2026-11-29",
+        "apps/dashboard/e2e/smoke.spec.ts": "2026-11-29"
+      }
     },
     {
       "id": "queue-postnext-copy-checklist",
@@ -961,10 +982,173 @@
       "id": "growth-cycle-chart-labels-line",
       "kind": "bug",
       "title": "Growth loop: cycle chart's value labels sit on the dashed 45% line",
-      "detail": "Bars near 45% put their percentage label right on the dashed line (seen at desktop width). Cosmetic; give labels a surface background or nudge them.",
+      "detail": "Bars near 45% put their percentage label right on the dashed line (seen at desktop width). Cosmetic; give labels a surface background or nudge them. Fixed: labels sit on a surface-coloured chip that masks the line. Smoke test checks the chip is solid.",
       "page": "growth",
       "found": "2026-11-28",
+      "status": "done",
+      "done": "2026-11-29",
+      "lastTouched": {
+        "apps/dashboard/src/app/growth/page.tsx": "2026-11-29",
+        "apps/dashboard/e2e/smoke.spec.ts": "2026-11-29"
+      }
+    },
+    {
+      "id": "portfolio-unbranded-same-colour",
+      "kind": "bug",
+      "title": "All channels: logo-less channels shared one chart colour",
+      "detail": "India Maps and Kaise Chalta Hai have no CHANNEL_BRAND entry, so both drew in the fallback slate in Side by side (lines, legend, table dots, What's working, Partner Program). channelColors() now gives each unbranded channel its own spare colour. Smoke test adds two unbranded channels and compares their legend dots.",
+      "page": "portfolio",
+      "found": "2026-11-29",
+      "status": "done",
+      "done": "2026-11-29",
+      "lastTouched": {
+        "apps/dashboard/src/app/portfolio/page.tsx": "2026-11-29",
+        "apps/dashboard/src/lib/channel-brand.ts": "2026-11-29",
+        "apps/dashboard/e2e/smoke.spec.ts": "2026-11-29"
+      }
+    },
+    {
+      "id": "brand-india-kaise-logos",
+      "kind": "idea",
+      "title": "Channel brand: add India Maps and Kaise Chalta Hai names and logos",
+      "detail": "Both live channels have no CHANNEL_BRAND entry, so they show initials tiles and the long stored name. Needs each channel's YouTube name and logo file (owner or the channel's pack); then one line each in lib/channel-brand.ts.",
+      "page": "channels",
+      "found": "2026-11-29",
       "status": "open"
+    },
+    {
+      "id": "calendar-smoke-month-end",
+      "kind": "bug",
+      "title": "Calendar smoke test failed on the month's last day",
+      "detail": "'calendar tells planned from scheduled by shape' expected a planned slot in the current month; on 30 Nov after the last slot every planned video falls in December. The test now steps to the next month when none is left (8e00fdd).",
+      "page": "calendar",
+      "found": "2026-11-30",
+      "status": "done",
+      "done": "2026-11-30",
+      "lastTouched": {
+        "apps/dashboard/e2e/smoke.spec.ts": "2026-11-30"
+      }
+    },
+    {
+      "id": "calendar-next-up-agenda",
+      "kind": "idea",
+      "title": "Calendar: a 'Next up' list beside the month that ignores month edges",
+      "detail": "On a month's last days the grid shows nothing planned (everything falls next month) until the owner clicks ahead. A short agenda of the next 7 scheduled/planned uploads and empty slots under the day panel answers 'what goes out next' at a glance. Agenda/list views are the standard 'what is next' surface beside a month grid (saasui.design calendar scheduling patterns; Syncfusion agenda view; NetSuite caps a dashboard agenda at 7).",
+      "page": "calendar",
+      "found": "2026-11-30",
+      "status": "open"
+    },
+    {
+      "id": "settings-disclaimer-ignored",
+      "kind": "bug",
+      "title": "Settings: Disclaimer field edits a value no live channel uses",
+      "detail": "Every live channel's channel.json names its own disclaimer, which generator/pack.py ships in place of the setting. Settings still showed and edited the platform 'Illustrative only. Not financial advice.' (on The Why Atlas too), with the hint 'Shown at the end of every video', which has been wrong since 20 Nov. Now shows the pack's disclaimer read-only; the field stays only for a channel without one.",
+      "page": "settings",
+      "found": "2026-12-02",
+      "status": "done",
+      "done": "2026-12-02",
+      "lastTouched": {
+        "settings/page.tsx": "2026-12-02",
+        "lib/channel-pack.ts": "2026-12-02"
+      }
+    },
+    {
+      "id": "settings-scope-chips",
+      "kind": "idea",
+      "title": "Settings: a small chip on each row saying where it applies (this channel, all channels, set on Channels)",
+      "detail": "Settings mixes per-channel values, platform values and pointers to the Channels page, explained only in one long subtitle. Pattern libraries for nested settings recommend showing each value's scope and source next to it (inherited/overridden, who can change it). A chip per row would tell the owner at a glance which edits reach every channel. Small: a scope prop on Row.",
+      "page": "settings",
+      "found": "2026-12-02",
+      "status": "open"
+    },
+    {
+      "id": "videos-list-cap-silent",
+      "kind": "bug",
+      "title": "Videos: the list stops at the newest 300 without saying so",
+      "detail": "listVideos returns at most 300 videos (store.db.ts take: 300) while the All tab counts every video, so past 300 the tab and the grid disagree with no hint. Now the footer says only the newest are listed and to search or filter for older ones.",
+      "page": "videos",
+      "found": "2026-12-03",
+      "status": "done",
+      "done": "2026-12-03",
+      "lastTouched": {
+        "apps/dashboard/src/app/videos/page.tsx": "2026-12-03",
+        "apps/dashboard/e2e/smoke.spec.ts": "2026-12-03"
+      }
+    },
+    {
+      "id": "overview-scorecard-labels-cut",
+      "kind": "bug",
+      "title": "Overview: scorecard tile labels cut off on a phone",
+      "detail": "On a phone the Overview's Daily scorecard tiles truncated two metric names to 'Lost on the secon…' and 'Still watching at th…'. The labels now wrap to a second line; smoke test added.",
+      "page": "overview",
+      "found": "2026-12-04",
+      "status": "done",
+      "done": "2026-12-04",
+      "lastTouched": {
+        "apps/dashboard/src/components/scorecard.tsx": "2026-12-04",
+        "apps/dashboard/e2e/smoke.spec.ts": "2026-12-04"
+      }
+    },
+    {
+      "id": "overview-scorecard-tile-bars",
+      "kind": "idea",
+      "title": "Overview: show the last Shorts as tiny bars in each scorecard tile",
+      "detail": "KPI card guides (saasui.design KPI card patterns; Tabular Editor KPI card guide, 2026) pair the number with its shape: a median alone hides whether one Short pulled it or all did. The Scorecard page already draws one coloured bar per Short; reusing that row under each Overview tile's gauge would show it at a glance on the page the owner opens twice a day.",
+      "page": "overview",
+      "found": "2026-12-04",
+      "status": "open"
+    },
+    {
+      "id": "agents-shared-not-for-channel",
+      "kind": "bug",
+      "title": "Agents: auditor, improver and dashboard cards read 'not for this channel' on every channel",
+      "detail": "lib/agent-times.ts only listed research and reviewer for the geography channel and null for everything else, so the shared agents (which work on every active or paused channel) were labelled 'not for this channel' on all six channels. Fixed: shared times (23:00, 06:17, 07:37, monthly) apply to every channel; per-channel research/reviewer times are still only known for the geography channel.",
+      "page": "agents",
+      "found": "2026-12-05",
+      "status": "done",
+      "done": "2026-12-05",
+      "lastTouched": {
+        "lib/agent-times.ts": "2026-12-05",
+        "app/agents/page.tsx": "2026-12-05"
+      },
+      "commit": "5ce9bf5"
+    },
+    {
+      "id": "agents-times-other-channels",
+      "kind": "bug",
+      "title": "Agents: research and reviewer times missing for five channels",
+      "detail": "lib/agent-times.ts has research/reviewer times only for geography-maps-geopolitical-mysteries; the other five live channels show 'not for this channel' for their own research (and reviewer, where they have one). Needs each channel's routine times (claude.ai → Code → Routines, or workers/lib/schedule.ts once it lists per-channel runs) before they can be filled in honestly.",
+      "page": "agents",
+      "found": "2026-12-05",
+      "status": "open"
+    },
+    {
+      "id": "analytics-engagement-utc-day",
+      "kind": "bug",
+      "title": "Analytics: engagement charts dated each video by its UTC day",
+      "detail": "Hook hold and Engaged views charts sliced publishAt to its UTC date, so a video uploaded 00:00–05:29 IST (How Tech's 03:37 slot) showed a day early. Now formatted as the IST day like the Over time chart.",
+      "page": "analytics",
+      "found": "2026-12-06",
+      "status": "done",
+      "done": "2026-12-06",
+      "lastTouched": {
+        "apps/dashboard/src/app/analytics/page.tsx": "2026-12-06",
+        "apps/dashboard/e2e/smoke.spec.ts": "2026-12-06"
+      }
+    },
+    {
+      "id": "analytics-realtime-top-empty",
+      "kind": "bug",
+      "title": "Analytics: Realtime 'Top videos right now' was an empty card when nothing moved in 48 h",
+      "detail": "The API drops videos with 0 views in 48 h; with none left the card rendered a bare frame. Now a waiting note says no video's counter moved.",
+      "page": "analytics",
+      "found": "2026-12-06",
+      "status": "done",
+      "done": "2026-12-06",
+      "lastTouched": {
+        "apps/dashboard/src/app/analytics/page.tsx": "2026-12-06",
+        "apps/dashboard/e2e/smoke.spec.ts": "2026-12-06"
+      }
     }
   ]
 }

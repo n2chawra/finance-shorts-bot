@@ -1,0 +1,5212 @@
+{
+ "template": "long_story",
+ "format": "long",
+ "id": "L-20261205-41",
+ "seed": 120541,
+ "title": "The Carmont Train Crash: A Drain Never Built to Its Plan",
+ "story": "rail_crash",
+ "narrator": "bm_lewis",
+ "currency": "USD",
+ "style": {
+  "palette": "ocean",
+  "genre": "undertow",
+  "key": "F",
+  "bpm": 58,
+  "recipe": "storm-weather"
+ },
+ "feed_id": "2026-11-20-carmont",
+ "hook_style": "shock_number",
+ "cta": "Which of the five links would you have broken first? Tell us below",
+ "facts": [
+  {
+   "label": "Year of the derailment",
+   "value": 2020,
+   "unit": "year",
+   "as_of": "2022-03-10",
+   "source": "RAIB report 02/2022",
+   "url": "https://www.gov.uk/raib-reports/report-02-slash-2022-derailment-of-a-passenger-train-at-carmont",
+   "fixed": true
+  },
+  {
+   "label": "Train speed when it struck the debris, mph",
+   "value": 73,
+   "unit": "count",
+   "as_of": "2022-03-10",
+   "source": "RAIB report 02/2022",
+   "url": "https://assets.publishing.service.gov.uk/media/62274faa8fa8f526def96f5c/R022022_220310_Carmont_Synopsis.pdf",
+   "fixed": true
+  },
+  {
+   "label": "People on board (six passengers, three railway employees)",
+   "value": 9,
+   "unit": "count",
+   "as_of": "2022-03-10",
+   "source": "RAIB report 02/2022",
+   "url": "https://assets.publishing.service.gov.uk/media/62274faa8fa8f526def96f5c/R022022_220310_Carmont_Synopsis.pdf",
+   "fixed": true
+  },
+  {
+   "label": "People killed",
+   "value": 3,
+   "unit": "count",
+   "as_of": "2022-03-10",
+   "source": "RAIB report 02/2022",
+   "url": "https://assets.publishing.service.gov.uk/media/62274faa8fa8f526def96f5c/R022022_220310_Carmont_Synopsis.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Rain that fell at the site between 05:50 and 09:00, mm",
+   "value": 51.5,
+   "unit": "count",
+   "as_of": "2022-03-10",
+   "source": "RAIB report 02/2022",
+   "url": "https://assets.publishing.service.gov.uk/media/62274faa8fa8f526def96f5c/R022022_220310_Carmont_Synopsis.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Length of drainage trench the debris washed out of, metres",
+   "value": 15,
+   "unit": "count",
+   "as_of": "2022-03-10",
+   "source": "RAIB report 02/2022",
+   "url": "https://assets.publishing.service.gov.uk/media/62274faa8fa8f526def96f5c/R022022_220310_Carmont_Synopsis.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Maximum debris depth on the left rail, mm (about)",
+   "value": 170,
+   "unit": "count",
+   "as_of": "2022-03-10",
+   "source": "RAIB report 02/2022",
+   "url": "https://assets.publishing.service.gov.uk/media/62274faa8fa8f526def96f5c/R022022_220310_Carmont_Synopsis.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Year the drain construction began (built 2011-12)",
+   "value": 2011,
+   "unit": "year",
+   "as_of": "2022-03-10",
+   "source": "RAIB report 02/2022",
+   "url": "https://assets.publishing.service.gov.uk/media/62274faa8fa8f526def96f5c/R022022_220310_Carmont_Synopsis.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Obstructions reported within 11 miles of Carmont by 09:00",
+   "value": 4,
+   "unit": "count",
+   "as_of": "2022-03-10",
+   "source": "RAIB report 02/2022",
+   "url": "https://assets.publishing.service.gov.uk/media/62274faa8fa8f526def96f5c/R022022_220310_Carmont_Synopsis.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Recommendations in the report",
+   "value": 20,
+   "unit": "count",
+   "as_of": "2022-03-10",
+   "source": "RAIB report 02/2022",
+   "url": "https://www.gov.uk/raib-reports/report-02-slash-2022-derailment-of-a-passenger-train-at-carmont",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "say": "One badly built drain put gravel across a Scottish railway. The train that hit it was carrying {fact3} people, and {fact4} of them died.",
+   "events": {
+    "drain": {
+     "word": "drain"
+    },
+    "gravel": {
+     "word": "gravel"
+    },
+    "train": {
+     "word": "train"
+    },
+    "carrying": {
+     "word": "carrying"
+    },
+    "died": {
+     "word": "died"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "the railway cutting at Carmont, the express racing towards gravel on the rails, in bright morning sun",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "train",
+      "size": "close"
+     },
+     {
+      "at": "died",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "drain",
+      "what": "the date caption types on over the express racing through the cutting"
+     },
+     {
+      "at": "gravel",
+      "what": "a grey bank of gravel lies across the rails ahead, ringed red"
+     },
+     {
+      "at": "train",
+      "what": "the speed dial needle sits high"
+     },
+     {
+      "at": "carrying",
+      "what": "a tag counts the people on board"
+     },
+     {
+      "at": "died",
+      "what": "the lead power car lurches off the rails"
+     }
+    ],
+    "things": [
+     "express train",
+     "gravel on the rails",
+     "speed dial",
+     "date caption",
+     "cutting"
+    ],
+    "shot": "hook",
+    "train": "crash",
+    "hitAt": "died",
+    "weather": "sun",
+    "wash": 1,
+    "caption": "date",
+    "speed": {
+     "at": "train",
+     "fig": "mph"
+    },
+    "chips": [
+     {
+      "at": "carrying",
+      "text": "ON BOARD · {fact3}"
+     }
+    ],
+    "fig": {
+     "mph": "{fact2}",
+     "aboard": "{fact3}",
+     "dead": "{fact4}",
+     "year": "{fact1}"
+    }
+   }
+  },
+  {
+   "id": "hook-name",
+   "scene": "directed",
+   "role": "level",
+   "say": "Near Carmont, in August {fact1}, the express reached that gravel at {fact2} miles an hour.",
+   "events": {
+    "Carmont": {
+     "word": "Carmont"
+    },
+    "express": {
+     "word": "express"
+    },
+    "reached": {
+     "word": "reached"
+    },
+    "gravel": {
+     "word": "gravel"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "beside the express's nose in the Carmont cutting, in bright morning sun",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "express",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Carmont",
+      "what": "the express fills the frame, pushing in along its nose"
+     },
+     {
+      "at": "express",
+      "what": "the place name types onto a lineside board"
+     },
+     {
+      "at": "reached",
+      "what": "the speed dial lands on its figure"
+     },
+     {
+      "at": "gravel",
+      "what": "the gravel glints just ahead of the wheels"
+     }
+    ],
+    "things": [
+     "express train nose",
+     "lineside board",
+     "speed dial",
+     "gravel"
+    ],
+    "shot": "nose",
+    "train": "run",
+    "weather": "sun",
+    "wash": 1,
+    "speed": {
+     "at": "reached",
+     "fig": "mph"
+    },
+    "board": {
+     "at": "express",
+     "text": "CARMONT"
+    },
+    "fig": {
+     "mph": "{fact2}",
+     "year": "{fact1}"
+    }
+   }
+  },
+  {
+   "id": "hook-fine",
+   "scene": "directed",
+   "role": "level",
+   "say": "Minutes before, the signaller had told the driver the line was fine.",
+   "events": {
+    "Minutes": {
+     "word": "Minutes"
+    },
+    "signaller": {
+     "word": "signaller"
+    },
+    "driver": {
+     "word": "driver"
+    },
+    "fine": {
+     "word": "fine"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "alongside the express in the Carmont cutting, in bright morning sun",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "fine",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Minutes",
+      "what": "the train runs on through the sunny cutting"
+     },
+     {
+      "at": "signaller",
+      "what": "a transcript box opens beside it"
+     },
+     {
+      "at": "driver",
+      "what": "the line types: the driver asks about the line"
+     },
+     {
+      "at": "fine",
+      "what": "one word types on: FINE, underlined"
+     }
+    ],
+    "things": [
+     "express train",
+     "transcript box",
+     "the word fine"
+    ],
+    "shot": "side",
+    "train": "run",
+    "weather": "sun",
+    "wash": 1,
+    "transcript": {
+     "at": "fine",
+     "text": "LINE · 'FINE'"
+    }
+   }
+  },
+  {
+   "id": "hook-cause",
+   "scene": "directed",
+   "role": "level",
+   "say": "But up the slope, a storm had torn gravel out of a drain, and nobody on the railway knew.",
+   "events": {
+    "slope": {
+     "word": "slope"
+    },
+    "storm": {
+     "word": "storm"
+    },
+    "drain": {
+     "word": "drain"
+    },
+    "knew": {
+     "word": "knew"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "the steep drain trench on the cutting slope above the line, in a grey downpour",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "drain",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "slope",
+      "what": "the camera rises up the wet cutting slope"
+     },
+     {
+      "at": "storm",
+      "what": "rain streaks the frame"
+     },
+     {
+      "at": "drain",
+      "what": "the scoured trench shows, gravel gone, ringed red"
+     },
+     {
+      "at": "knew",
+      "what": "a red line traces the gravel's path down to the rails"
+     }
+    ],
+    "things": [
+     "cutting slope",
+     "scoured drain trench",
+     "rain",
+     "gravel path"
+    ],
+    "shot": "trench",
+    "train": "none",
+    "weather": "storm",
+    "wash": 1,
+    "ring": "trench",
+    "trace": "knew"
+   }
+  },
+  {
+   "id": "promise",
+   "scene": "directed",
+   "role": "promise",
+   "say": "It took five links to put that train off the rails: a drawing nobody followed, a bank of earth nobody designed, a warning nobody acted on, a rare storm, and no rule to slow down. The end took seconds.",
+   "events": {
+    "links": {
+     "word": "links"
+    },
+    "drawing": {
+     "word": "drawing"
+    },
+    "bank": {
+     "word": "bank"
+    },
+    "acted": {
+     "word": "acted"
+    },
+    "storm": {
+     "word": "storm"
+    },
+    "slow": {
+     "word": "slow"
+    },
+    "seconds": {
+     "word": "seconds"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "above the field and the drain at the top of the Carmont cutting, under a low grey sky",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "drawing",
+      "size": "medium"
+     },
+     {
+      "at": "seconds",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "links",
+      "what": "the drain and the line below sit under a grey sky"
+     },
+     {
+      "at": "drawing",
+      "what": "tag one: a drawing nobody followed"
+     },
+     {
+      "at": "bank",
+      "what": "tag two: a bank nobody designed"
+     },
+     {
+      "at": "acted",
+      "what": "tag three: a warning nobody acted on"
+     },
+     {
+      "at": "storm",
+      "what": "tag four: a rare storm"
+     },
+     {
+      "at": "slow",
+      "what": "tag five: no rule to slow down, red"
+     },
+     {
+      "at": "seconds",
+      "what": "the trench glows red"
+     }
+    ],
+    "things": [
+     "drain on the slope",
+     "five cause tags",
+     "the railway below"
+    ],
+    "shot": "fieldwide",
+    "train": "none",
+    "weather": "grey",
+    "wash": 0,
+    "glowAt": "seconds",
+    "chips": [
+     {
+      "at": "drawing",
+      "text": "A DRAWING NOBODY FOLLOWED"
+     },
+     {
+      "at": "bank",
+      "text": "A BANK NOBODY DESIGNED"
+     },
+     {
+      "at": "acted",
+      "text": "A WARNING NOBODY ACTED ON"
+     },
+     {
+      "at": "storm",
+      "text": "A RARE STORM"
+     },
+     {
+      "at": "slow",
+      "text": "NO RULE TO SLOW DOWN",
+      "red": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "title",
+   "scene": "directed",
+   "role": "level",
+   "say": "Now we follow the water, link by link, from a field above the line to the rules it changed.",
+   "events": {
+    "Now": {
+     "word": "Now"
+    },
+    "water": {
+     "word": "water"
+    },
+    "field": {
+     "word": "field"
+    },
+    "rules": {
+     "word": "rules"
+    }
+   },
+   "params": {
+    "component": "Title",
+    "place": "a rain-streaked case board: the chapter rows light, then the title",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "rules",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Now",
+      "what": "a rain-streaked board lights its first row: the line"
+     },
+     {
+      "at": "water",
+      "what": "the next rows light one by one"
+     },
+     {
+      "at": "field",
+      "what": "the storm row lights red"
+     },
+     {
+      "at": "rules",
+      "what": "the title types on: Carmont"
+     }
+    ],
+    "things": [
+     "rain-streaked board",
+     "chapter rows",
+     "title"
+    ],
+    "silent": true
+   }
+  },
+  {
+   "id": "l-coast",
+   "scene": "directed",
+   "role": "level",
+   "say": "Carmont is a quiet stretch of the main line between Aberdeen and Dundee, on Scotland's east coast, a few miles south of Stonehaven.",
+   "events": {
+    "Carmont": {
+     "word": "Carmont"
+    },
+    "Aberdeen": {
+     "word": "Aberdeen"
+    },
+    "Dundee": {
+     "word": "Dundee"
+    },
+    "coast": {
+     "word": "coast"
+    }
+   },
+   "params": {
+    "component": "Control",
+    "place": "a rain-streaked map of the line along Scotland's east coast",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "Dundee",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Carmont",
+      "what": "the coast map draws on with the railway line"
+     },
+     {
+      "at": "Aberdeen",
+      "what": "Aberdeen's pin drops"
+     },
+     {
+      "at": "Dundee",
+      "what": "Dundee's pin drops at the other end"
+     },
+     {
+      "at": "coast",
+      "what": "Carmont's pin glows between them"
+     }
+    ],
+    "things": [
+     "coast map",
+     "railway line",
+     "station pins"
+    ],
+    "mode": "coast",
+    "chapter": "THE LINE"
+   }
+  },
+  {
+   "id": "l-shape",
+   "scene": "directed",
+   "role": "level",
+   "say": "There, the track runs through a cutting, with farmland on the slope above it, then bends onto an embankment and over a bridge.",
+   "events": {
+    "track": {
+     "word": "track"
+    },
+    "farmland": {
+     "word": "farmland"
+    },
+    "embankment": {
+     "word": "embankment"
+    },
+    "bridge": {
+     "word": "bridge"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "along the double track through the Carmont cutting to the bridge, under a low grey sky",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "farmland",
+      "size": "medium"
+     },
+     {
+      "at": "bridge",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "track",
+      "what": "the camera glides along the double track in the cutting"
+     },
+     {
+      "at": "farmland",
+      "what": "the field on the slope above comes into view"
+     },
+     {
+      "at": "embankment",
+      "what": "the line leaves the cutting onto a bank"
+     },
+     {
+      "at": "bridge",
+      "what": "the stone bridge over the river ahead, labelled"
+     }
+    ],
+    "things": [
+     "double track",
+     "cutting",
+     "field above",
+     "stone bridge"
+    ],
+    "shot": "flyalong",
+    "train": "none",
+    "weather": "grey",
+    "wash": 0,
+    "labels": [
+     {
+      "at": "farmland",
+      "text": "FIELD",
+      "anchor": "field"
+     },
+     {
+      "at": "bridge",
+      "text": "BRIDGE OVER CARRON WATER",
+      "anchor": "bridge"
+     }
+    ]
+   }
+  },
+  {
+   "id": "l-storm",
+   "scene": "directed",
+   "role": "level",
+   "say": "Overnight, heavy rain had broken lines all across central Scotland.",
+   "events": {
+    "Overnight": {
+     "word": "Overnight"
+    },
+    "broken": {
+     "word": "broken"
+    },
+    "Scotland": {
+     "word": "Scotland"
+    }
+   },
+   "params": {
+    "component": "Control",
+    "place": "route control's map of Scotland's railway in the storm",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "Scotland",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Overnight",
+      "what": "rain sweeps across the map"
+     },
+     {
+      "at": "broken",
+      "what": "red closure marks stamp across the central lines"
+     },
+     {
+      "at": "Scotland",
+      "what": "the central belt goes grey"
+     }
+    ],
+    "things": [
+     "Scotland map",
+     "rain bands",
+     "closure marks"
+    ],
+    "mode": "scotland"
+   }
+  },
+  {
+   "id": "l-only",
+   "scene": "directed",
+   "role": "level",
+   "say": "By five in the morning, the only main route still running was the one through Aberdeen, and through Carmont.",
+   "events": {
+    "five": {
+     "word": "five"
+    },
+    "only": {
+     "word": "only"
+    },
+    "Aberdeen": {
+     "word": "Aberdeen"
+    },
+    "Carmont": {
+     "word": "Carmont"
+    }
+   },
+   "params": {
+    "component": "Control",
+    "place": "route control's map of Scotland with one line still open",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "Carmont",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "five",
+      "what": "the clock reads early morning"
+     },
+     {
+      "at": "only",
+      "what": "one line stays lit, from Inverness through Aberdeen to Dundee"
+     },
+     {
+      "at": "Aberdeen",
+      "what": "the lit line pulses"
+     },
+     {
+      "at": "Carmont",
+      "what": "the map pushes in on Carmont"
+     }
+    ],
+    "things": [
+     "Scotland map",
+     "the one open line",
+     "local time clock"
+    ],
+    "mode": "open",
+    "clock": {
+     "at": "five",
+     "from": 18000
+    }
+   }
+  },
+  {
+   "id": "l-train",
+   "scene": "directed",
+   "role": "level",
+   "say": "At six thirty-eight, an express left Aberdeen for Glasgow, in the rain.",
+   "events": {
+    "six": {
+     "word": "six"
+    },
+    "express": {
+     "word": "express"
+    },
+    "Glasgow": {
+     "word": "Glasgow"
+    },
+    "rain": {
+     "word": "rain"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "chasing the express along the line, in a grey downpour",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "express",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "six",
+      "what": "the clock shows the departure"
+     },
+     {
+      "at": "express",
+      "what": "the express runs south through the cutting in the rain"
+     },
+     {
+      "at": "Glasgow",
+      "what": "a tag types its route"
+     },
+     {
+      "at": "rain",
+      "what": "rain lashes the windows"
+     }
+    ],
+    "things": [
+     "express train",
+     "rain",
+     "local time clock",
+     "route tag"
+    ],
+    "shot": "chase",
+    "train": "south",
+    "weather": "storm",
+    "wash": 0,
+    "clock": {
+     "at": "six",
+     "from": 23880
+    },
+    "chips": [
+     {
+      "at": "Glasgow",
+      "text": "ABERDEEN → GLASGOW"
+     }
+    ]
+   }
+  },
+  {
+   "id": "l-nine",
+   "scene": "directed",
+   "role": "level",
+   "say": "Because of the pandemic, it was nearly empty: only {fact3} people were on board, passengers and railway staff.",
+   "events": {
+    "pandemic": {
+     "word": "pandemic"
+    },
+    "empty": {
+     "word": "empty"
+    },
+    "only": {
+     "word": "only"
+    },
+    "staff": {
+     "word": "staff"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "along the express's coach windows, in a grey downpour",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "empty",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pandemic",
+      "what": "the camera moves along the coach windows"
+     },
+     {
+      "at": "empty",
+      "what": "rows of empty seats show through the glass"
+     },
+     {
+      "at": "only",
+      "what": "a count of the people on board ticks up"
+     },
+     {
+      "at": "staff",
+      "what": "the count holds"
+     }
+    ],
+    "things": [
+     "coach windows",
+     "empty seats",
+     "people count"
+    ],
+    "shot": "windows",
+    "train": "south",
+    "weather": "storm",
+    "wash": 0,
+    "readout": {
+     "at": "only",
+     "fig": "aboard",
+     "label": "ON BOARD"
+    },
+    "fig": {
+     "aboard": "{fact3}"
+    }
+   }
+  },
+  {
+   "id": "l-stop",
+   "scene": "directed",
+   "role": "level",
+   "say": "Just after seven, past the signal box at Carmont, it was stopped. Another driver had reported a landslip on the line ahead.",
+   "events": {
+    "seven": {
+     "word": "seven"
+    },
+    "signal": {
+     "word": "signal"
+    },
+    "stopped": {
+     "word": "stopped"
+    },
+    "landslip": {
+     "word": "landslip"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "by Carmont signal box, the express halted at a red signal, in a grey downpour",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "stopped",
+      "size": "medium"
+     },
+     {
+      "at": "landslip",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "seven",
+      "what": "the clock passes seven"
+     },
+     {
+      "at": "signal",
+      "what": "the express passes a signal box"
+     },
+     {
+      "at": "stopped",
+      "what": "the signal ahead turns red and the train halts"
+     },
+     {
+      "at": "landslip",
+      "what": "a tag: landslip ahead"
+     }
+    ],
+    "things": [
+     "express train",
+     "signal box",
+     "red signal",
+     "local time clock"
+    ],
+    "shot": "stopwide",
+    "train": "stop",
+    "weather": "storm",
+    "wash": 0,
+    "clock": {
+     "at": "seven",
+     "from": 25260
+    },
+    "signalAt": "stopped",
+    "chips": [
+     {
+      "at": "landslip",
+      "text": "LANDSLIP · LINE AHEAD",
+      "red": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "l-dundee",
+   "scene": "directed",
+   "role": "level",
+   "say": "It had already been due to stop short at Dundee, because of blockages further down the line.",
+   "events": {
+    "already": {
+     "word": "already"
+    },
+    "Dundee": {
+     "word": "Dundee"
+    },
+    "blockages": {
+     "word": "blockages"
+    }
+   },
+   "params": {
+    "component": "Control",
+    "place": "the line map from Aberdeen to Dundee, the route cut short",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "blockages",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "already",
+      "what": "the line map with the express's route"
+     },
+     {
+      "at": "Dundee",
+      "what": "the route is cut short at Dundee"
+     },
+     {
+      "at": "blockages",
+      "what": "red blockage marks south of it"
+     }
+    ],
+    "things": [
+     "line map",
+     "cut-short route",
+     "blockage marks"
+    ],
+    "mode": "dundee"
+   }
+  },
+  {
+   "id": "l-tease",
+   "scene": "directed",
+   "role": "tease",
+   "say": "It could not go on, so it would have to go back. And on the slope behind it, the water was already moving.",
+   "events": {
+    "go": {
+     "word": "go"
+    },
+    "back": {
+     "word": "back"
+    },
+    "slope": {
+     "word": "slope"
+    },
+    "moving": {
+     "word": "moving"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "from the halted express up to the field above the cutting, in a grey downpour",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "slope",
+      "size": "wide"
+     },
+     {
+      "at": "moving",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "go",
+      "what": "the halted train sits under the red signal, rain falling"
+     },
+     {
+      "at": "back",
+      "what": "an arrow points back the way it came"
+     },
+     {
+      "at": "slope",
+      "what": "the camera lifts to the field above the cutting"
+     },
+     {
+      "at": "moving",
+      "what": "thin streams of water start across the field"
+     }
+    ],
+    "things": [
+     "halted train",
+     "red signal",
+     "field",
+     "water streams"
+    ],
+    "shot": "stoplift",
+    "train": "stop",
+    "weather": "storm",
+    "wash": 0,
+    "flow": "start",
+    "flowAt": "moving",
+    "backAt": "back"
+   }
+  },
+  {
+   "id": "d-why",
+   "scene": "directed",
+   "role": "level",
+   "say": "Why was there a drain at all? That slope had a history of trouble. In {fact8}, work began on a new drain along the top of it.",
+   "events": {
+    "slope": {
+     "word": "slope"
+    },
+    "history": {
+     "word": "history"
+    },
+    "work": {
+     "word": "work"
+    },
+    "drain": {
+     "word": "drain"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "the bare cutting slope below the field, under a low grey sky",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "drain",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "slope",
+      "what": "the bare cutting slope, grey sky"
+     },
+     {
+      "at": "history",
+      "what": "old slip scars show in the soil"
+     },
+     {
+      "at": "work",
+      "what": "the year types on a site board"
+     },
+     {
+      "at": "drain",
+      "what": "the drain's trench draws along the field edge"
+     }
+    ],
+    "things": [
+     "cutting slope",
+     "site board",
+     "drain trench"
+    ],
+    "shot": "slopewide",
+    "train": "none",
+    "weather": "grey",
+    "wash": 0,
+    "drawAt": "drain",
+    "board": {
+     "at": "work",
+     "text": "DRAIN WORKS · {fact8}"
+    },
+    "chapter": "THE DRAWING",
+    "fig": {
+     "year": "{fact8}"
+    }
+   }
+  },
+  {
+   "id": "d-soak",
+   "scene": "directed",
+   "role": "level",
+   "say": "Water is the enemy of a cutting. Rain soaks into the slope, makes it heavy and weak, and it can slide onto the track.",
+   "events": {
+    "Water": {
+     "word": "Water"
+    },
+    "soaks": {
+     "word": "soaks"
+    },
+    "heavy": {
+     "word": "heavy"
+    },
+    "slide": {
+     "word": "slide"
+    }
+   },
+   "params": {
+    "component": "Drawing",
+    "place": "a cutting slope in section, rain soaking in",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "slide",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Water",
+      "what": "a cutting slope in section, the track at its foot"
+     },
+     {
+      "at": "soaks",
+      "what": "rain arrows sink into the soil, darkening it"
+     },
+     {
+      "at": "heavy",
+      "what": "the wet layer thickens"
+     },
+     {
+      "at": "slide",
+      "what": "a slip line cracks and the block slides towards the track"
+     }
+    ],
+    "things": [
+     "cutting section",
+     "rain arrows",
+     "wet soil",
+     "slip line"
+    ],
+    "mode": "soak"
+   }
+  },
+  {
+   "id": "d-pipe",
+   "scene": "directed",
+   "role": "level",
+   "say": "It is a French drain: a perforated pipe, buried in a trench full of gravel.",
+   "events": {
+    "French": {
+     "word": "French"
+    },
+    "perforated": {
+     "word": "perforated"
+    },
+    "buried": {
+     "word": "buried"
+    },
+    "gravel": {
+     "word": "gravel"
+    }
+   },
+   "params": {
+    "component": "Drawing",
+    "place": "the designer's drawing: the drain trench in cross-section",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "gravel",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "French",
+      "what": "the drawing of the trench's cross-section unrolls"
+     },
+     {
+      "at": "perforated",
+      "what": "the pipe draws in, its holes dotted"
+     },
+     {
+      "at": "buried",
+      "what": "the trench walls draw"
+     },
+     {
+      "at": "gravel",
+      "what": "gravel fills the trench around the pipe"
+     }
+    ],
+    "things": [
+     "design drawing",
+     "trench cross-section",
+     "perforated pipe",
+     "gravel"
+    ],
+    "mode": "section"
+   }
+  },
+  {
+   "id": "d-run",
+   "scene": "directed",
+   "role": "level",
+   "say": "It runs a long way along the edge of a field, then drops steeply down the slope to the track. In heavy rain, it is meant to carry the water away before it reaches the railway.",
+   "events": {
+    "runs": {
+     "word": "runs"
+    },
+    "field": {
+     "word": "field"
+    },
+    "drops": {
+     "word": "drops"
+    },
+    "track": {
+     "word": "track"
+    },
+    "heavy": {
+     "word": "heavy"
+    },
+    "carry": {
+     "word": "carry"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "along the drain trench at the field edge, under a low grey sky",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "drops",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "runs",
+      "what": "the camera follows the trench along the field edge"
+     },
+     {
+      "at": "field",
+      "what": "fence posts and grass slide past"
+     },
+     {
+      "at": "drops",
+      "what": "the trench tips steeply down the slope"
+     },
+     {
+      "at": "track",
+      "what": "it meets the track at the bottom"
+     },
+     {
+      "at": "heavy",
+      "what": "rain begins to fall on the field"
+     },
+     {
+      "at": "carry",
+      "what": "thin flows run into the trench all along it"
+     }
+    ],
+    "things": [
+     "drain trench",
+     "field edge",
+     "steep slope",
+     "track",
+     "thin water flows"
+    ],
+    "shot": "along",
+    "train": "none",
+    "weather": "grey",
+    "wash": 0,
+    "rainAt": "heavy",
+    "flow": "spread",
+    "flowAt": "carry"
+   }
+  },
+  {
+   "id": "d-catch",
+   "scene": "directed",
+   "role": "level",
+   "say": "Concrete catchpits along the pipe let workers look inside and clear it, if anyone knows the drain is there.",
+   "events": {
+    "Concrete": {
+     "word": "Concrete"
+    },
+    "catchpits": {
+     "word": "catchpits"
+    },
+    "clear": {
+     "word": "clear"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "a concrete catchpit on the drain in the field, under a low grey sky",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "Concrete",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Concrete",
+      "what": "a concrete catchpit lid in the gravel"
+     },
+     {
+      "at": "catchpits",
+      "what": "its lid lifts to show the pipe inside"
+     },
+     {
+      "at": "clear",
+      "what": "a tag names it"
+     }
+    ],
+    "things": [
+     "catchpit",
+     "pipe",
+     "gravel"
+    ],
+    "shot": "catchpit",
+    "train": "none",
+    "weather": "grey",
+    "wash": 0,
+    "lidAt": "catchpits",
+    "labels": [
+     {
+      "at": "clear",
+      "text": "CATCHPIT",
+      "anchor": "cp"
+     }
+    ]
+   }
+  },
+  {
+   "id": "d-plan",
+   "scene": "directed",
+   "role": "level",
+   "say": "So where does the rain go? On the designer's drawing, rain running off the field reaches the trench all along its length, so no single spot takes too much.",
+   "events": {
+    "drawing": {
+     "word": "drawing"
+    },
+    "rain": {
+     "word": "rain"
+    },
+    "trench": {
+     "word": "trench"
+    },
+    "spot": {
+     "word": "spot"
+    }
+   },
+   "params": {
+    "component": "Drawing",
+    "place": "the designer's plan drawing of the field and the drain",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "trench",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "drawing",
+      "what": "the plan drawing of the field and the drain"
+     },
+     {
+      "at": "rain",
+      "what": "rain arrows cross the field"
+     },
+     {
+      "at": "trench",
+      "what": "they meet the trench all along"
+     },
+     {
+      "at": "spot",
+      "what": "small even ticks along the whole drain"
+     }
+    ],
+    "things": [
+     "plan drawing",
+     "field",
+     "rain arrows",
+     "drain"
+    ],
+    "mode": "plan"
+   }
+  },
+  {
+   "id": "d-model",
+   "scene": "directed",
+   "role": "level",
+   "say": "Investigators had that design modelled. Built as drawn, it would have carried that morning's water safely.",
+   "events": {
+    "Investigators": {
+     "word": "Investigators"
+    },
+    "modelled": {
+     "word": "modelled"
+    },
+    "drawn": {
+     "word": "drawn"
+    },
+    "safely": {
+     "word": "safely"
+    }
+   },
+   "params": {
+    "component": "Drawing",
+    "place": "the plan drawing under a flow model",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "safely",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Investigators",
+      "what": "a model grid lays over the plan"
+     },
+     {
+      "at": "modelled",
+      "what": "simulated water flows through the drawn drain"
+     },
+     {
+      "at": "drawn",
+      "what": "the flow stays inside the trench"
+     },
+     {
+      "at": "safely",
+      "what": "a tick stamps: as designed"
+     }
+    ],
+    "things": [
+     "plan drawing",
+     "flow model",
+     "tick stamp"
+    ],
+    "mode": "model"
+   }
+  },
+  {
+   "id": "d-tease",
+   "scene": "directed",
+   "role": "tease",
+   "say": "But the drain on that slope was not the drain on the drawing.",
+   "events": {
+    "drain": {
+     "word": "drain"
+    },
+    "slope": {
+     "word": "slope"
+    },
+    "drawing": {
+     "word": "drawing"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "the real drain on the slope with the design drawing's lines over it, under a low grey sky",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "drawing",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "drain",
+      "what": "the real drain on the slope in grey light"
+     },
+     {
+      "at": "slope",
+      "what": "the drawing's lines glow over it"
+     },
+     {
+      "at": "drawing",
+      "what": "the two pull apart: the lines miss the real trench"
+     }
+    ],
+    "things": [
+     "drain on the slope",
+     "drawing lines",
+     "mismatch"
+    ],
+    "shot": "ghost",
+    "train": "none",
+    "weather": "grey",
+    "wash": 0,
+    "ghostAt": "slope",
+    "splitAt": "drawing"
+   }
+  },
+  {
+   "id": "b-bund",
+   "scene": "directed",
+   "role": "level",
+   "say": "What was different on the ground? When it was built, a low bank of earth was put across the slope. It was not on any drawing.",
+   "events": {
+    "built": {
+     "word": "built"
+    },
+    "bank": {
+     "word": "bank"
+    },
+    "slope": {
+     "word": "slope"
+    },
+    "drawing": {
+     "word": "drawing"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "the field above the drain with the low earth bank across it, under a low grey sky",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "bank",
+      "size": "medium"
+     },
+     {
+      "at": "drawing",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "built",
+      "what": "the field above the drain, grey light"
+     },
+     {
+      "at": "bank",
+      "what": "a low earth bank rises across the field"
+     },
+     {
+      "at": "slope",
+      "what": "it runs down towards the railway"
+     },
+     {
+      "at": "drawing",
+      "what": "a red cross: not on the drawing"
+     }
+    ],
+    "things": [
+     "field",
+     "earth bank",
+     "drain",
+     "red cross"
+    ],
+    "shot": "bund",
+    "train": "none",
+    "weather": "grey",
+    "wash": 0,
+    "bundAt": "bank",
+    "crossAt": "drawing",
+    "chapter": "THE BANK"
+   }
+  },
+  {
+   "id": "b-funnel",
+   "scene": "directed",
+   "role": "level",
+   "say": "In heavy rain, that bank caught the water running across the field and steered it into one gully. A drain like this was never meant to take that.",
+   "events": {
+    "rain": {
+     "word": "rain"
+    },
+    "water": {
+     "word": "water"
+    },
+    "steered": {
+     "word": "steered"
+    },
+    "gully": {
+     "word": "gully"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "the field and the earth bank as water runs across the grass, in a grey downpour",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "gully",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rain",
+      "what": "rain falls on the field"
+     },
+     {
+      "at": "water",
+      "what": "sheets of water run across the grass"
+     },
+     {
+      "at": "steered",
+      "what": "they pile against the bank and turn along it"
+     },
+     {
+      "at": "gully",
+      "what": "all of it pours into one gully"
+     }
+    ],
+    "things": [
+     "field",
+     "earth bank",
+     "water sheets",
+     "gully"
+    ],
+    "shot": "bundflow",
+    "train": "none",
+    "weather": "storm",
+    "wash": 0,
+    "flow": "funnel",
+    "flowAt": "water"
+   }
+  },
+  {
+   "id": "b-spot",
+   "scene": "directed",
+   "role": "level",
+   "say": "So instead of spreading out, the water hit the drain in one place, right above its steepest part.",
+   "events": {
+    "instead": {
+     "word": "instead"
+    },
+    "spreading": {
+     "word": "spreading"
+    },
+    "hit": {
+     "word": "hit"
+    },
+    "steepest": {
+     "word": "steepest"
+    },
+    "place": {
+     "word": "place"
+    }
+   },
+   "params": {
+    "component": "Drawing",
+    "place": "the plan drawing redrawn as built, the bank in red",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "place",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "instead",
+      "what": "the plan drawing again, the bank drawn in red"
+     },
+     {
+      "at": "spreading",
+      "what": "the even ticks fade"
+     },
+     {
+      "at": "hit",
+      "what": "one fat arrow drives into one point"
+     },
+     {
+      "at": "steepest",
+      "what": "the point glows where the drain tips down"
+     }
+    ],
+    "things": [
+     "plan drawing",
+     "red bank",
+     "one flow arrow",
+     "steep section"
+    ],
+    "mode": "built"
+   }
+  },
+  {
+   "id": "b-gravel",
+   "scene": "directed",
+   "role": "level",
+   "say": "And loose gravel in a trench that steep washes away easily, when that much water arrives at once.",
+   "events": {
+    "loose": {
+     "word": "loose"
+    },
+    "steep": {
+     "word": "steep"
+    },
+    "washes": {
+     "word": "washes"
+    },
+    "once": {
+     "word": "once"
+    }
+   },
+   "params": {
+    "component": "Drawing",
+    "place": "the steep trench in cross-section, a flood arriving",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "once",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "loose",
+      "what": "the trench section tilted steeply"
+     },
+     {
+      "at": "steep",
+      "what": "a slope angle draws"
+     },
+     {
+      "at": "washes",
+      "what": "the flood arrow hits the gravel"
+     },
+     {
+      "at": "once",
+      "what": "stones roll out of the trench"
+     }
+    ],
+    "things": [
+     "trench section",
+     "slope angle",
+     "gravel",
+     "water"
+    ],
+    "mode": "wash"
+   }
+  },
+  {
+   "id": "b-physics",
+   "scene": "directed",
+   "role": "level",
+   "say": "Why does steepness matter? Water speeds up on a steep slope, and fast water can push and roll stones that slow water leaves where they are.",
+   "events": {
+    "steepness": {
+     "word": "steepness"
+    },
+    "speeds": {
+     "word": "speeds"
+    },
+    "push": {
+     "word": "push"
+    },
+    "roll": {
+     "word": "roll"
+    },
+    "slow": {
+     "word": "slow"
+    },
+    "stones": {
+     "word": "stones"
+    }
+   },
+   "params": {
+    "component": "Drawing",
+    "place": "a stone in the trench with water and force arrows",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "stones",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "steepness",
+      "what": "one stone sits in the trench, arrows on it"
+     },
+     {
+      "at": "speeds",
+      "what": "the water arrow grows longer"
+     },
+     {
+      "at": "push",
+      "what": "the drag arrow beats the stone's grip"
+     },
+     {
+      "at": "roll",
+      "what": "the stone rolls downhill"
+     },
+     {
+      "at": "slow",
+      "what": "beside it, a slow flow leaves its stone still"
+     }
+    ],
+    "things": [
+     "stone",
+     "water arrow",
+     "drag arrow",
+     "grip arrow"
+    ],
+    "mode": "physics"
+   }
+  },
+  {
+   "id": "b-told",
+   "scene": "directed",
+   "role": "level",
+   "say": "Did anyone tell the railway? There is no evidence that anyone told the railway, or the designer, about the bank.",
+   "events": {
+    "railway": {
+     "word": "railway"
+    },
+    "evidence": {
+     "word": "evidence"
+    },
+    "designer": {
+     "word": "designer"
+    },
+    "bank": {
+     "word": "bank"
+    }
+   },
+   "params": {
+    "component": "Report",
+    "place": "the RAIB report's page on the bank",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bank",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "railway",
+      "what": "the RAIB report page slides on"
+     },
+     {
+      "at": "evidence",
+      "what": "the line highlights"
+     },
+     {
+      "at": "designer",
+      "what": "the words underline"
+     },
+     {
+      "at": "bank",
+      "what": "the quote types on beside it"
+     }
+    ],
+    "things": [
+     "RAIB report",
+     "highlighted line",
+     "quote"
+    ],
+    "mode": "told"
+   }
+  },
+  {
+   "id": "b-other",
+   "scene": "directed",
+   "role": "level",
+   "say": "Other changes were never checked either: a catchpit moved, a pipe connection left out, the trench lining missing.",
+   "events": {
+    "changes": {
+     "word": "changes"
+    },
+    "catchpit": {
+     "word": "catchpit"
+    },
+    "connection": {
+     "word": "connection"
+    },
+    "lining": {
+     "word": "lining"
+    }
+   },
+   "params": {
+    "component": "Drawing",
+    "place": "the plan drawing with the unchecked changes listed",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "lining",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "changes",
+      "what": "the plan drawing, a checklist beside it"
+     },
+     {
+      "at": "catchpit",
+      "what": "a catchpit symbol slides out of place"
+     },
+     {
+      "at": "connection",
+      "what": "a pipe link greys out"
+     },
+     {
+      "at": "lining",
+      "what": "the lining layer vanishes from the section"
+     }
+    ],
+    "things": [
+     "plan drawing",
+     "change list",
+     "catchpit",
+     "lining"
+    ],
+    "mode": "changes"
+   }
+  },
+  {
+   "id": "b-photo",
+   "scene": "directed",
+   "role": "level",
+   "say": "That first winter, the landowner photographed slight erosion on the gravel's surface. No record shows anyone acting on it.",
+   "events": {
+    "winter": {
+     "word": "winter"
+    },
+    "photographed": {
+     "word": "photographed"
+    },
+    "erosion": {
+     "word": "erosion"
+    },
+    "acting": {
+     "word": "acting"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "beside the steep trench in the first winter after it was built, under a low grey sky",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "erosion",
+      "size": "close"
+     },
+     {
+      "at": "acting",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "winter",
+      "what": "wet grass by the steep trench, low light"
+     },
+     {
+      "at": "photographed",
+      "what": "a camera flash and a photo frame"
+     },
+     {
+      "at": "erosion",
+      "what": "a thin stream runs over the gravel, pocking it"
+     },
+     {
+      "at": "acting",
+      "what": "the photo greys: no action"
+     }
+    ],
+    "things": [
+     "steep trench",
+     "photo frame",
+     "thin stream",
+     "gravel"
+    ],
+    "shot": "scour",
+    "train": "none",
+    "weather": "grey",
+    "wash": 0.08,
+    "flashAt": "photographed",
+    "greyAt": "acting"
+   }
+  },
+  {
+   "id": "b-visit",
+   "scene": "directed",
+   "role": "level",
+   "say": "That erosion was probably still visible when railway and contractor staff inspected the finished site, the next spring.",
+   "events": {
+    "erosion": {
+     "word": "erosion"
+    },
+    "staff": {
+     "word": "staff"
+    },
+    "inspected": {
+     "word": "inspected"
+    },
+    "spring": {
+     "word": "spring"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "the fence beside the finished trench, under a low grey sky",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "spring",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "erosion",
+      "what": "the scoured patch on the trench in pale spring light"
+     },
+     {
+      "at": "staff",
+      "what": "two hard hats stand by the fence"
+     },
+     {
+      "at": "inspected",
+      "what": "a clipboard tag: inspection"
+     },
+     {
+      "at": "spring",
+      "what": "a second tag: works inspected"
+     }
+    ],
+    "things": [
+     "scoured trench",
+     "hard hats",
+     "clipboard tag"
+    ],
+    "shot": "visit",
+    "train": "none",
+    "weather": "grey",
+    "wash": 0.08,
+    "chips": [
+     {
+      "at": "inspected",
+      "text": "RAILWAY + CONTRACTOR"
+     },
+     {
+      "at": "spring",
+      "text": "WORKS INSPECTED"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b-asset",
+   "scene": "directed",
+   "role": "level",
+   "say": "And who was checking it? The upper drain never made it into the railway's maintenance database, so nobody was ever sent to inspect it.",
+   "events": {
+    "upper": {
+     "word": "upper"
+    },
+    "database": {
+     "word": "database"
+    },
+    "never": {
+     "word": "never"
+    },
+    "inspect": {
+     "word": "inspect"
+    }
+   },
+   "params": {
+    "component": "Drawing",
+    "place": "the railway's maintenance list beside the plan drawing",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "inspect",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "upper",
+      "what": "the maintenance list opens beside the plan"
+     },
+     {
+      "at": "database",
+      "what": "rows list the lower drain"
+     },
+     {
+      "at": "never",
+      "what": "the upper drain's row is missing"
+     },
+     {
+      "at": "inspect",
+      "what": "an empty row blinks: no inspection"
+     }
+    ],
+    "things": [
+     "maintenance list",
+     "plan drawing",
+     "missing row"
+    ],
+    "mode": "database"
+   }
+  },
+  {
+   "id": "b-risk",
+   "scene": "directed",
+   "role": "level",
+   "say": "Network Rail knew heavy rain could bring down its slopes. But its plans watched a list of known high-risk sites, and this drain was not on it.",
+   "events": {
+    "rain": {
+     "word": "rain"
+    },
+    "slopes": {
+     "word": "slopes"
+    },
+    "list": {
+     "word": "list"
+    },
+    "drain": {
+     "word": "drain"
+    }
+   },
+   "params": {
+    "component": "Control",
+    "place": "the line map with known high-risk sites lit",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "drain",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rain",
+      "what": "a rain band crosses the line map"
+     },
+     {
+      "at": "slopes",
+      "what": "known risk sites glow amber along the line"
+     },
+     {
+      "at": "list",
+      "what": "the risk list scrolls beside the map"
+     },
+     {
+      "at": "drain",
+      "what": "Carmont's spot stays dark: not on the list"
+     }
+    ],
+    "things": [
+     "line map",
+     "risk sites",
+     "risk list"
+    ],
+    "mode": "risk"
+   }
+  },
+  {
+   "id": "recap1",
+   "scene": "directed",
+   "role": "tease",
+   "say": "Three links are now in place: a drain built off its drawing, a bank that funnelled water into it, and a warning nobody acted on. All it needed now was rain.",
+   "events": {
+    "links": {
+     "word": "links"
+    },
+    "drawing": {
+     "word": "drawing"
+    },
+    "funnelled": {
+     "word": "funnelled"
+    },
+    "warning": {
+     "word": "warning"
+    },
+    "rain": {
+     "word": "rain"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "above the field and the drain at the top of the Carmont cutting, under a low grey sky",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "drawing",
+      "size": "medium"
+     },
+     {
+      "at": "rain",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "links",
+      "what": "the field and drain from above, three tags"
+     },
+     {
+      "at": "drawing",
+      "what": "tag: built off its drawing"
+     },
+     {
+      "at": "funnelled",
+      "what": "tag: the bank"
+     },
+     {
+      "at": "warning",
+      "what": "tag: a warning nobody acted on"
+     },
+     {
+      "at": "rain",
+      "what": "the first heavy drops hit the field"
+     }
+    ],
+    "things": [
+     "field and drain",
+     "three tags",
+     "rain"
+    ],
+    "shot": "fieldwide",
+    "train": "none",
+    "weather": "grey",
+    "wash": 0,
+    "rainAt": "rain",
+    "chips": [
+     {
+      "at": "drawing",
+      "text": "BUILT OFF ITS DRAWING"
+     },
+     {
+      "at": "funnelled",
+      "text": "A BANK NOBODY DESIGNED"
+     },
+     {
+      "at": "warning",
+      "text": "A WARNING IGNORED"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s-rain",
+   "scene": "directed",
+   "role": "level",
+   "say": "The day of the crash, the rain reached Carmont just before six, and barely stopped for three hours.",
+   "events": {
+    "day": {
+     "word": "day"
+    },
+    "rain": {
+     "word": "rain"
+    },
+    "six": {
+     "word": "six"
+    },
+    "stopped": {
+     "word": "stopped"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "the field and the cutting under a storm, in a grey downpour",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "rain",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "day",
+      "what": "dark sky over the field and cutting"
+     },
+     {
+      "at": "rain",
+      "what": "heavy rain sweeps in"
+     },
+     {
+      "at": "six",
+      "what": "the clock shows the rain's start"
+     },
+     {
+      "at": "stopped",
+      "what": "the clock runs fast through the downpour"
+     }
+    ],
+    "things": [
+     "storm sky",
+     "field",
+     "cutting",
+     "local time clock"
+    ],
+    "shot": "stormwide",
+    "train": "none",
+    "weather": "storm",
+    "wash": 0,
+    "clock": {
+     "at": "six",
+     "from": 21000,
+     "rate": 400,
+     "tag": "speed"
+    },
+    "chapter": "THE STORM"
+   }
+  },
+  {
+   "id": "s-total",
+   "scene": "directed",
+   "role": "level",
+   "say": "How much rain? In those three hours, {fact5} millimetres fell on the site.",
+   "events": {
+    "rain": {
+     "word": "rain"
+    },
+    "hours": {
+     "word": "hours"
+    },
+    "site": {
+     "word": "site"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "the field in the storm, a rain gauge beside it, in a grey downpour",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "site",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rain",
+      "what": "rain hammers the field"
+     },
+     {
+      "at": "hours",
+      "what": "the rain gauge fills"
+     },
+     {
+      "at": "site",
+      "what": "it stops at its figure"
+     }
+    ],
+    "things": [
+     "rain gauge",
+     "field in rain"
+    ],
+    "shot": "gauge",
+    "train": "none",
+    "weather": "storm",
+    "wash": 0,
+    "gauge": {
+     "at": "hours",
+     "fig": "rain"
+    },
+    "fig": {
+     "rain": "{fact5}"
+    }
+   }
+  },
+  {
+   "id": "s-rare",
+   "scene": "directed",
+   "role": "level",
+   "say": "That is a rare downpour: the kind one place would expect about once in a hundred years or more.",
+   "events": {
+    "rare": {
+     "word": "rare"
+    },
+    "downpour": {
+     "word": "downpour"
+    },
+    "hundred": {
+     "word": "hundred"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "the cutting slope in the storm, in a grey downpour",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "hundred",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rare",
+      "what": "the gauge holds high"
+     },
+     {
+      "at": "downpour",
+      "what": "sheets of rain cross the slope"
+     },
+     {
+      "at": "hundred",
+      "what": "the camera pulls back over the drenched cutting"
+     }
+    ],
+    "things": [
+     "rain gauge",
+     "slope",
+     "drenched cutting"
+    ],
+    "shot": "stormslope",
+    "train": "none",
+    "weather": "storm",
+    "wash": 0,
+    "gauge": {
+     "at": "rare",
+     "fig": "rain",
+     "hold": true
+    },
+    "fig": {
+     "rain": "{fact5}"
+    }
+   }
+  },
+  {
+   "id": "s-four",
+   "scene": "directed",
+   "role": "level",
+   "say": "By nine o'clock, control had reports of {fact9} blockages near Carmont: landslips and floods.",
+   "events": {
+    "nine": {
+     "word": "nine"
+    },
+    "control": {
+     "word": "control"
+    },
+    "reports": {
+     "word": "reports"
+    },
+    "floods": {
+     "word": "floods"
+    }
+   },
+   "params": {
+    "component": "Control",
+    "place": "route control's map of the line around Carmont, warning pins dropping",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "floods",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "nine",
+      "what": "the line map, the clock at nine"
+     },
+     {
+      "at": "control",
+      "what": "route control's map lights"
+     },
+     {
+      "at": "reports",
+      "what": "warning pins drop one by one on the line"
+     },
+     {
+      "at": "floods",
+      "what": "the count holds on its figure"
+     }
+    ],
+    "things": [
+     "line map",
+     "warning pins",
+     "local time clock",
+     "count"
+    ],
+    "mode": "four",
+    "clock": {
+     "at": "nine",
+     "from": 32400
+    },
+    "fig": {
+     "four": "{fact9}"
+    }
+   }
+  },
+  {
+   "id": "s-last",
+   "scene": "directed",
+   "role": "level",
+   "say": "The last train past the slope went by just after seven. Its driver saw nothing wrong. The washout had not happened yet.",
+   "events": {
+    "last": {
+     "word": "last"
+    },
+    "seven": {
+     "word": "seven"
+    },
+    "wrong": {
+     "word": "wrong"
+    },
+    "yet": {
+     "word": "yet"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "the cutting below the slope as a local train passes, in a grey downpour",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "wrong",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "last",
+      "what": "a short local train passes the slope in the rain"
+     },
+     {
+      "at": "seven",
+      "what": "the clock shows the time"
+     },
+     {
+      "at": "wrong",
+      "what": "the track ahead of it is clear"
+     },
+     {
+      "at": "yet",
+      "what": "the drain above still holds"
+     }
+    ],
+    "things": [
+     "local train",
+     "clear track",
+     "drain above",
+     "local time clock"
+    ],
+    "shot": "lasttrain",
+    "train": "local",
+    "weather": "storm",
+    "wash": 0,
+    "clock": {
+     "at": "seven",
+     "from": 25620
+    }
+   }
+  },
+  {
+   "id": "s-wait",
+   "scene": "directed",
+   "role": "level",
+   "say": "And the stranded train? It waited. To head back north it had to switch tracks at a crossover, and the points had to be secured first.",
+   "events": {
+    "train": {
+     "word": "train"
+    },
+    "stranded": {
+     "word": "stranded"
+    },
+    "crossover": {
+     "word": "crossover"
+    },
+    "north": {
+     "word": "north"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "the crossover points beside the halted express, in a grey downpour",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "crossover",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "train",
+      "what": "the halted train in the rain"
+     },
+     {
+      "at": "stranded",
+      "what": "its lights glow in the downpour"
+     },
+     {
+      "at": "crossover",
+      "what": "the points between the tracks are clamped"
+     },
+     {
+      "at": "north",
+      "what": "an arrow points north"
+     }
+    ],
+    "things": [
+     "halted train",
+     "crossover points",
+     "rain"
+    ],
+    "shot": "crossover",
+    "train": "stop",
+    "weather": "storm",
+    "wash": 0,
+    "pointsAt": "crossover",
+    "backAt": "north"
+   }
+  },
+  {
+   "id": "s-gully",
+   "scene": "directed",
+   "role": "level",
+   "say": "On the slope above, the bank did what nobody had planned. Water poured down the gully into the drain.",
+   "events": {
+    "slope": {
+     "word": "slope"
+    },
+    "bank": {
+     "word": "bank"
+    },
+    "poured": {
+     "word": "poured"
+    },
+    "drain": {
+     "word": "drain"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "the gully where the bank sends the water into the drain, in a grey downpour",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "drain",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "slope",
+      "what": "the bank in the rain"
+     },
+     {
+      "at": "bank",
+      "what": "water piles against it"
+     },
+     {
+      "at": "poured",
+      "what": "a torrent runs along the gully"
+     },
+     {
+      "at": "drain",
+      "what": "it hits the top of the steep trench"
+     }
+    ],
+    "things": [
+     "earth bank",
+     "torrent",
+     "gully",
+     "steep trench"
+    ],
+    "shot": "gully",
+    "train": "none",
+    "weather": "storm",
+    "wash": 0.05,
+    "flow": "funnel",
+    "flowAt": "slope"
+   }
+  },
+  {
+   "id": "s-wash",
+   "scene": "directed",
+   "role": "level",
+   "say": "Some time between quarter past eight and nine, the gravel gave way. Nobody saw it go.",
+   "events": {
+    "time": {
+     "word": "time"
+    },
+    "eight": {
+     "word": "eight"
+    },
+    "gravel": {
+     "word": "gravel"
+    },
+    "way": {
+     "word": "way"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "the steep drain trench on the cutting slope above the line, in a grey downpour",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "way",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "time",
+      "what": "the torrent tears at the trench"
+     },
+     {
+      "at": "eight",
+      "what": "the clock runs"
+     },
+     {
+      "at": "gravel",
+      "what": "the trench's gravel starts to slide"
+     },
+     {
+      "at": "way",
+      "what": "it bursts out down the slope"
+     }
+    ],
+    "things": [
+     "steep trench",
+     "torrent",
+     "sliding gravel",
+     "local time clock"
+    ],
+    "shot": "trench",
+    "train": "none",
+    "weather": "storm",
+    "wash": "go",
+    "washAt": "gravel",
+    "flow": "funnel",
+    "clock": {
+     "at": "eight",
+     "from": 29700,
+     "rate": 60,
+     "tag": "speed"
+    }
+   }
+  },
+  {
+   "id": "s-debris",
+   "scene": "directed",
+   "role": "level",
+   "say": "It poured out of {fact6} metres of trench and spread across the rails, up to {fact7} millimetres deep.",
+   "events": {
+    "poured": {
+     "word": "poured"
+    },
+    "trench": {
+     "word": "trench"
+    },
+    "spread": {
+     "word": "spread"
+    },
+    "deep": {
+     "word": "deep"
+    },
+    "rails": {
+     "word": "rails"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "rail level in the cutting, gravel across the track, in a grey downpour",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "rails",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "poured",
+      "what": "gravel pours down the slope"
+     },
+     {
+      "at": "trench",
+      "what": "the scoured length is marked"
+     },
+     {
+      "at": "spread",
+      "what": "it fans out over the track"
+     },
+     {
+      "at": "deep",
+      "what": "a depth marker on the rail reads its figure"
+     }
+    ],
+    "things": [
+     "gravel",
+     "scoured trench",
+     "rails",
+     "depth marker"
+    ],
+    "shot": "debris",
+    "train": "none",
+    "weather": "storm",
+    "wash": "go",
+    "washAt": "poured",
+    "readout": {
+     "at": "deep",
+     "fig": "depth",
+     "label": "GRAVEL ON THE RAIL · MM"
+    },
+    "chips": [
+     {
+      "at": "trench",
+      "text": "WASHED OUT · {fact6} M"
+     }
+    ],
+    "fig": {
+     "len": "{fact6}",
+     "depth": "{fact7}"
+    }
+   }
+  },
+  {
+   "id": "s-sun",
+   "scene": "directed",
+   "role": "level",
+   "say": "Then, at about nine, the rain stopped. By half past, the sun was out over the cutting, and the line looked like any other morning.",
+   "events": {
+    "rain": {
+     "word": "rain"
+    },
+    "stopped": {
+     "word": "stopped"
+    },
+    "sun": {
+     "word": "sun"
+    },
+    "cutting": {
+     "word": "cutting"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "the cutting as the sun comes out, as the cloud breaks into sun",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "sun",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rain",
+      "what": "the last drops fall"
+     },
+     {
+      "at": "stopped",
+      "what": "the clouds break"
+     },
+     {
+      "at": "sun",
+      "what": "sunlight falls across the cutting"
+     },
+     {
+      "at": "cutting",
+      "what": "the gravel sits on the rails in the sun"
+     }
+    ],
+    "things": [
+     "cutting",
+     "breaking cloud",
+     "sunlight",
+     "gravel"
+    ],
+    "shot": "sunwide",
+    "train": "none",
+    "weather": "clearing",
+    "wash": 1,
+    "sunAt": "stopped"
+   }
+  },
+  {
+   "id": "s-tease",
+   "scene": "directed",
+   "role": "tease",
+   "say": "Nobody on the railway knew the gravel was there.",
+   "events": {
+    "Nobody": {
+     "word": "Nobody"
+    },
+    "railway": {
+     "word": "railway"
+    },
+    "gravel": {
+     "word": "gravel"
+    },
+    "there": {
+     "word": "there"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "rail level in the sunny cutting, the gravel bank on the rails, in bright morning sun",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "there",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Nobody",
+      "what": "the empty sunny cutting"
+     },
+     {
+      "at": "railway",
+      "what": "the camera drops to rail level"
+     },
+     {
+      "at": "gravel",
+      "what": "the gravel bank fills the frame"
+     },
+     {
+      "at": "there",
+      "what": "the camera holds on it"
+     }
+    ],
+    "things": [
+     "sunny cutting",
+     "gravel on the rails"
+    ],
+    "shot": "raillevel",
+    "train": "none",
+    "weather": "sun",
+    "wash": 1
+   }
+  },
+  {
+   "id": "r-go",
+   "scene": "directed",
+   "role": "level",
+   "say": "At nine twenty-eight, more than two hours after it was stopped, the train was cleared to head back towards Stonehaven.",
+   "events": {
+    "nine": {
+     "word": "nine"
+    },
+    "hours": {
+     "word": "hours"
+    },
+    "cleared": {
+     "word": "cleared"
+    },
+    "Stonehaven": {
+     "word": "Stonehaven"
+    }
+   },
+   "params": {
+    "component": "Control",
+    "place": "the line map from Carmont back to Stonehaven, the clock at the board",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "Stonehaven",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "nine",
+      "what": "the clock reads the time"
+     },
+     {
+      "at": "hours",
+      "what": "a bar shows the long wait"
+     },
+     {
+      "at": "cleared",
+      "what": "the signal turns green"
+     },
+     {
+      "at": "Stonehaven",
+      "what": "the route back north draws on the map"
+     }
+    ],
+    "things": [
+     "line map",
+     "local time clock",
+     "wait bar",
+     "green signal"
+    ],
+    "mode": "return",
+    "clock": {
+     "at": "nine",
+     "from": 34080
+    },
+    "chapter": "THE RETURN"
+   }
+  },
+  {
+   "id": "r-fine",
+   "scene": "directed",
+   "role": "level",
+   "say": "On the phone, the signaller said the line was fine, and that the driver could run at normal speed.",
+   "events": {
+    "phone": {
+     "word": "phone"
+    },
+    "signaller": {
+     "word": "signaller"
+    },
+    "fine": {
+     "word": "fine"
+    },
+    "speed": {
+     "word": "speed"
+    }
+   },
+   "params": {
+    "component": "Control",
+    "place": "the signal box phone line to the express's cab, a transcript box",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "fine",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "phone",
+      "what": "a lineside phone line links the box and the cab"
+     },
+     {
+      "at": "signaller",
+      "what": "the transcript box opens"
+     },
+     {
+      "at": "fine",
+      "what": "the word fine types and underlines"
+     },
+     {
+      "at": "speed",
+      "what": "a tag: normal speed"
+     }
+    ],
+    "things": [
+     "phone line",
+     "signal box",
+     "transcript box"
+    ],
+    "mode": "phone"
+   }
+  },
+  {
+   "id": "r-cross",
+   "scene": "directed",
+   "role": "level",
+   "say": "The express crossed back to the other line, and set off north under a clear sky, the way it had come.",
+   "events": {
+    "express": {
+     "word": "express"
+    },
+    "crossed": {
+     "word": "crossed"
+    },
+    "north": {
+     "word": "north"
+    },
+    "sky": {
+     "word": "sky"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "by Carmont signal box, the express halted at a red signal, in bright morning sun",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "north",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "express",
+      "what": "the express eases forward under the signal, now green"
+     },
+     {
+      "at": "crossed",
+      "what": "it rolls past the signal box"
+     },
+     {
+      "at": "north",
+      "what": "it gathers speed north"
+     },
+     {
+      "at": "sky",
+      "what": "sun on the wet rails"
+     }
+    ],
+    "things": [
+     "express train",
+     "green signal",
+     "signal box",
+     "wet rails"
+    ],
+    "shot": "stopwide",
+    "train": "return",
+    "weather": "sun",
+    "wash": 1
+   }
+  },
+  {
+   "id": "r-rule",
+   "scene": "directed",
+   "role": "level",
+   "say": "Why not go slowly? No written rule asked for a slower run after a storm like this, and no one had told the train to check the line.",
+   "events": {
+    "rule": {
+     "word": "rule"
+    },
+    "slower": {
+     "word": "slower"
+    },
+    "storm": {
+     "word": "storm"
+    },
+    "line": {
+     "word": "line"
+    }
+   },
+   "params": {
+    "component": "Control",
+    "place": "the operations rule book on the control desk",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "line",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rule",
+      "what": "the rule book opens"
+     },
+     {
+      "at": "slower",
+      "what": "a slow-speed rule is missing: an empty line"
+     },
+     {
+      "at": "storm",
+      "what": "the rain gauge beside it still full"
+     },
+     {
+      "at": "line",
+      "what": "a red cross: no check of the line"
+     }
+    ],
+    "things": [
+     "rule book",
+     "missing rule",
+     "rain gauge",
+     "red cross"
+    ],
+    "mode": "rule",
+    "gauge": {
+     "at": "storm",
+     "fig": "rain",
+     "hold": true
+    },
+    "fig": {
+     "rain": "{fact5}"
+    }
+   }
+  },
+  {
+   "id": "r-speed",
+   "scene": "directed",
+   "role": "level",
+   "say": "So the driver did what the rule book allowed, and accelerated to just under the line's normal limit.",
+   "events": {
+    "driver": {
+     "word": "driver"
+    },
+    "rule": {
+     "word": "rule"
+    },
+    "accelerated": {
+     "word": "accelerated"
+    },
+    "limit": {
+     "word": "limit"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "chasing the express along the line, in bright morning sun",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "accelerated",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "driver",
+      "what": "the express pulls away in sunshine"
+     },
+     {
+      "at": "rule",
+      "what": "the green signal passes"
+     },
+     {
+      "at": "accelerated",
+      "what": "the speed dial climbs"
+     },
+     {
+      "at": "limit",
+      "what": "the needle settles just under the limit"
+     }
+    ],
+    "things": [
+     "express train",
+     "green signal",
+     "speed dial"
+    ],
+    "shot": "chase",
+    "train": "return",
+    "weather": "sun",
+    "wash": 1,
+    "speed": {
+     "at": "accelerated",
+     "fig": "mph",
+     "climb": true
+    },
+    "fig": {
+     "mph": "{fact2}"
+    }
+   }
+  },
+  {
+   "id": "r-reach",
+   "scene": "directed",
+   "role": "level",
+   "say": "At {fact2} miles an hour, it came round the bend in the cutting and reached the gravel.",
+   "events": {
+    "hour": {
+     "word": "hour"
+    },
+    "bend": {
+     "word": "bend"
+    },
+    "reached": {
+     "word": "reached"
+    },
+    "gravel": {
+     "word": "gravel"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "the bend in the cutting, the express closing on the gravel, in bright morning sun",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "gravel",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "hour",
+      "what": "the speed dial holds high"
+     },
+     {
+      "at": "bend",
+      "what": "the express sweeps through the cutting"
+     },
+     {
+      "at": "reached",
+      "what": "the gravel rushes up ahead of the nose"
+     },
+     {
+      "at": "gravel",
+      "what": "the camera drops to the wheels"
+     }
+    ],
+    "things": [
+     "express train",
+     "speed dial",
+     "gravel",
+     "cutting"
+    ],
+    "shot": "approach",
+    "train": "approach",
+    "weather": "sun",
+    "wash": 1,
+    "speed": {
+     "at": "hour",
+     "fig": "mph"
+    },
+    "fig": {
+     "mph": "{fact2}"
+    }
+   }
+  },
+  {
+   "id": "r-hit",
+   "scene": "directed",
+   "role": "level",
+   "say": "The leading wheels struck the gravel, and climbed off the rails.",
+   "events": {
+    "leading": {
+     "word": "leading"
+    },
+    "struck": {
+     "word": "struck"
+    },
+    "climbed": {
+     "word": "climbed"
+    },
+    "rails": {
+     "word": "rails"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "the express's front wheels at the gravel, in bright morning sun",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "rails",
+      "size": "extreme"
+     }
+    ],
+    "moments": [
+     {
+      "at": "leading",
+      "what": "slow motion: the front wheels meet the gravel"
+     },
+     {
+      "at": "struck",
+      "what": "stones burst from under the nose"
+     },
+     {
+      "at": "climbed",
+      "what": "the wheel lifts over the railhead"
+     },
+     {
+      "at": "rails",
+      "what": "it drops beside the rail, sparks"
+     }
+    ],
+    "things": [
+     "front wheels",
+     "gravel",
+     "railhead",
+     "sparks"
+    ],
+    "shot": "wheels",
+    "train": "crash",
+    "weather": "sun",
+    "wash": 1,
+    "hitAt": "struck",
+    "slow": true,
+    "silent": true
+   }
+  },
+  {
+   "id": "r-run",
+   "scene": "directed",
+   "role": "level",
+   "say": "Off the rails, the train ran on towards the bridge.",
+   "events": {
+    "Off": {
+     "word": "Off"
+    },
+    "train": {
+     "word": "train"
+    },
+    "bridge": {
+     "word": "bridge"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "beside the derailed express running on towards the bridge, in bright morning sun",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bridge",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Off",
+      "what": "the power car ploughs along beside the track"
+     },
+     {
+      "at": "train",
+      "what": "the coaches sway behind it"
+     },
+     {
+      "at": "bridge",
+      "what": "the bridge parapet ahead, ringed red"
+     }
+    ],
+    "things": [
+     "derailed train",
+     "ballast spray",
+     "bridge parapet"
+    ],
+    "shot": "chaseoff",
+    "train": "crash",
+    "weather": "sun",
+    "wash": 1,
+    "hitAt": -80,
+    "ringBridge": "bridge",
+    "slow": true
+   }
+  },
+  {
+   "id": "r-bridge",
+   "scene": "directed",
+   "role": "level",
+   "say": "It struck the parapet, and the vehicles scattered down the embankment.",
+   "events": {
+    "struck": {
+     "word": "struck"
+    },
+    "parapet": {
+     "word": "parapet"
+    },
+    "scattered": {
+     "word": "scattered"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "the bridge over Carron Water as the express reaches its parapet, in bright morning sun",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "scattered",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "struck",
+      "what": "the power car hits the parapet: one low boom"
+     },
+     {
+      "at": "parapet",
+      "what": "stones fly"
+     },
+     {
+      "at": "scattered",
+      "what": "the coaches jackknife and slide down the bank"
+     }
+    ],
+    "things": [
+     "power car",
+     "bridge parapet",
+     "coaches",
+     "embankment"
+    ],
+    "shot": "bridge",
+    "train": "crash",
+    "weather": "sun",
+    "wash": 1,
+    "hitAt": -150,
+    "boomAt": "struck"
+   }
+  },
+  {
+   "id": "r-bogies",
+   "scene": "directed",
+   "role": "level",
+   "say": "The coaches had nothing holding their bodies onto their wheel sets. The bodies lifted off, and slid and rolled freely.",
+   "events": {
+    "coaches": {
+     "word": "coaches"
+    },
+    "nothing": {
+     "word": "nothing"
+    },
+    "lifted": {
+     "word": "lifted"
+    },
+    "freely": {
+     "word": "freely"
+    }
+   },
+   "params": {
+    "component": "Drawing",
+    "place": "a coach in side view on its bogies",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "freely",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "coaches",
+      "what": "a coach in side view on its two bogies"
+     },
+     {
+      "at": "nothing",
+      "what": "the joint between body and bogie is ringed: no retention"
+     },
+     {
+      "at": "lifted",
+      "what": "the body lifts off its bogies"
+     },
+     {
+      "at": "freely",
+      "what": "it slides away, the bogies left behind"
+     }
+    ],
+    "things": [
+     "coach diagram",
+     "bogies",
+     "joint ring"
+    ],
+    "mode": "bogie"
+   }
+  },
+  {
+   "id": "r-fire",
+   "scene": "directed",
+   "role": "level",
+   "say": "The leading power car's fuel tank was torn open, and fire broke out.",
+   "events": {
+    "leading": {
+     "word": "leading"
+    },
+    "fuel": {
+     "word": "fuel"
+    },
+    "fire": {
+     "word": "fire"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "below the bridge, the power car on its side, in bright morning sun",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "fire",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "leading",
+      "what": "the power car on its side below the bridge"
+     },
+     {
+      "at": "fuel",
+      "what": "diesel darkens the ground"
+     },
+     {
+      "at": "fire",
+      "what": "flames rise and black smoke climbs"
+     }
+    ],
+    "things": [
+     "power car",
+     "fire",
+     "smoke"
+    ],
+    "shot": "fire",
+    "train": "after",
+    "weather": "sun",
+    "wash": 1,
+    "fireAt": "fire"
+   }
+  },
+  {
+   "id": "r-far",
+   "scene": "directed",
+   "role": "level",
+   "say": "Then everything was still.",
+   "events": {
+    "Then": {
+     "word": "Then"
+    },
+    "still": {
+     "word": "still"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "far across the fields from the bridge and the wreck, in bright morning sun",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Then",
+      "what": "the far wide: the wreck below the bridge, smoke rising, sunny fields"
+     },
+     {
+      "at": "still",
+      "what": "the camera holds"
+     }
+    ],
+    "things": [
+     "wreck below the bridge",
+     "smoke",
+     "fields"
+    ],
+    "shot": "farwide",
+    "train": "after",
+    "weather": "sun",
+    "wash": 1,
+    "silent": true
+   }
+  },
+  {
+   "id": "r-toll",
+   "scene": "directed",
+   "role": "level",
+   "say": "{fact4} people died: the driver, the conductor, and one passenger. Everyone else on board was hurt.",
+   "events": {
+    "died": {
+     "word": "died"
+    },
+    "driver": {
+     "word": "driver"
+    },
+    "conductor": {
+     "word": "conductor"
+    },
+    "passenger": {
+     "word": "passenger"
+    },
+    "hurt": {
+     "word": "hurt"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "the river bank below the bridge and the wreck, in bright morning sun",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "passenger",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "died",
+      "what": "the wreck from the river bank, smoke drifting"
+     },
+     {
+      "at": "driver",
+      "what": "a tag: the driver"
+     },
+     {
+      "at": "conductor",
+      "what": "a tag: the conductor"
+     },
+     {
+      "at": "passenger",
+      "what": "a tag: one passenger"
+     },
+     {
+      "at": "hurt",
+      "what": "the tags hold"
+     }
+    ],
+    "things": [
+     "wreck",
+     "smoke",
+     "three tags"
+    ],
+    "shot": "after",
+    "train": "after",
+    "weather": "sun",
+    "wash": 1,
+    "chips": [
+     {
+      "at": "driver",
+      "text": "THE DRIVER"
+     },
+     {
+      "at": "conductor",
+      "text": "THE CONDUCTOR"
+     },
+     {
+      "at": "passenger",
+      "text": "ONE PASSENGER"
+     }
+    ],
+    "fig": {
+     "dead": "{fact4}"
+    }
+   }
+  },
+  {
+   "id": "r-empty",
+   "scene": "directed",
+   "role": "level",
+   "say": "On a normal day, the investigators say, far more people would have been on that train, and the toll would almost certainly have been higher.",
+   "events": {
+    "normal": {
+     "word": "normal"
+    },
+    "investigators": {
+     "word": "investigators"
+    },
+    "people": {
+     "word": "people"
+    },
+    "train": {
+     "word": "train"
+    },
+    "toll": {
+     "word": "toll"
+    },
+    "higher": {
+     "word": "higher"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "beside an overturned coach on the embankment, in bright morning sun",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "higher",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "normal",
+      "what": "an overturned coach on the bank, its windows broken"
+     },
+     {
+      "at": "investigators",
+      "what": "the camera moves along it"
+     },
+     {
+      "at": "people",
+      "what": "empty seats inside"
+     },
+     {
+      "at": "train",
+      "what": "the camera passes the broken windows"
+     },
+     {
+      "at": "toll",
+      "what": "the far end of the coach comes into view, smoke beyond"
+     },
+     {
+      "at": "higher",
+      "what": "the camera rises over the wreck"
+     }
+    ],
+    "things": [
+     "overturned coach",
+     "empty seats",
+     "wreck"
+    ],
+    "shot": "coach",
+    "train": "after",
+    "weather": "sun",
+    "wash": 1
+   }
+  },
+  {
+   "id": "turn",
+   "scene": "directed",
+   "role": "turn",
+   "say": "Five links: a drawing nobody followed, a bank nobody designed, a warning nobody acted on, a rare storm, and no rule to slow down. Built as designed, the investigators found, the drain would very likely have coped.",
+   "events": {
+    "links": {
+     "word": "links"
+    },
+    "drawing": {
+     "word": "drawing"
+    },
+    "bank": {
+     "word": "bank"
+    },
+    "acted": {
+     "word": "acted"
+    },
+    "storm": {
+     "word": "storm"
+    },
+    "slow": {
+     "word": "slow"
+    },
+    "investigators": {
+     "word": "investigators"
+    },
+    "designed": {
+     "word": "designed"
+    },
+    "coped": {
+     "word": "coped"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "above the field and the drain at the top of the Carmont cutting, in bright morning sun",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "slow",
+      "size": "medium"
+     },
+     {
+      "at": "coped",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "links",
+      "what": "the slope and the line from above, the scar down it"
+     },
+     {
+      "at": "drawing",
+      "what": "tag one"
+     },
+     {
+      "at": "bank",
+      "what": "tag two"
+     },
+     {
+      "at": "acted",
+      "what": "tag three"
+     },
+     {
+      "at": "storm",
+      "what": "tag four"
+     },
+     {
+      "at": "slow",
+      "what": "tag five, red"
+     },
+     {
+      "at": "investigators",
+      "what": "a sixth tag types on: the report's finding"
+     },
+     {
+      "at": "designed",
+      "what": "the drawing's lines glow over the slope"
+     },
+     {
+      "at": "coped",
+      "what": "the scar glows red top to bottom"
+     }
+    ],
+    "things": [
+     "scarred slope",
+     "five tags",
+     "the line below"
+    ],
+    "shot": "fieldwide",
+    "train": "after",
+    "weather": "sun",
+    "wash": 1,
+    "glowAt": "coped",
+    "ghostAt": "designed",
+    "chips": [
+     {
+      "at": "drawing",
+      "text": "A DRAWING NOBODY FOLLOWED"
+     },
+     {
+      "at": "bank",
+      "text": "A BANK NOBODY DESIGNED"
+     },
+     {
+      "at": "acted",
+      "text": "A WARNING NOBODY ACTED ON"
+     },
+     {
+      "at": "storm",
+      "text": "A RARE STORM"
+     },
+     {
+      "at": "slow",
+      "text": "NO RULE TO SLOW DOWN",
+      "red": true
+     },
+     {
+      "at": "investigators",
+      "text": "AS DESIGNED · LIKELY SAFE"
+     }
+    ]
+   }
+  },
+  {
+   "id": "f-raib",
+   "scene": "directed",
+   "role": "level",
+   "say": "The Rail Accident Investigation Branch published its report about a year and a half later.",
+   "events": {
+    "Rail": {
+     "word": "Rail"
+    },
+    "Branch": {
+     "word": "Branch"
+    },
+    "later": {
+     "word": "later"
+    },
+    "report": {
+     "word": "report"
+    }
+   },
+   "params": {
+    "component": "Report",
+    "place": "the RAIB report's cover",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "report",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Rail",
+      "what": "the report's cover slides on"
+     },
+     {
+      "at": "Branch",
+      "what": "its title highlights"
+     },
+     {
+      "at": "later",
+      "what": "the date stamps on"
+     }
+    ],
+    "things": [
+     "RAIB report cover",
+     "title",
+     "date"
+    ],
+    "mode": "cover",
+    "chapter": "THE FINDINGS"
+   }
+  },
+  {
+   "id": "f-cause",
+   "scene": "directed",
+   "role": "level",
+   "say": "What caused the washout? The finding is plain: the drain was not built to its design drawings, and the bank was never part of that design.",
+   "events": {
+    "washout": {
+     "word": "washout"
+    },
+    "built": {
+     "word": "built"
+    },
+    "drawings": {
+     "word": "drawings"
+    },
+    "design": {
+     "word": "design"
+    }
+   },
+   "params": {
+    "component": "Report",
+    "place": "the RAIB report's findings page",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "design",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "washout",
+      "what": "the findings page"
+     },
+     {
+      "at": "built",
+      "what": "the line highlights"
+     },
+     {
+      "at": "drawings",
+      "what": "the words underline"
+     },
+     {
+      "at": "design",
+      "what": "the quote types on"
+     }
+    ],
+    "things": [
+     "RAIB report",
+     "highlighted line",
+     "quote"
+    ],
+    "mode": "built"
+   }
+  },
+  {
+   "id": "f-team",
+   "scene": "directed",
+   "role": "level",
+   "say": "No drawings of what was really built were ever handed over, and the railway's own project team probably never knew it was different. They relied on the contractor to send any change to the designer.",
+   "events": {
+    "drawings": {
+     "word": "drawings"
+    },
+    "built": {
+     "word": "built"
+    },
+    "handed": {
+     "word": "handed"
+    },
+    "team": {
+     "word": "team"
+    },
+    "different": {
+     "word": "different"
+    },
+    "contractor": {
+     "word": "contractor"
+    },
+    "designer": {
+     "word": "designer"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "the real drain on the slope with the design drawing's lines over it, under a low grey sky",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "different",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "drawings",
+      "what": "the drawing's lines hang over the real slope"
+     },
+     {
+      "at": "built",
+      "what": "the real trench and bank show beneath"
+     },
+     {
+      "at": "handed",
+      "what": "the drawing fades away, never updated"
+     },
+     {
+      "at": "team",
+      "what": "a tag: the project team"
+     },
+     {
+      "at": "different",
+      "what": "red marks where they differ"
+     },
+     {
+      "at": "contractor",
+      "what": "a tag: contractor to designer"
+     },
+     {
+      "at": "designer",
+      "what": "a red tag: no change sent"
+     }
+    ],
+    "things": [
+     "drawing lines",
+     "real slope",
+     "earth bank",
+     "red marks"
+    ],
+    "shot": "ghost",
+    "train": "none",
+    "weather": "grey",
+    "wash": 0,
+    "ghostAt": "drawings",
+    "splitAt": "handed",
+    "crossAt": "different",
+    "chips": [
+     {
+      "at": "team",
+      "text": "PROJECT TEAM · UNAWARE"
+     },
+     {
+      "at": "contractor",
+      "text": "CONTRACTOR → DESIGNER"
+     },
+     {
+      "at": "designer",
+      "text": "NO CHANGE SENT",
+      "red": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "f-ops",
+   "scene": "directed",
+   "role": "level",
+   "say": "And the speed? On the day, nothing required anyone to slow the train, despite {fact9} reported blockages nearby.",
+   "events": {
+    "speed": {
+     "word": "speed"
+    },
+    "nothing": {
+     "word": "nothing"
+    },
+    "slow": {
+     "word": "slow"
+    },
+    "nearby": {
+     "word": "nearby"
+    }
+   },
+   "params": {
+    "component": "Report",
+    "place": "the RAIB report's operations page",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "nearby",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "speed",
+      "what": "the operations page"
+     },
+     {
+      "at": "nothing",
+      "what": "the line highlights"
+     },
+     {
+      "at": "slow",
+      "what": "the words underline"
+     },
+     {
+      "at": "nearby",
+      "what": "the quote types on"
+     }
+    ],
+    "things": [
+     "RAIB report",
+     "highlighted line",
+     "quote"
+    ],
+    "mode": "speed",
+    "fig": {
+     "four": "{fact9}"
+    }
+   }
+  },
+  {
+   "id": "f-control",
+   "scene": "directed",
+   "role": "level",
+   "say": "Route control was under severe pressure that morning, with no extra staff, and little training for a storm like this.",
+   "events": {
+    "Route": {
+     "word": "Route"
+    },
+    "pressure": {
+     "word": "pressure"
+    },
+    "staff": {
+     "word": "staff"
+    },
+    "storm": {
+     "word": "storm"
+    }
+   },
+   "params": {
+    "component": "Control",
+    "place": "the route control room's wall map full of alerts",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "storm",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Route",
+      "what": "the control room's map of Scotland, full of alerts"
+     },
+     {
+      "at": "pressure",
+      "what": "alert after alert stacks up"
+     },
+     {
+      "at": "staff",
+      "what": "one desk lit, the others dark"
+     },
+     {
+      "at": "storm",
+      "what": "the rain band sweeps the map"
+     }
+    ],
+    "things": [
+     "control map",
+     "alerts",
+     "desk lamps",
+     "rain band"
+    ],
+    "mode": "pressure"
+   }
+  },
+  {
+   "id": "f-tool",
+   "scene": "directed",
+   "role": "level",
+   "say": "Control even had a weather service that could show live rainfall. It had not been set up for this, and nobody had been trained to use it that way.",
+   "events": {
+    "weather": {
+     "word": "weather"
+    },
+    "live": {
+     "word": "live"
+    },
+    "set": {
+     "word": "set"
+    },
+    "way": {
+     "word": "way"
+    }
+   },
+   "params": {
+    "component": "Control",
+    "place": "the route control room with its weather screen",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "way",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "weather",
+      "what": "a weather screen in the corner of the control room"
+     },
+     {
+      "at": "live",
+      "what": "the radar shows the downpour over Carmont"
+     },
+     {
+      "at": "set",
+      "what": "nobody's desk is linked to it"
+     },
+     {
+      "at": "way",
+      "what": "the screen dims, unused"
+     }
+    ],
+    "things": [
+     "weather screen",
+     "rain radar",
+     "control desk"
+    ],
+    "mode": "tool"
+   }
+  },
+  {
+   "id": "f-tease",
+   "scene": "directed",
+   "role": "tease",
+   "say": "So what did the railway change, after Carmont?",
+   "events": {
+    "railway": {
+     "word": "railway"
+    },
+    "change": {
+     "word": "change"
+    },
+    "Carmont": {
+     "word": "Carmont"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "the cutting as the sun comes out, under a low grey sky",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "Carmont",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "railway",
+      "what": "the repaired cutting, a train passing slowly"
+     },
+     {
+      "at": "change",
+      "what": "a slow-speed board stands by the line"
+     },
+     {
+      "at": "Carmont",
+      "what": "the camera pulls back over the line"
+     }
+    ],
+    "things": [
+     "repaired cutting",
+     "slow train",
+     "speed board"
+    ],
+    "shot": "sunwide",
+    "train": "slow",
+    "weather": "grey",
+    "wash": 0,
+    "board": {
+     "at": "change",
+     "text": "SLOW · HEAVY RAIN"
+    }
+   }
+  },
+  {
+   "id": "w-recs",
+   "scene": "directed",
+   "role": "level",
+   "say": "The report made {fact10} recommendations.",
+   "events": {
+    "report": {
+     "word": "report"
+    },
+    "made": {
+     "word": "made"
+    },
+    "recommendations": {
+     "word": "recommendations"
+    }
+   },
+   "params": {
+    "component": "Report",
+    "place": "the RAIB report's recommendations page",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "recommendations",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "report",
+      "what": "the recommendations page"
+     },
+     {
+      "at": "made",
+      "what": "its list scrolls"
+     },
+     {
+      "at": "recommendations",
+      "what": "the count stamps"
+     }
+    ],
+    "things": [
+     "RAIB report",
+     "recommendation list",
+     "count"
+    ],
+    "mode": "recs",
+    "chapter": "WHAT CHANGED",
+    "fig": {
+     "recs": "{fact10}"
+    }
+   }
+  },
+  {
+   "id": "w-drains",
+   "scene": "directed",
+   "role": "level",
+   "say": "What does that mean for drains? Build them to their design. Send every change back to the designer. And put every new drain on the inspection list.",
+   "events": {
+    "drains": {
+     "word": "drains"
+    },
+    "change": {
+     "word": "change"
+    },
+    "inspection": {
+     "word": "inspection"
+    },
+    "list": {
+     "word": "list"
+    }
+   },
+   "params": {
+    "component": "Drawing",
+    "place": "the plan drawing redrawn true, the maintenance list beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "list",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "drains",
+      "what": "the plan drawing, the drain redrawn true"
+     },
+     {
+      "at": "change",
+      "what": "a change slip routes to the designer"
+     },
+     {
+      "at": "inspection",
+      "what": "the maintenance list opens"
+     },
+     {
+      "at": "list",
+      "what": "the upper drain's row is added, ticked"
+     }
+    ],
+    "things": [
+     "plan drawing",
+     "change slip",
+     "maintenance list",
+     "tick"
+    ],
+    "mode": "fixed"
+   }
+  },
+  {
+   "id": "w-rain",
+   "scene": "directed",
+   "role": "level",
+   "say": "And the next storm? Network Rail has since set rainfall limits that tell control when a storm should trigger precautions, like slower trains.",
+   "events": {
+    "Network": {
+     "word": "Network"
+    },
+    "rainfall": {
+     "word": "rainfall"
+    },
+    "limits": {
+     "word": "limits"
+    },
+    "control": {
+     "word": "control"
+    },
+    "precautions": {
+     "word": "precautions"
+    },
+    "trains": {
+     "word": "trains"
+    }
+   },
+   "params": {
+    "component": "Control",
+    "place": "a rain gauge and the line map in route control",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "trains",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Network",
+      "what": "the rain gauge with a red limit line"
+     },
+     {
+      "at": "rainfall",
+      "what": "rain fills the gauge"
+     },
+     {
+      "at": "limits",
+      "what": "it crosses the line"
+     },
+     {
+      "at": "control",
+      "what": "the line through Carmont lights on the map"
+     },
+     {
+      "at": "precautions",
+      "what": "a tag: precautions"
+     },
+     {
+      "at": "trains",
+      "what": "a slow-speed order flashes on the map"
+     }
+    ],
+    "things": [
+     "rain gauge",
+     "limit line",
+     "line map",
+     "slow order"
+    ],
+    "mode": "limits",
+    "gauge": {
+     "at": "rainfall",
+     "fig": "rain",
+     "limit": true
+    },
+    "fig": {
+     "rain": "{fact5}"
+    }
+   }
+  },
+  {
+   "id": "w-crash",
+   "scene": "directed",
+   "role": "level",
+   "say": "And the investigators judged that a train built to modern crash standards would, more likely than not, have come off better.",
+   "events": {
+    "investigators": {
+     "word": "investigators"
+    },
+    "modern": {
+     "word": "modern"
+    },
+    "crash": {
+     "word": "crash"
+    },
+    "better": {
+     "word": "better"
+    }
+   },
+   "params": {
+    "component": "Drawing",
+    "place": "a modern coach in side view, its bogies clamped",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "better",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "investigators",
+      "what": "the coach diagram again"
+     },
+     {
+      "at": "modern",
+      "what": "bogie clamps lock the body to its wheels"
+     },
+     {
+      "at": "crash",
+      "what": "anti-climb ends draw at the coach ends"
+     },
+     {
+      "at": "better",
+      "what": "the coach stays upright and in line"
+     }
+    ],
+    "things": [
+     "coach diagram",
+     "bogie clamps",
+     "anti-climb ends"
+    ],
+    "mode": "modern"
+   }
+  },
+  {
+   "id": "w-score",
+   "scene": "directed",
+   "role": "level",
+   "say": "A drawing nobody followed. A bank nobody designed. A warning nobody acted on. A rare storm. And no rule to slow down.",
+   "events": {
+    "drawing": {
+     "word": "drawing"
+    },
+    "designed": {
+     "word": "designed"
+    },
+    "acted": {
+     "word": "acted"
+    },
+    "storm": {
+     "word": "storm"
+    },
+    "down": {
+     "word": "down"
+    }
+   },
+   "params": {
+    "component": "Board",
+    "place": "the cause scorecard on the rain-streaked case board",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "down",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "drawing",
+      "what": "link one stamps"
+     },
+     {
+      "at": "designed",
+      "what": "link two stamps"
+     },
+     {
+      "at": "acted",
+      "what": "link three stamps"
+     },
+     {
+      "at": "storm",
+      "what": "link four stamps"
+     },
+     {
+      "at": "down",
+      "what": "link five stamps red"
+     }
+    ],
+    "things": [
+     "cause scorecard",
+     "five links",
+     "stamps"
+    ]
+   }
+  },
+  {
+   "id": "w-payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "say": "The storm was rare. But the gravel only washed out because of a low bank of earth that was never on the drawing, and nobody told the railway or the designer it was there.",
+   "events": {
+    "storm": {
+     "word": "storm"
+    },
+    "gravel": {
+     "word": "gravel"
+    },
+    "bank": {
+     "word": "bank"
+    },
+    "drawing": {
+     "word": "drawing"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "the field above the drain with the low earth bank across it, in bright morning sun",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "bank",
+      "size": "medium"
+     },
+     {
+      "at": "drawing",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "storm",
+      "what": "the field in soft sun, the bank across it"
+     },
+     {
+      "at": "gravel",
+      "what": "the repaired trench"
+     },
+     {
+      "at": "bank",
+      "what": "the bank glows red"
+     },
+     {
+      "at": "drawing",
+      "what": "the drawing's lines pass straight over it, with no bank"
+     }
+    ],
+    "things": [
+     "field",
+     "earth bank",
+     "drain",
+     "drawing lines"
+    ],
+    "shot": "bund",
+    "train": "none",
+    "weather": "sun",
+    "wash": 0,
+    "bundGlow": "bank",
+    "ghostAt": "drawing"
+   }
+  },
+  {
+   "id": "w-loop",
+   "scene": "directed",
+   "role": "level",
+   "say": "Which of the five links would you have broken first? Tell us below.",
+   "events": {
+    "five": {
+     "word": "five"
+    },
+    "broken": {
+     "word": "broken"
+    },
+    "below": {
+     "word": "below"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "the railway cutting at Carmont, the express racing towards gravel on the rails, in bright morning sun",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "below",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "five",
+      "what": "the five tags beside the express in the cutting"
+     },
+     {
+      "at": "broken",
+      "what": "one tag pulses"
+     },
+     {
+      "at": "below",
+      "what": "the express runs on through the sunny cutting"
+     }
+    ],
+    "things": [
+     "express train",
+     "five tags",
+     "cutting"
+    ],
+    "shot": "hook",
+    "train": "run",
+    "weather": "sun",
+    "wash": 0,
+    "chips": [
+     {
+      "at": "five",
+      "text": "A DRAWING NOBODY FOLLOWED"
+     },
+     {
+      "at": "five",
+      "text": "A BANK NOBODY DESIGNED"
+     },
+     {
+      "at": "five",
+      "text": "A WARNING NOBODY ACTED ON"
+     },
+     {
+      "at": "five",
+      "text": "A RARE STORM"
+     },
+     {
+      "at": "five",
+      "text": "NO RULE TO SLOW DOWN",
+      "red": true
+     }
+    ],
+    "pickAt": "broken"
+   }
+  },
+  {
+   "id": "outro",
+   "scene": "end",
+   "transition": "fade",
+   "params": {
+    "cta": "Which link would you have broken first?",
+    "follow": "Subscribe for the next investigation",
+    "assumption": "From the RAIB report on the Carmont derailment. The scenes are reconstructions, not actual footage; the drain drawings are simplified."
+   }
+  }
+ ],
+ "thumbnail": {
+  "layout": "custom",
+  "engine": "3d",
+  "component": "Thumb",
+  "words": "The line was *fine*",
+  "pattern_id": "P1",
+  "things": [
+   "the yellow-fronted HST power car in the cutting",
+   "washed-out gravel across the rails, ringed red"
+  ],
+  "pattern": "the real train big in its own livery a beat before it reaches the obstruction, as the Stonehaven hit shows the ScotRail HST",
+  "mark": "the ScotRail HST power car: yellow cab front, dark blue body, white stripe",
+  "references": [
+   {
+    "id": "ixtCvtzyAV4",
+    "views": 225237,
+    "what": "the ScotRail HST power car huge in the rain, yellow cab front, a red arrow and one shouted word"
+   },
+   {
+    "id": "2l3_547XTdY",
+    "views": 513376,
+    "what": "derailed coaches from above in green fields, four big white words"
+   },
+   {
+    "id": "bwuCqaS9hqE",
+    "views": 399097,
+    "what": "aerial photo of the wrecked train in a green cutting, the event named in serif capitals"
+   }
+  ],
+  "score": 8,
+  "why": "1,2,3,5,7,8,9,10 = 8; missed 4 (the words don't name Carmont; the yellow-fronted ScotRail HST is the mark its fans know) and 6 (the gravel ahead is out of frame). The power car fills the right half in its real colours, readable at 168 px."
+ },
+ "thumbnails": [
+  {
+   "layout": "custom",
+   "engine": "3d",
+   "component": "ThumbB",
+   "words": "One *drain*",
+   "pattern_id": "P6",
+   "things": [
+    "washed-out gravel across the rails",
+    "the scoured drain trench glowing red"
+   ],
+   "pattern": "the part that failed, close and glowing red, as the playbook's P5 shows it: the washed-out gravel on the rails and the scoured trench above",
+   "mark": "the steep French drain on the Carmont cutting slope with its concrete catchpit, the gravel heap across both rails",
+   "references": [
+    {
+     "id": "2l3_547XTdY",
+     "views": 513376,
+     "what": "derailed coaches from above in green fields, four big white words"
+    },
+    {
+     "id": "bwuCqaS9hqE",
+     "views": 399097,
+     "what": "aerial photo of the wrecked train in a green cutting, the event named in serif capitals"
+    },
+    {
+     "id": "ixtCvtzyAV4",
+     "views": 225237,
+     "what": "the ScotRail HST power car huge in the rain, yellow cab front, a red arrow and one shouted word"
+    }
+   ],
+   "score": 7,
+   "why": "1,2,5,6,7,8,9 = 7; missed 3 (no train or livery in frame), 4 (the event is not named) and 10 (beside the HST and aerial-wreck hits it is the least recognisable)."
+  },
+  {
+   "layout": "custom",
+   "engine": "3d",
+   "component": "ThumbC",
+   "words": "*Carmont*",
+   "pattern_id": "P4",
+   "things": [
+    "the cutting slope with the washed-out drain glowing red",
+    "the HST on the line below"
+   ],
+   "pattern": "the event's name huge over its real place, as the Polmont hit names its crash over the scene",
+   "mark": "CARMONT in the words, over the cutting with the HST in its yellow-fronted livery below",
+   "references": [
+    {
+     "id": "bwuCqaS9hqE",
+     "views": 399097,
+     "what": "aerial photo of the wrecked train in a green cutting, the event named in serif capitals"
+    },
+    {
+     "id": "ixtCvtzyAV4",
+     "views": 225237,
+     "what": "the ScotRail HST power car huge in the rain, yellow cab front, a red arrow and one shouted word"
+    },
+    {
+     "id": "2l3_547XTdY",
+     "views": 513376,
+     "what": "derailed coaches from above in green fields, four big white words"
+    }
+   ],
+   "score": 9,
+   "why": "1,2,3,4,5,6,7,8,10 = 9; missed 9 (the red trench runs into the bottom-right corner where the duration stamp sits). CARMONT names the event over the storm-dark cutting, the yellow-fronted HST below and the failed drain glowing red: the place, the train and the cause in one picture."
+  }
+ ],
+ "thumbnail_pick": "c"
+}

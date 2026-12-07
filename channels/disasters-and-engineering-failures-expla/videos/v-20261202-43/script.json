@@ -1,0 +1,717 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 30958,
+ "story": "promo_why_it_failed",
+ "shape": "solid-to-liquid",
+ "currency": "USD",
+ "style": {
+  "recipe": "chalk-site",
+  "palette": "forest",
+  "genre": "brace",
+  "key": "G",
+  "bpm": 68
+ },
+ "arms": {
+  "length": "30-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "secret",
+ "cta": "The loose sand or the record lake: which mattered more? Comment",
+ "feed_id": "2026-12-02-edenville-ten-seconds",
+ "facts": [
+  {
+   "label": "Lake level above normal at the failure, feet",
+   "value": 5.5,
+   "unit": "count",
+   "as_of": "2022-05-04",
+   "source": "FERC Independent Forensic Team",
+   "url": "https://damfailures.org/sites/default/files/wp-pdf/IR_IFT-Final_Edenville.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Previous record lake level above normal, feet",
+   "value": 2.5,
+   "unit": "count",
+   "as_of": "2022-05-04",
+   "source": "FERC Independent Forensic Team",
+   "url": "https://damfailures.org/sites/default/files/wp-pdf/IR_IFT-Final_Edenville.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Seconds for the downstream embankment section to fail (less than)",
+   "value": 10,
+   "unit": "count",
+   "as_of": "2022-05-04",
+   "source": "FERC Independent Forensic Team",
+   "url": "https://damfailures.org/sites/default/files/wp-pdf/IR_IFT-Final_Edenville.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Members of the independent forensic team",
+   "value": 5,
+   "unit": "count",
+   "as_of": "2022-05-04",
+   "source": "FERC Independent Forensic Team",
+   "url": "https://damfailures.org/sites/default/files/wp-pdf/IR_IFT-Final_Edenville.pdf",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "narrator": "bm_lewis",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.5,
+  "words": "It turned to *liquid*",
+  "tag": "Edenville Dam",
+  "angle": "contradiction",
+  "pattern": "the niche's dam-failure covers show the dam with water pouring through it under a few bold words; ours shows our 3D earth dam in the storm with its slope rippling like mud under four words"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "Edenville Dam's sand turned to liquid.",
+   "events": {
+    "Edenville": {
+     "word": "Edenville"
+    },
+    "Dam's": {
+     "word": "Dam's"
+    },
+    "sand": {
+     "word": "sand"
+    },
+    "turned": {
+     "word": "turned"
+    },
+    "liquid": {
+     "word": "liquid"
+    }
+   },
+   "params": {
+    "component": "Dam",
+    "mode": "hook",
+    "place": "beside Michigan's Edenville Dam in a May storm, a long grassy earth embankment holding back a brimming lake",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "turned",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Edenville",
+      "what": "the long earth dam in the rain, the lake brimming just under its crest, the date caption and the reconstruction tag; EDENVILLE DAM types on"
+     },
+     {
+      "at": "sand",
+      "what": "the camera drifts down the grassy downstream slope"
+     },
+     {
+      "at": "turned",
+      "what": "push in on one stretch of the downstream slope: its surface starts to ripple like wet mud"
+     },
+     {
+      "at": "liquid",
+      "what": "the rippling patch spreads, LIQUID pinned on it in red"
+     }
+    ],
+    "things": [
+     "Edenville Dam earth embankment",
+     "brimming lake",
+     "rain",
+     "trees on the banks",
+     "rippling slope",
+     "date caption"
+    ],
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "lake",
+   "role": "promise",
+   "say": "In a May storm, its lake rose {fact1} feet above normal.",
+   "events": {
+    "storm": {
+     "word": "storm"
+    },
+    "lake": {
+     "word": "lake"
+    },
+    "rose": {
+     "word": "rose"
+    },
+    "feet": {
+     "word": "feet"
+    },
+    "above": {
+     "word": "above"
+    },
+    "normal": {
+     "word": "normal"
+    }
+   },
+   "params": {
+    "component": "Dam",
+    "mode": "lake",
+    "place": "rising over the dam's crest to Wixom Lake in the rain, a lake gauge on the upstream face",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "above",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "storm",
+      "what": "rain sweeps across, the camera rising up the slope"
+     },
+     {
+      "at": "lake",
+      "what": "over the crest: the lake brims, waves lapping near the top"
+     },
+     {
+      "at": "rose",
+      "what": "the gauge's water line climbs; the ABOVE NORMAL plate counts up"
+     },
+     {
+      "at": "above",
+      "what": "push in on the gauge, the water line high on its scale"
+     },
+     {
+      "at": "normal",
+      "what": "a NORMAL mark far below the water line"
+     }
+    ],
+    "things": [
+     "dam crest",
+     "brimming lake",
+     "lake gauge",
+     "rain",
+     "ABOVE NORMAL plate"
+    ],
+    "fig": {
+     "now": "{fact1}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "record",
+   "role": "build",
+   "say": "Its old record was only {fact2}.",
+   "events": {
+    "old": {
+     "word": "old"
+    },
+    "record": {
+     "word": "record"
+    },
+    "only": {
+     "word": "only"
+    }
+   },
+   "params": {
+    "component": "Dam",
+    "mode": "record",
+    "place": "close on the same lake gauge on the upstream face",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "only",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "old",
+      "what": "a dashed OLD RECORD line marks the gauge well below the water"
+     },
+     {
+      "at": "record",
+      "what": "the OLD RECORD plate lands beside the ABOVE NORMAL plate"
+     },
+     {
+      "at": "only",
+      "what": "pull back: the water far above the old record line"
+     }
+    ],
+    "things": [
+     "lake gauge",
+     "old record line",
+     "water line",
+     "record plate"
+    ],
+    "fig": {
+     "now": "{fact1}",
+     "old": "{fact2}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "sand",
+   "role": "build",
+   "say": "Inside its downstream slope was loose sand, placed in the nineteen-twenties.",
+   "events": {
+    "Inside": {
+     "word": "Inside"
+    },
+    "downstream": {
+     "word": "downstream"
+    },
+    "slope": {
+     "word": "slope"
+    },
+    "loose": {
+     "word": "loose"
+    },
+    "sand": {
+     "word": "sand"
+    },
+    "placed": {
+     "word": "placed"
+    }
+   },
+   "params": {
+    "component": "Grains",
+    "mode": "sand",
+    "place": "a chalk cross-section of the earth dam on a site board, then a close look at the sand inside its slope",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "sand",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Inside",
+      "what": "the dam's cross-section chalks on, the high lake on its left"
+     },
+     {
+      "at": "downstream",
+      "what": "the downstream slope on the right is hatched"
+     },
+     {
+      "at": "slope",
+      "what": "a magnifier circle opens on the slope"
+     },
+     {
+      "at": "loose",
+      "what": "inside it, loose sand grains with gaps between them"
+     },
+     {
+      "at": "sand",
+      "what": "LOOSE SAND chalks on beside the circle"
+     },
+     {
+      "at": "placed",
+      "what": "a chalk date tag BUILT IN THE NINETEEN-TWENTIES writes on"
+     }
+    ],
+    "things": [
+     "dam cross-section",
+     "high lake",
+     "downstream slope",
+     "magnifier circle",
+     "loose sand grains"
+    ],
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "pressure",
+   "role": "build",
+   "say": "Lake water soaked in, and its pressure pushed the grains apart.",
+   "events": {
+    "water": {
+     "word": "water"
+    },
+    "soaked": {
+     "word": "soaked"
+    },
+    "pressure": {
+     "word": "pressure"
+    },
+    "pushed": {
+     "word": "pushed"
+    },
+    "grains": {
+     "word": "grains"
+    },
+    "apart": {
+     "word": "apart"
+    }
+   },
+   "params": {
+    "component": "Grains",
+    "mode": "pressure",
+    "place": "inside the magnifier: the sand grains with lake water rising between them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "apart",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "water",
+      "what": "blue water seeps in among the grains from the lake side"
+     },
+     {
+      "at": "soaked",
+      "what": "the gaps fill blue"
+     },
+     {
+      "at": "pressure",
+      "what": "a pressure dial beside the circle climbs into red"
+     },
+     {
+      "at": "pushed",
+      "what": "arrows push outward from the water between the grains"
+     },
+     {
+      "at": "grains",
+      "what": "the grains lift off each other"
+     },
+     {
+      "at": "apart",
+      "what": "the grains float apart in the water, no longer touching, NOT TOUCHING written on"
+     }
+    ],
+    "things": [
+     "sand grains",
+     "water between the grains",
+     "pressure dial",
+     "push arrows"
+    ],
+    "fig": {},
+    "shows": "blue water fills the gaps between packed sand grains, a pressure dial climbs into red, and the grains lift off each other until none are touching"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "flow",
+   "role": "turn",
+   "say": "With nothing holding them, the slope flowed away like mud.",
+   "events": {
+    "nothing": {
+     "word": "nothing"
+    },
+    "holding": {
+     "word": "holding"
+    },
+    "slope": {
+     "word": "slope"
+    },
+    "flowed": {
+     "word": "flowed"
+    },
+    "mud": {
+     "word": "mud"
+    }
+   },
+   "params": {
+    "component": "Dam",
+    "mode": "flow",
+    "place": "on the downstream slope of the dam in the storm",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "flowed",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "nothing",
+      "what": "the rippling stretch of slope sags"
+     },
+     {
+      "at": "holding",
+      "what": "the grass on it tears and slides"
+     },
+     {
+      "at": "slope",
+      "what": "the whole stretch of slope begins to slump downhill"
+     },
+     {
+      "at": "flowed",
+      "what": "pull back: the slope pours away like mud, the crest above it sinking"
+     },
+     {
+      "at": "mud",
+      "what": "the mud fans out across the field below"
+     }
+    ],
+    "things": [
+     "downstream slope",
+     "sagging crest",
+     "mud flow",
+     "grass",
+     "field below"
+    ],
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "breach",
+   "role": "turn",
+   "say": "",
+   "events": {
+    "near": {
+     "sec": 0.2
+    },
+    "give": {
+     "sec": 1.0
+    },
+    "wide": {
+     "sec": 1.7
+    }
+   },
+   "params": {
+    "component": "Dam",
+    "mode": "breach",
+    "place": "the dam as the lake breaks through the gap, then far back",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "wide",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "near",
+      "what": "silence: the crest above the slumped slope hangs"
+     },
+     {
+      "at": "give",
+      "what": "the sub-boom: the crest drops and the lake bursts through"
+     },
+     {
+      "at": "wide",
+      "what": "wide: the lake pours through the gap into the fields"
+     }
+    ],
+    "things": [
+     "sinking crest",
+     "breach",
+     "torrent",
+     "fields"
+    ],
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "sfx": [
+    {
+     "kind": "subboom",
+     "at": "give",
+     "gain": 0.35
+    }
+   ],
+   "min_sec": 2.4
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "The slope gave way in less than {fact3} seconds. Then the flood broke Sanford Dam downstream.",
+   "events": {
+    "slope": {
+     "word": "slope"
+    },
+    "gave": {
+     "word": "gave"
+    },
+    "less": {
+     "word": "less"
+    },
+    "seconds": {
+     "word": "seconds"
+    },
+    "flood": {
+     "word": "flood"
+    },
+    "Sanford": {
+     "word": "Sanford"
+    },
+    "downstream": {
+     "word": "downstream"
+    }
+   },
+   "params": {
+    "component": "Dam",
+    "mode": "payoff",
+    "place": "high over the breached dam, the lake emptying down the river toward the next dam",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "flood",
+      "size": "wide"
+     },
+     {
+      "at": "Sanford",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "slope",
+      "what": "the gap in the dam, the SECONDS plate counts up"
+     },
+     {
+      "at": "less",
+      "what": "the plate reaches its figure as the torrent pours"
+     },
+     {
+      "at": "flood",
+      "what": "the seconds plate clears; pull back high: the brown flood runs down the river valley"
+     },
+     {
+      "at": "Sanford",
+      "what": "down to Sanford Dam big in frame, SANFORD DAM pinned on it, the flood piling over its crest"
+     },
+     {
+      "at": "downstream",
+      "what": "a gap tears open in Sanford Dam and the flood pours through"
+     }
+    ],
+    "things": [
+     "breached dam",
+     "torrent",
+     "river valley",
+     "Sanford Dam downstream",
+     "SECONDS plate"
+    ],
+    "fig": {
+     "secs": "{fact3}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "say": "The loose sand or the record lake: which mattered more? The water never even went over the top.",
+   "events": {
+    "loose": {
+     "word": "loose"
+    },
+    "lake": {
+     "word": "lake"
+    },
+    "mattered": {
+     "word": "mattered"
+    },
+    "never": {
+     "word": "never"
+    },
+    "over": {
+     "word": "over"
+    },
+    "top": {
+     "word": "top"
+    }
+   },
+   "params": {
+    "component": "Dam",
+    "mode": "loop",
+    "place": "back beside the whole dam in the rain, the lake brimming",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "never",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "loose",
+      "what": "THE LOOSE SAND? types on in amber over the dam"
+     },
+     {
+      "at": "lake",
+      "what": "OR THE RECORD LAKE? types on in blue"
+     },
+     {
+      "at": "mattered",
+      "what": "the camera drifts along the slope"
+     },
+     {
+      "at": "never",
+      "what": "the slope starts to ripple again"
+     },
+     {
+      "at": "top",
+      "what": "the frame settles on the hook's opening framing"
+     }
+    ],
+    "things": [
+     "whole dam",
+     "brimming lake",
+     "rain",
+     "question tags",
+     "rippling slope"
+    ],
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  }
+ ]
+}

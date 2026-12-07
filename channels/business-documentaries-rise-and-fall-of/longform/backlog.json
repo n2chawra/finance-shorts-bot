@@ -75,7 +75,8 @@
       "route": "adopt",
       "priority": "normal",
       "found": "2026-11-27",
-      "status": "open"
+      "status": "done",
+      "doneNote": "2026-12-05 improver: renderer/timeline/build.py: an event may be {\"word\": \"toys\", \"nth\": 2}; check_script fails an nth past the word's count; lint notes an event on a repeated word without nth. (9a017a6)"
     },
     {
       "id": "doc-overlay-hold",
@@ -97,6 +98,73 @@
       "route": "adopt",
       "priority": "normal",
       "found": "2026-11-27",
+      "status": "done",
+      "doneNote": "2026-12-05 improver: remotion/src/doc/Split.tsx: in 1920x1080 a side's name, figure and sub end above the captions band (doc/splitLayout.ts, fx/captionZone.ts); still checked on L-20261123-31's pricing beat. (bfe04f7)"
+    },
+    {
+      "id": "doc-chart-reveal-to",
+      "kind": "craft",
+      "title": "DocChart: draw a chart up to a point, so one chart can return each chapter",
+      "detail": "The doc kit's chart (remotion/src/doc/DocChart.tsx, the `chart` layer) only draws its whole series (drawAt, drawLen). The long story's older `chart` scene already has drawFrom/drawTo (renderer/templates/long_story/README.md, 'chart'), but the doc engine every Craze & Crash film uses has no way to show the same series up to chapter 2's year, then on to chapter 4's. Add `upTo` (index of the last point drawn; default the last) and `from` (index the draw starts from, earlier points shown already drawn) to DocChart, documented in remotion/src/doc/README.md's layer table. Know it worked: a stills check of one chart at upTo 2 and upTo 5 from the same values shows the same axes with the line ending at the right point.",
+      "where": "scene",
+      "route": "template",
+      "priority": "high",
+      "found": "2026-11-30",
+      "status": "open"
+    },
+    {
+      "id": "long-running-chart",
+      "kind": "craft",
+      "title": "One measure charted in every chapter, growing as the story moves",
+      "detail": "Our three films chart their central measure unevenly: Crocs 17 chart beats of 158, Toys R Us 7 of 124, Pizza Hut vs Domino's only 3 of 130, though its whole story is one market share changing hands. Studio: pick the film's one measure (sales, share, store count, the interest bill) and show it at least once per chapter, the same chart drawn on to that chapter's year (with doc-chart-reveal-to, or a new chart of the same values until it lands), with a mark naming the chapter's event at its point; the payoff chapter shows the whole line. Count in the director's params: chapters with a chart of the measure / chapters. Know it worked: 6+ chapters of 7 carry it, and in the long videos' retention (long-chapter-dips) the chart beats are not where viewers leave.",
+      "where": "script",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-11-30",
+      "status": "open"
+    },
+    {
+      "id": "long-promise-vs-reality-line",
+      "kind": "idea",
+      "title": "Test: a promise line drawn against the real one",
+      "detail": "Boom-and-bust films (Beanie Babies, Segway) hinge on a forecast or a promise the company made against what happened. Challenger for the long videos' own test: the promise is a flat dashed line at the top of the chart, the real series crawls beneath it, and the gap is named with one computed figure (a maths ratio). Judge on held-after-the-hook for the beats around the payoff, per side; needs 4+ long videos a side, so only when two promise topics are made.",
+      "where": "scene",
+      "route": "experiment",
+      "priority": "normal",
+      "found": "2026-11-30",
+      "status": "open"
+    },
+    {
+      "id": "long-thumb-one-device-rotation",
+      "kind": "craft",
+      "title": "Thumbnails: the drawn black crack is on 4 of our 5 long thumbnails; rotate devices",
+      "detail": "Crocs (crack on the clog), Pizza Hut (crack in the pan), Toys R Us (crack in the wordmark), Beanie Babies (crack down the case) all carry the same drawn black crack, and 3 of 5 sit on the same off-white grid paper with a red/green arrow (Thumb*.tsx in remotion/src/videos/L-202611*: 25 crack lines). On the channel page and in a viewer's feed they read as one template, the opposite of what the niche's hits do (each this week's riser, Ronco, Saks, Sizzler, Nautilus, is its own picture) and a repetitive-content risk. Change: in renderer/templates/long_story/README.md's thumbnail patterns, add a rotation rule: a device (crack, grid paper, crash arrow, VS badge) used on the previous two long thumbnails is not used on the next; the lint thumbnail check (python -m generator.run lint) fails it by reading the manifests' thumbnail 'pattern' text of the last two long videos. Worked when the next three long thumbnails each use a different device.",
+      "where": "thumbnail",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-03",
+      "status": "open"
+    },
+    {
+      "id": "long-title-search-phrase-first",
+      "kind": "idea",
+      "title": "Test: long titles that open with the searched phrase and the brand ('What Happened to X?', 'The Rise and Fall of X: ...')",
+      "detail": "Of this week's 14 English long videos in the niche (market.json 'long', queries other than 'what happened to'), 9 open with the searched phrase plus the brand ('The Rise and Fall of Sizzler...', 'Why Everyone Stopped Buying Doritos', 'The rise and fall of Wingstop'), and the top 5 by views all name the brand in the first 5 words. Ours did it on 2 of 5 (Crocs, Beanie Babies); Pizza Hut ('Pizza Hut Was the King. How Domino's Took the Crown'), Toys R Us ('How Toys R Us Lost to Its Own Loan, Not to Amazon') and Buffett are two-clause statements. Test on alternate long videos: title = the topic's 'search' phrase with the brand, then a colon and the twist (40-65 characters). Judge on impressions CTR and views at 7 days per side once long CTR is recorded (see long-ctr-metric); never on one video.",
+      "where": "script",
+      "route": "experiment",
+      "priority": "normal",
+      "found": "2026-12-03",
+      "status": "open"
+    },
+    {
+      "id": "long-ctr-metric",
+      "kind": "bug",
+      "title": "Long videos have no impressions or CTR in metrics/videos.json",
+      "detail": "All five shipped long videos (L-20261123-31 to L-20261202-32) show ctr and impressions null in channels/business-documentaries-rise-and-fall-of/metrics/videos.json, so no thumbnail or title change can be judged. stats-deep.yml collects impressions/CTR; check that it reaches long videos on this channel (the channel's own refresh token, the video ids) and that the export writes them. Worked when the next export has non-null ctr for every long video older than 48 h.",
+      "where": "metrics",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-03",
       "status": "open"
     }
   ]

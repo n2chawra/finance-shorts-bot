@@ -84,7 +84,10 @@ function runRows(videoId: string, steps: ShippedManifest["agentRuns"]): Prisma.A
 }
 
 /** Insert one manifest. Returns what happened. */
-async function ingestOne(prisma: PrismaClient, file: string, repo: string | null, feeds: Map<string, FeedTopic>): Promise<"queued" | "failed" | "waiting"> {
+/** `resume`: the database holds this id as `failed` and its manifest now says shipped (a long video failed at the QA
+ * limit, then fixed and shipped under the same id at the owner's request, 2026-12-01): the row is updated to the shipped
+ * video and queued, its old checks and run steps replaced. */
+async function ingestOne(prisma: PrismaClient, file: string, repo: string | null, feeds: Map<string, FeedTopic>, resume = false): Promise<"queued" | "failed" | "waiting"> {
   const m = Manifest.parse(readJson(file));
   const channelId = channelOfManifest(file);
   const dir = path.dirname(file);
@@ -112,14 +115,18 @@ async function ingestOne(prisma: PrismaClient, file: string, repo: string | null
   await prisma.$transaction(async (tx) => {
     const queuePosition = await queueSlot(tx, m, new Date(), channelId);
     const topic = await tx.topic.create({ data: { title: m.topic.title, category: m.topic.category, channelId } });
-    await tx.video.create({
-      data: {
+    if (resume) {
+      await tx.qaCheck.deleteMany({ where: { videoId: m.id } });
+      await tx.agentRun.deleteMany({ where: { videoId: m.id } });
+    }
+    const data = {
         id: m.id, channelId, templateId: m.template, topicId: topic.id, status: "queued", format: m.format, script, style: { ...m.style, experiments: m.experiments ?? {}, source: sourceWithTopic(m, feeds) as unknown as Prisma.InputJsonObject, ...(m.thumbnails ? { thumbs: m.thumbnails } : {}), ...(m.promoOf ? { promoOf: m.promoOf } : {}) }, fileUrl,
         thumbnailUrl: `${path.relative(ROOT, dir).replace(/\\/g, "/")}/thumbnail.png`, durationSec: m.durationSec, title: m.title, description: m.description,
         tags: m.hashtags.map((h) => h.replace(/^#/, "")), hookStyle: m.hookStyle, cta: m.cta,
         queuePosition, createdAt,
-      },
-    });
+    } satisfies Prisma.VideoUncheckedCreateInput;
+    if (resume) await tx.video.update({ where: { id: m.id }, data: { ...data, failReason: null } });
+    else await tx.video.create({ data });
     await tx.qaCheck.createMany({ data: m.checks.map((c) => ({ videoId: m.id, checker: c.checker, passed: c.passed, notes: c.notes })) });
     await tx.agentRun.createMany({ data: runRows(m.id, m.agentRuns) });
   });
@@ -287,14 +294,19 @@ async function main(): Promise<void> {
     await syncTemplates(prisma);
     lap("templates");
     const feeds = loadFeeds(ROOT);
-    const have = new Set((await prisma.video.findMany({ select: { id: true } })).map((v) => v.id));
+    const rowsNow = await prisma.video.findMany({ select: { id: true, status: true } });
+    const have = new Set(rowsNow.map((v) => v.id));
+    const failedRows = new Set(rowsNow.filter((v) => v.status === "failed").map((v) => v.id));
     // a folder whose Channel row is gone (delete-channel.yml purged it and hasn't removed the folder yet) or not made
     // yet: its videos and topics would fail on the channel's foreign key, so they wait
     const rows = new Set((await prisma.channel.findMany({ select: { id: true } })).map((c) => c.id));
     const result = { queued: [] as string[], failed: [] as string[], waiting: [] as string[], invalid: [] as string[], noChannel: [] as string[] };
     for (const file of manifestPaths()) {
       const id = path.basename(path.dirname(file));
-      if (have.has(id)) continue;
+      // a failed video that was fixed and shipped under the same id is taken again (resume); anything else in the
+      // database already is skipped
+      const resume = failedRows.has(id) && (() => { try { return (readJson(file) as { status?: string }).status !== "failed"; } catch { return false; } })();
+      if (have.has(id) && !resume) continue;
       const channelId = channelOfManifest(file);
       if (!rows.has(channelId)) {
         if (!result.noChannel.includes(channelId)) console.log(`::notice::${channelId} has no Channel row: its manifests are not ingested.`);
@@ -302,7 +314,8 @@ async function main(): Promise<void> {
         continue;
       }
       try {
-        result[await ingestOne(prisma, file, repo, feeds)].push(id);
+        result[await ingestOne(prisma, file, repo, feeds, resume)].push(id);
+        if (resume) console.log(`${id}: was failed, now shipped: resumed`);
       } catch (e) {
         result.invalid.push(id);
         console.error(`::error::${id}: ${e instanceof Error ? e.message.split("\n")[0] : e}`);

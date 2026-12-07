@@ -382,7 +382,7 @@ def test_owner_pace_note_speeds_up_a_channels_own_short_voice(monkeypatch):
     tech = "how-tech-and-ai-actually-work-chips-ai-p"
     assert pack.voice_speed("short", tech) == 1.0
     assert pack.voice_speed("long", tech) == pack.MIN_SPEED["long"]   # 0.97 is under the floor for every channel (2026-11-23)
-    assert pack.voice_speed("short", "geography-maps-geopolitical-mysteries") == pack.MIN_SPEED["short"]   # no note, but the floor
+    assert pack.voice_speed("short", "india-maps") == pack.MIN_SPEED["short"]   # no note, but the floor (geography got a note on 3 Dec)
     monkeypatch.setattr(pack, "load", lambda slug=None, root=None: {"voiceSpeed": {"short": 1.1}})
     assert pack.voice_speed("short", tech) == 1.1          # the owner's own faster setting wins
 
@@ -397,3 +397,13 @@ def test_dive_colours_and_line_badges_are_not_typed_figures():
         _resolve({"label": "Line 4"}, {}, {}, "x")
     with pytest.raises(ValueError):
         _resolve({"bullets": [["105 ft", "gray"]]}, {}, {}, "x")
+
+
+def test_a_one_set_channel_whooshes_only_on_a_real_jump() -> None:
+    """Kaise Chalta Hai (look.oneSet; owner 2026-11-29 "whooshes every 3 seconds make the viewer lose
+    concentration"): v-20261130-71 still got five automatic whooshes, all on 'match' transitions inside one set.
+    A one-set channel hears its transition sound on a whip or a zoom-through only; every other channel keeps it."""
+    one_set = tb.whoosh_transitions({"look": {"oneSet": True}})
+    assert "match" not in one_set and "slide" not in one_set and "whip" in one_set and "zoom-through" in one_set
+    assert tb.whoosh_transitions({"look": {"engine": "three"}}) == tb.WHOOSH_TRANSITIONS
+    assert "match" in tb.whoosh_transitions({})

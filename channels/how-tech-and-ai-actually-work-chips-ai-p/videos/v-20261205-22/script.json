@@ -1,0 +1,871 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 40795,
+ "story": "machine_works",
+ "shape": "stick-to-blade",
+ "currency": "USD",
+ "style": {
+  "palette": "sky",
+  "genre": "datahall",
+  "key": "A",
+  "bpm": 64,
+  "look": {
+   "stage": "field",
+   "header": "chalk",
+   "holder": "box",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "45-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "secret",
+ "cta": "Tip the plate or lift it: which would you try first?",
+ "feed_id": "2026-12-05-bell407-swashplate",
+ "facts": [
+  {
+   "label": "Main rotor blades on the Bell 407",
+   "value": 4,
+   "unit": "count",
+   "as_of": "1995-08-09",
+   "source": "FlightGlobal",
+   "url": "https://www.flightglobal.com/ringing-in-the-new/15195.article"
+  },
+  {
+   "label": "Flight hours accumulated on the OH-58D rotor the 407 builds on",
+   "value": 240000,
+   "unit": "count",
+   "as_of": "1995-08-09",
+   "source": "FlightGlobal",
+   "url": "https://www.flightglobal.com/ringing-in-the-new/15195.article"
+  },
+  {
+   "label": "Main rotor speed in rpm",
+   "value": 413,
+   "unit": "count",
+   "as_of": "1997-01-29",
+   "source": "FlightGlobal",
+   "url": "https://flightglobal.com/winning-number/903.article"
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 0.8,
+  "words": "No *wings?*",
+  "tag": "Bell helicopter",
+  "angle": "question",
+  "references": [
+   {
+    "id": "u1lU64CG8p8",
+    "views": 4494057,
+    "what": "a Bell 407 drawn whole in 3D, its rotor head and cabin cut open"
+   }
+  ],
+  "pattern": "the whole helicopter recognisable at a glance with its rotor and mechanism on show; ours takes the whole helicopter leaning under its tipped rotor disc on a dark field, with two words asking the question"
+ },
+ "studied_skip": "every studied rule is build-first (kit.lack only); none has a piece in the kit yet",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "No wings: so how does a Bell helicopter turn?",
+   "events": {
+    "wings": {
+     "word": "wings"
+    },
+    "bell": {
+     "word": "Bell"
+    },
+    "turn": {
+     "word": "turn"
+    },
+    "helicopter": {
+     "word": "helicopter"
+    },
+    "how": {
+     "word": "how"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": [
+     "a dark field at night, a white Bell helicopter hovering low under its spinning rotor"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bell",
+      "size": "wide"
+     },
+     {
+      "at": "turn",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "wings",
+      "what": "the hovering helicopter, rotor a blur, a red cross flicks over where wings would be"
+     },
+     {
+      "at": "how",
+      "what": "the helicopter bobs in the downwash, its rotor flashing"
+     },
+     {
+      "at": "bell",
+      "what": "its name writes on as the camera pulls back to the whole helicopter"
+     },
+     {
+      "at": "helicopter",
+      "what": "a red cross flicks over its tail: no rudder either"
+     },
+     {
+      "at": "turn",
+      "what": "the rotor disc tips forward and the helicopter slides after it"
+     }
+    ],
+    "things": [
+     "Bell helicopter helicopter",
+     "spinning rotor disc",
+     "dark field",
+     "landing lights"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "bell"
+    }
+   ]
+  },
+  {
+   "id": "plate",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "cut",
+   "say": "Its pilot tips one plate under the spinning rotor.",
+   "events": {
+    "pilot": {
+     "word": "pilot"
+    },
+    "tips": {
+     "word": "tips"
+    },
+    "plate": {
+     "word": "plate"
+    },
+    "spinning": {
+     "word": "spinning"
+    },
+    "rotor": {
+     "word": "rotor"
+    }
+   },
+   "params": {
+    "component": "Plate",
+    "place": [
+     "the helicopter's own cabin roof, close, its rotor head standing on top with the plate round the mast"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "plate",
+      "size": "close"
+     },
+     {
+      "at": "rotor",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pilot",
+      "what": "the camera rides down from the hovering helicopter to its cabin roof, the cockpit lit"
+     },
+     {
+      "at": "tips",
+      "what": "the plate round the mast starts to tip forward"
+     },
+     {
+      "at": "plate",
+      "what": "its rim lights amber and its label writes on"
+     },
+     {
+      "at": "spinning",
+      "what": "the blades sweep round above it"
+     },
+     {
+      "at": "rotor",
+      "what": "the plate settles tipped, the blades still turning"
+     }
+    ],
+    "things": [
+     "helicopter cabin roof",
+     "swashplate",
+     "rotor mast",
+     "blades"
+    ],
+    "fig": {},
+    "shows": "On the helicopter's roof the plate round the mast tips forward under the spinning blades."
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "push"
+    }
+   ]
+  },
+  {
+   "id": "rods",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Rods ride on that plate, one for each of its {fact1} blades.",
+   "events": {
+    "rods": {
+     "word": "Rods"
+    },
+    "ride": {
+     "word": "ride"
+    },
+    "plate": {
+     "word": "plate"
+    },
+    "each": {
+     "word": "each"
+    },
+    "blades": {
+     "word": "blades"
+    }
+   },
+   "params": {
+    "component": "Rods",
+    "place": [
+     "close round the rotor head, the rods rising from the plate to each blade's root"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "each",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rods",
+      "what": "the pitch rods light one after another"
+     },
+     {
+      "at": "ride",
+      "what": "they rise and fall as they go round on the tilted plate"
+     },
+     {
+      "at": "plate",
+      "what": "the plate's rim glows"
+     },
+     {
+      "at": "each",
+      "what": "each rod's top lights where it grips its blade"
+     },
+     {
+      "at": "blades",
+      "what": "the blade count shows on the hub's cap"
+     }
+    ],
+    "things": [
+     "pitch rods",
+     "swashplate",
+     "blade roots",
+     "hub cap"
+    ],
+    "fig": {
+     "blades": "{fact1}"
+    },
+    "shows": "Each rod rides round on the tilted plate, rising on the high side and dropping on the low side, carrying its blade's root with it."
+   }
+  },
+  {
+   "id": "twist",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Where the plate sits high, a rod twists its blade steeper, so it bites more air.",
+   "events": {
+    "high": {
+     "word": "high"
+    },
+    "rod": {
+     "word": "rod"
+    },
+    "twists": {
+     "word": "twists"
+    },
+    "steeper": {
+     "word": "steeper"
+    },
+    "bites": {
+     "word": "bites"
+    },
+    "air": {
+     "word": "air"
+    }
+   },
+   "params": {
+    "component": "Twist",
+    "place": [
+     "out at one blade's tip over the dark field, looking along the blade back to the rotor head"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "twists",
+      "size": "close"
+     },
+     {
+      "at": "air",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "high",
+      "what": "the high side of the plate glows amber"
+     },
+     {
+      "at": "rod",
+      "what": "the rod there pushes up"
+     },
+     {
+      "at": "twists",
+      "what": "the blade turns about its length, its front edge rising"
+     },
+     {
+      "at": "steeper",
+      "what": "an angle marker opens between the blade and the level line"
+     },
+     {
+      "at": "bites",
+      "what": "air streaks bend down hard off the blade"
+     },
+     {
+      "at": "air",
+      "what": "a big lift arrow grows above it"
+     }
+    ],
+    "things": [
+     "rotor blade end-on",
+     "pitch rod",
+     "angle marker",
+     "air streaks",
+     "lift arrow"
+    ],
+    "fig": {},
+    "shows": "On the high side the rod pushes the blade's root up, the blade twists steeper, and air streaks are thrown down harder with a bigger lift arrow above it."
+   }
+  },
+  {
+   "id": "lean",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "On the low side it flattens and bites less. The spinning disc tips, and the helicopter leans after it. But how do spinning rods ride a plate that tilts?",
+   "events": {
+    "low": {
+     "word": "low"
+    },
+    "flattens": {
+     "word": "flattens"
+    },
+    "less": {
+     "word": "less"
+    },
+    "disc": {
+     "word": "disc"
+    },
+    "tips": {
+     "word": "tips"
+    },
+    "leans": {
+     "word": "leans"
+    },
+    "spinning": {
+     "word": "spinning",
+     "nth": 1
+    },
+    "ride": {
+     "word": "ride"
+    },
+    "but": {
+     "word": "But"
+    },
+    "helicopter": {
+     "word": "helicopter"
+    },
+    "tilts": {
+     "word": "tilts"
+    }
+   },
+   "params": {
+    "component": "Lean",
+    "place": [
+     "the whole helicopter from the side in the night sky, its rotor disc drawn as a glowing ring"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "disc",
+      "size": "wide"
+     },
+     {
+      "at": "leans",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "low",
+      "what": "the low side of the plate glows cyan"
+     },
+     {
+      "at": "flattens",
+      "what": "a blade there flattens"
+     },
+     {
+      "at": "less",
+      "what": "the blade over the low side dims to cyan"
+     },
+     {
+      "at": "disc",
+      "what": "the camera pulls back to the whole rotor disc as a glowing ring, one big lift arrow standing up through its middle"
+     },
+     {
+      "at": "tips",
+      "what": "the ring tips forward and the lift arrow leans forward with it"
+     },
+     {
+      "at": "leans",
+      "what": "the helicopter tilts nose-down and slides forward"
+     },
+     {
+      "at": "ride",
+      "what": "the camera drifts up toward the rotor head, the rods catching the light"
+     },
+     {
+      "at": "but",
+      "what": "the camera starts to drift up toward the rotor head"
+     },
+     {
+      "at": "helicopter",
+      "what": "the helicopter punches as it starts to slide"
+     },
+     {
+      "at": "tilts",
+      "what": "the rotor head's plate glints high above"
+     }
+    ],
+    "things": [
+     "Bell helicopter helicopter",
+     "rotor disc ring",
+     "lift arrows"
+    ],
+    "fig": {},
+    "shows": "The rotor disc tips forward, the lift arrow through its middle leans forward with it, and the helicopter tilts and slides after it."
+   }
+  },
+  {
+   "id": "bearing",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "cut",
+   "say": "Here's the odd part: the plate is two rings. The top one spins with the blades, the bottom one never turns.",
+   "events": {
+    "odd": {
+     "word": "odd"
+    },
+    "two": {
+     "word": "two"
+    },
+    "rings": {
+     "word": "rings"
+    },
+    "top": {
+     "word": "top"
+    },
+    "spins": {
+     "word": "spins"
+    },
+    "bottom": {
+     "word": "bottom"
+    },
+    "never": {
+     "word": "never"
+    }
+   },
+   "params": {
+    "component": "Bearing",
+    "place": [
+     "the plate lifted off the mast and split on a dark turntable, exploded into its two rings and the bearing between them"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "top",
+      "size": "close"
+     },
+     {
+      "at": "never",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "odd",
+      "what": "the plate lifts up off the mast"
+     },
+     {
+      "at": "two",
+      "what": "it splits into two rings with balls between them"
+     },
+     {
+      "at": "rings",
+      "what": "both rings write their labels"
+     },
+     {
+      "at": "top",
+      "what": "the camera comes in on the top ring"
+     },
+     {
+      "at": "spins",
+      "what": "the top ring spins, lit amber"
+     },
+     {
+      "at": "bottom",
+      "what": "the bottom ring lights cyan"
+     },
+     {
+      "at": "never",
+      "what": "it stays still while the balls between them roll"
+     }
+    ],
+    "things": [
+     "swashplate top ring",
+     "swashplate bottom ring",
+     "ball bearing",
+     "mast"
+    ],
+    "fig": {},
+    "shows": "The plate separates into a top ring that spins and a bottom ring that stays still, with a ring of balls rolling between them."
+   }
+  },
+  {
+   "id": "climb",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Pull the lever by the seat, the collective, and the whole plate rises. Every blade bites more, and it climbs.",
+   "events": {
+    "pull": {
+     "word": "Pull"
+    },
+    "lever": {
+     "word": "lever"
+    },
+    "collective": {
+     "word": "collective"
+    },
+    "rises": {
+     "word": "rises"
+    },
+    "every": {
+     "word": "Every"
+    },
+    "climbs": {
+     "word": "climbs"
+    },
+    "whole": {
+     "word": "whole"
+    },
+    "bites": {
+     "word": "bites"
+    },
+    "seat": {
+     "word": "seat"
+    }
+   },
+   "params": {
+    "component": "Climb",
+    "place": [
+     "the cockpit floor with the collective lever beside the seat, then the helicopter rising over the field"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "rises",
+      "size": "medium"
+     },
+     {
+      "at": "climbs",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pull",
+      "what": "the collective lever beside the seat lifts"
+     },
+     {
+      "at": "lever",
+      "what": "its handle lights"
+     },
+     {
+      "at": "collective",
+      "what": "its label writes on"
+     },
+     {
+      "at": "rises",
+      "what": "the plate slides straight up the mast, all rods rising"
+     },
+     {
+      "at": "every",
+      "what": "every blade twists steeper at once"
+     },
+     {
+      "at": "climbs",
+      "what": "the helicopter rises off the field"
+     },
+     {
+      "at": "seat",
+      "what": "the seat beside the lever lights"
+     },
+     {
+      "at": "whole",
+      "what": "the rods all light together"
+     },
+     {
+      "at": "bites",
+      "what": "the blades flash amber as they bite"
+     }
+    ],
+    "things": [
+     "collective lever",
+     "swashplate",
+     "pitch rods",
+     "Bell helicopter helicopter"
+    ],
+    "fig": {},
+    "shows": "The lever lifts, the whole plate slides up the mast, every rod rises and every blade twists steeper, and the helicopter rises."
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "And at {fact3} turns a minute, every blade twists steeper and flatter on every single turn.",
+   "events": {
+    "turns": {
+     "word": "turns"
+    },
+    "minute": {
+     "word": "minute"
+    },
+    "every": {
+     "word": "every",
+     "nth": 1
+    },
+    "steeper": {
+     "word": "steeper"
+    },
+    "flatter": {
+     "word": "flatter"
+    },
+    "single": {
+     "word": "single"
+    },
+    "at": {
+     "word": "at"
+    },
+    "twists": {
+     "word": "twists"
+    },
+    "blade": {
+     "word": "blade"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": [
+     "the rotor head close, a tachometer on the mast, one blade painted bright as it goes round"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "steeper",
+      "size": "close"
+     },
+     {
+      "at": "single",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "turns",
+      "what": "the tachometer on the mast lights, the rotor's speed painted on its face"
+     },
+     {
+      "at": "minute",
+      "what": "its needle sits steady"
+     },
+     {
+      "at": "every",
+      "what": "one blade lights bright"
+     },
+     {
+      "at": "steeper",
+      "what": "it twists steep on the high side"
+     },
+     {
+      "at": "flatter",
+      "what": "and flat on the low side"
+     },
+     {
+      "at": "single",
+      "what": "the twist repeats as it comes round again"
+     },
+     {
+      "at": "at",
+      "what": "the tachometer on its stand punches into view"
+     },
+     {
+      "at": "twists",
+      "what": "the lit blade's root turns on its rod"
+     },
+     {
+      "at": "blade",
+      "what": "the lit blade glints"
+     }
+    ],
+    "things": [
+     "rotor head",
+     "tachometer",
+     "lit blade",
+     "pitch rod"
+    ],
+    "fig": {
+     "rpm": "{fact3}"
+    },
+    "shows": "One lit blade goes round and round, twisting steep on the high side of the plate and flat on the low side on every pass, while the tachometer shows the rotor speed."
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "Tip the plate or lift it: which would you try first?",
+   "events": {
+    "tip": {
+     "word": "Tip"
+    },
+    "plate": {
+     "word": "plate"
+    },
+    "lift": {
+     "word": "lift"
+    },
+    "try": {
+     "word": "try"
+    },
+    "first": {
+     "word": "first"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": [
+     "back over the dark field, the Bell helicopter hovering low"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "try",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "tip",
+      "what": "the rotor ring tips for a moment"
+     },
+     {
+      "at": "plate",
+      "what": "the cockpit glows"
+     },
+     {
+      "at": "lift",
+      "what": "the helicopter bobs up"
+     },
+     {
+      "at": "try",
+      "what": "the camera glides in toward the helicopter"
+     },
+     {
+      "at": "first",
+      "what": "it settles on the hook's opening framing, the rotor spinning"
+     }
+    ],
+    "things": [
+     "Bell helicopter helicopter",
+     "cockpit",
+     "dark field"
+    ],
+    "fig": {},
+    "shows": "The helicopter's rotor ring tips for a moment, then the whole helicopter bobs up as if lifted, and settles back to its hover."
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "first"
+    }
+   ]
+  }
+ ],
+ "narrator": "am_michael"
+}

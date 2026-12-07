@@ -1,0 +1,220 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-07T01:38:50.084570+00:00",
+    "finishedAt": "2026-12-07T01:38:50.084570+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-07T01:40:16.023904+00:00",
+    "finishedAt": "2026-12-07T01:40:16.023904+00:00",
+    "notes": [
+      "beat 'land': moment at None is not one of this beat's events (name the word in `events` first)"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-07T01:40:19.446788+00:00",
+    "finishedAt": "2026-12-07T01:40:19.446788+00:00",
+    "notes": [
+      "33 figures computed from inputs; 33 cross-checked against closed-form formulas.",
+      "warning: beat 'count' runs 6.3 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+      "warning: beat 'coast' runs 7.2 s with 3.5 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-07T01:40:57.000309+00:00",
+    "finishedAt": "2026-12-07T01:40:57.000309+00:00",
+    "notes": [
+      "33 figures computed from inputs; 33 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-07T01:41:36.357739+00:00",
+    "finishedAt": "2026-12-07T01:41:36.357739+00:00",
+    "notes": [
+      "facts[2] Australia's population 27,194,286 (2024) is out of date: the World Bank SP.POP.TOTL series (lastupdated 2026-11-11) now has 2025 = 27,614,411; the fact's latest:true / checked 2026-12-06 is wrong. Use the 2025 value (as_of 2025-12-31).",
+      "facts[3] India's population 1,450,935,791 (2024) is out of date: the World Bank series now has 2025 = 1,463,865,525. Use the 2025 value; the coast beat's {pc_ratio} becomes about 53.0x (not 53.4x) and the payoff's {dc_ratio} about 124.8x (not 125.6x), and the description's source line should read World Bank (2025).",
+      "Confirmed otherwise: both surface areas (AUS 7,741,220 km2, IND 3,287,263 km2) exactly on the World Bank API pages cited; narration and claims (Australia ~2.4x India's land, India fits inside with land to spare, most Australians live near the coast) are accurate; no advice, tone fine, disclaimer present at the end of the description, no off-limits topics."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-07T01:42:31.820213+00:00",
+    "finishedAt": "2026-12-07T01:42:31.820213+00:00",
+    "notes": [
+      "33 figures computed from inputs; 33 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-07T01:42:32.694359+00:00",
+    "finishedAt": "2026-12-07T01:42:32.694359+00:00",
+    "notes": [
+      "feed topic '2026-12-06-australia-vs-india' can't be used: facts may be out of date (research must confirm the latest release): Australia's population (as of 2024-12-31); India's population (as of 2024-12-31)"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-07T01:42:42.322971+00:00",
+    "finishedAt": "2026-12-07T01:42:42.322971+00:00",
+    "notes": [
+      "33 figures computed from inputs; 33 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-07T01:42:43.147760+00:00",
+    "finishedAt": "2026-12-07T01:42:43.147760+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-07T01:43:27.996522+00:00",
+    "finishedAt": "2026-12-07T01:43:27.996522+00:00",
+    "notes": [
+      "All 4 facts confirmed on the cited World Bank API pages: AUS area 7,741,220 km2 and IND 3,287,263 km2 (2024, latest; no 2025 area published), AUS pop 27,614,411 and IND pop 1,463,865,525 (2025, series updated 2026-11-11); ratios 2.4x/53.0x/124.8x from code; claims accurate, no advice, tone fine, disclaimer ends the description, topic feed updated."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-07T01:46:27.697290+00:00",
+    "finishedAt": "2026-12-07T01:48:41.366782+00:00",
+    "notes": [
+      "fingerprint: 3c10442906a16fea.e79c38487aaa338c",
+      "text 'गिनती' at 21.4 s runs outside the frame",
+      "2.7 s with nothing new on screen in beat 'payoff' (at most 1.8 s): add an action on the phrase being said there",
+      "9 of 9 stills are mostly empty background (at 0 s, 5 s, 10 s, 15 s, 20 s, 25 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 6 of its 17 props were in v-20261202-62 too (comment bubble, globe, india, question mark, ruler tag, shadow): at most 30%; the story's own things, not the last video's",
+      "note: the turn starts at 46% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-07T01:50:13.785876+00:00",
+    "finishedAt": "2026-12-07T01:51:59.915065+00:00",
+    "notes": [
+      "fingerprint: 893a9961d3666b69.382c6cf1db9f6358",
+      "2.7 s with nothing new on screen in beat 'payoff' (at most 1.8 s): add an action on the phrase being said there",
+      "9 of 9 stills are mostly empty background (at 0 s, 5 s, 10 s, 15 s, 20 s, 25 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 6 of its 17 props were in v-20261202-62 too (comment bubble, globe, india, question mark, ruler tag, shadow): at most 30%; the story's own things, not the last video's",
+      "note: the turn starts at 46% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-07T01:54:14.589597+00:00",
+    "finishedAt": "2026-12-07T01:56:13.618250+00:00",
+    "notes": [
+      "fingerprint: fc78c80b29deb36b.43efc9d1b62f8422",
+      "4 of 9 stills are mostly empty background (at 10 s, 15 s, 20 s, 30 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 6 of its 17 props were in v-20261202-62 too (comment bubble, globe, india, question mark, ruler tag, shadow): at most 30%; the story's own things, not the last video's",
+      "note: the turn starts at 46% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-07T01:57:26.694643+00:00",
+    "finishedAt": "2026-12-07T01:59:19.117552+00:00",
+    "notes": [
+      "fingerprint: fc78c80b29deb36b.a73ec41c55a7da27",
+      "3 of 9 stills are mostly empty background (at 10 s, 20 s, 30 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 6 of its 17 props were in v-20261202-62 too (comment bubble, globe, india, question mark, ruler tag, shadow): at most 30%; the story's own things, not the last video's",
+      "note: the turn starts at 46% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-07T02:00:36.636430+00:00",
+    "finishedAt": "2026-12-07T02:02:35.163831+00:00",
+    "notes": [
+      "fingerprint: fc78c80b29deb36b.427d5ef4e8acb058",
+      "39 s, forest/monsoon (preview only)",
+      "note: 6 of its 17 props were in v-20261202-62 too (comment bubble, globe, india, question mark, ruler tag, shadow): at most 30%; the story's own things, not the last video's",
+      "note: the turn starts at 46% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-07T02:03:29.643397+00:00",
+    "finishedAt": "2026-12-07T02:03:29.643397+00:00",
+    "notes": [
+      "[script] Lesson 12 repeated (a country named on the map shows its flag): Australia is named in every beat and lit red from 0:00 to 0:39 but its flag never appears (no flag:/FlagArt in any remotion/src/videos/v-20261207-61/*.tsx, though flat/flags.tsx has Australia); India's tricolour is missing too. Give Australia flag: \"Australia\" (and India its flag) in the WorldMap colors at least in hook (0:00) and land (0:05). The code check missed it because it matches English names against Hindi lines (ऑस्ट्रेलिया).",
+      "[minor] 0:08-0:10 lift: the terrain backdrop fades in as a visible soft-edged rectangle behind India before it fills the frame; reads as a floating card for a moment.",
+      "[minor] 0:27 coast: 'most live by the sea' is only a few small dots on the east coast; a brighter coastal ring of dots would draw the event more clearly.",
+      "[minor] 0:04 hook: the 'tumbleweed' on the empty outback reads as a small orange ring, not a tumbleweed (use the kit's nature pieces).",
+      "[minor] 0:25 '53.0×' shows a trailing .0 on the sign and caption; '53×' would read cleaner.",
+      "[minor] audio mean -16.2 dB, about 2 dB hotter than the -18 target (peak -1.0 dB fine)."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-07T02:04:51.688742+00:00",
+    "finishedAt": "2026-12-07T02:06:48.636848+00:00",
+    "notes": [
+      "fingerprint: fc78c80b29deb36b.7d23d846865b52bd",
+      "39 s, forest/monsoon (preview only)",
+      "note: 6 of its 17 props were in v-20261202-62 too (comment bubble, globe, india, question mark, ruler tag, shadow): at most 30%; the story's own things, not the last video's",
+      "note: the turn starts at 46% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-07T02:07:08.874349+00:00",
+    "finishedAt": "2026-12-07T02:07:08.874349+00:00",
+    "notes": [
+      "Round 2: the flag fix works. Australia's flag fills its map in the hook (0:00) and loop (0:35-0:39), and flag pins stand beside India (hook, land, loop) and Australia (land). Layout and craft checks are clean, the length is 39 s, and the story, payoff and loop are unchanged and good.",
+      "[minor] 0:00 and 0:39: the ऑस्ट्रेलिया tag sits over the top edge of the Australian flag fill, partly hiding the Union Jack; 0:07 land: the Australia flag pin covers the last letter of its tag, and at 0:02 India's pin touches the भारत tag. Offset the pins and the fill flag below the tags.",
+      "[minor] 0:08-0:10 lift: the terrain backdrop fades in as a soft-edged rectangle behind India before it fills the frame.",
+      "[minor] 0:27 coast: 'most live by the sea' is only a few faint dots on the east coast.",
+      "[minor] 0:04 hook: the tumbleweed reads as a small orange ring.",
+      "[minor] 0:25 '53.0×' shows a trailing .0; audio mean is -16.2 dB, about 2 dB over the -18 target.",
+      "fingerprint: fc78c80b29deb36b.7d23d846865b52bd"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-07T02:07:20.013825+00:00",
+    "finishedAt": "2026-12-07T02:12:08.229299+00:00",
+    "notes": [
+      "39 s, forest/monsoon, peak -1.0 dB, mean -16.2 dB",
+      "note: 6 of its 17 props were in v-20261202-62 too (comment bubble, globe, india, question mark, ruler tag, shadow): at most 30%; the story's own things, not the last video's",
+      "note: the turn starts at 46% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-07T02:12:12.802534+00:00",
+    "finishedAt": "2026-12-07T02:12:12.802534+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

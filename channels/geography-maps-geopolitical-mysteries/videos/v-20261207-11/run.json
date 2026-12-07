@@ -1,0 +1,187 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-06T23:20:26.748487+00:00",
+    "finishedAt": "2026-12-06T23:20:26.748487+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-06T23:22:39.996141+00:00",
+    "finishedAt": "2026-12-06T23:22:39.996141+00:00",
+    "notes": [
+      "facts[3].source must be 'BBC News / NASA, via Wikipedia' as in the feed, or its start cut at a word or before '(' (e.g. 'BBC News / NASA')",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-06T23:22:48.602892+00:00",
+    "finishedAt": "2026-12-06T23:22:48.602892+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-06T23:22:59.941692+00:00",
+    "finishedAt": "2026-12-06T23:22:59.941692+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-06T23:23:55.703372+00:00",
+    "finishedAt": "2026-12-06T23:23:55.703372+00:00",
+    "notes": [
+      "All 4 facts confirmed on en.wikipedia.org/wiki/Pole_of_inaccessibility (roughly 2,688 km to 3 nearest lands; Lukatela 1992; no regular sea/air route within 400 km; ISS planned to come down near Point Nemo in 2031) and NOAA oceanservice nemo page (about 2,688 km; Ducie N, Motu Nui NE, Maher Is. Antarctica S; Verne's captain); ISS 2031 plan per NASA 2022 transition report (CBS, NBC, Space.com); Mir + Progress/ATV/HTV in the spacecraft cemetery per Wikipedia Spacecraft cemetery; verify items met ('sometimes' astronauts, 'planned', 'around 2031'); disclaimer ends description. Notes: 2,688 is approximate (sources say about/roughly) - consider 'about' in the ducie line; Mir fell ~40S 160W within the wider cemetery, so the seabed shot should not imply it sits inside the 400 km ring."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-06T23:24:21.162570+00:00",
+    "finishedAt": "2026-12-06T23:24:21.162570+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-06T23:24:32.303864+00:00",
+    "finishedAt": "2026-12-06T23:24:32.303864+00:00",
+    "notes": [
+      "Re-review of changed lines: ducie now 'about 2,688 kilometres' (matches NOAA 'about' / Wikipedia 'roughly'); seabed 'already lie in this stretch of ocean' with Mir drawn farther out matches Wikipedia Spacecraft cemetery (Mir ditched there 2001, ~40S 160W; Progress/ATV/HTV scuttled in the region). Other facts unchanged and confirmed earlier (2,688 km, 400 km, 2031 plan, Verne name). Disclaimer ends description. Style note: seabed camera/moment cue 'waters' no longer in the spoken line (now 'ocean'); also its place still says 'inside the ring'."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-06T23:31:00.974098+00:00",
+    "finishedAt": "2026-12-06T23:31:00.974098+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-06T23:32:33.834931+00:00",
+    "finishedAt": "2026-12-06T23:32:33.834931+00:00",
+    "notes": [
+      "Re-review of 3 changed lines: hook 'Why is Point Nemo a graveyard for spacecraft?' (claim unchanged, confirmed by Wikipedia Spacecraft cemetery); ducie '...a tiny coral island where nobody lives' - Ducie is an uninhabited coral atoll of the Pitcairn Islands (Wikipedia, BirdLife datazone); motu '...beside Easter Island and its giant stone heads' - Motu Nui is the islet off Rapa Nui, home of the moai (NOAA nemo page; well established). All 4 facts unchanged and confirmed earlier; no figure warnings; disclaimer ends description."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-06T23:32:16.844333+00:00",
+    "finishedAt": "2026-12-06T23:35:41.531953+00:00",
+    "notes": [
+      "fingerprint: d71af52b99e23b6c.6ebdb1b0b8117480",
+      "text 'MOTU NUI' at 29.2 s runs outside the frame",
+      "3 of 15 stills are mostly empty background (at 5 s, 30 s, 55 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-06T23:38:42.008908+00:00",
+    "finishedAt": "2026-12-06T23:41:15.860591+00:00",
+    "notes": [
+      "fingerprint: d71af52b99e23b6c.3eebbdc1140e7377",
+      "70 s, night/explorer (preview only)",
+      "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-06T23:42:57.216803+00:00",
+    "finishedAt": "2026-12-06T23:42:57.216803+00:00",
+    "notes": [
+      "[script] Sourced facts are never credited on screen: timeline.json has sources 'Data: NOAA · Wikipedia · BBC News / NASA · Nov 2026' and showsSource picks the ducie beat (first to say 2,688), but remotion/src/videos/v-20261207-11/Ducie.tsx never renders <SourceLine p={p} /> (no still from 0-69.6 s shows a Data line; our best Shorts v-20261203-14 and v-20261125-12 show it). Hard rule: add SourceLine to Ducie.tsx (top of frame, clear of the SAILED NORTH board) and re-render stills.",
+      "[minor] 4-8 s (far): the second beat drops the hook's wrecks and burning capsule and pulls back to a lone pin on empty sea; the FARTHEST FROM LAND sign only lands at ~7.5 s (lessons 2-3: keep the hook's picture and have the fact's thing in frame on the beat's first word).",
+      "[minor] 17-26 s (motu, ice): the 2,688 KM sign sits flush against the top edge and EASTER ISLAND is clipped at the top late in motu; still readable.",
+      "[minor] 25 s, 37 s, 50 s: not-yet-spoken caption words (dimmed) over Antarctica's white ice are hard to read; spoken words are fine.",
+      "[minor] 52-58 s (seabed): Mir and the cargo wrecks float on the surface rather than lying under the water; 46-49 s (why) is a pin and an empty ring until the capsule falls late.",
+      "[minor] description carries a finance leftover 'The characters are not advisers.'; disclaimer is present."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-06T23:45:27.514546+00:00",
+    "finishedAt": "2026-12-06T23:47:54.729473+00:00",
+    "notes": [
+      "fingerprint: d71af52b99e23b6c.960655a28f8e2c10",
+      "70 s, night/explorer (preview only)",
+      "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-06T23:48:20.146521+00:00",
+    "finishedAt": "2026-12-06T23:48:20.146521+00:00",
+    "notes": [
+      "[script] Still no 'Data: NOAA · Wikipedia · BBC News / NASA · Nov 2026' line in any re-rendered still (8-15 s ducie stills and motion.png show none). Cause: Ducie.tsx puts <SourceLine p={p} y={250} /> inside <Stage>, whose children are rendered inside an <svg> (flat/kit.tsx Stage), so the HTML div never draws. Fix as v-20261203-14/Payoff.tsx does: return <><Stage ...>...</Stage><SourceLine p={p} y={250} /></>, then re-render the stills.",
+      "[minor] fixed: the 2,688 KM signs in motu/ice now sit clear of the top edge and EASTER ISLAND is fully in frame.",
+      "[minor] still open from round 1 (not blocking): second beat pulls back from the hook's wrecks; dimmed caption words over Antarctica's ice; seabed wrecks on the surface; description line 'The characters are not advisers.'"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-06T23:50:37.803519+00:00",
+    "finishedAt": "2026-12-06T23:52:57.537101+00:00",
+    "notes": [
+      "fingerprint: d71af52b99e23b6c.1861cfeafd364127",
+      "70 s, night/explorer (preview only)",
+      "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-06T23:53:13.614519+00:00",
+    "finishedAt": "2026-12-06T23:53:13.614519+00:00",
+    "notes": [
+      "Point Nemo told on the map beat by beat (three courses, circles meeting, routes, ISS, Mir wrecks, ISS falling, loop to the falling capsule); the Data: NOAA · Wikipedia · BBC News / NASA · Nov 2026 line now shows on the ducie beat clear of labels; 70 s, layout clean, audio on target.",
+      "[minor] 4-8 s (far): the second beat drops the hook's wrecks and capsule and pulls back to a lone pin; the FARTHEST FROM LAND sign lands late (~7.5 s) (lessons 2-3).",
+      "[minor] 25 s, 37 s, 50 s: dimmed not-yet-spoken caption words over Antarctica's white ice are hard to read.",
+      "[minor] 52-58 s (seabed): Mir and cargo wrecks float on the surface rather than under the water; 46-49 s (why) is a pin and an empty ring until the capsule falls.",
+      "[minor] description has a finance leftover 'The characters are not advisers.'",
+      "fingerprint: d71af52b99e23b6c.1861cfeafd364127"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-06T23:53:22.226738+00:00",
+    "finishedAt": "2026-12-07T00:00:36.311251+00:00",
+    "notes": [
+      "70 s, night/explorer, peak -1.0 dB, mean -16.0 dB",
+      "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-07T00:00:47.547796+00:00",
+    "finishedAt": "2026-12-07T00:00:47.547796+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

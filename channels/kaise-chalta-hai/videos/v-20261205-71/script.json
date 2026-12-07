@@ -1,0 +1,957 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 38417,
+ "story": "how_it_works",
+ "shape": "the-stalk-ride",
+ "currency": "INR",
+ "style": {
+  "palette": "ember",
+  "genre": "acoustic",
+  "key": "E",
+  "bpm": 100,
+  "look": {
+   "stage": "field",
+   "header": "chalk",
+   "holder": "receipt",
+   "entrance": "drop"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "question",
+ "cta": "Hand or harvester: which one cuts the cane in your village?",
+ "feed_id": "2026-12-05-sugarcane-harvester",
+ "facts": [
+  {
+   "label": "Sugarcane production in India in 2024-25, lakh tonnes",
+   "value": 4546.11,
+   "unit": "count_lakh",
+   "as_of": "2025-12-12",
+   "source": "PIB",
+   "url": "https://www.chinimandi.com/wp-content/uploads/2026/01/Press-Release_Press-Information-Bureau-10.pdf"
+  },
+  {
+   "label": "Sugarcane production in Uttar Pradesh in 2024-25, thousand tonnes",
+   "value": 220801.27,
+   "unit": "count_thousand",
+   "as_of": "2025-12-12",
+   "source": "PIB",
+   "url": "https://www.chinimandi.com/wp-content/uploads/2026/01/Press-Release_Press-Information-Bureau-10.pdf"
+  }
+ ],
+ "maths": [
+  {
+   "name": "up",
+   "kind": "rate",
+   "part": 220801270,
+   "whole": 454611000.0,
+   "facts": {
+    "part": 2,
+    "whole": 1
+   }
+  }
+ ],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.5,
+  "words": "Cuts *and* cleans?",
+  "tag": "Sugarcane harvester",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "QEnGzpgeEkg",
+    "views": 1013815,
+    "what": "the real machine filling a trolley in the field"
+   }
+  ],
+  "pattern": "the reference shows the machine and the trolley; ours shows the harvester's front big in the cane with leaves blowing out of its hood, three words over it"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "ये मशीन गन्ना काटती भी है, पत्ते उड़ाती भी!",
+   "events": {
+    "मशीन": {
+     "word": "मशीन"
+    },
+    "गन्ना": {
+     "word": "गन्ना"
+    },
+    "काटती": {
+     "word": "काटती"
+    },
+    "पत्ते": {
+     "word": "पत्ते"
+    },
+    "उड़ाती": {
+     "word": "उड़ाती"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "the front of a red sugarcane harvester pushing into a wall of tall green cane in a sunny Uttar Pradesh field",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "गन्ना",
+      "size": "close"
+     },
+     {
+      "at": "पत्ते",
+      "size": "medium"
+     },
+     {
+      "at": "उड़ाती",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "मशीन",
+      "what": "the red harvester's front already pushes into the standing cane, stalks tipping toward it"
+     },
+     {
+      "at": "गन्ना",
+      "what": "a stalk falls into its mouth and vanishes inside"
+     },
+     {
+      "at": "काटती",
+      "what": "the stalks at the front snap off at the ground and slide in"
+     },
+     {
+      "at": "पत्ते",
+      "what": "the camera rises to the hood on top as a burst of dry leaves blows out"
+     },
+     {
+      "at": "उड़ाती",
+      "what": "the leaves drift out over the field behind the moving machine"
+     }
+    ],
+    "things": [
+     "red sugarcane harvester",
+     "tall standing cane",
+     "stalks tipping in",
+     "dry leaves blowing from the hood"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "rush",
+     "at": "पत्ते"
+    }
+   ]
+  },
+  {
+   "id": "trolley",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "और बगल की ट्रॉली में, साफ़ कटे टुकड़े गिरते हैं। कैसे?",
+   "events": {
+    "बगल": {
+     "word": "बगल"
+    },
+    "ट्रॉली": {
+     "word": "ट्रॉली"
+    },
+    "साफ़": {
+     "word": "साफ़"
+    },
+    "टुकड़े": {
+     "word": "टुकड़े"
+    },
+    "कैसे": {
+     "word": "कैसे"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Trolley",
+    "place": "beside the harvester's raised conveyor, a green tractor and trolley driving alongside it in the cut rows",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "ट्रॉली",
+      "size": "wide"
+     },
+     {
+      "at": "टुकड़े",
+      "size": "close"
+     },
+     {
+      "at": "कैसे",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "बगल",
+      "what": "the camera swings off the hood along the raised conveyor arm"
+     },
+     {
+      "at": "ट्रॉली",
+      "what": "a tractor and trolley roll beside the harvester in step with it"
+     },
+     {
+      "at": "साफ़",
+      "what": "short pieces of cane pour off the end of the conveyor in an arc"
+     },
+     {
+      "at": "टुकड़े",
+      "what": "close: the clean pieces land and pile up in the trolley"
+     },
+     {
+      "at": "कैसे",
+      "what": "the camera pulls up and back over both machines moving down the field"
+     }
+    ],
+    "things": [
+     "raised conveyor arm",
+     "tractor and trolley",
+     "clean cane pieces pouring",
+     "pile in the trolley"
+    ],
+    "shows": "the conveyor carries short clean cane pieces up and drops them into the trolley moving beside it"
+   },
+   "sfx": [
+    {
+     "kind": "clatter",
+     "at": "टुकड़े"
+    }
+   ]
+  },
+  {
+   "id": "hand",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "हाथ से मज़दूर हर गन्ना काटते, पत्ते छीलते, फिर गट्ठर बाँधते हैं।",
+   "events": {
+    "हाथ": {
+     "word": "हाथ"
+    },
+    "मज़दूर": {
+     "word": "मज़दूर"
+    },
+    "काटते": {
+     "word": "काटते"
+    },
+    "छीलते": {
+     "word": "छीलते"
+    },
+    "गट्ठर": {
+     "word": "गट्ठर"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hand",
+    "place": "the neighbouring field cut by hand in the morning: labourers in the rows with machetes, bundles lying on the ground",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "काटते",
+      "size": "medium"
+     },
+     {
+      "at": "छीलते",
+      "size": "close"
+     },
+     {
+      "at": "गट्ठर",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "हाथ",
+      "what": "cut to the next field: a row of labourers bent over the standing cane"
+     },
+     {
+      "at": "मज़दूर",
+      "what": "the camera glides along to one labourer with a machete"
+     },
+     {
+      "at": "काटते",
+      "what": "his machete swings and a stalk drops at the ground"
+     },
+     {
+      "at": "छीलते",
+      "what": "close: he strips the leaves off the stalk in two strokes"
+     },
+     {
+      "at": "गट्ठर",
+      "what": "a second labourer ties the stalks into a bundle and lays it on the pile"
+     }
+    ],
+    "things": [
+     "labourers with machetes",
+     "standing cane",
+     "stripped stalks",
+     "bundles of cane"
+    ],
+    "shows": "a labourer cuts one stalk at the ground, strips its leaves by hand, and another ties the stalks into a bundle"
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "काटते"
+    }
+   ]
+  },
+  {
+   "id": "divide",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "मशीन में सबसे आगे, दो घूमते डिवाइडर गन्ने की लाइन अलग करते हैं।",
+   "events": {
+    "सबसे": {
+     "word": "सबसे"
+    },
+    "आगे": {
+     "word": "आगे"
+    },
+    "घूमते": {
+     "word": "घूमते"
+    },
+    "डिवाइडर": {
+     "word": "डिवाइडर"
+    },
+    "अलग": {
+     "word": "अलग"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Divide",
+    "place": "low in front of the harvester at the edge of the uncut cane, looking at its two pointed crop dividers",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "आगे",
+      "size": "medium"
+     },
+     {
+      "at": "डिवाइडर",
+      "size": "close"
+     },
+     {
+      "at": "अलग",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "सबसे",
+      "what": "cut back to the harvester's front as it rolls toward the camera"
+     },
+     {
+      "at": "आगे",
+      "what": "the camera drops low to its nose at the cane's edge"
+     },
+     {
+      "at": "घूमते",
+      "what": "the two spiral dividers spin"
+     },
+     {
+      "at": "डिवाइडर",
+      "what": "close: their spirals lift tangled stalks upright"
+     },
+     {
+      "at": "अलग",
+      "what": "the stalks of one row are parted from the next and gathered between them"
+     }
+    ],
+    "things": [
+     "two spiral crop dividers",
+     "tangled cane stalks",
+     "one row parted from the next"
+    ],
+    "shows": "the two spinning spiral dividers lift the leaning stalks and part one row from its neighbours into the machine's mouth"
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "घूमते"
+    }
+   ]
+  },
+  {
+   "id": "cut",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "नीचे दो गोल ब्लेड, गन्ने को ज़मीन के ठीक ऊपर काट देते हैं।",
+   "events": {
+    "नीचे": {
+     "word": "नीचे"
+    },
+    "गोल": {
+     "word": "गोल"
+    },
+    "ब्लेड": {
+     "word": "ब्लेड"
+    },
+    "ज़मीन": {
+     "word": "ज़मीन"
+    },
+    "काट": {
+     "word": "काट"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Cut",
+    "place": "under the harvester's front at ground level, its side wall turned to glass",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "ब्लेड",
+      "size": "close"
+     },
+     {
+      "at": "ज़मीन",
+      "size": "extreme"
+     },
+     {
+      "at": "काट",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "नीचे",
+      "what": "the camera sinks under the front to the soil"
+     },
+     {
+      "at": "गोल",
+      "what": "the machine's side turns see-through: two round discs under it"
+     },
+     {
+      "at": "ब्लेड",
+      "what": "close: the discs spin toward each other, blades on their rims"
+     },
+     {
+      "at": "ज़मीन",
+      "what": "extreme close at the soil as a stalk meets the blades"
+     },
+     {
+      "at": "काट",
+      "what": "the stalk is cut clean just above the soil and tips back into the machine"
+     }
+    ],
+    "things": [
+     "see-through harvester front",
+     "two base-cutter discs with blades",
+     "stalk being cut",
+     "soil"
+    ],
+    "shows": "two round discs spin under the machine and their blades cut each stalk just above the soil, and the stalk tips back into the machine"
+   },
+   "sfx": [
+    {
+     "kind": "clink",
+     "at": "काट"
+    }
+   ]
+  },
+  {
+   "id": "feed",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "पर लंबा गन्ना अटकेगा, इसलिए रोलर उसे लिटाकर अंदर खींचते हैं।",
+   "events": {
+    "लंबा": {
+     "word": "लंबा"
+    },
+    "अटकेगा": {
+     "word": "अटकेगा"
+    },
+    "रोलर": {
+     "word": "रोलर"
+    },
+    "लिटाकर": {
+     "word": "लिटाकर"
+    },
+    "खींचते": {
+     "word": "खींचते"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Feed",
+    "place": "the harvester cut open side-on in the field, the path inside from the cutters back to the chopper",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "अटकेगा",
+      "size": "close"
+     },
+     {
+      "at": "रोलर",
+      "size": "close"
+     },
+     {
+      "at": "खींचते",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "लंबा",
+      "what": "side-on through the glass body: a whole tall stalk standing in the mouth"
+     },
+     {
+      "at": "अटकेगा",
+      "what": "it jams against the top of the mouth and bends"
+     },
+     {
+      "at": "रोलर",
+      "what": "close: pairs of ribbed rollers start turning"
+     },
+     {
+      "at": "लिटाकर",
+      "what": "the stalk is laid flat between them"
+     },
+     {
+      "at": "खींचते",
+      "what": "the rollers pass it back along the throat, butt end first"
+     }
+    ],
+    "things": [
+     "harvester cut open side-on",
+     "a tall stalk",
+     "pairs of ribbed feed rollers",
+     "the throat"
+    ],
+    "shows": "a tall stalk jams in the mouth, then the turning feed rollers lay it flat and pull it back along the throat butt first"
+   },
+   "sfx": [
+    {
+     "kind": "creak",
+     "at": "अटकेगा"
+    }
+   ]
+  },
+  {
+   "id": "chop",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "आगे घूमते चॉपर, उसे छोटे-छोटे टुकड़ों में काट देते हैं।",
+   "events": {
+    "घूमते": {
+     "word": "घूमते"
+    },
+    "चॉपर": {
+     "word": "चॉपर"
+    },
+    "छोटे-छोटे": {
+     "word": "छोटे-छोटे"
+    },
+    "टुकड़ों": {
+     "word": "टुकड़ों"
+    },
+    "काट": {
+     "word": "काट"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Chop",
+    "place": "inside the cut-open harvester at its two chopper drums",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "चॉपर",
+      "size": "extreme"
+     },
+     {
+      "at": "टुकड़ों",
+      "size": "close"
+     },
+     {
+      "at": "काट",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "घूमते",
+      "what": "two drums with blades spin toward each other"
+     },
+     {
+      "at": "चॉपर",
+      "what": "extreme close as their blades meet over the stalk"
+     },
+     {
+      "at": "छोटे-छोटे",
+      "what": "the stalk comes out the far side as short pieces"
+     },
+     {
+      "at": "टुकड़ों",
+      "what": "the pieces tumble out with their leaves into the open chamber"
+     },
+     {
+      "at": "काट",
+      "what": "the camera eases back: whole stalks go in, pieces come out"
+     }
+    ],
+    "things": [
+     "two chopper drums with blades",
+     "stalk going in",
+     "short cane pieces with leaves coming out"
+    ],
+    "shows": "the two chopper drums spin and their blades meet over the stalk, cutting it into short pieces that tumble into the chamber with the leaves"
+   },
+   "sfx": [
+    {
+     "kind": "clatter",
+     "at": "टुकड़ों"
+    }
+   ]
+  },
+  {
+   "id": "fan",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "पर पत्ते हल्के हैं, ऊपर का बड़ा पंखा उन्हें बाहर उड़ा देता है।",
+   "events": {
+    "पत्ते": {
+     "word": "पत्ते"
+    },
+    "हल्के": {
+     "word": "हल्के"
+    },
+    "ऊपर": {
+     "word": "ऊपर"
+    },
+    "पंखा": {
+     "word": "पंखा"
+    },
+    "उड़ा": {
+     "word": "उड़ा"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Fan",
+    "place": "the cleaning chamber cut open, with the big fan in the hood on top",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "ऊपर",
+      "size": "close"
+     },
+     {
+      "at": "पंखा",
+      "size": "close"
+     },
+     {
+      "at": "उड़ा",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पत्ते",
+      "what": "in the falling mix the leaves flutter while the pieces drop straight"
+     },
+     {
+      "at": "हल्के",
+      "what": "pale air streaks rise through the chamber"
+     },
+     {
+      "at": "ऊपर",
+      "what": "the camera rises to the hood on top"
+     },
+     {
+      "at": "पंखा",
+      "what": "close: the big fan inside it spins fast"
+     },
+     {
+      "at": "उड़ा",
+      "what": "the leaves are sucked up and blown out of the hood over the field"
+     }
+    ],
+    "things": [
+     "cleaning chamber",
+     "heavy pieces falling",
+     "light leaves lifting",
+     "big fan in the hood"
+    ],
+    "shows": "the fan in the hood pulls air up through the falling mix: the light leaves are sucked up and blown out while the heavy pieces keep falling"
+   },
+   "sfx": [
+    {
+     "kind": "rush",
+     "at": "उड़ा"
+    }
+   ]
+  },
+  {
+   "id": "throw",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "भारी टुकड़े नीचे गिरते हैं, और कन्वेयर उन्हें ट्रॉली में फेंकता है।",
+   "events": {
+    "भारी": {
+     "word": "भारी"
+    },
+    "गिरते": {
+     "word": "गिरते"
+    },
+    "कन्वेयर": {
+     "word": "कन्वेयर"
+    },
+    "ट्रॉली": {
+     "word": "ट्रॉली"
+    },
+    "फेंकता": {
+     "word": "फेंकता"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Throw",
+    "place": "from the bottom of the cleaning chamber up the conveyor to the trolley beside the harvester",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "कन्वेयर",
+      "size": "medium"
+     },
+     {
+      "at": "ट्रॉली",
+      "size": "wide"
+     },
+     {
+      "at": "फेंकता",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "भारी",
+      "what": "the heavy pieces land on the conveyor's floor"
+     },
+     {
+      "at": "गिरते",
+      "what": "they drop between its slats"
+     },
+     {
+      "at": "कन्वेयर",
+      "what": "the slatted conveyor carries them up the arm"
+     },
+     {
+      "at": "ट्रॉली",
+      "what": "the camera follows them up to the trolley alongside"
+     },
+     {
+      "at": "फेंकता",
+      "what": "they spill off the top into the trolley"
+     }
+    ],
+    "things": [
+     "slatted conveyor",
+     "heavy clean pieces",
+     "the arm swinging out",
+     "trolley filling"
+    ],
+    "shows": "the slatted conveyor carries the heavy clean pieces from the bottom of the chamber up its arm and throws them into the trolley"
+   },
+   "sfx": [
+    {
+     "kind": "clatter",
+     "at": "फेंकता"
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "पूरे देश के गन्ने का {up_pct}, अकेले यूपी के खेतों में उगता है।",
+   "events": {
+    "देश": {
+     "word": "देश"
+    },
+    "गन्ने": {
+     "word": "गन्ने"
+    },
+    "अकेले": {
+     "word": "अकेले"
+    },
+    "यूपी": {
+     "word": "यूपी"
+    },
+    "उगता": {
+     "word": "उगता"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Payoff",
+    "place": "the gate of a sugar mill at evening, trolleys full of cane lined up on the road outside",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "अकेले",
+      "size": "medium"
+     },
+     {
+      "at": "यूपी",
+      "size": "close"
+     },
+     {
+      "at": "उगता",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "देश",
+      "what": "cut to a long line of full trolleys waiting on the road at a sugar mill gate"
+     },
+     {
+      "at": "गन्ने",
+      "what": "a trolley tips its load onto the heap in the mill yard"
+     },
+     {
+      "at": "अकेले",
+      "what": "the camera glides along the line to the mill's board"
+     },
+     {
+      "at": "यूपी",
+      "what": "close: the board's share figure paints on beside the state's name"
+     },
+     {
+      "at": "उगता",
+      "what": "the camera rises over the yard to the heaps of cane and the line of trolleys"
+     }
+    ],
+    "things": [
+     "sugar mill gate",
+     "line of full trolleys",
+     "mill board with the figure",
+     "heap of cane"
+    ],
+    "fig": {
+     "share": "{up_pct}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "गन्ने"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "और यूपी के खेतों में, अब",
+   "events": {
+    "यूपी": {
+     "word": "यूपी"
+    },
+    "खेतों": {
+     "word": "खेतों"
+    },
+    "अब": {
+     "word": "अब"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": [
+     "over the cane fields",
+     "back at the harvester's front in the standing cane, the first frame's view"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "खेतों",
+      "size": "medium"
+     },
+     {
+      "at": "अब",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "यूपी",
+      "what": "wide over the fields, the harvester working in the distance"
+     },
+     {
+      "at": "खेतों",
+      "what": "the camera glides down toward it"
+     },
+     {
+      "at": "अब",
+      "what": "close on its front pushing into the cane, the first frame's view"
+     }
+    ],
+    "things": [
+     "cane fields",
+     "harvester at work",
+     "its front in the cane"
+    ]
+   }
+  }
+ ],
+ "narrator": "hm_omega"
+}

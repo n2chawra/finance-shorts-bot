@@ -26,6 +26,8 @@ fix any beat near a limit as well.
   keys when one is wrong.
 - An event's `word` is spelled exactly as in `say`. A figure is spoken as words, so put events on
   the words around it, never on the figure.
+- A word said twice in the line: the event lands on the first. For a later one add `"nth": 2`
+  (`{"word": "toys", "nth": 2}`); lint notes every event on a repeated word without it.
 - Ids may be anything (`y1`, `c6-worth`): they are never shown.
 - **Say every figure the picture shows** (`spoken_figure_problems`, owner 2026-11-11 on the Ohtani
   Short: "animation were showing numbers difference but voice speaking was very little to understand"):
@@ -38,6 +40,19 @@ fix any beat near a limit as well.
   "$1.5 million"); a title or description showing 7+ digits fails the number check.
 - No line opens like a line in the last ten scripts (the error quotes it). Write your own openings
   and skip stock ones ("to be fair", "so the money", "that's more than").
+
+- **A camera key sits on one of the beat's `events`** (2026-12-05: 9 videos in 14 days): `params.camera`
+  keys name an event of that beat, never a word that has no event.
+- **Copy the feed topic's facts exactly** (11 videos): value, unit and date as the feed has them; a fact the feed
+  doesn't have fails the number check. The same for `plan.topic.facets` (10 plans failed with it empty).
+- **The first figure by 9 s** (37 videos): a `{figure}` on a thing in the place in the hook or the promise.
+- **A question every 20 s or so** (37 videos): say the viewer's next question out loud and answer it.
+
+## Plan values (planner; 2026-12-05)
+- Copy `arms` and the style options (palette, bpm, genre) from `state`; the error lists the allowed values
+  (29 plans failed on one).
+- Rotate what the last videos used: story, hook style, music genre, the description's opening words
+  (63 plans failed on a repeat). `state` lists them; check before writing the plan, not after.
 
 ## Claims (fact review)
 - **Assumptions are said as assumptions.** A return, a growth rate, a depreciation or a card's APR is
@@ -186,3 +201,10 @@ fix any beat near a limit as well.
 - **Water moves like water** (owner, 2026-11-25, v-20261125-12): a flood, sea or rising water is `MapWater` (wavy front, foam, ripples, lapping shore), never a flat shape that scales up (`generator/prompts/director.md`).
 - **Kerala is Keralam** (since 25 Aug 2026, The Kerala (Alteration of Name) Act, 2026): say and show Keralam / केरलम for the state today; Kerala / केरल only for its history before then. The India map draws केरलम (`stateHi`, `stateNow` in `remotion/src/flat/india.tsx`).
 - **Show it working, not its result appearing** (owner, 2026-11-27, L-20261127-21: "I have to hear things properly to understand rather than seeing"). On the 3D kit, a line that says something acts on something (multiplies, picks, sends, pushes, turns into) gets `params.shows` (what a viewer with the sound off sees: input → the part acting → output) and a moment that moves one thing on another; `lint` fails it otherwise (`story.mechanism_problems`, director.md rule 13). Tiles, bars and cards that just appear are a recap, not the explanation.
+- **A face is a face; the opening is recognisable** (owner, 2026-11-29, v-20261129-22 Face ID: "the face animation is very bad ... till 20 seconds"). On the 3D kit a person's head is `Bust3D` (eyes, nose, lips, hair, blinks) with dots and scans inside it on its skin (`bustDots`, `FaceMap3D`); particles are round (`Dots3D`), never square points; in the first beats a named thing is seen from the side that says what it is (a phone's screen, a face's front), and a close-up keeps what the part belongs to in frame (director.md rule 14).
+- **A how-it-works or invention Short is a chain of problems** (owner, 2026-12-01: the DLSS, ballpoint pen and safety pin Shorts). Name the product in line 1 from the viewer's own use, say the problem before the fix, make every step the answer to the last one's problem, show the inventor's moment as the longest shot (the marble's wet line out of the puddle) and the thing really working (ink laid on paper as a word is written). Dates, patent numbers and sales counts are a clause, never a beat or the payoff (writer.md).
+- **The hook's question is answered last, and never with a date** (owner, 2026-12-02, on the QR-code Short). If line 1 asks "why/how", the promise and build beats are the problems that make it hard, and the answer comes at the turn or payoff. In a how-it-works or invention Short a payoff that says when it was released, launched or patented fails `dated_payoff_problems`; end on the surprising thing it does.
+- **A held 3D shot shows the whole machine** (owner, 2026-12-03, v-20261203-21 elevator: "still pictures were zoomed in ... jerk screen moves"). On the 3D kit a shot that holds 2 s or more is medium, with the working part and what it belongs to inside the frame; a close push is one word's moment and comes back out; a crane, orbit or fly that starts elsewhere within 0.4 s of the last move now cuts there instead of swinging (`three/Director.ts`), so give each move room or cut on purpose (director.md rule 5).
+- **A route on a map is followed close** (owner, 2026-12-03, Naksha Bharat v-20261203-62 bullet train: "looks congested on a big map"). The camera rides with the line's head so the next stop is ~300 px away, the stop named on the word sits near the middle, at most two station boards at once; more than four stops in one line go across beats; the whole route only once, thick, with dots and its two ends labelled (director.md rule 5).
+- **A Short holds one shot size at most 6 s** (craft note, 2026-12-04): a beat longer than that changes size on a word inside it (wide → medium on the failing part, medium → close on the figure), or splits into two beats.
+- **Someone drawing a map uses the kit's `MapMaker`** (owner, 2026-12-04, v-20261204-11: "Map maker animation could have been better"): the sheet unrolls on its word, each line inks on a spoken word with the `Quill`'s nib riding it, the character stands beside the sheet and holds the quill via `reach()`; never a hand-drawn rectangle and triangle (`remotion/src/flat/mapmaker.tsx`).

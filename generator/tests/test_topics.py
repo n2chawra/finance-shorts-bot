@@ -289,6 +289,34 @@ def test_a_long_event_topic_jumps_only_with_proof(root: Path) -> None:
     assert topics.event_problems(topic("s", "trending"), TODAY) == []
 
 
+def test_urgency_judges_an_event_on_the_ist_day(root: Path, monkeypatch) -> None:
+    # 04:07 IST on 16 Oct is still 15 Oct in UTC (the cloud clock): an event of 16 Oct IST must stay urgent at ship
+    import datetime as dt
+    facts = [{"label": f"f{i}", "value": i} for i in range(3)]
+    feed(root, {**topic("event", "trending", category="a"), "format": "long", "facts": facts,
+                "opportunity": _event(event_date="2026-10-16")})
+    plan = make_plan(topic={"title": "x", "category": "a", "feed_id": "event"})
+    assert topics.urgency(plan, root, today="2026-10-16") == {"level": "trending", "until": "2026-10-30"}
+
+    class Clock(dt.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return dt.datetime(2026, 10, 15, 22, 37, tzinfo=dt.timezone.utc).astimezone(tz)
+
+        @classmethod
+        def today(cls):
+            return dt.datetime(2026, 10, 15, 22, 37)
+
+    class Day(dt.date):
+        @classmethod
+        def today(cls):
+            return dt.date(2026, 10, 15)
+
+    monkeypatch.setattr(topics, "datetime", Clock, raising=False)
+    monkeypatch.setattr(topics, "date", Day)
+    assert topics.urgency(plan, root) == {"level": "trending", "until": "2026-10-30"}
+
+
 def _metrics(root: Path, *videos: dict) -> None:
     (root / "metrics").mkdir(exist_ok=True)
     (root / "metrics" / "videos.json").write_text(json.dumps({"videos": list(videos)}), encoding="utf-8")
@@ -325,3 +353,21 @@ def test_no_metrics_means_no_own_results(root: Path) -> None:
     ctx = topics.context([entry(1)], root)
     assert ctx["ours"] == {} and ctx["categories"] == {}
     assert "ours_category" not in topics.score_parts(topic("d"), TODAY, ctx)
+
+
+def test_long_plan_reads_the_long_feed_first(root: Path) -> None:
+    # 2026-12-05 (Carmont, L-20261205-41): the same id in both feeds with different facts; a long plan's
+    # number check must trace its facts to Scout's long feed, a Short's to the Shorts feed
+    long_fact = {**FACT, "value": 99, "url": "https://example.org/long"}
+    feed(root, topic("both"))
+    (root / "improvement" / "longform").mkdir(parents=True, exist_ok=True)
+    (root / "improvement" / "longform" / "topics.json").write_text(
+        json.dumps({"topics": [topic("both", facts=[long_fact])]}), encoding="utf-8")
+    short_plan = {"format": "short", "template": "short_story", "topic": {"feed_id": "both"}}
+    long_plan = {"format": "long", "template": "long_story", "topic": {"feed_id": "both"}}
+    assert topics.source_topic(short_plan, root)["facts"] == [FACT]
+    assert topics.source_topic(long_plan, root)["facts"] == [long_fact]
+    assert topics.source_topic({"template": "long_story", "topic": {"feed_id": "both"}}, root)["facts"] == [long_fact]
+    # a long plan on a topic only the Shorts feed has still finds it
+    feed(root, topic("short-only"))
+    assert topics.source_topic({**long_plan, "topic": {"feed_id": "short-only"}}, root)["id"] == "short-only"

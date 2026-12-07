@@ -1,0 +1,43 @@
+{
+  "agent": "scout",
+  "day": "2026-11-30",
+  "startedAt": "2026-11-30T05:09:15Z",
+  "finishedAt": "2026-11-30T05:14:38Z",
+  "summary": "Craze & Crash: added a Segway rise-and-fall long topic (Company Man 1.38M, few recent versions), rejected the crowded Funko topic, gave every long topic a subject, and routed three chart findings.",
+  "decision": "acted",
+  "why": "Funko had 5 long videos in 7 days (crowded). Segway has a 1.38M reference and only ~3 versions in 30 days. Our Pizza Hut vs Domino's film charted its market share in only 3 of 130 beats, and the doc chart can't be drawn up to a point.",
+  "findings": [
+    {
+      "title": "Central measure charted unevenly",
+      "detail": "Crocs 17/158 chart beats, Toys R Us 7/124, Pizza Hut 3/130."
+    },
+    {
+      "title": "DocChart can't draw part of a series",
+      "detail": "The older chart scene has drawFrom/drawTo; the doc kit has none, so one chart can't return chapter by chapter."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Topic: Segway Was Going to Replace the Car. What Happened?",
+      "detail": "product_boom_bust, 8 sourced facts (TechCrunch, IEEE Spectrum, The Drive, Electrek).",
+      "branch": "agent/scout/2026-11-30/business-documentaries-rise-and-fall-of"
+    },
+    {
+      "title": "Backlog: doc-chart-reveal-to (template), long-running-chart (adopt), long-promise-vs-reality-line (experiment)",
+      "detail": "channels/business-documentaries-rise-and-fall-of/longform/backlog.json",
+      "branch": "agent/scout/2026-11-30/business-documentaries-rise-and-fall-of"
+    },
+    {
+      "title": "Monday thumbnail examples",
+      "detail": "6 of this week's fastest-growing rise-and-fall explainers from market.json into research/thumbnails.json examples.",
+      "branch": "agent/scout/2026-11-30/business-documentaries-rise-and-fall-of"
+    }
+  ],
+  "nextCheck": "2026-12-03",
+  "links": [
+    {
+      "label": "Report",
+      "url": "channels/business-documentaries-rise-and-fall-of/longform/2026-11-30.md"
+    }
+  ]
+}

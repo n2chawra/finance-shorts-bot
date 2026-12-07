@@ -1,0 +1,333 @@
+{
+  "id": "v-20261202-61",
+  "createdAt": "2026-12-02T01:59:37.457654+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "How one Bombay State became Maharashtra and Gujarat",
+    "category": "state-formation",
+    "reach": "local",
+    "reach_reason": {
+      "kind": "demand"
+    },
+    "feed_id": "2026-11-25-bombay-split-1960",
+    "map_answer": "one big Bombay State on the west coast grows in 1956 with Saurashtra, Kutch, Marathwada and Vidarbha, then a split line runs down it in 1960 leaving Gujarat in the north and Maharashtra in the south"
+  },
+  "title": "Gujarat aur Maharashtra ek hi din kyun bane? 🗺️",
+  "description": "Gujarat aur Maharashtra ka janmdin ek hi din kyun hai? Ek bade Bombay State ki kahani, naksha dekhkar.\nSources: Wikipedia, Bombay State (Nov 2026).\nनक्शे सरल किए गए हैं; भारत की सीमाएँ भारत के आधिकारिक नक्शे के अनुसार। Maps simplified; India's borders as on India's official map. Facts from the sources named in the description.",
+  "hashtags": [
+    "#Shorts",
+    "#IndiaMap",
+    "#Gujarat",
+    "#Maharashtra",
+    "#BombayState"
+  ],
+  "hookStyle": "question",
+  "cta": "Gujarat ya Maharashtra, aap kahan se ho? Comment",
+  "seed": 51960,
+  "style": {
+    "palette": "ember",
+    "genre": "monsoon",
+    "key": "E",
+    "bpm": 92,
+    "look": {
+      "stage": "desert",
+      "header": "neon",
+      "holder": "sign",
+      "entrance": "slide"
+    },
+    "voice": "hm_omega",
+    "arms": {
+      "length": "25-50",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "hm_omega",
+    "base_speed": 1.5,
+    "cast": {
+      "narrator": "hm_omega",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "गुजरात और महाराष्ट्र का जन्मदिन एक ही दिन क्यों है?",
+        "start": 0.4,
+        "seconds": 3.4,
+        "window": 4.2,
+        "fill": 0.81
+      },
+      {
+        "scene": "bombay",
+        "text": "1950 में ये दोनों एक ही स्टेट थे, बॉम्बे स्टेट, राजधानी मुंबई।",
+        "start": 4.5,
+        "seconds": 3.44,
+        "window": 4.1,
+        "fill": 0.839
+      },
+      {
+        "scene": "grow",
+        "text": "1956 में ये और बड़ा हुआ: कच्छ, सौराष्ट्र, मराठवाड़ा और विदर्भ जुड़े।",
+        "start": 8.6,
+        "seconds": 4.4,
+        "window": 4.9,
+        "fill": 0.898
+      },
+      {
+        "scene": "bhasha",
+        "text": "पर ऊपर लोग गुजराती बोलते थे, और नीचे मराठी। तो एक स्टेट कैसे चलता?",
+        "start": 13.5,
+        "seconds": 3.61,
+        "window": 4.27,
+        "fill": 0.845
+      },
+      {
+        "scene": "andolan",
+        "text": "दोनों भाषाओं के लोग अपना अलग स्टेट माँगने लगे। और मुंबई किसकी?",
+        "start": 17.77,
+        "seconds": 3.29,
+        "window": 3.97,
+        "fill": 0.829
+      },
+      {
+        "scene": "cut",
+        "text": "फिर 1960 में भाषा की लाइन पर स्टेट 2 हिस्सों में कट गया।",
+        "start": 21.73,
+        "seconds": 3.33,
+        "window": 3.97,
+        "fill": 0.839
+      },
+      {
+        "scene": "payoff",
+        "text": "ऊपर बना गुजरात, नीचे मुंबई के साथ महाराष्ट्र, एक ही सुबह। इसलिए मई की पहली तारीख आज भी दोनों का जन्मदिन है।",
+        "start": 25.7,
+        "seconds": 5.75,
+        "window": 6.4,
+        "fill": 0.898
+      },
+      {
+        "scene": "loop",
+        "text": "आप गुजरात से हैं या महाराष्ट्र से? कमेंट कीजिए। और सोचिए,",
+        "start": 32.1,
+        "seconds": 3.13,
+        "window": 3.77,
+        "fill": 0.83
+      }
+    ]
+  },
+  "durationSec": 36,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.3,
+    "lufs": -14.1,
+    "music_under_voice_db": 31.9,
+    "sfx_under_voice_db": 15.7
+  },
+  "experiments": {
+    "im-claim-hook": "off"
+  },
+  "heard": {
+    "hookVoice": "hm_omega",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "All 4 facts (1950 creation, 1956 enlargement, 1960 split, 2 states) confirmed on en.wikipedia.org/wiki/Bombay_State; verify items confirmed there (1 May 1960 split into Gujarat and Maharashtra on linguistic lines; 1956 added Saurashtra, Kutch, Marathwada, Vidarbha, Kannada districts to Mysore); 1 May is Gujarat Day and Maharashtra Day; movements told without sides or casualties; disclaimer ends description"
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Directed map story reads on mute: frame 0 names Gujarat+Maharashtra in colour, 1950 one state, 1956 swell with year tag, Gujarati/Marathi crowds with placards, 1960 red cut with split board, May calendar + sunrise payoff, pick-one question looping into the hook; disclaimer in description, no layout/craft problems, 36 s in 25-50",
+        "[minor] 0:30 sun drawn over Gujarat's coast and the Mumbai star touches the महाराष्ट्र tag; readable but crowded",
+        "[minor] 0:25 a faded मराठी bubble lingers as ghost text right of Gujarat after the split",
+        "[minor] 0:15-0:20 crowd figures are small (about a tenth of frame height); placard words readable but small",
+        "[minor] thumbnail: both state placards are blurred by the depth effect, so only मुंबई and EK HI DIN read; the Bombay State tag is not shown",
+        "[minor] audio mean -16.3 dB, a little louder than the -18 dB target",
+        "fingerprint: 8108980edc1884e6.9b719c016c7c75e6"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-02T01:39:47.463697+00:00",
+      "finishedAt": "2026-12-02T01:39:47.463697+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-02T01:41:00.981055+00:00",
+      "finishedAt": "2026-12-02T01:41:00.981055+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-02T01:41:10.499721+00:00",
+      "finishedAt": "2026-12-02T01:41:10.499721+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-02T01:41:46.228647+00:00",
+      "finishedAt": "2026-12-02T01:41:46.228647+00:00",
+      "notes": [
+        "All 4 facts (1950 creation, 1956 enlargement, 1960 split, 2 states) confirmed on en.wikipedia.org/wiki/Bombay_State; verify items confirmed there (1 May 1960 split into Gujarat and Maharashtra on linguistic lines; 1956 added Saurashtra, Kutch, Marathwada, Vidarbha, Kannada districts to Mysore); 1 May is Gujarat Day and Maharashtra Day; movements told without sides or casualties; disclaimer ends description"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-02T01:44:21.081839+00:00",
+      "finishedAt": "2026-12-02T01:46:21.556258+00:00",
+      "notes": [
+        "fingerprint: d075885b0d0d2a0e.7db584b359743116",
+        "36 s, ember/monsoon (preview only)",
+        "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-02T01:47:35.498269+00:00",
+      "finishedAt": "2026-12-02T01:48:51.653741+00:00",
+      "notes": [
+        "fingerprint: 6d839ac724bbe002.11e78f96c6a23d3f",
+        "36 s, ember/monsoon (preview only)",
+        "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-02T01:49:51.576467+00:00",
+      "finishedAt": "2026-12-02T01:51:03.164997+00:00",
+      "notes": [
+        "fingerprint: ac0a1a3874b70626.9b719c016c7c75e6",
+        "the cover looks like v-20261201-61's: pick another frame (`thumbnail.at`) or layout, so the channel page doesn't show the same picture twice",
+        "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-02T01:51:06.642114+00:00",
+      "finishedAt": "2026-12-02T01:52:08.687879+00:00",
+      "notes": [
+        "fingerprint: 89d3adef9f772ec5.9b719c016c7c75e6",
+        "the cover looks like v-20261201-61's: pick another frame (`thumbnail.at`) or layout, so the channel page doesn't show the same picture twice",
+        "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-02T01:52:16.002572+00:00",
+      "finishedAt": "2026-12-02T01:53:17.909159+00:00",
+      "notes": [
+        "fingerprint: 150217358104749f.9b719c016c7c75e6",
+        "the cover looks like v-20261201-61's: pick another frame (`thumbnail.at`) or layout, so the channel page doesn't show the same picture twice",
+        "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-02T01:53:28.089827+00:00",
+      "finishedAt": "2026-12-02T01:54:30.418975+00:00",
+      "notes": [
+        "fingerprint: c292de5589906976.9b719c016c7c75e6",
+        "the cover looks like v-20261201-61's: pick another frame (`thumbnail.at`) or layout, so the channel page doesn't show the same picture twice",
+        "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-02T01:54:31.346634+00:00",
+      "finishedAt": "2026-12-02T01:55:33.770430+00:00",
+      "notes": [
+        "fingerprint: 8108980edc1884e6.9b719c016c7c75e6",
+        "36 s, ember/monsoon (preview only)",
+        "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-02T01:56:07.464794+00:00",
+      "finishedAt": "2026-12-02T01:56:07.464794+00:00",
+      "notes": [
+        "Directed map story reads on mute: frame 0 names Gujarat+Maharashtra in colour, 1950 one state, 1956 swell with year tag, Gujarati/Marathi crowds with placards, 1960 red cut with split board, May calendar + sunrise payoff, pick-one question looping into the hook; disclaimer in description, no layout/craft problems, 36 s in 25-50",
+        "[minor] 0:30 sun drawn over Gujarat's coast and the Mumbai star touches the महाराष्ट्र tag; readable but crowded",
+        "[minor] 0:25 a faded मराठी bubble lingers as ghost text right of Gujarat after the split",
+        "[minor] 0:15-0:20 crowd figures are small (about a tenth of frame height); placard words readable but small",
+        "[minor] thumbnail: both state placards are blurred by the depth effect, so only मुंबई and EK HI DIN read; the Bombay State tag is not shown",
+        "[minor] audio mean -16.3 dB, a little louder than the -18 dB target",
+        "fingerprint: 8108980edc1884e6.9b719c016c7c75e6"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-02T01:56:18.052191+00:00",
+      "finishedAt": "2026-12-02T01:59:33.359168+00:00",
+      "notes": [
+        "36 s, ember/monsoon, peak -1.0 dB, mean -16.3 dB",
+        "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-02T01:59:37.457938+00:00",
+      "finishedAt": "2026-12-02T01:59:37.457938+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261202-61",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261202-61"
+  }
+}

@@ -1,0 +1,966 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 61873,
+  "story": "machine_works",
+  "shape": "tier-by-tier",
+  "currency": "USD",
+  "style": {
+    "palette": "sky",
+    "genre": "circuit",
+    "key": "D",
+    "bpm": 70,
+    "look": {
+      "stage": "city",
+      "header": "sticky",
+      "holder": "sign",
+      "entrance": "drop"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "question",
+  "cta": "Twistlock or cell guide: which part surprised you more?",
+  "feed_id": "2026-12-01-container-ship-26-high",
+  "facts": [
+    {
+      "label": "Twenty-foot containers MSC Irina can carry",
+      "value": 24346,
+      "unit": "count",
+      "as_of": "2025-06-09",
+      "source": "Adani Ports",
+      "url": "https://www.adani.com/newsroom/media-releases/worlds-largest-container-ship-msc-irina-makes-historic-debut-at-vizhinjam-international-seaport"
+    },
+    {
+      "label": "Tiers high MSC Irina is built to stack containers, up to",
+      "value": 26,
+      "unit": "count",
+      "as_of": "2025-06-09",
+      "source": "Adani Ports",
+      "url": "https://www.adani.com/newsroom/media-releases/worlds-largest-container-ship-msc-irina-makes-historic-debut-at-vizhinjam-international-seaport"
+    }
+  ],
+  "maths": [],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "hook",
+    "sec": 1.2,
+    "words": "Why don't they *fall?*",
+    "tag": "Container ship",
+    "angle": "question"
+  },
+  "narrator": "am_michael",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "say": "This ship rolls. Why don't its boxes slide off?",
+      "events": {
+        "ship": {
+          "word": "ship"
+        },
+        "rolls": {
+          "word": "rolls"
+        },
+        "why": {
+          "word": "Why"
+        },
+        "boxes": {
+          "word": "boxes"
+        },
+        "slide": {
+          "word": "slide"
+        },
+        "off": {
+          "word": "off"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": [
+          "the open sea at night, a giant container ship heeling in a swell, its boxes stacked in towers on deck"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "why",
+            "size": "medium"
+          },
+          {
+            "at": "slide",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "ship",
+            "what": "the container ship already rolling in the swell under a dark sky, spray at the bow"
+          },
+          {
+            "at": "rolls",
+            "what": "the ship heels over and its towers of boxes lean with it"
+          },
+          {
+            "at": "why",
+            "what": "the camera rises to a tall tower of coloured boxes on deck, leaning with the ship"
+          },
+          {
+            "at": "boxes",
+            "what": "the top outer box lights amber"
+          },
+          {
+            "at": "slide",
+            "what": "a dashed arrow shows where it would slide off the edge"
+          },
+          {
+            "at": "off",
+            "what": "the arrow flickers out and the box has not moved"
+          }
+        ],
+        "things": [
+          "container ship",
+          "ocean swell",
+          "container stacks",
+          "night sky",
+          "spray",
+          "dashed arrow"
+        ],
+        "fig": {}
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at": "why"
+        }
+      ]
+    },
+    {
+      "id": "hold",
+      "role": "promise",
+      "say": "Down in the hold, each box drops into a cell guide, steel rails that hold all four corners.",
+      "events": {
+        "down": {
+          "word": "Down"
+        },
+        "hold": {
+          "word": "hold"
+        },
+        "box": {
+          "word": "box"
+        },
+        "drops": {
+          "word": "drops"
+        },
+        "cell": {
+          "word": "cell"
+        },
+        "guide": {
+          "word": "guide"
+        },
+        "steel": {
+          "word": "steel"
+        },
+        "rails": {
+          "word": "rails"
+        },
+        "four": {
+          "word": "four"
+        },
+        "corners": {
+          "word": "corners"
+        }
+      },
+      "params": {
+        "component": "Hold",
+        "place": [
+          "inside the ship's hold, cut open: tall steel rails rising from the bottom, a box hanging from a crane's spreader above"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "cell",
+            "size": "medium"
+          },
+          {
+            "at": "corners",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "down",
+            "what": "the camera sinks over the open hatch into the dark hold"
+          },
+          {
+            "at": "hold",
+            "what": "the hold lights up, rows of steel rails standing to the top"
+          },
+          {
+            "at": "box",
+            "what": "a box swings in on the crane's spreader"
+          },
+          {
+            "at": "drops",
+            "what": "the box lowers into the rails and slides down them"
+          },
+          {
+            "at": "cell",
+            "what": "the rails around that box glow cyan, labelled cell guide"
+          },
+          {
+            "at": "rails",
+            "what": "the box's corners slide along the rails, sparks of light where they touch"
+          },
+          {
+            "at": "four",
+            "what": "the four corners flash one after the other"
+          },
+          {
+            "at": "corners",
+            "what": "the box lands on the one below, gripped at every corner"
+          }
+        ],
+        "things": [
+          "ship's hold cutaway",
+          "cell guide rails",
+          "container",
+          "crane spreader",
+          "stacked boxes below"
+        ],
+        "fig": {},
+        "shows": "a box on the crane's spreader drops into the hold, its four corners sliding down the steel rails until it lands on the box below"
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "thud",
+          "at": "corners"
+        }
+      ]
+    },
+    {
+      "id": "hatch",
+      "role": "build",
+      "say": "But on deck, above the hatch covers, there are no rails at all. So what holds those?",
+      "events": {
+        "but": {
+          "word": "But"
+        },
+        "deck": {
+          "word": "deck"
+        },
+        "hatch": {
+          "word": "hatch"
+        },
+        "covers": {
+          "word": "covers"
+        },
+        "no": {
+          "word": "no"
+        },
+        "rails": {
+          "word": "rails"
+        },
+        "all": {
+          "word": "all"
+        },
+        "what": {
+          "word": "what"
+        },
+        "holds": {
+          "word": "holds"
+        },
+        "those": {
+          "word": "those"
+        }
+      },
+      "params": {
+        "component": "Hatch",
+        "place": [
+          "on the ship's deck above the hold: a huge steel hatch cover sliding shut, boxes stacked on top with open sky around them"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "covers",
+            "size": "wide"
+          },
+          {
+            "at": "holds",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "but",
+            "what": "the rails of the hold below glow, then the camera rises up past the deck"
+          },
+          {
+            "at": "deck",
+            "what": "the deck edge passes, the sea beyond"
+          },
+          {
+            "at": "hatch",
+            "what": "a steel hatch cover slides over the hold and shuts with a thud"
+          },
+          {
+            "at": "covers",
+            "what": "boxes stack up on top of the hatch cover"
+          },
+          {
+            "at": "no",
+            "what": "ghost rails rise above the cover and fade away"
+          },
+          {
+            "at": "rails",
+            "what": "a red line marks the open space where rails would be"
+          },
+          {
+            "at": "holds",
+            "what": "the deck stack sways with the ship's roll"
+          },
+          {
+            "at": "those",
+            "what": "the top boxes light amber"
+          }
+        ],
+        "things": [
+          "hatch cover",
+          "deck stack",
+          "sea",
+          "ghost rails",
+          "ship's rail"
+        ],
+        "fig": {}
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "thud",
+          "at": "hatch"
+        }
+      ]
+    },
+    {
+      "id": "twistlock",
+      "role": "build",
+      "say": "Every box has a steel casting on each corner. A twistlock sits between two, and a quarter turn of its cone locks them.",
+      "events": {
+        "every": {
+          "word": "Every"
+        },
+        "box": {
+          "word": "box"
+        },
+        "steel": {
+          "word": "steel"
+        },
+        "casting": {
+          "word": "casting"
+        },
+        "corner": {
+          "word": "corner"
+        },
+        "twistlock": {
+          "word": "twistlock"
+        },
+        "sits": {
+          "word": "sits"
+        },
+        "between": {
+          "word": "between"
+        },
+        "quarter": {
+          "word": "quarter"
+        },
+        "turn": {
+          "word": "turn"
+        },
+        "cone": {
+          "word": "cone"
+        },
+        "locks": {
+          "word": "locks"
+        }
+      },
+      "params": {
+        "component": "Twistlock",
+        "place": [
+          "close on the corners of two stacked boxes on deck, lit by a work lamp: the corner castings with their oval holes and a twistlock between them"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "twistlock",
+            "size": "extreme"
+          },
+          {
+            "at": "locks",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "box",
+            "what": "the corner of a box hangs just above the one below"
+          },
+          {
+            "at": "casting",
+            "what": "the steel corner casting with its oval hole lights, labelled"
+          },
+          {
+            "at": "corner",
+            "what": "the camera drifts round the casting"
+          },
+          {
+            "at": "twistlock",
+            "what": "a twistlock drops into the lower box's casting, labelled twistlock"
+          },
+          {
+            "at": "between",
+            "what": "the upper box lowers until its casting sits over the twistlock's top cone"
+          },
+          {
+            "at": "quarter",
+            "what": "the twistlock's handle swings a quarter turn"
+          },
+          {
+            "at": "turn",
+            "what": "both cones turn sideways inside the oval holes"
+          },
+          {
+            "at": "cone",
+            "what": "the cone glows where it hooks under the casting's lip"
+          },
+          {
+            "at": "locks",
+            "what": "the two corners lock with a clunk, the upper box tugs up and doesn't lift, and the camera eases back over the locked corners"
+          }
+        ],
+        "things": [
+          "corner casting",
+          "oval hole",
+          "twistlock",
+          "cone",
+          "handle",
+          "work lamp",
+          "two containers"
+        ],
+        "fig": {},
+        "shows": "a twistlock drops into the lower box's corner casting, the upper box sits on it, its handle turns a quarter and both cones turn sideways in the oval holes so the boxes can't pull apart"
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "thud",
+          "at": "locks"
+        }
+      ]
+    },
+    {
+      "id": "tiers",
+      "role": "build",
+      "say": "On MSC Irina, one of the biggest container ships, that's how boxes stack up to {fact2} high.",
+      "events": {
+        "msc": {
+          "word": "MSC"
+        },
+        "irina": {
+          "word": "Irina"
+        },
+        "biggest": {
+          "word": "biggest"
+        },
+        "container": {
+          "word": "container"
+        },
+        "ships": {
+          "word": "ships"
+        },
+        "that's": {
+          "word": "that's"
+        },
+        "boxes": {
+          "word": "boxes"
+        },
+        "stack": {
+          "word": "stack"
+        },
+        "high": {
+          "word": "high"
+        }
+      },
+      "params": {
+        "component": "Tiers",
+        "place": [
+          "beside the ship's hull at a quay at dusk, the camera climbing the side of one stack of boxes"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "stack",
+            "size": "wide"
+          },
+          {
+            "sec": 5.3,
+            "size": "wide"
+          },
+          {
+            "at": "high",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "msc",
+            "what": "the ship's name writes on along the dark blue hull"
+          },
+          {
+            "at": "irina",
+            "what": "the camera drifts along the hull under the name"
+          },
+          {
+            "at": "biggest",
+            "what": "the camera slides along the hull, bays of boxes passing overhead"
+          },
+          {
+            "at": "boxes",
+            "what": "a crane drops one more box onto the top of the stack"
+          },
+          {
+            "at": "stack",
+            "what": "the water cuts away from the hull and a tier scale on the hull counts up from the bottom of the hold, past the deck line, to the top of the deck stack"
+          },
+          {
+            "at": "that's",
+            "what": "the stack's twistlocked corners glint along the bay"
+          },
+          {
+            "at": "high",
+            "what": "the tier count lands on the marker at the top and the camera looks down the stack"
+          }
+        ],
+        "things": [
+          "container ship hull",
+          "ship's name on hull",
+          "container stack",
+          "quay crane",
+          "tier scale from hold to deck top",
+          "water cut away"
+        ],
+        "fig": {
+          "tiers": "{fact2}"
+        }
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "tick",
+          "at": "high"
+        }
+      ]
+    },
+    {
+      "id": "lashing",
+      "role": "turn",
+      "say": "But in a heavy roll the stack still wants to tip, so lashing rods tie the lower boxes down and turnbuckles pull them tight.",
+      "events": {
+        "heavy": {
+          "word": "heavy"
+        },
+        "roll": {
+          "word": "roll"
+        },
+        "stack": {
+          "word": "stack"
+        },
+        "still": {
+          "word": "still"
+        },
+        "wants": {
+          "word": "wants"
+        },
+        "tip": {
+          "word": "tip"
+        },
+        "lashing": {
+          "word": "lashing"
+        },
+        "rods": {
+          "word": "rods"
+        },
+        "tie": {
+          "word": "tie"
+        },
+        "lower": {
+          "word": "lower"
+        },
+        "boxes": {
+          "word": "boxes"
+        },
+        "turnbuckles": {
+          "word": "turnbuckles"
+        },
+        "pull": {
+          "word": "pull"
+        },
+        "tight": {
+          "word": "tight"
+        }
+      },
+      "params": {
+        "component": "Lashing",
+        "place": [
+          "the side of a deck stack at sea in a storm light, rain slanting past, the stack leaning as the ship rolls"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "lashing",
+            "size": "medium"
+          },
+          {
+            "at": "turnbuckles",
+            "size": "close"
+          },
+          {
+            "at": "tight",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "heavy",
+            "what": "the ship rolls hard and the stack leans out over the sea"
+          },
+          {
+            "at": "stack",
+            "what": "the whole stack leans further with the ship"
+          },
+          {
+            "at": "wants",
+            "what": "the lean grows toward the sea"
+          },
+          {
+            "at": "tip",
+            "what": "the top of the stack glows red at the lean"
+          },
+          {
+            "at": "lashing",
+            "what": "steel lashing rods drop into place in a cross from the deck to the lower boxes' corners"
+          },
+          {
+            "at": "rods",
+            "what": "the rods glow cyan"
+          },
+          {
+            "at": "boxes",
+            "what": "the rods reach the lower boxes' corners"
+          },
+          {
+            "at": "tie",
+            "what": "the rods hook into the corner castings"
+          },
+          {
+            "at": "lower",
+            "what": "the lower two tiers light"
+          },
+          {
+            "at": "turnbuckles",
+            "what": "close on a turnbuckle at the rod's foot, spinning"
+          },
+          {
+            "at": "pull",
+            "what": "the rod straightens and pulls"
+          },
+          {
+            "at": "tight",
+            "what": "the stack stands straight again as the ship rolls"
+          }
+        ],
+        "things": [
+          "deck stack",
+          "lashing rods",
+          "turnbuckles",
+          "corner castings",
+          "rain",
+          "sea"
+        ],
+        "fig": {},
+        "shows": "the stack leans in the roll, lashing rods hook into the lower boxes' corners, turnbuckles spin and pull them tight, and the stack stays upright"
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "swell",
+          "at": "tip"
+        }
+      ]
+    },
+    {
+      "id": "weight",
+      "role": "build",
+      "say": "Heavy boxes ride at the bottom, so the stack never gets top-heavy.",
+      "events": {
+        "heavy": {
+          "word": "Heavy"
+        },
+        "boxes": {
+          "word": "boxes"
+        },
+        "ride": {
+          "word": "ride"
+        },
+        "bottom": {
+          "word": "bottom"
+        },
+        "stack": {
+          "word": "stack"
+        },
+        "never": {
+          "word": "never"
+        },
+        "top-heavy": {
+          "word": "top-heavy"
+        }
+      },
+      "params": {
+        "component": "Weight",
+        "place": [
+          "a loading plan screen in the ship's cargo office, beside the real stack seen through the window, each box tinted by its weight"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "bottom",
+            "size": "close"
+          },
+          {
+            "at": "top-heavy",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "heavy",
+            "what": "heavy boxes, tinted dark red, swing down onto the bottom of the stack"
+          },
+          {
+            "at": "boxes",
+            "what": "each box shows a weight bar on its side"
+          },
+          {
+            "at": "ride",
+            "what": "the light boxes, tinted pale, settle on top"
+          },
+          {
+            "at": "bottom",
+            "what": "the camera pushes in on the dark heavy boxes at the base"
+          },
+          {
+            "at": "stack",
+            "what": "a glowing balance point sinks low in the stack"
+          },
+          {
+            "at": "never",
+            "what": "the stack rocks and the balance point stays low"
+          },
+          {
+            "at": "top-heavy",
+            "what": "the camera pulls back to the whole stack swaying gently and steady"
+          }
+        ],
+        "things": [
+          "container stack",
+          "weight bars",
+          "balance point marker",
+          "crane",
+          "deck"
+        ],
+        "fig": {},
+        "shows": "heavy boxes are lowered to the bottom of the stack and light ones on top, and the glowing balance point sinks low and stays there as the stack rocks"
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "payoff",
+      "role": "payoff",
+      "say": "That's how MSC Irina carries {fact1} twenty-foot boxes, each held only by its corners, as this ship rolls in the waves.",
+      "events": {
+        "msc": {
+          "word": "MSC"
+        },
+        "irina": {
+          "word": "Irina"
+        },
+        "carries": {
+          "word": "carries"
+        },
+        "twenty-foot": {
+          "word": "twenty-foot"
+        },
+        "boxes": {
+          "word": "boxes"
+        },
+        "each": {
+          "word": "each"
+        },
+        "held": {
+          "word": "held"
+        },
+        "only": {
+          "word": "only"
+        },
+        "corners": {
+          "word": "corners"
+        },
+        "this": {
+          "word": "this"
+        },
+        "ship": {
+          "word": "ship"
+        },
+        "rolls": {
+          "word": "rolls"
+        },
+        "waves": {
+          "word": "waves"
+        }
+      },
+      "params": {
+        "component": "Payoff",
+        "place": [
+          "high above the whole ship at sea at dawn, every box on board, then down to the night swell of the opening"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "sec": 2.9,
+            "size": "wide"
+          },
+          {
+            "sec": 3.8,
+            "size": "wide"
+          },
+          {
+            "sec": 4.6,
+            "size": "wide"
+          },
+          {
+            "at": "corners",
+            "size": "close"
+          },
+          {
+            "at": "ship",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "msc",
+            "what": "the camera flies along the ship from bow to stern, every bay of boxes passing below"
+          },
+          {
+            "at": "carries",
+            "what": "the boxes' count counts up on the bridge's cargo screen"
+          },
+          {
+            "at": "twenty-foot",
+            "what": "the count climbs past the stacks below"
+          },
+          {
+            "at": "boxes",
+            "what": "the screen's count lands"
+          },
+          {
+            "at": "each",
+            "what": "the camera rises over the open ocean"
+          },
+          {
+            "at": "held",
+            "what": "every box's corners light up across the ship like a grid of points"
+          },
+          {
+            "at": "only",
+            "what": "the lit points pulse once together"
+          },
+          {
+            "at": "corners",
+            "what": "close on one lit corner of a top box"
+          },
+          {
+            "at": "this",
+            "what": "the sky starts to darken"
+          },
+          {
+            "at": "ship",
+            "what": "the camera pulls back as the sky darkens to night"
+          },
+          {
+            "at": "rolls",
+            "what": "the ship heels in the swell as at the start"
+          },
+          {
+            "at": "waves",
+            "what": "a wave lifts the bow, framed like the opening"
+          }
+        ],
+        "things": [
+          "container ship",
+          "bridge cargo screen",
+          "corner castings lit",
+          "ocean",
+          "dawn to night sky"
+        ],
+        "fig": {
+          "boxes": "{fact1}"
+        },
+        "shows": "the camera flies over every stack while the bridge's cargo screen counts up to the boxes on board; then a glowing point lights at every box's corners across the ship, and the ship rolls in the swell as at the start"
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "swell",
+          "at": "held"
+        }
+      ]
+    }
+  ]
+}

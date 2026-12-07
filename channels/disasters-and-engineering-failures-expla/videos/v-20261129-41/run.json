@@ -1,0 +1,332 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-11-29T14:50:01.549970+00:00",
+    "finishedAt": "2026-11-29T14:50:01.549970+00:00",
+    "notes": [
+      "plan.arms must be this channel's own {\"length\": \"30-50\", \"title\": \"figure_or_name\", \"style\": \"shot\", \"category\": \"27\"} (from `improvement.arms assign`)"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-11-29T14:50:05.995411+00:00",
+    "finishedAt": "2026-11-29T14:50:05.995411+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-11-29T14:50:37.340764+00:00",
+    "finishedAt": "2026-11-29T14:50:37.340764+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-11-29T14:52:28.362434+00:00",
+    "finishedAt": "2026-11-29T14:52:28.362434+00:00",
+    "notes": [
+      "beat 'hook'.params.moments[2].what contains a typed number; use a placeholder: 'the date caption ticks on: SEP 1999 · MARS ARRIVAL'",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: 1 questions in about 48 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-11-29T14:52:37.827383+00:00",
+    "finishedAt": "2026-11-29T14:52:37.827383+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-11-29T14:53:58.680745+00:00",
+    "finishedAt": "2026-11-29T14:53:58.680745+00:00",
+    "notes": [
+      "Beat 'heights' says 'It came in at about 110 km' and shows 110 km as the REAL marker. The MIB Phase I report (p.13, MCO_report_2.pdf) gives 110 km only as the tracking estimate about one hour before MOI ('calculated to be as low as 110km'); the board's after-the-fact estimate of the actual first periapsis is 57 km ('approximately 170 kilometers lower than planned', p.6), and Reuters (1 Oct 1999) quotes JPL: 'came in at 37 miles'. Fix: say the last tracking before arrival put it at about 110 km (label it as that estimate on screen), or switch fact4 to the report's 57 km (now confirmed on the report page, so the topic's verify note 'not confirmed' is outdated) and say it came in at about 57 km. As written the 'limit' beat also contradicts it (real path at 110 km dipping under the 80 km line).",
+      "Beat 'payoff' picture: the orbiter definitely breaks up in the haze. The report says MCO 'either was destroyed in the atmosphere or re-entered heliocentric space after leaving Mars' atmosphere' (p.6). Show its signal lost / it vanishing into the haze, or tag the break-up as the likely outcome; the narration ('lost') is fine."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-11-29T14:54:52.580555+00:00",
+    "finishedAt": "2026-11-29T14:54:52.580555+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-11-29T14:55:16.703518+00:00",
+    "finishedAt": "2026-11-29T14:55:16.703518+00:00",
+    "notes": [
+      "Re-review: heights now 57 km (fact6, MIB Phase I p.14 'initial periapsis of 57 km', consistent with limit beat); payoff shows SIGNAL LOST not a certain break-up (report: destroyed or re-entered heliocentric space). fact1/3/5 on MIB report + JPL page; fact2 $125M by search: Reuters 1 Oct 1999 and AP (Deseret News 1 Oct 1999). Note: fact2 url (Physics Today) does not show the figure; fact4 now unused."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-11-29T15:02:48.274153+00:00",
+    "finishedAt": "2026-11-29T15:02:48.274153+00:00",
+    "notes": [
+      "Re-review of 4 shortened lines (hook, thrusters, lockheed, sink): all still match the MIB Phase I report (MOI on schedule 23 Sep 1999; frequent AMD thruster firings; Lockheed's ground SM_FORCES software computed impulse; under-counted by 4.45x, error grew over the 9-month cruise). Earlier checks stand: 57 km fact6, $125M via Reuters + AP."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-11-29T15:02:38.185700+00:00",
+    "finishedAt": "2026-11-29T15:05:08.437428+00:00",
+    "notes": [
+      "fingerprint: 37e2ce5524ad400c.f4772fbe7294fa10",
+      "text 'P. 6' at 43.6 s is 34.2 px, below the 44 px minimum",
+      "text 'NOV 10, 1999' at 43.6 s is 34.2 px, below the 44 px minimum",
+      "3 of 12 stills are mostly empty background (at 20 s, 25 s, 30 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video JUevp0TSZME is one: {\"id\": \"JUevp0TSZME\", \"views\": 2556311, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-11-29T15:07:59.106837+00:00",
+    "finishedAt": "2026-11-29T15:07:59.106837+00:00",
+    "notes": [
+      "Beat 'payoff' report page (remotion/src/videos/v-20261129-41/Payoff.tsx, tagged 'as reported', commented 'quoted word for word') is not the report's wording. MIB Phase I p.6 reads: 'The MCO MIB has determined that the root cause for the loss of the MCO spacecraft was the failure to use metric units in the coding of a ground software file, “Small Forces,” used in trajectory models.' The page drops 'for the loss of the MCO spacecraft' and ', used in trajectory models' and changes the punctuation. Use the exact words: either the full sentence, or '…the root cause for the loss of the MCO spacecraft was [the failure to use metric units] in the coding of a ground software file, “Small Forces,” used in trajectory models.' (an ellipsis only where words are actually cut). The shortened heights, limit and units lines are fine."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-11-29T15:07:37.614807+00:00",
+    "finishedAt": "2026-11-29T15:09:42.494870+00:00",
+    "notes": [
+      "fingerprint: 3d560a85beb26232.a9d7dbfdf0cbe6b5",
+      "2 of 11 stills are mostly empty background (at 25 s, 40 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video JUevp0TSZME is one: {\"id\": \"JUevp0TSZME\", \"views\": 2556311, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T15:11:17.020083+00:00",
+    "finishedAt": "2026-11-29T15:13:14.854443+00:00",
+    "notes": [
+      "fingerprint: 3d560a85beb26232.5f7020780ec1de67",
+      "48 s, ember/brace (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video JUevp0TSZME is one: {\"id\": \"JUevp0TSZME\", \"views\": 2556311, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-11-29T15:13:23.729454+00:00",
+    "finishedAt": "2026-11-29T15:13:23.729454+00:00",
+    "notes": [
+      "Re-review: payoff report page now matches MIB Phase I p.6 word for word ('…the root cause for the loss of the MCO spacecraft was the failure to use metric units in the coding of a ground software file, “Small Forces,” used in trajectory models.'). All lines and facts checked earlier stand (226/57/80 km, 1999, $125M via Reuters + AP)."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-11-29T15:13:22.886770+00:00",
+    "finishedAt": "2026-11-29T15:15:22.826795+00:00",
+    "notes": [
+      "fingerprint: 3d560a85beb26232.238ca35f164db2c7",
+      "4 of 11 stills are mostly empty background (at 35 s, 40 s, 45 s, 48 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video JUevp0TSZME is one: {\"id\": \"JUevp0TSZME\", \"views\": 2556311, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-11-29T15:15:37.632215+00:00",
+    "finishedAt": "2026-11-29T15:17:37.876142+00:00",
+    "notes": [
+      "fingerprint: 3d560a85beb26232.238ca35f164db2c7",
+      "3 of 11 stills are mostly empty background (at 40 s, 45 s, 48 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video JUevp0TSZME is one: {\"id\": \"JUevp0TSZME\", \"views\": 2556311, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-11-29T15:18:03.522451+00:00",
+    "finishedAt": "2026-11-29T15:19:58.999369+00:00",
+    "notes": [
+      "fingerprint: 3d560a85beb26232.ef299a4678cf123c",
+      "text 'POUNDS' at 29.3 s runs outside the frame",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video JUevp0TSZME is one: {\"id\": \"JUevp0TSZME\", \"views\": 2556311, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T15:20:08.730388+00:00",
+    "finishedAt": "2026-11-29T15:22:00.593534+00:00",
+    "notes": [
+      "fingerprint: 3d560a85beb26232.b95f745a6ac2fe4f",
+      "48 s, ember/brace (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video JUevp0TSZME is one: {\"id\": \"JUevp0TSZME\", \"views\": 2556311, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-11-29T15:23:21.603919+00:00",
+    "finishedAt": "2026-11-29T15:23:21.603919+00:00",
+    "notes": [
+      "[scene] 25.0s and 30.0s (lockheed, units beats, Lockheed component): the 'GENERAL PRINCIPLE' chip sits on top of the 'LOCKHEED MARTIN' header and cuts off the top of its first letters; the chip is also wrong here, this is the specific Mars Climate Orbiter case, not a general principle (use 'AS REPORTED' or drop it) and move it clear of the header",
+      "[scene] 10.0s (heights beat, Heights component): the orbiter's dish antenna covers the middle of the 'HEIGHT ABOVE MARS' header (reads 'HEIG... ABOVE MARS'); put the header in front of the 3D or keep the dish out of it. The height tape runs only 20-100 km so the planned 226 km has no mark on it and floats as a big headline next to it; extend the tape or put the PLANNED marker on it",
+      "[scene] 15.0s (limit beat at 'apart', Limit component): the 'SURVIVAL LIMIT · 80 km' tag floats over the orbiter's body and solar panel with no red limit line visible across the haze, and 'REAL PATH: UNDER IT' is shown with no path dipping under any line, so the picture does not show what the line and moments say; the orbiter is also cut in half by the left edge. Draw the red limit line across the haze with the tag on it, and the real path crossing under it",
+      "[script] lesson 14 (a named company shows its real mark): Lockheed Martin (21-31s) and NASA JPL (28-31s, payoff tags) appear only as typed labels on generic computers; fetch the NASA insignia (public domain on Wikimedia Commons) and a freely licensed Lockheed Martin logo with python -m generator.images fetch and put them on the two computers/tags",
+      "[scene] thumbnail.png: a blurred ghost of the in-video 'MARS CLIMATE ORBITER' title shows as a grey smudge just under 'WRONG PLACE'; hide the title in the thumbnail frame instead of blurring it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-11-29T15:25:46.716489+00:00",
+    "finishedAt": "2026-11-29T15:27:45.561375+00:00",
+    "notes": [
+      "fingerprint: 9781f00f5471f095.53af71d628207943",
+      "text 'KM' at 9.1 s is 40.8 px, below the 44 px minimum",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video JUevp0TSZME is one: {\"id\": \"JUevp0TSZME\", \"views\": 2556311, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T15:27:49.530381+00:00",
+    "finishedAt": "2026-11-29T15:29:44.716646+00:00",
+    "notes": [
+      "fingerprint: 9781f00f5471f095.f29574539621e1a8",
+      "48 s, ember/brace (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video JUevp0TSZME is one: {\"id\": \"JUevp0TSZME\", \"views\": 2556311, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T15:30:01.014612+00:00",
+    "finishedAt": "2026-11-29T15:31:57.041117+00:00",
+    "notes": [
+      "fingerprint: 9781f00f5471f095.46740626b9ddc52c",
+      "48 s, ember/brace (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video JUevp0TSZME is one: {\"id\": \"JUevp0TSZME\", \"views\": 2556311, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T15:32:07.645686+00:00",
+    "finishedAt": "2026-11-29T15:34:01.182257+00:00",
+    "notes": [
+      "fingerprint: 9781f00f5471f095.a9b5590814e1d16a",
+      "48 s, ember/brace (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video JUevp0TSZME is one: {\"id\": \"JUevp0TSZME\", \"views\": 2556311, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-11-29T15:34:23.466145+00:00",
+    "finishedAt": "2026-11-29T15:34:23.466145+00:00",
+    "notes": [
+      "[scene] 10.0s (heights beat, Heights component, height tape): the tape now reads 120 / 80 / 0 / -40 KM. A negative height above Mars is a broken number, and the tape's top label is cut off by its own top edge. The 40 tick is hidden under the 57 marker, and the planned 226 km is still not on the tape, so it floats as a headline. Make the tape run from 0 up past 226 (e.g. 0-240 in 40 km steps, nothing below 0) with a PLANNED marker at 226 and the REAL marker at 57",
+      "[scene] 15.0s (limit beat at 'apart', Limit component): the 'SURVIVAL LIMIT · 80 km' tag floats high in the sky, far from the line it names, and the limit line itself reads as a faint pale band at the haze edge, not a red line. Pin the tag onto a clearly red line so a muted viewer can see the real path cross under it (the orbiter framing is now fine)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T15:36:00.750336+00:00",
+    "finishedAt": "2026-11-29T15:37:59.112109+00:00",
+    "notes": [
+      "fingerprint: 9781f00f5471f095.5875be75aa1c31b9",
+      "48 s, ember/brace (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video JUevp0TSZME is one: {\"id\": \"JUevp0TSZME\", \"views\": 2556311, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T15:38:47.385215+00:00",
+    "finishedAt": "2026-11-29T15:40:49.100053+00:00",
+    "notes": [
+      "fingerprint: 9781f00f5471f095.faa412a397c63ac1",
+      "48 s, ember/brace (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video JUevp0TSZME is one: {\"id\": \"JUevp0TSZME\", \"views\": 2556311, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-11-29T15:41:03.648410+00:00",
+    "finishedAt": "2026-11-29T15:41:03.648410+00:00",
+    "notes": [
+      "Third look: height gauge now surface-up with PLANNED 226 km and REAL 57 km marked in proportion, no negatives; 15s red survival line with its tag under it and the path crossing below; logos on both computers, AS REPORTED tags clear; clean loop-beat thumbnail; 9 beats, 4+ places, layout/craft empty, 48s, audio on target",
+      "fingerprint: 9781f00f5471f095.faa412a397c63ac1"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T15:41:13.053872+00:00",
+    "finishedAt": "2026-11-29T16:13:50.862107+00:00",
+    "notes": [
+      "48 s, ember/brace, peak -1.0 dB, mean -18.7 dB",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "warning: integrated loudness -16.5 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video JUevp0TSZME is one: {\"id\": \"JUevp0TSZME\", \"views\": 2556311, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-11-29T16:13:59.021086+00:00",
+    "finishedAt": "2026-11-29T16:13:59.021086+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

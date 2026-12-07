@@ -1,0 +1,224 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-03T15:45:50.544825+00:00",
+    "finishedAt": "2026-12-03T15:45:50.544825+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-03T15:46:21.099900+00:00",
+    "finishedAt": "2026-12-03T15:46:21.099900+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-03T15:47:21.004824+00:00",
+    "finishedAt": "2026-12-03T15:47:21.004824+00:00",
+    "notes": [
+      "Central claim contradicts the NTSB: hook 'The glue in Boston's Big Dig never cracked', payoff 'The glue never broke. It crept.' and loop 'Because the glue never cracked' are false. The NTSB summary (ntsb.gov HWY06MH024) says 'Over time, the epoxy deformed and fractured until several ceiling support anchors pulled free.' Rewrite as crept AND fractured (e.g. it held on day one, then crept under a constant load for years until it gave way); the payoff cannot be 'never broke'.",
+      "Title 'The Big Dig Glue That Never Broke', description opening 'How can glue that never cracks bring down a tunnel ceiling?', thumbnail angle 'contradiction' and the visuals 'NOT CRACKED' (hook), 'unbroken amber glue' and 'CREPT, NOT CRACKED' (payoff) carry the same false claim; fix them all.",
+      "Facts confirmed (no change needed): 26 tons and 1 killed on the NTSB page (about 26 tons of concrete and suspension hardware; one occupant killed, 10 Jul 2006 ~11:01 pm, I-90 connector tunnel); 20 anchors and 4,600 lb panels on the CBS News page (11 Jul 2007), and the NTSB report also names twenty 8-in. epoxied bolt anchors. Verify list: probable cause 'epoxy anchor adhesive with poor creep resistance' verbatim on NTSB; 1999 install and one inspection on CBS; victim not named in the script."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-03T15:48:01.490375+00:00",
+    "finishedAt": "2026-12-03T15:48:01.490375+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-03T15:48:02.824543+00:00",
+    "finishedAt": "2026-12-03T15:48:02.824543+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-03T15:48:22.561399+00:00",
+    "finishedAt": "2026-12-03T15:48:22.561399+00:00",
+    "notes": [
+      "Re-review after rewrite: creep-then-crack wording now matches NTSB ('the epoxy deformed and fractured until several ceiling support anchors pulled free'); hook/payoff/loop, title, description, pins (GLUED, CREPT, THEN CRACKED, red cracks in glue) and thumbnail 'Held up by glue' checked; 26 tons and 1 killed confirmed on ntsb.gov HWY06MH024, 20 anchors and 4,600 lb on CBS News (11 Jul 2007, NTSB summary also says twenty anchors); 1999 install to 2006 fall supports 'years'; verify list ok, victim unnamed, disclaimer present. Notes: openings.json still records the old picked option C 'Never Broke' (planning record only, not shipped); thumbnail.angle label 'contradiction' is stale."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-03T15:50:46.950230+00:00",
+    "finishedAt": "2026-12-03T15:50:46.950230+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-03T15:52:14.334420+00:00",
+    "finishedAt": "2026-12-03T15:52:14.334420+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-03T15:55:20.728013+00:00",
+    "finishedAt": "2026-12-03T15:55:20.728013+00:00",
+    "notes": [
+      "Hook moment at 'died' ('a car with its driver and passenger passes under the panels below') plus hook things 'drivers and passengers in the cars': timed to the death line, this stages the victim (the NTSB says she was the right-front passenger, with her husband driving), in the close shot that starts at 'glue'. Profile.md never covers victims' close-ups and says deaths are stated plainly, once, with respect. Drop the people from the hook (cars and headlights only, as in the version that passed) or move the car pass away from 'died'. The spoken line 'Big Dig's ceiling hung on glue. 1 person died.' is accurate (NTSB: one occupant killed) and the thumbnail angle 'reveal' is fine; the rest of the script is unchanged from the version that passed."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-03T15:55:06.085484+00:00",
+    "finishedAt": "2026-12-03T15:58:07.941840+00:00",
+    "notes": [
+      "fingerprint: ff3794f483628973.51a9fca3070f9a9e",
+      "text 'TUNNEL ROOF' at 19.9 s runs outside the frame",
+      "4 of 10 stills are mostly empty background (at 20 s, 25 s, 40 s, 41 s): fill the frame (a set, the cast big, money as a thing)",
+      "2 of 9 consecutive stills look the same (at 5 s, 41 s): change the set, the shot size or what is on screen",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video tXoLMmY7AoA is one: {\"id\": \"tXoLMmY7AoA\", \"views\": 882792, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-03T15:59:40.791203+00:00",
+    "finishedAt": "2026-12-03T15:59:40.791203+00:00",
+    "notes": [
+      "Re-review of the hook fix: 'died' now holds on the glued bolt with the KILLED plate, no car or person staged on the death line; generic traffic with drivers only on the first word, away from the death line; spoken line 'Big Dig's ceiling hung on glue. 1 person died.' accurate (NTSB: one person killed); rest unchanged from the passed version (facts 26 tons/1 killed on NTSB, 20 anchors/4,600 lb on CBS; creep-then-fracture per NTSB). Note: the collapse was at about 11:01 pm, so 'evening traffic' is better as 'night traffic' (the place already says night)."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-03T15:59:32.113734+00:00",
+    "finishedAt": "2026-12-03T16:02:08.965635+00:00",
+    "notes": [
+      "fingerprint: ab34a5fc3fc9039c.c542d870c7807064",
+      "2 of 9 consecutive stills look the same (at 5 s, 41 s): change the set, the shot size or what is on screen",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video tXoLMmY7AoA is one: {\"id\": \"tXoLMmY7AoA\", \"views\": 882792, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-03T16:03:13.463844+00:00",
+    "finishedAt": "2026-12-03T16:05:56.339536+00:00",
+    "notes": [
+      "fingerprint: cb7373cb41d9f232.a3a4dd457d7271a7",
+      "2 of 9 consecutive stills look the same (at 5 s, 41 s): change the set, the shot size or what is on screen",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video tXoLMmY7AoA is one: {\"id\": \"tXoLMmY7AoA\", \"views\": 882792, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-03T16:07:13.935891+00:00",
+    "finishedAt": "2026-12-03T16:09:58.100767+00:00",
+    "notes": [
+      "fingerprint: cb7373cb41d9f232.fbb4b3c3e9af55aa",
+      "the cover looks like v-20261201-42's: pick another frame (`thumbnail.at`) or layout, so the channel page doesn't show the same picture twice",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video tXoLMmY7AoA is one: {\"id\": \"tXoLMmY7AoA\", \"views\": 882792, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-03T16:10:03.873736+00:00",
+    "finishedAt": "2026-12-03T16:12:29.526220+00:00",
+    "notes": [
+      "fingerprint: 735d797b36327d69.fbb4b3c3e9af55aa",
+      "41 s, ember/brace (preview only)",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video tXoLMmY7AoA is one: {\"id\": \"tXoLMmY7AoA\", \"views\": 882792, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-03T16:13:32.246360+00:00",
+    "finishedAt": "2026-12-03T16:16:11.832002+00:00",
+    "notes": [
+      "fingerprint: 735d797b36327d69.1d5565e84ec3b60c",
+      "41 s, ember/brace (preview only)",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video tXoLMmY7AoA is one: {\"id\": \"tXoLMmY7AoA\", \"views\": 882792, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-03T16:17:00.693277+00:00",
+    "finishedAt": "2026-12-03T16:17:00.693277+00:00",
+    "notes": [
+      "Directed 3D tunnel reconstruction on par with v-20261127-41: Big Dig named in the first line over the lit tunnel with Boston date chip, 4,600/20/26/1 plates on sign-style readouts, creep insert after 10 s, fallen slabs across lanes, loop back to the tunnel; layout clean, 41 s, audio -1.0/-18.4 dB, disclaimer in description",
+      "[minor] 0:30 TONS plate still counting (25) and reaches 26 about 1 s after the voice says it; land it by the figure's word",
+      "[minor] 0:40-0:41 loop ends with the THE GLUE?/OR THE WEIGHT? tags still up, so the last frame is close to but not the same as the first",
+      "[minor] craft note: four shots in a row open medium; vary the opening shot size",
+      "fingerprint: 735d797b36327d69.1d5565e84ec3b60c"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-03T16:47:18.457311+00:00",
+    "finishedAt": "2026-12-03T16:51:04.068947+00:00",
+    "notes": [
+      "41 s, ember/brace, peak -1.0 dB, mean -18.4 dB",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "warning: integrated loudness -16.3 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video tXoLMmY7AoA is one: {\"id\": \"tXoLMmY7AoA\", \"views\": 882792, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-03T16:51:10.588330+00:00",
+    "finishedAt": "2026-12-03T16:51:10.588330+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

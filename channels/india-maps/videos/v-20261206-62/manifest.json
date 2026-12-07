@@ -1,0 +1,373 @@
+{
+  "id": "v-20261206-62",
+  "createdAt": "2026-12-06T02:44:39.915704+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "Keralam vs Bhutan: almost the same size, and Sri Lanka is half of Tamil Nadu",
+    "category": "state-vs-country",
+    "reach": "local",
+    "reach_reason": {
+      "kind": "demand"
+    },
+    "feed_id": "2026-11-28-kerala-vs-bhutan",
+    "map_answer": "Bhutan's own outline lifted and laid on Keralam at the same scale, then Nepal on Andhra Pradesh and Sri Lanka on Tamil Nadu, the sizes read off the overlap on the map"
+  },
+  "title": "Ek poora desh Keralam mein samaa jayega? 🇧🇹",
+  "description": "Kya Bhutan jaisa poora desh Keralam mein samaa jayega? Dono ko ek hi scale par naksha par rakhkar dekha, phir Nepal aur Sri Lanka bhi.\nSources: Wikipedia, World Bank.\nनक्शे सरल किए गए हैं; भारत की सीमाएँ भारत के आधिकारिक नक्शे के अनुसार। Maps simplified; India's borders as on India's official map. Facts from the sources named in the description.",
+  "hashtags": [
+    "#Shorts",
+    "#IndiaMap",
+    "#Keralam",
+    "#Bhutan",
+    "#SriLanka"
+  ],
+  "hookStyle": "question",
+  "cta": "Aapke state jitna kaunsa desh hai? Comment",
+  "seed": 38863,
+  "style": {
+    "palette": "ocean",
+    "genre": "tanpura",
+    "key": "D",
+    "bpm": 100,
+    "look": {
+      "stage": "studio",
+      "header": "ribbon",
+      "holder": "phone",
+      "entrance": "drop"
+    },
+    "voice": "hm_omega",
+    "arms": {
+      "length": "25-50",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "hm_omega",
+    "base_speed": 1.5,
+    "cast": {
+      "narrator": "hm_omega",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "भूटान जैसा पूरा देश केरलम में समा जाएगा?",
+        "start": 0.4,
+        "seconds": 3.11,
+        "window": 3.9,
+        "fill": 0.797
+      },
+      {
+        "scene": "zameen",
+        "text": "केरलम की ज़मीन है 38,863 km², और भूटान की 38,390 km²।",
+        "start": 4.2,
+        "seconds": 6.49,
+        "window": 7.17,
+        "fill": 0.905
+      },
+      {
+        "scene": "shakl",
+        "text": "भूटान को उठाकर केरलम पर रखा, तो शक्ल नहीं मिलती। केरलम लंबा और पतला है।",
+        "start": 11.37,
+        "seconds": 4.12,
+        "window": 4.8,
+        "fill": 0.858
+      },
+      {
+        "scene": "barabar",
+        "text": "पर ज़मीन गिनें, तो भूटान केरलम का 99% है। यानी केरलम ज़रा सा बड़ा!",
+        "start": 16.17,
+        "seconds": 4.28,
+        "window": 4.77,
+        "fill": 0.897
+      },
+      {
+        "scene": "nepal",
+        "text": "और नेपाल? वो है 1,47,181 km², फिर भी आंध्र प्रदेश, 1,62,975 km², उससे बड़ा।",
+        "start": 20.93,
+        "seconds": 8.38,
+        "window": 8.87,
+        "fill": 0.945
+      },
+      {
+        "scene": "lanka",
+        "text": "तो श्रीलंका? तमिलनाडु के ठीक बगल में, ये तो बराबर दिखता है।",
+        "start": 29.8,
+        "seconds": 3.06,
+        "window": 3.73,
+        "fill": 0.82
+      },
+      {
+        "scene": "payoff",
+        "text": "श्रीलंका है 65,610 km², और तमिलनाडु 1,30,058 km²। यानी पूरा श्रीलंका, तमिलनाडु का बस 50%!",
+        "start": 33.53,
+        "seconds": 8.55,
+        "window": 9.23,
+        "fill": 0.926
+      },
+      {
+        "scene": "loop",
+        "text": "आपके स्टेट जितना कौन-सा देश है? कमेंट कीजिए। और सोचिए,",
+        "start": 42.77,
+        "seconds": 3.21,
+        "window": 3.87,
+        "fill": 0.829
+      }
+    ]
+  },
+  "durationSec": 47,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.1,
+    "lufs": -14.0,
+    "music_under_voice_db": 33.1,
+    "sfx_under_voice_db": 14.7
+  },
+  "experiments": {
+    "im-claim-hook": "on"
+  },
+  "heard": {
+    "hookVoice": "hm_omega",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "12 figures computed from inputs; 12 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "All 6 facts confirmed: World Bank API AG.SRF.TOTL.K2 2024 gives Bhutan 38390, Sri Lanka 65610, Nepal 147181 km2; Wikipedia States/UTs table gives Kerala 38863, Tamil Nadu 130058, Andhra Pradesh 162975 (post-2014 residual AP); Keralam rename effective 25 Aug 2026 confirmed (Wikipedia citing TOI, Onmanorama, The News Minute, Deccan Chronicle); claims (99%, Keralam slightly bigger, AP > Nepal, Sri Lanka 50% of TN) true; no advice/forbidden topics; neighbours neutral; disclaimer ends description. Note: World Bank surface area includes inland water vs 'zameen' wording, immaterial to the conclusion."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Directed throughout on the official India map: Bhutan and Keralam both in frame 0, beat 2 gives both areas on boards on the hook's thing, Bhutan dropped on Keralam to show the shape mismatch, Nepal laid on Andhra, Sri Lanka slid across the strait into Tamil Nadu with the 50% board on 'bas', loop returns Bhutan to its opening spot; figures match facts (99%, 50%), disclaimer in description, 47 s, layout/craft problems empty, as full as v-20261129-62.",
+        "[minor] 16-20 s (barabar): the balance-scale pans hold only name chips (केरलम, भूटान) instead of the two shapes, and the scale sits over Keralam so a second केरलम chip duplicates the map's; put the shapes on the pans and the scale on the sea.",
+        "[minor] 0-3 s (hook): Bhutan starts parked over the Andhra/Odisha coast, so for a beat it reads as a place inside India; start it entering from the north edge.",
+        "[minor] 42.8 s (loop): Nepal's laid shape is drawn much bigger than in the Nepal beat, spilling off the top-right over Andhra; keep each laid country at the scale it had.",
+        "[minor] 15 s (shakl): the red cross stamp floats inland over Karnataka, not on the overlap it judges.",
+        "[minor] audio mean -16.1 dB, about 2 dB hotter than the -18 dB target.",
+        "fingerprint: b5ffe2e689f3c916.998ba273c78a2dc5"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-06T02:10:23.942945+00:00",
+      "finishedAt": "2026-12-06T02:10:23.942945+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-06T02:11:31.718757+00:00",
+      "finishedAt": "2026-12-06T02:11:31.718757+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-06T02:11:32.623988+00:00",
+      "finishedAt": "2026-12-06T02:11:32.623988+00:00",
+      "notes": [
+        "12 figures computed from inputs; 12 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-06T02:12:29.098514+00:00",
+      "finishedAt": "2026-12-06T02:12:29.098514+00:00",
+      "notes": [
+        "All 6 facts confirmed: World Bank API AG.SRF.TOTL.K2 2024 gives Bhutan 38390, Sri Lanka 65610, Nepal 147181 km2; Wikipedia States/UTs table gives Kerala 38863, Tamil Nadu 130058, Andhra Pradesh 162975 (post-2014 residual AP); Keralam rename effective 25 Aug 2026 confirmed (Wikipedia citing TOI, Onmanorama, The News Minute, Deccan Chronicle); claims (99%, Keralam slightly bigger, AP > Nepal, Sri Lanka 50% of TN) true; no advice/forbidden topics; neighbours neutral; disclaimer ends description. Note: World Bank surface area includes inland water vs 'zameen' wording, immaterial to the conclusion."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-06T02:20:08.124330+00:00",
+      "finishedAt": "2026-12-06T02:22:04.085948+00:00",
+      "notes": [
+        "fingerprint: 111102376d4606ac.3404e7406fd0cd11",
+        "3.1 s with nothing new on screen in beat 'payoff' (at most 1.8 s): add an action on the phrase being said there",
+        "2 of 11 stills are mostly empty background (at 30 s, 47 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: beat 'zameen' holds one shot size for 7.2 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: beat 'payoff' holds one shot size for 6.7 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "warning: beat 'zameen' runs 7.2 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "warning: beat 'nepal' runs 8.9 s with 3.5 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "warning: beat 'payoff' runs 9.2 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-06T02:23:25.960003+00:00",
+      "finishedAt": "2026-12-06T02:25:13.426284+00:00",
+      "notes": [
+        "fingerprint: 87e2ce074fea9648.f251f2826f7667c9",
+        "2 of 11 stills are mostly empty background (at 30 s, 47 s): fill the frame (a set, the cast big, money as a thing)",
+        "warning: beat 'zameen' runs 7.2 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "warning: beat 'nepal' runs 8.9 s with 3.5 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "warning: beat 'payoff' runs 9.2 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-06T02:25:58.935129+00:00",
+      "finishedAt": "2026-12-06T02:27:49.510831+00:00",
+      "notes": [
+        "fingerprint: 909b7ce3e1d2a7c7.51611ee076e96d46",
+        "text '✗' at 14.4 s runs outside the frame",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size",
+        "warning: beat 'zameen' runs 7.2 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "warning: beat 'nepal' runs 8.9 s with 3.5 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "warning: beat 'payoff' runs 9.2 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-06T02:27:57.665199+00:00",
+      "finishedAt": "2026-12-06T02:29:47.399715+00:00",
+      "notes": [
+        "fingerprint: b5ffe2e689f3c916.12cea3dc0c161a19",
+        "47 s, ocean/tanpura (preview only)",
+        "warning: beat 'zameen' runs 7.2 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "warning: beat 'nepal' runs 8.9 s with 3.5 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "warning: beat 'payoff' runs 9.2 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-06T02:30:06.026398+00:00",
+      "finishedAt": "2026-12-06T02:31:55.547257+00:00",
+      "notes": [
+        "fingerprint: b5ffe2e689f3c916.cfe58536645c059f",
+        "2 of 11 stills are mostly empty background (at 30 s, 47 s): fill the frame (a set, the cast big, money as a thing)",
+        "warning: beat 'zameen' runs 7.2 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "warning: beat 'nepal' runs 8.9 s with 3.5 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "warning: beat 'payoff' runs 9.2 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-06T02:32:12.180255+00:00",
+      "finishedAt": "2026-12-06T02:32:15.776152+00:00",
+      "notes": [
+        "the video's own code: it does not type-check: src/videos/v-20261206-62/Zameen.tsx(16,70): error TS1005: ',' expected."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-06T02:32:19.058853+00:00",
+      "finishedAt": "2026-12-06T02:34:05.491620+00:00",
+      "notes": [
+        "fingerprint: b5ffe2e689f3c916.aeb69f4a77419928",
+        "2 of 11 stills are mostly empty background (at 30 s, 47 s): fill the frame (a set, the cast big, money as a thing)",
+        "warning: beat 'zameen' runs 7.2 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "warning: beat 'nepal' runs 8.9 s with 3.5 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "warning: beat 'payoff' runs 9.2 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-06T02:34:20.053532+00:00",
+      "finishedAt": "2026-12-06T02:36:08.735593+00:00",
+      "notes": [
+        "fingerprint: b5ffe2e689f3c916.dc987547d5efa36c",
+        "47 s, ocean/tanpura (preview only)",
+        "warning: beat 'zameen' runs 7.2 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "warning: beat 'nepal' runs 8.9 s with 3.5 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "warning: beat 'payoff' runs 9.2 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-06T02:36:20.879149+00:00",
+      "finishedAt": "2026-12-06T02:38:06.461009+00:00",
+      "notes": [
+        "fingerprint: b5ffe2e689f3c916.998ba273c78a2dc5",
+        "47 s, ocean/tanpura (preview only)",
+        "warning: beat 'zameen' runs 7.2 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "warning: beat 'nepal' runs 8.9 s with 3.5 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "warning: beat 'payoff' runs 9.2 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-06T02:39:12.293122+00:00",
+      "finishedAt": "2026-12-06T02:39:12.293122+00:00",
+      "notes": [
+        "Directed throughout on the official India map: Bhutan and Keralam both in frame 0, beat 2 gives both areas on boards on the hook's thing, Bhutan dropped on Keralam to show the shape mismatch, Nepal laid on Andhra, Sri Lanka slid across the strait into Tamil Nadu with the 50% board on 'bas', loop returns Bhutan to its opening spot; figures match facts (99%, 50%), disclaimer in description, 47 s, layout/craft problems empty, as full as v-20261129-62.",
+        "[minor] 16-20 s (barabar): the balance-scale pans hold only name chips (केरलम, भूटान) instead of the two shapes, and the scale sits over Keralam so a second केरलम chip duplicates the map's; put the shapes on the pans and the scale on the sea.",
+        "[minor] 0-3 s (hook): Bhutan starts parked over the Andhra/Odisha coast, so for a beat it reads as a place inside India; start it entering from the north edge.",
+        "[minor] 42.8 s (loop): Nepal's laid shape is drawn much bigger than in the Nepal beat, spilling off the top-right over Andhra; keep each laid country at the scale it had.",
+        "[minor] 15 s (shakl): the red cross stamp floats inland over Karnataka, not on the overlap it judges.",
+        "[minor] audio mean -16.1 dB, about 2 dB hotter than the -18 dB target.",
+        "fingerprint: b5ffe2e689f3c916.998ba273c78a2dc5"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-06T02:39:22.869658+00:00",
+      "finishedAt": "2026-12-06T02:44:34.660363+00:00",
+      "notes": [
+        "47 s, ocean/tanpura, peak -1.0 dB, mean -16.1 dB",
+        "warning: beat 'zameen' runs 7.2 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "warning: beat 'nepal' runs 8.9 s with 3.5 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "warning: beat 'payoff' runs 9.2 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-06T02:44:39.916084+00:00",
+      "finishedAt": "2026-12-06T02:44:39.916084+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261206-62",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261206-62"
+  }
+}

@@ -1,0 +1,236 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-02T20:43:54.406505+00:00",
+    "finishedAt": "2026-12-02T20:43:54.406505+00:00",
+    "notes": [
+      "story 'invention_story' was told in the last 1 videos",
+      "music genre 'datahall' was used by the previous video",
+      "description opens with 'how did a', already used by v-20261119-01"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-02T20:47:36.641468+00:00",
+    "finishedAt": "2026-12-02T20:47:36.641468+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: 1 questions in about 60 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-02T20:47:44.831434+00:00",
+    "finishedAt": "2026-12-02T20:47:44.831434+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-02T20:53:20.432825+00:00",
+    "finishedAt": "2026-12-02T20:53:20.432825+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-02T20:55:03.765305+00:00",
+    "finishedAt": "2026-12-02T20:55:03.765305+00:00",
+    "notes": [
+      "Beats poldhu/spark/loop (and plan description 'its fan of wires at Poldhu'): the 400 wires on 20 masts, each 200 ft antenna was destroyed by a gale on 17 Sep 1901 (ETHW Reception and Transmission milestone pages), so it did NOT send the 12 Dec 1901 signal. The video shows that giant ring as the transmitter ('So in Cornwall, Marconi built a giant...' then 'the wires flung it out as a radio wave', spark params 'pulse climbs the wire up into the fan of masts', loop 'Kite or giant masts'). The December signal came from a replacement: two masts about 175 ft high, 180 ft apart, with sixty vertical wires in a fan (ETHW Transmission milestone). Fix: say the giant ring blew down in September and a makeshift two-mast fan sent the signal, or use the replacement's figures (would need new sourced facts) and drop 'giant masts' from the CTA/loop/plan cta.",
+      "Facts fact1 (1901), fact2 (500 ft kite wire), fact3/4/5 (20 masts, 200 ft, 400 wires) confirmed verbatim on ethw.org Reception milestone page; fact6 (3,440 km) confirmed on the EBSCO page ('3,440 kilometers (2,137.5 miles)'). Values are right; the problem is only which antenna they describe.",
+      "Minor (fix while rewriting): payoff 'bending around the curve of the Earth' states the mechanism as fact; the signal got past the curve (later explained by the ionosphere), and ETHW notes doubt it was even the intended wave (untuned receiver, possible harmonic). Prefer 'past the curve of the Earth'."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-02T20:54:22.972202+00:00",
+    "finishedAt": "2026-12-02T20:57:38.079541+00:00",
+    "notes": [
+      "fingerprint: 4b8a633720edbf7f.7a56b5a2dccc07b6",
+      "2.6 s with nothing new on screen in beat 'listen' (at most 1.8 s): add an action on the phrase being said there",
+      "8 of 14 stills are mostly empty background (at 5 s, 10 s, 15 s, 25 s, 35 s, 40 s): fill the frame (a set, the cast big, money as a thing)",
+      "length 64 s is outside 45–60 s: cut about 12 spoken words",
+      "the Short runs 63.9 s but its assigned length (arms.length) is 45-60 s: cut or add a beat",
+      "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 16.3 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video qylpF98bjZI is one: {\"id\": \"qylpF98bjZI\", \"views\": 4360262, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-02T20:58:37.007472+00:00",
+    "finishedAt": "2026-12-02T20:58:37.007472+00:00",
+    "notes": [
+      "story 'invention_story' was told in the last 1 videos",
+      "music genre 'datahall' was used by the previous video"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-02T20:58:38.112931+00:00",
+    "finishedAt": "2026-12-02T20:58:38.112931+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-02T21:03:11.474982+00:00",
+    "finishedAt": "2026-12-02T21:03:11.474982+00:00",
+    "notes": [
+      "Re-review after fix: ring of 20 masts and its 17 Sep 1901 gale loss, the smaller two-mast fan that sent the signal (ETHW Transmission milestone), 500-ft kite wire, 12 Dec 1901 with Kemp, letter S, earpiece (ETHW Reception milestone) and 3,440 km (EBSCO) all confirmed; 'past the curve' and the historians' doubt line match ETHW; description has the disclaimer. Note: fact4/fact5 (200 ft, 400 wires) are still in script facts but unused, so they can be dropped."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-02T21:03:01.518770+00:00",
+    "finishedAt": "2026-12-02T21:06:19.632274+00:00",
+    "notes": [
+      "fingerprint: b910ea77261bc206.0f7df703b714bf0b",
+      "5 of 13 stills are mostly empty background (at 10 s, 15 s, 30 s, 35 s, 50 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 18 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 14.9 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video qylpF98bjZI is one: {\"id\": \"qylpF98bjZI\", \"views\": 4360262, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-02T21:07:38.329089+00:00",
+    "finishedAt": "2026-12-02T21:10:32.828030+00:00",
+    "notes": [
+      "fingerprint: b910ea77261bc206.8a9883d1a104ae39",
+      "4 of 13 stills are mostly empty background (at 15 s, 30 s, 35 s, 50 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 18 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 14.9 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video qylpF98bjZI is one: {\"id\": \"qylpF98bjZI\", \"views\": 4360262, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-02T21:11:08.847276+00:00",
+    "finishedAt": "2026-12-02T21:11:08.847276+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-02T21:12:16.920094+00:00",
+    "finishedAt": "2026-12-02T21:14:59.719453+00:00",
+    "notes": [
+      "fingerprint: b910ea77261bc206.ca894a780e40d639",
+      "58 s, mint/datahall (preview only)",
+      "note: 18 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 14.9 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video qylpF98bjZI is one: {\"id\": \"qylpF98bjZI\", \"views\": 4360262, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-02T21:16:02.224592+00:00",
+    "finishedAt": "2026-12-02T21:16:02.224592+00:00",
+    "notes": [
+      "[script] 0.0s hook first frame: a blue globe with green blob continents and a tiny kite, no label and no Marconi yet (his photo fades in after frame 0); on mute you cannot name the subject or tell it is the Atlantic/Cornwall/Newfoundland (check 6, lesson 3). Open with Marconi's photo head big and named and the kite labelled from frame 0, on a globe whose shores read as the real North Atlantic (the 3D kit's map globe, as in v-20261127-21), so it is not weaker than our best (6b).",
+      "[script] 0.0s/40s/58s (Hook, Listen, Loop): Marconi's photo head is drawn at Photo s=330-340, about an eighth of the frame's height, under the one-fifth minimum for the person the line is about (check 12, director rule 11); at 40s the 'Marconi' name sits across the kite wire. Make the head at least 400 px tall and keep the wire clear of the name.",
+      "[script] thumbnail (hook, 3.0s): the Marconi photo head is mid-fade and ghosted directly under the title 'IT SHOULD NEVER ARRIVE' (words over a face), leaving a 'Guglielmo Marconi' label with no face, and the red bulge glow reads as a flat pink ball in the middle of the globe (check 9). Pick a frame where the head is fully shown below the words, or move the head clear of the title band, and make the bulge glow read as the ocean's curve (an arc band, not a sphere).",
+      "[minor] 45s distance plate caught mid count-up (2,538) while the voice says 3,440; it settles on 'ocean', fine.",
+      "[minor] 5s earpiece sits half off the right edge during the push-in; 40s George Kemp is only a name, no second figure or chair visible; 50s notebook frame a bit empty.",
+      "[minor] craft note: 18 s without a close or extreme shot; audio mean -16.8 dB, a touch hot vs -18."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-02T21:19:22.963895+00:00",
+    "finishedAt": "2026-12-02T21:21:55.377110+00:00",
+    "notes": [
+      "fingerprint: 29191709d687cbb9.41308723ca95aac8",
+      "58 s, mint/datahall (preview only)",
+      "note: 18 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 14.9 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video qylpF98bjZI is one: {\"id\": \"qylpF98bjZI\", \"views\": 4360262, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-02T21:24:11.230095+00:00",
+    "finishedAt": "2026-12-02T21:26:33.094670+00:00",
+    "notes": [
+      "fingerprint: 29191709d687cbb9.b45487629111045f",
+      "58 s, mint/datahall (preview only)",
+      "note: 18 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 14.9 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video qylpF98bjZI is one: {\"id\": \"qylpF98bjZI\", \"views\": 4360262, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-02T21:26:51.333521+00:00",
+    "finishedAt": "2026-12-02T21:26:51.333521+00:00",
+    "notes": [
+      "Round 2: all three big problems fixed: real-coastline Atlantic globe with Marconi's photo head big and named and the kite from frame 0; head at full size in Hook, Listen (top right, clear of the wire) and Loop; cover shows the face fully below the title band, no pink ball.",
+      "[minor] 0.0s Cornwall and Newfoundland labels not yet visible on the first still (kite and Marconi carry it); 'Marconi' sits on the Cornwall pin, which reads fine.",
+      "[minor] 45s distance plate caught mid count-up (2,538), settles to 3,440; 5s earpiece half off the right edge during the push; 40s George Kemp only a name; 50s notebook a bit empty.",
+      "[minor] craft note: 18 s without a close or extreme shot; audio mean -16.8 dB, a touch hot vs -18.",
+      "fingerprint: 29191709d687cbb9.b45487629111045f"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-02T21:27:00.502194+00:00",
+    "finishedAt": "2026-12-02T21:53:34.003005+00:00",
+    "notes": [
+      "58 s, mint/datahall, peak -1.0 dB, mean -16.8 dB",
+      "note: 18 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the first figure appears at 14.9 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video qylpF98bjZI is one: {\"id\": \"qylpF98bjZI\", \"views\": 4360262, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-02T21:53:41.773125+00:00",
+    "finishedAt": "2026-12-02T21:53:41.773125+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

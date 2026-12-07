@@ -1,0 +1,748 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 51960,
+ "story": "state_formation",
+ "shape": "timeline",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "ember",
+  "genre": "monsoon",
+  "key": "E",
+  "bpm": 92,
+  "look": {
+   "stage": "desert",
+   "header": "neon",
+   "holder": "sign",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "Gujarat ya Maharashtra, aap kahan se ho? Comment",
+ "feed_id": "2026-11-25-bombay-split-1960",
+ "facts": [
+  {
+   "label": "Year Bombay State was created",
+   "value": 1950,
+   "unit": "year",
+   "as_of": "2026-11-25",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bombay_State",
+   "fixed": true
+  },
+  {
+   "label": "Year Bombay State was reorganised and enlarged",
+   "value": 1956,
+   "unit": "year",
+   "as_of": "2026-11-25",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bombay_State",
+   "fixed": true
+  },
+  {
+   "label": "Year Bombay State was split",
+   "value": 1960,
+   "unit": "year",
+   "as_of": "2026-11-25",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bombay_State",
+   "fixed": true
+  },
+  {
+   "label": "States Bombay State was split into",
+   "value": 2,
+   "unit": "count",
+   "as_of": "2026-11-25",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bombay_State",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "andolan",
+  "sec": 4.3,
+  "words": "Ek hi *din*?",
+  "figure": "{fact3}",
+  "tag": "Bombay State",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame of one Bombay State cut along the language line into Gujarat and Maharashtra"
+ },
+ "narrator": "hm_omega",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "गुजरात और महाराष्ट्र का जन्मदिन एक ही दिन क्यों है?",
+   "events": {
+    "gujarat": {
+     "word": "गुजरात"
+    },
+    "maharashtra": {
+     "word": "महाराष्ट्र"
+    },
+    "janmdin": {
+     "word": "जन्मदिन"
+    },
+    "din": {
+     "word": "दिन"
+    },
+    "kyun": {
+     "word": "क्यों"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "western India on the map: Gujarat in saffron and Maharashtra in blue side by side, a birthday calendar over the Arabian Sea",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "kyun",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "gujarat",
+      "what": "Gujarat traces round its border and lifts, its tag गुजरात pops"
+     },
+     {
+      "at": "maharashtra",
+      "what": "Maharashtra traces and lifts, its tag महाराष्ट्र pops"
+     },
+     {
+      "at": "janmdin",
+      "what": "a calendar page with a birthday cake drops over the sea"
+     },
+     {
+      "at": "din",
+      "what": "one day on the page is circled in red"
+     },
+     {
+      "at": "kyun",
+      "what": "a question mark pops on the border between the two as the camera pushes in"
+     }
+    ],
+    "things": [
+     "gujarat",
+     "maharashtra",
+     "calendar page",
+     "birthday cake",
+     "question mark"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "din"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "bombay",
+   "role": "promise",
+   "transition": "match",
+   "say": "{fact1} में ये दोनों एक ही स्टेट थे, बॉम्बे स्टेट, राजधानी मुंबई।",
+   "events": {
+    "mein": {
+     "word": "में"
+    },
+    "donon": {
+     "word": "दोनों"
+    },
+    "ek": {
+     "word": "एक"
+    },
+    "bombay": {
+     "word": "बॉम्बे"
+    },
+    "rajdhani": {
+     "word": "राजधानी"
+    },
+    "mumbai": {
+     "word": "मुंबई।"
+    }
+   },
+   "params": {
+    "component": "Bombay",
+    "place": "the border between Gujarat and Maharashtra melting away into one big orange Bombay State, Mumbai on its coast",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "bombay",
+      "size": "medium"
+     },
+     {
+      "at": "mumbai",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "mein",
+      "what": "a big year tag stamps onto the map with a low hit"
+     },
+     {
+      "at": "donon",
+      "what": "the two states pulse together"
+     },
+     {
+      "at": "ek",
+      "what": "the border between them fades and both fill one orange"
+     },
+     {
+      "at": "bombay",
+      "what": "the tag बॉम्बे स्टेट stamps on the one state"
+     },
+     {
+      "at": "rajdhani",
+      "what": "the camera glides down the coast"
+     },
+     {
+      "at": "mumbai",
+      "what": "a capital star drops on Mumbai with its name pin"
+     }
+    ],
+    "things": [
+     "year tag",
+     "bombay state",
+     "capital star",
+     "mumbai pin"
+    ],
+    "fig": {
+     "year": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "mein"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "grow",
+   "role": "build",
+   "transition": "match",
+   "say": "{fact2} में ये और बड़ा हुआ: कच्छ, सौराष्ट्र, मराठवाड़ा और विदर्भ जुड़े।",
+   "events": {
+    "bada": {
+     "word": "बड़ा"
+    },
+    "kachchh": {
+     "word": "कच्छ,"
+    },
+    "saurashtra": {
+     "word": "सौराष्ट्र,"
+    },
+    "marathwada": {
+     "word": "मराठवाड़ा"
+    },
+    "vidarbha": {
+     "word": "विदर्भ"
+    },
+    "jude": {
+     "word": "जुड़े।"
+    }
+   },
+   "params": {
+    "component": "Grow",
+    "place": "the edges of Bombay State: Kutch and Saurashtra in the far west, Marathwada and Vidarbha inland to the east",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "marathwada",
+      "size": "medium"
+     },
+     {
+      "at": "jude",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bada",
+      "what": "a second year tag slides in and the state swells"
+     },
+     {
+      "at": "kachchh",
+      "what": "Kutch lights up and its pin drops in the west"
+     },
+     {
+      "at": "saurashtra",
+      "what": "Saurashtra lights up and its pin drops on the peninsula"
+     },
+     {
+      "at": "marathwada",
+      "what": "Marathwada lights up and its pin drops inland"
+     },
+     {
+      "at": "vidarbha",
+      "what": "Vidarbha lights up and its pin drops in the east"
+     },
+     {
+      "at": "jude",
+      "what": "four arrows pull the regions into the orange state"
+     }
+    ],
+    "things": [
+     "year tag",
+     "kutch pin",
+     "saurashtra pin",
+     "marathwada pin",
+     "vidarbha pin",
+     "arrows"
+    ],
+    "fig": {
+     "year": "{fact2}"
+    }
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "bhasha",
+   "role": "build",
+   "transition": "match",
+   "say": "पर ऊपर लोग गुजराती बोलते थे, और नीचे मराठी। तो एक स्टेट कैसे चलता?",
+   "events": {
+    "upar": {
+     "word": "ऊपर"
+    },
+    "gujarati": {
+     "word": "गुजराती"
+    },
+    "neeche": {
+     "word": "नीचे"
+    },
+    "marathi": {
+     "word": "मराठी।"
+    },
+    "chalta": {
+     "word": "चलता?"
+    }
+   },
+   "params": {
+    "component": "Bhasha",
+    "place": "the people of the north plains and the people of the Deccan, each with their language bubble",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "neeche",
+      "size": "medium"
+     },
+     {
+      "at": "chalta",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "upar",
+      "what": "the camera tilts up to the north of the state"
+     },
+     {
+      "at": "gujarati",
+      "what": "a speech bubble with ગુજરાતી pops over the north and little people appear"
+     },
+     {
+      "at": "neeche",
+      "what": "the camera tilts down to the south"
+     },
+     {
+      "at": "marathi",
+      "what": "a speech bubble with मराठी pops over the south and little people appear"
+     },
+     {
+      "at": "chalta",
+      "what": "a crack runs across the middle of the state"
+     }
+    ],
+    "things": [
+     "north people",
+     "gujarati bubble",
+     "south people",
+     "marathi bubble",
+     "crack"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "andolan",
+   "role": "build",
+   "transition": "match",
+   "say": "दोनों भाषाओं के लोग अपना अलग स्टेट माँगने लगे। और मुंबई किसकी?",
+   "events": {
+    "donon": {
+     "word": "दोनों"
+    },
+    "bhashaon": {
+     "word": "भाषाओं"
+    },
+    "alag": {
+     "word": "अलग"
+    },
+    "maangne": {
+     "word": "माँगने"
+    },
+    "mumbai": {
+     "word": "मुंबई"
+    },
+    "kiski": {
+     "word": "किसकी?"
+    }
+   },
+   "params": {
+    "component": "Andolan",
+    "place": "crowds on both halves of the state holding up placards",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "maangne",
+      "size": "medium"
+     },
+     {
+      "at": "mumbai",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "donon",
+      "what": "a crowd rises in the north and another in the south"
+     },
+     {
+      "at": "bhashaon",
+      "what": "the two crowds bob and grow"
+     },
+     {
+      "at": "alag",
+      "what": "placards with ગુજરાત and महाराष्ट्र go up"
+     },
+     {
+      "at": "maangne",
+      "what": "the crowds wave their placards and the crack widens"
+     },
+     {
+      "at": "mumbai",
+      "what": "the camera pushes in on the Mumbai star"
+     },
+     {
+      "at": "kiski",
+      "what": "two arrows, saffron and blue, swing toward Mumbai"
+     }
+    ],
+    "things": [
+     "north crowd",
+     "south crowd",
+     "placards",
+     "crack",
+     "mumbai star",
+     "two arrows"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "cut",
+   "role": "turn",
+   "transition": "match",
+   "say": "फिर {fact3} में भाषा की लाइन पर स्टेट {fact4} हिस्सों में कट गया।",
+   "events": {
+    "phir": {
+     "word": "फिर"
+    },
+    "bhasha": {
+     "word": "भाषा"
+    },
+    "line": {
+     "word": "लाइन"
+    },
+    "state": {
+     "word": "स्टेट"
+    },
+    "kat": {
+     "word": "कट"
+    }
+   },
+   "params": {
+    "component": "Cut",
+    "place": "the language line across the middle of Bombay State, a red cut running down it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "line",
+      "size": "close"
+     },
+     {
+      "at": "kat",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "phir",
+      "what": "the final year tag stamps on"
+     },
+     {
+      "at": "bhasha",
+      "what": "the two bubbles slide to either side of the middle"
+     },
+     {
+      "at": "line",
+      "what": "a red dashed cut line runs along the border"
+     },
+     {
+      "at": "state",
+      "what": "the orange state shakes"
+     },
+     {
+      "at": "kat",
+      "what": "the state splits: the north lifts saffron, the south lifts blue, a split board shows the count"
+     }
+    ],
+    "things": [
+     "year tag",
+     "cut line",
+     "gujarat",
+     "maharashtra",
+     "split board"
+    ],
+    "fig": {
+     "year": "{fact3}",
+     "parts": "{fact4}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "scribble",
+     "at": "line"
+    },
+    {
+     "kind": "boom",
+     "at": "kat"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "transition": "match",
+   "say": "ऊपर बना गुजरात, नीचे मुंबई के साथ महाराष्ट्र, एक ही सुबह। इसलिए मई की पहली तारीख आज भी दोनों का जन्मदिन है।",
+   "events": {
+    "upar": {
+     "word": "ऊपर"
+    },
+    "gujarat": {
+     "word": "गुजरात,"
+    },
+    "maharashtra": {
+     "word": "महाराष्ट्र,"
+    },
+    "subah": {
+     "word": "सुबह।"
+    },
+    "mai": {
+     "word": "मई"
+    },
+    "pehli": {
+     "word": "पहली"
+    },
+    "aaj": {
+     "word": "आज"
+    },
+    "janmdin": {
+     "word": "जन्मदिन"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": "sunrise over the two new states side by side, two birthday cakes on one calendar day",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "mai",
+      "size": "close"
+     },
+     {
+      "at": "aaj",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "upar",
+      "what": "Gujarat paints saffron, its tag गुजरात pops"
+     },
+     {
+      "at": "gujarat",
+      "what": "Gujarat bobs up off the sheet"
+     },
+     {
+      "at": "maharashtra",
+      "what": "Maharashtra paints blue, its tag pops, the Mumbai star bobs"
+     },
+     {
+      "at": "subah",
+      "what": "the sun rises over the sea and the sky warms"
+     },
+     {
+      "at": "mai",
+      "what": "the calendar page drops in showing मई"
+     },
+     {
+      "at": "pehli",
+      "what": "the first day is circled"
+     },
+     {
+      "at": "aaj",
+      "what": "the camera eases back to both states"
+     },
+     {
+      "at": "janmdin",
+      "what": "two birthday cakes, one on each state, light their candles"
+     }
+    ],
+    "things": [
+     "gujarat",
+     "maharashtra",
+     "rising sun",
+     "calendar page",
+     "two cakes"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "janmdin"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "match",
+   "say": "आप गुजरात से हैं या महाराष्ट्र से? कमेंट कीजिए। और सोचिए,",
+   "events": {
+    "aap": {
+     "word": "आप"
+    },
+    "gujarat": {
+     "word": "गुजरात"
+    },
+    "maharashtra": {
+     "word": "महाराष्ट्र"
+    },
+    "comment": {
+     "word": "कमेंट"
+    },
+    "sochiye": {
+     "word": "सोचिए,"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "western India pulled back, both states lit, then back to the hook's framing",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "aap",
+      "size": "wide"
+     },
+     {
+      "at": "sochiye",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aap",
+      "what": "the camera pulls back over western India"
+     },
+     {
+      "at": "gujarat",
+      "what": "Gujarat bobs up"
+     },
+     {
+      "at": "maharashtra",
+      "what": "Maharashtra bobs up"
+     },
+     {
+      "at": "comment",
+      "what": "a comment bubble pops over the sea"
+     },
+     {
+      "at": "sochiye",
+      "what": "the cakes fade and the camera glides back to the hook's framing"
+     }
+    ],
+    "things": [
+     "gujarat",
+     "maharashtra",
+     "comment bubble"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "comment"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ]
+}

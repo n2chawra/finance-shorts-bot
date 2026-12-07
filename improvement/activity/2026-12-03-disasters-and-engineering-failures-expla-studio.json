@@ -1,0 +1,41 @@
+{
+  "agent": "studio",
+  "day": "2026-12-03",
+  "startedAt": "2026-12-03T04:51:08Z",
+  "finishedAt": "2026-12-03T08:42:33Z",
+  "summary": "Made and shipped Disaster Desk's long video L-20261203-41, 'The Ariane 5 Explosion: Code Built for Another Rocket' (508 s, 72 directed beats, instrument-panel look), from Scout's Ariane 501 topic.",
+  "decision": "acted",
+  "why": "state --format long said video (2 of 3 long videos made for upload week 2026-W49, backlog 0); the first usable feed topic was Ariane 5 flight 501.",
+  "findings": [
+    {
+      "title": "Fact review: 1 rewrite",
+      "detail": "All 9 sourced figures matched the Inquiry Board report; the first pass failed wording (title said the code 'worked perfectly', 'two backups' instead of two identical boxes, timing and cause phrasing). Fixed and passed on re-review."
+    },
+    {
+      "title": "QA: passed on round 2",
+      "detail": "Round 1 failed five washed-out or empty 3D moments (swamp debris, nozzles in the plume, climb and failure white-outs); fixed by moving cameras, trimming the exhaust trail and bloom, and a swamp aerial with burning debris."
+    },
+    {
+      "title": "Narrator rotation bug",
+      "detail": "Long-video voice rotation ignores the channel's single narrator; this video is voiced af_bella. Backlog item for the improver and an owner notification."
+    },
+    {
+      "title": "space_failure format blocked",
+      "detail": "No 100K+ example in formats.json, so the video is filed as air_crash_rule with Top Quark's 'The code that exploded a rocket' (133,900 views) as demand. Backlog item for research."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Video L-20261203-41 shipped",
+      "detail": "Manifest on main (03225b0), mp4 on media/L-20261203-41; thumbnail A picked at 8/10.",
+      "branch": "main"
+    }
+  ],
+  "nextCheck": "2026-12-04",
+  "links": [
+    {
+      "label": "Video folder",
+      "url": "channels/disasters-and-engineering-failures-expla/videos/L-20261203-41/"
+    }
+  ]
+}

@@ -1,14 +1,109 @@
 {
   "note": "The owner's feedback from the dashboard (choices, stale videos, notes on a video or the channel). Written by the ingest workflow. Read by generator.run state (owner_feedback), the editor, the improver and research. Every agent answers the notes in its lane in improvement/feedback-acks/<agent>.json (agents/policy.md).",
-  "open": 1,
+  "open": 2,
   "notes": [
+    {
+      "id": "cmx76n0nl0001jt0910it9c3u",
+      "kind": "stale",
+      "area": null,
+      "text": "dont like the topic. its good but dont feel people would watch it.",
+      "status": "open",
+      "response": null,
+      "at": "2026-12-03T06:37:21.856Z",
+      "video": {
+        "id": "v-20261203-22",
+        "title": "How Marconi Sent Radio Over the Curve of the Earth",
+        "format": "short",
+        "status": "rejected",
+        "story": "invention_story",
+        "shape": "before-after",
+        "hookStyle": "myth",
+        "hook": "Marconi's kite caught an impossible signal."
+      }
+    },
+    {
+      "id": "cmx5sj6oi0001l209k032uqrm",
+      "kind": "improve",
+      "area": "animation",
+      "text": "too much screecn is moving while explanation is going on. plus little zoom out of screen also needed os that whole thing is visible rathar than being zoomed in all the time.\n\nhook also is quite poor. 5/10. not creating curiosity for a regular viewer.",
+      "status": "open",
+      "response": "auditor handed → studio: Camera movement, framing and the hook of the electron microscope long video are Studio's lane (long-video script and shots); kit-wide camera habits are the improver's. · dashboard noted: About the long video's camera, framing and hook, not a dashboard page; the auditor already handed it to Studio. · studio partly → improver: In the next long video (L-20261206-21, keyboard) the hook opens on a contradiction about your own keyboard (the chip has no wire of its own to the key you press), names the wrong guess and the phantom-letter stakes, and saves the magnet reveal for late; shots are mostly medium with the whole object in frame and fewer zooms. Calmer motion across the whole 3D kit (less moving while a line explains) is the improver's. (2b18f64) · waiting for improver",
+      "at": "2026-12-02T07:14:42.450Z",
+      "video": {
+        "id": "L-20261201-21",
+        "title": "How Does an Electron Microscope Photograph a Single Atom?",
+        "format": "long",
+        "status": "published",
+        "story": "inside_when_you",
+        "shape": null,
+        "hookStyle": "myth",
+        "hook": "The glass on your phone is made of atoms, and no light microscope on Earth can show you even one of them."
+      }
+    },
+    {
+      "id": "cmx70ial90001l409ahnfxa8t",
+      "kind": "general",
+      "area": null,
+      "text": "Loved this animation. But sometimes still pictures were zoomed in could have been zoomed out a little. Plus some jerk screen moves are still there when explain about it.",
+      "status": "addressed",
+      "response": "auditor handed → improver: Zoom on still pictures and jerky camera moves are how the video looks and moves, the improver's lane (3D kit camera); not a data or code bug. · improver fixed: Jerks: a camera move that started somewhere else a few frames after the last one swung there in 1-2 frames under heavy blur; it now cuts cleanly on its word (3D kit). Zoom: the director's rule now keeps a held 3D shot medium, the whole machine in frame, and a close push only for one word's moment. (44f1256)",
+      "at": "2026-12-03T03:45:43.966Z",
+      "video": {
+        "id": "v-20261203-21",
+        "title": "How the First Elevator Safety Brake Stopped a Fall",
+        "format": "short",
+        "status": "published",
+        "story": "machine_works",
+        "shape": "chain-reaction",
+        "hookStyle": "question",
+        "hook": "This elevator's rope snapped. Why didn't it fall?"
+      }
+    },
+    {
+      "id": "cmx5sai080001jq091bpg2l2r",
+      "kind": "improve",
+      "area": "script",
+      "text": "poor hook and porr script/ story telling could have been much better / enagging / wow factor / animation",
+      "status": "addressed",
+      "response": "auditor handed → improver: The QR code Short's hook, script and animation are the improver's lane, not a data or code bug. · improver fixed: The QR Short asked 'Why does a QR code still read upside down?' and answered it in the very next line, then ended on a release year. Writers now hold the hook's answer to the turn or payoff, and a how-it-works or invention Short whose payoff is a release, launch or patent date now fails the script check (dated_payoff_problems). A stronger first second (the odd thing happening in the viewer's hands) is queued as the next first-second test. (b1d002b)",
+      "at": "2026-12-02T07:07:57.225Z",
+      "video": {
+        "id": "v-20261202-22",
+        "title": "How a Go Board Gave Us the QR Code",
+        "format": "short",
+        "status": "published",
+        "story": "invention_story",
+        "shape": "fix-by-fix",
+        "hookStyle": "secret",
+        "hook": "Why does a QR code still read upside down?"
+      }
+    },
+    {
+      "id": "cmx49lvbq0001lb098mkn0f92",
+      "kind": "improve",
+      "area": "script",
+      "text": "Very bad script to explain such a great topic. Depressed by this video",
+      "status": "addressed",
+      "response": "auditor handed → improver: How a script tells its story is the writer's prompt and the channel's recipe, the improver's lane; no data or code bug behind it. · improver fixed: The DLSS script was a list of steps ('Next… Following those arrows…') with a vague first line and a menu question at the end. Writers now name the product in line 1 from the viewer's own use, say why it matters before how, make every step the fix for the last step's problem, end on the most surprising fact about how it works (15 of 16 pixels are AI-made) and loop back to the viewer, never to 'what next?' (writer.md, checklist). (e92282a) · reviewer partly → improver: I watched the DLSS Short: its first line names neither NVIDIA nor DLSS and asks two questions, line 2 explains before saying why it matters, and the picture is a toy road in a star field; it has no curve yet, so I'll turn it into a lesson on Friday if the numbers show it. Rewriting how scripts like this are written is the improver's part.",
+      "at": "2026-12-01T05:37:08.823Z",
+      "video": {
+        "id": "v-20261201-23",
+        "title": "How NVIDIA's DLSS Fakes Your Frame Rate",
+        "format": "short",
+        "status": "published",
+        "story": "gadget_inside",
+        "shape": "reveal",
+        "hookStyle": "secret",
+        "hook": "That smooth game? So where do all its frames come from?"
+      }
+    },
     {
       "id": "cmx1cejhw0001l509jdu48hm3",
       "kind": "improve",
       "area": "animation",
       "text": "The face animation is very bad could have been better. Plus the overall animation till 20 seconds ka very bad only after it starts explaining the comparison of dots it becomes nice. Before that it looks very bad.",
-      "status": "open",
-      "response": null,
+      "status": "addressed",
+      "response": "auditor handed → improver: The face animation and the first 20 seconds of the Face ID Short are about how the video looks and moves, which is the improver's lane (remotion/src and the director's prompt), not a data or pipeline bug. · improver fixed: The stills showed why: the face was an egg with a cone for a nose and no eyes, the iPhone was seen edge-on from behind, and the notch close-up was grey boxes under square confetti. The 3D kit now has a sculpted head (Bust3D: eyes that blink and look, nose, lips, chin, hair, shoulders) with the dots and depth map landing on its real skin and round dots; the director must use it, show every named thing from the side that says what it is in the first beats and keep what a close-up part belongs to in frame (rule 14), and QA rejects stills that don't. (e819f3e)",
       "at": "2026-11-29T04:32:07.220Z",
       "video": {
         "id": "v-20261129-22",

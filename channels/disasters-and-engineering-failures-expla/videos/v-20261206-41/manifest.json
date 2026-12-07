@@ -1,0 +1,461 @@
+{
+  "id": "v-20261206-41",
+  "createdAt": "2026-12-06T18:46:51.324012+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "Aloha Airlines 243, April 1988: an 18-foot section of a 737's upper fuselage tore away at 24,000 feet along a lap joint whose glue had let go after 89,680 flights, and a passenger had seen a crack in it while boarding (NTSB AAR-89/03)",
+    "category": "aviation",
+    "reach": "global",
+    "feed_id": "2026-12-06-aloha-243-crack-at-boarding",
+    "angle_vs_crowd": "the recent copies retell the miracle landing; ours opens the seam itself: the glue and rivets of a lap joint, each flight pumping the cabin up, the cracks joining rivet to rivet, the checks aimed at a different seam, and ends on the passenger who saw the crack while boarding"
+  },
+  "title": "Aloha Airlines: How Did a Boeing Jet Lose Its Roof?",
+  "description": "An Aloha Airlines jet lost its roof in mid-air. How does a jet's skin just peel away?\nWe rebuild the Boeing's flight from Hilo in April 1988 in 3D from the official findings: the glued and riveted seam, the cracks every flight pushed further, the checks aimed at another seam, and what one passenger saw as she boarded.\nSources: FAA Lessons Learned.\nBased on official investigation reports and published sources. 3D scenes are reconstructions, not actual footage.",
+  "hashtags": [
+    "#Shorts",
+    "#AlohaAirlines",
+    "#Boeing",
+    "#Aviation",
+    "#Engineering"
+  ],
+  "hookStyle": "question",
+  "cta": "Unseen glue, or checks on the wrong seam: which failed first? Comment",
+  "seed": 24388,
+  "style": {
+    "palette": "sky",
+    "genre": "undertow",
+    "key": "G",
+    "bpm": 54,
+    "voice": "bm_lewis",
+    "arms": {
+      "length": "30-50",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "bm_lewis",
+    "base_speed": 1.0,
+    "cast": {
+      "narrator": "bm_lewis",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "How did an Aloha Airlines jet lose its roof?",
+        "start": 0.4,
+        "seconds": 3.15,
+        "window": 3.9,
+        "fill": 0.808
+      },
+      {
+        "scene": "tear",
+        "text": "18 feet of its upper skin tore away, and the cabin sat open to the sky.",
+        "start": 4.2,
+        "seconds": 4.98,
+        "window": 5.63,
+        "fill": 0.885
+      },
+      {
+        "scene": "joint",
+        "text": "Its skin overlapped at seams, held by glue and rivets.",
+        "start": 9.83,
+        "seconds": 3.67,
+        "window": 4.33,
+        "fill": 0.848
+      },
+      {
+        "scene": "glue",
+        "text": "But on this jet, the glue had let go.",
+        "start": 14.17,
+        "seconds": 2.53,
+        "window": 3.17,
+        "fill": 0.798
+      },
+      {
+        "scene": "pump",
+        "text": "It flew 89,680 flights, each one pumping the cabin up like a balloon.",
+        "start": 17.33,
+        "seconds": 5.78,
+        "window": 6.4,
+        "fill": 0.903
+      },
+      {
+        "scene": "crack",
+        "text": "Every pump pushed tiny cracks further, from rivet to rivet.",
+        "start": 23.73,
+        "seconds": 3.73,
+        "window": 4.4,
+        "fill": 0.848
+      },
+      {
+        "scene": "check",
+        "text": "Why did nobody catch it? The required checks looked at a different seam.",
+        "start": 28.13,
+        "seconds": 4.18,
+        "window": 4.87,
+        "fill": 0.858
+      },
+      {
+        "scene": "fail",
+        "text": "At cruise, the cracks joined, and the pressure blew the panel off. 1 flight attendant was lost.",
+        "start": 33.0,
+        "seconds": 6.15,
+        "window": 6.77,
+        "fill": 0.908
+      },
+      {
+        "scene": "stairs",
+        "text": "Before take-off, a passenger saw a crack in that seam as she boarded.",
+        "start": 39.77,
+        "seconds": 4.23,
+        "window": 4.9,
+        "fill": 0.863
+      },
+      {
+        "scene": "loop",
+        "text": "And the jet climbed to cruise.",
+        "start": 44.67,
+        "seconds": 1.67,
+        "window": 2.33,
+        "fill": 0.717
+      }
+    ]
+  },
+  "durationSec": 47,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -18.8,
+    "lufs": -16.6,
+    "music_under_voice_db": 21.9,
+    "sfx_under_voice_db": 12.1
+  },
+  "experiments": {
+    "dd-wide-to-medium": "on"
+  },
+  "heard": {
+    "hookVoice": "bm_lewis",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: the payoff 'stairs' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-check after the shortening: the changed lines in hook, joint, pump, check, fail, stairs and loop add no claims and still match the FAA N73711 page and the NTSB record: glue disbonding at the lap joint, 89,680 cycles, AD 87-21-08 checks only at S-4 against the failure at S-10L, one flight attendant killed, the crack seen at boarding. The hangar now draws the checked seam near the top and the cracked one lower, which is correct. The altitude plate still shows the confirmed 24,000 ft. No new figures, and the disclaimer is unchanged."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 2: the frame-1 problem is fixed. The hook now opens on a medium shot of the 3D jet with the upper seam panel and rivet row amber from 0 s, named by 2 s, with 24,000 on screen. The tear, cracks-join and blow-off are drawn in 3D, the counters land on their words, the passenger payoff loops back into the climb. Layout and craft checks are empty, length 47 s, audio -1.0/-18.8 dB.",
+        "[minor] 9.8-28 s: four flat blueprint beats in a row plus the flat hangar and stairs, so about 40% of the runtime is 3D (lesson 6 asks for half); the seat-tile rows under the diagrams are filler.",
+        "[minor] check beat ~32 s: the green CHECKED label now sits behind the inspector's head (reads CHECK).",
+        "[minor] tear ~9 s: 'cabin open to the sky' is still carried mostly by the OPEN CABIN label; the wide pull-back barely shows the gap. The thumbnail is washed out but now shows the open fuselage under ROOF GONE.",
+        "[minor] the amber on the frame-1 seam is pale; a stronger amber or red would read faster on a phone.",
+        "fingerprint: 1529dcc0f06029cd.bd7a815364bbb2a0"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-06T17:35:47.320353+00:00",
+      "finishedAt": "2026-12-06T17:35:47.320353+00:00",
+      "notes": [
+        "style.bpm must be 52–58 for undertow",
+        "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-06T17:35:49.940947+00:00",
+      "finishedAt": "2026-12-06T17:35:49.940947+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-06T17:37:01.132256+00:00",
+      "finishedAt": "2026-12-06T17:37:01.132256+00:00",
+      "notes": [
+        "beat 'hook'.params.place contains a typed number; use a placeholder: 'high over the Pacific between the Hawaiian islands, the Aloha Boeing 737 cruising above the clouds, the seam along its upper fuselage amber'",
+        "note: the payoff 'stairs' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-06T17:37:07.604607+00:00",
+      "finishedAt": "2026-12-06T17:37:07.604607+00:00",
+      "notes": [
+        "title mentions '243', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}, {fact6}…) or drop it",
+        "title mentions '737', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}, {fact6}…) or drop it",
+        "description mentions '243', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}, {fact6}…) or drop it",
+        "description mentions '737', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}, {fact6}…) or drop it",
+        "description mentions '89', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}, {fact6}…) or drop it",
+        "description mentions '03', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}, {fact6}…) or drop it",
+        "hashtags mentions '243', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}, {fact6}…) or drop it",
+        "hashtags mentions '737', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}, {fact6}…) or drop it",
+        "note: the payoff 'stairs' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-06T17:37:17.002714+00:00",
+      "finishedAt": "2026-12-06T17:37:17.002714+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-06T17:37:17.934016+00:00",
+      "finishedAt": "2026-12-06T17:37:17.934016+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "warning: beat 'pump' runs 10.0 s with 4.0 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "note: the payoff 'stairs' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-06T17:37:26.677611+00:00",
+      "finishedAt": "2026-12-06T17:37:26.677611+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: the payoff 'stairs' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-06T17:38:10.604561+00:00",
+      "finishedAt": "2026-12-06T17:38:10.604561+00:00",
+      "notes": [
+        "All 6 facts confirmed: FAA Lessons Learned N73711 page (WebFetch 403, fetched with curl, page shows them) gives an 18-foot section, 24,000 ft, 89,680 cycles, 35,496 hours, one fatality (a flight attendant), a passenger seeing the S-10L crack while boarding, AD 87-21-08 requiring checks of S-4 L/R only and the failure at S-10L, and disbonding plus multi-site fatigue cracks at the rivet holes. 95 aboard (89 passengers + 6 crew) confirmed on the NTSB DCA88MA054 page by search. The topic's verify items hold, and no 23-minute timing is used. The description ends with the disclaimer. Note: in the check beat the inspected seam is drawn below the unchecked one, but S-4 is nearer the crown than S-10, so the director may swap them."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-06T17:42:38.238481+00:00",
+      "finishedAt": "2026-12-06T17:42:38.238481+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: the payoff 'stairs' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-06T17:43:54.249178+00:00",
+      "finishedAt": "2026-12-06T17:43:54.249178+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: the payoff 'stairs' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-06T17:45:13.678765+00:00",
+      "finishedAt": "2026-12-06T17:45:13.678765+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "the picture shows figures the voice never says (loop {fact4}): say each one where it appears, with what it means (\"he gets {x} now, and {y} waits ten years\"), or take it off the picture; viewers can't follow numbers nobody explains",
+        "note: the payoff 'stairs' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-06T17:45:20.961679+00:00",
+      "finishedAt": "2026-12-06T17:45:20.961679+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: the payoff 'stairs' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-06T17:47:47.853426+00:00",
+      "finishedAt": "2026-12-06T17:47:47.853426+00:00",
+      "notes": [
+        "Re-check after the shortening: the changed lines in hook, joint, pump, check, fail, stairs and loop add no claims and still match the FAA N73711 page and the NTSB record: glue disbonding at the lap joint, 89,680 cycles, AD 87-21-08 checks only at S-4 against the failure at S-10L, one flight attendant killed, the crack seen at boarding. The hangar now draws the checked seam near the top and the cracked one lower, which is correct. The altitude plate still shows the confirmed 24,000 ft. No new figures, and the disclaimer is unchanged."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-06T17:47:40.308148+00:00",
+      "finishedAt": "2026-12-06T17:52:45.237780+00:00",
+      "notes": [
+        "fingerprint: d3389701580f5a08.b33dfb9482c20413",
+        "text 'LAP JOINT · UPPER SKIN' at 16.1 s runs outside the frame",
+        "text 'FUSELAGE FRAME' at 16.1 s is 36.6 px, below the 44 px minimum",
+        "text 'RIVET ROW · UPPER SEAM' at 26.5 s runs outside the frame",
+        "text 'FATIGUE CRACKS' at 26.5 s runs outside the frame",
+        "4 of 11 stills are mostly empty background (at 10 s, 15 s, 20 s, 25 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: the payoff 'stairs' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-06T17:53:29.478483+00:00",
+      "finishedAt": "2026-12-06T17:53:29.491291+00:00",
+      "notes": [
+        "the video's own code: Seam.tsx: 'window.' is not allowed"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-06T17:54:43.327126+00:00",
+      "finishedAt": "2026-12-06T17:59:05.398832+00:00",
+      "notes": [
+        "fingerprint: d3389701580f5a08.37ad2f7d3ff030da",
+        "3 of 11 stills are mostly empty background (at 10 s, 20 s, 25 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: the payoff 'stairs' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:00:48.996200+00:00",
+      "finishedAt": "2026-12-06T18:04:58.399056+00:00",
+      "notes": [
+        "fingerprint: d3389701580f5a08.a99aa1ce6a17ac49",
+        "47 s, sky/undertow (preview only)",
+        "note: the payoff 'stairs' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-06T18:06:34.224345+00:00",
+      "finishedAt": "2026-12-06T18:06:34.224345+00:00",
+      "notes": [
+        "[script] 0:00 first frame repeats lesson 7 (raised 2026-12-05) and breaks the recipe's frame 1: the Aloha jet cruises whole and clean in a wide with nothing wrong on it; the upper skin seam only glows amber from about 2.5 s ('roof'), though hook params.place says the seam is amber from frame 1. Fix in the director's hook beat: the upper seam already amber (rivet row lit) at sec 0, and the first size medium on the upper fuselage rather than a wide, so the danger shows before a word is spoken.",
+        "[minor] 9.8-28 s four flat blueprint beats in a row (joint, glue, pump, crack) plus the flat hangar and stairs: only about 19 of 47 s are 3D (lesson 6 asks for half); the recipe allows the cause on a flat diagram, but the best Short (v-20261127-41) stays in 3D with one insert. The rows of blue seat tiles under each diagram are filler.",
+        "[minor] 10.0 s still: the joint cutaway box is still an empty black rectangle before the panels slide in.",
+        "[minor] tear 9 s / fail 39 s: 'the cabin sat open to the sky' is carried by the OPEN CABIN label; at the wide pull-back the roof gap is barely visible, no seats under open sky. Also the fail beat opens on the same angle and pink panel as the tear beat.",
+        "[minor] check 32 s: the green CHECKED label is pushed against the left edge; stairs beat is flat 2D but carries the '3D reconstruction' tag.",
+        "[minor] thumbnail: a blurred close of an intact pink panel; it promises 'the roof came off' but shows no tear and barely reads as a plane; use the blow-off frame (debris, open roof)."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:07:22.489899+00:00",
+      "finishedAt": "2026-12-06T18:07:22.489899+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: the payoff 'stairs' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:08:28.402416+00:00",
+      "finishedAt": "2026-12-06T18:12:27.077683+00:00",
+      "notes": [
+        "fingerprint: d7e47f9daa2dad1f.c5a53e65727a88ed",
+        "47 s, sky/undertow (preview only)",
+        "note: the payoff 'stairs' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:13:43.826878+00:00",
+      "finishedAt": "2026-12-06T18:17:43.252312+00:00",
+      "notes": [
+        "fingerprint: 1529dcc0f06029cd.bd7a815364bbb2a0",
+        "47 s, sky/undertow (preview only)",
+        "note: the payoff 'stairs' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:18:12.241251+00:00",
+      "finishedAt": "2026-12-06T18:18:12.241251+00:00",
+      "notes": [
+        "Round 2: the frame-1 problem is fixed. The hook now opens on a medium shot of the 3D jet with the upper seam panel and rivet row amber from 0 s, named by 2 s, with 24,000 on screen. The tear, cracks-join and blow-off are drawn in 3D, the counters land on their words, the passenger payoff loops back into the climb. Layout and craft checks are empty, length 47 s, audio -1.0/-18.8 dB.",
+        "[minor] 9.8-28 s: four flat blueprint beats in a row plus the flat hangar and stairs, so about 40% of the runtime is 3D (lesson 6 asks for half); the seat-tile rows under the diagrams are filler.",
+        "[minor] check beat ~32 s: the green CHECKED label now sits behind the inspector's head (reads CHECK).",
+        "[minor] tear ~9 s: 'cabin open to the sky' is still carried mostly by the OPEN CABIN label; the wide pull-back barely shows the gap. The thumbnail is washed out but now shows the open fuselage under ROOF GONE.",
+        "[minor] the amber on the frame-1 seam is pale; a stronger amber or red would read faster on a phone.",
+        "fingerprint: 1529dcc0f06029cd.bd7a815364bbb2a0"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-06T18:19:30.043178+00:00",
+      "finishedAt": "2026-12-06T18:20:31.464550+00:00",
+      "notes": [
+        "the video's own code: it does not type-check: src/videos/v-20261206-42/Rail.tsx(15,75): error TS2307: Cannot find module './ui' or its corresponding type declarations. | src/videos/v-20261206-42/Rail.tsx(189,41): error TS2322: Type '{ frame: number; position: number[]; count: number; rate: number; }' is not assignable to type 'IntrinsicAttributes & SmokeProps'."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:23:33.329804+00:00",
+      "finishedAt": "2026-12-06T18:46:41.786816+00:00",
+      "notes": [
+        "47 s, sky/undertow, peak -1.0 dB, mean -18.8 dB",
+        "note: the payoff 'stairs' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "warning: integrated loudness -16.6 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:46:51.324367+00:00",
+      "finishedAt": "2026-12-06T18:46:51.324367+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261206-41",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261206-41"
+  }
+}

@@ -53,11 +53,11 @@ and checks the params with `renderer/timeline/build.py` `doc_problems`. `DocBeat
 | kind | piece | params |
 |---|---|---|
 | `footage` | `Footage` | `src`, `trim` (s), `rate`, `len` (the clip's s; holds its last frame), `aspect` (4:3 or vertical → blurred pillarbox), `move` push/pull/drift-left/drift-right/rise/fall/still, `amount`, `focus`, `grade`, `grain`, `vignette`, `letterbox`, `blur`, `dim`. Always muted. |
-| `photo` | `PhotoPan` | `src`, `aspect`, `focus` [x,y], `move`, `amount`, `frame` full/polaroid/clipping/torn, `treatment` none/sepia/bw/archive, `caption`, `surface` desk/felt/dark/paper, `landAt`, `tilt`, `pos` |
+| `photo` | `PhotoPan` | `src`, `aspect`, `focus` [x,y], `move`, `amount`, `frame` full/polaroid/clipping/torn, `treatment` none/sepia/bw/archive, `caption`, `surface` desk/felt/dark/paper, `landAt`, `tilt`, `pos`, `fit` (full frame: `contain` shows a landscape photo whole in a Short, on a blurred copy of itself; `focus` crops around `focus` instead of the centre) |
 | `document` | `DocumentProp` | `src` + `box` [x,y,w,h], or `lines` + `header` {form, company, title} + `hi` + `phrase`; `pushAt`, `markAt`, `underAt`, `quote`, `quoteAt`, `source` {form, text, date}, `stamp`, `tilt`, `push`, `surface` |
 | `headline` | `Headline` | `items` [{outlet, date, title, deck?, style paper/web, hi?}], `on` [events], `markAt`, `plate` (false over footage) |
 | `chart` | `DocChart` | `type` line/bar, `values`, `labels`, `title`, `sub`, `figure`, `figLabel`, `figs`, `icons`, `hiBar`, `tone` rise/fall/neutral, `zero`, `marks` [{i, label, at?}], `drawAt`, `drawLen`, `countAt`, `plate` (false: a dark veil over the layer under it instead of the charcoal backdrop) |
-| `timeline` | `Timeline` | `marks` [{year, label, at, src?}] |
+| `timeline` | `Timeline` | `marks` [{year, label, at, src?}], `y` (the track's height 0..1; e.g. 0.36 in a Short keeps the labels off the captions) |
 | `split` | `Split` | `left`/`right` {name, src, fit cover/contain, figure, sub, color}, `leftAt`, `rightAt`, `countAt`, `win`, `winAt` |
 | `map` | `DocMap` | `fit` [countries] or `center` [lon,lat] + `scale`, `hi` [countries], `pins` [{lonlat, label, on}] |
 | `chapter` | `ChapterCard` | `n`, `title`, `kicker`, `style` serif/caps/tape, `plate`, `titleAt` |
@@ -65,7 +65,7 @@ and checks the params with `renderer/timeline/build.py` `doc_problems`. `DocBeat
 | `products` | `ProductStage` | `mode` stage/pallet/wall, `items` [{src (transparent PNG), aspect, label, at}], `backdrop` charcoal/paper; pallet/wall: `count` (a `params.fig` key; at most 240 units drawn, the full figure lands after), `countLabel`, `fillAt`, `fillLen` |
 
 | `montage` | `Montage` | `items` [{src, focus, caption, at}] (at least 3, each a different picture), `mode` punch (hook: a zoom punch + flash per picture) / stack (prints thrown onto a desk) / grid (an evidence wall), `every` (frames), `grade` |
-| `logo` | `LogoSticker` | a company's transparent logo PNG on an off-white die-cut plate over the layer under it (dark logos stay readable): `src`, `aspect`, `pos` [x,y], `size` (plate width share, default 0.62), `tilt`; drops in on `at`. Only to identify the company the line is about. |
+| `logo` | `LogoSticker` | a company's transparent logo PNG on an off-white die-cut plate over the layer under it (dark logos stay readable): `src`, `aspect`, `pos` [x,y], `size` (plate width share, default 0.62), `tilt`, `plate` (false: no plate, the cut-out itself with a white die-cut edge, for a product cut-out from `generator.media cutout`); drops in on `at`. Only to identify the company the line is about. |
 | `depth` | `Depth` | 2.5D: `src` (the photo, greyed and blurred behind), `cut` (its cut-out PNG from `python -m generator.media cutout`, in front), `title` + `sub` between the layers on `titleAt`, `side`, `tone`, `bgTreatment` bw/archive/none, `particles` |
 
 Overlays: `lowerThird` {name, role}, `source` {form?, text, date?, pos}, `label` {text, sub, tone white/red},

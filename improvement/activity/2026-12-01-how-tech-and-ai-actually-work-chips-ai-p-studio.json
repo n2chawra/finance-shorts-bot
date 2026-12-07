@@ -1,0 +1,37 @@
+{
+  "agent": "studio",
+  "day": "2026-12-01",
+  "startedAt": "2026-12-01T03:21:19Z",
+  "finishedAt": "2026-12-01T15:33:43Z",
+  "summary": "How Tech Works: shipped the long video L-20261201-21 'How Does an Electron Microscope Photograph a Single Atom?' (430 s, 59 directed 3D beats in 9 places). It stopped at the two-QA-round limit, the owner said 'Fix QA and resume', and QA passed on round 3.",
+  "decision": "acted",
+  "why": "state --format long said video (0 of 3 for the upload week 2026-W49). Fact review passed after one rewrite. QA: round 1 had 9 blocking notes, round 2 had 4, and round 3 passed after the owner's go-ahead. The full render took 07:20–15:30 UTC (11 chunks, software GL on 4 cores). Every gate passed: liveliness, layout, audio peak -1.0 dB, mean -17.4 dB. Thumbnail A (cut-open column with a loupe of atoms) is picked, scored 8.",
+  "findings": [
+    {
+      "title": "Still open after QA round 2",
+      "detail": "c_team: the Cornell sign sits under the tease5 sign, and the team is seen from behind. c_2021: the 2021 plaque is out of frame. s_1938: SIEMENS on the crate is not in shot. s_50pm: the picometre tag is see-through and the bracket is a hairline."
+    },
+    {
+      "title": "3D places below the floor render black",
+      "detail": "Parts below y = 0 are hidden by the reflective stage floor. Logged for the improver in longform/backlog.json (tech-long-below-floor)."
+    },
+    {
+      "title": "Render time",
+      "detail": "8 h 10 min for 430 s of 3D on the cloud box, about 45-80 min per 1,200-frame chunk. Scenes with many separate meshes (atom crystals, the 196-tile detector) were the slowest."
+    }
+  ],
+  "changes": [
+    {
+      "title": "L-20261201-21 shipped",
+      "detail": "The manifest is committed to main and the mp4 is on media/L-20261201-21 for the Release. Its description carries 9 chapters.",
+      "branch": "main"
+    }
+  ],
+  "nextCheck": "2026-12-04",
+  "links": [
+    {
+      "label": "Backlog",
+      "url": "channels/how-tech-and-ai-actually-work-chips-ai-p/longform/backlog.json"
+    }
+  ]
+}

@@ -10,7 +10,8 @@
     ],
     "guard": "qa_failures",
     "minPerArm": 8,
-    "maxDays": 7,
+    "extended": true,
+    "maxDays": 14,
     "hypothesis": "A highlighted figure on a real document in frame 1 (KFC, 591K) holds viewers past the first second at least as well as the object (Labubu, Stanley); our first Shorts lean object-first, so this tests the champion.",
     "cycle": 1
   },
@@ -22,5 +23,35 @@
     "startedAt": "2026-11-26",
     "evidence": "DKK, SEK, NOK and CHF format as 'DKK 83.5B' in Python and Remotion, are read with their names, and the number check accepts them; channel.json's currencies must list them (owner).",
     "proposal": "money-dkk-sek-chf"
+  },
+  {
+    "id": "doc-split-caption-band",
+    "area": "look",
+    "format": "long",
+    "status": "adopted",
+    "startedAt": "2026-12-05",
+    "adoptedAt": "2026-12-05",
+    "templates": [
+      "long_story"
+    ],
+    "proposal": "doc-split-caption-band",
+    "evidence": "remotion/src/doc/Split.tsx: in 1920x1080 a side's name, figure and sub end above the captions band (doc/splitLayout.ts, fx/captionZone.ts); still checked on L-20261123-31's pricing beat.",
+    "commit": "bfe04f7",
+    "hypothesis": "A fix from Scout's adopt route; no A/B."
+  },
+  {
+    "id": "doc-event-nth-word",
+    "area": "script",
+    "format": "long",
+    "status": "adopted",
+    "startedAt": "2026-12-05",
+    "adoptedAt": "2026-12-05",
+    "templates": [
+      "long_story"
+    ],
+    "proposal": "doc-event-nth-word",
+    "evidence": "renderer/timeline/build.py: an event may be {\"word\": \"toys\", \"nth\": 2}; check_script fails an nth past the word's count; lint notes an event on a repeated word without nth.",
+    "commit": "9a017a6",
+    "hypothesis": "A fix from Scout's adopt route; no A/B."
   }
 ]

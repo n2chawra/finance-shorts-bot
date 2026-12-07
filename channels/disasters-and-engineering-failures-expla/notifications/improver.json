@@ -8,11 +8,18 @@
       "fix": "Only if you want the toll in titles: 1. Open channels/disasters-and-engineering-failures-expla/prompts/recipe.md. 2. Under 'Titles and thumbnails', change 'No death toll, no \"horror\"' to 'The toll may lead when it names the event (\"15 Dead in One Night: The Texas City Refinery Explosion\"); no \"horror\"'. Otherwise nothing to do."
     },
     {
-      "key": "one-short-a-day-loop",
+      "key": "research-breakout-core-share",
       "severity": "info",
-      "title": "At 1 Short a day the weekly loop can't reach a verdict",
-      "detail": "A test needs 8 Shorts a side (16 Shorts) within 7 days, extended once to 14; at 1 Short a day it ends with 7 a side and no verdict. No Shorts with 48 h data yet either, so no test is started.",
-      "fix": "1. Dashboard → Channels → Disaster Desk → Settings. 2. Set Shorts a day to 2 when the usage allows (61% of the daily usage now, so maybe not yet). Or leave it and the loop waits."
+      "title": "Disaster Desk research drops breakout stories on nights with no core topic",
+      "detail": "agents/research.md section 2b says a breakout is re-sourced, never dropped, but also that two thirds of the topics added each night are core. On nights with no confirmed core reference (28 and 29 Nov) research added nothing, and breakouts like Fatal Chain's Amtrak 501 (18.2K views on 693 subscribers) stayed in the report only. No agent may edit agents/research.md.",
+      "fix": "1. Open agents/research.md, section 2b. 2. Change the core share to be counted over the last 7 nights' additions instead of one night, or let a breakout in the channel's own niche (3x+ its channel's subscribers) count outside the share. 3. Commit to main."
+    },
+    {
+      "key": "cycle-1",
+      "severity": "info",
+      "title": "Disaster Desk cycle 1 (stakes-first hook) reverted by the QA guard; cycle 2 tests wide shots",
+      "detail": "Cycle 1 tested a first sentence that pairs the small cause with its scale against the question-first hook. No Short was measured on either side yet (0 vs 0 with two days of data), but 3 of 5 attempts on the test side failed (2 QA failures on payoff pictures, 1 crowded topic) against 0 of 6 on the champion side, so the evaluator's guard reverted it. Those failures weren't about the hook, so the idea is back on the list as dd-stakes-first-hook-2. Starting tonight, cycle 2 (look): wide shots cut to a medium shot on the failing part within 1.5 s, because the auditor's picture tally found a wide shot with no figure costs 16.8 points of viewers a drop, the worst picture kind. Stayed to watch: 55% over the last 14 days (47.5% before).",
+      "fix": "Nothing to do; this is the weekly digest."
     }
   ]
 }

@@ -57,3 +57,21 @@ describe("direct (word-timed camera)", () => {
     expect(() => direct(ev, [{ at: "nope", move: "cut", pos: [0, 0, 0], look: [0, 0, 1] }])).toThrow(/nope/);
   });
 });
+
+describe("direct: no jerk into a move that starts elsewhere", () => {
+  const ev = { up: 35, round: 100 };
+  const keys = direct(ev, [
+    { at: 0, move: "push", look: [0, 0, 0], dir: [0, 0, 1], from: 10, to: 6, dur: 30 },
+    { at: "up", move: "crane", look: [0, 1, 0], base: [4, 0, 4], from: 1, to: 5, dur: 30 },
+    { at: "round", move: "orbit", center: [0, 0, 0], radius: 6, height: 2, from: 0, to: 1, dur: 30 },
+  ]);
+  it("cuts to a crane that starts a few frames after the last move ends", () => {
+    expect(cameraPose(keys, 33).pos).toEqual([0, 0, 6]);           // holds, no swing across the gap
+    expect(keys.find((k) => k.f === 35)!.cut).toBe(true);           // no motion blur on the jump
+    expect(cameraPose(keys, 36).pos[0]).toBeCloseTo(4);
+  });
+  it("keeps the glide when there is time to travel", () => {
+    const orbitStart = keys.find((k) => k.f === 100)!;
+    expect(orbitStart.cut).toBeFalsy();
+  });
+});

@@ -64,3 +64,12 @@ export function addStudy(s: StudyCreate): Study | { error: string } {
   studies.unshift(row);
   return row;
 }
+
+export function retryStudy(id: string): Study | { error: string } {
+  studies ??= seed();
+  const s = studies.find((x) => x.id === id);
+  if (!s) return { error: "That study wasn't found" };
+  if (s.status !== "failed" && s.status !== "done") return { error: "Only a done or failed study can be studied again" };
+  Object.assign(s, s.status === "failed" ? { status: "queued", error: null, report: null, doneAt: null } : { status: "queued", error: null });
+  return s;
+}

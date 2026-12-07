@@ -1,0 +1,178 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-02T17:01:47.013644+00:00",
+    "finishedAt": "2026-12-02T17:01:47.013644+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-02T17:02:46.265285+00:00",
+    "finishedAt": "2026-12-02T17:02:46.265285+00:00",
+    "notes": [
+      "facts[0].source must be 'FERC Independent Forensic Team final report' as in the feed, or its start cut at a word or before '(' (e.g. 'FERC Independent Forensic Team final report')",
+      "facts[1].source must be 'FERC Independent Forensic Team final report' as in the feed, or its start cut at a word or before '(' (e.g. 'FERC Independent Forensic Team final report')",
+      "facts[2].source must be 'FERC Independent Forensic Team final report' as in the feed, or its start cut at a word or before '(' (e.g. 'FERC Independent Forensic Team final report')",
+      "facts[3].source must be 'FERC Independent Forensic Team final report' as in the feed, or its start cut at a word or before '(' (e.g. 'FERC Independent Forensic Team final report')",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-02T17:02:49.179395+00:00",
+    "finishedAt": "2026-12-02T17:02:49.179395+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-02T17:03:44.359714+00:00",
+    "finishedAt": "2026-12-02T17:03:44.359714+00:00",
+    "notes": [
+      "hook ('Edenville Dam didn't crack.'), its NO CRACKS moment, the loop ('Because this dam never cracked.') and the title 'Edenville Dam Didn't Crack' contradict the FERC IFT final report (May 2022), p.42: 'Cracks occurred in the settled section of the crest before the failure' (moderate confidence; photos show a longitudinal crack, eyewitnesses report cracks), and S.4.1.2 says cracks after the crest subsidence may have helped spread the liquefaction. Reframe on what the report is confident of, e.g. 'Edenville Dam didn't overtop. Its sand turned to liquid.' (IFT: 'confident that the embankment did not overtop'), and change title, thumbnail angle and loop to match.",
+      "All four facts confirmed on the cited PDF (damfailures.org IR_IFT-Final_Edenville.pdf, opened): 5.5 ft above normal and previous pool of record about 2.5 ft (Summary S-3), downstream section failed in less than 10 seconds (S-3), five-member IFT (S-1). Loose sands from 1920s construction, static liquefaction of saturated loose sands in the downstream section, Sanford overtopped after Edenville (S-4/S-5) all confirmed; no blame, owner not named; disclaimer present. Minor: the breach beat sits before 'less than 10 seconds', which applies to the downstream section only (the upstream remnant stood another 10-20 s)."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-02T17:04:12.290926+00:00",
+    "finishedAt": "2026-12-02T17:04:12.290926+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-02T17:04:13.142430+00:00",
+    "finishedAt": "2026-12-02T17:04:13.142430+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-02T17:04:24.993799+00:00",
+    "finishedAt": "2026-12-02T17:04:24.993799+00:00",
+    "notes": [
+      "Re-check after rewrite: hook/title/loop now say the dam didn't overflow (NOT OVER THE TOP), matching the FERC IFT final report (May 2022) S-4: 'confident that the embankment did not overtop', no water across the crest; payoff ties 'less than 10 seconds' to the slope (S-3: downstream section). 5.5 ft, 2.5 ft record, <10 s, five-member team confirmed on the cited PDF; loose 1920s sands, static liquefaction, Sanford overtopped after Edenville confirmed; no blame, disclaimer present. Notes: openings.json and plan shape.beats still carry the old 'didn't crack' wording (internal only); story id promo_why_it_failed though the channel dropped promo-only."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-02T17:06:47.976274+00:00",
+    "finishedAt": "2026-12-02T17:09:45.657826+00:00",
+    "notes": [
+      "fingerprint: 4329793e665e9ff0.0d1066f64a223d98",
+      "the hook runs 5.1 s; keep it to 4 s or less",
+      "note: 25 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video rLuZuUwCyRA is one: {\"id\": \"rLuZuUwCyRA\", \"views\": 3114062, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-02T17:11:04.836171+00:00",
+    "finishedAt": "2026-12-02T17:11:04.836171+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-02T17:11:58.679724+00:00",
+    "finishedAt": "2026-12-02T17:11:58.679724+00:00",
+    "notes": [
+      "Re-check after hook/loop shortening: hook 'Edenville Dam's sand turned to liquid.' matches the FERC IFT final report (May 2022) S-4 (static liquefaction of saturated loose sands); loop 'The water never even went over the top.' and title 'Didn't Overflow' match S-4 ('confident that the embankment did not overtop'), and the loop delivers the title's claim. Facts unchanged and confirmed on the cited PDF (5.5 ft, 2.5 ft record, <10 s for the downstream section, five-member team); disclaimer present. Notes: openings.json and plan shape.beats still carry the old 'didn't crack' wording (internal); story id promo_why_it_failed though promo-only was dropped."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-02T17:11:52.711147+00:00",
+    "finishedAt": "2026-12-02T17:14:38.160376+00:00",
+    "notes": [
+      "fingerprint: 6cad3e8cadeb45c9.26eda64386b5c1c9",
+      "42 s, forest/brace (preview only)",
+      "note: 25 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video rLuZuUwCyRA is one: {\"id\": \"rLuZuUwCyRA\", \"views\": 3114062, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-02T17:17:21.394690+00:00",
+    "finishedAt": "2026-12-02T17:17:21.394690+00:00",
+    "notes": [
+      "[script] 0:32.6-0:35 payoff beat (remotion/src/videos/v-20261202-43/Dam.tsx, mode payoff): on 'Then the flood broke Sanford Dam downstream' the camera's VALLEY framing puts Sanford Dam and its SANFORD DAM label (Label3D at [44,1.4,...]) directly behind the 'SLOPE GONE · UNDER 10 SEC' Readout (x=60,y=330); stills f01000/f01020 show only '...RD DAM' peeking out from under the plate and a grey sliver of dam, then an empty brown valley. Text over text, and the picture never shows the line's subject being broken. Fix: retire or shrink the SECONDS plate before 'flood' (or move it), and frame Sanford Dam big and clear of the plate with the flood visibly pouring over/through it on 'broke'.",
+      "[minor] 0:12-0:22 the sand + pressure diagrams run ~10 s back to back (lesson 6 asks for 3-6 s inserts); consider cutting back to the 3D slope between them",
+      "[minor] 0:15 'LOOS' label still typing a beat after 'loose' is spoken; 0:21 'NOT TOUC' likewise",
+      "[minor] grass on the 3D slope reads as flat green slabs and the mud as brown discs; flatter and emptier than v-20261127-41's lit refinery",
+      "[minor] craft note: 25 s without a close shot"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-02T17:19:21.474117+00:00",
+    "finishedAt": "2026-12-02T17:22:02.762685+00:00",
+    "notes": [
+      "fingerprint: db99c9456104be36.03040219f64824f9",
+      "42 s, forest/brace (preview only)",
+      "note: 25 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video rLuZuUwCyRA is one: {\"id\": \"rLuZuUwCyRA\", \"views\": 3114062, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-02T17:23:19.799569+00:00",
+    "finishedAt": "2026-12-02T17:23:19.799569+00:00",
+    "notes": [
+      "Round 2: payoff fixed. The 10 SEC plate fades before 'flood'. On 'Sanford' (0:32.6-0:34.5) Sanford Dam sits big in frame with its SANFORD DAM label clear of any plate, and on 'downstream' a gap opens and the flood pours through. The rest is unchanged: layout clean, the figures land on their words, the loop runs back to the start.",
+      "[minor] 0:32.3 on 'broke': the high pull-out shows a near-empty valley (a brown strip on green) for about a second; the flood reads as a flat brown plane rather than moving water",
+      "[minor] 0:12-0:22 the sand + pressure diagrams run ~10 s back to back (lesson 6 asks for 3-6 s inserts)",
+      "[minor] 0:15 'LOOS' and 0:21 'NOT TOUC' labels still typing just after their word",
+      "[minor] slope grass reads as flat green slabs and mud as brown discs; flatter than v-20261127-41's lit refinery",
+      "fingerprint: db99c9456104be36.03040219f64824f9"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-02T17:23:29.147762+00:00",
+    "finishedAt": "2026-12-02T18:07:54.077954+00:00",
+    "notes": [
+      "42 s, forest/brace, peak -1.0 dB, mean -18.4 dB",
+      "note: 25 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video rLuZuUwCyRA is one: {\"id\": \"rLuZuUwCyRA\", \"views\": 3114062, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-02T18:12:55.315731+00:00",
+    "finishedAt": "2026-12-02T18:12:55.315731+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

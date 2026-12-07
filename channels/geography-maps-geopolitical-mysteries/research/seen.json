@@ -1,7 +1,7 @@
 {
   "claudeCode": {
-    "latest": "2.1.332",
-    "checked": "2026-11-29",
+    "latest": "2.1.337",
+    "checked": "2026-12-07",
     "notes": [
       "2.1.325: scheduled tasks ask before running a skill that declares allowed-tools or hooks unless Skill(name) is in permissions.allow",
       "2.1.328: auto mode on more cloud platforms; mcp_tool hooks can block on a failed call. Nothing for the pipeline.",
@@ -12,7 +12,15 @@
       "2.1.332: skills from MCP servers (beta), a PreSkillShellCommand hook, compaction fixes for long turns (helps long video runs that hit the context limit), model-fallback fixes on Bedrock/Vertex/Foundry. Nothing to change in the pipeline.",
       "2026-11-27: 2.1.332 still the newest. Nothing to change in the pipeline.",
       "2026-11-28: 2.1.332 still the newest. Nothing to change in the pipeline.",
-      "2026-11-29: 2.1.332 still the newest. Nothing to change in the pipeline."
+      "2026-11-29: 2.1.332 still the newest. Nothing to change in the pipeline.",
+      "2026-11-30: 2.1.332 still the newest. Nothing to change in the pipeline.",
+      "2026-12-01: 2.1.332 still the newest. Nothing to change in the pipeline.",
+      "2.1.333: /code-review follows REVIEW.md, stop one agent of a workflow, many mod APIs. Nothing for the pipeline.",
+      "2.1.334: /model search, folder-level REVIEW.md, gateway pricing keys. Nothing for the pipeline.",
+      "2.1.335: cloud sessions load plugins and mods from a repo's .claude/skills (a hook reaching out with ../ fails there; our 4 skills have no hooks); /claude-api harness-audit; Interrupt hook event. Nothing to change.",
+      "2.1.336: Admin Console hooks/status line for enterprise orgs, BASH_DEFAULT_BACKGROUND_TIMEOUT_MS, a subagent retry-watchdog limit, fixes. Nothing for the pipeline.",
+      "2.1.337: 'Run in background' for skills in cloud/Remote Control sessions, /plugin install <git address>, mod UI additions, fixes. Nothing for the pipeline.",
+      "2026-12-07: still 2.1.337, no new release. Nothing for the pipeline."
     ]
   },
   "sources": {
@@ -33,7 +41,17 @@
     "youtube-watch-pages": "curl returned a 3 KB stub with no description or length, seen 2026-11-28",
     "ypp-2027-thresholds": "From 1 Feb 2027 new YPP applicants need 8,000 watch hours in 12 months or 20M Shorts views in 90 days (TechRepublic, Metricool, NewscastStudio, Nation Thailand), seen 2026-11-28",
     "youtube-channel-shorts-curl": "youtube.com/@<handle>/shorts fetched with curl lists ~11-48 Shorts with views in accessibilityText; /shorts/<id> pages give playabilityStatus (removed videos say 'Video unavailable'), seen 2026-11-29",
-    "geoforia-removed": "Geoforia (@GeoWorld21-z2c, 2.85K subs): both breakout Shorts (Hr2VmGT-odc, HRoQEKENJLg) unavailable and Shorts tab empty, seen 2026-11-29"
+    "geoforia-removed": "Geoforia (@GeoWorld21-z2c, 2.85K subs): both breakout Shorts (Hr2VmGT-odc, HRoQEKENJLg) unavailable and Shorts tab empty, seen 2026-11-29",
+    "yt-oct-2026-repost-reach": "YouTube cut reach of reposted/re-uploaded Shorts in Oct 2026 (Creator Insider, 1 Oct; Android Headlines, Digital Trends). Our Shorts are all original renders: no effect. Seen 2026-12-05",
+    "statcan-table-cloudflare": "www150.statcan.gc.ca data tables (tv.action) return a Cloudflare browser check to curl and 403 to WebFetch; The Daily pages are found by search. Seen 2026-12-05",
+    "iffy-atlas": "Iffy Atlas (6.95K subs): 49 Shorts; famous-power merges and collapses; Russia collapse 2.7M, Russia+China 1.8M; plain what-if titles median 340K vs twist titles 157K. Torn down 2026-12-06",
+    "meridian-anatomy": "Meridian Anatomy (47K subs): one fiction template ('What If <country> Took Over the World in 1000 years?') ~40 times, 15-20 s, 60K-475K. Not usable. Seen 2026-12-06",
+    "factbook-archive-empty": "cia.gov Factbook archive country pages (2023) now load an empty shell with no figures to curl and WebFetch. Seen 2026-12-06",
+    "rosstat-2026-missing": "Rosstat has not published Russia's population for 1 Jan 2026 (search 2026-12-06)",
+    "youtube-watch-bot-wall-2026-12-07": "YouTube watch and shorts pages answer 'Sign in to confirm you're not a bot' to curl; search result pages still read. Seen 2026-12-07",
+    "gsi-curl-blocked": "gsi.go.jp refuses curl; WebFetch saves the PDF and pdftotext reads it. Seen 2026-12-07",
+    "monaco-britannica-blocked": "gouv.mc timed out and britannica.com answered 403 to WebFetch; the Indonesia/Monaco same-flag topic waits for sourced figures. Seen 2026-12-07",
+    "wikimedia-pageviews": "Wikimedia pageviews API returned no JSON again (2026-12-07); topics carry fame without fame_views"
   },
   "references": [
     "oTTBp0g4eXw",
@@ -65,7 +83,17 @@
     "https://youtube.com/shorts/AChdfTeQvJY",
     "https://youtube.com/shorts/YG0l6YpX-6w",
     "https://youtube.com/shorts/FiEDeA-8GYs",
-    "https://youtube.com/shorts/ihzovq3kRZ8"
+    "https://youtube.com/shorts/ihzovq3kRZ8",
+    "https://youtube.com/shorts/CY8CKqsncVc",
+    "https://youtube.com/shorts/OaUhoDqUbb8",
+    "https://youtube.com/shorts/YpETW9YvDYM",
+    "https://youtube.com/shorts/sD1KfYiT5ZQ",
+    "https://youtube.com/shorts/axHQYagb8dA",
+    "https://youtube.com/shorts/Gqlm9ijFCuw",
+    "https://youtube.com/shorts/Mot4sYNoAdc",
+    "https://youtube.com/shorts/pc8joI25hDE",
+    "https://youtube.com/shorts/iqvknq8qHKE",
+    "https://youtube.com/shorts/6mT1eboas2U"
   ],
   "teardowns": {
     "2026-11-22": [
@@ -75,6 +103,10 @@
     "2026-11-29": [
       "Geoberry",
       "60SecondClub"
+    ],
+    "2026-12-06": [
+      "Iffy Atlas",
+      "Meridian Anatomy"
     ]
   }
 }

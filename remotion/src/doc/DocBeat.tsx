@@ -72,7 +72,7 @@ const Layer: React.FC<{ c: Ctx; l: Any }> = ({ c, l }) => {
     case "photo":
       return <PhotoPan src={s(l.src)} t={t} end={end} w={w} h={h} aspect={n(l.aspect, 1.5)} focus={pair(l.focus, [0.5, 0.4])} move={isMove(l.move) ? l.move : "push"}
         amount={n(l.amount, 0.12)} frame={s(l.frame, "full") as PhotoFrame} treatment={s(l.treatment, "none") as Treatment} grade={isGrade(l.grade) ? l.grade : "doc"}
-        caption={typeof l.caption === "string" ? l.caption : undefined} surface={s(l.surface, "desk") as Surface} inAt={ev(l.landAt, 0)} tilt={n(l.tilt, -3)} pos={pair(l.pos, [0.5, 0.5])} />;
+        caption={typeof l.caption === "string" ? l.caption : undefined} surface={s(l.surface, "desk") as Surface} inAt={ev(l.landAt, 0)} tilt={n(l.tilt, -3)} pos={pair(l.pos, [0.5, 0.5])} fit={l.fit === "contain" || l.fit === "focus" ? l.fit : "cover"} />;
     case "document":
       return <DocumentProp t={t} end={end} w={w} h={h} src={typeof l.src === "string" ? l.src : undefined} aspect={typeof l.aspect === "number" ? l.aspect : undefined}
         box={Array.isArray(l.box) && l.box.length === 4 ? (nums(l.box) as [number, number, number, number]) : undefined}
@@ -102,7 +102,7 @@ const Layer: React.FC<{ c: Ctx; l: Any }> = ({ c, l }) => {
         drawAt={ev(l.drawAt, 6)} drawLen={n(l.drawLen, 40)} figAt={l.figure ? ev(l.countAt, 46) : undefined} plate={l.plate !== false} t={t} end={end} w={w} h={h} />;
     case "timeline":
       return <Timeline marks={list(l.marks).map((mk, i) => ({ year: typeof mk.year === "number" ? mk.year : s(mk.year), label: s(mk.label), at: ev(mk.at, 6 + i * 30),
-        src: typeof mk.src === "string" ? mk.src : undefined } as YearMark))} t={t} end={end} w={w} h={h} />;
+        src: typeof mk.src === "string" ? mk.src : undefined } as YearMark))} t={t} end={end} w={w} h={h} y={typeof l.y === "number" ? l.y : undefined} />;
     case "split": {
       const side = (v: unknown): Side => {
         const o = (v && typeof v === "object" ? v : {}) as Any;
@@ -137,7 +137,7 @@ const Layer: React.FC<{ c: Ctx; l: Any }> = ({ c, l }) => {
         grade={isGrade(l.grade) ? l.grade : "doc"} focus={Array.isArray(l.focus) ? pair(l.focus, [0.5, 0.45]) : undefined} side={l.side === "right" ? "right" : "left"}
         particles={l.particles === true} t={t} end={end} w={w} h={h} />;
     case "logo":
-      return <LogoSticker src={s(l.src)} aspect={n(l.aspect, 3)} pos={pair(l.pos, [0.5, 0.3])} size={n(l.size, 0.62)} tilt={n(l.tilt, -4)} t={t} end={end} w={w} h={h} />;
+      return <LogoSticker src={s(l.src)} aspect={n(l.aspect, 3)} pos={pair(l.pos, [0.5, 0.3])} size={n(l.size, 0.62)} tilt={n(l.tilt, -4)} plate={l.plate !== false} t={t} end={end} w={w} h={h} />;
     default:
       return isFigureKind(l.kind) ? <FigureLayer l={l} fig={fig} t={t} end={end} w={w} h={h} ev={ev} /> : null;
   }

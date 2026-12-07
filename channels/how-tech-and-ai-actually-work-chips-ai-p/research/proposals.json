@@ -87,6 +87,107 @@
    "route": "experiment",
    "priority": "high",
    "reason": "The owner asked for it on both formats (note cmwz7z7mz), so it is a fix, not a test: director.md rule 13, lint and QA, 3D kit Operation3D/GearTrain (2026-11-28)."
+  },
+  {
+   "id": "tech-end-on-the-picture",
+   "date": "2026-11-30",
+   "area": "ending",
+   "title": "End on a short line that names the opening picture, no spoken question",
+   "change": "Weekly-loop challenger in cycle/backlog.json (look, heldAfterHook): the last spoken line at most 8 words, a statement naming the opening picture as the camera returns to it; no question, CTA, viewer address or new figure in the last 5 s; the CTA moves to the description and pinned comment.",
+   "evidence": [
+    "channels/how-tech-and-ai-actually-work-chips-ai-p/metrics/analytics.json (drops: Airbus -19.1 at 54.9 s, cable -11.1 at 57.1 s, Hoover -10.7 at 59.1 s, NV1 -8.4 at 56.9 s; Crossrail end hold 70.6% with no end drop)"
+   ],
+   "expectedEffect": "End hold up 10+ points on the test side, more loops into the first frame",
+   "confidence": "medium",
+   "effort": "S",
+   "risk": "Fewer comments without the spoken pick-one question; the comment count is not what the loop judges",
+   "metric": "avgViewPct",
+   "status": "testing",
+   "route": "experiment",
+   "priority": "normal",
+   "note1201": "2026-12-01 improver: already on cycle/backlog.json as a challenger; it runs when its kind comes up (tech-title-how-it-works is running)."
+  },
+  {
+   "id": "tech-credit-author-doubled",
+   "date": "2026-12-03",
+   "area": "pipeline",
+   "title": "Photo credit prints the author twice ('Unknown authorUnknown author')",
+   "change": "In generator/images.py _entry(), Commons' Artist field can hold the same text twice in nested HTML (e.g. a 'Unknown author' span inside a link with the same text), and _text() joins them. Collapse an exact doubled string (s[:len(s)//2]==s[len(s)//2:] when len is even) or take the first text node, then fix the existing credits.json entry for 'File:Michael Faraday sitting crop.jpg'. Add a test with that Artist HTML.",
+   "evidence": [
+    "channels/how-tech-and-ai-actually-work-chips-ai-p/videos/v-20261130-22/manifest.json (description: 'Photo: Unknown authorUnknown author, Public domain, via Wikimedia Commons')",
+    "generator/images.py:85"
+   ],
+   "expectedEffect": "Correct photo credits in every description (a licence requirement for CC BY files).",
+   "confidence": "high",
+   "effort": "S",
+   "risk": "none",
+   "metric": "qa_failures",
+   "status": "adopted",
+   "route": "adopt",
+   "priority": "normal",
+   "note": "2026-12-03 improver f5e7268: credited once at fetch and in every credit line (the old credits.json entry is fixed on read)"
+  },
+  {
+   "id": "tech-sources-line-date",
+   "date": "2026-12-03",
+   "area": "pipeline",
+   "title": "Description 'Sources: X (Mon YYYY)' shows the event's date, not the source's",
+   "change": "The planner writes the description's Sources line by hand and takes the month from a fact's as_of, which for a fixed historical fact is the event: v-20261130-22 says 'Sources: US Energy Information Administration (Sep 1831)', v-20261128-21 'IEEE ... (Jan 1995)'. Build the line in code at ship (or in check-plan) from script.facts: source names, and a month only from facts that are not `fixed`; for all-fixed facts no date. Also stop the planner typing photo credits in the description (v-20261202-22 has 'Photo: Masahiro Hara (Wikimedia Commons)' next to the proper credit line that with_credits adds). generator/prompts/planner.md is the place, plus a check-plan rule if cheap.",
+   "evidence": [
+    "channels/how-tech-and-ai-actually-work-chips-ai-p/videos/v-20261130-22/plan.json",
+    "channels/how-tech-and-ai-actually-work-chips-ai-p/videos/v-20261202-22/manifest.json"
+   ],
+   "expectedEffect": "No description that dates a US agency page to 1831; one correct credit line per photo. Expert viewers read descriptions.",
+   "confidence": "high",
+   "effort": "S",
+   "risk": "low",
+   "metric": "qa_failures",
+   "status": "adopted",
+   "route": "adopt",
+   "priority": "normal",
+   "resolution": "Ship rebuilds the Sources line from script.facts (no month when every fact is fixed) and drops a typed Wikimedia photo line when real credits are added; planner.md says so.",
+   "resolvedAt": "2026-12-04",
+   "commit": "d056c8f"
+  },
+  {
+   "id": "tech-category-weight",
+   "date": "2026-12-04",
+   "area": "pipeline",
+   "title": "Let our own category results count more in the topic score",
+   "change": "In generator/topics.py, raise CATEGORY_WEIGHT from 0.3 to 0.6 for How Tech (or for every channel) once a category has MIN_VERDICT (2) measured Shorts, so a category at a tenth of our median views (power, internet, codes) drops below an untried mechanical topic.",
+   "evidence": [
+    "channels/how-tech-and-ai-actually-work-chips-ai-p/metrics/videos.json 2026-12-03: median views by category transport 1583, ships 1426, phones 1417, machines 1267, gadgets 1200, cars 1153, chips 655, internet 153, power 120, codes 100, history 49",
+    "state 2026-12-04: ours_category is only -0.16 (power) and -0.21 (chips); 3 chips topics and 1 power topic were in the feed's top 5 before tonight's additions",
+    "owner stale 2026-12-03 on the Marconi Short: 'dont feel people would watch it'"
+   ],
+   "expectedEffect": "The planner picks mechanical and transport topics over the categories that sit near 100 views, lifting median views per Short.",
+   "confidence": "medium",
+   "effort": "S",
+   "risk": "Small samples per category (n=1-4) could lock a category out early; keep the shrink toward 0 for small n.",
+   "metric": "views48h",
+   "status": "new",
+   "route": "experiment",
+   "priority": "normal"
+  },
+  {
+   "id": "tech-hook-points-at-it",
+   "date": "2026-12-07",
+   "area": "hook",
+   "title": "Line 1 as a pointing statement, no question",
+   "change": "Weekly-loop first-second challenger (cycle/backlog.json tech-hook-points-at-it): on the test side the writer's line 1 is one plain statement that points at the thing on screen in its surprising state ('This hand-sized motor starts a whole car engine.'), no question mark; line 2 answers by 6 s on both sides.",
+   "evidence": [
+    "channels/how-tech-and-ai-actually-work-chips-ai-p/metrics/analytics.json",
+    "https://www.opus.pro/blog/youtube-shorts-hook-formulas",
+    "https://dev.to/bulkdl/hook-engineering-the-science-of-the-first-3-seconds-in-short-form-video-2026-2jp9"
+   ],
+   "expectedEffect": "Stayed to watch +3 to +8 points (pointing statements 63.0% n=4 vs 54.7% n=15 so far)",
+   "confidence": "low",
+   "effort": "S",
+   "risk": "Four Shorts, different subjects; a statement may give away the surprise. The loop reverts it at -5.",
+   "metric": "avgViewPct",
+   "status": "new",
+   "route": "experiment",
+   "priority": "normal"
   }
  ]
 }

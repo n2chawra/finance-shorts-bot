@@ -40,6 +40,9 @@ jobs:
       - name: Study the waiting links
         working-directory: workers
         run: npm run study | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Re-map study rules onto the kits (pieces the improver built)
+        working-directory: workers
+        run: npm run remap-rules | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit what was learned
         if: always()
         run: |

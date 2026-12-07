@@ -110,14 +110,16 @@ millions in the channel's niche (`profile.md`). News is not a source of ideas on
    (the improver does that from our results).
 2c. **The channel's recipe decides the mix** (`channels/<channel>/prompts/recipe.md`: its topic kinds and
    their shares, `channels/<channel>/research/formats.json` tiers). At least two thirds of the topics
-   you add are in a `tier: core` format, each with its own curiosity question. **Skip crowded stories**
-   (owner, 2026-11-28: Craze & Crash and Disaster Desk told the week's most-retold stories, FedEx's blackjack night,
-   Nike's $35 logo, Tacoma Narrows, Colgan 3407, and got 0-75 views while 15-30 other channels told the same ones).
-   Before adding a topic, search YouTube for the story itself filtered to this week and this month: if 5+ videos of its
-   format told it in the last 7 days, or 12+ in 30 days, don't add it; find a less-told turn of the same brand, place or
-   event instead. Big `demand` on an old video proves the *format*, not that the story is still open.
-   `channels/<channel>/research/saturation.json` (workers/saturation.ts, nightly) holds the counts for topics already
-   in the feed; a topic it marks `crowded` is blocked by `check-plan`, so don't re-add it under another id. Give every
+   you add are in a `tier: core` format, each with its own curiosity question. **Weigh the crowd, don't
+   just count it** (owner, 2026-11-28: Craze & Crash and Disaster Desk told the week's most-retold stories, FedEx's
+   blackjack night, Nike's $35 logo, Colgan 3407, and got 0-75 views beside 15-30 copies that also got almost none;
+   2026-12-03: a told story whose copies still get views is demand, not a reason to skip it). Before adding a topic,
+   search YouTube for the story itself filtered to this week and this month and look at the copies' views: a burst
+   of copies (5+ this week) getting fewer views than our own Shorts → find a less-told turn of the same brand, place
+   or event instead; copies at or above our views → add it, with its own angle in `angle`. Big `demand` on an old
+   video proves the *format*, not that the story is still open. `channels/<channel>/research/saturation.json`
+   (workers/saturation.ts, nightly) holds the counts for topics already in the feed, and the topic score's `crowd`
+   part ranks a dead pile low (nothing is blocked). Give every
    new topic a `subject`: the 1-3 words that name its story in any title (`["Colgan", "3407"]`, `["Tamagotchi"]`), so
    the count matches the right videos.
 3. **Write 6-10 topics into the feed** (section 4). Give each topic **the biggest video on its own
@@ -208,6 +210,22 @@ removes it:
  "verify": ["claims the fact reviewer must confirm"], "sources": ["https://…"],
  "found": "<DAY>", "expires": "YYYY-MM-DD", "status": "new"}
 ```
+- **Facets** (the geography channel, owner 2026-12-04): every Shorts topic also carries `"facets"` as in
+  `generator/facets.py` — `places` (main named places, most important first), `region`, `scale`, `fame`
+  with `fame_views` (places[0]'s average monthly English Wikipedia pageviews over 12 months, from
+  wikimedia.org's pageviews API), `change` (what happens on the map), `stakes`, `era`, `anglo`. The topic
+  score's `fit` part learns from them daily (`generator/topicfit.py`, `analysis/topic-fit.json`): look at
+  `topic_feed.topic_fit` before searching and favour winning values; for a losing one, find the angle that
+  anchors it to a famous place or a bigger map change.
+- **Channel vocabularies** (owner, 2026-12-05): a channel's `channel.json` `topics.facets` names its
+  vocabulary (no key: the geography one above). With `"tech"`, every new feed topic carries
+  `"facets": {"visible": "motion|signal", "users": "everyone|many|few", "scale": "handheld|room|vehicle|megastructure",
+  "odd": true|false, "era": "past|now", "anglo": true|false}` (`generator/facets.py`) and an `"oddity"`: one
+  line on what looks wrong in frame 0. Mostly add what `topic_fit` says is winning, but keep about 1 in 5 Shorts
+  topics on a losing or untried value (a different subject, scale or a `"signal"` payoff with a strong angle)
+  so the score keeps learning: what works changes, and only a Short we make can show it. With `topics.demand` `"gate"`, judge a topic by our own
+  results by subject (`topic_feed.topic_fit` in `state`); a reference video's views are only a yes/no
+  (100K or more), never a ranking.
 - **Always the latest release** (2026-11-05: Costco's FY2025 fees sat in the feed after FY2026 was out,
   and the fact reviewer failed the Short twice). Before adding a company's or a country's figure, search
   for a newer annual or quarterly release and use that one. **Every night, re-check the feed's facts whose

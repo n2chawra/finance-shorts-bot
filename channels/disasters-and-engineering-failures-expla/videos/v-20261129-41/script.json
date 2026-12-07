@@ -1,0 +1,742 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 38219,
+ "story": "promo_why_it_failed",
+ "shape": "reveal",
+ "currency": "USD",
+ "style": {
+  "recipe": "archive-rebuild",
+  "palette": "ember",
+  "genre": "brace",
+  "key": "E",
+  "bpm": 72
+ },
+ "arms": {
+  "length": "30-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "shock_number",
+ "cta": "Lockheed or NASA: who should have caught it? Comment",
+ "feed_id": "2026-11-20-mars-climate-orbiter",
+ "facts": [
+  {
+   "label": "Year contact was lost",
+   "value": 1999,
+   "unit": "year",
+   "as_of": "1999-09-23",
+   "source": "NASA JPL",
+   "url": "https://www.jpl.nasa.gov/news/mars-climate-orbiter-team-finds-likely-cause-of-loss/",
+   "fixed": true
+  },
+  {
+   "label": "Cost of the spacecraft",
+   "value": 125,
+   "unit": "money_million",
+   "currency": "USD",
+   "as_of": "1999-09-23",
+   "source": "Physics Today",
+   "url": "https://physicstoday.aip.org/news/mars-climate-orbiter-lost",
+   "fixed": true
+  },
+  {
+   "label": "Planned closest approach to Mars, km (about)",
+   "value": 226,
+   "unit": "km",
+   "as_of": "1999-11-10",
+   "source": "NASA",
+   "url": "https://discovery.larc.nasa.gov/PDF_FILES/MCO_report_2.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Closest approach from tracking before orbit insertion, km (about)",
+   "value": 110,
+   "unit": "km",
+   "as_of": "1999-11-10",
+   "source": "NASA",
+   "url": "https://discovery.larc.nasa.gov/PDF_FILES/MCO_report_2.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Lowest closest approach the orbiter could survive, km",
+   "value": 80,
+   "unit": "km",
+   "as_of": "1999-11-10",
+   "source": "NASA",
+   "url": "https://discovery.larc.nasa.gov/PDF_FILES/MCO_report_2.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Board's estimate of the actual closest approach, km (about)",
+   "value": 57,
+   "unit": "km",
+   "as_of": "1999-11-10",
+   "source": "NASA",
+   "url": "https://discovery.larc.nasa.gov/PDF_FILES/MCO_report_2.pdf",
+   "fixed": true,
+   "added_by": "fact_review v-20261129-41"
+  }
+ ],
+ "maths": [],
+ "narrator": "bm_lewis",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "loop",
+  "sec": 1.6,
+  "words": "Wrong *place*",
+  "tag": "Mars Climate Orbiter",
+  "angle": "question"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Mars Climate Orbiter arrived on time, in the wrong place.",
+   "events": {
+    "orbiter": {
+     "word": "Orbiter"
+    },
+    "time": {
+     "word": "time"
+    },
+    "wrong": {
+     "word": "wrong"
+    },
+    "place": {
+     "word": "place"
+    },
+    "arrived": {
+     "word": "arrived"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": [
+     "high over Mars as the orbiter arrives, its planned path dashed far above the planet"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "wrong",
+      "size": "wide"
+     },
+     {
+      "at": "place",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "orbiter",
+      "what": "the lit orbiter glides in big in frame, its engine glowing, MARS CLIMATE ORBITER types on"
+     },
+     {
+      "at": "arrived",
+      "what": "the red curve of Mars swings up under it"
+     },
+     {
+      "at": "time",
+      "what": "the dated caption types on under the name"
+     },
+     {
+      "at": "wrong",
+      "what": "pull back: the dashed PLANNED path glows high above, the orbiter is far below it"
+     },
+     {
+      "at": "place",
+      "what": "the real path draws on in red, skimming the planet's haze"
+     }
+    ],
+    "things": [
+     "Mars Climate Orbiter",
+     "Mars",
+     "planned path",
+     "real path",
+     "date caption"
+    ],
+    "fig": {
+     "year": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "rush",
+     "at": "orbiter"
+    }
+   ]
+  },
+  {
+   "id": "heights",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "It was meant to pass {fact3} up. It came in at about {fact6}.",
+   "events": {
+    "meant": {
+     "word": "meant"
+    },
+    "pass": {
+     "word": "pass"
+    },
+    "came": {
+     "word": "came"
+    },
+    "about": {
+     "word": "about"
+    },
+    "up": {
+     "word": "up"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Heights",
+    "place": "alongside the orbiter as it falls toward Mars, a height scale standing beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "up",
+      "size": "medium"
+     },
+     {
+      "at": "came",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "meant",
+      "what": "push in on the orbiter, a height tape slides up beside it"
+     },
+     {
+      "at": "pass",
+      "what": "the PLANNED marker lands on the tape with the planned height"
+     },
+     {
+      "at": "up",
+      "what": "the planet's limb rises under the orbiter"
+     },
+     {
+      "at": "came",
+      "what": "the tape scrolls down fast as the orbiter sinks"
+     },
+     {
+      "at": "about",
+      "what": "the REAL marker stamps on at the lower height, amber"
+     }
+    ],
+    "things": [
+     "orbiter",
+     "height tape",
+     "planned marker",
+     "real marker",
+     "Mars limb"
+    ],
+    "fig": {
+     "planned": "{fact3}",
+     "actual": "{fact6}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "about"
+    }
+   ]
+  },
+  {
+   "id": "limit",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Below {fact5}, the air would tear it apart. So how did it sink so low?",
+   "events": {
+    "below": {
+     "word": "Below"
+    },
+    "air": {
+     "word": "air"
+    },
+    "tear": {
+     "word": "tear"
+    },
+    "apart": {
+     "word": "apart"
+    },
+    "sink": {
+     "word": "sink"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Limit",
+    "place": "at the edge of Mars's atmosphere, the orange haze layer seen side-on with the orbiter above it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "air",
+      "size": "close"
+     },
+     {
+      "at": "apart",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "below",
+      "what": "a red SURVIVAL LIMIT line draws across the haze with its height"
+     },
+     {
+      "at": "air",
+      "what": "the haze thickens and glows, the camera dips into it"
+     },
+     {
+      "at": "tear",
+      "what": "the orbiter's solar panel edge heats amber as it nears the line"
+     },
+     {
+      "at": "apart",
+      "what": "pull up: the real path dips under the red line"
+     },
+     {
+      "at": "sink",
+      "what": "the camera tilts up the path toward the deep space it came from"
+     }
+    ],
+    "things": [
+     "atmosphere haze",
+     "survival limit line",
+     "orbiter",
+     "real path"
+    ],
+    "fig": {
+     "limit": "{fact5}"
+    }
+   }
+  },
+  {
+   "id": "thrusters",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "On the way, small thrusters fired again and again.",
+   "events": {
+    "way": {
+     "word": "way"
+    },
+    "small": {
+     "word": "small"
+    },
+    "fired": {
+     "word": "fired"
+    },
+    "again": {
+     "word": "again"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Thrusters",
+    "place": "close on the orbiter's side in deep space, its cluster of small thrusters",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "small",
+      "size": "close"
+     },
+     {
+      "at": "again",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "way",
+      "what": "the orbiter cruises through the stars, Mars small ahead"
+     },
+     {
+      "at": "small",
+      "what": "push in on the thruster cluster"
+     },
+     {
+      "at": "fired",
+      "what": "a thruster fires a bright puff, the orbiter nudges"
+     },
+     {
+      "at": "again",
+      "what": "a second and third puff, a FIRING tally clicks up"
+     }
+    ],
+    "things": [
+     "thruster cluster",
+     "thruster puffs",
+     "orbiter",
+     "stars",
+     "firing tally"
+    ],
+    "shows": "each thruster puff pushes the orbiter a little, and the tally of firings counts up beside it"
+   },
+   "sfx": [
+    {
+     "kind": "squelch",
+     "at": "fired"
+    }
+   ]
+  },
+  {
+   "id": "lockheed",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Lockheed Martin, which built it, worked out each push on the ground.",
+   "events": {
+    "lockheed": {
+     "word": "Lockheed"
+    },
+    "built": {
+     "word": "built"
+    },
+    "push": {
+     "word": "push"
+    },
+    "ground": {
+     "word": "ground"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Lockheed",
+    "place": "the ground-software diagram: Lockheed Martin's computer on the left, a data line running right",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "push",
+      "size": "close"
+     },
+     {
+      "at": "ground",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "lockheed",
+      "what": "a ground computer draws on, LOCKHEED MARTIN on its label"
+     },
+     {
+      "at": "built",
+      "what": "a small orbiter icon sits on its screen"
+     },
+     {
+      "at": "push",
+      "what": "a thruster puff goes into the computer and a number card comes out"
+     },
+     {
+      "at": "ground",
+      "what": "the card travels along the data line to the right"
+     }
+    ],
+    "things": [
+     "ground computer",
+     "Lockheed Martin label",
+     "number card",
+     "data line"
+    ],
+    "shows": "a thruster puff goes into Lockheed's computer, a number card comes out and travels down the data line"
+   }
+  },
+  {
+   "id": "units",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "Its numbers were in pounds. NASA's navigators read them as newtons.",
+   "events": {
+    "pounds": {
+     "word": "pounds"
+    },
+    "navigators": {
+     "word": "navigators"
+    },
+    "newtons": {
+     "word": "newtons"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Units",
+    "place": "the same diagram, the data line arriving at NASA's navigation computer on the right",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "pounds",
+      "size": "close"
+     },
+     {
+      "at": "newtons",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pounds",
+      "what": "the card's unit stamps on: IN POUNDS"
+     },
+     {
+      "at": "navigators",
+      "what": "the card arrives at NASA JPL's navigation computer"
+     },
+     {
+      "at": "newtons",
+      "what": "the unit flips to IN NEWTONS in red and the push arrow on the card shrinks"
+     }
+    ],
+    "things": [
+     "number card",
+     "unit stamp",
+     "NASA JPL computer",
+     "push arrow"
+    ],
+    "shows": "the card arrives with its unit in pounds, the receiving computer relabels it newtons and the push arrow on it shrinks"
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "newtons"
+    }
+   ]
+  },
+  {
+   "id": "sink",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "So every push counted too small, and for months the path sank.",
+   "events": {
+    "every": {
+     "word": "every"
+    },
+    "small": {
+     "word": "small"
+    },
+    "months": {
+     "word": "months"
+    },
+    "sank": {
+     "word": "sank"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Sink",
+    "place": "high above Mars, the orbiter's whole approach path seen from the side, week by week",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "small",
+      "size": "medium"
+     },
+     {
+      "at": "sank",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "every",
+      "what": "the dashed planned path and the real path start together far from Mars"
+     },
+     {
+      "at": "small",
+      "what": "each thruster puff along the path leaves a tiny short arrow"
+     },
+     {
+      "at": "months",
+      "what": "a month counter ticks as the real path bends lower"
+     },
+     {
+      "at": "sank",
+      "what": "the real path turns red and dives under the survival line"
+     }
+    ],
+    "things": [
+     "planned path",
+     "real path",
+     "thruster arrows",
+     "month counter",
+     "Mars"
+    ]
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "A {fact2} spacecraft, lost to pounds and newtons. Lockheed or NASA: who should have caught it?",
+   "events": {
+    "spacecraft": {
+     "word": "spacecraft"
+    },
+    "lost": {
+     "word": "lost"
+    },
+    "pounds": {
+     "word": "pounds"
+    },
+    "newtons": {
+     "word": "newtons"
+    },
+    "lockheed": {
+     "word": "Lockheed"
+    },
+    "caught": {
+     "word": "caught"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Payoff",
+    "place": [
+     "in the haze at the edge of Mars as the orbiter disappears",
+     "NASA's investigation report, the finding highlighted"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "lost",
+      "size": "wide"
+     },
+     {
+      "at": "pounds",
+      "size": "close"
+     },
+     {
+      "at": "caught",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "spacecraft",
+      "what": "the orbiter glows amber-red as it skims into the haze"
+     },
+     {
+      "at": "lost",
+      "what": "silence, then the orbiter fades into the glow behind the planet's limb, SIGNAL LOST types on, sub-boom"
+     },
+     {
+      "at": "pounds",
+      "what": "cut to the board's report page, the units finding highlights"
+     },
+     {
+      "at": "lockheed",
+      "what": "LOCKHEED and NASA tags pin to either side of the page"
+     },
+     {
+      "at": "caught",
+      "what": "a red question mark lands between them"
+     }
+    ],
+    "things": [
+     "orbiter in the haze",
+     "Mars limb",
+     "signal lost tag",
+     "report page",
+     "LOCKHEED and NASA tags"
+    ],
+    "fig": {
+     "cost": "{fact2}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "subboom",
+     "at": "lost"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "Both sides trusted their numbers. And so,",
+   "events": {
+    "both": {
+     "word": "Both"
+    },
+    "trusted": {
+     "word": "trusted"
+    },
+    "numbers": {
+     "word": "numbers"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": "back out over Mars, the orbiter gliding in on the hook's path",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "numbers",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "both",
+      "what": "the orbiter glides in from the dark again, whole"
+     },
+     {
+      "at": "trusted",
+      "what": "the dashed planned path fades on high above it"
+     },
+     {
+      "at": "numbers",
+      "what": "the camera settles on the hook's first framing"
+     }
+    ],
+    "things": [
+     "orbiter",
+     "Mars",
+     "planned path"
+    ]
+   }
+  }
+ ]
+}

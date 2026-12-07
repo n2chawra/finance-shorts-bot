@@ -244,14 +244,41 @@ def _event_time(spec, words: list[tuple[str, float, float]], speech_start: float
         i = max(0, min(len(words) - 1, w if w >= 0 else len(words) + w))   # -1 is the last word
         return speech_start + words[i][1]
     if isinstance(w, str):
-        target = w.lower().strip(".,!?")
+        # `nth` picks a later occurrence of the same word (doc-event-nth-word, L-20261127-31: "So why toys? ...
+        # came back for toys" cut on the first 'toys')
+        target, nth = w.lower().strip(".,!?"), int(spec.get("nth", 1))
+        seen = 0
         for text, a, _ in words:
             if text.lower().strip(".,!?;:\"'") == target:
-                return speech_start + a
+                seen += 1
+                if seen == nth:
+                    return speech_start + a
+        if seen:
+            raise ValueError(f"{where}: the word {w!r} is said {seen} time(s) in this beat's line, not {nth}")
         raise ValueError(f"{where}: no word {w!r} in this beat's line")
     if "end" in spec:
         return max(0.0, duration - float(spec["end"])/tempo)
     raise ValueError(f"{where}: an event is {{'word': n}}, {{'word': 'text'}}, {{'sec': x}} or {{'end': x}}")
+
+
+def word_count(spoken: str, word: str) -> int:
+    """How many times a word is said in a spoken line (punctuation and case ignored)."""
+    target = word.lower().strip(".,!?;:\"'")
+    return sum(1 for t in spoken.split() if t.lower().strip(".,!?;:\"'") == target)
+
+
+def repeated_event_words(beats: list[dict]) -> list[str]:
+    """Notes for events on a word said more than once in the line without `nth` (doc-event-nth-word): the event
+    lands on the first one, which is often not the one meant."""
+    out = []
+    for b in beats:
+        spoken = b.get("spoken") or b.get("say") or ""
+        for name, spec in (b.get("events") or {}).items():
+            w = spec.get("word") if isinstance(spec, dict) else None
+            if isinstance(w, str) and "nth" not in spec and (n := word_count(spoken, w)) > 1:
+                out.append(f"note: beat {b.get('id')!r} event {name!r}: {w!r} is said {n} times in the line and the event "
+                           f"lands on the first; add \"nth\": 2 (or later) if it means a later one")
+    return out
 
 
 _PUNCT_ONLY = re.compile(r"^[^\w₹$£€]+$")
@@ -424,6 +451,15 @@ SFX = {
 
 
 WHOOSH_TRANSITIONS = ("zoom-through", "whip", "match", "slide", "blinds")
+# a one-set channel (look.oneSet: the camera flows through one place, beats joined by "match") hears its
+# transition sound only on a real jump (Kaise Chalta Hai, owner 2026-11-29: "whooshes every 3 seconds make the
+# viewer lose concentration"; v-20261130-71 still got five, all on match transitions)
+ONE_SET_WHOOSH = ("zoom-through", "whip")
+
+
+def whoosh_transitions(pack: dict) -> tuple[str, ...]:
+    """The transitions that carry the channel's transition sound."""
+    return ONE_SET_WHOOSH if (pack.get("look") or {}).get("oneSet") else WHOOSH_TRANSITIONS
 
 # The Curious Plot's sound (measured 2026-11-02): music ~29 dB under the voice (ours ~13), the bed
 # dropping out ~0.5 s before each reveal (7 times in 50 s), ~12 soft pops a minute on entrances.
@@ -841,6 +877,11 @@ def check_script(script: dict) -> dict:
             w = spec.get("word") if isinstance(spec, dict) else None
             if isinstance(w, str) and w.lower().strip(".,!?") not in words:
                 raise ValueError(f"{where}.events.{name}: no word {w!r} in this beat's spoken line")
+            nth = spec.get("nth", 1) if isinstance(spec, dict) else 1
+            if not isinstance(nth, int) or isinstance(nth, bool) or nth < 1:
+                raise ValueError(f"{where}.events.{name}: nth is the occurrence of the word, 1 or more")
+            if isinstance(w, str) and nth > (said := word_count(spoken, w)):
+                raise ValueError(f"{where}.events.{name}: the word {w!r} is said {said} time(s) in this beat's line, not {nth}")
         for sfx in b.sfx:
             if sfx.get("kind") not in SFX:
                 raise ValueError(f"{where}: sfx kind must be one of {', '.join(SFX)}")
@@ -882,6 +923,7 @@ def build(script: dict, out: Path, voice: str = "kokoro") -> dict:
     lang, disclaimer = script_language(script, pack), (pack["disclaimer"] or DISCLAIMER)
     tempo = float(script.get("tempo", TEMPOS[fmt]))
     speed = voice_speed(script, fmt, tempo)        # the voice, at the video's pace
+    soft_start = bool((channel_pack.load().get("voice") or {}).get("softStart"))   # channel.json voice.softStart
     pad = beat_pad(fmt)
     lead, tail, gap = pad[0]/tempo, pad[1]/tempo, GAP_NO_VOICE/tempo
     first_said = True    # the first spoken line of a Short is slower (FIRST_LINE_SLOW)
@@ -908,7 +950,7 @@ def build(script: dict, out: Path, voice: str = "kokoro") -> dict:
         if spoken:
             who = CAST_VOICES.get(b.speaker, narrator) if b.speaker != "narrator" else narrator
             b_speed = line_speed(speed, fmt, first)
-            line = _estimate(spoken, b_speed) if voice == "estimate" else tts.speak_timed(spoken, who, b_speed, lang)
+            line = _estimate(spoken, b_speed) if voice == "estimate" else tts.speak_timed(spoken, who, b_speed, lang, soft_start)
             dur = max(b.min_sec/tempo, b_lead + line.seconds + tail)
         else:
             line, dur = None, max(b.min_sec/tempo, gap)
@@ -936,7 +978,7 @@ def build(script: dict, out: Path, voice: str = "kokoro") -> dict:
         # a transition that travels somewhere carries its own sound (motion direction, 2026-10-21)
         # (a channel with its own sound uses its own transition sound, or none)
         travel = own_sound.get("transitionSfx", "whoosh") if own_sound else "whoosh"
-        if travel and b.transition in WHOOSH_TRANSITIONS and not any(s.get("at", "start") == "start" and s.get("kind") == travel for s in b.sfx):
+        if travel and b.transition in whoosh_transitions(pack) and not any(s.get("at", "start") == "start" and s.get("kind") == travel for s in b.sfx):
             b_sfx.append((max(0.0, cursor - 0.05), {"kind": travel, "at": "start", "gain": 0.55}))
             automatic.add(id(b_sfx[-1][1]))
         if fmt == "short" and b.scene in ("build", "board"):
@@ -1012,6 +1054,10 @@ def build(script: dict, out: Path, voice: str = "kokoro") -> dict:
     # how far the bed sits under the voice while someone speaks (research loudness-in-render-json,
     # 2026-11-03: The Curious Plot ~29 dB, ours ~13 before SHORT_DUCK; nothing recorded whether it closed)
     under = round(stems["voice"] - _db(mixer.left, speech > 0), 1) if (speech > 0).any() and stems["voice"] > -100 else None
+    # how far the effects sit under the voice (owner, 2026-11-29, on a hand-made Short whose wheel and chain
+    # noise sat 9 dB under the narration: "the sound is so loud, the audio is too low"); the render refuses
+    # under SFX_UNDER_VOICE_MIN (renderer/remotion.py). The pipeline's own videos measured 13-21 dB.
+    sfx_under = round(stems["voice"] - stems["sfx"], 1) if stems["voice"] > -100 and stems["sfx"] > -100 else None
     for m in (voice_m, sfx_m):
         mixer.left += m.left
         mixer.right += m.right
@@ -1035,13 +1081,14 @@ def build(script: dict, out: Path, voice: str = "kokoro") -> dict:
                   **({} if own_sound else {"sfx": style.sfx}),
                   **({"look": (script.get("style") or {})["look"]} if (script.get("style") or {}).get("look") else {})},
         "audio": {"file": "audio.wav", "peak_db": round(peak, 1), "mean_db": round(mean, 1), "stems": stems, "lufs": lufs,
-                  **({"music_under_voice_db": under} if under is not None else {}), **({"motif": motif} if motif else {})},
+                  **({"music_under_voice_db": under} if under is not None else {}), **({"sfx_under_voice_db": sfx_under} if sfx_under is not None else {}), **({"motif": motif} if motif else {})},
         # the channel's own corner logo (generator/pack.py logo): "sikka", a remotion/public path, or None
         "logo": channel_pack.logo(),
         # the channel's cast (channel.json look.cast): "none" for a channel told without characters (the business
         # documentaries, 2026-11-19), whose end card and corner draw no cast; absent for channel #1
         **({"cast": "none"} if (pack.get("look") or {}).get("cast") == "none" else {}),
-        "disclaimer": disclaimer, "captions": True, "voiceMode": voice, "sources": sources, "currency": fm.currency,
+        "disclaimer": disclaimer, "captions": pack.get("captions", True) is not False,   # channel.json captions: false (Kaise Chalta Hai, owner 2026-11-29)
+        "voiceMode": voice, "sources": sources, "currency": fm.currency,
         # A/B variants for this video ({id: "on" | "off"}, generator/experiments.py): scenes read them
         # with flag() in remotion/src/contract/flags.ts, and the render report hands them to the manifest
         "experiments": dict(script.get("experiments") or {}),

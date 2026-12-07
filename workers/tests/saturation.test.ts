@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { CROWDED, dueTopics, judge, queryOf, roundRobin, sameStory, storyTerms, words, type Verdict } from "../lib/saturation.ts";
+import { CROWDED, dueTopics, judge, queryOf, roundRobin, sameStory, stopsRun, storyTerms, words, type Verdict } from "../lib/saturation.ts";
 
 const now = new Date("2026-11-28T12:00:00Z");
 const ago = (days: number) => new Date(now.getTime() - days * 86_400_000).toISOString();
@@ -32,10 +32,22 @@ test("a story six Shorts told this week is crowded; long videos only count again
   assert.equal(long.recent30, 0);
   assert.ok(!long.crowded);
   const hot = judge(Array.from({ length: 8 }, (_, i) => short(`Nike's logo cost $35 #${i}`, i, 26_000)), nike, "nike swoosh", now);
-  assert.ok(!hot.crowded, "copies that still get views: the story is hot, not crowded");
+  assert.ok(hot.crowded, "crowded is only the count now; the scorer weighs the views (generator/saturation.py)");
+  assert.equal(hot.median30, 26_000);
+  assert.equal(hot.breakouts30, null, "no subscriber counts looked up");
+  assert.equal(hot.capped, false);
   const quiet = judge([short("Darien Gap: the road that stops", 3)], { title: "Why does the road from Alaska stop at the Darien Gap?" }, "darien gap", now);
   assert.ok(!quiet.crowded);
   assert.equal(quiet.median30, 50);
+});
+
+test("breakouts: same-story videos with views at least their channel's subscribers; a full search is capped", () => {
+  const v = (views: number, subs: number | null) => ({ title: `Heelys craze ${views}`, publishedAt: ago(3), durationSec: 40, views, subs });
+  const verdict = judge([v(5_000, 1_000), v(200, 50_000), v(900, 900), v(10, null), { title: "Heelys craze old", publishedAt: ago(40), durationSec: 40, views: 9, subs: 1 }],
+    { title: "x", subject: ["Heelys"] }, "heelys", now, 50);
+  assert.equal(verdict.recent30, 4);
+  assert.equal(verdict.breakouts30, 2);
+  assert.equal(verdict.capped, true);
 });
 
 test("due topics: open, unused, never checked first; a recent check waits", () => {
@@ -91,4 +103,18 @@ test("a promo channel's recent long videos get their story counted as Shorts", a
   assert.equal(q(got[1]!), "hyatt walkways");
   assert.deepEqual(terms(got[1]!).terms, ["hyatt", "walkways"]);
   assert.ok(sameStory("The Hyatt Regency Walkway Collapse #shorts", terms(got[1]!)));
+});
+
+test("a topic that expired yesterday in India isn't searched at 02:17 IST, while UTC is still on that day", () => {
+  const run = new Date("2026-11-30T20:47:00Z");   // 1 Dec 02:17 IST
+  const t = (id: string, expires: string) => ({ id, title: id, status: "new", expires });
+  const due = dueTopics([t("gone", "2026-11-30"), t("today", "2026-12-01")], new Set(), {}, run).map((x) => x.id);
+  assert.deepEqual(due, ["today"]);
+});
+
+test("a 403 thrown as an Error stops the run; other failures don't", () => {
+  assert.ok(stopsRun(new Error("403 https://www.googleapis.com/youtube/v3/search: quotaExceeded")));
+  assert.ok(stopsRun("403 forbidden"));
+  assert.ok(!stopsRun(new Error("500 https://www.googleapis.com/youtube/v3/videos: backend")));
+  assert.ok(!stopsRun(new Error("fetch failed")));
 });

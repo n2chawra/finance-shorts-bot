@@ -1,0 +1,796 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 38417,
+ "story": "why_shaped",
+ "shape": "the-balance",
+ "currency": "INR",
+ "style": {
+  "palette": "sky",
+  "genre": "acoustic",
+  "key": "D",
+  "bpm": 92,
+  "look": {
+   "stage": "city",
+   "header": "sticky",
+   "holder": "box",
+   "entrance": "pop"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "myth",
+ "cta": "Bridge or tunnel: what should we open up next?",
+ "feed_id": "2026-11-29-bridges-09",
+ "facts": [
+  {
+   "label": "Year Howrah Bridge opened to traffic",
+   "value": 1943,
+   "unit": "year",
+   "as_of": "2026-11-29",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Howrah_Bridge",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.2,
+  "words": "No *pillar*?",
+  "tag": "Howrah Bridge",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "BDzjNVrfBN8",
+    "views": 5400000,
+    "what": "the structure big in 3D with the part that answers lit"
+   }
+  ],
+  "pattern": "the reference sells the part in 3D; ours shows Howrah Bridge's middle span with a bus on it and open water underneath, three words over the sky"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "हावड़ा ब्रिज का बीच वाला हिस्सा, हवा में लटका है।",
+   "events": {
+    "हावड़ा": {
+     "word": "हावड़ा"
+    },
+    "बीच": {
+     "word": "बीच"
+    },
+    "हवा": {
+     "word": "हवा"
+    },
+    "लटका": {
+     "word": "लटका"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "on the Hooghly at sunrise beside the middle of Howrah Bridge, low over the brown river",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "बीच",
+      "size": "medium"
+     },
+     {
+      "at": "हवा",
+      "size": "wide"
+     },
+     {
+      "at": "लटका",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "हावड़ा",
+      "what": "a red bus already rolls onto the middle of the silver steel bridge, the river wide under it"
+     },
+     {
+      "at": "बीच",
+      "what": "the middle span lights warm from end to end under the bus"
+     },
+     {
+      "at": "हवा",
+      "what": "the camera sinks under the deck: open air and moving water below the middle, nothing standing in the river"
+     },
+     {
+      "at": "लटका",
+      "what": "close on the joint where the middle span hangs from an arm's tip, it flexes a little as the bus passes"
+     }
+    ],
+    "things": [
+     "Howrah Bridge's cantilever trusses",
+     "red bus",
+     "middle span",
+     "Hooghly river",
+     "ferry"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "rush",
+     "at": "हावड़ा"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "ask",
+   "role": "promise",
+   "say": "नीचे नदी में एक भी खंभा नहीं, फिर इसे थामे कौन है?",
+   "events": {
+    "नीचे": {
+     "word": "नीचे"
+    },
+    "नदी": {
+     "word": "नदी"
+    },
+    "खंभा": {
+     "word": "खंभा"
+    },
+    "थामे": {
+     "word": "थामे"
+    },
+    "कौन": {
+     "word": "कौन"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Ask",
+    "place": "the river surface under the middle of the bridge, a ferry crossing beneath",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "नदी",
+      "size": "wide"
+     },
+     {
+      "at": "थामे",
+      "size": "medium"
+     },
+     {
+      "at": "कौन",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "नीचे",
+      "what": "the camera looks down past the deck to the river"
+     },
+     {
+      "at": "नदी",
+      "what": "a crowded ferry slides under the middle span"
+     },
+     {
+      "at": "खंभा",
+      "what": "a pale see-through pillar rises out of the water where a support would be, turns red and sinks away"
+     },
+     {
+      "at": "थामे",
+      "what": "a loaded lorry rolls onto the middle span beside the bus, the deck dips a little"
+     },
+     {
+      "at": "कौन",
+      "what": "the camera pulls back to the whole bridge between its two tall towers on the banks"
+     }
+    ],
+    "things": [
+     "ferry",
+     "ghost pillar in the water",
+     "loaded lorry",
+     "red bus",
+     "two towers"
+    ],
+    "shows": "a ferry passes where a pillar would stand; the ghost pillar sinks away, and the loaded middle span still holds with nothing under it"
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "थामे"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "pontoon",
+   "role": "build",
+   "say": "पहले यहाँ नावों पर तैरता एक पुल था, जहाज़ आता तो उसे खोलना पड़ता।",
+   "events": {
+    "पहले": {
+     "word": "पहले"
+    },
+    "नावों": {
+     "word": "नावों"
+    },
+    "तैरता": {
+     "word": "तैरता"
+    },
+    "जहाज़": {
+     "word": "जहाज़"
+    },
+    "खोलना": {
+     "word": "खोलना"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Pontoon",
+    "place": "the same river long ago in hazy light: a floating bridge of moored wooden boats under a timber deck, bullock carts crossing",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "नावों",
+      "size": "close"
+     },
+     {
+      "at": "जहाज़",
+      "size": "wide"
+     },
+     {
+      "at": "खोलना",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पहले",
+      "what": "cut to the old floating bridge, bullock carts creaking across its timber deck"
+     },
+     {
+      "at": "नावों",
+      "what": "close on the row of boats under the deck, rocking on the current"
+     },
+     {
+      "at": "तैरता",
+      "what": "the whole deck bobs with a passing wave"
+     },
+     {
+      "at": "जहाज़",
+      "what": "a steamship with a smoking funnel comes up the river toward the bridge"
+     },
+     {
+      "at": "खोलना",
+      "what": "the middle boats swing aside, the deck opens, the carts stop at the gap and the ship passes through"
+     }
+    ],
+    "things": [
+     "floating boat bridge",
+     "timber deck",
+     "bullock carts",
+     "steamship",
+     "the open gap"
+    ],
+    "shows": "the boats carry the deck, so when a ship comes the middle boats swing open and all the traffic must stop"
+   },
+   "sfx": [
+    {
+     "kind": "creak",
+     "at": "नावों"
+    },
+    {
+     "kind": "clatter",
+     "at": "खोलना"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "towers",
+   "role": "build",
+   "say": "इसलिए नया पुल, नदी के दोनों किनारों पर खड़े, दो ऊँचे टावरों पर बना।",
+   "events": {
+    "इसलिए": {
+     "word": "इसलिए"
+    },
+    "नया": {
+     "word": "नया"
+    },
+    "किनारों": {
+     "word": "किनारों"
+    },
+    "ऊँचे": {
+     "word": "ऊँचे"
+    },
+    "टावरों": {
+     "word": "टावरों"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Towers",
+    "place": "above the empty river between the Howrah and Kolkata banks in morning light, the city on both sides",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "किनारों",
+      "size": "medium"
+     },
+     {
+      "at": "टावरों",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "इसलिए",
+      "what": "cut high over the empty river, nothing across it yet"
+     },
+     {
+      "at": "नया",
+      "what": "concrete foundations push up on the two banks at the water's edge"
+     },
+     {
+      "at": "किनारों",
+      "what": "the camera glides to the Howrah bank as its foundation settles"
+     },
+     {
+      "at": "ऊँचे",
+      "what": "the steel tower climbs up from the Howrah bank, panel by panel"
+     },
+     {
+      "at": "टावरों",
+      "what": "the Kolkata tower rises too and the camera pulls wide to both, the river still open between them"
+     }
+    ],
+    "things": [
+     "concrete foundations",
+     "steel towers rising",
+     "Howrah bank",
+     "Kolkata bank",
+     "open river"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "rivet",
+     "at": "ऊँचे"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "arms",
+   "role": "build",
+   "say": "हर टावर से दो बाँहें निकलती हैं, एक नदी पर, एक ज़मीन पर।",
+   "events": {
+    "हर": {
+     "word": "हर"
+    },
+    "टावर": {
+     "word": "टावर"
+    },
+    "बाँहें": {
+     "word": "बाँहें"
+    },
+    "नदी": {
+     "word": "नदी"
+    },
+    "ज़मीन": {
+     "word": "ज़मीन"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Arms",
+    "place": "around the Howrah tower at deck height, the river on one side and the city street on the other",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "बाँहें",
+      "size": "wide"
+     },
+     {
+      "at": "नदी",
+      "size": "medium"
+     },
+     {
+      "at": "ज़मीन",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "टावर",
+      "what": "the camera circles the Howrah tower, its steel lit"
+     },
+     {
+      "at": "बाँहें",
+      "what": "two steel truss arms start to grow out of the tower in opposite directions"
+     },
+     {
+      "at": "नदी",
+      "what": "the river arm reaches out over the water, glowing blue"
+     },
+     {
+      "at": "ज़मीन",
+      "what": "the land arm reaches back over the street, glowing orange, as long as a balance's other side"
+     }
+    ],
+    "things": [
+     "Howrah tower",
+     "river arm",
+     "land arm",
+     "street below",
+     "river"
+    ],
+    "studied": "cross-section-highlight",
+    "shows": "each tower grows two arms like a balance: one out over the river, one back over the land"
+   },
+   "sfx": [
+    {
+     "kind": "creak",
+     "at": "नदी"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "anchor",
+   "role": "build",
+   "say": "ज़मीन वाली बाँह नीचे बँधी है, इसलिए नदी वाली बाँह झुकती नहीं।",
+   "events": {
+    "ज़मीन": {
+     "word": "ज़मीन"
+    },
+    "बँधी": {
+     "word": "बँधी"
+    },
+    "इसलिए": {
+     "word": "इसलिए"
+    },
+    "नदी": {
+     "word": "नदी"
+    },
+    "झुकती": {
+     "word": "झुकती"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Anchor",
+    "place": "the land end of the Howrah arm over the street, its concrete anchor block in the ground",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "बँधी",
+      "size": "close"
+     },
+     {
+      "at": "नदी",
+      "size": "wide"
+     },
+     {
+      "at": "झुकती",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ज़मीन",
+      "what": "the river arm starts to tip down toward the water like a seesaw, the land end lifting"
+     },
+     {
+      "at": "बँधी",
+      "what": "steel ties clamp the land arm's end down into a concrete anchor block, glowing orange"
+     },
+     {
+      "at": "नदी",
+      "what": "the camera swings out along the river arm"
+     },
+     {
+      "at": "झुकती",
+      "what": "the river arm lifts back level and stays, held by the tied land arm"
+     }
+    ],
+    "things": [
+     "land arm end",
+     "concrete anchor block",
+     "steel ties",
+     "river arm tipping and lifting"
+    ],
+    "shows": "without the tie the river arm tips down; tied into the ground, the land arm holds the river arm level"
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "बँधी"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "middle",
+   "role": "turn",
+   "say": "और बीच का लंबा हिस्सा, इन्हीं दोनों बाँहों के सिरों से लटका है।",
+   "events": {
+    "और": {
+     "word": "और"
+    },
+    "बीच": {
+     "word": "बीच"
+    },
+    "दोनों": {
+     "word": "दोनों"
+    },
+    "सिरों": {
+     "word": "सिरों"
+    },
+    "लटका": {
+     "word": "लटका"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Middle",
+    "place": "above the middle of the river between the two river arms' tips",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "सिरों",
+      "size": "close"
+     },
+     {
+      "at": "लटका",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "और",
+      "what": "cut wide: the two river arms reach toward each other over the water with a gap between them"
+     },
+     {
+      "at": "बीच",
+      "what": "the middle span comes down out of the sky toward the gap"
+     },
+     {
+      "at": "दोनों",
+      "what": "both arm tips glow"
+     },
+     {
+      "at": "सिरों",
+      "what": "close as the middle span's end locks onto an arm tip, a flash at the joint"
+     },
+     {
+      "at": "लटका",
+      "what": "the middle span settles and hangs between the two tips, the whole bridge complete"
+     }
+    ],
+    "things": [
+     "two river arms",
+     "middle span",
+     "arm tips",
+     "joints",
+     "river below"
+    ],
+    "shows": "the middle span is lowered into the gap and hangs from the two arm tips, with nothing under it"
+   },
+   "sfx": [
+    {
+     "kind": "clink",
+     "at": "सिरों"
+    },
+    {
+     "kind": "thud",
+     "at": "लटका"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "rivets",
+   "role": "payoff",
+   "say": "{fact1} में खुला ये पुल, बिना एक भी नट-बोल्ट के, सिर्फ़ रिवेट से जुड़ा है।",
+   "events": {
+    "खुला": {
+     "word": "खुला"
+    },
+    "बिना": {
+     "word": "बिना"
+    },
+    "सिर्फ़": {
+     "word": "सिर्फ़"
+    },
+    "रिवेट": {
+     "word": "रिवेट"
+    },
+    "जुड़ा": {
+     "word": "जुड़ा"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Rivets",
+    "place": "close on a big steel joint plate on the Howrah tower, a bronze plaque beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "बिना",
+      "size": "close"
+     },
+     {
+      "at": "रिवेट",
+      "size": "extreme"
+     },
+     {
+      "at": "जुड़ा",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "खुला",
+      "what": "the bronze plaque on the tower shines with its opening year"
+     },
+     {
+      "at": "बिना",
+      "what": "a nut and bolt drop toward the joint, turn grey and fall away"
+     },
+     {
+      "at": "सिर्फ़",
+      "what": "the camera pushes in on the joint plate"
+     },
+     {
+      "at": "रिवेट",
+      "what": "red-hot rivets punch into the plate row by row, glowing then cooling"
+     },
+     {
+      "at": "जुड़ा",
+      "what": "the last row cools and the plate's steel members lock together"
+     }
+    ],
+    "things": [
+     "joint plate",
+     "bronze plaque",
+     "nut and bolt falling away",
+     "red-hot rivets"
+    ],
+    "fig": {
+     "year": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "clink",
+     "at": "बिना"
+    },
+    {
+     "kind": "rivet",
+     "at": "रिवेट"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "load",
+   "role": "payoff",
+   "say": "अब बस का सारा वज़न बाँहों से होकर किनारों में उतरता है, नदी में नहीं।",
+   "events": {
+    "अब": {
+     "word": "अब"
+    },
+    "बस": {
+     "word": "बस"
+    },
+    "बाँहों": {
+     "word": "बाँहों"
+    },
+    "किनारों": {
+     "word": "किनारों"
+    },
+    "उतरता": {
+     "word": "उतरता"
+    },
+    "नदी": {
+     "word": "नदी"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Load",
+    "place": "the whole bridge over the Hooghly at sunrise, then back beside its middle low over the river",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "किनारों",
+      "size": "medium"
+     },
+     {
+      "at": "नदी",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "बस",
+      "what": "the red bus rolls on the middle span and a glow of its weight gathers under it"
+     },
+     {
+      "at": "बाँहों",
+      "what": "the glow runs out along the river arms toward the towers"
+     },
+     {
+      "at": "किनारों",
+      "what": "it reaches the towers and pours down them"
+     },
+     {
+      "at": "उतरता",
+      "what": "red particles stream down into the bank under the tower's foot"
+     },
+     {
+      "at": "नदी",
+      "what": "the camera comes back low beside the middle span: the river under it untouched, the bus rolling on"
+     }
+    ],
+    "things": [
+     "red bus",
+     "glowing load path",
+     "towers",
+     "bank foundation",
+     "river untouched"
+    ],
+    "studied": "particle-stress-visualization",
+    "shows": "the bus's weight goes from the middle span along the arms into the towers and down into the banks, none into the river"
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "उतरता"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ],
+ "narrator": "hm_omega"
+}

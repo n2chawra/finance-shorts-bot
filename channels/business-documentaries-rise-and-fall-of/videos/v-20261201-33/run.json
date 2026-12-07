@@ -1,0 +1,76 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:25:04.000447+00:00",
+    "finishedAt": "2026-12-01T01:25:04.000447+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:25:11.584249+00:00",
+    "finishedAt": "2026-12-01T01:25:11.584249+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+      "note: the title 'HD DVD vs Blu-ray: One Hollywood Studio Tipped the Disc Under Your TV' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:25:14.589767+00:00",
+    "finishedAt": "2026-12-01T01:25:40.628881+00:00",
+    "notes": [
+      "fingerprint: cba0835ef5337ae4.e3b0c44298fc1c14",
+      "41 s, forest/ledger (preview only)",
+      "note: the first figure appears at 25.9 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video Xj6Ua-We71M is one: {\"id\": \"Xj6Ua-We71M\", \"views\": 7629102, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:25:57.471842+00:00",
+    "finishedAt": "2026-12-01T01:25:57.471842+00:00",
+    "notes": [
+      "All 5 facts confirmed on the InternetNews page (Feb 19 2008): 1M players and recorders (incl. Xbox 360 drives, script uses source wording), ~700K PC drives, 93% of next-gen hardware sales in North America the following week (NPD; week ending 2008-01-12 confirmed by High-Def Digest, TechSpot, Digital Trends), 81% disc share week ending Feb 10 (Nielsen VideoScan), $24B home DVD market. Verify list: Warner Blu-ray-only 2008-01-04, Toshiba quit 2008-02-19, Wal-Mart Blu-ray-only 2008-02-15 (CNN Money, NBC News, CBS) so 'Days later' holds; script says Warner tipped / helped, not alone decided. Note: NPD later gave its official figure as 90% and its analyst tied the week partly to retailer promotions; 93% is shown as InternetNews's report, acceptable. Description ends with the disclaimer."
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:26:41.074441+00:00",
+    "finishedAt": "2026-12-01T01:26:41.074441+00:00",
+    "notes": [
+      "Doc stills at the reference bar: named cases in frame 1 with HD DVD vs Blu-ray, beat 2 stays on the two machines, a new place each beat (store, Warner tower, drive, poster, Tokyo + news card), 93% on the poster as payoff, loop back to the cases; no overlaps, layout/craft empty, audio -1.0/-18.4 dB, 41 s, disclaimer in description",
+      "fingerprint: cba0835ef5337ae4.e3b0c44298fc1c14"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:26:52.850123+00:00",
+    "finishedAt": "2026-12-01T01:29:12.860792+00:00",
+    "notes": [
+      "41 s, forest/ledger, peak -1.0 dB, mean -18.4 dB",
+      "note: the first figure appears at 25.9 s; one by 9 s",
+      "warning: integrated loudness -16.4 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)",
+      "warning: the music sits only 17.4 dB under the voice (at least 18 in a Short)",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video Xj6Ua-We71M is one: {\"id\": \"Xj6Ua-We71M\", \"views\": 7629102, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:29:17.798206+00:00",
+    "finishedAt": "2026-12-01T01:29:17.798206+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

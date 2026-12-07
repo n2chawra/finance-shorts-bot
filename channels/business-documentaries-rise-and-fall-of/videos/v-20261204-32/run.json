@@ -1,0 +1,212 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-04T00:56:33.142212+00:00",
+    "finishedAt": "2026-12-04T00:56:33.142212+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-04T00:56:56.847416+00:00",
+    "finishedAt": "2026-12-04T00:56:56.847416+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-04T00:58:25.790636+00:00",
+    "finishedAt": "2026-12-04T00:58:25.790636+00:00",
+    "notes": [
+      "beat 'paying'.say contains a typed number; use a placeholder: 'Years later it still had {fact6} weekly players, who spent an estimated {fact5} in it in 2024, Sensor Tower says.'",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the title 'Everyone Played Pokémon GO. Its Maker Wanted Something Else' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-04T00:58:33.674913+00:00",
+    "finishedAt": "2026-12-04T00:58:33.674913+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+      "warning: beat 'paying' runs 7.9 s with 3.4 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+      "note: the title 'Everyone Played Pokémon GO. Its Maker Wanted Something Else' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-04T00:59:49.196714+00:00",
+    "finishedAt": "2026-12-04T00:59:49.196714+00:00",
+    "notes": [
+      "Beat 'turn': 'Niantic ... sold its whole games division' is wrong. TechCrunch (2025-03-12, the script's own source) says Niantic keeps operating Ingress Prime and Peridot under the new Niantic Spatial; Scopely's close announcement (savvygames.com, 2025-05-29) lists only Pokemon GO, Pikmin Bloom, Monster Hunter Now, Campfire and Wayfarer. Drop 'whole' (e.g. 'sold its games business, Pokemon GO with it').",
+      "Beat 'payoff' (also hook 'Its maker wanted something else'): 'the thing it really wanted' states a motive; sources say only that Niantic will focus on 3D maps/geospatial AI as Niantic Spatial. Prefer 'Niantic kept its mapping tech and turned to it' or attribute ('Niantic said it would focus on its maps'). All six facts otherwise confirmed: Guinness page shows $206.5M first month, 130M downloads, 20 days to $100M, five records; TechCrunch shows $3.5B, 20M+ weekly players, Sensor Tower 'over $520 million' IAP in 2024; deal closed 2025-05-29 (Savvy Games, mobilegamer.biz, pocketgamer.biz)."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-04T01:00:07.893771+00:00",
+    "finishedAt": "2026-12-04T01:00:07.893771+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+      "note: the title 'Everyone Played Pokémon GO. Its Maker Wanted Something Else' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-04T01:00:23.068591+00:00",
+    "finishedAt": "2026-12-04T01:00:23.068591+00:00",
+    "notes": [
+      "Rewrite 1: 'turn' now 'sold its games business, Pokemon GO with it' (TechCrunch, Savvy Games close 2025-05-29) and 'payoff' attributes the maps focus to Niantic; all six facts confirmed (Guinness page: $206.5M, 130M, 20 days, five records; TechCrunch: $3.5B, 20M+ weekly, Sensor Tower over $520M 2024 IAP), sale closed, disclaimer present. Note: title/hook 'wanted something else' is resolved only by Niantic's own stated focus; keep it that way."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-04T01:00:16.055595+00:00",
+    "finishedAt": "2026-12-04T01:01:19.320573+00:00",
+    "notes": [
+      "fingerprint: 351297df691e0413.e3b0c44298fc1c14",
+      "3.0 s with nothing new on screen in beat 'money' (at most 3.0 s): add an action on the phrase being said there",
+      "the hook runs 4.9 s; keep it to 4 s or less"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-04T01:01:36.262356+00:00",
+    "finishedAt": "2026-12-04T01:01:58.377103+00:00",
+    "notes": [
+      "fingerprint: 108f7a31cfff74ce.e3b0c44298fc1c14",
+      "2 of 10 stills are mostly empty background (at 20 s, 35 s): fill the frame (a set, the cast big, money as a thing)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-04T01:03:48.489674+00:00",
+    "finishedAt": "2026-12-04T01:04:07.123064+00:00",
+    "notes": [
+      "fingerprint: e4c1c43c77feb237.e3b0c44298fc1c14",
+      "text '$520M' at 24.7 s is 1.7 px, below the 44 px minimum",
+      "text 'spent in the game, estimate' at 24.7 s is 1.2 px, below the 44 px minimum",
+      "2 of 10 stills are mostly empty background (at 35 s, 40 s): fill the frame (a set, the cast big, money as a thing)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-04T01:04:23.419225+00:00",
+    "finishedAt": "2026-12-04T01:04:41.891689+00:00",
+    "notes": [
+      "fingerprint: 1cc1a9111ef639bc.e3b0c44298fc1c14",
+      "43 s, sky/ledger (preview only)"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-04T01:05:26.796917+00:00",
+    "finishedAt": "2026-12-04T01:05:26.796917+00:00",
+    "notes": [
+      "[script] 0:25 (beat paying): the arrow overlay's 'still paying' text lands on top of the $520M label and its line runs through 'spent in the game, estimate' - text over the figure. Move the arrow clear of the top label (or drop it; the label already says it).",
+      "[script] 0:11-0:19 (beats records, crowds): repeats lesson 1. Beat 2 asks 'So what did its maker want instead?' and the next two lines go back to the 2016 craze (20 days to $100M, Guinness records, crowds Alaska to Chicago); the answer only comes at 0:33. The line after the question must move forward in time on the thing (the years after, the 20M weekly players / $520M, Niantic's turn); fold or cut the 2016 records and crowd montage.",
+      "[script] 0:27-0:38 (beats turn, payoff): repeats lesson 10 - Niantic and Scopely are named but neither's real mark is shown; beat turn is the Pokemon GO Plus gadget on a white contain-fit card (no place, nothing about the sale). Show Niantic's logo/office at 'Niantic' and Scopely's mark on the sale.",
+      "[minor] 0:40 the map is dark with only the US lit at that still; fine but the 'game or map' choice could show the Tokyo park beside the map.",
+      "[minor] thumbnail fine: packed Tokyo park, 'NOT THE GAME' readable; label slightly crowds the crowd but readable."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-04T01:07:20.512008+00:00",
+    "finishedAt": "2026-12-04T01:07:20.512008+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the title 'Everyone Played Pokémon GO. Its Maker Wanted Something Else' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-04T01:07:54.546629+00:00",
+    "finishedAt": "2026-12-04T01:07:54.546629+00:00",
+    "notes": [
+      "QA round: 'money' line (question dropped) unchanged in fact; new beat order changes no claim; 'turn' label 'Niantic, the game's maker, San Francisco' confirmed (Niantic careers page: HQ at the Ferry Building since late 2017; SF Business Times lease report), photo fits; Scopely logo is Commons File:Scopely Logo 2022.png, CC BY-SA 4.0 in licences.json, used only to identify. Facts and disclaimer as previously confirmed."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-04T01:07:29.005675+00:00",
+    "finishedAt": "2026-12-04T01:08:02.420851+00:00",
+    "notes": [
+      "fingerprint: ab0985369afcf292.e3b0c44298fc1c14",
+      "41 s, sky/ledger (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-04T01:08:19.882913+00:00",
+    "finishedAt": "2026-12-04T01:08:19.882913+00:00",
+    "notes": [
+      "[script] 0:10 (start of beat crowds): the still is an almost blank white frame - the montage's first item (Anchorage) waits for 'Alaska', so nothing is on screen before it. Drop the 'at' on the Anchorage item (show it from the beat's start) so the beat opens on players.",
+      "[minor] earlier fixes confirmed: 0:25 $520M label clear, no question left after beat 2, 0:30 Ferry Building for Niantic with SOLD stamp, 0:35 $3.5B poster; Scopely logo not visible at the 0:35 still (judged from script only)."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-04T01:08:32.702158+00:00",
+    "finishedAt": "2026-12-04T01:08:50.879767+00:00",
+    "notes": [
+      "fingerprint: fdbbf285bf173dc6.e3b0c44298fc1c14",
+      "41 s, sky/ledger (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-04T01:09:00.293269+00:00",
+    "finishedAt": "2026-12-04T01:09:00.293269+00:00",
+    "notes": [
+      "Stills now full throughout: packed Tokyo park opens on Pokemon GO, 0:10 Anchorage players from the start of beat crowds, figure labels clear, Ferry Building with SOLD for Niantic, $3.5B sale poster, loops back to the park; 41 s, layout/craft clean, audio on target.",
+      "[minor] 0:35 Scopely's logo is not in the still (set to drop on 'Scopely' earlier); confirm it reads in the full render.",
+      "[minor] 0:40 the loop's world map is not caught in a still; the park returns cleanly.",
+      "fingerprint: fdbbf285bf173dc6.e3b0c44298fc1c14"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-04T01:09:07.413556+00:00",
+    "finishedAt": "2026-12-04T01:11:23.943657+00:00",
+    "notes": [
+      "41 s, sky/ledger, peak -1.0 dB, mean -18.1 dB",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "warning: integrated loudness -16.1 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)",
+      "warning: the music sits only 17.7 dB under the voice (at least 18 in a Short)"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-04T01:11:37.493526+00:00",
+    "finishedAt": "2026-12-04T01:11:37.493526+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

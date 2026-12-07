@@ -1,0 +1,128 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-02T23:41:24.214334+00:00",
+    "finishedAt": "2026-12-02T23:41:24.214334+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-02T23:44:42.653898+00:00",
+    "finishedAt": "2026-12-02T23:44:42.653898+00:00",
+    "notes": [
+      "beat 'old'.events.छोटे: no word 'छोटे' in this beat's spoken line",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-02T23:44:49.367512+00:00",
+    "finishedAt": "2026-12-02T23:44:49.367512+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-02T23:45:22.852073+00:00",
+    "finishedAt": "2026-12-02T23:45:22.852073+00:00",
+    "notes": [
+      "All 5 facts (40 m, 970 t, 390 m3, 42 t, up to 10x faster than segmental) confirmed on the cited ThePrint/PTI page (20 Jun 2025, NHSRCL); shown figures 970/40/10 match; 'तक' keeps 'up to'; sequence straddle carrier -> transporter on finished viaduct -> launching gantry onto bearings -> gantry advances is the real FSLM method; verify list met (no elephant comparison, no km progress figure, 10x with 2025 source); description ends with the disclaimer; no advice, safe tone. Note: 'पहले ऐसे पुल...' simplifies; segmental is the conventional method, still used on some spans."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-02T23:51:33.275237+00:00",
+    "finishedAt": "2026-12-02T23:55:55.009604+00:00",
+    "notes": [
+      "fingerprint: 8bb63f3775ca6f17.79f76324a1b7e434",
+      "the hook runs 4.6 s; keep it to 4 s or less",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-02T23:57:14.274999+00:00",
+    "finishedAt": "2026-12-03T00:01:08.305181+00:00",
+    "notes": [
+      "fingerprint: 8c54634d364535b0.b7e86398e469a18c",
+      "40 s, mint/acoustic (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-02T23:57:58.816995+00:00",
+    "finishedAt": "2026-12-03T00:01:32.792459+00:00",
+    "notes": [
+      "fingerprint: 8c54634d364535b0.b7e86398e469a18c",
+      "40 s, mint/acoustic (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-03T00:03:48.816554+00:00",
+    "finishedAt": "2026-12-03T00:03:48.816554+00:00",
+    "notes": [
+      "[script] 0:05.9-0:07.8 beat 'load' (remotion/src/videos/v-20261203-71/Load.tsx, camera key at 'टुकड़ा' pos [-21, DECK+2.9, 12] fov 44): the close is tighter than the weight stencil, so the beat's one figure runs off the right edge: from 5.9 s to 7.2 s it reads 'E PIECE · W' / '970' with the 0 clipped and no unit; after 'टन' only '970 t' fits and 'ONE PIECE · WEIG' stays cut. Frame the stencil whole (pull the close back or centre it on the stencil) so 'ONE PIECE · WEIGHT 970 t' is fully inside the frame for the whole close.",
+      "[minor] 0:24 beat 'ride': the transporter's wheels and the piers passing below are hard to read in the mid-beat still; the span on the deck is clear enough.",
+      "[minor] 0:00 the first frame shows the transporter and span on a viaduct but nothing marks it as the bullet-train line (an NHSRCL board or a track-bed cue would name it before the voice does).",
+      "[minor] audio mean -16.4 dB, a little louder than the -18 target; peak -1.0 dB fine."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-03T00:05:55.372410+00:00",
+    "finishedAt": "2026-12-03T00:09:30.277045+00:00",
+    "notes": [
+      "fingerprint: 8c54634d364535b0.f3add4863bbce138",
+      "40 s, mint/acoustic (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-03T00:10:38.950848+00:00",
+    "finishedAt": "2026-12-03T00:10:38.950848+00:00",
+    "notes": [
+      "Round 2: beat 'load' stencil now whole ('ONE PIECE · WEIGHT 970 t' inside the frame from 6.1 s to 7.5 s); the rest unchanged and fine: 40 s, 5 places, machines moving every beat, 40 m board and 10x sign readable, loop lands on the first frame, layout/craft problems empty.",
+      "[minor] 0:24 beat 'ride': the transporter's wheels and the piers passing below are hard to read in the mid-beat still.",
+      "[minor] 0:00 nothing in the first frame marks it as the bullet-train line (an NHSRCL board or track-bed cue); the voice names it at 0.4 s.",
+      "[minor] audio mean -16.4 dB, a little louder than the -18 target; peak -1.0 dB fine.",
+      "fingerprint: 8c54634d364535b0.f3add4863bbce138"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-03T01:01:03.157190+00:00",
+    "finishedAt": "2026-12-03T02:02:18.679069+00:00",
+    "notes": [
+      "40 s, mint/acoustic, peak -1.0 dB, mean -16.4 dB",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-03T02:02:28.958096+00:00",
+    "finishedAt": "2026-12-03T02:02:28.958096+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

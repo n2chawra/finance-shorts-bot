@@ -71,16 +71,17 @@ def targets(everything: list[dict], now: datetime, root: Path = ROOT) -> list[di
                     "promos_made": len(made), "promo_number": len(made) + 1,
                     "promoted_moments": [p.get("title") for p in made],
                     "script": f"channels/<channel>/videos/{e['id']}/script.json"})
-    # a long video whose story is crowded in the Shorts feed goes last (owner, 2026-11-28: Disaster Desk's promos of
-    # Titan, Colgan and Hyatt went up beside dozens of Shorts on the same stories); never dropped, so a day with only
-    # crowded targets still gets its Short (never a gap)
+    # a long video whose story is a dead pile among Shorts goes last (owner, 2026-11-28: Disaster Desk's promos of
+    # Titan, Colgan and Hyatt went up beside dozens of Shorts on the same stories); weighed against our own views
+    # since 2026-12-03 (generator/saturation.py), never dropped and never refused (never a gap)
     from . import saturation
     day = now.date().isoformat()
+    ours, table = saturation.our_median(root, "short"), saturation.load(root)
     for t in out:
-        t["crowded"] = saturation.crowded({"id": promo_key(t["feed_id"])}, day, root) if t["feed_id"] else None
+        t["crowd"] = saturation.crowd_part(promo_key(t["feed_id"]), day, ours, table=table) if t["feed_id"] else None
     out.sort(key=lambda t: t["created_at"] or "", reverse=True)
     out.sort(key=lambda t: t["promos_made"])
-    out.sort(key=lambda t: t["crowded"] is not None)
+    out.sort(key=lambda t: (t["crowd"] or 0) < 0)
     return out
 
 
@@ -97,8 +98,8 @@ def for_state(everything: list[dict], now: datetime, root: Path = ROOT) -> dict 
     return {"per_long": c["per_long"], "targets": targets(everything, now, root),
             "rule": "Every Short promotes one of these long videos (plan.promo_of = its id, topic.feed_id = its "
                     "feed_id): the first target unless it can't pass the variety rules. A different moment of the "
-                    "long video from any promo already made (promoted_moments). A target with `crowded` set tells a "
-                    "story many other Shorts told lately: check-plan refuses it while an uncrowded target is open."}
+                    "long video from any promo already made (promoted_moments). A target with a negative `crowd` tells a "
+                    "story many other Shorts told lately to few views: it is listed last."}
 
 
 def check_plan(plan: dict, everything: list[dict], now: datetime, fmt: str, root: Path = ROOT) -> list[str]:
@@ -118,11 +119,6 @@ def check_plan(plan: dict, everything: list[dict], now: datetime, fmt: str, root
         out.append(f"{promo_of} already has {c['per_long']} promo Shorts; pick another from state.promo.targets")
     if long.get("created_at", "") < (now - timedelta(days=WINDOW_DAYS)).isoformat():
         out.append(f"{promo_of} is over {WINDOW_DAYS} days old; promote a newer long video")
-    open_ = targets(everything, now, root)
-    mine = next((t for t in open_ if t["id"] == promo_of), None)
-    if mine and mine["crowded"] and any(not t["crowded"] for t in open_):
-        free = ", ".join(t["id"] for t in open_ if not t["crowded"])
-        out.append(f"{promo_of}'s story is {mine['crowded']}; promote one that isn't ({free})")
     want = (long.get("topic") or {}).get("feed_id")
     got = (plan.get("topic") or {}).get("feed_id")
     if want and got != want:

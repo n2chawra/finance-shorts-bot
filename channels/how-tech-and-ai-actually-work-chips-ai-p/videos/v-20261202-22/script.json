@@ -1,0 +1,974 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 27519,
+  "story": "invention_story",
+  "shape": "fix-by-fix",
+  "currency": "USD",
+  "style": {
+    "palette": "ember",
+    "genre": "datahall",
+    "key": "G",
+    "bpm": 64,
+    "look": {
+      "stage": "office",
+      "header": "neon",
+      "holder": "phone",
+      "entrance": "stamp"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "secret",
+  "cta": "Barcode or QR code: which one would you rather scan?",
+  "feed_id": "2026-12-02-qr-code-go-board",
+  "facts": [
+    {
+      "label": "Year Denso Wave released the QR code",
+      "value": 1994,
+      "unit": "year",
+      "as_of": "1994-01-01",
+      "source": "Denso Wave",
+      "url": "https://www.qrcode.com/en/history/"
+    },
+    {
+      "label": "Characters a barcode could hold, about",
+      "value": 20,
+      "unit": "count",
+      "as_of": "1994-01-01",
+      "source": "Denso Wave",
+      "url": "https://www.qrcode.com/en/history/"
+    },
+    {
+      "label": "How many times faster the QR code could be read than other codes, more than",
+      "value": 10,
+      "unit": "count",
+      "as_of": "1994-01-01",
+      "source": "Denso Wave",
+      "url": "https://www.qrcode.com/en/history/"
+    },
+    {
+      "label": "Share of a QR code that can be soiled or damaged and still be read accurately",
+      "value": 30,
+      "unit": "percent",
+      "as_of": "2024-01-01",
+      "source": "IEEE Spectrum",
+      "url": "https://spectrum.ieee.org/how-a-board-game-and-skyscrapers-inspired-the-development-of-the-qr-code"
+    }
+  ],
+  "maths": [],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "finder",
+    "sec": 2.0,
+    "words": "Why *three* squares?",
+    "tag": "QR code",
+    "angle": "question"
+  },
+  "narrator": "am_michael",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "say": "Why does a QR code still read upside down?",
+      "events": {
+        "why": {
+          "word": "Why"
+        },
+        "qr": {
+          "word": "QR"
+        },
+        "code": {
+          "word": "code"
+        },
+        "still": {
+          "word": "still"
+        },
+        "read": {
+          "word": "read"
+        },
+        "upside": {
+          "word": "upside"
+        },
+        "down": {
+          "word": "down"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": [
+          "a parcel on a kitchen counter at night, a crumpled QR code label on it upside down, a phone sweeping over it"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "upside",
+            "size": "medium"
+          },
+          {
+            "at": "down",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "why",
+            "what": "the phone slides in over the parcel, its camera view glowing"
+          },
+          {
+            "at": "qr",
+            "what": "a red scan line sweeps the label"
+          },
+          {
+            "at": "still",
+            "what": "the three corner squares flash amber"
+          },
+          {
+            "at": "upside",
+            "what": "the parcel spins round so the code is upside down"
+          },
+          {
+            "at": "down",
+            "what": "the squares lock again with a green tick as the camera pushes in on them"
+          }
+        ],
+        "things": [
+          "parcel",
+          "QR code label",
+          "phone",
+          "scan line",
+          "kitchen counter",
+          "green tick"
+        ],
+        "fig": {},
+        "shows": "a phone slides over the parcel, its red scan line sweeps the QR label, the three corner squares flash, and as the parcel spins upside down the squares lock again"
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "tick",
+          "at": "still"
+        }
+      ]
+    },
+    {
+      "id": "finder",
+      "role": "promise",
+      "say": "It hunts for these three squares. Across each runs dark, light, three dark, light, dark, from any angle.",
+      "events": {
+        "hunts": {
+          "word": "hunts"
+        },
+        "three": {
+          "word": "three"
+        },
+        "squares": {
+          "word": "squares"
+        },
+        "across": {
+          "word": "Across"
+        },
+        "dark": {
+          "word": "dark"
+        },
+        "light": {
+          "word": "light"
+        },
+        "from": {
+          "word": "from"
+        },
+        "any": {
+          "word": "any"
+        },
+        "angle": {
+          "word": "angle"
+        }
+      },
+      "params": {
+        "component": "Finder",
+        "place": [
+          "close on one corner square of the QR code, a red scan line crossing it as the code turns"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "across",
+            "size": "extreme"
+          },
+          {
+            "sec": 5.2,
+            "size": "extreme"
+          },
+          {
+            "sec": 6.0,
+            "size": "extreme"
+          },
+          {
+            "at": "angle",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "hunts",
+            "what": "the camera's red scan lines sweep the whole code"
+          },
+          {
+            "at": "three",
+            "what": "the three corner squares glow amber"
+          },
+          {
+            "at": "squares",
+            "what": "the camera pushes into the top-left one"
+          },
+          {
+            "at": "across",
+            "what": "a scan line cuts across its middle"
+          },
+          {
+            "at": "dark",
+            "what": "the runs under the line light one by one: a thin dark run, a thin light run, a wide dark middle, light, dark"
+          },
+          {
+            "at": "light",
+            "what": "the light runs glow white between them"
+          },
+          {
+            "at": "from",
+            "what": "the last light and dark runs light at the square's edge"
+          },
+          {
+            "at": "any",
+            "what": "the code starts to turn under the line"
+          },
+          {
+            "at": "angle",
+            "what": "the code turns and the scan line crosses again at a slant, the same runs lighting"
+          }
+        ],
+        "things": [
+          "QR code",
+          "finder square",
+          "scan line",
+          "dark and light runs"
+        ],
+        "fig": {},
+        "shows": "a red scan line crosses the corner square and the runs it passes light up in turn, thin dark, thin light, wide dark, light, dark; the code turns and the same runs light again"
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "labels",
+      "role": "build",
+      "say": "Denso's car-parts plants needed it. A barcode held about {fact2} characters, so boxes wore rows of them.",
+      "events": {
+        "denso's": {
+          "word": "Denso's"
+        },
+        "car-parts": {
+          "word": "car-parts"
+        },
+        "plants": {
+          "word": "plants"
+        },
+        "needed": {
+          "word": "needed"
+        },
+        "barcode": {
+          "word": "barcode"
+        },
+        "held": {
+          "word": "held"
+        },
+        "characters": {
+          "word": "characters"
+        },
+        "boxes": {
+          "word": "boxes"
+        },
+        "wore": {
+          "word": "wore"
+        },
+        "rows": {
+          "word": "rows"
+        }
+      },
+      "params": {
+        "component": "Labels",
+        "place": [
+          "a car-parts factory line in Japan in the early nineties, cardboard parts boxes on a conveyor, each plastered with barcode labels"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "barcode",
+            "size": "close"
+          },
+          {
+            "at": "boxes",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "denso's",
+            "what": "the factory lights come up over the conveyor"
+          },
+          {
+            "at": "car-parts",
+            "what": "boxes of car parts glide along the belt"
+          },
+          {
+            "at": "plants",
+            "what": "a robot arm sets a box down"
+          },
+          {
+            "at": "needed",
+            "what": "a scanner gun beams at a box"
+          },
+          {
+            "at": "barcode",
+            "what": "close on one barcode label, its bars writing on"
+          },
+          {
+            "at": "held",
+            "what": "a counter on the label counts up its characters"
+          },
+          {
+            "at": "characters",
+            "what": "the count lands"
+          },
+          {
+            "at": "boxes",
+            "what": "the camera pulls back as more labels stamp onto each box"
+          },
+          {
+            "at": "wore",
+            "what": "the labels pile up in rows down the box's side"
+          },
+          {
+            "at": "rows",
+            "what": "the scanner beam has to read each row in turn"
+          }
+        ],
+        "things": [
+          "car-parts boxes",
+          "conveyor",
+          "barcode labels",
+          "scanner gun",
+          "character counter",
+          "robot arm"
+        ],
+        "fig": {
+          "chars": "{fact2}"
+        }
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "thud",
+          "at": "wore"
+        }
+      ]
+    },
+    {
+      "id": "go",
+      "role": "build",
+      "say": "Masahiro Hara, a Denso engineer, played Go. Black and white stones on a grid could carry far more than a line of bars.",
+      "events": {
+        "masahiro": {
+          "word": "Masahiro"
+        },
+        "hara": {
+          "word": "Hara"
+        },
+        "engineer": {
+          "word": "engineer"
+        },
+        "denso": {
+          "word": "Denso"
+        },
+        "go": {
+          "word": "Go"
+        },
+        "black": {
+          "word": "Black"
+        },
+        "white": {
+          "word": "white"
+        },
+        "stones": {
+          "word": "stones"
+        },
+        "grid": {
+          "word": "grid"
+        },
+        "carry": {
+          "word": "carry"
+        },
+        "far": {
+          "word": "far"
+        },
+        "line": {
+          "word": "line"
+        },
+        "bars": {
+          "word": "bars"
+        }
+      },
+      "params": {
+        "component": "Go",
+        "place": [
+          "a quiet room with a Go board on a low table, Masahiro Hara beside it, stones dropping onto the grid"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "go",
+            "size": "close"
+          },
+          {
+            "at": "grid",
+            "size": "medium"
+          },
+          {
+            "at": "bars",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "masahiro",
+            "what": "Masahiro Hara's photo head appears beside the board, named"
+          },
+          {
+            "at": "engineer",
+            "what": "a Denso badge writes on under his name"
+          },
+          {
+            "at": "go",
+            "what": "close on the board as the first black stone clicks down"
+          },
+          {
+            "at": "grid",
+            "what": "the camera rises over the whole grid"
+          },
+          {
+            "at": "black",
+            "what": "black stones drop across the grid"
+          },
+          {
+            "at": "white",
+            "what": "white stones drop between them"
+          },
+          {
+            "at": "stones",
+            "what": "the grid fills, the stones glinting"
+          },
+          {
+            "at": "carry",
+            "what": "stones keep dropping into the gaps"
+          },
+          {
+            "at": "far",
+            "what": "the camera drifts across the crowded grid"
+          },
+          {
+            "at": "line",
+            "what": "a single barcode line slides in beside the board"
+          },
+          {
+            "at": "bars",
+            "what": "the board's grid glows cyan, far bigger than the line of bars"
+          }
+        ],
+        "things": [
+          "Go board",
+          "black and white stones",
+          "Masahiro Hara photo head",
+          "barcode strip",
+          "low table"
+        ],
+        "fig": {},
+        "shows": "black and white stones drop onto the Go board until the grid fills, and a single barcode strip slides in beside it, tiny next to the filled grid"
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "print",
+      "role": "build",
+      "say": "But dots on a grid look like any print. So how does a camera find it? He picked a pattern print hardly ever has.",
+      "events": {
+        "dots": {
+          "word": "dots"
+        },
+        "grid": {
+          "word": "grid"
+        },
+        "print": {
+          "word": "print"
+        },
+        "so": {
+          "word": "So"
+        },
+        "camera": {
+          "word": "camera"
+        },
+        "find": {
+          "word": "find"
+        },
+        "picked": {
+          "word": "picked"
+        },
+        "pattern": {
+          "word": "pattern"
+        },
+        "hardly": {
+          "word": "hardly"
+        },
+        "ever": {
+          "word": "ever"
+        }
+      },
+      "params": {
+        "component": "Print",
+        "place": [
+          "a desk covered in magazines, newspapers and flyers, a QR code lying among them"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "so",
+            "size": "medium"
+          },
+          {
+            "at": "pattern",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "dots",
+            "what": "the camera drifts over pages of print, photos and headlines"
+          },
+          {
+            "at": "grid",
+            "what": "a grid of dots on a flyer looks just like the code"
+          },
+          {
+            "at": "print",
+            "what": "the scan line sweeps the pages, red boxes flicker on false matches"
+          },
+          {
+            "at": "so",
+            "what": "the red boxes jump from page to page"
+          },
+          {
+            "at": "camera",
+            "what": "a phone hovers over the desk, its view searching"
+          },
+          {
+            "at": "find",
+            "what": "the view finds the QR code among the pages"
+          },
+          {
+            "at": "picked",
+            "what": "its corner squares glow amber"
+          },
+          {
+            "at": "pattern",
+            "what": "the scan line crosses a corner square and its runs light"
+          },
+          {
+            "at": "hardly",
+            "what": "on the pages around it, no red box lights"
+          },
+          {
+            "at": "ever",
+            "what": "only the three squares stay lit"
+          }
+        ],
+        "things": [
+          "magazines",
+          "newspaper",
+          "flyers",
+          "QR code",
+          "red match boxes",
+          "scan line"
+        ],
+        "fig": {},
+        "shows": "the scan line sweeps the printed pages and red boxes flicker on false matches; then it crosses the QR code's corner square, the runs light, and only the three squares stay lit"
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "dirt",
+      "role": "turn",
+      "say": "And factories are dirty, so extra blocks rebuild what's lost: up to {fact4} can be soiled or torn.",
+      "events": {
+        "factories": {
+          "word": "factories"
+        },
+        "dirty": {
+          "word": "dirty"
+        },
+        "extra": {
+          "word": "extra"
+        },
+        "blocks": {
+          "word": "blocks"
+        },
+        "rebuild": {
+          "word": "rebuild"
+        },
+        "lost": {
+          "word": "lost"
+        },
+        "up": {
+          "word": "up"
+        },
+        "can": {
+          "word": "can"
+        },
+        "soiled": {
+          "word": "soiled"
+        },
+        "torn": {
+          "word": "torn"
+        }
+      },
+      "params": {
+        "component": "Dirt",
+        "place": [
+          "a greasy factory floor, a QR code on a steel crate, then the code lifted apart in layers in front of it"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "extra",
+            "size": "wide"
+          },
+          {
+            "at": "soiled",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "factories",
+            "what": "a forklift rolls past the crate on the factory floor"
+          },
+          {
+            "at": "dirty",
+            "what": "an oily smear spreads across the code's corner"
+          },
+          {
+            "at": "extra",
+            "what": "the code lifts apart into three labelled layers: corner squares, timing rows, data and repair blocks"
+          },
+          {
+            "at": "blocks",
+            "what": "the data and repair blocks glow cyan"
+          },
+          {
+            "at": "rebuild",
+            "what": "cyan blocks flow into the smeared patch, filling it back"
+          },
+          {
+            "at": "lost",
+            "what": "the smear grows bigger"
+          },
+          {
+            "at": "up",
+            "what": "the smear creeps over another row of blocks"
+          },
+          {
+            "at": "can",
+            "what": "more cyan blocks stream in behind it"
+          },
+          {
+            "at": "soiled",
+            "what": "a share counter on the crate counts up as the stain spreads"
+          },
+          {
+            "at": "torn",
+            "what": "the layers fold back together and the scanner still reads it, a green tick"
+          }
+        ],
+        "things": [
+          "steel crate",
+          "QR code",
+          "oil smear",
+          "exploded QR layers",
+          "forklift",
+          "scanner"
+        ],
+        "fig": {
+          "share": "{fact4}"
+        },
+        "shows": "the oily smear spreads over the code, the code lifts apart into layers, cyan repair blocks flow into the smeared patch, and the scanner still reads it"
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "swell",
+          "at": "extra"
+        }
+      ]
+    },
+    {
+      "id": "payoff",
+      "role": "payoff",
+      "say": "Denso Wave released it in {fact1}, and it read more than {fact3} times faster than other codes.",
+      "events": {
+        "denso": {
+          "word": "Denso"
+        },
+        "wave": {
+          "word": "Wave"
+        },
+        "released": {
+          "word": "released"
+        },
+        "and": {
+          "word": "and"
+        },
+        "read": {
+          "word": "read"
+        },
+        "more": {
+          "word": "more"
+        },
+        "faster": {
+          "word": "faster"
+        },
+        "codes": {
+          "word": "codes"
+        }
+      },
+      "params": {
+        "component": "Payoff",
+        "place": [
+          "a scanner test bench: an older, unnamed matrix code and a QR code side by side under two scanners, a timer screen above each"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "sec": 1.6,
+            "size": "medium"
+          },
+          {
+            "sec": 2.4,
+            "size": "medium"
+          },
+          {
+            "sec": 3.1,
+            "size": "medium"
+          },
+          {
+            "at": "read",
+            "size": "wide"
+          },
+          {
+            "sec": 4.4,
+            "size": "wide"
+          },
+          {
+            "at": "faster",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "denso",
+            "what": "a release stamp drops onto the QR code's plate"
+          },
+          {
+            "at": "released",
+            "what": "the year writes on the stamp"
+          },
+          {
+            "at": "and",
+            "what": "the stamp settles on the plate with a glint"
+          },
+          {
+            "at": "read",
+            "what": "both scanners fire at once"
+          },
+          {
+            "at": "more",
+            "what": "both progress bars start to fill"
+          },
+          {
+            "at": "faster",
+            "what": "the QR scanner's screen flashes done while the other matrix code's scanner is still reading, and the times-faster figure lands on the screen"
+          },
+          {
+            "at": "codes",
+            "what": "the other code's screen finally flashes done"
+          }
+        ],
+        "things": [
+          "scanner bench",
+          "older matrix code",
+          "QR code",
+          "two scanners",
+          "timer screens",
+          "release stamp"
+        ],
+        "fig": {
+          "year": "{fact1}",
+          "faster": "{fact3}"
+        },
+        "shows": "both scanners fire at once and their red beams sweep the two codes; the QR code's screen flashes done while the older matrix code's is still reading, and the times-faster figure lands on the screen"
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "sfx": [
+        {
+          "kind": "pop",
+          "at": "faster"
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "role": "loop",
+      "say": "So your menu's code began on a car-parts box, and your phone reads it the same way.",
+      "events": {
+        "code": {
+          "word": "code"
+        },
+        "menu's": {
+          "word": "menu's"
+        },
+        "began": {
+          "word": "began"
+        },
+        "car-parts": {
+          "word": "car-parts"
+        },
+        "box": {
+          "word": "box"
+        },
+        "phone": {
+          "word": "phone"
+        },
+        "reads": {
+          "word": "reads"
+        },
+        "same": {
+          "word": "same"
+        },
+        "way": {
+          "word": "way"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": [
+          "a caf\u00e9 table with a QR menu stand, a ghost of the car-parts box behind it, then the phone sweeping in"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "box",
+            "size": "wide"
+          },
+          {
+            "at": "phone",
+            "size": "medium"
+          },
+          {
+            "at": "way",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "code",
+            "what": "a QR menu stand on a caf\u00e9 table, its code catching the light"
+          },
+          {
+            "at": "menu's",
+            "what": "a coffee cup steams beside it"
+          },
+          {
+            "at": "began",
+            "what": "the code peels off the stand into the air"
+          },
+          {
+            "at": "car-parts",
+            "what": "it flies onto a car-parts box behind the table"
+          },
+          {
+            "at": "box",
+            "what": "the box shows its rows of barcodes fading to one QR code"
+          },
+          {
+            "at": "phone",
+            "what": "a phone slides in over the menu stand"
+          },
+          {
+            "at": "reads",
+            "what": "the red scan line sweeps"
+          },
+          {
+            "at": "same",
+            "what": "the three corner squares flash amber"
+          },
+          {
+            "at": "way",
+            "what": "the camera pushes in on the squares, framed like the opening"
+          }
+        ],
+        "things": [
+          "caf\u00e9 table",
+          "QR menu stand",
+          "coffee cup",
+          "car-parts box",
+          "phone",
+          "scan line"
+        ],
+        "fig": {},
+        "shows": "the code peels off the menu stand and flies onto a car-parts box, then flies back as a phone slides in and its red scan line sweeps the code until the three corner squares flash"
+      },
+      "scene": "directed",
+      "transition": "cut"
+    }
+  ]
+}

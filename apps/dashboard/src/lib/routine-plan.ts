@@ -63,13 +63,12 @@ export function planRoutines(channels: PlanChannel[]): RoutinePlan {
     let at: number, win: Slot["window"];
     if (i < LIMITS.videoB) { at = lastB = toMin("04:07") + 40 * i; win = "B"; }
     else { at = toMin("09:07") + 40 * inC++; win = "C"; }
-    // the run must be done before the channel's first Short of the day: start it lead minutes before
+    // the run must be done before every Short slot it feeds: if any slot is under lead minutes after it,
+    // start it lead minutes before the first slot of the day (03:37 and 07:37 with a 6 h lead → 21:37)
     const lead = c.videoLeadMin ?? LIMITS.videoLeadMin;
-    const first = c.shortsPerDay > 0 && c.uploadTimes.length ? Math.min(...c.uploadTimes.map(toMin)) : null;
-    if (first !== null) {
-      const latest = first - lead;
-      const gap = ((first - at) % 1440 + 1440) % 1440;
-      if (gap < lead) { at = latest; win = "A"; }
+    const times = c.shortsPerDay > 0 ? c.uploadTimes.map(toMin) : [];
+    if (times.length && times.some((t) => ((t - at) % 1440 + 1440) % 1440 < lead)) {
+      at = Math.min(...times) - lead; win = "A";
     }
     slots.push(slot("video", c.id, at, "daily", win));
   });

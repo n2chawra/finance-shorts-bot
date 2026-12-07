@@ -1,25 +1,18 @@
 {
- "notifications": [
-  {
-   "key": "doc-footage-fetch",
-   "severity": "warning",
-   "title": "Business documentaries: still no stock footage, so long videos are all stills",
-   "detail": "Pexels and Pixabay are off (PEXELS_API_KEY and PIXABAY_API_KEY not set). L-20261127-31 (Toys R Us) has no footage; the recipe asks for 35-45%. Commons photos, 10-K pages, count-ups and charts carry it instead, and the craft check notes 103 of 123 beats are plain photos.",
-   "fix": "1. Create free API keys at pexels.com/api and pixabay.com/api/docs. 2. Add them as PEXELS_API_KEY and PIXABAY_API_KEY to the routine environment on claude.ai. 3. The next Studio run searches them automatically (generator/media)."
-  },
-  {
-   "key": "toys-r-us-test-compare",
-   "severity": "info",
-   "title": "Toys R Us long video: three thumbnails ready for Test & Compare",
-   "detail": "L-20261127-31 ships with thumbnail A (picked, 9/10: the cracked Toys R Us wordmark, 'KILLED BY DEBT'), B (8/10: the abandoned store on a crash line, 'WHAT HAPPENED?') and C (8/10: interest $130M -> $537M, 'THE LOAN').",
-   "fix": "1. After it publishes, open it in YouTube Studio on a computer. 2. Thumbnail -> Test & Compare. 3. Upload thumbnail.png, thumbnail-b.png and thumbnail-c.png from channels/business-documentaries-rise-and-fall-of/videos/L-20261127-31/."
-  },
-  {
-   "key": "studio-qa-on-stills-rule",
-   "severity": "info",
-   "title": "Write your 'QA on stills, render once, ship on render' rule into agents/studio.md",
-   "detail": "You told Studio on 25 Nov: QA always happens on stills; the full render happens only when everything is correct; ship as soon as it renders. agents/studio.md is protected, so Studio can't add it. Today's run followed it: one full render, shipped on it.",
-   "fix": "1. In agents/studio.md section 5, after step 3, add: 'Never run QA on the full render, and never re-render after it for anything QA did not name on the stills; once the stills pass, render once and ship.' 2. Commit to main."
-  }
- ]
+  "notifications": [
+    {
+      "key": "studio-segway-test-compare",
+      "severity": "info",
+      "title": "Segway long video shipped: run Test & Compare on its 3 thumbnails",
+      "detail": "L-20261204-31 'Segway Was Supposed to Replace the Car. What Happened?' is queued. Thumbnail A ('ALL HYPE?') is picked; QA agreed. B ('DEAD?') has a small leftover edge from its cut-out, so don't pick it without a re-cut; C ('PRICED OUT') sells one detail. YouTube's Test & Compare has no API.",
+      "fix": "1. After it publishes, open it in YouTube Studio. 2. Thumbnail -> Test & compare. 3. Upload thumbnail.png and thumbnail-c.png (and thumbnail-b.png if you accept its edge) from channels/business-documentaries-rise-and-fall-of/videos/L-20261204-31/."
+    },
+    {
+      "key": "studio-commons-video-blocked",
+      "severity": "warning",
+      "title": "Commons video downloads hang in the cloud session, so long videos have no footage",
+      "detail": "On 4 Dec every Commons video fetch (generator.media fetch commons:video:...) stalled with no CPU for 5-15 minutes and never finished, while Commons photos downloaded fine. The Segway film is therefore all photos, documents and graphics (no footage); QA noted the photo-heavy mix. No Pexels or Pixabay key is set either.",
+      "fix": "1. Check the cloud environment's network allows upload.wikimedia.org for large files (Settings -> the environment -> network). 2. Or add PEXELS_API_KEY / PIXABAY_API_KEY to the environment so footage has a second source."
+    }
+  ]
 }

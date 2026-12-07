@@ -1,0 +1,5135 @@
+{
+ "template": "long_story",
+ "format": "long",
+ "id": "L-20261201-41",
+ "seed": 120141,
+ "title": "The Silver Bridge Collapse: The Crack No Inspector Could See",
+ "story": "corner_cut_structure",
+ "narrator": "bm_lewis",
+ "currency": "USD",
+ "style": {
+  "palette": "sky",
+  "genre": "undertow",
+  "key": "C",
+  "bpm": 56,
+  "recipe": "chalk-site"
+ },
+ "feed_id": "2026-11-30-silver-bridge",
+ "hook_style": "shock_number",
+ "cta": "Could any inspection have saved the Silver Bridge? Tell us in the comments",
+ "facts": [
+  {
+   "label": "Year the bridge opened",
+   "value": 1928,
+   "unit": "year",
+   "as_of": "2026-11-30",
+   "source": "West Virginia DOT, Silver Bridge",
+   "url": "https://transportation.wv.gov/silver-bridge",
+   "fixed": true
+  },
+  {
+   "label": "Year of the collapse",
+   "value": 1967,
+   "unit": "year",
+   "as_of": "2026-11-30",
+   "source": "West Virginia DOT, Silver Bridge",
+   "url": "https://transportation.wv.gov/silver-bridge",
+   "fixed": true
+  },
+  {
+   "label": "Seconds the collapse took (under)",
+   "value": 20,
+   "unit": "s",
+   "as_of": "2026-11-30",
+   "source": "West Virginia DOT, Silver Bridge",
+   "url": "https://transportation.wv.gov/silver-bridge",
+   "fixed": true
+  },
+  {
+   "label": "Vehicles on the bridge",
+   "value": 37,
+   "unit": "count",
+   "as_of": "1970-12-16",
+   "source": "NTSB investigation page, HAR-71-01",
+   "url": "https://www.ntsb.gov/investigations/Pages/80267.aspx",
+   "fixed": true
+  },
+  {
+   "label": "Vehicles that fell with it",
+   "value": 31,
+   "unit": "count",
+   "as_of": "1970-12-16",
+   "source": "NTSB investigation page, HAR-71-01",
+   "url": "https://www.ntsb.gov/investigations/Pages/80267.aspx",
+   "fixed": true
+  },
+  {
+   "label": "People killed",
+   "value": 46,
+   "unit": "count",
+   "as_of": "1970-12-16",
+   "source": "NTSB investigation page, HAR-71-01",
+   "url": "https://www.ntsb.gov/investigations/Pages/80267.aspx",
+   "fixed": true
+  },
+  {
+   "label": "People injured",
+   "value": 9,
+   "unit": "count",
+   "as_of": "1970-12-16",
+   "source": "NTSB investigation page, HAR-71-01",
+   "url": "https://www.ntsb.gov/investigations/Pages/80267.aspx",
+   "fixed": true
+  },
+  {
+   "label": "Years of service before it failed (about)",
+   "value": 40,
+   "unit": "count",
+   "as_of": "1970-12-16",
+   "source": "NTSB investigation page, HAR-71-01",
+   "url": "https://www.ntsb.gov/investigations/Pages/80267.aspx",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "say": "A crack too small to see, hidden inside one steel link, brought down a bridge full of traffic and killed {fact6} people.",
+   "events": {
+    "crack": {
+     "word": "crack"
+    },
+    "hidden": {
+     "word": "hidden"
+    },
+    "link": {
+     "word": "link"
+    },
+    "bridge": {
+     "word": "bridge"
+    },
+    "traffic": {
+     "word": "traffic"
+    },
+    "killed": {
+     "word": "killed"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the Silver Bridge over the Ohio River at dusk in December, rush-hour headlights on the deck",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "bridge",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "crack",
+      "what": "the date caption types on over one eyebar joint high on the chain, glowing amber"
+     },
+     {
+      "at": "hidden",
+      "what": "the joint's lower edge glows red"
+     },
+     {
+      "at": "link",
+      "what": "the camera holds on the pinned link"
+     },
+     {
+      "at": "bridge",
+      "what": "the camera pulls back to the whole bridge and its towers"
+     },
+     {
+      "at": "traffic",
+      "what": "headlights stream across the deck"
+     },
+     {
+      "at": "killed",
+      "what": "the frame dims; people on the riverbank below look up; the toll appears on a plate"
+     }
+    ],
+    "things": [
+     "the Silver Bridge",
+     "eyebar joint",
+     "headlights",
+     "people on the riverbank",
+     "date caption"
+    ],
+    "shot": "hook",
+    "phase": "dusk",
+    "cars": "rush",
+    "crowd": true,
+    "caption": "date",
+    "stressAt": "crack",
+    "redAt": "hidden",
+    "dimAt": "killed",
+    "tag": {
+     "at": "killed",
+     "fig": "killed",
+     "label": "PEOPLE KILLED"
+    },
+    "fig": {
+     "year": "{fact2}",
+     "killed": "{fact6}"
+    }
+   }
+  },
+  {
+   "id": "hook-name",
+   "scene": "directed",
+   "role": "level",
+   "say": "This was the Silver Bridge, across the Ohio River, at about five on a December evening in {fact2}.",
+   "events": {
+    "Silver": {
+     "word": "Silver"
+    },
+    "Ohio": {
+     "word": "Ohio"
+    },
+    "five": {
+     "word": "five"
+    },
+    "December": {
+     "word": "December"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the Silver Bridge over the Ohio River at dusk in December, rush-hour headlights on the deck",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "December",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Silver",
+      "what": "the bridge's name pins above the Ohio tower"
+     },
+     {
+      "at": "Ohio",
+      "what": "the river glints below, a towboat passing"
+     },
+     {
+      "at": "five",
+      "what": "the town lights come on along the bank"
+     },
+     {
+      "at": "December",
+      "what": "the camera drifts round the towers"
+     }
+    ],
+    "things": [
+     "the Silver Bridge",
+     "towers",
+     "the Ohio River",
+     "towboat",
+     "town lights"
+    ],
+    "shot": "orbit",
+    "phase": "dusk",
+    "cars": "rush",
+    "label": {
+     "at": "Silver",
+     "text": "SILVER BRIDGE",
+     "sub": "POINT PLEASANT · KANAUGA"
+    },
+    "lightsAt": "five",
+    "fig": {
+     "year": "{fact2}"
+    }
+   }
+  },
+  {
+   "id": "hook-fall",
+   "scene": "directed",
+   "role": "level",
+   "say": "In under {fact3}, the whole bridge folded into the river. {fact5} of the {fact4} vehicles on it fell with it.",
+   "events": {
+    "under": {
+     "word": "under"
+    },
+    "whole": {
+     "word": "whole"
+    },
+    "folded": {
+     "word": "folded"
+    },
+    "river": {
+     "word": "river"
+    },
+    "vehicles": {
+     "word": "vehicles"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the Silver Bridge seen from far down the river at dusk",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "vehicles",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "under",
+      "what": "the bridge stands full of headlights at dusk"
+     },
+     {
+      "at": "whole",
+      "what": "the chain on the Ohio side lets go"
+     },
+     {
+      "at": "folded",
+      "what": "the towers lean and the deck drops"
+     },
+     {
+      "at": "river",
+      "what": "spray rises from the water"
+     },
+     {
+      "at": "vehicles",
+      "what": "the vehicle count plate fills"
+     }
+    ],
+    "things": [
+     "the Silver Bridge",
+     "falling deck",
+     "spray",
+     "vehicle plate"
+    ],
+    "shot": "far",
+    "phase": "dusk",
+    "cars": "rush",
+    "failAt": "whole",
+    "tag": {
+     "at": "vehicles",
+     "fig": "fell",
+     "label": "VEHICLES FELL"
+    },
+    "fig": {
+     "secs": "{fact3}",
+     "fell": "{fact5}",
+     "on": "{fact4}"
+    }
+   }
+  },
+  {
+   "id": "hook-pass",
+   "scene": "directed",
+   "role": "level",
+   "say": "It had stood for about {fact8} years, and inspectors had checked it. But the flaw sat inside the joint, where no inspector could look.",
+   "events": {
+    "stood": {
+     "word": "stood"
+    },
+    "inspectors": {
+     "word": "inspectors"
+    },
+    "flaw": {
+     "word": "flaw"
+    },
+    "inside": {
+     "word": "inside"
+    },
+    "look": {
+     "word": "look"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the Silver Bridge on a bright winter day, an inspector on the deck by the Ohio tower",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "inside",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "stood",
+      "what": "the bridge stands in daylight, traffic light"
+     },
+     {
+      "at": "inspectors",
+      "what": "an inspector looks up at the chain from the deck"
+     },
+     {
+      "at": "flaw",
+      "what": "the joint above turns see-through"
+     },
+     {
+      "at": "inside",
+      "what": "a red spot shows in the eye, behind the other bars"
+     },
+     {
+      "at": "look",
+      "what": "a flashlight beam stops at the outside of the bars"
+     }
+    ],
+    "things": [
+     "the Silver Bridge",
+     "inspector",
+     "see-through joint",
+     "flashlight beam"
+    ],
+    "shot": "faceclose",
+    "cutAt": "flaw",
+    "cutShot": "jointup",
+    "phase": "day",
+    "cars": "none",
+    "inspector": true,
+    "xrayAt": "flaw",
+    "redAt": "inside",
+    "beamAt": "look",
+    "fig": {
+     "years": "{fact8}"
+    }
+   }
+  },
+  {
+   "id": "promise",
+   "scene": "directed",
+   "role": "promise",
+   "say": "Nobody made one fatal mistake. There was a chain of them: a design with no second path, a flaw that grew for decades, and loads that came back every day. The last link took seconds.",
+   "events": {
+    "mistake": {
+     "word": "mistake"
+    },
+    "chain": {
+     "word": "chain"
+    },
+    "design": {
+     "word": "design"
+    },
+    "flaw": {
+     "word": "flaw"
+    },
+    "loads": {
+     "word": "loads"
+    },
+    "last": {
+     "word": "last"
+    },
+    "seconds": {
+     "word": "seconds"
+    }
+   },
+   "params": {
+    "component": "Joint",
+    "place": "the failed joint of the north eyebar chain, close up, high above the Ohio side span",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "flaw",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "mistake",
+      "what": "the joint turns slowly in the dusk light"
+     },
+     {
+      "at": "chain",
+      "what": "the four eyebars of the joint sit on their pin"
+     },
+     {
+      "at": "design",
+      "what": "tag one: no second path"
+     },
+     {
+      "at": "flaw",
+      "what": "tag two: a hidden flaw, a red line at the eye"
+     },
+     {
+      "at": "loads",
+      "what": "tag three: a load arrow pulses down"
+     },
+     {
+      "at": "last",
+      "what": "the last tag turns red"
+     },
+     {
+      "at": "seconds",
+      "what": "the eye flashes red"
+     }
+    ],
+    "things": [
+     "eyebar joint",
+     "pin",
+     "three cause tags",
+     "red flaw"
+    ],
+    "shot": "jwide",
+    "phase": "cut",
+    "crackAt": "flaw",
+    "pulseAt": "loads",
+    "redAt": "seconds",
+    "causeTags": [
+     {
+      "at": "design",
+      "text": "NO SECOND PATH"
+     },
+     {
+      "at": "flaw",
+      "text": "A HIDDEN FLAW"
+     },
+     {
+      "at": "loads",
+      "text": "LOADS EVERY DAY",
+      "red": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "title",
+   "scene": "directed",
+   "role": "level",
+   "say": "Here is how a bridge, a chain and one evening led to the rule that American highway bridges live under today.",
+   "events": {
+    "bridge": {
+     "word": "bridge"
+    },
+    "chain": {
+     "word": "chain"
+    },
+    "evening": {
+     "word": "evening"
+    },
+    "rule": {
+     "word": "rule"
+    }
+   },
+   "params": {
+    "component": "Title",
+    "place": "the case board on the site hut wall: chapter cards and the bridge's name",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "rule",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bridge",
+      "what": "card one lights: the bridge"
+     },
+     {
+      "at": "chain",
+      "what": "card two lights: the chain"
+     },
+     {
+      "at": "evening",
+      "what": "card five lights red: the evening"
+     },
+     {
+      "at": "rule",
+      "what": "the title chalks on: Silver Bridge"
+     }
+    ],
+    "things": [
+     "chapter cards",
+     "title",
+     "chalk"
+    ],
+    "silent": true
+   }
+  },
+  {
+   "id": "b-open",
+   "scene": "directed",
+   "role": "level",
+   "say": "Point Pleasant sits where the Kanawha River meets the Ohio, in West Virginia. Across the water is the small town of Kanauga, Ohio.",
+   "events": {
+    "Point": {
+     "word": "Point"
+    },
+    "Kanawha": {
+     "word": "Kanawha"
+    },
+    "Ohio": {
+     "word": "Ohio"
+    },
+    "Virginia": {
+     "word": "Virginia"
+    },
+    "water": {
+     "word": "water"
+    },
+    "Kanauga": {
+     "word": "Kanauga"
+    }
+   },
+   "params": {
+    "component": "Town",
+    "place": "the Point Pleasant riverfront at the Kanawha's mouth, the bridge beyond",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "Kanauga",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Point",
+      "what": "the chapter card types on; the town's name pins to the riverfront"
+     },
+     {
+      "at": "Kanawha",
+      "what": "the Kanawha's mouth lights up"
+     },
+     {
+      "at": "Ohio",
+      "what": "the Ohio River flows wide"
+     },
+     {
+      "at": "Virginia",
+      "what": "a state tag pins to the near bank"
+     },
+     {
+      "at": "water",
+      "what": "the camera pans across the river"
+     },
+     {
+      "at": "Kanauga",
+      "what": "Kanauga's name pins to the far bank"
+     }
+    ],
+    "things": [
+     "Point Pleasant",
+     "Kanawha River",
+     "Ohio River",
+     "Kanauga"
+    ],
+    "shot": "town",
+    "phase": "day",
+    "cars": "day",
+    "chapter": "THE BRIDGE",
+    "labels": [
+     {
+      "at": "Point",
+      "anchor": "pp",
+      "text": "POINT PLEASANT",
+      "sub": "WEST VIRGINIA"
+     },
+     {
+      "at": "Kanawha",
+      "anchor": "kanawha",
+      "text": "KANAWHA RIVER"
+     },
+     {
+      "at": "Kanauga",
+      "anchor": "kanauga",
+      "text": "KANAUGA",
+      "sub": "OHIO"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b-1928",
+   "scene": "directed",
+   "role": "level",
+   "say": "In {fact1}, a bridge opened between them on Memorial Day, carrying a U.S. highway across the river.",
+   "events": {
+    "bridge": {
+     "word": "bridge"
+    },
+    "Memorial": {
+     "word": "Memorial"
+    },
+    "highway": {
+     "word": "highway"
+    },
+    "river": {
+     "word": "river"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the new Silver Bridge on opening day, bunting on the towers, old cars on the deck",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "highway",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bridge",
+      "what": "the new bridge stands silver in the sun, bunting on its towers"
+     },
+     {
+      "at": "Memorial",
+      "what": "a year plate types on"
+     },
+     {
+      "at": "highway",
+      "what": "the first old cars roll across"
+     },
+     {
+      "at": "river",
+      "what": "a sternwheeler passes beneath"
+     }
+    ],
+    "things": [
+     "the new bridge",
+     "bunting",
+     "old cars",
+     "sternwheeler"
+    ],
+    "shot": "wide",
+    "phase": "opening",
+    "cars": "few",
+    "bunting": true,
+    "tag": {
+     "at": "Memorial",
+     "fig": "year",
+     "label": "OPENED"
+    },
+    "fig": {
+     "year": "{fact1}"
+    }
+   }
+  },
+  {
+   "id": "b-silver",
+   "scene": "directed",
+   "role": "level",
+   "say": "It was painted with silvery aluminum paint. That is how it got its name.",
+   "events": {
+    "painted": {
+     "word": "painted"
+    },
+    "aluminum": {
+     "word": "aluminum"
+    },
+    "name": {
+     "word": "name"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the chain and towers of the new bridge in bright sun",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "name",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "painted",
+      "what": "a sheen sweeps along the chain"
+     },
+     {
+      "at": "aluminum",
+      "what": "the steel flashes silver"
+     },
+     {
+      "at": "name",
+      "what": "the name plate pins to the tower"
+     }
+    ],
+    "things": [
+     "silver-painted chain",
+     "tower",
+     "name plate"
+    ],
+    "shot": "chainclose",
+    "phase": "opening",
+    "cars": "few",
+    "paintAt": "painted",
+    "label": {
+     "at": "name",
+     "text": "THE SILVER BRIDGE",
+     "anchor": "chainMid"
+    }
+   }
+  },
+  {
+   "id": "b-type",
+   "scene": "directed",
+   "role": "level",
+   "say": "It was a suspension bridge, but it did not hang from wire cables. It hung from chains of steel bars, called eyebars.",
+   "events": {
+    "suspension": {
+     "word": "suspension"
+    },
+    "wire": {
+     "word": "wire"
+    },
+    "chains": {
+     "word": "chains"
+    },
+    "eyebars": {
+     "word": "eyebars"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the bridge from below its main span, the chains against the sky",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "eyebars",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "suspension",
+      "what": "the deck hangs between the towers"
+     },
+     {
+      "at": "wire",
+      "what": "a ghost of a wire cable appears and fades out"
+     },
+     {
+      "at": "chains",
+      "what": "the two chains light along their length"
+     },
+     {
+      "at": "eyebars",
+      "what": "the camera closes on one pinned link"
+     }
+    ],
+    "things": [
+     "main span",
+     "two eyebar chains",
+     "pinned link"
+    ],
+    "shot": "under",
+    "phase": "day",
+    "cars": "day",
+    "chainGlowAt": "chains",
+    "ghostCableAt": "wire",
+    "label": {
+     "at": "eyebars",
+     "text": "EYEBAR CHAIN"
+    }
+   }
+  },
+  {
+   "id": "b-towers",
+   "scene": "directed",
+   "role": "level",
+   "say": "Its two towers stood on rockers at their feet, free to tip a little as the chains pulled. What held them upright? The chains themselves.",
+   "events": {
+    "towers": {
+     "word": "towers"
+    },
+    "rockers": {
+     "word": "rockers"
+    },
+    "tip": {
+     "word": "tip"
+    },
+    "upright": {
+     "word": "upright"
+    },
+    "chains": {
+     "word": "chains"
+    },
+    "themselves": {
+     "word": "themselves"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the foot of the Ohio tower on its pier, the rocker bearing under each leg",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "themselves",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "towers",
+      "what": "the camera starts low at a tower's foot"
+     },
+     {
+      "at": "rockers",
+      "what": "the rocker under the leg lights"
+     },
+     {
+      "at": "tip",
+      "what": "the tower rocks a hair back and forth"
+     },
+     {
+      "at": "upright",
+      "what": "the camera tilts up the tower"
+     },
+     {
+      "at": "chains",
+      "what": "the chains over its top light"
+     }
+    ],
+    "things": [
+     "tower foot",
+     "rocker bearing",
+     "tower",
+     "chains"
+    ],
+    "shot": "rocker",
+    "phase": "day",
+    "cars": "day",
+    "rockAt": "tip",
+    "chainGlowAt": "chains",
+    "principle": false
+   }
+  },
+  {
+   "id": "b-first",
+   "scene": "directed",
+   "role": "level",
+   "say": "Engineers at the time called it the first of its type in the United States.",
+   "events": {
+    "Engineers": {
+     "word": "Engineers"
+    },
+    "first": {
+     "word": "first"
+    },
+    "States": {
+     "word": "States"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the bridge's Ohio tower in sunlight, the chain running over its top",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "States",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Engineers",
+      "what": "the camera rises along the tower"
+     },
+     {
+      "at": "first",
+      "what": "a magazine clipping tag pins beside the tower: first of its type"
+     },
+     {
+      "at": "States",
+      "what": "the camera drifts across the tower top"
+     }
+    ],
+    "things": [
+     "Ohio tower",
+     "chain saddle",
+     "clipping tag"
+    ],
+    "shot": "towertop",
+    "phase": "opening",
+    "cars": "few",
+    "noteAt": "first",
+    "note": "FIRST OF ITS TYPE · AS REPORTED",
+    "reported": true
+   }
+  },
+  {
+   "id": "b-life",
+   "scene": "directed",
+   "role": "level",
+   "say": "Year after year it carried the traffic between the two states, every day. Who would worry about a bridge that had never given any trouble?",
+   "events": {
+    "Year": {
+     "word": "Year"
+    },
+    "traffic": {
+     "word": "traffic"
+    },
+    "states": {
+     "word": "states"
+    },
+    "day": {
+     "word": "day"
+    },
+    "worry": {
+     "word": "worry"
+    },
+    "trouble": {
+     "word": "trouble"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the bridge through the years, the cars on its deck changing",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "day",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Year",
+      "what": "a year counter starts ticking on a plate"
+     },
+     {
+      "at": "traffic",
+      "what": "cars stream both ways"
+     },
+     {
+      "at": "states",
+      "what": "state tags pin to each tower"
+     },
+     {
+      "at": "day",
+      "what": "the light cycles from morning to evening"
+     },
+     {
+      "at": "worry",
+      "what": "the camera rises over the busy deck"
+     },
+     {
+      "at": "trouble",
+      "what": "the chain gleams quietly above"
+     }
+    ],
+    "things": [
+     "the bridge",
+     "cars",
+     "year counter",
+     "state tags"
+    ],
+    "shot": "deckside",
+    "phase": "day",
+    "cars": "day",
+    "yearAt": "Year",
+    "fig": {
+     "from": "{fact1}",
+     "to": "{fact2}"
+    },
+    "labels": [
+     {
+      "at": "states",
+      "anchor": "ohioTower",
+      "text": "OHIO"
+     },
+     {
+      "at": "states",
+      "anchor": "wvTower",
+      "text": "WEST VIRGINIA"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b-tease",
+   "scene": "directed",
+   "role": "tease",
+   "say": "But the chain it hung from had a weakness built into its design. To see it, you have to see how an eyebar chain works.",
+   "events": {
+    "chain": {
+     "word": "chain"
+    },
+    "weakness": {
+     "word": "weakness"
+    },
+    "design": {
+     "word": "design"
+    },
+    "works": {
+     "word": "works"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the north chain against the evening sky",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "works",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "chain",
+      "what": "the north chain lights"
+     },
+     {
+      "at": "weakness",
+      "what": "one joint flickers amber"
+     },
+     {
+      "at": "design",
+      "what": "the camera follows the chain toward the Ohio tower"
+     },
+     {
+      "at": "works",
+      "what": "the camera closes on a joint"
+     }
+    ],
+    "things": [
+     "north chain",
+     "amber joint"
+    ],
+    "shot": "chainclose",
+    "phase": "dusk",
+    "cars": "rush",
+    "chainGlowAt": "chain",
+    "stressAt": "weakness"
+   }
+  },
+  {
+   "id": "c-bar",
+   "scene": "directed",
+   "role": "level",
+   "say": "An eyebar is a long, flat steel bar with a round eye at each end.",
+   "events": {
+    "eyebar": {
+     "word": "eyebar"
+    },
+    "flat": {
+     "word": "flat"
+    },
+    "eye": {
+     "word": "eye"
+    },
+    "end": {
+     "word": "end"
+    }
+   },
+   "params": {
+    "component": "Chain",
+    "place": "the chalkboard on the engineers' site hut wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "end",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "eyebar",
+      "what": "the chapter card chalks on; a long bar draws itself"
+     },
+     {
+      "at": "flat",
+      "what": "its flat face is hatched"
+     },
+     {
+      "at": "eye",
+      "what": "a round eye draws at one end"
+     },
+     {
+      "at": "end",
+      "what": "and at the other"
+     }
+    ],
+    "things": [
+     "one eyebar",
+     "two eyes"
+    ],
+    "mode": "bar",
+    "chapter": "THE CHAIN"
+   }
+  },
+  {
+   "id": "c-pin",
+   "scene": "directed",
+   "role": "level",
+   "say": "Overlap the eyes of two bars, push a steel pin through, and you have a joint.",
+   "events": {
+    "Overlap": {
+     "word": "Overlap"
+    },
+    "pin": {
+     "word": "pin"
+    },
+    "joint": {
+     "word": "joint"
+    }
+   },
+   "params": {
+    "component": "Chain",
+    "place": "the chalkboard on the engineers' site hut wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "joint",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Overlap",
+      "what": "a second bar slides in and its eye overlaps the first"
+     },
+     {
+      "at": "pin",
+      "what": "a pin drops through both eyes"
+     },
+     {
+      "at": "joint",
+      "what": "the joint is ringed in chalk"
+     }
+    ],
+    "things": [
+     "two eyebars",
+     "pin",
+     "joint"
+    ],
+    "mode": "pin",
+    "shows": "two bars slide together until their eyes overlap, a pin drops through both eyes and the joint locks"
+   }
+  },
+  {
+   "id": "c-pair",
+   "scene": "directed",
+   "role": "level",
+   "say": "On the Silver Bridge, each link was just a pair of eyebars, side by side, pinned to the next pair.",
+   "events": {
+    "Silver": {
+     "word": "Silver"
+    },
+    "pair": {
+     "word": "pair"
+    },
+    "side": {
+     "word": "side"
+    },
+    "pinned": {
+     "word": "pinned"
+    }
+   },
+   "params": {
+    "component": "Joint",
+    "place": "the failed joint of the north eyebar chain, close up, high above the Ohio side span",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "pinned",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Silver",
+      "what": "the steel joint turns in the light"
+     },
+     {
+      "at": "pair",
+      "what": "the link's two bars light"
+     },
+     {
+      "at": "side",
+      "what": "the camera slides along the pair"
+     },
+     {
+      "at": "pinned",
+      "what": "the pin turns, holding both pairs"
+     }
+    ],
+    "things": [
+     "eyebar pair",
+     "pin",
+     "next pair"
+    ],
+    "shot": "jside",
+    "phase": "cut",
+    "pairAt": "pair"
+   }
+  },
+  {
+   "id": "c-hang",
+   "scene": "directed",
+   "role": "level",
+   "say": "Steel rods hung the road from the chains, and the chains carried it all to the tops of the towers.",
+   "events": {
+    "rods": {
+     "word": "rods"
+    },
+    "road": {
+     "word": "road"
+    },
+    "chains": {
+     "word": "chains"
+    },
+    "towers": {
+     "word": "towers"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "under the chain on the main span, hangers dropping to the deck",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "towers",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rods",
+      "what": "the hangers light one by one"
+     },
+     {
+      "at": "road",
+      "what": "the deck glows where they hold it"
+     },
+     {
+      "at": "chains",
+      "what": "the glow runs up into the chain"
+     },
+     {
+      "at": "towers",
+      "what": "the glow climbs to the tower tops"
+     }
+    ],
+    "things": [
+     "hangers",
+     "deck",
+     "chain",
+     "tower tops"
+    ],
+    "shot": "hangers",
+    "phase": "day",
+    "cars": "day",
+    "pathAt": [
+     "rods",
+     "road",
+     "chains",
+     "towers"
+    ],
+    "shows": "the glow travels from the deck up the hangers into the chain and along it to the tower tops"
+   }
+  },
+  {
+   "id": "c-where",
+   "scene": "directed",
+   "role": "level",
+   "say": "So where did all that weight end up? In the chains, and in every pin that joined them.",
+   "events": {
+    "where": {
+     "word": "where"
+    },
+    "weight": {
+     "word": "weight"
+    },
+    "chains": {
+     "word": "chains"
+    },
+    "pin": {
+     "word": "pin"
+    },
+    "joined": {
+     "word": "joined"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "along the north chain in daylight, pin after pin",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "joined",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "where",
+      "what": "the camera tracks along the chain"
+     },
+     {
+      "at": "weight",
+      "what": "a load arrow presses down on the deck"
+     },
+     {
+      "at": "chains",
+      "what": "the chain lights"
+     },
+     {
+      "at": "pin",
+      "what": "pins flash one after another"
+     },
+     {
+      "at": "joined",
+      "what": "the camera closes on one pin"
+     }
+    ],
+    "things": [
+     "north chain",
+     "pins",
+     "load arrow"
+    ],
+    "shot": "chaintrack",
+    "phase": "day",
+    "cars": "day",
+    "chainGlowAt": "chains",
+    "pinsAt": "pin",
+    "pullAt": "weight"
+   }
+  },
+  {
+   "id": "c-anchor",
+   "scene": "directed",
+   "role": "level",
+   "say": "From the towers, the chains ran down to anchors at each end, holding up the whole bridge.",
+   "events": {
+    "towers": {
+     "word": "towers"
+    },
+    "chains": {
+     "word": "chains"
+    },
+    "anchors": {
+     "word": "anchors"
+    },
+    "whole": {
+     "word": "whole"
+    }
+   },
+   "params": {
+    "component": "Chain",
+    "place": "the chalkboard on the engineers' site hut wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "whole",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "towers",
+      "what": "an elevation of the bridge chalks on, towers first"
+     },
+     {
+      "at": "chains",
+      "what": "the chain draws over the towers"
+     },
+     {
+      "at": "anchors",
+      "what": "anchor blocks draw at each end"
+     },
+     {
+      "at": "whole",
+      "what": "load arrows run from the deck to the anchors"
+     }
+    ],
+    "things": [
+     "bridge elevation",
+     "towers",
+     "anchors",
+     "load arrows"
+    ],
+    "mode": "path",
+    "principle": true
+   }
+  },
+  {
+   "id": "c-wire",
+   "scene": "directed",
+   "role": "level",
+   "say": "A wire cable spreads its load across a great many wires. If a few of them break, the rest carry on.",
+   "events": {
+    "wire": {
+     "word": "wire"
+    },
+    "spreads": {
+     "word": "spreads"
+    },
+    "break": {
+     "word": "break"
+    },
+    "rest": {
+     "word": "rest"
+    }
+   },
+   "params": {
+    "component": "Chain",
+    "place": "the chalkboard on the engineers' site hut wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "rest",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "wire",
+      "what": "a cable's cut end draws: a circle packed with wires"
+     },
+     {
+      "at": "spreads",
+      "what": "a load arrow spreads into the wires"
+     },
+     {
+      "at": "break",
+      "what": "a few wires flash red and drop out"
+     },
+     {
+      "at": "rest",
+      "what": "the rest stay chalk-white, carrying on"
+     }
+    ],
+    "things": [
+     "cable cross-section",
+     "many wires",
+     "broken wires"
+    ],
+    "mode": "cable",
+    "principle": true
+   }
+  },
+  {
+   "id": "c-two",
+   "scene": "directed",
+   "role": "level",
+   "say": "Here, a link had only two bars. If one of them broke, the whole load would fall on the other, and the joint could come apart.",
+   "events": {
+    "two": {
+     "word": "two"
+    },
+    "broke": {
+     "word": "broke"
+    },
+    "whole": {
+     "word": "whole"
+    },
+    "joint": {
+     "word": "joint"
+    },
+    "apart": {
+     "word": "apart"
+    }
+   },
+   "params": {
+    "component": "Chain",
+    "place": "the chalkboard on the engineers' site hut wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "apart",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "two",
+      "what": "two bars draw side by side, half the load on each"
+     },
+     {
+      "at": "broke",
+      "what": "one bar cracks red"
+     },
+     {
+      "at": "whole",
+      "what": "the full load arrow swings onto the other bar"
+     },
+     {
+      "at": "joint",
+      "what": "the joint twists"
+     },
+     {
+      "at": "apart",
+      "what": "the bars slide off the pin"
+     }
+    ],
+    "things": [
+     "two bars",
+     "load arrows",
+     "broken bar",
+     "pin"
+    ],
+    "mode": "two",
+    "principle": true,
+    "shows": "one of the two bars cracks, the whole load arrow moves onto the other bar, the joint twists and the bars slide off the pin"
+   }
+  },
+  {
+   "id": "c-tease",
+   "scene": "directed",
+   "role": "tease",
+   "say": "In other words, the Silver Bridge had no second path for its load. And one joint was about to be tested for forty years.",
+   "events": {
+    "words": {
+     "word": "words"
+    },
+    "second": {
+     "word": "second"
+    },
+    "joint": {
+     "word": "joint"
+    },
+    "tested": {
+     "word": "tested"
+    }
+   },
+   "params": {
+    "component": "Joint",
+    "place": "the failed joint of the north eyebar chain, close up, high above the Ohio side span",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "tested",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "words",
+      "what": "the joint turns in the light"
+     },
+     {
+      "at": "second",
+      "what": "a second-path tag pins on and is crossed out"
+     },
+     {
+      "at": "joint",
+      "what": "one eye begins to glow amber"
+     },
+     {
+      "at": "tested",
+      "what": "the camera pushes to the eye"
+     }
+    ],
+    "things": [
+     "eyebar joint",
+     "crossed-out tag",
+     "amber eye"
+    ],
+    "shot": "jwide",
+    "phase": "cut",
+    "stressAt": "joint",
+    "crossTag": {
+     "at": "second",
+     "text": "SECOND PATH"
+    }
+   }
+  },
+  {
+   "id": "h-where",
+   "scene": "directed",
+   "role": "level",
+   "say": "That joint is called C thirteen N. It was on the north chain, the first joint west of the Ohio tower.",
+   "events": {
+    "joint": {
+     "word": "joint"
+    },
+    "north": {
+     "word": "north"
+    },
+    "first": {
+     "word": "first"
+    },
+    "tower": {
+     "word": "tower"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "high on the north chain beside the Ohio tower top, the Ohio side span running down",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "tower",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "joint",
+      "what": "the chapter card types on"
+     },
+     {
+      "at": "north",
+      "what": "the north chain lights"
+     },
+     {
+      "at": "first",
+      "what": "the camera follows the chain off the tower top"
+     },
+     {
+      "at": "tower",
+      "what": "the failed joint is ringed and labelled"
+     }
+    ],
+    "things": [
+     "north chain",
+     "Ohio tower",
+     "joint the failed joint"
+    ],
+    "shot": "joint",
+    "phase": "day",
+    "cars": "day",
+    "chapter": "THE HIDDEN PLACE",
+    "chainGlowAt": "north",
+    "ringAt": "tower",
+    "label": {
+     "at": "tower",
+     "code": "joint"
+    }
+   }
+  },
+  {
+   "id": "h-why",
+   "scene": "directed",
+   "role": "level",
+   "say": "So why did nobody spot a crack in it? Inspectors did look at this bridge, more than once.",
+   "events": {
+    "why": {
+     "word": "why"
+    },
+    "crack": {
+     "word": "crack"
+    },
+    "Inspectors": {
+     "word": "Inspectors"
+    },
+    "once": {
+     "word": "once"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the Ohio tower top in daylight, an inspector on the deck below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "once",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "why",
+      "what": "the camera drifts along the chain to the joint"
+     },
+     {
+      "at": "crack",
+      "what": "the joint pulses amber"
+     },
+     {
+      "at": "Inspectors",
+      "what": "an inspector walks the deck below, looking up"
+     },
+     {
+      "at": "once",
+      "what": "an inspection tag pins to the tower"
+     }
+    ],
+    "things": [
+     "Ohio tower",
+     "joint",
+     "inspector",
+     "inspection tag"
+    ],
+    "shot": "jointup",
+    "cutAt": "Inspectors",
+    "cutShot": "faceclose",
+    "phase": "day",
+    "cars": "none",
+    "inspector": true,
+    "stressAt": "crack",
+    "noteAt": "once",
+    "note": "STATE INSPECTIONS · AS REPORTED"
+   }
+  },
+  {
+   "id": "h-bar",
+   "scene": "directed",
+   "role": "level",
+   "say": "In it was eyebar number three thirty. The problem was in the lower part of its eye, under the pin.",
+   "events": {
+    "eyebar": {
+     "word": "eyebar"
+    },
+    "problem": {
+     "word": "problem"
+    },
+    "lower": {
+     "word": "lower"
+    },
+    "pin": {
+     "word": "pin"
+    }
+   },
+   "params": {
+    "component": "Joint",
+    "place": "the failed joint of the north eyebar chain, close up, high above the Ohio side span",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "pin",
+      "size": "extreme"
+     }
+    ],
+    "moments": [
+     {
+      "at": "eyebar",
+      "what": "one bar lights and its tag reads the bar's number"
+     },
+     {
+      "at": "problem",
+      "what": "the eye turns see-through"
+     },
+     {
+      "at": "lower",
+      "what": "the lower limb of the eye glows"
+     },
+     {
+      "at": "pin",
+      "what": "the camera closes under the pin"
+     }
+    ],
+    "things": [
+     "eyebar three-thirty",
+     "the eye",
+     "lower limb",
+     "pin"
+    ],
+    "shot": "jlower",
+    "phase": "cut",
+    "xrayAt": "problem",
+    "barTagAt": "eyebar",
+    "stressAt": "lower"
+   }
+  },
+  {
+   "id": "h-covered",
+   "scene": "directed",
+   "role": "level",
+   "say": "And that part was covered. Other bars, the pin's nut and cap plates sat over it, on both sides.",
+   "events": {
+    "covered": {
+     "word": "covered"
+    },
+    "bars": {
+     "word": "bars"
+    },
+    "nut": {
+     "word": "nut"
+    },
+    "plates": {
+     "word": "plates"
+    },
+    "sides": {
+     "word": "sides"
+    }
+   },
+   "params": {
+    "component": "Joint",
+    "place": "the failed joint seen from below and behind, against the sky over the Ohio side span",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "sides",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "covered",
+      "what": "seen from below and behind, the eye is solid again"
+     },
+     {
+      "at": "bars",
+      "what": "the neighbouring bars light"
+     },
+     {
+      "at": "nut",
+      "what": "the pin nut lights"
+     },
+     {
+      "at": "plates",
+      "what": "the cap plates light"
+     },
+     {
+      "at": "sides",
+      "what": "the camera swings to the far side: covered there too"
+     }
+    ],
+    "things": [
+     "eyebar joint",
+     "neighbouring bars",
+     "pin nut",
+     "cap plates"
+    ],
+    "shot": "jback",
+    "phase": "cut",
+    "coverAt": [
+     "bars",
+     "nut",
+     "plates"
+    ]
+   }
+  },
+  {
+   "id": "h-look",
+   "scene": "directed",
+   "role": "level",
+   "say": "So what could an inspector actually see? He could stand on the bridge, look straight at the joint, and still not see the steel where the trouble was.",
+   "events": {
+    "actually": {
+     "word": "actually"
+    },
+    "look": {
+     "word": "look"
+    },
+    "see": {
+     "word": "see"
+    },
+    "trouble": {
+     "word": "trouble"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "on the deck beside the Ohio tower in daylight, an inspector looking up at the north chain's joint",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "trouble",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "actually",
+      "what": "an inspector on the deck looks up at the chain"
+     },
+     {
+      "at": "look",
+      "what": "his flashlight beam reaches up to the joint"
+     },
+     {
+      "at": "see",
+      "what": "the beam stops at the outer bars"
+     },
+     {
+      "at": "trouble",
+      "what": "a red glow shows inside the joint, where the beam can't reach"
+     }
+    ],
+    "things": [
+     "inspector",
+     "flashlight beam",
+     "joint",
+     "hidden red glow"
+    ],
+    "shot": "faceclose",
+    "cutAt": "see",
+    "cutShot": "jointup",
+    "phase": "day",
+    "cars": "none",
+    "inspector": true,
+    "beamAt": "look",
+    "xrayAt": "trouble"
+   }
+  },
+  {
+   "id": "h-ntsb",
+   "scene": "directed",
+   "role": "level",
+   "say": "The investigators later wrote that the location of the flaw was inaccessible to visual inspection.",
+   "events": {
+    "investigators": {
+     "word": "investigators"
+    },
+    "location": {
+     "word": "location"
+    },
+    "inaccessible": {
+     "word": "inaccessible"
+    },
+    "inspection": {
+     "word": "inspection"
+    }
+   },
+   "params": {
+    "component": "Report",
+    "place": "the NTSB report page pinned on the site hut board",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "inspection",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "investigators",
+      "what": "the report page slides onto the board"
+     },
+     {
+      "at": "location",
+      "what": "the line highlights"
+     },
+     {
+      "at": "inaccessible",
+      "what": "the word inaccessible underlines"
+     },
+     {
+      "at": "inspection",
+      "what": "the quote chalks on beside it"
+     }
+    ],
+    "things": [
+     "NTSB report page",
+     "highlighted line"
+    ],
+    "mode": "access"
+   }
+  },
+  {
+   "id": "h-apart",
+   "scene": "directed",
+   "role": "level",
+   "say": "Even with the best testing of the day, you would have had to take the joint apart to find it.",
+   "events": {
+    "best": {
+     "word": "best"
+    },
+    "testing": {
+     "word": "testing"
+    },
+    "apart": {
+     "word": "apart"
+    },
+    "find": {
+     "word": "find"
+    }
+   },
+   "params": {
+    "component": "Chain",
+    "place": "the chalkboard on the engineers' site hut wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "find",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "best",
+      "what": "a probe draws against the outer bar"
+     },
+     {
+      "at": "testing",
+      "what": "its signal bounces off the near bar only"
+     },
+     {
+      "at": "apart",
+      "what": "the joint draws exploded: bars slide out"
+     },
+     {
+      "at": "find",
+      "what": "the hidden eye shows, the flaw ringed"
+     }
+    ],
+    "things": [
+     "probe",
+     "exploded joint",
+     "ringed flaw"
+    ],
+    "mode": "apart",
+    "shows": "a probe touches the outer bar and its signal stops at the near bar, then the joint draws apart bar by bar until the hidden eye and its flaw show"
+   }
+  },
+  {
+   "id": "h-tease",
+   "scene": "directed",
+   "role": "tease",
+   "say": "So far: no second path, and a flaw nobody could see. But a flaw needs time to grow. And this one had decades.",
+   "events": {
+    "far": {
+     "word": "far"
+    },
+    "flaw": {
+     "word": "flaw"
+    },
+    "time": {
+     "word": "time"
+    },
+    "decades": {
+     "word": "decades"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the bridge at dusk, the north chain glowing",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "decades",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "far",
+      "what": "tag one pins: no second path"
+     },
+     {
+      "at": "flaw",
+      "what": "tag two pins: hidden flaw"
+     },
+     {
+      "at": "time",
+      "what": "the light shifts toward evening"
+     },
+     {
+      "at": "decades",
+      "what": "the the failed joint joint pulses amber"
+     }
+    ],
+    "things": [
+     "the bridge",
+     "recap tags",
+     "amber joint"
+    ],
+    "shot": "ohio",
+    "phase": "dusk",
+    "cars": "rush",
+    "stressAt": "decades",
+    "causeTags": [
+     {
+      "at": "far",
+      "text": "NO SECOND PATH"
+     },
+     {
+      "at": "flaw",
+      "text": "A HIDDEN FLAW"
+     }
+    ]
+   }
+  },
+  {
+   "id": "y-years",
+   "scene": "directed",
+   "role": "level",
+   "say": "For about {fact8} years, every car and every truck pulled on the chains, and on that one eye.",
+   "events": {
+    "years": {
+     "word": "years"
+    },
+    "car": {
+     "word": "car"
+    },
+    "truck": {
+     "word": "truck"
+    },
+    "pulled": {
+     "word": "pulled"
+    },
+    "eye": {
+     "word": "eye"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the deck by the Ohio tower, trucks rolling over it in daylight",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "eye",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "years",
+      "what": "the chapter card types on; a year counter runs"
+     },
+     {
+      "at": "car",
+      "what": "a car rolls under the chain"
+     },
+     {
+      "at": "truck",
+      "what": "a truck rolls after it"
+     },
+     {
+      "at": "pulled",
+      "what": "the hangers flex and a pull arrow runs up the chain"
+     },
+     {
+      "at": "eye",
+      "what": "the failed joint's eye pulses"
+     }
+    ],
+    "things": [
+     "year counter",
+     "cars",
+     "a truck",
+     "the failed joint eye"
+    ],
+    "shot": "deckohio",
+    "phase": "day",
+    "cars": "day",
+    "chapter": "FORTY YEARS",
+    "yearAt": "years",
+    "pullAt": "pulled",
+    "stressAt": "eye",
+    "fig": {
+     "from": "{fact1}",
+     "to": "{fact2}",
+     "years": "{fact8}"
+    }
+   }
+  },
+  {
+   "id": "y-heavier",
+   "scene": "directed",
+   "role": "level",
+   "say": "Cars and trucks had grown far bigger and heavier since {fact1}. Did that break the bridge on its own? No. But it loaded the chain harder, again and again.",
+   "events": {
+    "Cars": {
+     "word": "Cars"
+    },
+    "trucks": {
+     "word": "trucks"
+    },
+    "heavier": {
+     "word": "heavier"
+    },
+    "own": {
+     "word": "own"
+    },
+    "chain": {
+     "word": "chain"
+    },
+    "again": {
+     "word": "again"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the bridge deck in heavy traffic, big trucks among the cars",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "heavier",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Cars",
+      "what": "the deck fills with sixties cars"
+     },
+     {
+      "at": "trucks",
+      "what": "big trucks roll on among them"
+     },
+     {
+      "at": "heavier",
+      "what": "a load bar on a plate climbs"
+     },
+     {
+      "at": "own",
+      "what": "a big truck rolls under the chain"
+     },
+     {
+      "at": "chain",
+      "what": "the chain above flexes"
+     },
+     {
+      "at": "again",
+      "what": "the load bar climbs again"
+     }
+    ],
+    "things": [
+     "sixties traffic",
+     "trucks",
+     "load plate"
+    ],
+    "shot": "deckside",
+    "phase": "day",
+    "cars": "heavy",
+    "loadAt": "heavier",
+    "fig": {
+     "year": "{fact1}"
+    }
+   }
+  },
+  {
+   "id": "y-load",
+   "scene": "directed",
+   "role": "level",
+   "say": "Each time a load came and went, the eye was stretched and let go, again and again.",
+   "events": {
+    "load": {
+     "word": "load"
+    },
+    "went": {
+     "word": "went"
+    },
+    "stretched": {
+     "word": "stretched"
+    },
+    "again": {
+     "word": "again"
+    }
+   },
+   "params": {
+    "component": "Joint",
+    "place": "the failed joint of the north eyebar chain, close up, high above the Ohio side span",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "again",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "load",
+      "what": "a load arrow pushes on the bar"
+     },
+     {
+      "at": "went",
+      "what": "it lifts off"
+     },
+     {
+      "at": "stretched",
+      "what": "the eye glows as it is pulled"
+     },
+     {
+      "at": "again",
+      "what": "the cycle repeats, faster"
+     }
+    ],
+    "things": [
+     "eyebar eye",
+     "load arrow",
+     "cycles"
+    ],
+    "shot": "jlower",
+    "phase": "cut",
+    "cycleAt": "load",
+    "shows": "a load arrow presses on the bar and lifts, the eye glows amber as it is pulled and fades as it is let go, again and again"
+   }
+  },
+  {
+   "id": "y-corrosion",
+   "scene": "directed",
+   "role": "level",
+   "say": "The investigators found two forces working together: stress corrosion and corrosion fatigue.",
+   "events": {
+    "investigators": {
+     "word": "investigators"
+    },
+    "forces": {
+     "word": "forces"
+    },
+    "stress": {
+     "word": "stress"
+    },
+    "fatigue": {
+     "word": "fatigue"
+    }
+   },
+   "params": {
+    "component": "Chain",
+    "place": "the chalkboard on the engineers' site hut wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "fatigue",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "investigators",
+      "what": "a cross-section of the eye draws on the board"
+     },
+     {
+      "at": "forces",
+      "what": "two arrows draw in"
+     },
+     {
+      "at": "stress",
+      "what": "label one chalks on: stress corrosion"
+     },
+     {
+      "at": "fatigue",
+      "what": "label two chalks on: corrosion fatigue"
+     }
+    ],
+    "things": [
+     "eye cross-section",
+     "two arrows",
+     "two labels"
+    ],
+    "mode": "forces"
+   }
+  },
+  {
+   "id": "y-how",
+   "scene": "directed",
+   "role": "level",
+   "say": "How does solid steel crack when nobody touches it?",
+   "events": {
+    "solid": {
+     "word": "solid"
+    },
+    "crack": {
+     "word": "crack"
+    },
+    "touches": {
+     "word": "touches"
+    },
+    "it": {
+     "word": "it"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "high on the north chain beside the Ohio tower in daylight, the joint in the wind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "it",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "solid",
+      "what": "the camera glides along the solid chain"
+     },
+     {
+      "at": "crack",
+      "what": "the joint flickers amber"
+     },
+     {
+      "at": "touches",
+      "what": "traffic rolls below, nobody near the chain"
+     },
+     {
+      "at": "it",
+      "what": "the camera closes on the joint"
+     }
+    ],
+    "things": [
+     "north chain",
+     "joint",
+     "traffic below"
+    ],
+    "shot": "joint",
+    "phase": "day",
+    "cars": "day",
+    "stressAt": "crack"
+   }
+  },
+  {
+   "id": "y-explain",
+   "scene": "directed",
+   "role": "level",
+   "say": "Steel held under high stress, in damp air, can crack slowly at its surface. Each new pull opens the crack a little further.",
+   "events": {
+    "Steel": {
+     "word": "Steel"
+    },
+    "damp": {
+     "word": "damp"
+    },
+    "crack": {
+     "word": "crack"
+    },
+    "pull": {
+     "word": "pull"
+    },
+    "further": {
+     "word": "further"
+    }
+   },
+   "params": {
+    "component": "Chain",
+    "place": "the chalkboard on the engineers' site hut wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "further",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Steel",
+      "what": "the eye's edge draws big"
+     },
+     {
+      "at": "damp",
+      "what": "drops of moisture settle on it"
+     },
+     {
+      "at": "crack",
+      "what": "a hairline crack starts at the surface"
+     },
+     {
+      "at": "pull",
+      "what": "a pull arrow tugs"
+     },
+     {
+      "at": "further",
+      "what": "the crack creeps deeper"
+     }
+    ],
+    "things": [
+     "eye's edge",
+     "moisture",
+     "hairline crack",
+     "pull arrow"
+    ],
+    "mode": "grow",
+    "principle": true,
+    "shows": "moisture settles on the steel's edge, a hairline crack starts at the surface, and with each tug of the pull arrow it creeps a little deeper"
+   }
+  },
+  {
+   "id": "y-design",
+   "scene": "directed",
+   "role": "level",
+   "say": "When the bridge was designed in the twenties, this kind of cracking was not known to affect that steel in country air.",
+   "events": {
+    "designed": {
+     "word": "designed"
+    },
+    "twenties": {
+     "word": "twenties"
+    },
+    "known": {
+     "word": "known"
+    },
+    "air": {
+     "word": "air"
+    }
+   },
+   "params": {
+    "component": "Chain",
+    "place": "the chalkboard on the engineers' site hut wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "air",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "designed",
+      "what": "a drafting sheet titled with the bridge's name draws"
+     },
+     {
+      "at": "twenties",
+      "what": "a calendar tag pins on"
+     },
+     {
+      "at": "known",
+      "what": "a question mark chalks over the steel"
+     },
+     {
+      "at": "air",
+      "what": "a country landscape draws behind"
+     }
+    ],
+    "things": [
+     "drafting sheet",
+     "question mark",
+     "countryside"
+    ],
+    "mode": "design",
+    "fig": {
+     "year": "{fact1}"
+    }
+   }
+  },
+  {
+   "id": "y-size",
+   "scene": "directed",
+   "role": "level",
+   "say": "Over {fact8} years, the flaw grew to a critical size. Still tiny, still hidden, and now big enough. Big enough for what? For one ordinary evening of traffic.",
+   "events": {
+    "years": {
+     "word": "years"
+    },
+    "flaw": {
+     "word": "flaw"
+    },
+    "critical": {
+     "word": "critical"
+    },
+    "hidden": {
+     "word": "hidden"
+    },
+    "enough": {
+     "word": "enough"
+    },
+    "ordinary": {
+     "word": "ordinary"
+    }
+   },
+   "params": {
+    "component": "Chain",
+    "place": "the chalkboard on the engineers' site hut wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "enough",
+      "size": "extreme"
+     }
+    ],
+    "moments": [
+     {
+      "at": "years",
+      "what": "a year counter ticks on the board"
+     },
+     {
+      "at": "flaw",
+      "what": "the crack in the eye's lower limb grows"
+     },
+     {
+      "at": "critical",
+      "what": "it turns red"
+     },
+     {
+      "at": "hidden",
+      "what": "the cover plate draws over it"
+     },
+     {
+      "at": "enough",
+      "what": "the crack pulses"
+     },
+     {
+      "at": "ordinary",
+      "what": "a line of tiny cars chalks across a bridge outline above"
+     }
+    ],
+    "things": [
+     "year counter",
+     "eye",
+     "red crack",
+     "cover plate"
+    ],
+    "mode": "size",
+    "fig": {
+     "from": "{fact1}",
+     "to": "{fact2}",
+     "years": "{fact8}"
+    }
+   }
+  },
+  {
+   "id": "y-tease",
+   "scene": "directed",
+   "role": "tease",
+   "say": "By December {fact2}, the bridge looked as it always had. Then came a busy evening before Christmas.",
+   "events": {
+    "December": {
+     "word": "December"
+    },
+    "looked": {
+     "word": "looked"
+    },
+    "evening": {
+     "word": "evening"
+    },
+    "Christmas": {
+     "word": "Christmas"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the Silver Bridge over the Ohio River at dusk in December, rush-hour headlights on the deck",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "Christmas",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "December",
+      "what": "the bridge stands quiet in winter light"
+     },
+     {
+      "at": "looked",
+      "what": "the camera glides along the deck"
+     },
+     {
+      "at": "evening",
+      "what": "the sky turns to dusk"
+     },
+     {
+      "at": "Christmas",
+      "what": "the town's Christmas lights come on"
+     }
+    ],
+    "things": [
+     "the bridge",
+     "winter light",
+     "Christmas lights"
+    ],
+    "shot": "wide",
+    "phase": "dusk",
+    "cars": "rush",
+    "lightsAt": "Christmas",
+    "fig": {
+     "year": "{fact2}"
+    }
+   }
+  },
+  {
+   "id": "e-open",
+   "scene": "directed",
+   "role": "level",
+   "say": "It was Friday the fifteenth of December, just before five in the evening.",
+   "events": {
+    "Friday": {
+     "word": "Friday"
+    },
+    "December": {
+     "word": "December"
+    },
+    "five": {
+     "word": "five"
+    },
+    "evening": {
+     "word": "evening"
+    }
+   },
+   "params": {
+    "component": "Town",
+    "place": "the Point Pleasant riverfront at the Kanawha's mouth, the bridge beyond",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "evening",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Friday",
+      "what": "the chapter card types on; a date plate pins"
+     },
+     {
+      "at": "December",
+      "what": "the streetlights glow along the riverfront"
+     },
+     {
+      "at": "five",
+      "what": "a clock on the plate reads the hour"
+     },
+     {
+      "at": "evening",
+      "what": "the camera turns to the bridge"
+     }
+    ],
+    "things": [
+     "Point Pleasant",
+     "streetlights",
+     "date plate"
+    ],
+    "shot": "town",
+    "phase": "dusk",
+    "cars": "rush",
+    "chapter": "THE EVENING",
+    "caption": "date",
+    "crowd": true,
+    "fig": {
+     "year": "{fact2}"
+    }
+   }
+  },
+  {
+   "id": "e-traffic",
+   "scene": "directed",
+   "role": "level",
+   "say": "Why was it so busy? It was rush hour on a Friday in the Christmas shopping season. The bridge was crowded with holiday traffic, and much of it was stopped or crawling.",
+   "events": {
+    "busy": {
+     "word": "busy"
+    },
+    "rush": {
+     "word": "rush"
+    },
+    "Christmas": {
+     "word": "Christmas"
+    },
+    "crowded": {
+     "word": "crowded"
+    },
+    "holiday": {
+     "word": "holiday"
+    },
+    "stopped": {
+     "word": "stopped"
+    },
+    "crawling": {
+     "word": "crawling"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "on the deck in the dusk, a line of cars nose to tail",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "crawling",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "busy",
+      "what": "headlights crawl onto the deck"
+     },
+     {
+      "at": "rush",
+      "what": "a rush-hour line forms back to the Ohio tower"
+     },
+     {
+      "at": "Christmas",
+      "what": "a shop sign with Christmas lights glows on the far bank"
+     },
+     {
+      "at": "crowded",
+      "what": "the deck fills with cars, headlights on"
+     },
+     {
+      "at": "holiday",
+      "what": "a car with a wreath on its grille rolls past"
+     },
+     {
+      "at": "stopped",
+      "what": "brake lights glow red down the line"
+     },
+     {
+      "at": "crawling",
+      "what": "the line inches forward"
+     }
+    ],
+    "things": [
+     "cars on the deck",
+     "brake lights",
+     "headlights"
+    ],
+    "shot": "deck",
+    "phase": "dusk",
+    "cars": "jam"
+   }
+  },
+  {
+   "id": "e-count",
+   "scene": "directed",
+   "role": "level",
+   "say": "{fact4} vehicles were on it.",
+   "events": {
+    "vehicles": {
+     "word": "vehicles"
+    },
+    "it": {
+     "word": "it"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the bridge from above at dusk, every vehicle a pair of lights",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "vehicles",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "vehicles",
+      "what": "a count plate fills as each vehicle lights up"
+     },
+     {
+      "at": "it",
+      "what": "the camera drifts over the deck"
+     }
+    ],
+    "things": [
+     "the bridge",
+     "vehicles",
+     "count plate"
+    ],
+    "shot": "aerial",
+    "phase": "dusk",
+    "cars": "jam",
+    "countAt": "vehicles",
+    "tag": {
+     "at": "vehicles",
+     "fig": "on",
+     "label": "VEHICLES ON THE BRIDGE"
+    },
+    "fig": {
+     "on": "{fact4}"
+    }
+   }
+  },
+  {
+   "id": "e-people",
+   "scene": "directed",
+   "role": "level",
+   "say": "People on the riverfront and in the shops went about their evening, a few hundred yards away.",
+   "events": {
+    "People": {
+     "word": "People"
+    },
+    "shops": {
+     "word": "shops"
+    },
+    "evening": {
+     "word": "evening"
+    },
+    "away": {
+     "word": "away"
+    }
+   },
+   "params": {
+    "component": "Town",
+    "place": "the Point Pleasant riverfront at the Kanawha's mouth, the bridge beyond",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "away",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "People",
+      "what": "people walk along the riverfront"
+     },
+     {
+      "at": "shops",
+      "what": "shop windows glow"
+     },
+     {
+      "at": "evening",
+      "what": "a pair look out at the bridge"
+     },
+     {
+      "at": "away",
+      "what": "the camera pulls to show the bridge behind them"
+     }
+    ],
+    "things": [
+     "people on the riverfront",
+     "shop windows",
+     "the bridge"
+    ],
+    "shot": "bank",
+    "phase": "dusk",
+    "cars": "jam",
+    "crowd": true
+   }
+  },
+  {
+   "id": "e-calm",
+   "scene": "directed",
+   "role": "level",
+   "say": "High on the north chain, nothing looked different. The paint was silver, the pins were in place, and the joint looked like every other joint.",
+   "events": {
+    "north": {
+     "word": "north"
+    },
+    "different": {
+     "word": "different"
+    },
+    "paint": {
+     "word": "paint"
+    },
+    "pins": {
+     "word": "pins"
+    },
+    "joint": {
+     "word": "joint"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the north chain above the jammed deck at dusk, the Ohio tower beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "joint",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "north",
+      "what": "the camera climbs from the headlights to the chain"
+     },
+     {
+      "at": "different",
+      "what": "the chain hangs still against the dusk"
+     },
+     {
+      "at": "paint",
+      "what": "the silver paint catches the last light"
+     },
+     {
+      "at": "pins",
+      "what": "the pins along the chain glint"
+     },
+     {
+      "at": "joint",
+      "what": "the camera settles on one joint, which looks like the rest"
+     }
+    ],
+    "things": [
+     "north chain",
+     "pins",
+     "headlights below"
+    ],
+    "shot": "calm",
+    "phase": "dusk",
+    "cars": "jam"
+   }
+  },
+  {
+   "id": "e-eye",
+   "scene": "directed",
+   "role": "turn",
+   "say": "High above them, in joint C thirteen N, the lower limb of eyebar three thirty's eye gave way.",
+   "events": {
+    "High": {
+     "word": "High"
+    },
+    "joint": {
+     "word": "joint"
+    },
+    "lower": {
+     "word": "lower"
+    },
+    "way": {
+     "word": "way"
+    }
+   },
+   "params": {
+    "component": "Joint",
+    "place": "the failed joint of the north eyebar chain, close up, high above the Ohio side span",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "way",
+      "size": "extreme"
+     }
+    ],
+    "moments": [
+     {
+      "at": "High",
+      "what": "silence: the joint glows amber in the dusk"
+     },
+     {
+      "at": "joint",
+      "what": "the camera holds on the eye"
+     },
+     {
+      "at": "lower",
+      "what": "the lower limb turns red"
+     },
+     {
+      "at": "way",
+      "what": "the lower limb cracks through with a flash of sparks"
+     }
+    ],
+    "things": [
+     "eyebar three-thirty",
+     "lower limb",
+     "sparks"
+    ],
+    "shot": "jlower",
+    "phase": "cut",
+    "dusk": true,
+    "stressAt": "High",
+    "redAt": "lower",
+    "failAt": "way",
+    "silent": true
+   }
+  },
+  {
+   "id": "e-slip",
+   "scene": "directed",
+   "role": "level",
+   "say": "With its eye split, the bar slid off the pin. The other bar of the pair could not hold the load alone.",
+   "events": {
+    "eye": {
+     "word": "eye"
+    },
+    "slid": {
+     "word": "slid"
+    },
+    "other": {
+     "word": "other"
+    },
+    "hold": {
+     "word": "hold"
+    },
+    "alone": {
+     "word": "alone"
+    }
+   },
+   "params": {
+    "component": "Joint",
+    "place": "the failed joint of the north eyebar chain, close up, high above the Ohio side span",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "alone",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "eye",
+      "what": "the split eye opens"
+     },
+     {
+      "at": "slid",
+      "what": "the bar slides off the pin"
+     },
+     {
+      "at": "other",
+      "what": "the partner bar lights amber"
+     },
+     {
+      "at": "hold",
+      "what": "it twists under the load"
+     },
+     {
+      "at": "alone",
+      "what": "the joint comes apart"
+     }
+    ],
+    "things": [
+     "split eye",
+     "pin",
+     "partner bar"
+    ],
+    "shot": "jwide",
+    "phase": "cut",
+    "dusk": true,
+    "failed": true,
+    "slipAt": "slid",
+    "twistAt": "hold",
+    "openAt": "alone",
+    "shows": "the split eye opens, the bar slides off the pin, its partner twists under the whole load and the joint comes apart"
+   }
+  },
+  {
+   "id": "e-chain",
+   "scene": "directed",
+   "role": "level",
+   "say": "The north chain broke apart in the Ohio side span.",
+   "events": {
+    "north": {
+     "word": "north"
+    },
+    "broke": {
+     "word": "broke"
+    },
+    "Ohio": {
+     "word": "Ohio"
+    },
+    "span": {
+     "word": "span"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the Ohio side span at dusk, the north chain above the deck",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "span",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "north",
+      "what": "the timer starts; the chain beside the Ohio tower jerks"
+     },
+     {
+      "at": "broke",
+      "what": "the chain parts at the failed joint"
+     },
+     {
+      "at": "Ohio",
+      "what": "the hangers go slack"
+     },
+     {
+      "at": "span",
+      "what": "the side span deck sags"
+     }
+    ],
+    "things": [
+     "north chain",
+     "Ohio side span",
+     "timer"
+    ],
+    "shot": "ohioside",
+    "phase": "dusk",
+    "cars": "jam",
+    "failAt": "broke",
+    "failTo": 0.2,
+    "clockAt": "north",
+    "fig": {
+     "secs": "{fact3}"
+    }
+   }
+  },
+  {
+   "id": "e-tip",
+   "scene": "directed",
+   "role": "level",
+   "say": "Without the chain to hold it, the rocker tower had nothing keeping it upright.",
+   "events": {
+    "chain": {
+     "word": "chain"
+    },
+    "rocker": {
+     "word": "rocker"
+    },
+    "nothing": {
+     "word": "nothing"
+    },
+    "upright": {
+     "word": "upright"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the Ohio tower top at dusk, the broken chain hanging",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "upright",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "chain",
+      "what": "the broken chain hangs loose off the tower top"
+     },
+     {
+      "at": "rocker",
+      "what": "the rocker at its foot starts to roll"
+     },
+     {
+      "at": "nothing",
+      "what": "the tower tips"
+     },
+     {
+      "at": "upright",
+      "what": "the camera tilts with it"
+     }
+    ],
+    "things": [
+     "Ohio tower",
+     "broken chain",
+     "rocker"
+    ],
+    "shot": "tiptower",
+    "phase": "dusk",
+    "cars": "jam",
+    "failAt": "chain",
+    "failFrom": 0.2,
+    "failTo": 0.38
+   }
+  },
+  {
+   "id": "e-tower",
+   "scene": "directed",
+   "role": "level",
+   "say": "The Ohio tower lost its balance. The towers, the chains and the deck all went down together.",
+   "events": {
+    "Ohio": {
+     "word": "Ohio"
+    },
+    "balance": {
+     "word": "balance"
+    },
+    "towers": {
+     "word": "towers"
+    },
+    "deck": {
+     "word": "deck"
+    },
+    "together": {
+     "word": "together"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the whole bridge from the West Virginia bank at dusk",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "together",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Ohio",
+      "what": "the Ohio tower leans"
+     },
+     {
+      "at": "balance",
+      "what": "the main span chain drops"
+     },
+     {
+      "at": "towers",
+      "what": "the far tower follows"
+     },
+     {
+      "at": "deck",
+      "what": "the deck folds"
+     },
+     {
+      "at": "together",
+      "what": "everything falls into the river"
+     }
+    ],
+    "things": [
+     "Ohio tower",
+     "chains",
+     "deck",
+     "the river"
+    ],
+    "shot": "far",
+    "phase": "dusk",
+    "cars": "jam",
+    "failAt": "Ohio",
+    "failFrom": 0.38,
+    "clockAt": "Ohio",
+    "clockFrom": 3,
+    "dustAt": "together",
+    "fig": {
+     "secs": "{fact3}"
+    }
+   }
+  },
+  {
+   "id": "e-fast",
+   "scene": "directed",
+   "role": "level",
+   "say": "Witnesses described it folding like a deck of cards. It took less than {fact3}.",
+   "events": {
+    "Witnesses": {
+     "word": "Witnesses"
+    },
+    "folding": {
+     "word": "folding"
+    },
+    "cards": {
+     "word": "cards"
+    },
+    "took": {
+     "word": "took"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the river at dusk where the bridge stood, spray hanging in the air",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "took",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Witnesses",
+      "what": "a reported quote types on"
+     },
+     {
+      "at": "folding",
+      "what": "the last span slides under"
+     },
+     {
+      "at": "cards",
+      "what": "spray hangs over the water"
+     },
+     {
+      "at": "took",
+      "what": "the timer stops"
+     }
+    ],
+    "things": [
+     "spray",
+     "the empty piers",
+     "timer"
+    ],
+    "shot": "river",
+    "phase": "dusk",
+    "failed": true,
+    "dustAt": "Witnesses",
+    "clockAt": "Witnesses",
+    "clockStop": true,
+    "quote": "“FOLDING LIKE A DECK OF CARDS” · AS REPORTED",
+    "fig": {
+     "secs": "{fact3}"
+    }
+   }
+  },
+  {
+   "id": "e-fell",
+   "scene": "directed",
+   "role": "level",
+   "say": "{fact5} of the {fact4} vehicles went into the river or onto the Ohio bank.",
+   "events": {
+    "vehicles": {
+     "word": "vehicles"
+    },
+    "river": {
+     "word": "river"
+    },
+    "bank": {
+     "word": "bank"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the river at dusk, wreckage of the deck on the water and the Ohio bank",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bank",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "vehicles",
+      "what": "a count plate fills"
+     },
+     {
+      "at": "river",
+      "what": "deck pieces lie in the water"
+     },
+     {
+      "at": "bank",
+      "what": "the camera pans to the Ohio bank"
+     }
+    ],
+    "things": [
+     "wreckage",
+     "count plate",
+     "Ohio bank"
+    ],
+    "shot": "wreck",
+    "phase": "after",
+    "failed": true,
+    "tag": {
+     "at": "vehicles",
+     "fig": "fell",
+     "label": "VEHICLES THAT FELL"
+    },
+    "fig": {
+     "fell": "{fact5}",
+     "on": "{fact4}"
+    }
+   }
+  },
+  {
+   "id": "e-toll",
+   "scene": "directed",
+   "role": "level",
+   "say": "{fact6} people died. {fact7} were injured. Some of the missing were never found.",
+   "events": {
+    "people": {
+     "word": "people"
+    },
+    "died": {
+     "word": "died"
+    },
+    "injured": {
+     "word": "injured"
+    },
+    "found": {
+     "word": "found"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the Ohio River after dark, the bridge gone, boats with lamps on the water",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "found",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "people",
+      "what": "rescuers in boats with lamps search the water"
+     },
+     {
+      "at": "died",
+      "what": "a memorial plaque on the bank shows the toll"
+     },
+     {
+      "at": "injured",
+      "what": "the second line appears"
+     },
+     {
+      "at": "found",
+      "what": "a searchlight sweeps the dark water"
+     }
+    ],
+    "things": [
+     "rescuers in boats",
+     "lamps",
+     "memorial plaque",
+     "searchlight"
+    ],
+    "shot": "search",
+    "phase": "after",
+    "failed": true,
+    "rescue": true,
+    "tolls": {
+     "at": "died",
+     "a": "killed",
+     "b": "hurt"
+    },
+    "fig": {
+     "killed": "{fact6}",
+     "hurt": "{fact7}"
+    }
+   }
+  },
+  {
+   "id": "e-tease",
+   "scene": "directed",
+   "role": "tease",
+   "say": "So one hidden flaw brought down a whole bridge. But the harder question was what it meant for every other bridge.",
+   "events": {
+    "hidden": {
+     "word": "hidden"
+    },
+    "whole": {
+     "word": "whole"
+    },
+    "harder": {
+     "word": "harder"
+    },
+    "bridge": {
+     "word": "bridge"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the empty piers in the river at night, rescuers' lamps on the water",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "bridge",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "hidden",
+      "what": "tag: one hidden flaw"
+     },
+     {
+      "at": "whole",
+      "what": "tag: the whole bridge"
+     },
+     {
+      "at": "harder",
+      "what": "the camera rises over the empty piers"
+     },
+     {
+      "at": "bridge",
+      "what": "the lights of other bridges show far down the river"
+     }
+    ],
+    "things": [
+     "empty piers",
+     "recap tags",
+     "distant bridges"
+    ],
+    "shot": "piers",
+    "phase": "after",
+    "failed": true,
+    "rescue": true,
+    "causeTags": [
+     {
+      "at": "hidden",
+      "text": "ONE HIDDEN FLAW"
+     },
+     {
+      "at": "whole",
+      "text": "THE WHOLE BRIDGE",
+      "red": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "f-raise",
+   "scene": "directed",
+   "role": "level",
+   "say": "The pieces were lifted out of the river and laid out for the investigators. What could a pile of broken steel tell them?",
+   "events": {
+    "pieces": {
+     "word": "pieces"
+    },
+    "lifted": {
+     "word": "lifted"
+    },
+    "laid": {
+     "word": "laid"
+    },
+    "investigators": {
+     "word": "investigators"
+    },
+    "tell": {
+     "word": "tell"
+    }
+   },
+   "params": {
+    "component": "Lab",
+    "place": "the investigators' hangar, recovered eyebar pieces laid out on the floor",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "investigators",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pieces",
+      "what": "the chapter card types on; chain pieces lie in rows on the hangar floor"
+     },
+     {
+      "at": "lifted",
+      "what": "a crane lowers one more piece"
+     },
+     {
+      "at": "laid",
+      "what": "work lights come on over the rows"
+     },
+     {
+      "at": "investigators",
+      "what": "investigators walk the rows"
+     },
+     {
+      "at": "tell",
+      "what": "the camera glides over the rows of pieces"
+     }
+    ],
+    "things": [
+     "hangar floor",
+     "eyebar pieces",
+     "crane hook",
+     "investigators"
+    ],
+    "shot": "lab",
+    "phase": "lab",
+    "chapter": "THE FINDINGS",
+    "investigators": true,
+    "craneAt": "lifted",
+    "lampsAt": "laid"
+   }
+  },
+  {
+   "id": "f-board",
+   "scene": "directed",
+   "role": "level",
+   "say": "Federal investigators at the safety board traced the start of the collapse to one bar.",
+   "events": {
+    "Federal": {
+     "word": "Federal"
+    },
+    "traced": {
+     "word": "traced"
+    },
+    "start": {
+     "word": "start"
+    },
+    "bar": {
+     "word": "bar"
+    }
+   },
+   "params": {
+    "component": "Lab",
+    "place": "the investigators' hangar, recovered eyebar pieces laid out on the floor",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bar",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Federal",
+      "what": "the camera tracks along the rows"
+     },
+     {
+      "at": "traced",
+      "what": "an investigator stops at one piece"
+     },
+     {
+      "at": "start",
+      "what": "the piece lights under a lamp"
+     },
+     {
+      "at": "bar",
+      "what": "its tag reads the bar's number"
+     }
+    ],
+    "things": [
+     "eyebar pieces",
+     "investigator",
+     "tagged bar"
+    ],
+    "shot": "labbar",
+    "phase": "lab",
+    "investigators": true,
+    "barTagAt": "bar"
+   }
+  },
+  {
+   "id": "f-cause",
+   "scene": "directed",
+   "role": "level",
+   "say": "Its finding: a cleavage fracture in the lower limb of the eye of eyebar three thirty, at joint C thirteen N.",
+   "events": {
+    "finding": {
+     "word": "finding"
+    },
+    "cleavage": {
+     "word": "cleavage"
+    },
+    "lower": {
+     "word": "lower"
+    },
+    "joint": {
+     "word": "joint"
+    }
+   },
+   "params": {
+    "component": "Report",
+    "place": "the NTSB report page pinned on the site hut board",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "joint",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "finding",
+      "what": "the report's probable cause page slides on"
+     },
+     {
+      "at": "cleavage",
+      "what": "the line highlights"
+     },
+     {
+      "at": "lower",
+      "what": "the words lower limb underline"
+     },
+     {
+      "at": "joint",
+      "what": "the joint's name underlines red"
+     }
+    ],
+    "things": [
+     "NTSB report page",
+     "probable cause line"
+    ],
+    "mode": "cause"
+   }
+  },
+  {
+   "id": "f-face",
+   "scene": "directed",
+   "role": "level",
+   "say": "Under the lights, the broken eye showed two faces. One was dark and old. The other was bright and new.",
+   "events": {
+    "lights": {
+     "word": "lights"
+    },
+    "broken": {
+     "word": "broken"
+    },
+    "dark": {
+     "word": "dark"
+    },
+    "bright": {
+     "word": "bright"
+    },
+    "new": {
+     "word": "new"
+    }
+   },
+   "params": {
+    "component": "Lab",
+    "place": "a bench in the hangar, the split eye under a lamp",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "new",
+      "size": "extreme"
+     }
+    ],
+    "moments": [
+     {
+      "at": "lights",
+      "what": "the lamp swings over the split eye"
+     },
+     {
+      "at": "broken",
+      "what": "the two halves sit apart"
+     },
+     {
+      "at": "dark",
+      "what": "the dark old crack face glows red"
+     },
+     {
+      "at": "bright",
+      "what": "the bright fresh break glints"
+     },
+     {
+      "at": "new",
+      "what": "the camera closes on the line between them"
+     }
+    ],
+    "things": [
+     "split eye",
+     "dark old crack face",
+     "bright new break"
+    ],
+    "shot": "face",
+    "phase": "lab",
+    "magAt": "dark",
+    "brightAt": "bright",
+    "reported": true
+   }
+  },
+  {
+   "id": "f-upper",
+   "scene": "directed",
+   "role": "level",
+   "say": "Once the lower limb split, the upper limb took the whole pull and tore. The eye opened like a hook.",
+   "events": {
+    "lower": {
+     "word": "lower"
+    },
+    "upper": {
+     "word": "upper"
+    },
+    "whole": {
+     "word": "whole"
+    },
+    "tore": {
+     "word": "tore"
+    },
+    "hook": {
+     "word": "hook"
+    }
+   },
+   "params": {
+    "component": "Joint",
+    "place": "the failed joint of the north eyebar chain, close up, high above the Ohio side span",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "hook",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "lower",
+      "what": "replay: the lower limb splits"
+     },
+     {
+      "at": "upper",
+      "what": "the upper limb glows red"
+     },
+     {
+      "at": "whole",
+      "what": "a pull arrow leans on it"
+     },
+     {
+      "at": "tore",
+      "what": "it tears"
+     },
+     {
+      "at": "hook",
+      "what": "the open eye slides off the pin like a hook"
+     }
+    ],
+    "things": [
+     "eyebar eye",
+     "upper limb",
+     "pin"
+    ],
+    "shot": "jlower",
+    "phase": "cut",
+    "replay": true,
+    "failAt": "lower",
+    "tearAt": "tore",
+    "slipAt": "hook",
+    "shows": "the lower limb splits, the pull arrow leans on the upper limb until it tears, and the opened eye slides off the pin like a hook"
+   }
+  },
+  {
+   "id": "f-old",
+   "scene": "directed",
+   "role": "level",
+   "say": "The dark part was the flaw that had grown for decades. The bright part broke in an instant that evening.",
+   "events": {
+    "dark": {
+     "word": "dark"
+    },
+    "grown": {
+     "word": "grown"
+    },
+    "bright": {
+     "word": "bright"
+    },
+    "instant": {
+     "word": "instant"
+    },
+    "evening": {
+     "word": "evening"
+    }
+   },
+   "params": {
+    "component": "Chain",
+    "place": "the chalkboard on the engineers' site hut wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "evening",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "dark",
+      "what": "the fracture face draws: a small dark zone at the edge"
+     },
+     {
+      "at": "grown",
+      "what": "growth rings draw inside it"
+     },
+     {
+      "at": "bright",
+      "what": "the rest fills in bright"
+     },
+     {
+      "at": "instant",
+      "what": "a flash on the bright part"
+     },
+     {
+      "at": "evening",
+      "what": "a dusk tag pins to it"
+     }
+    ],
+    "things": [
+     "fracture face",
+     "dark flaw zone",
+     "bright break"
+    ],
+    "mode": "face"
+   }
+  },
+  {
+   "id": "f-sixty",
+   "scene": "directed",
+   "role": "level",
+   "say": "Could anyone have caught it in time? The report said the flaw could not have been found by any inspection method known at the time, without taking the joint apart.",
+   "events": {
+    "caught": {
+     "word": "caught"
+    },
+    "report": {
+     "word": "report"
+    },
+    "found": {
+     "word": "found"
+    },
+    "method": {
+     "word": "method"
+    },
+    "apart": {
+     "word": "apart"
+    }
+   },
+   "params": {
+    "component": "Report",
+    "place": "the NTSB report page pinned on the site hut board",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "apart",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "caught",
+      "what": "the page slides along"
+     },
+     {
+      "at": "report",
+      "what": "the camera pushes to the page"
+     },
+     {
+      "at": "found",
+      "what": "the line highlights"
+     },
+     {
+      "at": "method",
+      "what": "the words any inspection method underline"
+     },
+     {
+      "at": "apart",
+      "what": "the quote chalks on"
+     }
+    ],
+    "things": [
+     "NTSB report page",
+     "highlighted line",
+     "quote"
+    ],
+    "mode": "detect"
+   }
+  },
+  {
+   "id": "f-tease",
+   "scene": "directed",
+   "role": "tease",
+   "say": "No one had been careless at that joint. And that was the frightening part, because the Silver Bridge was not the only bridge built this way.",
+   "events": {
+    "careless": {
+     "word": "careless"
+    },
+    "joint": {
+     "word": "joint"
+    },
+    "frightening": {
+     "word": "frightening"
+    },
+    "way": {
+     "word": "way"
+    }
+   },
+   "params": {
+    "component": "Lab",
+    "place": "the investigators' hangar, recovered eyebar pieces laid out on the floor",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "way",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "careless",
+      "what": "an investigator lowers his lamp"
+     },
+     {
+      "at": "joint",
+      "what": "the joint pieces sit in the light"
+     },
+     {
+      "at": "frightening",
+      "what": "the hangar lights dim"
+     },
+     {
+      "at": "way",
+      "what": "the camera pulls back over the rows"
+     }
+    ],
+    "things": [
+     "investigator",
+     "joint pieces",
+     "rows of pieces"
+    ],
+    "shot": "lab",
+    "phase": "lab",
+    "investigators": true,
+    "dimAt": "frightening"
+   }
+  },
+  {
+   "id": "w-task",
+   "scene": "directed",
+   "role": "level",
+   "say": "Within days, the President set up a task force on bridge safety, to look at bridges across the country.",
+   "events": {
+    "days": {
+     "word": "days"
+    },
+    "President": {
+     "word": "President"
+    },
+    "safety": {
+     "word": "safety"
+    },
+    "country": {
+     "word": "country"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "a highway truss bridge elsewhere in America on a winter day, an inspector climbing it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "country",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "days",
+      "what": "the chapter card types on"
+     },
+     {
+      "at": "President",
+      "what": "a task force tag pins on"
+     },
+     {
+      "at": "safety",
+      "what": "an inspector climbs onto another bridge"
+     },
+     {
+      "at": "country",
+      "what": "the camera rises over the bridge"
+     }
+    ],
+    "things": [
+     "another bridge",
+     "inspector",
+     "task force tag"
+    ],
+    "shot": "other",
+    "phase": "winter",
+    "chapter": "WHAT CHANGED",
+    "otherBridge": true,
+    "inspector": true,
+    "noteAt": "President",
+    "note": "PRESIDENTIAL TASK FORCE ON BRIDGE SAFETY"
+   }
+  },
+  {
+   "id": "w-twin",
+   "scene": "directed",
+   "role": "level",
+   "say": "One worry was close to home. Upriver at St. Marys stood a bridge of the same design. It was closed, and later taken down.",
+   "events": {
+    "worry": {
+     "word": "worry"
+    },
+    "Marys": {
+     "word": "Marys"
+    },
+    "design": {
+     "word": "design"
+    },
+    "closed": {
+     "word": "closed"
+    },
+    "down": {
+     "word": "down"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "a twin eyebar-chain bridge upriver on a grey winter day, barriers across its deck",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "down",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "worry",
+      "what": "a grey river valley upriver"
+     },
+     {
+      "at": "Marys",
+      "what": "a bridge just like the Silver Bridge stands across it"
+     },
+     {
+      "at": "design",
+      "what": "its chains light"
+     },
+     {
+      "at": "closed",
+      "what": "barriers swing across its deck"
+     },
+     {
+      "at": "down",
+      "what": "its deck fades out span by span"
+     }
+    ],
+    "things": [
+     "twin bridge",
+     "chains",
+     "barriers"
+    ],
+    "shot": "twin",
+    "phase": "winter",
+    "twin": true,
+    "closeAt": "closed",
+    "downAt": "down",
+    "reported": true
+   }
+  },
+  {
+   "id": "w-act",
+   "scene": "directed",
+   "role": "level",
+   "say": "The next year, Congress told the Secretary of Transportation to write national bridge inspection standards.",
+   "events": {
+    "year": {
+     "word": "year"
+    },
+    "Congress": {
+     "word": "Congress"
+    },
+    "Secretary": {
+     "word": "Secretary"
+    },
+    "standards": {
+     "word": "standards"
+    }
+   },
+   "params": {
+    "component": "Chain",
+    "place": "the chalkboard on the engineers' site hut wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "standards",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "year",
+      "what": "a law sheet chalks on the board"
+     },
+     {
+      "at": "Congress",
+      "what": "its heading writes: Federal-Aid Highway Act"
+     },
+     {
+      "at": "Secretary",
+      "what": "an arrow draws to the Department"
+     },
+     {
+      "at": "standards",
+      "what": "the words national bridge inspection standards ring in chalk"
+     }
+    ],
+    "things": [
+     "law sheet",
+     "arrow",
+     "ringed words"
+    ],
+    "mode": "act",
+    "reported": true
+   }
+  },
+  {
+   "id": "w-inventory",
+   "scene": "directed",
+   "role": "level",
+   "say": "Every state had to list its bridges on the federal-aid highways, so that each one could be found, inspected and tracked.",
+   "events": {
+    "state": {
+     "word": "state"
+    },
+    "list": {
+     "word": "list"
+    },
+    "found": {
+     "word": "found"
+    },
+    "inspected": {
+     "word": "inspected"
+    },
+    "tracked": {
+     "word": "tracked"
+    }
+   },
+   "params": {
+    "component": "Chain",
+    "place": "the chalkboard on the engineers' site hut wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "tracked",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "state",
+      "what": "a map of states chalks on"
+     },
+     {
+      "at": "list",
+      "what": "a list sheet unrolls beside it"
+     },
+     {
+      "at": "found",
+      "what": "bridge dots appear across the map"
+     },
+     {
+      "at": "inspected",
+      "what": "dots tick one by one"
+     },
+     {
+      "at": "tracked",
+      "what": "a ledger column fills"
+     }
+    ],
+    "things": [
+     "map of states",
+     "bridge dots",
+     "ledger"
+    ],
+    "mode": "inventory",
+    "shows": "bridge dots appear across the map and tick one by one as each is inspected, each tick adding a line to the ledger"
+   }
+  },
+  {
+   "id": "w-routine",
+   "scene": "directed",
+   "role": "level",
+   "say": "Later laws made those inspections routine, and widened them to bridges on every public road. Each one now has a record anyone can look up.",
+   "events": {
+    "laws": {
+     "word": "laws"
+    },
+    "routine": {
+     "word": "routine"
+    },
+    "widened": {
+     "word": "widened"
+    },
+    "record": {
+     "word": "record"
+    },
+    "up": {
+     "word": "up"
+    },
+    "public": {
+     "word": "public"
+    }
+   },
+   "params": {
+    "component": "Chain",
+    "place": "the chalkboard on the engineers' site hut wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "up",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "laws",
+      "what": "a second law sheet pins beside the first"
+     },
+     {
+      "at": "routine",
+      "what": "a calendar draws with repeating ticks"
+     },
+     {
+      "at": "widened",
+      "what": "the map fills with many more dots"
+     },
+     {
+      "at": "record",
+      "what": "one dot opens into a record card"
+     },
+     {
+      "at": "up",
+      "what": "the camera pushes to the card"
+     },
+     {
+      "at": "public",
+      "what": "a road line chalks across the map, its bridges ticking"
+     }
+    ],
+    "things": [
+     "law sheets",
+     "calendar",
+     "map dots",
+     "record card"
+    ],
+    "mode": "routine",
+    "reported": true
+   }
+  },
+  {
+   "id": "w-train",
+   "scene": "directed",
+   "role": "level",
+   "say": "Inspectors were trained to climb, to look and to measure, joint by joint.",
+   "events": {
+    "trained": {
+     "word": "trained"
+    },
+    "climb": {
+     "word": "climb"
+    },
+    "measure": {
+     "word": "measure"
+    },
+    "joint": {
+     "word": "joint"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "an inspector on a catwalk beside a bridge's pinned joint in winter light",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "joint",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "trained",
+      "what": "an inspector clips onto the catwalk"
+     },
+     {
+      "at": "climb",
+      "what": "he climbs along the chord"
+     },
+     {
+      "at": "measure",
+      "what": "a gauge touches the joint"
+     },
+     {
+      "at": "joint",
+      "what": "the camera closes on the joint"
+     }
+    ],
+    "things": [
+     "inspector",
+     "catwalk",
+     "pinned joint",
+     "gauge"
+    ],
+    "shot": "otherjoint",
+    "phase": "winter",
+    "otherBridge": true,
+    "inspector": true,
+    "measureAt": "measure",
+    "reported": true
+   }
+  },
+  {
+   "id": "w-redundancy",
+   "scene": "directed",
+   "role": "level",
+   "say": "And engineers learned to ask one question of every design: if this one part fails, does anything else take the load?",
+   "events": {
+    "engineers": {
+     "word": "engineers"
+    },
+    "question": {
+     "word": "question"
+    },
+    "part": {
+     "word": "part"
+    },
+    "else": {
+     "word": "else"
+    },
+    "load": {
+     "word": "load"
+    }
+   },
+   "params": {
+    "component": "Chain",
+    "place": "the chalkboard on the engineers' site hut wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "load",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "engineers",
+      "what": "a bridge elevation chalks on"
+     },
+     {
+      "at": "question",
+      "what": "a question mark draws"
+     },
+     {
+      "at": "part",
+      "what": "one member flashes red and drops out"
+     },
+     {
+      "at": "else",
+      "what": "a second path lights green"
+     },
+     {
+      "at": "load",
+      "what": "the load arrow reroutes along it"
+     }
+    ],
+    "things": [
+     "bridge elevation",
+     "failing member",
+     "second path"
+    ],
+    "mode": "redundant",
+    "principle": true,
+    "shows": "one member of a bridge flashes red and drops out, a second load path lights and the load arrow reroutes along it"
+   }
+  },
+  {
+   "id": "w-critical",
+   "scene": "directed",
+   "role": "level",
+   "say": "Engineers came to call a part like that eyebar fracture critical. Today's federal rule calls it a nonredundant steel tension member. If it breaks, the bridge comes down, so it gets its own close, hands-on inspection.",
+   "events": {
+    "Engineers": {
+     "word": "Engineers"
+    },
+    "critical": {
+     "word": "critical"
+    },
+    "federal": {
+     "word": "federal"
+    },
+    "member": {
+     "word": "member"
+    },
+    "breaks": {
+     "word": "breaks"
+    },
+    "down": {
+     "word": "down"
+    },
+    "own": {
+     "word": "own"
+    },
+    "inspection": {
+     "word": "inspection"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "an inspector on a catwalk beside a bridge's pinned joint in winter light",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "inspection",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Engineers",
+      "what": "the inspector on the catwalk turns his lamp on the joint"
+     },
+     {
+      "at": "critical",
+      "what": "a tag pins to the member: fracture critical"
+     },
+     {
+      "at": "federal",
+      "what": "the tag adds its new name: NSTM"
+     },
+     {
+      "at": "member",
+      "what": "the pinned member glows amber"
+     },
+     {
+      "at": "breaks",
+      "what": "the member flashes red"
+     },
+     {
+      "at": "down",
+      "what": "the bridge's outline dips for a moment"
+     },
+     {
+      "at": "own",
+      "what": "an inspector's glove touches the steel"
+     },
+     {
+      "at": "inspection",
+      "what": "a gauge clips onto the joint"
+     }
+    ],
+    "things": [
+     "pinned member",
+     "tag",
+     "inspector",
+     "gauge"
+    ],
+    "shot": "otherjoint",
+    "phase": "winter",
+    "otherBridge": true,
+    "inspector": true,
+    "noteAt": "critical",
+    "note2At": "federal",
+    "note": "FRACTURE CRITICAL · NOW NSTM",
+    "stressAt": "member",
+    "redAt": "breaks",
+    "measureAt": "inspection"
+   }
+  },
+  {
+   "id": "w-payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "say": "The crack that brought down the Silver Bridge could not be found in time. The rule it left behind was written to find the next one.",
+   "events": {
+    "crack": {
+     "word": "crack"
+    },
+    "Silver": {
+     "word": "Silver"
+    },
+    "time": {
+     "word": "time"
+    },
+    "rule": {
+     "word": "rule"
+    },
+    "one": {
+     "word": "one"
+    }
+   },
+   "params": {
+    "component": "Joint",
+    "place": "the failed joint of the north eyebar chain, close up, high above the Ohio side span",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "one",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "crack",
+      "what": "the failed joint's eye glows red"
+     },
+     {
+      "at": "Silver",
+      "what": "the camera pulls back from the joint"
+     },
+     {
+      "at": "time",
+      "what": "the eye dims"
+     },
+     {
+      "at": "rule",
+      "what": "an inspection tag clips onto the joint"
+     },
+     {
+      "at": "one",
+      "what": "the camera pulls wide over the chain"
+     }
+    ],
+    "things": [
+     "the failed joint eye",
+     "inspection tag",
+     "chain"
+    ],
+    "shot": "jpull",
+    "phase": "cut",
+    "dusk": true,
+    "redAt": "crack",
+    "inspTagAt": "rule"
+   }
+  },
+  {
+   "id": "score",
+   "scene": "directed",
+   "role": "level",
+   "say": "No second path. A flaw out of sight. Forty years of loads. And one evening that ended it.",
+   "events": {
+    "second": {
+     "word": "second"
+    },
+    "flaw": {
+     "word": "flaw"
+    },
+    "loads": {
+     "word": "loads"
+    },
+    "evening": {
+     "word": "evening"
+    }
+   },
+   "params": {
+    "component": "Board",
+    "place": "the cause board on the site hut wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "evening",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "second",
+      "what": "link one stamps"
+     },
+     {
+      "at": "flaw",
+      "what": "link two stamps"
+     },
+     {
+      "at": "loads",
+      "what": "link three stamps"
+     },
+     {
+      "at": "evening",
+      "what": "link four stamps red"
+     }
+    ],
+    "things": [
+     "cause scorecard",
+     "four links",
+     "stamps"
+    ]
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "say": "Could any inspection have saved the Silver Bridge? Tell us in the comments.",
+   "events": {
+    "inspection": {
+     "word": "inspection"
+    },
+    "Silver": {
+     "word": "Silver"
+    },
+    "comments": {
+     "word": "comments"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the Silver Bridge over the Ohio River at dusk in December, rush-hour headlights on the deck",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "comments",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "inspection",
+      "what": "the bridge stands whole at dusk, headlights crossing"
+     },
+     {
+      "at": "Silver",
+      "what": "the camera drifts toward the Ohio tower"
+     },
+     {
+      "at": "comments",
+      "what": "the date caption types on again over the joint"
+     }
+    ],
+    "things": [
+     "the Silver Bridge",
+     "headlights",
+     "date caption"
+    ],
+    "shot": "loop",
+    "phase": "dusk",
+    "cars": "rush",
+    "caption": "date",
+    "captionAt": "comments",
+    "stressAt": "comments",
+    "fig": {
+     "year": "{fact2}"
+    }
+   }
+  },
+  {
+   "id": "outro",
+   "scene": "end",
+   "transition": "fade",
+   "params": {
+    "cta": "Could any inspection have saved it?",
+    "follow": "Subscribe for the next investigation",
+    "assumption": "From the NTSB's Highway Accident Report, the West Virginia DOT and ASCE. The scenes are reconstructions, not actual footage."
+   }
+  }
+ ],
+ "thumbnail": {
+  "layout": "custom",
+  "engine": "3d",
+  "component": "Thumb",
+  "words": "Rush hour, *one crack*",
+  "pattern_id": "P2",
+  "things": [
+   "the Silver Bridge full of rush-hour traffic",
+   "red joint on the chain",
+   "arrow"
+  ],
+  "ring": {
+   "at": [
+    0.51,
+    0.41
+   ],
+   "r": 0.1
+  },
+  "pattern": "the structure with the people at risk on it at true scale, an arrow to the failing part, heavy words on the left",
+  "mark": "the Silver Bridge's silver eyebar chains and twin towers over the Ohio, the bridge's own shape",
+  "references": [
+   {
+    "id": "plYQ-StbrOE",
+    "views": 628753,
+    "what": "a collapsed concrete span seen from above, four stacked white words on black at the left"
+   }
+  ],
+  "unique": "renderer.thumbs refs found one video, the plan's demand reference (Plainly Difficult's Kolkata flyover collapse); no Silver Bridge hits came up in the market search or the live search, so these follow the channel's thumbnail playbook patterns",
+  "score": 8,
+  "why": "1,2,3,5,6,7,8,9 = 8; missed 4 (the event isn't named, only its shape) and 10 (beside a 0.6M real-photo hit, our dusk 3D is calmer). The bridge full of rush-hour headlights with the red joint ringed reads at phone size and promises the title's crack."
+ },
+ "thumbnails": [
+  {
+   "layout": "custom",
+   "engine": "3d",
+   "component": "ThumbB",
+   "words": "*Hidden* for decades",
+   "pattern_id": "P5",
+   "things": [
+    "the eyebar joint glowing red",
+    "the pin"
+   ],
+   "ring": {
+    "at": [
+     0.42,
+     0.62
+    ],
+    "r": 0.16
+   },
+   "pattern": "the part that failed in 3D cutaway, glowing red, one ring",
+   "mark": "the eyebar joint itself: flat bars pinned through their eyes, the chain's link",
+   "references": [
+    {
+     "id": "plYQ-StbrOE",
+     "views": 628753,
+     "what": "a collapsed concrete span seen from above, four stacked white words on black at the left"
+    }
+   ],
+   "unique": "renderer.thumbs refs found one video, the plan's demand reference (Plainly Difficult's Kolkata flyover collapse); no Silver Bridge hits came up in the market search or the live search, so these follow the channel's thumbnail playbook patterns",
+   "score": 7,
+   "why": "1,2,5,6,7,8,9 = 7; missed 3 and 4 (a joint alone doesn't say Silver Bridge or the event) and 10. The red eye under the pin is striking but needs the title to make sense."
+  },
+  {
+   "layout": "custom",
+   "engine": "3d",
+   "component": "ThumbC",
+   "words": "*Dusk*, Point Pleasant",
+   "pattern_id": "P4",
+   "things": [
+    "the whole Silver Bridge at dusk"
+   ],
+   "pattern": "the event's name huge over the structure in its real place",
+   "mark": "POINT PLEASANT in the words over the bridge's silver chains and twin towers on the Ohio",
+   "references": [
+    {
+     "id": "plYQ-StbrOE",
+     "views": 628753,
+     "what": "a collapsed concrete span seen from above, four stacked white words on black at the left"
+    }
+   ],
+   "unique": "renderer.thumbs refs found one video, the plan's demand reference (Plainly Difficult's Kolkata flyover collapse); no Silver Bridge hits came up in the market search or the live search, so these follow the channel's thumbnail playbook patterns",
+   "score": 7,
+   "why": "1,2,3,4,5,7,9 = 7; missed 6 (no tension, nothing red), 8 (doesn't promise the crack) and 10. The town's name helps fans find it, the picture is a calm bridge."
+  }
+ ],
+ "thumbnail_pick": "a"
+}

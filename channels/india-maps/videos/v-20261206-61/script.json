@@ -1,0 +1,796 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 21172,
+ "story": "state_formation",
+ "shape": "before-after",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "forest",
+  "genre": "monsoon",
+  "key": "A",
+  "bpm": 92,
+  "look": {
+   "stage": "city",
+   "header": "neon",
+   "holder": "box",
+   "entrance": "stamp"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "shock_number",
+ "cta": "North-east ka kaunsa state aapka hai? Comment",
+ "feed_id": "2026-11-26-three-states-1972",
+ "facts": [
+  {
+   "label": "Year Manipur, Meghalaya and Tripura became states",
+   "value": 1972,
+   "unit": "year",
+   "as_of": "2026-11-26",
+   "source": "Drishti IAS",
+   "url": "https://www.drishtiias.com/daily-updates/daily-news-analysis/statehood-day-of-manipur-meghalaya-and-tripura-2/print_manually",
+   "fixed": true
+  },
+  {
+   "label": "Year the North-Eastern Areas (Reorganisation) Act was enacted",
+   "value": 1971,
+   "unit": "year",
+   "as_of": "2026-11-26",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/North-Eastern_Areas_(Reorganisation)_Act,_1971",
+   "fixed": true
+  },
+  {
+   "label": "Year Mizoram and Arunachal Pradesh became states",
+   "value": 1987,
+   "unit": "year",
+   "as_of": "2026-11-26",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/North-Eastern_Areas_(Reorganisation)_Act,_1971",
+   "fixed": true
+  },
+  {
+   "label": "States made on 21 January 1972",
+   "value": 3,
+   "unit": "count",
+   "as_of": "2026-11-26",
+   "source": "Drishti IAS",
+   "url": "https://www.drishtiias.com/daily-updates/daily-news-analysis/statehood-day-of-manipur-meghalaya-and-tripura-2/print_manually",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "subah",
+  "sec": 3.5,
+  "words": "Ek hi *din*?",
+  "figure": "{fact1}",
+  "tag": "North-East",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame of the three north-east states lit at dawn with a STATE stamp on each"
+ },
+ "narrator": "hm_omega",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "मणिपुर, मेघालय और त्रिपुरा, एक ही दिन स्टेट कैसे बने?",
+   "events": {
+    "manipur": {
+     "word": "मणिपुर,"
+    },
+    "meghalaya": {
+     "word": "मेघालय"
+    },
+    "tripura": {
+     "word": "त्रिपुरा,"
+    },
+    "din": {
+     "word": "दिन"
+    },
+    "kaise": {
+     "word": "कैसे"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "the north-east on India's map: Manipur, Meghalaya and Tripura already painted in three colours, a blank calendar page over the Bay of Bengal",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "kaise",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "manipur",
+      "what": "Manipur traces round its border and lifts, its tag pops"
+     },
+     {
+      "at": "meghalaya",
+      "what": "Meghalaya traces and lifts"
+     },
+     {
+      "at": "tripura",
+      "what": "Tripura traces and lifts"
+     },
+     {
+      "at": "din",
+      "what": "a calendar page drops over the bay with one day ringed"
+     },
+     {
+      "at": "kaise",
+      "what": "a question mark pops between the three as the camera pushes in"
+     }
+    ],
+    "things": [
+     "manipur",
+     "meghalaya",
+     "tripura",
+     "calendar page",
+     "question mark"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "din"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "subah",
+   "role": "promise",
+   "transition": "match",
+   "say": "{fact1} की जनवरी, एक ही सुबह, ये {fact4} पूरे स्टेट बन गए।",
+   "events": {
+    "janvari": {
+     "word": "जनवरी,"
+    },
+    "subah": {
+     "word": "सुबह,"
+    },
+    "poore": {
+     "word": "पूरे"
+    },
+    "state": {
+     "word": "स्टेट"
+    },
+    "ban": {
+     "word": "बन"
+    }
+   },
+   "params": {
+    "component": "Subah",
+    "place": "the same three states at dawn, a sun coming up over the Bay of Bengal, a STATE stamp landing on each",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "poore",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "janvari",
+      "what": "the calendar page turns to जनवरी and a year tag stamps with a low hit"
+     },
+     {
+      "at": "subah",
+      "what": "the sun rises behind the hills and the light warms"
+     },
+     {
+      "at": "poore",
+      "what": "a count board drops in"
+     },
+     {
+      "at": "state",
+      "what": "a स्टेट stamp slams on Manipur, then Meghalaya"
+     },
+     {
+      "at": "ban",
+      "what": "the stamp slams on Tripura and all three lift together"
+     }
+    ],
+    "things": [
+     "year tag",
+     "calendar page",
+     "rising sun",
+     "count board",
+     "state stamps"
+    ],
+    "fig": {
+     "year": "{fact1}",
+     "count": "{fact4}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "janvari"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "ut",
+   "role": "build",
+   "transition": "match",
+   "say": "पर एक दिन पहले तक, मणिपुर और त्रिपुरा सिर्फ़ यूनियन टेरिटरी थे, सीधे केंद्र के हाथ में।",
+   "events": {
+    "pehle": {
+     "word": "पहले"
+    },
+    "manipur": {
+     "word": "मणिपुर"
+    },
+    "tripura": {
+     "word": "त्रिपुरा"
+    },
+    "union": {
+     "word": "यूनियन"
+    },
+    "kendra": {
+     "word": "केंद्र"
+    }
+   },
+   "params": {
+    "component": "Ut",
+    "place": "Manipur in the east and Tripura in the south of the north-east, turned back to plain grey with UT boards, a long string pulled west toward Delhi",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "manipur",
+      "size": "close"
+     },
+     {
+      "at": "kendra",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pehle",
+      "what": "the calendar flips back one page and the colours drain"
+     },
+     {
+      "at": "manipur",
+      "what": "Manipur fades to grey and a UT board drops on it"
+     },
+     {
+      "at": "tripura",
+      "what": "Tripura fades to grey and its UT board drops"
+     },
+     {
+      "at": "union",
+      "what": "both boards swing"
+     },
+     {
+      "at": "kendra",
+      "what": "a red दिल्ली signpost drops at the left edge and two strings run from the UT boards to it"
+     }
+    ],
+    "things": [
+     "manipur",
+     "tripura",
+     "UT boards",
+     "delhi signpost",
+     "strings"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "assam",
+   "role": "build",
+   "transition": "match",
+   "say": "और मेघालय? वो तो असम के अंदर था, असम का ही हिस्सा।",
+   "events": {
+    "meghalaya": {
+     "word": "मेघालय?"
+    },
+    "assam": {
+     "word": "असम"
+    },
+    "andar": {
+     "word": "अंदर"
+    },
+    "hissa": {
+     "word": "हिस्सा।"
+    }
+   },
+   "params": {
+    "component": "Assam",
+    "place": "one big orange Assam covering the hills of Meghalaya and the Mizo hills, no line inside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "andar",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "meghalaya",
+      "what": "a Meghalaya tag pops with a question mark"
+     },
+     {
+      "at": "assam",
+      "what": "Assam traces round its old big border"
+     },
+     {
+      "at": "andar",
+      "what": "Meghalaya's colour sinks into Assam's orange, the line between them fades"
+     },
+     {
+      "at": "hissa",
+      "what": "an असम tag stamps over both"
+     }
+    ],
+    "things": [
+     "old assam",
+     "meghalaya tag",
+     "assam tag",
+     "question mark"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "kanoon",
+   "role": "build",
+   "transition": "match",
+   "say": "फिर {fact2} के आखिर में संसद ने कानून बनाया, और असम से मेघालय कट गया।",
+   "events": {
+    "phir": {
+     "word": "फिर"
+    },
+    "aakhir": {
+     "word": "आखिर"
+    },
+    "sansad": {
+     "word": "संसद"
+    },
+    "kanoon": {
+     "word": "कानून"
+    },
+    "assam": {
+     "word": "असम"
+    },
+    "kat": {
+     "word": "कट"
+    }
+   },
+   "params": {
+    "component": "Kanoon",
+    "place": "the border between Assam and Meghalaya, a law book open over the Bay of Bengal, a red cut running along the hills",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "kanoon",
+      "size": "close"
+     },
+     {
+      "at": "kat",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "phir",
+      "what": "a year tag stamps on"
+     },
+     {
+      "at": "aakhir",
+      "what": "the year tag punches and slides up to the top corner as the map drifts toward Meghalaya"
+     },
+     {
+      "at": "sansad",
+      "what": "a parliament dome pin drops beside the map"
+     },
+     {
+      "at": "kanoon",
+      "what": "a law book opens with a seal"
+     },
+     {
+      "at": "assam",
+      "what": "a red dashed cut line runs along the Meghalaya border"
+     },
+     {
+      "at": "kat",
+      "what": "Meghalaya splits off, paints green and lifts"
+     }
+    ],
+    "things": [
+     "year tag",
+     "parliament dome",
+     "law book",
+     "cut line",
+     "meghalaya"
+    ],
+    "fig": {
+     "year": "{fact2}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "scribble",
+     "at": "assam"
+    },
+    {
+     "kind": "boom",
+     "at": "kat"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "naam",
+   "role": "build",
+   "transition": "match",
+   "say": "और बाकी पहाड़ों का क्या? उसी वक़्त मिज़ोरम और अरुणाचल नक्शे पर आए, पर यूनियन टेरिटरी बनकर।",
+   "events": {
+    "baaki": {
+     "word": "बाकी"
+    },
+    "waqt": {
+     "word": "वक़्त"
+    },
+    "mizoram": {
+     "word": "मिज़ोरम"
+    },
+    "arunachal": {
+     "word": "अरुणाचल"
+    },
+    "naqshe": {
+     "word": "नक्शे"
+    },
+    "union": {
+     "word": "यूनियन"
+    }
+   },
+   "params": {
+    "component": "Naam",
+    "place": "the far north-east: Mizoram in the south and Arunachal across the top, their names writing on, UT boards",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "mizoram",
+      "size": "medium"
+     },
+     {
+      "at": "union",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "baaki",
+      "what": "the camera pans across the grey hills of the far north-east"
+     },
+     {
+      "at": "waqt",
+      "what": "a question mark over the hills pops away"
+     },
+     {
+      "at": "mizoram",
+      "what": "Mizoram traces and paints, its name pops"
+     },
+     {
+      "at": "arunachal",
+      "what": "Arunachal traces and paints across the top, its name pops"
+     },
+     {
+      "at": "naqshe",
+      "what": "both lift off the sheet"
+     },
+     {
+      "at": "union",
+      "what": "UT boards drop on both"
+     }
+    ],
+    "things": [
+     "mizoram",
+     "arunachal",
+     "name tags",
+     "question mark",
+     "UT boards"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "ruko",
+   "role": "turn",
+   "transition": "match",
+   "say": "इन दोनों को स्टेट बनने के लिए {fact3} तक रुकना पड़ा।",
+   "events": {
+    "donon": {
+     "word": "दोनों"
+    },
+    "state": {
+     "word": "स्टेट"
+    },
+    "tak": {
+     "word": "तक"
+    },
+    "rukna": {
+     "word": "रुकना"
+    },
+    "banne": {
+     "word": "बनने"
+    }
+   },
+   "params": {
+    "component": "Ruko",
+    "place": "Mizoram and Arunachal side by side with an hourglass between them, a year tag waiting above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "tak",
+      "size": "close"
+     },
+     {
+      "at": "rukna",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "donon",
+      "what": "both pulse"
+     },
+     {
+      "at": "state",
+      "what": "an hourglass drops between them and starts to run"
+     },
+     {
+      "at": "banne",
+      "what": "the two UT boards rattle on their posts"
+     },
+     {
+      "at": "tak",
+      "what": "the year tag stamps on"
+     },
+     {
+      "at": "rukna",
+      "what": "the sand runs out and both lift as states"
+     }
+    ],
+    "things": [
+     "mizoram",
+     "arunachal",
+     "hourglass",
+     "year tag"
+    ],
+    "fig": {
+     "year": "{fact3}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "tak"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "transition": "match",
+   "say": "और मणिपुर, मेघालय, त्रिपुरा? हर साल जनवरी में तीनों एक ही दिन अपना स्टेटहुड डे मनाते हैं।",
+   "events": {
+    "manipur": {
+     "word": "मणिपुर,"
+    },
+    "meghalaya": {
+     "word": "मेघालय,"
+    },
+    "tripura": {
+     "word": "त्रिपुरा?"
+    },
+    "janvari": {
+     "word": "जनवरी"
+    },
+    "teenon": {
+     "word": "तीनों"
+    },
+    "din": {
+     "word": "दिन"
+    },
+    "statehood": {
+     "word": "स्टेटहुड"
+    },
+    "manate": {
+     "word": "मनाते"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": "night over the three states, fireworks bursting over each, one calendar day shared",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "janvari",
+      "size": "close"
+     },
+     {
+      "at": "statehood",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "manipur",
+      "what": "Manipur bobs up"
+     },
+     {
+      "at": "meghalaya",
+      "what": "Meghalaya bobs up"
+     },
+     {
+      "at": "tripura",
+      "what": "Tripura bobs up"
+     },
+     {
+      "at": "janvari",
+      "what": "the calendar page drops with जनवरी"
+     },
+     {
+      "at": "teenon",
+      "what": "three strings join the three states to one day on the page"
+     },
+     {
+      "at": "din",
+      "what": "the day is ringed"
+     },
+     {
+      "at": "statehood",
+      "what": "fireworks burst over each state"
+     },
+     {
+      "at": "manate",
+      "what": "more fireworks, the sky glows"
+     }
+    ],
+    "things": [
+     "manipur",
+     "meghalaya",
+     "tripura",
+     "calendar page",
+     "fireworks"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "statehood"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "match",
+   "say": "आप इनमें से किस स्टेट से हैं? कमेंट कीजिए। और फिर देखिए,",
+   "events": {
+    "aap": {
+     "word": "आप"
+    },
+    "kis": {
+     "word": "किस"
+    },
+    "comment": {
+     "word": "कमेंट"
+    },
+    "dekhiye": {
+     "word": "देखिए,"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "the north-east pulled back, all five lit, then back to the hook's framing",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "aap",
+      "size": "wide"
+     },
+     {
+      "at": "dekhiye",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aap",
+      "what": "the camera pulls back over the north-east"
+     },
+     {
+      "at": "kis",
+      "what": "the five states bob one after another"
+     },
+     {
+      "at": "comment",
+      "what": "a comment bubble pops"
+     },
+     {
+      "at": "dekhiye",
+      "what": "Mizoram and Arunachal fade back to the sheet and the camera glides to the hook's framing"
+     }
+    ],
+    "things": [
+     "manipur",
+     "meghalaya",
+     "tripura",
+     "comment bubble"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "comment"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ]
+}

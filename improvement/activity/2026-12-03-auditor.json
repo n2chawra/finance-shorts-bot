@@ -1,0 +1,21 @@
+{
+  "agent": "auditor",
+  "day": "2026-12-03",
+  "startedAt": "2026-12-02T16:32:59Z",
+  "finishedAt": "2026-12-02T16:38:20Z",
+  "summary": "Found that last night's auditor report never merged (the merge queue cancelled it) and carried it forward; main is green; the data audit was stale again so the dashboard check was skipped; 11 video analyses written; 5 owner notes handed on.",
+  "decision": "acted",
+  "why": "agent-merge.yml's single concurrency group cancels a waiting run when another branch is pushed: 3 branches lost since 18 Nov, including agent/auditor/2026-12-02. The data audit was 21 hours old (limit 6).",
+  "findings": [
+    {"title": "Merge queue drops agent branches", "detail": "agent/auditor/2026-12-02, agent/reviewer/2026-11-20/how-tech-and-ai-actually-work-chips-ai-p and agent/research/2026-11-20/paisa-panchayat were cancelled while waiting and never logged. Owner notification agent-merge-cancelled (geography channel file) with the fix."},
+    {"title": "Data audit late again (all channels)", "detail": "Newest audit 1 Dec 19:38 UTC, 21 h old; the 1 Dec run started 17 h after its cron. Duty 1 skipped; notification data-audit-stale updated."},
+    {"title": "wrk-015 (low): resumed video leaves its old Topic row", "detail": "workers/ingest.ts; harmless today, in the backlog."},
+    {"title": "Mars Climate Orbiter Short lost 58.3 points at 5.8 s (Disaster Desk)", "detail": "The altitude number came before any picture of the orbiter; 47 views."}
+  ],
+  "changes": [
+    {"title": "Carried forward last night's lost report branch", "detail": "Cherry-picked agent/auditor/2026-12-02's commit: its analyses, Kaise Chalta Hai's channel review, feedback answers and notifications.", "branch": "agent/auditor/2026-12-03"},
+    {"title": "11 video analyses", "detail": "Why Atlas 2, How Tech Works 1, Craze & Crash 3, Disaster Desk 2, Naksha Bharat 2, Kaise Chalta Hai 1.", "branch": "agent/auditor/2026-12-03"}
+  ],
+  "nextCheck": "2026-12-04",
+  "links": [{"label": "Report", "url": "improvement/auditor/2026-12-03.md"}]
+}

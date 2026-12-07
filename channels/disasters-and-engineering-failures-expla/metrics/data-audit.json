@@ -1,19 +1,459 @@
 {
   "note": "Nightly data audit: dashboard vs YouTube vs database. Written by the data-audit workflow; read by the auditor agent (agents/auditor.md).",
-  "generatedAt": "2026-11-28T10:40:34.593Z",
+  "generatedAt": "2026-12-06T10:39:06.303Z",
   "channel": "disasters-and-engineering-failures-expla",
   "youtubeChecked": true,
   "summary": {
-    "videos": 11,
-    "checked": 10,
+    "videos": 32,
+    "checked": 28,
     "error": 0,
     "warning": 0,
-    "info": 0,
+    "info": 1,
     "owner": 0,
     "persistentErrors": 0
   },
-  "issues": [],
+  "issues": [
+    {
+      "kind": "behind_youtube_stale",
+      "severity": "info",
+      "videoId": "v-20261205-41",
+      "youtubeId": "uA3JMTYDjTE",
+      "detail": "Dashboard shows 80 views, YouTube 124; live counts last refreshed 410 min ago (they refresh while the dashboard is open)."
+    }
+  ],
   "videos": [
+    {
+      "id": "v-20261205-42",
+      "title": "How Could One Window Sink the Biggest Rig of Its Kind?",
+      "youtubeId": "fgwKtLUbxvw",
+      "state": "published",
+      "publishAt": "2026-12-06T00:07:00.000Z",
+      "dashboard": {
+        "views": 1069,
+        "likes": 10,
+        "comments": 1,
+        "liveAt": "2026-12-06T03:49:26.042Z"
+      },
+      "youtube": {
+        "privacy": "public",
+        "views": 1092,
+        "likes": 10,
+        "comments": 1
+      },
+      "analytics": {
+        "views": 0,
+        "days": 0,
+        "lastDay": null
+      }
+    },
+    {
+      "id": "v-20261205-41",
+      "title": "How Did Lake Superior Get Into the Edmund Fitzgerald?",
+      "youtubeId": "uA3JMTYDjTE",
+      "state": "published",
+      "publishAt": "2026-12-05T17:25:00.000Z",
+      "dashboard": {
+        "views": 80,
+        "likes": 3,
+        "comments": 0,
+        "liveAt": "2026-12-06T03:49:26.042Z"
+      },
+      "youtube": {
+        "privacy": "public",
+        "views": 124,
+        "likes": 5,
+        "comments": 0
+      },
+      "analytics": {
+        "views": 0,
+        "days": 0,
+        "lastDay": null
+      }
+    },
+    {
+      "id": "v-20261204-42",
+      "title": "How Could Sugar Blow Up Imperial Sugar's Refinery?",
+      "youtubeId": "SpvSV9GE73g",
+      "state": "published",
+      "publishAt": "2026-12-05T00:07:00.000Z",
+      "dashboard": {
+        "views": 219,
+        "likes": 4,
+        "comments": 0,
+        "liveAt": "2026-12-06T03:49:26.042Z"
+      },
+      "youtube": {
+        "privacy": "public",
+        "views": 220,
+        "likes": 4,
+        "comments": 0
+      },
+      "analytics": {
+        "views": 0,
+        "days": 0,
+        "lastDay": null
+      }
+    },
+    {
+      "id": "v-20261204-41",
+      "title": "Atlantic Southeast: The Blade That Hit Nothing, Yet Downed It",
+      "youtubeId": "zw_1wb6wNnw",
+      "state": "published",
+      "publishAt": "2026-12-04T17:25:00.000Z",
+      "dashboard": {
+        "views": 1184,
+        "likes": 23,
+        "comments": 0,
+        "liveAt": "2026-12-06T03:49:26.042Z"
+      },
+      "youtube": {
+        "privacy": "public",
+        "views": 1195,
+        "likes": 24,
+        "comments": 0
+      },
+      "analytics": {
+        "views": 0,
+        "days": 0,
+        "lastDay": null
+      }
+    },
+    {
+      "id": "L-20261203-41",
+      "title": "The Ariane 5 Explosion: Code Built for Another Rocket",
+      "youtubeId": "Y6j07WmT3QE",
+      "state": "published",
+      "publishAt": "2026-12-04T17:17:00.000Z",
+      "dashboard": {
+        "views": 1,
+        "likes": 0,
+        "comments": 0,
+        "liveAt": "2026-12-06T03:49:26.042Z"
+      },
+      "youtube": {
+        "privacy": "public",
+        "views": 1,
+        "likes": 0,
+        "comments": 0
+      },
+      "analytics": {
+        "views": 0,
+        "days": 0,
+        "lastDay": null
+      }
+    },
+    {
+      "id": "v-20261203-42",
+      "title": "Boston's Big Dig: The Tunnel Ceiling Held Up by Glue",
+      "youtubeId": "8x7mUZbaTbA",
+      "state": "published",
+      "publishAt": "2026-12-04T00:07:00.000Z",
+      "dashboard": {
+        "views": 244,
+        "likes": 1,
+        "comments": 0,
+        "liveAt": "2026-12-06T03:49:26.042Z"
+      },
+      "youtube": {
+        "privacy": "public",
+        "views": 246,
+        "likes": 1,
+        "comments": 0
+      },
+      "analytics": {
+        "views": 228,
+        "days": 1,
+        "lastDay": "2026-12-03"
+      }
+    },
+    {
+      "id": "v-20261203-41",
+      "title": "Dreamworld's Gentle River Ride: Why Did It Kill?",
+      "youtubeId": "aq2qmQlhxok",
+      "state": "published",
+      "publishAt": "2026-12-03T17:25:00.000Z",
+      "dashboard": {
+        "views": 131,
+        "likes": 2,
+        "comments": 0,
+        "liveAt": "2026-12-06T03:49:26.042Z"
+      },
+      "youtube": {
+        "privacy": "public",
+        "views": 133,
+        "likes": 2,
+        "comments": 0
+      },
+      "analytics": {
+        "views": 39,
+        "days": 1,
+        "lastDay": "2026-12-03"
+      }
+    },
+    {
+      "id": "v-20261202-43",
+      "title": "Edenville Dam Didn't Overflow. It Turned to Liquid.",
+      "youtubeId": "fMPP_mYOWIg",
+      "state": "published",
+      "publishAt": "2026-12-03T00:07:00.000Z",
+      "dashboard": {
+        "views": 634,
+        "likes": 4,
+        "comments": 0,
+        "liveAt": "2026-12-06T03:49:26.042Z"
+      },
+      "youtube": {
+        "privacy": "public",
+        "views": 635,
+        "likes": 4,
+        "comments": 0
+      },
+      "analytics": {
+        "views": 635,
+        "days": 2,
+        "lastDay": "2026-12-03"
+      }
+    },
+    {
+      "id": "v-20261202-41",
+      "title": "El Faro: The Cargo Ship That Sailed Into a Hurricane",
+      "youtubeId": "rAI8di4d_-g",
+      "state": "published",
+      "publishAt": "2026-12-02T17:40:00.000Z",
+      "dashboard": {
+        "views": 78,
+        "likes": 2,
+        "comments": 0,
+        "liveAt": "2026-12-06T03:49:26.042Z"
+      },
+      "youtube": {
+        "privacy": "public",
+        "views": 81,
+        "likes": 2,
+        "comments": 0
+      },
+      "analytics": {
+        "views": 68,
+        "days": 2,
+        "lastDay": "2026-12-03"
+      }
+    },
+    {
+      "id": "L-20261201-41",
+      "title": "The Silver Bridge Collapse: The Crack No Inspector Could See",
+      "youtubeId": "TRi6My6Amn0",
+      "state": "published",
+      "publishAt": "2026-12-02T17:17:00.000Z",
+      "dashboard": {
+        "views": 4,
+        "likes": 0,
+        "comments": 0,
+        "liveAt": "2026-12-06T03:49:26.042Z"
+      },
+      "youtube": {
+        "privacy": "public",
+        "views": 4,
+        "likes": 0,
+        "comments": 0
+      },
+      "analytics": {
+        "views": 3,
+        "days": 2,
+        "lastDay": "2026-12-03"
+      }
+    },
+    {
+      "id": "v-20261201-42",
+      "title": "Grayrigg: The Points Nothing Was Holding",
+      "youtubeId": "ZgMo3InTJY0",
+      "state": "published",
+      "publishAt": "2026-12-02T00:07:00.000Z",
+      "dashboard": {
+        "views": 424,
+        "likes": 2,
+        "comments": 0,
+        "liveAt": "2026-12-06T03:49:26.042Z"
+      },
+      "youtube": {
+        "privacy": "public",
+        "views": 424,
+        "likes": 2,
+        "comments": 0
+      },
+      "analytics": {
+        "views": 423,
+        "days": 3,
+        "lastDay": "2026-12-03"
+      }
+    },
+    {
+      "id": "v-20261201-41",
+      "title": "Air Midwest's Load Sheet Said the Plane Was Fine",
+      "youtubeId": "0Sr8JEocBE8",
+      "state": "published",
+      "publishAt": "2026-12-01T17:25:00.000Z",
+      "dashboard": {
+        "views": 212,
+        "likes": 1,
+        "comments": 0,
+        "liveAt": "2026-12-06T03:49:26.042Z"
+      },
+      "youtube": {
+        "privacy": "public",
+        "views": 213,
+        "likes": 1,
+        "comments": 0
+      },
+      "analytics": {
+        "views": 206,
+        "days": 3,
+        "lastDay": "2026-12-03"
+      }
+    },
+    {
+      "id": "v-20261130-42",
+      "title": "The Schoharie Creek Bridge Was Standing on Nothing",
+      "youtubeId": "Q2meMZOjnHc",
+      "state": "published",
+      "publishAt": "2026-12-01T00:07:00.000Z",
+      "dashboard": {
+        "views": 1346,
+        "likes": 23,
+        "comments": 2,
+        "liveAt": "2026-12-06T03:49:26.042Z"
+      },
+      "youtube": {
+        "privacy": "public",
+        "views": 1347,
+        "likes": 23,
+        "comments": 2
+      },
+      "analytics": {
+        "views": 1343,
+        "days": 4,
+        "lastDay": "2026-12-03"
+      }
+    },
+    {
+      "id": "v-20261129-43",
+      "title": "The Herald of Free Enterprise Left Port With Its Doors Open",
+      "youtubeId": "AiuhJ1r9_Uc",
+      "state": "published",
+      "publishAt": "2026-11-30T17:25:00.000Z",
+      "dashboard": {
+        "views": 118,
+        "likes": 1,
+        "comments": 0,
+        "liveAt": "2026-12-06T03:49:26.042Z"
+      },
+      "youtube": {
+        "privacy": "public",
+        "views": 118,
+        "likes": 1,
+        "comments": 0
+      },
+      "analytics": {
+        "views": 115,
+        "days": 4,
+        "lastDay": "2026-12-03"
+      }
+    },
+    {
+      "id": "L-20261128-41",
+      "title": "Ohio State Fair Fire Ball Accident: The Rust Nobody Saw",
+      "youtubeId": "6y6eHAQsSkk",
+      "state": "published",
+      "publishAt": "2026-11-30T17:17:00.000Z",
+      "dashboard": {
+        "views": 4,
+        "likes": 0,
+        "comments": 0,
+        "liveAt": "2026-12-06T03:49:26.042Z"
+      },
+      "youtube": {
+        "privacy": "public",
+        "views": 4,
+        "likes": 0,
+        "comments": 0
+      },
+      "analytics": {
+        "views": 1,
+        "days": 4,
+        "lastDay": "2026-12-03"
+      }
+    },
+    {
+      "id": "v-20261129-41",
+      "title": "How Did NASA Lose the Mars Climate Orbiter?",
+      "youtubeId": "NWbLczPXFUk",
+      "state": "published",
+      "publishAt": "2026-11-30T00:07:00.000Z",
+      "dashboard": {
+        "views": 47,
+        "likes": 0,
+        "comments": 0,
+        "liveAt": "2026-12-06T03:49:26.042Z"
+      },
+      "youtube": {
+        "privacy": "public",
+        "views": 47,
+        "likes": 0,
+        "comments": 0
+      },
+      "analytics": {
+        "views": 47,
+        "days": 5,
+        "lastDay": "2026-12-03"
+      }
+    },
+    {
+      "id": "v-20261128-41",
+      "title": "Colgan Air: Why Didn't the Stick Pusher Save It?",
+      "youtubeId": "iw-1mBJwmPI",
+      "state": "published",
+      "publishAt": "2026-11-29T17:25:00.000Z",
+      "dashboard": {
+        "views": 188,
+        "likes": 4,
+        "comments": 0,
+        "liveAt": "2026-12-06T03:49:26.042Z"
+      },
+      "youtube": {
+        "privacy": "public",
+        "views": 188,
+        "likes": 4,
+        "comments": 0
+      },
+      "analytics": {
+        "views": 186,
+        "days": 5,
+        "lastDay": "2026-12-03"
+      }
+    },
+    {
+      "id": "v-20261127-41",
+      "title": "BP Texas City: The Gauge Said the Tower Was Nearly Empty",
+      "youtubeId": "wLe5eULUe0I",
+      "state": "published",
+      "publishAt": "2026-11-28T17:25:00.000Z",
+      "dashboard": {
+        "views": 1159,
+        "likes": 29,
+        "comments": 1,
+        "liveAt": "2026-12-06T03:49:26.042Z"
+      },
+      "youtube": {
+        "privacy": "public",
+        "views": 1161,
+        "likes": 28,
+        "comments": 1
+      },
+      "analytics": {
+        "views": 1159,
+        "days": 6,
+        "lastDay": "2026-12-03"
+      }
+    },
     {
       "id": "v-20261126-41",
       "title": "Colgan Air: What Happened After the Stall Warning?",
@@ -21,21 +461,21 @@
       "state": "published",
       "publishAt": "2026-11-27T17:25:00.000Z",
       "dashboard": {
-        "views": 465,
+        "views": 496,
         "likes": 6,
         "comments": 0,
-        "liveAt": "2026-11-28T06:55:32.991Z"
+        "liveAt": "2026-12-06T03:49:26.042Z"
       },
       "youtube": {
         "privacy": "public",
-        "views": 467,
+        "views": 495,
         "likes": 6,
         "comments": 0
       },
       "analytics": {
-        "views": 0,
-        "days": 0,
-        "lastDay": null
+        "views": 495,
+        "days": 7,
+        "lastDay": "2026-12-03"
       }
     },
     {
@@ -45,21 +485,21 @@
       "state": "published",
       "publishAt": "2026-11-27T17:17:00.000Z",
       "dashboard": {
-        "views": 2,
+        "views": 4,
         "likes": 0,
         "comments": 0,
-        "liveAt": "2026-11-28T06:55:32.991Z"
+        "liveAt": "2026-12-06T03:49:26.042Z"
       },
       "youtube": {
         "privacy": "public",
-        "views": 2,
+        "views": 4,
         "likes": 0,
         "comments": 0
       },
       "analytics": {
-        "views": 0,
-        "days": 0,
-        "lastDay": null
+        "views": 4,
+        "days": 7,
+        "lastDay": "2026-12-03"
       }
     },
     {
@@ -69,10 +509,10 @@
       "state": "published",
       "publishAt": "2026-11-25T17:25:00.000Z",
       "dashboard": {
-        "views": 270,
+        "views": 271,
         "likes": 6,
         "comments": 0,
-        "liveAt": "2026-11-28T06:55:32.991Z"
+        "liveAt": "2026-12-06T03:49:26.042Z"
       },
       "youtube": {
         "privacy": "public",
@@ -81,9 +521,9 @@
         "comments": 0
       },
       "analytics": {
-        "views": 228,
-        "days": 1,
-        "lastDay": "2026-11-25"
+        "views": 271,
+        "days": 9,
+        "lastDay": "2026-12-03"
       }
     },
     {
@@ -93,21 +533,21 @@
       "state": "published",
       "publishAt": "2026-11-25T17:17:00.000Z",
       "dashboard": {
-        "views": 17,
+        "views": 20,
         "likes": 0,
         "comments": 0,
-        "liveAt": "2026-11-28T06:55:32.991Z"
+        "liveAt": "2026-12-06T03:49:26.042Z"
       },
       "youtube": {
         "privacy": "public",
-        "views": 17,
+        "views": 20,
         "likes": 0,
         "comments": 0
       },
       "analytics": {
-        "views": 12,
-        "days": 1,
-        "lastDay": "2026-11-25"
+        "views": 20,
+        "days": 9,
+        "lastDay": "2026-12-03"
       }
     },
     {
@@ -117,21 +557,21 @@
       "state": "published",
       "publishAt": "2026-11-24T17:47:00.000Z",
       "dashboard": {
-        "views": 46,
+        "views": 48,
         "likes": 1,
         "comments": 0,
-        "liveAt": "2026-11-28T06:55:32.991Z"
+        "liveAt": "2026-12-06T03:49:26.042Z"
       },
       "youtube": {
         "privacy": "public",
-        "views": 46,
+        "views": 48,
         "likes": 1,
         "comments": 0
       },
       "analytics": {
-        "views": 39,
-        "days": 2,
-        "lastDay": "2026-11-25"
+        "views": 48,
+        "days": 10,
+        "lastDay": "2026-12-03"
       }
     },
     {
@@ -141,21 +581,21 @@
       "state": "published",
       "publishAt": "2026-11-23T17:47:00.000Z",
       "dashboard": {
-        "views": 482,
+        "views": 489,
         "likes": 6,
         "comments": 1,
-        "liveAt": "2026-11-28T06:55:32.991Z"
+        "liveAt": "2026-12-06T03:49:26.042Z"
       },
       "youtube": {
         "privacy": "public",
-        "views": 483,
+        "views": 490,
         "likes": 5,
         "comments": 1
       },
       "analytics": {
-        "views": 480,
-        "days": 3,
-        "lastDay": "2026-11-25"
+        "views": 487,
+        "days": 11,
+        "lastDay": "2026-12-03"
       }
     },
     {
@@ -165,21 +605,21 @@
       "state": "published",
       "publishAt": "2026-11-23T17:17:00.000Z",
       "dashboard": {
-        "views": 15,
+        "views": 18,
         "likes": 1,
         "comments": 0,
-        "liveAt": "2026-11-28T06:55:32.991Z"
+        "liveAt": "2026-12-06T03:49:26.042Z"
       },
       "youtube": {
         "privacy": "public",
-        "views": 15,
+        "views": 18,
         "likes": 1,
         "comments": 0
       },
       "analytics": {
-        "views": 15,
-        "days": 3,
-        "lastDay": "2026-11-25"
+        "views": 18,
+        "days": 11,
+        "lastDay": "2026-12-03"
       }
     },
     {
@@ -192,7 +632,7 @@
         "views": 1180,
         "likes": 10,
         "comments": 0,
-        "liveAt": "2026-11-28T06:55:32.991Z"
+        "liveAt": "2026-12-06T03:49:26.042Z"
       },
       "youtube": {
         "privacy": "public",
@@ -201,9 +641,9 @@
         "comments": 0
       },
       "analytics": {
-        "views": 1179,
-        "days": 4,
-        "lastDay": "2026-11-25"
+        "views": 1180,
+        "days": 12,
+        "lastDay": "2026-12-03"
       }
     },
     {
@@ -213,21 +653,21 @@
       "state": "published",
       "publishAt": "2026-11-22T17:17:00.000Z",
       "dashboard": {
-        "views": 10,
+        "views": 11,
         "likes": 0,
         "comments": 0,
-        "liveAt": "2026-11-28T06:55:32.991Z"
+        "liveAt": "2026-12-06T03:49:26.042Z"
       },
       "youtube": {
         "privacy": "public",
-        "views": 10,
+        "views": 11,
         "likes": 0,
         "comments": 0
       },
       "analytics": {
-        "views": 10,
-        "days": 4,
-        "lastDay": "2026-11-25"
+        "views": 11,
+        "days": 12,
+        "lastDay": "2026-12-03"
       }
     },
     {
@@ -237,21 +677,21 @@
       "state": "published",
       "publishAt": "2026-11-21T17:47:00.000Z",
       "dashboard": {
-        "views": 464,
+        "views": 467,
         "likes": 11,
         "comments": 1,
-        "liveAt": "2026-11-28T06:55:32.991Z"
+        "liveAt": "2026-12-06T03:49:26.042Z"
       },
       "youtube": {
         "privacy": "public",
-        "views": 464,
+        "views": 469,
         "likes": 11,
         "comments": 1
       },
       "analytics": {
-        "views": 461,
-        "days": 5,
-        "lastDay": "2026-11-25"
+        "views": 466,
+        "days": 13,
+        "lastDay": "2026-12-03"
       }
     }
   ]

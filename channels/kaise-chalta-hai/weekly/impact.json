@@ -1,0 +1,85 @@
+{
+ "note": "Written by python -m generator.impact (improver, nightly). weeks: Shorts by IST publish week; stayedToWatch = engaged views / views (did not swipe away); changes: Shorts 14 days before vs after each landed change (sameWeek = other changes within 3 days, so effects mix).",
+ "updatedAt": "2026-12-05T17:07:03+00:00",
+ "weeks": [
+  {
+   "week": "2026-11-23",
+   "n": 1,
+   "medianViews48h": 1282,
+   "avgViewPct": 50.7,
+   "stayedToWatch": 0.561,
+   "avgViewSec": 20.0,
+   "videos": [
+    {
+     "id": "v-20261129-71",
+     "title": "How a Hand Pump Pulls Water Without Electricity 🤔 (3D Animation)",
+     "day": "2026-11-29",
+     "views48h": 1282,
+     "avgViewPct": 50.7,
+     "stayedToWatch": 0.561
+    }
+   ]
+  },
+  {
+   "week": "2026-11-30",
+   "n": 2,
+   "medianViews48h": 775.5,
+   "avgViewPct": 46.9,
+   "stayedToWatch": 0.532,
+   "avgViewSec": 18.0,
+   "videos": [
+    {
+     "id": "v-20261201-72",
+     "title": "How Does a Ballpoint Pen Write Without Leaking? (3D Animation)",
+     "day": "2026-12-01",
+     "views48h": 1255,
+     "avgViewPct": 48.6,
+     "stayedToWatch": 0.461
+    },
+    {
+     "id": "v-20261130-71",
+     "title": "Why Does the Ooty Toy Train Have a Third Rail? (3D Animation)",
+     "day": "2026-11-30",
+     "views48h": 296,
+     "avgViewPct": 45.2,
+     "stayedToWatch": 0.604
+    }
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "id": "2026-12-01-no-whoosh-on-match",
+   "area": "sound",
+   "status": "adopted",
+   "day": "2026-12-01",
+   "description": "A one-set channel's transition whoosh plays only on a whip or zoom-through, never on match transitions inside one set (renderer/timeline/build.py whoosh_transitions).",
+   "before": {
+    "n": 2,
+    "medianViews48h": 789.0,
+    "avgViewPct": 48.0,
+    "stayedToWatch": 0.583,
+    "avgViewSec": 19.5
+   },
+   "after": {
+    "n": 1,
+    "medianViews48h": 1255,
+    "avgViewPct": 48.6,
+    "stayedToWatch": 0.461,
+    "avgViewSec": 17.0
+   },
+   "afterVideos": [
+    {
+     "id": "v-20261201-72",
+     "title": "How Does a Ballpoint Pen Write Without Leaking? (3D Animation)",
+     "day": "2026-12-01",
+     "views48h": 1255,
+     "avgViewPct": 48.6,
+     "stayedToWatch": 0.461
+    }
+   ],
+   "viewsRatio": 1.59,
+   "sameWeek": 0
+  }
+ ]
+}

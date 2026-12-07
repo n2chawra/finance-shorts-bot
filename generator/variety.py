@@ -213,7 +213,12 @@ def check_plan(plan: dict, history: list[dict], enabled: list[str], at: datetime
     if not story:
         out.append(f"plan needs a story: one of {', '.join(stories_for(template))}")
     else:
-        out += story_problems(story, history)
+        sp = story_problems(story, history)
+        # owner-approved repeat of the last story (owner, 2026-12-03: "push to main, I approve, and make 2 shorts")
+        ov = plan.get("owner_override") if isinstance(plan.get("owner_override"), dict) else {}
+        if ov.get("rule") == "story_repeat" and ov.get("approved_by") == "owner" and ov.get("at"):
+            sp = [p for p in sp if "was told in the last" not in p]
+        out += sp
         if story in known_stories() and story not in stories_for(template):
             out.append(f"template {template!r} can't tell a {story!r} story; it tells {', '.join(stories_for(template))}")
     out += shape_problems(plan, history)

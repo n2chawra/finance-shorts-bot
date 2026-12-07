@@ -84,6 +84,52 @@ def frame_problems(stills: list[Path], fps: int = 30) -> list[str]:
     return out
 
 
+MAX_CUTS_ONE_SET = 4    # hard changes in a build-up Short (the references: ~4 in 39-47 s)
+MAX_WHIPS_ONE_SET = 1
+
+
+def _one_set() -> bool:
+    """Kaise Chalta Hai (owner, 2026-11-29): one place and one hero machine built up a part at a time, the
+    camera flowing between beats (`match`); its videos are never told to move to another set."""
+    try:
+        from generator import pack
+        return bool((pack.load().get("look") or {}).get("oneSet"))
+    except Exception:
+        return False
+
+
+def _cut_problems(shots: list[dict]) -> list[str]:
+    """Hard changes between beats on a one-set channel: cuts only for a change of place or scale, a whip at most
+    once ("whooshes every 3 seconds make the viewer lose concentration", owner 2026-11-29)."""
+    kinds = [b.get("transition") or "cut" for b in shots[1:]]
+    hard = sum(1 for k in kinds if k != "match")
+    whips = sum(1 for k in kinds if k in ("whip", "zoom-through"))
+    out = []
+    if hard > MAX_CUTS_ONE_SET:
+        out.append(note(f"{hard} hard changes between beats (at most {MAX_CUTS_ONE_SET} on a one-set channel): give beats on the "
+                        f"same set `transition: \"match\"` and keep the camera flowing"))
+    if whips > MAX_WHIPS_ONE_SET:
+        out.append(note(f"{whips} whips (at most {MAX_WHIPS_ONE_SET}, only for a big jump into the machine)"))
+    return out
+
+
+def _pace_problems(tl: dict) -> list[str]:
+    """A channel's longest spoken line (channel.json pace.maxLineSec; Kaise Chalta Hai 4.5 s, owner 2026-11-29: long
+    lines made the picture wait and the Short feel slow). Each beat whose line runs longer is named."""
+    try:
+        from generator import pack
+        most = float(((pack.load().get("pace") or {}).get("maxLineSec")) or 0)
+    except Exception:
+        return []
+    if not most:
+        return []
+    def spoken(b: dict) -> float:
+        words = (b.get("voice") or {}).get("words") or []
+        return words[-1]["e"] - words[0]["s"] if words else 0.0
+    long = [f"{b['id']} {spoken(b):.1f} s" for b in tl["beats"] if b.get("say") and spoken(b) > most]
+    return [f"lines over {most:g} s: {', '.join(long)}: split each into two lines, one idea each, each with its own event"] if long else []
+
+
 def shot_problems(tl: dict) -> list[str]:
     """Shot-system rules on a timeline."""
     fmt, fps, beats = tl["format"], tl["fps"], tl["beats"]
@@ -127,6 +173,9 @@ def shot_problems(tl: dict) -> list[str]:
         out.append(note(f"{gap:.0f} s without a close or extreme shot (at most {CLOSE_EVERY:.0f} s): emotion lives in close-ups"))
     # a build world stays and fills up phrase by phrase (The Curious Plot's way): only shots rotate sets;
     # a directed beat's set is the place its line happens in (one per place when it cuts between them)
+    out += _pace_problems(tl)
+    if _one_set():   # a build-up channel (channel.json look.oneSet): one place, few cuts, the camera flows
+        return out + _cut_problems(shots)
     sets = [x for b in shots for x in (places(b) if b["scene"] in ("directed", "doc") else [b["params"].get("set", "flat")] if b["scene"] == "shot" else [])]
     run = 1
     for a, b in zip(sets, sets[1:]):
@@ -182,6 +231,34 @@ def camera_problems(tl: dict) -> list[str]:
         seen = list(dict.fromkeys(quick))
         out.append(f"{len(quick)} zooms in and straight back out within {PINGPONG_SEC:.0f} s (beats {', '.join(seen[:6])}); "
                    f"at most {PINGPONG_MAX}: hold the closer size until the idea is done, or don't push in")
+    return out
+
+
+# ---------------- a new picture every 3-5 s in a Short (research adopt dd-short-long-beat-check, 2026-12-04) ----------------
+# Disaster Desk's newest Shorts had beats of 9.3-9.4 s; the best-held ones had the shortest beats. A long directed
+# beat keeps the rule when its camera changes size inside it; one that holds a size past HOLD_MAX gets a note.
+HOLD_MAX = 6.0
+
+
+def hold_problems(tl: dict) -> list[str]:
+    """Directed Shorts beats that hold one shot size (params.camera) for more than HOLD_MAX seconds."""
+    if tl.get("format") == "long":
+        return []
+    fps, out = tl["fps"], []
+    for b in tl["beats"]:
+        if b.get("scene") not in PLACED or not b.get("frames"):
+            continue
+        ev, keys = b.get("events") or {}, []
+        for c in (b.get("params") or {}).get("camera") or []:
+            if isinstance(c, dict):
+                f = ev.get(c["at"]) if isinstance(c.get("at"), str) else None
+                keys.append(((f if isinstance(f, (int, float)) else float(c.get("sec") or 0) * fps) / fps, c.get("size", "medium")))
+        keys.sort(key=lambda k: k[0])
+        cuts = [0.0] + [t for (t, z), (_, a) in zip(keys[1:], keys) if z != a] + [b["frames"] / fps]
+        held = max(y - x for x, y in zip(cuts, cuts[1:]))
+        if held > HOLD_MAX:
+            out.append(note(f"beat {b['id']!r} holds one shot size for {held:.1f} s (at most {HOLD_MAX:.0f} s in a Short): "
+                            f"change size on a word inside it, or split the line into two beats"))
     return out
 
 

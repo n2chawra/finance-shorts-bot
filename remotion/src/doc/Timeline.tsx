@@ -9,7 +9,7 @@ import { clamp01, DOC, fs, outBack, outCubic, SANS, SERIF, smooth, unit } from "
 
 export type YearMark = { year: number | string; label: string; at?: number; src?: string };
 
-export const Timeline: React.FC<{ marks: YearMark[]; t: number; end: number; w: number; h: number }> = ({ marks, t, end, w, h }) => {
+export const Timeline: React.FC<{ marks: YearMark[]; t: number; end: number; w: number; h: number; y?: number }> = ({ marks, t, end, w, h, y }) => {
   const v = h > w;
   const u = unit(w, h);
   const gap = v ? w * 0.62 : w * 0.34;
@@ -17,7 +17,7 @@ export const Timeline: React.FC<{ marks: YearMark[]; t: number; end: number; w: 
   // how far along the track the camera is: one step per mark once it is said
   const pos = ats.reduce((acc, a, i) => (i === 0 ? acc : acc + smooth((t - a) / 18)), 0);
   const active = Math.round(pos);
-  const cy = v ? h * 0.5 : h * 0.56;
+  const cy = y !== undefined ? h * y : v ? h * 0.5 : h * 0.56;   // `y`: the track's height (0..1), e.g. higher in a Short to keep labels off the captions
   const offset = w / 2 - pos * gap - (t / Math.max(1, end)) * gap * 0.06;
   const trackEnd = offset + (marks.length - 1) * gap;
   const lit = offset + pos * gap;

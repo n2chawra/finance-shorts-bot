@@ -1,0 +1,998 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 52417,
+ "story": "product_craze_short",
+ "shape": "the-symbol-outlives",
+ "currency": "USD",
+ "style": {
+  "palette": "ocean",
+  "genre": "dossier",
+  "key": "E",
+  "bpm": 82
+ },
+ "arms": {
+  "length": "30-55",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "shock_number",
+ "cta": "The band or the man: which do you remember first? Comment",
+ "feed_id": "2026-12-03-livestrong-yellow-band-short",
+ "facts": [
+  {
+   "label": "Nike's donation to the Lance Armstrong Foundation",
+   "value": 1,
+   "unit": "money_million",
+   "currency": "USD",
+   "as_of": "2004-11-10",
+   "source": "Pittsburgh Post-Gazette",
+   "url": "https://post-gazette.com/local/south/2004/11/10/LIVESTRONG-wristbands-hot-item-with-tweens-teams/stories/200411100263",
+   "fixed": true
+  },
+  {
+   "label": "Wristbands in Nike's first production run",
+   "value": 5,
+   "unit": "count_million",
+   "as_of": "2004-11-10",
+   "source": "Pittsburgh Post-Gazette",
+   "url": "https://post-gazette.com/local/south/2004/11/10/LIVESTRONG-wristbands-hot-item-with-tweens-teams/stories/200411100263",
+   "fixed": true
+  },
+  {
+   "label": "Price of one wristband",
+   "value": 1,
+   "unit": "money",
+   "currency": "USD",
+   "as_of": "2004-11-10",
+   "source": "Pittsburgh Post-Gazette",
+   "url": "https://post-gazette.com/local/south/2004/11/10/LIVESTRONG-wristbands-hot-item-with-tweens-teams/stories/200411100263",
+   "fixed": true
+  },
+  {
+   "label": "Wristbands sold since 17 May 2004, more than",
+   "value": 20,
+   "unit": "count_million",
+   "as_of": "2004-11-10",
+   "source": "Pittsburgh Post-Gazette",
+   "url": "https://post-gazette.com/local/south/2004/11/10/LIVESTRONG-wristbands-hot-item-with-tweens-teams/stories/200411100263",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.0,
+  "words": "It *outlasted* him",
+  "angle": "reveal",
+  "references": [
+   {
+    "id": "DJGHBvKViSY",
+    "views": 2000000,
+    "what": "the yellow band big on a wrist, close, with a few words of text"
+   }
+  ],
+  "pattern": "the covers show the yellow band itself big and close; ours takes the band filling the frame with three words over it"
+ },
+ "narrator": "am_fenrir",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "Livestrong's band cost {fact3}. It outlasted its own hero.",
+   "events": {
+    "livestrong": {
+     "word": "Livestrong's"
+    },
+    "cost": {
+     "word": "cost"
+    },
+    "hero": {
+     "word": "hero"
+    },
+    "outlasted": {
+     "word": "outlasted"
+    }
+   },
+   "params": {
+    "place": [
+     "a yellow rubber band on a white table",
+     "a Paris finish line"
+    ],
+    "things": [
+     "Livestrong band",
+     "price label",
+     "Armstrong polaroid"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "cost",
+      "size": "medium"
+     },
+     {
+      "at": "hero",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "livestrong",
+      "what": "a label names the Livestrong band"
+     },
+     {
+      "at": "cost",
+      "what": "the price label lands"
+     },
+     {
+      "at": "hero",
+      "what": "a black-and-white polaroid of the rider drops in"
+     }
+    ],
+    "fig": {
+     "price": "{fact3}"
+    },
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-livestrong-wristband-3c4b4fe0.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "warm",
+      "out": "hero",
+      "aspect": 1.75,
+      "fit": "contain"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-lance-armstrong-tour-de-france-2009-stage-21-6dc48e86.jpg",
+      "at": "hero",
+      "frame": "polaroid",
+      "treatment": "bw",
+      "surface": "dark",
+      "landAt": "hero",
+      "tilt": -4,
+      "focus": [
+       0.5,
+       0.3
+      ]
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Livestrong",
+      "sub": "the yellow band",
+      "at": "livestrong",
+      "out": "cost",
+      "pos": "top"
+     },
+     {
+      "kind": "label",
+      "text": "{fact3}",
+      "sub": "one band",
+      "at": "cost",
+      "out": "hero"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "firstrun",
+   "role": "promise",
+   "say": "Nike made the first {fact2} of them for Lance Armstrong's cancer charity. So how does a rubber band outlast a champion?",
+   "events": {
+    "nike": {
+     "word": "Nike"
+    },
+    "first": {
+     "word": "first"
+    },
+    "charity": {
+     "word": "charity"
+    },
+    "rubber": {
+     "word": "rubber"
+    },
+    "outlast": {
+     "word": "outlast"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "outlast",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "a wrist wearing the band",
+     "a band on a bright studio sweep"
+    ],
+    "things": [
+     "band on a wrist",
+     "first-run label",
+     "stamp"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "first",
+      "size": "close"
+     },
+     {
+      "at": "rubber",
+      "size": "wide"
+     },
+     {
+      "at": "outlast",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "nike",
+      "what": "a label: made by Nike"
+     },
+     {
+      "at": "first",
+      "what": "the first-run label with its count lands"
+     },
+     {
+      "at": "charity",
+      "what": "cut to the band alone"
+     },
+     {
+      "at": "rubber",
+      "what": "an arrow: just rubber"
+     },
+     {
+      "at": "outlast",
+      "what": "a stamp: STILL SOLD"
+     }
+    ],
+    "fig": {
+     "run": "{fact2}"
+    },
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-livestrong-wristband-worn-eda06cef.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "warm",
+      "out": "charity",
+      "aspect": 1.333
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-livestrong-flickr-kacey97078-177566b2.jpg",
+      "at": "charity",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "pull",
+      "amount": 0.1,
+      "grade": "doc",
+      "aspect": 1.5,
+      "fit": "contain"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Made by Nike",
+      "at": "nike",
+      "out": "first",
+      "sub": "for a cancer charity"
+     },
+     {
+      "kind": "label",
+      "text": "{fact2}",
+      "sub": "the first run",
+      "at": "first"
+     },
+     {
+      "kind": "arrow",
+      "from": [
+       0.3,
+       0.25
+      ],
+      "to": [
+       0.5,
+       0.5
+      ],
+      "label": "just rubber",
+      "at": "rubber",
+      "out": "outlast"
+     },
+     {
+      "kind": "stamp",
+      "text": "Still sold",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.2
+      ],
+      "tilt": -6,
+      "at": "outlast"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "nike",
+   "role": "build",
+   "say": "Nike gave his foundation {fact1}, and that spring the bands hit the stores.",
+   "events": {
+    "nike": {
+     "word": "Nike"
+    },
+    "spring": {
+     "word": "spring"
+    },
+    "stores": {
+     "word": "stores"
+    },
+    "foundation": {
+     "word": "foundation"
+    }
+   },
+   "params": {
+    "place": [
+     "Nike's world headquarters in Oregon",
+     "a newspaper page"
+    ],
+    "things": [
+     "Nike campus",
+     "donation label",
+     "Post-Gazette headline"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "foundation",
+      "size": "medium"
+     },
+     {
+      "at": "stores",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "nike",
+      "what": "a label: Nike, Beaverton"
+     },
+     {
+      "at": "foundation",
+      "what": "the donation label lands"
+     },
+     {
+      "at": "stores",
+      "what": "the newspaper headline drops in"
+     }
+    ],
+    "fig": {
+     "gift": "{fact1}"
+    },
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-nikeworldheadquarters-06a41a90.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "doc"
+     },
+     {
+      "kind": "headline",
+      "at": "stores",
+      "plate": false,
+      "items": [
+       {
+        "outlet": "Pittsburgh Post-Gazette",
+        "date": "2004-11-10",
+        "title": "LIVESTRONG wristbands hot item with tweens, teams",
+        "style": "paper"
+       }
+      ],
+      "on": [
+       "stores"
+      ]
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Nike",
+      "sub": "Beaverton, Oregon",
+      "at": "nike",
+      "out": "foundation",
+      "pos": "top"
+     },
+     {
+      "kind": "label",
+      "text": "{fact1}",
+      "sub": "to his foundation",
+      "at": "foundation",
+      "out": "stores",
+      "pos": "top"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "craze",
+   "role": "build",
+   "say": "Tweens wore them to school. Kids on youth sports teams wore them to games.",
+   "events": {
+    "tweens": {
+     "word": "Tweens"
+    },
+    "school": {
+     "word": "school"
+    },
+    "teams": {
+     "word": "teams"
+    },
+    "games": {
+     "word": "games"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "teams",
+     "gain": 0.3
+    }
+   ],
+   "params": {
+    "place": [
+     "a sports event tent",
+     "a charity ride start",
+     "a finish area"
+    ],
+    "things": [
+     "yellow bands on wrists",
+     "race bibs",
+     "yellow shirts"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "teams",
+      "size": "close"
+     },
+     {
+      "at": "games",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "tweens",
+      "what": "the first wrist with a band punches in"
+     },
+     {
+      "at": "teams",
+      "what": "the second picture punches in"
+     },
+     {
+      "at": "games",
+      "what": "the third picture punches in"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "montage",
+      "mode": "punch",
+      "grade": "doc",
+      "items": [
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-2008-livestrong-challenge-by-bill-cramer-7-a75a9c34.jpg",
+        "focus": [
+         0.6,
+         0.6
+        ]
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-2008-livestrong-challenge-by-bill-cramer-10-84a2a9f5.jpg",
+        "focus": [
+         0.6,
+         0.6
+        ],
+        "at": "teams"
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-2008-livestrong-challenge-by-bill-cramer-8-3dbcb645.jpg",
+        "focus": [
+         0.6,
+         0.4
+        ],
+        "at": "games"
+       }
+      ]
+     }
+    ],
+    "overlays": []
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "champion",
+   "role": "build",
+   "say": "But they wore it for one man: Lance Armstrong, who came back from cancer to win the Tour de France.",
+   "events": {
+    "lance": {
+     "word": "Lance"
+    },
+    "cancer": {
+     "word": "cancer"
+    },
+    "tour": {
+     "word": "Tour"
+    },
+    "france": {
+     "word": "France"
+    }
+   },
+   "params": {
+    "place": [
+     "a race day street",
+     "the Champs-Elysees finish in Paris"
+    ],
+    "things": [
+     "Armstrong cut-out",
+     "name title",
+     "Paris finish line"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "cancer",
+      "size": "close"
+     },
+     {
+      "at": "tour",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "lance",
+      "what": "his name slides in between the layers"
+     },
+     {
+      "at": "cancer",
+      "what": "the depth shot pushes in"
+     },
+     {
+      "at": "tour",
+      "what": "cut to the Paris finish, a date slam"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "depth",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-lance-armstrong-tour-de-france-2009-n2-aca0985b.jpg",
+      "cut": "media/business-documentaries-rise-and-fall-of/commons-photo-lance-armstrong-tour-de-france-2009-n2-aca0985b-cut.png",
+      "title": "Lance Armstrong",
+      "sub": "came back from cancer",
+      "titleAt": "lance",
+      "side": "left",
+      "bgTreatment": "bw",
+      "out": "tour"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-tour-de-france-2004-champs-elys-es-23299a7f.jpg",
+      "at": "tour",
+      "aspect": 3.75,
+      "move": "drift-left",
+      "amount": 0.12,
+      "grade": "doc"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "date",
+      "date": "2004-07-25",
+      "sub": "Tour de France, Paris",
+      "at": "france",
+      "pos": "top"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "fall",
+   "role": "turn",
+   "say": "Then the US Anti-Doping Agency stripped Armstrong of his Tour titles. Nike dropped him, and his charity dropped his name.",
+   "events": {
+    "then": {
+     "word": "Then"
+    },
+    "agency": {
+     "word": "Agency"
+    },
+    "stripped": {
+     "word": "stripped"
+    },
+    "nike": {
+     "word": "Nike"
+    },
+    "charity": {
+     "word": "charity"
+    },
+    "name": {
+     "word": "name"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "stripped",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "a Tour de France mountain road, his team leading",
+     "the anti-doping agency's ruling",
+     "Nike's statement"
+    ],
+    "things": [
+     "his team in the peloton",
+     "agency ruling",
+     "Nike statement",
+     "stamp"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "stripped",
+      "size": "close"
+     },
+     {
+      "at": "nike",
+      "size": "medium"
+     },
+     {
+      "at": "name",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "then",
+      "what": "the agency's ruling card lands"
+     },
+     {
+      "at": "stripped",
+      "what": "a stamp: STRIPPED"
+     },
+     {
+      "at": "nike",
+      "what": "Nike's statement card lands"
+     },
+     {
+      "at": "name",
+      "what": "a stamp: NAME DROPPED"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-tour-de-france-2004-tape-18-2004-07-23-les-croze-3dc6a086.jpg",
+      "aspect": 1.33,
+      "focus": [
+       0.25,
+       0.4
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "cold",
+      "treatment": "bw"
+     },
+     {
+      "kind": "headline",
+      "items": [
+       {
+        "outlet": "USADA",
+        "date": "2012-08-24",
+        "title": "Lance Armstrong receives lifetime ban and disqualification of competitive results for doping violations",
+        "style": "web"
+       },
+       {
+        "outlet": "Nike, Inc.",
+        "date": "2012-10-17",
+        "title": "It is with great sadness that we have terminated our contract with him",
+        "style": "paper"
+       }
+      ],
+      "on": [
+       "then",
+       "nike"
+      ],
+      "plate": false
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "stamp",
+      "text": "Stripped",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.12
+      ],
+      "tilt": -7,
+      "at": "stripped",
+      "out": "nike"
+     },
+     {
+      "kind": "stamp",
+      "text": "Name dropped",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.12
+      ],
+      "tilt": -5,
+      "at": "name"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "But the band stayed. In its first six months, more than {fact4} had been sold, and the foundation still sells it today.",
+   "events": {
+    "band": {
+     "word": "band"
+    },
+    "stayed": {
+     "word": "stayed"
+    },
+    "sold": {
+     "word": "sold"
+    },
+    "still": {
+     "word": "still"
+    },
+    "today": {
+     "word": "today"
+    },
+    "first": {
+     "word": "first"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "sold",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "a Tour de France climb, the race going on"
+    ],
+    "things": [
+     "the peloton",
+     "poster figure"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "first",
+      "size": "medium"
+     },
+     {
+      "at": "sold",
+      "size": "close"
+     },
+     {
+      "at": "today",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "band",
+      "what": "the poster and its figure cut in over the race"
+     },
+     {
+      "at": "first",
+      "what": "the poster's date line settles"
+     },
+     {
+      "at": "sold",
+      "what": "the figure kicks as it is said"
+     },
+     {
+      "at": "still",
+      "what": "the subline settles"
+     },
+     {
+      "at": "today",
+      "what": "the photo keeps pushing"
+     }
+    ],
+    "fig": {
+     "sold": "{fact4}"
+    },
+    "layers": [
+     {
+      "kind": "poster",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-peloton-during-simacourbe-climb-of-tour-de-franc-5f90272f.jpg",
+      "focus": [
+       0.5,
+       0.6
+      ],
+      "date": "2004-11-10",
+      "title": "Livestrong bands sold, more than",
+      "figure": "sold",
+      "sub": "in six months · still sold today",
+      "on": "start",
+      "enter": "cut"
+     }
+    ],
+    "overlays": []
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "say": "The band or the man: which do you remember first? It all started with a yellow band, sold for {fact3}.",
+   "events": {
+    "band": {
+     "word": "band"
+    },
+    "man": {
+     "word": "man"
+    },
+    "remember": {
+     "word": "remember"
+    },
+    "yellow": {
+     "word": "yellow"
+    },
+    "sold": {
+     "word": "sold"
+    }
+   },
+   "params": {
+    "place": [
+     "the yellow band on the white table again"
+    ],
+    "things": [
+     "Livestrong band",
+     "price label"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "remember",
+      "size": "medium"
+     },
+     {
+      "at": "yellow",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "band",
+      "what": "a label: the band or the man?"
+     },
+     {
+      "at": "remember",
+      "what": "the band pushes in"
+     },
+     {
+      "at": "yellow",
+      "what": "the band pulls in close"
+     },
+     {
+      "at": "sold",
+      "what": "a stamp: WHERE IT STARTED, the band pushing in"
+     }
+    ],
+    "fig": {
+     "price": "{fact3}"
+    },
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-livestrong-wristband-3c4b4fe0.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.3,
+      "grade": "warm",
+      "aspect": 1.75,
+      "fit": "contain"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "The band or the man?",
+      "at": "band",
+      "pos": "top"
+     },
+     {
+      "kind": "stamp",
+      "text": "Where it started",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.2
+      ],
+      "tilt": -5,
+      "at": "sold"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  }
+ ]
+}

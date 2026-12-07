@@ -1,0 +1,1259 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 61873,
+  "story": "what_if_world",
+  "shape": "the-great-shuffle",
+  "currency": "USD",
+  "style": {
+    "palette": "sky",
+    "genre": "explorer",
+    "key": "C",
+    "bpm": 80,
+    "look": {
+      "stage": "city",
+      "header": "chalk",
+      "holder": "sign",
+      "entrance": "slide"
+    }
+  },
+  "arms": {
+    "length": "60-80",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "27"
+  },
+  "hook_style": "question",
+  "cta": "India or Tuvalu: where would you rather live now? Comment",
+  "feed_id": "2026-11-22-what-if-same-population",
+  "speed": 1.08,
+  "narrator": "bf_alice",
+  "facts": [
+    {
+      "label": "World population",
+      "value": 8215424893,
+      "unit": "count",
+      "as_of": "2025-12-31",
+      "source": "World Bank",
+      "url": "https://api.worldbank.org/v2/country/WLD/indicator/SP.POP.TOTL?format=json&mrv=1",
+      "latest": true,
+      "checked": "2026-11-22"
+    },
+    {
+      "label": "India's population",
+      "value": 1463865525,
+      "unit": "count",
+      "as_of": "2025-12-31",
+      "source": "World Bank",
+      "url": "https://api.worldbank.org/v2/country/IND/indicator/SP.POP.TOTL?format=json&mrv=1",
+      "latest": true,
+      "checked": "2026-11-22"
+    },
+    {
+      "label": "Tuvalu's population",
+      "value": 9492,
+      "unit": "count",
+      "as_of": "2025-12-31",
+      "source": "World Bank",
+      "url": "https://api.worldbank.org/v2/country/TUV/indicator/SP.POP.TOTL?format=json&mrv=1",
+      "latest": true,
+      "checked": "2026-11-22"
+    },
+    {
+      "label": "Member states of the United Nations",
+      "value": 193,
+      "unit": "count",
+      "as_of": "2026-11-22",
+      "source": "United Nations",
+      "url": "https://www.un.org/en/about-us/member-states",
+      "latest": true,
+      "checked": "2026-11-22"
+    }
+  ],
+  "maths": [
+    {
+      "name": "world",
+      "kind": "share",
+      "total": 8215424893,
+      "parts": 1,
+      "per_year": 1,
+      "facts": {
+        "total": 1
+      }
+    },
+    {
+      "name": "each",
+      "kind": "share",
+      "total": 8215424893,
+      "parts": 1,
+      "per_year": 193,
+      "facts": {
+        "total": 1,
+        "per_year": 4
+      }
+    },
+    {
+      "name": "indp",
+      "kind": "share",
+      "total": 1463865525,
+      "parts": 1,
+      "per_year": 1,
+      "facts": {
+        "total": 2
+      }
+    },
+    {
+      "name": "tuvp",
+      "kind": "share",
+      "total": 9492,
+      "parts": 1,
+      "per_year": 1,
+      "facts": {
+        "total": 3
+      }
+    },
+    {
+      "name": "tuv",
+      "kind": "compare",
+      "a": "each.years",
+      "b": "tuvp.years"
+    }
+  ],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "leave",
+    "sec": 4.8,
+    "words": "Same number of *people*?",
+    "tag": "Tuvalu",
+    "angle": "what-if",
+    "who": "narrator",
+    "references": [
+      {
+        "id": "56NEMo32Lc4",
+        "views": 160024,
+        "what": "the plan's demand video: the world map redistributed so every country holds the same population"
+      }
+    ],
+    "pattern": "a familiar world map with people moving between countries and big words; ours on our vintage map with Tuvalu's islands overflowing"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "directed",
+      "role": "hook",
+      "speaker": "narrator",
+      "say": "What if India and Tuvalu had the same number of people?",
+      "events": {
+        "what": {
+          "word": "What"
+        },
+        "india": {
+          "word": "India"
+        },
+        "tuvalu": {
+          "word": "Tuvalu"
+        },
+        "same": {
+          "word": "same"
+        },
+        "number": {
+          "word": "number"
+        },
+        "people": {
+          "word": "people"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Hook",
+        "place": "on the map: India packed with people, and Tuvalu's specks far out in the Pacific",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "same",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "what",
+            "what": "India glows, packed with tiny people"
+          },
+          {
+            "at": "india",
+            "what": "INDIA writes on, its flag pops up"
+          },
+          {
+            "at": "tuvalu",
+            "what": "the map slides east to Tuvalu's specks, TUVALU writes on"
+          },
+          {
+            "at": "same",
+            "what": "a balance scale drops between them"
+          },
+          {
+            "at": "number",
+            "what": "the pans swing"
+          },
+          {
+            "at": "people",
+            "what": "the two pans level out"
+          }
+        ],
+        "things": [
+          "india",
+          "crowd",
+          "tuvalu atolls",
+          "flags",
+          "balance scale"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "thud",
+          "at": "same"
+        }
+      ]
+    },
+    {
+      "id": "everyone",
+      "scene": "directed",
+      "role": "promise",
+      "speaker": "narrator",
+      "say": "Take everyone on Earth, all {world_years} people, and share them out evenly.",
+      "events": {
+        "take": {
+          "word": "Take"
+        },
+        "everyone": {
+          "word": "everyone"
+        },
+        "earth": {
+          "word": "Earth"
+        },
+        "all": {
+          "word": "all"
+        },
+        "share": {
+          "word": "share"
+        },
+        "evenly": {
+          "word": "evenly"
+        },
+        "people": {
+          "word": "people"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Everyone",
+        "place": "the whole world map, every country's people lit up",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "all",
+            "size": "wide"
+          },
+          {
+            "at": "share",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "take",
+            "what": "the map pulls back to the whole world"
+          },
+          {
+            "at": "everyone",
+            "what": "people light up on every continent"
+          },
+          {
+            "at": "earth",
+            "what": "the globe's oceans ripple"
+          },
+          {
+            "at": "all",
+            "what": "the sign drops in with the figure"
+          },
+          {
+            "at": "share",
+            "what": "streams of people start to swirl between countries"
+          },
+          {
+            "at": "evenly",
+            "what": "every country's crowd pulses together"
+          },
+          {
+            "at": "people",
+            "what": "the crowd ripples"
+          }
+        ],
+        "things": [
+          "world map",
+          "crowds",
+          "people sign",
+          "people streams"
+        ],
+        "fig": {
+          "world": "{world_years}"
+        }
+      },
+      "sfx": [
+        {
+          "kind": "pin",
+          "at": "all"
+        }
+      ]
+    },
+    {
+      "id": "share",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Split between every member of the United Nations, each country gets about {each_years} people.",
+      "events": {
+        "split": {
+          "word": "Split"
+        },
+        "every": {
+          "word": "every"
+        },
+        "member": {
+          "word": "member"
+        },
+        "united": {
+          "word": "United"
+        },
+        "nations": {
+          "word": "Nations"
+        },
+        "each": {
+          "word": "each"
+        },
+        "gets": {
+          "word": "gets"
+        },
+        "people": {
+          "word": "people"
+        },
+        "about": {
+          "word": "about"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Share",
+        "place": "the world map, country after country filling to the same level",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "nations",
+            "size": "medium"
+          },
+          {
+            "at": "gets",
+            "size": "close"
+          },
+          {
+            "sec": 4.6,
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "split",
+            "what": "a dashed line cuts across the map"
+          },
+          {
+            "at": "every",
+            "what": "countries tick on one after another"
+          },
+          {
+            "at": "member",
+            "what": "a row of flag poles springs up"
+          },
+          {
+            "at": "united",
+            "what": "the UN blue ring glows"
+          },
+          {
+            "at": "nations",
+            "what": "each country fills to the same shade"
+          },
+          {
+            "at": "each",
+            "what": "a ticket stub pops over one country"
+          },
+          {
+            "at": "about",
+            "what": "the sign starts counting up"
+          },
+          {
+            "at": "gets",
+            "what": "the sign shows the figure"
+          },
+          {
+            "at": "people",
+            "what": "little people fill the sign's country"
+          }
+        ],
+        "things": [
+          "world map",
+          "flag poles",
+          "same shade",
+          "share sign"
+        ],
+        "fig": {
+          "each": "{each_years}"
+        }
+      },
+      "sfx": [
+        {
+          "kind": "chime",
+          "at": "gets"
+        }
+      ]
+    },
+    {
+      "id": "india",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Start with India, home to {indp_years} people, more than any other country on Earth, packed into its cities.",
+      "events": {
+        "start": {
+          "word": "Start"
+        },
+        "india": {
+          "word": "India"
+        },
+        "home": {
+          "word": "home"
+        },
+        "more": {
+          "word": "more"
+        },
+        "other": {
+          "word": "other"
+        },
+        "country": {
+          "word": "country"
+        },
+        "packed": {
+          "word": "packed"
+        },
+        "cities": {
+          "word": "cities"
+        },
+        "people": {
+          "word": "people"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "India",
+        "place": "India up close: crowds in Delhi, Mumbai and Kolkata",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "india",
+            "size": "close"
+          },
+          {
+            "at": "more",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "start",
+            "what": "the camera dives into South Asia"
+          },
+          {
+            "at": "india",
+            "what": "India's border traces, its flag fills it"
+          },
+          {
+            "at": "home",
+            "what": "crowds swell in Delhi, Mumbai and Kolkata"
+          },
+          {
+            "at": "more",
+            "what": "the sign drops in with the figure"
+          },
+          {
+            "at": "other",
+            "what": "the neighbours dim"
+          },
+          {
+            "at": "country",
+            "what": "the crowd pulses"
+          },
+          {
+            "at": "packed",
+            "what": "the crowd in Delhi, Mumbai and Kolkata squeezes tighter"
+          },
+          {
+            "at": "cities",
+            "what": "city pins pulse"
+          },
+          {
+            "at": "people",
+            "what": "the crowd ripples"
+          }
+        ],
+        "things": [
+          "india flag",
+          "city crowds",
+          "population sign"
+        ],
+        "fig": {
+          "india": "{indp_years}"
+        }
+      },
+      "sfx": [
+        {
+          "kind": "pin",
+          "at": "home"
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "It keeps just {each_years}. Almost everyone else has to pack up and leave.",
+      "events": {
+        "it": {
+          "word": "It"
+        },
+        "keeps": {
+          "word": "keeps"
+        },
+        "almost": {
+          "word": "Almost"
+        },
+        "pack": {
+          "word": "pack"
+        },
+        "leave": {
+          "word": "leave"
+        },
+        "just": {
+          "word": "just"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Leave",
+        "place": "India's borders and coasts, people streaming out",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "sec": 1.4,
+            "size": "close"
+          },
+          {
+            "sec": 2.1,
+            "size": "close"
+          },
+          {
+            "at": "almost",
+            "size": "medium"
+          },
+          {
+            "at": "leave",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "it",
+            "what": "most of India's crowd dims"
+          },
+          {
+            "at": "keeps",
+            "what": "a small crowd stays lit, the keep sign pops"
+          },
+          {
+            "at": "just",
+            "what": "the keep sign starts counting"
+          },
+          {
+            "at": "almost",
+            "what": "the rest of India's crowd comes back into view, ready to go"
+          },
+          {
+            "at": "pack",
+            "what": "suitcases pop up across India"
+          },
+          {
+            "at": "leave",
+            "what": "streams of people pour over the borders and coasts"
+          }
+        ],
+        "things": [
+          "india",
+          "crowd",
+          "suitcases",
+          "keep sign"
+        ],
+        "fig": {
+          "keep": "{each_years}"
+        }
+      },
+      "sfx": [
+        {
+          "kind": "thud",
+          "at": "leave"
+        }
+      ]
+    },
+    {
+      "id": "routes",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "So where do they all go? They pour out by train, by plane and by boat, over every border and across every ocean.",
+      "events": {
+        "they": {
+          "word": "They"
+        },
+        "pour": {
+          "word": "pour"
+        },
+        "train": {
+          "word": "train"
+        },
+        "plane": {
+          "word": "plane"
+        },
+        "boat": {
+          "word": "boat"
+        },
+        "border": {
+          "word": "border"
+        },
+        "ocean": {
+          "word": "ocean"
+        },
+        "where": {
+          "word": "where"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Routes",
+        "place": "Asia and the Indian Ocean: routes out of India",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "train",
+            "size": "close"
+          },
+          {
+            "at": "plane",
+            "size": "wide"
+          },
+          {
+            "at": "ocean",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "where",
+            "what": "a question mark pops over India"
+          },
+          {
+            "at": "they",
+            "what": "the camera pulls back over Asia"
+          },
+          {
+            "at": "pour",
+            "what": "people stream out of India"
+          },
+          {
+            "at": "train",
+            "what": "a train runs west across the border"
+          },
+          {
+            "at": "plane",
+            "what": "a plane flies east over China"
+          },
+          {
+            "at": "boat",
+            "what": "a boat sets out across the Indian Ocean"
+          },
+          {
+            "at": "border",
+            "what": "the borders flash as streams cross them"
+          },
+          {
+            "at": "ocean",
+            "what": "routes fan out over every ocean"
+          }
+        ],
+        "things": [
+          "train",
+          "plane",
+          "boat",
+          "routes",
+          "world map"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "pin",
+          "at": "train"
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "So who has to take in the most? Not a big, empty country like Australia. A country you can barely find on the map.",
+      "events": {
+        "so": {
+          "word": "So"
+        },
+        "who": {
+          "word": "who"
+        },
+        "take": {
+          "word": "take"
+        },
+        "most": {
+          "word": "most"
+        },
+        "barely": {
+          "word": "barely"
+        },
+        "find": {
+          "word": "find"
+        },
+        "map": {
+          "word": "map"
+        },
+        "not": {
+          "word": "Not"
+        },
+        "empty": {
+          "word": "empty"
+        },
+        "australia": {
+          "word": "Australia"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Search",
+        "place": "the open Pacific, mostly empty sea",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "australia",
+            "size": "medium"
+          },
+          {
+            "at": "find",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "so",
+            "what": "the camera glides east over the Pacific"
+          },
+          {
+            "at": "who",
+            "what": "a question mark bobs on the sea"
+          },
+          {
+            "at": "take",
+            "what": "the routes from India stretch out over the water"
+          },
+          {
+            "at": "most",
+            "what": "empty sea, waves rolling"
+          },
+          {
+            "at": "not",
+            "what": "the camera swings over Australia"
+          },
+          {
+            "at": "empty",
+            "what": "Australia's empty middle glows"
+          },
+          {
+            "at": "australia",
+            "what": "AUSTRALIA writes on and is crossed out"
+          },
+          {
+            "at": "barely",
+            "what": "a magnifying glass sweeps the ocean"
+          },
+          {
+            "at": "find",
+            "what": "the glass stops on a few specks"
+          },
+          {
+            "at": "map",
+            "what": "the specks glow"
+          }
+        ],
+        "things": [
+          "pacific",
+          "question mark",
+          "magnifying glass",
+          "specks",
+          "australia"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "pin",
+          "at": "find"
+        }
+      ]
+    },
+    {
+      "id": "tuvalu",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Tuvalu: nine tiny islands in the middle of the Pacific, home to just {fact3} people.",
+      "events": {
+        "tuvalu": {
+          "word": "Tuvalu"
+        },
+        "nine": {
+          "word": "nine"
+        },
+        "tiny": {
+          "word": "tiny"
+        },
+        "islands": {
+          "word": "islands"
+        },
+        "middle": {
+          "word": "middle"
+        },
+        "pacific": {
+          "word": "Pacific"
+        },
+        "home": {
+          "word": "home"
+        },
+        "just": {
+          "word": "just"
+        },
+        "people": {
+          "word": "people"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Tuvalu",
+        "place": "Tuvalu's atolls up close, Funafuti's little crowd",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "islands",
+            "size": "close"
+          },
+          {
+            "at": "home",
+            "size": "close"
+          },
+          {
+            "at": "just",
+            "size": "medium"
+          },
+          {
+            "sec": 4.9,
+            "size": "medium"
+          },
+          {
+            "sec": 5.5,
+            "size": "medium"
+          },
+          {
+            "sec": 6.1,
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "tuvalu",
+            "what": "TUVALU writes on, its flag on a pole"
+          },
+          {
+            "at": "nine",
+            "what": "nine atolls pop up one by one"
+          },
+          {
+            "at": "tiny",
+            "what": "the atolls pulse"
+          },
+          {
+            "at": "islands",
+            "what": "palms sway on the islands"
+          },
+          {
+            "at": "middle",
+            "what": "the camera pulls back to open sea all round"
+          },
+          {
+            "at": "pacific",
+            "what": "waves roll round the atolls"
+          },
+          {
+            "at": "home",
+            "what": "a handful of people appear on Funafuti"
+          },
+          {
+            "at": "just",
+            "what": "the sign drops in with the figure"
+          },
+          {
+            "at": "people",
+            "what": "the little crowd on Funafuti waves"
+          }
+        ],
+        "things": [
+          "tuvalu flag",
+          "atolls",
+          "palms",
+          "people",
+          "population sign"
+        ],
+        "fig": {
+          "tuvalu": "{fact3}"
+        }
+      },
+      "sfx": [
+        {
+          "kind": "pin-high",
+          "at": "nine"
+        }
+      ]
+    },
+    {
+      "id": "arrive",
+      "scene": "directed",
+      "role": "turn",
+      "speaker": "narrator",
+      "say": "Under the new rule, the boats keep coming, day after day, until every island is full.",
+      "events": {
+        "under": {
+          "word": "Under"
+        },
+        "rule": {
+          "word": "rule"
+        },
+        "boats": {
+          "word": "boats"
+        },
+        "coming": {
+          "word": "coming"
+        },
+        "every": {
+          "word": "every"
+        },
+        "full": {
+          "word": "full"
+        },
+        "day": {
+          "word": "day"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Arrive",
+        "place": "the sea round Tuvalu, boats arriving from every side",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "boats",
+            "size": "medium"
+          },
+          {
+            "at": "full",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "under",
+            "what": "the camera pulls back round Tuvalu"
+          },
+          {
+            "at": "rule",
+            "what": "the rule stamp lands on the sea"
+          },
+          {
+            "at": "boats",
+            "what": "boats sail in from every side"
+          },
+          {
+            "at": "coming",
+            "what": "more boats on more routes"
+          },
+          {
+            "at": "day",
+            "what": "the sun rises and sets over the sea"
+          },
+          {
+            "at": "every",
+            "what": "the atolls fill with people"
+          },
+          {
+            "at": "full",
+            "what": "the islands overflow, people standing in the shallows"
+          }
+        ],
+        "things": [
+          "boats",
+          "routes",
+          "atolls",
+          "crowd",
+          "rule stamp"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "thud",
+          "at": "full"
+        }
+      ]
+    },
+    {
+      "id": "payoff",
+      "scene": "directed",
+      "role": "payoff",
+      "speaker": "narrator",
+      "say": "That's {tuv_ratio} as many people as live there today, all on a few specks of coral.",
+      "events": {
+        "that's": {
+          "word": "That's"
+        },
+        "many": {
+          "word": "many"
+        },
+        "people": {
+          "word": "people"
+        },
+        "live": {
+          "word": "live"
+        },
+        "today": {
+          "word": "today"
+        },
+        "specks": {
+          "word": "specks"
+        },
+        "coral": {
+          "word": "coral"
+        },
+        "as": {
+          "word": "as"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Payoff",
+        "place": "Tuvalu overflowing, the figure on a big sign",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "sec": 1.0,
+            "size": "close"
+          },
+          {
+            "sec": 2.0,
+            "size": "close"
+          },
+          {
+            "at": "people",
+            "size": "medium"
+          },
+          {
+            "at": "specks",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "that's",
+            "what": "the sign drops in with the figure"
+          },
+          {
+            "at": "many",
+            "what": "the crowd on the atolls swells"
+          },
+          {
+            "at": "people",
+            "what": "the camera pulls back as the crowd spills out over the sea"
+          },
+          {
+            "at": "live",
+            "what": "Tuvalu's flag pulses"
+          },
+          {
+            "at": "today",
+            "what": "the old crowd of a few glows small beside the new one"
+          },
+          {
+            "at": "specks",
+            "what": "the camera pushes in on one crowded atoll"
+          },
+          {
+            "at": "coral",
+            "what": "the coral ring under the crowd glows"
+          }
+        ],
+        "things": [
+          "tuvalu",
+          "crowd",
+          "ratio sign",
+          "flag"
+        ],
+        "fig": {
+          "ratio": "{tuv_ratio}"
+        }
+      },
+      "sfx": [
+        {
+          "kind": "chime",
+          "at": "that's"
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "scene": "directed",
+      "role": "loop",
+      "speaker": "narrator",
+      "say": "India or Tuvalu: which would you rather live in, now that every country is the same?",
+      "events": {
+        "india": {
+          "word": "India"
+        },
+        "tuvalu": {
+          "word": "Tuvalu"
+        },
+        "which": {
+          "word": "which"
+        },
+        "rather": {
+          "word": "rather"
+        },
+        "now": {
+          "word": "now"
+        },
+        "every": {
+          "word": "every"
+        },
+        "same": {
+          "word": "same"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Loop",
+        "place": "on the map: India emptied and Tuvalu overflowing, the balance scale between them",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "which",
+            "size": "wide"
+          },
+          {
+            "at": "same",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "india",
+            "what": "India glows, almost empty"
+          },
+          {
+            "at": "tuvalu",
+            "what": "Tuvalu glows, overflowing"
+          },
+          {
+            "at": "which",
+            "what": "the balance scale drops between them"
+          },
+          {
+            "at": "rather",
+            "what": "a question mark pops over the scale"
+          },
+          {
+            "at": "now",
+            "what": "the pans swing"
+          },
+          {
+            "at": "every",
+            "what": "the borders of every country light up"
+          },
+          {
+            "at": "same",
+            "what": "the camera settles on India, as at the start"
+          }
+        ],
+        "things": [
+          "india",
+          "tuvalu",
+          "balance scale",
+          "question mark"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "paper",
+          "at": "which"
+        }
+      ]
+    }
+  ]
+}

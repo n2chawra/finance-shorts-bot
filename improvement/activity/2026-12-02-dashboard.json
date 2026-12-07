@@ -1,0 +1,13 @@
+{
+  "agent": "dashboard",
+  "day": "2026-12-02",
+  "startedAt": "2026-12-02T17:32:26Z",
+  "finishedAt": "2026-12-02T17:40:45Z",
+  "summary": "Bug hunt on every page (151 smoke tests pass). Settings now shows each channel's real disclaimer instead of an unused one.",
+  "decision": "acted",
+  "why": "The Settings code review found the Disclaimer field showed and edited 'Not financial advice' while every live channel ships its own pack disclaimer; a bug the owner would hit beats an idea.",
+  "findings": [{"title": "Settings Disclaimer field was unused", "detail": "All six live channels' channel.json name their own disclaimer, which generator/pack.py uses; the field's hint also said it was drawn in the video, which stopped on 20 Nov."}],
+  "changes": [{"title": "Settings shows the channel's pack disclaimer", "detail": "Read-only with where to change it; the field stays for a channel without one. Smoke test added.", "branch": "agent/dashboard/2026-12-02"}],
+  "nextCheck": "2026-12-03",
+  "links": [{"label": "Report", "url": "improvement/dashboard/2026-12-02.md"}]
+}

@@ -1,0 +1,4405 @@
+{
+ "note": "Market prior for generator/facets.py values from competitor geo Shorts in research/scan.json. Titles via YouTube oEmbed; each title tagged by hand (Claude judgment, fame without pageviews); non-English, off-niche (not about a place/map) and flag-only Shorts skipped. lift = mean log2(outlier, floored at 0.01) of the value minus the mean over all tagged Shorts. The top-200 half oversamples outliers, so read lifts as relative, not absolute.",
+ "madeAt": "2026-12-04",
+ "tagged": 172,
+ "titled": 398,
+ "sample": "top 200 + random 200 of scan.json shorts",
+ "overall": {
+  "medianOutlier": 9.42,
+  "hitRate": 0.674
+ },
+ "values": {
+  "region=americas": {
+   "n": 18,
+   "medianOutlier": 1.655,
+   "lift": -0.697,
+   "hitRate": 0.667
+  },
+  "region=europe": {
+   "n": 15,
+   "medianOutlier": 8.51,
+   "lift": 0.348,
+   "hitRate": 0.867
+  },
+  "region=russia_central_asia": {
+   "n": 6,
+   "medianOutlier": 5.98,
+   "lift": 0.341,
+   "hitRate": 0.833
+  },
+  "region=middle_east": {
+   "n": 8,
+   "medianOutlier": 10.545,
+   "lift": 0.499,
+   "hitRate": 0.625
+  },
+  "region=africa": {
+   "n": 4,
+   "medianOutlier": 8.87,
+   "lift": -0.115,
+   "hitRate": 1.0
+  },
+  "region=south_asia": {
+   "n": 43,
+   "medianOutlier": 9.83,
+   "lift": -0.07,
+   "hitRate": 0.535
+  },
+  "region=east_asia": {
+   "n": 8,
+   "medianOutlier": 9.41,
+   "lift": -1.198,
+   "hitRate": 0.75
+  },
+  "region=southeast_asia": {
+   "n": 3,
+   "medianOutlier": 3.3,
+   "lift": -2.835,
+   "hitRate": 0.667
+  },
+  "region=oceania": {
+   "n": 4,
+   "medianOutlier": 9.45,
+   "lift": 0.021,
+   "hitRate": 0.5
+  },
+  "region=polar": {
+   "n": 3,
+   "medianOutlier": 1.67,
+   "lift": -0.658,
+   "hitRate": 0.333
+  },
+  "region=oceans": {
+   "n": 5,
+   "medianOutlier": 1.32,
+   "lift": -2.522,
+   "hitRate": 0.8
+  },
+  "region=world": {
+   "n": 55,
+   "medianOutlier": 12.98,
+   "lift": 0.679,
+   "hitRate": 0.709
+  },
+  "scale=local": {
+   "n": 29,
+   "medianOutlier": 4.83,
+   "lift": -0.369,
+   "hitRate": 0.724
+  },
+  "scale=country": {
+   "n": 38,
+   "medianOutlier": 8.665,
+   "lift": -0.555,
+   "hitRate": 0.737
+  },
+  "scale=region": {
+   "n": 38,
+   "medianOutlier": 10.025,
+   "lift": -0.034,
+   "hitRate": 0.421
+  },
+  "scale=continent": {
+   "n": 13,
+   "medianOutlier": 8.47,
+   "lift": 0.413,
+   "hitRate": 0.846
+  },
+  "scale=world": {
+   "n": 54,
+   "medianOutlier": 12.28,
+   "lift": 0.513,
+   "hitRate": 0.741
+  },
+  "fame=famous": {
+   "n": 101,
+   "medianOutlier": 10.21,
+   "lift": 0.478,
+   "hitRate": 0.723
+  },
+  "fame=known": {
+   "n": 54,
+   "medianOutlier": 3.645,
+   "lift": -1.044,
+   "hitRate": 0.574
+  },
+  "fame=obscure": {
+   "n": 17,
+   "medianOutlier": 10.15,
+   "lift": 0.476,
+   "hitRate": 0.706
+  },
+  "change=transform": {
+   "n": 13,
+   "medianOutlier": 10.93,
+   "lift": 0.745,
+   "hitRate": 0.538
+  },
+  "change=close": {
+   "n": 1,
+   "medianOutlier": 1.02,
+   "lift": -2.315,
+   "hitRate": 1.0
+  },
+  "change=overlay": {
+   "n": 13,
+   "medianOutlier": 8.82,
+   "lift": -0.433,
+   "hitRate": 0.615
+  },
+  "change=route": {
+   "n": 8,
+   "medianOutlier": 6.035,
+   "lift": -0.33,
+   "hitRate": 0.5
+  },
+  "change=oddity": {
+   "n": 53,
+   "medianOutlier": 9.93,
+   "lift": 0.145,
+   "hitRate": 0.736
+  },
+  "change=claim": {
+   "n": 22,
+   "medianOutlier": 4.135,
+   "lift": -1.224,
+   "hitRate": 0.591
+  },
+  "change=growth": {
+   "n": 22,
+   "medianOutlier": 9.11,
+   "lift": 0.29,
+   "hitRate": 0.773
+  },
+  "change=rule": {
+   "n": 26,
+   "medianOutlier": 16.845,
+   "lift": 1.221,
+   "hitRate": 0.808
+  },
+  "change=control": {
+   "n": 10,
+   "medianOutlier": 5.735,
+   "lift": -1.172,
+   "hitRate": 0.4
+  },
+  "change=ownership": {
+   "n": 4,
+   "medianOutlier": 1.97,
+   "lift": -1.566,
+   "hitRate": 0.5
+  },
+  "stakes=world": {
+   "n": 36,
+   "medianOutlier": 18.53,
+   "lift": 1.463,
+   "hitRate": 0.694
+  },
+  "stakes=powers": {
+   "n": 47,
+   "medianOutlier": 4.46,
+   "lift": -0.955,
+   "hitRate": 0.638
+  },
+  "stakes=local": {
+   "n": 89,
+   "medianOutlier": 9.15,
+   "lift": -0.087,
+   "hitRate": 0.685
+  },
+  "era=past": {
+   "n": 55,
+   "medianOutlier": 9.32,
+   "lift": 0.022,
+   "hitRate": 0.745
+  },
+  "era=now": {
+   "n": 100,
+   "medianOutlier": 10.025,
+   "lift": 0.036,
+   "hitRate": 0.65
+  },
+  "era=future": {
+   "n": 17,
+   "medianOutlier": 8.76,
+   "lift": -0.282,
+   "hitRate": 0.588
+  },
+  "anglo=yes": {
+   "n": 25,
+   "medianOutlier": 2.31,
+   "lift": -1.254,
+   "hitRate": 0.64
+  },
+  "anglo=no": {
+   "n": 147,
+   "medianOutlier": 9.93,
+   "lift": 0.213,
+   "hitRate": 0.68
+  }
+ },
+ "videos": [
+  {
+   "id": "7iZflr3qD-4",
+   "title": "Why Chile Is So Long & Narrow 🇨🇱🌶️ History of the World’s Skinny Country 🤯",
+   "outlier": 741.08,
+   "hit": 0,
+   "facets": {
+    "region": "americas",
+    "scale": "country",
+    "fame": "famous",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "UVG8mrNMeF4",
+   "title": "DURLABH KASHYAP: GANGSTER OF UJJAIN।।#shorts",
+   "outlier": 298.26,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "pMM1HDHw5vg",
+   "title": "Kya hoga Agar India, china ka war ho jaye? 😱 #shorts",
+   "outlier": 283.83,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "23XjUKrto-U",
+   "title": "Can Countries Roll Down a Hill #geography #animation",
+   "outlier": 267.49,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "rule",
+    "stakes": "world",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "VO4ql7Fa2_o",
+   "title": "What Happens If a Human Drinks LION MILK? 🦁🥛😱",
+   "outlier": 261.17,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "PCBHztepDiM",
+   "title": "Addu Defaulter कौन था? एक गैंगस्टर की कहानी!#shorts",
+   "outlier": 198.21,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "DABYjZOxB00",
+   "title": "¿Se puede ir de España a Argentina andando? (30.000 km a pie) 🌍#geografia #curiosidades #shorts",
+   "outlier": 141.42,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "fE7zo6iXSM0",
+   "title": "What Do Planets Actually Sound Like? 🌍🪐🎧",
+   "outlier": 131.7,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "0Mzg4VlX8bg",
+   "title": "NASA Revealed These Space Sounds! 🌌🎧 (Part 2)",
+   "outlier": 98.34,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "AH_4pHwyfqI",
+   "title": "Can Countries Roll Down a Hill (Roundest city) #geography #animation",
+   "outlier": 89.12,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "rule",
+    "stakes": "world",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "IAEfIM909wA",
+   "title": "Why Britain's power grid fears half-time",
+   "outlier": 84.23,
+   "hit": 0,
+   "facets": {
+    "region": "europe",
+    "scale": "country",
+    "fame": "famous",
+    "change": "control",
+    "stakes": "local",
+    "era": "now",
+    "anglo": true
+   }
+  },
+  {
+   "id": "jSAB71-x2Bc",
+   "title": "🌍 Every Country’s Longest and Shortest Ruling Leader 👑 #europe #geographythroughmaps #mapping #map",
+   "outlier": 82.66,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "rule",
+    "stakes": "world",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "3ZUCGEAptFI",
+   "title": "Every part of this chicken is a real country 🐔",
+   "outlier": 75.01,
+   "hit": 0,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "oddity",
+    "stakes": "world",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "qaEQovliADg",
+   "title": "What If an Airplane Suddenly Stopped in Mid-Air? 😱✈️",
+   "outlier": 73.25,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "X_wVMYLbZSc",
+   "title": "How every country laughs in a text 😂",
+   "outlier": 70.41,
+   "hit": 0,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "rule",
+    "stakes": "world",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "Ts-wDZNWxkc",
+   "title": "What If Russia Disappeared Tonight? 🤯 #shorts #map #russia #whatif #ukraine",
+   "outlier": 68.53,
+   "hit": 1,
+   "facets": {
+    "region": "russia_central_asia",
+    "scale": "country",
+    "fame": "famous",
+    "change": "transform",
+    "stakes": "powers",
+    "era": "future",
+    "anglo": false
+   }
+  },
+  {
+   "id": "Lv0AvvIfXCI",
+   "title": "How India’s Map Changed Over Time 🇮🇳 | History of India",
+   "outlier": 66.67,
+   "hit": 1,
+   "facets": {
+    "region": "south_asia",
+    "scale": "country",
+    "fame": "famous",
+    "change": "growth",
+    "stakes": "powers",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "g80stlEerF0",
+   "title": "O barbeiro do mau",
+   "outlier": 65.17,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "hTzs5vGDa18",
+   "title": "Are Country Capitals Perfectly Balanced #geography #animation",
+   "outlier": 53.58,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "rule",
+    "stakes": "world",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "R1zt38xJ_V0",
+   "title": "What If the Entire World Became One Country",
+   "outlier": 51.29,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "growth",
+    "stakes": "world",
+    "era": "future",
+    "anglo": false
+   }
+  },
+  {
+   "id": "u_V6jv5jYYM",
+   "title": "geography of Uttar Pradesh 🌎 📚",
+   "outlier": 50.13,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "AQf5IsAW-wg",
+   "title": "Pakistan vs Dubai vs India vs USA Police Cars 🚔#shorts",
+   "outlier": 49.48,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "QYOvl3gOlzA",
+   "title": "What Year Was Your Country the Strongest? 💪#europe #geographythroughmaps #map #pakistanmap #mapping",
+   "outlier": 47.79,
+   "hit": 1,
+   "facets": {
+    "region": "europe",
+    "scale": "continent",
+    "fame": "famous",
+    "change": "growth",
+    "stakes": "world",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "O-DSUeawFL0",
+   "title": "हर IPL Team का dhurandhar Player 😱🔥 #IPL2026 #CricketFacts #Shorts #viratkohli",
+   "outlier": 46.98,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "ceoy7KOLqIw",
+   "title": "Why Is the Red Sea Called RED?! (It's Not Red) 😳 #shorts #geography  #facts #sea",
+   "outlier": 41.92,
+   "hit": 1,
+   "facets": {
+    "region": "middle_east",
+    "scale": "region",
+    "fame": "famous",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "Ab5CgfvwTmM",
+   "title": "Which Country Is Almost a PERFECT Circle? 🔵",
+   "outlier": 40.67,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "known",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "CE4e-HgnfY4",
+   "title": "Qual delas tem namorado?",
+   "outlier": 40.46,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "TL_Vl6YfBC0",
+   "title": "Countries With Almost IDENTICAL Flags 🤯",
+   "outlier": 39.72,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "P4iuDKYxPQY",
+   "title": "Ye Country Maps Animals Jaise Kyun Dikhte Hain? 😱🗺️ #shorts",
+   "outlier": 39.5,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "PfrSBK2X84c",
+   "title": "🌍 How Much Did the Economy Change in Each European Region Since 1926? 📈 #europe  #geography #map",
+   "outlier": 39.46,
+   "hit": 1,
+   "facets": {
+    "region": "europe",
+    "scale": "continent",
+    "fame": "famous",
+    "change": "rule",
+    "stakes": "local",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "9G7itSXZRLk",
+   "title": "तुम्हारा State किस लिए फेमस है? जानो यहाँ 🇮🇳 #IndiaRap #Shorts",
+   "outlier": 38.87,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "xZeoLllytn0",
+   "title": "Bhadra Water Reaches Gonur Lake | The 50-Year Water Story of Karnataka | Sudarshan Gurjar",
+   "outlier": 38.52,
+   "hit": 0,
+   "facets": {
+    "region": "south_asia",
+    "scale": "local",
+    "fame": "obscure",
+    "change": "transform",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "GypBY_v4iZ0",
+   "title": "Can Countries Survive an Earthquake #geography #animation",
+   "outlier": 36.73,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "rule",
+    "stakes": "world",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "hA3EXf7UxaI",
+   "title": "What If Mahatma Gandhi Returned for 12 Hours? 😱",
+   "outlier": 36.24,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "6A4Lb1z-yYs",
+   "title": "This Island Looks Like a Glitch on the Map 🤯 #Short",
+   "outlier": 35.72,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "local",
+    "fame": "obscure",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "c8xJS1xuu9U",
+   "title": "The World at Night Tells the Truth 🌍 What Night Lights Reveal About Countries. #map",
+   "outlier": 34.22,
+   "hit": 0,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "rule",
+    "stakes": "world",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "wTpsaWva4Is",
+   "title": "Qual é a empregada RICA?",
+   "outlier": 33.92,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "d2stGYSD-As",
+   "title": "Similar Flags with Countryballs!",
+   "outlier": 33.82,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "iuubWu5oW_0",
+   "title": "Largest Country in Every Continent 🌍🤯",
+   "outlier": 33.21,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "rule",
+    "stakes": "world",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "GtOKBL8u4i0",
+   "title": "El secreto detrás de los mapas mundiales 🤫 #geografia #mapas #datos",
+   "outlier": 32.24,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "ujkPy0yfOgU",
+   "title": "Every part of this man is a real country 🌍",
+   "outlier": 30.05,
+   "hit": 0,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "oddity",
+    "stakes": "world",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "cVsaEuC_WwY",
+   "title": "Can Countries Roll Down a Hill (Smallest Cities) #geography #animation",
+   "outlier": 29.22,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "rule",
+    "stakes": "world",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "6CTJOYgjcf8",
+   "title": "November 13th:",
+   "outlier": 28.68,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "PPpjcGRjBM0",
+   "title": "हर IPL Team ने दिया एक Legend 😱🔥 (map animation )#IPL2026 #Rap #Shorts #cricket #rcb",
+   "outlier": 28.07,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "CMpEWup7OxI",
+   "title": "Streamers when they announce that they are doing a world tour: 😝",
+   "outlier": 27.63,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "r0VpxAGljCc",
+   "title": "Are Countries Perfectly Balanced (Second Biggest Cities) #geography #animation",
+   "outlier": 27.19,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "rule",
+    "stakes": "world",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "xeZpyaBkVO0",
+   "title": "Most Similar Flag To Your Country Flag🏳️🚩 #europe #geographythroughmaps #mapping #map #geoportal",
+   "outlier": 27.12,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "z17rQi70wP0",
+   "title": "Why Are US State Borders So Straight? 🗺️ #shorts #usa #america  #history #map #geography #texas",
+   "outlier": 25.86,
+   "hit": 1,
+   "facets": {
+    "region": "americas",
+    "scale": "region",
+    "fame": "famous",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "past",
+    "anglo": true
+   }
+  },
+  {
+   "id": "bPo2SHUUsPY",
+   "title": "Gangsters of India😲BISHNOI, DURLABH KASHYAP,ADDU DEFAULTER #shorts",
+   "outlier": 25.51,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "8ShRagJH30E",
+   "title": "Strongest Country in Every Continent 🌍🔥",
+   "outlier": 25.43,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "rule",
+    "stakes": "powers",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "C5T_trghokE",
+   "title": "Ramayan's Sacred Geography – From Jambudweep to Ayodhya !Shri Ram birth place 🙏#ramayan #shorts",
+   "outlier": 25.34,
+   "hit": 0,
+   "facets": {
+    "region": "south_asia",
+    "scale": "region",
+    "fame": "known",
+    "change": "route",
+    "stakes": "local",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "cYbzt92jL7A",
+   "title": "Pakistan Has Millions of Donkeys🤣 #Shorts",
+   "outlier": 25.11,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "E45MikcDbH4",
+   "title": "Google skipped this country",
+   "outlier": 24.73,
+   "hit": 0,
+   "facets": {
+    "region": "world",
+    "scale": "country",
+    "fame": "obscure",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "vCz9Z6DkOKo",
+   "title": "Every Country's Flag Hiding in Plain Sight #geography #maps #shorts",
+   "outlier": 24.07,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "PTZ4xDB0lTE",
+   "title": "Every Continent’s Biggest Empire 🌍 Part 1 | Sabse Bade Samrajya!",
+   "outlier": 23.48,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "growth",
+    "stakes": "powers",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "Of7CnvSQY0Q",
+   "title": "geography of Madhya Pradesh 🌎",
+   "outlier": 23.16,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "WR6GVKedJ5k",
+   "title": "Ye Countries Ke Naam Itne Same Kyun Hain? 😱🌍",
+   "outlier": 22.95,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "JCwYlx1NzVM",
+   "title": "Every part of this cat is a real country 🐈‍⬛",
+   "outlier": 21.9,
+   "hit": 0,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "oddity",
+    "stakes": "world",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "ypqKu5XH9sI",
+   "title": "The Spider That Bit Spider-Man Was REAL! 😱🕷️ | #shorts",
+   "outlier": 20.95,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "a3hmwozMyog",
+   "title": "Why Is the South China Sea So Controversial?🤯",
+   "outlier": 20.26,
+   "hit": 0,
+   "facets": {
+    "region": "east_asia",
+    "scale": "region",
+    "fame": "famous",
+    "change": "claim",
+    "stakes": "powers",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "C9GUY2ZV4oQ",
+   "title": "Viral Videos Reality 😱!",
+   "outlier": 20.17,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "IZ1R4CCfncM",
+   "title": "nhanhe nhame",
+   "outlier": 19.71,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "E4_GQRH8JJw",
+   "title": "India’s Borders Explained: POK, Aksai Chin & Siachen🤯",
+   "outlier": 19.69,
+   "hit": 0,
+   "facets": {
+    "region": "south_asia",
+    "scale": "region",
+    "fame": "known",
+    "change": "claim",
+    "stakes": "powers",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "FsftEElUN_Q",
+   "title": "Every country named this bird after another country",
+   "outlier": 19.6,
+   "hit": 0,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "rule",
+    "stakes": "world",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "9VAa5iXAHfo",
+   "title": "Why Planes Don't Fly Over Tibet No-Fly",
+   "outlier": 19.25,
+   "hit": 0,
+   "facets": {
+    "region": "east_asia",
+    "scale": "region",
+    "fame": "known",
+    "change": "route",
+    "stakes": "world",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "nfTmXZGrg1Y",
+   "title": "India's BIGGEST EMPIRE 🇮🇳👑 | The Most Powerful Kingdom in Indian History! 🔥",
+   "outlier": 19.07,
+   "hit": 1,
+   "facets": {
+    "region": "south_asia",
+    "scale": "country",
+    "fame": "famous",
+    "change": "growth",
+    "stakes": "powers",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "BOaB5BLceqg",
+   "title": "CarryMinati Aur Round2Hell Kis State Se Hain? 😱🇮🇳 #shorts #facts",
+   "outlier": 18.67,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "U_F0MFAbHVY",
+   "title": "Every part of this dog is a real country",
+   "outlier": 18.59,
+   "hit": 0,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "oddity",
+    "stakes": "world",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "TwP3VbtjB0g",
+   "title": "MP Ke Mahakal Aur Bihar Ke Surya Dev: State Wise God! 🚩 #shorts #facts",
+   "outlier": 18.56,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "B7upwl5fhAc",
+   "title": "Countries Were Once So Small! 😳",
+   "outlier": 18.47,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "growth",
+    "stakes": "world",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "MxxtKnU82CQ",
+   "title": "Top 10 Most Popular Indian Cricketers 🇮🇳🏏🔥 | #shorts #cricket",
+   "outlier": 18.21,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "QmFiqIUJSHk",
+   "title": "⚽️",
+   "outlier": 18.12,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "_UwZQDeBS70",
+   "title": "Kaylee Hottle Passed Away 😭 #shorts #roblox #robloxrant #rbIx #relatable",
+   "outlier": 18.09,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "heY8FQH5auo",
+   "title": "India's Length & Width Explained on Map 🇮🇳",
+   "outlier": 17.94,
+   "hit": 1,
+   "facets": {
+    "region": "south_asia",
+    "scale": "country",
+    "fame": "famous",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "uy2Bzd3WzHI",
+   "title": "The Secret Route Russia Uses to Arm Iran | The Caspian Sea Explained ⭐",
+   "outlier": 17.76,
+   "hit": 0,
+   "facets": {
+    "region": "russia_central_asia",
+    "scale": "region",
+    "fame": "known",
+    "change": "route",
+    "stakes": "powers",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "FL2jKjdVqns",
+   "title": "November 2026 Space Event's 🌌| @OGSmartFacts",
+   "outlier": 17.35,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "6yan1NVSes0",
+   "title": "This Ball Will Never Escape #physics #math",
+   "outlier": 17.29,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "1bs1gKK-nYE",
+   "title": "Why Is Greenland Icy and Iceland is Green?❄️ Opposite Name🤯",
+   "outlier": 17.17,
+   "hit": 0,
+   "facets": {
+    "region": "polar",
+    "scale": "region",
+    "fame": "famous",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "wBM1rGE13Yg",
+   "title": "September 2026 Has AMAZING Sky Events! 🌙🪐 Don’t Miss These! 🤯",
+   "outlier": 16.89,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "G-UVmY32WWs",
+   "title": "कौन सी IPL Team सबसे ज़्यादा Final में गई? 2008-2026 #IPL2026 #Shorts",
+   "outlier": 16.79,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "LnV6iaGPv8Y",
+   "title": "Find your country: did it grow ⬆️ or shrink ⬇️?",
+   "outlier": 16.65,
+   "hit": 0,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "growth",
+    "stakes": "world",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "dIkZsOpfvx8",
+   "title": "Andhra Se Kashmir Tak: Ganesh Ji Ke Pavitra Naam 🚩🙏 #shorts #facts",
+   "outlier": 16.6,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "8f71762-BoI",
+   "title": "What Happens On November 13th? 😭🙏 #roblox #robloxrant #rblx #relatable #shorts",
+   "outlier": 16.57,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "MtSRCnsTe0c",
+   "title": "Just Give Me A Reason P!NK",
+   "outlier": 16.37,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "eyHXhBZQ8Pk",
+   "title": "Why Israel Wants Turkey Out of NATO",
+   "outlier": 16.36,
+   "hit": 0,
+   "facets": {
+    "region": "middle_east",
+    "scale": "region",
+    "fame": "famous",
+    "change": "control",
+    "stakes": "powers",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "9FQlW--g2vc",
+   "title": "India vs Bangladesh: Who Really Wins? 🇮🇳🇧🇩 #Shorts",
+   "outlier": 16.09,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "fPR7ry1smn0",
+   "title": "A man has been walking home for 28 years 🚶",
+   "outlier": 16.08,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "BvVYrEbA4L8",
+   "title": "India Inside Bangladesh Inside India Inside Bangladesh?! 🤯",
+   "outlier": 15.63,
+   "hit": 1,
+   "facets": {
+    "region": "south_asia",
+    "scale": "local",
+    "fame": "obscure",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "1yEbA-bY1IQ",
+   "title": "How Many of Canada's Neighbors Do You Know?",
+   "outlier": 15.5,
+   "hit": 1,
+   "facets": {
+    "region": "americas",
+    "scale": "country",
+    "fame": "famous",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": true
+   }
+  },
+  {
+   "id": "JP1bRRW0WDw",
+   "title": "Countries That Have No Airports ✈️",
+   "outlier": 15.27,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "known",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "d94xSpY7INs",
+   "title": "Real Life Freddy Fazbear Pizzeria 😭 #Shorts #roblox #robloxrant #rblx #relatable",
+   "outlier": 15.12,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "diPesVTVwK4",
+   "title": "The Longest Country in the World From North to South! 🌍😱",
+   "outlier": 15.07,
+   "hit": 1,
+   "facets": {
+    "region": "americas",
+    "scale": "country",
+    "fame": "famous",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "8nkfkS2AhMM",
+   "title": "Roblox Hunt 20 Secret Events 😭🙏 #roblox #robloxrant #rblx #relatable #shorts",
+   "outlier": 14.97,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "ftumvpFDToY",
+   "title": "15 Dangerous Gangsters OF  India।।#shorts",
+   "outlier": 14.71,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "htWNb7XmPkk",
+   "title": "What if Germany had won World War One",
+   "outlier": 14.56,
+   "hit": 1,
+   "facets": {
+    "region": "europe",
+    "scale": "continent",
+    "fame": "famous",
+    "change": "growth",
+    "stakes": "powers",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "fAy7y5V0kyk",
+   "title": "⚔️ What If Chhatrapati Shivaji Maharaj Returned for 24 Hours? 😱",
+   "outlier": 14.52,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "AxJwtGCtA84",
+   "title": "One Road, Two Countries The Tin Bigha Corridor",
+   "outlier": 14.5,
+   "hit": 1,
+   "facets": {
+    "region": "south_asia",
+    "scale": "local",
+    "fame": "obscure",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "E8LhOsogbOM",
+   "title": "5 Indian States With More Population Than Entire Countries! 😱🇮🇳 #geography #india #mapanimation",
+   "outlier": 14.42,
+   "hit": 1,
+   "facets": {
+    "region": "south_asia",
+    "scale": "country",
+    "fame": "famous",
+    "change": "overlay",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "qrYc2pItdAw",
+   "title": "हर IPL Team ने बोला अपना RAP 😱🔥(map animation )#IPL2026 #Rap #Shorts #cricket #rcb",
+   "outlier": 14.39,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "XckLyRIQ13A",
+   "title": "Greater map of India? #shortvideo",
+   "outlier": 14.38,
+   "hit": 0,
+   "facets": {
+    "region": "south_asia",
+    "scale": "region",
+    "fame": "known",
+    "change": "claim",
+    "stakes": "powers",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "namPqivm7bE",
+   "title": "Germany Ka Ye Song India Mein Itna Famous Kyun Hai? 😱🌍",
+   "outlier": 14.11,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "vF_LXCDJ4lA",
+   "title": "Are Capitals Perfectly Balanced #geography #animation",
+   "outlier": 14.09,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "rule",
+    "stakes": "world",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "WyTHY4vHN3U",
+   "title": "Countryballs!",
+   "outlier": 14.03,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "4p1BvUsQRFo",
+   "title": "Why are THREE hurricanes active in the Pacific - Upsc Current Affairs | Sudarshan gurjar",
+   "outlier": 13.97,
+   "hit": 0,
+   "facets": {
+    "region": "oceans",
+    "scale": "region",
+    "fame": "known",
+    "change": "transform",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "44t27Cw5mJ8",
+   "title": "These people died while setting a world record ☠️ | @OGSmartFacts",
+   "outlier": 13.93,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "7b8ggcaofoQ",
+   "title": "Why Does All of India Have Just ONE Time Zone?⏰",
+   "outlier": 13.61,
+   "hit": 1,
+   "facets": {
+    "region": "south_asia",
+    "scale": "country",
+    "fame": "famous",
+    "change": "rule",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "QCfsk3jwoqg",
+   "title": "IPL Trophy Winners की Complete List - तुम्हारी Team कहाँ है? 🤔 #cricket",
+   "outlier": 13.5,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "aB6RnRn42Lo",
+   "title": "¡No creerás el tamaño real de estos estados! 🤯🗺️ #geografia #datos",
+   "outlier": 13.45,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "gVb237XuU_g",
+   "title": "Scientists Discovered New Cat Species 😭 #shorts #roblox #robloxrant #rblx #relatable",
+   "outlier": 13.35,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "G5PTVxJl02A",
+   "title": "World's Biggest Landlocked Countries🌍🤔",
+   "outlier": 13.15,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "rule",
+    "stakes": "world",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "_CLw3XwiaNA",
+   "title": "Why Bolivia Has a Navy ⚓ The Landlocked Country That Lost Its Coast 🇧🇴",
+   "outlier": 13.14,
+   "hit": 1,
+   "facets": {
+    "region": "americas",
+    "scale": "country",
+    "fame": "known",
+    "change": "claim",
+    "stakes": "local",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "yWpyRIX9hqw",
+   "title": "🌍 3 Desh Jinhone Sabse Zyada Badle Apne Jhande! 😱🚩",
+   "outlier": 13.12,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "aal4Aj57uhA",
+   "title": "Why Can Monsoon Trigger Earthquakes? Hydro-Seismicity Explained | UPSC Geography",
+   "outlier": 13.05,
+   "hit": 0,
+   "facets": {
+    "region": "south_asia",
+    "scale": "region",
+    "fame": "known",
+    "change": "transform",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "RcWXcvZ_xyY",
+   "title": "This Country Is a 93.4% Perfect Circle 🤯 #shorts #geogrphy #map #facts",
+   "outlier": 13.04,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "known",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "gI3eaZE3N3E",
+   "title": "What If India’s Neighbours Got Everything They Desired?🇮🇳😱",
+   "outlier": 13,
+   "hit": 0,
+   "facets": {
+    "region": "south_asia",
+    "scale": "region",
+    "fame": "famous",
+    "change": "claim",
+    "stakes": "powers",
+    "era": "future",
+    "anglo": false
+   }
+  },
+  {
+   "id": "w2HK26cXRmM",
+   "title": "When Did Every Country Become a Country? 🌍 (Year by Year)",
+   "outlier": 12.98,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "growth",
+    "stakes": "world",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "gruDzSmfccg",
+   "title": "India's Most Powerful Dam Is Tilting? Bhakra Dam Explained | UPSC Geography",
+   "outlier": 12.9,
+   "hit": 0,
+   "facets": {
+    "region": "south_asia",
+    "scale": "local",
+    "fame": "known",
+    "change": "transform",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "9c-vWutSrco",
+   "title": "Country Maps That Look Like Animals & Things!| 3D Map Animation #shorts #geography",
+   "outlier": 12.78,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "9_nze_v7qb4",
+   "title": "#butifyoucloseyoureyes #diditagain",
+   "outlier": 12.15,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "22mo3VbT-tk",
+   "title": "Why Is India Planning a 64 KM Dam in the Sea? | Kalpasar Project | UPSC Current Affairs",
+   "outlier": 12.11,
+   "hit": 0,
+   "facets": {
+    "region": "south_asia",
+    "scale": "local",
+    "fame": "obscure",
+    "change": "transform",
+    "stakes": "local",
+    "era": "future",
+    "anglo": false
+   }
+  },
+  {
+   "id": "dRBYILt5FO4",
+   "title": "India Ke Har State Ke Famous YouTubers 🇮🇳😱  | #shorts #facts",
+   "outlier": 12.1,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "ZVziBnAQd1Q",
+   "title": "What Does \"Greater Israel\" Really Look Like? 🌍",
+   "outlier": 11.83,
+   "hit": 1,
+   "facets": {
+    "region": "middle_east",
+    "scale": "region",
+    "fame": "famous",
+    "change": "claim",
+    "stakes": "powers",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "TT50OYCwrqk",
+   "title": "Can Billionaires Rebuild the Taj Mahal Today? 🤯 | @OGSmartFacts",
+   "outlier": 11.8,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "egQ3xvfCsvA",
+   "title": "How India lost Chittagong in 1947? 😱🇮🇳",
+   "outlier": 11.79,
+   "hit": 0,
+   "facets": {
+    "region": "south_asia",
+    "scale": "local",
+    "fame": "known",
+    "change": "ownership",
+    "stakes": "local",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "3mcL049nS-g",
+   "title": "Countries That Changed Their Names (One Went Right Back!)",
+   "outlier": 11.78,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "DycDCz6sK2k",
+   "title": "India-Born Cheetah KGP12 Gives Birth to 4 Cubs Again | Kuno National Park | Project Cheetah",
+   "outlier": 11.38,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "GXo0vhkQTks",
+   "title": "Every part of this eagle is a real country",
+   "outlier": 11.33,
+   "hit": 0,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "oddity",
+    "stakes": "world",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "jVvPyPsau5U",
+   "title": "🇮🇳 Indian States vs European Countries 🌍",
+   "outlier": 11.18,
+   "hit": 1,
+   "facets": {
+    "region": "south_asia",
+    "scale": "continent",
+    "fame": "famous",
+    "change": "overlay",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "SaL8SHb93RU",
+   "title": "5 Indian States That Share Borders With Other Countries 🇮🇳🌍 #Shorts",
+   "outlier": 11.08,
+   "hit": 1,
+   "facets": {
+    "region": "south_asia",
+    "scale": "country",
+    "fame": "famous",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "hm5_d9YYcEw",
+   "title": "Quem escaparia da prisão?",
+   "outlier": 11.08,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "quGO7-MiLiM",
+   "title": "Al Udeid Air Base: The Frontline of the Iran-U.S. Conflict in the Gulf",
+   "outlier": 10.98,
+   "hit": 1,
+   "facets": {
+    "region": "middle_east",
+    "scale": "local",
+    "fame": "known",
+    "change": "control",
+    "stakes": "powers",
+    "era": "now",
+    "anglo": true
+   }
+  },
+  {
+   "id": "SS6llr8NtIE",
+   "title": "Nepal Flood Explained: Why Did Bhote Koshi River Suddenly Overflow? | UPSC Current Affairs",
+   "outlier": 10.93,
+   "hit": 0,
+   "facets": {
+    "region": "south_asia",
+    "scale": "local",
+    "fame": "obscure",
+    "change": "transform",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "d2Th8rm8-JY",
+   "title": "#europe #pakistanmap #map #geographythroughmaps #geography #geoportal #mapping #mapguide #history",
+   "outlier": 10.9,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "7cteyeo8d60",
+   "title": "Why Singapore Is One of the Richest Countries on Earth",
+   "outlier": 10.9,
+   "hit": 0,
+   "facets": {
+    "region": "southeast_asia",
+    "scale": "country",
+    "fame": "famous",
+    "change": "control",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "QFN0hxZPL9s",
+   "title": "What If North Korea Went to War With the United States?",
+   "outlier": 10.77,
+   "hit": 1,
+   "facets": {
+    "region": "east_asia",
+    "scale": "region",
+    "fame": "famous",
+    "change": "transform",
+    "stakes": "powers",
+    "era": "future",
+    "anglo": true
+   }
+  },
+  {
+   "id": "xJ60JzK3_N0",
+   "title": "Why Does Nepal Have a Different Flag? 🇳🇵. #shorts",
+   "outlier": 10.76,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "pO_IpO7GKjA",
+   "title": "The Famous Cocos 🥥 islands 🌴 🤯 #indonasia🇮🇩 #australia #wildlife #geography #didyouknow",
+   "outlier": 10.7,
+   "hit": 1,
+   "facets": {
+    "region": "oceania",
+    "scale": "local",
+    "fame": "obscure",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": true
+   }
+  },
+  {
+   "id": "cNGyFykSlcM",
+   "title": "India vs Pakistan 🇮🇳🇵🇰 Biggest State Comparison! 😱 #shorts",
+   "outlier": 10.68,
+   "hit": 1,
+   "facets": {
+    "region": "south_asia",
+    "scale": "region",
+    "fame": "known",
+    "change": "overlay",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "6-HIWTrkEVg",
+   "title": "Maharashtra Aur Rajasthan Mein Maa Durga Ke Naam 🚩🙏 #shorts #facts",
+   "outlier": 10.64,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "hmsQIwtgmRc",
+   "title": "India Ke Har State Ki Ek Unique Pehchaan! 🇮🇳🔥”",
+   "outlier": 10.53,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "E1KA10sYpkA",
+   "title": "Thakur Ji Aur Govind Ji: Har State Mein Krishna Ji Ka Naam 🙏✨ #shorts",
+   "outlier": 10.52,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "qmHv1zpZLIc",
+   "title": "🎨 How Hard Is It to Draw Your Country’s Flag? 🚩🌍 #geoportal #map #mapguide #mapping #mapper",
+   "outlier": 10.51,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "pFVSHS-WdvE",
+   "title": "¿Sabías que hay países con formas de cosas?🌍🤔 #datoscuriosos #shorts",
+   "outlier": 10.32,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "bE3lxHTZ6eg",
+   "title": "#funk #music #mapping #geographythroughmaps #map #geoportal #history #pakistanmap #geography #edit",
+   "outlier": 10.28,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "VDI28Rbt13s",
+   "title": "Government Schools vs Private Schools 🏫 | India's Harsh Reality 💔",
+   "outlier": 10.27,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "RYF4DmHwzr0",
+   "title": "How Does Vande Bharat ACTUALLY Work? 🤯",
+   "outlier": 10.23,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "kL5zLcpz9tE",
+   "title": "How Good Are Beaches In Your Country? #europe #mapping #geoportal #map #beach #geography",
+   "outlier": 10.21,
+   "hit": 1,
+   "facets": {
+    "region": "europe",
+    "scale": "continent",
+    "fame": "famous",
+    "change": "rule",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "lWbBJLozBHI",
+   "title": "Why This Country Looks Like a River 😳",
+   "outlier": 10.15,
+   "hit": 1,
+   "facets": {
+    "region": "africa",
+    "scale": "country",
+    "fame": "obscure",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "HxAadrVYHy8",
+   "title": "World Clap Day Failed 😭 #shorts #roblox #robloxrant #rblx #relatable",
+   "outlier": 10.15,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "rpKCV7DilvE",
+   "title": "Where Does the India–Pakistan Border Pass? 😱🇮🇳🇵🇰 #Shorts #facts #mapanimation",
+   "outlier": 10.13,
+   "hit": 1,
+   "facets": {
+    "region": "south_asia",
+    "scale": "region",
+    "fame": "famous",
+    "change": "route",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "Q-lN30EInK0",
+   "title": "Why Turkey Suddenly Sees India as a Threat",
+   "outlier": 10.11,
+   "hit": 0,
+   "facets": {
+    "region": "middle_east",
+    "scale": "region",
+    "fame": "known",
+    "change": "control",
+    "stakes": "powers",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "4_J1bZUR12M",
+   "title": "What If Australia Got Stuck Between China and Pakistan? 😱🗺️",
+   "outlier": 10.08,
+   "hit": 0,
+   "facets": {
+    "region": "oceania",
+    "scale": "region",
+    "fame": "famous",
+    "change": "overlay",
+    "stakes": "local",
+    "era": "future",
+    "anglo": true
+   }
+  },
+  {
+   "id": "MI1RKKGd8qE",
+   "title": "How Does China Look on Maps Around the World? 🌏🇨🇳",
+   "outlier": 10.06,
+   "hit": 1,
+   "facets": {
+    "region": "east_asia",
+    "scale": "country",
+    "fame": "famous",
+    "change": "claim",
+    "stakes": "powers",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "UPDqVbUsu_0",
+   "title": "7 Countries That Look the SAME! 🌍",
+   "outlier": 9.99,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "known",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "CbOsnWF5JDw",
+   "title": "The Only TRIPLE Landlocked State in the World! #geography #maps #usa",
+   "outlier": 9.97,
+   "hit": 0,
+   "facets": {
+    "region": "americas",
+    "scale": "region",
+    "fame": "known",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": true
+   }
+  },
+  {
+   "id": "7CzFh2qcnzU",
+   "title": "World’s Smallest Country 😱🇻🇦 | Vatican City Is Surprisingly Tiny!",
+   "outlier": 9.93,
+   "hit": 1,
+   "facets": {
+    "region": "europe",
+    "scale": "local",
+    "fame": "famous",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "zm5F0TACqIU",
+   "title": "Why Has Nobody Ever Conquered All of Europe",
+   "outlier": 9.85,
+   "hit": 1,
+   "facets": {
+    "region": "europe",
+    "scale": "continent",
+    "fame": "famous",
+    "change": "growth",
+    "stakes": "powers",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "FbtpyMYSjQA",
+   "title": "All Lost Territories of India ?😢",
+   "outlier": 9.83,
+   "hit": 0,
+   "facets": {
+    "region": "south_asia",
+    "scale": "region",
+    "fame": "known",
+    "change": "claim",
+    "stakes": "powers",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "YrUh5CsJK4Y",
+   "title": "if this flop imma go back to edit maps  #europe #geographythroughmaps #geography #mapguide #mapping",
+   "outlier": 9.82,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "avLWBkiDNGg",
+   "title": "This tiny triangle belonged to nobody for over 100 years",
+   "outlier": 9.77,
+   "hit": 1,
+   "facets": {
+    "region": "africa",
+    "scale": "local",
+    "fame": "obscure",
+    "change": "claim",
+    "stakes": "local",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "YVaXomC5xgY",
+   "title": "Who took your baby teeth?",
+   "outlier": 9.77,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "-X7hDtHQ0UA",
+   "title": "#shorts  🧀",
+   "outlier": 9.68,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "wUQFKLTRtvk",
+   "title": "Baldi broke his ruler 🇶🇦",
+   "outlier": 9.67,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "mXnclV0IRZc",
+   "title": "Mansa Devi Se Lord Buddha: Bharat Ke Alag-Alag States Ke Roop 🙏 #shorts",
+   "outlier": 9.64,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "1zEosaGkgR8",
+   "title": "Why is Gaza just a thin strip of land?",
+   "outlier": 9.52,
+   "hit": 1,
+   "facets": {
+    "region": "middle_east",
+    "scale": "local",
+    "fame": "famous",
+    "change": "oddity",
+    "stakes": "powers",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "fbdbADGu0Vk",
+   "title": "#pakistanmap #europe #geographythroughmaps #map #geography #geoportal #mapguide #mapping #history",
+   "outlier": 9.46,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "LnFMoSO6s-s",
+   "title": "How Punjab was Divided ?☪️🕉️",
+   "outlier": 9.32,
+   "hit": 0,
+   "facets": {
+    "region": "south_asia",
+    "scale": "region",
+    "fame": "known",
+    "change": "growth",
+    "stakes": "local",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "M0ag03Q0yC8",
+   "title": "Can Countries Skip Across a Lake #geography #animation",
+   "outlier": 9.32,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "rule",
+    "stakes": "world",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "FFFE-HaDovM",
+   "title": "Countries With the WEIRDEST Shapes 🌀",
+   "outlier": 9.25,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "known",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "JPIRilCo9pE",
+   "title": "हर IPL teams ke superstar palyers 🔥🔥  #ipl​ #ipl2026​ #song​ #msdhoni​ #viratkohli​ #rohitsharma​",
+   "outlier": 9.19,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "MpTfgaz6j-s",
+   "title": "5 Baby Orangutans in Odisha: Wildlife Trafficking & Conservation Crisis | current affairs",
+   "outlier": 9.16,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "9SFD0PuEKqo",
+   "title": "Continents  look like Geometric shape  #history #geography#shorts",
+   "outlier": 9.15,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "OcoMIrfXULo",
+   "title": "What Happeneds If Nepal & China Change Places",
+   "outlier": 9.11,
+   "hit": 1,
+   "facets": {
+    "region": "south_asia",
+    "scale": "region",
+    "fame": "famous",
+    "change": "overlay",
+    "stakes": "local",
+    "era": "future",
+    "anglo": false
+   }
+  },
+  {
+   "id": "RV4PtuKsqfQ",
+   "title": "Can someone please explain this?!",
+   "outlier": 9.03,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "O_GnZijX9mo",
+   "title": "World's Landlocked Countries 🌍 |",
+   "outlier": 9.01,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "rule",
+    "stakes": "world",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "JQCmYbSLN28",
+   "title": "🌍 What If Sri Lanka Became 10x More Powerful for 24 Hours? 😱",
+   "outlier": 8.9,
+   "hit": 0,
+   "facets": {
+    "region": "south_asia",
+    "scale": "country",
+    "fame": "known",
+    "change": "growth",
+    "stakes": "powers",
+    "era": "future",
+    "anglo": false
+   }
+  },
+  {
+   "id": "6fjICY7f4f8",
+   "title": "45°C की गर्मी में भी Train की पटरी टेढ़ी क्यों नहीं होती? 😱🔥 | Railway Facts",
+   "outlier": 8.88,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "q4kZ9SKon4o",
+   "title": "Russia is wider than the pluto?😱 #russia #shorts",
+   "outlier": 8.84,
+   "hit": 1,
+   "facets": {
+    "region": "russia_central_asia",
+    "scale": "country",
+    "fame": "famous",
+    "change": "overlay",
+    "stakes": "world",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "khdJAiYdipU",
+   "title": "Australia is wider than the moon?😱 #australia #shorts",
+   "outlier": 8.82,
+   "hit": 1,
+   "facets": {
+    "region": "oceania",
+    "scale": "country",
+    "fame": "famous",
+    "change": "overlay",
+    "stakes": "local",
+    "era": "now",
+    "anglo": true
+   }
+  },
+  {
+   "id": "6y3RUItK9Ao",
+   "title": "Ganpati Bappa Se Ganesh Thakur Tak: Har State Ka Naam 🚩🙏 #shorts",
+   "outlier": 8.79,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "4VsqJjxn-bE",
+   "title": "How Does a Pangolin Eat Thousands of Ants Without Getting Hurt? 😱🐜",
+   "outlier": 8.77,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "_CkbwocT_jA",
+   "title": "What If Every Country Disappeared Except China? 🌍",
+   "outlier": 8.76,
+   "hit": 1,
+   "facets": {
+    "region": "east_asia",
+    "scale": "world",
+    "fame": "famous",
+    "change": "transform",
+    "stakes": "world",
+    "era": "future",
+    "anglo": false
+   }
+  },
+  {
+   "id": "KXQaW3Ebkc4",
+   "title": "सभी States के  Freedom Fighters — इनकी वजह से मिली आज़ादी 😱🔥(map animation )#FreedomFighters #Shorts",
+   "outlier": 8.52,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "eeHf_qlJ5sQ",
+   "title": "¿Cabe toda Sudamérica dentro de Rusia? 😳🌎 #mapas #geografia #short",
+   "outlier": 8.51,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "oKFdm-EVLqA",
+   "title": "Italy's Map Has a Crazy Secret! 😱 | Weird Shapes of Countries #EP2  #shorts",
+   "outlier": 8.51,
+   "hit": 1,
+   "facets": {
+    "region": "europe",
+    "scale": "country",
+    "fame": "famous",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "hmyrekcENY4",
+   "title": "Why does this square cookie end the map? 🍪 #geography #shorts",
+   "outlier": 8.49,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "local",
+    "fame": "obscure",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "IAyfGN8losU",
+   "title": "Tere Cricket 🦗",
+   "outlier": 8.48,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "8u7xRsw_1iM",
+   "title": "wich germany controled your country the longest #europe #geographythroughmaps #map #usa  #geography",
+   "outlier": 8.47,
+   "hit": 1,
+   "facets": {
+    "region": "europe",
+    "scale": "continent",
+    "fame": "famous",
+    "change": "growth",
+    "stakes": "powers",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "Yt2vrhgsinU",
+   "title": "The Fall of the French Empire 1812 | GeoGO_Editz | AMOUR PLASTIQUE",
+   "outlier": 8.41,
+   "hit": 1,
+   "facets": {
+    "region": "europe",
+    "scale": "continent",
+    "fame": "famous",
+    "change": "growth",
+    "stakes": "powers",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "fOLikaMmCnQ",
+   "title": "Pakistan vs Rajasthan vs India 🇵🇰🇮🇳 | Area Comparison 😱 #Shorts",
+   "outlier": 8.3,
+   "hit": 1,
+   "facets": {
+    "region": "south_asia",
+    "scale": "region",
+    "fame": "known",
+    "change": "overlay",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "Hhl5cezQubg",
+   "title": "Countries that are similar to shapes | GeoGO_Editz | NOOT NOOT FUNK",
+   "outlier": 8.23,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "known",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "SW6OkeItuF8",
+   "title": "Qual babá é do mau?",
+   "outlier": 8.19,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "Z4e4jClrakk",
+   "title": "Yash Aur Ram Charan Kis State Se Hain? 😱🇮🇳 #shorts #facts",
+   "outlier": 8.05,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "xMmimyCfSbA",
+   "title": "Every Country's Flag Hiding in Plain Sight v2 #geography #maps #shorts",
+   "outlier": 7.98,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "tQvf4SalnH4",
+   "title": "Agar Past Mein Jake Sab Badal Diya Toh?⌛ #shorts",
+   "outlier": 7.98,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "ge-KXbCTxJ8",
+   "title": "Your World Map Has Been Lying to You! 🌍 #shorts #africa",
+   "outlier": 7.97,
+   "hit": 1,
+   "facets": {
+    "region": "africa",
+    "scale": "continent",
+    "fame": "famous",
+    "change": "overlay",
+    "stakes": "world",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "WPxey7gRZFA",
+   "title": "This Halloween Is Special 😭 #shorts #roblox #robloxrant #rblx #relatable",
+   "outlier": 7.93,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "e2Dlm_DLuhs",
+   "title": "Qual o empregado do mau",
+   "outlier": 7.91,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "B2B792SYskc",
+   "title": "She Became Vaseline’s New CEO 😭 #shorts #roblox #robloxrant #rblx #relatable",
+   "outlier": 7.89,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "Pkv1Bzf_gVc",
+   "title": "This world map is 90 metres long 🌍",
+   "outlier": 7.84,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "ieXgIIFIfIc",
+   "title": "एक समय Hyderabad ऐसा दिखता था 🗺️ — सिर्फ 5 दिन में India का हिस्सा बन गया 😱🔥 #Hyderabad #Shorts",
+   "outlier": 1,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "ktnriz4YphY",
+   "title": "Why Do Germany 🇩🇪 and Belgium 🇧🇪 have so many border issues 🤔#shorts",
+   "outlier": 1.94,
+   "hit": 1,
+   "facets": {
+    "region": "europe",
+    "scale": "local",
+    "fame": "known",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "lRLkZ395tew",
+   "title": "3 curiosidades da bandeira do BRASIL",
+   "outlier": 0.82,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "kw8MNQPDnDw",
+   "title": "How Islam Revolution Came In India??",
+   "outlier": 0.12,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "Hgyz6_uDgtY",
+   "title": "Why China Attacked On Akhand Bharat ?? 🤔🥶",
+   "outlier": 4.46,
+   "hit": 1,
+   "facets": {
+    "region": "south_asia",
+    "scale": "region",
+    "fame": "known",
+    "change": "claim",
+    "stakes": "powers",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "EdGkRfWmOvQ",
+   "title": "The Island Puzzle 🌍 #shorts #taalvolcano",
+   "outlier": 3.3,
+   "hit": 1,
+   "facets": {
+    "region": "southeast_asia",
+    "scale": "local",
+    "fame": "obscure",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "5sS04bAdf0Q",
+   "title": "Which US State is the Same Size as the UK? #geography #maps #usa #uk",
+   "outlier": 0.45,
+   "hit": 0,
+   "facets": {
+    "region": "americas",
+    "scale": "country",
+    "fame": "famous",
+    "change": "overlay",
+    "stakes": "local",
+    "era": "now",
+    "anglo": true
+   }
+  },
+  {
+   "id": "TW4B78utX4U",
+   "title": "DONT Use The Sound! ⚠️",
+   "outlier": 2.7,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "EKDXDHdAqNU",
+   "title": "How Did Pakistan Occupy Kashmir? 🇮🇳 The Real Story of PoK | Part 2 #shorts",
+   "outlier": 0.9,
+   "hit": 0,
+   "facets": {
+    "region": "south_asia",
+    "scale": "region",
+    "fame": "famous",
+    "change": "claim",
+    "stakes": "powers",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "mzdBUod5G3E",
+   "title": "Biggest Singing Fail 😭 #shorts #roblox #robloxrant #rblx #relatable",
+   "outlier": 0.33,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "QEwZS1i-GhQ",
+   "title": "Like If You see your  Country is Here ❤️😚#history #geography #shorts",
+   "outlier": 3.84,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "CwxhafcbPm4",
+   "title": "#europe #geographythroughmaps #geography #mapguide #map #pakistanmap #mapping #history #mapper#edit",
+   "outlier": 0.52,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "nXihao8Y77w",
+   "title": "#pakistanmap #europe #map #geographythroughmaps #geography #geoportal #mapping #mapguide #mapper",
+   "outlier": 1.4,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "eOFu5Xe6Sk0",
+   "title": "Como fazer uma bola de chiclete?",
+   "outlier": 4.89,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "gT7g3ZTOL7g",
+   "title": "Ele perdeu as cinzas da vovó",
+   "outlier": 2.86,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "2GJcNRdsne8",
+   "title": "Every Indian State's Famous Sweet 🍬  #shorts",
+   "outlier": 0.71,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "_AbpncQtjtA",
+   "title": "Pick A Team to save ur life 😝",
+   "outlier": 0.75,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "_1GSrayCzFM",
+   "title": "She Bought The Cat In The Hat Costume 😭 #shorts #roblox #robloxrant #rblx #relatable",
+   "outlier": 3.34,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "I858dVmhN_c",
+   "title": "Roblox UPDATED The Default Thumbnail 😭🙏 #roblox #robloxrant #rblx #relatable #shorts",
+   "outlier": 1.26,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "56NEMo32Lc4",
+   "title": "What If Every Country Had the Same Population",
+   "outlier": 2.78,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "rule",
+    "stakes": "world",
+    "era": "future",
+    "anglo": false
+   }
+  },
+  {
+   "id": "GQFtf-1NsNM",
+   "title": "This pizza costs £100 so nobody will order it",
+   "outlier": 0.41,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "jME0ZR-yGGI",
+   "title": "A 2.7 km man in the desert. Location in comments 📍",
+   "outlier": 0.74,
+   "hit": 0,
+   "facets": {
+    "region": "oceania",
+    "scale": "local",
+    "fame": "obscure",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "past",
+    "anglo": true
+   }
+  },
+  {
+   "id": "3O30RriC5_M",
+   "title": "India vs Pakistan Cricket Battle 🇮🇳🇵🇰 | Who Is the Best? #indiavspakistan #shorts",
+   "outlier": 3.81,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "3AvIQeiWJ6A",
+   "title": "Fake TikTok Billionaire Getting Exposed 😭 #shorts #roblox #robloxrant #rblx #relatable",
+   "outlier": 0.37,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "0buRvImq8ng",
+   "title": "The Plague Has Escaped 😭 #shorts #roblox #robloxrant #rblx #relatable",
+   "outlier": 2.24,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "2pSLTocIkOY",
+   "title": "Why Are They Saying Never Forget 😭🙏 #roblox #robloxrant #rblx #relatable #shorts",
+   "outlier": 1.35,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "gBPofwPGBLU",
+   "title": "Who’s Your Favorite Team? 👀⚽ #football #fifa  #history #geography #globalfinancialsystem  #2026",
+   "outlier": 0.18,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "zWjDWBLqBtA",
+   "title": "UPSC Preparation कहाँ से शुरू करें? | Beginner's Guide",
+   "outlier": 0.19,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "BXkQWWgAuKU",
+   "title": "Top 10 Greatest Batsmen of All Time 🌍🏏 | Cricket Legends #shorts #cricket",
+   "outlier": 3.67,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "Ur5tGrS--8M",
+   "title": "🌍 Can You Find Your Country in 5 Seconds? 🌎👀 #shorts #history #geography",
+   "outlier": 0.34,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "NjBT2iYAbJs",
+   "title": "America’s Secret Race for Critical Minerals #CriticalMinerals #RareEarths #USA #Geopolitics #shorts",
+   "outlier": 0.32,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "known",
+    "change": "control",
+    "stakes": "powers",
+    "era": "now",
+    "anglo": true
+   }
+  },
+  {
+   "id": "z8L9e9n_BbI",
+   "title": "Why young people hate this smiley 🙂",
+   "outlier": 0.82,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "ElAEe0xcS1w",
+   "title": "Chinese Viral Movie Sad Story 😭 #shorts #roblox #robloxrant #rblx #relatable",
+   "outlier": 4.35,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "2wIR8w3Fpw8",
+   "title": "The World Is Changing: India's Geopolitical Strategy Explained. #shorts",
+   "outlier": 1.36,
+   "hit": 0,
+   "facets": {
+    "region": "south_asia",
+    "scale": "region",
+    "fame": "known",
+    "change": "control",
+    "stakes": "powers",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "ywUYDhKexCo",
+   "title": "Animatronic Nosey Vs Robot Deer 😭 #shorts #roblox #robloxrant #rbIx #relatable",
+   "outlier": 4.51,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "C9Cf1jpd9fI",
+   "title": "Halloween Is Finally Over 😭🙏 #roblox #robloxrant #rblx #relatable #shorts",
+   "outlier": 0.39,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "J2H6sGqo4D4",
+   "title": "How Dam water Produces Electricity 🌊",
+   "outlier": 2.12,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "zad8654-4R0",
+   "title": "Geography Quiz For Smart People Only! #geography #maps #quiz",
+   "outlier": 1.09,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "IWM9hSmZ368",
+   "title": "Reality of being an IAS officer.#ias",
+   "outlier": 0.75,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "SdaY2MyCHXU",
+   "title": "Verdadeiros vilões do REDBALL 4",
+   "outlier": 1.99,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "x_26HtbIkEs",
+   "title": "Spider-Man : brand new day honest review 🥶😱",
+   "outlier": 0.44,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "9yaU_apaOKQ",
+   "title": "India vs UK States Comparison⚔️💪🔥",
+   "outlier": 2.31,
+   "hit": 0,
+   "facets": {
+    "region": "south_asia",
+    "scale": "country",
+    "fame": "famous",
+    "change": "overlay",
+    "stakes": "local",
+    "era": "now",
+    "anglo": true
+   }
+  },
+  {
+   "id": "xuhp922GGtQ",
+   "title": "India has never attacked first.",
+   "outlier": 0.36,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "mJzJ34c5lCA",
+   "title": "The War That Started Over a Football Match",
+   "outlier": 1.03,
+   "hit": 1,
+   "facets": {
+    "region": "americas",
+    "scale": "region",
+    "fame": "obscure",
+    "change": "claim",
+    "stakes": "local",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "DGaZWQ1FWDU",
+   "title": "😱 भारत के सबसे ऊँचे झरनों में से एक कहाँ है?#facts #map #mapanimation #amazing #ai",
+   "outlier": 0.38,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "ncKGu2-C1NA",
+   "title": "Point Nemo: Earth’s Most Isolated Place 🌊😳 #PointNemo #Geography #MapAnimation #SpaceFacts #Shorts",
+   "outlier": 0.03,
+   "hit": 1,
+   "facets": {
+    "region": "oceans",
+    "scale": "local",
+    "fame": "known",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "V8VqVg4gJDw",
+   "title": "‎▶All Territories Ever Occupied🤑#history #helpmemakethismakesense #shorts",
+   "outlier": 1.66,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "growth",
+    "stakes": "powers",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "_PzPvikZvok",
+   "title": "CapCut is way too expensive 😭",
+   "outlier": 2.55,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "aCRf678Uf2k",
+   "title": "Quem rasgou o chapéu da vovó?",
+   "outlier": 0.33,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "Ph6GYCh3anY",
+   "title": "India की महिलाओं के पास America Germany IMF से ज़्यादा Gold है 😱🔥 #India #Gold #Shorts",
+   "outlier": 0.36,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "mhI2EEI8fas",
+   "title": "KreekCraft Reacts To \"We deserve better\" RDC 2026",
+   "outlier": 0.16,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "uOG86vsiMAg",
+   "title": "The Real Reason America Has Exactly 50 States #USA #UnitedStates #History #Geography #Facts #catmeme",
+   "outlier": 1.61,
+   "hit": 1,
+   "facets": {
+    "region": "americas",
+    "scale": "country",
+    "fame": "famous",
+    "change": "growth",
+    "stakes": "local",
+    "era": "past",
+    "anglo": true
+   }
+  },
+  {
+   "id": "Xaj8meZvqMM",
+   "title": "They Ruined Her Special Day 😭 #shorts #roblox #robloxrant #rblx #relatable",
+   "outlier": 0.88,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "--4XcwElqTY",
+   "title": "The Most Remote Inhabited Island on Earth 🌍 Tristan da Cunha 🏝️",
+   "outlier": 2.63,
+   "hit": 1,
+   "facets": {
+    "region": "oceans",
+    "scale": "local",
+    "fame": "obscure",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": true
+   }
+  },
+  {
+   "id": "jgXMEwNEcfo",
+   "title": "Countries That Have No Traffic Lights",
+   "outlier": 0.42,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "known",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "X8FT31cpnJ0",
+   "title": "India Has a Real Ghost Town… 24 km From Sri Lanka 👻 | India Map Secrets #5",
+   "outlier": 3.62,
+   "hit": 1,
+   "facets": {
+    "region": "south_asia",
+    "scale": "local",
+    "fame": "known",
+    "change": "transform",
+    "stakes": "local",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "eK6Jquh5gpw",
+   "title": "The Only Country in the World without RATS…?! #geography #maps #rats",
+   "outlier": 0.37,
+   "hit": 0,
+   "facets": {
+    "region": "americas",
+    "scale": "country",
+    "fame": "known",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": true
+   }
+  },
+  {
+   "id": "1zfChFnUVBI",
+   "title": "Why Is Madhya Pradesh Cutting 1.47 Lakh Sal Trees to Save Its Forests? | UPSC Environment",
+   "outlier": 3.79,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "3UUak9WpGZk",
+   "title": "How France Ended Up in South America",
+   "outlier": 0.22,
+   "hit": 0,
+   "facets": {
+    "region": "americas",
+    "scale": "local",
+    "fame": "known",
+    "change": "ownership",
+    "stakes": "local",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "eAI2-VJbKao",
+   "title": "The NEW vs the OLD Countries! #geography #maps #world",
+   "outlier": 1.47,
+   "hit": 0,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "growth",
+    "stakes": "world",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "IbagwdYK1WY",
+   "title": "Important Grasslands of the World | UPSC Geography Map | UPSC Prelims | Sudarshan Gurjar",
+   "outlier": 0.54,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "LIt1qrDR-3A",
+   "title": "How Marathas Defeated Mughals After Death Of Sambhaji Maharaj ??",
+   "outlier": 0.04,
+   "hit": 1,
+   "facets": {
+    "region": "south_asia",
+    "scale": "region",
+    "fame": "known",
+    "change": "growth",
+    "stakes": "powers",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "PPbfS52oxgQ",
+   "title": "Holland vs The Netherlands: You’ve Been Saying It Wrong",
+   "outlier": 0.47,
+   "hit": 1,
+   "facets": {
+    "region": "europe",
+    "scale": "country",
+    "fame": "famous",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "2k1Zo-kCT_c",
+   "title": "Indian King Who Conquer China And North Asia",
+   "outlier": 0.73,
+   "hit": 1,
+   "facets": {
+    "region": "south_asia",
+    "scale": "continent",
+    "fame": "known",
+    "change": "growth",
+    "stakes": "powers",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "tlybvMHCPuk",
+   "title": "Only 2 countries on Earth still ban divorce",
+   "outlier": 1.02,
+   "hit": 0,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "known",
+    "change": "rule",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "LgdlrdwbrnI",
+   "title": "8 Union Territories of India 🇮🇳 | Indian Map Animation #Shorts",
+   "outlier": 0.62,
+   "hit": 1,
+   "facets": {
+    "region": "south_asia",
+    "scale": "country",
+    "fame": "famous",
+    "change": "rule",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "dlFRzSqT8RI",
+   "title": "#europe #pakistanmap #geography #geographythroughmaps #mapping #mapguide #map #geoportal #history",
+   "outlier": 0.65,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "ZSGIi0sm4og",
+   "title": "SIR CREEK IND VS PAK BORDER #shorts",
+   "outlier": 0.91,
+   "hit": 1,
+   "facets": {
+    "region": "south_asia",
+    "scale": "local",
+    "fame": "obscure",
+    "change": "claim",
+    "stakes": "powers",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "JOxF4gD3IK0",
+   "title": "Ranking Halloween Costume Ideas Part 6 😭 #shorts #roblox #robloxrant #rblx #relatable",
+   "outlier": 1.06,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "jzNyjXGIiQQ",
+   "title": "What Russia Didn't Tell You About Alaska #Alaska #Russia #History",
+   "outlier": 1.23,
+   "hit": 1,
+   "facets": {
+    "region": "americas",
+    "scale": "region",
+    "fame": "famous",
+    "change": "ownership",
+    "stakes": "powers",
+    "era": "past",
+    "anglo": true
+   }
+  },
+  {
+   "id": "pY5ah9APY2c",
+   "title": "Who Named Iceland and Greenland? The Answer Is Crazy#Iceland #Greenland #GeographyFacts#Vikings",
+   "outlier": 1.67,
+   "hit": 1,
+   "facets": {
+    "region": "polar",
+    "scale": "region",
+    "fame": "famous",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "qDNoIlqld2U",
+   "title": "Roblox RDC 2026 Was TERRIBLE! 😭🙏 #roblox #robloxrant #rblx #relatable #shorts",
+   "outlier": 1.25,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "Y2nb3snQJ0o",
+   "title": "What If Madhya Pradesh Became an Independent Country? 😱🇮🇳 | Map Facts #shorts",
+   "outlier": 2.98,
+   "hit": 1,
+   "facets": {
+    "region": "south_asia",
+    "scale": "region",
+    "fame": "known",
+    "change": "transform",
+    "stakes": "local",
+    "era": "future",
+    "anglo": false
+   }
+  },
+  {
+   "id": "nIDejmTI1ZA",
+   "title": "What If You Were Born in America? 🇺🇸 | American Dream Explained #shorts",
+   "outlier": 0.35,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "8RkVCdNhtxg",
+   "title": "BIDEN RETURNS TO HIT AT TRUMP | Classic Biden Moment #Trump #Biden #PrashantDhawan",
+   "outlier": 1.06,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "N8Q5vgyNoaM",
+   "title": "#europe #geographythroughmaps #geography #pakistanmap #mapping #mapguide #map #geoportal #history",
+   "outlier": 0.48,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "o9FwE2v2Sr0",
+   "title": "First Of The Month 😭 #shorts #roblox #robloxrant #rblx #relatable",
+   "outlier": 0.55,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "9_R9sN34SXc",
+   "title": "सबसे अजीब दिखने वाला देश || #shorts #facts #geography",
+   "outlier": 0.96,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "TPvoHKDR4yU",
+   "title": "Team India 🇮🇳 vs Team Russia 🇷🇺 — Who Will Support Them? 🌏 #shorts",
+   "outlier": 0.66,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "45ajjNhneFw",
+   "title": "Why India is not playing in FIFA World Cup 🇮🇳⚽ | The Truth Nobody Talks About #shorts #viral",
+   "outlier": 1.1,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "OUqapi-KVWg",
+   "title": "Best Way to GET FREE ROBUX! 😭🙏 #roblox #robloxrant #rblx #relatable #shorts",
+   "outlier": 0.25,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "xuY7eV2K9n8",
+   "title": "Favourite Mom On Internet 😭 #shorts #roblox #robloxrant #rblx #relatable",
+   "outlier": 3.25,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "Uec0_cTESEk",
+   "title": "🌍 What If India, China & Russia Became ONE Country for 24 Hours?",
+   "outlier": 2.3,
+   "hit": 0,
+   "facets": {
+    "region": "world",
+    "scale": "continent",
+    "fame": "famous",
+    "change": "growth",
+    "stakes": "powers",
+    "era": "future",
+    "anglo": false
+   }
+  },
+  {
+   "id": "eM1egqISQAY",
+   "title": "India Ka Apna Micro-GPU?! 🇮🇳 | IIT Delhi #shorts #factsxm #gpu #shortsfeed",
+   "outlier": 0.51,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "4tBv4YSNszM",
+   "title": "Your Body Thinks You Still Have Fur 🥶 #goosebumps",
+   "outlier": 1.79,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "ctDDmqJXDvg",
+   "title": "China ki sabse tez missile vs America ka defense 🔥 #Shorts",
+   "outlier": 0.96,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "4O2J01y0fzY",
+   "title": "Countries With the Most Dangerous Roads 🚗",
+   "outlier": 1.93,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "xbeQX9wxG7M",
+   "title": "Kid STOLE Money For Minecraft Videos 😭🙏 #roblox #robloxrant #rblx #relatable #shorts",
+   "outlier": 0.57,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "J7P6jnPMTts",
+   "title": "This Video Will DISAPPEAR In 24 Hours #roblox #robloxrant #rblx #relatable #shorts",
+   "outlier": 0.74,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "1O9yaPLPY94",
+   "title": "For 40 years this strip of America belonged to nobody",
+   "outlier": 4.83,
+   "hit": 1,
+   "facets": {
+    "region": "americas",
+    "scale": "local",
+    "fame": "obscure",
+    "change": "claim",
+    "stakes": "local",
+    "era": "past",
+    "anglo": true
+   }
+  },
+  {
+   "id": "TN8GcJyTTt4",
+   "title": "What If India & USA Swapped Their Places for 24 Hours? 😱",
+   "outlier": 0.06,
+   "hit": 0,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "overlay",
+    "stakes": "powers",
+    "era": "future",
+    "anglo": true
+   }
+  },
+  {
+   "id": "l4NBQzk-tuc",
+   "title": "This republic vanished from the map in 2023",
+   "outlier": 3.12,
+   "hit": 1,
+   "facets": {
+    "region": "russia_central_asia",
+    "scale": "local",
+    "fame": "known",
+    "change": "claim",
+    "stakes": "powers",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "cpMEp1i88rw",
+   "title": "What's happening at Jantar Mantar right now? #JantarMantar #Live #Protest",
+   "outlier": 0.39,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "sdKNzHKqCZE",
+   "title": "Real Voice Of Dictators 😈",
+   "outlier": 0.35,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "VijE4IQzcjA",
+   "title": "Why This 39 km Strait Matters to the Entire World #Shorts",
+   "outlier": 1.02,
+   "hit": 1,
+   "facets": {
+    "region": "middle_east",
+    "scale": "local",
+    "fame": "famous",
+    "change": "close",
+    "stakes": "world",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "UXlSP-HF4lQ",
+   "title": "why Mongolia is empty land. #usa #mongolia # #facts",
+   "outlier": 0.97,
+   "hit": 1,
+   "facets": {
+    "region": "east_asia",
+    "scale": "country",
+    "fame": "known",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "jtCp8VE6tmY",
+   "title": "Explains the Vietnam War",
+   "outlier": 0,
+   "hit": 1,
+   "facets": {
+    "region": "southeast_asia",
+    "scale": "country",
+    "fame": "famous",
+    "change": "claim",
+    "stakes": "powers",
+    "era": "past",
+    "anglo": true
+   }
+  },
+  {
+   "id": "gWl9YDnHtFQ",
+   "title": "#europe #pakistanmap #map #geographythroughmaps #geography #geoportal #mapguide #history #mapping",
+   "outlier": 0.94,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "grARu2IMtDM",
+   "title": "99% Log Ye States Ka Khana Nahi Pehchan Paate 😱🍛?",
+   "outlier": 0.29,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "J0GIbAQfp0g",
+   "title": "These 5 Steps Can Change Your UPSC Preparation! | Sudarshan Gurjar",
+   "outlier": 0.54,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "QmAI8EP2Gos",
+   "title": "¿Por qué está tan cara la gasolina? ⛽😤 #shorts #curiosidades #diesel",
+   "outlier": 0.33,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "alIRGjKdB4M",
+   "title": "#europe #geographythroughmaps #geography #mapguide #map #mapping #eurotrucksimulator2 #videogames",
+   "outlier": 0.64,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "AjA_uMSG4yw",
+   "title": "De quem é o drone?",
+   "outlier": 3.39,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "4Gy2680v6-w",
+   "title": "“How Did Sikkim Become a Part of India? 🇮🇳 | The 1975 Story”#Sikkim #IndianHistory #shorts",
+   "outlier": 2.71,
+   "hit": 1,
+   "facets": {
+    "region": "south_asia",
+    "scale": "local",
+    "fame": "known",
+    "change": "ownership",
+    "stakes": "local",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "zCmjT12wCWQ",
+   "title": "Why is Iceland GREEN but Greenland is ICE? 🤯",
+   "outlier": 1.16,
+   "hit": 0,
+   "facets": {
+    "region": "polar",
+    "scale": "region",
+    "fame": "famous",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "Mpcp42-asaI",
+   "title": "Why is this little country surrounded by South Africa? th🤔🤯",
+   "outlier": 0.61,
+   "hit": 1,
+   "facets": {
+    "region": "africa",
+    "scale": "country",
+    "fame": "known",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "2zVi-1ndyfY",
+   "title": "Bro Do You Have ADHD? 😭 #roblox #robloxrant #rblx #relatable #shorts",
+   "outlier": 0.07,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "RzrdZyHs_x0",
+   "title": "America Went SHOPPING for Countries 🛒💸 #shorts #usa #russia #france #geography",
+   "outlier": 3.53,
+   "hit": 1,
+   "facets": {
+    "region": "americas",
+    "scale": "continent",
+    "fame": "famous",
+    "change": "growth",
+    "stakes": "powers",
+    "era": "past",
+    "anglo": true
+   }
+  },
+  {
+   "id": "59NNOr5hYSo",
+   "title": "Why Is Delhi Surrounded by Haryana? 😱 #geography #shorts",
+   "outlier": 3.71,
+   "hit": 1,
+   "facets": {
+    "region": "south_asia",
+    "scale": "local",
+    "fame": "famous",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "eDTqamNnEZk",
+   "title": "Southern most point of India. #short #china #India",
+   "outlier": 1.03,
+   "hit": 0,
+   "facets": {
+    "region": "south_asia",
+    "scale": "local",
+    "fame": "known",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "1MSlwAxRToo",
+   "title": "What If You Were Born in North Korea? 🇰🇵 #shorts",
+   "outlier": 0.13,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "ysPuYkLarkY",
+   "title": "This Ball Will Land Past That River #physics #quiz",
+   "outlier": 0.34,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "wQptetKQWRA",
+   "title": "The Emptiest Country on Earth",
+   "outlier": 0.04,
+   "hit": 1,
+   "facets": {
+    "region": "east_asia",
+    "scale": "country",
+    "fame": "known",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "uoIaU4o0OTI",
+   "title": "Why NO ONE Dares to Invade Switzerland 💣🇨🇭  #shorts",
+   "outlier": 0.67,
+   "hit": 1,
+   "facets": {
+    "region": "europe",
+    "scale": "country",
+    "fame": "famous",
+    "change": "control",
+    "stakes": "powers",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "GcPi9R-Zm24",
+   "title": "The First 24 Hours of a Nuclear War",
+   "outlier": 1.11,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "transform",
+    "stakes": "world",
+    "era": "future",
+    "anglo": true
+   }
+  },
+  {
+   "id": "H6f6cofeeRI",
+   "title": "National Parks of India through Maps | UPSC Prelims 2027 | Sudarshan Gurjar",
+   "outlier": 0.84,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "rQYtgTvecDU",
+   "title": "🇮🇳 भारत का अपना ‘Sher’! 🦁🚀AK-203 — Made in India. 🔥#viral  #IndiaDefence #viralshorts  #IndianArmy",
+   "outlier": 0.06,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "a2xJ-wBpO5c",
+   "title": "How Can This Tiny Vehicle Pull a Giant Airplane? 🤯✈️",
+   "outlier": 0.95,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "pVrEYlgKkEA",
+   "title": "#igon #shorts #filtros",
+   "outlier": 5.77,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "WBzXhmhaDjY",
+   "title": "Can You Walk the WHOLE World? 🌍 #shorts #geography",
+   "outlier": 0.63,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "route",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "MpL9doveutk",
+   "title": "#europe #pakistanmap #map #geographythroughmaps #geography #geoportal #mapping #mapguide #history",
+   "outlier": 0.93,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "jr6XH8lARGc",
+   "title": "Why Is the World's Biggest Lake Called a Sea? #Shorts",
+   "outlier": 1.77,
+   "hit": 1,
+   "facets": {
+    "region": "russia_central_asia",
+    "scale": "region",
+    "fame": "known",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "x8NOL_QlRJk",
+   "title": "Reality of 26/11 terror attack || Facts, Allegations & the Political Debate #shorts #politics",
+   "outlier": 0.25,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "RvHeKrjZ4sg",
+   "title": "Quem levou o pequeno Hamood Habibi embora?",
+   "outlier": 2.32,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "VbTkUttqPdE",
+   "title": "The COUNCIL vs RESISTANCE EGOISTS FAILED 😭🙏 #roblox #robloxrant #rblx #relatable #shorts",
+   "outlier": 0.55,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "_fUl4wnB05c",
+   "title": "Countries That Want Independence #history #geography #shorts",
+   "outlier": 3.81,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "known",
+    "change": "claim",
+    "stakes": "powers",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "Rt_B1p_aquA",
+   "title": "Quantos dedos você levanta?",
+   "outlier": 1.37,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "LV001JoprfI",
+   "title": "Major Warning for 2027 from Mega US Investment Bank #JPMorgan #USA #shorts",
+   "outlier": 1.1,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "bF2Tvbj861s",
+   "title": "These COUNCILS have gone too far 😭🙏 #roblox #robloxrant #rblx #relatable #shorts",
+   "outlier": 2.18,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "0t6jmofSl7w",
+   "title": "Never Chew Gum With Braces! 😱🦷",
+   "outlier": 1.23,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "vozx7-15igU",
+   "title": "These Women Beat a Logging Company... With Hugs 🌲 #shorts",
+   "outlier": 0.81,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "KlwZyR-4zgM",
+   "title": "Hit by Two Atomic Bombs... and He Survived #shorts",
+   "outlier": 0.83,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "j_-1A3nX_Rc",
+   "title": "এমবাপ্পে আক্রমণ করলো।#map",
+   "outlier": 3.01,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "BauW3XSnCBs",
+   "title": "India's Longest Train Journey! 🇮🇳🔥 #Shorts",
+   "outlier": 1.78,
+   "hit": 0,
+   "facets": {
+    "region": "south_asia",
+    "scale": "country",
+    "fame": "famous",
+    "change": "route",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "vUAx1kM4roc",
+   "title": "He Finally Became A Father 😭 #shorts #roblox #robloxrant #rblx #relatable",
+   "outlier": 0.66,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "79tBMe11Rtc",
+   "title": "Toxic Trailer Honest Review Worst Movie !! 🤡😵‍💫",
+   "outlier": 0.8,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "cbBjRXs4SOQ",
+   "title": "Ranking de momentos Fred e Dafine",
+   "outlier": 0.41,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "OIqFPlr_lZE",
+   "title": "EP07-shape of Cuba🇨🇺 #shorts #cuba",
+   "outlier": 1.14,
+   "hit": 1,
+   "facets": {
+    "region": "americas",
+    "scale": "country",
+    "fame": "famous",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "mr2t5BpaBoI",
+   "title": "The Real Reason The White House Is Painted White 🏠 #shorts #history #usa #trending",
+   "outlier": 2.08,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "GDY8GJHqxNI",
+   "title": "World War 3 Hui Toh Kaun Se 3 Countries Safe Rahenge? 🌍😱 #shorts #shortsformoneygoals",
+   "outlier": 0.72,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "bDfbE0atGd8",
+   "title": "Someone Special wants to say hi! 👋",
+   "outlier": 0.41,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "2NELKCBAur4",
+   "title": "The Most Indulgent Food Capitals on Earth 🍕🌮🍜",
+   "outlier": 1.14,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "_87LUztyapc",
+   "title": "How Caste Reservation Works In India ??",
+   "outlier": 0.76,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "GeR8xfTcrzQ",
+   "title": "My fav countries",
+   "outlier": 0.92,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "ugsG9Dr4eio",
+   "title": "The 5 Safest Countries If Chaos Hits",
+   "outlier": 0.86,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "known",
+    "change": "rule",
+    "stakes": "world",
+    "era": "future",
+    "anglo": false
+   }
+  },
+  {
+   "id": "Fz_QEU9YBS8",
+   "title": "5 Countries That Could Vanish From the Map by 2050 🌊",
+   "outlier": 1.32,
+   "hit": 1,
+   "facets": {
+    "region": "oceans",
+    "scale": "world",
+    "fame": "known",
+    "change": "transform",
+    "stakes": "world",
+    "era": "future",
+    "anglo": false
+   }
+  },
+  {
+   "id": "9DkbgUrZL50",
+   "title": "If We Travel Walking From India To America ??🤔😱",
+   "outlier": 1.94,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "route",
+    "stakes": "local",
+    "era": "now",
+    "anglo": true
+   }
+  },
+  {
+   "id": "xg31F-nCIhY",
+   "title": "Saven Continent 😊💕| #geography#shorts #map #edit #ytshorts",
+   "outlier": 2.93,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "obu1WXSm0kk",
+   "title": "Why Is Chile So Long and Thin?",
+   "outlier": 1.7,
+   "hit": 1,
+   "facets": {
+    "region": "americas",
+    "scale": "country",
+    "fame": "famous",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "LBffnYx0TBc",
+   "title": "This guitar can be seen from space 🎸",
+   "outlier": 1.94,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "Oc0y2W7vgEU",
+   "title": "WATCH THIS! Before Joining Council Or Resistance 😭🙏 #roblox #robloxrant #rblx #relatable #shorts",
+   "outlier": 1.31,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "no1Ca1a0qnY",
+   "title": "🇵🇰 पाकिस्तान की असली टेंशन सिर्फ भारत नहीं… ये 2 चीज़ें भी है ! 😱🔥",
+   "outlier": 0.09,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "ONar4ug37qY",
+   "title": "RARE Events This SEPTEMBER 🤯 #roblox #robloxrant #rblx #relatable #shorts",
+   "outlier": 1.3,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "ezgG8Tps1xg",
+   "title": "First Of The Month 😭 #shorts #roblox #robloxrant #rblx #relatable",
+   "outlier": 6.64,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "28YZaFY5vvM",
+   "title": "The USA is Dying Out! #geography #maps #usa",
+   "outlier": 0.58,
+   "hit": 0,
+   "facets": {
+    "region": "americas",
+    "scale": "country",
+    "fame": "famous",
+    "change": "rule",
+    "stakes": "local",
+    "era": "future",
+    "anglo": true
+   }
+  },
+  {
+   "id": "J89He2Jjlyo",
+   "title": "30 June 2026",
+   "outlier": 1.66,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "JDy2bHbl1B0",
+   "title": "How Russia Became the Biggest Country on Earth 🌍",
+   "outlier": 1.19,
+   "hit": 1,
+   "facets": {
+    "region": "russia_central_asia",
+    "scale": "country",
+    "fame": "famous",
+    "change": "growth",
+    "stakes": "powers",
+    "era": "past",
+    "anglo": false
+   }
+  },
+  {
+   "id": "Ccq1eWv5uOg",
+   "title": "Durma cedo ou a lua te pega",
+   "outlier": 1.12,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "s7FBYwkgzoY",
+   "title": "Gujarat vs Maharashtra Economy Compared | GDP Growth 2004–2026 Explained",
+   "outlier": 7.49,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "I1CqTEMLP9o",
+   "title": "IShowSpeed & Kai Cenat Collab 😭 #shorts #roblox #robloxrant #rblx #relatable",
+   "outlier": 1.98,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "y-4PIDKQIIo",
+   "title": "EP-10 Michigan(US State🇺🇸)  #shorts #usa",
+   "outlier": 0.46,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "Pkp3VghrlAI",
+   "title": "#gta #デュオ #theothersideofmakebelieve #funny #helpmemakethismakesense",
+   "outlier": 0.89,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "7AfYtEmmoIs",
+   "title": "Como era depois de brincar",
+   "outlier": 0.25,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "hA1baMuP4Uo",
+   "title": "⁠Edit of the gang @vyroxfc27 @AdamAlsalihe @countryballplushenjoyer",
+   "outlier": 0.37,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "LxgV7Ra_ieU",
+   "title": "Which Country Is Closest to Space? (Not Where You Think) 🚀",
+   "outlier": 1,
+   "hit": 1,
+   "facets": {
+    "region": "americas",
+    "scale": "country",
+    "fame": "known",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "uQdL-zp2qe0",
+   "title": "Which Countries Get the Most Tourists? 🌍",
+   "outlier": 2.21,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "rule",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "x70S0fD-3Hk",
+   "title": "These Countries Could Build a Nuke in Months",
+   "outlier": 0.01,
+   "hit": 0,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "known",
+    "change": "control",
+    "stakes": "powers",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "f1goFuddhMk",
+   "title": "Master National Parks Mapping for UPSC Prelims 2027 | Sudarshan Gurjar",
+   "outlier": 0.5,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "W2PkEKV5XiQ",
+   "title": "भारत की वो जगह जो चीन की सीमा के बेहद करीब है! 😱🇮🇳",
+   "outlier": 0.22,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "o79RUhTSfwQ",
+   "title": "What can be made from the human body? @OGSmartFacts",
+   "outlier": 0.1,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "-lzoP_Q1-rc",
+   "title": "India And Pakistan Border Is Very Dangerous??",
+   "outlier": 0.05,
+   "hit": 1,
+   "facets": {
+    "region": "south_asia",
+    "scale": "region",
+    "fame": "famous",
+    "change": "claim",
+    "stakes": "powers",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "QY1_m2WSl9M",
+   "title": "One More Game Phonk 😭 #shorts #roblox #robloxrant #rbIx #relatable",
+   "outlier": 4.04,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "3_b08GU8LBs",
+   "title": "#europe #pakistanmap #geography #geographythroughmaps #map #mapguide #geoportal #mapping #mapper",
+   "outlier": 0.64,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "c2ZiuDD0JA0",
+   "title": "This Is Real Map Of China !! 🤯😱",
+   "outlier": 0.04,
+   "hit": 1,
+   "facets": {
+    "region": "east_asia",
+    "scale": "country",
+    "fame": "famous",
+    "change": "claim",
+    "stakes": "powers",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "chgh3Tq4_DU",
+   "title": "Hear the borders 🔊 What does a country's shape sound like? #data #geography #sound",
+   "outlier": 0.39,
+   "hit": 1,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "famous",
+    "change": "rule",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "vu9JVRRPU24",
+   "title": "Does ?? Karan Johar have Affair With Lakshya Lalwani !!",
+   "outlier": 0.83,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "Ar-EkS6u72o",
+   "title": "China’s Strangest Farms You Won’t Believe Exist! 😳🇨🇳",
+   "outlier": 0.81,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "Sq-8kajW9vk",
+   "title": "Which Indian state has the highest number of Vidhan Sabha seats??",
+   "outlier": 0.81,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "a5SIHMQ9XrQ",
+   "title": "We Can Play OFFLINE In Roblox! 😭🙏 #roblox #robloxrant #rblx #relatable #shorts",
+   "outlier": 0.82,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "NWgjcARFe4Q",
+   "title": "NEVER Mess With a Hyena 🐺! | @OGSmartFacts",
+   "outlier": 2.54,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "dnCAelHPRhY",
+   "title": "Indian States 🇮🇳 vs South African Provinces 🇿🇦 | Population & GDP Comparison 😱 #shorts #geogrphy",
+   "outlier": 0.59,
+   "hit": 0,
+   "facets": {
+    "region": "south_asia",
+    "scale": "continent",
+    "fame": "known",
+    "change": "overlay",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "CiQuM3fOrR0",
+   "title": "3 of the Strangest Things Ever Kept in Museums! 😳 | @OGSmartFacts",
+   "outlier": 0.17,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "B8gz32SrK4I",
+   "title": "The Middle East Just Opened Another Dangerous Front",
+   "outlier": 0.8,
+   "hit": 0,
+   "facets": {
+    "region": "middle_east",
+    "scale": "region",
+    "fame": "famous",
+    "change": "claim",
+    "stakes": "powers",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "ssLisG-SnfQ",
+   "title": "Countries That Look Like Objects 😳 | @OGSmartFacts",
+   "outlier": 3.67,
+   "hit": 0,
+   "facets": {
+    "region": "world",
+    "scale": "world",
+    "fame": "known",
+    "change": "oddity",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "U_Tu-C_WTfE",
+   "title": "Perde se assustar",
+   "outlier": 1.59,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "IuUrym7TecI",
+   "title": "Normal Things That Are BANNED in Prison! 😱🚫",
+   "outlier": 3.44,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "ML3rtLW_U3A",
+   "title": "YouTube Removed Dislike Button 😭 #shorts #roblox #robloxrant #rblx #relatable",
+   "outlier": 1.45,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "bgQR43ov3rA",
+   "title": "This is Scotland’s Orkney Islands #orkney #history #britain #scapaflow #geography",
+   "outlier": 0.69,
+   "hit": 1,
+   "facets": {
+    "region": "europe",
+    "scale": "local",
+    "fame": "known",
+    "change": "control",
+    "stakes": "powers",
+    "era": "past",
+    "anglo": true
+   }
+  },
+  {
+   "id": "sq02Xak0EgM",
+   "title": "ts took so long  #europe #pakistanmap #map #geographythroughmaps #geography #geoportal #mapping",
+   "outlier": 1.81,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "yYIpg4glyik",
+   "title": "The Ukraine War Is Entering a Dangerous New Phase",
+   "outlier": 2.41,
+   "hit": 0,
+   "facets": {
+    "region": "europe",
+    "scale": "region",
+    "fame": "famous",
+    "change": "claim",
+    "stakes": "powers",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "HLc2cuaTKqY",
+   "title": "This Guy Is Doxxing His Friend 😭 #shorts #roblox #robloxrant #rblx #relatable",
+   "outlier": 0.97,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "-89qub6qKc8",
+   "title": "Did Balochistan really become Independent ?🤔🗺️⚔️",
+   "outlier": 0.28,
+   "hit": 0,
+   "facets": {
+    "region": "south_asia",
+    "scale": "region",
+    "fame": "known",
+    "change": "claim",
+    "stakes": "powers",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "Q3qK_6EC6g8",
+   "title": "The Secret Behind Tesla’s Flying Roadster🤯🚀",
+   "outlier": 4.16,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "FvjH6UdKnM8",
+   "title": "The Colors in every Country's Flag - Part 2 #countryballs",
+   "outlier": 2.55,
+   "hit": 1,
+   "skipped": true
+  },
+  {
+   "id": "eBL6tDS5ftA",
+   "title": "Quem é a criança do mau?",
+   "outlier": 7.82,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "IOVe8B_g9V8",
+   "title": "How the Internet Travels Under the Ocean 🌊🌐",
+   "outlier": 0.37,
+   "hit": 1,
+   "facets": {
+    "region": "oceans",
+    "scale": "world",
+    "fame": "known",
+    "change": "route",
+    "stakes": "world",
+    "era": "now",
+    "anglo": false
+   }
+  },
+  {
+   "id": "SLajXRystM0",
+   "title": "Why Doesn't Putin Swing His Right Arm? 🤯",
+   "outlier": 0.45,
+   "hit": 0,
+   "skipped": true
+  },
+  {
+   "id": "rxdMAWSDIhU",
+   "title": "The 8 Most Valuable Currencies on Earth 🌍",
+   "outlier": 2.57,
+   "hit": 1,
+   "skipped": true
+  }
+ ]
+}

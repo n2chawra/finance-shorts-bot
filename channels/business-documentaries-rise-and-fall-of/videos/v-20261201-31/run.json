@@ -1,0 +1,299 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-01T00:44:59.246752+00:00",
+    "finishedAt": "2026-12-01T00:44:59.246752+00:00",
+    "notes": [
+      "demand.views 76,000 is under 100,000: pick a reference video that shows real demand"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-01T00:45:07.525773+00:00",
+    "finishedAt": "2026-12-01T00:45:07.525773+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-01T00:49:39.147398+00:00",
+    "finishedAt": "2026-12-01T00:49:39.147398+00:00",
+    "notes": [
+      "beat 'sides'.params.place[0] contains a typed number; use a placeholder: \"Toshiba's HD DVD player against Sony's PlayStation 3\"",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the title 'HD DVD vs Blu-ray: One Hollywood Studio Decided the Disc Under Your TV' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-01T00:49:44.930958+00:00",
+    "finishedAt": "2026-12-01T00:49:44.930958+00:00",
+    "notes": [
+      "beat 'switch'.params.moments[0].what contains a typed number; use a placeholder: 'a date slams: Jan 4, 2008'",
+      "note: the title 'HD DVD vs Blu-ray: One Hollywood Studio Decided the Disc Under Your TV' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-01T00:49:47.860098+00:00",
+    "finishedAt": "2026-12-01T00:49:47.860098+00:00",
+    "notes": [
+      "doc video: the video uses 2 device kinds (headline, split); use at least 3 of document, headline, chart, timeline, split, map, polaroids, products, listing, ticker, sink, donut, montage, depth: photos, count-ups and the poster alone read as a slideshow",
+      "note: the title 'HD DVD vs Blu-ray: One Hollywood Studio Decided the Disc Under Your TV' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-01T00:50:07.661670+00:00",
+    "finishedAt": "2026-12-01T00:50:07.661670+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+      "note: the title 'HD DVD vs Blu-ray: One Hollywood Studio Decided the Disc Under Your TV' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-01T00:50:11.863684+00:00",
+    "finishedAt": "2026-12-01T00:50:11.863684+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+      "note: the title 'HD DVD vs Blu-ray: One Hollywood Studio Decided the Disc Under Your TV' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-01T00:50:20.278387+00:00",
+    "finishedAt": "2026-12-01T00:50:20.278387+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+      "note: the title 'HD DVD vs Blu-ray: One Hollywood Studio Decided the Disc Under Your TV' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-01T00:51:21.863374+00:00",
+    "finishedAt": "2026-12-01T00:51:21.863374+00:00",
+    "notes": [
+      "Framing (verify item 3): the title 'One Hollywood Studio Decided the Disc Under Your TV', the description 'the one announcement that ended the format war', the hook 'A Hollywood studio decided who won' and the ending 'a studio's choice put it there' say Warner alone decided the war. The source (InternetNews/Reuters, 19 Feb 2008) says 'the tide turned' after Warner's defection, and Wal-Mart, Best Buy and Netflix followed. Say Warner tipped it (e.g. 'tipped the war', 'one studio's switch turned it') in the title, description, hook and ending.",
+      "Beat 'quit': 'Walmart chose Blu-ray too. Weeks later, Toshiba gave up' places Toshiba's exit weeks after Walmart. Wal-Mart announced on 15 Feb 2008 and Toshiba quit on 19 Feb 2008, four days later (CNN Money, Engadget, InternetNews). It was about six weeks after Warner. Fix: 'Days later' or 'Six weeks after Warner's switch'.",
+      "Beat 'prize': the source calls fact5 the '$24 billion home DVD market'; the line says 'home video market'. Say 'home DVD market' to match the source exactly."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-01T00:51:41.834317+00:00",
+    "finishedAt": "2026-12-01T00:51:41.834317+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-01T00:51:42.644058+00:00",
+    "finishedAt": "2026-12-01T00:51:42.644058+00:00",
+    "notes": [
+      "beat 'ending': params.overlays[0].out 'choice' is not one of this beat's events (name the word in `events` first)",
+      "note: the title 'HD DVD vs Blu-ray: One Hollywood Studio Tipped the Disc Under Your TV' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-01T00:51:49.593505+00:00",
+    "finishedAt": "2026-12-01T00:51:49.593505+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+      "note: the title 'HD DVD vs Blu-ray: One Hollywood Studio Tipped the Disc Under Your TV' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-01T00:52:07.904035+00:00",
+    "finishedAt": "2026-12-01T00:52:07.904035+00:00",
+    "notes": [
+      "Re-review after fixes: all 5 facts confirmed on InternetNews/Reuters 19 Feb 2008 (1M players and recorders, ~700K PC drives, 93% NPD the following week, 81% week ending 10 Feb, $24B home DVD market). The 93% week ending 12 Jan was confirmed by search (High-Def Digest, TechSpot). The Warner date 4 Jan 2008 was confirmed by Engadget and eWeek; Wal-Mart 15 Feb and Toshiba 19 Feb by CNN Money and Engadget. The title, description, hook and ending now say Warner tipped the war, 'Days later' and 'home DVD market' are fixed, the disclaimer is present, and there is no advice or tone issue."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-01T00:51:54.470042+00:00",
+    "finishedAt": "2026-12-01T00:52:45.384768+00:00",
+    "notes": [
+      "fingerprint: 6e2aebffbd401832.e3b0c44298fc1c14",
+      "text 'VS' at 8.7 s is 6.3 px, below the 44 px minimum",
+      "text 'a Blu-ray player' at 39.0 s is 41.2 px, below the 44 px minimum",
+      "text \"Warner's pick\" at 39.0 s runs outside the frame",
+      "3.6 s with nothing new on screen in beat 'sides' (at most 3.0 s): add an action on the phrase being said there",
+      "4 of 10 stills are mostly empty background (at 5 s, 25 s, 40 s, 41 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: the first figure appears at 25.9 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video Xj6Ua-We71M is one: {\"id\": \"Xj6Ua-We71M\", \"views\": 7629102, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-01T00:53:11.180666+00:00",
+    "finishedAt": "2026-12-01T00:53:11.180666+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+      "note: the title 'HD DVD vs Blu-ray: One Hollywood Studio Tipped the Disc Under Your TV' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-01T00:53:14.009554+00:00",
+    "finishedAt": "2026-12-01T00:53:30.857368+00:00",
+    "notes": [
+      "fingerprint: 9809a83fe14f5d33.e3b0c44298fc1c14",
+      "4 of 10 stills are mostly empty background (at 5 s, 30 s, 40 s, 41 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: the first figure appears at 25.9 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video Xj6Ua-We71M is one: {\"id\": \"Xj6Ua-We71M\", \"views\": 7629102, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-01T00:55:09.082799+00:00",
+    "finishedAt": "2026-12-01T00:55:09.082799+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+      "note: the title 'HD DVD vs Blu-ray: One Hollywood Studio Tipped the Disc Under Your TV' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T00:55:11.616098+00:00",
+    "finishedAt": "2026-12-01T00:55:33.745012+00:00",
+    "notes": [
+      "fingerprint: 3fe6c7532d5e24be.e3b0c44298fc1c14",
+      "41 s, ember/dossier (preview only)",
+      "note: the first figure appears at 25.9 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video Xj6Ua-We71M is one: {\"id\": \"Xj6Ua-We71M\", \"views\": 7629102, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-01T00:55:44.870101+00:00",
+    "finishedAt": "2026-12-01T00:56:01.513769+00:00",
+    "notes": [
+      "fingerprint: 8a71e5b55cdf4898.e3b0c44298fc1c14",
+      "text 'The pick' at 39.0 s runs outside the frame",
+      "note: the first figure appears at 25.9 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video Xj6Ua-We71M is one: {\"id\": \"Xj6Ua-We71M\", \"views\": 7629102, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T00:56:07.846452+00:00",
+    "finishedAt": "2026-12-01T00:56:24.342305+00:00",
+    "notes": [
+      "fingerprint: daf719fd6b7b4307.e3b0c44298fc1c14",
+      "41 s, ember/dossier (preview only)",
+      "note: the first figure appears at 25.9 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video Xj6Ua-We71M is one: {\"id\": \"Xj6Ua-We71M\", \"views\": 7629102, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-01T00:57:55.121228+00:00",
+    "finishedAt": "2026-12-01T00:57:55.121228+00:00",
+    "notes": [
+      "[script] 31.0-34.5s (beat quit): 'Walmart chose Blu-ray too' plays over Toshiba's Kawasaki HQ with only a white 'Walmart / Blu-ray only' text label: a text chip standing in for a real thing (check 6), picture not matching the line (check 11) and no Walmart mark (lesson 9). The HQ photo itself reads as a generic shopping-mall block (Arc'teryx, JINS, Diesel shopfronts, no Toshiba sign visible), so the viewer can't tell it is Toshiba either. Give 'Walmart' its own picture (a Walmart store/sign from Commons) and use a Toshiba picture with the Toshiba logo for 'Toshiba gave up'.",
+      "[scene] 4.5s (hook->sides cut, frame 135): the whole frame is plain dark background, no picture at all, right in the 4-6 s window where lesson 1 says this channel loses most viewers. The Hollywood sign layer has gone and the sides split hasn't arrived (split leftAt/rightAt on 'toshiba's'); doc kit transition or split entry leaves an empty frame. Make the split's photos present from the beat's first frame (or keep the hook picture until they land).",
+      "[script] 27.0-30.0s (beat payoff): the 93% poster sits on an unrelated Blender 'Cosmos Laundromat' Blu-ray photo whose printed cursive 'mos laundromat' runs into the '%' and the subline; text over text (check 1). Use a plain Blu-ray case/player photo behind the poster.",
+      "[script] 13.5-15.0s (beat prize): the arrow label 'THE DVD' is tiny red text on busy shelves, unreadable on a phone (check 3); drop the arrow label or use a stamp/label overlay instead."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-01T00:59:20.282303+00:00",
+    "finishedAt": "2026-12-01T00:59:20.282303+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+      "note: the title 'HD DVD vs Blu-ray: One Hollywood Studio Tipped the Disc Under Your TV' is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-01T00:59:22.815248+00:00",
+    "finishedAt": "2026-12-01T00:59:53.431485+00:00",
+    "notes": [
+      "fingerprint: dd7476057fe1ee5d.e3b0c44298fc1c14",
+      "3.6 s with nothing new on screen in beat 'sides' (at most 3.0 s): add an action on the phrase being said there",
+      "note: the first figure appears at 25.9 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video Xj6Ua-We71M is one: {\"id\": \"Xj6Ua-We71M\", \"views\": 7629102, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:00:01.227131+00:00",
+    "finishedAt": "2026-12-01T01:00:17.197037+00:00",
+    "notes": [
+      "fingerprint: 91cfdffdcfb25cb7.e3b0c44298fc1c14",
+      "41 s, ember/dossier (preview only)",
+      "note: the first figure appears at 25.9 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video Xj6Ua-We71M is one: {\"id\": \"Xj6Ua-We71M\", \"views\": 7629102, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-01T01:01:18.339595+00:00",
+    "finishedAt": "2026-12-01T01:01:18.339595+00:00",
+    "notes": [
+      "[script] 31.5-33.0s (beat quit): the new BLU-RAY ONLY stamp sits at the caption line (about y 1050-1350 of 1920), so the captions 'WALMART CHOSE' and 'DAYS LATER' are printed straight on top of its big outlined letters; text over text, both hard to read (check 1). Move the stamp up into the sky above the Walmart sign (pos about [0.5, 0.14]) or give it an out before the captions move on.",
+      "[script] 33.4-34.5s (beat quit): the Toshiba logo sticker doesn't show in any still. At 34.5s the frame is Tokyo at night with the InternetNews card and no Toshiba mark, so if the sticker drops in at 'Toshiba' the card at 'gave' (0.3s later) covers it. Place the sticker clear of the card (the top band) so Toshiba's mark stays on screen (lesson 9)."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-01T01:01:38.630213+00:00",
+    "finishedAt": "2026-12-01T01:01:55.522709+00:00",
+    "notes": [
+      "fingerprint: 5811cda2da6da7a0.e3b0c44298fc1c14",
+      "41 s, ember/dossier (preview only)",
+      "note: the first figure appears at 25.9 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video Xj6Ua-We71M is one: {\"id\": \"Xj6Ua-We71M\", \"views\": 7629102, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-01T01:02:39.916701+00:00",
+    "finishedAt": "2026-12-01T01:02:39.916701+00:00",
+    "notes": [
+      "[script] 4.5s (frame 135, start of beat sides): the whole frame is plain dark background again, as in round 1. The split has leftAt and rightAt both on 'toshiba's', which fires at speech start, a few frames into the beat, so neither side is drawn until then. Set both to 'start' (event frame 0, present in the timeline's events) so both photos are on screen from the beat's first frame."
+    ]
+  }
+]

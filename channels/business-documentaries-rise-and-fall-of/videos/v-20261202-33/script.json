@@ -1,0 +1,800 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 44817,
+ "story": "rise_fall_short",
+ "shape": "timeline",
+ "currency": "USD",
+ "style": {
+  "palette": "forest",
+  "genre": "ledger",
+  "key": "C",
+  "bpm": 78
+ },
+ "arms": {
+  "length": "30-55",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "conflict",
+ "cta": "Bonus or bargain: did Sega overpay for Angry Birds? Comment",
+ "feed_id": "2026-11-22-angry-birds-rovio",
+ "facts": [
+  {
+   "label": "Rovio's valuation when it went public in 2017, about",
+   "value": 1,
+   "unit": "money_billion",
+   "currency": "USD",
+   "as_of": "2017-09-29",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2023/04/17/sega-to-acquire-angry-birds-maker-rovio-for-775m",
+   "fixed": true
+  },
+  {
+   "label": "Sega's all-cash price for Rovio",
+   "value": 706,
+   "unit": "money_million",
+   "currency": "EUR",
+   "as_of": "2023-04-17",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2023/04/17/sega-to-acquire-angry-birds-maker-rovio-for-775m",
+   "fixed": true
+  },
+  {
+   "label": "Sega's price for Rovio in dollars",
+   "value": 775,
+   "unit": "money_million",
+   "currency": "USD",
+   "as_of": "2023-04-17",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2023/04/17/sega-to-acquire-angry-birds-maker-rovio-for-775m",
+   "fixed": true
+  },
+  {
+   "label": "Premium on Rovio's closing price of 19 January 2023",
+   "value": 63.1,
+   "unit": "percent",
+   "as_of": "2023-04-17",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2023/04/17/sega-to-acquire-angry-birds-maker-rovio-for-775m",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.0,
+  "words": "Why *overpay*?",
+  "angle": "reveal"
+ },
+ "narrator": "am_fenrir",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "Sega paid extra for Angry Birds.",
+   "events": {
+    "sega": {
+     "word": "Sega"
+    },
+    "extra": {
+     "word": "extra"
+    },
+    "angry": {
+     "word": "Angry"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "angry",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "an arcade with Angry Birds machines"
+    ],
+    "things": [
+     "Angry Birds arcade machines",
+     "logo"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "extra",
+      "size": "close"
+     },
+     {
+      "at": "angry",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sega",
+      "what": "a label: Sega"
+     },
+     {
+      "at": "extra",
+      "what": "the arcade pushes to the machines"
+     },
+     {
+      "at": "angry",
+      "what": "the Angry Birds logo drops in"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-rec-rcholis-gran-plaza-mazatl-n-8-de-julio-de-20-751f8b37.jpg",
+      "focus": [
+       0.5,
+       0.4
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc"
+     },
+     {
+      "kind": "logo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-angry-birds-logo-814ad211.png",
+      "aspect": 5.69,
+      "pos": [
+       0.5,
+       0.2
+      ],
+      "size": 0.7,
+      "at": "angry"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Sega",
+      "sub": "over the share price",
+      "at": "sega",
+      "out": "angry"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "rovio",
+   "role": "promise",
+   "say": "{fact4} over its January share price, for Rovio, the Finnish company behind that red bird. So why did its shares need a bonus that big?",
+   "events": {
+    "share": {
+     "word": "share"
+    },
+    "rovio": {
+     "word": "Rovio"
+    },
+    "red": {
+     "word": "red"
+    },
+    "shares": {
+     "word": "shares"
+    },
+    "bonus": {
+     "word": "bonus"
+    }
+   },
+   "params": {
+    "place": [
+     "a toy shop with a giant red Angry Bird"
+    ],
+    "things": [
+     "red bird costume",
+     "toy shelves"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "rovio",
+      "size": "medium"
+     },
+     {
+      "at": "red",
+      "size": "close"
+     },
+     {
+      "at": "bonus",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "share",
+      "what": "an arrow to the red bird"
+     },
+     {
+      "at": "rovio",
+      "what": "a lower third: Rovio"
+     },
+     {
+      "at": "red",
+      "what": "the photo pushes to the bird"
+     },
+     {
+      "at": "shares",
+      "what": "the lower third clears"
+     },
+     {
+      "at": "bonus",
+      "what": "a stamp: BONUS?"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-comic-con-brussels-2016-angry-birds-26675226465-0c2490c4.jpg",
+      "focus": [
+       0.5,
+       0.45
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "arrow",
+      "from": [
+       0.2,
+       0.15
+      ],
+      "to": [
+       0.45,
+       0.3
+      ],
+      "label": "Red",
+      "at": "share",
+      "out": "rovio"
+     },
+     {
+      "kind": "lowerThird",
+      "name": "Rovio",
+      "role": "game company, Finland",
+      "at": "rovio",
+      "out": "shares"
+     },
+     {
+      "kind": "stamp",
+      "text": "Bonus?",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.25
+      ],
+      "tilt": -6,
+      "at": "bonus"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "parks",
+   "role": "build",
+   "say": "Angry Birds grew far past phones, into theme parks and playgrounds.",
+   "events": {
+    "grew": {
+     "word": "grew"
+    },
+    "phones": {
+     "word": "phones"
+    },
+    "parks": {
+     "word": "parks"
+    },
+    "playgrounds": {
+     "word": "playgrounds"
+    }
+   },
+   "params": {
+    "place": [
+     "the Angry Birds game",
+     "Angry Birds Land at Särkänniemi",
+     "a playground in Rovaniemi"
+    ],
+    "things": [
+     "the game",
+     "theme park",
+     "playground"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "parks",
+      "size": "medium"
+     },
+     {
+      "at": "playgrounds",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "grew",
+      "what": "the game pushes in"
+     },
+     {
+      "at": "parks",
+      "what": "the theme park punches in"
+     },
+     {
+      "at": "playgrounds",
+      "what": "the playground punches in"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "montage",
+      "mode": "punch",
+      "grade": "doc",
+      "items": [
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-angry-birds-gameplay-050cfde4.png",
+        "focus": [
+         0.5,
+         0.5
+        ]
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-angry-birds-land-s-rk-nniemi-14-2af8a056.jpg",
+        "focus": [
+         0.45,
+         0.45
+        ],
+        "at": "parks"
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-angry-birds-playground-rovaniemi-3979166f.jpg",
+        "focus": [
+         0.5,
+         0.6
+        ],
+        "at": "playgrounds"
+       }
+      ]
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "listing",
+   "role": "build",
+   "say": "In two thousand seventeen, Rovio went public in Helsinki, worth about {fact1}.",
+   "events": {
+    "rovio": {
+     "word": "Rovio"
+    },
+    "public": {
+     "word": "public"
+    },
+    "helsinki": {
+     "word": "Helsinki"
+    },
+    "worth": {
+     "word": "worth"
+    }
+   },
+   "params": {
+    "place": [
+     "the Helsinki stock exchange building"
+    ],
+    "things": [
+     "exchange building",
+     "listing value"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "helsinki",
+      "size": "medium"
+     },
+     {
+      "at": "worth",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "public",
+      "what": "the date slams in"
+     },
+     {
+      "at": "helsinki",
+      "what": "a place label: Helsinki"
+     },
+     {
+      "at": "worth",
+      "what": "the value counts up"
+     }
+    ],
+    "fig": {
+     "listed": "{fact1}"
+    },
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-helsingin-p-rssin-rakennus-25d84e03.jpg",
+      "focus": [
+       0.4,
+       0.45
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "cold"
+     },
+     {
+      "kind": "count",
+      "figure": "listed",
+      "eyebrow": "Rovio at listing",
+      "unit": "about",
+      "countAt": "worth",
+      "countLen": 30,
+      "tone": "gold",
+      "at": "worth"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "date",
+      "date": "2017-09-29",
+      "sub": "Rovio lists",
+      "pos": "top",
+      "at": "public",
+      "out": "helsinki"
+     },
+     {
+      "kind": "label",
+      "text": "Helsinki",
+      "sub": "the stock exchange",
+      "at": "helsinki",
+      "out": "worth"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "deal",
+   "role": "turn",
+   "say": "Then, in April two thousand twenty-three, Sega agreed to buy all of Rovio, in cash.",
+   "events": {
+    "april": {
+     "word": "April"
+    },
+    "sega": {
+     "word": "Sega"
+    },
+    "rovio": {
+     "word": "Rovio"
+    },
+    "cash": {
+     "word": "cash"
+    },
+    "then": {
+     "word": "Then"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "paper",
+     "at": "sega",
+     "gain": 0.35
+    },
+    {
+     "kind": "scribble",
+     "at": "cash",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "Rovio's home in Keilaniemi, Espoo",
+     "Sega's console",
+     "the deal report"
+    ],
+    "things": [
+     "Espoo waterfront",
+     "Sega console",
+     "report page"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "sega",
+      "size": "medium"
+     },
+     {
+      "at": "cash",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "then",
+      "what": "split: Rovio's Espoo side"
+     },
+     {
+      "at": "april",
+      "what": "the Sega side"
+     },
+     {
+      "at": "rovio",
+      "what": "the report page drops in"
+     },
+     {
+      "at": "cash",
+      "what": "the highlighter swipes all-cash"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "split",
+      "left": {
+       "name": "Rovio",
+       "src": "media/business-documentaries-rise-and-fall-of/commons-photo-keilaniemi-ranta-espoo-191021-43506483.png",
+       "fit": "cover"
+      },
+      "right": {
+       "name": "Sega",
+       "src": "media/business-documentaries-rise-and-fall-of/commons-photo-sega-mega-drive-jp-mk1-console-set-48eaccae.jpg",
+       "fit": "cover"
+      },
+      "leftAt": "then",
+      "rightAt": "april",
+      "out": "rovio"
+     },
+     {
+      "kind": "document",
+      "header": {
+       "form": "Report",
+       "company": "TechCrunch",
+       "title": "Sega and Rovio"
+      },
+      "lines": [
+       "Sega has agreed to acquire Rovio,",
+       "the maker of Angry Birds,",
+       "in an all-cash deal."
+      ],
+      "hi": 2,
+      "phrase": "all-cash deal",
+      "markAt": "cash",
+      "pushAt": "rovio",
+      "source": {
+       "form": "REPORT",
+       "text": "TechCrunch",
+       "date": "2023-04-17"
+      },
+      "tilt": -2,
+      "at": "rovio"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "The price: {fact2}, about {fact3}. Even with that bonus, it was less than the {fact1} Rovio was worth when it went public.",
+   "events": {
+    "price": {
+     "word": "price"
+    },
+    "bonus": {
+     "word": "bonus"
+    },
+    "less": {
+     "word": "less"
+    },
+    "public": {
+     "word": "public"
+    },
+    "about": {
+     "word": "about"
+    },
+    "even": {
+     "word": "Even"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "price",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "Sega's tower in Tokyo"
+    ],
+    "things": [
+     "glass tower",
+     "poster figure"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "price",
+      "size": "close"
+     },
+     {
+      "at": "even",
+      "size": "medium"
+     },
+     {
+      "at": "public",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "price",
+      "what": "the poster's figure lands"
+     },
+     {
+      "at": "about",
+      "what": "the photo pushes in"
+     },
+     {
+      "at": "even",
+      "what": "the subline settles"
+     },
+     {
+      "at": "less",
+      "what": "the photo keeps pushing"
+     }
+    ],
+    "fig": {
+     "price": "{fact3}"
+    },
+    "layers": [
+     {
+      "kind": "poster",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-osaki-garden-tower-7c27345b.jpg",
+      "focus": [
+       0.5,
+       0.4
+      ],
+      "title": "Sega paid about",
+      "figure": "price",
+      "sub": "less than {fact1} at listing",
+      "on": "price"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "say": "Bonus or bargain? Next time you pull back that slingshot, those birds belong to Sega.",
+   "events": {
+    "bargain": {
+     "word": "bargain"
+    },
+    "slingshot": {
+     "word": "slingshot"
+    },
+    "birds": {
+     "word": "birds"
+    },
+    "sega": {
+     "word": "Sega"
+    }
+   },
+   "params": {
+    "place": [
+     "a wooden slingshot on a white table"
+    ],
+    "things": [
+     "slingshot",
+     "pebbles"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "slingshot",
+      "size": "close"
+     },
+     {
+      "at": "sega",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bargain",
+      "what": "a label: bonus or bargain?"
+     },
+     {
+      "at": "slingshot",
+      "what": "an arrow to the slingshot"
+     },
+     {
+      "at": "sega",
+      "what": "a label: Sega's birds"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-slingshot-dsc00532-dd52a25d.jpg",
+      "focus": [
+       0.45,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Bonus or bargain?",
+      "at": "bargain",
+      "out": "slingshot"
+     },
+     {
+      "kind": "arrow",
+      "from": [
+       0.7,
+       0.15
+      ],
+      "to": [
+       0.5,
+       0.35
+      ],
+      "label": "Slingshot",
+      "at": "slingshot",
+      "out": "sega"
+     },
+     {
+      "kind": "label",
+      "text": "Now Sega's",
+      "at": "sega"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  }
+ ]
+}

@@ -38,7 +38,7 @@
       "id": "tech-long-walk-the-object",
       "kind": "craft",
       "title": "Build each long video as a walk through one object, a viewer question opening every chapter",
-      "detail": "Our only breakout, the Crossrail Short (v-20261122-21, 1,362 views vs 284 for our next best; its stayed-to-watch is not in yet), walks one machine front to back: wheel, chamber, conveyor, erector, rams, each beat opened by the question a viewer would ask ('How?', 'Why doesn't the ground cave in?', 'Where does it go?'). Studio: order long chapters along the object's physical path (front to back, outside in, top down), open each chapter on that question in the viewer's voice, and put the causal step (the profile's 'never skip it') in its own chapter. Worked if the first long video's retention curve has no chapter-boundary cliff deeper than 10 points (stats.yml drop points).",
+      "detail": "Our only breakout, the Crossrail Short (v-20261122-21, 1,362 views vs 284 for our next best; its stayed-to-watch is not in yet), walks one machine front to back: wheel, chamber, conveyor, erector, rams, each beat opened by the question a viewer would ask ('How?', 'Why doesn't the ground cave in?', 'Where does it go?'). Studio: order long chapters along the object's physical path (front to back, outside in, top down), open each chapter on that question in the viewer's voice, and put the causal step (the profile's 'never skip it') in its own chapter. Worked if the first long video's retention curve has no chapter-boundary cliff deeper than 10 points (stats.yml drop points). Evidence 2026-11-30 (competitors): Jared Owen's last 16 long videos (9-19 min, 537K-8.6M views, e.g. 'How does a Spacesuit work? (NASA)' 7.3M, 'How does a 3D Printer work? (A1 by Bambu Lab)' 4.3M) are each one 3D model toured top to bottom with the camera moving through it; Branch Education's do the same with one product (GPU 7.9M, CPU 3.3M).",
       "where": "script",
       "route": "adopt",
       "priority": "high",
@@ -189,7 +189,8 @@
       "route": "adopt",
       "priority": "normal",
       "found": "2026-11-27",
-      "status": "open"
+      "status": "done",
+      "doneNote": "2026-12-05 improver: Same fix as Disaster Desk's 2026-12-05-fact-check-wrong-feed: a long plan's facts are traced to the long feed first. (ffbd150)"
     },
     {
       "id": "tech-long-3d-label-first-frame",
@@ -211,6 +212,94 @@
       "route": "adopt",
       "priority": "normal",
       "found": "2026-11-27",
+      "status": "open"
+    },
+    {
+      "id": "tech-long-scale-in-title",
+      "kind": "idea",
+      "title": "Long title on one impossible scale of the object ('a 3-nanometre gap', '2 TB in a fingernail')",
+      "detail": "Branch Education's two newest short-length long videos put one striking scale in the title and are its fastest: 'How do microSD Cards Store 2 TB in such a TINY space?' (6:07, 1.6M in 3 months) and 'The 3-Nanometer Air Gap Inside Every Hard Drive' (5:18, 344K in 3 weeks), against 538K-925K for its 27-34 min videos of the same months. Test on long videos only: half the long titles name one sourced scale of the object (a fact from the topic's facts, so the figure is sourced, never typed), half keep the question title. Judge on long-video CTR and average view percentage after 4 a side. Conflicts with tech-long-title-question's 'no figure' only inside the test. More evidence 3 Dec: YouTube's 'this month' search for touchscreens, noise-cancelling headphones, hard drives, SSDs and photonic chips returns 13-20 long explainers each, nearly all titled 'How X Works (Explained Simply)' and under 500 views; the ones that broke out name one strange specific or a catch ('Chips Made of Light Are 100x Faster... But There's a Catch', 239K in 6 days; 'The 3-Nanometer Air Gap Inside Every Hard Drive', 348K in 3 weeks).",
+      "where": "thumbnail",
+      "route": "experiment",
+      "priority": "normal",
+      "found": "2026-11-30",
+      "status": "open"
+    },
+    {
+      "id": "tech-long-named-model-title",
+      "kind": "idea",
+      "title": "Name the one real model the video tours, in brackets ('How does a 3D printer work? (A1 by Bambu Lab)')",
+      "detail": "Jared Owen titles almost every long video 'How does X work? (<the real one>)': '(NASA)' spacesuit 7.3M, '(A1 by Bambu Lab)' 4.3M, '(Krispy Kreme)' 2.7M, '(Hubble and Webb)' 4.5M. The bracket promises a specific, real object, not a generic one, which fits our true-stories rule. Studio: when the video walks through one named machine (ASML NXE, Crossrail TBM, Cherry MX), add it in brackets at the end of the title if it fits 40-65 characters. Route as a long-video title experiment; judge on CTR after 4 a side.",
+      "where": "thumbnail",
+      "route": "experiment",
+      "priority": "low",
+      "found": "2026-11-30",
+      "status": "open"
+    },
+    {
+      "id": "tech-long-3d-below-floor",
+      "kind": "bug",
+      "title": "3D long beats: anything below y = 0 is hidden by the stage's reflective floor",
+      "detail": "L-20261201-21 (electron microscope): the Lens, Sample and Vacuum places put parts below y = 0 (the focus point, a detector, a crate), and the stills showed them black or missing until those places used floor={false} with their own floor plane at the grid height. Improver: make Shot/Stage3D warn when a place's anchors or things sit below the floor, or take a floor height.",
+      "where": "scene",
+      "route": "adopt",
+      "priority": "normal",
+      "found": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "tech-long-badge-vs-sign",
+      "kind": "bug",
+      "title": "The honesty badge top left covers chapter signs",
+      "detail": "L-20261201-21 QA round 1: the ILLUSTRATION badge sat on 'THE VACUUM' and 'MAGNETIC LENSES'. Moving the badge top right fixed it. Improver: move the per-video HonestTag in the 3D kits to the top right by default.",
+      "where": "scene",
+      "route": "adopt",
+      "priority": "normal",
+      "found": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "tech-long-qa-limit-microscope",
+      "kind": "craft",
+      "title": "L-20261201-21 failed at the two-QA-round limit on four scene notes",
+      "detail": "The electron-microscope long video (430 s, 59 directed 3D beats, fact review passed) failed QA twice. Five of nine round-1 notes were fixed. Still open: c_team (Cornell sign hidden under the tease5 sign, team heads seen from behind), c_2021 (year plaque out of frame, old record image missing), s_1938 (SIEMENS on the crate not in shot, factory hall empty), s_50pm (the figure tag is see-through and the bracket is a hairline). The plan, script and all beat code are on main (remotion/src/videos/L-20261201-21) and can be resumed. Lesson for Studio: the dated-plaque and named-place beats (years, companies, universities) need their mark framed in the beat's own shot and checked in the stills before the first QA round. Resumed at the owner's request on 1 Dec: QA passed on round 3 and the video shipped.",
+      "where": "script",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-01",
+      "status": "done"
+    },
+    {
+      "id": "tech-long-hook-open-loop",
+      "kind": "craft",
+      "title": "Long hooks keep one question open for 30 s, and never announce the route",
+      "detail": "All four of our long hooks close or flatten their question by the second line, then announce the plan: electron microscope (L-20261201-21) 'no light microscope can show you one atom' -> line 2 shows the atoms ('This is what it takes instead') -> line 3 'Today we follow one electron'; ChatGPT (L-20261127-21) and ASML (L-20261124-21) open on a statement of fact and line 3 is 'Here is the whole trip' / 'Follow the light through it'. The owner rated the microscope hook 5/10, 'not creating curiosity for a regular viewer' (note of 2 Dec). YouTube Studio's Intro moment is the share still watching at 30 s, and the hook guides agree on one rule: an open loop (a question, contradiction or wrong belief) that is paid off later, no 'today we...' lines. Studio, from the next long video: line 1 = the viewer's own object on screen plus the contradiction ('Your phone's glass is made of atoms. No microscope with a lens can see one. Yet here is one.'); line 2 raises the stakes or names the wrong guess, and does NOT explain; line 3 promises the one reveal saved for ~70% ('and the trick that finally worked was to stop using light'); the route map comes after 20 s as a picture, never as 'today we follow / here is the whole trip'. Known it worked: the owner's next hook rating above 5/10, and the long video's 30-s intro retention above the microscope's once both have 100+ views.",
+      "where": "script",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-03",
+      "status": "open"
+    },
+    {
+      "id": "tech-long-hook-misconception",
+      "kind": "idea",
+      "title": "Open half the long videos on the belief most viewers hold, then break it",
+      "detail": "Veritasium's opening is credited to Derek Muller's PhD finding that clear explanations alone barely move understanding, while starting from the common misconception does (secondhand summaries; his thesis is the primary source). In our lane the breakout titles carry the same turn ('...But There's a Catch'; 'why a sausage works but your glove doesn't'). Test on long videos: half open on the wrong belief said plainly in the viewer's words ('You'd think a faster chip just needs smaller switches.'), half on the object plus a contradiction (tech-long-hook-open-loop). Judge on 30-s intro retention and average view percentage after 4 a side; long views are tiny now (0-10 each), so the test waits until they pass 100.",
+      "where": "script",
+      "route": "experiment",
+      "priority": "normal",
+      "found": "2026-12-03",
+      "status": "open"
+    },
+    {
+      "id": "tech-long-saturation-undercount",
+      "kind": "bug",
+      "title": "The nightly saturation count sees far fewer same-story long videos than YouTube's own 'this month' search",
+      "detail": "saturation.json (2 Dec) gives the SSD topic 6 long videos in 30 days; YouTube's site search 'how ssd stores data' filtered to this month and videos shows 16 long (3+ min) results of 20 on 3 Dec, mostly SSD and drive explainers from new faceless channels. Gotthard Base Tunnel: 10 long titles naming it this month. The likely cause is search.list with the topic's search phrase and relevance order, which returns a thinner or older set than the site's upload-date filter. Auditor (workers/lib/saturation.ts): compare one topic's API count with a manual this-month search, and if the gap holds, count with order=date and publishedAfter, or a second query on the topic's subject words. Known it's fixed: the SSD topic's recent30 lands within a few of the site's count.",
+      "where": "template",
+      "route": "adopt",
+      "priority": "normal",
+      "found": "2026-12-03",
       "status": "open"
     }
   ]

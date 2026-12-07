@@ -1,0 +1,663 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 32871,
+ "story": "india_and_world",
+ "shape": "the-true-size",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "forest",
+  "genre": "tanpura",
+  "key": "G",
+  "bpm": 108,
+  "look": {
+   "stage": "space",
+   "header": "chalk",
+   "holder": "phone",
+   "entrance": "drop"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "myth",
+ "cta": "Aap Greenland bada samajhte the ya Bharat? Comment",
+ "feed_id": "2026-12-02-greenland-vs-india",
+ "facts": [
+  {
+   "label": "India's area",
+   "value": 3287263,
+   "unit": "km2",
+   "as_of": "2011-03-01",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Geography_of_India",
+   "fixed": true
+  },
+  {
+   "label": "Greenland's area",
+   "value": 2166086,
+   "unit": "km2",
+   "as_of": "2026-01-07",
+   "source": "Britannica",
+   "url": "https://www.britannica.com/place/Greenland",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "gl",
+   "kind": "rate",
+   "part": 2166086,
+   "whole": 3287263,
+   "facts": {
+    "part": 2,
+    "whole": 1
+   }
+  }
+ ],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "lift",
+  "sec": 3.0,
+  "words": "Itna *bada*?",
+  "figure": "{fact2}",
+  "tag": "Greenland",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame of Greenland at true size lifted over India's official map"
+ },
+ "narrator": "hm_omega",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "स्कूल के मैप पर ग्रीनलैंड भारत से बड़ा क्यों दिखता है?",
+   "events": {
+    "school": {
+     "word": "स्कूल"
+    },
+    "map": {
+     "word": "मैप"
+    },
+    "greenland": {
+     "word": "ग्रीनलैंड"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "bada": {
+     "word": "बड़ा"
+    },
+    "kyun": {
+     "word": "क्यों"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "a school wall map of the world, Greenland huge at the top and India small below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "bada",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "school",
+      "what": "the wall map hangs in its frame, a pointer stick swinging in"
+     },
+     {
+      "at": "map",
+      "what": "the map's pins wobble"
+     },
+     {
+      "at": "greenland",
+      "what": "Greenland lights up white with its tag ग्रीनलैंड"
+     },
+     {
+      "at": "bharat",
+      "what": "India lights up saffron with its tag भारत"
+     },
+     {
+      "at": "bada",
+      "what": "the pointer taps Greenland and it pulses bigger"
+     },
+     {
+      "at": "kyun",
+      "what": "a question mark pops between them"
+     }
+    ],
+    "things": [
+     "wall map",
+     "pointer stick",
+     "greenland",
+     "india",
+     "question mark"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "greenland"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "india",
+   "role": "promise",
+   "transition": "match",
+   "say": "भारत का एरिया है {fact1}। ये पूरा केसरिया हिस्सा।",
+   "events": {
+    "bharat": {
+     "word": "भारत"
+    },
+    "area": {
+     "word": "एरिया"
+    },
+    "ye": {
+     "word": "ये"
+    },
+    "poora": {
+     "word": "पूरा"
+    },
+    "kesariya": {
+     "word": "केसरिया"
+    }
+   },
+   "params": {
+    "component": "India",
+    "place": "India on its official map, the whole country traced",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "area",
+      "size": "close"
+     },
+     {
+      "at": "ye",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bharat",
+      "what": "the camera dives from the wall map into India and India traces round its border"
+     },
+     {
+      "at": "area",
+      "what": "an area board with India's figure drops onto India"
+     },
+     {
+      "at": "ye",
+      "what": "the camera eases back over all of India"
+     },
+     {
+      "at": "poora",
+      "what": "India lifts off the sheet"
+     },
+     {
+      "at": "kesariya",
+      "what": "a bright saffron wave brushes across India"
+     },
+     {
+      "sec": 2.2,
+      "what": "the area figure on the board counts up and the board bumps"
+     },
+     {
+      "sec": 3.6,
+      "what": "the count lands and the board bumps again"
+     }
+    ],
+    "things": [
+     "india",
+     "area board"
+    ],
+    "fig": {
+     "area": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "bharat"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "greenland",
+   "role": "build",
+   "transition": "match",
+   "say": "और ग्रीनलैंड? सिर्फ़ {fact2}। तो मैप पर इतना बड़ा क्यों?",
+   "events": {
+    "aur": {
+     "word": "और"
+    },
+    "greenland": {
+     "word": "ग्रीनलैंड?"
+    },
+    "sirf": {
+     "word": "सिर्फ़"
+    },
+    "map": {
+     "word": "मैप"
+    },
+    "itna": {
+     "word": "इतना"
+    },
+    "kyun": {
+     "word": "क्यों?"
+    }
+   },
+   "params": {
+    "component": "Greenland",
+    "place": "Greenland at the top of the world in the Arctic sea, its flag inside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "sirf",
+      "size": "close"
+     },
+     {
+      "at": "kyun",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aur",
+      "what": "the camera swings north over the sea"
+     },
+     {
+      "at": "greenland",
+      "what": "Greenland traces round its coast and fills with its red and white flag"
+     },
+     {
+      "at": "sirf",
+      "what": "its area board drops beside it"
+     },
+     {
+      "at": "map",
+      "what": "the wall map frame slides back round it"
+     },
+     {
+      "at": "itna",
+      "what": "Greenland swells to its wall-map size"
+     },
+     {
+      "at": "kyun",
+      "what": "a question mark pops on it"
+     },
+     {
+      "sec": 2.1,
+      "what": "the area figure on Greenland's board counts up and the board bumps"
+     },
+     {
+      "sec": 3.2,
+      "what": "the count lands and the board bumps again"
+     }
+    ],
+    "things": [
+     "greenland",
+     "greenland flag",
+     "area board",
+     "wall map frame",
+     "question mark"
+    ],
+    "fig": {
+     "area": "{fact2}"
+    }
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "stretch",
+   "role": "turn",
+   "transition": "match",
+   "say": "क्योंकि ये मैप गोल धरती को सपाट फैलाता है, और ऊपर की ज़मीन खिंचकर बड़ी हो जाती है।",
+   "events": {
+    "kyunki": {
+     "word": "क्योंकि"
+    },
+    "gol": {
+     "word": "गोल"
+    },
+    "sapaat": {
+     "word": "सपाट"
+    },
+    "phailata": {
+     "word": "फैलाता"
+    },
+    "upar": {
+     "word": "ऊपर"
+    },
+    "khinchkar": {
+     "word": "खिंचकर"
+    },
+    "badi": {
+     "word": "बड़ी"
+    }
+   },
+   "params": {
+    "component": "Stretch",
+    "place": "a globe of the real world in space unrolling flat into the school wall map, the far north pulled wide",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "phailata",
+      "size": "wide"
+     },
+     {
+      "at": "khinchkar",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "kyunki",
+      "what": "a globe of the real world turns in, Greenland white and India saffron with their tags"
+     },
+     {
+      "at": "gol",
+      "what": "the globe's meridians glow"
+     },
+     {
+      "at": "sapaat",
+      "what": "the round globe starts to unroll"
+     },
+     {
+      "at": "phailata",
+      "what": "it opens flat into the wall map's rectangle"
+     },
+     {
+      "at": "upar",
+      "what": "the top rows of the map light up with dashed lines"
+     },
+     {
+      "at": "khinchkar",
+      "what": "arrows pull the top rows wide and the map turns into the school's Mercator map"
+     },
+     {
+      "at": "badi",
+      "what": "Greenland balloons and lifts while India stays the same size"
+     }
+    ],
+    "things": [
+     "globe",
+     "greenland",
+     "india",
+     "meridians",
+     "flat map",
+     "stretch arrows"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "phailata"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "lift",
+   "role": "build",
+   "transition": "match",
+   "say": "अब ग्रीनलैंड को उठाकर, असली साइज़ में भारत पर रखिए।",
+   "events": {
+    "ab": {
+     "word": "अब"
+    },
+    "uthakar": {
+     "word": "उठाकर,"
+    },
+    "asli": {
+     "word": "असली"
+    },
+    "size": {
+     "word": "साइज़"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "rakhiye": {
+     "word": "रखिए।"
+    }
+   },
+   "params": {
+    "component": "Lift",
+    "place": "Greenland lifting off the top of the world and gliding south onto India",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "bharat",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ab",
+      "what": "Greenland glows at the top of the frame"
+     },
+     {
+      "at": "uthakar",
+      "what": "Greenland lifts off with its shadow"
+     },
+     {
+      "at": "asli",
+      "what": "it shrinks to its true size as it glides south"
+     },
+     {
+      "at": "size",
+      "what": "a ruler tag reads असली साइज़"
+     },
+     {
+      "at": "bharat",
+      "what": "India lights saffron below it"
+     },
+     {
+      "at": "rakhiye",
+      "what": "Greenland lands on India with a bump"
+     }
+    ],
+    "things": [
+     "greenland",
+     "shadow",
+     "ruler tag",
+     "india"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "rakhiye"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "transition": "match",
+   "say": "ग्रीनलैंड, भारत का बस {gl_pct} है। चारों तरफ़ भारत बचा रहता है।",
+   "events": {
+    "greenland": {
+     "word": "ग्रीनलैंड,"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "bas": {
+     "word": "बस"
+    },
+    "charon": {
+     "word": "चारों"
+    },
+    "bacha": {
+     "word": "बचा"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": "Greenland laid on India at true scale, India showing all round it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bas",
+      "size": "close"
+     },
+     {
+      "at": "charon",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "greenland",
+      "what": "Greenland, flag inside, settles on India"
+     },
+     {
+      "at": "bharat",
+      "what": "India's border traces bright"
+     },
+     {
+      "at": "bas",
+      "what": "a big share board with the percent stamps on with a low hit"
+     },
+     {
+      "at": "charon",
+      "what": "the uncovered parts of India pulse saffron all round"
+     },
+     {
+      "at": "bacha",
+      "what": "the camera eases back to all of India"
+     }
+    ],
+    "things": [
+     "greenland",
+     "india",
+     "share board"
+    ],
+    "fig": {
+     "pct": "{gl_pct}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "bas"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "match",
+   "say": "आप ग्रीनलैंड बड़ा समझते थे या भारत? कमेंट कीजिए। और सोचिए,",
+   "events": {
+    "aap": {
+     "word": "आप"
+    },
+    "greenland": {
+     "word": "ग्रीनलैंड"
+    },
+    "bharat": {
+     "word": "भारत?"
+    },
+    "comment": {
+     "word": "कमेंट"
+    },
+    "sochiye": {
+     "word": "सोचिए,"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "back out to the school wall map, Greenland huge again at the top",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "aap",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aap",
+      "what": "the camera pulls back and the wall map frame returns"
+     },
+     {
+      "at": "greenland",
+      "what": "Greenland bobs up"
+     },
+     {
+      "at": "bharat",
+      "what": "India bobs up"
+     },
+     {
+      "at": "comment",
+      "what": "a comment bubble pops"
+     },
+     {
+      "at": "sochiye",
+      "what": "Greenland swells back to its wall-map size as in the first frame"
+     }
+    ],
+    "things": [
+     "wall map",
+     "greenland",
+     "india",
+     "comment bubble"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "comment"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ]
+}

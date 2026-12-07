@@ -1,0 +1,742 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 20877,
+ "story": "india_and_world",
+ "shape": "the-crossing",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "sky",
+  "genre": "tanpura",
+  "key": "A",
+  "bpm": 104,
+  "look": {
+   "stage": "city",
+   "header": "strip",
+   "holder": "phone",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "challenge",
+ "cta": "Aap pehle kis station se baithenge? Comment",
+ "feed_id": "2026-11-27-bullet-train-route",
+ "facts": [
+  {
+   "label": "Length of the Mumbai-Ahmedabad high-speed rail corridor, km",
+   "value": 508,
+   "unit": "count",
+   "as_of": "2026-11-27",
+   "source": "PIB",
+   "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jun/doc2026612891201.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Stations on the corridor",
+   "value": 12,
+   "unit": "count",
+   "as_of": "2026-11-27",
+   "source": "PIB",
+   "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jun/doc2026612891201.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Operational speed, km per hour",
+   "value": 320,
+   "unit": "count",
+   "as_of": "2026-11-27",
+   "source": "PIB",
+   "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jun/doc2026612891201.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Tunnel section in Maharashtra, km (about)",
+   "value": 21,
+   "unit": "count",
+   "as_of": "2026-11-27",
+   "source": "PIB",
+   "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jun/doc2026612891201.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Undersea stretch beneath Thane Creek, km (approximately)",
+   "value": 7,
+   "unit": "count",
+   "as_of": "2026-11-27",
+   "source": "PIB",
+   "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jun/doc2026612891201.pdf",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "tunnel",
+  "sec": 3.0,
+  "words": "समुंदर के *नीचे* ट्रेन?",
+  "figure": "{fact1}",
+  "tag": "Bullet train",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame: the bullet train in a tunnel under Thane Creek"
+ },
+ "narrator": "hm_omega",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "मुंबई की बुलेट ट्रेन पहले समुंदर के नीचे जाएगी।",
+   "events": {
+    "mumbai": {
+     "word": "मुंबई"
+    },
+    "train": {
+     "word": "ट्रेन"
+    },
+    "pehle": {
+     "word": "पहले"
+    },
+    "samundar": {
+     "word": "समुंदर"
+    },
+    "neeche": {
+     "word": "नीचे"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "Mumbai on the west coast: Maharashtra painted, a white bullet train with a long red-striped nose at the Mumbai pin, Thane Creek's water just north",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "samundar",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "mumbai",
+      "what": "Maharashtra traces and the Mumbai station pin drops with its board"
+     },
+     {
+      "at": "train",
+      "what": "the bullet train's headlights flash and it slides out of the station"
+     },
+     {
+      "at": "pehle",
+      "what": "a dotted route line starts north from Mumbai"
+     },
+     {
+      "at": "samundar",
+      "what": "the camera pushes in on the creek, waves lapping"
+     },
+     {
+      "at": "neeche",
+      "what": "the train dips nose-first under the waterline, its line turning dashed underwater"
+     }
+    ],
+    "things": [
+     "india map",
+     "maharashtra",
+     "mumbai pin",
+     "bullet train",
+     "thane creek",
+     "route line"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "train"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "tunnel",
+   "role": "promise",
+   "transition": "match",
+   "say": "ठाणे की खाड़ी के नीचे करीब {fact5} किलोमीटर, भारत की पहली समुंदर के नीचे रेल सुरंग।",
+   "events": {
+    "thane": {
+     "word": "ठाणे"
+    },
+    "khadi": {
+     "word": "खाड़ी"
+    },
+    "kilometre": {
+     "word": "किलोमीटर,"
+    },
+    "pehli": {
+     "word": "पहली"
+    },
+    "surang": {
+     "word": "सुरंग।"
+    }
+   },
+   "params": {
+    "component": "Tunnel",
+    "place": "Thane Creek cut away: the sea on top, the seabed below, a round tunnel tube through the rock with the train inside",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "kilometre",
+      "size": "medium"
+     },
+     {
+      "at": "surang",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "thane",
+      "what": "the label 'ठाणे खाड़ी' drops onto the water"
+     },
+     {
+      "at": "khadi",
+      "what": "the water lifts away to show the seabed and the tunnel tube"
+     },
+     {
+      "at": "kilometre",
+      "what": "a measuring bar stretches along the tube with its length tag"
+     },
+     {
+      "at": "pehli",
+      "what": "the train's lights race through the tube"
+     },
+     {
+      "at": "surang",
+      "what": "a gold 'पहली' star stamps onto the tunnel"
+     }
+    ],
+    "things": [
+     "sea water",
+     "seabed",
+     "tunnel tube",
+     "bullet train",
+     "length tag",
+     "gold star"
+    ],
+    "fig": {
+     "undersea": "{fact5}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "kilometre"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "maha",
+   "role": "build",
+   "transition": "match",
+   "say": "सुरंग से निकलकर ठाणे, फिर विरार और बोईसर, सब महाराष्ट्र में। आगे कहाँ?",
+   "events": {
+    "nikal": {
+     "word": "निकलकर"
+    },
+    "thane2": {
+     "word": "ठाणे,"
+    },
+    "virar": {
+     "word": "विरार"
+    },
+    "boisar": {
+     "word": "बोईसर,"
+    },
+    "maharashtra": {
+     "word": "महाराष्ट्र"
+    }
+   },
+   "params": {
+    "component": "Maha",
+    "place": "the Konkan coast north of Mumbai: Maharashtra's coastal strip with the route drawing north",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "virar",
+      "size": "medium"
+     },
+     {
+      "at": "maharashtra",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "nikal",
+      "what": "the train comes up out of the tunnel on the far side of the creek"
+     },
+     {
+      "at": "thane2",
+      "what": "the Thane station board pops"
+     },
+     {
+      "at": "virar",
+      "what": "the route draws north and the Virar board pops"
+     },
+     {
+      "at": "boisar",
+      "what": "the Boisar board pops"
+     },
+     {
+      "at": "maharashtra",
+      "what": "Maharashtra glows orange under the boards"
+     }
+    ],
+    "things": [
+     "konkan coast",
+     "route line",
+     "station boards",
+     "bullet train"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "dnh",
+   "role": "build",
+   "transition": "match",
+   "say": "फिर कुछ पल दादरा और नगर हवेली से।",
+   "events": {
+    "kuch": {
+     "word": "कुछ"
+    },
+    "dadra": {
+     "word": "दादरा"
+    },
+    "haveli": {
+     "word": "हवेली"
+    }
+   },
+   "params": {
+    "component": "Dnh",
+    "place": "the tiny union territory of Dadra and Nagar Haveli between Maharashtra and Gujarat",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "dadra",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "kuch",
+      "what": "the camera pushes on to the border where the line meets a sliver of land"
+     },
+     {
+      "at": "dadra",
+      "what": "Dadra and Nagar Haveli paints teal and traces"
+     },
+     {
+      "at": "haveli",
+      "what": "the train crosses the sliver, its label pops beside it"
+     }
+    ],
+    "things": [
+     "dadra and nagar haveli",
+     "route line",
+     "bullet train",
+     "label"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "dadra"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "gujarat",
+   "role": "build",
+   "transition": "match",
+   "say": "फिर गुजरात: वापी, बिलिमोरा, सूरत, भरूच, वडोदरा, आणंद, अहमदाबाद, साबरमती।",
+   "events": {
+    "guj": {
+     "word": "गुजरात"
+    },
+    "vapi": {
+     "word": "वापी,"
+    },
+    "bilimora": {
+     "word": "बिलिमोरा,"
+    },
+    "surat": {
+     "word": "सूरत,"
+    },
+    "bharuch": {
+     "word": "भरूच,"
+    },
+    "vadodara": {
+     "word": "वडोदरा,"
+    },
+    "anand": {
+     "word": "आणंद,"
+    },
+    "ahmedabad": {
+     "word": "अहमदाबाद,"
+    },
+    "sabarmati": {
+     "word": "साबरमती।"
+    }
+   },
+   "params": {
+    "component": "Gujarat",
+    "place": "Gujarat's mainland from the coast at Vapi up to Ahmedabad on the Sabarmati",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "surat",
+      "size": "medium"
+     },
+     {
+      "at": "vadodara",
+      "size": "medium"
+     },
+     {
+      "at": "sabarmati",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "guj",
+      "what": "Gujarat paints blue and traces"
+     },
+     {
+      "at": "vapi",
+      "what": "the Vapi board pops"
+     },
+     {
+      "at": "bilimora",
+      "what": "the Bilimora board pops"
+     },
+     {
+      "at": "surat",
+      "what": "the camera follows north, the Surat board pops"
+     },
+     {
+      "at": "bharuch",
+      "what": "the Bharuch board pops"
+     },
+     {
+      "at": "vadodara",
+      "what": "the Vadodara board pops"
+     },
+     {
+      "at": "anand",
+      "what": "the Anand board pops"
+     },
+     {
+      "at": "ahmedabad",
+      "what": "the Ahmedabad board pops"
+     },
+     {
+      "at": "sabarmati",
+      "what": "the train pulls into Sabarmati, the last board pops"
+     }
+    ],
+    "things": [
+     "gujarat",
+     "route line",
+     "eight station boards",
+     "bullet train"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "guj"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "speed",
+   "role": "turn",
+   "transition": "match",
+   "say": "कुल {fact2} स्टेशन, और रफ़्तार होगी {fact3} किलोमीटर प्रति घंटा, जापान की शिंकानसेन तकनीक से।",
+   "events": {
+    "kul": {
+     "word": "कुल"
+    },
+    "station": {
+     "word": "स्टेशन,"
+    },
+    "raftar": {
+     "word": "रफ़्तार"
+    },
+    "ghanta": {
+     "word": "घंटा,"
+    },
+    "japan": {
+     "word": "जापान"
+    },
+    "takneek": {
+     "word": "तकनीक"
+    },
+    "kmh": {
+     "word": "किलोमीटर"
+    }
+   },
+   "params": {
+    "component": "Speed",
+    "place": "the train's cab dashboard by the Gujarat coast: a big speedometer, Japan's islands lit on a small world map in the corner",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "raftar",
+      "size": "close"
+     },
+     {
+      "at": "japan",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "kul",
+      "what": "the whole route glows with every station dot"
+     },
+     {
+      "at": "station",
+      "what": "the station count tag stamps on the route"
+     },
+     {
+      "at": "raftar",
+      "what": "a speedometer swings in, its needle climbing"
+     },
+     {
+      "at": "kmh",
+      "what": "the dial's face lights up as the needle passes the middle"
+     },
+     {
+      "at": "ghanta",
+      "what": "the needle lands, the speed tag flashes"
+     },
+     {
+      "at": "japan",
+      "what": "an inset globe turns to Japan and it lights red and white"
+     },
+     {
+      "at": "takneek",
+      "what": "a dotted arc runs from Japan to the train"
+     }
+    ],
+    "things": [
+     "route",
+     "station tag",
+     "speedometer",
+     "japan inset",
+     "arc"
+    ],
+    "fig": {
+     "stations": "{fact2}",
+     "speed": "{fact3}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "pin-high",
+     "at": "ghanta"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "transition": "match",
+   "say": "मुंबई से साबरमती तक, पूरा रास्ता {fact1} किलोमीटर, जिसमें करीब {fact4} किलोमीटर सुरंग।",
+   "events": {
+    "mumbai3": {
+     "word": "मुंबई"
+    },
+    "sabarmati2": {
+     "word": "साबरमती"
+    },
+    "poora": {
+     "word": "पूरा"
+    },
+    "raasta": {
+     "word": "रास्ता"
+    },
+    "surang2": {
+     "word": "सुरंग।"
+    },
+    "jisme": {
+     "word": "जिसमें"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": "the whole west coast from Mumbai to Ahmedabad, the finished line gold",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "poora",
+      "size": "wide"
+     },
+     {
+      "at": "surang2",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "mumbai3",
+      "what": "Mumbai's pin pulses"
+     },
+     {
+      "at": "sabarmati2",
+      "what": "Sabarmati's pin pulses"
+     },
+     {
+      "at": "poora",
+      "what": "the line turns gold end to end"
+     },
+     {
+      "at": "raasta",
+      "what": "a big length banner unrolls beside it"
+     },
+     {
+      "at": "jisme",
+      "what": "the camera slides toward Mumbai's end of the line"
+     },
+     {
+      "at": "surang2",
+      "what": "the tunnel stretch near Mumbai glows dark blue with its tag"
+     }
+    ],
+    "things": [
+     "west coast",
+     "gold route",
+     "length banner",
+     "tunnel tag"
+    ],
+    "fig": {
+     "length": "{fact1}",
+     "tunnel": "{fact4}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "raasta"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "match",
+   "say": "आप किस स्टेशन से बैठेंगे? पहला स्टॉप, मुंबई।",
+   "events": {
+    "aap": {
+     "word": "आप"
+    },
+    "station2": {
+     "word": "स्टेशन"
+    },
+    "baithenge": {
+     "word": "बैठेंगे?"
+    },
+    "pehla": {
+     "word": "पहला"
+    },
+    "mumbai4": {
+     "word": "मुंबई।"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "back down the coast to Mumbai's station",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "pehla",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aap",
+      "what": "every station board blinks in turn"
+     },
+     {
+      "at": "baithenge",
+      "what": "a ticket slides out beside the route"
+     },
+     {
+      "at": "pehla",
+      "what": "the camera glides south to Mumbai"
+     },
+     {
+      "at": "mumbai4",
+      "what": "the train sits at Mumbai with headlights on, as in the first frame"
+     }
+    ],
+    "things": [
+     "station boards",
+     "ticket",
+     "mumbai",
+     "bullet train"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+  "agent": "improver",
+  "day": "2026-11-30",
+  "startedAt": "2026-11-30T16:52:55Z",
+  "finishedAt": "2026-11-30T17:01:00Z",
+  "summary": "Three owner notes fixed at their source: Kaise Chalta Hai Shorts speak 1.25x faster, the flat kit has real nature and weather pieces (birds, plants, storms, breaking waves, falling cliffs) instead of strokes and balls, and the person a line is about is drawn big. Kaise Chalta Hai's first weekly-loop test started; every other test is still collecting data.",
+  "decision": "acted",
+  "why": "Owner notes come first (cmx2rasw0 and cmx2r70m1 on geography, cmx3cexf2 on Kaise Chalta Hai, all handed by the auditor). No verdict matured: geo-claim-hook 3 of 8 a side (day 6), doc-document-first 1 of 8 (day 6), im-claim-hook 0 of 8 (day 3), tech-title-how-it-works 0 of 8 (day 1), dd-stakes-first-hook 0 of 8 (day 1), dd-long-title-3d 0 of 4 long. Kaise Chalta Hai had no Shorts test.",
+  "findings": [
+    {
+      "title": "Last week (w/c 23 Nov), Shorts",
+      "detail": "Geography 8 Shorts, median 147 views in 48 h, 69.8% viewed, 58.4% stayed; How Tech Works 4, 112, 63.9%, 54.5%; Craze & Crash 7, 70, 63.6%, 40.6%; Disaster Desk 3, 257, 57.4%, 49.2%; Naksha Bharat 5, 469, 50.4%, 51.1%; Kaise Chalta Hai no data yet."
+    },
+    {
+      "title": "Main's Python tests pass",
+      "detail": "732 passed and Remotion typecheck plus 4176 tests pass on tonight's branch; the health note 'main's tests fail' looks stale (the auditor merged at 16:42 UTC)."
+    },
+    {
+      "title": "Open adopt items left for later nights",
+      "detail": "Disaster Desk dd-short-formats-standalone (high) and the long-video backlogs of How Tech Works, Craze & Crash and Disaster Desk; tonight went to the owner's notes."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Kaise Chalta Hai: Shorts pace x1.25 (owner note cmx3cexf2)",
+      "detail": "generator/pack.py OWNER_PACE: Shorts voice 1.15 -> 1.44 (about 235 words a minute); soft start kept; test added.",
+      "branch": "agent/improver/2026-11-30"
+    },
+    {
+      "title": "Flat kit: nature and weather (owner note cmx2rasw0, geography)",
+      "detail": "remotion/src/flat/nature.tsx: Seabird/Flock, Sprout, Tuft, StormCloud (rain, lightning), Rain/snow, Breaker (swell, curl, crash, spray, foam), Debris; NatureSheet for stills; director.md and qa_reviewer.md require them. Additive: published videos draw the same.",
+      "branch": "agent/improver/2026-11-30"
+    },
+    {
+      "title": "Bigger characters (owner note cmx2r70m1, geography)",
+      "detail": "director.md rule 11: the person a line is about is at least a fifth of the frame (Char s 140+, 250+ close); QA item 12 rejects a speck.",
+      "branch": "agent/improver/2026-11-30"
+    },
+    {
+      "title": "Kaise Chalta Hai: weekly loop cycle 1",
+      "detail": "kch-question-first: open on the machine's surprising moment and ask second, vs the champion's question over the working machine (stayed to watch, 8 a side).",
+      "branch": "agent/improver/2026-11-30",
+      "experiment": "kch-question-first"
+    }
+  ],
+  "nextCheck": "2026-12-01"
+}

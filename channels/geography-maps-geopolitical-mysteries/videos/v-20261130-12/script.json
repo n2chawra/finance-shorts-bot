@@ -1,0 +1,1077 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 40719,
+ "story": "what_if_world",
+ "shape": "the-newborn-island",
+ "currency": "USD",
+ "style": {
+  "palette": "sky",
+  "genre": "atlas",
+  "key": "G",
+  "bpm": 88,
+  "look": {
+   "stage": "field",
+   "header": "neon",
+   "holder": "phone",
+   "entrance": "drop"
+  }
+ },
+ "arms": {
+  "length": "60-80",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "conflict",
+ "cta": "Iceland or France: whose island should it have been? Comment",
+ "feed_id": "2026-11-28-what-if-new-island-rose",
+ "facts": [
+  {
+   "label": "Year Surtsey broke the sea surface",
+   "value": 1963,
+   "unit": "year",
+   "as_of": "1963-11-14",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Surtsey",
+   "fixed": true
+  },
+  {
+   "label": "Depth below sea level where the eruption began, in metres",
+   "value": 130,
+   "unit": "count",
+   "as_of": "1963-11-14",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Surtsey",
+   "fixed": true
+  },
+  {
+   "label": "Surtsey's maximum area, square kilometres",
+   "value": 2.7,
+   "unit": "count",
+   "as_of": "1967-06-05",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Surtsey",
+   "fixed": true
+  },
+  {
+   "label": "Surtsey's area in 2012, square kilometres",
+   "value": 1.3,
+   "unit": "count",
+   "as_of": "2012-12-31",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Surtsey",
+   "fixed": true
+  },
+  {
+   "label": "Surtsey's highest point when the eruption ended, in metres",
+   "value": 174,
+   "unit": "count",
+   "as_of": "1967-06-05",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Surtsey",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "france",
+  "sec": 3.4,
+  "words": "Whose *island*?",
+  "tag": "Surtsey",
+  "angle": "claim",
+  "figure": "{fact3}",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "fKCf9C54qUk",
+    "views": 444531,
+    "what": "the plan's demand video: a new island growing in the sea on a map with a few words"
+   }
+  ],
+  "pattern": "a small new island in open sea with big question words; ours shows Surtsey with the French flag on it off Iceland in our vintage map look"
+ },
+ "narrator": "bm_george",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Who owns an island off Iceland that wasn't there yesterday?",
+   "events": {
+    "owns": {
+     "word": "owns"
+    },
+    "island": {
+     "word": "island"
+    },
+    "iceland": {
+     "word": "Iceland"
+    },
+    "yesterday": {
+     "word": "yesterday"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "on the map: Iceland in its flag, labelled, and a small new island steaming in the sea off its south coast",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "iceland",
+      "size": "wide"
+     },
+     {
+      "at": "yesterday",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "owns",
+      "what": "the question mark over the island bounces"
+     },
+     {
+      "at": "island",
+      "what": "the island's coast traces round"
+     },
+     {
+      "at": "iceland",
+      "what": "Iceland's border traces and the camera starts pushing toward the island"
+     },
+     {
+      "at": "yesterday",
+      "what": "the island blinks out and back in"
+     }
+    ],
+    "things": [
+     "iceland",
+     "icelandic flag",
+     "new island",
+     "question mark"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "island"
+    }
+   ]
+  },
+  {
+   "id": "smoke",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "In {fact1}, a fishing crew saw black smoke rising from the sea right here.",
+   "events": {
+    "fishing": {
+     "word": "fishing"
+    },
+    "crew": {
+     "word": "crew"
+    },
+    "black": {
+     "word": "black"
+    },
+    "smoke": {
+     "word": "smoke"
+    },
+    "here": {
+     "word": "here"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Smoke",
+    "place": "on the map: the open sea south of the Westman Islands, a fishing boat on it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "smoke",
+      "size": "close"
+     },
+     {
+      "at": "here",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "fishing",
+      "what": "a small fishing boat rocks on the waves, the year on its bow sign"
+     },
+     {
+      "at": "crew",
+      "what": "the crew stand on deck"
+     },
+     {
+      "at": "black",
+      "what": "a black cloud bursts out of the sea"
+     },
+     {
+      "at": "smoke",
+      "what": "the smoke column climbs high"
+     },
+     {
+      "at": "here",
+      "what": "a pin drops on the spot"
+     }
+    ],
+    "things": [
+     "fishing boat",
+     "year sign",
+     "black smoke",
+     "pin"
+    ],
+    "fig": {
+     "year": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "smoke"
+    }
+   ]
+  },
+  {
+   "id": "volcano",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Under all that smoke, a volcano was erupting on the sea floor, {fact2} metres under the waves.",
+   "events": {
+    "volcano": {
+     "word": "volcano"
+    },
+    "erupting": {
+     "word": "erupting"
+    },
+    "floor": {
+     "word": "floor"
+    },
+    "under": {
+     "word": "under"
+    },
+    "waves": {
+     "word": "waves"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Volcano",
+    "place": "on the map: the spot in the sea, a red glow spreading under the water, a depth gauge beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "floor",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "volcano",
+      "what": "a red glow spreads under the water"
+     },
+     {
+      "at": "erupting",
+      "what": "bubbles and steam boil up"
+     },
+     {
+      "at": "floor",
+      "what": "a depth marker drops down from the surface"
+     },
+     {
+      "at": "under",
+      "what": "the depth sign shows the figure"
+     },
+     {
+      "at": "waves",
+      "what": "the waves over the spot churn white"
+     }
+    ],
+    "things": [
+     "red glow",
+     "bubbles",
+     "depth marker",
+     "depth sign"
+    ],
+    "fig": {
+     "depth": "{fact2}"
+    }
+   }
+  },
+  {
+   "id": "born",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Within a day, black rock broke the surface, and a brand-new island was born, steaming and hissing.",
+   "events": {
+    "day": {
+     "word": "day"
+    },
+    "rock": {
+     "word": "rock"
+    },
+    "broke": {
+     "word": "broke"
+    },
+    "surface": {
+     "word": "surface"
+    },
+    "island": {
+     "word": "island"
+    },
+    "born": {
+     "word": "born"
+    },
+    "steaming": {
+     "word": "steaming"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Born",
+    "place": "on the map: the spot in the sea as the first rock breaks the water",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "island",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "day",
+      "what": "the day counter on the sign ticks"
+     },
+     {
+      "at": "rock",
+      "what": "black rock humps up out of the water"
+     },
+     {
+      "at": "broke",
+      "what": "the sea cracks white around it"
+     },
+     {
+      "at": "surface",
+      "what": "steam bursts off the new rock"
+     },
+     {
+      "at": "island",
+      "what": "the rock spreads into an island"
+     },
+     {
+      "at": "born",
+      "what": "its coast traces round"
+     },
+     {
+      "at": "steaming",
+      "what": "steam pours off the new island"
+     }
+    ],
+    "things": [
+     "black rock",
+     "steam",
+     "island coast"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "broke"
+    }
+   ]
+  },
+  {
+   "id": "named",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Iceland named it Surtsey, after Surtur, a fire giant from its old Norse legends.",
+   "events": {
+    "named": {
+     "word": "named"
+    },
+    "surtsey": {
+     "word": "Surtsey"
+    },
+    "giant": {
+     "word": "giant"
+    },
+    "legends": {
+     "word": "legends"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Named",
+    "place": "on the map: the new island south of Iceland, a name tag pinned to it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "giant",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "named",
+      "what": "a name tag drops onto the island"
+     },
+     {
+      "at": "surtsey",
+      "what": "SURTSEY writes on the tag"
+     },
+     {
+      "at": "giant",
+      "what": "a fire giant's silhouette flares up in the smoke"
+     },
+     {
+      "at": "legends",
+      "what": "the giant fades back into the smoke"
+     }
+    ],
+    "things": [
+     "name tag",
+     "fire giant",
+     "smoke"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "scribble",
+     "at": "surtsey"
+    }
+   ]
+  },
+  {
+   "id": "france",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Then French reporters landed on it, planted a flag and jokingly claimed it for France. So was it French now?",
+   "events": {
+    "reporters": {
+     "word": "reporters"
+    },
+    "landed": {
+     "word": "landed"
+    },
+    "planted": {
+     "word": "planted"
+    },
+    "flag": {
+     "word": "flag"
+    },
+    "jokingly": {
+     "word": "jokingly"
+    },
+    "france": {
+     "word": "France"
+    },
+    "french": {
+     "word": "French"
+    },
+    "claimed": {
+     "word": "claimed"
+    },
+    "so": {
+     "word": "So"
+    },
+    "for": {
+     "word": "for"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "France",
+    "place": "on the island: its black beach close up, three reporters landing",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "planted",
+      "size": "close"
+     },
+     {
+      "at": "so",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "reporters",
+      "what": "a rowing boat with three reporters reaches the shore"
+     },
+     {
+      "at": "landed",
+      "what": "they step onto the black beach"
+     },
+     {
+      "at": "planted",
+      "what": "one plants a pole in the ash"
+     },
+     {
+      "at": "flag",
+      "what": "the French flag unfurls"
+     },
+     {
+      "at": "jokingly",
+      "what": "a camera flash goes off"
+     },
+     {
+      "at": "claimed",
+      "what": "the reporters raise their arms beside the flag"
+     },
+     {
+      "at": "france",
+      "what": "the island blinks blue, white and red"
+     },
+     {
+      "at": "french",
+      "what": "a question mark pops over the flag"
+     },
+     {
+      "at": "so",
+      "what": "the camera eases back off the flag"
+     },
+     {
+      "at": "for",
+      "what": "FRANCE? writes on a little sign by the pole"
+     }
+    ],
+    "things": [
+     "rowing boat",
+     "reporters",
+     "camera",
+     "french flag"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "pin-high",
+     "at": "flag"
+    }
+   ]
+  },
+  {
+   "id": "iceland",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "Iceland said no: the island rose inside Iceland's own sea, just off its Westman Islands, so it was Iceland's.",
+   "events": {
+    "no": {
+     "word": "no"
+    },
+    "rose": {
+     "word": "rose"
+    },
+    "inside": {
+     "word": "inside"
+    },
+    "sea": {
+     "word": "sea"
+    },
+    "icelands": {
+     "word": "Iceland's"
+    },
+    "westman": {
+     "word": "Westman"
+    },
+    "said": {
+     "word": "said"
+    },
+    "own": {
+     "word": "own"
+    },
+    "island": {
+     "word": "island"
+    },
+    "so": {
+     "word": "so"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Ours",
+    "place": "on the map: Iceland's sea drawn round its coast, the island inside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "sea",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "said",
+      "what": "Iceland's flag waves on the coast"
+     },
+     {
+      "at": "no",
+      "what": "the French flag is pulled down"
+     },
+     {
+      "at": "island",
+      "what": "the island flashes"
+     },
+     {
+      "at": "rose",
+      "what": "the island glows"
+     },
+     {
+      "at": "own",
+      "what": "the camera pulls out over the band"
+     },
+     {
+      "at": "inside",
+      "what": "a line of Iceland's waters draws round the coast, past the island"
+     },
+     {
+      "at": "sea",
+      "what": "Iceland's sea fills light blue"
+     },
+     {
+      "at": "westman",
+      "what": "the Westman Islands light up next to it"
+     },
+     {
+      "at": "icelands",
+      "what": "Iceland's flag plants on the island"
+     },
+     {
+      "at": "so",
+      "what": "the island pulses inside the band"
+     }
+    ],
+    "things": [
+     "french flag",
+     "iceland's waters line",
+     "icelandic flag"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "icelands"
+    }
+   ]
+  },
+  {
+   "id": "grew",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "The eruption went on for years, and Surtsey grew to {fact3} square kilometres of black rock and ash.",
+   "events": {
+    "eruption": {
+     "word": "eruption"
+    },
+    "years": {
+     "word": "years"
+    },
+    "grew": {
+     "word": "grew"
+    },
+    "square": {
+     "word": "square"
+    },
+    "ash": {
+     "word": "ash"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Grew",
+    "place": "on the map: the island growing beside Heimaey",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "grew",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "eruption",
+      "what": "lava glows on the island"
+     },
+     {
+      "at": "years",
+      "what": "a calendar on the sign flips"
+     },
+     {
+      "at": "grew",
+      "what": "the coast pushes out as lava spreads"
+     },
+     {
+      "at": "square",
+      "what": "the area sign counts up to the figure"
+     },
+     {
+      "at": "ash",
+      "what": "grey ash dunes ripple across the island"
+     }
+    ],
+    "things": [
+     "lava",
+     "calendar",
+     "area sign"
+    ],
+    "fig": {
+     "area": "{fact3}"
+    }
+   }
+  },
+  {
+   "id": "high",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Its top stood {fact5} metres above the waves, and soon plants and seabirds began to arrive on the bare rock.",
+   "events": {
+    "top": {
+     "word": "top"
+    },
+    "stood": {
+     "word": "stood"
+    },
+    "above": {
+     "word": "above"
+    },
+    "waves": {
+     "word": "waves"
+    },
+    "plants": {
+     "word": "plants"
+    },
+    "seabirds": {
+     "word": "seabirds"
+    },
+    "bare": {
+     "word": "bare"
+    },
+    "arrive": {
+     "word": "arrive"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "High",
+    "place": "on the map: the island close from above, its slopes rising as contour rings to the summit",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "above",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "top",
+      "what": "the island's slopes rise as stacked rings"
+     },
+     {
+      "at": "stood",
+      "what": "a summit pin drops on the top and the height sign appears"
+     },
+     {
+      "at": "above",
+      "what": "the camera pushes in on the summit"
+     },
+     {
+      "at": "waves",
+      "what": "waves break round its foot"
+     },
+     {
+      "at": "plants",
+      "what": "green plants sprout on the slopes"
+     },
+     {
+      "at": "seabirds",
+      "what": "seabirds fly in"
+     },
+     {
+      "at": "arrive",
+      "what": "the birds land on the slopes"
+     },
+     {
+      "at": "bare",
+      "what": "the camera drifts across the bare rock"
+     }
+    ],
+    "things": [
+     "contour rings",
+     "summit pin",
+     "height sign",
+     "waves",
+     "plants",
+     "seabirds"
+    ],
+    "fig": {
+     "height": "{fact5}"
+    }
+   }
+  },
+  {
+   "id": "sea",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "But the sea fought back. Waves chewed its soft ash cliffs, storm after storm, winter after winter.",
+   "events": {
+    "sea": {
+     "word": "sea"
+    },
+    "fought": {
+     "word": "fought"
+    },
+    "waves": {
+     "word": "Waves"
+    },
+    "cliffs": {
+     "word": "cliffs"
+    },
+    "storm": {
+     "word": "storm"
+    },
+    "winter": {
+     "word": "winter"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Sea",
+    "place": "on the map: the island's south-west cliffs close in a storm",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "cliffs",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sea",
+      "what": "grey storm clouds roll over"
+     },
+     {
+      "at": "fought",
+      "what": "big waves rise"
+     },
+     {
+      "at": "waves",
+      "what": "waves smash the coast"
+     },
+     {
+      "at": "cliffs",
+      "what": "chunks of cliff fall into the sea"
+     },
+     {
+      "at": "storm",
+      "what": "another storm sweeps in"
+     },
+     {
+      "at": "winter",
+      "what": "snow streaks across the storm"
+     }
+    ],
+    "things": [
+     "storm clouds",
+     "waves",
+     "cliffs"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "cliffs"
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "By the last count, about half of it was gone, washed away by the waves: just {fact4} square kilometres left.",
+   "events": {
+    "count": {
+     "word": "count"
+    },
+    "half": {
+     "word": "half"
+    },
+    "gone": {
+     "word": "gone"
+    },
+    "just": {
+     "word": "just"
+    },
+    "left": {
+     "word": "left"
+    },
+    "washed": {
+     "word": "washed"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Payoff",
+    "place": "on the map: the island beside Heimaey, its old outline dashed round the smaller island",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "left",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "count",
+      "what": "the old outline stays as a dashed line"
+     },
+     {
+      "at": "half",
+      "what": "the island shrinks inside it"
+     },
+     {
+      "at": "gone",
+      "what": "the lost half flashes red"
+     },
+     {
+      "at": "washed",
+      "what": "a wave sweeps across the lost half"
+     },
+     {
+      "at": "just",
+      "what": "the area sign flips"
+     },
+     {
+      "at": "left",
+      "what": "the sign lands on the figure"
+     }
+    ],
+    "things": [
+     "old outline",
+     "shrunken island",
+     "area sign"
+    ],
+    "fig": {
+     "area": "{fact4}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "left"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "Give the sea long enough, and it will take the whole island back. And then, who owns it?",
+   "events": {
+    "sea": {
+     "word": "sea"
+    },
+    "long": {
+     "word": "long"
+    },
+    "whole": {
+     "word": "whole"
+    },
+    "back": {
+     "word": "back"
+    },
+    "owns": {
+     "word": "owns"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Loop",
+    "place": "on the map: Iceland's south coast and the island in the sea, the waves closing in",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "owns",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sea",
+      "what": "the waves ring the island"
+     },
+     {
+      "at": "long",
+      "what": "the island shrinks"
+     },
+     {
+      "at": "whole",
+      "what": "the sea washes over it"
+     },
+     {
+      "at": "back",
+      "what": "only foam is left"
+     },
+     {
+      "at": "owns",
+      "what": "the question mark pops back over the spot"
+     }
+    ],
+    "things": [
+     "island",
+     "waves",
+     "question mark"
+    ]
+   }
+  }
+ ]
+}

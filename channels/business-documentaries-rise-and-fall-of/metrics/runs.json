@@ -55,6 +55,46 @@
       "day": "2026-11-29",
       "shipped": 2,
       "failed": 0
+    },
+    {
+      "day": "2026-11-30",
+      "shipped": 3,
+      "failed": 1
+    },
+    {
+      "day": "2026-12-01",
+      "shipped": 2,
+      "failed": 1
+    },
+    {
+      "day": "2026-12-02",
+      "shipped": 3,
+      "failed": 1
+    },
+    {
+      "day": "2026-12-03",
+      "shipped": 2,
+      "failed": 0
+    },
+    {
+      "day": "2026-12-04",
+      "shipped": 3,
+      "failed": 0
+    },
+    {
+      "day": "2026-12-05",
+      "shipped": 2,
+      "failed": 0
+    },
+    {
+      "day": "2026-12-06",
+      "shipped": 2,
+      "failed": 0
+    },
+    {
+      "day": "2026-12-07",
+      "shipped": 2,
+      "failed": 0
     }
   ],
   "videos": [
@@ -271,6 +311,160 @@
     {
       "id": "v-20261129-32",
       "day": "2026-11-29",
+      "template": "short_story",
+      "status": "shipped",
+      "reason": null
+    },
+    {
+      "id": "v-20261130-31",
+      "day": "2026-11-30",
+      "template": "short_story",
+      "status": "shipped",
+      "reason": null
+    },
+    {
+      "id": "v-20261130-32",
+      "day": "2026-11-30",
+      "template": "short_story",
+      "status": "failed",
+      "reason": "QA review failed after three rounds: beat 2 (peak) is mostly flat background for about 2 s, because the only free Ozempic photo is a thin pen on a plain card and the count lands late; the fix (count on the beat's first word, tighter crop) was not tried because the QA rounds were used up"
+    },
+    {
+      "id": "v-20261130-33",
+      "day": "2026-11-30",
+      "template": "short_story",
+      "status": "shipped",
+      "reason": null
+    },
+    {
+      "id": "L-20261130-31",
+      "day": "2026-11-30",
+      "template": "long_story",
+      "status": "shipped",
+      "reason": null
+    },
+    {
+      "id": "v-20261201-31",
+      "day": "2026-12-01",
+      "template": "short_story",
+      "status": "failed",
+      "reason": "QA failed three rounds: last note was a dark frame at 4.5 s where the split in beat 'sides' draws nothing until its first word (fix: leftAt/rightAt 'start'); script and fact review passed"
+    },
+    {
+      "id": "v-20261201-32",
+      "day": "2026-12-01",
+      "template": "short_story",
+      "status": "shipped",
+      "reason": null
+    },
+    {
+      "id": "v-20261201-33",
+      "day": "2026-12-01",
+      "template": "short_story",
+      "status": "shipped",
+      "reason": null
+    },
+    {
+      "id": "v-20261202-31",
+      "day": "2026-12-02",
+      "template": "short_story",
+      "status": "shipped",
+      "reason": null
+    },
+    {
+      "id": "v-20261202-32",
+      "day": "2026-12-02",
+      "template": "short_story",
+      "status": "failed",
+      "reason": "fact review failed three times (two rewrites used): the rival framing, then 'only on YouTube', then the description's 'few of its viewers' were unsupported; the last fix was one description sentence"
+    },
+    {
+      "id": "v-20261202-33",
+      "day": "2026-12-02",
+      "template": "short_story",
+      "status": "shipped",
+      "reason": null
+    },
+    {
+      "id": "L-20261202-32",
+      "day": "2026-12-02",
+      "template": "long_story",
+      "status": "shipped",
+      "reason": null
+    },
+    {
+      "id": "v-20261203-31",
+      "day": "2026-12-03",
+      "template": "short_story",
+      "status": "shipped",
+      "reason": null
+    },
+    {
+      "id": "v-20261203-32",
+      "day": "2026-12-03",
+      "template": "short_story",
+      "status": "shipped",
+      "reason": null
+    },
+    {
+      "id": "v-20261204-31",
+      "day": "2026-12-04",
+      "template": "short_story",
+      "status": "shipped",
+      "reason": null
+    },
+    {
+      "id": "v-20261204-32",
+      "day": "2026-12-04",
+      "template": "short_story",
+      "status": "shipped",
+      "reason": null
+    },
+    {
+      "id": "L-20261204-31",
+      "day": "2026-12-04",
+      "template": "long_story",
+      "status": "shipped",
+      "reason": null
+    },
+    {
+      "id": "v-20261205-31",
+      "day": "2026-12-05",
+      "template": "short_story",
+      "status": "shipped",
+      "reason": null
+    },
+    {
+      "id": "v-20261205-32",
+      "day": "2026-12-05",
+      "template": "short_story",
+      "status": "shipped",
+      "reason": null
+    },
+    {
+      "id": "v-20261206-31",
+      "day": "2026-12-06",
+      "template": "short_story",
+      "status": "shipped",
+      "reason": null
+    },
+    {
+      "id": "v-20261206-32",
+      "day": "2026-12-06",
+      "template": "short_story",
+      "status": "shipped",
+      "reason": null
+    },
+    {
+      "id": "v-20261207-31",
+      "day": "2026-12-07",
+      "template": "short_story",
+      "status": "shipped",
+      "reason": null
+    },
+    {
+      "id": "v-20261207-32",
+      "day": "2026-12-07",
       "template": "short_story",
       "status": "shipped",
       "reason": null

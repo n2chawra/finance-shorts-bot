@@ -1,0 +1,947 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 27419,
+ "story": "what_if_world",
+ "shape": "the-great-slosh",
+ "currency": "USD",
+ "style": {
+  "palette": "ocean",
+  "genre": "atlas",
+  "key": "E",
+  "bpm": 88,
+  "look": {
+   "stage": "space",
+   "header": "ribbon",
+   "holder": "sign",
+   "entrance": "pop"
+  }
+ },
+ "arms": {
+  "length": "60-80",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "challenge",
+ "cta": "Equator belt or polar sea: where would you rather live? Comment",
+ "feed_id": "2026-12-04-what-if-earth-stopped-spinning",
+ "facts": [
+  {
+   "label": "Speed of the ground at the equator as the Earth spins, km per hour",
+   "value": 1670,
+   "unit": "count",
+   "as_of": "2024-01-01",
+   "source": "IFLScience",
+   "url": "https://www.iflscience.com/what-if-the-earth-abruptly-stopped-spinning-74983",
+   "fixed": true
+  },
+  {
+   "label": "Earth's equatorial radius in km",
+   "value": 6378.137,
+   "unit": "count",
+   "as_of": "2024-01-01",
+   "source": "NASA",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+   "fixed": true
+  },
+  {
+   "label": "Earth's polar radius in km",
+   "value": 6356.752,
+   "unit": "count",
+   "as_of": "2024-01-01",
+   "source": "NASA",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+   "fixed": true
+  },
+  {
+   "label": "How much longer the average day got in the last century, milliseconds",
+   "value": 1.7,
+   "unit": "count",
+   "as_of": "2024-01-01",
+   "source": "IFLScience",
+   "url": "https://www.iflscience.com/what-if-the-earth-abruptly-stopped-spinning-74983",
+   "latest": true,
+   "checked": "2026-12-04"
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "north",
+  "sec": 3.2,
+  "words": "Which countries *drown*?",
+  "tag": "Earth",
+  "angle": "claim",
+  "figure": "{fact1}",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "hbQDFxiuFtU",
+    "views": 46000000,
+    "what": "the demand Short: the Earth from space with the oceans moved to the poles"
+   }
+  ],
+  "pattern": "the whole Earth with its oceans moved; ours shows the new world map with one belt of land and two polar oceans"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "If Earth stopped spinning, would your country still be dry land?",
+   "events": {
+    "earth": {
+     "word": "Earth"
+    },
+    "stopped": {
+     "word": "stopped"
+    },
+    "country": {
+     "word": "country"
+    },
+    "dry": {
+     "word": "dry"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "the world map filling the frame over the Atlantic, North America and Europe at the top, a sea already creeping over the far north as the planet brakes",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "country",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "earth",
+      "what": "the map's rim glows as it turns"
+     },
+     {
+      "at": "stopped",
+      "what": "the turning jolts to a halt, spin streaks snap off, the northern sea surges"
+     },
+     {
+      "at": "country",
+      "what": "question pins drop on the continents"
+     },
+     {
+      "at": "dry",
+      "what": "the northern sea rolls further over Canada and Europe"
+     }
+    ],
+    "things": [
+     "world map",
+     "northern sea creeping",
+     "spin streaks",
+     "question pins",
+     "your country sign"
+    ],
+    "moment": "none: the hook stops the planet; the water moves in later beats"
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "stopped"
+    }
+   ]
+  },
+  {
+   "id": "speed",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "Right now, the ground at the equator races round at {fact1} kilometres an hour.",
+   "events": {
+    "ground": {
+     "word": "ground"
+    },
+    "equator": {
+     "word": "equator"
+    },
+    "kilometres": {
+     "word": "kilometres"
+    },
+    "hour": {
+     "word": "hour"
+    },
+    "round": {
+     "word": "round"
+    },
+    "races": {
+     "word": "races"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Speed",
+    "place": "on the world map, the Atlantic with the drowned north still at the top: the equator glowing between Brazil and Africa, a speed sign standing on it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "sec": 3.0,
+      "size": "medium"
+     },
+     {
+      "sec": 3.9,
+      "size": "medium"
+     },
+     {
+      "at": "kilometres",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ground",
+      "what": "the camera pushes down from the drowned north toward the equator"
+     },
+     {
+      "at": "equator",
+      "what": "the equator line flares bright"
+     },
+     {
+      "at": "races",
+      "what": "speed streaks race along the equator"
+     },
+     {
+      "at": "round",
+      "what": "the speed sign on the equator punches"
+     },
+     {
+      "at": "kilometres",
+      "what": "the sign lands on the figure"
+     },
+     {
+      "at": "hour",
+      "what": "a little jet flying the same way falls behind"
+     }
+    ],
+    "things": [
+     "equator line",
+     "speed sign",
+     "speed streaks",
+     "jet",
+     "brazil",
+     "africa"
+    ],
+    "fig": {
+     "speed": "{fact1}"
+    },
+    "moment": "none: a speed shown on the equator, not a change to land or sea",
+    "studied": "animated-country-counter"
+   }
+  },
+  {
+   "id": "bulge",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "That spin flings the oceans outward, so they pile up in a giant bulge all the way around the middle.",
+   "events": {
+    "spin": {
+     "word": "spin"
+    },
+    "flings": {
+     "word": "flings"
+    },
+    "oceans": {
+     "word": "oceans"
+    },
+    "pile": {
+     "word": "pile"
+    },
+    "bulge": {
+     "word": "bulge"
+    },
+    "middle": {
+     "word": "middle"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Bulge",
+    "place": "on the world map: the oceans on both sides of the equator, water flowing in toward the middle and heaping up there",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "pile",
+      "size": "close"
+     },
+     {
+      "at": "middle",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "spin",
+      "what": "spin arrows sweep along the equator"
+     },
+     {
+      "at": "flings",
+      "what": "arrows push the water toward the middle"
+     },
+     {
+      "at": "oceans",
+      "what": "the oceans shimmer and start to flow"
+     },
+     {
+      "at": "pile",
+      "what": "a raised band of water heaps up along the equator"
+     },
+     {
+      "at": "bulge",
+      "what": "BULGE writes on over the band"
+     },
+     {
+      "at": "middle",
+      "what": "the band glows round the whole middle"
+     }
+    ],
+    "things": [
+     "oceans",
+     "flow arrows",
+     "equator water bulge",
+     "bulge label"
+    ],
+    "moment": "none: the bulge as it is today, shown as a band, no land changes"
+   }
+  },
+  {
+   "id": "brakes",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Now slam on the brakes. With no spin at all, nothing holds that bulge of water up any more.",
+   "events": {
+    "brakes": {
+     "word": "brakes"
+    },
+    "spin": {
+     "word": "spin"
+    },
+    "nothing": {
+     "word": "nothing"
+    },
+    "holds": {
+     "word": "holds"
+    },
+    "water": {
+     "word": "water"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Brakes",
+    "place": "on the world map: a giant brake lever on the edge of the map, the equator bulge of water sagging",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "water",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "brakes",
+      "what": "a brake lever slams down at the map edge, sparks fly"
+     },
+     {
+      "at": "spin",
+      "what": "the spin arrows fade away"
+     },
+     {
+      "at": "nothing",
+      "what": "the bulge band wobbles"
+     },
+     {
+      "at": "holds",
+      "what": "the band sags and spreads"
+     },
+     {
+      "at": "water",
+      "what": "the water starts to run north and south off the band"
+     }
+    ],
+    "things": [
+     "brake lever",
+     "sparks",
+     "equator water bulge",
+     "running water"
+    ],
+    "moment": "none: braking the planet is shown as a lever and the water bulge sagging, not two lands colliding"
+   }
+  },
+  {
+   "id": "slide",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "So the water slides downhill, away from the equator, toward the North and South Poles.",
+   "events": {
+    "slides": {
+     "word": "slides"
+    },
+    "downhill": {
+     "word": "downhill"
+    },
+    "away": {
+     "word": "away"
+    },
+    "north": {
+     "word": "North"
+    },
+    "south": {
+     "word": "South"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Slide",
+    "place": "on the world map: water running from the equator toward the top and bottom of the map in big arrows",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "north",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "slides",
+      "what": "water flows off the equator in two streams"
+     },
+     {
+      "at": "downhill",
+      "what": "flow arrows point north and south"
+     },
+     {
+      "at": "away",
+      "what": "the equatorial seas start to pale"
+     },
+     {
+      "at": "north",
+      "what": "the north edge of the map fills blue"
+     },
+     {
+      "at": "south",
+      "what": "the south edge fills blue"
+     }
+    ],
+    "things": [
+     "equator",
+     "flow arrows",
+     "northern sea",
+     "southern sea"
+    ]
+   }
+  },
+  {
+   "id": "model",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "So where does it end up? In one mapping model, by Esri's Witold Fraczek, the far north becomes one giant ocean.",
+   "events": {
+    "end": {
+     "word": "end"
+    },
+    "model": {
+     "word": "model"
+    },
+    "esri": {
+     "word": "Esri's"
+    },
+    "witold": {
+     "word": "Witold"
+    },
+    "north": {
+     "word": "north"
+    },
+    "ocean": {
+     "word": "ocean"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Model",
+    "place": "on the world map: a map maker standing on the map with his chart, the northern ocean rolling in over the top of the world",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "ocean",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "end",
+      "what": "a question pin drops on the north"
+     },
+     {
+      "at": "model",
+      "what": "a map maker stands on the map holding up his chart"
+     },
+     {
+      "at": "esri",
+      "what": "ESRI MODEL writes on beside him"
+     },
+     {
+      "at": "witold",
+      "what": "he points north"
+     },
+     {
+      "at": "north",
+      "what": "water pours in from the Arctic"
+     },
+     {
+      "at": "ocean",
+      "what": "the whole north of the map floods into one ocean"
+     }
+    ],
+    "things": [
+     "map maker",
+     "chart",
+     "question pin",
+     "northern ocean flooding"
+    ]
+   }
+  },
+  {
+   "id": "north",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Canada goes under. So do Greenland, most of Europe and most of Russia.",
+   "events": {
+    "canada": {
+     "word": "Canada"
+    },
+    "greenland": {
+     "word": "Greenland"
+    },
+    "europe": {
+     "word": "Europe"
+    },
+    "russia": {
+     "word": "Russia"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "North",
+    "place": "on the world map: the northern ocean spreading south over Canada, Greenland, Europe and Russia one by one",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "greenland",
+      "size": "close"
+     },
+     {
+      "at": "russia",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "canada",
+      "what": "the sea rolls over Canada, its flag sinking"
+     },
+     {
+      "at": "greenland",
+      "what": "Greenland goes under"
+     },
+     {
+      "at": "europe",
+      "what": "the water spreads over northern Europe"
+     },
+     {
+      "at": "russia",
+      "what": "the sea sweeps across Russia"
+     }
+    ],
+    "things": [
+     "canada flooding",
+     "greenland flooding",
+     "europe flooding",
+     "russia flooding"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "paper",
+     "at": "canada"
+    }
+   ]
+  },
+  {
+   "id": "south",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "And down at the bottom of the world, a second ocean rolls in and swallows the whole far south.",
+   "events": {
+    "bottom": {
+     "word": "bottom"
+    },
+    "second": {
+     "word": "second"
+    },
+    "swallows": {
+     "word": "swallows"
+    },
+    "south": {
+     "word": "south"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "South",
+    "place": "on the world map: the far south, a second polar ocean rolling up over the southern tips of the continents",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "swallows",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bottom",
+      "what": "the camera swings down to the bottom of the map"
+     },
+     {
+      "at": "second",
+      "what": "a second sea starts rising from the south edge"
+     },
+     {
+      "at": "swallows",
+      "what": "the water rolls up over the southern tips of the land"
+     },
+     {
+      "at": "south",
+      "what": "the southern ocean settles, waves lapping"
+     }
+    ],
+    "things": [
+     "southern ocean",
+     "antarctica",
+     "southern tips of land"
+    ]
+   }
+  },
+  {
+   "id": "newyork",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "And what about New York? It stays on the coast, just facing a brand-new sea.",
+   "events": {
+    "york": {
+     "word": "York"
+    },
+    "coast": {
+     "word": "coast"
+    },
+    "facing": {
+     "word": "facing"
+    },
+    "sea": {
+     "word": "sea"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "NewYork",
+    "place": "on the world map: the north-east of the United States close, New York pinned on the shore of the new northern sea",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "sea",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "york",
+      "what": "a NEW YORK pin drops on the city"
+     },
+     {
+      "at": "coast",
+      "what": "the new shoreline draws just past the city"
+     },
+     {
+      "at": "facing",
+      "what": "a little lighthouse turns to face the new sea"
+     },
+     {
+      "at": "sea",
+      "what": "waves lap the new shore by the city"
+     }
+    ],
+    "things": [
+     "new york pin",
+     "new shoreline",
+     "lighthouse",
+     "new sea"
+    ]
+   }
+  },
+  {
+   "id": "turn",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "But right at the equator, the old sea floor rises out of the water as brand-new dry land.",
+   "events": {
+    "equator": {
+     "word": "equator"
+    },
+    "floor": {
+     "word": "floor"
+    },
+    "rises": {
+     "word": "rises"
+    },
+    "land": {
+     "word": "land"
+    },
+    "old": {
+     "word": "old"
+    },
+    "water": {
+     "word": "water"
+    },
+    "dry": {
+     "word": "dry"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Turn",
+    "place": "on the world map: the equator, the seas draining away and the sandy sea floor coming up between the continents",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "land",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "equator",
+      "what": "the equator line flashes"
+     },
+     {
+      "at": "floor",
+      "what": "the water drains and the sandy sea floor shows"
+     },
+     {
+      "at": "rises",
+      "what": "islands and ridges rise out of the draining sea"
+     },
+     {
+      "at": "land",
+      "what": "the new land turns sandy between the continents"
+     },
+     {
+      "at": "old",
+      "what": "the sea round the middle starts to pale"
+     },
+     {
+      "at": "water",
+      "what": "foam lines retreat from the coasts"
+     },
+     {
+      "at": "dry",
+      "what": "the new land cracks dry in the sun"
+     }
+    ],
+    "things": [
+     "equator",
+     "draining sea",
+     "sea floor",
+     "new land"
+    ]
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "It all joins into one giant continent, wrapping right around the middle of the whole planet.",
+   "events": {
+    "joins": {
+     "word": "joins"
+    },
+    "giant": {
+     "word": "giant"
+    },
+    "continent": {
+     "word": "continent"
+    },
+    "wrapping": {
+     "word": "wrapping"
+    },
+    "middle": {
+     "word": "middle"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Payoff",
+    "place": "on the world map, pulling back to space: one belt of land round the middle, an ocean at each pole",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "wrapping",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "joins",
+      "what": "the continents fuse into one belt"
+     },
+     {
+      "at": "giant",
+      "what": "the belt glows along its edge"
+     },
+     {
+      "at": "continent",
+      "what": "ONE CONTINENT writes on across it"
+     },
+     {
+      "at": "wrapping",
+      "what": "the camera pulls back to space to show the whole belt"
+     },
+     {
+      "at": "middle",
+      "what": "the belt pulses round the middle"
+     }
+    ],
+    "things": [
+     "continent belt",
+     "polar oceans",
+     "one continent label",
+     "space"
+    ],
+    "moment": "none: the land belt is the sea floor already uncovered in the turn; this beat names it"
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "Polar sea or equator land: where would you rather live, if Earth stopped spinning?",
+   "events": {
+    "polar": {
+     "word": "Polar"
+    },
+    "sea": {
+     "word": "sea"
+    },
+    "equator": {
+     "word": "equator"
+    },
+    "land": {
+     "word": "land"
+    },
+    "live": {
+     "word": "live"
+    },
+    "stopped": {
+     "word": "stopped"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": "the world map filling the frame over the Atlantic again: the polar sea at the top, the land belt across the middle, then the old seas flooding back as it starts turning",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "live",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "polar",
+      "what": "the polar ocean flashes"
+     },
+     {
+      "at": "sea",
+      "what": "waves roll on the polar sea"
+     },
+     {
+      "at": "equator",
+      "what": "the land belt flashes"
+     },
+     {
+      "at": "land",
+      "what": "sand drifts across the belt"
+     },
+     {
+      "at": "live",
+      "what": "a YOU? pin hops between the two"
+     },
+     {
+      "at": "stopped",
+      "what": "the world turns back toward its old map"
+     }
+    ],
+    "things": [
+     "polar ocean",
+     "land belt",
+     "you pin",
+     "space"
+    ]
+   }
+  }
+ ],
+ "narrator": "bf_alice"
+}

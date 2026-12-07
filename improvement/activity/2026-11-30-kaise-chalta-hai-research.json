@@ -1,0 +1,20 @@
+{
+  "agent": "research",
+  "day": "2026-11-30",
+  "startedAt": "2026-11-29T20:23:52Z",
+  "finishedAt": "2026-11-29T20:29:11Z",
+  "summary": "Kaise Chalta Hai, first research night (Monday hooks and retention). Added 5 sourced topics (Nilgiri rack railway, ballpoint pen, Otis safety brake, auto-rickshaw from the Piaggio Ape, crumple zone), fixed the launch topics' invalid reach, queued a title challenger and flagged the missing homeCountry.",
+  "decision": "acted",
+  "why": "No market scan for the channel yet; the niche-data branch's 115 reference Shorts show train-why, invention and hidden-engineering hits at 1.2-5.5M, so each new topic is a less-told turn of one of them with 3-5 facts. reach.py would block local Shorts after about 4 without homeCountry.",
+  "findings": [
+    {"title": "Missing homeCountry stops the channel within days", "detail": "Without homeCountry IN, at most 4 of 11 Shorts may be local; the rest must be USD global. Routed adopt (proposals.json kch-home-country) and notified."},
+    {"title": "Short and statement-titled Shorts win in this niche", "detail": "20-35 s Shorts hit 1M at 37% vs 25% at 35-50 s; titles without a question mark median outlier 1.62 vs 0.87 (scan.json)."},
+    {"title": "Launch feed had reach 'india' on all 14 topics", "detail": "Not a valid reach; changed to local with a demand reason. One launch topic (pressure cooker invention) rejected: the reference told it on 2026-11-25."}
+  ],
+  "changes": [
+    {"title": "5 topics added to the feed", "detail": "channels/kaise-chalta-hai/research/topics.json", "branch": "agent/research/2026-11-30/kaise-chalta-hai"},
+    {"title": "Challenger kch-title-statement queued", "detail": "channels/kaise-chalta-hai/cycle/backlog.json", "branch": "agent/research/2026-11-30/kaise-chalta-hai"}
+  ],
+  "nextCheck": "2026-12-01",
+  "links": [{"label": "Report", "url": "channels/kaise-chalta-hai/research/2026-11-30.md"}]
+}

@@ -1,0 +1,855 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 52817,
+ "story": "india_and_world",
+ "shape": "the-true-size",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "ocean",
+  "genre": "monsoon",
+  "key": "D",
+  "bpm": 96,
+  "look": {
+   "stage": "space",
+   "header": "ribbon",
+   "holder": "box",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "shock_number",
+ "cta": "Chile ki shape aapko kya lagti hai? Comment",
+ "feed_id": "2026-12-05-chile-longer-than-india",
+ "facts": [
+  {
+   "label": "Chile's length north to south, km",
+   "value": 4270,
+   "unit": "count",
+   "as_of": "2026-12-05",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Geography_of_Chile",
+   "fixed": true
+  },
+  {
+   "label": "Chile's average width, km",
+   "value": 177,
+   "unit": "count",
+   "as_of": "2026-12-05",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Geography_of_Chile",
+   "fixed": true
+  },
+  {
+   "label": "Chile's area, km2",
+   "value": 756102,
+   "unit": "count",
+   "as_of": "2026-12-05",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chile",
+   "fixed": true
+  },
+  {
+   "label": "India's length north to south, km",
+   "value": 3214,
+   "unit": "count",
+   "as_of": "2026-12-05",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Geography_of_India",
+   "fixed": true
+  },
+  {
+   "label": "India's width east to west, km",
+   "value": 2933,
+   "unit": "count",
+   "as_of": "2026-12-05",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Geography_of_India",
+   "fixed": true
+  },
+  {
+   "label": "India's area, km2",
+   "value": 3287263,
+   "unit": "count",
+   "as_of": "2026-12-05",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "len",
+   "kind": "rate",
+   "part": 3214,
+   "whole": 4270,
+   "facts": {
+    "part": 4,
+    "whole": 1
+   }
+  },
+  {
+   "name": "lenc",
+   "kind": "compare",
+   "a": "len.whole",
+   "b": "len.part"
+  },
+  {
+   "name": "ar",
+   "kind": "rate",
+   "part": 756102,
+   "whole": 3287263,
+   "facts": {
+    "part": 3,
+    "whole": 6
+   }
+  },
+  {
+   "name": "arc",
+   "kind": "compare",
+   "a": "ar.whole",
+   "b": "ar.part"
+  }
+ ],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "chile",
+  "sec": 3.6,
+  "words": "Lamba *kaise*?",
+  "figure": "{fact1}",
+  "tag": "Chile",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame of Chile alone in its flag beside India with a ruler down its whole length and its length board"
+ },
+ "studied_skip": "the channel has no study rules yet",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "चिली भारत से लंबा है, फिर भी भारत से बहुत छोटा।",
+   "events": {
+    "chile": {
+     "word": "चिली"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "lamba": {
+     "word": "लंबा"
+    },
+    "phir": {
+     "word": "फिर"
+    },
+    "chhota": {
+     "word": "छोटा।"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "India's official map with Chile's flag-filled outline floating upright in the Arabian Sea beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "lamba",
+      "size": "medium"
+     },
+     {
+      "at": "chhota",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "chile",
+      "what": "Chile, already lying beside a saffron India in its flag, traces round its border and bobs"
+     },
+     {
+      "at": "bharat",
+      "what": "India traces round its border"
+     },
+     {
+      "at": "lamba",
+      "what": "two dashed height lines run from Chile's ends across to India, Chile's reaching past India's both ends"
+     },
+     {
+      "at": "phir",
+      "what": "the camera eases back"
+     },
+     {
+      "at": "chhota",
+      "what": "India swells once and a question mark pops on Chile"
+     }
+    ],
+    "things": [
+     "india",
+     "chile flag outline",
+     "height lines",
+     "question mark"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "chile"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "chile",
+   "role": "promise",
+   "transition": "match",
+   "say": "चिली, उत्तर से दक्षिण, पूरा {fact1} किलोमीटर लंबा है।",
+   "events": {
+    "chile": {
+     "word": "चिली,"
+    },
+    "uttar": {
+     "word": "उत्तर"
+    },
+    "dakshin": {
+     "word": "दक्षिण,"
+    },
+    "poora": {
+     "word": "पूरा"
+    },
+    "km": {
+     "word": "किलोमीटर"
+    },
+    "lamba": {
+     "word": "लंबा"
+    }
+   },
+   "params": {
+    "component": "ChileLen",
+    "place": "close on Chile's long flag strip beside India, a ruler laid down its whole length",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "poora",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "chile",
+      "what": "Chile lifts off the sea with its shadow"
+     },
+     {
+      "at": "uttar",
+      "what": "an उत्तर tag pops at Chile's top"
+     },
+     {
+      "at": "dakshin",
+      "what": "a दक्षिण tag pops at its tip and the camera slides down it"
+     },
+     {
+      "at": "poora",
+      "what": "a yellow ruler draws from its top to its tip"
+     },
+     {
+      "at": "km",
+      "what": "a length board drops beside Chile, the figure counting up"
+     },
+     {
+      "at": "lamba",
+      "what": "the board bumps and the ruler flashes"
+     }
+    ],
+    "things": [
+     "chile",
+     "ruler",
+     "length board",
+     "north and south tags"
+    ],
+    "fig": {
+     "len": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "uttar"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "india",
+   "role": "build",
+   "transition": "match",
+   "say": "और भारत, कश्मीर से कन्याकुमारी तक, {fact4} किलोमीटर।",
+   "events": {
+    "aur": {
+     "word": "और"
+    },
+    "bharat": {
+     "word": "भारत,"
+    },
+    "kashmir": {
+     "word": "कश्मीर"
+    },
+    "kanya": {
+     "word": "कन्याकुमारी"
+    },
+    "tak": {
+     "word": "तक,"
+    },
+    "km": {
+     "word": "किलोमीटर।"
+    }
+   },
+   "params": {
+    "component": "IndiaLen",
+    "place": "India's official map, a ruler from the snow of Kashmir down to Kanyakumari's tip",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "kashmir",
+      "size": "close"
+     },
+     {
+      "at": "tak",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aur",
+      "what": "the camera swings east onto India"
+     },
+     {
+      "at": "bharat",
+      "what": "India traces round its border and lifts"
+     },
+     {
+      "at": "kashmir",
+      "what": "a pin drops on Kashmir with its tag कश्मीर"
+     },
+     {
+      "at": "kanya",
+      "what": "the ruler draws south and a pin lands on Kanyakumari with its tag"
+     },
+     {
+      "at": "tak",
+      "what": "the camera eases back over all of India and India's length board drops, the figure counting up"
+     },
+     {
+      "at": "km",
+      "what": "the length board bumps on its full figure"
+     }
+    ],
+    "things": [
+     "india",
+     "ruler",
+     "kashmir pin",
+     "kanyakumari pin",
+     "length board"
+    ],
+    "fig": {
+     "len": "{fact4}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "kanya"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "lift",
+   "role": "build",
+   "transition": "match",
+   "say": "चिली को भारत पर रखिए, ये दोनों सिरों से बाहर निकलता है, {lenc_pct} ज़्यादा लंबा। तो छोटा कैसे?",
+   "events": {
+    "chile": {
+     "word": "चिली"
+    },
+    "rakhiye": {
+     "word": "रखिए,"
+    },
+    "dono": {
+     "word": "दोनों"
+    },
+    "siron": {
+     "word": "सिरों"
+    },
+    "bahar": {
+     "word": "बाहर"
+    },
+    "zyada": {
+     "word": "ज़्यादा"
+    },
+    "lamba": {
+     "word": "लंबा।"
+    },
+    "kaise": {
+     "word": "कैसे?"
+    }
+   },
+   "params": {
+    "component": "Lift",
+    "place": "Chile laid on India's middle beside the Kashmir-Kanyakumari ruler, its tips past both ends",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "rakhiye",
+      "size": "wide"
+     },
+     {
+      "at": "zyada",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "chile",
+      "what": "Chile lifts off the Arabian Sea with its shadow"
+     },
+     {
+      "at": "rakhiye",
+      "what": "it glides east and lands on India with a bump"
+     },
+     {
+      "at": "dono",
+      "what": "India's ruler glows beside it"
+     },
+     {
+      "at": "siron",
+      "what": "Chile's top tip past Kashmir flashes"
+     },
+     {
+      "at": "bahar",
+      "what": "its bottom tip past Kanyakumari flashes"
+     },
+     {
+      "at": "zyada",
+      "what": "a board stamps with how much longer"
+     },
+     {
+      "at": "lamba",
+      "what": "Chile bobs once"
+     },
+     {
+      "at": "kaise",
+      "what": "a question mark pops on India"
+     }
+    ],
+    "things": [
+     "chile",
+     "india",
+     "ruler",
+     "tip flashes",
+     "longer board",
+     "question mark"
+    ],
+    "fig": {
+     "pct": "{lenc_pct}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "rakhiye"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "width",
+   "role": "turn",
+   "transition": "match",
+   "say": "पर चौड़ाई में कहानी पलट जाती है। भारत {fact5} किलोमीटर चौड़ा है।",
+   "events": {
+    "par": {
+     "word": "पर"
+    },
+    "chaudai": {
+     "word": "चौड़ाई"
+    },
+    "kahani": {
+     "word": "कहानी"
+    },
+    "palat": {
+     "word": "पलट"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "km": {
+     "word": "किलोमीटर"
+    },
+    "chauda": {
+     "word": "चौड़ा"
+    }
+   },
+   "params": {
+    "component": "Width",
+    "place": "India across its width, from Kutch's coast to Arunachal's hills, an east-west ruler",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "palat",
+      "size": "medium"
+     },
+     {
+      "at": "chauda",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "par",
+      "what": "the light turns warm and Chile goes pale on India"
+     },
+     {
+      "at": "chaudai",
+      "what": "a pin drops on Kutch's coast"
+     },
+     {
+      "at": "kahani",
+      "what": "a pin drops on Arunachal's eastern hills"
+     },
+     {
+      "at": "palat",
+      "what": "the east-west ruler draws across India"
+     },
+     {
+      "at": "bharat",
+      "what": "India traces round its border"
+     },
+     {
+      "at": "km",
+      "what": "the width board drops, the figure counting up"
+     },
+     {
+      "at": "chauda",
+      "what": "the ruler flashes end to end"
+     }
+    ],
+    "things": [
+     "india",
+     "east-west ruler",
+     "kutch pin",
+     "arunachal pin",
+     "width board",
+     "pale chile"
+    ],
+    "fig": {
+     "width": "{fact5}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "palat"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "strip",
+   "role": "build",
+   "transition": "match",
+   "say": "और चिली? औसतन सिर्फ़ {fact2} किलोमीटर चौड़ा। भारत के आगे बस एक पतली पट्टी।",
+   "events": {
+    "aur": {
+     "word": "और"
+    },
+    "chile": {
+     "word": "चिली?"
+    },
+    "ausatan": {
+     "word": "औसतन"
+    },
+    "sirf": {
+     "word": "सिर्फ़"
+    },
+    "chauda": {
+     "word": "चौड़ा।"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "aage": {
+     "word": "आगे"
+    },
+    "patli": {
+     "word": "पतली"
+    },
+    "patti": {
+     "word": "पट्टी।"
+    }
+   },
+   "params": {
+    "component": "Strip",
+    "place": "close on Chile's thin strip lying across India's waist, then one Chile-wide strip laid at true scale on India's width ruler",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "sirf",
+      "size": "close"
+     },
+     {
+      "at": "bharat",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "chile",
+      "what": "Chile lights up in its flag again on India"
+     },
+     {
+      "at": "ausatan",
+      "what": "a tiny width bracket snaps across Chile"
+     },
+     {
+      "at": "sirf",
+      "what": "Chile's width board drops"
+     },
+     {
+      "at": "chauda",
+      "what": "the bracket flashes"
+     },
+     {
+      "at": "bharat",
+      "what": "the camera eases back to India's whole width ruler"
+     },
+     {
+      "at": "aage",
+      "what": "one Chile-wide strip drops onto the ruler at Kutch's end, at true scale"
+     },
+     {
+      "at": "patli",
+      "what": "the strip bounces"
+     },
+     {
+      "at": "patti",
+      "what": "the rest of the ruler flashes across India"
+     }
+    ],
+    "things": [
+     "chile",
+     "width bracket",
+     "width board",
+     "chile-wide strip",
+     "width ruler"
+    ],
+    "fig": {
+     "width": "{fact2}",
+     "india": "{fact5}"
+    }
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "transition": "match",
+   "say": "एरिया में भारत, चिली से {arc_ratio} बड़ा है। लंबा देश, फिर भी छोटा।",
+   "events": {
+    "area": {
+     "word": "एरिया"
+    },
+    "bharat": {
+     "word": "भारत,"
+    },
+    "chile": {
+     "word": "चिली"
+    },
+    "bada": {
+     "word": "बड़ा"
+    },
+    "lamba": {
+     "word": "लंबा"
+    },
+    "desh": {
+     "word": "देश,"
+    },
+    "chhota": {
+     "word": "छोटा।"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": "the whole of India painted bright under Chile's outline, the land round Chile filling",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bada",
+      "size": "close"
+     },
+     {
+      "at": "lamba",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "area",
+      "what": "the strip fades and India's area paints in bright saffron from the middle out"
+     },
+     {
+      "at": "bharat",
+      "what": "India traces round its border"
+     },
+     {
+      "at": "chile",
+      "what": "Chile's flag fades to a hollow outline on India"
+     },
+     {
+      "at": "bada",
+      "what": "the area board stamps with a low hit"
+     },
+     {
+      "at": "lamba",
+      "what": "Chile's ruler flashes along it"
+     },
+     {
+      "at": "desh",
+      "what": "Chile bobs once"
+     },
+     {
+      "at": "chhota",
+      "what": "India swells once round the small hollow Chile"
+     }
+    ],
+    "things": [
+     "india",
+     "chile outline",
+     "area paint",
+     "area board"
+    ],
+    "fig": {
+     "ratio": "{arc_ratio}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "bada"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "match",
+   "say": "चिली की शक्ल मिर्च जैसी या तलवार जैसी? कमेंट कीजिए। और याद रखिए,",
+   "events": {
+    "chile": {
+     "word": "चिली"
+    },
+    "shakal": {
+     "word": "शक्ल"
+    },
+    "mirch": {
+     "word": "मिर्च"
+    },
+    "talwar": {
+     "word": "तलवार"
+    },
+    "comment": {
+     "word": "कमेंट"
+    },
+    "yaad": {
+     "word": "याद"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "Chile gliding back to the Arabian Sea beside India, as in the first frame",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "comment",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "chile",
+      "what": "Chile lifts off India in its flag"
+     },
+     {
+      "at": "shakal",
+      "what": "Chile traces round its outline"
+     },
+     {
+      "at": "mirch",
+      "what": "a red chilli tag pops beside it"
+     },
+     {
+      "at": "talwar",
+      "what": "a sword tag pops on the other side"
+     },
+     {
+      "at": "comment",
+      "what": "a comment bubble pops and Chile glides back to the sea"
+     },
+     {
+      "at": "yaad",
+      "what": "the tags leave and the frame settles on the first frame"
+     }
+    ],
+    "things": [
+     "chile",
+     "india",
+     "chilli tag",
+     "sword tag",
+     "comment bubble"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ],
+ "narrator": "hm_omega"
+}

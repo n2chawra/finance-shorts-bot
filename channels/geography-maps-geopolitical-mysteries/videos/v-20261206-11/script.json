@@ -1,0 +1,1008 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 61873,
+ "story": "why_shaped",
+ "shape": "the-far-corner",
+ "currency": "USD",
+ "style": {
+  "palette": "paper",
+  "genre": "explorer",
+  "key": "A",
+  "bpm": 76,
+  "look": {
+   "stage": "studio",
+   "header": "sticky",
+   "holder": "blackboard",
+   "entrance": "drop"
+  }
+ },
+ "arms": {
+  "length": "60-80",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "conflict",
+ "cta": "Britain or America: who would you have sold it to? Comment",
+ "feed_id": "2026-11-27-why-russia-sold-alaska",
+ "facts": [
+  {
+   "label": "Price the United States paid for Alaska",
+   "value": 7.2,
+   "unit": "money_million",
+   "as_of": "2026-11-27",
+   "source": "Office of the Historian",
+   "url": "https://en.wikipedia.org/wiki/Alaska_Purchase",
+   "fixed": true
+  },
+  {
+   "label": "Year of the Alaska Purchase",
+   "value": 1867,
+   "unit": "count",
+   "as_of": "2026-11-27",
+   "source": "Office of the Historian",
+   "url": "https://en.wikipedia.org/wiki/Alaska_Purchase",
+   "fixed": true
+  },
+  {
+   "label": "Price per acre, in US cents",
+   "value": 2,
+   "unit": "count",
+   "as_of": "2026-11-27",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Alaska_Purchase",
+   "fixed": true
+  },
+  {
+   "label": "Area the United States gained, in square miles",
+   "value": 586412,
+   "unit": "count",
+   "as_of": "2026-11-27",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Alaska_Purchase",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "buyer",
+  "sec": 4.0,
+  "words": "Why did Russia *sell*?",
+  "tag": "Alaska",
+  "angle": "claim",
+  "figure": "{fact3}",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "BoR_k4Go9W8",
+    "views": 6070196,
+    "what": "the demand video: Alaska highlighted on a map between Russia and America"
+   }
+  ],
+  "pattern": "Alaska picked out on a map between the two powers; ours shows Alaska in the American flag with the British ships turning back"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Russia once owned Alaska. Why did it sell?",
+   "events": {
+    "russia": {
+     "word": "Russia"
+    },
+    "alaska": {
+     "word": "Alaska"
+    },
+    "sell": {
+     "word": "sell"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "on the map: the North Pacific, Russia and Alaska across the Bering Strait, both in the Russian flag",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "sell",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "russia",
+      "what": "Russia traces in light, its flag waving inside it"
+     },
+     {
+      "at": "alaska",
+      "what": "Alaska traces and fills with the same Russian flag"
+     },
+     {
+      "at": "sell",
+      "what": "a SOLD sign drops onto Alaska and swings on its post"
+     }
+    ],
+    "things": [
+     "north pacific map",
+     "russia in its flag",
+     "alaska in the russian flag",
+     "sold sign",
+     "bering strait"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "sell"
+    }
+   ]
+  },
+  {
+   "id": "size",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "It covered a vast {fact4} square miles, and Russia gave up every one.",
+   "events": {
+    "covered": {
+     "word": "covered"
+    },
+    "miles": {
+     "word": "miles"
+    },
+    "gave": {
+     "word": "gave"
+    },
+    "russia": {
+     "word": "Russia"
+    },
+    "vast": {
+     "word": "vast"
+    },
+    "one": {
+     "word": "one"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Size",
+    "place": "on the map: Alaska close, a land-size counter sign planted in its middle, the Russian flag on its land",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "sec": 2.0,
+      "size": "medium"
+     },
+     {
+      "sec": 2.9,
+      "size": "medium"
+     },
+     {
+      "at": "gave",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "covered",
+      "what": "Alaska's border glows and a sign drops in its middle"
+     },
+     {
+      "at": "vast",
+      "what": "the counter sign drops onto Alaska and starts rolling"
+     },
+     {
+      "at": "miles",
+      "what": "the sign's counter rolls up to the square miles"
+     },
+     {
+      "at": "russia",
+      "what": "Russia's flag on Alaska flutters as if pulled"
+     },
+     {
+      "at": "gave",
+      "what": "the Russian flag on Alaska starts to peel away"
+     },
+     {
+      "at": "one",
+      "what": "a pin hops on every corner of the coast"
+     }
+    ],
+    "things": [
+     "alaska",
+     "land size sign",
+     "russian flag peeling",
+     "coast pins"
+    ],
+    "fig": {
+     "area": "{fact4}"
+    },
+    "studied": "animated-country-counter"
+   }
+  },
+  {
+   "id": "overlay",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Slide it down onto the rest of the United States, and look how much of the country it covers.",
+   "events": {
+    "slide": {
+     "word": "Slide"
+    },
+    "down": {
+     "word": "down"
+    },
+    "states": {
+     "word": "states"
+    },
+    "covers": {
+     "word": "covers"
+    },
+    "rest": {
+     "word": "rest"
+    },
+    "country": {
+     "word": "country"
+    },
+    "look": {
+     "word": "look"
+    },
+    "onto": {
+     "word": "onto"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Overlay",
+    "place": "on the map: North America, Alaska lifted off and slid south over the lower forty-eight at true size",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "states",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "slide",
+      "what": "Alaska lifts off the map with a shadow"
+     },
+     {
+      "at": "down",
+      "what": "it slides south across Canada, growing to its true size"
+     },
+     {
+      "at": "states",
+      "what": "it lands over the United States, which lights up beneath"
+     },
+     {
+      "at": "covers",
+      "what": "Alaska's outline pulses over the US from coast to coast"
+     },
+     {
+      "at": "rest",
+      "what": "Alaska crosses the Canadian border, its shadow sliding under it"
+     },
+     {
+      "at": "country",
+      "what": "a ring draws round the lower forty-eight under Alaska"
+     },
+     {
+      "at": "look",
+      "what": "the camera settles over the overlap"
+     },
+     {
+      "at": "onto",
+      "what": "Alaska tips as it starts to slide"
+     }
+    ],
+    "things": [
+     "alaska shape sliding",
+     "lower forty-eight",
+     "canada",
+     "ghost outline at home"
+    ],
+    "studied": "geographic-comparison-overlay"
+   },
+   "sfx": [
+    {
+     "kind": "paper",
+     "at": "slide"
+    }
+   ]
+  },
+  {
+   "id": "capital",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "So why let it go? Russia's capital, Saint Petersburg, sat almost on the other side of the world.",
+   "events": {
+    "capital": {
+     "word": "capital"
+    },
+    "petersburg": {
+     "word": "Petersburg"
+    },
+    "almost": {
+     "word": "almost"
+    },
+    "other": {
+     "word": "other"
+    },
+    "world": {
+     "word": "world"
+    },
+    "go": {
+     "word": "go"
+    },
+    "sat": {
+     "word": "sat"
+    },
+    "side": {
+     "word": "side"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Capital",
+    "place": "on the map: the whole north of the globe, the camera running west from Alaska over Siberia to Saint Petersburg",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "capital",
+      "size": "wide"
+     },
+     {
+      "at": "petersburg",
+      "size": "close"
+     },
+     {
+      "at": "almost",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "go",
+      "what": "the camera starts pulling back off Alaska"
+     },
+     {
+      "at": "capital",
+      "what": "a palace pin drops far to the west"
+     },
+     {
+      "at": "petersburg",
+      "what": "SAINT PETERSBURG writes on beside the pin"
+     },
+     {
+      "at": "almost",
+      "what": "a dashed route runs from the capital across Siberia"
+     },
+     {
+      "at": "other",
+      "what": "the route keeps going, past mountains and taiga"
+     },
+     {
+      "at": "world",
+      "what": "the route reaches Alaska and a distance arc glows over it"
+     },
+     {
+      "at": "sat",
+      "what": "the palace pin bounces"
+     },
+     {
+      "at": "side",
+      "what": "the route crosses the date line in a flash"
+     }
+    ],
+    "things": [
+     "saint petersburg palace pin",
+     "route across siberia",
+     "alaska at the far end",
+     "globe north"
+    ]
+   }
+  },
+  {
+   "id": "posts",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "In all that land, Russia held just a few small fur-trading posts along the coast, like Sitka, its capital there.",
+   "events": {
+    "land": {
+     "word": "land"
+    },
+    "posts": {
+     "word": "posts"
+    },
+    "coast": {
+     "word": "coast"
+    },
+    "sitka": {
+     "word": "Sitka"
+    },
+    "held": {
+     "word": "held"
+    },
+    "capital": {
+     "word": "capital"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Posts",
+    "place": "on the map: Alaska's southern coast close, tiny log forts and a handful of settlers on the shore, empty land behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "sitka",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "land",
+      "what": "the empty interior of Alaska darkens, no one there"
+     },
+     {
+      "at": "posts",
+      "what": "three tiny log forts pop up on the coast"
+     },
+     {
+      "at": "coast",
+      "what": "a trader walks the shore with a bundle of furs"
+     },
+     {
+      "at": "sitka",
+      "what": "the camera pushes into Sitka, its fort and flag, SITKA writes on"
+     },
+     {
+      "at": "held",
+      "what": "a Russian flag pin plants on the coast"
+     },
+     {
+      "at": "capital",
+      "what": "Sitka's fort flag rises higher and the fort glows"
+     }
+    ],
+    "things": [
+     "empty alaska interior",
+     "log forts",
+     "fur trader",
+     "sitka fort",
+     "russian flag on fort"
+    ]
+   }
+  },
+  {
+   "id": "otters",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "And its hunters had taken so many sea otters that the fur trade was dying.",
+   "events": {
+    "hunters": {
+     "word": "hunters"
+    },
+    "otters": {
+     "word": "otters"
+    },
+    "fur": {
+     "word": "fur"
+    },
+    "dying": {
+     "word": "dying"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Otters",
+    "place": "on the map: the sea off Sitka, kayak hunters, sea otters floating, a pile of pelts on the dock",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "dying",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "hunters",
+      "what": "two kayaks paddle out from the fort"
+     },
+     {
+      "at": "otters",
+      "what": "sea otters float on the waves and dive away one by one"
+     },
+     {
+      "at": "fur",
+      "what": "the pile of pelts on the dock shrinks"
+     },
+     {
+      "at": "dying",
+      "what": "the last otter vanishes and the fur sign tips over"
+     }
+    ],
+    "things": [
+     "kayak hunters",
+     "sea otters",
+     "pile of pelts",
+     "fur trade sign"
+    ]
+   }
+  },
+  {
+   "id": "border",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Right next door, all the land to the east belonged to Britain, Russia's great rival.",
+   "events": {
+    "next": {
+     "word": "next"
+    },
+    "door": {
+     "word": "door"
+    },
+    "belonged": {
+     "word": "belonged"
+    },
+    "britain": {
+     "word": "Britain"
+    },
+    "rival": {
+     "word": "rival"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Border",
+    "place": "on the map: Alaska and Canada side by side, the border line drawing south, Canada filling with Britain's flag",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "britain",
+      "size": "wide"
+     },
+     {
+      "at": "rival",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "next",
+      "what": "the camera slides east off Alaska"
+     },
+     {
+      "at": "door",
+      "what": "the long straight border draws itself down the map"
+     },
+     {
+      "at": "belonged",
+      "what": "Canada fills in colour beyond it"
+     },
+     {
+      "at": "britain",
+      "what": "Britain's flag unfurls across Canada and a red coat soldier stands on the border"
+     },
+     {
+      "at": "rival",
+      "what": "the redcoat on the border turns to face Alaska"
+     }
+    ],
+    "things": [
+     "alaska",
+     "border line",
+     "canada in the british flag",
+     "redcoat soldier"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "britain"
+    }
+   ]
+  },
+  {
+   "id": "war",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "Just over ten years before, Britain and France had beaten Russia in the Crimean War.",
+   "events": {
+    "britain": {
+     "word": "Britain"
+    },
+    "france": {
+     "word": "France"
+    },
+    "beaten": {
+     "word": "beaten"
+    },
+    "crimean": {
+     "word": "Crimean"
+    },
+    "war": {
+     "word": "War"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "War",
+    "place": "on the map: the Black Sea and Crimea, British and French warships closing on the peninsula, Russia's flag knocked down",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "crimean",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "britain",
+      "what": "a British warship sails in from the west"
+     },
+     {
+      "at": "france",
+      "what": "a French warship sails in beside it"
+     },
+     {
+      "at": "beaten",
+      "what": "a cannon flash, the Russian flag on Crimea topples"
+     },
+     {
+      "at": "crimean",
+      "what": "Crimea traces in light and CRIMEA writes on"
+     },
+     {
+      "at": "war",
+      "what": "smoke rolls over the peninsula"
+     }
+    ],
+    "things": [
+     "black sea",
+     "crimea",
+     "british warship",
+     "french warship",
+     "russian flag toppling"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "beaten"
+    }
+   ]
+  },
+  {
+   "id": "fear",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "So what if war came again? Historians say Russia feared British ships would simply sail up and take Alaska.",
+   "events": {
+    "historians": {
+     "word": "Historians"
+    },
+    "feared": {
+     "word": "feared"
+    },
+    "ships": {
+     "word": "ships"
+    },
+    "take": {
+     "word": "take"
+    },
+    "again": {
+     "word": "again"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Fear",
+    "place": "on the map: the Pacific coast from British land to Alaska, British warships sailing north along it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "take",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "again",
+      "what": "a warning flare bursts over the coast"
+     },
+     {
+      "at": "historians",
+      "what": "an open history book drops on the corner of the map"
+     },
+     {
+      "at": "feared",
+      "what": "Alaska's Russian flag flutters and shakes"
+     },
+     {
+      "at": "ships",
+      "what": "British warships sail north up the coast in a line"
+     },
+     {
+      "at": "take",
+      "what": "the ships reach Alaska and a British flag rises over it"
+     }
+    ],
+    "things": [
+     "history book",
+     "pacific coast",
+     "british warships",
+     "alaska",
+     "british flag rising"
+    ]
+   }
+  },
+  {
+   "id": "buyer",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "So Russia sold it to the one buyer that would keep Britain out: the United States.",
+   "events": {
+    "sold": {
+     "word": "sold"
+    },
+    "buyer": {
+     "word": "buyer"
+    },
+    "keep": {
+     "word": "keep"
+    },
+    "out": {
+     "word": "out"
+    },
+    "states": {
+     "word": "States"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Buyer",
+    "place": "on the map: Alaska with a handshake across the border, the American flag spreading into Alaska, the British ships turning back",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "states",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sold",
+      "what": "the British flag on Alaska vanishes, a SOLD stamp slams down"
+     },
+     {
+      "at": "buyer",
+      "what": "the United States lights up to the south-east"
+     },
+     {
+      "at": "keep",
+      "what": "a barrier rises along the Canada border"
+     },
+     {
+      "at": "out",
+      "what": "the British ships turn back"
+     },
+     {
+      "at": "states",
+      "what": "the American flag spreads over Alaska"
+     }
+    ],
+    "things": [
+     "alaska",
+     "sold stamp",
+     "united states",
+     "border barrier",
+     "british ships turning",
+     "american flag"
+    ]
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "In eighteen sixty-seven, America paid {fact1} for it: about {fact3} cents an acre.",
+   "events": {
+    "america": {
+     "word": "America"
+    },
+    "paid": {
+     "word": "paid"
+    },
+    "cents": {
+     "word": "cents"
+    },
+    "acre": {
+     "word": "acre"
+    },
+    "for": {
+     "word": "for"
+    },
+    "about": {
+     "word": "about"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Payoff",
+    "place": "on the map: Alaska in the American flag, a price board and an acre plot sign planted on it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "acre",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "america",
+      "what": "the American flag on Alaska waves and the price board drops in"
+     },
+     {
+      "at": "paid",
+      "what": "a price board counts up to the price"
+     },
+     {
+      "at": "cents",
+      "what": "a small acre square is pegged out on the land"
+     },
+     {
+      "at": "acre",
+      "what": "the cents sign slams onto the acre plot"
+     },
+     {
+      "at": "for",
+      "what": "the price board punches as the price lands"
+     },
+     {
+      "at": "about",
+      "what": "a ruler sweeps across Alaska measuring out acres"
+     }
+    ],
+    "things": [
+     "alaska in the american flag",
+     "price board",
+     "acre plot",
+     "cents sign"
+    ],
+    "fig": {
+     "price": "{fact1}",
+     "cents": "{fact3}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "acre"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "Britain or America: who would you have sold it to? Remember, Russia once owned Alaska.",
+   "events": {
+    "britain": {
+     "word": "Britain"
+    },
+    "america": {
+     "word": "America"
+    },
+    "sold": {
+     "word": "sold"
+    },
+    "remember": {
+     "word": "Remember"
+    },
+    "russia": {
+     "word": "Russia"
+    },
+    "alaska": {
+     "word": "Alaska"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": "on the map: the North Pacific again, Alaska between Britain's Canada and the United States, then back in Russia's flag",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "remember",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "britain",
+      "what": "Canada flashes in Britain's flag"
+     },
+     {
+      "at": "america",
+      "what": "the United States flashes in its flag"
+     },
+     {
+      "at": "sold",
+      "what": "a question mark sign swings over Alaska"
+     },
+     {
+      "at": "remember",
+      "what": "the camera drifts west to the Bering Strait"
+     },
+     {
+      "at": "russia",
+      "what": "Russia lights up in its flag"
+     },
+     {
+      "at": "alaska",
+      "what": "Alaska fills with the Russian flag again, as at the start"
+     }
+    ],
+    "things": [
+     "canada in british flag",
+     "united states flag",
+     "question sign",
+     "russia",
+     "alaska in the russian flag"
+    ]
+   }
+  }
+ ],
+ "narrator": "bf_alice"
+}

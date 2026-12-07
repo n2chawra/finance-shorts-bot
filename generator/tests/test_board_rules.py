@@ -22,7 +22,10 @@ def board_script(beats: list[dict], shape: str = "reveal") -> dict:
     return {"format": "short", "template": "short_story", "shape": shape, "beats": beats}
 
 
-def test_a_long_board_beat_fails():
+def test_a_long_board_beat_fails(monkeypatch):
+    # at the platform's pace (175 a minute); the default channel speaks faster since its pace note (3 Dec)
+    from generator import pack
+    monkeypatch.setattr(pack, "voice_speed", lambda fmt, slug=None, root=None: None)
     s = board_script([card(0), card(1, "This sentence keeps going and going with many words about money and tax and loans, far past one simple point"), card(2)])
     assert any("one sentence, one picture per beat" in p for p in story.board_rhythm_problems(s))
 

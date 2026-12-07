@@ -1,0 +1,32 @@
+{
+  "experiments": [
+    {
+      "id": "kch-question-first",
+      "area": "hook",
+      "format": "short",
+      "status": "running",
+      "startedAt": "2026-11-30",
+      "templates": [
+        "short_story"
+      ],
+      "guard": "qa_failures",
+      "minPerArm": 8,
+      "maxDays": 7,
+      "hypothesis": "Opening on the surprising moment (the reference niche opens on both kinds) keeps more viewers past the first second than the question over the machine working.",
+      "cycle": 1
+    },
+    {
+      "id": "2026-12-01-no-whoosh-on-match",
+      "area": "sound",
+      "format": "short",
+      "status": "adopted",
+      "startedAt": "2026-12-01",
+      "templates": [
+        "short_story"
+      ],
+      "proposal": "kch-whoosh-on-match",
+      "description": "A one-set channel's transition whoosh plays only on a whip or zoom-through, never on match transitions inside one set (renderer/timeline/build.py whoosh_transitions).",
+      "evidence": "v-20261130-71 got five automatic whooshes on match transitions in 42 s; owner 2026-11-29: 'whooshes every 3 seconds make the viewer lose concentration'"
+    }
+  ]
+}

@@ -1,0 +1,898 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 30417,
+ "story": "how_it_works",
+ "shape": "the-build-sequence",
+ "currency": "INR",
+ "style": {
+  "palette": "mint",
+  "genre": "acoustic",
+  "key": "D",
+  "bpm": 102,
+  "look": {
+   "stage": "field",
+   "header": "sticky",
+   "holder": "sign",
+   "entrance": "stamp"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "question",
+ "cta": "Bridge or tunnel: which giant machine should we open up next?",
+ "feed_id": "2026-12-03-bullet-train-girder",
+ "facts": [
+  {
+   "label": "Length of one full-span box girder, metres",
+   "value": 40,
+   "unit": "count",
+   "as_of": "2025-06-20",
+   "source": "NHSRCL via PTI",
+   "url": "https://theprint.in/india/bullet-train-girder-launched-in-maharashtra-heaviest-ever-in-indias-construction-sector-nhsrcl/2664981",
+   "fixed": true
+  },
+  {
+   "label": "Weight of one girder, tonnes",
+   "value": 970,
+   "unit": "count",
+   "as_of": "2025-06-20",
+   "source": "NHSRCL via PTI",
+   "url": "https://theprint.in/india/bullet-train-girder-launched-in-maharashtra-heaviest-ever-in-indias-construction-sector-nhsrcl/2664981",
+   "fixed": true
+  },
+  {
+   "label": "Concrete in one girder, cubic metres",
+   "value": 390,
+   "unit": "count",
+   "as_of": "2025-06-20",
+   "source": "NHSRCL via PTI",
+   "url": "https://theprint.in/india/bullet-train-girder-launched-in-maharashtra-heaviest-ever-in-indias-construction-sector-nhsrcl/2664981",
+   "fixed": true
+  },
+  {
+   "label": "Steel in one girder, tonnes",
+   "value": 42,
+   "unit": "count",
+   "as_of": "2025-06-20",
+   "source": "NHSRCL via PTI",
+   "url": "https://theprint.in/india/bullet-train-girder-launched-in-maharashtra-heaviest-ever-in-indias-construction-sector-nhsrcl/2664981",
+   "fixed": true
+  },
+  {
+   "label": "How many times faster than segmental launching, up to",
+   "value": 10,
+   "unit": "count",
+   "as_of": "2025-06-20",
+   "source": "NHSRCL via PTI",
+   "url": "https://theprint.in/india/bullet-train-girder-launched-in-maharashtra-heaviest-ever-in-indias-construction-sector-nhsrcl/2664981",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "load",
+  "sec": 1.0,
+  "words": "It *walks* the bridge?",
+  "tag": "Bullet train",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "GvBFOaDcJMc",
+    "views": 55033852,
+    "what": "the giant machine itself big over the viaduct with the span hanging"
+   }
+  ],
+  "pattern": "the reference sells the giant machine at work; ours shows the yellow gantry over the gap with a whole span on the transporter under it"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "बुलेट ट्रेन का पुल, ये चलती मशीन कैसे बनाती है?",
+   "events": {
+    "बुलेट": {
+     "word": "बुलेट"
+    },
+    "पुल": {
+     "word": "पुल"
+    },
+    "चलती": {
+     "word": "चलती"
+    },
+    "मशीन": {
+     "word": "मशीन"
+    },
+    "बनाती": {
+     "word": "बनाती"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "the working end of India's bullet-train viaduct over green fields in Gujarat on a clear morning: the finished concrete deck on tall piers, the yellow launching gantry reaching across the empty gap to the next pier",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "चलती",
+      "size": "medium"
+     },
+     {
+      "at": "बनाती",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "बुलेट",
+      "what": "low beside the deck, the many-wheeled blue transporter rolls toward the camera carrying a whole grey bridge span"
+     },
+     {
+      "at": "पुल",
+      "what": "the camera slides along the span as the wheels turn under it"
+     },
+     {
+      "at": "चलती",
+      "what": "the camera rises past the span to the yellow gantry above, its trolleys running back to meet the load"
+     },
+     {
+      "at": "मशीन",
+      "what": "the gantry's front leg stands on the next pier across the empty gap"
+     },
+     {
+      "at": "बनाती",
+      "what": "pull back wide: the whole machine over the gap, the fields below"
+     }
+    ],
+    "things": [
+     "girder transporter with a whole span",
+     "yellow launching gantry",
+     "empty gap to the next pier",
+     "green fields"
+    ],
+    "shows": "a transporter drives a whole bridge span along the finished deck toward the gantry that reaches over the empty gap to the next pier"
+   },
+   "sfx": [
+    {
+     "kind": "creak",
+     "at": "मशीन"
+    }
+   ]
+  },
+  {
+   "id": "load",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "इसकी पीठ पर पुल का पूरा टुकड़ा है, {fact2} टन का।",
+   "events": {
+    "पीठ": {
+     "word": "पीठ"
+    },
+    "पूरा": {
+     "word": "पूरा"
+    },
+    "टुकड़ा": {
+     "word": "टुकड़ा"
+    },
+    "टन": {
+     "word": "टन"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Load",
+    "place": "the working end of India's bullet-train viaduct over green fields in Gujarat on a clear morning: the finished concrete deck on tall piers, the yellow launching gantry reaching across the empty gap to the next pier",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "पूरा",
+      "size": "medium"
+     },
+     {
+      "at": "टुकड़ा",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पीठ",
+      "what": "the transporter rolls to a stop under the gantry, a worker in an orange vest waving it in, tiny beside its wheels"
+     },
+     {
+      "at": "पूरा",
+      "what": "the camera runs along the whole span from one end to the other"
+     },
+     {
+      "at": "टुकड़ा",
+      "what": "the stencil on the span's side paints on: its weight in tonnes"
+     },
+     {
+      "at": "टन",
+      "what": "the gantry's cables tighten down onto the span's lifting points"
+     }
+    ],
+    "things": [
+     "girder on the transporter",
+     "worker in an orange vest",
+     "stencil with the weight",
+     "gantry cables"
+    ],
+    "fig": {
+     "weight": "{fact2}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "पीठ"
+    }
+   ]
+  },
+  {
+   "id": "old",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "पहले ऐसे पुल, छोटे टुकड़े एक-एक कर जोड़कर बनते थे।",
+   "events": {
+    "पहले": {
+     "word": "पहले"
+    },
+    "छोटे": {
+     "word": "छोटे"
+    },
+    "जोड़कर": {
+     "word": "जोड़कर"
+    },
+    "बनते": {
+     "word": "बनते"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Old",
+    "place": "an older city bridge over a busy road in the afternoon: short concrete segments hanging from a blue launching girder between two piers",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "छोटे",
+      "size": "medium"
+     },
+     {
+      "at": "बनते",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पहले",
+      "what": "cars pass under the half-built city bridge, a few short segments already hanging from the blue girder"
+     },
+     {
+      "at": "छोटे",
+      "what": "one more short segment rises from the road on its bars and joins the row"
+     },
+     {
+      "at": "जोड़कर",
+      "what": "another and another rise, one at a time"
+     },
+     {
+      "at": "बनते",
+      "what": "the row of segments slides together into one span"
+     }
+    ],
+    "things": [
+     "older city bridge",
+     "short concrete segments",
+     "blue launching girder",
+     "cars on the road"
+    ],
+    "shows": "short concrete segments are lifted one at a time and hung in a row, then pushed together into one span"
+   },
+   "sfx": [
+    {
+     "kind": "clink",
+     "at": "छोटे"
+    },
+    {
+     "kind": "clink",
+     "at": "जोड़कर"
+    }
+   ]
+  },
+  {
+   "id": "cast",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "यहाँ पूरा {fact1} मीटर का टुकड़ा, एक ही बार में ढलता है।",
+   "events": {
+    "यहाँ": {
+     "word": "यहाँ"
+    },
+    "पूरा": {
+     "word": "पूरा"
+    },
+    "टुकड़ा": {
+     "word": "टुकड़ा"
+    },
+    "बार": {
+     "word": "बार"
+    },
+    "ढलता": {
+     "word": "ढलता"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Cast",
+    "place": "the casting yard beside the line: a long steel mould with its rebar cage, a concrete pump's boom over it, finished spans stacked behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "टुकड़ा",
+      "size": "medium"
+     },
+     {
+      "at": "ढलता",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "यहाँ",
+      "what": "over the casting yard, the steel mould holds a full-length rebar cage"
+     },
+     {
+      "at": "टुकड़ा",
+      "what": "a yard board beside it shows the span's length in metres"
+     },
+     {
+      "at": "बार",
+      "what": "the pump's boom swings over and grey concrete pours in"
+     },
+     {
+      "at": "ढलता",
+      "what": "the concrete rises along the whole mould at once, covering the cage"
+     }
+    ],
+    "things": [
+     "steel mould",
+     "rebar cage",
+     "concrete pump boom",
+     "yard board with the length",
+     "stacked finished spans"
+    ],
+    "fig": {
+     "length": "{fact1}"
+    },
+    "shows": "concrete pours from the boom into the mould and rises along its whole length, covering the steel cage in one go"
+   },
+   "sfx": [
+    {
+     "kind": "rush",
+     "at": "बार"
+    }
+   ]
+  },
+  {
+   "id": "ask",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "पर इतना भारी टुकड़ा, खंभों के ऊपर पहुँचे कैसे?",
+   "events": {
+    "भारी": {
+     "word": "भारी"
+    },
+    "खंभों": {
+     "word": "खंभों"
+    },
+    "पहुँचे": {
+     "word": "पहुँचे"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Ask",
+    "place": "the casting yard beside the line: a long steel mould with its rebar cage, a concrete pump's boom over it, finished spans stacked behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "भारी",
+      "size": "medium"
+     },
+     {
+      "at": "पहुँचे",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "भारी",
+      "what": "the mould's steel sides swing open off the finished grey span"
+     },
+     {
+      "at": "खंभों",
+      "what": "the camera lifts to the tall piers of the viaduct far behind the yard"
+     },
+     {
+      "at": "पहुँचे",
+      "what": "a huge orange straddle carrier rolls in over the span"
+     }
+    ],
+    "things": [
+     "finished span in the open mould",
+     "viaduct piers in the distance",
+     "straddle carrier rolling in"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "creak",
+     "at": "भारी"
+    }
+   ]
+  },
+  {
+   "id": "carry",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "एक विशाल क्रेन उसे उठाकर, पुल के सिरे तक लाती है।",
+   "events": {
+    "विशाल": {
+     "word": "विशाल"
+    },
+    "क्रेन": {
+     "word": "क्रेन"
+    },
+    "उठाकर": {
+     "word": "उठाकर"
+    },
+    "सिरे": {
+     "word": "सिरे"
+    },
+    "लाती": {
+     "word": "लाती"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Carry",
+    "place": "the casting yard beside the line: a long steel mould with its rebar cage, a concrete pump's boom over it, finished spans stacked behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "उठाकर",
+      "size": "medium"
+     },
+     {
+      "at": "लाती",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "क्रेन",
+      "what": "the straddle carrier's hooks drop and lock onto the span"
+     },
+     {
+      "at": "उठाकर",
+      "what": "its cables wind and the whole span lifts off the bed"
+     },
+     {
+      "at": "सिरे",
+      "what": "the carrier drives away on its big tyres, the span swinging gently under it"
+     },
+     {
+      "at": "लाती",
+      "what": "it sets the span down on the waiting transporter at the start of the viaduct"
+     }
+    ],
+    "things": [
+     "orange straddle carrier",
+     "span hanging on cables",
+     "waiting transporter",
+     "viaduct ramp"
+    ],
+    "shows": "the straddle carrier's cables lift the whole span, it drives with it to the viaduct and lowers it onto the transporter"
+   },
+   "sfx": [
+    {
+     "kind": "creak",
+     "at": "उठाकर"
+    },
+    {
+     "kind": "thud",
+     "at": "लाती"
+    }
+   ]
+  },
+  {
+   "id": "ride",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "फिर ये गाड़ी, बने हुए पुल पर ही, उसे आगे ढोती है।",
+   "events": {
+    "गाड़ी": {
+     "word": "गाड़ी"
+    },
+    "बने": {
+     "word": "बने"
+    },
+    "पुल": {
+     "word": "पुल"
+    },
+    "ढोती": {
+     "word": "ढोती"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Ride",
+    "place": "on top of the finished viaduct deck, between its parapet walls, high above the fields",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "बने",
+      "size": "medium"
+     },
+     {
+      "at": "ढोती",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "गाड़ी",
+      "what": "close on the transporter's rows of tyres turning on the deck"
+     },
+     {
+      "at": "बने",
+      "what": "the camera rises above the parapet: the deck it drives on is the finished bridge, piers below"
+     },
+     {
+      "at": "पुल",
+      "what": "the piers pass underneath one after another"
+     },
+     {
+      "at": "ढोती",
+      "what": "ahead, the yellow gantry waits at the end of the deck"
+     }
+    ],
+    "things": [
+     "transporter wheels",
+     "the span on its back",
+     "finished deck",
+     "piers below",
+     "gantry ahead"
+    ],
+    "shows": "the transporter drives the span along the deck of the bridge already built, the piers passing below"
+   },
+   "sfx": [
+    {
+     "kind": "clatter",
+     "at": "गाड़ी"
+    }
+   ]
+  },
+  {
+   "id": "lower",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "आगे की मशीन उसे उठाती है, और खंभों पर उतार देती है।",
+   "events": {
+    "मशीन": {
+     "word": "मशीन"
+    },
+    "उठाती": {
+     "word": "उठाती"
+    },
+    "खंभों": {
+     "word": "खंभों"
+    },
+    "उतार": {
+     "word": "उतार"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Lower",
+    "place": "the working end of India's bullet-train viaduct over green fields in Gujarat on a clear morning: the finished concrete deck on tall piers, the yellow launching gantry reaching across the empty gap to the next pier",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "उठाती",
+      "size": "wide"
+     },
+     {
+      "at": "उतार",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "मशीन",
+      "what": "the gantry's two trolleys lock their cables onto the span's ends"
+     },
+     {
+      "at": "उठाती",
+      "what": "the span lifts off the transporter and the trolleys run forward with it over the gap"
+     },
+     {
+      "at": "खंभों",
+      "what": "the span hangs between the two piers"
+     },
+     {
+      "at": "उतार",
+      "what": "close on the pier top: the span comes down onto its four bearings"
+     }
+    ],
+    "things": [
+     "gantry trolleys",
+     "span on cables",
+     "two piers",
+     "bearings on the pier cap"
+    ],
+    "shows": "the gantry's trolleys lift the span off the transporter, carry it forward over the gap and lower it onto the bearings of the two piers"
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "उतार"
+    }
+   ]
+  },
+  {
+   "id": "walk",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "फिर ये मशीन, अपने पैरों पर चलकर, अगले खंभे तक जाती है।",
+   "events": {
+    "मशीन": {
+     "word": "मशीन"
+    },
+    "पैरों": {
+     "word": "पैरों"
+    },
+    "चलकर": {
+     "word": "चलकर"
+    },
+    "अगले": {
+     "word": "अगले"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Walk",
+    "place": "the working end of India's bullet-train viaduct over green fields in Gujarat on a clear morning: the finished concrete deck on tall piers, the yellow launching gantry reaching across the empty gap to the next pier",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "पैरों",
+      "size": "close"
+     },
+     {
+      "at": "अगले",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "मशीन",
+      "what": "the empty transporter backs away down the deck"
+     },
+     {
+      "at": "पैरों",
+      "what": "close on the gantry's front leg lifting off its pier"
+     },
+     {
+      "at": "चलकर",
+      "what": "the whole gantry slides forward over the new span"
+     },
+     {
+      "at": "अगले",
+      "what": "its front leg sets down on the next pier, the gap ahead ready for the next span"
+     }
+    ],
+    "things": [
+     "gantry legs",
+     "new span in place",
+     "next pier",
+     "transporter backing away"
+    ],
+    "shows": "the gantry lifts its front leg, slides itself forward over the span it just laid and plants the leg on the next pier"
+   },
+   "sfx": [
+    {
+     "kind": "creak",
+     "at": "पैरों"
+    },
+    {
+     "kind": "thud",
+     "at": "अगले"
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "इसलिए पुल, छोटे टुकड़ों के मुक़ाबले {fact5} गुना तक तेज़ बनता है।",
+   "events": {
+    "इसलिए": {
+     "word": "इसलिए"
+    },
+    "छोटे": {
+     "word": "छोटे"
+    },
+    "गुना": {
+     "word": "गुना"
+    },
+    "तेज़": {
+     "word": "तेज़"
+    },
+    "बनता": {
+     "word": "बनता"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Payoff",
+    "place": "high over the fields: the long bullet-train viaduct running to the horizon in the morning light",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "छोटे",
+      "size": "medium"
+     },
+     {
+      "at": "बनता",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "इसलिए",
+      "what": "high above, the long viaduct runs across the fields with the gantry at its end"
+     },
+     {
+      "at": "छोटे",
+      "what": "the camera sinks toward the gantry as a new span comes down"
+     },
+     {
+      "at": "गुना",
+      "what": "a sign on the gantry's portal lights its figure: times faster"
+     },
+     {
+      "at": "बनता",
+      "what": "the camera glides along the viaduct as the new span settles"
+     }
+    ],
+    "things": [
+     "long viaduct across the fields",
+     "gantry at the end",
+     "sign with how many times faster"
+    ],
+    "fig": {
+     "faster": "{fact5}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "गुना"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "और अगला टुकड़ा, फिर उसी पुल पर चल पड़ा…",
+   "events": {
+    "अगला": {
+     "word": "अगला"
+    },
+    "टुकड़ा": {
+     "word": "टुकड़ा"
+    },
+    "उसी": {
+     "word": "उसी"
+    },
+    "चल": {
+     "word": "चल"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": "the working end of India's bullet-train viaduct over green fields in Gujarat on a clear morning: the finished concrete deck on tall piers, the yellow launching gantry reaching across the empty gap to the next pier",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "उसी",
+      "size": "medium"
+     },
+     {
+      "at": "चल",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "अगला",
+      "what": "down on the deck, the transporter rolls in again with the next span"
+     },
+     {
+      "at": "टुकड़ा",
+      "what": "the camera drops low beside its wheels"
+     },
+     {
+      "at": "उसी",
+      "what": "the span passes along the deck it will extend"
+     },
+     {
+      "at": "चल",
+      "what": "it settles on the hook's first view, the gantry ahead"
+     }
+    ],
+    "things": [
+     "transporter with the next span",
+     "finished deck",
+     "gantry ahead"
+    ]
+   },
+   "sfx": []
+  }
+ ],
+ "narrator": "hm_omega"
+}

@@ -1,14 +1,16 @@
 {
   "youtubeId": "f3DnZlduEoE",
   "model": "gemini-3.6-flash",
-  "decodedAt": "2026-11-29T05:33:27.754Z",
+  "version": 2,
+  "note": "Zoom in and out methods, pace, animation of things said on map , camera moves pace, how to depict things that are said dynamic to the video.",
+  "decodedAt": "2026-12-04T14:32:56.504Z",
   "sheet": {
-    "durationSec": 97,
+    "durationSec": 136.25,
     "artStyle": "mixed",
     "language": "English",
     "narrator": {
       "kind": "AI voice",
-      "pace": "normal"
+      "pace": "fast"
     },
     "captions": {
       "style": "phrase",
@@ -18,216 +20,482 @@
       "present": true,
       "energy": "medium"
     },
-    "sfxPerMinute": 12,
+    "sfxPerMinute": 24,
     "hook": {
-      "firstFrame": "A satellite map view of Europe and Africa highlighting Spain in orange.",
+      "firstFrame": "Satellite view of Europe and Africa centered on the Atlantic ocean and Mediterranean region",
       "firstLine": "Did you know Spain is the country with the strangest borders?",
       "question": true,
-      "subjectNamedAtSec": 0,
+      "subjectNamedAtSec": 0.25,
       "figureShownAtSec": null,
       "figureSpokenAtSec": null
     },
     "shots": [
       {
         "start": 0,
-        "end": 3.5,
-        "picture": "Satellite map zoomed out on Europe and Africa with Spain highlighted in orange.",
+        "end": 3.75,
+        "picture": "Satellite map zooms toward Spain while orange highlight and label reveal",
         "kind": "map",
         "characters": 0,
-        "camera": "zoom punch",
-        "transition": "cut",
-        "onScreenText": "NOT as simple as it looks",
+        "camera": "push in",
+        "transition": "whip",
+        "onScreenText": "SPAIN",
         "figureOnScreen": false,
         "motion": 2
       },
       {
-        "start": 3.5,
-        "end": 9.5,
-        "picture": "Dark map showing Spain highlighted with numbers 1 to 5 appearing for neighbors.",
+        "start": 3.75,
+        "end": 9.8,
+        "picture": "Dark vector map showing Spain with counter incrementing for neighbors",
         "kind": "map",
         "characters": 0,
         "camera": "static",
-        "transition": "cut",
-        "onScreenText": "SPAIN FRANCE PORTUGAL",
-        "figureOnScreen": false,
+        "transition": "whip",
+        "onScreenText": "SPAIN",
+        "figureOnScreen": true,
         "motion": 2
       },
       {
-        "start": 9.5,
+        "start": 9.8,
         "end": 13,
-        "picture": "Zoomed map of the border between Spain and France with question marks.",
+        "picture": "Satellite map zoomed in on Pyrenees border between Spain and France with question icons",
         "kind": "map",
         "characters": 0,
         "camera": "push in",
         "transition": "cut",
-        "onScreenText": "FRANCE SPAIN",
+        "onScreenText": "SPAIN FRANCE",
         "figureOnScreen": false,
-        "motion": 1
+        "motion": 2
       },
       {
         "start": 13,
-        "end": 22,
-        "picture": "Map showing Llivia enclave surrounded by French territory with 2 km distance marker.",
+        "end": 20.8,
+        "picture": "Close zoom on Llivia enclave surrounded by French territory with distance line",
         "kind": "map",
         "characters": 0,
         "camera": "push in",
-        "transition": "cut",
-        "onScreenText": "Llivia Enclave",
-        "figureOnScreen": false,
+        "transition": "zoom",
+        "onScreenText": "Llivia 2 km",
+        "figureOnScreen": true,
         "motion": 2
       },
       {
-        "start": 22,
-        "end": 27.5,
-        "picture": "Map panning west along the border towards Pheasant Island.",
+        "start": 20.8,
+        "end": 26,
+        "picture": "Pan along the Pyrenean border showing Enclave callout text card",
         "kind": "map",
         "characters": 0,
         "camera": "pan",
         "transition": "cut",
+        "onScreenText": "Enclave",
+        "figureOnScreen": false,
+        "motion": 2
+      },
+      {
+        "start": 26,
+        "end": 43,
+        "picture": "Satellite zoom on Pheasant Island with illustrated flags holding ropes on river border",
+        "kind": "mixed",
+        "characters": 2,
+        "camera": "push in",
+        "transition": "whip",
         "onScreenText": "Pheasant Island",
         "figureOnScreen": false,
         "motion": 2
       },
       {
-        "start": 27.5,
-        "end": 41,
-        "picture": "Satellite view of Pheasant Island with animated flags switching back and forth.",
+        "start": 43,
+        "end": 52,
+        "picture": "Map zoom into Andorra highlighted in green with population and size overlay comparison",
         "kind": "map",
         "characters": 0,
         "camera": "push in",
-        "transition": "cut",
-        "onScreenText": "Pheasant Island",
-        "figureOnScreen": false,
-        "motion": 2
-      },
-      {
-        "start": 41,
-        "end": 52,
-        "picture": "Map highlighting Andorra between Spain and France with population and size comparison.",
-        "kind": "map",
-        "characters": 0,
-        "camera": "zoom punch",
-        "transition": "cut",
-        "onScreenText": "Andorra 80,000 New York",
-        "figureOnScreen": false,
+        "transition": "whip",
+        "onScreenText": "Andorra 80,000",
+        "figureOnScreen": true,
         "motion": 2
       },
       {
         "start": 52,
-        "end": 61,
-        "picture": "Map showing United Kingdom and Gibraltar with distance line of 706 km.",
-        "kind": "map",
-        "characters": 0,
-        "camera": "pull out",
-        "transition": "cut",
-        "onScreenText": "UNITED KINGDOM SPAIN Gibraltar",
-        "figureOnScreen": false,
-        "motion": 2
-      },
-      {
-        "start": 61,
-        "end": 72,
-        "picture": "Close up map of Gibraltar at the tip of Spain and Strait of Gibraltar.",
+        "end": 101.2,
+        "picture": "Map zooming out to Europe then down to Gibraltar showing UK connection line",
         "kind": "map",
         "characters": 0,
         "camera": "push in",
         "transition": "cut",
-        "onScreenText": "Gibraltar Strait of Gibraltar",
-        "figureOnScreen": false,
+        "onScreenText": "Gibraltar",
+        "figureOnScreen": true,
         "motion": 2
       },
       {
-        "start": 72,
-        "end": 83,
-        "picture": "Map showing Spain's borders with Africa and Morocco highlighted in turquoise.",
+        "start": 101.2,
+        "end": 123,
+        "picture": "Global map highlighting Spain and arrows pointing to African enclaves",
         "kind": "map",
         "characters": 0,
         "camera": "pull out",
         "transition": "cut",
-        "onScreenText": "Europe Africa MOROCCO",
+        "onScreenText": "Europe Africa",
         "figureOnScreen": false,
         "motion": 2
       },
       {
-        "start": 83,
-        "end": 97,
-        "picture": "Close up map of Ceuta, Melilla, and Peñón de Vélez de la Gomera with 85m measurement.",
+        "start": 123,
+        "end": 136.25,
+        "picture": "Detailed view of Peñón de Vélez de la Gomera border with measurement callout",
         "kind": "map",
         "characters": 0,
         "camera": "push in",
         "transition": "cut",
-        "onScreenText": "Ceuta Melilla Peñón de Vélez 85 m",
-        "figureOnScreen": false,
+        "onScreenText": "85 m",
+        "figureOnScreen": true,
         "motion": 2
       }
     ],
     "lines": [
       {
         "start": 0,
-        "end": 3.5,
-        "words": 10,
+        "end": 3,
+        "words": 11,
         "job": "hook",
-        "gist": "Ask if viewers know Spain has extremely unusual borders."
+        "gist": "Questions if viewer knows Spain has extremely weird borders."
       },
       {
-        "start": 3.5,
-        "end": 9.5,
-        "words": 20,
-        "job": "promise",
-        "gist": "Explain that Spain actually has far more land neighbors than expected."
-      },
-      {
-        "start": 9.5,
-        "end": 22,
-        "words": 31,
+        "start": 3,
+        "end": 7,
+        "words": 15,
         "job": "context",
-        "gist": "Introduce Llivia, an enclave completely surrounded by French territory."
+        "gist": "Maps suggest Spain only has France and Portugal as neighbors."
       },
       {
-        "start": 22,
-        "end": 41,
-        "words": 37,
+        "start": 7,
+        "end": 9.8,
+        "words": 9,
+        "job": "turn",
+        "gist": "In reality there are many more border neighbors."
+      },
+      {
+        "start": 9.8,
+        "end": 13,
+        "words": 10,
+        "job": "context",
+        "gist": "The Pyrenean border with France creates unique geographical oddities."
+      },
+      {
+        "start": 13,
+        "end": 20.8,
+        "words": 20,
         "job": "reveal",
-        "gist": "Describe Pheasant Island, which swaps sovereignty between countries every six months."
+        "gist": "Explains Llivia is a Spanish town enclave inside France."
+      },
+      {
+        "start": 20.8,
+        "end": 26,
+        "words": 15,
+        "job": "turn",
+        "gist": "Moving west reveals an even more unusual border island."
+      },
+      {
+        "start": 26,
+        "end": 41,
+        "words": 32,
+        "job": "reveal",
+        "gist": "Pheasant Island ownership rotates between Spain and France every six months."
       },
       {
         "start": 41,
-        "end": 52,
-        "words": 27,
+        "end": 51.5,
+        "words": 26,
         "job": "context",
-        "gist": "Mention Andorra, a microstate located along the border."
+        "gist": "Andorra sits nestled as a microstate between Spain and France."
       },
       {
-        "start": 52,
-        "end": 72,
-        "words": 39,
+        "start": 51.5,
+        "end": 66,
+        "words": 32,
         "job": "turn",
-        "gist": "Explain how the UK borders Spain through its territory of Gibraltar."
+        "gist": "The UK controls Gibraltar at Spain's southern tip."
       },
       {
-        "start": 72,
+        "start": 66,
         "end": 83,
-        "words": 29,
+        "words": 34,
         "job": "payoff",
-        "gist": "Reveal that Spain is the only European nation bordering Africa."
+        "gist": "Spain borders Africa via enclaves in Morocco like Ceuta and Melilla."
       },
       {
         "start": 83,
-        "end": 97,
-        "words": 36,
+        "end": 96.25,
+        "words": 28,
         "job": "payoff",
-        "gist": "Highlight Peñón de Vélez de la Gomera having the shortest world border."
+        "gist": "Peñon de Vélez de la Gomera creates the world's shortest land border."
       }
     ],
     "ending": {
       "loops": false,
       "cta": "",
-      "lastFrame": "Satellite view of Peñón de Vélez de la Gomera showing the 85 meter border marker."
+      "lastFrame": "Satellite view of Peñón de Vélez de la Gomera with 85m glowing border measurement"
     },
     "whyItWorks": [
-      "Uses dynamic map visual effects and animations to keep viewer visual engagement high.",
-      "Presents geographical trivia in a crescendo format from common facts to bizarre anomalies.",
-      "Combines comparative graphic overlays like NYC city comparisons to convey scale clearly."
+      "Whip transitions snap between graphic vector maps and realistic satellite imagery.",
+      "Text overlays match voice timing using dynamic scale animations.",
+      "Playful animated doodles depict abstract historical treaties intuitively.",
+      "Dynamic map zooms pull back for global context before driving into specific locations."
+    ],
+    "answer": [
+      "Camera transitions use fast whip-pans and rapid scale punches tied directly to keyword spoken triggers.",
+      "Territories dynamically light up with textured color fills, glow strokes, and pop-in pin markers.",
+      "Quantitative claims are visually reinforced with animated counters and floating dimension callout lines."
+    ],
+    "moments": [
+      {
+        "at": 0.25,
+        "word": "Spain",
+        "thing": "Spain territory fill",
+        "event": "Orange textured highlight fills Spain outline",
+        "entrance": "fill",
+        "camera": "push in"
+      },
+      {
+        "at": 1.75,
+        "word": "strangest",
+        "thing": "Arrow text callout",
+        "event": "Handwritten arrow pointing to border appears",
+        "entrance": "pop",
+        "camera": "static"
+      },
+      {
+        "at": 3.75,
+        "word": "map",
+        "thing": "Dark style map",
+        "event": "Whip cut to minimalist dark vector map",
+        "entrance": "cut-in",
+        "camera": "static"
+      },
+      {
+        "at": 5,
+        "word": "two",
+        "thing": "Neighbor counter",
+        "event": "Yellow counter counts up to 2",
+        "entrance": "count-up",
+        "camera": "static"
+      },
+      {
+        "at": 6,
+        "word": "France",
+        "thing": "France fill",
+        "event": "Blue stripe texture highlights France",
+        "entrance": "fill",
+        "camera": "static"
+      },
+      {
+        "at": 6.75,
+        "word": "Portugal",
+        "thing": "Portugal fill",
+        "event": "Green stripe texture highlights Portugal",
+        "entrance": "fill",
+        "camera": "static"
+      },
+      {
+        "at": 8,
+        "word": "many",
+        "thing": "Counter increment",
+        "event": "Counter counts from 2 to 5 rapidly",
+        "entrance": "count-up",
+        "camera": "static"
+      },
+      {
+        "at": 11.25,
+        "word": "oddities",
+        "thing": "Question marks",
+        "event": "Multiple yellow question icons pop along border",
+        "entrance": "pop",
+        "camera": "push in"
+      },
+      {
+        "at": 13.5,
+        "word": "Llivia",
+        "thing": "Town pin",
+        "event": "White dot pin and label drop on Llivia",
+        "entrance": "pop",
+        "camera": "zoom-through"
+      },
+      {
+        "at": 17.25,
+        "word": "kilometers",
+        "thing": "Distance line",
+        "event": "Dashed yellow measurement line connects border to enclave",
+        "entrance": "draw-on",
+        "camera": "static"
+      },
+      {
+        "at": 21.75,
+        "word": "enclave",
+        "thing": "Enclave label",
+        "event": "Text card with arrow points to Llivia",
+        "entrance": "fly-in",
+        "camera": "static"
+      },
+      {
+        "at": 26.25,
+        "word": "Pheasant",
+        "thing": "Island location marker",
+        "event": "White pin highlights island position",
+        "entrance": "pop",
+        "camera": "zoom-through"
+      },
+      {
+        "at": 28.75,
+        "word": "agree",
+        "thing": "Doodle flags",
+        "event": "Flag characters pull rope over border",
+        "entrance": "pop",
+        "camera": "push in"
+      },
+      {
+        "at": 38.75,
+        "word": "shifts",
+        "thing": "Border color wave",
+        "event": "Color fill swaps control side",
+        "entrance": "fill",
+        "camera": "static"
+      },
+      {
+        "at": 44.5,
+        "word": "Andorra",
+        "thing": "Andorra highlight",
+        "event": "Green outline and fill mark Andorra",
+        "entrance": "grow",
+        "camera": "push in"
+      },
+      {
+        "at": 48.25,
+        "word": "80,000",
+        "thing": "Population badge",
+        "event": "Blue icon card displays 80,000",
+        "entrance": "pop",
+        "camera": "static"
+      },
+      {
+        "at": 50.5,
+        "word": "New York",
+        "thing": "City size overlay",
+        "event": "New York outline overlays Andorra polygon",
+        "entrance": "slide",
+        "camera": "static"
+      },
+      {
+        "at": 54.75,
+        "word": "United Kingdom",
+        "thing": "UK map highlight",
+        "event": "Red fill highlights Great Britain",
+        "entrance": "fill",
+        "camera": "pull out"
+      },
+      {
+        "at": 58.5,
+        "word": "territory",
+        "thing": "Trajectory arc",
+        "event": "Red line connects UK to Gibraltar tip",
+        "entrance": "draw-on",
+        "camera": "push in"
+      },
+      {
+        "at": 102.25,
+        "word": "Gibraltar",
+        "thing": "Gibraltar flag pin",
+        "event": "Pin drops on Gibraltar peninsula",
+        "entrance": "pop",
+        "camera": "push in"
+      },
+      {
+        "at": 112.75,
+        "word": "Europe",
+        "thing": "Continent overlay",
+        "event": "Europe text and blue fill appear",
+        "entrance": "fill",
+        "camera": "pull out"
+      },
+      {
+        "at": 113,
+        "word": "Africa",
+        "thing": "Africa text overlay",
+        "event": "Africa label and orange fill appear",
+        "entrance": "fill",
+        "camera": "pull out"
+      },
+      {
+        "at": 121.25,
+        "word": "Morocco",
+        "thing": "Morocco highlight",
+        "event": "Cyan fill highlights Morocco region",
+        "entrance": "fill",
+        "camera": "static"
+      },
+      {
+        "at": 124.5,
+        "word": "Ceuta",
+        "thing": "Enclave pins",
+        "event": "Glowing pins mark Ceuta and Melilla locations",
+        "entrance": "pop",
+        "camera": "push in"
+      },
+      {
+        "at": 133.25,
+        "word": "border",
+        "thing": "Glow measurement line",
+        "event": "Glowing yellow line highlights 85m isthmus line",
+        "entrance": "highlight",
+        "camera": "push in"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "map-whip-transition",
+        "name": "Map Whip Transition",
+        "when": "when moving between distant geographic regions",
+        "how": "Apply high speed horizontal pan blur combined with 15% quick zoom out and zoom in to smooth location cuts.",
+        "area": "transition",
+        "seenAt": [
+          3.75,
+          26,
+          43
+        ]
+      },
+      {
+        "id": "animated-country-counter",
+        "name": "Spoken Count Increment",
+        "when": "when narration lists or totals items",
+        "how": "Display bold central counter digit, scale up 1.2x on each increment synced to vocal stress.",
+        "area": "text",
+        "seenAt": [
+          5,
+          8
+        ]
+      },
+      {
+        "id": "textured-country-fill",
+        "name": "Textured Territory Highlight",
+        "when": "when country or region is first named",
+        "how": "Overlay semi-transparent colored pattern inside border vector with glowing stroke perimeter.",
+        "area": "map",
+        "seenAt": [
+          0.25,
+          6,
+          6.75,
+          54.75,
+          121.25
+        ]
+      },
+      {
+        "id": "geographic-comparison-overlay",
+        "name": "Shape Overlay Comparison",
+        "when": "when comparing geographic area size to familiar entity",
+        "how": "Slide secondary country/city vector polygon over base polygon with transparency overlay.",
+        "area": "map",
+        "seenAt": [
+          50.5
+        ]
+      }
     ]
   }
 }

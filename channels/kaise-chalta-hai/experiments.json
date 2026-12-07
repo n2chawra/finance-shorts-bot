@@ -1,0 +1,23 @@
+{
+  "experiments": [
+    {
+      "id": "kch-question-first",
+      "area": "hook",
+      "metric": "stayed",
+      "format": "short",
+      "status": "running",
+      "startedAt": "2026-11-30",
+      "templates": [
+        "short_story"
+      ],
+      "share": 0.5,
+      "prompt": {
+        "on": "First second (weekly loop, cycle 1, kch-question-first, on): frame 0 is the machine's most surprising moment in its real place (the gush, the jolt, the crash, the part snapping into place), and the first spoken line names that moment in plain Hindi, under 10 words, with no figure; the question comes as the second line, over the machine already working. Everything else as the recipe says.",
+        "off": "First second (weekly loop, cycle 1, kch-question-first, off): the champion: frame 0 is the machine working in its real place and the first spoken line is the question, in plain Hindi, under 12 words, with no figure. Everything else as the recipe says."
+      },
+      "proposal": "cycle/backlog.json kch-question-first",
+      "description": "Kaise Chalta Hai Shorts: open on the machine's surprising moment and ask after, against the question over the machine working (judged on stayed to watch)",
+      "cycle": 1
+    }
+  ]
+}

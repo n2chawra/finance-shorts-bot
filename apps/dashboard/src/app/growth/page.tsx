@@ -136,7 +136,7 @@ function CycleChart({ rows }: { rows: Growth["stayedByCycle"] }) {
             <div className="flex w-full items-end justify-center gap-1.5" style={{ height: h }}>
               {([["champion", "bg-ring-strong"], ["challenger", "bg-primary"]] as const).map(([k, cls]) => (
                 <div key={k} className="flex w-full max-w-9 flex-col items-center justify-end" style={{ height: h }}>
-                  <span className="mb-1 text-[10.5px] font-medium tabular-nums text-ink2">{pct(r[k], 0)}</span>
+                  <span className="relative mb-1 rounded bg-surface px-1 text-[10.5px] font-medium leading-4 tabular-nums text-ink2">{pct(r[k], 0)}</span>
                   <div className={`w-full rounded-t-md ${cls}`} style={{ height: r[k] == null ? 0 : h - y(r[k]!) }} title={`Cycle ${r.cycle} ${k}: ${pct(r[k], 1)}`} />
                 </div>
               ))}

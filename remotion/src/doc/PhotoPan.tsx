@@ -30,6 +30,7 @@ export type PhotoProps = {
   inAt?: number;               // frame the framed print lands
   tilt?: number;               // degrees the print is turned
   pos?: [number, number];      // where a framed print lies (0..1 of the frame; right of centre leaves room for a lower third)
+  fit?: "cover" | "contain" | "focus";   // full frame only: "contain" shows a much wider photo whole (a landscape photo in a Short) on a blurred copy of itself; "focus" crops the cover around `focus` instead of the centre
 };
 
 const TREAT: Record<Treatment, GradeName | null> = { none: null, sepia: "archive", bw: "bw", archive: "archive" };
@@ -63,7 +64,7 @@ const Picture: React.FC<{ src: string; filter: string; style?: React.CSSProperti
 
 export const PhotoPan: React.FC<PhotoProps> = ({
   src, t, end, w, h, aspect = 1.5, focus = [0.5, 0.4], move = "push", amount = 0.12, frame = "full", treatment = "none",
-  grade = "doc", caption, surface = "desk", inAt = 0, tilt = -3, pos = [0.5, 0.5],
+  grade = "doc", caption, surface = "desk", inAt = 0, tilt = -3, pos = [0.5, 0.5], fit = "cover",
 }) => {
   const id = `docphoto-${useId().replace(/:/g, "")}`;
   const g = TREAT[treatment] ?? grade;
@@ -76,11 +77,12 @@ export const PhotoPan: React.FC<PhotoProps> = ({
   if (frame === "full") {
     const frameAspect = w / h;
     const narrow = aspect < frameAspect * 0.8;     // a portrait photo in a landscape frame (or the reverse)
+    const wide = fit === "contain" && aspect > frameAspect * 1.25;   // a landscape photo shown whole in a vertical frame
     const mv = moveTransform(move, k, amount, focus, 1.04);
     return (
       <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
         {defs}
-        {narrow ? (
+        {narrow || wide ? (
           <AbsoluteFill style={{ transform: "scale(1.2)" }}>
             <Picture src={src} filter={`${tone === "none" ? "" : tone} blur(${28 * u}px) brightness(0.55)`} />
           </AbsoluteFill>
@@ -90,7 +92,11 @@ export const PhotoPan: React.FC<PhotoProps> = ({
             <div style={{ height: h * 0.94, width: h * 0.94 * aspect, boxShadow: "0 30px 80px rgba(0,0,0,0.6)" }}>
               <Picture src={src} filter={tone} />
             </div>
-          ) : <Picture src={src} filter={tone} />}
+          ) : wide ? (
+            <div style={{ width: w * 0.96, height: (w * 0.96) / aspect, boxShadow: "0 30px 80px rgba(0,0,0,0.6)" }}>
+              <Picture src={src} filter={tone} />
+            </div>
+          ) : <Picture src={src} filter={tone} style={fit === "focus" ? { objectPosition: `${focus[0] * 100}% ${focus[1] * 100}%` } : undefined} />}
         </AbsoluteFill>
         {treatment === "archive" ? <Scratches t={t} w={w} h={h} /> : null}
         <FilmGrain t={t} o={treatment === "none" ? 0.25 : 0.55} moving={treatment === "archive"} />

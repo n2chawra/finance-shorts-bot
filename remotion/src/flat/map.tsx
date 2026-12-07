@@ -6,9 +6,9 @@
  * region out (channels/geography-maps-geopolitical-mysteries/profile.md).
  *
  *   <WorldMap>   the map: a projection framed on countries or a point, every country drawn, some coloured
- *   <MapLabel>   a place name pinned to a longitude/latitude
- *   <MapPin>     a pin that drops in
- *   <MapRoute>   a dashed route drawn along great circles as `k` goes 0 → 1 (a ship, a plane, a trade)
+ *   <MapLabel>   a place name pinned to a longitude/latitude: rises in, an underline sweeps under it; `hit`, `out`
+ *   <MapPin>     a pin that falls, lands with a squash, a bounce and a ripple, then bobs; `hit` hops it, `out`
+ *   <MapRoute>   a dashed route drawn along great circles as `k` goes 0 → 1, a glowing head on its tip, dashes marching
  *   <Lift>       one country's own shape laid over another place at the same scale (Chile over India)
  *
  * A country a line is about is highlighted with `colors[name].trace` (owner, 2026-11-19: "the borders
@@ -21,7 +21,7 @@
  * Everything is a pure function of its props: pass times from `motion(p)` (the kit), never Date or random.
  */
 import React, { createContext, useContext, useId, useMemo } from "react";
-import { geoArea, geoAzimuthalEqualArea, geoCentroid, geoInterpolate, geoMercator, geoNaturalEarth1, geoPath, type GeoProjection } from "d3-geo";
+import { geoArea, geoAzimuthalEqualArea, geoCentroid, geoGraticule, geoInterpolate, geoMercator, geoNaturalEarth1, geoPath, geoRotation, type GeoProjection } from "d3-geo";
 import { feature } from "topojson-client";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
 import type { GeometryCollection, Topology } from "topojson-specification";
@@ -29,7 +29,9 @@ import world110 from "world-atlas/countries-110m.json";
 import world50 from "world-atlas/countries-50m.json";
 
 import { INK, STROKE, shade } from "./kit";
+import { textWidth } from "../design/fit";
 import { FlagArt, RATIO, hasFlag } from "./flags";
+import { ImpactRing, life, sinceOf, useClock } from "./life";
 
 
 type Country = Feature<Geometry, { name: string }>;
@@ -46,10 +48,42 @@ export function countries(detail: "110m" | "50m" = "110m"): Country[] {
   return fc.features;
 }
 
-/** A country by its Natural Earth name ("Chile", "India", "Gambia", "Bosnia and Herz."). */
+/** A country by its Natural Earth name ("Chile", "India", "Gambia", "Bosnia and Herz."), or a region of one
+ * (`REGIONS`: "Alaska"). */
 export function country(name: string, detail: "110m" | "50m" = "50m"): Country | undefined {
   const n = name.toLowerCase();
-  return countries(detail).find((c) => c.properties.name.toLowerCase() === n);
+  return countries(detail).find((c) => c.properties.name.toLowerCase() === n) ?? region(name, detail);
+}
+
+/**
+ * Regions Natural Earth keeps inside a country, cut out of it by where each of its polygons lies (2026-12-06,
+ * v-20261206-11: Alaska sold by Russia needs Alaska on its own). A region works wherever a country name does:
+ * `colors` (fill, trace, flag, lift…), `only`, `Lift`, `Slide`; it is drawn over its country, which stays whole.
+ */
+export const REGIONS: Record<string, { of: string; keep: (lon: number, lat: number) => boolean }> = {
+  // the mainland, the panhandle and the islands, the Aleutians past the date line included; not Washington's islands
+  alaska: { of: "United States of America", keep: (lon, lat) => lat > 51 && (lon < -129 || lon > 170) },
+};
+const regionCache = new Map<string, Country | null>();
+export function region(name: string, detail: "110m" | "50m" = "50m"): Country | undefined {
+  const key = `${name.toLowerCase()}|${detail}`;
+  if (regionCache.has(key)) return regionCache.get(key) ?? undefined;
+  const r = REGIONS[name.toLowerCase()];
+  const of = r ? countries(detail).find((c) => c.properties.name.toLowerCase() === r.of.toLowerCase()) : undefined;
+  let out: Country | null = null;
+  if (r && of && (of.geometry.type === "MultiPolygon" || of.geometry.type === "Polygon")) {
+    const polys = of.geometry.type === "Polygon" ? [of.geometry.coordinates] : of.geometry.coordinates;
+    const kept = polys.filter((poly) => {
+      const ring = poly[0] ?? [];
+      if (!ring.length) return false;
+      const lon = ring.reduce((a, p) => a + p[0]!, 0) / ring.length, lat = ring.reduce((a, p) => a + p[1]!, 0) / ring.length;
+      return r.keep(lon, lat);
+    });
+    const nice = name.charAt(0).toUpperCase() + name.slice(1);
+    if (kept.length) out = { type: "Feature", id: `region-${name.toLowerCase()}`, properties: { name: nice }, geometry: { type: "MultiPolygon", coordinates: kept } };
+  }
+  regionCache.set(key, out);
+  return out ?? undefined;
 }
 
 type Ctx = { proj: GeoProjection; path: ReturnType<typeof geoPath> };
@@ -103,8 +137,9 @@ export const WorldMap: React.FC<{
   lon0?: number;
   /** "world" (Natural Earth projection), "flat" (Mercator, for a region) or "polar" (azimuthal equal-area
    * looking straight down on the South Pole, the sea filling the frame; `lon0` is the meridian pointing up;
-   * Antarctica's claim slices, v-20261128-11) */
-  kind?: "world" | "flat" | "polar";
+   * Antarctica's claim slices, v-20261128-11); "arctic" the same looking down on the North Pole, `lon0` pointing
+   * down (Canada and Europe on one equal-area map, v-20261207-12) */
+  kind?: "world" | "flat" | "polar" | "arctic";
   look?: "flat" | "vintage";
   /** a political map (the references, 2026-11-18: "include border lines, country colour wherever
    * required"): every country its own muted tone at this strength (0 plain land .. 1 full), dark ink
@@ -126,11 +161,15 @@ export const WorldMap: React.FC<{
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const det = detail ?? (fit && fit.length <= 6 ? "50m" : "110m");
   const keep = only ? new Set(only.map((n) => n.toLowerCase())) : null;
-  const all = keep ? countries(det).filter((c) => keep.has(c.properties.name.toLowerCase())) : countries(det);
+  const base = keep ? countries(det).filter((c) => keep.has(c.properties.name.toLowerCase())) : countries(det);
+  // a region (REGIONS) is drawn only when the video names it in `only` or `colors`, over its whole country
+  const regionNames = Object.keys(REGIONS).filter((r) => keep?.has(r) || Object.keys(colors).some((k) => k.toLowerCase() === r));
+  const all = regionNames.length ? [...base, ...regionNames.map((r) => region(r, det)).filter((c): c is Country => !!c)] : base;
   const proj = useMemo(() => {
-    if (kind === "polar") {
-      // the South Pole in the middle, meridian `lon0` pointing up; `center` is framed by moving the map under it
-      const q = geoAzimuthalEqualArea().rotate([-lon0, 90, 0]).clipAngle(75).scale(scale ?? w * 1.2).translate([w / 2, h / 2]);
+    if (kind === "polar" || kind === "arctic") {
+      // the South Pole in the middle, meridian `lon0` pointing up (arctic: the North Pole, `lon0` pointing down);
+      // `center` is framed by moving the map under it
+      const q = geoAzimuthalEqualArea().rotate([-lon0, kind === "arctic" ? -90 : 90, 0]).clipAngle(75).scale(scale ?? w * 1.2).translate([w / 2, h / 2]);
       const framed = fit?.map((n) => all.find((c) => c.properties.name.toLowerCase() === n.toLowerCase())).filter((c): c is Country => !!c);
       if (framed?.length) q.fitExtent([[pad, pad], [w - pad, h - pad]], { type: "FeatureCollection", features: framed });
       else if (center) {
@@ -285,7 +324,7 @@ export const WorldMap: React.FC<{
         return (
           <g key={`flag${c.id ?? c.properties.name}`} opacity={Math.min(1, k * 1.6)}>
             <rect x={x + fw * 0.04} y={y + fh * 0.06} width={fw} height={fh} fill="#1d1a2b" opacity={0.3} />
-            <FlagArt name={f.flag} x={x} y={y} w={fw} h={fh} />
+            <FlagArt name={f.flag} x={x} y={y} w={fw} h={fh} wave={false} />
             <rect x={x} y={y} width={fw} height={fh} fill="none" stroke={INK} strokeWidth={Math.max(3, Math.min(STROKE * 0.7, fw * 0.025))} />
           </g>
         );
@@ -302,39 +341,125 @@ export const WorldMap: React.FC<{
   );
 };
 
-/** A place name at [lon, lat], Poppins with an ink halo so it reads over any land. */
-export const MapLabel: React.FC<{ at: [number, number]; text: string; size?: number; fill?: string; k?: number; dy?: number; type?: number }> = ({ at, text, size = 42, fill = "#ffffff", k = 1, dy = 0, type }) => {
+/** A place name at [lon, lat], Poppins with an ink halo so it reads over any land. As `k` goes 0 → 1 it rises a few
+ * px into place with a slight overshoot and fades in, and an underline sweeps under it and fades (when `k` is a
+ * `m.pop`, or `enter` is given); `type` writes it letter by letter instead. `hit` (a word's frame) punches it and
+ * flashes a glow, `out` shrinks it away; it bobs a pixel or two while it waits (`idle={false}` holds it still). At rest
+ * it is exactly `size`. */
+export const MapLabel: React.FC<{ at: [number, number]; text: string; size?: number; fill?: string; k?: number; dy?: number; type?: number; hit?: number; out?: number; idle?: boolean; enter?: number; underline?: boolean }> = ({
+  at, text, size = 42, fill = "#ffffff", k = 1, dy = 0, type, hit, out, idle = true, enter, underline = true,
+}) => {
   const xy = useAt()(at);
+  const { t, fps } = useClock();
   if (!xy || k <= 0) return null;
   // `type` writes the name on letter by letter (0 -> 1); the rest of the word holds its place, unseen
   const n = type === undefined ? text.length : Math.round(text.length * Math.max(0, Math.min(1, type)));
   if (n <= 0) return null;
+  const L = life(t, fps, { k, enter, hit, out, idle: idle ? 0.5 : 0, seed: text, punch: 0.12 });
+  if (L.o <= 0.001) return null;
+  const x = xy[0], y = xy[1] + dy;
+  const rise = (1 - Math.min(1.15, k)) * size * 0.35;           // up from below, past its place by a hair, back
+  const grow = type === undefined ? 0.8 + 0.2 * Math.min(1, k) : 1;
+  const sc = grow * L.pop;                                       // no breath: the resting size stays exactly `size`
+  // the underline: swept on just after it arrives, then gone; swept again on `hit`
+  const since = enter !== undefined ? t - enter : sinceOf(k);
+  let line = 0, lineO = 0;
+  if (underline && since !== undefined) {
+    line = Math.max(0, Math.min(1, (since - fps * 0.08) / (fps * 0.3)));
+    lineO = 1 - Math.max(0, Math.min(1, (since - fps * 0.6) / (fps * 0.25)));
+  }
+  if (underline && hit !== undefined && t >= hit && t < hit + fps * 0.9) {
+    const h = t - hit;
+    line = Math.min(1, h / (fps * 0.2));
+    lineO = 1 - Math.max(0, Math.min(1, (h - fps * 0.5) / (fps * 0.4)));
+  }
+  const tw = textWidth(text, size, false);
+  const ly = y + size * 0.58;
   return (
-    <text x={xy[0]} y={xy[1] + dy} fontFamily="Poppins" fontWeight={800} fontSize={size * (type === undefined ? Math.min(1, k * 1.2) : 1)} textAnchor="middle" dominantBaseline="middle"
-      fill={fill} stroke={INK} strokeWidth={size * 0.16} paintOrder="stroke" opacity={Math.min(1, k * 2)}>
-      {text.slice(0, n)}<tspan opacity={0}>{text.slice(n)}</tspan>
-    </text>
-  );
-};
-
-/** A pin that drops onto [lon, lat] as `k` goes 0 → 1. */
-export const MapPin: React.FC<{ at: [number, number]; k?: number; color?: string; r?: number }> = ({ at, k = 1, color = "#e8453c", r = 22 }) => {
-  const xy = useAt()(at);
-  if (!xy || k <= 0) return null;
-  const drop = (1 - Math.min(1, k)) * -120;
-  return (
-    <g transform={`translate(${xy[0]},${xy[1] + drop})`}>
-      <path d={`M0,0 C${-r},${-r * 1.4} ${-r},${-r * 2.6} 0,${-r * 2.6} C${r},${-r * 2.6} ${r},${-r * 1.4} 0,0 Z`} fill={color} stroke={INK} strokeWidth={STROKE * 0.7} />
-      <circle cx={0} cy={-r * 1.75} r={r * 0.38} fill="#ffffff" stroke={INK} strokeWidth={3} />
+    <g transform={`translate(${x} ${y + rise + L.dy}) scale(${sc}) rotate(${L.rot * 0.5}) translate(${-x} ${-y})`} opacity={Math.min(1, k * 2) * L.o}>
+      {line > 0 && lineO > 0 ? (
+        <g data-probe="skip" opacity={lineO}>
+          <line x1={x - tw / 2} y1={ly} x2={x - tw / 2 + tw * EASE_OUT(line)} y2={ly} stroke={INK} strokeWidth={size * 0.08 + 5} strokeLinecap="round" />
+          <line x1={x - tw / 2} y1={ly} x2={x - tw / 2 + tw * EASE_OUT(line)} y2={ly} stroke={fill} strokeWidth={size * 0.08} strokeLinecap="round" />
+        </g>
+      ) : null}
+      <text x={x} y={y} fontFamily="Poppins" fontWeight={800} fontSize={size} textAnchor="middle" dominantBaseline="middle"
+        fill={fill} stroke={INK} strokeWidth={size * 0.16} paintOrder="stroke"
+        style={L.bump > 0.01 ? { filter: `drop-shadow(0 0 ${size * 0.35 * L.bump}px ${fill})` } : undefined}>
+        {text.slice(0, n)}<tspan opacity={0}>{text.slice(n)}</tspan>
+      </text>
     </g>
   );
 };
 
-/** A route along great circles through `via` ([lon, lat] stops), drawn up to `k` (0 → 1); `mover` rides its tip. */
+const EASE_OUT = (v: number) => 1 - Math.pow(1 - v, 3);
+
+/** A pin that falls onto [lon, lat] as `k` goes 0 → 1: it accelerates down over a growing contact shadow, lands with
+ * a squash and two small bounces and sends a ripple across the map, then bobs a pixel or two. `hit` (a word's frame)
+ * hops it with another ripple; `out` shrinks it away; `idle={false}` holds it still. */
+export const MapPin: React.FC<{ at: [number, number]; k?: number; color?: string; r?: number; hit?: number; out?: number; idle?: boolean; enter?: number }> = ({
+  at, k = 1, color = "#e8453c", r = 22, hit, out, idle = true, enter,
+}) => {
+  const xy = useAt()(at);
+  const { t, fps } = useClock();
+  if (!xy || k <= 0) return null;
+  const L = life(t, fps, { k, enter, out, idle: 0 });
+  if (L.o <= 0.001) return null;
+  const since = L.since;
+  const H = 140 + r * 2;                  // the height it falls from
+  const F = Math.max(3, fps * 0.22);      // frames to fall
+  // fall: 0 up high .. 1 on the map; u: frames since it touched down (-1 while falling)
+  let fall: number, u: number;
+  if (since !== undefined) { fall = Math.min(1, Math.max(0, since / F)) ** 2; u = since >= F ? since - F : -1; }
+  else { fall = Math.min(1, k) ** 2.2; u = k >= 0.999 ? 1e6 : -1; }
+  const s = r / 22;
+  let hop = 0, sx = 1, sy = 1;
+  if (u < 0) { sy = 1 + 0.16 * fall; sx = 1 - 0.07 * fall; }   // stretched by speed
+  else {
+    const B1 = fps * 0.2, B2 = fps * 0.13, C = fps * 0.1;
+    if (u < B1) hop = 16 * s * Math.sin((Math.PI * u) / B1);
+    else if (u < B1 + B2) hop = 5 * s * Math.sin((Math.PI * (u - B1)) / B2);
+    const sq = u < C ? 0.28 * (1 - u / C) : u >= B1 && u < B1 + C * 0.8 ? 0.1 * (1 - (u - B1) / (C * 0.8)) : 0;
+    sx = 1 + sq; sy = 1 - sq;
+  }
+  // a hop on its word
+  let hitRing = 0;
+  if (hit !== undefined && t >= hit) {
+    const h = t - hit, HP = fps * 0.3, A = fps * 0.07;
+    if (h < A) { sx *= 1 + 0.15 * (1 - h / A); sy *= 1 - 0.15 * (1 - h / A); }
+    else if (h < A + HP) { hop += 26 * s * Math.sin((Math.PI * (h - A)) / HP); sy *= 1 + 0.08 * Math.sin((Math.PI * (h - A)) / HP); }
+    else if (h < A + HP + fps * 0.08) { const q = 1 - (h - A - HP) / (fps * 0.08); sx *= 1 + 0.15 * q; sy *= 1 - 0.15 * q; }
+    if (h >= A + HP && h < A + HP + fps * 0.5) hitRing = (h - A - HP) / (fps * 0.5);
+  }
+  // waiting: a tiny bob (it only ever lifts, the tip stays on its place)
+  if (idle && u > fps * 0.5) {
+    const ph = ((xy[0] * 7 + xy[1] * 3) % 100) / 100 * Math.PI * 2;
+    hop += 2.5 * s * Math.min(1, (u - fps * 0.5) / (fps * 0.4)) * (0.5 + 0.5 * Math.sin((Math.PI * 2 * t) / (fps * 2.3) + ph));
+  }
+  const landRing = u >= 0 && u < fps * 0.5 ? u / (fps * 0.5) : 0;
+  const lift = (1 - fall) * H + hop;
+  const op = (since !== undefined ? Math.min(1, since / Math.max(1, fps * 0.08)) : Math.min(1, k * 3)) * L.o;
+  const shadow = (0.35 + 0.65 * fall) * (1 - Math.min(0.5, hop / (r * 3)));
+  return (
+    <g opacity={op}>
+      <ellipse cx={xy[0]} cy={xy[1] + 2} rx={r * 0.75 * shadow} ry={r * 0.24 * shadow} fill={INK} opacity={0.3 * shadow} />
+      {landRing > 0 ? <ImpactRing x={xy[0]} y={xy[1]} r={r * 1.1} p={landRing} color="#ffffff" flat={0.38} width={5} /> : null}
+      {hitRing > 0 ? <ImpactRing x={xy[0]} y={xy[1]} r={r * 1.1} p={hitRing} color={color} flat={0.38} width={5} /> : null}
+      <g transform={`translate(${xy[0]},${xy[1] - lift}) scale(${sx * L.pop} ${sy * L.pop})`}>
+        <path d={`M0,0 C${-r},${-r * 1.4} ${-r},${-r * 2.6} 0,${-r * 2.6} C${r},${-r * 2.6} ${r},${-r * 1.4} 0,0 Z`} fill={color} stroke={INK} strokeWidth={STROKE * 0.7} />
+        <circle cx={0} cy={-r * 1.75} r={r * 0.38} fill="#ffffff" stroke={INK} strokeWidth={3} />
+      </g>
+    </g>
+  );
+};
+
+/** A route along great circles through `via` ([lon, lat] stops), drawn up to `k` (0 → 1); `mover` rides its tip.
+ * While it draws, a glowing head leads it with a soft glow trailing behind; its dashes march slowly along it. */
 export const MapRoute: React.FC<{ via: [number, number][]; k?: number; color?: string; width?: number; dash?: boolean; mover?: (x: number, y: number, angle: number) => React.ReactNode }> = ({
   via, k = 1, color = "#ffffff", width = 10, dash = true, mover,
 }) => {
   const at = useAt();
+  const { t } = useClock();
   const pts = useMemo(() => {
     const out: [number, number][] = [];
     for (let i = 0; i < via.length - 1; i++) {
@@ -349,10 +474,25 @@ export const MapRoute: React.FC<{ via: [number, number][]; k?: number; color?: s
   if (shown.length < 2) return null;
   const d = shown.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
   const [a, b] = [shown[shown.length - 2]!, shown[shown.length - 1]!];
+  const drawing = k > 0 && k < 1;
+  // the glow trailing the head: the last stretch of the line, brighter towards the tip
+  const tail = (frac: number) => {
+    const m = Math.max(2, Math.round(xy.length * frac));
+    return shown.slice(-m).map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+  };
   return (
     <g>
       <path d={d} fill="none" stroke={INK} strokeWidth={width + 8} strokeLinecap="round" strokeLinejoin="round" />
-      <path d={d} fill="none" stroke={color} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={dash ? `${width * 2.2} ${width * 1.6}` : undefined} />
+      <path d={d} fill="none" stroke={color} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={dash ? `${width * 2.2} ${width * 1.6}` : undefined}
+        strokeDashoffset={dash ? -((t * width * 0.15) % (width * 3.8)) : undefined} />
+      {drawing ? (
+        <g data-probe="skip">
+          <path d={tail(0.1)} fill="none" stroke={color} strokeOpacity={0.3} strokeWidth={width * 2.4} strokeLinecap="round" strokeLinejoin="round" />
+          <path d={tail(0.04)} fill="none" stroke={color} strokeOpacity={0.4} strokeWidth={width * 2.4} strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx={b[0]} cy={b[1]} r={width * 1.7} fill={color} opacity={0.35} />
+          <circle cx={b[0]} cy={b[1]} r={width * 0.8} fill="#ffffff" stroke={INK} strokeWidth={3} />
+        </g>
+      ) : null}
       {mover ? mover(b[0], b[1], (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI) : null}
     </g>
   );
@@ -483,4 +623,127 @@ function mix(a: string, b: string, k: number): string {
   const p = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const [x, y] = [p(a), p(b)];
   return `#${x.map((v, i) => Math.round(v + (y[i]! - v) * k).toString(16).padStart(2, "0")).join("")}`;
+}
+
+/** Every coordinate of a geometry passed through `f` (for `Slide`). */
+function mapCoords(g: Geometry, f: (p: [number, number]) => [number, number]): Geometry {
+  const ring = (r: number[][]) => r.map((p) => f([p[0]!, p[1]!]));
+  if (g.type === "Polygon") return { type: "Polygon", coordinates: g.coordinates.map(ring) };
+  if (g.type === "MultiPolygon") return { type: "MultiPolygon", coordinates: g.coordinates.map((poly) => poly.map(ring)) };
+  return g;
+}
+
+/**
+ * A country moved over the globe and redrawn by the map's own projection (2026-12-04, v-20261204-11, the true-size
+ * Short): its shape is turned on the sphere so its centre runs along the great circle from home to `to` as `k` goes
+ * 0 → 1, so on a Mercator map (`kind="flat"`) it shrinks or swells with latitude and shows its true size wherever it
+ * lands (Greenland dragged down to the equator). `ghost` (0..1) leaves its home outline dashed behind it; `flag`
+ * (+ `flagK`) fills it with its whole flag; `label` writes on its middle.
+ */
+export const Slide: React.FC<{ name: string; to: [number, number]; k?: number; fill?: string; flag?: string; flagK?: number; label?: string; labelSize?: number; ghost?: number; opacity?: number }> = ({
+  name, to, k = 1, fill = "#e8453c", flag, flagK = 1, label, labelSize = 48, ghost = 0, opacity = 1,
+}) => {
+  const { proj } = useMap();
+  const c = country(name);
+  if (!c) return null;
+  const home = geoCentroid(c);
+  const t = Math.max(0, Math.min(1, k));
+  const here = geoInterpolate(home, to)(t) as [number, number];
+  const rHome = geoRotation([-home[0], -home[1]]);
+  const rHere = geoRotation([-here[0], -here[1]]);
+  const moved: Feature<Geometry> = { type: "Feature", properties: {}, geometry: mapCoords(c.geometry, (p) => rHere.invert(rHome(p)) as [number, number]) };
+  const pathOf = geoPath(proj);
+  const d = pathOf(moved) ?? undefined;
+  const dHome = ghost > 0 ? pathOf(c) ?? undefined : undefined;
+  const xy = proj(here);
+  return (
+    <g>
+      {dHome ? <path d={dHome} fill="none" stroke="#ffffff" strokeWidth={STROKE * 1.1} strokeDasharray={`${STROKE * 3} ${STROKE * 2}`} opacity={Math.min(1, ghost) * 0.9} /> : null}
+      <g opacity={opacity}>
+        <path d={d} fill={shade(fill, -0.35)} transform="translate(8,10)" opacity={0.5} />
+        <path d={d} fill={fill} stroke={INK} strokeWidth={STROKE * 0.8} strokeLinejoin="round" />
+        {flag && flagK > 0 ? <LiftFlag d={d} flag={flag} k={flagK} /> : null}
+      </g>
+      {label && xy ? <text x={xy[0]} y={xy[1]} fontFamily="Poppins" fontWeight={800} fontSize={labelSize} textAnchor="middle" fill="#ffffff" stroke={INK} strokeWidth={7} paintOrder="stroke">{label}</text> : null}
+    </g>
+  );
+};
+
+/**
+ * The map's grid of meridians and parallels every `step` degrees (2026-12-04, v-20261204-11): on a Mercator map the
+ * parallels spread apart toward the poles, which is the stretch itself. `k` draws it on (0 → 1); `equator` draws the
+ * equator thicker in `equatorColor`; `stretch` (0..1) tints the bands by how much the map stretches them (1 / cos lat).
+ */
+export const Graticule: React.FC<{ step?: number; k?: number; color?: string; width?: number; equator?: number; equatorColor?: string; stretch?: number; maxLat?: number }> = ({
+  step = 15, k = 1, color = "#ffffff", width = 3, equator = 0, equatorColor = "#ffd84a", stretch = 0, maxLat = 80,
+}) => {
+  const { proj } = useMap();
+  const g = useMemo(() => geoGraticule().step([step, step]).extentMajor([[-180, -maxLat - 0.01], [180, maxLat + 0.01]]).extentMinor([[-180, -maxLat], [180, maxLat]]), [step, maxLat]);
+  const pathOf = geoPath(proj);
+  const kk = Math.max(0, Math.min(1, k));
+  if (kk <= 0 && equator <= 0 && stretch <= 0) return null;
+  const bands: React.ReactNode[] = [];
+  if (stretch > 0) {
+    for (let lat = -maxLat; lat < maxLat; lat += step) {
+      const mid = Math.abs(lat + step / 2);
+      const s = 1 / Math.cos((mid * Math.PI) / 180);
+      const a = proj([-179.9, lat]), b = proj([179.9, lat + step]);
+      if (!a || !b) continue;
+      const heat = Math.min(1, (s - 1) / 3);
+      bands.push(<rect key={lat} x={Math.min(a[0], b[0])} y={Math.min(a[1], b[1])} width={Math.abs(b[0] - a[0])} height={Math.abs(b[1] - a[1])} fill="#e8453c" opacity={heat * 0.38 * Math.min(1, stretch)} />);
+    }
+  }
+  const eq = equator > 0 ? pathOf({ type: "LineString", coordinates: [[-180, 0], [-90, 0], [0, 0], [90, 0], [180, 0]] }) : null;
+  return (
+    <g data-probe="skip">
+      {bands}
+      {kk > 0 ? <path d={pathOf(g()) ?? undefined} fill="none" stroke={color} strokeWidth={width} opacity={0.55 * kk} pathLength={1} strokeDasharray={`${kk} 1`} /> : null}
+      {eq ? <path d={eq} fill="none" stroke={equatorColor} strokeWidth={width * 3} strokeDasharray={`${width * 5} ${width * 3}`} opacity={Math.min(1, equator)} /> : null}
+    </g>
+  );
+};
+
+/** The names of the countries whose middle lies in a box of longitudes and latitudes (for `Drift`: a plate's countries). */
+export function countriesIn(lon: [number, number], lat: [number, number], detail: "110m" | "50m" = "110m"): string[] {
+  return countries(detail).filter((c) => {
+    const [x, y] = geoCentroid(c);
+    return x >= lon[0] && x <= lon[1] && y >= lat[0] && y <= lat[1];
+  }).map((c) => c.properties.name);
+}
+
+/**
+ * A plate: several countries turned together over the globe (2026-12-04, v-20261204-12, Pangaea): one shared rotation
+ * carries the point `from` along the great circle to `to` as `k` goes 0 → 1, so the countries keep their places on the
+ * plate while it moves; drawn by the map's projection with an ink coast and a painted shadow. Hide the same names on
+ * the `WorldMap` (`hide`) so they don't show twice. `fill` (or `fills` per name) colours them; `edge` draws a glowing
+ * rim (0..1) round each country, for a plate on the move.
+ */
+export const Drift: React.FC<{ names: string[]; from: [number, number]; to: [number, number]; k?: number; fill?: string; fills?: Record<string, string>; edge?: number; edgeColor?: string; detail?: "110m" | "50m" }> = ({
+  names, from, to, k = 1, fill = "#e3b56f", fills = {}, edge = 0, edgeColor = "#ffd84a", detail = "110m",
+}) => {
+  const { proj } = useMap();
+  const t = Math.max(0, Math.min(1, k));
+  const here = geoInterpolate(from, to)(t) as [number, number];
+  const rFrom = geoRotation([-from[0], -from[1]]);
+  const rHere = geoRotation([-here[0], -here[1]]);
+  const pathOf = geoPath(proj);
+  const set = new Set(names.map((n) => n.toLowerCase()));
+  const list = countries(detail).filter((c) => set.has(c.properties.name.toLowerCase()));
+  const ds = list.map((c) => ({
+    name: c.properties.name,
+    d: pathOf({ type: "Feature", properties: {}, geometry: mapCoords(c.geometry, (p) => rHere.invert(rFrom(p)) as [number, number]) } as Feature<Geometry>) ?? undefined,
+  }));
+  return (
+    <g>
+      {ds.map(({ name, d }) => <path key={`s${name}`} d={d} fill={INK} opacity={0.28} transform="translate(7,9)" />)}
+      {ds.map(({ name, d }) => <path key={name} d={d} fill={fills[name] ?? fill} stroke={INK} strokeWidth={STROKE * 0.6} strokeLinejoin="round" />)}
+      {edge > 0 ? ds.map(({ name, d }) => <path key={`e${name}`} d={d} fill="none" stroke={edgeColor} strokeWidth={STROKE * 1.4} opacity={Math.min(1, edge) * 0.8} strokeLinejoin="round" />) : null}
+    </g>
+  );
+};
+
+/** Where a point riding on a `Drift` plate (same `from`, `to`, `k`) ends up, [lon, lat]: a pin or label that moves with the plate. */
+export function driftPoint(p: [number, number], from: [number, number], to: [number, number], k: number): [number, number] {
+  const here = geoInterpolate(from, to)(Math.max(0, Math.min(1, k))) as [number, number];
+  return geoRotation([-here[0], -here[1]]).invert(geoRotation([-from[0], -from[1]])(p)) as [number, number];
 }

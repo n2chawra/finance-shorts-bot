@@ -1,0 +1,46 @@
+{
+  "agent": "studio",
+  "day": "2026-12-02",
+  "startedAt": "2026-12-02T04:06:38Z",
+  "finishedAt": "2026-12-02T08:39:26Z",
+  "summary": "Craze & Crash: shipped the long video L-20261202-32 'Warren Buffett Has Died. How He Built Berkshire From a Dying Mill' (942 s, 139 doc beats), the owner's own pick the day after Berkshire announced his death. The earlier Nokia video (L-20261202-31) was stopped before QA and is not shipped.",
+  "decision": "acted",
+  "why": "The owner asked for a Buffett long video (2026-12-02) and chose a straight life story over the less-crowded angle, knowing it is the most crowded story of the week. Fact review passed on round 2 (12 fixes after round 1). QA passed on round 2 (7 picture fixes after round 1). Full render ok: 942 s, peak -1.0 dB, mean -16.8 dB, motion gate passed.",
+  "findings": [
+    {
+      "title": "Sources",
+      "detail": "Berkshire Hathaway's 1 December 2026 announcement and Greg Abel's tribute, Buffett's 2014, 2023 and 2024 letters and the 1988 letter, Abel's 2025 letter, the SEC 13D/A on the 2006 pledge and NPR's report of it: 68 sourced facts on the new feed topic 2026-12-02-warren-buffett-life."
+    },
+    {
+      "title": "Thumbnails",
+      "detail": "A (Buffett's face dark, a rising line, 'GOODBYE, TEACHER') picked at 8; B ('$22M to $27B, PATIENCE PAID') 8; C (the mill, 'GRUDGE BUILT IT') 6. QA preferred B and noted leftover tan background on Buffett's shoulder in A and B. Files: thumbnail.png, thumbnail-b.png, thumbnail-c.png."
+    },
+    {
+      "title": "Code bug for the improver or auditor",
+      "detail": "A percent fact as large as 6,099,294% renders as '6.09929e+06%' (scientific notation) and is spoken that way; money facts like 7.50 show as '$7.5'. The video avoided both figures."
+    },
+    {
+      "title": "Crowded",
+      "detail": "CNBC, CNN and WSJ had Buffett videos at 160K to 490K views within a day; demand reference is Bloomberg's Buffett documentary (1.8M)."
+    }
+  ],
+  "changes": [
+    {
+      "title": "L-20261202-32 shipped",
+      "detail": "Manifest committed to main; the mp4 is on media/L-20261202-32 for the Release. Description carries 9 chapters.",
+      "branch": "main"
+    },
+    {
+      "title": "Nokia topic facts extended",
+      "detail": "Merged earlier today: 61 sourced facts on 2026-11-26-nokia-every-pocket.",
+      "branch": "agent/studio/2026-12-02/business-documentaries-rise-and-fall-of"
+    }
+  ],
+  "nextCheck": "2026-12-04",
+  "links": [
+    {
+      "label": "Nokia topic",
+      "url": "channels/business-documentaries-rise-and-fall-of/longform/topics.json"
+    }
+  ]
+}

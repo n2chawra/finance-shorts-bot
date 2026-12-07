@@ -199,3 +199,47 @@ def test_a_long_video_zooming_in_and_out_all_the_time_fails():
     assert craft.camera_problems(calm) == []
     # Shorts are the weekly loop's to change; this gate reads long videos only
     assert craft.camera_problems({**churn, "format": "short"}) == []
+
+
+def test_one_set_channel_counts_hard_changes_and_whips():
+    """Kaise Chalta Hai (owner, 2026-11-29): a build-up channel's beats flow (`match`); more than 4 hard
+    changes or more than 1 whip is noted."""
+    from renderer.craft import _cut_problems
+    beats = [{"transition": "cut"}] + [{"transition": "match"}] * 6
+    assert _cut_problems(beats) == []
+    many = [{"transition": "cut"}] * 7
+    assert any("hard changes" in p for p in _cut_problems(many))
+    whips = [{"transition": "cut"}, {"transition": "whip"}, {"transition": "match"}, {"transition": "zoom-through"}]
+    assert any("whips" in p for p in _cut_problems(whips))
+
+
+def test_effects_must_sit_under_the_voice():
+    """Owner, 2026-11-29: effects 9 dB under the narration drowned it; the render refuses under 10 dB."""
+    from renderer.remotion import sound_problems
+    assert sound_problems({"audio": {"sfx_under_voice_db": 14.2}}) == []
+    assert sound_problems({"audio": {"sfx_under_voice_db": 9.0}})
+    assert sound_problems({"audio": {}}) == []
+
+
+def test_a_channel_caps_its_line_length(monkeypatch):
+    """Kaise Chalta Hai (owner, 2026-11-29): lines over pace.maxLineSec made the picture wait; they are named."""
+    from generator import pack
+    from renderer.craft import _pace_problems
+    monkeypatch.setattr(pack, "load", lambda *a, **k: {"pace": {"maxLineSec": 4.5}})
+    beat = lambda i, e: {"id": i, "say": "x", "frames": 300, "voice": {"words": [{"w": "a", "s": 0.1, "e": 0.5}, {"w": "b", "s": 0.6, "e": e}]}}
+    assert _pace_problems({"fps": 30, "beats": [beat("a", 4.0)]}) == []
+    assert "b 7.4 s" in _pace_problems({"fps": 30, "beats": [beat("a", 4.0), beat("b", 7.5)]})[0]
+    monkeypatch.setattr(pack, "load", lambda *a, **k: {})
+    assert _pace_problems({"fps": 30, "beats": [beat("b", 7.5)]}) == []
+
+
+def test_a_short_beat_holding_one_size_past_six_seconds_gets_a_note():
+    from renderer.craft import hold_problems
+    beat = {"id": "heavy", "scene": "directed", "frames": 201, "events": {"steel": 30, "close": 195},
+            "params": {"camera": [{"sec": 0, "size": "medium"}, {"at": "steel", "size": "medium"}, {"at": "close", "size": "close"}]}}
+    tl = {"format": "short", "fps": 30, "beats": [beat]}
+    (msg,) = hold_problems(tl)
+    assert "'heavy'" in msg and "6.5 s" in msg and "holds one shot size" in msg
+    beat["events"]["close"] = 150                                   # a change at 5 s: fine
+    assert hold_problems(tl) == []
+    assert hold_problems({**tl, "format": "long"}) == []

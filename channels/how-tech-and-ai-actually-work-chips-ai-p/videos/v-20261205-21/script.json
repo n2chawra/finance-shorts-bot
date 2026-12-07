@@ -1,0 +1,1049 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 51928,
+ "story": "gadget_inside",
+ "shape": "chain-reaction",
+ "currency": "USD",
+ "style": {
+  "palette": "ember",
+  "genre": "circuit",
+  "key": "F",
+  "bpm": 70,
+  "look": {
+   "stage": "studio",
+   "header": "ribbon",
+   "holder": "sign",
+   "entrance": "stamp"
+  }
+ },
+ "arms": {
+  "length": "45-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "question",
+ "cta": "Double-clutching or synchros: which would you trust on a hill?",
+ "feed_id": "2026-12-05-synchromesh-shift",
+ "facts": [
+  {
+   "label": "Year Earl Thompson's synchromesh debuted on Cadillac and LaSalle cars",
+   "value": 1928,
+   "unit": "year",
+   "as_of": "2026-06-06",
+   "source": "Jalopnik",
+   "url": "https://jalopnik.com/2185084/transmission-synchromesh-earl-thompson-history-revolutionary/"
+  },
+  {
+   "label": "Longest time in milliseconds the synchronizer usually takes to match speeds",
+   "value": 400,
+   "unit": "count",
+   "as_of": "2026-06-06",
+   "source": "Jalopnik",
+   "url": "https://jalopnik.com/2185084/transmission-synchromesh-earl-thompson-history-revolutionary/"
+  },
+  {
+   "label": "Shortest time in milliseconds the synchronizer usually takes to match speeds",
+   "value": 150,
+   "unit": "count",
+   "as_of": "2026-06-06",
+   "source": "Jalopnik",
+   "url": "https://jalopnik.com/2185084/transmission-synchromesh-earl-thompson-history-revolutionary/"
+  },
+  {
+   "label": "Speed gap in rpm below which the blocker ring lets the sleeve engage",
+   "value": 50,
+   "unit": "count",
+   "as_of": "2026-06-06",
+   "source": "Jalopnik",
+   "url": "https://jalopnik.com/2185084/transmission-synchromesh-earl-thompson-history-revolutionary/"
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 0.6,
+  "words": "Why no *grind?*",
+  "tag": "Manual gearbox",
+  "angle": "question",
+  "references": [
+   {
+    "id": "gmA6wSPwjSQ",
+    "views": 6299810,
+    "what": "a clear see-through gearbox standing upright, its stick on top with a hand on the knob, brass-coloured gears inside, pedals below, on a plain light-blue backdrop"
+   }
+  ],
+  "pattern": "the whole gearbox upright and recognisable at a glance, the stick on top, the gold synchro gears visible inside; ours takes the whole cut-open box with its stick on our dark stage, the brass ring glinting, and adds two words asking the question"
+ },
+ "studied_skip": "every studied rule is build-first (kit.lack only); none has a piece in the kit yet",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "Shift a manual gearbox: two gears, two speeds.",
+   "events": {
+    "shift": {
+     "word": "Shift"
+    },
+    "gearbox": {
+     "word": "gearbox"
+    },
+    "gears": {
+     "word": "gears"
+    },
+    "speeds": {
+     "word": "speeds"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": [
+     "a dark studio stage, a manual gearbox cut open lengthwise with its gear stick standing on top"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "gears",
+      "size": "close"
+     },
+     {
+      "at": "speeds",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "shift",
+      "what": "the gear stick rocks toward the next gear"
+     },
+     {
+      "at": "gearbox",
+      "what": "the cut-open gearbox turning, its label writing on, a bracket flashing the gap between the two rings of teeth"
+     },
+     {
+      "at": "gears",
+      "what": "the camera pushes in on the sliding sleeve and the gear beside it, both spinning"
+     },
+     {
+      "at": "speeds",
+      "what": "two tachometer dials above them, one needle high, one low"
+     }
+    ],
+    "things": [
+     "manual gearbox cutaway",
+     "gear stick",
+     "main shaft",
+     "sliding sleeve",
+     "gear with dog teeth",
+     "two tachometer dials"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "gearbox"
+    }
+   ]
+  },
+  {
+   "id": "sleeve",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "cut",
+   "say": "So why don't they grind? Push the stick, and a sleeve slides toward the spinning gear.",
+   "events": {
+    "grind": {
+     "word": "grind"
+    },
+    "push": {
+     "word": "Push"
+    },
+    "stick": {
+     "word": "stick"
+    },
+    "sleeve": {
+     "word": "sleeve"
+    },
+    "slides": {
+     "word": "slides"
+    },
+    "spinning": {
+     "word": "spinning"
+    }
+   },
+   "params": {
+    "component": "Sleeve",
+    "place": [
+     "inside the gearbox, along the main shaft under the shift fork"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "sleeve",
+      "size": "close"
+     },
+     {
+      "at": "spinning",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "grind",
+      "what": "a red flicker over the two sets of teeth"
+     },
+     {
+      "at": "push",
+      "what": "the gear stick tips forward"
+     },
+     {
+      "at": "stick",
+      "what": "its foot swings the shift fork"
+     },
+     {
+      "at": "sleeve",
+      "what": "the fork's fingers ride in the sleeve's groove, its label writing on"
+     },
+     {
+      "at": "slides",
+      "what": "the sleeve slides along the shaft's splines toward the gear"
+     },
+     {
+      "at": "spinning",
+      "what": "the gear keeps spinning on its own at a different speed"
+     }
+    ],
+    "things": [
+     "gear stick",
+     "shift fork",
+     "sliding sleeve",
+     "main shaft splines",
+     "spinning gear"
+    ],
+    "fig": {},
+    "shows": "The stick tips, its foot swings the fork, and the fork pushes the sleeve along the shaft toward the gear that spins at its own speed."
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "push"
+    }
+   ]
+  },
+  {
+   "id": "clash",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Shift up, and that gear spins faster than the sleeve. Teeth meeting at two speeds grind.",
+   "events": {
+    "shift": {
+     "word": "Shift"
+    },
+    "faster": {
+     "word": "faster"
+    },
+    "sleeve": {
+     "word": "sleeve"
+    },
+    "teeth": {
+     "word": "Teeth"
+    },
+    "meeting": {
+     "word": "meeting"
+    },
+    "grind": {
+     "word": "grind"
+    },
+    "spins": {
+     "word": "spins"
+    }
+   },
+   "params": {
+    "component": "Clash",
+    "place": [
+     "a slow-motion close view of the sleeve's teeth and the gear's dog teeth, two tachometer dials hanging above"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "teeth",
+      "size": "close"
+     },
+     {
+      "at": "grind",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "shift",
+      "what": "the stick tips up a gear, the gear's dial needle sits high"
+     },
+     {
+      "at": "spins",
+      "what": "the gear whips round, punching"
+     },
+     {
+      "at": "faster",
+      "what": "the gear's needle swings higher still while it whips round"
+     },
+     {
+      "at": "sleeve",
+      "what": "the sleeve's dial needle sits lower"
+     },
+     {
+      "at": "teeth",
+      "what": "the camera pushes in on the two rings of teeth closing in"
+     },
+     {
+      "at": "meeting",
+      "what": "the teeth's tips touch, out of step"
+     },
+     {
+      "at": "grind",
+      "what": "sparks spray and the teeth glow red as they skip"
+     }
+    ],
+    "things": [
+     "sliding sleeve teeth",
+     "gear dog teeth",
+     "two tachometer dials",
+     "sparks"
+    ],
+    "fig": {},
+    "shows": "The gear's teeth whip past the sleeve's slower teeth, their tips knock together and throw sparks instead of sliding in."
+   },
+   "sfx": [
+    {
+     "kind": "glass",
+     "at": "grind"
+    }
+   ]
+  },
+  {
+   "id": "ring",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So a brass ring gets there first, and its cone presses against a cone on the gear.",
+   "events": {
+    "brass": {
+     "word": "brass"
+    },
+    "ring": {
+     "word": "ring"
+    },
+    "first": {
+     "word": "first"
+    },
+    "cone": {
+     "word": "cone"
+    },
+    "presses": {
+     "word": "presses"
+    },
+    "gear": {
+     "word": "gear"
+    },
+    "gets": {
+     "word": "gets"
+    },
+    "against": {
+     "word": "against"
+    }
+   },
+   "params": {
+    "component": "Ring",
+    "place": [
+     "the synchro assembly lifted out of the gearbox on a slowly turning stand"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "cone",
+      "size": "close"
+     },
+     {
+      "at": "gear",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "brass",
+      "what": "the brass ring slides out between the sleeve and the gear, gleaming"
+     },
+     {
+      "at": "ring",
+      "what": "its label writes on"
+     },
+     {
+      "at": "gets",
+      "what": "the ring glides closer, catching the light"
+     },
+     {
+      "at": "first",
+      "what": "the sleeve nudges it toward the gear ahead of its own teeth"
+     },
+     {
+      "at": "cone",
+      "what": "the ring's tapered inside lights amber"
+     },
+     {
+      "at": "presses",
+      "what": "it slides onto the matching cone on the gear's side"
+     },
+     {
+      "at": "against",
+      "what": "the cones touch for the first time"
+     },
+     {
+      "at": "gear",
+      "what": "the two cones meet with a flash"
+     }
+    ],
+    "things": [
+     "brass blocker ring",
+     "sliding sleeve",
+     "gear cone",
+     "stand"
+    ],
+    "fig": {},
+    "shows": "The sleeve pushes the brass ring ahead of it; the ring's inner cone slides onto the gear's cone until the two surfaces touch."
+   },
+   "sfx": [
+    {
+     "kind": "pop",
+     "at": "presses"
+    }
+   ]
+  },
+  {
+   "id": "brake",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Friction drags the gear toward the sleeve's speed. So what stops the sleeve barging in too early?",
+   "events": {
+    "friction": {
+     "word": "Friction"
+    },
+    "drags": {
+     "word": "drags"
+    },
+    "speed": {
+     "word": "speed"
+    },
+    "stops": {
+     "word": "stops"
+    },
+    "barging": {
+     "word": "barging"
+    },
+    "early": {
+     "word": "early"
+    },
+    "sleeve": {
+     "word": "sleeve"
+    },
+    "what": {
+     "word": "what"
+    },
+    "toward": {
+     "word": "toward"
+    }
+   },
+   "params": {
+    "component": "Brake",
+    "place": [
+     "the cones pressed together in the cut-open gearbox, the two tachometer dials above"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "drags",
+      "size": "medium"
+     },
+     {
+      "at": "barging",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "friction",
+      "what": "the touching cones glow hot orange where they rub"
+     },
+     {
+      "at": "drags",
+      "what": "small sparks at the cone faces as the gear's spin changes"
+     },
+     {
+      "at": "toward",
+      "what": "the gear punches as it is pulled toward the sleeve"
+     },
+     {
+      "at": "sleeve",
+      "what": "the sleeve punches as its speed is named"
+     },
+     {
+      "at": "speed",
+      "what": "the gear's dial needle swings to meet the sleeve's needle"
+     },
+     {
+      "at": "what",
+      "what": "the camera drifts across to the sleeve, the dials punching"
+     },
+     {
+      "at": "stops",
+      "what": "the sleeve edges forward again, its teeth lit"
+     },
+     {
+      "at": "barging",
+      "what": "it nudges the ring's teeth"
+     },
+     {
+      "at": "early",
+      "what": "a question mark of light pulses over the touching teeth"
+     }
+    ],
+    "things": [
+     "brass ring cone",
+     "gear cone",
+     "two tachometer dials",
+     "glowing friction band"
+    ],
+    "fig": {},
+    "shows": "The ring's cone rubs on the gear's cone and glows; the gear's spin changes, and its tachometer needle moves until it matches the sleeve's."
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "friction"
+    }
+   ]
+  },
+  {
+   "id": "block",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "cut",
+   "say": "Until the speeds are within about {fact4} turns a minute, the ring's own teeth hold the sleeve back.",
+   "events": {
+    "until": {
+     "word": "Until"
+    },
+    "speeds": {
+     "word": "speeds"
+    },
+    "minute": {
+     "word": "minute"
+    },
+    "ring's": {
+     "word": "ring's"
+    },
+    "teeth": {
+     "word": "teeth"
+    },
+    "hold": {
+     "word": "hold"
+    },
+    "back": {
+     "word": "back"
+    },
+    "within": {
+     "word": "within"
+    },
+    "turns": {
+     "word": "turns"
+    }
+   },
+   "params": {
+    "component": "Block",
+    "place": [
+     "face to face with the ring's blocking teeth, the sleeve's teeth pressing on them, a dial with a gap scale behind"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "teeth",
+      "size": "close"
+     },
+     {
+      "at": "back",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "until",
+      "what": "the sleeve shoves forward and stops dead"
+     },
+     {
+      "at": "speeds",
+      "what": "a dial shows the shrinking speed gap, its figure on the dial plate"
+     },
+     {
+      "at": "within",
+      "what": "the green target band on the dial lights"
+     },
+     {
+      "at": "turns",
+      "what": "the dial punches as its needle starts down"
+     },
+     {
+      "at": "minute",
+      "what": "the gap needle ticks down toward the line"
+     },
+     {
+      "at": "ring's",
+      "what": "the ring's teeth light amber, turned half a tooth out of line"
+     },
+     {
+      "at": "teeth",
+      "what": "the camera pushes in on chamfered tips leaning on each other"
+     },
+     {
+      "at": "hold",
+      "what": "the sleeve strains, the ring's teeth hold firm with a red stop bar"
+     },
+     {
+      "at": "back",
+      "what": "the sleeve rocks back a hair"
+     }
+    ],
+    "things": [
+     "brass ring blocking teeth",
+     "sleeve teeth",
+     "gap dial",
+     "red stop bar"
+    ],
+    "fig": {
+     "gap": "{fact4}"
+    },
+    "shows": "The sleeve's teeth press on the ring's teeth, which sit half a tooth out of line and stop the sleeve, while a dial's gap figure counts down."
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "until"
+    }
+   ]
+  },
+  {
+   "id": "click",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "Then the ring lets go, and the sleeve slides in without a sound, all in just {fact3} to {fact2} milliseconds.",
+   "events": {
+    "then": {
+     "word": "Then"
+    },
+    "lets": {
+     "word": "lets"
+    },
+    "slides": {
+     "word": "slides"
+    },
+    "sound": {
+     "word": "sound"
+    },
+    "all": {
+     "word": "all"
+    },
+    "milliseconds": {
+     "word": "milliseconds"
+    },
+    "just": {
+     "word": "just"
+    },
+    "without": {
+     "word": "without"
+    },
+    "ring": {
+     "word": "ring"
+    },
+    "to": {
+     "word": "to"
+    },
+    "sleeve": {
+     "word": "sleeve"
+    },
+    "go": {
+     "word": "go"
+    }
+   },
+   "params": {
+    "component": "Click",
+    "place": [
+     "the cut-open gearbox, sleeve and gear meshing, a big stopwatch standing beside the shaft"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "sound",
+      "size": "medium"
+     },
+     {
+      "at": "milliseconds",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "then",
+      "what": "the gap needle reaches the line and turns green"
+     },
+     {
+      "at": "ring",
+      "what": "the brass ring's teeth glint as it turns"
+     },
+     {
+      "at": "lets",
+      "what": "the ring's teeth turn into line"
+     },
+     {
+      "at": "slides",
+      "what": "the sleeve's teeth glide past the ring and lock into the gear's dog teeth"
+     },
+     {
+      "at": "without",
+      "what": "the gear's dog teeth light as the sleeve's teeth lock in"
+     },
+     {
+      "at": "sound",
+      "what": "everything turns as one, a soft green flash"
+     },
+     {
+      "at": "all",
+      "what": "a stopwatch beside the shaft starts"
+     },
+     {
+      "at": "just",
+      "what": "the stopwatch's red hand sweeps round"
+     },
+     {
+      "at": "to",
+      "what": "the stopwatch's hand ticks on, its case punching"
+     },
+     {
+      "at": "milliseconds",
+      "what": "the stopwatch's face shows the figure"
+     },
+     {
+      "at": "go",
+      "what": "the ring's teeth flash as they turn into line"
+     },
+     {
+      "at": "sleeve",
+      "what": "the sleeve punches forward toward the gear"
+     }
+    ],
+    "things": [
+     "sliding sleeve",
+     "brass ring",
+     "gear dog teeth",
+     "stopwatch"
+    ],
+    "fig": {
+     "fast": "{fact3}",
+     "slow": "{fact2}"
+    },
+    "shows": "The ring turns into line, the sleeve slides through it and its teeth lock into the gear's teeth, and the stopwatch shows how long it took."
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "lets"
+    },
+    {
+     "kind": "swell",
+     "at": "all"
+    }
+   ]
+  },
+  {
+   "id": "history",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Before {fact1}, when Cadillac first fitted this, drivers matched the speeds themselves by double-clutching, or heard the grind.",
+   "events": {
+    "cadillac": {
+     "word": "Cadillac"
+    },
+    "fitted": {
+     "word": "fitted"
+    },
+    "drivers": {
+     "word": "drivers"
+    },
+    "double-clutching": {
+     "word": "double-clutching"
+    },
+    "heard": {
+     "word": "heard"
+    },
+    "grind": {
+     "word": "grind"
+    },
+    "matched": {
+     "word": "matched"
+    },
+    "themselves": {
+     "word": "themselves"
+    },
+    "this": {
+     "word": "this"
+    },
+    "by": {
+     "word": "by"
+    },
+    "speeds": {
+     "word": "speeds"
+    },
+    "or": {
+     "word": "or"
+    },
+    "when": {
+     "word": "when"
+    },
+    "before": {
+     "word": "Before"
+    },
+    "first": {
+     "word": "first"
+    }
+   },
+   "params": {
+    "component": "History",
+    "place": [
+     "an old-time workshop under a warm lamp, an old crash gearbox with no rings on a wooden bench, a clutch pedal beside it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "drivers",
+      "size": "medium"
+     },
+     {
+      "at": "grind",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "before",
+      "what": "the light turns warm sepia over an old gearbox on a bench"
+     },
+     {
+      "at": "cadillac",
+      "what": "a brass maker's plate on the casing writes on with the maker and the year"
+     },
+     {
+      "at": "fitted",
+      "what": "a brass ring drops into the old gearbox"
+     },
+     {
+      "at": "drivers",
+      "what": "it vanishes again: the gearbox as it was before"
+     },
+     {
+      "at": "matched",
+      "what": "the dial needle twitches"
+     },
+     {
+      "at": "themselves",
+      "what": "the old gearbox shudders"
+     },
+     {
+      "at": "double-clutching",
+      "what": "the clutch pedal pumps twice, the gear's dial needle jumps up then down"
+     },
+     {
+      "at": "heard",
+      "what": "the teeth miss"
+     },
+     {
+      "at": "grind",
+      "what": "sparks fly from the bare teeth"
+     },
+     {
+      "at": "this",
+      "what": "the brass ring glints as it settles into the old gearbox"
+     },
+     {
+      "at": "by",
+      "what": "the clutch pedal lifts, ready"
+     },
+     {
+      "at": "speeds",
+      "what": "the dial needle swings as the speeds are named"
+     },
+     {
+      "at": "or",
+      "what": "the sleeve lunges at the bare gear"
+     },
+     {
+      "at": "when",
+      "what": "the maker's plate punches as the year is said"
+     },
+     {
+      "at": "first",
+      "what": "the brass ring catches the lamp light"
+     }
+    ],
+    "things": [
+     "old crash gearbox",
+     "wooden bench",
+     "brass maker's plate",
+     "clutch pedal",
+     "tachometer dial",
+     "sparks"
+    ],
+    "fig": {
+     "year": "{fact1}"
+    },
+    "shows": "The clutch pedal pumps twice and the gear's needle jumps to match by hand; when it misses, the bare teeth knock and throw sparks."
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "double-clutching"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "Double-clutching or the brass ring: which would you trust the next time you shift?",
+   "events": {
+    "double-clutching": {
+     "word": "Double-clutching"
+    },
+    "brass": {
+     "word": "brass"
+    },
+    "ring": {
+     "word": "ring"
+    },
+    "trust": {
+     "word": "trust"
+    },
+    "next": {
+     "word": "next"
+    },
+    "shift": {
+     "word": "shift"
+    },
+    "which": {
+     "word": "which"
+    },
+    "would": {
+     "word": "would"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": [
+     "back on the dark studio stage, the cut-open gearbox with its gear stick standing on top"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "ring",
+      "size": "medium"
+     },
+     {
+      "at": "shift",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "double-clutching",
+      "what": "the old pedal fades on the left"
+     },
+     {
+      "at": "brass",
+      "what": "the brass ring glints in the modern gearbox"
+     },
+     {
+      "at": "ring",
+      "what": "the camera glides in toward the gearbox"
+     },
+     {
+      "at": "which",
+      "what": "the stick and the gearbox punch together"
+     },
+     {
+      "at": "trust",
+      "what": "the gears spin up again at two speeds"
+     },
+     {
+      "at": "next",
+      "what": "the gear stick tips"
+     },
+     {
+      "at": "shift",
+      "what": "the camera settles on the hook's opening framing"
+     },
+     {
+      "at": "would",
+      "what": "the gear punches as it spins"
+     }
+    ],
+    "things": [
+     "manual gearbox cutaway",
+     "gear stick",
+     "brass ring",
+     "sliding sleeve"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "shift"
+    }
+   ]
+  }
+ ],
+ "narrator": "am_michael"
+}

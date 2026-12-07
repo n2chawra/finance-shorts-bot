@@ -123,3 +123,31 @@ def adherence_problems(video_id: str, script: dict, root: Path = ROOT) -> list[s
                 out.append(f"experiment {e['id']} (on): no beat has {chk.get('what', chk['pattern'])}; this video is on "
                            f"the on side of the test, so it must")
     return out
+
+
+def _facet_text(v: object) -> str:
+    """A facet value as generator/facets.py reads it: lower case, trimmed; true/false for a yes/no facet."""
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    return str(v).strip().lower()
+
+
+def plan_problems(video_id: str, plan: dict, root: Path = ROOT) -> list[str]:
+    """At check-plan, whether the plan's topic is on its side of a running topic test (owner, 2026-12-05):
+      {"kind": "topic-facet", "facet": "users", "on": ["everyone"], "off": ["many", "few"]}
+    on: plan.topic.facets[facet] is one of `on`; off: one of `off`. A plan may waive it in `experimentWaivers`."""
+    out: list[str] = []
+    waived = plan.get("experimentWaivers") or {}
+    facets = (plan.get("topic") or {}).get("facets") or {}
+    for e in load(root):
+        chk = e.get("check") or {}
+        if chk.get("kind") != "topic-facet" or e["id"] in waived or not applies(e, plan.get("template")):
+            continue
+        arm = variant(e["id"], video_id, float(e.get("share", 0.5)))
+        want = [_facet_text(x) for x in (chk.get(arm) or [])]
+        have = facets.get(chk.get("facet", ""))
+        if want and _facet_text(have) not in want:
+            out.append(f"experiment {e['id']} ({arm}): this video is on the {arm} side of a topic test, so its topic's "
+                       f"facets.{chk.get('facet')} must be one of {', '.join(want)} (it is {have!r}); pick a feed topic "
+                       f"that is, or say why not in plan.experimentWaivers")
+    return out

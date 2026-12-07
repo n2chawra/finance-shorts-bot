@@ -1,0 +1,138 @@
+{
+  "template": "short_story",
+  "renderer": "remotion",
+  "seed": 52917,
+  "duration_sec": 38,
+  "tempo": 1.2,
+  "style": {
+    "palette": "mint",
+    "genre": "acoustic",
+    "key": "A",
+    "bpm": 96,
+    "look": {
+      "stage": "field",
+      "header": "strip",
+      "holder": "sign",
+      "entrance": "draw"
+    }
+  },
+  "voice": {
+    "name": "hm_omega",
+    "base_speed": 1.44,
+    "cast": {
+      "narrator": "hm_omega",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "नर्मदा में डूबता ये खंभा, कोई गलती नहीं है।",
+        "start": 0.4,
+        "seconds": 3.24,
+        "window": 4.0,
+        "fill": 0.81
+      },
+      {
+        "scene": "ask",
+        "text": "बुलेट ट्रेन का पुल, ऐसे खोखले कुओं पर क्यों खड़ा है?",
+        "start": 4.3,
+        "seconds": 2.7,
+        "window": 3.2,
+        "fill": 0.844
+      },
+      {
+        "scene": "scour",
+        "text": "तल पर रेत है, बाढ़ में खंभे के नीचे की रेत बह जाती है।",
+        "start": 7.5,
+        "seconds": 2.82,
+        "window": 3.47,
+        "fill": 0.813
+      },
+      {
+        "scene": "ring",
+        "text": "इसलिए नदी में 10 मीटर चौड़ा, खोखला कुआँ ढाला जाता है।",
+        "start": 10.97,
+        "seconds": 3.1,
+        "window": 3.77,
+        "fill": 0.822
+      },
+      {
+        "scene": "grab",
+        "text": "फिर अंदर से एक ग्रैब, नीचे की रेत खोदकर बाहर निकालता है।",
+        "start": 14.73,
+        "seconds": 3.14,
+        "window": 3.8,
+        "fill": 0.826
+      },
+      {
+        "scene": "sink",
+        "text": "नीचे की रेत हटी, तो कुआँ अपने ही वज़न से नीचे सरकता है।",
+        "start": 18.53,
+        "seconds": 3.14,
+        "window": 3.8,
+        "fill": 0.826
+      },
+      {
+        "scene": "lift",
+        "text": "ऊपर नया हिस्सा ढलता है, और कुआँ फिर धँसता है।",
+        "start": 22.33,
+        "seconds": 2.48,
+        "window": 3.13,
+        "fill": 0.792
+      },
+      {
+        "scene": "tilt",
+        "text": "और अगर ये झुकने लगे? तो जैक दबाकर इसे सीधा करते हैं।",
+        "start": 25.47,
+        "seconds": 3.03,
+        "window": 3.7,
+        "fill": 0.819
+      },
+      {
+        "scene": "plug",
+        "text": "पक्की ज़मीन पर पहुँचकर, नीचे कंक्रीट का प्लग, ऊपर ढक्कन लगता है।",
+        "start": 29.17,
+        "seconds": 3.58,
+        "window": 4.23,
+        "fill": 0.846
+      },
+      {
+        "scene": "depth",
+        "text": "सबसे गहरा कुआँ 77.11 मीटर नीचे है, क़ुतुब मीनार जितना।",
+        "start": 33.4,
+        "seconds": 4.03,
+        "window": 4.67,
+        "fill": 0.863
+      }
+    ]
+  },
+  "layout_problems": [],
+  "experiments": {
+    "kch-question-first": "on"
+  },
+  "chapters": [
+    {
+      "title": "Intro",
+      "start": 0.0
+    }
+  ],
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.3,
+    "lufs": -13.9,
+    "music_under_voice_db": 224.0,
+    "sfx_under_voice_db": 16.0
+  },
+  "craft_problems": [
+    "note: 5 hard changes between beats (at most 4 on a one-set channel): give beats on the same set `transition: \"match\"` and keep the camera flowing"
+  ],
+  "liveliness": {
+    "median": 5.468,
+    "still_share": 0.05,
+    "longest_still_sec": 2.0
+  },
+  "liveliness_problems": []
+}

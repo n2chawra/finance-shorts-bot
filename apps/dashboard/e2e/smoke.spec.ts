@@ -621,6 +621,8 @@ test("calendar tells planned from scheduled by shape, not colour alone", async (
     const s = getComputedStyle(el);
     return { hollow: s.backgroundColor === "rgba(0, 0, 0, 0)" && parseFloat(s.borderTopWidth) > 0 };
   });
+  // on the month's last day every planned slot can fall in the next month: look there too
+  if (!(await page.locator('[data-kind="planned"]').count())) await page.getByRole("button", { name: "Next month" }).click();
   await expect(page.locator('[data-kind="planned"]').first()).toBeAttached();
   expect((await look("planned")).hollow).toBe(true);
   if (await page.locator('[data-kind="scheduled"]').count()) expect((await look("scheduled")).hollow).toBe(false);
@@ -856,4 +858,170 @@ test("growth loop shows a cycle the owner adopted as adopted and kept, not as ru
   await expect(row.getByText("Adopted", { exact: true })).toBeVisible({ timeout: 30_000 });
   await expect(row.getByText("Running", { exact: true })).toHaveCount(0);
   await expect(page.getByText("2 of 3 tests kept")).toBeVisible();
+});
+
+test("media route finds a thumbnail in every channel's folder, newly launched ones too", async ({ page }) => {
+  const { existsSync, readFileSync, readdirSync } = await import("node:fs");
+  const root = `${process.cwd()}/../../`; // playwright runs from apps/dashboard
+  const ids = Object.keys((JSON.parse(readFileSync(`${root}config/channels.json`, "utf8")) as { channels: Record<string, unknown> }).channels);
+  const probes = ids.flatMap((c) => {
+    const dir = `${root}channels/${c}/videos`;
+    const v = existsSync(dir) ? readdirSync(dir).filter((d) => /^(v|L)-\d{8}-\d{2,}$/.test(d)).find((d) => existsSync(`${dir}/${d}/thumbnail.png`)) : undefined;
+    return v ? [[c, v] as const] : [];
+  });
+  test.skip(probes.length === 0, "no channel has a local thumbnail");
+  await signIn(page);
+  for (const [c, v] of probes) {
+    const res = await page.request.get(`/api/media/${v}/thumbnail`);
+    expect(res.status(), `${c} ${v}`).toBe(200);
+    expect(res.headers()["content-type"]).toBe("image/png");
+  }
+});
+
+test("growth loop's cycle chart labels sit on a solid chip, readable over the dashed 45% line", async ({ page }) => {
+  await signIn(page);
+  await page.goto("/growth");
+  const label = page.locator("main div[title^='Cycle ']").first().locator("xpath=preceding-sibling::span");
+  await expect(label).toBeVisible({ timeout: 30_000 });
+  const bg = await label.evaluate((el) => getComputedStyle(el).backgroundColor);
+  expect(bg).not.toBe("rgba(0, 0, 0, 0)");
+});
+
+test("all channels: two channels without a logo get different colours in the side-by-side legend", async ({ page }) => {
+  await page.route("**/api/portfolio", async (route) => {
+    const res = await route.fetch();
+    const data = await res.json() as { channels: { id: string; name: string }[]; daily: Record<string, unknown> };
+    const base = data.channels.find((c) => (data.daily[c.id] as unknown[] | undefined)?.length)!;
+    for (const [id, name] of [["unbranded-one", "Unbranded One"], ["unbranded-two", "Unbranded Two"]]) {
+      data.channels.push({ ...base, id, name });
+      data.daily[id] = data.daily[base.id];
+    }
+    await route.fulfill({ response: res, json: data });
+  });
+  await signIn(page);
+  await page.goto("/portfolio");
+  const swatch = (name: string) => page.locator(`span:text-is("${name}") > span[aria-hidden]`).first();
+  await expect(page.getByText("Unbranded Two", { exact: true }).first()).toBeVisible({ timeout: 30_000 });
+  const [a, b] = await Promise.all(["Unbranded One", "Unbranded Two"].map((n) => swatch(n).evaluate((el) => getComputedStyle(el).backgroundColor)));
+  expect(a).not.toBe(b);
+});
+
+test("calendar month cards sit two to a row, also on a phone", async ({ page }) => {
+  await signIn(page);
+  await page.goto("/calendar");
+  await expect(page.getByRole("heading", { level: 1 }).first()).toHaveText(/Calendar/, { timeout: 30_000 });
+  // stacked one per row on phones they pushed the calendar below the first screen
+  const cards = page.getByTestId("month-views").locator(":scope > *");
+  await expect(cards).toHaveCount(4);
+  const [a, b] = [await cards.nth(0).boundingBox(), await cards.nth(1).boundingBox()];
+  expect(a && b && Math.abs(a.y - b.y) < 2).toBe(true);
+});
+
+test("delete channel dialog says how many videos go before you type the name", async ({ page }) => {
+  await signIn(page);
+  await page.goto("/channels");
+  await expect(page.getByRole("heading", { level: 1 }).first()).toHaveText(/Channels/, { timeout: 30_000 });
+  // the default channel's button is disabled; open the first one that can be deleted
+  await page.getByRole("button", { name: "Delete channel" }).and(page.locator(":not([disabled])")).first().click();
+  const dialog = page.getByRole("alertdialog");
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByTestId("delete-counts")).toHaveText(/\d+ published and \d+ queued video/);
+  await dialog.getByRole("button", { name: "Cancel" }).click();
+  await expect(dialog).toBeHidden();
+});
+
+test("settings shows the channel's own disclaimer from its pack, not the unused platform one", async ({ page }) => {
+  await signIn(page);
+  // every live channel's pack names its disclaimer, and that is what ships; the Settings field once showed
+  // "Illustrative only. Not financial advice." for The Why Atlas and edited a value nothing read
+  const geo = await (await page.request.get("/api/channels/geography-maps-geopolitical-mysteries/pack")).json();
+  expect(geo.disclaimer).toMatch(/^Maps simplified/);
+  await page.goto("/settings");
+  await expect(page.getByRole("heading", { level: 1 }).first()).toHaveText(/Settings/, { timeout: 30_000 });
+  await expect(page.getByTestId("pack-disclaimer")).toHaveText(geo.disclaimer);
+  await expect(page.getByText("Not financial advice", { exact: false })).toHaveCount(0);
+  // a channel without a pack disclaimer still edits the setting
+  await page.route("**/api/channels/*/pack", (route) => route.fulfill({ json: { ...geo, disclaimer: null } }));
+  await page.reload();
+  await expect(page.getByRole("textbox", { name: /Disclaimer/ })).toHaveValue("Illustrative only. Not financial advice.");
+  await expect(page.getByTestId("pack-disclaimer")).toHaveCount(0);
+});
+
+test("videos list says when it stops at the newest 300, instead of silently disagreeing with the tab count", async ({ page }) => {
+  await signIn(page);
+  // the list API returns at most 300 videos; with more, the All tab counted them all and the grid just showed 300
+  await page.route(/\/api\/videos(\?|$)/, async (route) => {
+    const res = await route.fetch();
+    const videos = (await res.json()) as { id: string }[];
+    const many = Array.from({ length: 300 }, (_, i) => ({ ...videos[i % videos.length], id: `${videos[i % videos.length].id}-x${i}` }));
+    await route.fulfill({ response: res, json: many });
+  });
+  await page.goto("/videos");
+  await expect(page.getByRole("heading", { level: 1 }).first()).toHaveText(/Videos/, { timeout: 30_000 });
+  await expect(page.getByText(/300 shown · only the newest are listed/)).toBeVisible();
+});
+
+test("videos sort by most proven demand puts the biggest reference video first", async ({ page }) => {
+  await signIn(page);
+  const videos = (await (await page.request.get("/api/videos")).json()) as { id: string; origin: { demand: { views: number | null } | null } | null }[];
+  const top = [...videos].sort((a, b) => (b.origin?.demand?.views ?? -1) - (a.origin?.demand?.views ?? -1))[0];
+  expect(top.origin?.demand?.views).toBeGreaterThan(0);
+  await page.goto("/videos");
+  await expect(page.getByRole("heading", { level: 1 }).first()).toHaveText(/Videos/, { timeout: 30_000 });
+  await page.getByRole("combobox", { name: "Sort" }).click();
+  await page.getByRole("option", { name: "Most proven demand" }).click();
+  await expect(page).toHaveURL(/sort=demand/);
+  await expect(page.locator("main ul > li").first().locator(`a[href="/videos/${top.id}"]`).first()).toBeAttached();
+});
+
+test("overview scorecard tiles show each metric's whole name, also on a phone", async ({ page }) => {
+  await signIn(page);
+  await page.goto("/");
+  const labels = page.getByTestId("scorecard-strip-label");
+  await expect(labels.first()).toBeVisible({ timeout: 30_000 });
+  // the labels were truncated on a phone: "Lost on the secon…", "Still watching at th…"
+  await expect(labels.filter({ hasText: "Lost on the second line" })).toBeVisible();
+  const cut = await labels.evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent));
+  expect(cut, "scorecard labels cut off").toEqual([]);
+});
+
+test("agents page shows the shared agents' times on every channel, not 'not for this channel'", async ({ page, context }) => {
+  await signIn(page);
+  // the auditor, improver and dashboard agents work on every channel; their cards once read "not for this channel" everywhere
+  for (const slug of ["geography-maps-geopolitical-mysteries", "india-maps"]) {
+    await context.addCookies([{ name: "channel", value: slug, url: "http://localhost:3200" }]);
+    await page.goto("/agents");
+    for (const [name, time] of [["Auditor", "23:00"], ["Improver", "06:17"], ["Dashboard", "07:37"]]) {
+      const card = page.locator(".panel").filter({ has: page.getByText(name, { exact: true }) }).first();
+      await expect(card).toContainText(time);
+      await expect(card).not.toContainText(/not for this channel/i);
+    }
+  }
+});
+
+test("analytics engagement charts date each video by its IST day, not its UTC day", async ({ page }) => {
+  await signIn(page);
+  // How Tech uploads at 03:37 IST, which is 22:07 UTC the day before: the charts sliced the UTC date and showed a day early
+  await page.route("**/api/analytics/studio**", async (route) => {
+    const res = await route.fetch();
+    const body = await res.json();
+    const row = { videoId: "v030", title: "Late-UTC upload", publishAt: "2026-12-05T22:07:00.000Z", hookHold: 0.9, engagedRatio: 0.6, avgViewPct: 80 };
+    await route.fulfill({ response: res, json: { ...body, hookTrend: [row, { ...row, publishAt: "2026-12-07T01:37:00.000Z" }] } });
+  });
+  await page.goto("/analytics#engagement");
+  const hook = page.getByRole("listbox", { name: /Hook hold per video/ });
+  await expect(hook.locator('[aria-label^="6 Dec:"]')).toHaveCount(1, { timeout: 30_000 });
+  await expect(hook.locator('[aria-label^="5 Dec:"]')).toHaveCount(0);
+});
+
+test("analytics realtime says so when no video moved in 48 hours, instead of an empty card", async ({ page }) => {
+  await signIn(page);
+  await page.route("**/api/analytics/studio**", async (route) => {
+    const res = await route.fetch();
+    const body = await res.json();
+    await route.fulfill({ response: res, json: { ...body, realtime: { ...body.realtime, snapshotAt: new Date().toISOString(), top: [] } } });
+  });
+  await page.goto("/analytics#realtime");
+  const card = page.locator(".panel").filter({ has: page.getByText("Top videos right now", { exact: true }) }).first();
+  await expect(card).toContainText("No views in these 48 hours", { timeout: 30_000 });
 });

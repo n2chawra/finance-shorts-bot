@@ -1,0 +1,219 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-02T01:00:52.188277+00:00",
+    "finishedAt": "2026-12-02T01:00:52.188277+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-02T01:01:24.690060+00:00",
+    "finishedAt": "2026-12-02T01:01:24.690060+00:00",
+    "notes": [
+      "beat 'stake'.params.overlays[0].text contains a typed number; use a placeholder: 'Bloomberg via 9to5Google'",
+      "0 dated steps; a true-history dates at least 2 moments (facts with unit \"year\")",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the title \"Google Reportedly Put $50M Into Vevo, YouTube's Rival\" is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-02T01:01:34.935513+00:00",
+    "finishedAt": "2026-12-02T01:01:34.935513+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-02T01:01:35.778294+00:00",
+    "finishedAt": "2026-12-02T01:01:35.778294+00:00",
+    "notes": [
+      "the source line 'Data: Bloomberg via 9to5Google · Tubefilter (comScore) · May 2013' is too wide for the frame (1652 of 930 px at 44 px): shorten each facts[].source to the publisher (e.g. 'Bloomberg via'), one name per publisher",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: the title \"Google Reportedly Put $50M Into Vevo, YouTube's Rival\" is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-02T01:01:41.920604+00:00",
+    "finishedAt": "2026-12-02T01:01:41.920604+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-02T01:01:42.687945+00:00",
+    "finishedAt": "2026-12-02T01:01:42.687945+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: the title \"Google Reportedly Put $50M Into Vevo, YouTube's Rival\" is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-02T01:01:48.651182+00:00",
+    "finishedAt": "2026-12-02T01:01:48.651182+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: the title \"Google Reportedly Put $50M Into Vevo, YouTube's Rival\" is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-02T01:03:09.511124+00:00",
+    "finishedAt": "2026-12-02T01:03:09.511124+00:00",
+    "notes": [
+      "stake beat: 'the site built to keep music videos away from its own YouTube' is false. YouTube's own announcement (blog.youtube, 9 Apr 2009) says YouTube provided the technology that powered VEVO, hosted UMG's library, shared ad revenue with VEVO, and carried the content on a VEVO channel on YouTube from launch. Vevo was built to get the labels a bigger share of video ad money (AP, Dec 2009), not to keep videos off YouTube. Rewrite the line, e.g. 'the labels' own music-video site, built to take a bigger cut of the ad money'.",
+      "Framing across hook/stake/payoff/loop and description: 'Why pay a rival?', 'now lives on as channels on the very site it was built to rival' and 'Rival or partner?' all suggest Vevo moved onto YouTube after being a rival. The record says Vevo was a YouTube partner from day one (hosting, shared ads), and Google renewed the partnership and invested in Jul 2013 (Hollywood Reporter, Tubefilter). Fix the payoff so it is true: after 2018 Vevo dropped its own site and apps and kept only its YouTube channels, where most of its views already were (comScore May 2013: VEVO @ YouTube 50.2M of VEVO's 52.0M US viewers). The title 'YouTube's Rival' and the description's 'labels' answer to YouTube' need the same fix (e.g. 'a partner that was also a competitor for the labels' ad money').",
+      "youtube beat (minor): Vevo announced on 24 May 2018 that it would shut its website and apps (Tubefilter, Engadget, MacRumors); the closure came after that date. Say 'In May 2018, Vevo said it would shut down its own website and apps', or keep 'shut down' only if a source dates the closure itself to May. Confirmed facts, no change needed: fact2 0M (Bloomberg via 9to5Google: 'negotiating a $50 million equity investment'; the closed deal was reported at $40-50M for about 7%, Tubefilter/Hollywood Reporter, so 'reportedly' is right). fact1 $500M+ ('at least $500 million', same page). fact3 50.2M (comScore May 2013 release: VEVO @ YouTube 50,238K, which is YouTube viewing only; this supports 'Mostly on YouTube'). Launch 8 Dec 2009 by Universal and Sony also confirmed."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-02T01:03:50.981515+00:00",
+    "finishedAt": "2026-12-02T01:03:50.981515+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-02T01:03:51.697944+00:00",
+    "finishedAt": "2026-12-02T01:03:51.697944+00:00",
+    "notes": [
+      "thumbnail.words: four words at most, it is read at a glance",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-02T01:03:56.885204+00:00",
+    "finishedAt": "2026-12-02T01:03:56.885204+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "warning: beat 'labels' runs 6.9 s with 3.4 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-02T01:04:06.711876+00:00",
+    "finishedAt": "2026-12-02T01:04:06.711876+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-02T01:04:16.105621+00:00",
+    "finishedAt": "2026-12-02T01:04:48.841590+00:00",
+    "notes": [
+      "fingerprint: f1a7a1bde7c60114.e3b0c44298fc1c14",
+      "38 s, forest/ledger (preview only)",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video dfh5jlE1rX4 is one: {\"id\": \"dfh5jlE1rX4\", \"views\": 1500000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-02T01:04:54.890972+00:00",
+    "finishedAt": "2026-12-02T01:04:54.890972+00:00",
+    "notes": [
+      "payoff beat, poster sub and description: 'now lives only as channels on YouTube', 'now only channels on YouTube' and 'by 2018 it lived only as channels on YouTube' are false. The May 2018 coverage says Vevo kept its smart TV apps. Since 2019 Vevo has also run free linear channels on Pluto TV (Variety, Tubefilter, Nov 2019), Samsung TV Plus (Digital TV Europe, Dec 2019) and Roku, and Vevo's own distribution page lists these partners. Say 'mostly' or 'mainly' (for example 'now lives on mainly as channels on YouTube'), or 'its own website and apps gone' without 'only'.",
+      "Checked and fine as rewritten: hook, stake ('reportedly negotiated a $50M stake'; the closed deal was reported at $40-50M, so the title's 'Reportedly Put $50M' is acceptable), labels (8 Dec 2009, Universal and Sony, a bigger share of ad money: AP 2009), viewers (comScore May 2013, VEVO @ YouTube 50,238K) and youtube. 'Nearly all of its viewers' holds because 50.2M of VEVO's 52.0M US viewers watched on YouTube (comScore May 2013 release). 'Said it would shut' matches the 24 May 2018 announcement. The Rolling Stone headline card is real: 'Vevo to Shut Down Site, Giving in to YouTube Empire', 24 May 2018 (rollingstone.com search result, Slashdot story 18/05/24). Small notes: Rolling Stone writes 'in' in lower case. 'On YouTube alone' could be read as 'only on YouTube'; 'on YouTube' or 'on YouTube by itself' is clearer. Rolling Stone also reported that YouTube had taken Vevo's branding off its music videos in 2018, so the loop line 'look at the corner' may send viewers looking for a logo that isn't there; consider 'look for VEVO in the channel name'."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-02T01:05:04.697296+00:00",
+    "finishedAt": "2026-12-02T01:05:04.697296+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-02T01:05:17.567763+00:00",
+    "finishedAt": "2026-12-02T01:05:17.567763+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-02T01:05:18.378660+00:00",
+    "finishedAt": "2026-12-02T01:05:18.378660+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "warning: beat 'payoff' runs 5.4 s with 3.2 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-02T01:05:27.140983+00:00",
+    "finishedAt": "2026-12-02T01:05:27.140983+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-02T01:05:39.897145+00:00",
+    "finishedAt": "2026-12-02T01:05:39.897145+00:00",
+    "notes": [
+      "description: '...shut its own website and apps, where few of its viewers were' goes further than the sources. Tubefilter (24 May 2018) says only that 'the majority of the network's views come on YouTube'. comScore's May 2013 release counts unique viewers, and Vevo's total of 52.0M and its YouTube figure of 50.2M overlap, so neither shows the size of the site's own audience, and that release is from 2013, not 2018. Use the source's wording: '...said it would shut its own website and apps, since most of its views came on YouTube.' Everything else in rewrite 2 checks out: the payoff and poster ('mostly channels on YouTube'), the viewers line, the loop, and the Rolling Stone card ('Giving in', 24 May 2018)."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-02T01:05:31.444904+00:00",
+    "finishedAt": "2026-12-02T01:05:55.229776+00:00",
+    "notes": [
+      "fingerprint: c8c2a4e4ec32f71b.e3b0c44298fc1c14",
+      "38 s, forest/ledger (preview only)",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video dfh5jlE1rX4 is one: {\"id\": \"dfh5jlE1rX4\", \"views\": 1500000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  }
+]

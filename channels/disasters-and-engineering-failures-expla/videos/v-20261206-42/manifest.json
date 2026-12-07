@@ -1,0 +1,421 @@
+{
+  "id": "v-20261206-42",
+  "createdAt": "2026-12-06T19:54:35.055097+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "Eschede, June 1998: an ICE 1 wheel with a rubber layer under a thin steel tyre cracked from inside, the tyre peeled off 6 km before the bridge, caught a switch, and the train hit the bridge at 200 km/h",
+    "category": "rail",
+    "reach": "global",
+    "feed_id": "2026-12-06-eschede-rubber-wheel",
+    "angle_vs_crowd": "the recent copies retell the crash at the bridge; ours cuts the wheel open: the steel core, the rubber ring and the thin tyre, the tyre flexing with every turn, the crack growing on its hidden inside, and ends on how far the broken tyre rode before the switch"
+  },
+  "title": "Eschede: Why Did Germany's Fastest Train Have Rubber Wheels?",
+  "description": "Why was there rubber inside the wheels of Germany's ICE express, and how did it end at Eschede?\nWe rebuild the June 1998 crash in 3D from published findings: the steel tyre on its rubber ring, the crack that grew inside it, the switch it caught and the bridge beyond.\nSources: NTNU ICE pages, Deutsche Welle via Daily News Egypt.\nBased on official investigation reports and published sources. 3D scenes are reconstructions, not actual footage.",
+  "hashtags": [
+    "#Shorts",
+    "#Eschede",
+    "#ICE",
+    "#TrainCrash",
+    "#Engineering"
+  ],
+  "hookStyle": "secret",
+  "cta": "The rubber ring, or a crack nobody could see: which should have been caught? Comment",
+  "seed": 39806,
+  "style": {
+    "palette": "ember",
+    "genre": "brace",
+    "key": "A",
+    "bpm": 68,
+    "voice": "bm_lewis",
+    "arms": {
+      "length": "30-50",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "bm_lewis",
+    "base_speed": 1.0,
+    "cast": {
+      "narrator": "bm_lewis",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "Germany's ICE had rubber inside its wheels.",
+        "start": 0.4,
+        "seconds": 3.54,
+        "window": 4.33,
+        "fill": 0.818
+      },
+      {
+        "scene": "tyre",
+        "text": "At 200 kilometres an hour, one wheel's steel tyre broke and peeled away.",
+        "start": 4.63,
+        "seconds": 5.08,
+        "window": 5.73,
+        "fill": 0.887
+      },
+      {
+        "scene": "layers",
+        "text": "Each wheel was a steel core, a ring of rubber, and a thin steel tyre.",
+        "start": 10.37,
+        "seconds": 4.43,
+        "window": 5.1,
+        "fill": 0.869
+      },
+      {
+        "scene": "flex",
+        "text": "Why rubber? It stopped a hum in the cars. But the thin tyre flexed on every turn.",
+        "start": 15.47,
+        "seconds": 5.31,
+        "window": 5.93,
+        "fill": 0.895
+      },
+      {
+        "scene": "crack",
+        "text": "So where did it break? A crack grew from its inside, where no one could see.",
+        "start": 21.4,
+        "seconds": 4.67,
+        "window": 5.3,
+        "fill": 0.881
+      },
+      {
+        "scene": "switch",
+        "text": "The loose tyre caught a switch 200 m before a road bridge, and the coaches slammed into it. In all, 101 people died.",
+        "start": 26.7,
+        "seconds": 8.74,
+        "window": 9.4,
+        "fill": 0.93
+      },
+      {
+        "scene": "payoff",
+        "text": "That broken tyre had already ridden along for 6 km.",
+        "start": 36.1,
+        "seconds": 4.09,
+        "window": 4.77,
+        "fill": 0.857
+      },
+      {
+        "scene": "loop",
+        "text": "Now those trains run on solid steel wheels, with no rubber.",
+        "start": 40.87,
+        "seconds": 3.67,
+        "window": 4.33,
+        "fill": 0.848
+      }
+    ]
+  },
+  "durationSec": 46,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -18.7,
+    "lufs": -16.6,
+    "music_under_voice_db": 21.9,
+    "sfx_under_voice_db": 11.1
+  },
+  "experiments": {
+    "dd-wide-to-medium": "off"
+  },
+  "heard": {
+    "hookVoice": "bm_lewis",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "7 figures computed from inputs; 7 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-check: hook 'Germany's ICE had rubber inside its wheels.' true (ICE 1 coaches' Bochum 84 rubber-sprung wheels, NTNU page); fact7 101 killed confirmed on its new url dailynewsegypt.com/?p=661421 (DW byline: 'derailed, killing 101 people'), same in topic feed and script; description sources NTNU + Deutsche Welle, ends with disclaimer; fact1-3 on NTNU page, units single."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 3: switch beat fixed. I re-rendered stills at 0.5 s steps. At 28 s the broken tyre runs onto the amber-lit switch blades with sparks, 30.5 s is a wide by the road bridge, at 31.5 s a coach swings off the line, at 32 s it hits the pier and the deck tilts, and from 35 s rescuers walk in under the 101 board. Length 46 s, layout and craft checks clean, audio -1.0 dB peak and -18.7 dB mean, disclaimer in the description.",
+        "[minor] 32-34.5 s: the INTO THE PIER stamp stands in beside the drawn impact, and dust is barely visible.",
+        "[minor] 35-36 s: the rescuers are faceless yellow pegs and the rescue lights read as stray coloured balls in the bottom corners.",
+        "[minor] crack beat 22-26 s: the crack grows but stays small inside a red circle with a HIDDEN stamp. In the flex beat the squash reads only mildly.",
+        "[minor] look: the train is still a white box on pale grey ground, below v-20261127-41's dark, detailed sets.",
+        "[minor] 0.0 s: the SPEED 200 plate is up before the line says 200. 'Why rubber?' and 'So where did it break?' open beats with questions.",
+        "fingerprint: 9455f00e263de014.800e12964e9cb1b5"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-06T18:05:45.595076+00:00",
+      "finishedAt": "2026-12-06T18:05:45.595076+00:00",
+      "notes": [
+        "story 'promo_how_it_works' was told in the last 1 videos",
+        "music genre 'brace' was used by the previous video",
+        "a global video is told in USD; rupees, pounds or euros make it local",
+        "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:17:52.748179+00:00",
+      "finishedAt": "2026-12-06T18:17:52.748179+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 0 questions in about 40 s of speech; at least 1 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:17:58.329539+00:00",
+      "finishedAt": "2026-12-06T18:17:58.329539+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-06T18:18:54.196826+00:00",
+      "finishedAt": "2026-12-06T18:18:54.196826+00:00",
+      "notes": [
+        "switch beat: 'caught a switch 200 m metres before a road bridge' doubles the unit on caption and voice ('two hundred metres metres'); {fact3} already carries 'm', so drop the word 'metres'. The 200 m fact itself is confirmed on the NTNU page ('About 200 m before the bridge, the tyre was caught in the flange guide of a switch').",
+        "payoff beat: 'ridden along for 6 km kilometres' doubles the unit ('six kilometres kilometres'); {fact2} already carries 'km', so drop 'kilometres'. 6 km confirmed on the NTNU page ('About 6 km before the location of the accident, the tyre broke').",
+        "Field rule (profile: 'Deaths are stated plainly, once, with respect'): no line states the toll of Germany's deadliest ICE crash. 101 deaths is confirmed by search (Wikipedia Eschede train disaster, NASA SMA safety message 'Derailed', DW via Daily News Egypt 20-year piece, the 101 memorial cherry trees); the NTNU page's 100 is an early figure, so cite one of those, not NTNU, as a sourced fact and state it once (e.g. after the bridge in the switch beat)."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:19:33.931099+00:00",
+      "finishedAt": "2026-12-06T18:19:33.931099+00:00",
+      "notes": [
+        "7 figures computed from inputs; 7 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:19:41.053578+00:00",
+      "finishedAt": "2026-12-06T18:19:41.053578+00:00",
+      "notes": [
+        "7 figures computed from inputs; 7 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:20:08.427840+00:00",
+      "finishedAt": "2026-12-06T18:20:08.427840+00:00",
+      "notes": [
+        "Re-review: units no longer doubled (switch '200 m', payoff '6 km', spoken correctly). fact1-3 confirmed on NTNU page; fact7 101 deaths: NASA SMA url returns 404/access-restricted, confirmed by search via DW (20th-anniversary piece, syndicated by Daily News Egypt) and ITV News (2016 history of German rail disasters), both '101 people'; toll stated once, plainly, no gore. Suggest swapping fact7 url to a reachable page (en.wikipedia.org/wiki/Eschede_train_disaster or the DW article)."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:21:07.303812+00:00",
+      "finishedAt": "2026-12-06T18:21:07.303812+00:00",
+      "notes": [
+        "7 figures computed from inputs; 7 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-06T18:23:37.675480+00:00",
+      "finishedAt": "2026-12-06T18:28:11.329466+00:00",
+      "notes": [
+        "fingerprint: 8052fe1ff02ed5b7.46bc2f0d5448728f",
+        "the hook runs 5.2 s; keep it to 4 s or less",
+        "warning: beat 'switch' runs 9.4 s with 3.4 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:28:17.490562+00:00",
+      "finishedAt": "2026-12-06T18:28:17.490562+00:00",
+      "notes": [
+        "7 figures computed from inputs; 7 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:29:29.038053+00:00",
+      "finishedAt": "2026-12-06T18:33:21.217841+00:00",
+      "notes": [
+        "fingerprint: 880c2e9906424da7.46bc2f0d5448728f",
+        "46 s, ember/brace (preview only)",
+        "warning: beat 'switch' runs 9.4 s with 3.4 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:34:54.230434+00:00",
+      "finishedAt": "2026-12-06T18:39:23.511391+00:00",
+      "notes": [
+        "fingerprint: 880c2e9906424da7.8ddb8da392152744",
+        "46 s, ember/brace (preview only)",
+        "warning: beat 'switch' runs 9.4 s with 3.4 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:39:37.591460+00:00",
+      "finishedAt": "2026-12-06T18:39:37.591460+00:00",
+      "notes": [
+        "Re-check: hook 'Germany's ICE had rubber inside its wheels.' true (ICE 1 coaches' Bochum 84 rubber-sprung wheels, NTNU page); fact7 101 killed confirmed on its new url dailynewsegypt.com/?p=661421 (DW byline: 'derailed, killing 101 people'), same in topic feed and script; description sources NTNU + Deutsche Welle, ends with disclaimer; fact1-3 on NTNU page, units single."
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-06T18:40:29.582918+00:00",
+      "finishedAt": "2026-12-06T18:40:29.582918+00:00",
+      "notes": [
+        "[script] switch beat (26.7-35.4 s; motion row 6, stills 30 s and 35 s): the line's event is not drawn. 10% is a side close of an intact coach with no switch or tyre in frame, 50% the whole train running intact past the bridge, 90% a coach parked beside a pier that is still standing. The loose tyre never hooks the switch, no coach leaves the track or hits the pier, and the pier doesn't give way, though params.shows asks for all of it (lessons 0 and 12: when the line says it happened, it happens on screen on those words). This is the video's climax.",
+        "[script] flex beat (15.5-21.4 s; motion row 4, still 20 s): 'the thin tyre flexed on every turn' is only a recolour, with the ring turning orange under a TYRE FLEXES tag. The wheel never squashes flat at the rail and springs back as params.shows says, and nothing rolls.",
+        "[script] crack beat (21.4-26.7 s; motion row 5, still 25 s): the crack is a small red zigzag inside a red circle plus a HIDDEN stamp, and it is the same size at 50% and 90%. It never grows outward with each flex, so the event is stood in for by a circle and a stamp. The wheel is also cut by the right edge, so you can't see what part this is.",
+        "[script] look, lesson 5 and check 6b (stills 0, 5, 10, 30, 35, 45 s): the 3D is pale, flat-lit and box-like, with a white box train, a light grey sky and floor, and frames 30 s and 45 s mostly empty grey ground. Next to the best Short (v-20261127-41: dark, lit, detailed sets) it is clearly emptier. Lesson 6 also says a diagram is a 3-6 s insert, but layers, flex and crack hold the same flat blueprint for 16 s (10.4-26.7 s). Use the dark, lit set with materials and shadows, and cut back to the 3D wheel within the run.",
+        "[script] thumbnail (plan.thumbnail at switch, sec 4.6): the frame is mid-move. The train is motion-blurred and a ghosted, blurred '200 m' plate sits behind the words (check 9). Pick a sharp frame, such as the tyre peeling at the bogie.",
+        "[minor] 0.0 s: the SPEED 200 plate is already up in the hook, before any line says 200 (lesson 16: a figure the line doesn't say yet isn't shown yet). The first caption is also pale on the pale sky at 0 s.",
+        "[minor] 15.5 s 'Why rubber?' and 21.4 s 'So where did it break?' open beats with questions (lesson 0 cost Mars a 16.7% drop on 'So how did...' at 16.8 s). Prefer statements.",
+        "[minor] payoff at 50% (about 38 s): the moving BRIDGE label passes over the THE LINE TO ESCHEDE header."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:49:35.028614+00:00",
+      "finishedAt": "2026-12-06T18:53:43.339343+00:00",
+      "notes": [
+        "fingerprint: 9455f00e263de014.65eb548957e6161e",
+        "46 s, ember/brace (preview only)",
+        "warning: beat 'switch' runs 9.4 s with 3.4 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:54:59.869751+00:00",
+      "finishedAt": "2026-12-06T18:59:08.355070+00:00",
+      "notes": [
+        "fingerprint: 9455f00e263de014.012c04bc60d26a60",
+        "46 s, ember/brace (preview only)",
+        "warning: beat 'switch' runs 9.4 s with 3.4 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:59:17.185572+00:00",
+      "finishedAt": "2026-12-06T18:59:17.185572+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-06T19:04:56.997513+00:00",
+      "finishedAt": "2026-12-06T19:04:56.997513+00:00",
+      "notes": [
+        "[script] switch beat (26.7-35.4 s), still not fixed. I re-rendered the stills from the current timeline at 1 s steps (27-35 s). From 27 to 30 s, over 'The loose tyre caught a switch 200 m before a road bridge', there is only an intact wheel on plain track: no switch blades, no sparks, no tyre hooking anything. At 31 s the whole train is still running intact on the line beside the bridge, so no coach swings off. From 32 s one coach simply sits against an intact pier under an 'INTO THE PIER' stamp. The bridge does not sag, there is no dust, and there are no rescuers with lamps (only two coloured balls in the corners at 35 s). The restaging the coordinator described is not in the render: the tyre catching the switch and the coaches leaving the track must happen on screen on those words (lessons 0 and 12), not a stamp over the end state.",
+        "[minor] crack beat 22-26 s: the crack now grows from a dot (24 s) to a zigzag (25-26 s) with the wheel in frame, but it stays small inside a red circle with a HIDDEN stamp. A longer branch across the tyre would read better.",
+        "[minor] flex beat 20-21 s: the squash is a small flat foot under a glowing ring and reads only mildly as flexing.",
+        "[minor] look: lit better (deeper sky, shadows), but the train is still a white box on pale grey ground, below v-20261127-41's dark, detailed sets.",
+        "[minor] 0.0 s: the SPEED 200 plate is up before the line says 200. 'Why rubber?' and 'So where did it break?' open beats with questions."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-06T19:07:13.129899+00:00",
+      "finishedAt": "2026-12-06T19:11:19.945374+00:00",
+      "notes": [
+        "fingerprint: 9455f00e263de014.91696455569d7629",
+        "46 s, ember/brace (preview only)",
+        "warning: beat 'switch' runs 9.4 s with 3.4 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-06T19:17:36.085596+00:00",
+      "finishedAt": "2026-12-06T19:21:47.844226+00:00",
+      "notes": [
+        "fingerprint: 9455f00e263de014.800e12964e9cb1b5",
+        "46 s, ember/brace (preview only)",
+        "warning: beat 'switch' runs 9.4 s with 3.4 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-06T19:29:29.945701+00:00",
+      "finishedAt": "2026-12-06T19:29:29.945701+00:00",
+      "notes": [
+        "Round 3: switch beat fixed. I re-rendered stills at 0.5 s steps. At 28 s the broken tyre runs onto the amber-lit switch blades with sparks, 30.5 s is a wide by the road bridge, at 31.5 s a coach swings off the line, at 32 s it hits the pier and the deck tilts, and from 35 s rescuers walk in under the 101 board. Length 46 s, layout and craft checks clean, audio -1.0 dB peak and -18.7 dB mean, disclaimer in the description.",
+        "[minor] 32-34.5 s: the INTO THE PIER stamp stands in beside the drawn impact, and dust is barely visible.",
+        "[minor] 35-36 s: the rescuers are faceless yellow pegs and the rescue lights read as stray coloured balls in the bottom corners.",
+        "[minor] crack beat 22-26 s: the crack grows but stays small inside a red circle with a HIDDEN stamp. In the flex beat the squash reads only mildly.",
+        "[minor] look: the train is still a white box on pale grey ground, below v-20261127-41's dark, detailed sets.",
+        "[minor] 0.0 s: the SPEED 200 plate is up before the line says 200. 'Why rubber?' and 'So where did it break?' open beats with questions.",
+        "fingerprint: 9455f00e263de014.800e12964e9cb1b5"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-06T19:29:35.722921+00:00",
+      "finishedAt": "2026-12-06T19:54:28.467219+00:00",
+      "notes": [
+        "46 s, ember/brace, peak -1.0 dB, mean -18.7 dB",
+        "warning: beat 'switch' runs 9.4 s with 3.4 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "warning: integrated loudness -16.6 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-06T19:54:35.055373+00:00",
+      "finishedAt": "2026-12-06T19:54:35.055373+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261206-42",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261206-42"
+  }
+}

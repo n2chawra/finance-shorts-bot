@@ -1,0 +1,73 @@
+{
+  "agent": "improver",
+  "day": "2026-12-03",
+  "startedAt": "2026-12-03T16:51:58Z",
+  "finishedAt": "2026-12-03T17:02:19Z",
+  "summary": "Answered three owner notes at source (geography pace 1.4 -> 1.3; How Tech's 3D camera jerks and over-zoomed held shots; Naksha Bharat's crowded bullet-train route), applied the QA-guard revert of Disaster Desk's cycle 1 and started its cycle 2 look test, and adopted two fixes (long narrators stay in the channel's list; doubled photo credits).",
+  "decision": "acted",
+  "why": "Owner notes come first (policy). The evaluator returned revert for dd-stakes-first-hook (QA/fact failures 60% on vs 0% off); every other Shorts test is waiting for Shorts with two days of data.",
+  "findings": [
+    {
+      "title": "Disaster Desk: dd-stakes-first-hook reverted by the guard",
+      "detail": "3 of 5 on-side attempts failed (v-20261129-42, v-20261130-41 QA on payoff pictures; v-20261202-42 crowded topic at check-plan) vs 0 of 6 off; no Short measured on either side. Re-queued as dd-stakes-first-hook-2."
+    },
+    {
+      "title": "Geography: geo-claim-hook waits",
+      "detail": "5 v 5 of 8 Shorts a side, day 9 of 14. Latest full week (23 Nov): 14 Shorts, median 578 views in 48 h, 66.1% viewed, 58.6% stayed to watch."
+    },
+    {
+      "title": "How Tech Works: tech-title-how-it-works waits",
+      "detail": "0 of 8 a side with 48 h data, day 4 of 7. Week of 23 Nov: 7 Shorts, median 105 views, 79.1% viewed, 55.9% stayed."
+    },
+    {
+      "title": "Craze & Crash: doc-document-first waits",
+      "detail": "on 5, off 2 of 8, day 9 of 14. Week of 23 Nov: 11 Shorts, median 70 views, 41.6% stayed."
+    },
+    {
+      "title": "Naksha Bharat: im-claim-hook waits",
+      "detail": "on 2, off 3, day 6 of 7. Week of 23 Nov: 11 Shorts, median 931 views, 52.3% stayed."
+    },
+    {
+      "title": "Kaise Chalta Hai: kch-question-first waits",
+      "detail": "day 3 of 7, 1 Short with data so far."
+    },
+    {
+      "title": "Disaster Desk week of 23 Nov",
+      "detail": "6 Shorts, median 361 views, 55.1% viewed, 51.8% stayed; dd-long-title-3d 0 of 4 long videos a side."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Geography Shorts at 1.3 (owner pace note)",
+      "detail": "generator/pack.py OWNER_PACE now also sets a channel without its own voiceSpeed (bd32108; tests 8476440). Channel: geography.",
+      "branch": "agent/improver/2026-12-03"
+    },
+    {
+      "title": "3D camera: no jerk into a move that starts elsewhere; held 3D shots medium",
+      "detail": "three/Director.ts cuts a crane/orbit/fly that starts elsewhere within 12 frames of the last key; director rule 5 + checklist (44f1256). Channel: How Tech (shared 3D kit, also Disaster Desk). Not checked on stills: a cut vs a 1-2 frame swing doesn't show in a contact sheet, and 3D stills cost a long render.",
+      "branch": "agent/improver/2026-12-03"
+    },
+    {
+      "title": "Routes on maps followed close, one stop at a time",
+      "detail": "director rule 5 + checklist (1edb45f). Channel: Naksha Bharat, applies to every map route.",
+      "branch": "agent/improver/2026-12-03"
+    },
+    {
+      "title": "Disaster Desk cycle 2: dd-wide-to-medium",
+      "detail": "Prompt-only look challenger (held after the hook): wides under 1.5 s handing over to a medium on the failing part; cycle 1 reverted.",
+      "branch": "agent/improver/2026-12-03",
+      "experiment": "dd-wide-to-medium"
+    },
+    {
+      "title": "Long narrators stay in voices.longNarrators",
+      "detail": "generator/run.py long_narrator (c3336d8). Channel: Disaster Desk (adopt 2026-12-03-long-narrator-rotation).",
+      "branch": "agent/improver/2026-12-03"
+    },
+    {
+      "title": "Photo credit author doubled",
+      "detail": "generator/images.py author() (f5e7268). Channel: How Tech (adopt tech-credit-author-doubled).",
+      "branch": "agent/improver/2026-12-03"
+    }
+  ],
+  "nextCheck": "2026-12-04"
+}

@@ -10,8 +10,9 @@ import { z } from "zod";
 
 import { SLUG } from "./channels";
 
-const PackSchema = z.looseObject({ uploadCategory: z.string().regex(/^\d+$/).optional(), language: z.string().optional() });
-export type ChannelPack = { uploadCategory: string | null; categoryName: string | null; language: string | null };
+const PackSchema = z.looseObject({ uploadCategory: z.string().regex(/^\d+$/).optional(), language: z.string().optional(), disclaimer: z.string().optional() });
+/** `disclaimer`: the pack's own, which every description carries (generator/pack.py); null when the pack has none. */
+export type ChannelPack = { uploadCategory: string | null; categoryName: string | null; language: string | null; disclaimer: string | null };
 
 /** YouTube's category ids (videoCategories.list, region US), the ones a channel here can name. */
 export const YT_CATEGORIES: Record<string, string> = {
@@ -37,7 +38,7 @@ async function raw(slug: string): Promise<string | null> {
 
 /** The channel's pack fields, or nulls when it can't be read (the page then names no category). */
 export async function channelPack(slug: string): Promise<ChannelPack> {
-  const none: ChannelPack = { uploadCategory: null, categoryName: null, language: null };
+  const none: ChannelPack = { uploadCategory: null, categoryName: null, language: null, disclaimer: null };
   if (!SLUG.test(slug)) return none;
   const hit = cache.get(slug);
   if (hit && Date.now() - hit.at < TTL) return hit.pack;
@@ -46,7 +47,8 @@ export async function channelPack(slug: string): Promise<ChannelPack> {
   try { json = text ? JSON.parse(text) : null; } catch { json = null; }
   const p = PackSchema.safeParse(json);
   const id = p.success ? p.data.uploadCategory ?? null : null;
-  const pack: ChannelPack = { uploadCategory: id, categoryName: id ? YT_CATEGORIES[id] ?? `category ${id}` : null, language: p.success ? p.data.language ?? null : null };
+  const pack: ChannelPack = { uploadCategory: id, categoryName: id ? YT_CATEGORIES[id] ?? `category ${id}` : null, language: p.success ? p.data.language ?? null : null,
+    disclaimer: p.success ? p.data.disclaimer?.trim() || null : null };
   // only a successful read is kept, so a GitHub hiccup is retried on the next request
   if (text !== null) cache.set(slug, { at: Date.now(), pack });
   return pack;

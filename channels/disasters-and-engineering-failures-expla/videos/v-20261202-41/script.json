@@ -1,0 +1,772 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 51377,
+ "story": "promo_failure_moment",
+ "shape": "the-open-hatch",
+ "currency": "USD",
+ "style": {
+  "recipe": "cross-section",
+  "palette": "ocean",
+  "genre": "undertow",
+  "key": "C",
+  "bpm": 55
+ },
+ "arms": {
+  "length": "30-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "myth",
+ "cta": "The course or the open hatch: which link should have been broken first? Comment",
+ "feed_id": "2026-12-02-el-faro-open-scuttle",
+ "facts": [
+  {
+   "label": "People aboard, all lost",
+   "value": 33,
+   "unit": "count",
+   "as_of": "2017-12-12",
+   "source": "NTSB",
+   "url": "https://www.ntsb.gov/investigations/Pages/DCA16MM001.aspx",
+   "fixed": true
+  },
+  {
+   "label": "Distance from Acklins and Crooked Island, nautical miles (about)",
+   "value": 40,
+   "unit": "count",
+   "as_of": "2017-12-12",
+   "source": "NTSB",
+   "url": "https://www.ntsb.gov/investigations/Pages/DCA16MM001.aspx",
+   "fixed": true
+  },
+  {
+   "label": "Estimated damages",
+   "value": 36,
+   "unit": "money_million",
+   "as_of": "2017-12-12",
+   "source": "NTSB",
+   "url": "https://www.ntsb.gov/investigations/Pages/DCA16MM001.aspx",
+   "fixed": true,
+   "currency": "USD"
+  },
+  {
+   "label": "New safety recommendations issued",
+   "value": 63,
+   "unit": "count",
+   "as_of": "2017-12-12",
+   "source": "NTSB",
+   "url": "https://www.ntsb.gov/investigations/Pages/DCA16MM001.aspx",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "narrator": "bm_lewis",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 3.0,
+  "words": "Straight into the *storm*",
+  "tag": "El Faro",
+  "angle": "contradiction",
+  "pattern": "the niche's shipwreck covers show the ship small and dark against huge seas with a few bold words; ours shows our 3D El Faro pitching toward the hurricane's wall under four words"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "El Faro's crew could see Hurricane Joaquin coming.",
+   "events": {
+    "Faro's": {
+     "word": "Faro's"
+    },
+    "crew": {
+     "word": "crew"
+    },
+    "Hurricane": {
+     "word": "Hurricane"
+    },
+    "coming": {
+     "word": "coming"
+    }
+   },
+   "params": {
+    "component": "Storm",
+    "mode": "hook",
+    "place": "low over a night sea beside the cargo ship El Faro's bow, the hurricane's dark wall on the horizon",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "coming",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Faro's",
+      "what": "El Faro pitching through grey seas, spray over its bow; EL FARO types on under the date caption and the reconstruction tag"
+     },
+     {
+      "at": "crew",
+      "what": "the lit bridge windows glow at the ship's front"
+     },
+     {
+      "at": "Hurricane",
+      "what": "lightning flashes inside the dark storm wall ahead; HURRICANE JOAQUIN pinned to it"
+     },
+     {
+      "at": "coming",
+      "what": "push in on the bridge: a glowing weather-map screen with the storm's red spiral and the ship's dot"
+     }
+    ],
+    "things": [
+     "cargo ship El Faro",
+     "forward bridge with lit windows",
+     "deck containers",
+     "storm wall with lightning",
+     "weather-map screen",
+     "course line",
+     "rain",
+     "breaking waves"
+    ],
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "why",
+   "role": "promise",
+   "say": "Yet the ship kept sailing straight toward it.",
+   "events": {
+    "Yet": {
+     "word": "Yet"
+    },
+    "ship": {
+     "word": "ship"
+    },
+    "sailing": {
+     "word": "sailing"
+    },
+    "straight": {
+     "word": "straight"
+    },
+    "toward": {
+     "word": "toward"
+    }
+   },
+   "params": {
+    "component": "Storm",
+    "mode": "why",
+    "place": "behind El Faro's bridge, looking past the bow into the storm wall ahead",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "straight",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Yet",
+      "what": "behind the bridge, the ship big in frame, the bridge screen's red storm spiral beside it"
+     },
+     {
+      "at": "ship",
+      "what": "lightning lights the storm wall dead ahead of the bow"
+     },
+     {
+      "at": "sailing",
+      "what": "the course line glows on the water from the bow into the storm; STILL HEADING IN types on"
+     },
+     {
+      "at": "straight",
+      "what": "push in over the bridge roof toward the bow"
+     },
+     {
+      "at": "toward",
+      "what": "the bow drives on through the spray"
+     }
+    ],
+    "things": [
+     "El Faro",
+     "bridge weather screen",
+     "storm wall with lightning",
+     "course line",
+     "rain"
+    ],
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "course",
+   "role": "build",
+   "say": "Its captain held the direct course, using weather reports that were out of date. Then the sea found a way in.",
+   "events": {
+    "captain": {
+     "word": "captain"
+    },
+    "direct": {
+     "word": "direct"
+    },
+    "course": {
+     "word": "course"
+    },
+    "weather": {
+     "word": "weather"
+    },
+    "date": {
+     "word": "date"
+    },
+    "sea": {
+     "word": "sea"
+    },
+    "way": {
+     "word": "way"
+    }
+   },
+   "params": {
+    "component": "Storm",
+    "mode": "course",
+    "place": "alongside El Faro's hull in the rising storm, rain driving across the deck",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "weather",
+      "size": "close"
+     },
+     {
+      "at": "sea",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "captain",
+      "what": "the ship big in frame, ploughing on; COURSE HELD types on"
+     },
+     {
+      "at": "direct",
+      "what": "a bright course line runs straight from the bow toward the storm"
+     },
+     {
+      "at": "weather",
+      "what": "push in on the bridge: the map screen's storm spiral sits behind where the real storm is, OUT OF DATE in amber"
+     },
+     {
+      "at": "date",
+      "what": "lightning lights the real storm wall ahead of the old spiral"
+     },
+     {
+      "at": "sea",
+      "what": "a big wave breaks over the deck and runs along the side"
+     },
+     {
+      "at": "way",
+      "what": "the spray drains off the deck edge; an amber mark pulses on the hull side over a hatch hidden below; A HATCH BELOW · OPEN types on"
+     }
+    ],
+    "things": [
+     "El Faro's hull",
+     "bridge windows",
+     "course line",
+     "weather screen",
+     "storm wall",
+     "breaking wave",
+     "amber mark over the hidden hatch"
+    ],
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "hatch",
+   "role": "build",
+   "say": "Below deck, a small hatch into a cargo hold was open, and nobody knew. Seawater poured in.",
+   "events": {
+    "Below": {
+     "word": "Below"
+    },
+    "hatch": {
+     "word": "hatch"
+    },
+    "cargo": {
+     "word": "cargo"
+    },
+    "open": {
+     "word": "open"
+    },
+    "nobody": {
+     "word": "nobody"
+    },
+    "Seawater": {
+     "word": "Seawater"
+    },
+    "poured": {
+     "word": "poured"
+    }
+   },
+   "params": {
+    "component": "Hull",
+    "mode": "hatch",
+    "place": "an engineer's cutaway of El Faro's hull on white drafting paper: the decks, the cargo holds and the small hatch",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "hatch",
+      "size": "close"
+     },
+     {
+      "at": "poured",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Below",
+      "what": "the hull's side cutaway in the sea, its outline drawing on: decks, trailers and cars in the holds"
+     },
+     {
+      "at": "hatch",
+      "what": "push in on one deck: a small square hatch, its lid swung up, circled in red"
+     },
+     {
+      "at": "cargo",
+      "what": "CARGO HOLD types on beside the hold below it"
+     },
+     {
+      "at": "open",
+      "what": "OPEN appears in red on the hatch"
+     },
+     {
+      "at": "nobody",
+      "what": "a blue dashed line runs up to the bridge with a question mark: NOT SEEN"
+     },
+     {
+      "at": "Seawater",
+      "what": "water spills across the deck and down through the hatch"
+     },
+     {
+      "at": "poured",
+      "what": "the hold floods, the water surface rising and sloshing over the cargo"
+     }
+    ],
+    "shows": "seawater runs across the deck, drops through the open hatch and fills the hold below, its surface rising over the trailers",
+    "things": [
+     "hull cutaway",
+     "decks",
+     "small open hatch",
+     "cargo hold",
+     "trailers and cars",
+     "seawater pouring",
+     "bridge"
+    ],
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "lean",
+   "role": "build",
+   "say": "The ship began to lean. So why did that matter? Leaning, the engine's oil slid away from its pump.",
+   "events": {
+    "ship": {
+     "word": "ship"
+    },
+    "lean": {
+     "word": "lean"
+    },
+    "why": {
+     "word": "why"
+    },
+    "matter": {
+     "word": "matter"
+    },
+    "engine's": {
+     "word": "engine's"
+    },
+    "oil": {
+     "word": "oil"
+    },
+    "pump": {
+     "word": "pump"
+    }
+   },
+   "params": {
+    "component": "Hull",
+    "mode": "lean",
+    "place": "the same cutaway, tilting, then down into the engine room's oil tank under the engine",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "engine's",
+      "size": "close"
+     },
+     {
+      "at": "pump",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ship",
+      "what": "the whole hull drawing tilts, the flooded hold's water running to the low side"
+     },
+     {
+      "at": "lean",
+      "what": "a tilt arc draws on with LIST in red"
+     },
+     {
+      "at": "why",
+      "what": "the engine room aft lights up in amber"
+     },
+     {
+      "at": "engine's",
+      "what": "push in on the oil tank under the engine: oil level, the pump's pipe dipping in"
+     },
+     {
+      "at": "oil",
+      "what": "the tank tilts and the oil slides to the far end"
+     },
+     {
+      "at": "pump",
+      "what": "the pump's pipe sucks air, bubbles; its OIL PRESSURE needle sinks into red"
+     }
+    ],
+    "shows": "the hull tilts, the oil in the tank under the engine slides to the low end and uncovers the pump's intake, and the pressure needle drops to red",
+    "things": [
+     "tilting hull cutaway",
+     "flooded hold",
+     "engine room",
+     "oil tank",
+     "oil pump intake",
+     "pressure dial"
+    ],
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "dead",
+   "role": "turn",
+   "say": "The engine stopped. El Faro drifted, side-on to the waves.",
+   "events": {
+    "engine": {
+     "word": "engine"
+    },
+    "stopped": {
+     "word": "stopped"
+    },
+    "drifted": {
+     "word": "drifted"
+    },
+    "side-on": {
+     "word": "side-on"
+    },
+    "waves": {
+     "word": "waves"
+    }
+   },
+   "params": {
+    "component": "Storm",
+    "mode": "dead",
+    "place": "over El Faro in the hurricane, the ship leaning and still",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "drifted",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "engine",
+      "what": "close on the funnel: its smoke thins out"
+     },
+     {
+      "at": "stopped",
+      "what": "the propeller wake behind the stern fades; ENGINE STOPPED types on in red"
+     },
+     {
+      "at": "drifted",
+      "what": "pull back high: the leaning ship turns broadside"
+     },
+     {
+      "at": "side-on",
+      "what": "a wall of water rolls toward its side"
+     },
+     {
+      "at": "waves",
+      "what": "the wave breaks against the hull, spray over the containers"
+     }
+    ],
+    "things": [
+     "El Faro leaning",
+     "funnel",
+     "fading wake",
+     "broadside waves",
+     "storm wall",
+     "rain"
+    ],
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "sink",
+   "role": "turn",
+   "say": "",
+   "events": {
+    "near": {
+     "sec": 0.2
+    },
+    "give": {
+     "sec": 1.0
+    },
+    "wide": {
+     "sec": 1.7
+    }
+   },
+   "params": {
+    "component": "Storm",
+    "mode": "sink",
+    "place": "El Faro heeled over in the storm, then far above the empty sea",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "wide",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "near",
+      "what": "silence: the hull leaning hard, water over the low side"
+     },
+     {
+      "at": "give",
+      "what": "the sub-boom: a huge wave buries the deck, the ship slides under"
+     },
+     {
+      "at": "wide",
+      "what": "wide from high: only foam where the ship was, lightning in the storm wall"
+     }
+    ],
+    "things": [
+     "El Faro heeled over",
+     "burying wave",
+     "foam",
+     "empty sea",
+     "storm wall"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "subboom",
+     "at": "give",
+     "gain": 0.35
+    }
+   ],
+   "min_sec": 2.4,
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "All {fact1} people aboard died. The NTSB made {fact4} safety recommendations.",
+   "events": {
+    "people": {
+     "word": "people"
+    },
+    "aboard": {
+     "word": "aboard"
+    },
+    "died": {
+     "word": "died"
+    },
+    "NTSB": {
+     "word": "NTSB"
+    },
+    "safety": {
+     "word": "safety"
+    },
+    "recommendations": {
+     "word": "recommendations"
+    }
+   },
+   "params": {
+    "component": "Search",
+    "place": [
+     "the empty sea at dawn after the storm, a Coast Guard helicopter low over a swamped empty lifeboat",
+     "the NTSB's final report on an investigator's desk"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "died",
+      "size": "medium"
+     },
+     {
+      "at": "NTSB",
+      "size": "medium"
+     },
+     {
+      "at": "recommendations",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "people",
+      "what": "grey dawn sea, a swamped empty lifeboat in front, a Coast Guard helicopter low behind it with its crew at the open door; the ALL ABOARD plate counts to the toll"
+     },
+     {
+      "at": "aboard",
+      "what": "the helicopter crosses slowly over the lifeboat"
+     },
+     {
+      "at": "died",
+      "what": "the plate counts to the toll and holds"
+     },
+     {
+      "at": "NTSB",
+      "what": "cut to the NTSB report page on a desk; the SAFETY RECOMMENDATIONS plate counts up beside it"
+     },
+     {
+      "at": "safety",
+      "what": "the highlighter sweeps across the recommendations line"
+     },
+     {
+      "at": "recommendations",
+      "what": "push in on the highlighted line, the plate holding its figure"
+     }
+    ],
+    "things": [
+     "empty grey sea",
+     "Coast Guard helicopter with its crew at the door",
+     "swamped lifeboat",
+     "toll plate",
+     "NTSB report page",
+     "highlighter",
+     "recommendations plate"
+    ],
+    "fig": {
+     "lost": "{fact1}",
+     "recs": "{fact4}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "say": "The course, or the open hatch: which should someone have stopped first? The storm was on the maps.",
+   "events": {
+    "course": {
+     "word": "course"
+    },
+    "hatch": {
+     "word": "hatch"
+    },
+    "stopped": {
+     "word": "stopped"
+    },
+    "storm": {
+     "word": "storm"
+    },
+    "maps": {
+     "word": "maps"
+    }
+   },
+   "params": {
+    "component": "Storm",
+    "mode": "loop",
+    "place": "back low over the night sea beside El Faro's bow, the storm wall ahead",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "storm",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "course",
+      "what": "THE COURSE? types on in amber over the ship sailing on"
+     },
+     {
+      "at": "hatch",
+      "what": "OR THE OPEN HATCH? types on in red, the amber mark pulsing on the hull side over the hidden hatch"
+     },
+     {
+      "at": "stopped",
+      "what": "the bow rises over a wave"
+     },
+     {
+      "at": "storm",
+      "what": "lightning in the storm wall ahead"
+     },
+     {
+      "at": "maps",
+      "what": "the camera settles low beside the bow, the hook's opening framing"
+     }
+    ],
+    "things": [
+     "El Faro",
+     "bow spray",
+     "storm wall",
+     "question tags",
+     "amber mark over the hidden hatch"
+    ],
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut"
+  }
+ ]
+}

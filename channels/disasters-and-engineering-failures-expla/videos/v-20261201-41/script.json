@@ -1,0 +1,739 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 64219,
+ "story": "promo_how_it_works",
+ "shape": "two-hidden-errors",
+ "currency": "USD",
+ "style": {
+  "recipe": "clay-studio",
+  "palette": "sky",
+  "genre": "undertow",
+  "key": "A",
+  "bpm": 56
+ },
+ "arms": {
+  "length": "30-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "myth",
+ "cta": "The bags or the cable: which error should someone have caught? Comment",
+ "feed_id": "2026-11-30-air-midwest-5481-weight",
+ "facts": [
+  {
+   "label": "Calculated takeoff weight on the load sheet, pounds",
+   "value": 17028,
+   "unit": "count",
+   "as_of": "2003-01-08",
+   "source": "National Transportation Safety Board",
+   "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR0401.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Actual weight found by the performance study, pounds",
+   "value": 17700,
+   "unit": "count",
+   "as_of": "2003-01-08",
+   "source": "National Transportation Safety Board",
+   "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR0401.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Maximum takeoff weight of the Beech 1900D, pounds",
+   "value": 17120,
+   "unit": "count",
+   "as_of": "2003-01-08",
+   "source": "National Transportation Safety Board",
+   "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR0401.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Nose-down elevator travel the rigging allowed, degrees",
+   "value": 7,
+   "unit": "count",
+   "as_of": "2003-01-08",
+   "source": "National Transportation Safety Board",
+   "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR0401.pdf",
+   "fixed": true
+  },
+  {
+   "label": "People killed",
+   "value": 21,
+   "unit": "count",
+   "as_of": "2003-01-08",
+   "source": "National Transportation Safety Board",
+   "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR0401.pdf",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "narrator": "bm_lewis",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "climb",
+  "sec": 1.0,
+  "words": "On paper: *fine*",
+  "tag": "Air Midwest",
+  "angle": "myth",
+  "pattern": "the niche's air-crash covers show the airliner itself big at the moment it goes wrong with a few bold words; ours shows our clay airliner climbing nose-high with its elevator glowing red"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "On paper, Air Midwest's plane was under its limit.",
+   "events": {
+    "paper": {
+     "word": "paper"
+    },
+    "Air": {
+     "word": "Air"
+    },
+    "plane": {
+     "word": "plane"
+    },
+    "limit": {
+     "word": "limit"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Sky",
+    "mode": "hook",
+    "place": "on the runway at Charlotte on a grey January morning, beside the small twin-propeller airliner as it rolls for takeoff",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "limit",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "paper",
+      "what": "the airliner rolls fast down the runway, propellers blurred, the elevator on its T-tail amber, a load sheet chip ticks UNDER LIMIT in green, the date caption and the reconstruction tag"
+     },
+     {
+      "at": "Air",
+      "what": "AIR MIDWEST types on in amber"
+     },
+     {
+      "at": "plane",
+      "what": "the nose wheel lifts off the runway"
+     },
+     {
+      "at": "limit",
+      "what": "the main wheels leave the runway"
+     }
+    ],
+    "things": [
+     "twin-propeller airliner",
+     "runway",
+     "runway lights",
+     "T-tail elevator",
+     "load sheet chip",
+     "date caption"
+    ]
+   }
+  },
+  {
+   "id": "rise",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "But seconds after takeoff, its nose pitched up and wouldn't come down.",
+   "events": {
+    "seconds": {
+     "word": "seconds"
+    },
+    "takeoff": {
+     "word": "takeoff"
+    },
+    "nose": {
+     "word": "nose"
+    },
+    "down": {
+     "word": "down"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Sky",
+    "mode": "rise",
+    "place": "close under the airliner's T-tail as it climbs off the Charlotte runway",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "nose",
+      "size": "close"
+     },
+     {
+      "at": "down",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "seconds",
+      "what": "the airliner climbs away from the runway, nose high"
+     },
+     {
+      "at": "takeoff",
+      "what": "the runway falls away below"
+     },
+     {
+      "at": "nose",
+      "what": "push in under the tail: the elevator glows amber, the nose climbing too steeply"
+     },
+     {
+      "at": "down",
+      "what": "NOSE UP stamps on and the camera pulls back as the nose keeps rising"
+     }
+    ],
+    "things": [
+     "airliner",
+     "T-tail elevator",
+     "runway below",
+     "stamp"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "rush",
+     "at": "nose"
+    }
+   ]
+  },
+  {
+   "id": "heavy",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "It really weighed about {fact2} pounds: over the limit, and heavy at the tail.",
+   "events": {
+    "really": {
+     "word": "really"
+    },
+    "weighed": {
+     "word": "weighed"
+    },
+    "pounds": {
+     "word": "pounds"
+    },
+    "over": {
+     "word": "over"
+    },
+    "limit": {
+     "word": "limit"
+    },
+    "tail": {
+     "word": "tail"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Sky",
+    "mode": "heavy",
+    "place": "beside the airliner on the Charlotte ramp before the flight, its side cut away to show the cabin",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "weighed",
+      "size": "medium"
+     },
+     {
+      "at": "tail",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "really",
+      "what": "the airliner big and whole on the ramp, its side wall fading to show the seated passengers inside"
+     },
+     {
+      "at": "weighed",
+      "what": "the real weight plate counts up on the ramp's scale board"
+     },
+     {
+      "at": "over",
+      "what": "OVER stamps on in red beside the plate"
+     },
+     {
+      "at": "limit",
+      "what": "the bags in the rear hold glow amber, one by one"
+     },
+     {
+      "at": "tail",
+      "what": "push in on the tail: a balance point marker slides back past a red line under the fuselage, TOO FAR BACK types on"
+     }
+    ],
+    "things": [
+     "airliner",
+     "cabin cutaway",
+     "seated passengers",
+     "bags in the rear hold",
+     "balance marker",
+     "weight plates"
+    ],
+    "fig": {
+     "real": "{fact2}"
+    }
+   }
+  },
+  {
+   "id": "sheet",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Why? Nobody weighed the passengers or bags. The load sheet used averages: {fact1}.",
+   "events": {
+    "Why": {
+     "word": "Why"
+    },
+    "weighed": {
+     "word": "weighed"
+    },
+    "passengers": {
+     "word": "passengers"
+    },
+    "bags": {
+     "word": "bags"
+    },
+    "load": {
+     "word": "load"
+    },
+    "averages": {
+     "word": "averages"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Sky",
+    "mode": "boarding",
+    "place": [
+     "on the Charlotte ramp beside the airliner, passengers walking to its door and a cart of bags at its tail",
+     "a clay-studio diagram of the giant load sheet on its clipboard by the gate window"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "passengers",
+      "size": "medium"
+     },
+     {
+      "at": "averages",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Why",
+      "what": "on the ramp: the airliner big beside its door, WHY DID IT SAY FINE? types on"
+     },
+     {
+      "at": "weighed",
+      "what": "NOT WEIGHED stamps on"
+     },
+     {
+      "at": "passengers",
+      "what": "passengers walk across the ramp to the airliner's door"
+     },
+     {
+      "at": "bags",
+      "what": "the bag cart at the tail lights up, its bags glowing amber"
+     },
+     {
+      "at": "averages",
+      "what": "each passenger turns into the same grey average figure on the sheet, AVERAGE WEIGHTS types on, and the total box fills with the paper weight"
+     },
+     {
+      "at": "load",
+      "what": "the camera moves onto the sheet's rows"
+     }
+    ],
+    "things": [
+     "airliner on the ramp",
+     "passengers walking to the door",
+     "bag cart",
+     "load sheet clipboard",
+     "gate window",
+     "average figures",
+     "total box"
+    ],
+    "fig": {
+     "paper": "{fact1}"
+    },
+    "shows": "each passenger who walks past the scale unweighed becomes the same grey average figure on the load sheet, and the rows add up into the total box"
+   }
+  },
+  {
+   "id": "cable",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "Inside the tail? A second error. After maintenance, the elevator cable was set wrong. Nose-down control moved just {fact4} degrees.",
+   "events": {
+    "inside": {
+     "word": "inside"
+    },
+    "tail": {
+     "word": "tail"
+    },
+    "second": {
+     "word": "second"
+    },
+    "maintenance": {
+     "word": "maintenance"
+    },
+    "elevator": {
+     "word": "elevator"
+    },
+    "cable": {
+     "word": "cable"
+    },
+    "wrong": {
+     "word": "wrong"
+    },
+    "control": {
+     "word": "control"
+    },
+    "moved": {
+     "word": "moved"
+    },
+    "degrees": {
+     "word": "degrees"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Sky",
+    "mode": "tail",
+    "place": [
+     "close on the airliner's T-tail on the Charlotte ramp",
+     "a clay-studio cutaway of the T-tail: the control cable running from the cockpit back up the fin to the elevator"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "second",
+      "size": "close"
+     },
+     {
+      "at": "elevator",
+      "size": "medium"
+     },
+     {
+      "at": "moved",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "inside",
+      "what": "push in on the airliner's T-tail on the ramp, its elevator amber"
+     },
+     {
+      "at": "second",
+      "what": "SECOND ERROR stamps on in red"
+     },
+     {
+      "at": "maintenance",
+      "what": "cut to the tail cut open, the cable run drawn along the fuselage"
+     },
+     {
+      "at": "elevator",
+      "what": "the elevator on the tail lights up, ELEVATOR typed beside it"
+     },
+     {
+      "at": "cable",
+      "what": "a pulse runs along the cable from the cockpit to the elevator"
+     },
+     {
+      "at": "wrong",
+      "what": "the cable's turnbuckle at the tail glows red, SET WRONG pinned to it, a wrench beside it turns once"
+     },
+     {
+      "at": "control",
+      "what": "the elevator swings down and stops short at a red stop, its normal travel ghosted further"
+     },
+     {
+      "at": "degrees",
+      "what": "the angle arc between them fills with the degrees figure on a protractor"
+     }
+    ],
+    "things": [
+     "T-tail cutaway",
+     "control cable",
+     "turnbuckle",
+     "elevator",
+     "wrench",
+     "protractor arc",
+     "ghosted normal travel"
+    ],
+    "fig": {
+     "down": "{fact4}"
+    },
+    "shows": "the pilot's push runs as a pulse down the cable to the elevator, the elevator swings down and hits the red stop well short of its ghosted normal travel, and the arc reads the degrees"
+   }
+  },
+  {
+   "id": "climb",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Both errors met. The nose rose, the pilots pushed, and it kept rising.",
+   "events": {
+    "Both": {
+     "word": "Both"
+    },
+    "met": {
+     "word": "met"
+    },
+    "rose": {
+     "word": "rose"
+    },
+    "pilots": {
+     "word": "pilots"
+    },
+    "pushed": {
+     "word": "pushed"
+    },
+    "kept": {
+     "word": "kept"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Sky",
+    "mode": "climb",
+    "place": "side-on beside the airliner climbing out of Charlotte, the airport below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "pilots",
+      "size": "close"
+     },
+     {
+      "at": "kept",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Both",
+      "what": "the airliner climbs away from the runway, an attitude dial in the corner tipping up"
+     },
+     {
+      "at": "met",
+      "what": "BOTH ERRORS types on"
+     },
+     {
+      "at": "rose",
+      "what": "the nose pitches up steeply"
+     },
+     {
+      "at": "pilots",
+      "what": "close on the cockpit windows: the two pilots inside, PILOTS PUSH types on in green"
+     },
+     {
+      "at": "pushed",
+      "what": "the elevator dips a little and stops, glowing red"
+     },
+     {
+      "at": "kept",
+      "what": "pull back: the nose keeps rising, the wing glows from amber to red"
+     }
+    ],
+    "things": [
+     "airliner",
+     "two pilots in the cockpit windows",
+     "red elevator",
+     "attitude dial",
+     "airport below"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "rush",
+     "at": "kept"
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "It stalled and hit a hangar. All {fact5} aboard were killed. Afterwards, the FAA raised the average weights of passengers and bags.",
+   "events": {
+    "stalled": {
+     "word": "stalled"
+    },
+    "hangar": {
+     "word": "hangar"
+    },
+    "aboard": {
+     "word": "aboard"
+    },
+    "killed": {
+     "word": "killed"
+    },
+    "Afterwards": {
+     "word": "Afterwards"
+    },
+    "FAA": {
+     "word": "FAA"
+    },
+    "raised": {
+     "word": "raised"
+    },
+    "passengers": {
+     "word": "passengers"
+    },
+    "bags": {
+     "word": "bags"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Sky",
+    "mode": "payoff",
+    "place": [
+     "far above Charlotte airport as the airliner drops toward a maintenance hangar",
+     "the airport after the crash, fire engines and rescuers with lamps by the hangar",
+     "back at the gate diagram, the average passenger figure and bag on the load sheet"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "aboard",
+      "size": "medium"
+     },
+     {
+      "at": "Afterwards",
+      "size": "wide"
+     },
+     {
+      "at": "raised",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "stalled",
+      "what": "silence; the airliner rolls and drops, sub-boom"
+     },
+     {
+      "at": "hangar",
+      "what": "cut far above the airport: a glow and smoke rise at the hangar"
+     },
+     {
+      "at": "aboard",
+      "what": "fire engines with flashing lights and rescuers with lamps arrive at the hangar, the toll plate on the rescue board"
+     },
+     {
+      "at": "Afterwards",
+      "what": "cut to the load sheet: the grey average figures stand on the rows again"
+     },
+     {
+      "at": "FAA",
+      "what": "FAA RULE stamps on"
+     },
+     {
+      "at": "raised",
+      "what": "each average figure grows taller and the weight bar on it rises"
+     },
+     {
+      "at": "passengers",
+      "what": "the passengers' row lights"
+     },
+     {
+      "at": "bags",
+      "what": "the bags' row lights"
+     }
+    ],
+    "things": [
+     "airliner",
+     "maintenance hangar",
+     "smoke and glow",
+     "fire engines",
+     "rescuers with lamps",
+     "rescue board",
+     "load sheet",
+     "average figures",
+     "weight bars"
+    ],
+    "fig": {
+     "toll": "{fact5}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "subboom",
+     "at": "stalled"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "And yet,",
+   "events": {
+    "yet": {
+     "word": "yet"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Sky",
+    "mode": "loop",
+    "place": "on the runway at Charlotte beside the airliner again, rolling for takeoff",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "yet",
+      "what": "the airliner rolls down the runway again, the load sheet chip ticking UNDER LIMIT, the hook's first framing"
+     }
+    ],
+    "things": [
+     "twin-propeller airliner",
+     "runway",
+     "load sheet chip"
+    ]
+   }
+  }
+ ]
+}

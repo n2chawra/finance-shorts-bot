@@ -1,0 +1,786 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 38863,
+ "story": "state_vs_country",
+ "shape": "versus",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "ocean",
+  "genre": "tanpura",
+  "key": "D",
+  "bpm": 100,
+  "look": {
+   "stage": "studio",
+   "header": "ribbon",
+   "holder": "phone",
+   "entrance": "drop"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "Aapke state jitna kaunsa desh hai? Comment",
+ "feed_id": "2026-11-28-kerala-vs-bhutan",
+ "facts": [
+  {
+   "label": "Keralam's area",
+   "value": 38863,
+   "unit": "km2",
+   "as_of": "2011-03-01",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/States_and_union_territories_of_India",
+   "fixed": true
+  },
+  {
+   "label": "Bhutan's surface area, 2024",
+   "value": 38390,
+   "unit": "km2",
+   "as_of": "2024-12-31",
+   "source": "World Bank",
+   "url": "https://api.worldbank.org/v2/country/BTN/indicator/AG.SRF.TOTL.K2?format=json",
+   "fixed": true
+  },
+  {
+   "label": "Tamil Nadu's area",
+   "value": 130058,
+   "unit": "km2",
+   "as_of": "2011-03-01",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/States_and_union_territories_of_India",
+   "fixed": true
+  },
+  {
+   "label": "Sri Lanka's surface area, 2024",
+   "value": 65610,
+   "unit": "km2",
+   "as_of": "2024-12-31",
+   "source": "World Bank",
+   "url": "https://api.worldbank.org/v2/country/LKA/indicator/AG.SRF.TOTL.K2?format=json",
+   "fixed": true
+  },
+  {
+   "label": "Andhra Pradesh's area",
+   "value": 162975,
+   "unit": "km2",
+   "as_of": "2011-03-01",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/States_and_union_territories_of_India",
+   "fixed": true
+  },
+  {
+   "label": "Nepal's surface area, 2024",
+   "value": 147181,
+   "unit": "km2",
+   "as_of": "2024-12-31",
+   "source": "World Bank",
+   "url": "https://api.worldbank.org/v2/country/NPL/indicator/AG.SRF.TOTL.K2?format=json",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "kb",
+   "kind": "rate",
+   "part": 38390,
+   "whole": 38863,
+   "facts": {
+    "part": 2,
+    "whole": 1
+   }
+  },
+  {
+   "name": "ts",
+   "kind": "rate",
+   "part": 65610,
+   "whole": 130058,
+   "facts": {
+    "part": 4,
+    "whole": 3
+   }
+  }
+ ],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "shakl",
+  "sec": 3.0,
+  "words": "Samaa *jayega*?",
+  "figure": "{kb_pct}",
+  "tag": "Keralam vs Bhutan",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame of Bhutan's flag-filled outline laid on Keralam at the same scale"
+ },
+ "narrator": "hm_omega",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "भूटान जैसा पूरा देश केरलम में समा जाएगा?",
+   "events": {
+    "bhutan": {
+     "word": "भूटान"
+    },
+    "desh": {
+     "word": "देश"
+    },
+    "keralam": {
+     "word": "केरलम"
+    },
+    "samaa": {
+     "word": "समा"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "south India from the Deccan to the south-west coast: Bhutan's flag-filled outline already sliding down the map from the north, Keralam lit green at the bottom",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "samaa",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bhutan",
+      "what": "Bhutan traces round its border and its flag waves in"
+     },
+     {
+      "at": "desh",
+      "what": "Bhutan lifts off the map"
+     },
+     {
+      "at": "keralam",
+      "what": "Keralam traces and lifts, a dashed drop target pulses on it"
+     },
+     {
+      "at": "samaa",
+      "what": "Bhutan slides down the map toward Keralam as the camera follows"
+     }
+    ],
+    "things": [
+     "bhutan",
+     "bhutan flag",
+     "keralam",
+     "drop target"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "samaa"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "zameen",
+   "role": "promise",
+   "transition": "match",
+   "say": "केरलम की ज़मीन है {fact1}, और भूटान की {fact2}।",
+   "events": {
+    "keralam": {
+     "word": "केरलम"
+    },
+    "zameen": {
+     "word": "ज़मीन"
+    },
+    "bhutan": {
+     "word": "भूटान"
+    },
+    "hai": {
+     "word": "है"
+    },
+    "aur": {
+     "word": "और"
+    }
+   },
+   "params": {
+    "component": "Zameen",
+    "place": "the south-west coast: Keralam green between the Arabian Sea and the hills, Bhutan hovering over Tamil Nadu beside it, an area board for each",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bhutan",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "keralam",
+      "what": "Keralam pulses and its area board drops on the sea side"
+     },
+     {
+      "at": "zameen",
+      "what": "the area board's figure counts up"
+     },
+     {
+      "at": "bhutan",
+      "what": "Bhutan's area board drops beside its flag"
+     },
+     {
+      "at": "hai",
+      "what": "the Keralam board's figure punches"
+     },
+     {
+      "at": "aur",
+      "what": "Bhutan hops over the sea"
+     },
+     {
+      "sec": 2.2,
+      "what": "Keralam lifts and a ring pulses on it"
+     },
+     {
+      "sec": 5.6,
+      "what": "the Bhutan board's figure punches"
+     },
+     {
+      "sec": 6.6,
+      "what": "Bhutan's flag ripples as it hovers"
+     }
+    ],
+    "things": [
+     "keralam",
+     "bhutan",
+     "two area boards"
+    ],
+    "fig": {
+     "kl": "{fact1}",
+     "bt": "{fact2}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "keralam"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "shakl",
+   "role": "build",
+   "transition": "match",
+   "say": "भूटान को उठाकर केरलम पर रखा, तो शक्ल नहीं मिलती। केरलम लंबा और पतला है।",
+   "events": {
+    "uthakar": {
+     "word": "उठाकर"
+    },
+    "rakha": {
+     "word": "रखा,"
+    },
+    "shakl": {
+     "word": "शक्ल"
+    },
+    "milti": {
+     "word": "मिलती।"
+    },
+    "lamba": {
+     "word": "लंबा"
+    },
+    "patla": {
+     "word": "पतला"
+    }
+   },
+   "params": {
+    "component": "Shakl",
+    "place": "Bhutan laid on Keralam at the same scale, its edges spilling over the Arabian Sea and into Tamil Nadu",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "shakl",
+      "size": "close"
+     },
+     {
+      "at": "lamba",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "uthakar",
+      "what": "Bhutan lifts up"
+     },
+     {
+      "at": "rakha",
+      "what": "Bhutan drops onto Keralam with a thud"
+     },
+     {
+      "at": "shakl",
+      "what": "the bits of Bhutan outside Keralam flash red"
+     },
+     {
+      "at": "milti",
+      "what": "a red cross stamps on the overlap"
+     },
+     {
+      "at": "lamba",
+      "what": "a ruler line runs down Keralam's length"
+     },
+     {
+      "at": "patla",
+      "what": "arrows pinch across Keralam's narrow width"
+     }
+    ],
+    "things": [
+     "bhutan on keralam",
+     "spill marks",
+     "ruler line",
+     "width arrows"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "rakha"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "barabar",
+   "role": "build",
+   "transition": "match",
+   "say": "पर ज़मीन गिनें, तो भूटान केरलम का {kb_pct} है। यानी केरलम ज़रा सा बड़ा!",
+   "events": {
+    "zameen": {
+     "word": "ज़मीन"
+    },
+    "ginen": {
+     "word": "गिनें,"
+    },
+    "bhutan": {
+     "word": "भूटान"
+    },
+    "yaani": {
+     "word": "यानी"
+    },
+    "zara": {
+     "word": "ज़रा"
+    }
+   },
+   "params": {
+    "component": "Barabar",
+    "place": "a balance scale on the sea next to the coast: Keralam on one pan, Bhutan on the other",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "yaani",
+      "size": "close"
+     },
+     {
+      "at": "zara",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "zameen",
+      "what": "a balance scale drops beside the map"
+     },
+     {
+      "at": "ginen",
+      "what": "Keralam and Bhutan each fill a pan"
+     },
+     {
+      "at": "bhutan",
+      "what": "a share board drops with Bhutan's share of Keralam"
+     },
+     {
+      "at": "yaani",
+      "what": "the scale wobbles"
+     },
+     {
+      "at": "zara",
+      "what": "the Keralam pan sinks a hair lower"
+     },
+     {
+      "sec": 2.2,
+      "what": "the scale's beam rocks as both pans settle"
+     }
+    ],
+    "things": [
+     "balance scale",
+     "keralam pan",
+     "bhutan pan",
+     "share board"
+    ],
+    "fig": {
+     "pct": "{kb_pct}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "zara"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "nepal",
+   "role": "build",
+   "transition": "match",
+   "say": "और नेपाल? वो है {fact6}, फिर भी आंध्र प्रदेश, {fact5}, उससे बड़ा।",
+   "events": {
+    "nepal": {
+     "word": "नेपाल?"
+    },
+    "phir": {
+     "word": "फिर"
+    },
+    "andhra": {
+     "word": "आंध्र"
+    },
+    "bada": {
+     "word": "बड़ा।"
+    },
+    "hai": {
+     "word": "है"
+    },
+    "usse": {
+     "word": "उससे"
+    }
+   },
+   "params": {
+    "component": "Nepal",
+    "place": "Nepal with its flag lifted from the Himalayas and laid on Andhra Pradesh on the east coast",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "andhra",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "nepal",
+      "what": "Nepal traces, its flag fills and it lifts off the map"
+     },
+     {
+      "at": "hai",
+      "what": "Nepal's area board drops"
+     },
+     {
+      "at": "phir",
+      "what": "Nepal slides down onto Andhra Pradesh"
+     },
+     {
+      "at": "andhra",
+      "what": "Andhra Pradesh paints yellow under it and its area board drops"
+     },
+     {
+      "at": "usse",
+      "what": "the two boards punch one after the other"
+     },
+     {
+      "at": "bada",
+      "what": "Andhra's edges glow round Nepal"
+     },
+     {
+      "sec": 1.9,
+      "what": "Nepal hops on the map and its flag ripples"
+     },
+     {
+      "sec": 2.8,
+      "what": "the Nepal board's figure punches"
+     },
+     {
+      "sec": 5.9,
+      "what": "Andhra Pradesh lifts under Nepal"
+     },
+     {
+      "sec": 7.0,
+      "what": "the Andhra board's figure punches"
+     }
+    ],
+    "things": [
+     "nepal",
+     "nepal flag",
+     "andhra pradesh",
+     "two area boards"
+    ],
+    "fig": {
+     "np": "{fact6}",
+     "ap": "{fact5}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "phir"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "lanka",
+   "role": "turn",
+   "transition": "match",
+   "say": "तो श्रीलंका? तमिलनाडु के ठीक बगल में, ये तो बराबर दिखता है।",
+   "events": {
+    "lanka": {
+     "word": "श्रीलंका?"
+    },
+    "tamilnadu": {
+     "word": "तमिलनाडु"
+    },
+    "bagal": {
+     "word": "बगल"
+    },
+    "barabar": {
+     "word": "बराबर"
+    }
+   },
+   "params": {
+    "component": "Lanka",
+    "place": "the Palk Strait: Tamil Nadu on the coast and the island of Sri Lanka just across the water",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bagal",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "lanka",
+      "what": "Sri Lanka traces round its coast and fills maroon"
+     },
+     {
+      "at": "tamilnadu",
+      "what": "Tamil Nadu paints orange"
+     },
+     {
+      "at": "bagal",
+      "what": "a dotted line spans the narrow strait"
+     },
+     {
+      "at": "barabar",
+      "what": "a question mark pops between them"
+     }
+    ],
+    "things": [
+     "sri lanka",
+     "tamil nadu",
+     "strait line",
+     "question mark"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "transition": "match",
+   "say": "श्रीलंका है {fact4}, और तमिलनाडु {fact3}। यानी पूरा श्रीलंका, तमिलनाडु का बस {ts_pct}!",
+   "events": {
+    "lanka": {
+     "word": "श्रीलंका"
+    },
+    "tamilnadu": {
+     "word": "तमिलनाडु"
+    },
+    "yaani": {
+     "word": "यानी"
+    },
+    "poora": {
+     "word": "पूरा"
+    },
+    "bas": {
+     "word": "बस"
+    },
+    "hai": {
+     "word": "है"
+    },
+    "aur": {
+     "word": "और"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": "Sri Lanka lifted across the strait and laid inside Tamil Nadu, covering only half of it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "tamilnadu",
+      "size": "wide"
+     },
+     {
+      "at": "poora",
+      "size": "close"
+     },
+     {
+      "at": "bas",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "lanka",
+      "what": "Sri Lanka's area board drops"
+     },
+     {
+      "at": "tamilnadu",
+      "what": "Tamil Nadu's area board drops"
+     },
+     {
+      "at": "yaani",
+      "what": "Sri Lanka lifts off the sea"
+     },
+     {
+      "at": "poora",
+      "what": "Sri Lanka slides across the strait and lands inside Tamil Nadu"
+     },
+     {
+      "at": "bas",
+      "what": "the half of Tamil Nadu left uncovered flashes and a share board slams on"
+     },
+     {
+      "at": "hai",
+      "what": "Sri Lanka lifts and its board's figure punches"
+     },
+     {
+      "at": "aur",
+      "what": "Tamil Nadu lifts off the sheet"
+     },
+     {
+      "sec": 1.9,
+      "what": "the Sri Lanka board's figure punches"
+     },
+     {
+      "sec": 4.4,
+      "what": "the Tamil Nadu board's figure punches"
+     },
+     {
+      "sec": 5.4,
+      "what": "Sri Lanka hops on the sea"
+     }
+    ],
+    "things": [
+     "sri lanka",
+     "tamil nadu",
+     "two area boards",
+     "share board"
+    ],
+    "fig": {
+     "lk": "{fact4}",
+     "tn": "{fact3}",
+     "pct": "{ts_pct}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "bas"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "match",
+   "say": "आपके स्टेट जितना कौन-सा देश है? कमेंट कीजिए। और सोचिए,",
+   "events": {
+    "aapke": {
+     "word": "आपके"
+    },
+    "desh": {
+     "word": "देश"
+    },
+    "comment": {
+     "word": "कमेंट"
+    },
+    "sochiye": {
+     "word": "सोचिए,"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "all of India pulled back, the three countries laid on their three states, then Bhutan back up north",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "aapke",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aapke",
+      "what": "the camera pulls back over all of India"
+     },
+     {
+      "at": "desh",
+      "what": "the three laid countries bob one after another"
+     },
+     {
+      "at": "comment",
+      "what": "a comment bubble pops"
+     },
+     {
+      "at": "sochiye",
+      "what": "Nepal and Sri Lanka slide home and Bhutan slides back up to where the hook opens"
+     }
+    ],
+    "things": [
+     "india",
+     "three laid countries",
+     "comment bubble"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "comment"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+  "id": "v-20261129-71",
+  "createdAt": "2026-11-29T09:45:16.385845+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "How a hand pump lifts water without electricity",
+    "category": "water",
+    "feed_id": "2026-11-29-hand-pump-sample"
+  },
+  "title": "How a Hand Pump Pulls Water Without Electricity 🤔 (3D Animation)",
+  "description": "बिना बिजली के हैंडपंप ज़मीन के नीचे से पानी कैसे खींचता है? पाइप पानी वाली परत तक जाता है, और नीचे दो वाल्व और एक पिस्टन हर बार हैंडल दबाने पर पानी थोड़ा और ऊपर चढ़ाते हैं।\nHow a deep-well hand pump (like India's Mark II) lifts water: a piston and two valves at the bottom of the pipe.\nSources: Wikipedia (Hand pump; Lift pump), Nov 2026.\nएनिमेशन सरल किए गए हैं, पैमाने पर नहीं। Animations are simplified illustrations, not to scale. Facts from the sources named in the description.",
+  "hashtags": [
+    "#Shorts",
+    "#3DAnimation",
+    "#HandPump",
+    "#Engineering",
+    "#KaiseChaltaHai"
+  ],
+  "hookStyle": "question",
+  "cta": "",
+  "seed": 20261129,
+  "style": {
+    "palette": "daylight",
+    "genre": "explorer",
+    "key": "D",
+    "bpm": 100,
+    "voice": "hm_omega"
+  },
+  "durationSec": 39.5,
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "No figures on screen or in the voice."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Mechanism checked by hand: lift pump with a foot valve and a piston valve; the foot valve opens on the upstroke, the piston valve on the downstroke; the rising main runs to the water table. No dates or figures."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "The owner's approved sample (2026-11-29): watched in full; stills, audio levels (-1.1 dB peak, -16.2 dB mean) and length checked."
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-11-29T09:45:16.385845+00:00",
+      "finishedAt": "2026-11-29T09:45:16.385845+00:00",
+      "notes": [
+        "Owner's sample topic (labs)."
+      ]
+    },
+    {
+      "agent": "writer",
+      "status": "ok",
+      "startedAt": "2026-11-29T09:45:16.385845+00:00",
+      "finishedAt": "2026-11-29T09:45:16.385845+00:00",
+      "notes": [
+        "Seven Hindi lines (channels/_labs/hindi-engineering-3d/build_audio.py)."
+      ]
+    },
+    {
+      "agent": "director",
+      "status": "ok",
+      "startedAt": "2026-11-29T09:45:16.385845+00:00",
+      "finishedAt": "2026-11-29T09:45:16.385845+00:00",
+      "notes": [
+        "remotion/src/labs/handpump/HandPumpSample.tsx on the daylight kit."
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-11-29T09:45:16.385845+00:00",
+      "finishedAt": "2026-11-29T09:45:16.385845+00:00",
+      "notes": [
+        "Shipped by hand as the channel's first video (fast launch, owner 2026-11-29)."
+      ]
+    }
+  ],
+  "release": {
+    "tag": "video-v-20261129-71",
+    "asset": "video.mp4",
+    "uploaded": true,
+    "uploadedAt": "2026-11-29T09:48:17.515082+00:00"
+  },
+  "sample": true
+}

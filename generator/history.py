@@ -171,6 +171,25 @@ def ist_week(iso: str) -> str:
     return f"{y}-W{w:02d}"
 
 
+def upload_week(iso: str, upload_days: list[int] | None) -> str:
+    """The ISO week (IST) of the first long upload day after this moment's IST day, e.g. '2026-W49'.
+
+    Studio makes each long video the day before its upload day, so a video belongs to the week it goes out
+    in, not the week it was made in: How Tech Works' Sunday run makes Monday's video, which is next week's
+    (2026-11-29: counting by the making week left Monday 30 Nov without a long video). `upload_days` are
+    the channel's `longUploadDays` (0 = Sunday, as on the dashboard); without them it is the making week."""
+    days = {int(d) % 7 for d in (upload_days or [])}
+    if not days:
+        return ist_week(iso)
+    d = datetime.fromisoformat(iso).astimezone(IST).date()
+    for step in range(1, 8):
+        day = d + timedelta(days=step)
+        if day.isoweekday() % 7 in days:
+            y, w, _ = day.isocalendar()
+            return f"{y}-W{w:02d}"
+    return ist_week(iso)
+
+
 def load_template_work(root: Path = ROOT) -> list[dict]:
     return _read(cpath(root, "history/template_work.json"))
 

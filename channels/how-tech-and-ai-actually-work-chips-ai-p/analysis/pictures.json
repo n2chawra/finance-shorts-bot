@@ -1,23 +1,103 @@
 {
-  "writtenAt": "2026-11-23T17:20:00Z",
+  "writtenAt": "2026-12-06T17:50:00Z",
   "lossByPicture": [
     {
-      "kind": "3D scene with a figure on a thing",
-      "drops": 4,
-      "shorts": 3,
-      "avgDrop": 16.2
+      "kind": "medium shot, a figure on a thing",
+      "drops": 14,
+      "shorts": 9,
+      "avgDrop": 12.6
     },
     {
-      "kind": "3D scene without a figure",
+      "kind": "wide shot, a figure on a thing",
+      "drops": 9,
+      "shorts": 8,
+      "avgDrop": 13.0
+    },
+    {
+      "kind": "close shot, a figure on a thing",
+      "drops": 7,
+      "shorts": 6,
+      "avgDrop": 15.3
+    },
+    {
+      "kind": "wide shot, no figure (the hook)",
       "drops": 5,
+      "shorts": 5,
+      "avgDrop": 11.9
+    },
+    {
+      "kind": "medium shot, no figure",
+      "drops": 5,
+      "shorts": 4,
+      "avgDrop": 11.4
+    },
+    {
+      "kind": "medium shot, a figure on a thing (the hook)",
+      "drops": 3,
       "shorts": 3,
-      "avgDrop": 12.3
+      "avgDrop": 8.3
     }
   ],
-  "options": [],
-  "worst": "Too few Shorts: 3 with held-after-hook, so no option has the 4 Shorts needed. The two kinds of picture are 3.9 points apart on 3 Shorts each, within noise; the second beat (6 to 8 s) is the biggest loss in every Short (18.5 to 29.6 points), which tech-mechanism-by-6s already tests.",
+  "options": [
+    {
+      "by": "palette",
+      "value": "ember",
+      "n": 7,
+      "heldAfterHook": 33.4
+    },
+    {
+      "by": "look",
+      "value": "phone holder",
+      "n": 4,
+      "heldAfterHook": 32.5
+    },
+    {
+      "by": "genre",
+      "value": "datahall",
+      "n": 9,
+      "heldAfterHook": 28.3
+    },
+    {
+      "by": "look",
+      "value": "sign holder",
+      "n": 8,
+      "heldAfterHook": 28.1
+    },
+    {
+      "by": "genre",
+      "value": "circuit",
+      "n": 10,
+      "heldAfterHook": 26.8
+    },
+    {
+      "by": "palette",
+      "value": "sky",
+      "n": 7,
+      "heldAfterHook": 26.3
+    },
+    {
+      "by": "set",
+      "value": "studio",
+      "n": 4,
+      "heldAfterHook": 24.6
+    },
+    {
+      "by": "set",
+      "value": "night",
+      "n": 5,
+      "heldAfterHook": 20.4
+    },
+    {
+      "by": "look",
+      "value": "box holder",
+      "n": 4,
+      "heldAfterHook": 20.0
+    }
+  ],
+  "worst": "None retired: the box holder is lowest at 20.0% held after the hook (4 Shorts), 9.5 points under the other 15 Shorts (29.5%), just short of the 10-point rule; watch it next week. The biggest loss is the medium shot with a figure on a thing (14 drops in 9 Shorts, 12.6 points each); tech-figure-close-first already tests it.",
   "reference": [
-    "v-20261121-21",
-    "v-20261120-01"
+    "v-20261202-22",
+    "v-20261122-21",
+    "v-20261202-21"
   ]
 }

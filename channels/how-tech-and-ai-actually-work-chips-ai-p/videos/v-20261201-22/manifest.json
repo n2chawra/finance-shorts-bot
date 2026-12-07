@@ -1,0 +1,281 @@
+{
+  "id": "v-20261201-22",
+  "createdAt": "2026-11-30T23:03:01.869920+00:00",
+  "status": "failed",
+  "failReason": "QA failed three rounds on beat layout: in the payoff, source pills and the TAT-8 plate pile up over the fibre ends and the shot is not ready on 'terabits'; on the cable ship, the A-frame bar crosses the megabits plate",
+  "template": "short_story",
+  "topic": {
+    "title": "How the first cable to carry light across an ocean worked, and how far today's cables have come",
+    "category": "internet",
+    "reach": "global",
+    "feed_id": "2026-11-27-tat8-first-light-cable"
+  },
+  "title": "How the First Light Cable Crossed the Atlantic",
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-11-30T20:45:49.874247+00:00",
+      "finishedAt": "2026-11-30T20:45:49.874247+00:00",
+      "notes": [
+        "story 'invention_story' was told in the last 1 videos",
+        "style.look.header 'strip' was used by the previous video (v-20261130-22)",
+        "music genre 'datahall' was used by the previous video",
+        "hook style 'secret' was used by the previous video"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-11-30T21:18:50.842479+00:00",
+      "finishedAt": "2026-11-30T21:18:50.842479+00:00",
+      "notes": [
+        "beat 'hook'.params.moments[1].what contains a typed number; use a placeholder: 'a label writes on: TAT-8'"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-11-30T21:19:02.398269+00:00",
+      "finishedAt": "2026-11-30T21:19:02.398269+00:00",
+      "notes": [
+        "beat 'record'.params.moments[3].at contains a typed number; use a placeholder: '1988'"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-11-30T21:19:07.374413+00:00",
+      "finishedAt": "2026-11-30T21:19:07.374413+00:00",
+      "notes": [
+        "beat 'record'.say contains a typed number; use a placeholder: \"That's how TAT-Eight crossed {fact2} kilometres in 1988, its repeaters running at {fact4} megabits a second.\""
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-30T21:19:16.890260+00:00",
+      "finishedAt": "2026-11-30T21:19:16.890260+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-30T21:33:36.709471+00:00",
+      "finishedAt": "2026-11-30T21:33:36.709471+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-11-30T21:37:23.916462+00:00",
+      "finishedAt": "2026-11-30T21:37:23.916462+00:00",
+      "notes": [
+        "All 6 facts confirmed on source pages: IEEE milestone (ethw.org) shows 14 Dec 1988, 5,846 km, 280 Mbps repeater, 40,000 calls; Google Cloud blog (3 Feb 2021) shows Dunant 250 Tbps, 12 fibre pairs. Mechanism right: TAT-8 used opto-electric regenerators (receiver, electronics, laser), confirmed by search (atlantic-cable.com, Bell Labs). Verify list met: 280 Mbps said for the repeaters, Dunant called 'a newer cable', not biggest; no ratio claimed. Disclaimer ends description. Notes: label payoff's TAT-8 plate as repeater/per-pair speed, not whole-cable capacity; Google logo only from a licensed Commons file or drop it."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-11-30T22:19:33.195411+00:00",
+      "finishedAt": "2026-11-30T22:19:33.195411+00:00",
+      "notes": [
+        "add a hashtag for the subject 'TAT-Eight' (\"#TATEight\")"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-11-30T22:19:37.929711+00:00",
+      "finishedAt": "2026-11-30T22:19:37.929711+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-30T22:19:42.088938+00:00",
+      "finishedAt": "2026-11-30T22:19:42.088938+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-11-30T22:19:42.941826+00:00",
+      "finishedAt": "2026-11-30T22:22:17.355282+00:00",
+      "notes": [
+        "fingerprint: 09eecc2ab287b3f1.8779e22017804fd4",
+        "6 of 13 stills are mostly empty background (at 5 s, 10 s, 15 s, 20 s, 55 s, 55 s): fill the frame (a set, the cast big, money as a thing)",
+        "the hook runs 4.6 s; keep it to 4 s or less",
+        "the cover looks like v-20261127-21's: pick another frame (`thumbnail.at`) or layout, so the channel page doesn't show the same picture twice",
+        "note: the first figure appears at 26.1 s; one by 9 s",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video q8zBmStejAw is one: {\"id\": \"q8zBmStejAw\", \"views\": 5781792, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-11-30T22:24:05.520238+00:00",
+      "finishedAt": "2026-11-30T22:26:29.676039+00:00",
+      "notes": [
+        "fingerprint: 809cde3d7a2e61ae.68103029242f206e",
+        "6 of 12 stills are mostly empty background (at 5 s, 10 s, 15 s, 20 s, 50 s, 55 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: the first figure appears at 25.7 s; one by 9 s",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video q8zBmStejAw is one: {\"id\": \"q8zBmStejAw\", \"views\": 5781792, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-11-30T22:27:27.971134+00:00",
+      "finishedAt": "2026-11-30T22:29:45.665494+00:00",
+      "notes": [
+        "fingerprint: 809cde3d7a2e61ae.06cb73739eda0e68",
+        "6 of 12 stills are mostly empty background (at 5 s, 10 s, 15 s, 20 s, 50 s, 55 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: the first figure appears at 25.7 s; one by 9 s",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video q8zBmStejAw is one: {\"id\": \"q8zBmStejAw\", \"views\": 5781792, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-11-30T22:30:49.953893+00:00",
+      "finishedAt": "2026-11-30T22:33:07.294706+00:00",
+      "notes": [
+        "fingerprint: 809cde3d7a2e61ae.b2a1e2c7d6fc9f4a",
+        "3 of 12 stills are mostly empty background (at 10 s, 15 s, 55 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: the first figure appears at 25.7 s; one by 9 s",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video q8zBmStejAw is one: {\"id\": \"q8zBmStejAw\", \"views\": 5781792, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-30T22:33:14.500715+00:00",
+      "finishedAt": "2026-11-30T22:35:32.737533+00:00",
+      "notes": [
+        "fingerprint: 809cde3d7a2e61ae.07d3ba8de8bd7fc8",
+        "55 s, mint/datahall (preview only)",
+        "note: the first figure appears at 25.7 s; one by 9 s",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video q8zBmStejAw is one: {\"id\": \"q8zBmStejAw\", \"views\": 5781792, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-11-30T22:36:02.072479+00:00",
+      "finishedAt": "2026-11-30T22:36:02.072479+00:00",
+      "notes": [
+        "payoff beat, old-cable plate (Payoff.tsx FigLabel3D caption 'megabits per repeater, first cable'): wrong unit. IEEE gives 280 Mbps, a rate, and the plate drops 'a second' while sitting beside '250 terabits a second', so it compares a quantity with a rate. Fix: caption 'megabits a second per repeater' (or 'megabits a second, repeater')",
+        "same plate: 'first cable' is false. TAT-8 was the first FIBRE-OPTIC cable across an ocean; telegraph (1858) and telephone (TAT-1, 1956) cables crossed the Atlantic before it. Fix: 'TAT-Eight' or 'first fibre cable'. Everything else is re-checked and fine: trimmed hook 'This seabed cable sent calls across the Atlantic as light' makes no new claim; all 6 facts were confirmed earlier on IEEE/ethw and the Google Cloud blog; Google logo is Commons File:Google 2015 logo.svg, public domain (text logo, trademarked), credits.json has it"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-11-30T22:36:32.108258+00:00",
+      "finishedAt": "2026-11-30T22:36:32.108258+00:00",
+      "notes": [
+        "[script] 0.0s, 5.0s, 10.0s, 54.9s (Hook, Laser, Loop): the lower 40% of the frame is a flat featureless grey plane, and the first frame's cable is a black bar with no TAT-Eight label and faint seams. A stranger can't tell it's a seabed cable carrying light, and it is much emptier than the reference v-20261127-21 0.0s, which is a lit, labelled cable on a gridded seabed (checks D, 6, 14, 6b). Lower the camera onto the seabed so the floor fills with sand, rocks and the cable running into depth, with the label and bright flashes on frame 0.",
+        "[script] 5.0s (Laser): the shore laser transmitter is a blank white box with three dots, labelled only 'shore'. It is a named thing drawn as a blank slab inside the first 20 s (check 14). Give it a recognisable laser and fibre connector, and label it, with the handset whose call becomes flashes in the same shot.",
+        "[script] 15.0s (Fade): the kilometre post is a grey T with a blank sign and one pink cylinder. The sign carries no kilometre mark, there is no row of posts, and nothing on screen shows the flash dimming, so on mute it doesn't read as light fading with distance (checks D, 0, 14). Put km marks on the posts, show several in a row, and make the flash visibly dimmer at each one.",
+        "[script] 20.0s (Repeater): the repeater reads as an unlabelled silver cone or funnel on the cable, with no label visible in the still. You can't tell it's a repeater (check 14). Draw it as a labelled steel cylinder spliced into the cable.",
+        "[script] 40.0s (Calls): the counter's sub-label 'calls at once' sits directly on the yellow lamp grid with no backing, so it is hard to read and crosses the lamps (checks 1, 3). Put the 40,000 counter on a plate above the board.",
+        "[script] 50.0s (Loop): almost the whole frame is empty dark water and flecks, with the cable a thin strip at the bottom and no satellite visible on 'Satellite' (checks 4, 11). Show the satellite against the seabed cable so the pick-one choice is on screen.",
+        "[scene] 30.0s and 35.0s (Record): the source strip reads 'Data: IEEE Milestone · Google Cloud blog · Feb 2021' over the TAT-8 figures (5,846 km, 280 Mb/s, dated 1988). The label doesn't match the figure on screen (check 5). The strip should name only the source and date of the figure shown."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-30T22:38:40.516697+00:00",
+      "finishedAt": "2026-11-30T22:41:10.001341+00:00",
+      "notes": [
+        "fingerprint: 809cde3d7a2e61ae.30c2ab6dbb8e5bcd",
+        "55 s, mint/datahall (preview only)",
+        "note: the first figure appears at 25.7 s; one by 9 s",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video q8zBmStejAw is one: {\"id\": \"q8zBmStejAw\", \"views\": 5781792, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-30T22:44:09.145439+00:00",
+      "finishedAt": "2026-11-30T22:46:38.325796+00:00",
+      "notes": [
+        "fingerprint: 809cde3d7a2e61ae.df2d29b0148d51ae",
+        "55 s, mint/datahall (preview only)",
+        "note: the first figure appears at 25.7 s; one by 9 s",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video q8zBmStejAw is one: {\"id\": \"q8zBmStejAw\", \"views\": 5781792, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-11-30T22:46:58.372306+00:00",
+      "finishedAt": "2026-11-30T22:46:58.372306+00:00",
+      "notes": [
+        "Source tags break the sourced-fact rule ('Data: <source> · <month>'): Record.tsx:74 'Data: IEEE Milestone' and Payoff.tsx:47 'Data: Google Cloud blog' have no month. Fix: 'Data: IEEE Milestone · Dec 1988' and 'Data: Google Cloud blog · Feb 2021'",
+        "Sourced figures shown with no source on screen: calls beat (Calls.tsx:46, {fact3} 40,000 calls, IEEE) has no tag; in the payoff the Dunant tag is a sub of the Dunant label, which ends at 'pairs' (Payoff.tsx:47 end={pairs}), so it is gone before the 250 Tbps plate appears; the 280 Mbps TAT-Eight plate in the payoff has no tag. Fix: a 'Data: IEEE Milestone · Dec 1988' tag on the calls board, and keep both source tags on screen while the payoff's two plates show. Re-checked and fine: old plate 'megabits a second per repeater, TAT-Eight'; hook label 'TAT-Eight cable / first fibre across an ocean' matches IEEE; script lines unchanged; all 6 facts confirmed earlier; Google logo PD on Commons"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-11-30T22:50:19.935839+00:00",
+      "finishedAt": "2026-11-30T22:50:19.935839+00:00",
+      "notes": [
+        "[script] 34.0s (Record): the 'Data: IEEE Milestone' tag is drawn under the speed plate. '253 / megabits a second' covers it, so it reads 'Dat.. IEEE Milestone' with the figure on top, and the yellow A-frame bar crosses the plate as well (checks 1, 3). Move the source tag below the plate and keep both clear of the A-frame.",
+        "[script] 42.0s (Calls, 'same ocean today?'): the push-in ends on a blue wall of out-of-focus bumps with a grey slab sticking in. There is no recognisable place or thing, so on mute it reads as nothing (checks D, 4, 14). End the beat on something you can name, e.g. the last lit lamp still readable as part of the exchange board, or the sea-blue wash over the whole board.",
+        "[script] 48.0s (Payoff, 'carries 250 terabits'): the Dunant cable is cut off in the top-left corner and the lower two-thirds of the frame is empty dark floor. The 250 Tb/s speed plate and the TAT-Eight plate the beat promises are not on screen while the payoff figure is spoken (checks D, 2, 4, 6b). Frame the cable and both plates together on 'terabits'; this is the video's most surprising fact."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-30T22:54:18.498476+00:00",
+      "finishedAt": "2026-11-30T22:56:42.563703+00:00",
+      "notes": [
+        "fingerprint: 809cde3d7a2e61ae.4fcc6d9233ddae14",
+        "55 s, mint/datahall (preview only)",
+        "note: the first figure appears at 25.7 s; one by 9 s",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video q8zBmStejAw is one: {\"id\": \"q8zBmStejAw\", \"views\": 5781792, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-11-30T22:57:00.344850+00:00",
+      "finishedAt": "2026-11-30T22:57:00.344850+00:00",
+      "notes": [
+        "Re-check after source-tag fix: dated pills now cover every sourced figure while it shows (Record: 5,846 km and 280 Mbps with 'Data: IEEE Milestone · Dec 1988' from 'kilometres'; Calls: 40,000 with IEEE pill from 'calls'; Payoff: Google Cloud blog · Feb 2021 from 'pairs', outside the logo fade, plus IEEE pill before the 280 plate). Old plate reads 'megabits a second per repeater, TAT-Eight'; hook label 'first fibre across an ocean' matches IEEE; spoken lines unchanged; all 6 facts confirmed on ethw.org IEEE Milestone and the Google Cloud blog (3 Feb 2021); TAT-8 regenerators confirmed by search; Google logo PD on Commons; disclaimer ends description"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-11-30T23:02:30.039087+00:00",
+      "finishedAt": "2026-11-30T23:02:30.039087+00:00",
+      "notes": [
+        "[script] 49.0s (Payoff, frame 1470, 'a second.'): the two source pills, 'Data: Google Cloud blog · Feb 2021' and 'Data: IEEE Milestone · Dec 1988', are stacked on top of the glowing fibre ends of the Dunant cutaway, which is the payoff picture. The IEEE pill also butts onto the top of the 280 TAT-Eight plate, so four text blocks pile up between y≈1150 and y≈1580 (check 1). Put each pill with its own plate (Google beside the 249/250 plate at the top, IEEE beside the 280 plate) and keep the fibre ends clear.",
+        "[script] 34.0s (Record, frame 1020): the megabits plate ('253 megabits a second') still sits behind the near yellow A-frame bar, which runs through '253' and 'megabits a second' (check 1; round-2 note 1 not fully fixed). Move the plate right of the bar, or move the camera so the bar is clear of it.",
+        "[script] 48.0s (Payoff, frame 1440, on 'terabits'): still the cut-off cable in the top-left over two-thirds empty floor, with no speed plate yet; the pull-back only lands by 49 s. Start the pull-back on 'carries' so both plates are framed when 'terabits' is spoken (check D, 6b)."
+      ]
+    }
+  ]
+}

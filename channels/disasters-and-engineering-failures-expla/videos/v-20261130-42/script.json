@@ -1,0 +1,703 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 38817,
+ "story": "promo_why_it_failed",
+ "shape": "the-hollow-footing",
+ "currency": "USD",
+ "style": {
+  "recipe": "storm-weather",
+  "palette": "forest",
+  "genre": "brace",
+  "key": "D",
+  "bpm": 68
+ },
+ "arms": {
+  "length": "30-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "Who should have checked under the water? Comment",
+ "feed_id": "2026-11-30-schoharie-creek-riprap",
+ "facts": [
+  {
+   "label": "Height the spans fell into the creek, feet",
+   "value": 80,
+   "unit": "count",
+   "as_of": "1987-04-05",
+   "source": "National Transportation Safety Board",
+   "url": "https://www.ntsb.gov/investigations/Pages/DCA87MH005.aspx",
+   "fixed": true
+  },
+  {
+   "label": "Minutes after the first collapse until pier 2 and a third span fell",
+   "value": 90,
+   "unit": "count",
+   "as_of": "1987-04-05",
+   "source": "National Transportation Safety Board",
+   "url": "https://www.ntsb.gov/investigations/Pages/DCA87MH005.aspx",
+   "fixed": true
+  },
+  {
+   "label": "Vehicles that plunged into the creek",
+   "value": 5,
+   "unit": "count",
+   "as_of": "1987-04-05",
+   "source": "National Transportation Safety Board",
+   "url": "https://www.ntsb.gov/investigations/Pages/DCA87MH005.aspx",
+   "fixed": true
+  },
+  {
+   "label": "People killed",
+   "value": 10,
+   "unit": "count",
+   "as_of": "1987-04-05",
+   "source": "National Transportation Safety Board",
+   "url": "https://www.ntsb.gov/investigations/Pages/DCA87MH005.aspx",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "narrator": "bm_lewis",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 0.5,
+  "words": "Standing on *nothing*",
+  "tag": "Schoharie Creek Bridge",
+  "angle": "question"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "One pier of the Schoharie Creek Bridge stood on a hole.",
+   "events": {
+    "one": {
+     "word": "One"
+    },
+    "pier": {
+     "word": "pier"
+    },
+    "schoharie": {
+     "word": "Schoharie"
+    },
+    "hole": {
+     "word": "hole"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": [
+     "the New York Thruway bridge over Schoharie Creek in a grey spring flood, seen from the roadway",
+     "under the brown flood water at the foot of pier three, the creek bed cut open"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "pier",
+      "size": "close"
+     },
+     {
+      "at": "hole",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "one",
+      "what": "cars with their drivers cross the long steel bridge in the rain over the swollen brown creek, pier three glowing amber at the water line"
+     },
+     {
+      "at": "pier",
+      "what": "cut below the water line: pier three's slab on the creek bed, glowing amber"
+     },
+     {
+      "at": "schoharie",
+      "what": "SCHOHARIE CREEK BRIDGE and the dated caption type on as silt swirls"
+     },
+     {
+      "at": "hole",
+      "what": "the soil under the slab is gone: a dark hole, HOLE labelled on the gap, the slab sagging over it"
+     }
+    ],
+    "things": [
+     "girder bridge",
+     "cars with drivers and headlights",
+     "flood water",
+     "rain",
+     "pier three",
+     "concrete slab footing",
+     "scour hole",
+     "date caption"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "rush",
+     "at": "pier"
+    }
+   ]
+  },
+  {
+   "id": "slab",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "{fact4} people died. That pier sat on a concrete slab in the creek bed, ringed with heavy stones.",
+   "events": {
+    "people": {
+     "word": "people"
+    },
+    "died": {
+     "word": "died"
+    },
+    "pier": {
+     "word": "pier"
+    },
+    "slab": {
+     "word": "slab"
+    },
+    "bed": {
+     "word": "bed"
+    },
+    "ringed": {
+     "word": "ringed"
+    },
+    "stones": {
+     "word": "stones"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Slab",
+    "place": "beside pier three at the water line in the flood, the bridge deck overhead and the creek bed cut away below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "slab",
+      "size": "medium"
+     },
+     {
+      "at": "stones",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "people",
+      "what": "cars with their drivers roll on the deck above the whole pier, big in frame, flood rushing past its nose"
+     },
+     {
+      "at": "pier",
+      "what": "the camera drops down the pier toward the water line"
+     },
+     {
+      "at": "slab",
+      "what": "the cutaway below the water draws: the wide concrete slab under the pier glows and SLAB types on"
+     },
+     {
+      "at": "bed",
+      "what": "the creek bed's gravel layers show around and under the slab"
+     },
+     {
+      "at": "ringed",
+      "what": "heavy grey stones drop one after another into a ring around the slab"
+     },
+     {
+      "at": "stones",
+      "what": "the ring of stones lights up and STONES types on beside it"
+     }
+    ],
+    "things": [
+     "pier three",
+     "bridge deck",
+     "flood water",
+     "concrete slab",
+     "creek bed gravel",
+     "ring of heavy stones",
+     "cars with drivers on the deck"
+    ]
+   }
+  },
+  {
+   "id": "washed",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Over the years, the river carried many of them away. Nobody put them back.",
+   "events": {
+    "years": {
+     "word": "years"
+    },
+    "river": {
+     "word": "river"
+    },
+    "carried": {
+     "word": "carried"
+    },
+    "many": {
+     "word": "many"
+    },
+    "nobody": {
+     "word": "Nobody"
+    },
+    "back": {
+     "word": "back"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Washed",
+    "place": "a flat cross-section of the pier's foot in the creek, drawn in storm-weather grey",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "carried",
+      "size": "close"
+     },
+     {
+      "at": "back",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "years",
+      "what": "the section draws on: pier, slab, creek bed and the ring of stones, a calendar strip of seasons running along the top"
+     },
+     {
+      "at": "river",
+      "what": "flow arrows sweep along the creek past the pier"
+     },
+     {
+      "at": "carried",
+      "what": "stones on the upstream side tumble off downstream one by one"
+     },
+     {
+      "at": "many",
+      "what": "the gaps they leave flash amber around the slab's edge"
+     },
+     {
+      "at": "nobody",
+      "what": "a NOT REPLACED stamp lands in red over the bare edge"
+     }
+    ],
+    "things": [
+     "pier cross-section",
+     "concrete slab",
+     "ring of stones",
+     "flow arrows",
+     "season strip",
+     "stamp"
+    ],
+    "shows": "the flowing water pushes stones off the ring one by one and carries them downstream, leaving the slab's edge bare"
+   }
+  },
+  {
+   "id": "flood",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Then one April, rain on melting snow sent the creek into flood.",
+   "events": {
+    "april": {
+     "word": "April"
+    },
+    "rain": {
+     "word": "rain"
+    },
+    "snow": {
+     "word": "snow"
+    },
+    "creek": {
+     "word": "creek"
+    },
+    "flood": {
+     "word": "flood"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Flood",
+    "place": "the Schoharie valley upstream of the bridge: snowy wooded hills, the creek winding toward the bridge",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "snow",
+      "size": "medium"
+     },
+     {
+      "at": "flood",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "april",
+      "what": "the caption APRIL types on over the grey valley"
+     },
+     {
+      "at": "rain",
+      "what": "heavy rain sweeps in over the hills"
+     },
+     {
+      "at": "snow",
+      "what": "the snow on the slopes darkens and melts into streams running downhill"
+     },
+     {
+      "at": "creek",
+      "what": "the streams pour into the creek and it swells brown"
+     },
+     {
+      "at": "flood",
+      "what": "the flood rolls down the valley to the bridge in the distance, the water level gauge on the bank climbing"
+     }
+    ],
+    "things": [
+     "valley hills",
+     "snow",
+     "rain",
+     "melt streams",
+     "swollen creek",
+     "bridge in the distance",
+     "bank gauge"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "rush",
+     "at": "flood"
+    }
+   ]
+  },
+  {
+   "id": "scour",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "So what does fast water do to a bare pier? It swirls around it and digs out the soil under the slab.",
+   "events": {
+    "fast": {
+     "word": "fast"
+    },
+    "bare": {
+     "word": "bare"
+    },
+    "swirls": {
+     "word": "swirls"
+    },
+    "digs": {
+     "word": "digs"
+    },
+    "soil": {
+     "word": "soil"
+    },
+    "slab": {
+     "word": "slab"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Scour",
+    "place": "under the flood at pier three's upstream nose, the creek bed cut open",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "swirls",
+      "size": "close"
+     },
+     {
+      "at": "slab",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "fast",
+      "what": "streaks of silt race past the pier in the brown water"
+     },
+     {
+      "at": "swirls",
+      "what": "a whirlpool of silt forms at the pier's nose and spins down to the bed"
+     },
+     {
+      "at": "bare",
+      "what": "the bare slab edge flashes amber where the stones are gone"
+     },
+     {
+      "at": "digs",
+      "what": "the whirl lifts gravel out from under the slab's edge and carries it away"
+     },
+     {
+      "at": "slab",
+      "what": "the hollow under the slab grows until the slab's front hangs over open water"
+     }
+    ],
+    "things": [
+     "pier three",
+     "concrete slab",
+     "whirlpool of silt",
+     "gravel",
+     "growing hollow"
+    ],
+    "shows": "the whirling water at the pier's nose lifts gravel from under the slab and carries it downstream, and the hollow under the slab grows until the slab hangs unsupported"
+   },
+   "sfx": [
+    {
+     "kind": "rush",
+     "at": "swirls"
+    }
+   ]
+  },
+  {
+   "id": "fall",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "The pier dropped, two spans fell {fact1} feet into the creek, and {fact3} vehicles went in before the road was closed.",
+   "events": {
+    "pier": {
+     "word": "pier"
+    },
+    "dropped": {
+     "word": "dropped"
+    },
+    "spans": {
+     "word": "spans"
+    },
+    "feet": {
+     "word": "feet"
+    },
+    "vehicles": {
+     "word": "vehicles"
+    },
+    "closed": {
+     "word": "closed"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Fall",
+    "place": "the bridge seen side-on from the river bank in the flood",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "pier",
+      "size": "close"
+     },
+     {
+      "at": "spans",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pier",
+      "what": "silence; the pier's columns crack red at the base"
+     },
+     {
+      "at": "dropped",
+      "what": "the pier tips and sinks into the hollow, sub-boom"
+     },
+     {
+      "at": "spans",
+      "what": "the two spans it carried fold down into the creek with spray and steel debris"
+     },
+     {
+      "at": "feet",
+      "what": "a height bracket on the standing pier beside the gap shows the drop"
+     },
+     {
+      "at": "vehicles",
+      "what": "a counter on a Thruway sign at the gap's edge ticks up the vehicles that went into the gap"
+     },
+     {
+      "at": "closed",
+      "what": "a red ROAD CLOSED barrier swings down across the lanes at the gap's edge"
+     }
+    ],
+    "things": [
+     "girder bridge",
+     "pier three",
+     "two falling spans",
+     "spray",
+     "height bracket",
+     "Thruway sign counter",
+     "road closed barrier"
+    ],
+    "fig": {
+     "height": "{fact1}",
+     "vehicles": "{fact3}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "subboom",
+     "at": "dropped"
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "{fact2} minutes later, the river took a second pier. After it, inspectors had to check what the water hides.",
+   "events": {
+    "minutes": {
+     "word": "minutes"
+    },
+    "river": {
+     "word": "river"
+    },
+    "second": {
+     "word": "second"
+    },
+    "after": {
+     "word": "After"
+    },
+    "inspectors": {
+     "word": "inspectors"
+    },
+    "hides": {
+     "word": "hides"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Payoff",
+    "place": [
+     "the broken bridge from the bank, rescue lights on the shore",
+     "an inspection boat beside a pier, its sonar screen showing the creek bed"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "second",
+      "size": "medium"
+     },
+     {
+      "at": "after",
+      "size": "close"
+     },
+     {
+      "at": "hides",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "minutes",
+      "what": "a clock on the rescue truck's board ticks on to the minutes figure"
+     },
+     {
+      "at": "river",
+      "what": "the flood pushes against the next pier"
+     },
+     {
+      "at": "second",
+      "what": "the second pier leans and falls, taking another span, rescuers' lamps on the bank"
+     },
+     {
+      "at": "after",
+      "what": "cut to an inspection boat beside a pier, a sonar screen glowing on its console"
+     },
+     {
+      "at": "inspectors",
+      "what": "the sonar sweeps and draws the creek bed around the pier"
+     },
+     {
+      "at": "hides",
+      "what": "a SCOUR CHECK box on the screen ticks green"
+     }
+    ],
+    "things": [
+     "broken bridge",
+     "rescue truck",
+     "rescuers with lamps",
+     "clock board",
+     "second pier",
+     "inspection boat",
+     "sonar screen",
+     "check box"
+    ],
+    "fig": {
+     "minutes": "{fact2}"
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "Out of sight, under the water,",
+   "events": {
+    "sight": {
+     "word": "sight"
+    },
+    "water": {
+     "word": "water"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": "the bridge over the flood seen from the roadway again, whole",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "water",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sight",
+      "what": "the bridge stands whole again in the rain, cars with their drivers crossing"
+     },
+     {
+      "at": "water",
+      "what": "the camera settles on the hook's first framing, pier three faintly amber at the water line"
+     }
+    ],
+    "things": [
+     "girder bridge",
+     "cars with drivers and headlights",
+     "flood water",
+     "rain"
+    ]
+   }
+  }
+ ]
+}

@@ -22,8 +22,8 @@ figures from code or a sourced `facts` entry; one narrator; no real person's wor
   blackjack night, Airbnb's cereal, Adidas and Puma's brothers, Spanx's $5,000): dozens of channels tell those each
   week and YouTube stops showing a new copy. Pick a famous brand's **less-told** turn (a recall, a price change, a
   forgotten product, a deal that fell through) or a craze from TV and malls that few channels have done (Ronco,
-  BowFlex). `research/saturation.json` counts the same-story videos of the last 7 and 30 days; the planner refuses
-  a crowded topic.
+  BowFlex). `research/saturation.json` counts the same-story videos of the last 7 and 30 days; a crowd whose copies
+  get fewer views than ours ranks low (`why_score.crowd`), and a told story needs its own angle.
 - **Avoid as the topic:** corporate scandal and fraud (0.86×; legal risk), finance deals and private
   equity (Shorts 0.59×, 0 hits in 51), how a business makes money (crowded, 0.87×). A scandal belongs
   inside a rise and fall.

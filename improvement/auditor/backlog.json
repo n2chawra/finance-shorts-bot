@@ -337,13 +337,14 @@
       "id": "dui-q02",
       "kind": "quality",
       "title": "IST day helper written five ways",
-      "detail": "istDayOf (slots.ts, posting-plan.ts), istDay (format.ts, store.db.ts), dayFmt (run-times.ts): one helper in format.ts.",
+      "detail": "istDayOf (slots.ts, posting-plan.ts), istDay (format.ts, store.db.ts), dayFmt (run-times.ts): one helper in format.ts. Fixed 2026-12-02 (branch agent/auditor/2026-12-02-2): format.ts istDay takes a Date, ISO string or ms; the copies in slots, posting-plan, recent, store.db, store.sample, studio.db, studio.sample and autopilot.sample now import it (test: workers/tests/dashboard-ist-day.test.ts, passes on the old code). Left: run-times.ts dayFmt (formatToParts) and scorecard-logic istDayOf (exported, own tests).",
       "files": [
         "apps/dashboard/src/lib"
       ],
       "severity": "low",
       "found": "2026-10-23",
-      "status": "open"
+      "status": "fixed",
+      "fixed": "2026-12-02"
     },
     {
       "id": "dui-q03",
@@ -490,7 +491,7 @@
       "fixed": "2026-11-04"
     },
     {
-      "id": "dsh-007",
+      "id": "dsh-007b",
       "kind": "bug",
       "title": "Every ingest re-applies the editor ranking and undoes Skip to end",
       "detail": "importEditorRanking (workers/lib/agents-sync.ts) runs on every ingest (push + every 6h) with the same ranking.json and sorts unlocked videos by editor rank, so a video the owner skipped returns to its ranked place within hours. Skip doesn't set orderLocked (and locked videos go to the front, so it can't). Needs a design choice: apply a ranking only once per rankedAt (store the last applied rankedAt), or let skip mark the video 'held back' so the ranking keeps it last. Not fixed tonight: changes queue semantics the owner just designed.",
@@ -1088,7 +1089,7 @@
       "id": "dd-015",
       "kind": "bug",
       "title": "Queue page's promo plan ignores the owner's pick",
-      "detail": "On a promo channel (Disaster Desk), posting-plan.ts promoPick takes the Short whose long went out most recently, but workers/lib/publishing.ts pickPromo sorts the owner's pick (pickedAt) first. So when the owner picks a promo Short, the Queue and Calendar show a different Short in the next slot than Publish will send. Fix: in promoPick, prefer an eligible v.pickedAt before the newest long. Held until the workers typecheck is green (its test belongs in workers/tests/publishing.test.ts next to the existing promo test, and any workers/ change fails the merge until publishing.ts:99 is fixed).",
+      "detail": "On a promo channel (Disaster Desk), posting-plan.ts promoPick takes the Short whose long went out most recently, but workers/lib/publishing.ts pickPromo sorts the owner's pick (pickedAt) first. So when the owner picks a promo Short, the Queue and Calendar show a different Short in the next slot than Publish will send. Fix: in promoPick, prefer an eligible v.pickedAt before the newest long. Held until the workers typecheck is green (its test belongs in workers/tests/publishing.test.ts next to the existing promo test, and any workers/ change fails the merge until publishing.ts:99 is fixed). 2026-11-30: no channel is promo-only now (Disaster Desk dropped it 29 Nov), so the bug can't show; kept for when a channel turns it back on. Its test must not name the upload-schedule setting keys (the guard blocked 29 Nov's branch for that in workers/tests/publishing.test.ts).",
       "files": [
         "apps/dashboard/src/lib/posting-plan.ts"
       ],
@@ -1109,6 +1110,123 @@
       "found": "2026-11-28",
       "status": "fixed",
       "fixed": "2026-11-28"
+    },
+    {
+      "id": "gen-011",
+      "kind": "bug",
+      "title": "Ship's queue priority used the cloud's UTC date, not the IST day",
+      "detail": "topics.urgency (called by ship) passed date.today() to is_urgent; the cloud clock is UTC, so during the 04:07 IST video run (still the previous UTC day) a trending long topic whose event happened that IST day read as -1 days old, failed event_problems and shipped without the manifest priority that state had promised. Now urgency takes the IST day (optional today argument). Test test_urgency_judges_an_event_on_the_ist_day.",
+      "files": [
+        "generator/topics.py",
+        "generator/tests/test_topics.py"
+      ],
+      "severity": "medium",
+      "found": "2026-11-30",
+      "status": "fixed",
+      "fixed": "2026-11-30"
+    },
+    {
+      "id": "ren-008",
+      "kind": "bug",
+      "title": "nice_axis crashed on an all-zero chart",
+      "detail": "renderer/engine/formatting.py nice_axis took log10(vmax), a math domain error when every value is zero (or negative). Now returns [0.0]. Test test_nice_axis_of_an_all_zero_chart_is_just_zero.",
+      "files": [
+        "renderer/engine/formatting.py",
+        "renderer/tests/test_formatting.py"
+      ],
+      "severity": "low",
+      "found": "2026-11-30",
+      "status": "fixed",
+      "fixed": "2026-11-30"
+    },
+    {
+      "id": "wrk-012",
+      "kind": "data",
+      "title": "A critical 'main's tests fail' notification stays open for How Tech Works",
+      "detail": "config/channels.json health for how-tech-and-ai-actually-work-chips-ai-p (16:20 UTC 29 Nov) lists the critical reason \"main's tests fail, so no agent branch can merge\", but main is green tonight (pytest 774, workers 244 + typecheck, dashboard tsc + lint) and no file in channels/*/notifications/ carries that title. It is an open Notification row in the database that no agent file resolves. Owner: resolve it on the dashboard. If it reopens, find its source (dedupeKey) in Supabase.",
+      "files": [
+        "workers/lib/health-sync.ts"
+      ],
+      "severity": "low",
+      "found": "2026-11-30",
+      "status": "open"
+    },
+    {
+      "id": "wrk-013",
+      "kind": "bug",
+      "title": "Saturation run never stops on a 403 (quota or sign-in)",
+      "detail": "workers/saturation.ts checked String(e).startsWith('403'), but get() throws Error('403 …') whose String() is 'Error: 403 …', so a used-up search quota or refused sign-in kept firing every remaining search. Now stopsRun(e) reads the message; tested.",
+      "files": [
+        "workers/saturation.ts",
+        "workers/lib/saturation.ts"
+      ],
+      "severity": "medium",
+      "found": "2026-12-01",
+      "status": "fixed"
+    },
+    {
+      "id": "wrk-014",
+      "kind": "bug",
+      "title": "Saturation compares topic expiry with the UTC day",
+      "detail": "dueTopics used now.toISOString() (UTC). The run starts 02:17 IST, still the previous UTC day, so a topic that expired the day before in IST was searched once more, spending one of the 100 daily searches. Now istDay(now), as generator/topics.py does; tested.",
+      "files": [
+        "workers/lib/saturation.ts"
+      ],
+      "severity": "low",
+      "found": "2026-12-01",
+      "status": "fixed"
+    },
+    {
+      "id": "wrk-015",
+      "kind": "quality",
+      "title": "A resumed video leaves its failed run's Topic row behind",
+      "detail": "workers/ingest.ts ingestOne(resume=true) creates a new Topic and points the video at it; the Topic created when the video was first ingested as failed stays with no video. Harmless today (nothing counts topics outside reset-data and delete-channel, which delete by channel), but the near-duplicate check will read topics once embeddings are used. Fix: reuse the row's topicId on resume (update its title/category).",
+      "files": [
+        "workers/ingest.ts"
+      ],
+      "severity": "low",
+      "found": "2026-12-03",
+      "status": "open"
+    },
+    {
+      "id": "dd-016",
+      "kind": "bug",
+      "title": "Command palette search can return fewer videos than it should",
+      "detail": "api/search/route.ts takes the 20 newest matching videos from every channel, then drops those of a channel being deleted. When a deleted channel's videos are among the newest matches, the palette shows fewer than 20 results although older matches exist. Filter in the query (channel: { status: { not: 'deleting' } }) before take.",
+      "files": [
+        "apps/dashboard/src/app/api/search/route.ts"
+      ],
+      "severity": "low",
+      "found": "2026-12-04",
+      "status": "open"
+    },
+    {
+      "id": "gen-012",
+      "kind": "bug",
+      "title": "A topic test's check-plan compared facet values raw",
+      "detail": "generator/experiments.py plan_problems compared str(plan facet) with str(test value): ' Everyone' or 'Everyone' failed a test wanting 'everyone', and a true/false facet ('odd': true) never matched a test written as \"true\" (str(True) is 'True'), while generator/facets.py lowercases and trims. Fixed: both sides read as facets.py reads them; test in generator/tests/test_experiment_adherence.py. Latent tonight: the running test is on users and every feed value is lowercase.",
+      "files": [
+        "generator/experiments.py",
+        "generator/tests/test_experiment_adherence.py"
+      ],
+      "severity": "low",
+      "found": "2026-12-06",
+      "status": "fixed"
+    },
+    {
+      "id": "wrk-016",
+      "kind": "bug",
+      "title": "Channel health reads its own buffer notice back as an outside critical problem",
+      "detail": "syncHealth (workers/lib/health-sync.ts) passed every open critical notification of the channel to health() as 'critical', including the 'buffer:<channel>' notice health itself raised on the previous ingest. The reason then said 'under a day of Shorts ready' twice, and after the queue refilled the channel stayed red until the ingest after (the notice is resolved only after health is computed). Fixed: outsideCritical() in workers/lib/health.ts drops the channel's own buffer notice; also '1 days' now reads '1 day'. Tests in workers/tests/health.test.ts fail on the old code.",
+      "files": [
+        "workers/lib/health.ts",
+        "workers/lib/health-sync.ts",
+        "workers/tests/health.test.ts"
+      ],
+      "severity": "low",
+      "found": "2026-12-07",
+      "status": "fixed",
+      "fixed": "2026-12-07"
     }
   ]
 }

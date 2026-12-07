@@ -1,0 +1,323 @@
+{
+  "id": "v-20261203-23",
+  "createdAt": "2026-12-03T16:46:43.494724+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "How the first cable to carry light across an ocean worked, and how far today's cables have come",
+    "category": "internet",
+    "reach": "global",
+    "feed_id": "2026-11-27-tat8-first-light-cable"
+  },
+  "title": "Inside the Glass Cable Under the Atlantic",
+  "description": "Can a phone call cross the Atlantic as flashes of light?\nTAT-Eight, the first fibre-optic cable across an ocean, opened up in 3D: the hair-thin glass fibres, the laser that blinks each call, and the seabed repeaters that make the fading light bright again.\nSources: IEEE Milestone (ETHW), Google Cloud blog (Feb 2021).\nAnimations are simplified illustrations, not exact to scale.\n\nLogo: Google LLC, Public domain, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Google_2015_logo.svg)",
+  "hashtags": [
+    "#Shorts",
+    "#TATEight",
+    "#FiberOptics",
+    "#HowItWorks",
+    "#Internet"
+  ],
+  "hookStyle": "secret",
+  "cta": "Seabed cable or satellite: which carries your video call?",
+  "seed": 48217,
+  "style": {
+    "palette": "sky",
+    "genre": "circuit",
+    "key": "D",
+    "bpm": 72,
+    "look": {
+      "stage": "night",
+      "header": "neon",
+      "holder": "receipt",
+      "entrance": "slide"
+    },
+    "voice": "am_michael",
+    "arms": {
+      "length": "45-60",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "28"
+    }
+  },
+  "voice": {
+    "name": "am_michael",
+    "base_speed": 1.0,
+    "cast": {
+      "narrator": "am_michael",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "Hair-thin glass carried phone calls under the Atlantic.",
+        "start": 0.4,
+        "seconds": 3.63,
+        "window": 4.1,
+        "fill": 0.885
+      },
+      {
+        "scene": "dive",
+        "text": "This is TAT-Eight. Cut it open, and right at the centre, that glass is flashing on and off.",
+        "start": 4.4,
+        "seconds": 5.96,
+        "window": 6.53,
+        "fill": 0.913
+      },
+      {
+        "scene": "laser",
+        "text": "On shore, a laser blinks each call into that glass: on, off, on.",
+        "start": 10.93,
+        "seconds": 4.5,
+        "window": 4.87,
+        "fill": 0.924
+      },
+      {
+        "scene": "fade",
+        "text": "But glass soaks up a little light every kilometre, so the flashes fade to nothing.",
+        "start": 15.8,
+        "seconds": 5.03,
+        "window": 5.37,
+        "fill": 0.937
+      },
+      {
+        "scene": "repeater",
+        "text": "So how do they make it across? Repeaters on the seabed: each one catches the faint flashes and fires them on, bright again.",
+        "start": 21.17,
+        "seconds": 8.3,
+        "window": 8.63,
+        "fill": 0.962
+      },
+      {
+        "scene": "record",
+        "text": "That's how TAT-Eight crossed 5,846 kilometres of seabed, its repeaters running at 280 megabits a second.",
+        "start": 29.8,
+        "seconds": 9.47,
+        "window": 9.97,
+        "fill": 0.95
+      },
+      {
+        "scene": "calls",
+        "text": "Enough for 40,000 phone calls at once. And on that same ocean today?",
+        "start": 39.77,
+        "seconds": 5.38,
+        "window": 5.73,
+        "fill": 0.939
+      },
+      {
+        "scene": "payoff",
+        "text": "A newer cable there, Google's Dunant, packs 12 fibre pairs and carries 250 terabits a second.",
+        "start": 45.5,
+        "seconds": 7.17,
+        "window": 7.57,
+        "fill": 0.947
+      },
+      {
+        "scene": "loop",
+        "text": "Your calls across that ocean still ride on flashes in a strand of glass.",
+        "start": 53.07,
+        "seconds": 4.68,
+        "window": 5.33,
+        "fill": 0.878
+      }
+    ]
+  },
+  "durationSec": 59,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.9,
+    "lufs": -15.2,
+    "music_under_voice_db": 27.0,
+    "sfx_under_voice_db": 14.8
+  },
+  "experiments": {
+    "tech-title-how-it-works": "on"
+  },
+  "heard": {
+    "hookVoice": "am_michael",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "All 6 sourced facts confirmed on their pages: ETHW IEEE Milestone (TAT-8 first fibre cable across an ocean, in service 14 Dec 1988, 5,846 km seabed, 280 Mbps repeater, 40,000 calls) and Google Cloud blog 3 Feb 2021 (Dunant 250 Tbps, 12 fibre pairs, Virginia Beach to Saint-Hilaire-de-Riez across the Atlantic). Topic verify items met: 280 Mbps said of the repeaters, Dunant called 'a newer cable' not the biggest, no ratio claimed. Mechanism lines (attenuation per km, TAT-8's regenerating repeaters catch and re-fire light) correct; no advice, no hype; description ends with the disclaimer. Notes: 'a laser blinks each call' simplifies multiplexing (fine for a Short); the Google logo in the payoff must be the Commons file with credit."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Directed 3D on the cable throughout: seabed cable, cut-open layers to the glass core, shore laser bench, fading-flash posts, repeater, cable ship with counting km board, call board, Dunant cut with 12 coloured pairs, loop back to the seabed cable; line 2 stays on the cable (lessons 1-2 kept), no figure typed, disclaimer in description, layout clean, 59 s, audio on target; as full as v-20261127-21.",
+        "[minor] 0.0s first still: the cable has no label until 'glass' writes on about a second in; a label already on at frame 0 (as in v-20261127-21) would name it on mute sooner",
+        "[minor] 45.0s the 'Data: IEEE Milestone' pill floats over the call board after the 40,000 label has gone; end the pill with the figure",
+        "[minor] 40-45s the call board (grid of lamps) is a thin place next to the others; a switchboard or shore station would read better",
+        "[minor] thumbnail: a half-faded, blurred label sits above the repeater near the top; pick a frame where it is fully on or off",
+        "[minor] craft note: 16 s without a close or extreme shot",
+        "fingerprint: e46cdc177763b18e.f1a5a8642cf97c55"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-03T16:10:59.352544+00:00",
+      "finishedAt": "2026-12-03T16:10:59.352544+00:00",
+      "notes": [
+        "style.bpm must be 70–75 for circuit",
+        "description opens with 'how does a', already used by v-20261124-21",
+        "plan.arms must be this channel's own {\"length\": \"45-60\", \"title\": \"figure_or_name\", \"style\": \"shot\", \"category\": \"28\"} (from `improvement.arms assign`)"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-03T16:11:02.964284+00:00",
+      "finishedAt": "2026-12-03T16:11:02.964284+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-03T16:11:23.650004+00:00",
+      "finishedAt": "2026-12-03T16:11:23.650004+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-03T16:12:39.397324+00:00",
+      "finishedAt": "2026-12-03T16:12:39.397324+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: 1 questions in about 54 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-03T16:12:48.583284+00:00",
+      "finishedAt": "2026-12-03T16:12:48.583284+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-03T16:14:38.467950+00:00",
+      "finishedAt": "2026-12-03T16:14:38.467950+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-03T16:15:36.546338+00:00",
+      "finishedAt": "2026-12-03T16:15:36.546338+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-03T16:16:56.441273+00:00",
+      "finishedAt": "2026-12-03T16:16:56.441273+00:00",
+      "notes": [
+        "All 6 sourced facts confirmed on their pages: ETHW IEEE Milestone (TAT-8 first fibre cable across an ocean, in service 14 Dec 1988, 5,846 km seabed, 280 Mbps repeater, 40,000 calls) and Google Cloud blog 3 Feb 2021 (Dunant 250 Tbps, 12 fibre pairs, Virginia Beach to Saint-Hilaire-de-Riez across the Atlantic). Topic verify items met: 280 Mbps said of the repeaters, Dunant called 'a newer cable' not the biggest, no ratio claimed. Mechanism lines (attenuation per km, TAT-8's regenerating repeaters catch and re-fire light) correct; no advice, no hype; description ends with the disclaimer. Notes: 'a laser blinks each call' simplifies multiplexing (fine for a Short); the Google logo in the payoff must be the Commons file with credit."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-03T16:16:23.627165+00:00",
+      "finishedAt": "2026-12-03T16:19:27.111909+00:00",
+      "notes": [
+        "fingerprint: e46cdc177763b18e.cf283bd536667ab7",
+        "59 s, sky/circuit (preview only)",
+        "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: the first figure appears at 29.5 s; one by 9 s",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-03T16:20:30.251738+00:00",
+      "finishedAt": "2026-12-03T16:22:46.984023+00:00",
+      "notes": [
+        "fingerprint: e46cdc177763b18e.f1a5a8642cf97c55",
+        "59 s, sky/circuit (preview only)",
+        "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: the first figure appears at 29.5 s; one by 9 s",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-03T16:23:32.877529+00:00",
+      "finishedAt": "2026-12-03T16:23:32.877529+00:00",
+      "notes": [
+        "Directed 3D on the cable throughout: seabed cable, cut-open layers to the glass core, shore laser bench, fading-flash posts, repeater, cable ship with counting km board, call board, Dunant cut with 12 coloured pairs, loop back to the seabed cable; line 2 stays on the cable (lessons 1-2 kept), no figure typed, disclaimer in description, layout clean, 59 s, audio on target; as full as v-20261127-21.",
+        "[minor] 0.0s first still: the cable has no label until 'glass' writes on about a second in; a label already on at frame 0 (as in v-20261127-21) would name it on mute sooner",
+        "[minor] 45.0s the 'Data: IEEE Milestone' pill floats over the call board after the 40,000 label has gone; end the pill with the figure",
+        "[minor] 40-45s the call board (grid of lamps) is a thin place next to the others; a switchboard or shore station would read better",
+        "[minor] thumbnail: a half-faded, blurred label sits above the repeater near the top; pick a frame where it is fully on or off",
+        "[minor] craft note: 16 s without a close or extreme shot",
+        "fingerprint: e46cdc177763b18e.f1a5a8642cf97c55"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-03T16:23:44.312879+00:00",
+      "finishedAt": "2026-12-03T16:46:24.533140+00:00",
+      "notes": [
+        "59 s, sky/circuit, peak -1.0 dB, mean -16.9 dB",
+        "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: the first figure appears at 29.5 s; one by 9 s",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-03T16:46:43.495203+00:00",
+      "finishedAt": "2026-12-03T16:46:43.495203+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261203-23",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261203-23"
+  }
+}

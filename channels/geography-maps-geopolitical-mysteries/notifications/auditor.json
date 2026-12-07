@@ -1,6 +1,13 @@
 {
   "notifications": [
     {
+      "key": "agent-merge-cancelled",
+      "severity": "warning",
+      "title": "Agent branches are being silently dropped by the merge queue",
+      "detail": "agent-merge.yml uses one concurrency group (agent-merge, cancel-in-progress false). GitHub keeps only one waiting run per group: when a third branch is pushed while one merge runs, the run already waiting is cancelled and never retried or logged. Last night's auditor report branch agent/auditor/2026-12-02 (9 video analyses, Kaise Chalta Hai's channel review, feedback answers) was cancelled at 16:42 UTC on 1 Dec when the How Tech Works reviewer pushed; tonight's auditor carried it forward. Since 18 Nov the same happened to agent/reviewer/2026-11-20/how-tech-and-ai-actually-work-chips-ai-p and agent/research/2026-11-20/paisa-panchayat, which never reached main or the merge log.",
+      "fix": "1. In .github/workflows/agent-merge.yml, change the concurrency group to one per branch: group: agent-merge-${{ github.ref }}. 2. Make the final push to main retry: on a rejected push, git fetch origin main, merge again, rerun the guard and push (up to 3 times). 3. Optionally add a schedule trigger that re-runs the merge for any agent/** branch pushed in the last 2 days whose head isn't in improvement/merge-log.json."
+    },
+    {
       "key": "renderer-network",
       "severity": "warning",
       "title": "renderer/thumbs.py downloads from YouTube, against the no-network rule",
@@ -20,6 +27,13 @@
       "title": "The hourly watchdog runs only every 4-11 hours",
       "detail": "watchdog.yml is scheduled every hour, but GitHub ran it 11 times between 7 Nov 09:58 and 10 Nov 09:42 UTC (gaps of 4-11 hours). The hourly view snapshots behind the dashboard's 'realtime' chart and the 48-hour views therefore have gaps, and owner alerts can arrive hours late. (Moved here from Paisa Panchayat's notifications when that channel was deleted; still open.)",
       "fix": "Optional. 1. Accept it, or 2. start watchdog.yml from the Netlify publish heartbeat the way Publish is started (workflows are owner-only files)."
+    },
+    {
+      "key": "data-audit-late",
+      "severity": "info",
+      "title": "Today's data audit landed 6.9 hours before the auditor, so the dashboard-vs-YouTube check was skipped by rule",
+      "detail": "The Data audit ran today (6 Dec, 10:39 UTC) and found no errors or warnings on any channel (13 info items: live counters refresh only while the dashboard is open). The auditor started at 17:32 UTC, 6.9 hours later; its instructions skip the data duty when the audit is over 6 hours old. GitHub starts the 02:23 UTC cron 5-10 hours late, so this will keep happening on some nights.",
+      "fix": "1. Nothing is wrong with the data tonight. 2. To stop the skips, either raise the limit in agents/auditor.md section 0 from 6 h to 12 h (the audit only changes once a day), or move the cron in .github/workflows/data-audit.yml earlier (for example 22:23 UTC the day before)."
     }
   ]
 }

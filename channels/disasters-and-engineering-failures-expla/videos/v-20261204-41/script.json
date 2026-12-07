@@ -1,0 +1,696 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 52904,
+ "story": "promo_failure_moment",
+ "shape": "the-missing-blade",
+ "currency": "USD",
+ "style": {
+  "recipe": "investigators-desk",
+  "palette": "sky",
+  "genre": "undertow",
+  "key": "A",
+  "bpm": 56
+ },
+ "arms": {
+  "length": "30-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "The hidden pits, or the check that couldn't see them: which mattered more? Comment",
+ "feed_id": "2026-12-04-asa-529-prop-blade",
+ "facts": [
+  {
+   "label": "People aboard",
+   "value": 29,
+   "unit": "count",
+   "as_of": "1996-11-26",
+   "source": "NTSB",
+   "url": "https://www.ntsb.gov/investigations/Pages/DCA95MA054.aspx",
+   "fixed": true
+  },
+  {
+   "label": "People killed",
+   "value": 8,
+   "unit": "count",
+   "as_of": "1996-11-26",
+   "source": "NTSB",
+   "url": "https://www.ntsb.gov/investigations/Pages/DCA95MA054.aspx",
+   "fixed": true
+  },
+  {
+   "label": "People seriously injured",
+   "value": 13,
+   "unit": "count",
+   "as_of": "1996-11-26",
+   "source": "NTSB",
+   "url": "https://www.ntsb.gov/investigations/Pages/DCA95MA054.aspx",
+   "fixed": true
+  },
+  {
+   "label": "Altitude in feet when the blade failed",
+   "value": 18100,
+   "unit": "count",
+   "as_of": "1996-11-26",
+   "source": "NTSB",
+   "url": "https://www.ntsb.gov/investigations/Pages/DCA95MA054.aspx",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "narrator": "bm_lewis",
+ "studied_skip": "the channel has no study rules yet",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "drag",
+  "sec": 2.2,
+  "words": "It hit *nothing*",
+  "tag": "Atlantic Southeast",
+  "angle": "contradiction",
+  "pattern": "the niche's air-crash covers show the aircraft at its moment of failure with a few bold words; ours shows our 3D turboprop with the bent red engine and the gap in its propeller",
+  "unique": "searched the plan's demand video and the Atlantic Southeast crash; the reference covers are aircraft in flight with short words"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Atlantic Southeast lost one propeller blade.",
+   "events": {
+    "Atlantic": {
+     "word": "Atlantic"
+    },
+    "lost": {
+     "word": "lost"
+    },
+    "propeller": {
+     "word": "propeller"
+    },
+    "blade": {
+     "word": "blade"
+    }
+   },
+   "params": {
+    "component": "Sky",
+    "mode": "hook",
+    "place": "beside the twin turboprop climbing over the Georgia countryside on a hazy August afternoon",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "lost",
+      "size": "medium"
+     },
+     {
+      "at": "blade",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Atlantic",
+      "what": "ATLANTIC SOUTHEAST types on beside the climbing plane, one blade's root already amber, the date caption and the altitude plate"
+     },
+     {
+      "at": "lost",
+      "what": "push in to the left engine, the amber blade punching red"
+     },
+     {
+      "at": "propeller",
+      "what": "the propeller shudders"
+     },
+     {
+      "at": "blade",
+      "what": "the blade tears away and tumbles off into the sky, sparks at the hub"
+     }
+    ],
+    "things": [
+     "twin turboprop",
+     "left propeller",
+     "amber blade",
+     "Georgia fields far below",
+     "altitude plate",
+     "date caption"
+    ],
+    "fig": {
+     "alt": "{fact4}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "subboom",
+     "at": "blade"
+    }
+   ]
+  },
+  {
+   "id": "shake",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "It hit nothing. But at {fact4} feet, the engine shook so hard it bent its own housing.",
+   "events": {
+    "hit": {
+     "word": "hit"
+    },
+    "nothing": {
+     "word": "nothing"
+    },
+    "feet": {
+     "word": "feet"
+    },
+    "engine": {
+     "word": "engine"
+    },
+    "shook": {
+     "word": "shook"
+    },
+    "bent": {
+     "word": "bent"
+    },
+    "housing": {
+     "word": "housing"
+    }
+   },
+   "params": {
+    "component": "Sky",
+    "mode": "shake",
+    "place": "close behind the left wing as the engine shakes on its mount",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "nothing",
+      "size": "medium"
+     },
+     {
+      "at": "bent",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "hit",
+      "what": "behind the wing, the blade tumbling away past the tail, clear of everything"
+     },
+     {
+      "at": "nothing",
+      "what": "HIT NOTHING types on, the propeller turning with a gap where the blade was"
+     },
+     {
+      "at": "feet",
+      "what": "the altimeter plate punches on the height"
+     },
+     {
+      "at": "engine",
+      "what": "OUT OF BALANCE types on"
+     },
+     {
+      "at": "shook",
+      "what": "the engine and its three blades shake violently, the wing trembling"
+     },
+     {
+      "at": "bent",
+      "what": "the engine's housing twists down and out on its mount, red"
+     },
+     {
+      "at": "housing",
+      "what": "HOUSING BENT stamps on"
+     }
+    ],
+    "things": [
+     "left wing",
+     "engine housing",
+     "three-bladed propeller",
+     "altimeter plate",
+     "shaking"
+    ],
+    "fig": {
+     "alt": "{fact4}"
+    },
+    "shows": "the propeller spins with one blade missing, the unbalanced engine shakes harder and harder, and its housing twists down and out on the wing"
+   }
+  },
+  {
+   "id": "drag",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "That bent engine faced the wind like a wall, and spoiled the air over the wing.",
+   "events": {
+    "bent": {
+     "word": "bent"
+    },
+    "wind": {
+     "word": "wind"
+    },
+    "wall": {
+     "word": "wall"
+    },
+    "spoiled": {
+     "word": "spoiled"
+    },
+    "wing": {
+     "word": "wing"
+    }
+   },
+   "params": {
+    "component": "Sky",
+    "mode": "drag",
+    "place": "in front of the left wing looking back at the bent engine, air streaming past",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "wind",
+      "size": "medium"
+     },
+     {
+      "at": "spoiled",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bent",
+      "what": "the twisted engine, glowing red, side-on to the airflow"
+     },
+     {
+      "at": "wind",
+      "what": "white air streaks flow past the wing and pile up against the bent engine"
+     },
+     {
+      "at": "wall",
+      "what": "A WALL IN THE WIND types on and a red DRAG arrow pushes back from the engine"
+     },
+     {
+      "at": "spoiled",
+      "what": "the streaks over the wing behind it break into swirls"
+     },
+     {
+      "at": "wing",
+      "what": "the wing's green lift arrow shrinks, LIFT LOST types on"
+     }
+    ],
+    "things": [
+     "bent engine",
+     "air streaks",
+     "drag arrow",
+     "left wing",
+     "lift arrow",
+     "swirls"
+    ],
+    "shows": "air streaks run into the bent engine and pile up, a drag arrow pushes back from it, and the streaks over the wing behind it break into swirls as the lift arrow shrinks"
+   }
+  },
+  {
+   "id": "sink",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "The plane couldn't hold its height.",
+   "events": {
+    "plane": {
+     "word": "plane"
+    },
+    "hold": {
+     "word": "hold"
+    },
+    "height": {
+     "word": "height"
+    }
+   },
+   "params": {
+    "component": "Sky",
+    "mode": "sink",
+    "place": "behind and above the plane as it sinks toward the farms and pine woods of west Georgia",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "hold",
+      "size": "medium"
+     },
+     {
+      "at": "height",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "plane",
+      "what": "behind and above, the plane yawing toward its bent engine, smoke trailing, the altitude tape unwinding"
+     },
+     {
+      "at": "hold",
+      "what": "push in behind it, CAN'T HOLD HEIGHT types on"
+     },
+     {
+      "at": "height",
+      "what": "it sinks away below the camera toward the farms and pine woods of west Georgia"
+     }
+    ],
+    "things": [
+     "twin turboprop",
+     "smoky wake",
+     "altitude tape",
+     "fields",
+     "pine woods",
+     "road"
+    ]
+   }
+  },
+  {
+   "id": "crack",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Why did the blade break? Tiny corrosion pits inside its root had started a crack that grew with every flight.",
+   "events": {
+    "blade": {
+     "word": "blade"
+    },
+    "break": {
+     "word": "break"
+    },
+    "Tiny": {
+     "word": "Tiny"
+    },
+    "corrosion": {
+     "word": "corrosion"
+    },
+    "pits": {
+     "word": "pits"
+    },
+    "root": {
+     "word": "root"
+    },
+    "crack": {
+     "word": "crack"
+    },
+    "grew": {
+     "word": "grew"
+    },
+    "flight": {
+     "word": "flight"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Root",
+    "mode": "crack",
+    "place": "the investigator's desk: the recovered blade's root cut open on the table under a lamp",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "corrosion",
+      "size": "close"
+     },
+     {
+      "at": "flight",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "blade",
+      "what": "the blade drawn on the desk"
+     },
+     {
+      "at": "break",
+      "what": "a red break line across its root"
+     },
+     {
+      "at": "Tiny",
+      "what": "the root's cut-open section draws on below it"
+     },
+     {
+      "at": "corrosion",
+      "what": "tiny dark pits dot the bore wall, a magnifier ring circles them"
+     },
+     {
+      "at": "pits",
+      "what": "CORROSION PITS types on"
+     },
+     {
+      "at": "crack",
+      "what": "a thin red crack starts from the pits"
+     },
+     {
+      "at": "grew",
+      "what": "a flight tally ticks and the crack creeps a step each time"
+     },
+     {
+      "at": "flight",
+      "what": "the crack spreads across most of the root, FATIGUE CRACK types on"
+     }
+    ],
+    "things": [
+     "propeller blade drawing",
+     "blade root section",
+     "bore",
+     "corrosion pits",
+     "magnifier",
+     "fatigue crack",
+     "flight tally"
+    ],
+    "shows": "tiny pits on the bore wall start a thin crack, and each tick of the flight tally pushes the crack a step further across the root"
+   }
+  },
+  {
+   "id": "check",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "The maker's checks and repairs never saw those pits, so the cracked blade kept flying.",
+   "events": {
+    "maker": {
+     "word": "maker's"
+    },
+    "checks": {
+     "word": "checks"
+    },
+    "repairs": {
+     "word": "repairs"
+    },
+    "saw": {
+     "word": "saw"
+    },
+    "pits": {
+     "word": "pits"
+    },
+    "cracked": {
+     "word": "cracked"
+    },
+    "flying": {
+     "word": "flying"
+    }
+   },
+   "params": {
+    "component": "Root",
+    "mode": "check",
+    "place": "the maker's repair bench: the blade root under an inspection probe, the job card beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "saw",
+      "size": "close"
+     },
+     {
+      "at": "flying",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "maker",
+      "what": "the propeller maker's job card slides onto the desk"
+     },
+     {
+      "at": "checks",
+      "what": "a green inspection beam sweeps down the bore; CHECKED types on the card and its box ticks"
+     },
+     {
+      "at": "repairs",
+      "what": "a polishing pad buffs the bore; POLISHED types on the card"
+     },
+     {
+      "at": "saw",
+      "what": "push in: the beam slides right over the dark pits without lighting them"
+     },
+     {
+      "at": "pits",
+      "what": "the pits turn red, NOT FOUND stamps beside them"
+     },
+     {
+      "at": "cracked",
+      "what": "the hidden crack glows red under the polished surface"
+     },
+     {
+      "at": "flying",
+      "what": "BACK IN SERVICE stamps on the card"
+     }
+    ],
+    "things": [
+     "blade root section",
+     "bore",
+     "inspection beam",
+     "polishing pad",
+     "job card",
+     "pits",
+     "hidden crack"
+    ],
+    "shows": "the green beam sweeps down the bore and passes over the pits without lighting them, the card ticks CHECKED, and the cracked blade is stamped back in service"
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "The crew got it down in a field. Of {fact1} aboard, {fact2} died.",
+   "events": {
+    "crew": {
+     "word": "crew"
+    },
+    "field": {
+     "word": "field"
+    },
+    "Of": {
+     "word": "Of"
+    },
+    "aboard": {
+     "word": "aboard"
+    },
+    "died": {
+     "word": "died"
+    }
+   },
+   "params": {
+    "component": "Sky",
+    "mode": "field",
+    "place": "a hayfield near Carrollton, Georgia: the plane far off with smoke rising, fire engines and rescuers with lamps arriving",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "field",
+      "size": "medium"
+     },
+     {
+      "at": "died",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "crew",
+      "what": "the plane low over the trees, gear up, sinking toward the field"
+     },
+     {
+      "at": "field",
+      "what": "cut: the plane down in the far end of the field, smoke rising, fire engines' lights flashing"
+     },
+     {
+      "at": "Of",
+      "what": "rescuers with lamps hurry across the field"
+     },
+     {
+      "at": "aboard",
+      "what": "the rescue board shows the people aboard"
+     },
+     {
+      "at": "died",
+      "what": "the board's second row shows the toll"
+     }
+    ],
+    "things": [
+     "hayfield",
+     "plane far off",
+     "smoke",
+     "fire engines",
+     "rescuers with lamps",
+     "rescue board"
+    ],
+    "fig": {
+     "aboard": "{fact1}",
+     "died": "{fact2}"
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "All from one crack, in one propeller blade.",
+   "events": {
+    "All": {
+     "word": "All"
+    },
+    "crack": {
+     "word": "crack"
+    },
+    "propeller": {
+     "word": "propeller"
+    },
+    "blade": {
+     "word": "blade"
+    }
+   },
+   "params": {
+    "component": "Sky",
+    "mode": "loop",
+    "place": "beside the climbing turboprop over Georgia again, its propeller spinning whole",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "crack",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "All",
+      "what": "the plane climbing whole in the haze"
+     },
+     {
+      "at": "crack",
+      "what": "push to the left propeller, one blade's root turning amber"
+     },
+     {
+      "at": "blade",
+      "what": "the hook's first framing"
+     }
+    ],
+    "things": [
+     "twin turboprop",
+     "left propeller",
+     "amber blade root"
+    ]
+   }
+  }
+ ]
+}

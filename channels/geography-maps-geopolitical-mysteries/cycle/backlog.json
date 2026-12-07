@@ -2,10 +2,22 @@
   "note": "The weekly loop's first challengers, from the research (17 Nov 2026): what the research was unsure of, ranked, alternating first-second and look tests.",
   "candidates": [
     {
+      "id": "geo-figures-as-quantity",
+      "kind": "look",
+      "area": "motion",
+      "metric": "heldAfterHook",
+      "from": "owner note cmx5rkaje0001l509nlixw2sl (2026-12-02, on v-20261202-12)",
+      "test": "a figure is shown as the quantity it counts, filling the map while its number rolls up (193 countries as 193 pins dropping onto the world, 7,000 languages as a swarm of dots spreading over it, New Guinea cracking into its pieces one by one), instead of popping onto a sign or board beside the map",
+      "on": "Every figure after the hook is drawn as the thing it counts, appearing on the map as the number rolls up with countText on its spoken word (pins, dots, pieces, ships); a sign only labels it.",
+      "off": "Figures pop onto a Sign or board beside the map with a pulse on their spoken word (the champion).",
+      "why": "Owner, 2026-12-02: 'The showing numbers in the board animation is very poor/boring. try something else more engaging.' On v-20261202-12 both figure beats (Rule, Shatter) pop a number onto a Sign next to a still map.",
+      "status": "queued"
+    },
+    {
       "id": "geo-length-45",
       "kind": "first-second",
       "test": "45-55 s Shorts against the 60-80 s champion",
-      "why": "the niche's median is 65 s, but channel #1 learned shorter Shorts hold better; untested here",
+      "why": "the niche's median is 65 s, but channel #1 learned shorter Shorts hold better; untested here; research 2026-12-07: this fortnight's breakout what-ifs run 46-57 s (Geoberry, 8 Shorts at 360K-1.19M on 8.1K subs, median 50 s; market.json 4 Dec), while ours run 60-71 s; our own 70-74 s Shorts get 0.44x median views (n=3) against 1.08x at 60-64 s (n=25)",
       "from": "research 2026-11-17"
     },
     {
@@ -14,6 +26,20 @@
       "test": "satellite terrain maps (Natural Earth relief) instead of flat political maps",
       "why": "the biggest small-channel hit (Chile, 10.6M) and Map & Myth use it; the owner chose flat maps first",
       "from": "research 2026-11-17"
+    },
+    {
+      "id": "geo-second-line-promise",
+      "kind": "first-second",
+      "area": "script",
+      "metric": "stayed",
+      "from": "research 2026-11-30",
+      "test": "the second spoken line (beat 2, about 3 to 8 s) carries no figure: it promises what the map will show or makes the oddity stranger ('And Spain has far more neighbours than you think', 'It's not one piece, it's four'), and the first figure moves to beat 3 (8 s or later, still by about 10 s as the recipe says), against the champion's second line that lands a figure at 4 to 7 s",
+      "why": "Our 17 Shorts with drop points all lose the most viewers at 5-7 s, in beat 2 (16.3 points on average; 15-50 s is almost flat, and the loop end costs about 10). The 9 whose beat 2 spoke a figure lost 18.4 points there, the 8 without one 14.0 (Dinorwig's 'a cave {fact4} high' lost 32). In the 12 shot sheets of studied Shorts, only 1 shows a figure before 7 s; their second line is a 'promise' or 'context' line (Spain 47M: 'far more neighbours than expected'; Cyprus: 'divided into four'; Chile: its length against India's). This tests the words of beat 2; the auditor's geo-second-beat-close tests its camera, so run them in different cycles.",
+      "evidence": [
+        "channels/geography-maps-geopolitical-mysteries/metrics/analytics.json drops",
+        "channels/geography-maps-geopolitical-mysteries/study/sheets",
+        "https://youtube.com/shorts/f3DnZlduEoE"
+      ]
     },
     {
       "id": "geo-title-names-the-oddity",
@@ -90,7 +116,16 @@
       "metric": "heldAfterHook",
       "from": "reviewer 2026-11-24",
       "test": "the loop beat goes straight from the payoff back into the first line, with no 'X or Y: which should we map next? Tell me in the comments' question, against the champion's comment question before the loop",
-      "why": "Every Short with drop points loses viewers on the comment question in its last beat: 21.0% at 62.4 s (One passport), 13.2% + 5.7% (Sahara), 6.1% + 8.4% (English cities), 9.3% (Tristan), 9.1% (Hormuz), 7.9% (Greenland), 5.9% (Dinorwig). Some of that is the natural end, so it is a test, not a lesson: the reference Shorts loop without asking. Reviewer 27 Nov: two more, and the first over 15%: Antarctica 20.0% at 61.1 s on 'Netherlands or Florida: which new coastline surprised you more? Tell me below' (from 43% to 23% of viewers), Australia's fence 14.1% at 57.3 s on 'Sheep side or dingo side: which would you pick?'. Malacca (5.2%) and Russia (6.7%) lost least, both with end hold above 0.27."
+      "why": "Every Short with drop points loses viewers on the comment question in its last beat: 21.0% at 62.4 s (One passport), 13.2% + 5.7% (Sahara), 6.1% + 8.4% (English cities), 9.3% (Tristan), 9.1% (Hormuz), 7.9% (Greenland), 5.9% (Dinorwig). Some of that is the natural end, so it is a test, not a lesson: the reference Shorts loop without asking. Reviewer 27 Nov: two more, and the first over 15%: Antarctica 20.0% at 61.1 s on 'Netherlands or Florida: which new coastline surprised you more? Tell me below' (from 43% to 23% of viewers), Australia's fence 14.1% at 57.3 s on 'Sheep side or dingo side: which would you pick?'. Malacca (5.2%) and Russia (6.7%) lost least, both with end hold above 0.27. Reviewer 1 Dec: six more on the comment question: Mekong 14.0% at 64.0 s ('Upstream or downstream: which country would you rather be?'), Darién 12.5% at 63.0 s, Antarctic claims 10.7% at 60.2 s, Russia to Alaska 9.6% at 59.1 s, Mediterranean 9.0% at 57.6 s, Africa split 6.9% at 57.6 s. Reviewer 4 Dec: three more: Sahara hole 14.1% at 58.3 s ('Canal or dry hole: which would you choose? Tell me below'), Alaska and Russia joined 7.5% at 58.3 s, Alps 6.2% at 64.4 s."
+    },
+    {
+      "id": "geo-fewer-pictures",
+      "kind": "look",
+      "area": "pacing",
+      "metric": "heldAfterHook",
+      "from": "research 2026-12-02",
+      "test": "A 60-65 s Short has at most 11 beats (about 5.5-6.5 s a picture, as in the geography Shorts we studied), with the motion kept inside each beat (camera moments on spoken words, as now), against the champion's 12-14 beats. Behind a flag on half the Shorts; the director merges adjacent beats that stay in the same place.",
+      "why": "Our 22 Shorts with retention data: the 14 with 9-11 beats held 68.9% average viewed and 0.254 held after the hook; the 8 with 12-14 beats held 57.4% and 0.200 (stayed 0.585 vs 0.568). Moments a second don't separate them (dense 0.570 vs sparse 0.587 stayed), so it is cuts, not motion. The 8 geography shot sheets (study and research: Oklahoma, Cyprus, Spain and others) run 4.3-8.8 s a shot, median about 6.5 s. Lead, not proof: the 12+ group includes the two 70 s Shorts. It points the other way from study-secPerShot (3.2 s, from a 3D tech Short), so test this one first for this channel."
     },
     {
       "id": "geo-cover-names-the-place",
@@ -100,6 +135,15 @@
       "from": "research 2026-11-26",
       "test": "On a scene-layout cover (script.thumbnail, layout 'scene'), when the big words don't name the place (5 of our last 8 covers: 'Why is it Danish?', 'Who lives here?', 'How did it grow?', 'What is it stopping?', 'Why the hole?'), draw thumbnail.tag (already filled in every script: 'Australia', 'Lesotho', 'Russia') as a large label under the words. Today Thumbnail.tsx draws tag only inside the figure card, so a scene cover without a figure shows no name (the Dingo Fence and Africa covers have none). Behind a flag on half the Shorts.",
       "why": "More taps from search and the channel page (about 4% of our views); no effect on the feed."
+    },
+    {
+      "id": "geo-one-place",
+      "kind": "look",
+      "area": "template",
+      "metric": "heldAfterHook",
+      "from": "reviewer 2026-12-04",
+      "test": "the whole Short stays on the hook's one place (every beat on the same region, the camera moving within it), against the champion's habit of touring other places after the second beat",
+      "why": "Of this week's six Shorts, the two that toured other places held least after the hook: Alaska and Russia joined 12.5% (Bering Strait, then the North Sea, the Persian Gulf, Java, Gibraltar, the whole world by 40 s) and the Alps 13.9% (Rhine, Munich, Hannibal), against the channel's 23.4% median; the three that never left their place held 30.6-41.4% (Iceland's island 30.6%, Sahara hole 35.3%, Italy's seven states 41.4%). Iquitos (12.4%) stayed in Peru but left the city twice. No single drop isolates it, so it is a test, not a lesson."
     }
   ],
   "running": "geo-claim-hook",

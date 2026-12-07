@@ -1,0 +1,201 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-11-29T17:19:18.362755+00:00",
+    "finishedAt": "2026-11-29T17:19:18.362755+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T17:24:00.823889+00:00",
+    "finishedAt": "2026-11-29T17:26:46.258808+00:00",
+    "notes": [
+      "fingerprint: 54e98d9a5cfc8e56.241731ed478447d6",
+      "42 s, ocean/undertow (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the turn starts at 50% of the video; between 50% and 85%",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video AKCt2aJhgsI is one: {\"id\": \"AKCt2aJhgsI\", \"views\": 1100000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T17:27:29.901509+00:00",
+    "finishedAt": "2026-11-29T17:29:59.528577+00:00",
+    "notes": [
+      "fingerprint: 54e98d9a5cfc8e56.19c5e19400066306",
+      "42 s, ocean/undertow (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the turn starts at 50% of the video; between 50% and 85%",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video AKCt2aJhgsI is one: {\"id\": \"AKCt2aJhgsI\", \"views\": 1100000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-11-29T17:31:02.868813+00:00",
+    "finishedAt": "2026-11-29T17:31:02.868813+00:00",
+    "notes": [
+      "[script] 8.2s (water beat, 'and the sea poured onto its car deck'): cuts to a dry car deck of blocky box cars with no water, no sea and no bow doors in frame. The picture doesn't match the line, and the 3-8 s beat leaves the ferry for a cutaway (lessons 0 and 5). Stay on the open bow and show water pouring over the sill onto the deck, as the beat's own moments say.",
+      "[script] 10.0s and 12.7s (bosun beat): the sleeping assistant bosun's head is a two-tone ball with no eyes, nose or mouth (check 14). At 12.7s the duty tag is cut off at the left edge and reads 'OORS'. Frame the tag whole and give the head a real face (director.md rule 14).",
+      "[script] 16.1s (officer beat): the officer is small and his head is a plain ball with a cap and no readable face (check 14). Move to a closer shot with a proper face.",
+      "[script] 19.9s and 20.0s (bridge beat, 'no light on the bridge to tell him'): only window panes and blank coloured slabs. There is no captain, no console and no BOW DOORS? empty slot, so with the sound off you can't tell this is a bridge or what is missing (checks D and 14: blank slabs in the first 20 s). Show the captain at a lit console with the empty, blinking BOW DOORS slot big in frame.",
+      "[script] 24.7s (deck beat, 'so the water ran to one side'): the cut-away diagram shows the hull upright, with no water sliding to the low side and the hull not leaning. params.shows (water slides, hull pulls over, gauge climbs) isn't visible on the word (director rule 13)."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-11-29T17:31:32.872140+00:00",
+    "finishedAt": "2026-11-29T17:31:32.872140+00:00",
+    "notes": [
+      "loop beat: 'Each one thought someone else had it.' is not what the sources say of all three: the assistant bosun (Stanley) was asleep in his cabin and thought nothing (Sheen; Wikipedia summary of the inquiry); only the chief officer (expected Stanley to come and close them) and the master (assumed they were closed, no indicator) assumed someone else had it. Reword, e.g. 'One slept. Two assumed. And so,'",
+      "officer beat: 'The officer meant to check thought they were shut.' overstates the record: the inquiry found Chief Officer Sabel left G deck with the doors still open, expecting the assistant bosun to arrive and close them (his claim that he saw him approaching was not accepted). Say e.g. 'The officer meant to check left, sure someone would shut them.' (the picture's tick box filling SHUT can stay as his assumption)",
+      "facts OK: 1987 (6 Mar 1987) confirmed on the MAIB gov.uk page (P&I Club url returns 404; also confirmed by search: Wikipedia, Yahoo News/KentOnline); 193 lives lost confirmed on the MAIB page title (the report itself counted 188 confirmed at the time; 193 is the accepted final toll). Bridge indicator lights after the disaster, undivided vehicle deck/free surface, master with no indicator, bosun asleep: all confirmed. Disclaimer ends description; 3D shots carry the reconstruction tag. verify items (people aboard, minutes, speed, human chain) not used by this script."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-11-29T17:32:10.756167+00:00",
+    "finishedAt": "2026-11-29T17:32:10.756167+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T17:34:09.848084+00:00",
+    "finishedAt": "2026-11-29T17:36:44.752803+00:00",
+    "notes": [
+      "fingerprint: 67d53f5f769d9ab6.82a0632bf7fe22fc",
+      "43 s, ocean/undertow (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video AKCt2aJhgsI is one: {\"id\": \"AKCt2aJhgsI\", \"views\": 1100000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T17:38:41.245690+00:00",
+    "finishedAt": "2026-11-29T17:41:04.228653+00:00",
+    "notes": [
+      "fingerprint: 67d53f5f769d9ab6.6422d13cb5045f35",
+      "43 s, ocean/undertow (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video AKCt2aJhgsI is one: {\"id\": \"AKCt2aJhgsI\", \"views\": 1100000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-11-29T17:41:53.676456+00:00",
+    "finishedAt": "2026-11-29T17:41:53.676456+00:00",
+    "notes": [
+      "Re-review after fixes: officer line now matches the inquiry (Sabel left G deck expecting the doors to be shut; plate SHUT shown as his assumption); loop 'One slept. Two assumed.' matches Stanley asleep, Sabel and Lewry assuming; alarm clock removed from bosun beat. Facts 1987 (MAIB page + search; P&I url 404) and 193 (MAIB page title) confirmed; indicator lights, undivided deck, no bridge indicator confirmed; disclaimer and reconstruction tags present."
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-11-29T17:42:17.288247+00:00",
+    "finishedAt": "2026-11-29T17:42:17.288247+00:00",
+    "notes": [
+      "[script] 12.7s (bosun beat, probe f00380, 'was to close them'): the DOORS duty plate is still cut off at the left edge and reads 'OORS', and the yellow notice above it is cut too. Frame the plate whole (move the camera or the plate) before the push-in. The sleeper's new face (10.0s, 13.2s) is fine.",
+      "[script] 19.9-20.7s (bridge beat, f00600/f00620/f00621): the captain stands at the far left edge, seen from behind with his body under the caption band, so the line's subject isn't clear (check D). The BOW DOORS: NO LAMP plate is translucent: a window post runs through 'DOORS' and an orange console lamp sits behind 'NO', so it reads cluttered (check 1). The empty slot's red ring isn't visible in any still. Put the captain whole above the captions, turned toward the console, and give the label a solid plate next to a visible empty slot."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T17:43:35.164278+00:00",
+    "finishedAt": "2026-11-29T17:45:57.819785+00:00",
+    "notes": [
+      "fingerprint: 67d53f5f769d9ab6.e4968fbac2a0929a",
+      "43 s, ocean/undertow (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video AKCt2aJhgsI is one: {\"id\": \"AKCt2aJhgsI\", \"views\": 1100000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T17:48:12.868448+00:00",
+    "finishedAt": "2026-11-29T17:50:32.778458+00:00",
+    "notes": [
+      "fingerprint: 67d53f5f769d9ab6.b7773a43df4ec57b",
+      "43 s, ocean/undertow (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video AKCt2aJhgsI is one: {\"id\": \"AKCt2aJhgsI\", \"views\": 1100000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T17:51:37.084926+00:00",
+    "finishedAt": "2026-11-29T17:53:52.858145+00:00",
+    "notes": [
+      "fingerprint: 67d53f5f769d9ab6.76576c522531ed22",
+      "43 s, ocean/undertow (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video AKCt2aJhgsI is one: {\"id\": \"AKCt2aJhgsI\", \"views\": 1100000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T17:55:03.967218+00:00",
+    "finishedAt": "2026-11-29T17:57:25.347234+00:00",
+    "notes": [
+      "fingerprint: 67d53f5f769d9ab6.99af2ed6146bd9e8",
+      "43 s, ocean/undertow (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video AKCt2aJhgsI is one: {\"id\": \"AKCt2aJhgsI\", \"views\": 1100000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-11-29T17:57:42.431638+00:00",
+    "finishedAt": "2026-11-29T17:57:42.431638+00:00",
+    "notes": [
+      "Round 3: bow stays in frame as the sea pours in; bosun and officer have faces and nothing is cut at any edge (12.0-12.7s); bridge shows the captain whole above the captions at a lit console, with the red empty slot and a solid BOW DOORS: NO LAMP plate (19.9-20.7s); deck water slides and the hull lists; 193 payoff, loop, disclaimer OK; layout/craft empty, audio -1.0/-18.2 dB, 43 s.",
+      "fingerprint: 67d53f5f769d9ab6.99af2ed6146bd9e8"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-11-29T17:57:54.938070+00:00",
+    "finishedAt": "2026-11-29T18:44:56.426741+00:00",
+    "notes": [
+      "43 s, ocean/undertow, peak -1.0 dB, mean -18.2 dB",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video AKCt2aJhgsI is one: {\"id\": \"AKCt2aJhgsI\", \"views\": 1100000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-11-29T18:45:15.586854+00:00",
+    "finishedAt": "2026-11-29T18:45:15.586854+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

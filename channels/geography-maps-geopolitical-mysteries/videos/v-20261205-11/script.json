@@ -1,0 +1,1002 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 52817,
+  "story": "why_shaped",
+  "shape": "the-green-line",
+  "currency": "USD",
+  "style": {
+    "palette": "ember",
+    "genre": "explorer",
+    "key": "F",
+    "bpm": 78,
+    "look": {
+      "stage": "field",
+      "header": "ribbon",
+      "holder": "receipt",
+      "entrance": "stamp"
+    }
+  },
+  "arms": {
+    "length": "60-80",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "27"
+  },
+  "hook_style": "secret",
+  "cta": "Desert or delta: where would you live? Comment",
+  "feed_id": "2026-12-04-egypt-lives-on-one-river",
+  "facts": [
+    {
+      "label": "Share of Egypt's population living along the Nile Valley and Delta",
+      "value": 95,
+      "unit": "percent",
+      "as_of": "2024-12-31",
+      "source": "German Federal Ministry",
+      "url": "https://www.bmz.de/en/countries/egypt/social-situation-51244",
+      "latest": true,
+      "checked": "2026-12-04"
+    },
+    {
+      "label": "Share of Egypt's land surface they live on",
+      "value": 4,
+      "unit": "percent",
+      "as_of": "2024-12-31",
+      "source": "German Federal Ministry",
+      "url": "https://www.bmz.de/en/countries/egypt/social-situation-51244",
+      "latest": true,
+      "checked": "2026-12-04"
+    },
+    {
+      "label": "Egypt's population",
+      "value": 116,
+      "unit": "count_million",
+      "as_of": "2024-12-31",
+      "source": "German Federal Ministry",
+      "url": "https://www.bmz.de/en/countries/egypt/social-situation-51244",
+      "latest": true,
+      "checked": "2026-12-04"
+    }
+  ],
+  "maths": [],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "payoff",
+    "sec": 4.5,
+    "words": "All desert, yet *packed*",
+    "tag": "Egypt",
+    "angle": "claim",
+    "figure": "{fact2}",
+    "who": "narrator",
+    "references": [
+      {
+        "id": "dllSbD_-SvI",
+        "views": 1200000,
+        "what": "the demand Short: Egypt's map with the Nile valley and delta highlighted in green against the desert"
+      }
+    ],
+    "pattern": "Egypt's outline with the green Nile ribbon lit against the sand; ours shows the ribbon left glowing after the desert is painted out, with its signs"
+  },
+  "narrator": "bf_isabella",
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "directed",
+      "role": "hook",
+      "speaker": "narrator",
+      "say": "Egypt is almost all desert, yet it's packed with people.",
+      "events": {
+        "egypt": {
+          "word": "Egypt"
+        },
+        "desert": {
+          "word": "desert"
+        },
+        "packed": {
+          "word": "packed"
+        },
+        "people": {
+          "word": "people"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Hook",
+        "place": "on the map: Egypt from above, all sand dunes, a thin green strip down the middle swarming with tiny people",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "packed",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "egypt",
+            "what": "Egypt's border traces in light and its flag is planted on the dunes"
+          },
+          {
+            "at": "desert",
+            "what": "dunes ripple across the sand and DESERT writes on"
+          },
+          {
+            "at": "packed",
+            "what": "tiny people swarm along the green strip"
+          },
+          {
+            "at": "people",
+            "what": "the camera pushes in on the packed strip"
+          }
+        ],
+        "things": [
+          "egypt map",
+          "sand dunes",
+          "green strip",
+          "crowds of tiny people",
+          "egypt flag"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "pin",
+          "at": "packed"
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "scene": "directed",
+      "role": "promise",
+      "speaker": "narrator",
+      "say": "It's home to {fact3} people, but out on these dunes, there's almost no one at all.",
+      "events": {
+        "home": {
+          "word": "home"
+        },
+        "people": {
+          "word": "people"
+        },
+        "dunes": {
+          "word": "dunes"
+        },
+        "almost": {
+          "word": "almost"
+        },
+        "all": {
+          "word": "all"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "People",
+        "place": "on the map: the same Egypt, pushed in on the Western Desert beside the green strip, a people counter sign on the sand",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "dunes",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "home",
+            "what": "a sign drops onto the green strip and its counter rolls up to the people figure"
+          },
+          {
+            "at": "people",
+            "what": "more tiny figures stream onto the green"
+          },
+          {
+            "at": "dunes",
+            "what": "the camera slides west onto empty dunes"
+          },
+          {
+            "at": "almost",
+            "what": "one lone tent stands on the sand"
+          },
+          {
+            "at": "all",
+            "what": "a dry wind blows sand across the empty dunes"
+          }
+        ],
+        "things": [
+          "people counter sign",
+          "tiny people",
+          "empty dunes",
+          "lone tent"
+        ],
+        "fig": {
+          "pop": "{fact3}"
+        },
+        "studied": "animated-country-counter"
+      },
+      "sfx": [
+        {
+          "kind": "thud",
+          "at": "home"
+        }
+      ]
+    },
+    {
+      "id": "rain",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Out here it almost never rains, so nothing grows and no one can farm. So where is everyone?",
+      "events": {
+        "out": {
+          "word": "Out"
+        },
+        "rains": {
+          "word": "rains"
+        },
+        "grows": {
+          "word": "grows"
+        },
+        "farm": {
+          "word": "farm"
+        },
+        "everyone": {
+          "word": "everyone"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Rain",
+        "place": "on the map: the Western Desert close up, a dry cloud drifting over and a blazing sun",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "farm",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "out",
+            "what": "the blazing sun rises over the dunes"
+          },
+          {
+            "at": "rains",
+            "what": "a cloud drifts over and dries up with no rain falling"
+          },
+          {
+            "at": "grows",
+            "what": "a green sprout pokes up and withers brown"
+          },
+          {
+            "at": "farm",
+            "what": "an abandoned plough sinks into the sand and a red cross stamps over it"
+          },
+          {
+            "at": "everyone",
+            "what": "a question mark pin drops on the empty sand"
+          }
+        ],
+        "things": [
+          "sun",
+          "dry cloud",
+          "withering sprout",
+          "plough in the sand"
+        ]
+      }
+    },
+    {
+      "id": "nile",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Then comes the Nile, flowing north out of Sudan, straight through the sand.",
+      "events": {
+        "nile": {
+          "word": "Nile"
+        },
+        "flowing": {
+          "word": "flowing"
+        },
+        "north": {
+          "word": "north"
+        },
+        "sudan": {
+          "word": "Sudan"
+        },
+        "sand": {
+          "word": "sand"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Nile",
+        "place": "on the map: all of Egypt and northern Sudan, the Nile drawing itself in from the south",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "sand",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "nile",
+            "what": "the blue river draws itself up the map and NILE writes beside it"
+          },
+          {
+            "at": "flowing",
+            "what": "ripples run along the river"
+          },
+          {
+            "at": "north",
+            "what": "an arrow flows north along it"
+          },
+          {
+            "at": "sudan",
+            "what": "Sudan's border traces with its flag at the bottom"
+          },
+          {
+            "at": "sand",
+            "what": "green banks spread along both sides of the river through the sand"
+          }
+        ],
+        "things": [
+          "nile river",
+          "north arrow",
+          "sudan flag",
+          "green banks"
+        ]
+      }
+    },
+    {
+      "id": "strip",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "From Aswan, past Luxor, to Cairo, it paints one green strip, with sand on both sides.",
+      "events": {
+        "aswan": {
+          "word": "Aswan"
+        },
+        "luxor": {
+          "word": "Luxor"
+        },
+        "cairo": {
+          "word": "Cairo"
+        },
+        "paints": {
+          "word": "paints"
+        },
+        "strip": {
+          "word": "strip"
+        },
+        "both": {
+          "word": "both"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Strip",
+        "place": "on the map: down on the river valley, a felucca sailing north from Aswan to Luxor to Cairo",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "luxor",
+            "size": "close"
+          },
+          {
+            "at": "paints",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "aswan",
+            "what": "a pin drops at Aswan and a felucca sets sail"
+          },
+          {
+            "at": "luxor",
+            "what": "the camera follows the boat to Luxor and its pin drops"
+          },
+          {
+            "at": "cairo",
+            "what": "the boat reaches Cairo and its pin drops"
+          },
+          {
+            "at": "paints",
+            "what": "a green brush paints the valley behind the boat"
+          },
+          {
+            "at": "strip",
+            "what": "the green strip glows along its length"
+          },
+          {
+            "at": "both",
+            "what": "the sand on both sides flashes"
+          }
+        ],
+        "things": [
+          "felucca",
+          "aswan pin",
+          "luxor pin",
+          "cairo pin",
+          "green valley"
+        ]
+      }
+    },
+    {
+      "id": "delta",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "At Cairo, it fans out into the delta, a green triangle of fields meeting the Mediterranean.",
+      "events": {
+        "fans": {
+          "word": "fans"
+        },
+        "delta": {
+          "word": "delta"
+        },
+        "triangle": {
+          "word": "triangle"
+        },
+        "fields": {
+          "word": "fields"
+        },
+        "mediterranean": {
+          "word": "Mediterranean"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Delta",
+        "place": "on the map: the Nile Delta from Cairo to the coast, river branches fanning out",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "mediterranean",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "fans",
+            "what": "the river splits into branches that fan out north"
+          },
+          {
+            "at": "delta",
+            "what": "DELTA writes on the fan"
+          },
+          {
+            "at": "triangle",
+            "what": "a bright triangle outline draws round it"
+          },
+          {
+            "at": "fields",
+            "what": "patchwork fields pop up across the triangle"
+          },
+          {
+            "at": "mediterranean",
+            "what": "waves lap the delta's coast and MEDITERRANEAN writes on the sea"
+          }
+        ],
+        "things": [
+          "river branches",
+          "delta triangle",
+          "patchwork fields",
+          "mediterranean waves"
+        ]
+      }
+    },
+    {
+      "id": "cities",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "That's where the people are: Cairo, Alexandria, and farm towns along both banks.",
+      "events": {
+        "people": {
+          "word": "people"
+        },
+        "cairo": {
+          "word": "Cairo"
+        },
+        "alexandria": {
+          "word": "Alexandria"
+        },
+        "farm": {
+          "word": "farm"
+        },
+        "towns": {
+          "word": "towns"
+        },
+        "banks": {
+          "word": "banks"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Cities",
+        "place": "on the map: the delta and the valley close up, cities and towns rising on the green",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "farm",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "people",
+            "what": "crowds of tiny people pour onto the green"
+          },
+          {
+            "at": "cairo",
+            "what": "Cairo's towers rise at the delta's tip"
+          },
+          {
+            "at": "alexandria",
+            "what": "Alexandria rises on the coast"
+          },
+          {
+            "at": "farm",
+            "what": "small farm towns pop up along the river"
+          },
+          {
+            "at": "towns",
+            "what": "more towns pop up in a line south"
+          },
+          {
+            "at": "banks",
+            "what": "both banks light up with houses"
+          }
+        ],
+        "things": [
+          "cairo towers",
+          "alexandria",
+          "farm towns",
+          "tiny people"
+        ]
+      }
+    },
+    {
+      "id": "giza",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "How sharp is that edge? Even the pyramids of Giza stand right where the green ends and the sand begins.",
+      "events": {
+        "sharp": {
+          "word": "sharp"
+        },
+        "pyramids": {
+          "word": "pyramids"
+        },
+        "giza": {
+          "word": "Giza"
+        },
+        "green": {
+          "word": "green"
+        },
+        "ends": {
+          "word": "ends"
+        },
+        "sand": {
+          "word": "sand"
+        },
+        "begins": {
+          "word": "begins"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Giza",
+        "place": "on the map: the west edge of the valley at Giza, the three pyramids on the desert's lip",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "ends",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "sharp",
+            "what": "the camera glides along the line where green meets sand"
+          },
+          {
+            "at": "pyramids",
+            "what": "three pyramids rise out of the sand"
+          },
+          {
+            "at": "giza",
+            "what": "GIZA writes beside them"
+          },
+          {
+            "at": "green",
+            "what": "the green fields beside them glow"
+          },
+          {
+            "at": "ends",
+            "what": "a bright line draws along the edge where the green stops"
+          },
+          {
+            "at": "sand",
+            "what": "the sand beyond the line flashes"
+          },
+          {
+            "at": "begins",
+            "what": "a camel walks off into the desert"
+          }
+        ],
+        "things": [
+          "three pyramids",
+          "giza label",
+          "edge line",
+          "camel"
+        ]
+      }
+    },
+    {
+      "id": "capital",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Now Egypt is building a whole new capital out in the desert, east of Cairo, to take the pressure off.",
+      "events": {
+        "building": {
+          "word": "building"
+        },
+        "new": {
+          "word": "new"
+        },
+        "capital": {
+          "word": "capital"
+        },
+        "desert": {
+          "word": "desert"
+        },
+        "east": {
+          "word": "east"
+        },
+        "pressure": {
+          "word": "pressure"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Capital",
+        "place": "on the map: the desert east of Cairo, a new city going up on bare sand",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "capital",
+            "size": "close"
+          },
+          {
+            "at": "pressure",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "building",
+            "what": "cranes swing up on the bare sand"
+          },
+          {
+            "at": "new",
+            "what": "towers grow out of the desert"
+          },
+          {
+            "at": "capital",
+            "what": "NEW CAPITAL writes over the new city"
+          },
+          {
+            "at": "desert",
+            "what": "dust blows across the sand around it"
+          },
+          {
+            "at": "east",
+            "what": "an arrow flows from Cairo east to the new city"
+          },
+          {
+            "at": "pressure",
+            "what": "tiny people stream along the arrow"
+          }
+        ],
+        "things": [
+          "cranes",
+          "new towers",
+          "new capital label",
+          "arrow from cairo"
+        ]
+      }
+    },
+    {
+      "id": "turn",
+      "scene": "directed",
+      "role": "turn",
+      "speaker": "narrator",
+      "say": "So paint out every part of Egypt where almost no one lives.",
+      "events": {
+        "paint": {
+          "word": "paint"
+        },
+        "every": {
+          "word": "every"
+        },
+        "egypt": {
+          "word": "Egypt"
+        },
+        "lives": {
+          "word": "lives"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Turn",
+        "place": "on the map: all of Egypt again, a giant paint roller sweeping over the empty desert",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "lives",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "paint",
+            "what": "a giant roller sweeps across the western desert painting it dark"
+          },
+          {
+            "at": "every",
+            "what": "it sweeps the eastern desert too"
+          },
+          {
+            "at": "egypt",
+            "what": "Egypt's border flashes"
+          },
+          {
+            "at": "lives",
+            "what": "only the green ribbon and the triangle are left glowing"
+          }
+        ],
+        "things": [
+          "paint roller",
+          "darkened desert",
+          "green ribbon"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "scribble",
+          "at": "paint"
+        }
+      ]
+    },
+    {
+      "id": "payoff",
+      "scene": "directed",
+      "role": "payoff",
+      "speaker": "narrator",
+      "say": "What's left is one green line and a triangle: just {fact2} of the land, home to {fact1} of Egyptians.",
+      "events": {
+        "left": {
+          "word": "left"
+        },
+        "line": {
+          "word": "line"
+        },
+        "triangle": {
+          "word": "triangle"
+        },
+        "land": {
+          "word": "land"
+        },
+        "home": {
+          "word": "home"
+        },
+        "egyptians": {
+          "word": "Egyptians"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Payoff",
+        "place": "on the map: Egypt with only the Nile ribbon and the delta lit, two signs planted on them",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "land",
+            "size": "medium"
+          },
+          {
+            "at": "egyptians",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "left",
+            "what": "the ribbon glows"
+          },
+          {
+            "at": "line",
+            "what": "the line pulses from Aswan to Cairo"
+          },
+          {
+            "at": "triangle",
+            "what": "the delta triangle pulses"
+          },
+          {
+            "at": "land",
+            "what": "a LAND sign stamps onto the ribbon with its share"
+          },
+          {
+            "at": "home",
+            "what": "a PEOPLE sign drops beside it"
+          },
+          {
+            "at": "egyptians",
+            "what": "crowds swarm along the ribbon as the people share pulses"
+          }
+        ],
+        "things": [
+          "green ribbon",
+          "delta",
+          "land sign",
+          "people sign",
+          "crowds"
+        ],
+        "fig": {
+          "land": "{fact2}",
+          "share": "{fact1}"
+        }
+      },
+      "sfx": [
+        {
+          "kind": "thud",
+          "at": "land"
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "scene": "directed",
+      "role": "loop",
+      "speaker": "narrator",
+      "say": "Desert or delta: where would you live? Past that green line, it's empty sand as far as you can see.",
+      "events": {
+        "desert": {
+          "word": "Desert"
+        },
+        "delta": {
+          "word": "delta"
+        },
+        "where": {
+          "word": "where"
+        },
+        "live": {
+          "word": "live"
+        },
+        "past": {
+          "word": "Past"
+        },
+        "green": {
+          "word": "green"
+        },
+        "empty": {
+          "word": "empty"
+        },
+        "sand": {
+          "word": "sand"
+        },
+        "far": {
+          "word": "far"
+        },
+        "see": {
+          "word": "see"
+        }
+      },
+      "transition": "match",
+      "params": {
+        "component": "Loop",
+        "place": "on the map: pulling back over Egypt from the delta to the whole desert",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "past",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "desert",
+            "what": "the desert lights up on one side"
+          },
+          {
+            "at": "delta",
+            "what": "the delta lights up on the other"
+          },
+          {
+            "at": "where",
+            "what": "a question mark ball drops between them"
+          },
+          {
+            "at": "live",
+            "what": "the question mark bounces between them"
+          },
+          {
+            "at": "past",
+            "what": "the camera pulls back over the whole country"
+          },
+          {
+            "at": "green",
+            "what": "the green line glows"
+          },
+          {
+            "at": "empty",
+            "what": "the dark paint lifts and the sand rolls out as dunes"
+          },
+          {
+            "at": "sand",
+            "what": "the dunes ripple"
+          },
+          {
+            "at": "far",
+            "what": "DESERT punches as the view widens"
+          },
+          {
+            "at": "see",
+            "what": "the view settles on the hook's map of Egypt"
+          }
+        ],
+        "things": [
+          "desert",
+          "delta",
+          "question pin",
+          "dunes"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "chime",
+          "at": "live"
+        }
+      ]
+    }
+  ]
+}

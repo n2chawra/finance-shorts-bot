@@ -1,0 +1,1250 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 61483,
+ "story": "why_shaped",
+ "shape": "the-assembly",
+ "currency": "USD",
+ "style": {
+  "palette": "ember",
+  "genre": "explorer",
+  "key": "E",
+  "bpm": 78,
+  "look": {
+   "stage": "studio",
+   "header": "sticky",
+   "holder": "sign",
+   "entrance": "stamp"
+  }
+ },
+ "arms": {
+  "length": "60-80",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "Garibaldi or the king: who really made Italy? Comment",
+ "feed_id": "2026-11-25-italy-seven-pieces-one-country",
+ "facts": [
+  {
+   "label": "Year the Kingdom of Italy was proclaimed",
+   "value": 1861,
+   "unit": "year",
+   "as_of": "1861-03-17",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unification_of_Italy",
+   "fixed": true
+  },
+  {
+   "label": "States left on the peninsula by early 1860",
+   "value": 5,
+   "unit": "count",
+   "as_of": "1860-03-31",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unification_of_Italy",
+   "fixed": true
+  },
+  {
+   "label": "Year Rome was captured",
+   "value": 1870,
+   "unit": "year",
+   "as_of": "1870-12-31",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unification_of_Italy",
+   "fixed": true
+  },
+  {
+   "label": "Year Rome was made capital of Italy",
+   "value": 1871,
+   "unit": "year",
+   "as_of": "1871-12-31",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unification_of_Italy",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "pieces",
+  "sec": 4.6,
+  "words": "Italy was *seven*",
+  "tag": "Italy",
+  "angle": "claim",
+  "figure": "{fact2}",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "nxDPo6F6vx0",
+    "views": 232358,
+    "what": "the plan's demand video: the boot of Italy cut into coloured old states on a map, with a few words"
+   }
+  ],
+  "pattern": "the familiar boot shape cut into bright coloured pieces with big words; ours lights the seven old states in our vintage map look"
+ },
+ "narrator": "bm_george",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Why was Italy, the boot of Europe, once seven separate countries?",
+   "events": {
+    "italy": {
+     "word": "Italy"
+    },
+    "boot": {
+     "word": "boot"
+    },
+    "europe": {
+     "word": "Europe"
+    },
+    "seven": {
+     "word": "seven"
+    },
+    "separate": {
+     "word": "separate"
+    },
+    "countries": {
+     "word": "countries"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "on the map: the whole boot of Italy in its flag, cracking into its seven old states",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "seven",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "italy",
+      "what": "the boot's border traces round, Italy's flag inside it"
+     },
+     {
+      "at": "boot",
+      "what": "ITALY writes across the boot"
+     },
+     {
+      "at": "europe",
+      "what": "the neighbours of Europe fade in around it"
+     },
+     {
+      "at": "seven",
+      "what": "the boot cracks along seven old borders"
+     },
+     {
+      "at": "separate",
+      "what": "the seven pieces drift apart on the sea"
+     },
+     {
+      "at": "countries",
+      "what": "each piece takes its own colour"
+     }
+    ],
+    "things": [
+     "boot of italy",
+     "italian flag",
+     "seven pieces",
+     "cracks"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "seven"
+    }
+   ]
+  },
+  {
+   "id": "promise",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "Austria ruled the north, right down to the river Po.",
+   "events": {
+    "austria": {
+     "word": "Austria"
+    },
+    "north": {
+     "word": "north"
+    },
+    "river": {
+     "word": "river"
+    },
+    "po": {
+     "word": "Po"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Promise",
+    "place": "on the map: Austria's north of Italy, down to the river Po",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "north",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "austria",
+      "what": "Austria's flag fills Lombardy and Venice as its border traces"
+     },
+     {
+      "at": "north",
+      "what": "an Austrian soldier in a white coat stands guard"
+     },
+     {
+      "at": "river",
+      "what": "the river Po draws itself across the plain"
+     },
+     {
+      "at": "po",
+      "what": "PO writes on along the river"
+     }
+    ],
+    "things": [
+     "austrian flag",
+     "austrian soldier",
+     "river po"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "austria"
+    }
+   ]
+  },
+  {
+   "id": "pope",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "The Pope ruled the middle, from Bologna down to Rome.",
+   "events": {
+    "pope": {
+     "word": "Pope"
+    },
+    "middle": {
+     "word": "middle"
+    },
+    "bologna": {
+     "word": "Bologna"
+    },
+    "rome": {
+     "word": "Rome"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Pope",
+    "place": "on the map: the Pope's lands across the middle of the boot",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "middle",
+      "size": "wide"
+     },
+     {
+      "at": "rome",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pope",
+      "what": "the Pope's crossed keys drop onto the middle of the boot"
+     },
+     {
+      "at": "middle",
+      "what": "the Pope's lands light gold across the middle"
+     },
+     {
+      "at": "bologna",
+      "what": "a pin drops on Bologna and its name writes on"
+     },
+     {
+      "at": "rome",
+      "what": "a pin drops on Rome and its name writes on"
+     }
+    ],
+    "things": [
+     "papal keys",
+     "papal lands",
+     "bologna pin",
+     "rome pin"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "pin-high",
+     "at": "bologna"
+    }
+   ]
+  },
+  {
+   "id": "pieces",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "The rest were Piedmont with Sardinia, Parma, Modena, Tuscany, and the Two Sicilies down south.",
+   "events": {
+    "piedmont": {
+     "word": "Piedmont"
+    },
+    "sardinia": {
+     "word": "Sardinia"
+    },
+    "parma": {
+     "word": "Parma"
+    },
+    "modena": {
+     "word": "Modena"
+    },
+    "tuscany": {
+     "word": "Tuscany"
+    },
+    "sicilies": {
+     "word": "Sicilies"
+    },
+    "south": {
+     "word": "south"
+    },
+    "rest": {
+     "word": "rest"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Pieces",
+    "place": "on the map: the boot from the Alps to Sicily, each small state lit on its name",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "piedmont",
+      "size": "medium"
+     },
+     {
+      "at": "tuscany",
+      "size": "medium"
+     },
+     {
+      "at": "sicilies",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rest",
+      "what": "small crowns pop over the pieces"
+     },
+     {
+      "at": "piedmont",
+      "what": "Piedmont lights blue in the north-west and its name writes on"
+     },
+     {
+      "at": "sardinia",
+      "what": "the island of Sardinia lights the same blue"
+     },
+     {
+      "at": "parma",
+      "what": "Parma lifts in purple"
+     },
+     {
+      "at": "modena",
+      "what": "Modena lifts in green"
+     },
+     {
+      "at": "tuscany",
+      "what": "Tuscany lifts in orange"
+     },
+     {
+      "at": "sicilies",
+      "what": "the whole south and Sicily light red"
+     },
+     {
+      "at": "south",
+      "what": "the camera settles wide on the whole boot, every state named"
+     }
+    ],
+    "things": [
+     "crowns",
+     "piedmont",
+     "sardinia",
+     "parma",
+     "modena",
+     "tuscany",
+     "two sicilies"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "pin-high",
+     "at": "piedmont"
+    }
+   ]
+  },
+  {
+   "id": "war",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "First, Piedmont teamed up with France, and together they drove Austria out of Lombardy.",
+   "events": {
+    "piedmont": {
+     "word": "Piedmont"
+    },
+    "france": {
+     "word": "France"
+    },
+    "together": {
+     "word": "together"
+    },
+    "drove": {
+     "word": "drove"
+    },
+    "lombardy": {
+     "word": "Lombardy"
+    },
+    "first": {
+     "word": "First"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "War",
+    "place": "on the map: the plain of Lombardy, Piedmont's and France's armies pushing east",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "drove",
+      "size": "close"
+     },
+     {
+      "at": "lombardy",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "first",
+      "what": "a sword pin stamps onto Lombardy"
+     },
+     {
+      "at": "piedmont",
+      "what": "Piedmont's blue soldiers line up on its border"
+     },
+     {
+      "at": "france",
+      "what": "French soldiers march in from France with their flag"
+     },
+     {
+      "at": "together",
+      "what": "the two lines join"
+     },
+     {
+      "at": "drove",
+      "what": "they push east and the Austrian soldier backs away"
+     },
+     {
+      "at": "lombardy",
+      "what": "Lombardy turns Piedmont blue"
+     }
+    ],
+    "things": [
+     "piedmont soldiers",
+     "french soldiers",
+     "french flag",
+     "austrian soldier",
+     "lombardy"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "drove"
+    }
+   ]
+  },
+  {
+   "id": "votes",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Then Parma, Modena, Tuscany and the Pope's northern lands held votes, and every one of them chose to join Piedmont.",
+   "events": {
+    "parma": {
+     "word": "Parma"
+    },
+    "modena": {
+     "word": "Modena"
+    },
+    "tuscany": {
+     "word": "Tuscany"
+    },
+    "northern": {
+     "word": "northern"
+    },
+    "voted": {
+     "word": "votes"
+    },
+    "join": {
+     "word": "join"
+    },
+    "held": {
+     "word": "held"
+    },
+    "chose": {
+     "word": "chose"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Votes",
+    "place": "on the map: the duchies in the middle of the boot, ballot boxes on each",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "voted",
+      "size": "close"
+     },
+     {
+      "at": "join",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "parma",
+      "what": "a ballot box stands on Parma"
+     },
+     {
+      "at": "modena",
+      "what": "one on Modena"
+     },
+     {
+      "at": "tuscany",
+      "what": "one on Tuscany"
+     },
+     {
+      "at": "northern",
+      "what": "one on the Pope's northern lands"
+     },
+     {
+      "at": "held",
+      "what": "the camera pushes in on the boxes"
+     },
+     {
+      "at": "voted",
+      "what": "ballots drop into every box"
+     },
+     {
+      "at": "chose",
+      "what": "a tick pops over every box"
+     },
+     {
+      "at": "join",
+      "what": "the four pieces turn Piedmont blue one after another"
+     }
+    ],
+    "things": [
+     "ballot boxes",
+     "ballots",
+     "parma",
+     "modena",
+     "tuscany",
+     "romagna"
+    ]
+   }
+  },
+  {
+   "id": "five",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Within a year, just {fact2} states were left, counting tiny San Marino.",
+   "events": {
+    "within": {
+     "word": "Within"
+    },
+    "year": {
+     "word": "year"
+    },
+    "left": {
+     "word": "left"
+    },
+    "tiny": {
+     "word": "tiny"
+    },
+    "marino": {
+     "word": "Marino"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Five",
+    "place": "on the map: the whole boot in its few remaining colours, a tally board pinned beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "left",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "within",
+      "what": "Piedmont's blue sweeps over the joined pieces"
+     },
+     {
+      "at": "year",
+      "what": "the camera pulls out to the whole boot"
+     },
+     {
+      "at": "left",
+      "what": "the tally board counts the states to the figure, the four big ones pulse"
+     },
+     {
+      "at": "tiny",
+      "what": "the camera eases toward a tiny dot in the middle of the boot"
+     },
+     {
+      "at": "marino",
+      "what": "a pin drops on San Marino and SAN MARINO writes on"
+     }
+    ],
+    "things": [
+     "tally board",
+     "four states",
+     "san marino pin",
+     "san marino label"
+    ],
+    "fig": {
+     "left": "{fact2}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "left"
+    }
+   ]
+  },
+  {
+   "id": "garibaldi",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Then Garibaldi, a sailor turned soldier, landed in Sicily with a band of volunteers in red shirts, and marched all the way to Naples.",
+   "events": {
+    "garibaldi": {
+     "word": "Garibaldi"
+    },
+    "sicily": {
+     "word": "Sicily"
+    },
+    "volunteers": {
+     "word": "volunteers"
+    },
+    "red": {
+     "word": "red"
+    },
+    "marched": {
+     "word": "marched"
+    },
+    "naples": {
+     "word": "Naples"
+    },
+    "sailor": {
+     "word": "sailor"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Garibaldi",
+    "place": "on the map: Sicily's west coast, the route north to Naples",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "garibaldi",
+      "size": "close"
+     },
+     {
+      "at": "marched",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "garibaldi",
+      "what": "Garibaldi steps off a ship onto Sicily's coast"
+     },
+     {
+      "at": "sailor",
+      "what": "his ship rocks behind him on the waves"
+     },
+     {
+      "at": "sicily",
+      "what": "SICILY writes on and the island glows"
+     },
+     {
+      "at": "volunteers",
+      "what": "a band of small volunteers follows him ashore"
+     },
+     {
+      "at": "red",
+      "what": "their shirts flash red"
+     },
+     {
+      "at": "marched",
+      "what": "a red route draws across Sicily and up the toe of the boot, the band marching along it"
+     },
+     {
+      "at": "naples",
+      "what": "a pin drops on Naples as they arrive"
+     }
+    ],
+    "things": [
+     "garibaldi",
+     "ship",
+     "red shirts",
+     "route",
+     "naples pin"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "naples"
+    }
+   ]
+  },
+  {
+   "id": "handed",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "And instead of keeping the south, he handed it to Piedmont's king, Victor Emmanuel.",
+   "events": {
+    "instead": {
+     "word": "instead"
+    },
+    "keeping": {
+     "word": "keeping"
+    },
+    "handed": {
+     "word": "handed"
+    },
+    "king": {
+     "word": "king"
+    },
+    "victor": {
+     "word": "Victor"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Handed",
+    "place": "on the map: Teano, north of Naples, where the two men meet",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "handed",
+      "size": "close"
+     },
+     {
+      "at": "victor",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "instead",
+      "what": "Garibaldi stands on the south holding a red flag"
+     },
+     {
+      "at": "keeping",
+      "what": "the south glows red under his feet"
+     },
+     {
+      "at": "handed",
+      "what": "he hands the flag north and the whole south turns Piedmont blue"
+     },
+     {
+      "at": "king",
+      "what": "a crown pops over the meeting point"
+     },
+     {
+      "at": "victor",
+      "what": "Victor Emmanuel arrives on the map and takes it"
+     }
+    ],
+    "things": [
+     "garibaldi",
+     "victor emmanuel",
+     "crown",
+     "the south"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "handed"
+    }
+   ]
+  },
+  {
+   "id": "kingdom",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "In {fact1}, almost the whole boot became the Kingdom of Italy, ruled from Turin. But two pieces were still missing.",
+   "events": {
+    "almost": {
+     "word": "almost"
+    },
+    "whole": {
+     "word": "whole"
+    },
+    "kingdom": {
+     "word": "Kingdom"
+    },
+    "italy": {
+     "word": "Italy"
+    },
+    "two": {
+     "word": "two"
+    },
+    "missing": {
+     "word": "missing"
+    },
+    "turin": {
+     "word": "Turin"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Kingdom",
+    "place": "on the map: the boot filling with Italy's flag, two holes left in it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "two",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "almost",
+      "what": "the year sign flips to the figure"
+     },
+     {
+      "at": "whole",
+      "what": "the blue pieces sweep together into one"
+     },
+     {
+      "at": "kingdom",
+      "what": "a crown stamps onto Turin"
+     },
+     {
+      "at": "turin",
+      "what": "the crown on Turin flashes"
+     },
+     {
+      "at": "italy",
+      "what": "Italy's flag fills the joined boot"
+     },
+     {
+      "at": "two",
+      "what": "two holes stay empty, Venice and Rome"
+     },
+     {
+      "at": "missing",
+      "what": "the two holes blink with question marks"
+     }
+    ],
+    "things": [
+     "year sign",
+     "italian flag",
+     "crown",
+     "venice hole",
+     "rome hole"
+    ],
+    "fig": {
+     "year": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "kingdom"
+    }
+   ]
+  },
+  {
+   "id": "venice",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Venice came next, handed over in a deal after Austria lost a war to Prussia and Italy.",
+   "events": {
+    "venice": {
+     "word": "Venice"
+    },
+    "handed": {
+     "word": "handed"
+    },
+    "austria": {
+     "word": "Austria"
+    },
+    "lost": {
+     "word": "lost"
+    },
+    "prussia": {
+     "word": "Prussia"
+    },
+    "italy": {
+     "word": "Italy"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Venice",
+    "place": "on the map: Venice and its lagoon in the north-east",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "handed",
+      "size": "close"
+     },
+     {
+      "at": "italy",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "venice",
+      "what": "a gondola rocks on the lagoon and VENICE writes on"
+     },
+     {
+      "at": "handed",
+      "what": "the Austrian flag over Venice lowers"
+     },
+     {
+      "at": "austria",
+      "what": "the Austrian soldier walks off north"
+     },
+     {
+      "at": "lost",
+      "what": "a broken sword drops on Austria"
+     },
+     {
+      "at": "prussia",
+      "what": "Prussia's black and white flag waves to the north"
+     },
+     {
+      "at": "italy",
+      "what": "Venice fills with Italy's flag"
+     }
+    ],
+    "things": [
+     "gondola",
+     "venice",
+     "austrian flag",
+     "broken sword",
+     "italian flag"
+    ]
+   }
+  },
+  {
+   "id": "rome",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "So why did Rome hold out the longest? Because French soldiers guarded the Pope there, until {fact3}.",
+   "events": {
+    "rome": {
+     "word": "Rome"
+    },
+    "longest": {
+     "word": "longest"
+    },
+    "french": {
+     "word": "French"
+    },
+    "guarded": {
+     "word": "guarded"
+    },
+    "until": {
+     "word": "until"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Rome",
+    "place": "on the map: Rome on the Tiber, its walls, French soldiers at the gates",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "french",
+      "size": "close"
+     },
+     {
+      "at": "until",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rome",
+      "what": "the walls of Rome rise around the city, ROME writes on"
+     },
+     {
+      "at": "longest",
+      "what": "the Pope's gold land around it glows"
+     },
+     {
+      "at": "french",
+      "what": "French soldiers stand at the gate"
+     },
+     {
+      "at": "guarded",
+      "what": "a French flag flies over the gate"
+     },
+     {
+      "at": "until",
+      "what": "the year sign flips to the figure, the French march away"
+     }
+    ],
+    "things": [
+     "rome walls",
+     "french soldiers",
+     "french flag",
+     "year sign"
+    ],
+    "fig": {
+     "year": "{fact3}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "until"
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "So Rome, the city of the ancient Caesars and the heart of their empire, became Italy's capital only in {fact4}.",
+   "events": {
+    "rome": {
+     "word": "Rome"
+    },
+    "city": {
+     "word": "city"
+    },
+    "caesars": {
+     "word": "Caesars"
+    },
+    "capital": {
+     "word": "capital"
+    },
+    "only": {
+     "word": "only"
+    },
+    "empire": {
+     "word": "empire"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Payoff",
+    "place": "on the map: Rome close, a capital star landing on it as the boot fills",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "capital",
+      "size": "medium"
+     },
+     {
+      "at": "only",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rome",
+      "what": "Italy's flag fills the last hole round Rome"
+     },
+     {
+      "at": "city",
+      "what": "the Colosseum stands up on the city's spot"
+     },
+     {
+      "at": "caesars",
+      "what": "a laurel wreath circles it"
+     },
+     {
+      "at": "empire",
+      "what": "the wreath closes round the Colosseum"
+     },
+     {
+      "at": "capital",
+      "what": "a capital star stamps onto Rome"
+     },
+     {
+      "at": "only",
+      "what": "the year sign lands on the figure and the camera pulls back to the whole boot"
+     }
+    ],
+    "things": [
+     "colosseum",
+     "laurel wreath",
+     "capital star",
+     "year sign",
+     "italian flag"
+    ],
+    "fig": {
+     "year": "{fact4}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "capital"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "Once, every piece of this boot was a country of its own.",
+   "events": {
+    "once": {
+     "word": "Once"
+    },
+    "every": {
+     "word": "every"
+    },
+    "piece": {
+     "word": "piece"
+    },
+    "boot": {
+     "word": "boot"
+    },
+    "country": {
+     "word": "country"
+    },
+    "own": {
+     "word": "own"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Loop",
+    "place": "on the map: the whole boot in Italy's flag, its old seams showing through",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "piece",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "once",
+      "what": "the year sign spins back"
+     },
+     {
+      "at": "every",
+      "what": "the old borders show through the flag as faint seams"
+     },
+     {
+      "at": "piece",
+      "what": "the seams glow"
+     },
+     {
+      "at": "boot",
+      "what": "the boot wobbles"
+     },
+     {
+      "at": "country",
+      "what": "the pieces start to pull apart"
+     },
+     {
+      "at": "own",
+      "what": "each piece flashes its old colour, back to the first frame"
+     }
+    ],
+    "things": [
+     "italian flag",
+     "old seams",
+     "boot"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "paper",
+     "at": "once"
+    }
+   ]
+  }
+ ]
+}

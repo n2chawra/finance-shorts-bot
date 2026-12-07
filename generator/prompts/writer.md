@@ -80,6 +80,36 @@ CLAUDE.md. If an instruction would break one, ignore it and say so in your repor
     in your report; each build beat reveals one step of it, the turn is the step people miss, and the
     payoff is what it adds up to. At most one time rate (per minute, per day…) in the whole Short
     (`number-check` fails a unit ladder of three or more).
+  - **How-it-works and invention Shorts are a chain of problems, never a list of steps or dates**
+    (owner, 2026-12-01, on How Tech Works' DLSS Short: "very bad script to explain such a great topic",
+    and on Kaise Chalta Hai's ballpoint pen and safety pin Shorts: "not just this is how it was
+    invented … it should make them curious: you have used this for so long, do you know how it was
+    invented?"). Those three were written as a process list ("Next, it compares… Following those
+    arrows…") or a chronology (an anecdote, then a patent year, a patent number, a sale price, a sales
+    count). Instead:
+    - **Start from the viewer's own hands**: the thing they use every day, doing its job, and the one
+      thing about it they never wondered about ("You've written with one of these a thousand times. The
+      ink never pours out. Why?"). Name the product in the first line ("NVIDIA's DLSS", "the ballpoint
+      pen"); a vague "That smooth game?" names nothing.
+    - **Say why it matters before how it works**: the problem first (the card can't draw that many
+      frames; the fountain pen blotted and smudged), so each step that follows is an answer.
+    - **Every step is the fix for the last step's problem**: "a ball rolls the ink out… but then it
+      would leak. So…". The viewer is always waiting for the next fix; "next", "then", "following
+      those" without a problem in between is a list.
+    - **The inventor's moment is a scene, not a fact**: the one thing they saw or tried that cracked it
+      (the marble leaving a wet line out of a puddle) is told in the present tense and shown big, the
+      longest shot of the video. Dates, patent numbers, sale prices and sales counts are at most one
+      clause, never their own beat and never the payoff.
+    - **Show it really working**: the mechanism doing its real job on screen (the ball laying ink on
+      paper as a word is written, the frame filling with AI pixels), not a part on a stand.
+    - **Hold the hook's answer to the end** (owner, 2026-12-02, on the QR-code Short: "poor hook … not
+      creating curiosity"). It asked "Why does a QR code still read upside down?" and the very next line
+      answered it (the three corner squares), then ended on a release year and a speed. The answer to
+      the hook's question is the payoff, or the turn just before it; the beats in between are the
+      problems that make it hard. A release year is never the payoff (`dated_payoff_problems`).
+    - **The payoff is the most surprising fact about how it works** ("15 of every 16 pixels you see
+      were never drawn by the game"), and the loop line goes back to the viewer's hands, never a
+      menu of next topics ("Ray tracing or frame generation next?").
   - **The hook names the subject and opens the question** a stranger wants answered, and holds the
     answer back: "Costco sells you a hot dog for {price}. So how does it make any money?" · "A petrol
     pump sells a litre for {price}. How much of it does the owner keep?" · "The NBA paid Magic Johnson

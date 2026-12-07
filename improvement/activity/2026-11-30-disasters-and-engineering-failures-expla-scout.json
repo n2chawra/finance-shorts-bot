@@ -1,0 +1,20 @@
+{
+  "agent": "scout",
+  "day": "2026-11-30",
+  "startedAt": "2026-11-30T05:39:15Z",
+  "finishedAt": "2026-11-30T05:44:46Z",
+  "summary": "Disaster Desk long-form: added two fully sourced topics (Ariane 5 Flight 501, Silver Bridge) to replace the 8 that are now crowded, gave every Scout topic a subject for the saturation count, and routed three chart and instrument findings.",
+  "decision": "acted",
+  "why": "8 of 16 feed topics are crowded per saturation.json, leaving 4 open non-aviation topics against 3 long videos this week. Our last 3 long videos used 1 kit instrument in total, while Fault Lines spends 28% of its runtime on charts.",
+  "findings": [
+    {"title": "Crowded feed", "detail": "Chatsworth, Air Canada 797, FIU, Oroville, Ronan Point, Texas City, Shoreham and Reno are crowded (5+ in 7 days or 12+ in 30)."},
+    {"title": "Instruments unused", "detail": "Titan, Colgan and Fire Ball beat code: 1 MissionClock, no other gauges; figures sit on report cards."},
+    {"title": "Missing chart pieces", "detail": "The disaster kit has no value-over-time trace and no normal-vs-this comparison bars."}
+  ],
+  "changes": [
+    {"title": "2 long topics added", "detail": "2026-11-30-ariane-5-flight-501 (9 facts from the Inquiry Board report), 2026-11-30-silver-bridge (8 facts from NTSB and WV DOT)", "branch": "agent/scout/2026-11-30/disasters-and-engineering-failures-expla"},
+    {"title": "3 backlog items", "detail": "adopt: instrument every chapter; template: TraceChart + CompareBars; experiment: value-graded path", "branch": "agent/scout/2026-11-30/disasters-and-engineering-failures-expla"}
+  ],
+  "nextCheck": "2026-12-03",
+  "links": [{"label": "Report", "url": "channels/disasters-and-engineering-failures-expla/longform/2026-11-30.md"}]
+}

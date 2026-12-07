@@ -93,6 +93,24 @@ every video look the same: one skyline, floating cards, a header of text. Never 
    feet), every screen, sign and labelled thing sits inside the frame with ~60 px to spare; point `cx`/`cy`
    so the thing being said is near the middle, never at an edge. Only a close shot may crop, and then
    only a body below the shoulders or the far side of the room: never a face, a figure or a sign.
+   **A route on a map is followed close, one stop at a time** (owner, 2026-12-03, on Naksha Bharat's bullet-train
+   Short v-20261203-62: "poorly shown, could have zoomed in on the map ... it looks congested on a big map. Great
+   topic spoiled by this animation style"; its stills at 20 and 30 s showed five station boards stacked along a thin
+   line over all of Gujarat, then the whole 508 km route as a short squiggle on India). So when a line names stops,
+   cities or points along a route (a train, a river, a road, a ship's course, a border walk): the camera rides with
+   the head of the line at a scale where the next stop is at least ~300 px away on screen, the stop named on the
+   word sits near the middle, and at most two boards show at once (the one just passed fades as the next pops). A
+   list of more than four names in one line is split across beats or shown as a moving dot that passes each one,
+   never all boards together on one framing. The whole route is shown once, for its length or the payoff, drawn
+   thick (14 px or more) with the stops as dots and the two ends labelled, never as the only picture of the route.
+   **On the 3D kit too** (owner, 2026-12-03, on How Tech Works' elevator Short v-20261203-21: "sometimes still
+   pictures were zoomed in, could have been zoomed out a little"; its stills at 0, 5, 10 and 30 s showed a rail's
+   teeth and half a car filling the frame). A held shot (the camera still or barely moving for 2 s or more) is
+   medium: the whole working part and what it belongs to (both ends of the spring, the car and its rail) inside
+   the frame with room to spare. A `close`/`extreme` push is for one moment on a word and comes back out within
+   ~2 s; set `to` so the part named fills about half the frame, never a surface edge to edge. And every camera
+   move starts where the last one ended or cuts on its word (`direct` turns a crane, orbit or fly that starts
+   elsewhere within 0.4 s into a cut, `remotion/src/three/Director.ts`); never two moves with a gap of a few frames.
 6. **Every change lands on a word.** Popcorn bursts on "spent", the clapper snaps on "year", the counter
    counts on "kept", the lights wave on across the city on "pays". Something new at least every 2.5 s.
 7. **Light and colour set the mood.** Night blue with a TV glow, warm vault gold, a bright day for the
@@ -115,8 +133,12 @@ every video look the same: one skyline, floating cards, a header of text. Never 
    napoleon character when it's spoken in script"). Napoleon, a queen, a treaty's signers: on their name
    they appear as a character on our body, with their real head from a public-domain portrait
    (`"who": "photo:<name>"`; paintings before 1900 are public domain on Commons) or, with none, a drawn
-   `Char` dressed for their time (Napoleon's bicorne and coat). On a map channel they stand small on the
-   map where the story puts them. They never speak.
+   `Char` dressed for their time (Napoleon's bicorne and coat). On a map channel they stand on the map
+   where the story puts them, **big enough to read** (owner, 2026-11-30, on v-20261130-11: "the character
+   could be made bigger so that it feels better visually"): the person a line is about is at least a fifth
+   of the frame's height in a Short (`Char` `s` 140 or more, about 400 px; a close shot 250+), and the
+   camera goes in on them rather than leaving them a speck on a wide map; only a crowd, an army or soldiers
+   behind the named person may be smaller (`s` 50+). They never speak.
 
 12. **People are on screen, not only a count** (owner, 2026-11-22, on the Hyatt walkway long video: "only
    showing death counts is not enough. Make that scenes. Don't make it very cruel or bloody"). Where a line
@@ -146,6 +168,43 @@ every video look the same: one skyline, floating cards, a header of text. Never 
    says an operation without `shows` or without a moment that moves one thing on another
    (`generator/story.py` `mechanism_problems`). Draw only steps the fact reviewer can check: a step you
    can't show truthfully is left out, not invented.
+
+14. **A face is a face, and the opening is recognisable** (owner, 2026-11-29, on How Tech Works' Short
+   v-20261129-22, Face ID: "The face animation is very bad ... till 20 seconds very bad, only after it starts
+   explaining the comparison of dots it becomes nice"). The stills showed an egg with a cone for a nose and
+   no eyes, the iPhone seen edge-on from behind in the hook, then a close-up of grey boxes under square
+   confetti. So:
+   - A person's head on the 3D kit is `Bust3D` (`remotion/src/three/Face3D.tsx`: sculpted eyes, nose, lips,
+     chin, hair, blinking eyes, shoulders), never a sphere with a cone or bare eye blobs. Anything that lands
+     on a face (dots, a scan line, a depth map, a highlight) goes inside it as children, on its real skin:
+     `bustDots()` with their depth, `FaceMap3D`, `bustSkin(u, v)`. On the flat kit a person is a `Char`.
+   - Dots, sparks and particles are round (`Dots3D`, or a sprite with `glowTexture()`), never the squares a
+     bare `pointsMaterial` draws.
+   - In the first beats every thing the line names is shown from the side that says what it is: a phone by
+     its screen or its camera bump, a face from the front or three-quarters, a car from the side; never an
+     edge, a back or a blank slab. A close-up on a part keeps what it belongs to in frame (the phone's
+     corner and the face beyond the notch), so a viewer always knows where they are. The opening beats get
+     the most care, not the least: they decide who stays.
+15. **The moment the story turns on is the biggest shot** (owner, 2026-12-01, on Kaise Chalta Hai's
+   ballpoint pen Short: "could have shown real writing when ink was going down. Also the kancha game was
+   shown so poorly"). The marbles beat was a far view of two small children by a puddle, and the pen was
+   explained as a cut-open tip in a studio. So:
+   - The inventor's moment (what they saw or tried that cracked it) is staged close and long: the marble
+     rolling out of the puddle, the wet line it leaves growing on the cobbles on its word, the people
+     doing it big in frame (at least a fifth), never a wide establishing view.
+   - The mechanism is shown doing its real job in its real place at least once: the ball tip writing a
+     word on paper with the ink line growing behind it, not only a section on a stand. A cut-away may
+     follow, on the same paper.
+
+## Studied rules
+
+Read `channels/<channel>/study/rules.json` (techniques the Study page took from studied videos) and
+`prompts/studied.md` (where they appear as `R-<id>`). For each beat whose line matches a rule's `when`
+and whose rule has a non-empty `kit.have`, use that technique (`how`) with those pieces and record
+`"params": {"studied": "<rule id>"}` on the beat (the bare id; `R-` is accepted). Rules with only
+`kit.lack` are not yours: the improver builds them. If no rule fits any beat, set script-level
+`"studied_skip": "<reason>"`. `lint` fails a script that has buildable rules but neither, and a
+`params.studied` that names no rule. Lessons, the recipe and the hard rules win over a studied rule.
 
 ## Step 1: the shot list (in `script.json`)
 
@@ -225,11 +284,43 @@ export default Vault;
   life). Everything is a function of `m.t`; key changes start at `m.at(...)` of the moment's word.
 - **Life in every frame**: breathing (`y + m.wave(60, 4)`), a camera drift or push, flicker on screens
   and lights, things that land with a spring and squash, a shake on an impact, a flash on a cut.
+- **Every thing animated its best way** (owner, 2026-12-04: "some moments are animated fantastically but other are
+  not ... every thing which is shown should get animated its best way possible"). Every thing on screen, however
+  small, has a whole life, not just an entrance:
+  1. **Enters with weight**: it lands, drops, writes on or unfurls (the kit's pieces do this by themselves).
+  2. **Acts on its word**: give the thing the line is about `hit={m.at("word")}` (pins bounce and ripple, labels
+     punch, arrows push, stamps slam, counters tick); your own hand-drawn shapes go inside `<Alive k hit out>`
+     (`remotion/src/flat/life.tsx`). Lint fails a beat where nothing acts on a word.
+  3. **Lives while it's on screen**: the kit's pieces idle by themselves (a bob, a breath, a flowing arrow, a waving
+     flag); don't freeze them.
+  4. **Leaves**: give `out={m.at("word")}` to whatever the next idea replaces, instead of letting things pile up.
+  Small pieces from `life.tsx`: `Stamp` (slams, shakes, dust), `Ring` (a circle drawn like a pen stroke),
+  `FlowArrow` (grows, then flows and pushes), `Sign` (drops and swings), `Ticker` (an odometer for a word or a
+  figure from params).
+- **The line's event is the picture** (same day): when a map line says what happens to the land or the sea,
+  draw the event itself with the piece for it in `remotion/src/flat/moments.tsx`, never a glow, a recolour, a
+  label, a circle or a stamp standing in for it: `Join` (plates meet, seams close, one coastline draws round),
+  `Collide` (a ridge rises at the seam, a shake, dust), `Squeeze` (a sea narrows to a sliver and closes),
+  `Rift` (land cracks, pulls apart and floods: crack, split, zipper), `Flood` (water pours in with a foam
+  front), `Enclose` (an ocean is closed into an inland sea), `DropOn` (a country lifted and dropped at true
+  scale), `RouteBreak` (a route that stops at its gap). Lint names the piece a line's words ask for; a beat
+  that truly isn't a map event sets `params.moment: "none: <why>"`. Each piece's props and a usage line are
+  in its JSDoc (`moments.tsx`, `momentsMore.tsx`); all go inside `<WorldMap>` with `t={m.t}` and `hit` on the
+  impact word. `Join` and `Collide` redraw their countries: `hide` those names on the WorldMap. A `Rift` line
+  starts and ends at a coast or off the frame (an inland end cuts a sliver), and gets `fills` on a political map. A piece the topic needs and the kit
+  lacks is added to `moments.tsx` additively during the run, like any kit piece.
 - **Characters** (`Char`): `who="rohan"|"priya"|"sharma"` for the cast; `face` (neutral, happy, grin,
   smirk, shock, worried, sad, angry), `look`, arm angles, `sit`, `back`, `phone`, `holdR`, `talk` (a cast
   member who speaks: `talkAt` from the kit drives the mouth from the words), `light` (a coloured light on
   the face). A real person: `photo="<name>"` (their cut-out head on our body, bobblehead; they never
   speak); `python -m generator.images list` shows the library. A crowd is the same figure small.
+- **Nature and weather** (owner, 2026-11-30, on v-20261130-12: "plant and sea bird, storm making it go down
+  could have been animated way better, it looks very basic"): use the kit's pieces in `remotion/src/flat/nature.tsx`,
+  never a stroke for a bird, a green ball for a plant or grey balls for a storm. `Seabird` (a body, head, beak and
+  wings that flap, glide and fold as it lands; `land` 0..1), `Sprout` (a stem that grows on `k`, leaves that unfurl
+  and sway), `Tuft` (grass), `StormCloud` (a drifting cloud bank with a dark underside, rain sheets and a lightning
+  flash on `bolt`), `Rain`, `Breaker` (a wave that rises, curls and crashes on `crash`, throwing spray and foam) and
+  `Debris` (chunks that break off a cliff and splash). Each moves on its own (`t`) and on the beat's words.
 - **Text you draw**: a figure or a label a viewer must read is at least 44 px in a Short (30 in a long
   video) after the camera's zoom; fine print on a prop is `deco` (`<Txt deco>`), which the layout probe
   skips. Keep what matters above the captions (a Short's bottom 560 px carries the captions and YouTube's
@@ -243,7 +334,8 @@ export default Vault;
 
 1. `python -m generator.run lint <id> --channel <channel>`: the script check (every directed beat's params), the code check
    (imports, no typed figure, every component file present, `tsc`). Fix until `ok`.
-2. The stills (`render <id> --preview`): open `preview.png` and look at every frame as a viewer. Each
+2. The stills (`render <id> --preview`): open `preview.png` and `motion.png` (each beat at 10%, 50% and 90%:
+   the thing the line is about must change across its row) and look at every frame as a viewer. Each
    must show a place, someone doing something, and the figure on a thing. A frame that is mostly text, a
    floating icon, an empty wall or a cut-off figure goes back to Step 2 before QA.
 

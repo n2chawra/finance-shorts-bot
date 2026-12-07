@@ -3,7 +3,7 @@ import test from "node:test";
 
 import { GeminiUnavailable, generate, parseJson } from "../lib/gemini.ts";
 import { cleanSheet, gapReport, measures } from "../lib/sheets.ts";
-import { studiedMarkdown, whatToApply } from "../study.ts";
+import { busyRuns, studiedMarkdown, whatToApply } from "../study.ts";
 
 /** A fast one: a figure in frame 0, a new picture every 1.5 s, a character throughout. */
 function fast(): unknown {
@@ -91,6 +91,98 @@ test("gemini falls through a busy model and one without free quota", async () =>
 });
 
 test("when every model is out of free quota it stops instead of paying", async () => {
-  await assert.rejects(generate([{ text: "hi" }], { key: "k", models: ["a", "b"], sleep: async () => {}, fetchImpl: (async () => new Response("quota", { status: 429 })) as typeof fetch }),
-    (e: unknown) => e instanceof GeminiUnavailable && e.quota);
+  await assert.rejects(generate([{ text: "hi" }], { key: "k", models: ["a", "b"], sleep: async () => {}, fetchImpl: (async () => new Response('{"quotaId":"GenerateRequestsPerDayPerProjectPerModel-FreeTier"}', { status: 429 })) as typeof fetch }),
+    (e: unknown) => e instanceof GeminiUnavailable && e.quota && !e.busy);
+});
+
+test("when every model stays busy it tries whole rounds again, then says busy (not failed)", async () => {
+  let calls = 0;
+  const waits: number[] = [];
+  await assert.rejects(generate([{ text: "hi" }], { key: "k", models: ["a", "b"], busyTries: 2, rounds: 3, random: () => 0.5,
+    sleep: async (ms) => { waits.push(ms); }, fetchImpl: (async () => { calls++; return new Response("high demand", { status: 503 }); }) as typeof fetch }),
+    (e: unknown) => e instanceof GeminiUnavailable && e.busy && !e.quota);
+  assert.equal(calls, 2 * 2 * 3);
+  assert.ok(waits.includes(90_000) && waits.includes(180_000));
+});
+
+test("a busy spell that passes is waited out with growing waits", async () => {
+  const replies = [new Response("busy", { status: 503 }), new Response("busy", { status: 503 }), new Response('{"retryDelay":"7s"}', { status: 429 }),
+    Response.json({ candidates: [{ content: { parts: [{ text: "{}" }] } }] })];
+  const waits: number[] = [];
+  const r = await generate([{ text: "hi" }], { key: "k", models: ["a"], random: () => 0.5, sleep: async (ms) => { waits.push(ms); }, fetchImpl: (async () => replies.shift()!) as typeof fetch });
+  assert.equal(r.model, "a");
+  assert.deepEqual(waits, [10_000, 20_000, 7_000]);
+});
+
+test("a bad request is not called busy", async () => {
+  await assert.rejects(generate([{ text: "hi" }], { key: "k", models: ["a"], sleep: async () => {}, fetchImpl: (async () => new Response("bad", { status: 400 })) as typeof fetch }),
+    (e: unknown) => e instanceof GeminiUnavailable && !e.busy && !e.quota);
+});
+
+test("busy runs are counted from the reason kept on the study", () => {
+  assert.equal(busyRuns(null), 0);
+  assert.equal(busyRuns("Gemini couldn't watch it: ... This model is currently experiencing high demand ..."), 1);
+  assert.equal(busyRuns("Gemini was busy (high demand) on 3 runs; it tries again at the next run"), 3);
+});
+
+// ---------------- animation craft: moments, techniques, answer (sheet v2) ----------------
+import { entranceOf, measuresFromTimeline } from "../lib/sheets.ts";
+
+test("an old sheet without answer, moments or techniques still parses, with null craft measures", () => {
+  const s = cleanSheet(fast());
+  assert.deepEqual([s.answer, s.moments, s.techniques], [[], [], []]);
+  const m = measures(s);
+  assert.equal(m.momentsPerLine, null);
+  assert.equal(m.animatedEntranceShare, null);
+});
+
+test("craft measures from a sheet's moments", () => {
+  const raw = fast() as Record<string, unknown>;
+  raw.lines = [{ start: 0, end: 5, words: 12, job: "hook", gist: "a" }, { start: 5, end: 10, words: 12, job: "context", gist: "b" }];
+  raw.moments = [
+    { at: 1, word: "border", thing: "a border", event: "draws on", entrance: "draw-on", camera: "static" },
+    { at: 2, word: "map", thing: "a map", event: "appears", entrance: "pop", camera: "push in" },
+    { at: 3, word: "city", thing: "a dot", event: "turns into a city", entrance: "morph", camera: "zoom-through" },
+    { at: 4, word: "x", thing: "x", event: "x", entrance: "wobble", camera: "nope" }, // bad enums are caught
+    "junk", // dropped
+  ];
+  raw.techniques = [{ id: "Border Draws On!", name: "n", when: "when a border changes", how: "stroke 0.4 s", area: "map", seenAt: [1] }];
+  const s = cleanSheet(raw);
+  assert.equal(s.moments.length, 4);
+  assert.equal(s.moments[3]!.entrance, "none");
+  assert.equal(s.techniques[0]!.id, "border-draws-on");
+  const m = measures(s);
+  assert.equal(m.momentsPerLine, 2);
+  assert.equal(m.animatedEntranceShare, 0.5);
+  assert.equal(m.wordSyncShare, 0.5);
+  assert.equal(m.morphShare, round2(1 / 24));
+  assert.equal(m.momentsPerMin, 8);
+});
+const round2 = (x: number) => Math.round(x * 100) / 100;
+
+test("measuresFromTimeline reads our timeline.json exactly; an unknown shape gives {}", () => {
+  assert.deepEqual(measuresFromTimeline(null), {});
+  assert.deepEqual(measuresFromTimeline({ beats: "x" }), {});
+  const tl = {
+    fps: 30, durationInFrames: 180,
+    beats: [
+      { id: "hook", scene: "directed", from: 0, frames: 90, transition: "cut", say: "The river draws a border.",
+        params: { moments: [{ at: "river", what: "the river draws itself down the map" }, { at: "border", what: "a flag pops up" }] },
+        events: { start: 0, river: 15, border: 60 },
+        voice: { start: 6, words: [{ w: "The", s: 0, e: 0.2 }, { w: "river", s: 0.2, e: 0.6 }, { w: "draws", s: 0.6, e: 1 }, { w: "a", s: 1, e: 1.1 }, { w: "border.", s: 1.1, e: 1.8 }] } },
+      { id: "end", scene: "directed", from: 90, frames: 90, transition: "match", say: "It grows.",
+        params: { moments: [{ at: "grows", what: "the city grows" }] }, events: { grows: 30 },
+        voice: { start: 0, words: [{ w: "It", s: 0, e: 0.3 }, { w: "grows.", s: 0.3, e: 1 }] } },
+    ],
+  };
+  const m = measuresFromTimeline(tl);
+  assert.equal(m.durationSec, 6);
+  assert.equal(m.shots, 2);
+  assert.equal(m.secPerShot, 3);
+  assert.equal(m.momentsPerLine, 1.5);
+  assert.equal(m.animatedEntranceShare, round2(2 / 3));
+  assert.equal(m.wordSyncShare, 1);
+  assert.equal(m.morphShare, round2(1 / 4));
+  assert.equal(m.momentsPerMin, 30);
+  assert.equal(entranceOf("the camera pulls back"), "none");
 });

@@ -1,0 +1,657 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 27731,
+ "story": "promo_why_it_failed",
+ "shape": "the-loose-bar",
+ "currency": "USD",
+ "style": {
+  "recipe": "night-grid",
+  "palette": "ember",
+  "genre": "brace",
+  "key": "E",
+  "bpm": 70
+ },
+ "arms": {
+  "length": "30-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "The loose bolts or the missed check: which should someone have caught? Comment",
+ "feed_id": "2026-12-01-grayrigg-points",
+ "facts": [
+  {
+   "label": "Train speed at the points, mph",
+   "value": 95,
+   "unit": "count",
+   "as_of": "2008-10-23",
+   "source": "RAIB Report",
+   "url": "https://assets.publishing.service.gov.uk/media/547c9037ed915d4c0d000199/R202008_081023_Grayrigg_v5.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Vehicles derailed",
+   "value": 9,
+   "unit": "count",
+   "as_of": "2008-10-23",
+   "source": "RAIB Report",
+   "url": "https://assets.publishing.service.gov.uk/media/547c9037ed915d4c0d000199/R202008_081023_Grayrigg_v5.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Vehicles that fell down the embankment",
+   "value": 8,
+   "unit": "count",
+   "as_of": "2008-10-23",
+   "source": "RAIB Report",
+   "url": "https://assets.publishing.service.gov.uk/media/547c9037ed915d4c0d000199/R202008_081023_Grayrigg_v5.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Days the points deteriorated before the accident, at least",
+   "value": 11,
+   "unit": "count",
+   "as_of": "2008-10-23",
+   "source": "RAIB Report",
+   "url": "https://assets.publishing.service.gov.uk/media/547c9037ed915d4c0d000199/R202008_081023_Grayrigg_v5.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Passengers killed",
+   "value": 1,
+   "unit": "count",
+   "as_of": "2008-10-23",
+   "source": "RAIB Report",
+   "url": "https://assets.publishing.service.gov.uk/media/547c9037ed915d4c0d000199/R202008_081023_Grayrigg_v5.pdf",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "narrator": "bm_lewis",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "speed",
+  "sec": 1.0,
+  "words": "Nothing *held* it",
+  "tag": "Grayrigg",
+  "angle": "question",
+  "pattern": "the niche's rail covers show the train itself at the moment it leaves the track with a few bold words; ours shows our night 3D of the tilting train big at the points with the moving rail glowing"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Why did a Pendolino fly off the Grayrigg points?",
+   "events": {
+    "Why": {
+     "word": "Why"
+    },
+    "Pendolino": {
+     "word": "Pendolino"
+    },
+    "fly": {
+     "word": "fly"
+    },
+    "points": {
+     "word": "points"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Rail",
+    "mode": "hook",
+    "place": "low beside the line at the Grayrigg points in the Cumbrian hills at dusk, the tilting train's headlights racing in",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "points",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Why",
+      "what": "the Pendolino races toward the points, headlights blazing, the moving rail between the tracks already glowing amber, the date caption and the reconstruction tag"
+     },
+     {
+      "at": "Pendolino",
+      "what": "PENDOLINO types on beside the train"
+     },
+     {
+      "at": "fly",
+      "what": "the train's nose sweeps past the camera"
+     },
+     {
+      "at": "points",
+      "what": "push in on the points under the passing coaches, the amber rail shivering"
+     }
+    ],
+    "things": [
+     "tilting express train",
+     "headlights",
+     "points",
+     "amber moving rail",
+     "Cumbrian hills",
+     "date caption"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "rush",
+     "at": "fly"
+    }
+   ]
+  },
+  {
+   "id": "speed",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "It reached them at {fact1} miles an hour, and all {fact2} of its coaches left the rails.",
+   "events": {
+    "reached": {
+     "word": "reached"
+    },
+    "miles": {
+     "word": "miles"
+    },
+    "coaches": {
+     "word": "coaches"
+    },
+    "left": {
+     "word": "left"
+    },
+    "rails": {
+     "word": "rails"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Rail",
+    "mode": "speed",
+    "place": "beside the train on the line at Grayrigg as its front crosses the points",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "coaches",
+      "size": "wide"
+     },
+     {
+      "at": "rails",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "reached",
+      "what": "the train big and whole crossing the points, a lineside speed board reading its speed"
+     },
+     {
+      "at": "miles",
+      "what": "sparks burst under the front bogie"
+     },
+     {
+      "at": "coaches",
+      "what": "pull back along the train as a counter on the board ticks up the coaches"
+     },
+     {
+      "at": "left",
+      "what": "the coaches lurch off the rails one after another"
+     },
+     {
+      "at": "rails",
+      "what": "the whole train sways off the track, gravel and sparks flying"
+     }
+    ],
+    "things": [
+     "tilting express train",
+     "points",
+     "speed board",
+     "coach counter",
+     "sparks"
+    ],
+    "fig": {
+     "speed": "{fact1}",
+     "cars": "{fact2}"
+    }
+   }
+  },
+  {
+   "id": "how",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Points switch trains between tracks. Two moving rails slide across, tied together by steel stretcher bars.",
+   "events": {
+    "Points": {
+     "word": "Points"
+    },
+    "switch": {
+     "word": "switch"
+    },
+    "tracks": {
+     "word": "tracks"
+    },
+    "moving": {
+     "word": "moving"
+    },
+    "slide": {
+     "word": "slide"
+    },
+    "steel": {
+     "word": "steel"
+    },
+    "bars": {
+     "word": "bars"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Rail",
+    "mode": "how",
+    "place": "close over the Grayrigg points at dusk, before the train, the two moving rails between the fixed ones",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "moving",
+      "size": "close"
+     },
+     {
+      "at": "bars",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Points",
+      "what": "the points from above: two tracks joining, POINTS types on"
+     },
+     {
+      "at": "switch",
+      "what": "a ghost train path lights up along one track, then the other"
+     },
+     {
+      "at": "moving",
+      "what": "push in: the two moving rails glow"
+     },
+     {
+      "at": "slide",
+      "what": "the moving rails slide across together, closing against the other side"
+     },
+     {
+      "at": "steel",
+      "what": "the bars between them light up one by one"
+     },
+     {
+      "at": "bars",
+      "what": "STRETCHER BARS types on beside them"
+     }
+    ],
+    "things": [
+     "points",
+     "fixed rails",
+     "two moving rails",
+     "stretcher bars",
+     "bolts",
+     "ghost train path"
+    ],
+    "shows": "the two moving rails slide sideways together, the stretcher bars between them carrying the push so both rails move as one"
+   }
+  },
+  {
+   "id": "bolts",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "And at Grayrigg? One bar had lost its bolts, then snapped, and the bars beside it broke or came loose.",
+   "events": {
+    "Grayrigg": {
+     "word": "Grayrigg"
+    },
+    "bar": {
+     "word": "bar"
+    },
+    "lost": {
+     "word": "lost"
+    },
+    "bolts": {
+     "word": "bolts"
+    },
+    "snapped": {
+     "word": "snapped"
+    },
+    "beside": {
+     "word": "beside"
+    },
+    "loose": {
+     "word": "loose"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Bars",
+    "mode": "bolts",
+    "place": "a night-grid diagram of the points from above, each stretcher bar drawn big",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bolts",
+      "size": "close"
+     },
+     {
+      "at": "loose",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Grayrigg",
+      "what": "the plan of the points draws on, three bars across the moving rails"
+     },
+     {
+      "at": "bar",
+      "what": "the third bar lights amber"
+     },
+     {
+      "at": "lost",
+      "what": "its bolts drop out of their holes"
+     },
+     {
+      "at": "bolts",
+      "what": "close on the empty holes, NO BOLTS pinned to them"
+     },
+     {
+      "at": "snapped",
+      "what": "the bar splits in two with a red flash"
+     },
+     {
+      "at": "beside",
+      "what": "the bars beside it light"
+     },
+     {
+      "at": "loose",
+      "what": "one breaks, the other's fixings come undone and it swings loose, BROKE OR CAME LOOSE stamps on"
+     }
+    ],
+    "things": [
+     "points plan",
+     "three stretcher bars",
+     "bolts",
+     "empty bolt holes",
+     "broken bars"
+    ]
+   }
+  },
+  {
+   "id": "turn",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "So nothing held the moving rail. It drifted across, the wheels ran the wrong side of it, and {fact3} coaches slid down the embankment.",
+   "events": {
+    "nothing": {
+     "word": "nothing"
+    },
+    "held": {
+     "word": "held"
+    },
+    "drifted": {
+     "word": "drifted"
+    },
+    "wheels": {
+     "word": "wheels"
+    },
+    "wrong": {
+     "word": "wrong"
+    },
+    "coaches": {
+     "word": "coaches"
+    },
+    "slid": {
+     "word": "slid"
+    },
+    "embankment": {
+     "word": "embankment"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Rail",
+    "mode": "turn",
+    "place": [
+     "close under the train at the points, the loose moving rail beside the wheels",
+     "the embankment beside the line at night as the coaches go over"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "wheels",
+      "size": "extreme"
+     },
+     {
+      "at": "coaches",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "nothing",
+      "what": "the loose moving rail wobbles free between the fixed rails, glowing red"
+     },
+     {
+      "at": "held",
+      "what": "its broken bars hang loose"
+     },
+     {
+      "at": "drifted",
+      "what": "the loose rail creeps across on its own toward the fixed rail, closing the gap"
+     },
+     {
+      "at": "wheels",
+      "what": "the front wheels arrive at the points"
+     },
+     {
+      "at": "wrong",
+      "what": "the wheels run the wrong side of the moving rail into the narrowing gap and climb over the rail heads, sparks, sub-boom"
+     },
+     {
+      "at": "coaches",
+      "what": "cut wide: the coaches roll off the line"
+     },
+     {
+      "at": "slid",
+      "what": "they slide down the embankment in the dark, dust rising"
+     },
+     {
+      "at": "embankment",
+      "what": "a counter on a lineside board reads the coaches down the bank"
+     }
+    ],
+    "things": [
+     "loose moving rail",
+     "wheels",
+     "sparks",
+     "coaches",
+     "embankment",
+     "dust",
+     "lineside board"
+    ],
+    "fig": {
+     "down": "{fact3}"
+    },
+    "shows": "the unrestrained moving rail creeps across on its own, the wheels run on the wrong side of it into the narrowing gap and climb over the rail heads, and the coaches roll off the line"
+   },
+   "sfx": [
+    {
+     "kind": "subboom",
+     "at": "wrong"
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "{fact5} passenger died. The points had been coming apart for at least {fact4} days, and the weekly check that should have caught it was never done.",
+   "events": {
+    "passenger": {
+     "word": "passenger"
+    },
+    "died": {
+     "word": "died"
+    },
+    "points": {
+     "word": "points"
+    },
+    "apart": {
+     "word": "apart"
+    },
+    "days": {
+     "word": "days"
+    },
+    "weekly": {
+     "word": "weekly"
+    },
+    "check": {
+     "word": "check"
+    },
+    "done": {
+     "word": "done"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Rail",
+    "mode": "payoff",
+    "place": [
+     "the derailed coaches on the embankment at night, rescuers with lamps and emergency lights",
+     "close on the broken points by lamplight, a track worker's inspection board beside them"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "points",
+      "size": "close"
+     },
+     {
+      "at": "weekly",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "passenger",
+      "what": "rescuers with head lamps walk down the embankment to the coaches, blue lights flashing"
+     },
+     {
+      "at": "died",
+      "what": "the toll on the rescue board"
+     },
+     {
+      "at": "points",
+      "what": "cut to the broken points by lamplight"
+     },
+     {
+      "at": "apart",
+      "what": "the bars come apart again, slowly, as a day counter on the inspection board ticks up"
+     },
+     {
+      "at": "days",
+      "what": "the counter lands on the days figure"
+     },
+     {
+      "at": "weekly",
+      "what": "the inspection board's weekly row lights"
+     },
+     {
+      "at": "check",
+      "what": "its box stays empty"
+     },
+     {
+      "at": "done",
+      "what": "NOT DONE stamps on in red"
+     }
+    ],
+    "things": [
+     "derailed coaches",
+     "embankment",
+     "rescuers with lamps",
+     "emergency lights",
+     "rescue board",
+     "broken points",
+     "inspection board",
+     "day counter"
+    ],
+    "fig": {
+     "toll": "{fact5}",
+     "days": "{fact4}"
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "Which leaves one question:",
+   "events": {
+    "leaves": {
+     "word": "leaves"
+    },
+    "question": {
+     "word": "question"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Rail",
+    "mode": "loop",
+    "place": "low beside the line at the Grayrigg points at dusk again, the train's headlights far off",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "leaves",
+      "what": "the points quiet at dusk, the moving rail faintly amber"
+     },
+     {
+      "at": "question",
+      "what": "the headlights appear in the distance: the hook's first framing"
+     }
+    ],
+    "things": [
+     "points",
+     "headlights",
+     "Cumbrian hills"
+    ]
+   }
+  }
+ ]
+}

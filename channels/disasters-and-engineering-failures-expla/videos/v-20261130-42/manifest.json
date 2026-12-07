@@ -1,0 +1,484 @@
+{
+  "id": "v-20261130-42",
+  "createdAt": "2026-11-30T17:25:13.531731+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "Schoharie Creek, 1987: a spring flood dug the soil out from under a Thruway bridge pier where the protective stones had washed away, and the spans dropped into the creek",
+    "category": "bridge",
+    "reach": "global",
+    "feed_id": "2026-11-30-schoharie-creek-riprap"
+  },
+  "title": "The Schoharie Creek Bridge Was Standing on Nothing",
+  "description": "What made the Schoharie Creek Bridge drop into a spring flood in 1987?\nWe rebuild it in 3D from the NTSB's investigation: the pier, the missing stones, and the hole the river dug under the footing.\nSources: National Transportation Safety Board (Apr 1987).\nBased on official investigation reports and published sources. 3D scenes are reconstructions, not actual footage.",
+  "hashtags": [
+    "#Shorts",
+    "#SchoharieCreek",
+    "#BridgeCollapse",
+    "#Engineering",
+    "#NTSB"
+  ],
+  "hookStyle": "question",
+  "cta": "Who should have checked under the water? Comment",
+  "seed": 38817,
+  "style": {
+    "palette": "forest",
+    "genre": "brace",
+    "key": "D",
+    "bpm": 68,
+    "voice": "bm_lewis",
+    "arms": {
+      "length": "30-50",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "bm_lewis",
+    "base_speed": 1.0,
+    "cast": {
+      "narrator": "bm_lewis",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "One pier of the Schoharie Creek Bridge stood on a hole.",
+        "start": 0.3,
+        "seconds": 3.38,
+        "window": 4.0,
+        "fill": 0.845
+      },
+      {
+        "scene": "slab",
+        "text": "10 people died. That pier sat on a concrete slab in the creek bed, ringed with heavy stones.",
+        "start": 4.3,
+        "seconds": 6.29,
+        "window": 6.97,
+        "fill": 0.902
+      },
+      {
+        "scene": "washed",
+        "text": "Over the years, the river carried many of them away. Nobody put them back.",
+        "start": 11.27,
+        "seconds": 4.74,
+        "window": 5.4,
+        "fill": 0.878
+      },
+      {
+        "scene": "flood",
+        "text": "Then one April, rain on melting snow sent the creek into flood.",
+        "start": 16.67,
+        "seconds": 4.07,
+        "window": 4.73,
+        "fill": 0.86
+      },
+      {
+        "scene": "scour",
+        "text": "So what does fast water do to a bare pier? It swirls around it and digs out the soil under the slab.",
+        "start": 21.4,
+        "seconds": 6.4,
+        "window": 7.07,
+        "fill": 0.905
+      },
+      {
+        "scene": "fall",
+        "text": "The pier dropped, two spans fell 80 feet into the creek, and 5 vehicles went in before the road was closed.",
+        "start": 28.47,
+        "seconds": 6.87,
+        "window": 7.47,
+        "fill": 0.92
+      },
+      {
+        "scene": "payoff",
+        "text": "90 minutes later, the river took a second pier. After it, inspectors had to check what the water hides.",
+        "start": 35.93,
+        "seconds": 6.73,
+        "window": 7.4,
+        "fill": 0.909
+      },
+      {
+        "scene": "loop",
+        "text": "Out of sight, under the water,",
+        "start": 43.33,
+        "seconds": 1.96,
+        "window": 2.6,
+        "fill": 0.754
+      }
+    ]
+  },
+  "durationSec": 46,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -19.3,
+    "lufs": -17.1,
+    "music_under_voice_db": 21.9,
+    "sfx_under_voice_db": 11.1
+  },
+  "experiments": {
+    "dd-stakes-first-hook": "on"
+  },
+  "heard": {
+    "hookVoice": "bm_lewis",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 48 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-review: hook 'stood on a hole' matches NTSB DCA87MH005 (scour beneath pier 3's spread footing); '10 people died' stated once, plainly (NTSB); slab line matches spread footing + riprap; loop 'Out of sight, under the water,' makes no claim; facts unchanged (80 ft, 90 min, 5 vehicles, 10 deaths) and confirmed on the NTSB page; disclaimer present."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Schoharie Creek: names the bridge in the first second, holds the payoff back. Every beat is a directed place that shows the line: stone ring, washout, flood, scour hollow, span fall with 80 FT and 5 on the Thruway sign, clock board at 90 by 'ninety', pier two falling, sonar check. Loops into the first frame; no clipped or overlapping text; code checks and audio clean.",
+        "fingerprint: 69295d936bf71118.39af1a21a8fc6bb0"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-11-30T14:51:09.595597+00:00",
+      "finishedAt": "2026-11-30T14:51:09.595597+00:00",
+      "notes": [
+        "plan.arms must be this channel's own {\"length\": \"30-50\", \"title\": \"figure_or_name\", \"style\": \"shot\", \"category\": \"27\"} (from `improvement.arms assign`)"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-11-30T14:51:12.969364+00:00",
+      "finishedAt": "2026-11-30T14:51:12.969364+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-11-30T14:53:12.885245+00:00",
+      "finishedAt": "2026-11-30T14:53:12.885245+00:00",
+      "notes": [
+        "beat 'scour'.params.place contains a typed number; use a placeholder: \"under the flood at pier three's upstream nose, the creek bed cut open in 3D\"",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 0 questions in about 51 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-30T14:53:28.863616+00:00",
+      "finishedAt": "2026-11-30T14:53:28.863616+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 48 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-11-30T14:54:52.838753+00:00",
+      "finishedAt": "2026-11-30T14:54:52.838753+00:00",
+      "notes": [
+        "beat 'fall': 'two spans fell {fact1} feet into the creek, with {fact3} vehicles' says all 5 vehicles fell with the spans. Per NTSB DCA87MH005 / Wikipedia, only one car and one tractor-semitrailer were on the bridge when pier 3 and spans 3-4 fell; three more cars drove into the gap before the road was closed. Reword so the 5 is the total that went into the creek, e.g. 'two spans fell {fact1} feet into the creek, and before the road was closed, {fact3} vehicles went in'. The Thruway-sign counter moment can stay, but it must count vehicles that went in, not vehicles riding the spans down."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-30T14:55:48.430126+00:00",
+      "finishedAt": "2026-11-30T14:55:48.430126+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 50 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-11-30T14:55:56.615986+00:00",
+      "finishedAt": "2026-11-30T14:55:56.615986+00:00",
+      "notes": [
+        "Re-review: beat 'fall' now says 5 vehicles went in before the road was closed (NTSB DCA87MH005: 4 cars + 1 tractor-semitrailer plunged; 1 car + truck on the bridge, 3 cars drove into the gap); 80 ft, 90 min, 10 deaths confirmed on the NTSB page; riprap, flood and inspection-change claims confirmed by search (NTSB H-88-22, FHWA 1988 NBIS); disclaimer present."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-30T15:02:09.546691+00:00",
+      "finishedAt": "2026-11-30T15:02:09.546691+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 46 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-11-30T15:02:18.965106+00:00",
+      "finishedAt": "2026-11-30T15:02:18.965106+00:00",
+      "notes": [
+        "beat 'hook': 'A hollow pier dropped the Schoharie Creek Bridge' is wrong about the failure. Pier 3 was a solid concrete pier on a spread footing. Per NTSB DCA87MH005 the cause was erosion of the soil BENEATH the footing (riprap not maintained), not a hollow pier, and 'hollow pier' is a real design type, so viewers will read it literally. Say what was hollow, e.g. 'The river hollowed out the ground under one pier, and the Schoharie Creek Bridge dropped. {fact4} died.' or 'One pier of the Schoharie Creek Bridge stood on a hole. {fact4} died.'"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-11-30T15:02:10.446219+00:00",
+      "finishedAt": "2026-11-30T15:05:08.404050+00:00",
+      "notes": [
+        "fingerprint: 6dc974765720dbca.a323f2eddfb6f7f7",
+        "2 of 10 stills are mostly empty background (at 10 s, 40 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 46 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+        "note: the first figure appears at 27.2 s; one by 9 s",
+        "note: the turn starts at 45% of the video; between 50% and 85%",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video WcEZOpUT3S4 is one: {\"id\": \"WcEZOpUT3S4\", \"views\": 648879, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-30T15:07:00.714172+00:00",
+      "finishedAt": "2026-11-30T15:07:00.714172+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 48 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-11-30T15:08:33.663556+00:00",
+      "finishedAt": "2026-11-30T15:08:33.663556+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 48 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-11-30T15:09:28.726708+00:00",
+      "finishedAt": "2026-11-30T15:09:28.726708+00:00",
+      "notes": [
+        "Re-review: hook 'stood on a hole' matches NTSB DCA87MH005 (scour beneath pier 3's spread footing); '10 people died' stated once, plainly (NTSB); slab line matches spread footing + riprap; loop 'Out of sight, under the water,' makes no claim; facts unchanged (80 ft, 90 min, 5 vehicles, 10 deaths) and confirmed on the NTSB page; disclaimer present."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-30T15:09:17.886018+00:00",
+      "finishedAt": "2026-11-30T15:12:05.084028+00:00",
+      "notes": [
+        "fingerprint: 69295d936bf71118.96e7aa9cd504cf57",
+        "46 s, forest/brace (preview only)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 48 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+        "note: the first figure appears at 28.2 s; one by 9 s",
+        "note: the turn starts at 46% of the video; between 50% and 85%",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video WcEZOpUT3S4 is one: {\"id\": \"WcEZOpUT3S4\", \"views\": 648879, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-30T15:12:22.352537+00:00",
+      "finishedAt": "2026-11-30T15:15:08.008271+00:00",
+      "notes": [
+        "fingerprint: 69295d936bf71118.47507ca0809aef05",
+        "46 s, forest/brace (preview only)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 48 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+        "note: the first figure appears at 28.2 s; one by 9 s",
+        "note: the turn starts at 46% of the video; between 50% and 85%",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video WcEZOpUT3S4 is one: {\"id\": \"WcEZOpUT3S4\", \"views\": 648879, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-11-30T15:19:34.737666+00:00",
+      "finishedAt": "2026-11-30T15:19:34.737666+00:00",
+      "notes": [
+        "[script] scour beat 22-28s (stills 22/24/26/28 s; params.shows, director rule 13): the line says the water swirls and digs out the soil under the slab, but the stills show only a lit amber slab bar, a BARE EDGE tag and drifting white dots over a flat beige bed. No whirlpool at the pier's nose, no gravel lifted from under the slab, no hollow opening beneath it. The cause of the whole story is never shown, and at 26 s about 60% of the frame is plain fog/bed. Show the vortex and a visibly growing dark hollow under the slab front, with the slab overhanging it.",
+        "[script] hook 2.0s: the SCHOHARIE CREEK BRIDGE title sits flush under the '3D RECONSTRUCTION · NOT ACTUAL FOOTAGE' chip and over the stones, and the date chip is clipped to 'APRIL 1987 · NE'. The close-up behind it is a brown slab and grey boulders that you can't place on a bridge (check 14, first 20 s). Keep the pier and water line in frame, size the date chip to its text and give the title room below the chip.",
+        "[script] payoff 40.0s: the label at the pier reads 'BELOW T' (clipped; at 42 s it reads 'BELOW THE WATER'), lesson 8. Also, on 'inspectors' the sonar screen is still empty (the sweep only starts by 42 s). Size the label box to its full text from its first frame and start the sonar sweep on 'inspectors'.",
+        "[script] fall 34s and payoff 38s: the figures are floating corner cards ('5 VEHICLES WENT IN', '90 MINUTES LATER') instead of on things in the place. The 5 card covers the green Thruway sign it should be on, and that sign is cut off at the left edge (30-34 s). The 90 card hangs in the sky above a red rescue truck that is itself cut off at the left edge. Put 5 on the Thruway sign and 90 on the truck's clock board, both fully in frame.",
+        "[script] payoff 38s: on 'the river took a second pier', the still shows two piers standing intact with an unbroken deck, and the second pier falling is not visible. Show the second pier leaning and the span going while the line says it."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-30T15:21:58.523762+00:00",
+      "finishedAt": "2026-11-30T15:24:44.887233+00:00",
+      "notes": [
+        "fingerprint: 69295d936bf71118.3327c6577dade808",
+        "46 s, forest/brace (preview only)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 48 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+        "note: the first figure appears at 28.2 s; one by 9 s",
+        "note: the turn starts at 46% of the video; between 50% and 85%",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video WcEZOpUT3S4 is one: {\"id\": \"WcEZOpUT3S4\", \"views\": 648879, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-30T15:24:55.890424+00:00",
+      "finishedAt": "2026-11-30T15:27:37.268102+00:00",
+      "notes": [
+        "fingerprint: 69295d936bf71118.8957eecc89d0a48d",
+        "46 s, forest/brace (preview only)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 48 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+        "note: the first figure appears at 28.2 s; one by 9 s",
+        "note: the turn starts at 46% of the video; between 50% and 85%",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video WcEZOpUT3S4 is one: {\"id\": \"WcEZOpUT3S4\", \"views\": 648879, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-11-30T15:32:20.617436+00:00",
+      "finishedAt": "2026-11-30T15:32:20.617436+00:00",
+      "notes": [
+        "[script] payoff 38.5-39.0s (frames 1158 and 1170, on 'second pier'): when the camera moves to medium, the rescue truck's clock board rises behind the '3D RECONSTRUCTION · NOT ACTUAL FOOTAGE' chip. The 90 is hidden under the chip and cut off at the top edge, leaving only 'MINUTES LATER'. Keep the board low enough in this framing that 90 stays clear of the chip and inside the frame (or put it on a part of the truck below the deck line). The pier-two fall itself now reads well.",
+        "[script] fall 34.0s: the vehicles figure still isn't on the sign. The gold 5 sits off the green Thruway sign's left edge, and 'VEHICLES WENT IN' runs past both edges of the sign into the sky. Size the sign to its text (or the text to the sign) so 5 and its label sit inside the green panel."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-30T15:35:31.075355+00:00",
+      "finishedAt": "2026-11-30T15:38:07.589802+00:00",
+      "notes": [
+        "fingerprint: 69295d936bf71118.78e6df0908e074af",
+        "46 s, forest/brace (preview only)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 48 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+        "note: the first figure appears at 28.2 s; one by 9 s",
+        "note: the turn starts at 46% of the video; between 50% and 85%",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video WcEZOpUT3S4 is one: {\"id\": \"WcEZOpUT3S4\", \"views\": 648879, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-11-30T15:40:01.923817+00:00",
+      "finishedAt": "2026-11-30T15:40:01.923817+00:00",
+      "notes": [
+        "[script] payoff 36.0-36.7s (frames 1080 and 1100): the clock board lags the voice, which repeats lesson 0 ('a counter reaches its value by that word, never after'). The narrator says 'ninety' from frame 1078, but the board is blank at 1080 and still reads 87 at 1100, after 'minutes' (frame 1091). It only shows 90 by 1140. Have the board reach 90 by frame 1078 (start the tick at beat start, or show 90 outright on 'minutes'). Also give 'MINUTES LATER' a little more room, since at 1170 the R touches the board's right edge. Everything else is fixed: the vehicles sign at 34 s, the board's position and the pier-two fall."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-30T15:45:08.070933+00:00",
+      "finishedAt": "2026-11-30T15:47:53.361293+00:00",
+      "notes": [
+        "fingerprint: 69295d936bf71118.fe2255d49017d17b",
+        "46 s, forest/brace (preview only)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 48 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+        "note: the first figure appears at 28.2 s; one by 9 s",
+        "note: the turn starts at 46% of the video; between 50% and 85%",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video WcEZOpUT3S4 is one: {\"id\": \"WcEZOpUT3S4\", \"views\": 648879, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-30T15:48:41.254152+00:00",
+      "finishedAt": "2026-11-30T15:51:26.381760+00:00",
+      "notes": [
+        "fingerprint: 69295d936bf71118.39af1a21a8fc6bb0",
+        "46 s, forest/brace (preview only)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 48 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+        "note: the first figure appears at 28.2 s; one by 9 s",
+        "note: the turn starts at 46% of the video; between 50% and 85%",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video WcEZOpUT3S4 is one: {\"id\": \"WcEZOpUT3S4\", \"views\": 648879, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-11-30T15:53:04.830686+00:00",
+      "finishedAt": "2026-11-30T15:53:04.830686+00:00",
+      "notes": [
+        "Schoharie Creek: names the bridge in the first second, holds the payoff back. Every beat is a directed place that shows the line: stone ring, washout, flood, scour hollow, span fall with 80 FT and 5 on the Thruway sign, clock board at 90 by 'ninety', pier two falling, sonar check. Loops into the first frame; no clipped or overlapping text; code checks and audio clean.",
+        "fingerprint: 69295d936bf71118.39af1a21a8fc6bb0"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-11-30T16:33:24.470301+00:00",
+      "finishedAt": "2026-11-30T17:24:57.816076+00:00",
+      "notes": [
+        "46 s, forest/brace, peak -1.0 dB, mean -19.3 dB",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 48 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+        "note: the first figure appears at 28.2 s; one by 9 s",
+        "note: the turn starts at 46% of the video; between 50% and 85%",
+        "warning: integrated loudness -17.1 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video WcEZOpUT3S4 is one: {\"id\": \"WcEZOpUT3S4\", \"views\": 648879, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-11-30T17:25:13.532061+00:00",
+      "finishedAt": "2026-11-30T17:25:13.532061+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261130-42",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261130-42"
+  }
+}

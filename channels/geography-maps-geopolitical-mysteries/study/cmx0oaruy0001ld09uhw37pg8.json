@@ -1,0 +1,291 @@
+{
+  "writtenAt": "2026-12-04T14:31:16.713Z",
+  "studyId": "cmx0oaruy0001ld09uhw37pg8",
+  "youtubeId": "AXPv3Rg5v00",
+  "title": "How Two Switches Control One Light",
+  "channel": "Infinite Desk",
+  "note": "How 3d animation is done. This is how a 3d animation should look like in terms of animation , pace and feel.",
+  "theirs": {
+    "artStyle": "3D animation",
+    "durationSec": 51,
+    "measures": {
+      "durationSec": 51,
+      "shots": 8,
+      "secPerShot": 6.38,
+      "cutsFirst3s": 0,
+      "firstFigureSec": null,
+      "subjectNamedSec": null,
+      "figureShare": 0,
+      "characterShare": 0.31,
+      "textShare": 1,
+      "movingShare": 0.75,
+      "motion": 1.9,
+      "wordsPerMin": 176,
+      "payoffAt": 0.37,
+      "hookQuestion": false,
+      "loops": false,
+      "captions": "phrase",
+      "artStyle": "3D animation",
+      "momentsPerLine": 0.88,
+      "animatedEntranceShare": 0.57,
+      "wordSyncShare": 0.63,
+      "morphShare": 0.13,
+      "momentsPerMin": 8.2
+    },
+    "hook": {
+      "firstFrame": "3D render of a hand tapping a battery cell connected to a lightbulb",
+      "firstLine": "When you connect a light bulb to a battery,",
+      "question": false,
+      "subjectNamedAtSec": null,
+      "figureShownAtSec": null,
+      "figureSpokenAtSec": null
+    },
+    "techniques": [
+      {
+        "id": "particle-flow-current",
+        "name": "Glowing particle circuit flow",
+        "when": "When describing electricity or current travel",
+        "how": "Animate emissive spherical particles along spline paths. Toggle path visibility based on mechanical contact.",
+        "area": "3d",
+        "seenAt": [
+          0.25,
+          3.5,
+          28,
+          36
+        ]
+      },
+      {
+        "id": "mechanical-cutaway-explain",
+        "name": "Extreme close-up mechanism preview",
+        "when": "When explaining how internal components work",
+        "how": "Macro depth-of-field shot focused on contacts. Animate metal arm rotation and spring compression on click.",
+        "area": "camera",
+        "seenAt": [
+          4.5,
+          22,
+          29
+        ]
+      },
+      {
+        "id": "real-world-context-shift",
+        "name": "Abstract schema to narrative scene",
+        "when": "When transitioning from theoretical concept to daily use",
+        "how": "Pan camera continuously off breadboard into textured 3D character bedroom environment.",
+        "area": "transition",
+        "seenAt": [
+          39,
+          43
+        ]
+      }
+    ],
+    "shots": [
+      {
+        "start": 0,
+        "end": 3,
+        "picture": "Hand completes simple circuit, glowing particle current flows to illuminate light bulb"
+      },
+      {
+        "start": 3,
+        "end": 7.8,
+        "picture": "Close-up of spring-loaded single pole switch mechanics being pressed by a finger"
+      },
+      {
+        "start": 7.8,
+        "end": 13.8,
+        "picture": "Two single-pole switches wired in series demonstrate current failure when off"
+      },
+      {
+        "start": 13.8,
+        "end": 19,
+        "picture": "Overview of series circuit illustrating broken path when second switch is opened"
+      },
+      {
+        "start": 19,
+        "end": 27.8,
+        "picture": "Close up assembly showing addition of traveler wire and three-way switch mechanism"
+      },
+      {
+        "start": 27.8,
+        "end": 39,
+        "picture": "Demonstration of 3-way circuit operating continuously from either switch state"
+      },
+      {
+        "start": 39,
+        "end": 43,
+        "picture": "Exploded view transition showing wiring embedded into bedroom wall side switches"
+      },
+      {
+        "start": 43,
+        "end": 51,
+        "picture": "Two stylized 3D characters in bed controlling overhead reading lamp using dual switches"
+      }
+    ]
+  },
+  "ours": {
+    "videoId": "L-20261124-21",
+    "title": "How Does ASML's EUV Machine Print a Chip With Light?",
+    "matched": "auto",
+    "measures": {
+      "durationSec": 427,
+      "shots": 9,
+      "secPerShot": 47.44,
+      "cutsFirst3s": 0,
+      "firstFigureSec": 2,
+      "subjectNamedSec": 10,
+      "figureShare": 0.55,
+      "characterShare": 0,
+      "textShare": 0.96,
+      "movingShare": 1,
+      "motion": 2.17,
+      "wordsPerMin": 95,
+      "payoffAt": 0.08,
+      "hookQuestion": false,
+      "loops": true,
+      "captions": "phrase",
+      "artStyle": "3D animation",
+      "momentsPerLine": 0.6,
+      "animatedEntranceShare": 1,
+      "wordSyncShare": 0.5,
+      "morphShare": 0.13,
+      "momentsPerMin": 0.8
+    },
+    "measuredFrom": "gemini"
+  },
+  "gaps": [
+    {
+      "key": "secPerShot",
+      "label": "seconds per picture",
+      "ours": "47.4 s",
+      "twins": "6.4 s",
+      "direction": "less"
+    },
+    {
+      "key": "figureShare",
+      "label": "time with a figure on screen",
+      "ours": "55%",
+      "twins": "0%",
+      "direction": "less"
+    },
+    {
+      "key": "characterShare",
+      "label": "time with a character on screen",
+      "ours": "0%",
+      "twins": "31%",
+      "direction": "more"
+    },
+    {
+      "key": "movingShare",
+      "label": "shots with a camera move",
+      "ours": "100%",
+      "twins": "75%",
+      "direction": "less"
+    },
+    {
+      "key": "wordsPerMin",
+      "label": "spoken words a minute",
+      "ours": "95",
+      "twins": "176",
+      "direction": "more"
+    },
+    {
+      "key": "payoffAt",
+      "label": "where the payoff lands",
+      "ours": "8%",
+      "twins": "37%",
+      "direction": "more"
+    },
+    {
+      "key": "durationSec",
+      "label": "length",
+      "ours": "427 s",
+      "twins": "51 s",
+      "direction": "less"
+    },
+    {
+      "key": "animatedEntranceShare",
+      "label": "things animated in (drawn, grown, morphed) rather than just appearing",
+      "ours": "100%",
+      "twins": "57%",
+      "direction": "less"
+    },
+    {
+      "key": "momentsPerMin",
+      "label": "timed picture changes a minute",
+      "ours": "0.8",
+      "twins": "8.2",
+      "direction": "more"
+    }
+  ],
+  "applied": {
+    "writer": [
+      "Uses glowing particle flow to make abstract electrical current visually clear.",
+      "Moves step-by-step from breadboard abstraction to a real-world bedroom scenario.",
+      "Mechanical 3D cutaways clearly explain how contact terminals route power.",
+      "Audio clicks synced tightly with visual switch toggles reinforce tactile feel.",
+      "Spoken words a minute: theirs 176, ours 95.",
+      "Where the payoff lands: theirs 37%, ours 8%."
+    ],
+    "challenger": null
+  },
+  "writer": [
+    "Uses glowing particle flow to make abstract electrical current visually clear.",
+    "Moves step-by-step from breadboard abstraction to a real-world bedroom scenario.",
+    "Mechanical 3D cutaways clearly explain how contact terminals route power.",
+    "Audio clicks synced tightly with visual switch toggles reinforce tactile feel.",
+    "Spoken words a minute: theirs 176, ours 95.",
+    "Where the payoff lands: theirs 37%, ours 8%."
+  ],
+  "answer": [
+    "High quality 3D animation relies on clear mechanical physics, tangible materials (wood, copper, plastic), and expressive lighting.",
+    "Pacing matches narrative steps: slow close-ups during mechanism reveals, steady orbits during functional demonstrations.",
+    "Particle effects visually translate invisible forces like electricity."
+  ],
+  "rules": [
+    {
+      "id": "particle-flow-current",
+      "name": "Glowing particle circuit flow",
+      "area": "3d",
+      "when": "When describing electricity or current travel",
+      "how": "Animate emissive spherical particles along spline paths. Toggle path visibility based on mechanical contact.",
+      "kit": {
+        "have": [
+          "FlowArrow"
+        ],
+        "lack": null
+      }
+    },
+    {
+      "id": "mechanical-cutaway-explain",
+      "name": "Extreme close-up mechanism preview",
+      "area": "camera",
+      "when": "When explaining how internal components work",
+      "how": "Macro depth-of-field shot focused on contacts. Animate metal arm rotation and spring compression on click.",
+      "kit": {
+        "have": [],
+        "lack": "A camera piece in remotion/src/flat/ that does \"Extreme close-up mechanism preview\": Macro depth-of-field shot focused on contacts. Animate metal arm rotation and spring compression on click."
+      }
+    },
+    {
+      "id": "real-world-context-shift",
+      "name": "Abstract schema to narrative scene",
+      "area": "transition",
+      "when": "When transitioning from theoretical concept to daily use",
+      "how": "Pan camera continuously off breadboard into textured 3D character bedroom environment.",
+      "kit": {
+        "have": [],
+        "lack": "A transition piece in remotion/src/flat/ that does \"Abstract schema to narrative scene\": Pan camera continuously off breadboard into textured 3D character bedroom environment."
+      }
+    }
+  ],
+  "build": {
+    "id": "study-mechanical-cutaway-explain",
+    "kind": "look",
+    "area": "camera",
+    "metric": "heldAfterHook",
+    "from": "study 2026-12-04",
+    "test": "Extreme close-up mechanism preview: when When explaining how internal components work, Macro depth-of-field shot focused on contacts. Animate metal arm rotation and spring compression on click.",
+    "why": "Seen in 1 video the owner picked (\"How Two Switches Control One Light\"); our kit can't draw it yet.",
+    "build": "A camera piece in remotion/src/flat/ that does \"Extreme close-up mechanism preview\": Macro depth-of-field shot focused on contacts. Animate metal arm rotation and spring compression on click.",
+    "rule": "mechanical-cutaway-explain"
+  }
+}

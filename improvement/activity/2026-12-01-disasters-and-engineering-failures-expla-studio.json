@@ -1,0 +1,31 @@
+{
+  "agent": "studio",
+  "channel": "disasters-and-engineering-failures-expla",
+  "day": "2026-12-01",
+  "startedAt": "2026-12-01T04:50:34Z",
+  "finishedAt": "2026-12-01T17:00:44Z",
+  "summary": "Shipped the Silver Bridge long video (L-20261201-41, 498 s, 74 directed beats: the bridge, its eyebar chain and its collapse in 3D, chalkboard diagrams and the NTSB report page). It first failed QA twice; at the owner's request it was fixed and resumed, passed QA on round 3 and rendered clean.",
+  "decision": "acted",
+  "why": "state --format long said video (1 of 3 long videos for week 2026-W49). Fact review passed after one rewrite. QA failed rounds 1 and 2 (11 then 5 picture notes); the owner asked to fix and resume, and round 3 passed. The full render passed the motion gate; two container restarts during the render cost two chunks, recovered from the kept chunks.",
+  "findings": [
+    {
+      "title": "The empty-background gate catches smooth 3D skies and plain boards",
+      "detail": "40 of 100 stills first read as empty (tile std under 7). Clouds, a real backdrop behind close-ups and a chalk grid on the boards brought it under the 15% limit."
+    },
+    {
+      "title": "Topic and facts are ready",
+      "detail": "All 8 Silver Bridge facts were confirmed on the NTSB and WV DOT pages; the script passed fact review."
+    },
+    {
+      "title": "Long renders need the session kept busy",
+      "detail": "The cloud container restarted twice while no background command was running; a background watcher kept it up for the rest of the render. The cache key of finished chunks follows the whole Remotion source, so pulling main mid-render can orphan finished chunks (copy them across when only other videos' folders changed)."
+    }
+  ],
+  "changes": [
+    {
+      "title": "L-20261201-41 shipped",
+      "detail": "main b87934f (manifest), Release video-L-20261201-41 via media/L-20261201-41. Thumbnail A ('Rush hour, one crack', 3D, P2) picked at 8/10; B and C (7/10) are thumbnail-b.png and thumbnail-c.png for YouTube's Test & Compare."
+    }
+  ],
+  "nextCheck": "2026-12-02"
+}

@@ -2,11 +2,11 @@
  * Saturation: how many other channels told each open topic's story lately (workers/lib/saturation.ts says why).
  * For every active channel's open Short and long topics, one search.list call (last 30 days, the topic's search or
  * title) and one videos.list call (1 unit), then writes channels/<slug>/research/saturation.json: per topic only
- * derived counts (same-story videos in 7 and 30 days, their median and top views), never titles or ids. The
- * planner refuses a crowded topic (generator/saturation.py, through topics.blocked_reason and check-plan), and
+ * derived counts (same-story videos in 7 and 30 days, their median and top views, how many beat their channel's
+ * subscribers), never titles or ids. generator/saturation.py turns them into the topic score's `crowd` part, and
  * research and Scout read the file before adding topics.
  *
- * Quota: at most MAX_SEARCHES searches a run from the separate 100-a-day search bucket, checked against the quota
+ * Quota: at most MAX_SEARCHES searches a run (plus one channels.list, 1 unit, per topic) from the separate 100-a-day search bucket, checked against the quota
  * keeper (the market scan runs earlier on Mondays and Thursdays and goes first).
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -15,8 +15,8 @@ import path from "node:path";
 import { PrismaClient } from "@prisma/client";
 
 import { QuotaKeeper } from "./lib/quota.ts";
-import { SearchList, VideoDetails, durationSec } from "./lib/market.ts";
-import { FeedTopic, MAX_SEARCHES, type Verdict, dueTopics, judge, promoTopics, queryOf, roundRobin } from "./lib/saturation.ts";
+import { ChannelList, SearchList, VideoDetails, durationSec, subscribersOf } from "./lib/market.ts";
+import { FeedTopic, MAX_SEARCHES, type Verdict, dueTopics, judge, promoTopics, queryOf, roundRobin, stopsRun } from "./lib/saturation.ts";
 import { youtubeClientConfigured } from "./lib/uploads.ts";
 import { tokenOf } from "./lib/channel-auth.ts";
 import { accessToken } from "./lib/youtube.ts";
@@ -88,8 +88,11 @@ async function check(token: string, t: FeedTopic, language: string, now: Date): 
   if (t.format !== "long") params.set("videoDuration", "short");
   const ids = (await get(token, `${API}/search?${params}`, SearchList)).items.map((i) => i.id.videoId);
   const details = ids.length ? (await get(token, `${API}/videos?part=snippet,contentDetails,statistics&id=${ids.join(",")}`, VideoDetails)).items : [];
+  const channelIds = [...new Set(details.map((d) => d.snippet.channelId).filter((c): c is string => !!c))].slice(0, 50);
+  const subs = channelIds.length ? subscribersOf((await get(token, `${API}/channels?part=statistics&id=${channelIds.join(",")}`, ChannelList)).items) : new Map<string, number | null>();
   return judge(details.map((d) => ({ title: d.snippet.title, publishedAt: d.snippet.publishedAt,
-    durationSec: durationSec(d.contentDetails.duration), views: Number(d.statistics.viewCount ?? 0) })), t, query, now);
+    durationSec: durationSec(d.contentDetails.duration), views: Number(d.statistics.viewCount ?? 0),
+    subs: d.snippet.channelId ? subs.get(d.snippet.channelId) : undefined })), t, query, now, ids.length);
 }
 
 async function main(): Promise<void> {
@@ -124,14 +127,14 @@ async function main(): Promise<void> {
         if (v.crowded) row.crowded.push(`${topic.id} (${v.reason})`);
       } catch (e) {
         console.log(`::warning::${slug} ${topic.id}: ${String(e).slice(0, 200)}`);
-        if (String(e).startsWith("403")) break;   // quota or auth: the rest would fail too
+        if (stopsRun(e)) break;   // quota or auth: the rest would fail too
       }
     }
     for (const slug of channels) {
       const s = state.get(slug)!;
       const topics = Object.fromEntries(Object.entries(s.prev).filter(([id]) => s.open.has(id)));
       writeFileSync(path.join(ROOT, crel(OUT, ROOT, slug)), JSON.stringify({
-        note: "How many other videos told each open topic's story lately (workers/saturation.ts). Only counts are kept. A crowded topic can't be planned (generator/saturation.py).",
+        note: "How many other videos told each open topic's story lately (workers/saturation.ts). Only counts are kept. Crowded topics rank lower unless the copies still get views (generator/saturation.py).",
         topics }, null, 2) + "\n");
     }
     console.log(JSON.stringify({ budget, searched: searches, channels: summary }, null, 2));

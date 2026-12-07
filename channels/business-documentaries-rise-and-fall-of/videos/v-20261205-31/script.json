@@ -1,0 +1,1104 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 51207,
+ "story": "rise_fall_short",
+ "shape": "timeline",
+ "currency": "USD",
+ "style": {
+  "palette": "night",
+  "genre": "dossier",
+  "key": "E",
+  "bpm": 80
+ },
+ "arms": {
+  "length": "30-55",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "myth",
+ "cta": "The penny or the monthly card: which one hooked you? Comment",
+ "feed_id": "2026-12-05-columbia-house-penny-short",
+ "facts": [
+  {
+   "label": "Columbia House annual revenue at its 1996 peak",
+   "value": 1.4,
+   "unit": "money_billion",
+   "currency": "USD",
+   "as_of": "1996-12-31",
+   "source": "NPR",
+   "url": "https://www.mprnews.org/story/2015/08/12/npr-columbia-house",
+   "fixed": true
+  },
+  {
+   "label": "Columbia House annual revenue in 2014",
+   "value": 17,
+   "unit": "money_million",
+   "currency": "USD",
+   "as_of": "2014-12-31",
+   "source": "NPR",
+   "url": "https://www.mprnews.org/story/2015/08/12/npr-columbia-house",
+   "fixed": true
+  },
+  {
+   "label": "Members in the record club's first year",
+   "value": 128,
+   "unit": "count_thousand",
+   "as_of": "1956-12-31",
+   "source": "The Hustle",
+   "url": "https://thehustle.co/news/the-rise-and-fall-of-columbia-house-mail-order-music-club",
+   "fixed": true
+  },
+  {
+   "label": "Albums those first-year members bought",
+   "value": 700,
+   "unit": "count_thousand",
+   "as_of": "1956-12-31",
+   "source": "The Hustle",
+   "url": "https://thehustle.co/news/the-rise-and-fall-of-columbia-house-mail-order-music-club",
+   "fixed": true
+  },
+  {
+   "label": "Records shipped by 1990",
+   "value": 1,
+   "unit": "count_billion",
+   "as_of": "1990-12-31",
+   "source": "The Hustle",
+   "url": "https://thehustle.co/news/the-rise-and-fall-of-columbia-house-mail-order-music-club",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "drop",
+   "kind": "rate",
+   "part": 17000000,
+   "whole": 1400000000,
+   "facts": {
+    "part": 2,
+    "whole": 1
+   }
+  }
+ ],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "ending",
+  "sec": 3.8,
+  "words": "Never the *penny*",
+  "angle": "product"
+ },
+ "narrator": "am_fenrir",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "Columbia House mailed out CDs for a penny.",
+   "events": {
+    "columbia": {
+     "word": "Columbia"
+    },
+    "mailed": {
+     "word": "mailed"
+    },
+    "cds": {
+     "word": "CDs"
+    },
+    "penny": {
+     "word": "penny"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "penny",
+     "gain": 0.4
+    }
+   ],
+   "params": {
+    "place": [
+     "Columbia House's yearly sales report",
+     "a stack of CDs on a desk"
+    ],
+    "things": [
+     "sales report",
+     "US penny",
+     "stack of CDs"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "mailed",
+      "size": "close"
+     },
+     {
+      "at": "penny",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "columbia",
+      "what": "the highlighter swipes the peak sales line"
+     },
+     {
+      "at": "cds",
+      "what": "a real penny drops onto the page"
+     },
+     {
+      "at": "penny",
+      "what": "cut to the stack of CDs"
+     }
+    ],
+    "fig": {
+     "peak": "{fact1}"
+    },
+    "layers": [
+     {
+      "kind": "document",
+      "header": {
+       "form": "REPORT",
+       "company": "Columbia House",
+       "title": "Yearly sales at the peak"
+      },
+      "lines": [
+       "Mail-order music club",
+       "Sales in its best year: {fact1}",
+       "Members mailed a card every month"
+      ],
+      "hi": 1,
+      "phrase": "{fact1}",
+      "markAt": "columbia",
+      "pushAt": "mailed",
+      "source": {
+       "form": "REPORT",
+       "text": "NPR",
+       "date": "1996-12-31"
+      },
+      "out": "penny"
+     },
+     {
+      "kind": "logo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-us-one-cent-obv-4df91aaa.png",
+      "pos": [
+       0.5,
+       0.3
+      ],
+      "size": 0.42,
+      "tilt": -8,
+      "at": "cds",
+      "out": "penny"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-stack-of-cds-resting-on-a-wooden-table-near-a-co-53872258.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "night",
+      "at": "penny"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Columbia House",
+      "sub": "music by mail",
+      "at": "mailed",
+      "out": "penny"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "card",
+   "role": "promise",
+   "say": "But the penny was never the point. Every month, a new album shipped at full price, unless you mailed the card back saying no.",
+   "events": {
+    "never": {
+     "word": "never"
+    },
+    "point": {
+     "word": "point"
+    },
+    "month": {
+     "word": "month"
+    },
+    "album": {
+     "word": "album"
+    },
+    "full": {
+     "word": "full"
+    },
+    "unless": {
+     "word": "unless"
+    },
+    "card": {
+     "word": "card"
+    },
+    "no": {
+     "word": "no"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "never",
+     "gain": 0.4
+    },
+    {
+     "kind": "pop",
+     "at": "album",
+     "gain": 0.35
+    },
+    {
+     "kind": "boom",
+     "at": "no",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "an open CD case on the desk",
+     "a row of mailboxes"
+    ],
+    "things": [
+     "new album",
+     "full-price tag",
+     "mailboxes"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "full",
+      "size": "medium"
+     },
+     {
+      "at": "card",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "point",
+      "what": "a stamp: NOT THE POINT"
+     },
+     {
+      "at": "month",
+      "what": "a label: every month"
+     },
+     {
+      "at": "full",
+      "what": "a stamp: FULL PRICE"
+     },
+     {
+      "at": "card",
+      "what": "cut to the mailboxes, an arrow to the box"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-audio-cd-with-copy-protection-open-jewel-case-wi-9dbd5994.jpg",
+      "focus": [
+       0.6,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "night",
+      "out": "card"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-letters-2568688831-beada00f.jpg",
+      "focus": [
+       0.55,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "doc",
+      "at": "card"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "stamp",
+      "text": "Not the point",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.16
+      ],
+      "tilt": -6,
+      "at": "point",
+      "out": "month"
+     },
+     {
+      "kind": "label",
+      "text": "Every month",
+      "sub": "a new album",
+      "at": "month",
+      "out": "full"
+     },
+     {
+      "kind": "stamp",
+      "text": "Full price",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.16
+      ],
+      "tilt": 5,
+      "at": "full",
+      "out": "card"
+     },
+     {
+      "kind": "arrow",
+      "from": [
+       0.3,
+       0.2
+      ],
+      "to": [
+       0.5,
+       0.42
+      ],
+      "label": "Say no in time",
+      "at": "card"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "records",
+   "role": "build",
+   "say": "It worked. Over the years, the club shipped {fact5} records.",
+   "events": {
+    "worked": {
+     "word": "worked"
+    },
+    "years": {
+     "word": "years"
+    },
+    "club": {
+     "word": "club"
+    },
+    "shipped": {
+     "word": "shipped"
+    },
+    "records": {
+     "word": "records"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "shipped",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "record racks, a CD rack and a mail truck"
+    ],
+    "things": [
+     "record racks",
+     "CD rack",
+     "mail truck"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "shipped",
+      "size": "medium"
+     },
+     {
+      "at": "records",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "worked",
+      "what": "the racks of records push in"
+     },
+     {
+      "at": "club",
+      "what": "cut to a CD rack"
+     },
+     {
+      "at": "shipped",
+      "what": "cut to a mail truck, the figure counts up"
+     },
+     {
+      "at": "records",
+      "what": "the figure counts up"
+     }
+    ],
+    "fig": {
+     "shipped": "{fact5}"
+    },
+    "layers": [
+     {
+      "kind": "montage",
+      "mode": "punch",
+      "grade": "warm",
+      "items": [
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-vinyl-collection-at-a-record-store-unsplash-36567e60.jpg",
+        "focus": [
+         0.5,
+         0.5
+        ]
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-cd-rack-8a8e76f0.jpg",
+        "focus": [
+         0.5,
+         0.5
+        ],
+        "at": "club"
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-usps-mercedes-benz-metris-mail-truck-2021-taylor-2ac00039.jpg",
+        "focus": [
+         0.5,
+         0.5
+        ],
+        "at": "shipped"
+       }
+      ]
+     },
+     {
+      "kind": "count",
+      "figure": "shipped",
+      "unit": "records shipped",
+      "eyebrow": "Columbia House",
+      "countAt": "shipped",
+      "tone": "gold",
+      "pos": "center",
+      "at": "shipped"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "source",
+      "form": "REPORT",
+      "text": "The Hustle",
+      "at": "records"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "peak",
+   "role": "build",
+   "say": "In its best year, the club took in {fact1}. So what emptied the mailbox?",
+   "events": {
+    "best": {
+     "word": "best"
+    },
+    "club": {
+     "word": "club"
+    },
+    "took": {
+     "word": "took"
+    },
+    "emptied": {
+     "word": "emptied"
+    },
+    "mailbox": {
+     "word": "mailbox"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "emptied",
+     "gain": 0.4
+    }
+   ],
+   "params": {
+    "place": [
+     "a portable CD player of the nineties"
+    ],
+    "things": [
+     "Discman",
+     "sales figure"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "took",
+      "size": "close"
+     },
+     {
+      "at": "emptied",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "best",
+      "what": "a date slam on the best year"
+     },
+     {
+      "at": "took",
+      "what": "a label with the year's sales"
+     },
+     {
+      "at": "emptied",
+      "what": "a stamp: EMPTY MAILBOX"
+     },
+     {
+      "at": "mailbox",
+      "what": "cut to an old brass mailbox"
+     }
+    ],
+    "fig": {
+     "peak": "{fact1}"
+    },
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-sony-discman-d-145-face-20160921a-c82f063f.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "warm",
+      "out": "mailbox"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-smith-tower-mailbox-01-1da7cf6c.jpg",
+      "focus": [
+       0.5,
+       0.45
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "night",
+      "at": "mailbox"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "date",
+      "date": "1996-12-31",
+      "sub": "its best year",
+      "at": "best",
+      "out": "took"
+     },
+     {
+      "kind": "label",
+      "text": "{fact1}",
+      "sub": "in one year",
+      "at": "took",
+      "out": "emptied"
+     },
+     {
+      "kind": "stamp",
+      "text": "Empty mailbox",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.16
+      ],
+      "tilt": -5,
+      "at": "emptied"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "online",
+   "role": "turn",
+   "say": "Music moved online. File-sharing, then online stores, and nobody had a card to mail back.",
+   "events": {
+    "music": {
+     "word": "Music"
+    },
+    "online": {
+     "word": "online"
+    },
+    "file-sharing": {
+     "word": "File-sharing"
+    },
+    "stores": {
+     "word": "stores"
+    },
+    "nobody": {
+     "word": "nobody"
+    },
+    "card": {
+     "word": "card"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "online",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "a music player with thousands of songs"
+    ],
+    "things": [
+     "iPod",
+     "pocket music player",
+     "player in its dock"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "stores",
+      "size": "medium"
+     },
+     {
+      "at": "card",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "online",
+      "what": "the iPod punches in"
+     },
+     {
+      "at": "file-sharing",
+      "what": "a pocket music player punches in, a label: file-sharing"
+     },
+     {
+      "at": "stores",
+      "what": "a player in its dock punches in, a label: online stores"
+     },
+     {
+      "at": "card",
+      "what": "a stamp: NO CARD"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "montage",
+      "mode": "punch",
+      "grade": "cold",
+      "items": [
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-ipod-classic-6th-gen-045c6124.jpg",
+        "focus": [
+         0.5,
+         0.45
+        ]
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-medion-mp3-player-0284-b3eae33c.jpg",
+        "focus": [
+         0.5,
+         0.5
+        ],
+        "at": "file-sharing"
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-netrax-mp3-player-with-docking-station-9372e638.png",
+        "focus": [
+         0.5,
+         0.5
+        ],
+        "at": "stores"
+       }
+      ]
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "File-sharing",
+      "at": "file-sharing",
+      "out": "stores"
+     },
+     {
+      "kind": "label",
+      "text": "Online stores",
+      "at": "stores",
+      "out": "card"
+     },
+     {
+      "kind": "stamp",
+      "text": "No card",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.16
+      ],
+      "tilt": 6,
+      "at": "card"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "fall",
+   "role": "build",
+   "say": "Then sales sank to just {fact2} a year. Then its owner filed for bankruptcy.",
+   "events": {
+    "then": {
+     "word": "Then"
+    },
+    "sales": {
+     "word": "sales"
+    },
+    "just": {
+     "word": "just"
+    },
+    "year": {
+     "word": "year"
+    },
+    "owner": {
+     "word": "owner"
+    },
+    "bankruptcy": {
+     "word": "bankruptcy"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "bankruptcy",
+     "gain": 0.4
+    }
+   ],
+   "params": {
+    "place": [
+     "the club's sales bar, sinking"
+    ],
+    "things": [
+     "sales bar",
+     "empty CD case",
+     "bankruptcy stamp"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "just",
+      "size": "medium"
+     },
+     {
+      "at": "bankruptcy",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sales",
+      "what": "the bar grows to the peak"
+     },
+     {
+      "at": "just",
+      "what": "the bar sinks, a ghost of the peak left"
+     },
+     {
+      "at": "owner",
+      "what": "cut to an empty CD case"
+     },
+     {
+      "at": "bankruptcy",
+      "what": "a stamp: BANKRUPT"
+     }
+    ],
+    "fig": {
+     "peak": "{fact1}",
+     "low": "{fact2}"
+    },
+    "layers": [
+     {
+      "kind": "sink",
+      "name": "Columbia House",
+      "values": [
+       1400,
+       17
+      ],
+      "figs": [
+       "peak",
+       "low"
+      ],
+      "title": "Yearly sales",
+      "sub": "at the peak, then later",
+      "drawAt": "then",
+      "sinkAt": "just",
+      "out": "owner"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-jewel-case-02-2b57f9db.jpg",
+      "focus": [
+       0.4,
+       0.45
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "cold",
+      "at": "owner"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "stamp",
+      "text": "Bankrupt",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.5
+      ],
+      "tilt": -6,
+      "at": "bankruptcy"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "That is just {drop_pct} of what it took in at its peak. The penny had stopped working.",
+   "events": {
+    "that": {
+     "word": "That"
+    },
+    "just": {
+     "word": "just"
+    },
+    "peak": {
+     "word": "peak"
+    },
+    "penny": {
+     "word": "penny"
+    },
+    "stopped": {
+     "word": "stopped"
+    },
+    "working": {
+     "word": "working"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "just",
+     "gain": 0.35
+    }
+   ],
+   "params": {
+    "place": [
+     "a pile of pennies under the poster"
+    ],
+    "things": [
+     "pile of pennies",
+     "the drop figure"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "peak",
+      "size": "wide"
+     },
+     {
+      "at": "stopped",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "just",
+      "what": "the gold poster with the share left"
+     },
+     {
+      "at": "stopped",
+      "what": "a source chip: NPR"
+     }
+    ],
+    "fig": {
+     "left": "{drop_pct}"
+    },
+    "layers": [
+     {
+      "kind": "poster",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-pile-of-pennies-3-25890504285-30a752a9.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "date": "2014-12-31",
+      "title": "Of its peak sales",
+      "figure": "left",
+      "sub": "left by then",
+      "on": "that",
+      "at": "start"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "source",
+      "form": "REPORT",
+      "text": "NPR",
+      "at": "stopped"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "ending",
+   "role": "loop",
+   "say": "This September, its last club, for DVDs, stopped taking orders. It all began with a penny.",
+   "events": {
+    "september": {
+     "word": "September"
+    },
+    "last": {
+     "word": "last"
+    },
+    "dvds": {
+     "word": "DVDs"
+    },
+    "stopped": {
+     "word": "stopped"
+    },
+    "began": {
+     "word": "began"
+    },
+    "penny": {
+     "word": "penny"
+    }
+   },
+   "sfx": [],
+   "params": {
+    "place": [
+     "a spindle of blank DVDs",
+     "the penny from the first frame"
+    ],
+    "things": [
+     "DVDs",
+     "closed stamp",
+     "US penny"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "stopped",
+      "size": "wide"
+     },
+     {
+      "at": "penny",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "september",
+      "what": "a date slam on last orders"
+     },
+     {
+      "at": "stopped",
+      "what": "a stamp: CLOSED"
+     },
+     {
+      "at": "penny",
+      "what": "the penny from the first frame drops back in"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-maxell-dvd-rw-4-7gb-spindle-20051120-b69896dc.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "night"
+     },
+     {
+      "kind": "logo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-us-one-cent-obv-4df91aaa.png",
+      "pos": [
+       0.5,
+       0.32
+      ],
+      "size": 0.62,
+      "tilt": -8,
+      "at": "began"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "date",
+      "date": "2026-09-15",
+      "sub": "last orders",
+      "at": "september",
+      "out": "stopped"
+     },
+     {
+      "kind": "stamp",
+      "text": "Closed",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.16
+      ],
+      "tilt": -6,
+      "at": "stopped",
+      "out": "began"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  }
+ ]
+}

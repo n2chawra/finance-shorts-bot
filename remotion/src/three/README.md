@@ -80,7 +80,14 @@ For `channels/disasters-and-engineering-failures-expla/` (build spec: its
   containers, `bowDoors` 0–1 as clamshell or visor; waterline y=0, bow +x): a flared bow with an upright
   door face, a sheer line, painted deck, boot top and band; rounded deck houses with window rows, bridge
   wings, mast, lifeboats, a capped funnel.
+- **Motor** (`Motor.tsx`, 2026-12-01, for v-20261201-21): `BrushedMotor` (an old brushed DC motor cut open along x: red/blue field magnets, the armature's copper windings turning at `spin`, the copper commutator ring at `BRUSHED.commX`, carbon brushes on springs above and below; `coils`, `current`, `wear` shortens the brushes, `sparks` throws `Sparks3D` at the contacts, `hot`), `BrushlessMotor` (a ring of still copper coils on iron teeth, a two-pole magnet on the shaft whose north points at `angle` (the same measure as `coilAngle(i)`), a fan on the +x end, a round circuit board with its chip at the -x end wired to every coil; `coil(i)`, `wire(i)`, `chip`, `blur` spins magnet and fan to discs, `see`), `coilAhead`, `StickVac` (a generic cordless stick vacuum, the motor housing at the origin, `see` x-rays it; children ride inside), `MotorLine` (a conveyor of small motors gliding by `shift`), `LabScale`, `HairDryer`, `Toothbrush` (`open` splits them on a glowing line). Illustrations, not to scale.
+- **Battery** (`Battery.tsx`, 2026-12-03, for v-20261203-24): `Cell` (a cylinder cell, axis up, base at y = 0, `CELL` proportions r 0.5 × h 1.74 like a 46 × 80 can: `open` cuts a quarter wedge out of the front so the rolled layers show as rings on the cut faces and the top, `lift` raises the cap, `tab` lights the single tab, `tabless` swaps it for a ring of folded foil flaps lit by `edge`, `hot` glows the roll orange, `band`), `JellyStrip` (the cell's strip unrolled `len` along +x from its roll, three thin layers, `tabless` bares a copper edge along the top lit by `edge`, `hot`), `EVChassis` (a skateboard EV: wheels turning at `spin`, frame rails, a `cols` × `rows` tray of cells lit by `lit(i)`, `lift` raises the pack, an x-ray body shell faded by `see`) and `HEAT`. Illustrations, not to scale.
+- **Subsea** (`Subsea.tsx`, 2026-12-01, for v-20261201-22): `SeaFloor` (dark sand with seeded rocks), `SubseaCable` (a cable on the seabed along x with light pulses running in a seam on top; `pulse`, `speed`, `fade(x)` dims them along the run), `Repeater` (a steel seabed repeater spliced into the cable; `see` opens its side on the amplifier board, `boost` flashes it), `LaserBox` (a shore-station laser transmitter, `on`), `GlassFibre` (a bare fibre with `flashes` {x, k} travelling along it), `CallBoard` (a telephone exchange board of call lamps, `lit` share), `FibreBundle` (a modern cable cut open, `pairs` fibre pairs lit by `lit(i)`, `open` slides the layers back). Illustrations, not to scale.
+- **Codes** (`Codes.tsx`, 2026-12-02, for v-20261202-22): `QRCode3D` (a QR-like plate of raised modules facing +z, `size` across: three finder squares, timing rows and seeded data, not a real encoding; `finders` glows the corner squares amber, `data` lights the data cyan, `reveal` draws the modules on, `explode` lifts finders, timing and data onto three layers toward the viewer, `damage` soils a patch up to `damageShare` of the area, `scan` sweeps a red line, `ratio` lights the row through the top-left finder's middle), `qrCells`, `qrFinderAt(k)`, `Barcode3D` (seeded bars on a white label, `lit`, `reveal`) and `GoBoard` (a 19×19 board in the x-z plane, `stones` 0..1 places a seeded game's stones in turn, `glowGrid`). Illustrations, not to scale.
+- **Cargo** (`Cargo.tsx`, 2026-12-02, for v-20261202-21): `Container` (a 40-foot box on y = 0, length along x, `BOX` dims: corrugated sides, rails, doors with lock rods, eight `CornerCasting`s with oval holes; `lit`, `edge`, `corners`), `CornerCasting`, `Twistlock` (a flange with an elongated cone above and below and a handle; `turn` 0..1 turns the cones a quarter so they hook in the oval holes, `lit`), `CellGuides` (angle-bar rails at the corners of a `cols` × `rows` slot grid, `lit`, `slot` + `slotLit`), `HatchCover` (ribbed lid that slides shut on `close`), `LashingRod` (rod `a`→`b` drawing in on `k`, a turnbuckle near `b` turning on `spin`, `lit`), `ContainerShip` (the cargo `Ship` hull with tall instanced deck stacks from `shipBoxes(L, tiers, seed)`; `hot(b, i)` tints a box amber, `corners` lights a point at every box corner, `hideAbove`) and `QuayCrane` (legs, boom, trolley and spreader at `trolley`/`drop`). Illustrations, not to scale.
+- **Frames** (`Frames.tsx`, 2026-12-01, for v-20261201-23): `PixelFrame` (a picture of `res` × `res` instanced pixel tiles painted by `paint(u, v)`, unlit true colours like a screen; `gen(i, j)` tints a tile cyan as AI-made, `gap`, `frame`), `raceScene` (the little racing picture: sky, hills, road, a red car at `car`), `MotionField` (motion arrows over a picture from `vec(u, v)`, drawing on with `k`) and `Monitor` (a gaming monitor; children on its screen). Illustrations, not to scale.
 - **Rotorcraft** (`Rotorcraft.tsx`, 2026-11-23): `Helicopter` (an S-76-shaped twin: drooped nose, tall cabin with big windows, roof engine fairing, four-blade main rotor, slim boom, swept fin, stabiliser, tail rotor on the left; `length`, `rotor`/`tail` blade angles, `blur` 0..1 to a spinning disc, `livery` body/band/belly/glass/rotor, `lights`, `wrap.body|rotor|tail`; nose +x, origin at the mast foot) and `Hills` (seeded rolling hill country with dry-grass tops, green gullies and chaparral bushes; `size`, `height`, `scale`, `ridge` along x at z = 0, `colors`; `hillHeight(x, z, opts)` gives the same surface in JS).
+- **Earth dam** (`Earth.tsx`, 2026-12-02, for v-20261202-42): `EarthDam` (an earth-fill embankment along z across a canyon, upstream face with rip-rap toward -x, downstream face toward +x, crest road with edge posts; built in slices so `breach` 0..1 sags the crest round `EARTH_DAM.BREACH_Z` and opens a widening gap; `hot` lights the leak), `EARTH_DAM` (its proportions), `earthFaceX` / `earthFacePt` / `EARTH_FACE_TILT` (put a hole, a jet or a bulldozer on the downstream face), `Canyon` (seeded canyon terrain: sandy river bed along x, rock walls past |z| > 6, sagebrush rims; `canyonHeight(x, z)`) and `CanyonBrush` (sagebrush clumps on the rims). Illustrations, not to scale.
 - **Structures** (`Structures.tsx`): `GirderBridge`, `TrussBridge` (spans, piers wall / columns),
   `Dam` (gravity / arch, `level` of the reservoir; a seeded valley terrain that frames a 9:16 shot
   from downstream; above 1 a streaming sheet pours over the crest and down the face, spray at the toe), `Building` (floors, bays,
@@ -106,6 +113,8 @@ For `channels/disasters-and-engineering-failures-expla/` (build spec: its
   coloured by `v` on the ramp, a drop curtain to the ground, a dashed ground trace, `events` as Label3D
   callouts that write on as the head passes, a `marker` (a Jet) carried along with `bank`, and a `gap`
   so the tube doesn't run through it. `buildPath` + `pathPose(path, t)` put a camera or model on it.
+- **Space** (`Space.tsx`, 2026-11-29, for v-20261129-41): `Planet` (a lit sphere with a seeded surface painted once per seed: rust plains, dark highlands, craters, a canyon, a polar cap; Mars by default, `colors` for another; `spin`, `tilt`), `Atmosphere` (a fresnel haze shell, additive; `thickness` share of the radius, `k` brightness), `Starfield` (seeded stars on a far sphere, a few twinkling with `t`) and `Orbiter` (a Mars-orbiter-shaped probe about 1 unit tall: gold-foil bus, one long solar wing along +x, high-gain dish, main engine bell under it; `fire[i]` puffs the four `ORBITER_THRUSTERS`, `engine` lights the bell, `heat` walks wing and bus along the ramp, `breakup` tears the wing off with foil and sparks); `TrackTube` / `TrackDots` / `trackCurve` (a glowing tube that draws on along points, `solid` for a flat unlit colour that keeps its hue; or glowing dashes for a planned path).
+- **Skin** (`Skin.tsx`, 2026-12-06, for v-20261206-41): `SkinCut` (clips a box-shaped hole, x0..x1 above `yAbove`, optional z range, in world space out of every mesh inside, e.g. a `Jet`, inside faces drawn; `open` false keeps it whole; keep the hero unrotated at the origin) and `SkinPanel` (the strip of cylinder skin over the hole, `half` radians each side of the top: lifts about its rear edge on `peel`, tumbles back and up and is gone at `fly` 1, `stress` walks it along the ramp). Illustrations, not to scale.
 - **Atmos3D** (`Atmos3D.tsx`): `CloudDeck` (noise sheet + soft sprite puffs lit from above, drifting), `Ocean` (faceted
   vertex-shader waves; `oceanHeight` / `oceanTilt` give the same surface in JS so a ship floats and
   rolls on it), `Smoke` (sprites on a fixed life cycle, optional fire-light `glow` at the base), `Rain`.
@@ -175,6 +184,37 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    `GearTrain` (gears that push each other in order: each `r` and the `angle` from the one before; the next
    turns the other way at the teeth ratio, tooth in gap, `gearPoses` gives the same in JS; `hot` glows the one
    the line names). Demo `Operation3DDemo`. Use them on every line that says something acts on something.
+8d. **Faces** — `Face3D.tsx` (2026-11-29, owner note on v-20261129-22 Face ID: "the face animation is very
+   bad"; director.md rule 14): `Bust3D` (a sculpted head and shoulders, face toward +z: eye sockets, brow, a
+   nose with bridge, tip and nostrils, cheekbones, lips, chin, short hair, brows, ears; eyeballs with irises
+   that `look`, lids that blink from a seed or close with `eyes`; `turn`, `nod`, breathing, `lit` tints the
+   skin; children ride in the head's space), `bustSkin(u, v)` (the same skin in JS), `bustDots(step, seed)`
+   (dots on the face with their depth, 0 = the nose tip), `FaceMap3D` (the face as a wire depth map drawing on
+   from the forehead), `Dots3D` (round point clouds; a bare `pointsMaterial` draws squares) and `Marker3D`.
+   Demo `Face3DDemo`.
+8e. **Maglev** — `Maglev.tsx` (2026-11-30, for v-20261130-21): `MaglevTrain` (an SCMaglev-style train, nose tip at
+   x = 0 toward +x: a long duck-bill nose, white body with a blue band and lit windows; `cars`, `lift` 0..1 floats it
+   up by `MAGLEV.rise`, `gear` 1→0 folds the rubber tyres up into the body, `spin` turns them, `ghost` turns the body
+   to an x-ray shell, `magnets` glows the superconducting magnet boxes on the bogie sides, `body={false}` draws only the bogies), `Guideway` (the U-shaped
+   concrete trough: floor slab, two walls with figure-eight levitation loops and square propulsion coils on the inner
+   faces as instanced rings; `lev(x)` glows a levitation coil, `pole(x)` lights a propulsion coil red north / blue
+   south; `see` turns the wall faces to glass (the wall behind goes dark so the coils read), `open` leaves the near wall out for a side-on cutaway, `lamps`),
+   `NightSky` (unfogged seeded stars and dark horizon hills around `cx`, twinkling with `f`), `MAGLEV` (the shared dimensions), `maglevBase(lift)`, `maglevBogies(cars)`. An illustration, not to scale.
+8f. **Dynamo** — `Dynamo.tsx` (2026-11-30, for v-20261130-22): `HorseshoeMagnet` (flat U, pole tips at x = 0, `glow`
+   lights north red / south blue), `FaradayDisc` (an upright copper disc on an axle between wooden posts, a crank, a
+   brass contact on the rim and one on the axle; `angle`, `rim` glow, `contacts`), `Meter3D` (a brass needle meter,
+   `needle` 0..1), `WallSocket` (plate, slots, plug and cord, `lit`), `GeneratorCut` (a power-station generator cut
+   open, shaft along z: a ring of copper coils lit by `coil(i)`, a rotor with north/south poles at `angle`, `open`
+   lifts the casing's top half), `PowerLine` (pylons and three sagging wires, `pulse(u)` runs current), `DYNAMO`
+   colours. Illustrations, not to scale.
+8i. **Study pieces** (2026-12-04, study rules): `Assembly.tsx`: `ExplodedView` (outer parts slide straight out along
+   their axes over `dur` frames, linear; `core` parts stay; `explodedOffset`), `AssemblyFlyIn` (parts snap in one by one on a
+   snappy back-out, squash and flash on landing; `flyInPose`), `HeapCollapse` (a stack falls, tumbles, bounces once and
+   settles flat on a heap; closed form per frame, `heapPoses`), `RestockBox` (an open slotted box; parts levitate up into the
+   slots, each slot lights when filled). `Metaphor.tsx`: `DataPlaque` (an embossed brushed-metal plaque, text from props,
+   snaps onto a model with a sheen), `StringTie` (a twisted string tying one part to another, draws out, settles with an
+   elastic bounce, `tugs` yank it; `elastic`), `ProcessSim` (`boil`: a displaced liquid surface, rising bubbles, steam;
+   `current`: charge glows streaming along a wire whose surface bulges as they pass; level from word `cues`, `cueLevel`).
 9. **The cast** — `Character3D` "Byte" (poses `idle | point | pointLeft | shrug | surprised | wave |
    think`, faces, seeded blinks, `talk` ranges).
 
@@ -202,3 +242,65 @@ scale tools, overlays, look morph). Still open:
 - **Fonts**: Poppins; the research proposes Barlow Condensed + Inter (owner's OK needed).
 - **Later list** (not sample 1): skit cast (walk, crouch, sit, hold phone, extras crowd),
   `Inset3D` magnifier, analogy machines, diagram space, globe props.
+8g. **Elevator** — `Elevator.tsx` (2026-12-03, for v-20261203-21): `ElevatorCar` (Otis's open-frame car: plank deck,
+   posts, guide shoes, crosshead; `squeeze` 1 = the rope's pull holds the wagon spring bowed and its pawls in, 0 = sprung
+   out into the teeth; `ghost` x-rays the frame), `WagonSpring`, `springShape(squeeze)`, `ToothRail` (a guide rail with saw
+   teeth facing the car; `lit`/`litAt` glow the teeth near a height), `HoistRope` (`cut` parts it with frayed ends, `taut`
+   glows it), `ropeTie(squeeze)`, `Shaft` (back wall, columns, landings; `glass`, `wall`, `brick`), `Axe`, `ELEV`
+   (shared dimensions). Illustrations, not to scale.
+8h. **Radio** — `Radio.tsx` (2026-12-03, for v-20261203-22): `Globe` (real coastlines from the map kit's Natural Earth
+   outlines, lon 0 toward +z; `r`, `lit`), `onSphere(r, lat, lon)`, `SignalArc` (a glowing arc between two points on a
+   sphere, drawn on by `u` with a bright head), `Kite` (diamond kite with a fluttering tail; `t`, `tug`), `SagWire` (a
+   sagging wire with an optional travelling bead), `MastRing` (a ring of timber masts with a fan of wires), `SparkGap`
+   (brass balls, a jittering spark on `fire`), `Earpiece` (an old telephone receiver), `Hut`. Illustrations, not to scale.
+8i. **Turbofan** — `Turbofan.tsx` (2026-12-04, for v-20261204-21): `Turbofan` (a high-bypass jet engine, GE9X-like proportions, fan
+   face at x = 0, flow toward +x, fan radius 1: nacelle with intake lip, spinner, `blades` swept fan blades turned by `spin`, `blur`
+   to a disc, the core casing, and inside it a shaft, eight compressor rows, a combustor ring with flames and four turbine rows;
+   `open` / `openCore` cut the near half away, `fan`, `squeeze`, `fire`, `turbine`, `shaft` light each part, `glass` x-rays the
+   skin, `pylon` a strut up to a wing, `hit` frames punch it on a word), `FAN` (the shared proportions), `coreR(x)`, `BladeRow`,
+   `punch`, `EngineAir` (round dots through the engine: a wide cold bypass stream and a thin core stream that turns amber past the
+   fire, `ratio` cold dots per core dot), `PushArrow3D`, `WideBody` (a wide-body's fuselage and swept wing with a folding tip),
+   `ScaleCar`, `GroundWorker` (a hi-vis worker for scale). Illustrations, not to scale.
+8j. **Locks** — `Locks.tsx` (2026-12-04, for v-20261204-22): `LockFlight` (a canal lock flight: `n` chambers stepping up along +x,
+   `LOCK` dims, chamber i's water between i*H and (i+1)*H by `levels[i]`, the sea before x = 0 and the lake past the last chamber,
+   `gates[g]` swings miter gates, `flow[i]` drops water dots through the culvert under chamber i and up its floor ports, `culvert[i]`
+   lights it, `open` cuts the near wall and ground away; terraced ground with seeded trees), `WaterBox` (water with a glossy surface
+   and glints), `MiterGate`, `culvertDots`, `SaveBasins` (three terraced water-saving basins with pipes, `levels`, `flow`) and
+   `JungleHills`. Illustrations, not to scale.
+8k. **Gearbox** — `Gearbox.tsx` (2026-12-05, for v-20261205-21): a manual gearbox's synchromesh, main shaft along x. `GearboxCut`
+   (the whole synchro cut open: splined shaft, `SynchroSleeve` with its fork groove and teeth on the +x face, the brass `BlockerRing`
+   with an inner cone and chamfered teeth facing -x, the `SpeedGear` with slanted outer teeth, a cone toward -x and dog teeth on its
+   -x face, a `LayGear` below, the `ShiftFork` on its rail, a `GearStick` and an x-ray case; `slide` 0 out → 0.5 teeth resting on
+   the ring's → 1 locked into the gear, `shaft` / `gear` angles, `ringLead` half a tooth = blocking, `coneHot`, `sleeveLit`,
+   `ringLit`, `dogLit` with `litColor`, `forkLit`, `stick` tilt, `caseShell`, `ring`, `lay`, `fork`), `ToothRing`, `sleeveX(slide)`,
+   `ringX(slide)`, `sleeveTip(slide)` (for sparks and labels), `Tacho3D` (a dark tachometer dial, no numbers; `needle`, `color`,
+   `mark` a green target band), `Stopwatch3D` (`sweep`, `press`, `lit`), `ClutchPedal` (`press`), `GEARBOX` (dimensions and
+   colours). Illustrations, not to scale.
+8l. **Swash** — `Swash.tsx` (2026-12-05, for v-20261205-22): a helicopter's rotor head, mast up +y. `RotorHead` (the mast, the
+   swashplate as a still bottom ring on three control rods and a top ring turning with `psi` on a ring of balls, one pitch rod per
+   blade up to its horn, the hub and the blades; `tiltX` / `tiltZ` tip the plate, `lift` 0..1 raises it (collective), each blade's
+   pitch follows the plate's height at its place round the circle (`bladePitch`, exaggerated so the twist reads) and the disc tips
+   with the plate; `split` 0..1 lifts the plate off and parts its rings; `plateLit`, `topLit`, `bottomLit`, `rodLit`, `mark` a
+   blade painted white, `heat` colours blades amber steep / cyan flat, `blur`, `f` + `hit` punches), `plateRise`, `bladePitch`,
+   `Rod` (a rod from a to b), `CyclicStick` (`tilt`, `lit`), `CollectiveLever` (`raise`, `lit`), `LiftArrow` (`len`), `SWASH`.
+   Illustrations, not to scale.
+8m. **Desmo** — `Desmo.tsx` (2026-12-06, for v-20261206-21): a valve train cut open side-on, camshaft along z, valve vertical at
+   x = 0 opening downward. `DesmoHead` (Ducati's desmodromic train: one camshaft at `DESMO.cam` with an opening lobe under the top
+   rocker and a bigger closing lobe with a dip over the forked bottom rocker, both cut from one lift curve so the valve follows
+   `desmoLift(angle)` exactly; the top rocker presses the tip down, the fork lifts a collar on the stem; `openLit` cyan / `closeLit`
+   amber, `valveLit`, `flash` the seat, `gap` glows the opening, `piston`, `closing={false}` drops the closing half, `f` + `hit`),
+   `SpringHead` (an ordinary bucket-and-spring train: cam above the valve, a `CoilSpring` round the stem; `lift` overrides the
+   valve so it can lag the cam and float, `hot` reds it, `springLit`, `camLit`, `blur`), `CamLobe`, `Valve3D`, `HeadSlice` (back
+   wall, seat ring, cylinder walls, piston), `camBump`, `Superbike` (red sport bike with a trellis frame and an L-twin, `spin`,
+   `lean`, `see` x-rays the bodywork, `engine` glows the heads, `BIKE.head`), `VintageRacer` (a small silver 1950s racer with a
+   round number plate), `NightTrack` (asphalt, scrolling kerbs and floodlights; `shift`), `Dyno` (`spin`), `PitBoard` (`drop`),
+   `DraftBoard` (a drafting board with the two-cam head drawn in light; `k`, `lit`), `Strut`. Illustrations, not to scale.
+8n. **Rotary** — `Rotary.tsx` (2026-12-06, for v-20261206-22): a Wankel rotary engine cut open face-on (xy plane, facing +z) with true
+   kinematics: the rotor turns `angle` θ about its centre, which orbits at the eccentricity at 3θ, so its tips ride the housing's
+   epitrochoid (`housingPt`, `rotorCentre`). Waists top (spark plugs) and bottom (intake port right, exhaust left); anticlockwise, a
+   chamber goes intake (right) → squeeze/spark (top) → power (left) → exhaust (bottom): `faceAngle(θ, k)`, `rotaryStage(c)`,
+   `stageColor`. `RotaryCut` (`faces` colours every chamber by its stroke, else only face `follow`'s; `mark` paints that face's tip
+   seals white; `spark`, `intakeLit`, `exhaustLit`, `chamber` strength, `rotorLit`, `shaft` shows the fixed gear and the eccentric
+   shaft's marker turning 3θ), `RotorStack` (four units along z, a quarter-stroke apart, `fire(i)`), `RaceProto` (a 1990s Le Mans
+   prototype in green and orange, `spin`, `see`, `engine`, `PROTO.engine`) and `TimingTower` (`lit`). Illustrations, not to scale.
+   2026-12-06 add: `RaceProto` `name` paints the maker's name on its side; `ChequeredFlag` (`t`, `wave`), `FinishLine` (`w`); `TimingTower` default height 3.6.

@@ -1,0 +1,342 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-05T17:09:23.899315+00:00",
+    "finishedAt": "2026-12-05T17:09:23.899315+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: odd=no keeps fewer viewers on this channel; make the payoff a thing the viewer sees move, or one they have used if you can"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-05T17:11:05.052973+00:00",
+    "finishedAt": "2026-12-05T17:11:05.052973+00:00",
+    "notes": [
+      "beat 'history'.params.place[0] contains a typed number; use a placeholder: 'a 1920s workshop under a warm lamp, an old crash gearbox with no rings on a wooden bench, a clutch pedal beside it'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-05T17:11:08.744236+00:00",
+    "finishedAt": "2026-12-05T17:11:08.744236+00:00",
+    "notes": [
+      "beat 'history'.say contains a typed number; use a placeholder: 'Before Cadillac fitted this in 1928, drivers matched the speeds themselves by double-clutching, or heard the grind.'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-05T17:11:14.115139+00:00",
+    "finishedAt": "2026-12-05T17:11:14.115139+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-05T17:12:01.888208+00:00",
+    "finishedAt": "2026-12-05T17:12:01.888208+00:00",
+    "notes": [
+      "Beats clash + brake: 'that gear turns faster than the sleeve' and 'Friction works like a brake, dragging the gear's speed down' are only true on an upshift. On a downshift the target gear turns slower than the sleeve and the cone friction speeds it up; the hook says 'every time you shift', so as written the mechanism is wrong for half of all shifts and this channel's expert viewers will catch it. Fix: say 'on an upshift' (e.g. 'Shift up, and that gear turns faster than the sleeve'), or make it 'at a different speed' and 'drags the gear's speed to match the sleeve' (no 'brake' / 'down'); adjust the dial moments to match.",
+      "Source date wrong: the Jalopnik article (all four facts) was published 2026-06-06 (datePublished in its page), not Jan 2025. facts[].as_of 2025-01-01 and the description's 'Sources: Jalopnik (Jan 2025)' (and any on-screen 'Data: Jalopnik · Jan 2025') must read Jun 2026.",
+      "Confirmed on the source page (curl + WebFetch of the Jalopnik URL): 'debuted on the 1928 Cadillac and LaSalle lineups' (fact1=1928), 'usually 150 to 400 milliseconds' (fact3=150, fact2=400), mismatch 'drops to near 50 rpm' before the blocker ring aligns (fact4=50). Verify list OK: 1928 said as Jalopnik does; no claim that first gear was synchronized. Minor: block beat says 'less than 50' where the source says 'near 50 rpm' - acceptable, 'about 50' would match better. Disclaimer present at the end of the description."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-05T17:13:03.792022+00:00",
+    "finishedAt": "2026-12-05T17:13:03.792022+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: odd=no keeps fewer viewers on this channel; make the payoff a thing the viewer sees move, or one they have used if you can"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-05T17:13:04.607926+00:00",
+    "finishedAt": "2026-12-05T17:13:04.607926+00:00",
+    "notes": [
+      "beat 'brake': params.camera key at 'dragging' is not one of this beat's events",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-05T17:13:13.467186+00:00",
+    "finishedAt": "2026-12-05T17:13:13.467186+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-05T17:13:31.614312+00:00",
+    "finishedAt": "2026-12-05T17:13:31.614312+00:00",
+    "notes": [
+      "Re-review after fixes: clash is now an upshift ('Shift up, and that gear spins faster'), brake drags the gear 'toward the sleeve's speed' (true both ways), block says 'within about 50' matching Jalopnik's 'near 50 rpm'; dial moments match. All 4 facts (1928, 150-400 ms, ~50 rpm) confirmed on the Jalopnik page (published 2026-06-06); as_of 2026-06-06 in script and feed, description 'Sources: Jalopnik (Jun 2026)' with the disclaimer last. Note: the description's 'rubs a spinning gear up to speed' reads as speeding up, while the video shows an upshift slowing it; 'to the sleeve's speed' would be cleaner."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-05T17:17:54.189231+00:00",
+    "finishedAt": "2026-12-05T17:17:54.189231+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-05T17:18:57.099640+00:00",
+    "finishedAt": "2026-12-05T17:18:57.099640+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "the hook's first sentence names no famous person or company and no figure (got 'A manual gearbox locks two gears at different speeds.'): the subject, or the price the viewer pays, is said first, as in \"Costco sells you a hot dog for {price}. So how does it make any money?\""
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-05T17:19:13.674495+00:00",
+    "finishedAt": "2026-12-05T17:19:13.674495+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-05T17:20:09.720942+00:00",
+    "finishedAt": "2026-12-05T17:20:09.720942+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-05T17:29:30.936782+00:00",
+    "finishedAt": "2026-12-05T17:33:47.414819+00:00",
+    "notes": [
+      "fingerprint: 571f8692f44cdd8c.b76cf2ae175648fe",
+      "text 'ILLUSTRATION' at 3.0 s is 26 px, below the 44 px minimum",
+      "2.0 s with nothing new on screen in beat 'history' (at most 1.8 s): add an action on the phrase being said there",
+      "4 of 13 stills are mostly empty background (at 0 s, 5 s, 55 s, 59 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: the first figure appears at 29.1 s; one by 9 s",
+      "note: the turn starts at 49% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-05T17:35:56.989864+00:00",
+    "finishedAt": "2026-12-05T17:39:08.085955+00:00",
+    "notes": [
+      "fingerprint: 32db0459835164c8.ffec57204999593d",
+      "2.0 s with nothing new on screen in beat 'history' (at most 1.8 s): add an action on the phrase being said there",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: the first figure appears at 29.1 s; one by 9 s",
+      "note: the turn starts at 49% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-05T17:40:15.955784+00:00",
+    "finishedAt": "2026-12-05T17:40:15.955784+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-05T17:41:27.075049+00:00",
+    "finishedAt": "2026-12-05T17:41:27.075049+00:00",
+    "notes": [
+      "hook: 'In a manual gearbox, gears at different speeds lock.' states the opposite of the mechanism the video explains: the sleeve only locks into the gear once the synchro has matched their speeds (block/click beats). Experts will read it as wrong. Fix: 'In a manual gearbox, gears spinning at different speeds have to lock together' (or '...must lock together when you shift').",
+      "history: 'Until 1928, when Cadillac fitted this, drivers matched the speeds themselves...' implies double-clutching ended for drivers in 1928. Synchromesh debuted only on 1928 Cadillac/LaSalle (Jalopnik), early versions synchronized only the upper gears (Curbside Classic, topic verify list), and most cars kept crash boxes for years after. Fix: go back to 'Before Cadillac fitted this in {fact1}, drivers matched the speeds themselves...' (passed earlier), or say 'Until Cadillac fitted this in {fact1}, every driver...'. Everything else (figures 1928/150/400/50, Jun 2026 source, disclaimer) unchanged and confirmed."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-05T17:41:11.802680+00:00",
+    "finishedAt": "2026-12-05T17:44:15.948778+00:00",
+    "notes": [
+      "fingerprint: fb609c8becd212ff.97ad9e8507ec3966",
+      "1.9 s with nothing new on screen in beat 'click' (at most 1.8 s): add an action on the phrase being said there",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the first figure appears at 29.1 s; one by 9 s",
+      "note: the turn starts at 49% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-05T17:45:28.645255+00:00",
+    "finishedAt": "2026-12-05T17:45:28.645255+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-05T17:46:23.277792+00:00",
+    "finishedAt": "2026-12-05T17:46:23.277792+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-05T17:47:21.227243+00:00",
+    "finishedAt": "2026-12-05T17:47:21.227243+00:00",
+    "notes": [
+      "Re-review of hook + history: hook 'Manual gearboxes must lock gears turning at two speeds' states the requirement the video then solves (sleeve beat asks why they don't grind), not that they lock while mismatched; history 'Before 1928, when Cadillac first fitted this, drivers matched the speeds themselves...' matches Jalopnik (debuted on 1928 Cadillac/LaSalle) and claims nothing after 1928 or about first gear. Other lines unchanged; facts 1928/150/400/50 confirmed on the Jalopnik page (Jun 2026), disclaimer last in the description."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-05T17:47:14.435800+00:00",
+    "finishedAt": "2026-12-05T17:50:15.526579+00:00",
+    "notes": [
+      "fingerprint: 2fed6d9dc6944f94.8087fd4985ea162d",
+      "the hook runs 4.6 s; keep it to 4 s or less",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the first figure appears at 29.3 s; one by 9 s",
+      "note: the turn starts at 49% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-05T17:50:29.508687+00:00",
+    "finishedAt": "2026-12-05T17:50:29.508687+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-05T17:51:26.857189+00:00",
+    "finishedAt": "2026-12-05T17:51:26.857189+00:00",
+    "notes": [
+      "hook: 'Manual gearboxes must join gears at two speeds.' Without 'turning', it reads as joining the gears while their speeds still differ: the opposite of the mechanism (the sleeve only joins the gear once the ring has matched their speeds), the same problem as the earlier failed 'gears at different speeds lock'. Short fixes that keep it a problem to solve: 'Two gears, two speeds, one shift.' or 'Every shift joins two gears spinning apart.' or keep the passed 'Manual gearboxes must lock gears turning at two speeds.' if a slightly faster read fits. All other lines unchanged and passed."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-05T17:51:17.804045+00:00",
+    "finishedAt": "2026-12-05T17:54:04.402886+00:00",
+    "notes": [
+      "fingerprint: fbb714958d2e80dd.651c2c1fa8059611",
+      "60 s, ember/circuit (preview only)",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the first figure appears at 29.0 s; one by 9 s",
+      "note: the turn starts at 48% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-05T17:55:12.960985+00:00",
+    "finishedAt": "2026-12-05T17:55:12.960985+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-05T17:56:08.152583+00:00",
+    "finishedAt": "2026-12-05T17:56:08.152583+00:00",
+    "notes": [
+      "Re-review of hook: 'Shift a manual gearbox: two gears, two speeds.' states the problem (sleeve and gear turn at different speeds at the shift) with no claim about locking; the next line asks why they don't grind. Other lines unchanged from the passed version; facts 1928/150/400/50 confirmed on the Jalopnik page (Jun 2026), disclaimer last in the description."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-05T17:56:03.006268+00:00",
+    "finishedAt": "2026-12-05T17:58:56.041626+00:00",
+    "notes": [
+      "fingerprint: 5772472d2892ff3f.7e804437a26c4533",
+      "60 s, ember/circuit (preview only)",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the first figure appears at 29.1 s; one by 9 s",
+      "note: the turn starts at 48% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-05T17:59:53.942746+00:00",
+    "finishedAt": "2026-12-05T18:02:53.386684+00:00",
+    "notes": [
+      "fingerprint: 5772472d2892ff3f.bd734196b96f8df8",
+      "60 s, ember/circuit (preview only)",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the first figure appears at 29.1 s; one by 9 s",
+      "note: the turn starts at 48% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-05T18:04:01.248690+00:00",
+    "finishedAt": "2026-12-05T18:04:01.248690+00:00",
+    "notes": [
+      "Cut-open 3D gearbox with stick names the subject in frame 1; line 2 answers on the machine (fork pushes sleeve), clash sparks, brass ring cone, needles converge, blocker teeth, stopwatch 150 to 400 ms, 1928 workshop, loop back to stick; layout_problems empty, 60 s, peak -1.0 dB, disclaimer in description; on par with v-20261201-21 and v-20261127-21",
+      "[minor] 0:34-0:35 block beat close-up: the '50 turns a minute apart' figure rides up under 'Data: Jalopnik · Jun 2026' and touches it, while its dial is cut off at the top edge; readable, but keep the figure clear of the source line",
+      "[minor] 0:30 gap counter counts up (4 then 50) under 'turns a minute apart', so for a moment the gap looks like it is growing; count down to 50 instead, as params.shows says",
+      "[minor] 0:15 clash beat end: the 'gear' label sits over the GRIND stamp (reads 'GRI gear')",
+      "[minor] 0:36-0:44 click beat: the big stopwatch is half off the right edge; 0:45-0:54 history beat: the pumped clutch pedal and the bare teeth throwing sparks are hard to see; the action is mild",
+      "[minor] craft notes: four shots in a row open medium and 16 s without a close shot",
+      "fingerprint: 5772472d2892ff3f.bd734196b96f8df8"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-05T18:04:12.740005+00:00",
+    "finishedAt": "2026-12-05T18:21:48.517782+00:00",
+    "notes": [
+      "60 s, ember/circuit, peak -1.0 dB, mean -16.6 dB",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the first figure appears at 29.1 s; one by 9 s",
+      "note: the turn starts at 48% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-05T18:24:05.426947+00:00",
+    "finishedAt": "2026-12-05T18:24:05.426947+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

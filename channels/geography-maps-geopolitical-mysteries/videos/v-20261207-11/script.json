@@ -1,0 +1,1171 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 38417,
+  "story": "why_shaped",
+  "shape": "the-three-circles",
+  "currency": "USD",
+  "style": {
+    "palette": "night",
+    "genre": "explorer",
+    "key": "D",
+    "bpm": 80,
+    "look": {
+      "stage": "night",
+      "header": "neon",
+      "holder": "phone",
+      "entrance": "drop"
+    }
+  },
+  "arms": {
+    "length": "60-80",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "27"
+  },
+  "hook_style": "question",
+  "cta": "Ship's deck or space station: where would you rather be at Point Nemo? Comment",
+  "feed_id": "2026-11-27-point-nemo-farthest-from-land",
+  "facts": [
+    {
+      "label": "Distance from Point Nemo to each of the three nearest pieces of land, in kilometres",
+      "value": 2688,
+      "unit": "count",
+      "as_of": "2026-11-27",
+      "source": "NOAA",
+      "url": "https://en.wikipedia.org/wiki/Pole_of_inaccessibility#Oceanic_pole_of_inaccessibility",
+      "fixed": true
+    },
+    {
+      "label": "Year Point Nemo was first identified",
+      "value": 1992,
+      "unit": "year",
+      "as_of": "2026-11-27",
+      "source": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pole_of_inaccessibility#Oceanic_pole_of_inaccessibility",
+      "fixed": true
+    },
+    {
+      "label": "Distance within which no regular sea or air route passes, in kilometres",
+      "value": 400,
+      "unit": "count",
+      "as_of": "2026-11-27",
+      "source": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pole_of_inaccessibility#Oceanic_pole_of_inaccessibility",
+      "fixed": true
+    },
+    {
+      "label": "Year the International Space Station is planned to come down near Point Nemo",
+      "value": 2031,
+      "unit": "year",
+      "as_of": "2026-11-27",
+      "source": "BBC News / NASA",
+      "url": "https://en.wikipedia.org/wiki/Pole_of_inaccessibility#Oceanic_pole_of_inaccessibility",
+      "fixed": true
+    }
+  ],
+  "maths": [],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "payoff",
+    "sec": 4.0,
+    "words": "A *graveyard* for spacecraft",
+    "tag": "Point Nemo",
+    "angle": "claim",
+    "figure": "{fact4}",
+    "who": "narrator",
+    "references": [
+      {
+        "id": "j8v96JZc6G8",
+        "views": 10000000,
+        "what": "the demand video: a pin in the middle of an empty ocean on a map, labelled Point Nemo"
+      }
+    ],
+    "pattern": "a lone point in empty blue ocean, named; ours shows that point with the space station streaking down into it"
+  },
+  "studied_skip": "the beats are distances and circles on an ocean map, not a country first named, a size comparison, a total being counted or a whip between distant regions",
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "directed",
+      "role": "hook",
+      "speaker": "narrator",
+      "say": "Why is Point Nemo a graveyard for spacecraft?",
+      "events": {
+        "why": {
+          "word": "Why"
+        },
+        "nemo": {
+          "word": "Nemo"
+        },
+        "graveyard": {
+          "word": "graveyard"
+        },
+        "spacecraft": {
+          "word": "spacecraft"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Hook",
+        "place": "on the map: the empty South Pacific at night, a big Point Nemo pin in the middle of the sea",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "graveyard",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "why",
+            "what": "the pin bounces and PACIFIC OCEAN writes on across the sea as the burning spacecraft streaks down"
+          },
+          {
+            "at": "nemo",
+            "what": "POINT NEMO writes on beside the pin"
+          },
+          {
+            "at": "graveyard",
+            "what": "wrecks of old spacecraft show under the water round the pin"
+          },
+          {
+            "at": "spacecraft",
+            "what": "the burning capsule splashes down by the pin"
+          }
+        ],
+        "things": [
+          "point nemo pin",
+          "burning spacecraft",
+          "sunken wrecks",
+          "night pacific map"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "thud",
+          "at": "spacecraft"
+        }
+      ]
+    },
+    {
+      "id": "far",
+      "scene": "directed",
+      "role": "promise",
+      "speaker": "narrator",
+      "say": "It's the place in the ocean farthest from any land on Earth.",
+      "events": {
+        "place": {
+          "word": "place"
+        },
+        "ocean": {
+          "word": "ocean"
+        },
+        "farthest": {
+          "word": "farthest"
+        },
+        "land": {
+          "word": "land"
+        },
+        "earth": {
+          "word": "Earth"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Far",
+        "place": "on the map: the same pin, the camera pulling back over the whole South Pacific, empty sea on every side",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "farthest",
+            "size": "medium"
+          },
+          {
+            "at": "earth",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "place",
+            "what": "the pin bounces where the splash was"
+          },
+          {
+            "at": "ocean",
+            "what": "rings of empty sea ripple out from the pin"
+          },
+          {
+            "at": "farthest",
+            "what": "the camera pulls back and the rings keep growing"
+          },
+          {
+            "at": "land",
+            "what": "the far coasts of South America and New Zealand light up at the edges"
+          },
+          {
+            "at": "earth",
+            "what": "a FARTHEST FROM LAND sign drops by the pin"
+          }
+        ],
+        "things": [
+          "point nemo pin",
+          "ripple rings",
+          "far coasts",
+          "farthest from land sign"
+        ]
+      }
+    },
+    {
+      "id": "ducie",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Sail north about {fact1} kilometres and you reach Ducie, a tiny coral island where nobody lives.",
+      "events": {
+        "sail": {
+          "word": "Sail"
+        },
+        "north": {
+          "word": "north"
+        },
+        "about": {
+          "word": "about"
+        },
+        "kilometres": {
+          "word": "kilometres"
+        },
+        "reach": {
+          "word": "reach"
+        },
+        "ducie": {
+          "word": "Ducie"
+        },
+        "coral": {
+          "word": "coral"
+        },
+        "island": {
+          "word": "island"
+        },
+        "nobody": {
+          "word": "nobody"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Ducie",
+        "place": "on the map: a dashed course running north from Point Nemo to Ducie Island",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "ducie",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "sail",
+            "what": "a small boat sets off from the pin"
+          },
+          {
+            "at": "about",
+            "what": "the distance board drops in above the course"
+          },
+          {
+            "at": "north",
+            "what": "a dashed course runs north behind the boat"
+          },
+          {
+            "at": "kilometres",
+            "what": "a distance sign on the course rolls up to the kilometres"
+          },
+          {
+            "at": "reach",
+            "what": "the boat arrives and the course ends at a dot"
+          },
+          {
+            "at": "ducie",
+            "what": "DUCIE ISLAND writes on and the island pops up"
+          },
+          {
+            "at": "coral",
+            "what": "the coral ring of the island glows pink"
+          },
+          {
+            "at": "island",
+            "what": "a palm sways on the island"
+          },
+          {
+            "at": "nobody",
+            "what": "the empty beach glints: no huts, no boats"
+          }
+        ],
+        "things": [
+          "boat",
+          "dashed course north",
+          "distance sign",
+          "ducie coral island"
+        ],
+        "fig": {
+          "km": "{fact1}"
+        }
+      },
+      "sfx": [
+        {
+          "kind": "pin",
+          "at": "ducie"
+        }
+      ]
+    },
+    {
+      "id": "motu",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Turn northeast, the same distance, and you hit Motu Nui, beside Easter Island and its giant stone heads.",
+      "events": {
+        "turn": {
+          "word": "Turn"
+        },
+        "northeast": {
+          "word": "northeast"
+        },
+        "same": {
+          "word": "same"
+        },
+        "distance": {
+          "word": "distance"
+        },
+        "motu": {
+          "word": "Motu"
+        },
+        "easter": {
+          "word": "Easter"
+        },
+        "island": {
+          "word": "Island"
+        },
+        "heads": {
+          "word": "heads"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Motu",
+        "place": "on the map: a second course from Point Nemo to Motu Nui, the islet off Easter Island",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "motu",
+            "size": "close"
+          },
+          {
+            "at": "easter",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "turn",
+            "what": "the boat swings round at the pin"
+          },
+          {
+            "at": "northeast",
+            "what": "a second dashed course runs northeast"
+          },
+          {
+            "at": "same",
+            "what": "a second distance sign drops with the same figure"
+          },
+          {
+            "at": "distance",
+            "what": "both signs pulse together"
+          },
+          {
+            "at": "motu",
+            "what": "MOTU NUI writes on and the islet pops up"
+          },
+          {
+            "at": "easter",
+            "what": "Easter Island rises beside it with a stone statue"
+          },
+          {
+            "at": "island",
+            "what": "the statue's island glows"
+          },
+          {
+            "at": "heads",
+            "what": "more stone heads rise along its coast"
+          }
+        ],
+        "things": [
+          "second course",
+          "distance sign",
+          "motu nui islet",
+          "easter island with statue"
+        ],
+        "fig": {
+          "km": "{fact1}"
+        }
+      }
+    },
+    {
+      "id": "ice",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Head south the same distance again, and you reach the ice of Antarctica.",
+      "events": {
+        "head": {
+          "word": "Head"
+        },
+        "south": {
+          "word": "south"
+        },
+        "same": {
+          "word": "same"
+        },
+        "again": {
+          "word": "again"
+        },
+        "reach": {
+          "word": "reach"
+        },
+        "ice": {
+          "word": "ice"
+        },
+        "antarctica": {
+          "word": "Antarctica"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Ice",
+        "place": "on the map: a third course running south from Point Nemo to the coast of Antarctica",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "ice",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "head",
+            "what": "the boat turns south at the pin"
+          },
+          {
+            "at": "south",
+            "what": "a third dashed course runs south"
+          },
+          {
+            "at": "same",
+            "what": "a third distance sign drops"
+          },
+          {
+            "at": "again",
+            "what": "all three signs pulse"
+          },
+          {
+            "at": "reach",
+            "what": "the course meets the ice coast"
+          },
+          {
+            "at": "ice",
+            "what": "the Antarctic ice shelf glints white"
+          },
+          {
+            "at": "antarctica",
+            "what": "ANTARCTICA writes on across the ice"
+          }
+        ],
+        "things": [
+          "third course",
+          "distance sign",
+          "antarctic ice coast"
+        ],
+        "fig": {
+          "km": "{fact1}"
+        }
+      }
+    },
+    {
+      "id": "circles",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Draw a circle round each one, and all three touch at just one point.",
+      "events": {
+        "draw": {
+          "word": "Draw"
+        },
+        "circle": {
+          "word": "circle"
+        },
+        "each": {
+          "word": "each"
+        },
+        "three": {
+          "word": "three"
+        },
+        "touch": {
+          "word": "touch"
+        },
+        "point": {
+          "word": "point"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Circles",
+        "place": "on the map: the whole South Pacific between the three lands, three circles growing across the sea",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "touch",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "draw",
+            "what": "a circle starts growing round Ducie Island"
+          },
+          {
+            "at": "circle",
+            "what": "a second circle grows round Motu Nui"
+          },
+          {
+            "at": "each",
+            "what": "a third circle grows round the Antarctic coast"
+          },
+          {
+            "at": "three",
+            "what": "the three circles swell across the sea"
+          },
+          {
+            "at": "touch",
+            "what": "their edges meet in one spot with a flash"
+          },
+          {
+            "at": "point",
+            "what": "a pin drops on the spot where they touch"
+          }
+        ],
+        "things": [
+          "three growing circles",
+          "ducie",
+          "motu nui",
+          "antarctic coast",
+          "meeting point"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "chime",
+          "at": "touch"
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "That spot is Point Nemo, named after Jules Verne's submarine captain, whose name means no one.",
+      "events": {
+        "spot": {
+          "word": "spot"
+        },
+        "nemo": {
+          "word": "Nemo"
+        },
+        "named": {
+          "word": "named"
+        },
+        "verne": {
+          "word": "Verne's"
+        },
+        "captain": {
+          "word": "captain"
+        },
+        "means": {
+          "word": "means"
+        },
+        "one": {
+          "word": "one"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Name",
+        "place": "on the map: the meeting point of the circles, a captain standing on a small submarine beside the pin",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "captain",
+            "size": "close"
+          },
+          {
+            "at": "one",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "spot",
+            "what": "the circles fade and the pin stays lit"
+          },
+          {
+            "at": "nemo",
+            "what": "POINT NEMO writes on beside the pin"
+          },
+          {
+            "at": "named",
+            "what": "a submarine surfaces next to the pin"
+          },
+          {
+            "at": "verne",
+            "what": "a book cover by Jules Verne rises over the sea"
+          },
+          {
+            "at": "captain",
+            "what": "the captain climbs out of the hatch and salutes"
+          },
+          {
+            "at": "means",
+            "what": "a sign drops by the captain"
+          },
+          {
+            "at": "one",
+            "what": "the sign flips to NO ONE"
+          }
+        ],
+        "things": [
+          "meeting pin",
+          "submarine",
+          "captain",
+          "jules verne book",
+          "no one sign"
+        ]
+      }
+    },
+    {
+      "id": "routes",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "No regular ship or plane route passes within {fact3} kilometres of it.",
+      "events": {
+        "regular": {
+          "word": "regular"
+        },
+        "ship": {
+          "word": "ship"
+        },
+        "plane": {
+          "word": "plane"
+        },
+        "route": {
+          "word": "route"
+        },
+        "passes": {
+          "word": "passes"
+        },
+        "kilometres": {
+          "word": "kilometres"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Routes",
+        "place": "on the map: the South Pacific round Point Nemo, ship and plane routes bending wide around an empty ring",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "passes",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "regular",
+            "what": "a ship route draws in across the far north of the sea"
+          },
+          {
+            "at": "ship",
+            "what": "a cargo ship sails along it"
+          },
+          {
+            "at": "plane",
+            "what": "a plane route arcs across the far side"
+          },
+          {
+            "at": "route",
+            "what": "a plane flies its arc"
+          },
+          {
+            "at": "passes",
+            "what": "a dashed ring draws round Point Nemo, empty inside"
+          },
+          {
+            "at": "kilometres",
+            "what": "a sign on the ring rolls up to its kilometres"
+          }
+        ],
+        "things": [
+          "ship route",
+          "cargo ship",
+          "plane route",
+          "plane",
+          "empty ring",
+          "ring sign"
+        ],
+        "fig": {
+          "km": "{fact3}",
+          "far": "{fact1}"
+        }
+      }
+    },
+    {
+      "id": "overhead",
+      "scene": "directed",
+      "role": "turn",
+      "speaker": "narrator",
+      "say": "So who is nearest? Sometimes not anyone at sea, but the crew of the space station overhead.",
+      "events": {
+        "nearest": {
+          "word": "nearest"
+        },
+        "people": {
+          "word": "Sometimes"
+        },
+        "sea": {
+          "word": "sea"
+        },
+        "space": {
+          "word": "space"
+        },
+        "station": {
+          "word": "station"
+        },
+        "overhead": {
+          "word": "overhead"
+        },
+        "crew": {
+          "word": "crew"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Overhead",
+        "place": "on the map: Point Nemo from above, the space station gliding across the night sky over it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "station",
+            "size": "close"
+          },
+          {
+            "at": "overhead",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "nearest",
+            "what": "a far ship's tiny crew wave from the edge of the frame"
+          },
+          {
+            "at": "people",
+            "what": "their ship sails off beyond the ring"
+          },
+          {
+            "at": "sea",
+            "what": "the empty ring round the pin pulses"
+          },
+          {
+            "at": "space",
+            "what": "the orbit line of the space station draws across the sky"
+          },
+          {
+            "at": "station",
+            "what": "the space station glides in, its panels glinting"
+          },
+          {
+            "at": "overhead",
+            "what": "the station passes right over the pin"
+          },
+          {
+            "at": "crew",
+            "what": "two astronauts wave from the station's window"
+          }
+        ],
+        "things": [
+          "far ship with crew",
+          "empty ring",
+          "space station",
+          "astronauts",
+          "orbit line"
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "So why aim spacecraft here? Whatever survives a fiery fall into this emptiness hits nobody.",
+      "events": {
+        "emptiness": {
+          "word": "emptiness"
+        },
+        "point": {
+          "word": "aim"
+        },
+        "survives": {
+          "word": "survives"
+        },
+        "fiery": {
+          "word": "fiery"
+        },
+        "fall": {
+          "word": "fall"
+        },
+        "nobody": {
+          "word": "nobody"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Fall",
+        "place": "on the map: the empty ring round Point Nemo, a spacecraft burning as it falls into it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "fall",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "emptiness",
+            "what": "the empty ring glows"
+          },
+          {
+            "at": "point",
+            "what": "the pin bounces in its middle"
+          },
+          {
+            "at": "survives",
+            "what": "a spacecraft appears high in the frame"
+          },
+          {
+            "at": "fiery",
+            "what": "it bursts into flame"
+          },
+          {
+            "at": "fall",
+            "what": "burning pieces fall into the ring"
+          },
+          {
+            "at": "nobody",
+            "what": "they splash into empty sea and the ripples spread"
+          }
+        ],
+        "things": [
+          "empty ring",
+          "burning spacecraft",
+          "falling pieces",
+          "splash"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "thud",
+          "at": "fall"
+        }
+      ]
+    },
+    {
+      "id": "seabed",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Old cargo ships from space, and Russia's Mir station, already lie in this stretch of ocean.",
+      "events": {
+        "cargo": {
+          "word": "cargo"
+        },
+        "ships": {
+          "word": "ships"
+        },
+        "space": {
+          "word": "space"
+        },
+        "mir": {
+          "word": "Mir"
+        },
+        "already": {
+          "word": "already"
+        },
+        "waters": {
+          "word": "ocean"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Seabed",
+        "place": "on the map: the wide stretch of ocean round Point Nemo, wrecks of spacecraft on the sea floor seen through the water, Mir farther out",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "mir",
+            "size": "close"
+          },
+          {
+            "at": "waters",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "cargo",
+            "what": "a wrecked cargo capsule sinks into place"
+          },
+          {
+            "at": "ships",
+            "what": "more capsules settle on the seabed"
+          },
+          {
+            "at": "space",
+            "what": "a burnt solar panel drifts down"
+          },
+          {
+            "at": "mir",
+            "what": "farther out in the wide stretch of sea, the long Mir station wreck lands with a Russian flag on it"
+          },
+          {
+            "at": "already",
+            "what": "bubbles rise from the wrecks"
+          },
+          {
+            "at": "waters",
+            "what": "the water's surface ripples over them all"
+          }
+        ],
+        "things": [
+          "cargo capsule wrecks",
+          "solar panel",
+          "mir station wreck",
+          "russian flag",
+          "sea floor"
+        ]
+      }
+    },
+    {
+      "id": "payoff",
+      "scene": "directed",
+      "role": "payoff",
+      "speaker": "narrator",
+      "say": "And around {fact4}, the biggest of all is planned to follow: the space station itself.",
+      "events": {
+        "around": {
+          "word": "around"
+        },
+        "biggest": {
+          "word": "biggest"
+        },
+        "planned": {
+          "word": "planned"
+        },
+        "follow": {
+          "word": "follow"
+        },
+        "station": {
+          "word": "station"
+        },
+        "itself": {
+          "word": "itself"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Payoff",
+        "place": "on the map: Point Nemo from above, the space station dropping out of its orbit toward the pin",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "station",
+            "size": "close"
+          },
+          {
+            "at": "itself",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "around",
+            "what": "a year sign drops by the pin"
+          },
+          {
+            "at": "biggest",
+            "what": "the space station appears high above, huge"
+          },
+          {
+            "at": "planned",
+            "what": "its orbit line bends down toward the pin"
+          },
+          {
+            "at": "follow",
+            "what": "the station tips and starts to fall"
+          },
+          {
+            "at": "station",
+            "what": "its panels glow red as it heats up"
+          },
+          {
+            "at": "itself",
+            "what": "it streaks down over the pin with a long fiery trail"
+          }
+        ],
+        "things": [
+          "year sign",
+          "space station",
+          "bending orbit",
+          "fiery trail",
+          "point nemo pin"
+        ],
+        "fig": {
+          "year": "{fact4}"
+        }
+      },
+      "sfx": [
+        {
+          "kind": "chime",
+          "at": "station"
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "scene": "directed",
+      "role": "loop",
+      "speaker": "narrator",
+      "say": "Ship's deck or space station: which would you pick? Meanwhile, the spacecraft keep falling at Point Nemo.",
+      "events": {
+        "deck": {
+          "word": "deck"
+        },
+        "station": {
+          "word": "station"
+        },
+        "pick": {
+          "word": "pick"
+        },
+        "meanwhile": {
+          "word": "Meanwhile"
+        },
+        "spacecraft": {
+          "word": "spacecraft"
+        },
+        "falling": {
+          "word": "falling"
+        },
+        "nemo": {
+          "word": "Nemo"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Loop",
+        "place": "on the map: the South Pacific at night, a ship at one edge and the space station at the other, then the pin and a falling spacecraft as at the start",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "spacecraft",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "deck",
+            "what": "a ship's deck with a sailor lights up at the left"
+          },
+          {
+            "at": "station",
+            "what": "the space station lights up at the right"
+          },
+          {
+            "at": "pick",
+            "what": "a question sign swings between them"
+          },
+          {
+            "at": "meanwhile",
+            "what": "the camera drifts to the pin"
+          },
+          {
+            "at": "spacecraft",
+            "what": "a burning spacecraft streaks in from the top"
+          },
+          {
+            "at": "falling",
+            "what": "its trail lengthens toward the sea"
+          },
+          {
+            "at": "nemo",
+            "what": "the pin glows, as at the start"
+          }
+        ],
+        "things": [
+          "ship deck with sailor",
+          "space station",
+          "question sign",
+          "point nemo pin",
+          "falling spacecraft"
+        ]
+      }
+    }
+  ],
+  "narrator": "bm_george"
+}

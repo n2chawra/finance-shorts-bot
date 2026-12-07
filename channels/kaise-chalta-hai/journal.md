@@ -1,0 +1,9 @@
+# Improver journal · kaise-chalta-hai
+
+2026-11-29 waited: first improver night for this channel; its first Short is scheduled, nothing has 48 h data, no owner notes, no proposals. Re-check 2026-12-02.
+2026-11-30 acted: Shorts voice 1.15 -> 1.44 (owner note: increase the pace by 1.25); started cycle 1, kch-question-first (surprising moment first vs the question over the working machine, stayed to watch), because no test was running. Re-check 2026-12-07.
+2026-12-01 acted: three owner notes (ballpoint pen, safety pin, 'make it engaging') fixed at source: invention Shorts start from the viewer's hands, every step fixes the last problem, the inventor's moment is the biggest shot and the pen is shown really writing (writer.md, director.md rule 15); topics handed to research. Adopted kch-whoosh-on-match: no whoosh on match transitions for a one-set channel, because v-20261130-71 got five in 42 s. waited: kch-question-first day 1 of 7. Re-check 2026-12-07.
+2026-12-02 waited: kch-question-first (day 2 of 7, no Shorts with 48 h data) because the channel is new. Re-check 2026-12-05.
+2026-12-03 waited: kch-question-first (day 3 of 7, 0 of 8 a side with 48 h data) because the channel is new; no owner notes. Re-check 2026-12-07.
+2026-12-04 acted: built all 6 study rules as daylight 3D pieces (three/daylight/study.tsx; cd9b0c9); kch-big-builds-mix closed, nothing for the improver. waited: kch-question-first 0 of 8 a side, day 4 of 7. Re-check 2026-12-07.
+2026-12-05 waited: kch-question-first has 0 of 8 with data (day 5 of 7) because the evaluator says wait; expect extend on 7 Dec. Re-check 2026-12-07.

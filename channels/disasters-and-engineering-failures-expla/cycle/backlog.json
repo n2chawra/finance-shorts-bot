@@ -1,121 +1,205 @@
 {
-  "note": "The weekly loop's first challengers, from the research (20 Nov 2026): what the research was unsure of, ranked, alternating first-second and look tests.",
-  "candidates": [
-    {
-      "id": "dd-stakes-first-hook",
-      "kind": "first-second",
-      "area": "hook",
-      "metric": "stayed",
-      "from": "research 2026-11-23 (owner note 22 Nov)",
-      "test": "the Short's first spoken sentence pairs the small cause with its scale ('One stuck rudder. Two minutes. A riverboat on its side.' / 'A fuel handle behind his shoulder. One small plane, into the sea.'), the toll stated once and plainly when the story has one, against the champion's question-first hook that keeps the toll out of the first line",
-      "why": "Owner note on L-20261121-42 (22 Nov): the hook should say a small issue led to this many deaths, to make people curious about the rest. The breakouts agree: Inside Decoded's 1.91M Short opens 'In about a minute, a jet fell more than 26,000 feet' (subject at 0 s, figure spoken at 1 s); Athena_Explains' 7.4M names the 167 saved at 1 s; World explained's 2.56M puts the 27,000-ft fall in the title. Our two Shorts open on a plain question (v-20261121-42, 167 views so far) and a rudder line. An owner note asking to change the recipe goes to the top of its kind. The payoff figure still waits for the payoff: the hook gives the scale, not the reason. Judged on stayed to watch, from 8 Shorts a side"
-    },
-    {
-      "id": "dd-last-words-open",
-      "kind": "first-second",
-      "area": "hook",
-      "metric": "stayed",
-      "from": "research 2026-11-28",
-      "test": "frame 1 shows the last recorded exchange from the official report's CVR or ATC transcript as on-screen transcript text on a thing in the place (a recorder readout, a radio log), silent for about a second, then the narrator names the cause; only for stories with a final report that publishes the transcript, never the narrator voicing the words, against the champion's spoken question-first hook",
-      "why": "This week's biggest small-channel Shorts in the niche open on the crew's own words: khoj's 'What the Learjet Co-Pilot Told Her Captain' 208.8K on 533 subscribers (34 s) and 'Her father heard the final radio recording' 198.1K on 533 (32 s); Air Crash Rebuilt's 'Look Outside!' 108.5K on 103 (54 s) (market-data, 27 Nov). Those quote an open investigation, which our profile rules out, so the test uses only closed reports (Colgan 3407, Asiana 214, Air Canada 797), shown as transcript text as the profile requires. Our 5 Shorts with data open on a spoken question (59-77% viewed, 44-1,180 views)."
-    },
-    {
-      "id": "dd-open-before-failure",
-      "kind": "first-second",
-      "test": "frame 1 one beat BEFORE the failure (the jet cruising, the bridge standing) against the champion's frame 1 AT the failure",
-      "why": "Fault Lines opens cruising with the date caption (1.94M); Major Disasters opens on a silent warning card; the comments reward suddenness. Unsure which holds better",
-      "from": "research 2026-11-20"
-    },
-    {
-      "id": "dd-bed-voice-only",
-      "kind": "look",
-      "area": "sound",
-      "test": "voice only with hard silences between lines against the champion's breathing drone ~32 dB under",
-      "why": "3 of 4 references run no bed at all; our drone is our own upgrade, unmeasured on viewers",
-      "from": "research 2026-11-20"
-    },
-    {
-      "id": "dd-pause-before-reveal",
-      "kind": "look",
-      "area": "sound",
-      "metric": "heldAfterHook",
-      "from": "research 2026-11-24",
-      "test": "varied silences in the Short's narration: about 0.3 s between lines that run on, about 1.2 s before the line that turns the story (the cause or the payoff), the 2.6 s failure silence kept, against the champion's even ~0.65 s gap after every line",
-      "why": "Our three Shorts (v-20261121-42, v-20261122-41, v-20261123-41, render.json voice timings) leave the same 0.58-0.68 s after every line except one 2.6 s failure silence, so the voice runs at one rhythm. The references measured in research/sound.md vary theirs: Athena's 7.4M Short 0.4-1.7 s, Plainly Difficult 0.5-0.9 s, Major Disasters 0.8 s with a 6.7 s card. Unsure: a longer pause can also lose a swiper, so it is a test on held after the hook, not a default. Built in renderer/timeline/build.py beat gaps, behind a flag"
-    },
-    {
-      "id": "dd-hold-after-hook",
-      "kind": "look",
-      "area": "motion",
-      "metric": "heldAfterHook",
-      "from": "research 2026-11-25",
-      "test": "fast hook, then held shots: keep the champion's shot change about every 1-1.5 s for the first ~8 s, then hold each explanation shot 4-6 s (one shot size with a slow push or orbit, things still moving inside it and one live instrument such as altitude, water level or pressure ticking on a thing in the place), against the champion's even change about every 1.6 s for the whole Short",
-      "why": "Our four Shorts change shot size at one even rhythm from start to end: v-20261121-42 33 sizes in 49 s, v-20261122-41 28 in 48 s, v-20261123-41 27 in 47 s, v-20261124-41 27 in 46 s (params.camera), about one every 1.6 s, 6-7 in the first 10 s. The references speed up the hook and then hold: Athena's 7.4M Short about ten cuts in the first 10 s, then 5-7 s 3D shots; Inside Decoded's 1.9M Learjet Short holds 7-20 s shots with a telemetry panel; World explained's 2.5M keeps one vertical-speed meter through every shot (research/sheets, sampled, so their cut counts are lower bounds). Lac-Megantic, our only Short with retention, holds 43% stayed but only 23% after the hook. Unsure: a held shot can also feel slow, so it is a test on held after the hook; the liveliness gate (no 4 s stretch with nothing moving) and three shot sizes per video still apply. Built in the director prompt's camera plan behind a flag"
-    },
-    {
-      "id": "dd-silent-card",
-      "kind": "first-second",
-      "test": "a 3-4 s silent date/warning card before the cold open against straight into the 3D cold open",
-      "why": "2 of 4 long references open on 6-7 s of silence over a card (sound.md)",
-      "from": "research 2026-11-20"
-    },
-    {
-      "id": "dd-instrument-always",
-      "kind": "look",
-      "area": "picture",
-      "test": "the story's live instrument on screen through the whole reconstruction against only in the last 90 s",
-      "why": "Inside Decoded and World explained keep a telemetry panel in every shot of their Shorts (1.9M, 2.6M); unmeasured on long videos",
-      "from": "research 2026-11-20"
-    },
-    {
-      "id": "dd-title-question",
-      "kind": "first-second",
-      "test": "titles as a question ('Could Any Pilot Have Saved It?') against claim titles",
-      "why": "comments ask questions; Flying for Money's question titles got 2.8M/3.1M",
-      "from": "research 2026-11-20"
-    },
-    {
-      "id": "dd-length-10",
-      "kind": "first-second",
-      "test": "long videos of 10-11 min against the owner's 8-10 min",
-      "why": "the scan's 10-15 min band has the best on-niche median (775 vs 285) and 16% hits; owner's call: only with the owner's OK (notification)",
-      "from": "research 2026-11-20"
-    },
-    {
-      "id": "dd-title-figure-clock",
-      "kind": "first-second",
-      "area": "title",
-      "metric": "stayed",
-      "from": "research 2026-11-22",
-      "test": "Short titles that put the event's own figure against its clock ('Jet Fell 27,000 Feet in 60 Seconds', 'Two Minutes Later It Hit a Cruise Boat') against the champion's plain question title",
-      "why": "Sunday teardown, niche scan of 20 Nov: World explained's 2.56M (669x its 3.8K subs) and Inside Decoded's 1.91M (144x) both name a distance and a time in the title; Trace the Failure's best Shorts do too. Major Disasters' plain-question historic titles sit at 193-1,612. No stayed-to-watch data of ours yet (1 Short, published 21 Nov). The payoff figure must still wait for the payoff: the title figure is the clock, not the toll"
-    },
-    {
-      "id": "dd-short-75s",
-      "kind": "format",
-      "area": "length",
-      "metric": "stayed",
-      "from": "research 2026-11-22",
-      "test": "promo Shorts of 60-90 s (the cause chain told in full) against the champion's 30-50 s",
-      "why": "Sunday teardown: World explained's Shorts median 96 s and its three breakouts run 107-115 s (2.56M, 1.25M, 468K); Inside Decoded's median 73 s, breakouts 81-98 s; Trace the Failure's median 66 s. Major Disasters at 43-46 s has a 193-view median. The setup scan's best bands were 35-50 s and 20-35 s, so the evidence conflicts: test, don't adopt. Judged on stayed to watch; also note views per Short in the digest"
-    },
-    {
-      "id": "dd-end-on-fact",
-      "kind": "first-second",
-      "area": "story",
-      "metric": "stayed",
-      "from": "reviewer 2026-11-25",
-      "test": "the last beat before the loop states the story's most surprising fact on a thing in the place, against the champion's investigators' board that asks a comment question ('Hand brakes or the test: which should have stopped it?', 'The fast hit or the slow capsize: which surprised you more?')",
-      "why": "Both Shorts with retention end on a 5-6 s question board and hold little to the end: end hold 31% (v-20261121-42) and 25% (v-20261122-41), held after the hook 27% and 21%. No single drop at the board passes 7%, so it is not a lesson: unsure whether the question costs watchers or earns comments (0 comments so far on either)."
-    },
-    {
-      "id": "dd-short-promo-end",
-      "kind": "first-second",
-      "area": "story",
-      "metric": "stayed",
-      "from": "reviewer 2026-11-28",
-      "test": "the promo's closing line as one sentence of about 2 s ('The full minute-by-minute is on the channel.') straight after the payoff, against the champion's 5-7 s loop beat that asks a comment question and then points to the channel",
-      "why": "Titan v-20261125-41 lost 16.4% at 48.5 s inside its 7 s loop beat ('The company or the rules: who should have stopped Titan? Full story on our channel…'); end holds 0.15 (Titan), 0.29 (Kobe), 0.31 (Tacoma). The ending is the champion recipe, so this is a test, not a lesson; dd-end-on-fact tests what the ending says, this tests its length."
-    }
-  ]
+ "note": "The weekly loop's first challengers, from the research (20 Nov 2026): what the research was unsure of, ranked, alternating first-second and look tests.",
+ "candidates": [
+  {
+   "id": "dd-title-contradiction",
+   "kind": "first-second",
+   "area": "title",
+   "metric": "stayed",
+   "from": "research 2026-12-03",
+   "test": "Short titles that state the contradiction inside the story as a plain claim ('The Gauge Said the Tower Was Nearly Empty', 'The Schoharie Creek Bridge Was Standing on Nothing', 'The Pump Had Already Failed Twice That Day') against the champion's question titles ('Why Did...', 'How Did...')",
+   "why": "Thursday title pass. Our Shorts with stayed-to-watch data: question titles (7) average 48% stayed (41-56%), the two claim titles 54% (Titan) and 63% (BP Texas City, also 1,157 views). Schoharie Creek's claim title is our most-viewed Short (1,336). This week's breakout Shorts in market-data (1 Dec) lean the same way: 'The Curious Case of Flight 1420: The Handle Nobody Armed' 18,700 on 869 subs, 'Shot Down By Nobody' 16,509 on 57, 'A 737 Flew for Two Hours With Nobody Awake' 4,629 on 108; the questions among them are fewer ('What Made This Plane Drop 8,800 Feet?' 8,396 on 103). n=2 on our side, so a test, not a rule. It can run after or alongside dd-title-figure-clock only as the next title test; never more than one challenger. The claim must be a sourced fact from the script. Update 7 Dec (Monday hook pass): with 17 Shorts measured, the 9 claim titles pool 55.3% stayed against 50.7% for the 8 question titles (medians 54.2% and 49.0%), the gap the loop keeps at (+5 points) but still n<10 a side; the top 3 by stayed are claims (BP Texas City 63.3%, Grayrigg 57.9%, Schoharie Creek 56.4%), the bottom two are questions (Mars Climate Orbiter 34.0%, Tacoma Narrows 41.7%). The last 6 Shorts (4-6 Dec) all went back to question titles, so the champion side fills on its own. Moved to the front of the first-second list for the next first-second cycle."
+  },
+  {
+   "id": "dd-last-words-open",
+   "kind": "first-second",
+   "area": "hook",
+   "metric": "stayed",
+   "from": "research 2026-11-28",
+   "test": "frame 1 shows the last recorded exchange from the official report's CVR or ATC transcript as on-screen transcript text on a thing in the place (a recorder readout, a radio log), silent for about a second, then the narrator names the cause; only for stories with a final report that publishes the transcript, never the narrator voicing the words, against the champion's spoken question-first hook",
+   "why": "This week's biggest small-channel Shorts in the niche open on the crew's own words: khoj's 'What the Learjet Co-Pilot Told Her Captain' 208.8K on 533 subscribers (34 s) and 'Her father heard the final radio recording' 198.1K on 533 (32 s); Air Crash Rebuilt's 'Look Outside!' 108.5K on 103 (54 s) (market-data, 27 Nov). Those quote an open investigation, which our profile rules out, so the test uses only closed reports (Colgan 3407, Asiana 214, Air Canada 797), shown as transcript text as the profile requires. Our 5 Shorts with data open on a spoken question (59-77% viewed, 44-1,180 views)."
+  },
+  {
+   "id": "dd-impossible-symptom-open",
+   "kind": "first-second",
+   "area": "hook",
+   "metric": "stayed",
+   "from": "research 2026-11-30",
+   "test": "the first spoken line names the machine's impossible-sounding symptom in plain words, as if the machine did it ('The jet forgot its speed.' / 'Both engines stopped answering.' / 'The tail stopped listening.'), shown on the story's live instrument in frame 1, the cause held back to the second beat, against the champion's stakes-first line (small cause + what it led to)",
+   "why": "In the 27 Nov market scan, 4 of the 6 biggest Short breakouts in our lane open on a symptom, not a cause: Darkside Dispatch 'The Jet That Forgot Its Speed' (Asiana 214, 115,263 views on 762 subscribers) and 'Two Engines Stop Answering at 720 Feet' (BA38, 53,779 on 762), khoj 'When a plane loses every control at 37,000 feet' (32,820 on 533) and 'Why the Flight Ended in 29 Seconds' (32,732 on 533). Our openings name the cause first. Watch pages are blocked, so this rests on titles and descriptions, not the spoken first second: medium confidence. Run after dd-stakes-first-hook so the two first-line tests don't overlap."
+  },
+  {
+   "id": "dd-open-before-failure",
+   "kind": "first-second",
+   "test": "frame 1 one beat BEFORE the failure (the jet cruising, the bridge standing) against the champion's frame 1 AT the failure",
+   "why": "Fault Lines opens cruising with the date caption (1.94M); Major Disasters opens on a silent warning card; the comments reward suddenness. Unsure which holds better",
+   "from": "research 2026-11-20"
+  },
+  {
+   "id": "dd-bed-voice-only",
+   "kind": "look",
+   "area": "sound",
+   "test": "voice only with hard silences between lines against the champion's breathing drone ~32 dB under",
+   "why": "3 of 4 references run no bed at all; our drone is our own upgrade, unmeasured on viewers",
+   "from": "research 2026-11-20"
+  },
+  {
+   "id": "dd-pause-before-reveal",
+   "kind": "look",
+   "area": "sound",
+   "metric": "heldAfterHook",
+   "from": "research 2026-11-24",
+   "test": "varied silences in the Short's narration: about 0.3 s between lines that run on, about 1.2 s before the line that turns the story (the cause or the payoff), the 2.6 s failure silence kept, against the champion's even ~0.65 s gap after every line",
+   "why": "Our three Shorts (v-20261121-42, v-20261122-41, v-20261123-41, render.json voice timings) leave the same 0.58-0.68 s after every line except one 2.6 s failure silence, so the voice runs at one rhythm. The references measured in research/sound.md vary theirs: Athena's 7.4M Short 0.4-1.7 s, Plainly Difficult 0.5-0.9 s, Major Disasters 0.8 s with a 6.7 s card. Unsure: a longer pause can also lose a swiper, so it is a test on held after the hook, not a default. Built in renderer/timeline/build.py beat gaps, behind a flag"
+  },
+  {
+   "id": "dd-hold-after-hook",
+   "kind": "look",
+   "area": "motion",
+   "metric": "heldAfterHook",
+   "from": "research 2026-11-25",
+   "test": "fast hook, then held shots: keep the champion's shot change about every 1-1.5 s for the first ~8 s, then hold each explanation shot 4-6 s (one shot size with a slow push or orbit, things still moving inside it and one live instrument such as altitude, water level or pressure ticking on a thing in the place), against the champion's even change about every 1.6 s for the whole Short",
+   "why": "Our four Shorts change shot size at one even rhythm from start to end: v-20261121-42 33 sizes in 49 s, v-20261122-41 28 in 48 s, v-20261123-41 27 in 47 s, v-20261124-41 27 in 46 s (params.camera), about one every 1.6 s, 6-7 in the first 10 s. The references speed up the hook and then hold: Athena's 7.4M Short about ten cuts in the first 10 s, then 5-7 s 3D shots; Inside Decoded's 1.9M Learjet Short holds 7-20 s shots with a telemetry panel; World explained's 2.5M keeps one vertical-speed meter through every shot (research/sheets, sampled, so their cut counts are lower bounds). Lac-Megantic, our only Short with retention, holds 43% stayed but only 23% after the hook. Unsure: a held shot can also feel slow, so it is a test on held after the hook; the liveliness gate (no 4 s stretch with nothing moving) and three shot sizes per video still apply. Built in the director prompt's camera plan behind a flag"
+  },
+  {
+   "id": "dd-silent-card",
+   "kind": "first-second",
+   "test": "a 3-4 s silent date/warning card before the cold open against straight into the 3D cold open",
+   "why": "2 of 4 long references open on 6-7 s of silence over a card (sound.md)",
+   "from": "research 2026-11-20"
+  },
+  {
+   "id": "dd-instrument-always",
+   "kind": "look",
+   "area": "picture",
+   "test": "the story's live instrument on screen through the whole reconstruction against only in the last 90 s",
+   "why": "Inside Decoded and World explained keep a telemetry panel in every shot of their Shorts (1.9M, 2.6M); unmeasured on long videos",
+   "from": "research 2026-11-20"
+  },
+  {
+   "id": "dd-title-question",
+   "kind": "first-second",
+   "test": "titles as a question ('Could Any Pilot Have Saved It?') against claim titles",
+   "why": "comments ask questions; Flying for Money's question titles got 2.8M/3.1M",
+   "from": "research 2026-11-20"
+  },
+  {
+   "id": "dd-length-10",
+   "kind": "first-second",
+   "test": "long videos of 10-11 min against the owner's 8-10 min",
+   "why": "the scan's 10-15 min band has the best on-niche median (775 vs 285) and 16% hits; owner's call: only with the owner's OK (notification)",
+   "from": "research 2026-11-20"
+  },
+  {
+   "id": "dd-title-figure-clock",
+   "kind": "first-second",
+   "area": "title",
+   "metric": "stayed",
+   "from": "research 2026-11-22",
+   "test": "Short titles that put the event's own figure against its clock ('Jet Fell 27,000 Feet in 60 Seconds', 'Two Minutes Later It Hit a Cruise Boat') against the champion's plain question title",
+   "why": "Sunday teardown, niche scan of 20 Nov: World explained's 2.56M (669x its 3.8K subs) and Inside Decoded's 1.91M (144x) both name a distance and a time in the title; Trace the Failure's best Shorts do too. Major Disasters' plain-question historic titles sit at 193-1,612. No stayed-to-watch data of ours yet (1 Short, published 21 Nov). The payoff figure must still wait for the payoff: the title figure is the clock, not the toll Research 2026-12-02 (market-data 1 Dec): three more of this week's Short breakouts name the clock in the title: khoj 'UPS 2976: Why the Flight Ended in 29 Seconds' 75,220 on 610 subs (34 s), Kuriose Geschichten '101 Sekunden bis zur Katastrophe: Das ICE-Unglück von Eschede' 68,403 on 225 (104 s), Flight 7700 'This Learjet Fell 35,000 Feet in 78 Seconds' 22,414 on 5,190 (71 s). Tonight's feed has clock figures from the reports for it to use (Edenville under 10 s, Soyuz 11 110 s, Ariane 501 37 s, West 20 min)."
+  },
+  {
+   "id": "dd-title-case-series",
+   "kind": "first-second",
+   "area": "title",
+   "metric": "stayed",
+   "from": "research 2026-12-06",
+   "test": "Short titles in one recurring series form of our own: a fixed series label, the event's searchable name (flight number, place), then the one odd mechanical detail as a plain phrase ('<series label> Flight 1420: The Handle Nobody Armed' shape, never another channel's label or words), against the champion's title rules",
+   "why": "Sunday teardown 6 Dec: Darkside Dispatch (881 subscribers) titles 9 of its 15 newest Shorts 'The Curious Case of <flight>: <odd detail>'; those got 3.5K-117K (median about 19K), its 6 other titles 1.2K-55K (median about 4K). Their series titles are also their newer, longer Shorts, so length and time are mixed in: a test, not an adopt. Our own 'why' titles lead at 1.41x (n=4); this keeps the event name first (the 23 Nov rule) and adds the detail. Effect medium, confidence low."
+  },
+  {
+   "id": "dd-short-75s",
+   "kind": "format",
+   "area": "length",
+   "metric": "stayed",
+   "from": "research 2026-11-22",
+   "test": "promo Shorts of 60-90 s (the cause chain told in full) against the champion's 30-50 s",
+   "why": "Sunday teardown: World explained's Shorts median 96 s and its three breakouts run 107-115 s (2.56M, 1.25M, 468K); Inside Decoded's median 73 s, breakouts 81-98 s; Trace the Failure's median 66 s. Major Disasters at 43-46 s has a 193-view median. The setup scan's best bands were 35-50 s and 20-35 s, so the evidence conflicts: test, don't adopt. Judged on stayed to watch; also note views per Short in the digest Research 2026-12-02: of this week's 4 niche Short breakouts that are single stories, 3 run past 55 s (Eschede 104 s, Learjet 71 s, Titanic heating 58 s; UPS 2976 34 s); ours are 45-50 s. Research 2026-12-05 (4 Dec market scan): of the week's in-lane Short breakouts, 4 of 5 run past 50 s (Eschede 104 s at 73K on 245 subs, Flight 1420 'The Handle Nobody Armed' 173 s at 19.5K on 881, Titanic heating 58 s at 63K on 928, Edmund Fitzgerald 52 s at 11.6K on 51; 'Why Did This Plane Hit A Highway?' 33 s at 5.5K on 634). Our own 45-49 s band is still our best (1.39x, n=8), so the test stays a test. Research 2026-12-06: Darkside Dispatch (881 subscribers) runs 140-175 s Shorts; its 15 newest range 1.2K-117K views, the long cause-chain ones on top (Flight 214 117K, Flight 328 63K, Flight 38 57K)."
+  },
+  {
+   "id": "dd-end-on-fact",
+   "kind": "first-second",
+   "area": "story",
+   "metric": "stayed",
+   "from": "reviewer 2026-11-25",
+   "test": "the last beat before the loop states the story's most surprising fact on a thing in the place, against the champion's investigators' board that asks a comment question ('Hand brakes or the test: which should have stopped it?', 'The fast hit or the slow capsize: which surprised you more?')",
+   "why": "Both Shorts with retention end on a 5-6 s question board and hold little to the end: end hold 31% (v-20261121-42) and 25% (v-20261122-41), held after the hook 27% and 21%. No single drop at the board passes 7%, so it is not a lesson: unsure whether the question costs watchers or earns comments (0 comments so far on either). Reviewer 2026-12-05: the comment question still costs at the end: Herald −7.9% at 39.3 s on 'which mattered more?', Edenville −8.6% at 40.9 s on its 6.6 s 'The loose sand or the record lake: which mattered more?' loop (end hold 0.18), El Faro's 6.2 s question loop end hold 0.23 (77 views) vs Air Midwest's 1.4 s 'And yet,' loop 0.41."
+  },
+  {
+   "id": "dd-short-promo-end",
+   "retired": true,
+   "reason": "2026-12-01 improver (proposal dd-short-formats-standalone): promo-only was dropped on 29 Nov, so no Short has a promo closing line to test any more; skip it when picking.",
+   "kind": "first-second",
+   "area": "story",
+   "metric": "stayed",
+   "from": "reviewer 2026-11-28",
+   "test": "the promo's closing line as one sentence of about 2 s ('The full minute-by-minute is on the channel.') straight after the payoff, against the champion's 5-7 s loop beat that asks a comment question and then points to the channel",
+   "why": "Titan v-20261125-41 lost 16.4% at 48.5 s inside its 7 s loop beat ('The company or the rules: who should have stopped Titan? Full story on our channel…'); end holds 0.15 (Titan), 0.29 (Kobe), 0.31 (Tacoma). The ending is the champion recipe, so this is a test, not a lesson; dd-end-on-fact tests what the ending says, this tests its length."
+  },
+  {
+   "id": "dd-stakes-first-hook-2",
+   "kind": "first-second",
+   "area": "hook",
+   "metric": "stayed",
+   "from": "improver 2026-12-03 (cycle 1 guard revert)",
+   "test": "the first spoken sentence pairs the small cause with what it led to, the toll once and plainly, against the question-first hook (as cycle 1)",
+   "why": "Cycle 1 was reverted by the QA-failure guard with no Shorts measured (0 a side); its three failed attempts failed on payoff pictures and a crowded topic, not on the hook. The owner asked for this hook (22 Nov)."
+  },
+  {
+   "id": "dd-beat2-failure-starts",
+   "kind": "first-second",
+   "area": "story",
+   "metric": "stayed",
+   "from": "reviewer 2026-12-05",
+   "test": "beat 2 (about 4-8 s) shows the failure starting on the hook's own subject as the line says it (the nose pitching up, the rail sliding, the slope sagging), against the champion's beat 2 that gives the next fact or figure",
+   "why": "The 5 s drop survived lesson 0: of 5 Shorts made 29 Nov-2 Dec, Air Midwest's beat 2 showed the failure starting and lost 10.2% at 5.5 s; the others lost 16.8-25.4% (Grayrigg's figure-first beat 2 followed the lesson and still lost 25%). One video is not proof, so test it."
+  },
+  {
+   "id": "dd-second-beat-event-first",
+   "kind": "look",
+   "area": "camera",
+   "metric": "heldAfterHook",
+   "from": "auditor 2026-12-07",
+   "test": "the first figure line (the second beat, about 4.5 to 6 s) opens on the failure happening on the part (the train tilting through the points, the lake rising over the gauge, the panel hanging) and the figure lands on its gauge or sign only on the spoken number, the camera pushing in on it then, against the champion's medium shot with the figure on the thing from the start",
+   "why": "In the 21-day tally the medium shot with a figure on a thing lost the most: 12 drops in 9 Shorts, 14.4 points each, most at about 5 s (Edenville Dam −25.3 on '5.5 feet', Grayrigg −24.9 on '95 miles an hour', Air Midwest −15.0, Big Dig −13.9)."
+  }
+ ],
+ "history": [
+  {
+   "id": "dd-stakes-first-hook",
+   "kind": "first-second",
+   "area": "hook",
+   "metric": "stayed",
+   "from": "research 2026-11-23 (owner note 22 Nov)",
+   "test": "the Short's first spoken sentence pairs the small cause with its scale ('One stuck rudder. Two minutes. A riverboat on its side.' / 'A fuel handle behind his shoulder. One small plane, into the sea.'), the toll stated once and plainly when the story has one, against the champion's question-first hook that keeps the toll out of the first line",
+   "why": "QA/fact failures 60% with the change vs 0% without (3 of 5 on-side attempts failed, 0 of 6 off); the failures were payoff pictures and a crowded topic, not the hook (re-queued as dd-stakes-first-hook-2)",
+   "cycle": 1,
+   "started": "2026-11-29",
+   "verdict": "revert",
+   "closed": "2026-12-03"
+  },
+  {
+   "id": "dd-wide-to-medium",
+   "kind": "look",
+   "area": "camera",
+   "metric": "heldAfterHook",
+   "from": "auditor 2026-11-30",
+   "test": "the reconstruction's wide establishing shots become medium shots on the part that fails (the valve, the wing, the bolt), the wide view kept to under 1.5 s, against the champion's held wide shots",
+   "why": "Picture tally of 29 Nov (7 Shorts of the last 21 days): the wide shot without a figure lost 16.8 points a drop (3 drops in 3 Shorts), the only picture kind seen in 3 or more Shorts.",
+   "cycle": 2,
+   "started": "2026-12-03",
+   "verdict": null
+  }
+ ],
+ "stayedByCycle": [
+  {
+   "cycle": 1,
+   "champion": null,
+   "challenger": null,
+   "verdict": "revert"
+  }
+ ],
+ "running": "dd-wide-to-medium",
+ "cycle": 2
 }

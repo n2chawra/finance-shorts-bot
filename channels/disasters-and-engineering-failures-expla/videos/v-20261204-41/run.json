@@ -1,0 +1,245 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-04T14:50:55.719170+00:00",
+    "finishedAt": "2026-12-04T14:50:55.719170+00:00",
+    "notes": [
+      "style.bpm must be 52–58 for undertow",
+      "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-04T14:50:58.091530+00:00",
+    "finishedAt": "2026-12-04T14:50:58.091530+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-04T14:51:36.663746+00:00",
+    "finishedAt": "2026-12-04T14:51:36.663746+00:00",
+    "notes": [
+      "beat 'hook'.params.moments[3].what contains a typed number; use a placeholder: 'ATLANTIC SOUTHEAST 529 types on beside the plane'",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: 1 questions in about 56 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-04T14:51:55.788931+00:00",
+    "finishedAt": "2026-12-04T14:51:55.788931+00:00",
+    "notes": [
+      "beat 'hook'.say contains a typed number; use a placeholder: 'One propeller blade flew off Atlantic Southeast 529. It hit nothing, and the plane still came down.'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-04T14:52:00.274551+00:00",
+    "finishedAt": "2026-12-04T14:52:00.274551+00:00",
+    "notes": [
+      "beat 'check'.events.maker: no word 'maker' in this beat's spoken line"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-04T14:52:04.522008+00:00",
+    "finishedAt": "2026-12-04T14:52:04.522008+00:00",
+    "notes": [
+      "thumbnail.tag contains a typed number; use a placeholder: 'Flight 529'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-04T14:52:07.353236+00:00",
+    "finishedAt": "2026-12-04T14:52:07.353236+00:00",
+    "notes": [
+      "thumbnail.unique contains a typed number; use a placeholder: \"searched the plan's demand video and Atlantic Southeast 529; the reference covers are aircraft in flight with short words\""
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-04T14:52:10.290686+00:00",
+    "finishedAt": "2026-12-04T14:52:10.290686+00:00",
+    "notes": [
+      "title mentions '529', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}…) or drop it",
+      "description mentions '529', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}…) or drop it",
+      "hashtags mentions '529', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}…) or drop it"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-04T14:52:17.315694+00:00",
+    "finishedAt": "2026-12-04T14:52:17.315694+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-04T14:52:18.046383+00:00",
+    "finishedAt": "2026-12-04T14:52:18.046383+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-04T14:54:27.653192+00:00",
+    "finishedAt": "2026-12-04T14:54:27.653192+00:00",
+    "notes": [
+      "4 facts confirmed on NTSB DCA95MA054 page (29 aboard, 8 killed, 13 serious, blade lost climbing through 18,100 ft) and NTSB/AAR-96/06 PDF (ntsb.gov, adopted 26 Nov 1996); probable cause matches narration (fatigue fracture, nacelle distortion, drag, lost lift, crack from corrosion pits not discovered by Hamilton Standard's inspection/repair techniques); 'hit nothing' consistent with report (no blade strike documented, left wing leading edge no cuts or gouges, blade found 35 mi away); western Georgia field, gear up, crew by role, deaths once, disclaimer ends description. Notes: report says the ultrasonic check did flag the pit area and the visual borescope missed it, so 'couldn't see' is a fair simplification; FAA's contributing role (no recurrent on-wing UT) omitted, acceptable for a Short."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-04T14:57:22.780948+00:00",
+    "finishedAt": "2026-12-04T14:57:22.780948+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: 1 questions in about 40 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-04T14:58:23.179615+00:00",
+    "finishedAt": "2026-12-04T14:58:23.179615+00:00",
+    "notes": [
+      "Re-review after the writer shortened the script: same 4 facts, all confirmed on NTSB DCA95MA054 page and AAR-96/06 (29 aboard, 8 killed, 13 serious, blade lost at 18,100 ft). Changed lines checked against the report: 'It hit nothing' (no blade strike documented, wing leading edge no cuts or gouges, blade found 35 mi away); bent housing, drag and lost lift (probable cause); 'couldn't hold its height' (unable to maintain altitude); 'maker's checks and repairs never saw those pits' (pits not discovered by Hamilton Standard, technician reported no visible faults at the flagged area); loop line fine. Title and description match the report; disclaimer ends the description. Note: the report also names the FAA's failure to require recurrent ultrasonic inspections as contributing; leaving it out is acceptable for a Short."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-04T14:58:14.517812+00:00",
+    "finishedAt": "2026-12-04T15:02:02.520890+00:00",
+    "notes": [
+      "fingerprint: 25e2de06e2660e72.63dbe7908cf07f90",
+      "5 of 10 stills are mostly empty background (at 0 s, 30 s, 35 s, 40 s, 43 s): fill the frame (a set, the cast big, money as a thing)",
+      "the hook runs 5.4 s; keep it to 4 s or less",
+      "the cover looks like v-20261201-41's: pick another frame (`thumbnail.at`) or layout, so the channel page doesn't show the same picture twice",
+      "note: four shots in a row open wide (from 'hook'): vary the shot size",
+      "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 1 questions in about 40 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-04T15:02:40.929230+00:00",
+    "finishedAt": "2026-12-04T15:02:40.929230+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-04T15:03:39.280491+00:00",
+    "finishedAt": "2026-12-04T15:03:39.280491+00:00",
+    "notes": [
+      "Re-review after the hook change: 'Atlantic Southeast lost one propeller blade.' matches NTSB AAR-96/06 (loss of the major portion of one of the four left-propeller blades on ASE 529, 21 Aug 1995). The rest of the narration and the 4 facts (29 aboard, 8 killed, 13 serious, 18,100 ft) are unchanged from the passed review and confirmed on the NTSB DCA95MA054 page and the report. Note: the narration no longer names flight 529, but the 1995 date caption and the description identify the crash."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-04T15:03:32.792469+00:00",
+    "finishedAt": "2026-12-04T15:07:02.295983+00:00",
+    "notes": [
+      "fingerprint: 1a81b70f9579ecbc.7413e9ba66ec675f",
+      "42 s, sky/undertow (preview only)",
+      "note: four shots in a row open wide (from 'hook'): vary the shot size",
+      "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-04T15:08:30.614740+00:00",
+    "finishedAt": "2026-12-04T15:08:30.614740+00:00",
+    "notes": [
+      "[script] hook 0:00-0:04 (motion row 1, 90% still ~3.3 s on 'blade'): the line's event, the blade tearing off, is not on screen; the camera has pushed to the wing root with the propeller out of frame and only a few spark dots at the left edge. Keep the left propeller whole and big in frame on 'blade' and show the blade leaving the hub and tumbling away.",
+      "[script] shake 0:10-0:11 (preview 10.0 s, motion row 2 at 90%): 'bent its own housing' is shown by a recolour and a stamp: an extreme close-up of a flat red slab under 'HOUSING BENT' where you can't tell it is the engine on the wing (rule 14, first 20 s). Hold a medium shot with the propeller, nacelle and wing in frame, and show the nacelle twisting down and out on its mount as it happens, in the plane's own colours (the drag beat's angled engine at 0:12 is the picture this line needs).",
+      "[script] payoff 0:35 (motion row 7, 50%): the rescue board reads 24 while the voice says '29' (lesson 0: a counter reaches its value by the word that says it, never after). Land the 'aboard' count on the {fact1} word itself, not on 'aboard'.",
+      "[minor] the hook shows CLIMBING 18,100 from frame 0, then the shake beat counts the altimeter up again from 16,511 to 18,100; one count, landing on 'feet', would read cleaner.",
+      "[minor] the shake beat is 7.2 s, over lesson 0's ~6 s for the 3-8 s beat; four beats in a row open wide and 15 s pass without a close shot (craft notes).",
+      "[minor] drag at 90% (~16.9 s): the lift arrow is a huge pale green column and the swirls over the wing don't read; sky beats are hazy and pale next to the references' dark lit sets (lesson 5).",
+      "[minor] payoff field: the plane is a speck far off and the rescuers are plain peg figures; the desk labels 'PROPELLER BLADE' and 'CHECKED / POLISHED' use a smudgy stamp font that is hard to read; no Atlantic Southeast mark on the plane (lesson 14)."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-04T15:09:47.090589+00:00",
+    "finishedAt": "2026-12-04T15:13:12.509423+00:00",
+    "notes": [
+      "fingerprint: 1a81b70f9579ecbc.6150bac131a330a6",
+      "42 s, sky/undertow (preview only)",
+      "note: four shots in a row open wide (from 'hook'): vary the shot size",
+      "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-04T15:13:24.720886+00:00",
+    "finishedAt": "2026-12-04T15:16:52.365627+00:00",
+    "notes": [
+      "fingerprint: 1a81b70f9579ecbc.bfc72df21c8b19fd",
+      "42 s, sky/undertow (preview only)",
+      "note: four shots in a row open wide (from 'hook'): vary the shot size",
+      "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-04T15:17:13.525344+00:00",
+    "finishedAt": "2026-12-04T15:17:13.525344+00:00",
+    "notes": [
+      "Round 2: all three big problems fixed. Hook at ~3.3 s keeps the whole left propeller in frame as the amber blade tears off and tumbles away. Shake at ~10.8 s is a front-quarter shot of the propeller, nacelle and wing with the nacelle twisted down and out. The payoff board reads 29 on the word '29'. Layout clean, audio -1.0/-18.5 dB, 42 s.",
+      "[minor] drag at 90% (~16.9 s): the pale green lift column still runs top to bottom of the frame and the swirls over the wing don't read clearly",
+      "[minor] four wide opens in a row and 15 s with no close shot (craft notes); sky beats are hazier and paler than the references' dark lit sets (lesson 5)",
+      "[minor] payoff field: the plane is a speck and the rescuers are plain peg figures; the desk labels 'PROPELLER BLADE' and 'CHECKED / POLISHED' are in a smudgy stamp font; no Atlantic Southeast mark on the plane (lesson 14)",
+      "fingerprint: 1a81b70f9579ecbc.bfc72df21c8b19fd"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-04T15:17:22.038359+00:00",
+    "finishedAt": "2026-12-04T15:38:53.373267+00:00",
+    "notes": [
+      "42 s, sky/undertow, peak -1.0 dB, mean -18.5 dB",
+      "note: four shots in a row open wide (from 'hook'): vary the shot size",
+      "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "warning: integrated loudness -16.3 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-04T15:38:58.331463+00:00",
+    "finishedAt": "2026-12-04T15:38:58.331463+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

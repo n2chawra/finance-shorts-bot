@@ -1,0 +1,827 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 51849,
+ "story": "invention_story",
+ "shape": "the-workbench",
+ "currency": "INR",
+ "style": {
+  "palette": "paper",
+  "genre": "acoustic",
+  "key": "D",
+  "bpm": 100,
+  "look": {
+   "stage": "studio",
+   "header": "chalk",
+   "holder": "box",
+   "entrance": "draw"
+  }
+ },
+ "arms": {
+  "length": "30-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "question",
+ "cta": "Safety pin or zipper: which should we open next?",
+ "feed_id": "2026-12-01-safety-pin",
+ "facts": [
+  {
+   "label": "Year Hunt patented the safety pin",
+   "value": 1849,
+   "unit": "year",
+   "as_of": "2026-12-01",
+   "source": "Lemelson-MIT",
+   "url": "https://lemelson.mit.edu/resources/walter-hunt",
+   "fixed": true
+  },
+  {
+   "label": "US patent number of the safety pin",
+   "value": 6281,
+   "unit": "count",
+   "as_of": "2026-12-01",
+   "source": "Lemelson-MIT",
+   "url": "https://lemelson.mit.edu/resources/walter-hunt",
+   "fixed": true
+  },
+  {
+   "label": "Debt Hunt owed",
+   "value": 15,
+   "unit": "money",
+   "as_of": "2026-12-01",
+   "source": "Lemelson-MIT",
+   "url": "https://lemelson.mit.edu/resources/walter-hunt",
+   "currency": "USD",
+   "fixed": true
+  },
+  {
+   "label": "Price Hunt sold the patent rights for",
+   "value": 400,
+   "unit": "money",
+   "as_of": "2026-12-01",
+   "source": "Lemelson-MIT",
+   "url": "https://lemelson.mit.edu/resources/walter-hunt",
+   "currency": "USD",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.5,
+  "words": "Just *one* wire?",
+  "tag": "Safety pin",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "cW8fVC4my1g",
+    "views": 3574233,
+    "what": "the watch big in 3D in its place, a few words over it"
+   }
+  ],
+  "pattern": "the reference sells the object itself big and real in 3D; ours keeps the safety pin huge on red cloth with three words"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "बस एक तार है, फिर ये पिन बंद कैसे रहती है?",
+   "events": {
+    "तार": {
+     "word": "तार"
+    },
+    "पिन": {
+     "word": "पिन"
+    },
+    "बंद": {
+     "word": "बंद"
+    },
+    "कैसे": {
+     "word": "कैसे"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "a tailor's cutting table by a sunny shop window in a small Indian market, a fold of red cloth pinned shut",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "बंद",
+      "size": "extreme"
+     }
+    ],
+    "moments": [
+     {
+      "at": "तार",
+      "what": "the steel safety pin already springs shut through the red cloth, the camera gliding along its single wire"
+     },
+     {
+      "at": "पिन",
+      "what": "the pin's arm lifts out of the clasp and snaps back in"
+     },
+     {
+      "at": "बंद",
+      "what": "the camera pushes in on the point tucked under the clasp's hood"
+     },
+     {
+      "at": "कैसे",
+      "what": "the coil at the far end flexes as the cloth tugs, the camera tilting toward it"
+     }
+    ],
+    "things": [
+     "steel safety pin",
+     "red cloth fold",
+     "tailor's table",
+     "thread spool",
+     "bolts of cloth on shelves"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "clink",
+     "at": "पिन"
+    }
+   ]
+  },
+  {
+   "id": "old",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "पहले सीधी पिन लगती थी, जो फिसल कर निकलती और चुभती थी।",
+   "events": {
+    "पहले": {
+     "word": "पहले"
+    },
+    "सीधी": {
+     "word": "सीधी"
+    },
+    "फिसल": {
+     "word": "फिसल"
+    },
+    "निकलती": {
+     "word": "निकलती"
+    },
+    "चुभती": {
+     "word": "चुभती"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Old",
+    "place": "the same cutting table, the safety pin gone, a plain straight pin holding the cloth",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "चुभती",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पहले",
+      "what": "the safety pin fades from the cloth and the light cools"
+     },
+     {
+      "at": "सीधी",
+      "what": "a plain straight pin with a round head holds the fold"
+     },
+     {
+      "at": "फिसल",
+      "what": "the cloth tugs and the straight pin slides back through it"
+     },
+     {
+      "at": "निकलती",
+      "what": "it drops out and rolls on the table"
+     },
+     {
+      "at": "चुभती",
+      "what": "a fingertip reaching for the cloth presses on its bare point and flinches back"
+     }
+    ],
+    "things": [
+     "straight dress pin with a round head",
+     "red cloth",
+     "fingertip",
+     "tailor's table"
+    ],
+    "shows": "the cloth tugs, the straight pin slides back out through it and drops, and a fingertip presses onto its bare point and jerks away"
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "निकलती"
+    }
+   ]
+  },
+  {
+   "id": "debt",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "{fact1} में, न्यूयॉर्क के वॉल्टर हंट पर {fact3} का क़र्ज़ था।",
+   "events": {
+    "न्यूयॉर्क": {
+     "word": "न्यूयॉर्क"
+    },
+    "वॉल्टर": {
+     "word": "वॉल्टर"
+    },
+    "हंट": {
+     "word": "हंट"
+    },
+    "क़र्ज़": {
+     "word": "क़र्ज़"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Debt",
+    "place": "Walter Hunt's wooden workbench in an old New York room, his framed portrait on the wall between a window and a calendar, an oil lamp on the bench",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "क़र्ज़",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "न्यूयॉर्क",
+      "what": "the camera drifts into the old room: window, calendar with the year, the portrait and the bench with its lamp"
+     },
+     {
+      "at": "वॉल्टर",
+      "what": "the camera rises to Walter Hunt's framed portrait on the wall as it catches the light"
+     },
+     {
+      "at": "हंट",
+      "what": "the camera comes down to the lamp flickering over his wire and pliers, his brass name plate on the bench"
+     },
+     {
+      "at": "क़र्ज़",
+      "what": "a handwritten IOU slip slides onto the bench, the debt's figure on it"
+     }
+    ],
+    "things": [
+     "wooden workbench",
+     "oil lamp",
+     "wall calendar with the year",
+     "photo:walter-hunt",
+     "name plate",
+     "IOU slip with the debt",
+     "coil of wire",
+     "pliers"
+    ],
+    "fig": {
+     "year": "{fact1}",
+     "debt": "{fact3}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "creak",
+     "at": "हंट"
+    }
+   ]
+  },
+  {
+   "id": "coil",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "उन्होंने एक तार लिया, और बीच में उसे गोल लपेटा।",
+   "events": {
+    "उन्होंने": {
+     "word": "उन्होंने"
+    },
+    "तार": {
+     "word": "तार"
+    },
+    "बीच": {
+     "word": "बीच"
+    },
+    "गोल": {
+     "word": "गोल"
+    },
+    "लपेटा": {
+     "word": -1
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Coil",
+    "place": "close on the workbench top, a straight length of wire under the lamp",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "गोल",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "उन्होंने",
+      "what": "pliers lift a straight wire off the coil onto the bench"
+     },
+     {
+      "at": "तार",
+      "what": "the wire straightens out along the bench"
+     },
+     {
+      "at": "बीच",
+      "what": "a mark glints at the wire's middle"
+     },
+     {
+      "at": "गोल",
+      "what": "the middle starts to turn round on itself"
+     },
+     {
+      "at": "लपेटा",
+      "what": "it wraps into a tight coil of turns, the two ends swinging round"
+     }
+    ],
+    "things": [
+     "straight wire",
+     "pliers",
+     "coil of turns",
+     "workbench top"
+    ],
+    "shows": "the straight wire's middle winds round on itself into a coil, turn by turn, the two ends swinging as it wraps",
+    "fig": {
+     "year": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "creak",
+     "at": "लपेटा"
+    }
+   ]
+  },
+  {
+   "id": "fold",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "फिर एक सिरे पर नोक बनाई, दूसरे पर एक टोपी।",
+   "events": {
+    "फिर": {
+     "word": "फिर"
+    },
+    "सिरे": {
+     "word": "सिरे"
+    },
+    "नोक": {
+     "word": "नोक"
+    },
+    "दूसरे": {
+     "word": "दूसरे"
+    },
+    "टोपी": {
+     "word": -1
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Fold",
+    "place": "the same workbench, the coiled wire turning in the lamp light",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "टोपी",
+      "size": "extreme"
+     }
+    ],
+    "moments": [
+     {
+      "at": "फिर",
+      "what": "the two wire ends fold toward each other at the coil"
+     },
+     {
+      "at": "सिरे",
+      "what": "the camera follows one end"
+     },
+     {
+      "at": "नोक",
+      "what": "its tip sharpens to a point"
+     },
+     {
+      "at": "दूसरे",
+      "what": "the camera crosses to the other end"
+     },
+     {
+      "at": "टोपी",
+      "what": "a folded metal cap closes round that end, open on one side"
+     }
+    ],
+    "things": [
+     "folded wire",
+     "sharpened point",
+     "clasp cap",
+     "workbench"
+    ],
+    "shows": "the coiled wire folds in two, one end sharpens to a point, and a metal cap folds closed around the other end",
+    "fig": {
+     "year": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "clink",
+     "at": "टोपी"
+    }
+   ]
+  },
+  {
+   "id": "press",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "दबाओ, तो ये छल्ला कसता है, और ज़ोर जमा करता है।",
+   "events": {
+    "दबाओ": {
+     "word": "दबाओ"
+    },
+    "छल्ला": {
+     "word": "छल्ला"
+    },
+    "कसता": {
+     "word": "कसता"
+    },
+    "ज़ोर": {
+     "word": "ज़ोर"
+    },
+    "जमा": {
+     "word": "जमा"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Press",
+    "place": "the finished pin lifted onto a small brass stand in a studio under soft light",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "छल्ला",
+      "size": "extreme"
+     }
+    ],
+    "moments": [
+     {
+      "at": "दबाओ",
+      "what": "a thumb presses the pointed arm down toward the cap"
+     },
+     {
+      "at": "छल्ला",
+      "what": "the camera dives to the coil"
+     },
+     {
+      "at": "कसता",
+      "what": "the coil's turns wind tighter as the arm comes down"
+     },
+     {
+      "at": "ज़ोर",
+      "what": "the arm quivers, pushing back up against the thumb"
+     },
+     {
+      "at": "जमा",
+      "what": "the stand turns, the coil held wound"
+     }
+    ],
+    "things": [
+     "finished safety pin",
+     "brass display stand",
+     "thumb",
+     "studio sweep"
+    ],
+    "shows": "a thumb presses the pin's pointed arm down, and the coil's turns wind tighter as the arm bends toward the cap"
+   },
+   "sfx": [
+    {
+     "kind": "creak",
+     "at": "कसता"
+    }
+   ]
+  },
+  {
+   "id": "hold",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "छोड़ो, तो वही ज़ोर नोक को टोपी के अंदर दबाए रखता है।",
+   "events": {
+    "छोड़ो": {
+     "word": "छोड़ो"
+    },
+    "वही": {
+     "word": "वही"
+    },
+    "नोक": {
+     "word": "नोक"
+    },
+    "टोपी": {
+     "word": "टोपी"
+    },
+    "दबाए": {
+     "word": "दबाए"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Hold",
+    "place": "the same stand, close on the cap end of the pin",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "टोपी",
+      "size": "extreme"
+     }
+    ],
+    "moments": [
+     {
+      "at": "छोड़ो",
+      "what": "the thumb lets go"
+     },
+     {
+      "at": "वही",
+      "what": "the coil unwinds a little and the arm springs up"
+     },
+     {
+      "at": "नोक",
+      "what": "the point rises into the open side of the cap"
+     },
+     {
+      "at": "टोपी",
+      "what": "it slides up under the cap's hood and stops"
+     },
+     {
+      "at": "दबाए",
+      "what": "the arm stays pressed up inside the hood, the point hidden"
+     }
+    ],
+    "things": [
+     "safety pin point",
+     "clasp cap with hood",
+     "coil",
+     "brass stand"
+    ],
+    "shows": "the thumb lets go, the coil unwinds and swings the point up into the cap, where the arm stays pressed against the hood with the point hidden"
+   },
+   "sfx": [
+    {
+     "kind": "clink",
+     "at": "टोपी"
+    }
+   ]
+  },
+  {
+   "id": "patent",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "इसका पेटेंट मिला, नंबर {fact2}।",
+   "events": {
+    "इसका": {
+     "word": "इसका"
+    },
+    "पेटेंट": {
+     "word": "पेटेंट"
+    },
+    "मिला": {
+     "word": "मिला"
+    },
+    "नंबर": {
+     "word": "नंबर"
+    },
+    "seal": {
+     "word": -1
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Patent",
+    "place": "an old patent clerk's desk, the patent sheet with the pin's drawings under a window",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "नंबर",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "इसका",
+      "what": "the pin's drawing lies on the patent sheet"
+     },
+     {
+      "at": "पेटेंट",
+      "what": "a seal stamps down on the sheet"
+     },
+     {
+      "at": "मिला",
+      "what": "the sheet slides across the desk"
+     },
+     {
+      "at": "नंबर",
+      "what": "the camera pushes in on the patent number written at the top"
+     },
+     {
+      "at": "seal",
+      "what": "the camera slides to the red wax seal beside the number as the figure is said"
+     }
+    ],
+    "things": [
+     "patent sheet with drawings",
+     "wax seal stamp",
+     "ink pot and quill",
+     "clerk's desk"
+    ],
+    "fig": {
+     "number": "{fact2}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "पेटेंट"
+    }
+   ]
+  },
+  {
+   "id": "sold",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "और हंट ने पूरे अधिकार बेच दिए, सिर्फ़ {fact4} में।",
+   "events": {
+    "और": {
+     "word": "और"
+    },
+    "पूरे": {
+     "word": "पूरे"
+    },
+    "अधिकार": {
+     "word": "अधिकार"
+    },
+    "बेच": {
+     "word": "बेच"
+    },
+    "सिर्फ़": {
+     "word": "सिर्फ़"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Sold",
+    "place": "back at Hunt's workbench at dusk, the lamp lit, the patent sheet beside a few banknotes",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "सिर्फ़",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "और",
+      "what": "the patent sheet lies on the bench beside the pin"
+     },
+     {
+      "at": "पूरे",
+      "what": "the sheet folds itself in half"
+     },
+     {
+      "at": "अधिकार",
+      "what": "it slides off the bench away from Hunt's tools"
+     },
+     {
+      "at": "बेच",
+      "what": "banknotes drop onto the bench in a pile"
+     },
+     {
+      "at": "सिर्फ़",
+      "what": "a paper band wraps the pile, the price written on it"
+     }
+    ],
+    "things": [
+     "patent sheet",
+     "banknote pile with a paper band",
+     "oil lamp",
+     "safety pin on the bench"
+    ],
+    "fig": {
+     "price": "{fact4}",
+     "number": "{fact2}",
+     "year": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "pop",
+     "at": "बेच"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "और आज भी, पिन लगभग वैसी ही है:",
+   "events": {
+    "आज": {
+     "word": "आज"
+    },
+    "पिन": {
+     "word": "पिन"
+    },
+    "लगभग": {
+     "word": "लगभग"
+    },
+    "वैसी": {
+     "word": "वैसी"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": "back at the tailor's cutting table by the sunny window, the red cloth",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "वैसी",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "आज",
+      "what": "the light warms back to the tailor's sunny table"
+     },
+     {
+      "at": "पिन",
+      "what": "the steel safety pin pushes through the red cloth"
+     },
+     {
+      "at": "लगभग",
+      "what": "its point swings up toward the clasp"
+     },
+     {
+      "at": "वैसी",
+      "what": "it springs shut, the camera settling on the hook's first view"
+     }
+    ],
+    "things": [
+     "steel safety pin",
+     "red cloth fold",
+     "tailor's table"
+    ],
+    "shows": "the steel pin pushes through the cloth, swings up and springs shut under its clasp"
+   },
+   "sfx": [
+    {
+     "kind": "clink",
+     "at": "वैसी"
+    }
+   ]
+  }
+ ],
+ "narrator": "hm_omega"
+}

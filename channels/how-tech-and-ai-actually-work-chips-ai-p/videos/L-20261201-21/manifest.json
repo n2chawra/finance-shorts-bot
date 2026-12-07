@@ -1,0 +1,941 @@
+{
+  "id": "L-20261201-21",
+  "createdAt": "2026-12-01T15:31:26.647934+00:00",
+  "status": "qa_passed",
+  "format": "long",
+  "template": "long_story",
+  "topic": {
+    "title": "How Do You Take a Photo of a Single Atom?",
+    "category": "machines",
+    "feed_id": "2026-11-30-photo-of-an-atom",
+    "reach": "global"
+  },
+  "title": "How Does an Electron Microscope Photograph a Single Atom?",
+  "description": "No light microscope can pick out the atoms packed inside a solid: light's waves are far too wide. So scientists stopped using light.\nWe follow one electron down a transmission electron microscope in 3D: out of the gun, down the vacuum column, bent by magnetic lenses, through a slice of sample thinner than a soap film, and onto the detector that turns it into a picture of atoms.\nFrom Knoll and Ruska's first images in 1931 to Cornell's record-doubling image of 2021, and beyond.\n\nChapters:\n0:00 Light can't show you an atom\n0:14 The trip down the microscope\n0:39 Why light fails\n1:32 The electron gun\n2:24 Pumping out the air\n3:16 Magnetic lenses\n4:35 Through the sample\n5:36 The record image\n6:48 Back to your phone\n\nSources: Wikipedia (Electron microscope); Cornell Chronicle (May 2021).\nAnimations are simplified illustrations, not exact to scale.",
+  "hashtags": [
+    "#ElectronMicroscope",
+    "#Atoms",
+    "#HowItWorks",
+    "#Physics",
+    "#Science"
+  ],
+  "hookStyle": "myth",
+  "cta": "Which machine should we open up next?",
+  "seed": 120121,
+  "style": {
+    "palette": "ocean",
+    "genre": "datahall",
+    "key": "D",
+    "bpm": 64,
+    "voice": "am_fenrir"
+  },
+  "voice": {
+    "name": "am_fenrir",
+    "base_speed": 1.15,
+    "cast": {
+      "narrator": "am_fenrir",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "The glass on your phone is made of atoms, and no light microscope on Earth can show you even one of them.",
+        "start": 0.27,
+        "seconds": 5.55,
+        "window": 6.17,
+        "fill": 0.9
+      },
+      {
+        "scene": "hook2",
+        "text": "This is what it takes instead: rows of single atoms, lit by a beam of electrons, recreated here so you can see them.",
+        "start": 6.43,
+        "seconds": 6.9,
+        "window": 7.53,
+        "fill": 0.916
+      },
+      {
+        "scene": "route",
+        "text": "Today we follow one electron down that machine. It leaves a gun at the top, then falls through a column pumped empty of air.",
+        "start": 13.97,
+        "seconds": 7.26,
+        "window": 7.9,
+        "fill": 0.919
+      },
+      {
+        "scene": "route2",
+        "text": "Magnetic lenses bend it, it passes straight through a thin slice of the sample, and a detector at the bottom catches it.",
+        "start": 21.87,
+        "seconds": 6.37,
+        "window": 6.97,
+        "fill": 0.914
+      },
+      {
+        "scene": "route3",
+        "text": "Enough of those catches build one picture of atoms. The best of these machines magnify it more than 50M times. But first, why can't ordinary light do the same job?",
+        "start": 28.83,
+        "seconds": 10.25,
+        "window": 10.87,
+        "fill": 0.943
+      },
+      {
+        "scene": "w_wave",
+        "text": "What is wrong with light? It is a wave, and every wave has a size: the distance from one crest to the next, called its wavelength.",
+        "start": 39.7,
+        "seconds": 6.96,
+        "window": 7.53,
+        "fill": 0.924
+      },
+      {
+        "scene": "w_limit",
+        "text": "The catch is this: a lens can't separate two things that sit closer together than about half that wavelength.",
+        "start": 47.23,
+        "seconds": 5.84,
+        "window": 6.4,
+        "fill": 0.912
+      },
+      {
+        "scene": "w_blur",
+        "text": "Shine light through two beads that close, and the screen shows one soft blur. The two dots are simply lost.",
+        "start": 53.63,
+        "seconds": 5.81,
+        "window": 6.43,
+        "fill": 0.904
+      },
+      {
+        "scene": "w_scale",
+        "text": "And visible light's wave is thousands of times wider than an atom. It's like trying to feel grains of sand in oven gloves.",
+        "start": 60.07,
+        "seconds": 6.98,
+        "window": 7.63,
+        "fill": 0.915
+      },
+      {
+        "scene": "w_short",
+        "text": "So you need a far shorter wave. And electrons, the tiny charged particles found in every atom, travel as waves too.",
+        "start": 67.7,
+        "seconds": 6.99,
+        "window": 7.6,
+        "fill": 0.92
+      },
+      {
+        "scene": "w_fact",
+        "text": "Speed an electron up and its wave gets shorter. It can be more than 100,000 times shorter than visible light's.",
+        "start": 75.3,
+        "seconds": 6.61,
+        "window": 7.27,
+        "fill": 0.909
+      },
+      {
+        "scene": "w_atoms",
+        "text": "That's short enough to pick out single atoms. The hard part is building a machine that can steer a beam of them.",
+        "start": 82.57,
+        "seconds": 5.87,
+        "window": 6.5,
+        "fill": 0.903
+      },
+      {
+        "scene": "tease1",
+        "text": "Then where does a beam of electrons even come from?",
+        "start": 89.07,
+        "seconds": 2.5,
+        "window": 3.13,
+        "fill": 0.799
+      },
+      {
+        "scene": "g_tip",
+        "text": "Our electron starts at the very top, in a part called the electron gun. At its heart is a needle of tungsten, its tip sharpened almost to a single point.",
+        "start": 92.2,
+        "seconds": 9.01,
+        "window": 9.5,
+        "fill": 0.948
+      },
+      {
+        "scene": "g_boil",
+        "text": "Heat that tip, or pull on it with a strong electric field, and electrons break free from the metal. They boil off, like steam from water.",
+        "start": 101.7,
+        "seconds": 7.81,
+        "window": 8.43,
+        "fill": 0.926
+      },
+      {
+        "scene": "g_needle",
+        "text": "Why a needle, and not a flat plate? A sharper tip gives off electrons from a tinier spot, and a tinier source makes a crisper, brighter beam.",
+        "start": 110.13,
+        "seconds": 7.85,
+        "window": 8.47,
+        "fill": 0.927
+      },
+      {
+        "scene": "g_volt",
+        "text": "Just below sit metal plates held at a very high voltage. They pull the loose electrons away and hurl them down the column.",
+        "start": 118.6,
+        "seconds": 6.96,
+        "window": 7.57,
+        "fill": 0.919
+      },
+      {
+        "scene": "g_fast",
+        "text": "By the time they leave the gun, the electrons are travelling at a large share of the speed of light.",
+        "start": 126.17,
+        "seconds": 4.89,
+        "window": 5.53,
+        "fill": 0.884
+      },
+      {
+        "scene": "g_sharp",
+        "text": "And faster means a shorter wave. Turning up the voltage is how the microscope sharpens its own eyesight.",
+        "start": 131.7,
+        "seconds": 5.75,
+        "window": 6.37,
+        "fill": 0.903
+      },
+      {
+        "scene": "tease2",
+        "text": "But a beam that fast has a problem. Further down the column, something is waiting in its way. Air.",
+        "start": 138.07,
+        "seconds": 5.26,
+        "window": 5.87,
+        "fill": 0.896
+      },
+      {
+        "scene": "v_air",
+        "text": "Why would air matter? Every breath you take is packed with tiny molecules, mostly nitrogen and oxygen.",
+        "start": 143.93,
+        "seconds": 5.8,
+        "window": 6.43,
+        "fill": 0.902
+      },
+      {
+        "scene": "v_hit",
+        "text": "Fire an electron into air and it hits a molecule almost at once, and bounces away in some new direction. Then it hits another, and another.",
+        "start": 150.37,
+        "seconds": 7.94,
+        "window": 8.53,
+        "fill": 0.931
+      },
+      {
+        "scene": "v_haze",
+        "text": "A whole beam would scatter into a haze long before it reached the sample, and the picture would be nothing but noise.",
+        "start": 158.9,
+        "seconds": 6.05,
+        "window": 6.7,
+        "fill": 0.903
+      },
+      {
+        "scene": "v_pump",
+        "text": "So pumps run all the time, pulling molecules out of the column until almost none are left.",
+        "start": 165.6,
+        "seconds": 5.07,
+        "window": 5.7,
+        "fill": 0.889
+      },
+      {
+        "scene": "v_lock",
+        "text": "The column stays sealed. Even the sample goes in through an airlock, so the air never floods back.",
+        "start": 171.3,
+        "seconds": 5.41,
+        "window": 6.03,
+        "fill": 0.897
+      },
+      {
+        "scene": "v_leak",
+        "text": "And if air did leak back in? The beam would blur at once, and the gun's needle could be damaged by the molecules hitting it.",
+        "start": 177.33,
+        "seconds": 6.39,
+        "window": 7.03,
+        "fill": 0.909
+      },
+      {
+        "scene": "v_clear",
+        "text": "Now an electron can fly the whole length of the column without hitting a thing.",
+        "start": 184.37,
+        "seconds": 3.97,
+        "window": 4.6,
+        "fill": 0.863
+      },
+      {
+        "scene": "tease3",
+        "text": "So now we have a fast beam in an empty column. But how do you focus it? You can't bend electrons with glass.",
+        "start": 188.97,
+        "seconds": 6.47,
+        "window": 7.13,
+        "fill": 0.907
+      },
+      {
+        "scene": "m_coil",
+        "text": "Glass would simply stop them cold, like a wall. So the lenses in this microscope have no glass at all. They are coils of copper wire.",
+        "start": 196.1,
+        "seconds": 7.77,
+        "window": 8.4,
+        "fill": 0.925
+      },
+      {
+        "scene": "m_field",
+        "text": "Send current through the coil and it makes a magnetic field. An electron crossing that field gets pushed sideways, and spirals in toward the middle.",
+        "start": 204.5,
+        "seconds": 8.15,
+        "window": 8.73,
+        "fill": 0.934
+      },
+      {
+        "scene": "m_focus",
+        "text": "The further out an electron enters, the harder it's pushed, so the whole beam bends to one point, the way a glass lens bends light.",
+        "start": 213.23,
+        "seconds": 7.11,
+        "window": 7.77,
+        "fill": 0.915
+      },
+      {
+        "scene": "m_dial",
+        "text": "Since it's a magnet, turning a dial on the current moves the focus. Nothing in the lens has to move at all.",
+        "start": 221.0,
+        "seconds": 5.83,
+        "window": 6.43,
+        "fill": 0.907
+      },
+      {
+        "scene": "m_stack",
+        "text": "And one lens isn't enough. A stack of coils down the column shapes the beam, then magnifies the image, one stage after another.",
+        "start": 227.43,
+        "seconds": 7.51,
+        "window": 8.13,
+        "fill": 0.924
+      },
+      {
+        "scene": "m_1931",
+        "text": "Max Knoll and Ernst Ruska, working in Berlin in 1931, used coils like these to make the first magnified images with electrons.",
+        "start": 235.57,
+        "seconds": 8.48,
+        "window": 9.13,
+        "fill": 0.929
+      },
+      {
+        "scene": "m_mesh",
+        "text": "What did they look at first? Not a cell, and not a crystal. Just a simple metal mesh, placed in the path of the beam.",
+        "start": 244.7,
+        "seconds": 6.24,
+        "window": 6.87,
+        "fill": 0.908
+      },
+      {
+        "scene": "m_1933",
+        "text": "By 1933, Ruska had built one that could see finer detail than any light microscope. Ruska later shared a Nobel Prize in Physics for it.",
+        "start": 251.57,
+        "seconds": 8.91,
+        "window": 9.53,
+        "fill": 0.935
+      },
+      {
+        "scene": "recap",
+        "text": "Time to take stock. A sharp tip throws out electrons, pumps clear the way, and copper coils focus the beam. So what's left?",
+        "start": 261.1,
+        "seconds": 7.43,
+        "window": 8.07,
+        "fill": 0.921
+      },
+      {
+        "scene": "tease4",
+        "text": "A focused beam in an empty column. Now it has to pass through the thing you actually want to see.",
+        "start": 269.17,
+        "seconds": 5.17,
+        "window": 5.8,
+        "fill": 0.891
+      },
+      {
+        "scene": "s_thin",
+        "text": "How do electrons get through a solid? Only if it's thin. The sample is often sliced thinner than the wall of a soap bubble.",
+        "start": 274.97,
+        "seconds": 7.07,
+        "window": 7.7,
+        "fill": 0.918
+      },
+      {
+        "scene": "s_grid",
+        "text": "It rests on a tiny copper grid, a disc smaller than a fingernail, full of square holes. The slice spans those holes, and the beam shines through it there.",
+        "start": 282.67,
+        "seconds": 8.64,
+        "window": 9.2,
+        "fill": 0.939
+      },
+      {
+        "scene": "s_through",
+        "text": "Most electrons pass straight through. But the ones that fly close to an atom's heavy core get tugged off course.",
+        "start": 291.87,
+        "seconds": 6.14,
+        "window": 6.77,
+        "fill": 0.907
+      },
+      {
+        "scene": "s_magnify",
+        "text": "Below the sample, more magnetic lenses spread that pattern out. In the best machines, that is more than 50M times.",
+        "start": 298.63,
+        "seconds": 6.85,
+        "window": 7.5,
+        "fill": 0.913
+      },
+      {
+        "scene": "s_screen",
+        "text": "At the bottom, they land on a detector. Wherever atoms tugged them aside, the picture shows a pattern of dots.",
+        "start": 306.13,
+        "seconds": 5.98,
+        "window": 6.63,
+        "fill": 0.902
+      },
+      {
+        "scene": "s_dark",
+        "text": "So what does the picture actually show? Where atoms are heavier or packed tighter, more electrons get knocked aside, and that spot looks different.",
+        "start": 312.77,
+        "seconds": 7.81,
+        "window": 8.43,
+        "fill": 0.926
+      },
+      {
+        "scene": "s_1938",
+        "text": "Machines like this went on sale early. Siemens produced the first commercial electron microscope in 1938.",
+        "start": 321.2,
+        "seconds": 7.0,
+        "window": 7.63,
+        "fill": 0.917
+      },
+      {
+        "scene": "s_50pm",
+        "text": "Today's best machines resolve detail below 50 picometres, smaller than the gap between two neighbouring atoms.",
+        "start": 328.83,
+        "seconds": 6.65,
+        "window": 7.3,
+        "fill": 0.911
+      },
+      {
+        "scene": "tease5",
+        "text": "That looked close to the limit. Then a team in New York found a way to double their own record, without a better lens.",
+        "start": 336.13,
+        "seconds": 6.13,
+        "window": 6.8,
+        "fill": 0.901
+      },
+      {
+        "scene": "c_team",
+        "text": "How do you beat the lens? At Cornell University, David Muller's team stopped asking the lenses to form the picture at all.",
+        "start": 342.93,
+        "seconds": 6.87,
+        "window": 7.5,
+        "fill": 0.916
+      },
+      {
+        "scene": "c_detect",
+        "text": "The beam stops on one spot, and a pixel array detector records the whole spray of electrons that comes out underneath.",
+        "start": 350.43,
+        "seconds": 6.53,
+        "window": 7.1,
+        "fill": 0.92
+      },
+      {
+        "scene": "c_scan",
+        "text": "Then the beam steps over a little, so the spots overlap, and the detector records again. Thousands of times, across the sample.",
+        "start": 357.53,
+        "seconds": 6.79,
+        "window": 7.43,
+        "fill": 0.914
+      },
+      {
+        "scene": "c_compute",
+        "text": "No single pattern looks like atoms. But a computer works backwards from all of them together, and solves for the picture that made them.",
+        "start": 364.97,
+        "seconds": 7.13,
+        "window": 7.73,
+        "fill": 0.922
+      },
+      {
+        "scene": "c_why",
+        "text": "And the gain? Lenses for electrons are never perfect, and every flaw blurs the image. Working backwards, the computer can undo much of that blur.",
+        "start": 372.7,
+        "seconds": 8.24,
+        "window": 8.87,
+        "fill": 0.929
+      },
+      {
+        "scene": "c_2021",
+        "text": "In 2021 they published the result: an image with twice the resolution of their own earlier record.",
+        "start": 381.57,
+        "seconds": 6.13,
+        "window": 6.77,
+        "fill": 0.905
+      },
+      {
+        "scene": "c_jiggle",
+        "text": "It's so sharp that the only blur left comes from the atoms themselves, jiggling with heat. The picture was then limited by the atoms, not by the machine. Since then, other teams using the same method have gone sharper still.",
+        "start": 388.33,
+        "seconds": 12.6,
+        "window": 13.0,
+        "fill": 0.969
+      },
+      {
+        "scene": "payoff",
+        "text": "So the sharpest pictures of atoms aren't really taken through a lens. They're computed, from electrons that scattered off them.",
+        "start": 401.33,
+        "seconds": 6.65,
+        "window": 7.27,
+        "fill": 0.915
+      },
+      {
+        "scene": "back",
+        "text": "Pull back from those atoms, and the dots become a crystal, then a slab, then a surface you could touch.",
+        "start": 408.6,
+        "seconds": 5.15,
+        "window": 5.8,
+        "fill": 0.888
+      },
+      {
+        "scene": "back2",
+        "text": "Like the glass on your phone. Every atom in it is out of reach of light, and well within reach of an electron.",
+        "start": 414.4,
+        "seconds": 5.88,
+        "window": 6.5,
+        "fill": 0.905
+      },
+      {
+        "scene": "loop",
+        "text": "What machine should we open up next? Tell us. And next time you look at your screen, picture the atoms in its glass.",
+        "start": 420.9,
+        "seconds": 6.22,
+        "window": 6.87,
+        "fill": 0.905
+      }
+    ]
+  },
+  "durationSec": 430,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -17.4,
+    "lufs": -15.3,
+    "music_under_voice_db": 25.5,
+    "sfx_under_voice_db": 13.4
+  },
+  "experiments": {},
+  "heard": {
+    "hookVoice": "am_fenrir",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "7 figures computed from inputs; 7 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-review: all 7 facts confirmed (Wikipedia Electron microscope: 1931, 1933, 1938, >100,000x, <50 pm, >50M for best HRTEM; Cornell Chronicle 20 May 2021 2x own record), Ruska 1986 Nobel by nobelprize.org search; 50M now scoped to the best machines, Cornell no longer framed as the current record (UMD 2025 15 pm acknowledged without a figure), description first line scoped to solids; disclaimer ends description. Note: c_jiggle 'is now limited by the atoms' then 'others have gone sharper still' reads slightly contradictory; 'was then limited' would be cleaner."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Third round: all open notes fixed in the new stills. c_team (345/350 s) has the CORNELL UNIVERSITY sign and two faced Bust3D researchers. c_2021 (385 s) has a solid 2021 'published' tag beside the monitor and the EARLIER RECORD image. s_1938 (325 s) has the factory hall, the whole microscope and SIEMENS on the crate. s_50pm (335 s) has an opaque, readable '50 picometres' tag on an amber bracket. Earlier fixes still hold (tease1, w_fact counter, badge top-right, Knoll & Ruska plaques, c_jiggle shot sizes). layout_problems empty, audio -1.0/-17.4 dB, 430 s, thumbnail A picked.",
+        "fingerprint: 9942ec26b290b2c9.fb393375fccb78cd"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-01T03:23:04.800044+00:00",
+      "finishedAt": "2026-12-01T03:23:04.800044+00:00",
+      "notes": [
+        "style.bpm must be 60–66 for datahall",
+        "palette 'night' was used by the previous video"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-01T03:23:08.717036+00:00",
+      "finishedAt": "2026-12-01T03:23:08.717036+00:00",
+      "notes": [
+        "style.palette must be one of ember, forest, mint, night, ocean, paper, plum, sky"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-01T03:23:12.368915+00:00",
+      "finishedAt": "2026-12-01T03:23:12.368915+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-01T03:27:45.406624+00:00",
+      "finishedAt": "2026-12-01T03:27:45.406624+00:00",
+      "notes": [
+        "beat 'hook2'.say contains a typed number; use a placeholder: 'This is what it takes instead: rows of single atoms, lit by a beam of electrons, here in a 3D recreation.'",
+        "no `turn` beat: every video has a promise early, a turn about two thirds in, and a payoff that answers the hook",
+        "note: 7 questions in about 344 s of speech; at least 11 (one every 30 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+        "note: beat 'w_limit' opens like a line in one of the last scripts ('here is the'): new words",
+        "note: beat 'tease1' opens like a line in one of the last scripts ('so where does'): new words",
+        "note: beat 'm_dial' opens like a line in one of the last scripts (\"and because it's\"): new words",
+        "note: beat 'loop' opens like a line in one of the last scripts ('which machine should'): new words"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-01T03:28:22.232203+00:00",
+      "finishedAt": "2026-12-01T03:28:22.232203+00:00",
+      "notes": [
+        "beat 'w_wave'.params.moments[4].do contains a typed number; use a placeholder: 'crest2'",
+        "note: 12 questions in about 391 s of speech; at least 13 (one every 30 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+        "note: beat 'recap': a \"Here's the game\" / \"Let's…\" warm-up is a line the channel has used too often; say it a new way",
+        "note: beat 'c_why' opens like a line in one of the last scripts ('why does that'): new words"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-01T03:28:29.717207+00:00",
+      "finishedAt": "2026-12-01T03:28:29.717207+00:00",
+      "notes": [
+        "beat 'm_1931'.params.place contains a typed number; use a placeholder: 'a 1930s lab bench in Berlin: a brass and glass electron tube with a coil round it, a small brass plaque'",
+        "note: beat 'c_why' opens like a line in one of the last scripts ('what does that'): new words"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-01T03:28:34.102483+00:00",
+      "finishedAt": "2026-12-01T03:28:34.102483+00:00",
+      "notes": [
+        "beat 'outro'.params.assumption contains a typed number; use a placeholder: 'Drawn in 3D as an illustration; real atoms, lenses and electron paths are far smaller and fuzzier.'"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-01T03:28:38.446857+00:00",
+      "finishedAt": "2026-12-01T03:28:38.446857+00:00",
+      "notes": [
+        "7 figures computed from inputs; 7 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-01T03:29:48.966743+00:00",
+      "finishedAt": "2026-12-01T03:29:48.966743+00:00",
+      "notes": [
+        "7 figures computed from inputs; 7 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-01T03:49:21.961215+00:00",
+      "finishedAt": "2026-12-01T03:49:21.961215+00:00",
+      "notes": [
+        "route3 + s_magnify: 'magnified more than 50M times' is stated as what this machine does; the source (Wikipedia, Electron microscope) gives >50 million only for aberration-corrected HRTEM and says current TEMs are capable of two million times. Scope it to the best machines: route3 -> 'Enough of those catches build one picture of atoms. The best of these machines magnify it more than 50M times. But first, why can't ordinary light do the same job?'; s_magnify -> 'Below the sample, more magnetic lenses spread that pattern out. In the best machines, that is more than 50M times.' (keep {fact6}).",
+        "Story superseded: Cornell's 2021 image is no longer the record. UMD (Yichao Zhang et al., Science, July 2025, electron ptychography) reached 15 pm, called the highest-resolution atom image ever (today.umd.edu, Dec 2025; Physics World top 10 of 2025). Fix description 'From Knoll and Ruska's first images in 1931 to Cornell's record image of 2021.' -> 'From Knoll and Ruska's first images in 1931 to Cornell's record-doubling image of 2021, and beyond.' and add to c_jiggle (no new figure): '... not by the machine. Since then, other teams using the same method have gone sharper still.'",
+        "Description first line 'No light microscope will ever show you a single atom: light's waves are far too wide.' is false as a general claim: single atoms are imaged with light (quantum gas microscopes, Bakr et al. Nature 2009; trapped single ions photographed). Fix -> 'No light microscope can pick out the atoms packed inside a solid: light's waves are far too wide.' (the video's hook, scoped to the phone glass, is fine)."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-01T03:49:48.042750+00:00",
+      "finishedAt": "2026-12-01T03:49:48.042750+00:00",
+      "notes": [
+        "7 figures computed from inputs; 7 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-01T03:50:57.068124+00:00",
+      "finishedAt": "2026-12-01T03:50:57.068124+00:00",
+      "notes": [
+        "Re-review: all 7 facts confirmed (Wikipedia Electron microscope: 1931, 1933, 1938, >100,000x, <50 pm, >50M for best HRTEM; Cornell Chronicle 20 May 2021 2x own record), Ruska 1986 Nobel by nobelprize.org search; 50M now scoped to the best machines, Cornell no longer framed as the current record (UMD 2025 15 pm acknowledged without a figure), description first line scoped to solids; disclaimer ends description. Note: c_jiggle 'is now limited by the atoms' then 'others have gone sharper still' reads slightly contradictory; 'was then limited' would be cleaner."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-01T03:51:12.548753+00:00",
+      "finishedAt": "2026-12-01T03:51:12.548753+00:00",
+      "notes": [
+        "7 figures computed from inputs; 7 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-01T03:47:25.553833+00:00",
+      "finishedAt": "2026-12-01T04:06:01.409460+00:00",
+      "notes": [
+        "fingerprint: d922ec3ee3ded8ce.8255364054a60197",
+        "2.2 s with nothing new on screen in beat 'm_1931' (at most 1.8 s): add an action on the phrase being said there",
+        "33 of 85 stills are mostly empty background (at 40 s, 55 s, 65 s, 75 s, 90 s, 100 s): fill the frame (a set, the cast big, money as a thing)",
+        "thumbnail-c.png is empty at phone size (edges 0.133, 0.15-0.5): fill it with the story",
+        "note: four shots in a row open medium (from 's_grid'): vary the shot size",
+        "note: 22 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-01T04:08:19.719495+00:00",
+      "finishedAt": "2026-12-01T04:24:17.564763+00:00",
+      "notes": [
+        "fingerprint: 3730b915bb2854c8.ba5c9154965dd589",
+        "2.1 s with nothing new on screen in beat 'm_1933' (at most 1.8 s): add an action on the phrase being said there",
+        "20 of 86 stills are mostly empty background (at 80 s, 90 s, 105 s, 110 s, 115 s, 155 s): fill the frame (a set, the cast big, money as a thing)",
+        "thumbnail-c.png is empty at phone size (edges 0.133, 0.15-0.5): fill it with the story",
+        "note: four shots in a row open medium (from 's_grid'): vary the shot size",
+        "note: 22 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-01T04:26:57.801062+00:00",
+      "finishedAt": "2026-12-01T04:42:38.998982+00:00",
+      "notes": [
+        "fingerprint: 0eca635c03ed488a.c1d8749eda06fbf2",
+        "2.0 s with nothing new on screen in beat 'hook2' (at most 1.8 s): add an action on the phrase being said there",
+        "thumbnail-c.png is empty at phone size (edges 0.116, 0.15-0.5): fill it with the story",
+        "note: four shots in a row open medium (from 's_grid'): vary the shot size",
+        "note: 22 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-01T04:44:01.765955+00:00",
+      "finishedAt": "2026-12-01T04:59:44.574497+00:00",
+      "notes": [
+        "fingerprint: 8b1d52527a302dfe.e79109e416618b74",
+        "1.9 s with nothing new on screen in beat 'c_jiggle' (at most 1.8 s): add an action on the phrase being said there",
+        "thumbnail-c.png is empty at phone size (edges 0.127, 0.15-0.5): fill it with the story",
+        "note: four shots in a row open medium (from 's_grid'): vary the shot size",
+        "note: 22 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-01T05:02:24.994876+00:00",
+      "finishedAt": "2026-12-01T05:17:59.860745+00:00",
+      "notes": [
+        "fingerprint: 9eff67e51c551f6c.a56dedde7a7500f1",
+        "1.8 s with nothing new on screen in beat 'm_1931' (at most 1.8 s): add an action on the phrase being said there",
+        "note: four shots in a row open medium (from 's_grid'): vary the shot size",
+        "note: 22 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-01T05:18:13.156174+00:00",
+      "finishedAt": "2026-12-01T05:18:13.156174+00:00",
+      "notes": [
+        "7 figures computed from inputs; 7 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-01T05:19:09.044290+00:00",
+      "finishedAt": "2026-12-01T05:34:53.921249+00:00",
+      "notes": [
+        "fingerprint: 8c163092f60201c6.a56dedde7a7500f1",
+        "430 s, ocean/datahall (preview only)",
+        "note: four shots in a row open medium (from 's_grid'): vary the shot size",
+        "note: 22 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-01T05:36:24.740941+00:00",
+      "finishedAt": "2026-12-01T05:36:24.740941+00:00",
+      "notes": [
+        "[script] tease1 89.1-92.2 s (still 90 s): empty frame, only a grey-blue gradient; the Gun place 'top of the microscope in the dark, a faint glow' renders nothing. Fix: open on the gun housing at the column top, lit rim and an orange glow through a window, camera pushing in, so it cuts straight into g_tip's tungsten needle.",
+        "[script] w_fact 75.3-82.6 s (still 80 s): the 100,000 counter on the bench front runs off the bottom edge and sits under the captions ('than 100,000 times' is printed across it). Fix in remotion/src/videos/L-20261201-21 w_fact: put the counter on the measuring rule / bench back wall above y~780 px (upper two-thirds), or tilt the camera so the whole counter is in frame above the caption band.",
+        "[script] c_2021 381.6-388.3 s (still 385 s): the 2021 plaque is cut off by the bottom edge and covered by the captions. Fix: plaque on the monitor bezel's top edge or on the wall beside the image at mid-height, fully in frame, with the old record image beside the new one as params.place says.",
+        "[scene] Section signs collide with the top-left badge: v_air 143.9-150.4 s (still 150 s) 'THE VACUUM' sign is under the ILLUSTRATION badge and clipped by the top edge; m_coil 196.1-204.5 s (still 200 s) 'MAGNETIC LENSES' reads 'NETIC LENSES', the badge covers 'MAG'. Fix in the three kit's sign/badge layout: keep section signs clear of the badge box (x > ~520 px or y > ~140 px) and inside the frame, or hide the badge while a sign is on screen.",
+        "[script] s_50pm 328.8-336.1 s (still 335 s): the figure is unreadable, a small translucent tag with '50' and a faint grey 'picometres' over white atoms, and the bracket is a hairline. Fix: extreme close-up on two neighbouring atoms, a thick bright bracket between them, the figure on a solid dark tag attached to the bracket at about twice the size.",
+        "[script] s_1938 321.2-328.8 s (still 325 s): nearly empty flat brown frame with a grey cone cropped by the bottom edge; no factory, no recognisable microscope, no Siemens mark (lesson 9). Fix: medium-wide on the whole cream microscope on a crate in a factory hall, 'SIEMENS' stencilled on the crate, the 1938 plaque fully in frame.",
+        "[script] c_team 342.9-350.4 s (stills 345, 350 s): 'Cornell University, David Muller's team' over a blank lab, blank blue monitors, a '?' on the column, nobody there or doing anything; Cornell is never shown (lesson 9). Fix: a 'CORNELL UNIVERSITY' sign on the lab wall, the team (Bust3D figures) at the monitors working the controls, monitors showing ring patterns; a Commons photo head of Muller only if freely licensed.",
+        "[script] m_1931 / m_1933 235.6-261.1 s (stills 240-260 s): Knoll and Ruska are named but never appear; the plaques show only the year (lesson 9). Fix: names on the plaques ('KNOLL & RUSKA · BERLIN 1931', 'RUSKA 1933'), and a Commons photo head of Ernst Ruska at the bench if a free licence exists (python -m generator.images fetch).",
+        "[script] c_jiggle 388.3-401.3 s (stills 390, 395, 400 s): 13 s of the same close-up of big white balls, no change of shot, the jiggle invisible in stills, and the lattice close-up repeats from 10, 60, 335 s. Fix: open on the record image on the monitor, push to an extreme close-up of two atoms with motion blur trails and a warm glow pulse, end on a medium of the crystal; at least three shot sizes."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-01T05:39:19.145795+00:00",
+      "finishedAt": "2026-12-01T05:56:04.383717+00:00",
+      "notes": [
+        "fingerprint: 4b85f3aa6c6e4d82.184476e9596e6396",
+        "430 s, ocean/datahall (preview only)",
+        "note: four shots in a row open medium (from 's_grid'): vary the shot size",
+        "note: 22 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-01T05:57:43.824615+00:00",
+      "finishedAt": "2026-12-01T06:14:38.536605+00:00",
+      "notes": [
+        "fingerprint: 4b85f3aa6c6e4d82.be072c1b90b84ca2",
+        "430 s, ocean/datahall (preview only)",
+        "note: four shots in a row open medium (from 's_grid'): vary the shot size",
+        "note: 22 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-01T06:15:28.333886+00:00",
+      "finishedAt": "2026-12-01T06:15:28.333886+00:00",
+      "notes": [
+        "[script] c_team 342.9-350.4 s (stills 345, 350 s): at 345 s it is still the old frame: no CORNELL UNIVERSITY sign, no team, a blank blue monitor and the yellow '?' on the column. At 350 s the tease5 'THE RECORD' sign sits on top of the Cornell sign (it reads 'c:THE RECORD TY'), and the two team members are blank egg heads seen from behind with no faces (check 14). Fix in remotion/src/videos/L-20261201-21 c_team: remove the THE RECORD sign (or end it with tease5), show the CORNELL UNIVERSITY sign from the beat's first frame, drop the '?', and put Bust3D figures with faces in three-quarter view working the controls next to the ring patterns.",
+        "[script] c_2021 381.6-388.3 s (still 385 s): the 2021 plaque is now not in frame at all, because the monitor's top edge is above the frame, and the left screen shows rings instead of the old record image. The sourced date is never seen. Fix: frame the monitor so its top edge and the plaque are in view (or put the plaque at mid-height beside the image), and slide the old record image in on the left screen next to the new one.",
+        "[script] s_1938 321.2-328.8 s (still 325 s): no SIEMENS anywhere in frame. The microscope is a plain white pillar cut off at the top in front of an empty flat brown wall; only the 1938 'first for sale' plaque is new. Fix: a medium-wide shot showing the whole cream microscope (tank, column, stage) on the crate, 'SIEMENS' stencilled large on the crate's front face, and a factory hall behind it (girders, lamps, other crates).",
+        "[script] s_50pm 328.8-336.1 s (still 335 s): the tag is bigger, but it is see-through, so 'picometres' washes out over the white atoms. The bracket is still a hairline far from the tag, so the figure isn't on the gap it measures. Fix: an opaque dark tag hanging from a thick, bright bracket set between two neighbouring atoms, in a closer shot of those two atoms."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-01T06:20:52.278967+00:00",
+      "finishedAt": "2026-12-01T06:38:40.325007+00:00",
+      "notes": [
+        "fingerprint: a700e0d3de50fc9c.ca61004bcaff788a",
+        "430 s, ocean/datahall (preview only)",
+        "note: four shots in a row open medium (from 's_grid'): vary the shot size",
+        "note: 22 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-01T06:40:11.337235+00:00",
+      "finishedAt": "2026-12-01T06:56:50.406570+00:00",
+      "notes": [
+        "fingerprint: 9942ec26b290b2c9.3b54f9b94309c8cc",
+        "430 s, ocean/datahall (preview only)",
+        "note: four shots in a row open medium (from 's_grid'): vary the shot size",
+        "note: 22 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-01T06:58:09.047688+00:00",
+      "finishedAt": "2026-12-01T07:16:40.798682+00:00",
+      "notes": [
+        "fingerprint: 9942ec26b290b2c9.fb393375fccb78cd",
+        "430 s, ocean/datahall (preview only)",
+        "note: four shots in a row open medium (from 's_grid'): vary the shot size",
+        "note: 22 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-01T07:17:05.289967+00:00",
+      "finishedAt": "2026-12-01T07:17:05.289967+00:00",
+      "notes": [
+        "Third round: all open notes fixed in the new stills. c_team (345/350 s) has the CORNELL UNIVERSITY sign and two faced Bust3D researchers. c_2021 (385 s) has a solid 2021 'published' tag beside the monitor and the EARLIER RECORD image. s_1938 (325 s) has the factory hall, the whole microscope and SIEMENS on the crate. s_50pm (335 s) has an opaque, readable '50 picometres' tag on an amber bracket. Earlier fixes still hold (tease1, w_fact counter, badge top-right, Knoll & Ruska plaques, c_jiggle shot sizes). layout_problems empty, audio -1.0/-17.4 dB, 430 s, thumbnail A picked.",
+        "fingerprint: 9942ec26b290b2c9.fb393375fccb78cd"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-01T07:17:17.205757+00:00",
+      "finishedAt": "2026-12-01T15:30:53.289472+00:00",
+      "notes": [
+        "430 s, ocean/datahall, peak -1.0 dB, mean -17.4 dB",
+        "note: four shots in a row open medium (from 's_grid'): vary the shot size",
+        "note: 22 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-01T15:31:18.763943+00:00",
+      "finishedAt": "2026-12-01T15:31:18.763943+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-01T15:31:26.648291+00:00",
+      "finishedAt": "2026-12-01T15:31:26.648291+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-L-20261201-21",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/L-20261201-21"
+  },
+  "thumbnails": [
+    {
+      "file": "thumbnail.png",
+      "angle": null,
+      "layout": "custom",
+      "pattern": "the microscope's column cut open with its beam lit down the middle, a magnifier of the atoms it sees beside it",
+      "score": 8,
+      "why": "1,3,4,5,6,7,8,10 = 8; missed 2 (the column is cropped to a lit tube) and 9 (a coil touches the bottom edge). The cut-open column with a loupe of atoms is the picture language of the topic's 4.8M hit and names the machine the title promises; picked over B because B's 'real atoms' oversells a 3D model",
+      "picked": true
+    },
+    {
+      "file": "thumbnail-b.png",
+      "angle": null,
+      "layout": "custom",
+      "pattern": "one hero subject glowing on a dark ground: the crystal of atoms, a blue beam striking it",
+      "score": 8,
+      "why": "1,2,3,4,5,6,7,10 = 8; missed 8 (it says 'real atoms' over a 3D model, while the video's atoms are a recreation) and 9 (atoms reach the bottom-right corner). The strongest single object in the feed, but A matches the title's microscope more truthfully",
+      "picked": false
+    },
+    {
+      "file": "thumbnail-c.png",
+      "angle": null,
+      "layout": "custom",
+      "pattern": "the familiar thing turning into its tiny inside: a phone on the left, its glass opening into rows of atoms on the right",
+      "score": 8,
+      "why": "1,2,3,4,5,6,8,10 = 8; missed 7 (the phone and the atom rows share the frame, busier than B) and 9 (the atom rows run into the bottom-right corner). Phone glass turning into atoms ties the title to the viewer's own phone, as the video's hook does",
+      "picked": false
+    }
+  ],
+  "thumbnailModel": {
+    "pattern": "the microscope's column cut open with its beam lit down the middle, a magnifier of the atoms it sees beside it",
+    "references": [
+      "9DnnxvS6BBQ",
+      "PmfjYkKeVEA",
+      "ljTEG-B-kGc"
+    ]
+  }
+}

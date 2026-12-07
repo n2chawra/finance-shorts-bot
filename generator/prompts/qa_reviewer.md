@@ -7,6 +7,12 @@ way a viewer on a phone would. You did not make it.
 
 - `channels/<channel>/videos/<id>/preview.png`: a contact sheet of stills, one every few seconds, each labelled with
   its time. Open it and study every frame.
+- `channels/<channel>/videos/<id>/motion.png` (owner, 2026-12-04): one row per beat, its line on the left and the
+  picture at 10%, 50% and 90% of the beat. Read each row left to right: the thing the line is about must change
+  across the row (it lands, acts on its word, moves on), and the line's event must be drawn as the event itself
+  (continents that join, a sea that narrows and closes, land that tears apart and floods), never stood in for by
+  a glow, a recolour, a label, a circle or a stamp. A beat whose line's event is only stood in for is **big**;
+  a small thing that pops in and then sits still in all three frames is **small** (note it for the director).
 - `channels/<channel>/videos/<id>/render.json`: length, style, `layout_problems` and `liveliness` found by code, audio
   levels, and `voice` (each beat's line, start and length).
 - `channels/<channel>/videos/<id>/thumbnail.png`: the thumbnail (a long video's is its own card; a Short's is a frame).
@@ -125,10 +131,18 @@ D. **Not directed** (owner, 2026-11-13: every new video is directed shots, `gene
     fixes it).
 12. **Characters:** a limb bent the wrong way, a character cut off where it shouldn't be, two
     characters overlapping. These are `[scene]` unless another actor position in the script fixes it.
+    The person a line is about drawn under a fifth of the frame's height (a speck on a wide map; owner,
+    2026-11-30, director.md rule 11), or a bird drawn as a single stroke, a plant as a ball or a storm as
+    grey balls instead of the kit's `nature.tsx` pieces (owner, same day), is `[script]`.
 13. **Real photos** (`photo:<name>`, owner 2026-11-11): the photo shows the person or company the
     line names at that moment, big enough to recognise, cut out cleanly (no rectangle, no leftover
     background, no face cut through), with a white sticker edge. A wrong person or a bad cut-out
     is `[script]` (re-cut with `python -m generator.images cut <name> --face ...`).
+14. **Faces and the opening** (owner, 2026-11-29, on v-20261129-22: "the face animation is very bad ...
+    till 20 seconds"): a person's head drawn as an egg, a ball with a cone nose or without eyes, nose and
+    mouth (on the 3D kit it is `Bust3D`); square particles; or, in the stills of the first 20 seconds, a
+    named thing seen edge-on, from behind or as a blank slab, or a close-up where you can't tell what the
+    part belongs to. Tag it `[script]` (director.md rule 14).
 
 Confetti passing in front of text for a moment is acceptable. Judge the frames you can see; do
 not guess about frames you cannot.

@@ -1,13 +1,211 @@
 {
-  "generatedAt": "2026-11-29T04:56:01.876563+00:00",
-  "cycle": null,
-  "running": null,
+  "generatedAt": "2026-12-07T03:59:25.887149+00:00",
+  "cycle": 2,
+  "running": "dd-wide-to-medium",
   "thresholds": {
     "keepPoints": 5,
     "revertPoints": -5,
     "confidence": 0.8
   },
-  "channelStayed14d": 0.523,
-  "cycleVideos": {},
-  "experiment": null
+  "channelStayed14d": 0.532,
+  "cycleVideos": {
+    "dd-stakes-first-hook": [
+      {
+        "id": "v-20261203-42",
+        "title": "Boston's Big Dig: The Tunnel Ceiling Held Up by Glue",
+        "side": "off",
+        "publishAt": "2026-12-04T00:07:00.000Z",
+        "counted": false,
+        "value": 0.451,
+        "views": 244
+      },
+      {
+        "id": "v-20261203-41",
+        "title": "Dreamworld's Gentle River Ride: Why Did It Kill?",
+        "side": "on",
+        "publishAt": "2026-12-03T17:25:00.000Z",
+        "counted": true,
+        "value": 0.524,
+        "views": 131
+      },
+      {
+        "id": "v-20261202-43",
+        "title": "Edenville Dam Didn't Overflow. It Turned to Liquid.",
+        "side": "off",
+        "publishAt": "2026-12-03T00:07:00.000Z",
+        "counted": true,
+        "value": 0.453,
+        "views": 634
+      },
+      {
+        "id": "v-20261202-41",
+        "title": "El Faro: The Cargo Ship That Sailed Into a Hurricane",
+        "side": "off",
+        "publishAt": "2026-12-02T17:40:00.000Z",
+        "counted": true,
+        "value": 0.395,
+        "views": 78
+      },
+      {
+        "id": "v-20261201-42",
+        "title": "Grayrigg: The Points Nothing Was Holding",
+        "side": "on",
+        "publishAt": "2026-12-02T00:07:00.000Z",
+        "counted": true,
+        "value": 0.58,
+        "views": 424
+      },
+      {
+        "id": "v-20261201-41",
+        "title": "Air Midwest's Load Sheet Said the Plane Was Fine",
+        "side": "off",
+        "publishAt": "2026-12-01T17:25:00.000Z",
+        "counted": true,
+        "value": 0.521,
+        "views": 212
+      },
+      {
+        "id": "v-20261130-42",
+        "title": "The Schoharie Creek Bridge Was Standing on Nothing",
+        "side": "on",
+        "publishAt": "2026-12-01T00:07:00.000Z",
+        "counted": true,
+        "value": 0.563,
+        "views": 1346
+      },
+      {
+        "id": "v-20261129-43",
+        "title": "The Herald of Free Enterprise Left Port With Its Doors Open",
+        "side": "off",
+        "publishAt": "2026-11-30T17:25:00.000Z",
+        "counted": true,
+        "value": 0.538,
+        "views": 118
+      }
+    ],
+    "dd-wide-to-medium": [
+      {
+        "id": "v-20261206-41",
+        "title": "Aloha Airlines: How Did a Boeing Jet Lose Its Roof?",
+        "side": "on",
+        "publishAt": "2026-12-07T00:07:00.000Z",
+        "counted": false,
+        "value": null,
+        "views": 0
+      },
+      {
+        "id": "v-20261205-42",
+        "title": "How Could One Window Sink the Biggest Rig of Its Kind?",
+        "side": "off",
+        "publishAt": "2026-12-06T00:07:00.000Z",
+        "counted": false,
+        "value": null,
+        "views": 1069
+      },
+      {
+        "id": "v-20261205-41",
+        "title": "How Did Lake Superior Get Into the Edmund Fitzgerald?",
+        "side": "on",
+        "publishAt": "2026-12-05T17:25:00.000Z",
+        "counted": false,
+        "value": null,
+        "views": 80
+      },
+      {
+        "id": "v-20261204-42",
+        "title": "How Could Sugar Blow Up Imperial Sugar's Refinery?",
+        "side": "off",
+        "publishAt": "2026-12-05T00:07:00.000Z",
+        "counted": false,
+        "value": 0.245,
+        "views": 219
+      },
+      {
+        "id": "v-20261204-41",
+        "title": "Atlantic Southeast: The Blade That Hit Nothing, Yet Downed It",
+        "side": "on",
+        "publishAt": "2026-12-04T17:25:00.000Z",
+        "counted": false,
+        "value": 0.159,
+        "views": 1184
+      }
+    ]
+  },
+  "experiment": {
+    "id": "dd-wide-to-medium",
+    "kind": "look",
+    "area": "camera",
+    "description": "Disaster Desk Shorts: wide shots cut to a medium shot on the failing part within 1.5 s, against held wide shots (judged on held after the hook)",
+    "on": "Look (weekly loop, cycle 2, dd-wide-to-medium, on): the reconstruction's wide or establishing shots last under 1.5 s and hand over to a medium shot on the part that fails (the valve, the wing, the bolt, the gauge) with that part and a figure or the story's live instrument in frame; never hold a wide view with no figure in it. The far wide after the failure stays, under 1.5 s. Give each beat's `params.camera` its wide step and the medium step within 1.5 s of it. Everything else as the recipe says.",
+    "off": "Look (weekly loop, cycle 2, dd-wide-to-medium, off): the champion: wide establishing shots are held as long as the line needs them, as the recipe directs (including the far wide after the failure); shot sizes as usual.",
+    "startedAt": "2026-12-03",
+    "metric": "stayed",
+    "minPerArm": 8,
+    "maxDays": 7,
+    "extended": false,
+    "published": {
+      "on": 3,
+      "off": 2
+    },
+    "counted": {
+      "on": 1,
+      "off": 0
+    },
+    "value": {
+      "on": 0.526,
+      "off": null
+    },
+    "points": null,
+    "pOnBetter": 0.5,
+    "days": 4,
+    "verdict": "wait",
+    "why": "0 of 8 Shorts a side have two days of data; day 4 of 7",
+    "videos": [
+      {
+        "id": "v-20261206-41",
+        "title": "Aloha Airlines: How Did a Boeing Jet Lose Its Roof?",
+        "side": "on",
+        "publishAt": "2026-12-07T00:07:00.000Z",
+        "counted": false,
+        "value": null,
+        "views": 0
+      },
+      {
+        "id": "v-20261205-42",
+        "title": "How Could One Window Sink the Biggest Rig of Its Kind?",
+        "side": "off",
+        "publishAt": "2026-12-06T00:07:00.000Z",
+        "counted": false,
+        "value": null,
+        "views": 1069
+      },
+      {
+        "id": "v-20261205-41",
+        "title": "How Did Lake Superior Get Into the Edmund Fitzgerald?",
+        "side": "on",
+        "publishAt": "2026-12-05T17:25:00.000Z",
+        "counted": false,
+        "value": null,
+        "views": 80
+      },
+      {
+        "id": "v-20261204-42",
+        "title": "How Could Sugar Blow Up Imperial Sugar's Refinery?",
+        "side": "off",
+        "publishAt": "2026-12-05T00:07:00.000Z",
+        "counted": false,
+        "value": 0.365,
+        "views": 219
+      },
+      {
+        "id": "v-20261204-41",
+        "title": "Atlantic Southeast: The Blade That Hit Nothing, Yet Downed It",
+        "side": "on",
+        "publishAt": "2026-12-04T17:25:00.000Z",
+        "counted": false,
+        "value": 0.526,
+        "views": 1184
+      }
+    ]
+  }
 }

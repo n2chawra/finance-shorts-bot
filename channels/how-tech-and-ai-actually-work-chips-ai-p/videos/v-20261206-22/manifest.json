@@ -1,0 +1,418 @@
+{
+  "id": "v-20261206-22",
+  "createdAt": "2026-12-06T19:13:36.306632+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "How a rotary engine makes power with no pistons: one face of Mazda's spinning triangle followed round its housing, and the four-rotor 787B that won Le Mans",
+    "category": "engines",
+    "reach": "global",
+    "feed_id": "2026-12-06-787b-rotary-le-mans",
+    "facets": {
+      "visible": "motion",
+      "users": "few",
+      "scale": "vehicle",
+      "odd": true,
+      "era": "past",
+      "anglo": false
+    },
+    "oddity": "An engine whose only moving part you see is a spinning triangle"
+  },
+  "title": "How Does Mazda's Rotary Engine Run With No Pistons?",
+  "description": "No pistons, just a spinning triangle. So where does Mazda's rotary get its power?\nThe housing cut open in 3D: one face of the rotor followed through intake, squeeze, spark and exhaust, then the four-rotor Mazda race car that won Le Mans.\nSources: Mazda.\nAnimations are simplified illustrations, not exact to scale.",
+  "hashtags": [
+    "#Shorts",
+    "#Mazda",
+    "#RotaryEngine",
+    "#HowItWorks",
+    "#LeMans"
+  ],
+  "hookStyle": "myth",
+  "cta": "Pistons or a spinning triangle: which would you race?",
+  "seed": 61877,
+  "style": {
+    "palette": "ocean",
+    "genre": "datahall",
+    "key": "D",
+    "bpm": 62,
+    "look": {
+      "stage": "space",
+      "header": "sticky",
+      "holder": "box",
+      "entrance": "draw"
+    },
+    "voice": "am_michael",
+    "arms": {
+      "length": "45-60",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "28"
+    }
+  },
+  "voice": {
+    "name": "am_michael",
+    "base_speed": 1.0,
+    "cast": {
+      "narrator": "am_michael",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "This Mazda race engine has no pistons.",
+        "start": 0.4,
+        "seconds": 3.36,
+        "window": 3.97,
+        "fill": 0.846
+      },
+      {
+        "scene": "promise",
+        "text": "Just a spinning triangle: a rotor, rounded on every side, turning inside an oval housing.",
+        "start": 4.27,
+        "seconds": 6.53,
+        "window": 7.13,
+        "fill": 0.916
+      },
+      {
+        "scene": "intake",
+        "text": "Follow one face. Sweeping past the inlet, its gap grows and draws in air and fuel.",
+        "start": 11.4,
+        "seconds": 6.07,
+        "window": 6.53,
+        "fill": 0.93
+      },
+      {
+        "scene": "squeeze",
+        "text": "Turning on, the gap shrinks, squeezing that mix up against the wall.",
+        "start": 17.93,
+        "seconds": 4.34,
+        "window": 4.77,
+        "fill": 0.91
+      },
+      {
+        "scene": "fire",
+        "text": "The spark plugs fire, and the blast shoves the rotor round. That push is the power.",
+        "start": 22.7,
+        "seconds": 5.39,
+        "window": 5.87,
+        "fill": 0.918
+      },
+      {
+        "scene": "exhaust",
+        "text": "Then it opens onto the exhaust, and the face sweeps the burnt gas out.",
+        "start": 28.57,
+        "seconds": 4.38,
+        "window": 4.8,
+        "fill": 0.912
+      },
+      {
+        "scene": "turn",
+        "text": "And the clever part? The other two faces do the same, right now, each a stroke apart.",
+        "start": 33.37,
+        "seconds": 5.65,
+        "window": 6.1,
+        "fill": 0.926
+      },
+      {
+        "scene": "history",
+        "text": "Mazda stacked four of these in its race car, and in 1991 it won Le Mans after 362 laps.",
+        "start": 39.47,
+        "seconds": 8.11,
+        "window": 8.63,
+        "fill": 0.94
+      },
+      {
+        "scene": "payoff",
+        "text": "At 9,000 revs a minute, its four rotors fire 600 times every second.",
+        "start": 48.1,
+        "seconds": 5.6,
+        "window": 6.03,
+        "fill": 0.929
+      },
+      {
+        "scene": "loop",
+        "text": "Pistons or a spinning triangle: which would you race?",
+        "start": 54.13,
+        "seconds": 3.5,
+        "window": 4.0,
+        "fill": 0.875
+      }
+    ]
+  },
+  "durationSec": 58,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.1,
+    "lufs": -14.3,
+    "music_under_voice_db": 26.8,
+    "sfx_under_voice_db": 13.5
+  },
+  "experiments": {
+    "tech-title-how-it-works": "off"
+  },
+  "heard": {
+    "hookVoice": "am_michael",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "12 figures computed from inputs; 12 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-review after the hook split: hook 'This Mazda race engine has no pistons.' and promise 'Just a spinning triangle: a rotor, rounded on every side, turning inside an oval housing.' are accurate (a Wankel rotor has three convex faces and turns inside an epitrochoid housing); every other line, figure and fact is unchanged and still confirmed on Mazda's R26B and 787B pages; description ends with the disclaimer."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 2: the history beat now drops the rotor stack into the car and shows it crossing a chequered finish line under a waving flag; the 1991 figure sits clear of the source line; MAZDA is painted on the car at 0 s, 40 s, 45 s and 55 s; the 600 tag is clear of the 9,000 dial. Mechanism beats unchanged and strong.",
+        "[minor] 0:40-0:44 the rotor stack is seen nearly face-on, so it reads as one rotor rather than four; turn it more side-on (like the payoff's stack) so 'four' shows",
+        "[minor] 0:47 the 362 laps figure on the tower isn't in any still (the caption carries it); check it lands on the tower in the full render",
+        "[minor] 0:04-0:11 line 2 names two parts (rotor, then housing at about 10.4 s); lesson 1 asks for one before 10 s",
+        "[minor] promise beat holds one shot size for 6.2 s (craft note)",
+        "[minor] 0:23-0:28 fire beat: the blast reads as the chamber turning orange and growing, with no visible flash; the spark is a small white dot",
+        "[minor] 0:53 payoff: the rev dial is still clipped at the top edge in the close shot",
+        "fingerprint: 4dd75e76e76dc9be.c7ef6b2cccf5b380"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:06:55.577880+00:00",
+      "finishedAt": "2026-12-06T18:06:55.577880+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-06T18:10:20.050330+00:00",
+      "finishedAt": "2026-12-06T18:10:20.050330+00:00",
+      "notes": [
+        "beat 'history'.params.place[0] contains a typed number; use a placeholder: 'the Le Mans pit straight at dawn, the green and orange 787B in front of a timing tower'",
+        "note: beat 'turn' opens like a line in one of the last scripts (\"so where's the\"): new words"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-06T18:10:28.251212+00:00",
+      "finishedAt": "2026-12-06T18:10:28.251212+00:00",
+      "notes": [
+        "beat 'turn'.events.trick: no word 'trick' in this beat's spoken line"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-06T18:10:33.240808+00:00",
+      "finishedAt": "2026-12-06T18:10:33.240808+00:00",
+      "notes": [
+        "description mentions '787B', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}, {fact6}…) or drop it"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:10:38.248940+00:00",
+      "finishedAt": "2026-12-06T18:10:38.248940+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:10:39.634966+00:00",
+      "finishedAt": "2026-12-06T18:10:39.634966+00:00",
+      "notes": [
+        "12 figures computed from inputs; 12 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:11:42.740515+00:00",
+      "finishedAt": "2026-12-06T18:11:42.740515+00:00",
+      "notes": [
+        "All 6 facts confirmed on Mazda's own pages: R26B page shows 4-rotor engine, 654cc x 4 rotors, 700 PS@9,000rpm, three-plug system; 787B page shows 1991 win, car 55, 362 laps. Payoff 600 fires/s checks: rotor turns at 1/3 shaft speed so one power stroke per rotor per shaft turn, 9,000/60 x 4 = 600 (Wikipedia Wankel, Haynes, Autocar). Verify items met: no hp/bhp, no only-rotary-entered claim, cycle drawn correctly. Description ends with the disclaimer. Note: 'four' is spoken as a word in history and payoff (fact1 value), consistent with the fact."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:14:20.664321+00:00",
+      "finishedAt": "2026-12-06T18:14:20.664321+00:00",
+      "notes": [
+        "12 figures computed from inputs; 12 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:15:38.594289+00:00",
+      "finishedAt": "2026-12-06T18:15:38.594289+00:00",
+      "notes": [
+        "Re-review after the hook split: hook 'This Mazda race engine has no pistons.' and promise 'Just a spinning triangle: a rotor, rounded on every side, turning inside an oval housing.' are accurate (a Wankel rotor has three convex faces and turns inside an epitrochoid housing); every other line, figure and fact is unchanged and still confirmed on Mazda's R26B and 787B pages; description ends with the disclaimer."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-06T18:15:31.692484+00:00",
+      "finishedAt": "2026-12-06T18:20:01.012241+00:00",
+      "notes": [
+        "fingerprint: d7d352c613d85c52.8484011745fbb932",
+        "4 of 13 stills are mostly empty background (at 0 s, 40 s, 45 s, 58 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: beat 'promise' holds one shot size for 6.2 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the first figure appears at 39.2 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-06T18:21:28.601919+00:00",
+      "finishedAt": "2026-12-06T18:25:58.290203+00:00",
+      "notes": [
+        "fingerprint: d7d352c613d85c52.e4bb71e912f9545f",
+        "4 of 13 stills are mostly empty background (at 0 s, 40 s, 55 s, 58 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: beat 'promise' holds one shot size for 6.2 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the first figure appears at 39.2 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-06T18:27:34.343404+00:00",
+      "finishedAt": "2026-12-06T18:32:03.203051+00:00",
+      "notes": [
+        "fingerprint: d7d352c613d85c52.4c6bdfe5a1881549",
+        "2 of 13 stills are mostly empty background (at 40 s, 55 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: beat 'promise' holds one shot size for 6.2 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the first figure appears at 39.2 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:33:29.720814+00:00",
+      "finishedAt": "2026-12-06T18:37:50.539329+00:00",
+      "notes": [
+        "fingerprint: d7d352c613d85c52.2aa60e8d87fad4f3",
+        "58 s, ocean/datahall (preview only)",
+        "note: beat 'promise' holds one shot size for 6.2 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the first figure appears at 39.2 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-06T18:38:57.289126+00:00",
+      "finishedAt": "2026-12-06T18:38:57.289126+00:00",
+      "notes": [
+        "[script] 0:40-0:48 history beat (LeMans.tsx): the line's events are not drawn. 'stacked four of these in its race car' shows one small rotor unit cut off at the top-left edge, half under the source line, over a car cropped to its middle (40 s still); 'won Le Mans' is only a tower lighting and a 'Le Mans winner' label (45 s), with the car cut to one rear wheel. Frame the four rotors sliding into a stack and dropping into the bay large and in frame, and show the win as an event (the car crossing the line under the chequered flag or the tower's top position), not a label",
+        "[script] 0:44-0:48 overlap: the 'Data: Mazda · Jun 1991' source line sits on top of the tower's '1991 / Le Mans winner' figure, so the year is unreadable (45 s still, motion row 8 at 90%). Move the year label or the camera so the figure clears the source line",
+        "[script] lesson 10 repeated: Mazda is named in the first line and the history beat, but its real mark appears nowhere (the car at 0 s, 40 s and 55 s carries no Mazda logo or wordmark). Put Mazda's mark on the car (a freely licensed logo via generator.images, or the name on its livery)",
+        "[minor] 0:04-0:11 line 2 names two parts (rotor, then housing at about 10.4 s); lesson 1 asks for one before 10 s",
+        "[minor] promise beat holds one shot size for 6.2 s (craft note)",
+        "[minor] 0:23-0:28 fire beat: the blast reads as the chamber turning orange and growing, with no visible flash or flame; the spark is a small white dot",
+        "[minor] 0:52-0:54 payoff: the 9,000 tacho is cut at the top-left edge and crowds the 600 tag"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:41:08.603887+00:00",
+      "finishedAt": "2026-12-06T18:45:40.534090+00:00",
+      "notes": [
+        "fingerprint: 4dd75e76e76dc9be.ac65aae889503e29",
+        "58 s, ocean/datahall (preview only)",
+        "note: beat 'promise' holds one shot size for 6.2 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the first figure appears at 39.2 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:45:49.556865+00:00",
+      "finishedAt": "2026-12-06T18:50:10.162907+00:00",
+      "notes": [
+        "fingerprint: 4dd75e76e76dc9be.c7ef6b2cccf5b380",
+        "58 s, ocean/datahall (preview only)",
+        "note: beat 'promise' holds one shot size for 6.2 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the first figure appears at 39.2 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:50:36.867313+00:00",
+      "finishedAt": "2026-12-06T18:50:36.867313+00:00",
+      "notes": [
+        "Round 2: the history beat now drops the rotor stack into the car and shows it crossing a chequered finish line under a waving flag; the 1991 figure sits clear of the source line; MAZDA is painted on the car at 0 s, 40 s, 45 s and 55 s; the 600 tag is clear of the 9,000 dial. Mechanism beats unchanged and strong.",
+        "[minor] 0:40-0:44 the rotor stack is seen nearly face-on, so it reads as one rotor rather than four; turn it more side-on (like the payoff's stack) so 'four' shows",
+        "[minor] 0:47 the 362 laps figure on the tower isn't in any still (the caption carries it); check it lands on the tower in the full render",
+        "[minor] 0:04-0:11 line 2 names two parts (rotor, then housing at about 10.4 s); lesson 1 asks for one before 10 s",
+        "[minor] promise beat holds one shot size for 6.2 s (craft note)",
+        "[minor] 0:23-0:28 fire beat: the blast reads as the chamber turning orange and growing, with no visible flash; the spark is a small white dot",
+        "[minor] 0:53 payoff: the rev dial is still clipped at the top edge in the close shot",
+        "fingerprint: 4dd75e76e76dc9be.c7ef6b2cccf5b380"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-06T18:50:46.126746+00:00",
+      "finishedAt": "2026-12-06T19:13:30.338814+00:00",
+      "notes": [
+        "58 s, ocean/datahall, peak -1.0 dB, mean -16.1 dB",
+        "note: beat 'promise' holds one shot size for 6.2 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the first figure appears at 39.2 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-06T19:13:36.306988+00:00",
+      "finishedAt": "2026-12-06T19:13:36.306988+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261206-22",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261206-22"
+  }
+}

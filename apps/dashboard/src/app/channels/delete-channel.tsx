@@ -9,6 +9,7 @@ import { z } from "zod";
 import { useToast } from "@/components/toast";
 import { Tip, buttonClass, fieldClass } from "@/components/ui";
 import { type Channel, DEFAULT_CHANNEL, confirmsDelete } from "@/lib/channels";
+import { fmtNum } from "@/lib/format";
 
 /** POST /api/channels/[id]/delete's answer: the database part is done; the workflow may not have started. */
 const DeleteResultSchema = z.object({
@@ -72,6 +73,11 @@ export function DeleteChannel({ c }: { c: Channel }) {
           <AlertDialog.Description asChild>
             <div className="mt-2 space-y-2 text-sm text-ink2">
               <p>This can&apos;t be undone.</p>
+              {/* the counts catch choosing the wrong channel (backlog: delete-channel-counts) */}
+              <p data-testid="delete-counts" className="rounded-md bg-critical-soft px-3 py-2 text-ink">
+                <b className="tabular-nums">{fmtNum(c.counts.published)}</b> published and <b className="tabular-nums">{fmtNum(c.counts.queued)}</b> queued video{c.counts.queued === 1 ? "" : "s"} of {c.name}
+                {c.counts.views7d > 0 && <> ({fmtNum(c.counts.views7d)} views in the last 7 days)</>} leave the dashboard.
+              </p>
               <ul className="list-disc space-y-1 pl-5">
                 <li>All its videos, stats, topics, settings, queue and uploads are removed from the database. Nothing more uploads from the moment you confirm.</li>
                 <li>Its video files in GitHub Releases and its <code className="rounded bg-surface-3 px-1">channels/{c.id}/</code> folder are removed from the repo.</li>

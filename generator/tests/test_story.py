@@ -413,3 +413,22 @@ def test_mechanism_problems_want_the_operation_shown():
     assert mechanism_problems({"beats": [{"id": "q", "scene": "directed", "say": "Why is the sky blue?",
                                           "params": {"moments": [{"at": "sky", "what": "a sky glows"}]}}]}) == []
     assert mechanism_problems({"beats": [{"id": "end", "role": "end", "say": "Subscribe for more.", "params": {}}]}) == []
+
+
+def _dated(story_id: str, pay: str, unit: str = "year") -> dict:
+    return {"story": story_id, "facts": [{"value": 1994, "unit": unit}],
+            "beats": [{"id": "hook", "role": "hook", "say": "Why does a QR code read upside down?"},
+                      {"id": "payoff", "role": "payoff", "say": pay}]}
+
+
+def test_dated_payoff_fails_an_invention_short():
+    from generator import story
+    assert story.dated_payoff_problems(_dated("invention_story", "Denso Wave released it in {fact1}, ten times faster."))
+    assert story.dated_payoff_problems(_dated("machine_works", "And that was {fact1}."))
+
+
+def test_dated_payoff_passes_a_how_payoff_and_history_channels():
+    from generator import story
+    assert not story.dated_payoff_problems(_dated("invention_story", "A third of it can be torn off: {fact1} still reads.", "percent"))
+    assert not story.dated_payoff_problems(_dated("what_if_world", "Rome became the capital only in {fact1}."))
+    assert not story.dated_payoff_problems(_dated("state_formation", "It was born in {fact1}."))

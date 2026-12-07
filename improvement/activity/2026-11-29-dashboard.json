@@ -1,0 +1,20 @@
+{
+  "agent": "dashboard",
+  "day": "2026-11-29",
+  "startedAt": "2026-11-29T17:32:46Z",
+  "finishedAt": "2026-11-29T17:47:27Z",
+  "summary": "Bug hunt on all pages (145 smoke tests pass). Fixed three things: two logo-less channels sharing one colour on All channels, the media route missing new channels' folders, and the Growth chart labels sitting on the 45% line.",
+  "decision": "acted",
+  "why": "Kaise Chalta Hai launched today as a sixth channel; it and India Maps have no brand entry, so they shared the fallback colour and were missing from the media route's channel list.",
+  "findings": [
+    {"title": "Logo-less channels share one chart colour", "detail": "portfolio/page.tsx used each channel's brand accent; both unbranded channels got the same slate."},
+    {"title": "Media route's fallback channel list was hard-coded", "detail": "Left out india-maps and kaise-chalta-hai."}
+  ],
+  "changes": [
+    {"title": "All channels: each logo-less channel gets its own colour", "detail": "channelColors() in lib/channel-brand.ts; smoke test added (8cfbc05).", "branch": "agent/dashboard/2026-11-29"},
+    {"title": "Media route reads channels from config/channels.json", "detail": "Smoke test fetches a thumbnail from every channel folder (0b10bdc).", "branch": "agent/dashboard/2026-11-29"},
+    {"title": "Growth loop chart labels on a surface chip", "detail": "Clear of the dashed 45% line; smoke test added (4c0889c).", "branch": "agent/dashboard/2026-11-29"}
+  ],
+  "nextCheck": "2026-12-06",
+  "links": [{"label": "Report", "url": "improvement/dashboard/2026-11-29.md"}]
+}

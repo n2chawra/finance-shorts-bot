@@ -1,0 +1,672 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 57314,
+ "story": "every_state",
+ "shape": "fill-the-map",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "ocean",
+  "genre": "monsoon",
+  "key": "D",
+  "bpm": 92,
+  "look": {
+   "stage": "studio",
+   "header": "ribbon",
+   "holder": "sign",
+   "entrance": "stamp"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "secret",
+ "cta": "Kaunsa dance aapke state ka hai? Comment",
+ "feed_id": "2026-11-29-classical-dances",
+ "facts": [
+  {
+   "label": "Classical dances recognised by the Sangeet Natak Akademi",
+   "value": 8,
+   "unit": "count",
+   "as_of": "2026-11-29",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Indian_classical_dance",
+   "fixed": true
+  },
+  {
+   "label": "Classical dances from Kerala",
+   "value": 2,
+   "unit": "count",
+   "as_of": "2026-11-29",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Indian_classical_dance",
+   "fixed": true
+  },
+  {
+   "label": "States of India",
+   "value": 28,
+   "unit": "count",
+   "as_of": "2026-11-29",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/States_and_union_territories_of_India",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "turn",
+  "sec": 2.6,
+  "words": "किसके पास *दो* नृत्य?",
+  "figure": "{fact1}",
+  "tag": "Classical dance",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame: India with six dance states lit and a scroll of dance names with two blank lines"
+ },
+ "narrator": "hm_omega",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "तमिलनाडु का भरतनाट्यम, पर ये मैप अधूरा है।",
+   "events": {
+    "tamil": {
+     "word": "तमिलनाडु"
+    },
+    "bharat": {
+     "word": "भरतनाट्यम"
+    },
+    "map": {
+     "word": "मैप"
+    },
+    "adhura": {
+     "word": "अधूरा"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "Tamil Nadu on India's south-east coast, painted, a small temple-style stage standing on it with a dancer in the Bharatanatyam half-sitting pose under a sign 'भरतनाट्यम'; the rest of India pale and unlit",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "map",
+      "size": "wide"
+     },
+     {
+      "at": "adhura",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "tamil",
+      "what": "Tamil Nadu traces and lifts"
+     },
+     {
+      "at": "bharat",
+      "what": "the stage sign 'भरतनाट्यम' swings and the dancer strikes her pose"
+     },
+     {
+      "at": "map",
+      "what": "the camera pulls up to show the pale map of India around Tamil Nadu"
+     },
+     {
+      "at": "adhura",
+      "what": "grey question pins drop onto six unlit states"
+     }
+    ],
+    "things": [
+     "india map",
+     "tamil nadu",
+     "dance stage",
+     "dancer",
+     "stage sign",
+     "question pins"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "adhura"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "akadami",
+   "role": "promise",
+   "transition": "match",
+   "say": "भरतनाट्यम उन {fact1} शास्त्रीय नृत्यों में से एक है, जिन्हें संगीत नाटक अकादमी मानती है। बाकी कहाँ?",
+   "events": {
+    "bharat2": {
+     "word": "भरतनाट्यम"
+    },
+    "nrityon": {
+     "word": "नृत्यों"
+    },
+    "akadami": {
+     "word": "अकादमी"
+    },
+    "maanti": {
+     "word": "मानती"
+    },
+    "shastriya": {
+     "word": "शास्त्रीय"
+    },
+    "baki": {
+     "word": "बाकी"
+    },
+    "sangeet": {
+     "word": "संगीत"
+    }
+   },
+   "params": {
+    "component": "Akadami",
+    "place": "Tamil Nadu close: the dance stage, a round brass seal of the Sangeet Natak Akademi beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "nrityon",
+      "size": "close"
+     },
+     {
+      "at": "maanti",
+      "size": "extreme"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bharat2",
+      "what": "the dancer turns, her pleated fan opening"
+     },
+     {
+      "at": "nrityon",
+      "what": "a badge with the count of dances drops beside the stage"
+     },
+     {
+      "at": "shastriya",
+      "what": "the stage's footlights flash and the badge glows"
+     },
+     {
+      "at": "sangeet",
+      "what": "the brass seal starts rolling in from the right"
+     },
+     {
+      "at": "akadami",
+      "what": "a round brass seal 'संगीत नाटक अकादमी' rolls in"
+     },
+     {
+      "at": "maanti",
+      "what": "the seal stamps a tick onto the stage sign"
+     },
+     {
+      "at": "baki",
+      "what": "a question pin drops onto the badge and the camera leans north"
+     }
+    ],
+    "things": [
+     "dance stage",
+     "dancer",
+     "count badge",
+     "akademi seal",
+     "tick stamp"
+    ],
+    "fig": {
+     "count": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "nrityon"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "north",
+   "role": "build",
+   "transition": "match",
+   "say": "उत्तर प्रदेश से आता है कथक, और ओडिशा से ओडिसी।",
+   "events": {
+    "uttar": {
+     "word": "उत्तर"
+    },
+    "kathak": {
+     "word": "कथक,"
+    },
+    "odisha": {
+     "word": "ओडिशा"
+    },
+    "odissi": {
+     "word": "ओडिसी।"
+    }
+   },
+   "params": {
+    "component": "North",
+    "place": "north and east India: Uttar Pradesh on the Ganga plain, then Odisha on the Bay of Bengal coast",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "uttar",
+      "size": "medium"
+     },
+     {
+      "at": "odisha",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "uttar",
+      "what": "Uttar Pradesh paints in from its middle and traces"
+     },
+     {
+      "at": "kathak",
+      "what": "a stage rises on UP with a spinning Kathak dancer, sign 'कथक'"
+     },
+     {
+      "at": "odisha",
+      "what": "the camera pans south-east, Odisha paints in"
+     },
+     {
+      "at": "odissi",
+      "what": "a stage rises on Odisha, sign 'ओडिसी', the dancer bends in her tribhanga pose"
+     }
+    ],
+    "things": [
+     "uttar pradesh",
+     "odisha",
+     "two dance stages",
+     "kathak dancer spinning",
+     "odissi dancer"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "uttar"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "east",
+   "role": "build",
+   "transition": "match",
+   "say": "पूरब में मणिपुर का मणिपुरी, और असम का सत्रिया।",
+   "events": {
+    "purab": {
+     "word": "पूरब"
+    },
+    "manipur": {
+     "word": "मणिपुर"
+    },
+    "manipuri": {
+     "word": "मणिपुरी,"
+    },
+    "assam": {
+     "word": "असम"
+    },
+    "sattriya": {
+     "word": "सत्रिया।"
+    }
+   },
+   "params": {
+    "component": "East",
+    "place": "the north-east: Manipur's hills by the Myanmar border, Assam along the Brahmaputra",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "manipur",
+      "size": "close"
+     },
+     {
+      "at": "assam",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "purab",
+      "what": "the camera swings east past Bengal to the north-east"
+     },
+     {
+      "at": "manipur",
+      "what": "Manipur paints in and traces"
+     },
+     {
+      "at": "manipuri",
+      "what": "a stage on Manipur, sign 'मणिपुरी', a dancer in a stiff round skirt sways"
+     },
+     {
+      "at": "assam",
+      "what": "Assam paints in along the Brahmaputra"
+     },
+     {
+      "at": "sattriya",
+      "what": "a stage on Assam, sign 'सत्रिया', with a NEW star sticker"
+     }
+    ],
+    "things": [
+     "manipur",
+     "assam",
+     "brahmaputra",
+     "two dance stages",
+     "manipuri dancer",
+     "sattriya dancer",
+     "new star"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "south",
+   "role": "build",
+   "transition": "match",
+   "say": "दक्षिण में आंध्र प्रदेश का कुचिपुड़ी।",
+   "events": {
+    "dakshin": {
+     "word": "दक्षिण"
+    },
+    "andhra": {
+     "word": "आंध्र"
+    },
+    "kuchipudi": {
+     "word": "कुचिपुड़ी।"
+    }
+   },
+   "params": {
+    "component": "South",
+    "place": "the Deccan: Andhra Pradesh on the east coast, Tamil Nadu's stage just below it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "andhra",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "dakshin",
+      "what": "the camera sweeps south down the east coast"
+     },
+     {
+      "at": "andhra",
+      "what": "Andhra Pradesh paints in and traces"
+     },
+     {
+      "at": "kuchipudi",
+      "what": "a stage on Andhra, sign 'कुचिपुड़ी', the dancer balances on a brass plate"
+     }
+    ],
+    "things": [
+     "andhra pradesh",
+     "dance stage",
+     "kuchipudi dancer",
+     "brass plate"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "turn",
+   "role": "turn",
+   "transition": "match",
+   "say": "पर लिस्ट में {fact2} नृत्य अभी बाकी हैं, और दोनों एक ही स्टेट के।",
+   "events": {
+    "list": {
+     "word": "लिस्ट"
+    },
+    "baaki": {
+     "word": "बाकी"
+    },
+    "dono": {
+     "word": "दोनों"
+    },
+    "state": {
+     "word": "स्टेट"
+    }
+   },
+   "params": {
+    "component": "Turn",
+    "place": "all of India from above: six states lit with their stages, a scroll list of the dances hanging over the Arabian Sea",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "list",
+      "size": "wide"
+     },
+     {
+      "at": "state",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "list",
+      "what": "a hanging scroll unrolls over the Arabian Sea with six names ticked"
+     },
+     {
+      "at": "baaki",
+      "what": "two blank lines on the scroll blink with the count"
+     },
+     {
+      "at": "dono",
+      "what": "two empty stage spotlights sweep down the west coast"
+     },
+     {
+      "at": "state",
+      "what": "both spotlights meet on one unlit state in the far south-west"
+     }
+    ],
+    "things": [
+     "india map",
+     "six lit states",
+     "scroll list",
+     "two spotlights"
+    ],
+    "fig": {
+     "left": "{fact2}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "pin-high",
+     "at": "baaki"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "transition": "match",
+   "say": "केरलम! कथकली और मोहिनीअट्टम, {fact3} स्टेट्स में अकेला, जिसके पास दो शास्त्रीय नृत्य हैं।",
+   "events": {
+    "keralam": {
+     "word": "केरलम!"
+    },
+    "kathakali": {
+     "word": "कथकली"
+    },
+    "mohini": {
+     "word": "मोहिनीअट्टम,"
+    },
+    "akela": {
+     "word": "अकेला,"
+    },
+    "nritya": {
+     "word": "नृत्य"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": "Keralam close: the green coast by the Arabian Sea with backwaters, two stages side by side on it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "keralam",
+      "size": "close"
+     },
+     {
+      "at": "akela",
+      "size": "close"
+     },
+     {
+      "at": "nritya",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "keralam",
+      "what": "Keralam paints in, traces gold and lifts, the spotlights on it"
+     },
+     {
+      "at": "kathakali",
+      "what": "the first stage rises: 'कथकली', a dancer with a big green face and a wide skirt"
+     },
+     {
+      "at": "mohini",
+      "what": "the second stage rises beside it: 'मोहिनीअट्टम', a dancer in white and gold sways"
+     },
+     {
+      "at": "akela",
+      "what": "a gold 'अकेला' ribbon with the count of states sweeps across"
+     },
+     {
+      "at": "nritya",
+      "what": "both signs flash, the count badge with the two pops between them"
+     }
+    ],
+    "things": [
+     "keralam",
+     "backwaters",
+     "two dance stages",
+     "kathakali dancer",
+     "mohiniyattam dancer",
+     "ribbon",
+     "count badge"
+    ],
+    "fig": {
+     "states": "{fact3}",
+     "two": "{fact2}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "keralam"
+    },
+    {
+     "kind": "chime",
+     "at": "nritya"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "match",
+   "say": "आपके स्टेट का नृत्य कौन-सा है? शुरुआत फिर तमिलनाडु से।",
+   "events": {
+    "aapke": {
+     "word": "आपके"
+    },
+    "kaunsa": {
+     "word": "कौन-सा"
+    },
+    "shuruat": {
+     "word": "शुरुआत"
+    },
+    "tamil2": {
+     "word": "तमिलनाडु"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "all of India pulled back, seven states lit with their eight stages, then down to Tamil Nadu",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "shuruat",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aapke",
+      "what": "the camera pulls back to all of India, every stage's footlights glowing"
+     },
+     {
+      "at": "kaunsa",
+      "what": "the unlit states pulse with question pins"
+     },
+     {
+      "at": "shuruat",
+      "what": "the other states dim, the camera glides to Tamil Nadu"
+     },
+     {
+      "at": "tamil2",
+      "what": "Tamil Nadu's dancer strikes her opening pose as in the first frame"
+     }
+    ],
+    "things": [
+     "india map",
+     "eight dance stages",
+     "question pins",
+     "tamil nadu"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ]
+}

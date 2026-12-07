@@ -1,0 +1,1127 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 27731,
+ "story": "what_if_world",
+ "shape": "timeline",
+ "currency": "USD",
+ "style": {
+  "palette": "ocean",
+  "genre": "atlas",
+  "key": "C",
+  "bpm": 86,
+  "look": {
+   "stage": "night",
+   "header": "chalk",
+   "holder": "box",
+   "entrance": "pop"
+  }
+ },
+ "arms": {
+  "length": "60-80",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "conflict",
+ "cta": "New York next to Africa or Australia next to Asia: which new neighbour is stranger? Comment",
+ "feed_id": "2026-11-26-what-if-pangaea-came-back",
+ "facts": [
+  {
+   "label": "Millions of years ago Pangaea came together",
+   "value": 335,
+   "unit": "count",
+   "as_of": "2026-11-26",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pangaea"
+  },
+  {
+   "label": "Millions of years ago Pangaea began to break apart",
+   "value": 175,
+   "unit": "count",
+   "as_of": "2026-11-26",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pangaea"
+  },
+  {
+   "label": "Millions of years within which Pangaea Proxima could form",
+   "value": 250,
+   "unit": "count",
+   "as_of": "2026-11-26",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pangaea_Proxima"
+  },
+  {
+   "label": "Millions of years from now the Atlantic is predicted to stop widening",
+   "value": 125,
+   "unit": "count",
+   "as_of": "2026-11-26",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pangaea_Proxima"
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "americas",
+  "sec": 4.5,
+  "words": "New York *hits* Africa",
+  "figure": "{fact3}",
+  "tag": "Pangaea Proxima",
+  "angle": "claim",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "ovyoQMhGsYU",
+    "views": 12000000,
+    "what": "the plan's demand Short: the continents pushed back together on a world map"
+   }
+  ],
+  "pattern": "the continents moved together on the map, the joined shape filling the frame; ours: North America pressed against Africa with the two city pins side by side"
+ },
+ "narrator": "bm_lewis",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "One model: Pangaea returns, and New York hits Africa.",
+   "events": {
+    "model": {
+     "word": "model"
+    },
+    "pangaea": {
+     "word": "Pangaea"
+    },
+    "returns": {
+     "word": "returns"
+    },
+    "york": {
+     "word": "York"
+    },
+    "hits": {
+     "word": "hits"
+    },
+    "africa": {
+     "word": "Africa"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "on the world map: the Atlantic between New York and Africa",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "york",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "model",
+      "what": "a ONE MODEL tag and the million-year counter appear at the top"
+     },
+     {
+      "at": "pangaea",
+      "what": "PANGAEA writes across the map as every continent's coast glows"
+     },
+     {
+      "at": "returns",
+      "what": "arrows on the Americas point east"
+     },
+     {
+      "at": "york",
+      "what": "a pin drops on New York"
+     },
+     {
+      "at": "hits",
+      "what": "North America slides a step east across the Atlantic"
+     },
+     {
+      "at": "africa",
+      "what": "Africa lights up and its name writes on"
+     }
+    ],
+    "things": [
+     "world map",
+     "new york pin",
+     "arrows",
+     "year counter"
+    ]
+   }
+  },
+  {
+   "id": "name",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "Geologists even have a name for it, Pangaea Proxima, so how does New York get there?",
+   "events": {
+    "geologists": {
+     "word": "Geologists"
+    },
+    "name": {
+     "word": "name"
+    },
+    "pangaea": {
+     "word": "Pangaea"
+    },
+    "proxima": {
+     "word": "Proxima"
+    },
+    "york": {
+     "word": "York"
+    },
+    "there": {
+     "word": "there"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Name",
+    "place": "on the map: the Atlantic pushed in, a ghost of the joined continents laid over it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "proxima",
+      "size": "close"
+     },
+     {
+      "at": "there",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "geologists",
+      "what": "the camera pushes in on the Atlantic between New York and Africa"
+     },
+     {
+      "at": "name",
+      "what": "a name plate drops on the ocean"
+     },
+     {
+      "at": "pangaea",
+      "what": "the ghost outline of one joined continent fades in over the map"
+     },
+     {
+      "at": "proxima",
+      "what": "PROXIMA stamps on the name plate"
+     },
+     {
+      "at": "york",
+      "what": "the New York pin pulses"
+     },
+     {
+      "at": "there",
+      "what": "a dashed path draws from New York to Africa's coast with a question mark"
+     }
+    ],
+    "things": [
+     "name plate",
+     "ghost supercontinent",
+     "new york pin",
+     "dashed path"
+    ]
+   }
+  },
+  {
+   "id": "past",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "It has happened before: about {fact1} million years ago, every continent was one, Pangaea.",
+   "events": {
+    "happened": {
+     "word": "happened"
+    },
+    "before": {
+     "word": "before"
+    },
+    "ago": {
+     "word": "ago"
+    },
+    "continent": {
+     "word": "continent"
+    },
+    "pangaea": {
+     "word": "Pangaea"
+    },
+    "about": {
+     "word": "about"
+    },
+    "million": {
+     "word": "million"
+    },
+    "every": {
+     "word": "every"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Past",
+    "place": "on the map: the Atlantic closed, the Americas pressed against Africa and Europe",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "pangaea",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "happened",
+      "what": "the counter spins back into the past"
+     },
+     {
+      "at": "before",
+      "what": "the Americas slide east and the Atlantic closes"
+     },
+     {
+      "at": "about",
+      "what": "the counter's digits blur as it spins"
+     },
+     {
+      "at": "million",
+      "what": "South America swings in against West Africa"
+     },
+     {
+      "at": "ago",
+      "what": "the counter lands on the figure, MILLION YEARS AGO under it"
+     },
+     {
+      "at": "every",
+      "what": "Australia's coast glows on the far side"
+     },
+     {
+      "at": "continent",
+      "what": "every coast of the joined land glows as one"
+     },
+     {
+      "at": "pangaea",
+      "what": "PANGAEA writes across the joined land"
+     }
+    ],
+    "things": [
+     "year counter",
+     "joined continents",
+     "americas",
+     "africa"
+    ],
+    "fig": {
+     "ago": "{fact1}"
+    }
+   }
+  },
+  {
+   "id": "crack",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Then, about {fact2} million years ago, it cracked, and the Atlantic opened like a zipper.",
+   "events": {
+    "then": {
+     "word": "Then"
+    },
+    "ago": {
+     "word": "ago"
+    },
+    "cracked": {
+     "word": "cracked"
+    },
+    "atlantic": {
+     "word": "Atlantic"
+    },
+    "opened": {
+     "word": "opened"
+    },
+    "zipper": {
+     "word": "zipper"
+    },
+    "about": {
+     "word": "about"
+    },
+    "like": {
+     "word": "like"
+    },
+    "million": {
+     "word": "million"
+    },
+    "it": {
+     "word": "it"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Crack",
+    "place": "on the map: a crack running down the joined land where the Atlantic will be",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "cracked",
+      "size": "close"
+     },
+     {
+      "at": "zipper",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "then",
+      "what": "the counter ticks forward"
+     },
+     {
+      "at": "about",
+      "what": "the counter starts ticking"
+     },
+     {
+      "at": "million",
+      "what": "the counter's frame shakes"
+     },
+     {
+      "at": "ago",
+      "what": "the counter lands on the second figure"
+     },
+     {
+      "at": "it",
+      "what": "the joined land trembles"
+     },
+     {
+      "at": "cracked",
+      "what": "a red crack zigzags down between the Americas and Africa"
+     },
+     {
+      "at": "atlantic",
+      "what": "blue water seeps into the crack"
+     },
+     {
+      "at": "opened",
+      "what": "the Americas slide west, the ocean widening"
+     },
+     {
+      "at": "like",
+      "what": "the ocean ripples as it widens"
+     },
+     {
+      "at": "zipper",
+      "what": "a zipper pull runs down the new ocean"
+     }
+    ],
+    "things": [
+     "crack",
+     "zipper pull",
+     "year counter",
+     "americas"
+    ],
+    "fig": {
+     "ago": "{fact2}"
+    }
+   }
+  },
+  {
+   "id": "today",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Today that ocean is still growing, a little wider every year, pushing America and Europe further apart.",
+   "events": {
+    "today": {
+     "word": "Today"
+    },
+    "ocean": {
+     "word": "ocean"
+    },
+    "growing": {
+     "word": "growing"
+    },
+    "america": {
+     "word": "America"
+    },
+    "europe": {
+     "word": "Europe"
+    },
+    "apart": {
+     "word": "apart"
+    },
+    "little": {
+     "word": "little"
+    },
+    "year": {
+     "word": "year"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Today",
+    "place": "on the map: today's Atlantic with the ridge down its middle",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "america",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "today",
+      "what": "the counter flips to TODAY"
+     },
+     {
+      "at": "ocean",
+      "what": "ATLANTIC writes on the ocean"
+     },
+     {
+      "at": "growing",
+      "what": "the ridge down the middle of the Atlantic glows and pulses"
+     },
+     {
+      "at": "little",
+      "what": "the ridge pulses wider"
+     },
+     {
+      "at": "year",
+      "what": "the counter's frame ticks"
+     },
+     {
+      "at": "america",
+      "what": "an arrow pushes North America west"
+     },
+     {
+      "at": "europe",
+      "what": "an arrow pushes Europe east"
+     },
+     {
+      "at": "apart",
+      "what": "the two arrows stretch apart"
+     }
+    ],
+    "things": [
+     "mid-atlantic ridge",
+     "arrows",
+     "year counter",
+     "atlantic"
+    ]
+   }
+  },
+  {
+   "id": "med",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "First, Africa keeps pushing north into Europe, until the whole Mediterranean Sea is squeezed shut.",
+   "events": {
+    "first": {
+     "word": "First"
+    },
+    "africa": {
+     "word": "Africa"
+    },
+    "pushing": {
+     "word": "pushing"
+    },
+    "europe": {
+     "word": "Europe"
+    },
+    "mediterranean": {
+     "word": "Mediterranean"
+    },
+    "squeezed": {
+     "word": "squeezed"
+    },
+    "shut": {
+     "word": "shut"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Med",
+    "place": "on the map: Africa pushing north into Europe across the Mediterranean",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "squeezed",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "first",
+      "what": "the counter starts to run"
+     },
+     {
+      "at": "africa",
+      "what": "Africa glows at its edge"
+     },
+     {
+      "at": "pushing",
+      "what": "it moves north with a shake"
+     },
+     {
+      "at": "europe",
+      "what": "Europe's coast lights up"
+     },
+     {
+      "at": "mediterranean",
+      "what": "MEDITERRANEAN writes on the sea"
+     },
+     {
+      "at": "squeezed",
+      "what": "the sea between them shrinks"
+     },
+     {
+      "at": "shut",
+      "what": "a SHUT stamp lands on the sea"
+     }
+    ],
+    "things": [
+     "africa",
+     "europe",
+     "mediterranean label",
+     "shut stamp"
+    ]
+   }
+  },
+  {
+   "id": "turn",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "But will the Atlantic ever stop? One model says that in {fact4} million years, it stops and starts to close.",
+   "events": {
+    "stop": {
+     "word": "stop"
+    },
+    "model": {
+     "word": "model"
+    },
+    "years": {
+     "word": "years"
+    },
+    "stops": {
+     "word": "stops"
+    },
+    "close": {
+     "word": "close"
+    },
+    "ever": {
+     "word": "ever"
+    },
+    "says": {
+     "word": "says"
+    },
+    "starts": {
+     "word": "starts"
+    },
+    "that": {
+     "word": "that"
+    },
+    "million": {
+     "word": "million"
+    },
+    "one": {
+     "word": "One"
+    },
+    "atlantic": {
+     "word": "Atlantic"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Turn",
+    "place": "on the map: the Atlantic with the counter running into the future",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "stops",
+      "size": "close"
+     },
+     {
+      "at": "close",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "stop",
+      "what": "a red stop sign plants on the ridge"
+     },
+     {
+      "at": "atlantic",
+      "what": "ATLANTIC pulses on the ocean"
+     },
+     {
+      "at": "ever",
+      "what": "the ridge pulses brighter"
+     },
+     {
+      "at": "one",
+      "what": "the stop sign wobbles"
+     },
+     {
+      "at": "model",
+      "what": "a MODEL tag drops beside the counter"
+     },
+     {
+      "at": "says",
+      "what": "the counter starts to run forward"
+     },
+     {
+      "at": "that",
+      "what": "the camera drifts closer to the ridge"
+     },
+     {
+      "at": "million",
+      "what": "the counter's frame pulses"
+     },
+     {
+      "at": "years",
+      "what": "the counter runs forward to the figure"
+     },
+     {
+      "at": "starts",
+      "what": "the two arrows swing round"
+     },
+     {
+      "at": "stops",
+      "what": "the arrows freeze and the ridge goes dark"
+     },
+     {
+      "at": "close",
+      "what": "the arrows flip and point toward each other"
+     }
+    ],
+    "things": [
+     "stop sign",
+     "year counter",
+     "arrows",
+     "atlantic ridge"
+    ],
+    "fig": {
+     "ahead": "{fact4}"
+    }
+   }
+  },
+  {
+   "id": "americas",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "Then the Americas slide back east, closing the ocean, until New York presses against the coast of Africa.",
+   "events": {
+    "then": {
+     "word": "Then"
+    },
+    "americas": {
+     "word": "Americas"
+    },
+    "slide": {
+     "word": "slide"
+    },
+    "east": {
+     "word": "east"
+    },
+    "closing": {
+     "word": "closing"
+    },
+    "york": {
+     "word": "York"
+    },
+    "presses": {
+     "word": "presses"
+    },
+    "africa": {
+     "word": "Africa"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Americas",
+    "place": "on the map: North and South America sliding east across the closing Atlantic",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "york",
+      "size": "medium"
+     },
+     {
+      "at": "presses",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "then",
+      "what": "the counter ticks on"
+     },
+     {
+      "at": "americas",
+      "what": "both Americas glow at the edge"
+     },
+     {
+      "at": "slide",
+      "what": "they start sliding east"
+     },
+     {
+      "at": "east",
+      "what": "the Atlantic shrinks behind them"
+     },
+     {
+      "at": "closing",
+      "what": "the ATLANTIC label shrinks with the sea"
+     },
+     {
+      "at": "york",
+      "what": "the New York pin rides with the coast"
+     },
+     {
+      "at": "presses",
+      "what": "the coast bumps into Africa with a jolt"
+     },
+     {
+      "at": "africa",
+      "what": "AFRICA writes on beside the New York pin"
+     }
+    ],
+    "things": [
+     "north america",
+     "south america",
+     "new york pin",
+     "africa"
+    ],
+    "shows": "the two Americas slide east as one plate, the Atlantic shrinks behind them, and the New York pin ends up against Africa's coast"
+   }
+  },
+  {
+   "id": "australia",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "And on the far side of the world, Australia rams north into the islands of Southeast Asia, joining Asia for good.",
+   "events": {
+    "far": {
+     "word": "far"
+    },
+    "side": {
+     "word": "side"
+    },
+    "world": {
+     "word": "world"
+    },
+    "australia": {
+     "word": "Australia"
+    },
+    "rams": {
+     "word": "rams"
+    },
+    "asia": {
+     "word": "Asia"
+    },
+    "islands": {
+     "word": "islands"
+    },
+    "joining": {
+     "word": "joining"
+    },
+    "good": {
+     "word": "good"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Australia",
+    "place": "on the map: the far side of the world, Australia moving north toward Indonesia",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "australia",
+      "size": "medium"
+     },
+     {
+      "at": "rams",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "far",
+      "what": "the camera swings east around the world"
+     },
+     {
+      "at": "side",
+      "what": "Southeast Asia's islands come into view"
+     },
+     {
+      "at": "world",
+      "what": "Indonesia lights up"
+     },
+     {
+      "at": "australia",
+      "what": "Australia glows and starts moving north"
+     },
+     {
+      "at": "rams",
+      "what": "it hits the islands with a jolt and dust"
+     },
+     {
+      "at": "islands",
+      "what": "the islands of Indonesia pulse"
+     },
+     {
+      "at": "joining",
+      "what": "the seam between them glows gold"
+     },
+     {
+      "at": "asia",
+      "what": "ASIA writes on above the new coast"
+     },
+     {
+      "at": "good",
+      "what": "Australia settles with a final bump"
+     }
+    ],
+    "things": [
+     "australia",
+     "indonesia",
+     "dust",
+     "asia label",
+     "australian flag"
+    ]
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "Within {fact3} million years, it's one giant continent, and the last of the Indian Ocean is left in its middle as an inland sea.",
+   "events": {
+    "within": {
+     "word": "Within"
+    },
+    "giant": {
+     "word": "giant"
+    },
+    "continent": {
+     "word": "continent"
+    },
+    "last": {
+     "word": "last"
+    },
+    "indian": {
+     "word": "Indian"
+    },
+    "left": {
+     "word": "left"
+    },
+    "middle": {
+     "word": "middle"
+    },
+    "inland": {
+     "word": "inland"
+    },
+    "years": {
+     "word": "years"
+    },
+    "ocean": {
+     "word": "Ocean"
+    },
+    "sea": {
+     "word": "sea"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Payoff",
+    "place": "on the map: the whole new supercontinent, the Indian Ocean ringed in its middle",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "indian",
+      "size": "medium"
+     },
+     {
+      "at": "left",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "within",
+      "what": "the counter runs to the figure"
+     },
+     {
+      "at": "years",
+      "what": "the counter lands and its frame flashes gold"
+     },
+     {
+      "at": "giant",
+      "what": "every coast of the joined land glows as one"
+     },
+     {
+      "at": "continent",
+      "what": "PANGAEA PROXIMA writes across it"
+     },
+     {
+      "at": "last",
+      "what": "the camera turns to the Indian Ocean"
+     },
+     {
+      "at": "indian",
+      "what": "INDIAN OCEAN writes on the water"
+     },
+     {
+      "at": "ocean",
+      "what": "the water inside ripples"
+     },
+     {
+      "at": "left",
+      "what": "a dashed ring closes round it"
+     },
+     {
+      "at": "middle",
+      "what": "the ring pulses"
+     },
+     {
+      "at": "inland",
+      "what": "an INLAND SEA sign plants on it"
+     },
+     {
+      "at": "sea",
+      "what": "the sign bounces as the ring settles"
+     }
+    ],
+    "things": [
+     "supercontinent",
+     "indian ocean",
+     "dashed ring",
+     "inland sea sign",
+     "year counter"
+    ],
+    "fig": {
+     "ahead": "{fact3}"
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "So in that model, the wide Atlantic on your map, the ocean every plane crosses today, is only a pause.",
+   "events": {
+    "model": {
+     "word": "model"
+    },
+    "wide": {
+     "word": "wide"
+    },
+    "atlantic": {
+     "word": "Atlantic"
+    },
+    "map": {
+     "word": "map"
+    },
+    "plane": {
+     "word": "plane"
+    },
+    "crosses": {
+     "word": "crosses"
+    },
+    "today": {
+     "word": "today"
+    },
+    "pause": {
+     "word": "pause"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Loop",
+    "place": "on the map: today's world again, the Atlantic wide open",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "map",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "model",
+      "what": "the continents start sliding back to today"
+     },
+     {
+      "at": "wide",
+      "what": "the Atlantic opens wide"
+     },
+     {
+      "at": "atlantic",
+      "what": "ATLANTIC writes on"
+     },
+     {
+      "at": "map",
+      "what": "the camera pulls back to the whole map"
+     },
+     {
+      "at": "plane",
+      "what": "a plane appears over the Atlantic"
+     },
+     {
+      "at": "crosses",
+      "what": "the plane flies across toward Europe"
+     },
+     {
+      "at": "today",
+      "what": "the counter flips to TODAY"
+     },
+     {
+      "at": "pause",
+      "what": "arrows on the Americas point east again and the New York pin drops"
+     }
+    ],
+    "things": [
+     "world map",
+     "year counter",
+     "arrows",
+     "new york pin"
+    ]
+   }
+  }
+ ]
+}

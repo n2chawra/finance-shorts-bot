@@ -53,6 +53,8 @@ export function direct(events: Record<string, number>, shots: Shot[], fps = 30):
     return k ? Math.hypot(k.pos[0] - look[0], k.pos[1] - look[1], k.pos[2] - look[2]) : undefined;
   };
   for (const s of shots) {
+    const before = keys.length;
+    const prevKey = last();
     if (s.move === "cuts") {
       s.at.forEach((w, i) => {
         const p = s.poses[Math.min(i, s.poses.length - 1)]!;
@@ -102,9 +104,20 @@ export function direct(events: Record<string, number>, shots: Shot[], fps = 30):
         break;
       }
     }
+    // A crane, orbit or fly that starts somewhere else less than JUMP frames after the last key used to swing
+    // there in a frame or two under heavy motion blur (owner, 2026-12-03, on How Tech Works' elevator Short
+    // v-20261203-21: "some jerk screen moves are still there"): it cuts there on its word instead. A longer gap
+    // keeps its glide, so a published beat with room to travel draws the same.
+    const first = keys[before];
+    if (first && prevKey && !first.cut && first.f - prevKey.f < JUMP && !samePose(prevKey, first.pos, first.look)) {
+      first.cut = true;
+    }
   }
   return keys;
 }
+
+/** Fewer frames than this between two different poses is a jerk, not a move (0.4 s). */
+export const JUMP = 12;
 
 function samePose(k: CamKey | undefined, pos: V3, look: V3): boolean {
   if (!k) return false;

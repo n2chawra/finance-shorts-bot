@@ -3,6 +3,7 @@
  * channel's real October numbers (≈36% engaged views, India / US / Philippines first, phones ≈ 85%),
  * generated deterministically from the sample store's published videos.
  */
+import { istDay } from "./format";
 import { listVideos } from "./store.sample";
 import {
   BREAKDOWNS, sliceLabel,
@@ -11,7 +12,6 @@ import {
 import { averageCurve, fillDays, median, quickVerdict, sumByDay, totalsOf, whatWorks, type Curve } from "./studio-calc";
 
 const DAY_MS = 86_400_000;
-const istDay = (d: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(d);
 const addDays = (day: string, n: number) => new Date(Date.parse(`${day}T00:00:00Z`) + n * DAY_MS).toISOString().slice(0, 10);
 
 function rng(seed: string): () => number {

@@ -7,14 +7,21 @@
  * so the feed now also records how many videos on the same story went up lately, and the planner refuses a crowded
  * one (generator/saturation.py).
  *
+ * Since 2026-12-03 (owner: "it does not mean make videos no one watches… it contradicts demand and supply") a
+ * crowded story is no longer refused: generator/saturation.py turns the counts into a score part that weighs the
+ * copies' views against our own channel's, so a story the copies still win with ranks fine and a dead pile sinks.
+ * `crowded`/`reason` here are only the count, for display.
+ *
  * Pure helpers here; workers/saturation.ts does the searching.
  */
 import { z } from "zod";
 
-/** At least this many same-story videos of the topic's format in the window make it crowded. */
+import { istDay } from "./publishing.ts";
+
+/** At least this many same-story videos of the topic's format in the window count as crowded (display only). */
 export const CROWDED = { days7: 5, days30: 12 } as const;
-/** ...unless their median views reach this: viewers still want the story (Domino's vs Pizza Hut, 21 Shorts, median 26K). */
-export const HOT_MEDIAN = 10_000;
+/** search.list's maxResults: a search that filled it means recent30 is a floor (an evergreen theme), not a count. */
+export const SEARCH_MAX = 50;
 /** A topic checked this recently isn't searched again. */
 export const RECHECK_DAYS = 4;
 /** Searches one run may spend (search.list has its own 100-a-day bucket that the market scan shares). */
@@ -71,16 +78,22 @@ export function sameStory(title: string, story: { terms: string[]; need: number 
   return story.terms.filter((t) => have.has(stem(t))).length >= story.need;
 }
 
-export type Seen = { title: string; publishedAt: string; durationSec: number; views: number };
+/** `subs`: the uploading channel's subscribers (null hidden, undefined not looked up). */
+export type Seen = { title: string; publishedAt: string; durationSec: number; views: number; subs?: number | null };
 export type Verdict = {
   checkedAt: string; format: "short" | "long"; query: string;
   recent7: number; recent30: number; median30: number | null; top30: number | null;
+  /** same-story videos of the last 30 days with views at least their channel's subscribers: small channels pushed
+   * (null when no subscriber count was known) */
+  breakouts30?: number | null;
+  /** the search filled SEARCH_MAX, so recent30 is a floor */
+  capped?: boolean;
   crowded: boolean; reason: string | null;
 };
 
 /** How crowded a story is, from the videos a search returned (only derived counts are kept, never titles or ids). */
 export function judge(videos: Seen[], topic: Named & { format?: string | null },
-  query: string, now: Date): Verdict {
+  query: string, now: Date, searched = 0): Verdict {
   const format = topic.format === "long" ? "long" : "short";
   const story = storyTerms(topic);
   const same = videos.filter((v) => sameStory(v.title, story)
@@ -92,10 +105,12 @@ export function judge(videos: Seen[], topic: Named & { format?: string | null },
   const median30 = views.length ? views[Math.floor(views.length / 2)]! : null;
   const top30 = views.length ? views[views.length - 1]! : null;
   const kind = format === "short" ? "Shorts" : "long videos";
-  const reason = median30 !== null && median30 >= HOT_MEDIAN ? null
-    : recent7 >= CROWDED.days7 ? `${recent7} other ${kind} told this story in the last 7 days`
+  const known = in30.filter((v) => typeof v.subs === "number");
+  const breakouts30 = known.length ? known.filter((v) => v.views >= Math.max(1, v.subs as number)).length : null;
+  const reason = recent7 >= CROWDED.days7 ? `${recent7} other ${kind} told this story in the last 7 days`
     : in30.length >= CROWDED.days30 ? `${in30.length} other ${kind} told this story in the last 30 days` : null;
-  return { checkedAt: now.toISOString(), format, query, recent7, recent30: in30.length, median30, top30, crowded: reason !== null, reason };
+  return { checkedAt: now.toISOString(), format, query, recent7, recent30: in30.length, median30, top30, breakouts30,
+    capped: searched >= SEARCH_MAX, crowded: reason !== null, reason };
 }
 
 export const FeedTopic = z.object({
@@ -112,7 +127,8 @@ export type FeedTopic = z.infer<typeof FeedTopic>;
 
 /** Open topics worth a search now: unused, unexpired, not checked in RECHECK_DAYS; never checked first, newest found first. */
 export function dueTopics(topics: FeedTopic[], used: Set<string>, prev: Record<string, Verdict>, now: Date): FeedTopic[] {
-  const day = now.toISOString().slice(0, 10);
+  // the feed's expires is an IST day (generator/topics.py); the run starts 02:17 IST, still the day before in UTC
+  const day = istDay(now);
   const open = topics.filter((t) => (t.status ?? "new") === "new" && (!t.expires || t.expires >= day) && !used.has(t.id));
   const due = open.filter((t) => !prev[t.id] || prev[t.id]!.query !== queryOf(t) || now.getTime() - Date.parse(prev[t.id]!.checkedAt) >= RECHECK_DAYS * DAY_MS);
   return due.sort((a, b) => (prev[a.id] ? 1 : 0) - (prev[b.id] ? 1 : 0) || String(b.found ?? "").localeCompare(String(a.found ?? "")));
@@ -142,4 +158,10 @@ export function promoTopics(history: unknown, feed: Map<string, FeedTopic>, now:
       search: t?.search ?? null, subject: t?.subject ?? null });
   }
   return out;
+}
+
+/** A failed call that means the rest would fail too: YouTube's 403 (quota used up or sign-in refused). `get` in
+ * workers/saturation.ts throws `Error("403 …")`, whose String() starts with "Error: ", so read the message. */
+export function stopsRun(e: unknown): boolean {
+  return (e instanceof Error ? e.message : String(e)).startsWith("403");
 }

@@ -79,7 +79,11 @@ export const CauseBoard: React.FC<LookProp & { t: number; title: string; causes:
  * and date chips, and the highlighter on the finding (DocumentProp's `hiAt`). */
 export const ReportPage: React.FC<LookProp & Omit<DocumentPropProps, "w" | "h" | "header" | "source" | "surface"> & {
   agency: string; report: string; page: number; date: string; kind?: string;
-}> = ({ look, agency, report, page, date, kind = "Accident report", ...doc }) => {
+  /** false leaves out the page and date chips (their fine print is under a Short's 44 px minimum) */
+  chips?: boolean;
+  /** false leaves out the source credit at the foot of the page (a Short draws its own above the captions) */
+  credit?: boolean;
+}> = ({ look, agency, report, page, date, kind = "Accident report", chips = true, credit = true, ...doc }) => {
   const L = useDisasterLook(look);
   const { width: w, height: h } = useVideoConfig();
   const v = h > w, u = Math.min(w, h) / 1080;
@@ -87,11 +91,13 @@ export const ReportPage: React.FC<LookProp & Omit<DocumentPropProps, "w" | "h" |
   const chip: React.CSSProperties = { fontFamily: L.fonts.mono, fontWeight: 700, fontSize: size, letterSpacing: size * 0.1, color: L.ink, background: L.panel, padding: `${size * 0.3}px ${size * 0.6}px`, borderRadius: 4 * u };
   return (
     <AbsoluteFill>
-      <DocumentProp {...doc} w={w} h={h} surface={L.surface} header={{ form: agency, title: `${kind}: ${report}` }} source={`${agency} · ${fmtDate(date)}`} />
-      <div style={{ position: "absolute", right: (v ? 48 : 56) * u, top: (v ? 210 : 48) * u, display: "flex", gap: size * 0.4 }}>
-        <div style={chip}>{`P. ${page}`}</div>
-        <div style={{ ...chip, color: L.label }}>{fmtDate(date).toUpperCase()}</div>
-      </div>
+      <DocumentProp {...doc} w={w} h={h} surface={L.surface} header={{ form: agency, title: `${kind}: ${report}` }} source={credit ? `${agency} · ${fmtDate(date)}` : undefined} />
+      {chips ? (
+        <div style={{ position: "absolute", right: (v ? 48 : 56) * u, top: (v ? 210 : 48) * u, display: "flex", gap: size * 0.4 }}>
+          <div style={chip}>{`P. ${page}`}</div>
+          <div style={{ ...chip, color: L.label }}>{fmtDate(date).toUpperCase()}</div>
+        </div>
+      ) : null}
     </AbsoluteFill>
   );
 };

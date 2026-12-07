@@ -14,6 +14,7 @@ import { MapSheet } from "./sheets/MapSheet";
 import { IndiaSheet } from "./sheets/IndiaSheet";
 import { IndiaAvatar, IndiaBanner } from "./sheets/IndiaBrand";
 import { FlagSheet } from "./sheets/FlagSheet";
+import { NatureSheet } from "./sheets/NatureSheet";
 import { GeoAvatar, GeoBanner } from "./sheets/GeoBrand";
 import { TechFlatDemos } from "./flat/tech/Demo";
 import { TechAvatar, TechBanner } from "./sheets/TechBrand";
@@ -21,6 +22,7 @@ import { TECH3D_DEMO, Tech3DDemo } from "./three/demo/Tech3DDemo";
 import { TECH3D_DEMO2, Tech3DDemo2 } from "./three/demo/Tech3DDemo2";
 import { DISASTER3D_DEMO, Disaster3DDemo } from "./three/demo/Disaster3DDemo";
 import { OPERATION3D_DEMO, Operation3DDemo } from "./three/demo/Operation3DDemo";
+import { FACE3D_DEMO, Face3DDemo } from "./three/demo/Face3DDemo";
 import { calculateLongThumb3DMetadata, LONG_THUMB3D, LongThumb3D } from "./compositions/LongThumb3D";
 import { Thumb3DDemos } from "./three/demo/Thumb3DDemos";
 import { DocDemos } from "./doc/Demo";
@@ -32,7 +34,10 @@ import { DepthDemos } from "./doc/demos/DepthDemo";
 import { DocCaptionDemo } from "./fx/chunkCaptions.demo";
 import { DocAvatar, DocBanner } from "./sheets/DocBrand";
 import { DisasterAvatar, DisasterBanner } from "./sheets/DisasterBrand";
+import { KchAvatar, KchBanner } from "./sheets/KchBrand";
 import { DisasterKitDemo } from "./disaster/Demo";
+import { HANDPUMP_SAMPLE, HandPumpSample } from "./labs/handpump/HandPumpSample";
+import { BICYCLE_INVENTION, BicycleInvention } from "./labs/bicycle/BicycleInvention";
 
 export const Root: React.FC = () => (
   <>
@@ -53,6 +58,7 @@ export const Root: React.FC = () => (
     <Still id="IndiaAvatar" component={IndiaAvatar} width={800} height={800} />
     <Still id="IndiaBanner" component={IndiaBanner} width={2560} height={1440} />
     <Composition id="FlagSheet" component={FlagSheet} durationInFrames={60} fps={30} width={1080} height={1920} />
+    <Composition id="NatureSheet" component={NatureSheet} durationInFrames={120} fps={30} width={1080} height={1920} />
     <Still id="GeoAvatar" component={GeoAvatar} width={800} height={800} />
     <Still id="GeoBanner" component={GeoBanner} width={2560} height={1440} />
     <TechFlatDemos />
@@ -70,13 +76,19 @@ export const Root: React.FC = () => (
     <Still id="DocBanner" component={DocBanner} width={2560} height={1440} />
     <Still id="DisasterAvatar" component={DisasterAvatar} width={800} height={800} />
     <Still id="DisasterBanner" component={DisasterBanner} width={2560} height={1440} />
+    <Still id="KchAvatar" component={KchAvatar} width={800} height={800} />
+    <Still id="KchBanner" component={KchBanner} width={2560} height={1440} />
     <Still id="TechAvatar" component={TechAvatar} width={800} height={800} />
     <Still id="TechBanner" component={TechBanner} width={2560} height={1440} />
     {/* the 3D kit (src/three, tech channel): one demo Short using every piece */}
     <Composition id="Tech3DDemo" component={Tech3DDemo} {...TECH3D_DEMO} />
     <Composition id="Tech3DDemo2" component={Tech3DDemo2} {...TECH3D_DEMO2} />
+    {/* labs: a realistic daylight 3D sample for a possible Hindi engineering niche (no channel uses it) */}
+    <Composition id="HandPumpSample" component={HandPumpSample} {...HANDPUMP_SAMPLE} />
+    <Composition id="BicycleInvention" component={BicycleInvention} {...BICYCLE_INVENTION} />
     <Composition id="Disaster3DDemo" component={Disaster3DDemo} {...DISASTER3D_DEMO} />
     <Composition id="Operation3DDemo" component={Operation3DDemo} {...OPERATION3D_DEMO} />
+    <Composition id="Face3DDemo" component={Face3DDemo} {...FACE3D_DEMO} />
     <Thumb3DDemos />
     {/* the owner's own explainer: how the channel's motion graphics are made with Claude + Remotion */}
     <Composition id="Promo" component={Promo} fps={30} width={1920} height={1080} durationInFrames={300}

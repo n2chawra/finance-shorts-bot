@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 
 import { Button, Card, ErrorNote, Loading, PageHeader, Toggle, fieldClass } from "@/components/ui";
 import { useToast } from "@/components/toast";
-import { useChannels, usePatchSettings, useSettings } from "@/lib/queries";
+import { useChannelPack, useChannels, usePatchSettings, useSettings } from "@/lib/queries";
 import type { Settings } from "@/lib/schemas";
 
 /** One setting. A row with several controls (`group`) is a group, not a <label>: a label passes a click on
@@ -42,6 +42,9 @@ export default function SettingsPage() {
   const channels = useChannels();
   const channelName = channels.data?.channels.find((c) => c.id === channels.data!.current)?.name;
   const channelHref = channels.data?.current ? `/channels#${channels.data.current}` : "/channels";
+  // a channel whose pack names a disclaimer ships that one (generator/pack.py); the setting below is then unused
+  const pack = useChannelPack(channels.data?.current);
+  const packDisclaimer = pack.data?.disclaimer ?? null;
   const patch = usePatchSettings();
   const toast = useToast();
   const [form, setForm] = useState<Settings | null>(null);
@@ -152,9 +155,15 @@ export default function SettingsPage() {
                   <input type="number" min={15} max={180} required aria-label="Maximum length in seconds" className={fieldClass} value={form.lengthMaxSec} onChange={(e) => set({ lengthMaxSec: int(e.target.value) })} />
                 </span>
               </Row>
-              <Row label="Disclaimer" hint="Shown at the end of every video.">
-                <input type="text" minLength={5} maxLength={120} required className={fieldClass} value={form.disclaimer} onChange={(e) => set({ disclaimer: e.target.value })} />
-              </Row>
+              {packDisclaimer ? (
+                <Row group label="Disclaimer" hint="Added to every video's description, not drawn in the video. It comes from this channel's pack (channel.json), so it is changed there, not here.">
+                  <span data-testid="pack-disclaimer" className="block w-full rounded-md bg-surface-3 px-3 py-2 text-[13px] leading-relaxed text-ink2">{packDisclaimer}</span>
+                </Row>
+              ) : (
+                <Row label="Disclaimer" hint="Added to every video's description, not drawn in the video. Used while this channel's pack names no disclaimer of its own.">
+                  <input type="text" minLength={5} maxLength={120} required className={fieldClass} value={form.disclaimer} onChange={(e) => set({ disclaimer: e.target.value })} />
+                </Row>
+              )}
             </Card>
           </section>
 
@@ -184,7 +193,7 @@ export default function SettingsPage() {
               <Row label="Improver (06:17)" hint="Tests changes on half the new videos, keeps or reverts them by the numbers, manages templates.">
                 <Toggle label="Improver agent on" checked={form.agents.improver} disabled={form.agents.paused} onChange={(improver) => setAgents({ improver })} />
               </Row>
-              <Row label="Dashboard (07:37)" hint="Hunts bugs and makes one small improvement a night.">
+              <Row label="Dashboard (07:37)" hint="Hunts bugs and ships up to five small improvements a night.">
                 <Toggle label="Dashboard agent on" checked={form.agents.dashboard} disabled={form.agents.paused} onChange={(dashboard) => setAgents({ dashboard })} />
               </Row>
               <Row label="Experiments at once" hint="How many A/B tests may run at the same time. Fewer means clearer results; more means faster learning.">

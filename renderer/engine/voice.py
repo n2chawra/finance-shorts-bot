@@ -261,20 +261,21 @@ def words_from_phonemes(text: str, phonemes: list[tuple[str, float, float]], lan
     return [(w, span0 + (span1 - span0)*i/n, span0 + (span1 - span0)*(i + 1)/n) for i, w in enumerate(words)]
 
 
-def speak_timed(text: str, voice: str, speed: float, lang: str = "en-us") -> Timed:
+def speak_timed(text: str, voice: str, speed: float, lang: str = "en-us", soft: bool = False) -> Timed:
     """Synthesize one line with phoneme and word timings (kokoro-onnx >= 0.6 with a model that
     exposes durations; scripts/setup-voice.sh installs it). The model is deterministic, so each
     line is cached by (model, voice, speed, text): rebuilding a timeline after a picture-only
     change re-speaks nothing. `lang` is the channel's language (generator/pack.py), not the voice's: channel
     #1's Indian voice speaks English. The cache key only grows a language for a non-English channel."""
     lang_key = "" if lang == "en-us" else f"|{lang}" + ("|runs2" if lang.split("-")[0] == "hi" else "")   # Hindi: spoken in runs
-    key = hashlib.sha256(f"{MODEL}|{voice}|{speed:.4f}{lang_key}|{text}".encode()).hexdigest()[:24]
+    # `soft` (channel.json voice.softStart): a gentle start instead of the hard 20 ms one; only that channel's key grows
+    key = hashlib.sha256(f"{MODEL}|{voice}|{speed:.4f}{lang_key}{'|soft' if soft else ''}|{text}".encode()).hexdigest()[:24]
     cached = model_dir()/"lines"/f"{key}.npz"
     if cached.is_file():
         z = np.load(cached)
         phon = [(p, float(a), float(e)) for p, a, e in json.loads(str(z["phonemes"]))]
         return Timed(text, voice, speed, z["samples"].astype(np.float64), phon, words_from_phonemes(text, phon, lang))
-    t = _speak_timed(text, voice, speed, lang)
+    t = _speak_timed(text, voice, speed, lang, soft)
     cached.parent.mkdir(parents=True, exist_ok=True)
     tmp = cached.with_suffix(".tmp.npz")
     np.savez(tmp, samples=t.samples.astype(np.float32), phonemes=json.dumps(t.phonemes))
@@ -321,7 +322,10 @@ def _create_timed_hindi(engine, text: str, voice: str, speed: float):
     return np.concatenate(parts), sr, marks
 
 
-def _speak_timed(text: str, voice: str, speed: float, lang: str = "en-us") -> Timed:
+def _speak_timed(text: str, voice: str, speed: float, lang: str = "en-us", soft: bool = False) -> Timed:
+    """`soft`: Kokoro starts speech ~16 ms into a clip with no breath, and the usual trim keeps 20 ms
+    before the first sound, so a line opens on a hard, rushed consonant (measured 2026-11-29). A soft
+    start keeps 140 ms before it with a 25 ms fade-in."""
     engine = _engine()
     if not getattr(engine, "has_timings", False):
         raise RuntimeError("this voice model has no timing output; run: bash scripts/setup-voice.sh")
@@ -331,9 +335,13 @@ def _speak_timed(text: str, voice: str, speed: float, lang: str = "en-us") -> Ti
         samples, sr, timings = engine.create_timed(text, voice=voice, speed=speed, lang=lang)
     x = np.asarray(samples, dtype=np.float64)
     loud = np.flatnonzero(np.abs(x) > 0.01)
-    lead = max(0, loud[0] - int(0.02*sr)) if loud.size else 0
+    lead = max(0, loud[0] - int((0.14 if soft else 0.02)*sr)) if loud.size else 0
     tail = loud[-1] + int(0.05*sr) if loud.size else len(x)
     x = x[lead:tail]
+    if soft and len(x) > int(0.03*sr):
+        k = int(0.025*sr)
+        x = x.copy()
+        x[:k] *= np.linspace(0, 1, k)
     shift = lead/sr
     phon = [(t.phoneme, max(0.0, t.start - shift), max(0.0, t.end - shift)) for t in timings]
     y = resample_poly(x, SR, sr) if sr != SR else x
