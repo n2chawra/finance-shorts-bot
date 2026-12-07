@@ -63,20 +63,20 @@ function sandTex() {
   return canvasTex("nm-sand", 512, 512, (g) => {
     g.fillStyle = "#b89d6e"; g.fillRect(0, 0, 512, 512);
     for (let i = 0; i < 9; i++) {
-      g.globalAlpha = 0.16; g.fillStyle = i % 2 ? "#9c8258" : "#cdb489";
+      g.globalAlpha = 0.38; g.fillStyle = i % 2 ? "#8f7449" : "#dcc597";
       g.beginPath(); g.moveTo(0, i * 57);
       for (let x = 0; x <= 512; x += 16) g.lineTo(x, i * 57 + Math.sin(x * 0.0245 + i) * 7);
       g.lineTo(512, i * 57 + 30); g.lineTo(0, i * 57 + 30); g.fill();
     }
     g.globalAlpha = 1;
-    speck(g, "sd", 512, 512, 9000, ["#8a7149", "#d8c49c", "#6f5a3a", "#e9dcc0"], 0.6, 0.6, 1.8);
-    speck(g, "sp", 512, 512, 160, ["#7d7466", "#a39a8c"], 0.9, 2, 4.5);
+    speck(g, "sd", 512, 512, 9000, ["#7a6140", "#e0cfa8", "#5f4a2e", "#f0e4c8"], 0.75, 0.6, 2.0);
+    speck(g, "sp", 512, 512, 420, ["#6d6456", "#a39a8c", "#4f4a42"], 0.95, 2, 6);
   }, [1, 1]);
 }
 function hardTex() {
   return canvasTex("nm-hard", 512, 512, (g) => {
     g.fillStyle = "#5e5a55"; g.fillRect(0, 0, 512, 512);
-    speck(g, "hd", 512, 512, 5000, ["#4a4642", "#77716a", "#3c3935", "#8c857c"], 0.7, 1, 3.5);
+    speck(g, "hd", 512, 512, 5000, ["#3a3632", "#8a837a", "#2c2925", "#a39b90"], 0.85, 1, 4.5);
     g.strokeStyle = "rgba(25,20,15,0.35)"; g.lineWidth = 2;
     for (let i = 0; i < 30; i++) {
       g.beginPath(); const x = random(`hk${i}`) * 512, y = random(`hl${i}`) * 512;
@@ -104,7 +104,7 @@ export const Rod: React.FC<{ a: V3; b: V3; r: number; mat: THREE.Material }> = (
 // ---- the river ----------------------------------------------------------------------------------------
 
 /** the brown Narmada flowing along -z; `cut` keeps only z <= 0 (the section); `tint` darkens it in a flood */
-export const NarmadaWater: React.FC<{ f: number; cut?: boolean; flow?: number; tint?: string; size?: number }> = ({ f, cut = false, flow = 0.05, tint = "#ffffff", size = 2400 }) => {
+export const NarmadaWater: React.FC<{ f: number; cut?: boolean; flow?: number; tint?: string; size?: number }> = ({ f, cut = false, flow = 0.05, tint = "#eed8b0", size = 2400 }) => {
   const mat = useMemo(() => {
     const t = canvasTex("nm-water", 1024, 1024, (g) => {
       g.fillStyle = "#8a7d5c"; g.fillRect(0, 0, 1024, 1024);
@@ -115,7 +115,7 @@ export const NarmadaWater: React.FC<{ f: number; cut?: boolean; flow?: number; t
       }
       g.globalAlpha = 1;
     }, [14, 14]);
-    return new THREE.MeshStandardMaterial({ map: t, roughness: 0.26, metalness: 0.16, side: THREE.DoubleSide });
+    return new THREE.MeshStandardMaterial({ map: t, color: "#c8a878", roughness: 0.42, metalness: 0.05, side: THREE.DoubleSide });
   }, []);
   mat.color.set(tint);
   mat.map!.offset.set(Math.sin(f * 0.01) * 0.004, (f * flow) / 160);
@@ -180,7 +180,7 @@ export const Well: React.FC<WellProps> = ({ x = 0, top, bottom, cut = false, wat
   const inner = useMemo(() => new THREE.MeshStandardMaterial({ map: concreteMap([4, 6], "#a9a397"), roughness: 0.95, side: THREE.DoubleSide }), []);
   const waterMat = useMemo(() => new THREE.MeshStandardMaterial({ color: "#7a6b48", roughness: 0.25, metalness: 0.1, transparent: true, opacity: 0.72, side: THREE.DoubleSide, depthWrite: false }), []);
   const sandMat = useMemo(() => { const t = sandTex().clone(); t.needsUpdate = true; t.repeat.set(1 / 12, 1 / 12); return new THREE.MeshStandardMaterial({ map: t, roughness: 1, side: THREE.DoubleSide }); }, []);
-  const plugMat = useConcrete("#8f8a82", [2, 2]);
+  const plugMat = useConcrete("#e4e0d6", [2, 2]);
   const glowMat = useMemo(() => new THREE.MeshBasicMaterial({ color: "#ff5a2a", transparent: true, toneMapped: false, depthWrite: false }), []);
   const form = useMemo(() => new THREE.MeshStandardMaterial({ map: paintedIron("#c8552b", "nmform"), roughness: 0.55, metalness: 0.3, side: THREE.DoubleSide }), []);
   const paintTex = useMemo(() => {
@@ -292,13 +292,13 @@ export const Gush: React.FC<{ x?: number; age: number; amt?: number }> = ({ x = 
   return (
     <group position={[x, 0.05, 0]}>
       <mesh rotation-x={-Math.PI / 2} material={foam}><ringGeometry args={[r0 - 1.2 - 2 * k, r0, 64]} /></mesh>
-      {Array.from({ length: 26 }, (_, i) => {
-        const a = (i / 26) * Math.PI * 2 + random(`gs${i}`) * 0.2;
+      {Array.from({ length: 48 }, (_, i) => {
+        const a = (i / 48) * Math.PI * 2 + random(`gs${i}`) * 0.2;
         const v = 0.7 + random(`gv${i}`) * 0.6;
         const t = age / 30;
-        const rr = NM.R + 0.4 + t * 4 * v;
-        const y = Math.max(0, (2.6 * v * t - 2.2 * t * t) * 2.4 * amt);
-        return <mesh key={i} position={[Math.sin(a) * rr, y, Math.cos(a) * rr]} material={mud} scale={0.35 + 0.35 * v}><sphereGeometry args={[1, 10, 8]} /></mesh>;
+        const rr = NM.R + 0.3 + t * 3 * v;
+        const y = Math.max(0, (2.6 * v * t - 2.2 * t * t) * 1.6 * amt);
+        return <mesh key={i} position={[Math.sin(a) * rr, y, Math.cos(a) * rr]} material={mud} scale={0.09 + 0.1 * v}><sphereGeometry args={[1, 8, 6]} /></mesh>;
       })}
     </group>
   );
@@ -377,8 +377,8 @@ export const Section: React.FC<{ f: number; wellX?: number; wellBottom?: number;
 }) => {
   const { R, bed, hard } = NM;
   const W = width;
-  const sandM = useMemo(() => { const t = sandTex().clone(); t.needsUpdate = true; t.repeat.set(1 / 16, 1 / 16); return new THREE.MeshStandardMaterial({ map: t, roughness: 1, side: THREE.DoubleSide }); }, []);
-  const hardM = useMemo(() => { const t = hardTex().clone(); t.needsUpdate = true; t.repeat.set(1 / 20, 1 / 20); return new THREE.MeshStandardMaterial({ map: t, roughness: 1 }); }, []);
+  const sandM = useMemo(() => { const t = sandTex().clone(); t.needsUpdate = true; t.repeat.set(1 / 9, 1 / 9); return new THREE.MeshStandardMaterial({ map: t, roughness: 1, side: THREE.DoubleSide }); }, []);
+  const hardM = useMemo(() => { const t = hardTex().clone(); t.needsUpdate = true; t.repeat.set(1 / 10, 1 / 10); return new THREE.MeshStandardMaterial({ map: t, roughness: 1 }); }, []);
   const bedTop = useMemo(() => new THREE.MeshStandardMaterial({ map: dirtMap([60, 30]), color: "#b49c70", roughness: 1, side: THREE.DoubleSide }), []);
   const waterM = useMemo(() => new THREE.MeshStandardMaterial({ color: "#6f6a4e", roughness: 0.3, transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide }), []);
   const streakM = useMemo(() => new THREE.MeshBasicMaterial({ color: "#efe6cf", transparent: true, depthWrite: false, toneMapped: false }), []);
