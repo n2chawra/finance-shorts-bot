@@ -15,3 +15,5 @@
 2026-12-04 acted: adopted dd-short-long-beat-check (v-20261201-41's long beats change size inside; a craft note now flags a Short beat holding one size over 6 s; 861cc58). waited: dd-wide-to-medium day 1 of 7, dd-long-title-3d 0 of 4 long videos. Re-check 2026-12-07.
 2026-12-05 waited: dd-wide-to-medium 0 of 8 (day 2 of 7) and dd-long-title-3d 0 of 4 because the evaluator says wait. Re-check 2026-12-08.
 2026-12-05 acted: adopted 2026-12-05-fact-check-wrong-feed: a long plan's facts are traced to the long feed first, because Carmont's (L-20261205-41) exact long-feed facts were refused. Re-check 2026-12-12.
+2026-12-06 waited: dd-wide-to-medium has 0 of 8 a side at day 3 of 7 (queue empty); dd-long-title-3d 0 of 4. Re-check 2026-12-08.
+2026-12-07 acted: adopted 2026-12-05-tag-over-board-title (HonestyTag corner topRight), because the tag printed over six case-board titles on L-20261205-41. dd-wide-to-medium waits (1/8 a side, day 4 of 7); dd-long-title-3d 0/4. Re-check 2026-12-10.

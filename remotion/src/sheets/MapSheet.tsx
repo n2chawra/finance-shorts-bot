@@ -2,7 +2,8 @@
  * A test reel for the map component (src/flat/map.tsx), 1080×1920, 6 s: the world map with Chile
  * recoloured, a route from Shanghai to Rotterdam drawing through Suez, Chile lifted onto India for
  * scale, Gambia framed inside Senegal, and (from 6 s) Greenland traced round its border with Greenland and
- * Denmark under their flags, and (from 9 s) the sea flooding the Afar with MapWater. For checking the look in stills; not part of any video.
+ * Denmark under their flags, (from 9 s) the sea flooding the Afar with MapWater, and (from 12 s) the vintage globe turning
+ * in space and slowing to a stop (`kind="globe"`, its `lon0` moved with the frame). For checking the look in stills; not part of any video.
  */
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
@@ -19,7 +20,11 @@ export const MapSheet: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#2d5f86" }}>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
-        {f < 60 ? (
+        {f >= 360 ? (
+          <WorldMap w={W} h={H} kind="globe" look="vintage" political={0.3} lon0={-60 + 40 * (1 - Math.exp(-(f - 360) / 20))} center={[0, 18]}>
+            <MapLabel at={[-40, 10]} text="ATLANTIC" k={k(f, 370, 380)} />
+          </WorldMap>
+        ) : f < 60 ? (
           <WorldMap w={W} h={H} center={[20, 10]} scale={330} colors={{ Chile: { fill: "#e8453c", k: k(f, 10, 30) }, India: { fill: "#ffc43d", k: k(f, 20, 40) } }}>
             <MapLabel at={[-71, -30]} text="Chile" k={k(f, 25, 35)} />
             <MapRoute via={[[121.5, 31.2], [103.8, 1.3], [43.4, 12.6], [32.5, 30], [4.5, 51.9]]} k={k(f, 20, 58)} color="#ffffff"

@@ -33,7 +33,7 @@ describe("zoomProgress", () => {
   });
 });
 
-import { direct } from "../src/three/Director";
+import { direct, PARK_AFTER, wordCamera } from "../src/three/Director";
 
 describe("direct (word-timed camera)", () => {
   const ev = { chip: 30, dive: 60, a: 100, b: 110, c: 120 };
@@ -73,5 +73,26 @@ describe("direct: no jerk into a move that starts elsewhere", () => {
   it("keeps the glide when there is time to travel", () => {
     const orbitStart = keys.find((k) => k.f === 100)!;
     expect(orbitStart.cut).toBeFalsy();
+  });
+});
+
+
+describe("wordCamera (moves on its word, then parks)", () => {
+  const anchors = { box: { look: [0, 0, 0] as [number, number, number], dir: [0, 0, 1] as [number, number, number], d: 10 } };
+  const keys = wordCamera({ gears: 60, turn: 150 }, [{ sec: 0, size: "medium" }, { at: "gears", size: "close" }, { at: "turn", size: "medium", move: "orbit" }], anchors);
+  it("holds still between words", () => {
+    const a = cameraPose(keys, 5), b = cameraPose(keys, 55);
+    expect(a.pos).toEqual(b.pos);
+    const c = cameraPose(keys, 60 + PARK_AFTER + 2), d = cameraPose(keys, 140);
+    expect(c.pos).toEqual(d.pos);
+  });
+  it("arrives at the new size within PARK_AFTER frames of the word", () => {
+    expect(cameraPose(keys, 60 + PARK_AFTER).pos[2]).toBeCloseTo(5);
+    expect(cameraPose(keys, 30).pos[2]).toBeCloseTo(10);
+  });
+  it("an orbit turns a little round the same anchor and parks", () => {
+    const p = cameraPose(keys, 150 + PARK_AFTER + 30).pos;
+    expect(Math.hypot(p[0], p[2])).toBeCloseTo(10);
+    expect(p[0]).not.toBeCloseTo(0);
   });
 });

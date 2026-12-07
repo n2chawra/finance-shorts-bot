@@ -208,3 +208,26 @@ def test_topic_search_reads_the_plan_then_the_feed(tmp_path, monkeypatch):
     assert thumbs.topic_search("L-x", tmp_path) == SEARCH
     (d / "plan.json").write_text(json.dumps({"search": "texas city explosion", "topic": {"feed_id": "t1"}}))
     assert thumbs.topic_search("L-x", tmp_path) == "texas city explosion"
+
+
+def test_a_device_from_the_last_two_long_thumbnails_is_not_used_again(tmp_path) -> None:
+    """Rotate devices: the crack on the last long thumbnail fails the next one; a new picture passes."""
+    import json as _json
+    from renderer import thumbs as T
+    vids = tmp_path / "channels" / "c" / "videos"
+    def ship(vid: str, th: dict, code: str = "") -> None:
+        d = vids / vid
+        d.mkdir(parents=True)
+        (d / "script.json").write_text(_json.dumps({"format": "long", "thumbnail": th, "thumbnail_pick": "a"}))
+        (d / "manifest.json").write_text("{}")
+        src = tmp_path / "remotion" / "src" / "videos" / vid
+        src.mkdir(parents=True)
+        (src / "Thumb.tsx").write_text(code)
+    ship("L-20261201-31", {"layout": "custom", "pattern": "the ruined clog with a black crack down it"})
+    ship("L-20261203-31", {"layout": "custom", "pattern": "the founder's face, dark and quiet"}, "// no crack here\nconst a = 1;")
+    nxt = vids / "L-20261205-31"
+    nxt.mkdir()
+    bad = {"format": "long", "thumbnail": {"layout": "custom", "pattern": "the pan with a crack across it"}}
+    good = {"format": "long", "thumbnail": {"layout": "custom", "pattern": "the store sign alone in an empty car park"}}
+    assert "a drawn crack was on L-20261201-31" in " ".join(T.rotation_problems(bad, nxt, tmp_path))
+    assert T.rotation_problems(good, nxt, tmp_path) == []

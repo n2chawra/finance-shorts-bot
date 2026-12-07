@@ -15,6 +15,7 @@ import { IndiaSheet } from "./sheets/IndiaSheet";
 import { IndiaAvatar, IndiaBanner } from "./sheets/IndiaBrand";
 import { FlagSheet } from "./sheets/FlagSheet";
 import { NatureSheet } from "./sheets/NatureSheet";
+import { WaterSheet } from "./sheets/WaterSheet";
 import { GeoAvatar, GeoBanner } from "./sheets/GeoBrand";
 import { TechFlatDemos } from "./flat/tech/Demo";
 import { TechAvatar, TechBanner } from "./sheets/TechBrand";
@@ -53,12 +54,13 @@ export const Root: React.FC = () => (
     {/* approval sheets */}
     <Still id="CharacterSheet" component={CharacterSheet} width={1920} height={1080} />
     <Composition id="ActingTest" component={ActingTest} durationInFrames={300} fps={30} width={1920} height={1080} />
-    <Composition id="MapSheet" component={MapSheet} durationInFrames={360} fps={30} width={1080} height={1920} />
+    <Composition id="MapSheet" component={MapSheet} durationInFrames={420} fps={30} width={1080} height={1920} />
     <Composition id="IndiaSheet" component={IndiaSheet} durationInFrames={240} fps={30} width={1080} height={1920} />
     <Still id="IndiaAvatar" component={IndiaAvatar} width={800} height={800} />
     <Still id="IndiaBanner" component={IndiaBanner} width={2560} height={1440} />
     <Composition id="FlagSheet" component={FlagSheet} durationInFrames={60} fps={30} width={1080} height={1920} />
     <Composition id="NatureSheet" component={NatureSheet} durationInFrames={120} fps={30} width={1080} height={1920} />
+    <Composition id="WaterSheet" component={WaterSheet} durationInFrames={120} fps={30} width={1080} height={1920} />
     <Still id="GeoAvatar" component={GeoAvatar} width={800} height={800} />
     <Still id="GeoBanner" component={GeoBanner} width={2560} height={1440} />
     <TechFlatDemos />

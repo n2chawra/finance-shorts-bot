@@ -33,6 +33,7 @@ thumb look; the words (StackWords: Anton, stacked left, one *starred* yellow wor
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -245,6 +246,69 @@ def pick_problems(script: dict) -> list[str]:
     return out
 
 
+# ---------------- one device, not a template (research adopt long-thumb-one-device-rotation, 2026-12-07) ----------------
+# Craze & Crash's long thumbnails carried the same drawn black crack on 4 of 5, and 3 of 5 sat on grid paper with a crash
+# arrow: on the channel page they read as one template, while the niche's risers are each their own picture. A device
+# on either of the channel's last two long thumbnails (the one that went up) is not used on the next video's.
+DEVICES: dict[str, re.Pattern] = {
+    "a drawn crack": re.compile(r"\bcrack", re.I),
+    "grid paper": re.compile(r"grid ?paper|graph ?paper|GridPaper|gridLines|GraphPaper", re.I),
+    "a crash arrow or crash chart": re.compile(r"crash ?(?:arrow|line|chart)|CrashArrow|CrashLine|CrashChart", re.I),
+    "a VS badge": re.compile(r"\bVS\b|VsBadge|VSBadge|\bversus\b"),
+}
+_COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)
+
+
+def devices_of(th: dict, code: str = "") -> set[str]:
+    """The devices a thumbnail uses: named in its spec (pattern, words, things) or drawn in its component's code."""
+    text = " ".join(str(th.get(k) or "") for k in ("pattern", "words", "mark")) + " " + " ".join(str(x) for x in th.get("things") or [])
+    text += " " + _COMMENT.sub(" ", code)
+    return {name for name, rx in DEVICES.items() if rx.search(text)}
+
+
+def _shipped_pick(vdir: Path, root: Path) -> set[str]:
+    """The devices on a shipped long video's thumbnail that went up (the owner's pick in the manifest, else Studio's)."""
+    try:
+        script = json.loads((vdir / "script.json").read_text())
+    except (OSError, ValueError):
+        return set()
+    pick = script.get("thumbnail_pick") or "a"
+    try:
+        man = json.loads((vdir / "manifest.json").read_text())
+        chosen = [t.get("file") for t in man.get("thumbnails") or [] if isinstance(t, dict) and t.get("picked")]
+        pick = next((k for k, f in PICKS.items() if chosen and f == chosen[0]), pick)
+    except (OSError, ValueError):
+        pass
+    th = dict(specs(script)).get(pick)
+    if not th:
+        return set()
+    f = root / "remotion" / "src" / "videos" / vdir.name / f"{component(th)}.tsx"
+    return devices_of(th, f.read_text() if f.is_file() else "")
+
+
+def rotation_problems(script: dict, out: Path, root: Path = ROOT) -> list[str]:
+    """A long thumbnail reuses a device from the channel's last two shipped long thumbnails."""
+    vids = out.parent
+    if not vids.is_dir():
+        return []
+    prev = sorted((d for d in vids.iterdir() if d.name.startswith("L-") and d.name < out.name and (d / "manifest.json").is_file()),
+                  key=lambda d: d.name)[-2:]
+    used: dict[str, str] = {}
+    for d in prev:
+        for dev in _shipped_pick(d, root):
+            used.setdefault(dev, d.name)
+    res = []
+    for k, th in specs(script):
+        f = root / "remotion" / "src" / "videos" / out.name / f"{component(th)}.tsx"
+        again = devices_of(th, f.read_text() if f.is_file() else "") & set(used)
+        if again:
+            tag = "thumbnail" if k == "a" else f"thumbnail {k.upper()}"
+            res.append(f"{tag}: {', '.join(sorted(again))} was on {', '.join(sorted({used[d] for d in again}))}'s thumbnail; a device on "
+                       f"either of the last two long thumbnails is not used on the next (one template on the channel page reads as "
+                       f"mass-produced): build this one on its own picture")
+    return res
+
+
 def manifest_entries(script: dict) -> list[dict]:
     """The manifest's `thumbnails`: each file with its pattern, Studio's score and why, and which one Studio picked.
     The dashboard shows them for the owner to pick; the publisher sets the owner's pick, else Studio's."""
@@ -290,7 +354,7 @@ def problems(script: dict, out: Path) -> list[str]:
         res += [f"{tag}: {p}" for p in spec_problems(th, script.get("title", ""), script.get("story"))]
         res += code_problems(out.name, th, root)
         res += image_problems(out / PICKS[k])
-    return res + [f"thumbnails: {p}" for p in pick_problems(script)]
+    return res + rotation_problems(script, out, root) + [f"thumbnails: {p}" for p in pick_problems(script)]
 
 
 def render(vid: str, letters: str = "abc", root: Path = ROOT) -> list[str]:

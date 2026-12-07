@@ -228,12 +228,14 @@ export const TopPill: React.FC<{ text: string; fig?: string; at: number; hold?: 
 export type TagKind = "recreation" | "illustration" | "notToScale";
 const TAGS: Record<TagKind, string> = { recreation: "3D RECREATION", illustration: "ILLUSTRATION", notToScale: "NOT TO SCALE" };
 
-/** An honesty tag: small caps, lower left (or top left), a dim pill. */
-export const Tag: React.FC<{ kind?: TagKind; text?: string; at?: number; until?: number; corner?: "bottomLeft" | "topLeft" }> = ({ kind = "illustration", text, at = 0, until, corner = "bottomLeft" }) => {
+/** An honesty tag: small caps, lower left (or top left, or top right), a dim pill. A long video whose places carry
+ * chapter signs or titles at the top left puts it `corner="topRight"` (L-20261201-21: the ILLUSTRATION tag sat on
+ * 'THE VACUUM' and 'MAGNETIC LENSES'; adopt tech-long-badge-vs-sign). */
+export const Tag: React.FC<{ kind?: TagKind; text?: string; at?: number; until?: number; corner?: "bottomLeft" | "topLeft" | "topRight" }> = ({ kind = "illustration", text, at = 0, until, corner = "bottomLeft" }) => {
   const frame = useCurrentFrame();
   const o = rise(frame, at, 8) * (until === undefined ? 1 : 1 - rise(frame, until, 8));
   if (o <= 0) return null;
-  const pos: React.CSSProperties = corner === "topLeft" ? { left: 48, top: 160 } : { left: 48, bottom: 470 };
+  const pos: React.CSSProperties = corner === "topLeft" ? { left: 48, top: 160 } : corner === "topRight" ? { right: 48, top: 160 } : { left: 48, bottom: 470 };
   return (
     <div style={{ position: "absolute", ...pos, opacity: o * 0.92, padding: "8px 16px", borderRadius: 8, background: "rgba(8,11,22,0.6)",
       border: "1.5px solid rgba(255,255,255,0.35)", fontFamily: FONT, fontSize: 26, fontWeight: 600, letterSpacing: 3, color: "#dfe5f2" }}>

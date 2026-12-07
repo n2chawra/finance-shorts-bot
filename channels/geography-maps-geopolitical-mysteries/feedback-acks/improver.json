@@ -1,87 +1,93 @@
 {
- "acks": [
-  {
-   "id": "cmwn0p9tz0001jv09zeeqqwpd",
-   "action": "fixed",
-   "note": "The map kit can now trace a country: a bright line with a glowing head runs round its border and closes on the word that names it, then stays lit (flat/map.tsx `trace`); the director now does this for every country a line is about.",
-   "commit": "907610b"
-  },
-  {
-   "id": "cmwn0jklx0001ib092if21wgj",
-   "action": "fixed",
-   "note": "Done for every Short, no test: the country a line is about is coloured and its whole flag sits inside it, true to its shape and as big as fits (about 60 flags, checked in stills: India, the UK, France, Germany, Denmark, the USA, Canada, Mexico, Chile, Greenland), and named people like Napoleon stand on the map as their photo head.",
-   "commit": "25d465b"
-  },
-  {
-   "id": "cmwoj53c80003l509bv0e56dz",
-   "action": "fixed",
-   "note": "From the next Short, each one uses a different British voice in turn (George, Emma, Lewis, Isabella, Fable, Alice), the one used longest ago first, so you can compare; each Short's voice is in its history entry. Tell me which to keep and the rest come off the list.",
-   "commit": "aa3fc24"
-  },
-  {
-   "id": "cmwoj49a30001l209xjb20lqx",
-   "action": "fixed",
-   "note": "Directed beats now play soft sounds of the channel's own set on what happens in them: a pin on things popping up, a paper swish when something moves or the camera moves, a thud on a stamp, a scribble on a line being drawn (two a beat at most), from the next Short.",
-   "commit": "17c6583"
-  },
-  {
-   "id": "cmwoizq2r0001l5097xs9mxx4",
-   "action": "fixed",
-   "note": "The director now keeps one camera across beats on the same map (it opens where the last beat ended and glides on, a soft blend instead of a cut), shows a real banknote as a freely licensed photo (US notes are public domain) or drawn in its real colours and layout, and puts a named person like Napoleon on screen on his name as a character with his real portrait head.",
-   "commit": "5c9239d"
-  },
-  {
-   "id": "cmwoiqjki0001l409a2gj48qx",
-   "action": "fixed",
-   "note": "Every plan must now say what on the map the answer is (a border, route, shape, distance or position) before a script is written; check-plan fails a plan without one, or one whose answer is a machine, a law or a cut-away (research and the reviewer did their parts).",
-   "commit": "4bf7e8d"
-  },
-  {
-   "id": "cmwstm4180001jv0917t7gywr",
-   "action": "fixed",
-   "note": "Fixed for every map video: the code check before render now fails a video whose country is named on the map but never shows its flag (renderer/remotion.py map_flag_problems), so the director must give Russia its flag where its area grows. It found the same miss on Peru in another Short. This Short is already live, so it can't be changed.",
-   "commit": "6c7f696"
-  },
-  {
-   "id": "cmwlu7uww0001kz09ua9f25hp",
-   "action": "fixed",
-   "note": "Noted: only the Suez sample went out, and sample 2 is this channel's bar.",
-   "commit": "6c7f696"
-  },
-  {
-   "id": "cmwvnu9lg0001ic09oaajhjty",
-   "action": "fixed",
-   "note": "New map piece MapWater: a flood now rolls in from where the water enters as a wavy front with a moving foam line and spray, a lighter shallow band, ripples drifting on the deep water and waves lapping the new shore; the director must use it for any flood or sea and never a flat shape that scales up.",
-   "commit": "989b4a9"
-  },
-  {
-   "id": "cmx2rasw00001l009lh6m63ce",
-   "action": "fixed",
-   "note": "The flat kit now has proper nature and weather pieces (remotion/src/flat/nature.tsx): gulls with bodies and wings that flap, glide and fold to land, plants that grow and unfurl leaves, grass, storm clouds with rain and lightning, waves that swell, curl and crash with spray, and cliff chunks that fall and splash; the director must use them and QA rejects a stroke-bird, ball-plant or ball-storm.",
-   "commit": "f185235"
-  },
-  {
-   "id": "cmx2r70m10001jq09xz29frqq",
-   "action": "fixed",
-   "note": "The person a line is about is now at least a fifth of the frame's height in a Short (about 400 px, 250+ in a close shot) and the camera goes in on them; only crowds or soldiers behind them stay small. The director rule says so and QA rejects a speck-sized figure.",
-   "commit": "f185235"
-  },
-  {
-   "id": "cmx5rkaje0001l509nlixw2sl",
-   "action": "noted",
-   "note": "Testing in cycle 3: how figures look is part of the champion, so it changes through the weekly loop. 'Figures as the quantity they count' (193 countries as 193 pins dropping onto the world, New Guinea cracking into its pieces, the number rolling up on its word, instead of a number popping onto a sign) is first in line as the next look test, starting when geo-claim-hook gets its verdict (about 8 Dec)."
-  },
-  {
-   "id": "cmx70aq6s0001h0094y0cnd8e",
-   "action": "fixed",
-   "note": "Geography Shorts now speak at 1.3 instead of 1.4 after the first line (about 7% slower, roughly 200 words a minute); the first line keeps its own slower start. Applied at once, no test.",
-   "commit": "bd32108"
-  },
-  {
-   "id": "cmx8jq96j0001jr0965izmzxg",
-   "action": "fixed",
-   "note": "The map maker is now a kit piece (flat/mapmaker.tsx MapMaker + Quill): the sheet unrolls from a rolled edge on its word, each line inks on a spoken word with a feather quill whose nib rides the stroke, and the character holds the quill; the checklist tells the director to use it instead of hand-drawing a rectangle and a triangle.",
-   "commit": "c23084e"
-  }
- ]
+  "acks": [
+    {
+      "id": "cmwn0p9tz0001jv09zeeqqwpd",
+      "action": "fixed",
+      "note": "The map kit can now trace a country: a bright line with a glowing head runs round its border and closes on the word that names it, then stays lit (flat/map.tsx `trace`); the director now does this for every country a line is about.",
+      "commit": "907610b"
+    },
+    {
+      "id": "cmwn0jklx0001ib092if21wgj",
+      "action": "fixed",
+      "note": "Done for every Short, no test: the country a line is about is coloured and its whole flag sits inside it, true to its shape and as big as fits (about 60 flags, checked in stills: India, the UK, France, Germany, Denmark, the USA, Canada, Mexico, Chile, Greenland), and named people like Napoleon stand on the map as their photo head.",
+      "commit": "25d465b"
+    },
+    {
+      "id": "cmwoj53c80003l509bv0e56dz",
+      "action": "fixed",
+      "note": "From the next Short, each one uses a different British voice in turn (George, Emma, Lewis, Isabella, Fable, Alice), the one used longest ago first, so you can compare; each Short's voice is in its history entry. Tell me which to keep and the rest come off the list.",
+      "commit": "aa3fc24"
+    },
+    {
+      "id": "cmwoj49a30001l209xjb20lqx",
+      "action": "fixed",
+      "note": "Directed beats now play soft sounds of the channel's own set on what happens in them: a pin on things popping up, a paper swish when something moves or the camera moves, a thud on a stamp, a scribble on a line being drawn (two a beat at most), from the next Short.",
+      "commit": "17c6583"
+    },
+    {
+      "id": "cmwoizq2r0001l5097xs9mxx4",
+      "action": "fixed",
+      "note": "The director now keeps one camera across beats on the same map (it opens where the last beat ended and glides on, a soft blend instead of a cut), shows a real banknote as a freely licensed photo (US notes are public domain) or drawn in its real colours and layout, and puts a named person like Napoleon on screen on his name as a character with his real portrait head.",
+      "commit": "5c9239d"
+    },
+    {
+      "id": "cmwoiqjki0001l409a2gj48qx",
+      "action": "fixed",
+      "note": "Every plan must now say what on the map the answer is (a border, route, shape, distance or position) before a script is written; check-plan fails a plan without one, or one whose answer is a machine, a law or a cut-away (research and the reviewer did their parts).",
+      "commit": "4bf7e8d"
+    },
+    {
+      "id": "cmwstm4180001jv0917t7gywr",
+      "action": "fixed",
+      "note": "Fixed for every map video: the code check before render now fails a video whose country is named on the map but never shows its flag (renderer/remotion.py map_flag_problems), so the director must give Russia its flag where its area grows. It found the same miss on Peru in another Short. This Short is already live, so it can't be changed.",
+      "commit": "6c7f696"
+    },
+    {
+      "id": "cmwlu7uww0001kz09ua9f25hp",
+      "action": "fixed",
+      "note": "Noted: only the Suez sample went out, and sample 2 is this channel's bar.",
+      "commit": "6c7f696"
+    },
+    {
+      "id": "cmwvnu9lg0001ic09oaajhjty",
+      "action": "fixed",
+      "note": "New map piece MapWater: a flood now rolls in from where the water enters as a wavy front with a moving foam line and spray, a lighter shallow band, ripples drifting on the deep water and waves lapping the new shore; the director must use it for any flood or sea and never a flat shape that scales up.",
+      "commit": "989b4a9"
+    },
+    {
+      "id": "cmx2rasw00001l009lh6m63ce",
+      "action": "fixed",
+      "note": "The flat kit now has proper nature and weather pieces (remotion/src/flat/nature.tsx): gulls with bodies and wings that flap, glide and fold to land, plants that grow and unfurl leaves, grass, storm clouds with rain and lightning, waves that swell, curl and crash with spray, and cliff chunks that fall and splash; the director must use them and QA rejects a stroke-bird, ball-plant or ball-storm.",
+      "commit": "f185235"
+    },
+    {
+      "id": "cmx2r70m10001jq09xz29frqq",
+      "action": "fixed",
+      "note": "The person a line is about is now at least a fifth of the frame's height in a Short (about 400 px, 250+ in a close shot) and the camera goes in on them; only crowds or soldiers behind them stay small. The director rule says so and QA rejects a speck-sized figure.",
+      "commit": "f185235"
+    },
+    {
+      "id": "cmx5rkaje0001l509nlixw2sl",
+      "action": "noted",
+      "note": "Testing in cycle 3: how figures look is part of the champion, so it changes through the weekly loop. 'Figures as the quantity they count' (193 countries as 193 pins dropping onto the world, New Guinea cracking into its pieces, the number rolling up on its word, instead of a number popping onto a sign) is first in line as the next look test, starting when geo-claim-hook gets its verdict (about 8 Dec)."
+    },
+    {
+      "id": "cmx70aq6s0001h0094y0cnd8e",
+      "action": "fixed",
+      "note": "Geography Shorts now speak at 1.3 instead of 1.4 after the first line (about 7% slower, roughly 200 words a minute); the first line keeps its own slower start. Applied at once, no test.",
+      "commit": "bd32108"
+    },
+    {
+      "id": "cmx8jq96j0001jr0965izmzxg",
+      "action": "fixed",
+      "note": "The map maker is now a kit piece (flat/mapmaker.tsx MapMaker + Quill): the sheet unrolls from a rolled edge on its word, each line inks on a spoken word with a feather quill whose nib rides the stroke, and the character holds the quill; the checklist tells the director to use it instead of hand-drawing a rectangle and a triangle.",
+      "commit": "c23084e"
+    },
+    {
+      "id": "cmxbaqvy30001k109lfisqgo3",
+      "action": "fixed",
+      "note": "The map kit now has a real globe (a lit Earth in space that turns and brakes to a stop), and the lint fails any new video that shows a spinning Earth on a flat map or moving water without the wave-front flood piece; the director now brings the camera close so you watch the water swallow named cities. This queued video was made before the fix: mark it stale if you'd rather it not go out.",
+      "commit": "79ac8cd"
+    }
+  ]
 }

@@ -1,0 +1,67 @@
+{
+  "agent": "improver",
+  "day": "2026-12-06",
+  "startedAt": "2026-12-06T17:32:42Z",
+  "finishedAt": "2026-12-06T17:42:43Z",
+  "summary": "Fixed your note on the Earth-stopped-spinning Short at its source: the map kit has a real turning globe, and lint now stops a spinning Earth on a flat map and water that doesn't move like water. Extended How Tech's title test, adopted one 3D long-video fix and wrote the weekly summaries; every other Shorts test is still waiting for data.",
+  "decision": "acted",
+  "why": "The owner's note comes first (policy). The evaluator says extend on How Tech's tech-title-how-it-works and wait on the other five channels' Shorts tests, so no verdict and no new challenger tonight.",
+  "findings": [
+    {
+      "title": "Weekly-loop tests",
+      "detail": "Geography geo-claim-hook 9/8 a side, day 12 of 14 (wait); How Tech tech-title-how-it-works no clear difference at day 7 (extended to 14; on 6, off 3); Craze & Crash doc-document-first 5/8, day 12 of 14; Disaster Desk dd-wide-to-medium 0/8, day 3 of 7 (long dd-long-title-3d 0/4); Naksha Bharat im-claim-hook 6/8, day 9 of 14; Kaise Chalta Hai kch-question-first 1/8, day 6 of 7."
+    },
+    {
+      "title": "Impact, week of 30 Nov",
+      "detail": "Stayed to watch: Geography 54.0% (n 6), How Tech 54.6% (6), Craze & Crash 43.9% (6), Disaster Desk 49.2% (6), Naksha Bharat 47.3% (6), Kaise Chalta Hai 47.8% (3). Median 48 h views 454, 129, 128, 66, 325, 296."
+    },
+    {
+      "title": "Why the note's video looked poor",
+      "detail": "Geography v-20261206-12 faked the spin by panning a flat world map with streaks, and its seas (already MapWater) crept in at the far edges of a whole-world map, so they read as bands. MapWater existed since 25 Nov; nothing made the director use a globe or bring the camera close."
+    },
+    {
+      "title": "Study rules skipped",
+      "detail": "Geography: mechanical-cutaway-explain and real-world-context-shift came from a light-switch video (switch contacts close up, a breadboard-to-bedroom pan); neither fits a flat political map, so not built. built.json still can't be written (guard), notification kept."
+    },
+    {
+      "title": "Main is green",
+      "detail": "Python 795 passed, Remotion typecheck and 4190 tests pass on this branch."
+    }
+  ],
+  "changes": [
+    {
+      "title": "A turning globe for the map kit",
+      "detail": "Geography (flat kit, shared): WorldMap kind=\"globe\", a lit vintage Earth in space turned by lon0; coast rings and grain clipped to the ball; MapSheet frame 400 shows it. Existing kinds unchanged (stills checked).",
+      "branch": "agent/improver/2026-12-06"
+    },
+    {
+      "title": "Lint: spinning Earth and moving water",
+      "detail": "All channels with map beats: renderer/life.py fails a flat map on a spinning-Earth line (no opt-out) and moving water without MapWater/Flood, reading only the props a beat uses; MapWater counts for Flood; 'swallow' added to Flood. Director rule + checklist line. 3 tests. 79ac8cd.",
+      "branch": "agent/improver/2026-12-06"
+    },
+    {
+      "title": "3D Tag top-right",
+      "detail": "How Tech: Tag corner=\"topRight\" so the honesty tag clears top-left chapter signs. Adopt tech-long-badge-vs-sign. b8b2c62.",
+      "branch": "agent/improver/2026-12-06",
+      "experiment": "tech-long-badge-vs-sign"
+    },
+    {
+      "title": "tech-title-how-it-works extended",
+      "detail": "How Tech: extended true, maxDays 14.",
+      "branch": "agent/improver/2026-12-06",
+      "experiment": "tech-title-how-it-works"
+    },
+    {
+      "title": "Weekly summaries 2026-W49",
+      "detail": "All six channels: channels/<slug>/weekly/2026-W49.md.",
+      "branch": "agent/improver/2026-12-06"
+    }
+  ],
+  "nextCheck": "2026-12-07",
+  "links": [
+    {
+      "label": "Geography weekly",
+      "url": "channels/geography-maps-geopolitical-mysteries/weekly/2026-W49.md"
+    }
+  ]
+}

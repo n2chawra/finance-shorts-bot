@@ -268,9 +268,11 @@
       "route": "adopt",
       "priority": "normal",
       "found": "2026-12-05",
-      "status": "open",
+      "status": "adopted",
       "title": "The flat honesty tag prints over the start of the board's title (L-20261205-41)",
-      "detail": "QA round 2 (minor): on the Carmont video's case-board beats, the small 'general principle' / 'as reported' tag (FlatTag, shifted 96 px right of the badge) sits on top of the first letters of the board title (b-physics 'PNESS MATTERS', w-rain, w-crash, d-model, r-fine, w-score). The video's own ui.tsx Screen copies Ariane's layout; improver: when a flat board has both a title and a tag, put the tag after the title or on its own line (a shared helper would stop the next video repeating it). Also from QA: two 2D stretches of about 35 s each (176-211 s, 467-504 s) past lesson 6's 30 s limit."
+      "detail": "QA round 2 (minor): on the Carmont video's case-board beats, the small 'general principle' / 'as reported' tag (FlatTag, shifted 96 px right of the badge) sits on top of the first letters of the board title (b-physics 'PNESS MATTERS', w-rain, w-crash, d-model, r-fine, w-score). The video's own ui.tsx Screen copies Ariane's layout; improver: when a flat board has both a title and a tag, put the tag after the title or on its own line (a shared helper would stop the next video repeating it). Also from QA: two 2D stretches of about 35 s each (176-211 s, 467-504 s) past lesson 6's 30 s limit.",
+      "adopted": "2026-12-07",
+      "note": "Shared: disaster kit HonestyTag corner=\"topRight\" for a long video whose board writes its title top left (README row). The 2D stretches past 30 s are Studio's script lane."
     },
     {
       "id": "2026-12-07-hook-line2-no-date",

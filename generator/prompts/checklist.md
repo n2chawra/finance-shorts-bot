@@ -22,6 +22,8 @@ fix any beat near a limit as well.
 - No digit in anything shown or said: figures are `{placeholders}`, and so are **the title and the
   description**. "{worth_final} in one year" is filled from the maths at ship time; a typed "$500K"
   fails. Years and dates ("2027", "October 28") are fine.
+  A directed beat's `place` and moments' `what` are your notes to the director, never drawn: a model name there
+  ("the Boeing 737", "Chapter 11") is fine (2026-12-07); a label, sign, tag or `fig` still takes placeholders.
 - `@name.key` reads a maths result or one of its own inputs (`@home.amount`). The error lists the
   keys when one is wrong.
 - An event's `word` is spelled exactly as in `say`. A figure is spoken as words, so put events on
@@ -208,3 +210,5 @@ fix any beat near a limit as well.
 - **A route on a map is followed close** (owner, 2026-12-03, Naksha Bharat v-20261203-62 bullet train: "looks congested on a big map"). The camera rides with the line's head so the next stop is ~300 px away, the stop named on the word sits near the middle, at most two station boards at once; more than four stops in one line go across beats; the whole route only once, thick, with dots and its two ends labelled (director.md rule 5).
 - **A Short holds one shot size at most 6 s** (craft note, 2026-12-04): a beat longer than that changes size on a word inside it (wide → medium on the failing part, medium → close on the figure), or splits into two beats.
 - **Someone drawing a map uses the kit's `MapMaker`** (owner, 2026-12-04, v-20261204-11: "Map maker animation could have been better"): the sheet unrolls on its word, each line inks on a spoken word with the `Quill`'s nib riding it, the character stands beside the sheet and holds the quill via `reach()`; never a hand-drawn rectangle and triangle (`remotion/src/flat/mapmaker.tsx`).
+- **The Earth spins on a globe; water swallows named things** (owner, 2026-12-06, v-20261206-12: "earth spinner in the flat map is very bad … how water gets growing also not shown in an engaging way"). A spinning, slowing or stopping Earth is `WorldMap kind="globe"` turned by `lon0`, never a flat map panned sideways; moving water is `MapWater`/`Flood` seen close, its front rolling over a named city or coast on the word, never a band growing at a whole-world map's edge (director.md; lint in `renderer/life.py`).
+- **The 3D camera parks while a line explains** (owner, 2026-12-02, How Tech Works' L-20261201-21: "too much screen is moving while explanation is going on"). Camera moves land on their word within ~0.8 s and then hold still; the machine moves, not the frame. Use `wordCamera` from `three/Director.ts`, never a camera that creeps under the whole line (director.md rule 5).

@@ -148,6 +148,9 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    looking ahead), and `cuts` (one hard cut per listed word: a list read out). A move without a
    start continues from where the camera is. Lower level: `moves.*` keyframe builders and
    `cameraPose`. Motion blur follows automatically (never across a cut).
+   For a directed beat's `params.camera` (sizes on words, on named anchors) use `wordCamera(events, cams,
+   anchors)`: it moves on each word, lands within `PARK_AFTER` frames and then **parks** until the next word (owner,
+   2026-12-02: "too much screen is moving while explanation is going on"); never a camera that creeps under a line.
 3. **Places** — `<Place3D kind="studio" | "serverHall" | "cleanRoom" | "desk"/>`: dark sets built
    around their origin, lit by glowing panels and a few lights; pair with `fog`.
 4. **Things** — `Proc.tsx` (blocks, boards with routed traces/vias/pads and SMD parts, chip packages
@@ -169,7 +172,7 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
 8. **Words and figures** — `Label3D` (leader line + label, fixed screen size, kept inside the safe
    frame), `FigLabel3D` (a figure counting up on a thing; billboard or painted on a surface),
    `Bracket3D` (dimension bracket with its figure); overlays `LowerThird` (long videos),
-   `TopPill` (Shorts), `Tag` (`recreation` "3D RECREATION", `illustration`, `notToScale`).
+   `TopPill` (Shorts), `Tag` (`recreation` "3D RECREATION", `illustration`, `notToScale`; `corner` bottomLeft, topLeft or topRight: a long video with chapter signs at the top left puts it top right, tech-long-badge-vs-sign).
    **Every figure is a string from `p.beat.params.fig`** (Python formats it); the kit only counts it
    up (`countText`). `renderer/remotion.py` fails a beat file with a typed figure.
 8b. **Air** — `Aero.tsx` (2026-11-26): `Airfoil` (a NACA 4-digit wing section extruded along z, flow

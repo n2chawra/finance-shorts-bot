@@ -113,6 +113,18 @@
       "evidence": "generator/topics.py source_topic: a long plan (format long or template long_story) reads Scout's long feed first, then both; test in generator/tests/test_topics.py.",
       "commit": "ffbd150",
       "hypothesis": "A fix from Scout's adopt route; no A/B."
+    },
+    {
+      "id": "2026-12-05-tag-over-board-title",
+      "area": "look",
+      "format": "long",
+      "status": "adopted",
+      "startedAt": "2026-12-07",
+      "templates": [
+        "long_story"
+      ],
+      "description": "Disaster kit HonestyTag takes corner=\"topRight\" so the tag stops printing over a case board's top-left title.",
+      "evidence": "L-20261205-41 QA round 2: the shifted tag sat on the first letters of six board titles (b-physics 'PNESS MATTERS', w-rain, w-crash, d-model, r-fine, w-score)."
     }
   ]
 }

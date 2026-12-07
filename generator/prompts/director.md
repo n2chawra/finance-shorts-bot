@@ -38,6 +38,19 @@ every video look the same: one skyline, floating cards, a header of text. Never 
   dam burst, a rising lake or a tide is drawn with `MapWater` (`remotion/src/flat/water.tsx`): a wavy front with
   foam rolling out from where the water comes in on its word, a shallow band, ripples drifting on the deep water
   and waves lapping the new shore. Never a flat polygon that scales up or a plain stroked line for water.
+  **Watch it swallow something** (owner, 2026-12-06, v-20261206-12: "how water gets growing also not shown in an
+  engaging way"): water creeping in at the far edges of a whole-world map reads as a band, not a flood. Bring the
+  camera close (a country, a coast, a city) and let the front roll over named things the viewer knows, each going
+  under on its word: a city's pin and label sinking, a landmark half under, a depth sign rising with it. Lint
+  (`renderer/life.py`) fails a map beat whose line says water moves without `MapWater` or `Flood`.
+  For how high it gets, cut in on that word to `RisingWater` (`water.tsx`): the street at a person's height, the
+  water climbing the walls and the tide post, things floating up, a lamp going out (the map says where, the street
+  says how deep).
+- **The Earth turns on a globe** (owner, 2026-12-06, v-20261206-12: "showing earth spinner in the flat map is very
+  bad"). A line about the Earth spinning, slowing or stopping is drawn on `WorldMap kind="globe"`: the planet as a
+  lit ball in space, turned by moving `lon0` with `m.t` (and braked by easing it to a halt on "stopped"). Never a
+  flat map panned sideways or streaks over a flat map. Cut or push in to the flat map once the camera is close on a
+  region. Lint fails a flat map on a spinning-Earth line, with no opt-out.
 - **Every listed word is a picture, and something always moves** (owner, 2026-11-18: "small words spoken
   can be animation or shown, like the oil, cloth… keep animating things on screen as much as you can so
   users don't leave"). When a line names things in a row ("phones, clothes, cars and oil"), each one
@@ -111,6 +124,12 @@ every video look the same: one skyline, floating cards, a header of text. Never 
    ~2 s; set `to` so the part named fills about half the frame, never a surface edge to edge. And every camera
    move starts where the last one ended or cuts on its word (`direct` turns a crane, orbit or fly that starts
    elsewhere within 0.4 s into a cut, `remotion/src/three/Director.ts`); never two moves with a gap of a few frames.
+   **The camera parks while a line explains** (owner, 2026-12-02, on How Tech Works' L-20261201-21: "too much
+   screen is moving while explanation is going on"; every long video's own camera code kept "drifting in slowly
+   until the next word, so it never parks"). On the 3D kit the camera moves only on a `params.camera` word, lands
+   within about 0.8 s, then holds still until the next one; what moves under the explanation is the machine acting
+   on its verb, not the frame. Build the camera with `wordCamera(events, params.camera, anchors)`
+   (`remotion/src/three/Director.ts`), never a per-video creep, slow push or orbit that runs under a whole line.
 6. **Every change lands on a word.** Popcorn bursts on "spent", the clapper snaps on "year", the counter
    counts on "kept", the lights wave on across the city on "pays". Something new at least every 2.5 s.
 7. **Light and colour set the mood.** Night blue with a TV glow, warm vault gold, a bright day for the
