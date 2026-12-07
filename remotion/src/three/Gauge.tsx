@@ -297,9 +297,10 @@ export type ChangeRampProps = Group & {
 export const ChangeRamp: React.FC<ChangeRampProps> = ({ support = 0, unlockRail = 0, guide = 0, shed = true, f = 0, hit, ...g }) => {
   const pk = punch(f, hit);
   const R = GAUGE.rampL / 2;
-  const sMat = support + pk * 0.4 > 0.03 ? glow(GAUGE.amber, Math.round(Math.min(1, 0.3 + support * 0.7 + Math.max(0, pk) * 0.4) * 10) / 10) : mat("brushed", "#7a6e5c");
-  const uMat = unlockRail > 0.03 ? glow(GAUGE.cyan, Math.round(Math.min(1, 0.3 + unlockRail * 0.7) * 10) / 10) : mat("brushed", "#5f6878");
-  const gMat = guide > 0.03 ? glow(GAUGE.amber, Math.round(Math.min(1, 0.3 + guide * 0.7) * 10) / 10) : mat("brushed", "#9097a3");
+  const q = (x: number) => Math.round(Math.min(1, Math.max(0, x)) * 10) / 10;
+  const sMat = mat("brushed", "#8a6a3a", { emissive: GAUGE.amber, emissiveIntensity: 0.05 + 0.45 * q(support + Math.max(0, pk) * 0.5) });
+  const uMat = mat("brushed", "#4f5866", { emissive: GAUGE.cyan, emissiveIntensity: 0.05 + 0.9 * q(unlockRail) });
+  const gMat = mat("brushed", "#9097a3", { emissive: GAUGE.amber, emissiveIntensity: 0.05 + 0.9 * q(guide) });
   const ang = Math.atan2(GAUGE.wide - GAUGE.narrow, 2 * GAUGE.slide);
   const gLen = Math.hypot(2 * GAUGE.slide, GAUGE.wide - GAUGE.narrow);
   return (
