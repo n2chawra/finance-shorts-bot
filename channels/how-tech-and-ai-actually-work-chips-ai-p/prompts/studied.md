@@ -10,6 +10,8 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 
 ## Rules (most-seen first)
 
+- **R-problem-solution-cadence** (pacing, seen in 1 study): when Introducing each new mechanical component: Show simple state fail, articulate problem, morph model to fix problem, text label appears.. Build first: A pacing piece in remotion/src/three/ that does "Iterative Problem-Solution Progression": Show simple state fail, articulate problem, morph model to fix problem, text label appears.
+- **R-tactile-foley-sync** (sound, seen in 1 study): when When 3D parts move, transform, slide, or attach: Pair realistic mechanical sound effect sample directly on keyframe movement start to create tangible physical feedback.. Our kit: sfx on a named event, music bed ducking
 - **R-exploded-3d-assembly** (3d, seen in 1 study): when when describing multi-layered physical tech components: Separate CAD layers along vertical axis, animate sequential drop into position while camera slowly pushes in.. Our kit: ExplodedView
 - **R-internal-cutaway-animation** (3d, seen in 1 study): when when explaining hidden fluid or thermal mechanics: Slice outer metal mesh, insert fluid particle emitters inside chamber cavity sync with vapor steam particles.. Build first: A 3d piece in remotion/src/three/ that does "Internal Cutaway Animation": Slice outer metal mesh, insert fluid particle emitters inside chamber cavity sync with vapor steam particles.
 - **R-slow-drift-camera** (camera, seen in 1 study): when when holding narrator voiceover on technical objects: Apply subtle constant camera movement on 3D anchor point to avoid visual stillness.. Our kit: LevelLine
@@ -24,6 +26,10 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 
 ## Owner asked / Gemini answered
 
+### How a Plank Becomes an Airliner Wing #shorts (owner asked: How small effects are sounded, like real sound effects. Which makes it very loving to watch)
+- Every mechanical wing transformation features a distinct, crisp audio effect (clicks, wood whittling, metal slides, pneumatic hisses).
+-  Foley sound design provides tactile feedback for 3D animated movements, making digital geometry feel physical and satisfying.
+
 ### AMD Graphics card explained (owner asked: Zooms , animation, how screen moves slowly as things go forward, script)
 - Exploded 3D assembly views demonstrate complex hardware layers clearly.
 - Continuous slow camera push maintains visual interest throughout technical breakdown.
@@ -33,8 +39,3 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 - Clean 3D product visualizer style using physical string props to depict financial ties.
 - Pacing stays tight with literal word-to-object transitions.
 - Data plaques format financial statistics into concrete 3D plaques attached directly to PC hardware.
-
-### How NVIDIA Built the RTX 5090? (owner asked: 3d animation, pacing , animation of everything said on screen rather than just making things appear.)
-- The video uses physical 3D procedural animation for every spoken concept instead of static graphic pop-ups.
-- Pacing matches visual motion to narrator keywords exactly when spoken.
-- Components physically disassemble, float, flow, boil, and snap back to visually explain technical functions.
