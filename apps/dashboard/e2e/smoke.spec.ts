@@ -1042,3 +1042,26 @@ test("all channels: today's slot chips never run under the views figure, also on
   }));
   expect(hits, "slot chips overlapping the views figure").toEqual([]);
 });
+
+test("agents page shows each channel's own research, reviewer, scout and studio times", async ({ page }) => {
+  await signIn(page);
+  // the sample data has one live channel, so answer the switcher's question with the channel under test
+  let current = "";
+  await page.route("**/api/channels", async (route) => {
+    const res = await route.fetch();
+    await route.fulfill({ response: res, json: { ...(await res.json()), current } });
+  });
+  // only the geography channel had its own times; the other five read "not for this channel" for their own research (2026-12-07)
+  for (const [slug, times] of [
+    ["business-documentaries-rise-and-fall-of", [["Research", "01:02"], ["Reviewer", "21:07"]]],
+    ["how-tech-and-ai-actually-work-chips-ai-p", [["Research", "00:37"], ["Scout", "10:07"], ["Studio", "08:50"]]],
+  ] as const) {
+    current = slug;
+    await page.goto("/agents");
+    for (const [name, time] of times) {
+      const card = page.locator(".panel").filter({ has: page.getByText(name, { exact: true }) }).first();
+      await expect(card).toContainText(time, { timeout: 30_000 });
+      await expect(card).not.toContainText(/not for this channel/i);
+    }
+  }
+});
