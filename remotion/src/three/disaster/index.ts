@@ -12,3 +12,4 @@ export * from "./Suspension";
 export * from "./Space";
 export * from "./Earth";
 export * from "./Skin";
+export * from "./Coaster";
