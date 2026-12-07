@@ -54,6 +54,12 @@
       "action": "fixed",
       "note": "Jerks: a camera move that started somewhere else a few frames after the last one swung there in 1-2 frames under heavy blur; it now cuts cleanly on its word (3D kit). Zoom: the director's rule now keeps a held 3D shot medium, the whole machine in frame, and a close push only for one word's moment.",
       "commit": "44f1256"
+    },
+    {
+      "id": "cmx5sj6oi0001l209k032uqrm",
+      "action": "fixed",
+      "commit": "c8116b3",
+      "note": "The calmer camera across the whole 3D kit: every long video's own camera code kept 'drifting in slowly until the next word, so it never parks', so the frame crept under every line. The 3D kit now has wordCamera (three/Director.ts): it moves on its word, lands within 0.8 s and holds still until the next one, so what moves while a line explains is the machine, not the screen. The director must use it (director.md rule 5) and the checklist says so. Zoomed-out framing was fixed on 4 Dec; Studio already answered the hook."
     }
   ]
 }
