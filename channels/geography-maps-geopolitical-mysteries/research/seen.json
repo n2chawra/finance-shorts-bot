@@ -1,7 +1,7 @@
 {
   "claudeCode": {
     "latest": "2.1.337",
-    "checked": "2026-12-07",
+    "checked": "2026-12-08",
     "notes": [
       "2.1.325: scheduled tasks ask before running a skill that declares allowed-tools or hooks unless Skill(name) is in permissions.allow",
       "2.1.328: auto mode on more cloud platforms; mcp_tool hooks can block on a failed call. Nothing for the pipeline.",
@@ -51,7 +51,12 @@
     "youtube-watch-bot-wall-2026-12-07": "YouTube watch and shorts pages answer 'Sign in to confirm you're not a bot' to curl; search result pages still read. Seen 2026-12-07",
     "gsi-curl-blocked": "gsi.go.jp refuses curl; WebFetch saves the PDF and pdftotext reads it. Seen 2026-12-07",
     "monaco-britannica-blocked": "gouv.mc timed out and britannica.com answered 403 to WebFetch; the Indonesia/Monaco same-flag topic waits for sourced figures. Seen 2026-12-07",
-    "wikimedia-pageviews": "Wikimedia pageviews API returned no JSON again (2026-12-07); topics carry fame without fame_views"
+    "wikimedia-pageviews": "Wikimedia pageviews API returned no JSON again (2026-12-07); topics carry fame without fame_views",
+    "un-dyb-2025": {
+      "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+      "seen": "2026-12-08",
+      "note": "UN Demographic Yearbook 2025: areas and populations by country (table 3) and continent (table 1); pdftotext -layout reads it, but footnote numbers are glued to some figures. The CIA World Factbook sunset on 4 Feb 2026, so use this instead."
+    }
   },
   "references": [
     "oTTBp0g4eXw",
@@ -93,7 +98,10 @@
     "https://youtube.com/shorts/Mot4sYNoAdc",
     "https://youtube.com/shorts/pc8joI25hDE",
     "https://youtube.com/shorts/iqvknq8qHKE",
-    "https://youtube.com/shorts/6mT1eboas2U"
+    "https://youtube.com/shorts/6mT1eboas2U",
+    "https://youtube.com/shorts/IYX11jBiO2g",
+    "https://youtube.com/shorts/Pu3pAIRYJ74",
+    "https://youtube.com/shorts/Lbeo9D_wSc8"
   ],
   "teardowns": {
     "2026-11-22": [
