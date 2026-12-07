@@ -1,0 +1,281 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-06T17:49:56.681848+00:00",
+    "finishedAt": "2026-12-06T17:49:56.681848+00:00",
+    "notes": [
+      "the title 'How Does Your Keyboard Know Which Key You Pressed?' leaves out matrix, switch, work of what people search ('how does a keyboard work inside key switch matrix'): say the story's common name a stranger would recognise, not a technical detail of it (owner, 2026-11-23)"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-06T17:50:02.387764+00:00",
+    "finishedAt": "2026-12-06T17:50:02.387764+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-06T17:53:48.963337+00:00",
+    "finishedAt": "2026-12-06T17:53:48.963337+00:00",
+    "notes": [
+      "beat 'route'.params.moments[1].do contains a typed number; use a placeholder: 's1'",
+      "note: 9 questions in about 442 s of speech; at least 14 (one every 30 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+      "note: beat 's_contact' opens like a line in one of the last scripts ('on the way'): new words",
+      "note: beat 'recap' opens like a line in one of the last scripts ('so far a'): new words",
+      "note: beat 'l_wear' opens like a line in one of the last scripts ('every one of'): new words"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-06T17:54:30.225388+00:00",
+    "finishedAt": "2026-12-06T17:54:30.225388+00:00",
+    "notes": [
+      "12 figures computed from inputs; 12 cross-checked against closed-form formulas.",
+      "note: beat 'x_grid' opens like a line in one of the last scripts ('so what does'): new words",
+      "note: beat 'u_code' opens like a line in one of the last scripts ('so what does'): new words"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-06T17:54:35.067375+00:00",
+    "finishedAt": "2026-12-06T17:54:35.067375+00:00",
+    "notes": [
+      "12 figures computed from inputs; 12 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-06T18:16:35.249428+00:00",
+    "finishedAt": "2026-12-06T18:16:35.249428+00:00",
+    "notes": [
+      "m_cheap: 'Membranes are cheap and quiet, and they shrug off a spilled coffee' overstates it. The source (Wikipedia, Keyboard technology) calls only sealed flat-panel or rubber membrane keyboards leak-proof, and a cheap office rubber-dome board can be ruined by a sugary spill. Fix: 'Membranes are cheap and quiet, and they usually cope better with a spill.'",
+      "h_turn: 'So the newest keyboards stopped touching metal at all' makes Hall-effect sound like a new invention and implies all new keyboards use it. Hall-effect keyboards date to Honeywell Micro Switch in about 1968 (deskthority SW Series, RTINGS), and mechanical and membrane boards are still the norm. Fix: 'So many of today's gaming keyboards don't touch metal at all. Their switches use an old idea that has come back: the Hall effect.' hook3 ('the newest keys have no metal contacts') can stay, or say 'many new keys'.",
+      "All six facts were confirmed on their cited pages: Cherry founded in 1953 by Walter Lorain Cherry, MX marketed around 1985, up to 100 million actuations, 4.0 mm travel, Blue 2.2 mm (all on Wikipedia, Cherry), and Hall-effect 0.1-4.0 mm (Wikipedia, Keyboard technology). Everything on the topic's verify list was checked. The disclaimer ends the description."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-06T18:36:13.572427+00:00",
+    "finishedAt": "2026-12-06T18:36:13.572427+00:00",
+    "notes": [
+      "12 figures computed from inputs; 12 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-06T18:14:57.716355+00:00",
+    "finishedAt": "2026-12-06T18:38:49.562412+00:00",
+    "notes": [
+      "fingerprint: e8f8c449a2b7f2d3.26816ff8255798b7",
+      "2.1 s with nothing new on screen in beat 'u_usb' (at most 1.8 s): add an action on the phrase being said there",
+      "28 of 81 stills are mostly empty background (at 10 s, 15 s, 20 s, 30 s, 35 s, 40 s): fill the frame (a set, the cast big, money as a thing)",
+      "length 404 s is outside 420–480 s: add about 48 spoken words",
+      "thumbnails: thumbnail A: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+      "thumbnails: thumbnail B: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+      "thumbnails: thumbnail C: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+      "note: only 3 shot sizes (close, medium, wide); a long video needs at least 4 of wide, medium, close, extreme",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: 36 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'the same keyboard floating on a dark stage, its case turning see-through over the wires inside' in 3 shots in a row: move the story somewhere else",
+      "note: Switch draws 74 s in a row (at most 60 s): cut to another component, place or device",
+      "note: the turn starts at 85% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-06T18:39:04.352503+00:00",
+    "finishedAt": "2026-12-06T18:39:04.352503+00:00",
+    "notes": [
+      "Re-review of the revised script. All 6 facts confirmed on Wikipedia (Cherry; Keyboard technology): 1953 and Walter Lorain Cherry, MX around 1985, up to 100M actuations, 4.0 mm travel, Blue 2.2 mm, Hall-effect 0.1-4.0 mm. Topic verify list checked. Fixes applied in m_cheap, h_turn, hook3, s_press and h_point. New beats x_wires, g_all, back, b_why and u_hid are accurate. Disclaimer ends the description."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-06T18:40:36.436991+00:00",
+    "finishedAt": "2026-12-06T19:06:02.934656+00:00",
+    "notes": [
+      "fingerprint: b36d6b5e73f56a68.de3cc96d51e9874f",
+      "1.9 s with nothing new on screen in beat 'u_hid' (at most 1.8 s): add an action on the phrase being said there",
+      "26 of 89 stills are mostly empty background (at 35 s, 40 s, 55 s, 90 s, 110 s, 150 s): fill the frame (a set, the cast big, money as a thing)",
+      "thumbnails: thumbnail A: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+      "thumbnails: thumbnail B: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+      "thumbnails: thumbnail C: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+      "note: only 3 shot sizes (close, medium, wide); a long video needs at least 4 of wide, medium, close, extreme",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: 44 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'the same keyboard floating on a dark stage, its case turning see-through over the wires inside' in 3 shots in a row: move the story somewhere else",
+      "note: Switch draws 75 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-06T19:08:13.235412+00:00",
+    "finishedAt": "2026-12-06T19:35:00.276406+00:00",
+    "notes": [
+      "fingerprint: 1303013aefafe66e.d57a3da3de37b0cc",
+      "1.9 s with nothing new on screen in beat 'u_hid' (at most 1.8 s): add an action on the phrase being said there",
+      "thumbnail-b.png is empty at phone size (edges 0.144, 0.15-0.5): fill it with the story",
+      "thumbnails: thumbnail A: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+      "thumbnails: thumbnail B: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+      "thumbnails: thumbnail C: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+      "note: only 3 shot sizes (close, medium, wide); a long video needs at least 4 of wide, medium, close, extreme",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: 44 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'the same keyboard floating on a dark stage, its case turning see-through over the wires inside' in 3 shots in a row: move the story somewhere else",
+      "note: Switch draws 75 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-06T19:38:27.776835+00:00",
+    "finishedAt": "2026-12-06T20:04:45.756239+00:00",
+    "notes": [
+      "fingerprint: 432e62c065b091fe.63c197697c020f21",
+      "1.9 s with nothing new on screen in beat 'u_hid' (at most 1.8 s): add an action on the phrase being said there",
+      "note: only 3 shot sizes (close, medium, wide); a long video needs at least 4 of wide, medium, close, extreme",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: 44 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'the same keyboard floating on a dark stage, its case turning see-through over the wires inside' in 3 shots in a row: move the story somewhere else",
+      "note: Switch draws 75 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-06T20:06:21.126550+00:00",
+    "finishedAt": "2026-12-06T20:33:22.826349+00:00",
+    "notes": [
+      "fingerprint: 6a9eb40cf9567b26.63c197697c020f21",
+      "444 s, mint/datahall (preview only)",
+      "note: only 3 shot sizes (close, medium, wide); a long video needs at least 4 of wide, medium, close, extreme",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: 44 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'the same keyboard floating on a dark stage, its case turning see-through over the wires inside' in 3 shots in a row: move the story somewhere else",
+      "note: Switch draws 75 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-06T20:35:19.808067+00:00",
+    "finishedAt": "2026-12-06T20:35:19.808067+00:00",
+    "notes": [
+      "[script] 0:44-0:54 s_cherry: the founding year 1953 is cut off at the top edge and covered by the 'Data: Wikipedia...' source line for the whole beat, and 1985 then lands stacked under it. Put each year on the brass plate as its own engraved line (params.things), below the source line, one label per anchor.",
+      "[script] 1:20-1:23 s_travel: the '4 mm' and '2.2 mm' figures are drawn in the same top-left chip and overlap into '24mm', a wrong-looking figure. Put the travel on the ruler's cyan bracket and the contact point on the amber line, each on its own thing, not a floating headline chip.",
+      "[script] 6:45-6:46 h_point: '0.1 mm' and '4 mm' are stacked in the same top-left chip and read as '0:1mm'. Put 0.1 mm on the top end of the depth gauge and 4 mm on its bottom end.",
+      "[script] 6:46-6:53 h_pct: '2.5%' sits clipped at the left edge and '55%' sits under the ILLUSTRATION tag at the top right. Put 2.5% on the Hall gauge's trigger line and 55% on the blue switch's lower mark, inside the frame.",
+      "[script] 5:33-5:40 u_french: the layout swap is never drawn. The QWERTY table vanishes, the screen shows grey lines and one lit cell, then an A, so 'the key where your Q sits now types an A' is stood in for, not shown. Show the table changing to AZERTY with the Q cell turning into A while the same card glows on the cable.",
+      "[minor] 0:59-1:01 s_explode ends on a dark close-up of the base; the two leaves 'not quite touching' are not readable",
+      "[minor] 5:09-5:26 u_usb and u_hid hold nearly the same wide picture (tower, small keyboard, a hollow ring); the report card of dots is barely visible",
+      "[minor] 4:20-4:28 b_rattle shows one copper leaf most of the beat rather than two leaves bouncing",
+      "[minor] 6:20 h_turn: 'THE MAGNET' label drifts off the top edge at the end of the beat",
+      "[minor] code craft notes: only 3 shot sizes, Switch component 75 s in a row, 44 s without a close-up; audio mean -16.3 dB (target about -18)",
+      "[minor] thumbnail C (GHOST KEYS, red K) reads well small and stands out in the feed; it sells one chapter (3:24-4:14) rather than the whole press, but the video delivers it. I'd click C; Studio's pick c agrees"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-06T20:37:23.019657+00:00",
+    "finishedAt": "2026-12-06T21:04:03.057213+00:00",
+    "notes": [
+      "fingerprint: 22bed1d218aabf92.fadacb78afe1cc36",
+      "444 s, mint/datahall (preview only)",
+      "note: only 3 shot sizes (close, medium, wide); a long video needs at least 4 of wide, medium, close, extreme",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: 44 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'the same keyboard floating on a dark stage, its case turning see-through over the wires inside' in 3 shots in a row: move the story somewhere else",
+      "note: Switch draws 75 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-06T21:04:25.973966+00:00",
+    "finishedAt": "2026-12-06T21:04:25.973966+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-06T21:05:14.234624+00:00",
+    "finishedAt": "2026-12-06T21:05:14.234624+00:00",
+    "notes": [
+      "[script] ~1:21-1:23 s_travel (end, on 'contact at 2.2'): the camera's closing push-in on the switch crops the painted '4 mm' and '2.2 mm' labels off the left edge (only 'mm' shows), so the contact figure is never readable as it is said. End the beat on a medium shot that keeps the ruler and both labels in frame (camera 'on': all), or place the labels on the part of the ruler that stays in view.",
+      "[script] ~6:43-6:45 h_point (end, on 'millimetres to 4'): the same push-in cuts both gauge labels off the left edge ('mm' only); 0.1 and 4 are not readable when spoken. Keep the gauge and its two end labels in frame for the last shot.",
+      "[script] ~6:50-6:53 h_pct (end, on 'until 55%'): '2.5%' is cut off at the top-left and the blue switch's '55% Blue' mark is cut off at the right edge as the camera moves. Frame the last shot so the Hall gauge and the blue switch's mark are both inside the frame.",
+      "[minor] fixed and checked: s_cherry years on the brass plate (1953 founded, 1985 on sale) read cleanly; u_french flips QWERTY to AZERTY and the A rises; l_life 100M on the rig's counter; s_explode ends with the spring and leaf visible",
+      "[minor] preview.png (20:50) is older than motion.png (21:03): its 6:30-6:45 stills show a QWERTY/AZERTY screen floating behind the Hall switch that motion.png does not; regenerate the preview and confirm the layout screen does not leak into the Hall set",
+      "[minor] thumbnail C (GHOST KEYS) unchanged: readable small, stands out in the feed, delivered at 3:24-4:14; Studio's pick c agrees"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-06T21:06:33.810857+00:00",
+    "finishedAt": "2026-12-06T21:33:15.028452+00:00",
+    "notes": [
+      "fingerprint: a4758abae1d5f443.1619c1be314cc7d2",
+      "444 s, mint/datahall (preview only)",
+      "note: only 3 shot sizes (close, medium, wide); a long video needs at least 4 of wide, medium, close, extreme",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: 78 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'the same keyboard floating on a dark stage, its case turning see-through over the wires inside' in 3 shots in a row: move the story somewhere else",
+      "note: Switch draws 75 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-06T21:33:48.958130+00:00",
+    "finishedAt": "2026-12-06T21:33:48.958130+00:00",
+    "notes": [
+      "Round 3: every big problem named before is fixed. Figures sit on their objects and stay in frame (s_cherry plate, s_travel ruler 4 mm/2.2 mm, h_point gauge 0.1 mm/4 mm, h_pct 2.5% and 55%, l_life 100M counter), u_french flips QWERTY to AZERTY, and the layout screen no longer leaks into the Hall set. 444 s, layout_problems empty, disclaimer in description.",
+      "[minor] ~6:52 h_pct wide end shot: the 2.5% and 55% labels are small in the frame, but readable",
+      "[minor] 5:09-5:26 u_usb and u_hid hold nearly the same wide picture; the report card of dots is barely visible",
+      "[minor] 4:20-4:28 b_rattle shows mostly one copper leaf, not two bouncing",
+      "[minor] code craft notes: only 3 shot sizes, Switch 75 s in a row, 44 s without a close-up; audio mean -16.3 dB (target about -18)",
+      "[minor] thumbnail C (GHOST KEYS) reads well small and stands out in the feed; it sells one chapter (3:24-4:14), which the video delivers; Studio's pick c agrees",
+      "fingerprint: a4758abae1d5f443.1619c1be314cc7d2"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-06T21:33:54.967037+00:00",
+    "finishedAt": "2026-12-07T01:22:59.235925+00:00",
+    "notes": [
+      "444 s, mint/datahall, peak -1.0 dB, mean -16.3 dB",
+      "note: only 3 shot sizes (close, medium, wide); a long video needs at least 4 of wide, medium, close, extreme",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: 78 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'the same keyboard floating on a dark stage, its case turning see-through over the wires inside' in 3 shots in a row: move the story somewhere else",
+      "note: Switch draws 75 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-07T01:23:26.117831+00:00",
+    "finishedAt": "2026-12-07T01:23:26.117831+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

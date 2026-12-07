@@ -1,0 +1,6992 @@
+{
+ "template": "long_story",
+ "format": "long",
+ "seed": 120621,
+ "story": "inside_when_you",
+ "currency": "USD",
+ "style": {
+  "palette": "mint",
+  "genre": "datahall",
+  "key": "G",
+  "bpm": 66
+ },
+ "hook_style": "myth",
+ "cta": "Which everyday machine should we open next?",
+ "feed_id": "2026-11-30-keyboard-one-key",
+ "title": "How Does Your Keyboard Work? Inside One Key Press",
+ "facts": [
+  {
+   "label": "Year Walter Lorain Cherry founded the Cherry company",
+   "value": 1953,
+   "unit": "year",
+   "as_of": "1953-01-01",
+   "source": "Wikipedia (Cherry)",
+   "url": "https://en.wikipedia.org/wiki/Cherry_(company)",
+   "fixed": true
+  },
+  {
+   "label": "Year Cherry MX switches were first marketed, around",
+   "value": 1985,
+   "unit": "year",
+   "as_of": "1985-01-01",
+   "source": "Wikipedia (Cherry)",
+   "url": "https://en.wikipedia.org/wiki/Cherry_(company)",
+   "fixed": true
+  },
+  {
+   "label": "Advertised lifespan of a Cherry switch, up to, in millions of presses",
+   "value": 100,
+   "unit": "count_million",
+   "as_of": "2026-11-30",
+   "source": "Wikipedia (Cherry)",
+   "url": "https://en.wikipedia.org/wiki/Cherry_(company)",
+   "fixed": true
+  },
+  {
+   "label": "Total travel of most Cherry MX switches, in millimetres",
+   "value": 4.0,
+   "unit": "count",
+   "as_of": "2026-11-30",
+   "source": "Wikipedia (Cherry)",
+   "url": "https://en.wikipedia.org/wiki/Cherry_(company)",
+   "fixed": true
+  },
+  {
+   "label": "Actuation point of a Cherry MX Blue switch, in millimetres",
+   "value": 2.2,
+   "unit": "count",
+   "as_of": "2026-11-30",
+   "source": "Wikipedia (Cherry)",
+   "url": "https://en.wikipedia.org/wiki/Cherry_(company)",
+   "fixed": true
+  },
+  {
+   "label": "Shallowest adjustable actuation point of a Hall-effect key, in millimetres",
+   "value": 0.1,
+   "unit": "count",
+   "as_of": "2026-11-30",
+   "source": "Wikipedia (Keyboard technology)",
+   "url": "https://en.wikipedia.org/wiki/Keyboard_technology",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "blue",
+   "kind": "rate",
+   "part": 2.2,
+   "whole": 4.0,
+   "facts": {
+    "part": 5,
+    "whole": 4
+   }
+  },
+  {
+   "name": "hall",
+   "kind": "rate",
+   "part": 0.1,
+   "whole": 4.0,
+   "facts": {
+    "part": 6,
+    "whole": 4
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "Press one key, and its letter is on your screen before your finger has even come back up. Yet the chip inside your keyboard has no wire of its own to that key.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "letter": {
+     "word": "letter"
+    },
+    "finger": {
+     "word": "finger"
+    },
+    "chip": {
+     "word": "chip"
+    },
+    "wire": {
+     "word": "wire"
+    },
+    "own": {
+     "word": "own"
+    },
+    "and": {
+     "word": "and"
+    },
+    "screen": {
+     "word": "screen"
+    },
+    "come": {
+     "word": "come"
+    },
+    "up": {
+     "word": "up"
+    },
+    "keyboard": {
+     "word": "keyboard"
+    }
+   },
+   "params": {
+    "component": "Desk",
+    "place": [
+     "a mechanical keyboard and a monitor on a desk at night, a text editor open on the screen",
+     "the keyboard on the desk, its case turning see-through over the wires inside"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "letter",
+      "size": "medium",
+      "on": "screen"
+     },
+     {
+      "at": "chip",
+      "size": "close",
+      "on": "keys"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "press",
+      "what": "a finger presses the J key down"
+     },
+     {
+      "at": "letter",
+      "do": "letter",
+      "what": "the letter J appears on the monitor"
+     },
+     {
+      "at": "finger",
+      "do": "up",
+      "what": "the finger lifts off"
+     },
+     {
+      "at": "chip",
+      "do": "xray",
+      "what": "the keyboard's case turns see-through, the chip glowing inside"
+     },
+     {
+      "at": "wire",
+      "do": "wire",
+      "what": "a straight line from the J key to the chip draws in"
+     },
+     {
+      "at": "own",
+      "do": "cross",
+      "what": "a red cross snaps over that line"
+     },
+     {
+      "at": "and",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'and' is said"
+     },
+     {
+      "at": "screen",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'screen' is said"
+     },
+     {
+      "at": "come",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'come' is said"
+     },
+     {
+      "at": "up",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'up' is said"
+     },
+     {
+      "at": "keyboard",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'keyboard' is said"
+     }
+    ],
+    "things": [
+     "keyboard",
+     "monitor",
+     "finger",
+     "controller chip"
+    ],
+    "labels": [
+     {
+      "at": "chip",
+      "text": "the chip",
+      "on": "chip"
+     }
+    ],
+    "tag": "illustration",
+    "shows": "a finger presses J, the letter appears on the monitor, the keyboard turns see-through and a red cross lands on the straight wire from the J key to the chip"
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "start"
+    }
+   ]
+  },
+  {
+   "id": "hook2",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "Most people guess every key is wired straight to the computer. It isn't. And if the chip ever guessed wrong, letters you never typed would land on your screen.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "guess": {
+     "word": "guess"
+    },
+    "straight": {
+     "word": "straight"
+    },
+    "isnt": {
+     "word": "isn't"
+    },
+    "chip": {
+     "word": "chip"
+    },
+    "wrong": {
+     "word": "wrong"
+    },
+    "typed": {
+     "word": "typed"
+    },
+    "screen": {
+     "word": "screen"
+    },
+    "key": {
+     "word": "key"
+    },
+    "computer": {
+     "word": "computer"
+    },
+    "land": {
+     "word": "land"
+    }
+   },
+   "params": {
+    "component": "Xray",
+    "place": "the same keyboard floating on a dark stage, its case turning see-through over the wires inside",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "wrong",
+      "size": "medium",
+      "on": "keys"
+     },
+     {
+      "at": "screen",
+      "size": "close",
+      "on": "keys"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "xray",
+      "what": "the see-through keyboard turns slowly"
+     },
+     {
+      "at": "guess",
+      "do": "fan",
+      "what": "a straight wire from every key fans toward the chip"
+     },
+     {
+      "at": "straight",
+      "do": "bundle",
+      "what": "the wires bunch into a thick bundle"
+     },
+     {
+      "at": "isnt",
+      "do": "cut",
+      "what": "the bundle fades away"
+     },
+     {
+      "at": "chip",
+      "do": "chip",
+      "what": "the chip glows at the keyboard's edge"
+     },
+     {
+      "at": "wrong",
+      "do": "ghost",
+      "what": "a key the finger never touched lights red"
+     },
+     {
+      "at": "typed",
+      "do": "ghosts",
+      "what": "red ghost letters drift up out of the keys"
+     },
+     {
+      "at": "screen",
+      "do": "fade",
+      "what": "the ghost letters fade"
+     },
+     {
+      "at": "key",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'key' is said"
+     },
+     {
+      "at": "computer",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'computer' is said"
+     },
+     {
+      "at": "land",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'land' is said"
+     }
+    ],
+    "things": [
+     "see-through keyboard",
+     "wire bundle",
+     "controller chip",
+     "ghost letters"
+    ],
+    "tag": "illustration"
+   }
+  },
+  {
+   "id": "hook3",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "What stops those phantom letters is a part smaller than a grain of rice. And many new keys have no metal contacts at all. They read your finger with a magnet.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "stops": {
+     "word": "stops"
+    },
+    "grain": {
+     "word": "grain"
+    },
+    "new": {
+     "word": "new"
+    },
+    "metal": {
+     "word": "metal"
+    },
+    "magnet": {
+     "word": "magnet"
+    },
+    "finger": {
+     "word": "finger"
+    },
+    "letters": {
+     "word": "letters"
+    },
+    "smaller": {
+     "word": "smaller"
+    },
+    "rice": {
+     "word": "rice"
+    },
+    "they": {
+     "word": "they"
+    }
+   },
+   "params": {
+    "component": "Xray",
+    "place": "the same keyboard floating on a dark stage, its case turning see-through over the wires inside",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "keys"
+     },
+     {
+      "at": "grain",
+      "size": "close",
+      "on": "key"
+     },
+     {
+      "at": "magnet",
+      "size": "medium",
+      "on": "key"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "ghost",
+      "what": "a red ghost key glows"
+     },
+     {
+      "at": "stops",
+      "do": "diode",
+      "what": "a tiny glass diode slides in under it"
+     },
+     {
+      "at": "grain",
+      "do": "rice",
+      "what": "a grain of rice lies beside it for size"
+     },
+     {
+      "at": "new",
+      "do": "clean",
+      "what": "the red glow goes out"
+     },
+     {
+      "at": "metal",
+      "do": "contacts",
+      "what": "two metal contacts under a key spark"
+     },
+     {
+      "at": "magnet",
+      "do": "magnet",
+      "what": "a small magnet glows inside a key's stem"
+     },
+     {
+      "at": "finger",
+      "do": "field",
+      "what": "field lines bloom around the magnet"
+     },
+     {
+      "at": "letters",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'letters' is said"
+     },
+     {
+      "at": "smaller",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'smaller' is said"
+     },
+     {
+      "at": "rice",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'rice' is said"
+     },
+     {
+      "at": "they",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'they' is said"
+     }
+    ],
+    "things": [
+     "diode",
+     "grain of rice",
+     "magnet",
+     "see-through keyboard"
+    ],
+    "labels": [
+     {
+      "at": "grain",
+      "text": "diode",
+      "on": "key"
+     }
+    ],
+    "tag": "illustration",
+    "shows": "a red ghost key glows until a tiny diode slides in under it and the red goes out; then a magnet glows inside another key's stem with field lines blooming round it"
+   }
+  },
+  {
+   "id": "route",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "cut",
+   "say": "Your press starts in the switch under your finger. It crosses a grid of wires to a tiny chip, gets cleaned up, and leaves down the cable as a code, not a letter.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "switch": {
+     "word": "switch"
+    },
+    "grid": {
+     "word": "grid"
+    },
+    "chip": {
+     "word": "chip"
+    },
+    "cleaned": {
+     "word": "cleaned"
+    },
+    "cable": {
+     "word": "cable"
+    },
+    "code": {
+     "word": "code"
+    },
+    "letter": {
+     "word": "letter"
+    },
+    "starts": {
+     "word": "starts"
+    },
+    "it": {
+     "word": "it"
+    },
+    "to": {
+     "word": "to"
+    },
+    "leaves": {
+     "word": "leaves"
+    }
+   },
+   "params": {
+    "component": "Xray",
+    "place": "the same keyboard floating on a dark stage, its case turning see-through over the wires inside",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "grid",
+      "size": "medium",
+      "on": "keys"
+     },
+     {
+      "at": "cable",
+      "size": "medium",
+      "on": "cable"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "xray",
+      "what": "the see-through keyboard sits level"
+     },
+     {
+      "at": "switch",
+      "do": "sw",
+      "what": "the switch under the J key lights"
+     },
+     {
+      "at": "grid",
+      "do": "grid",
+      "what": "the rows and columns of wire light up"
+     },
+     {
+      "at": "chip",
+      "do": "chip",
+      "what": "a pulse runs along the wires to the chip"
+     },
+     {
+      "at": "cleaned",
+      "do": "clean",
+      "what": "the pulse turns from jagged to smooth"
+     },
+     {
+      "at": "cable",
+      "do": "path",
+      "what": "the pulse runs down the cable"
+     },
+     {
+      "at": "code",
+      "do": "code",
+      "what": "a small card of lit dots rides out of the cable's end"
+     },
+     {
+      "at": "letter",
+      "do": "noletter",
+      "what": "a J beside it is crossed out"
+     },
+     {
+      "at": "starts",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'starts' is said"
+     },
+     {
+      "at": "it",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'it' is said"
+     },
+     {
+      "at": "to",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'to' is said"
+     },
+     {
+      "at": "leaves",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'leaves' is said"
+     }
+    ],
+    "things": [
+     "see-through keyboard",
+     "switch",
+     "wire grid",
+     "chip",
+     "cable"
+    ],
+    "labels": [
+     {
+      "at": "switch",
+      "text": "switch",
+      "on": "key"
+     },
+     {
+      "at": "grid",
+      "text": "wire grid",
+      "on": "keys"
+     },
+     {
+      "at": "cable",
+      "text": "cable",
+      "on": "cable"
+     }
+    ],
+    "tag": "illustration",
+    "shows": "the J switch lights, a pulse runs along its row of wire to the chip, turns from jagged to smooth there, runs down the cable and comes out as a card of lit dots beside a crossed-out J"
+   }
+  },
+  {
+   "id": "s_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "What's under a keycap? Pull one off a mechanical keyboard, and you find a switch: a small box with a coloured stem sticking out of the top.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "pull": {
+     "word": "pull"
+    },
+    "switch": {
+     "word": "switch"
+    },
+    "box": {
+     "word": "box"
+    },
+    "coloured": {
+     "word": "coloured"
+    },
+    "top": {
+     "word": "top"
+    },
+    "mechanical": {
+     "word": "mechanical"
+    },
+    "you": {
+     "word": "you"
+    },
+    "out": {
+     "word": "out"
+    },
+    "stem": {
+     "word": "stem"
+    }
+   },
+   "params": {
+    "component": "Switch",
+    "place": "a single key switch standing on a dark workbench, its keycap beside it, opening up part by part",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "all"
+     },
+     {
+      "at": "switch",
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "stem",
+      "size": "close",
+      "on": "stem"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "cap",
+      "what": "a keycap sits on its switch"
+     },
+     {
+      "at": "pull",
+      "do": "lift",
+      "what": "the keycap lifts off"
+     },
+     {
+      "at": "switch",
+      "do": "switch",
+      "what": "the switch turns toward us"
+     },
+     {
+      "at": "box",
+      "do": "box",
+      "what": "its housing glints"
+     },
+     {
+      "at": "coloured",
+      "do": "stem",
+      "what": "the blue stem pops up and down once"
+     },
+     {
+      "at": "top",
+      "do": "stemglow",
+      "what": "the stem's cross glows"
+     },
+     {
+      "at": "mechanical",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'mechanical' is said"
+     },
+     {
+      "at": "you",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'you' is said"
+     },
+     {
+      "at": "out",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'out' is said"
+     }
+    ],
+    "things": [
+     "key switch",
+     "keycap",
+     "stem",
+     "housing"
+    ],
+    "labels": [
+     {
+      "at": "switch",
+      "text": "switch",
+      "on": "all"
+     },
+     {
+      "at": "stem",
+      "text": "stem",
+      "on": "stem"
+     }
+    ],
+    "sign": {
+     "text": "THE SWITCH",
+     "at": "start",
+     "on": "sign"
+    },
+    "tag": "illustration",
+    "shows": "the keycap lifts off its switch and the switch turns toward us, its blue stem bobbing once"
+   }
+  },
+  {
+   "id": "s_cherry",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The best known is the Cherry MX. Walter Lorain Cherry founded his company in {fact1}, and MX switches have been sold since about {fact2}.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "best": {
+     "word": "best"
+    },
+    "founded": {
+     "word": "founded"
+    },
+    "company": {
+     "word": "company"
+    },
+    "switches": {
+     "word": "switches"
+    },
+    "sold": {
+     "word": "sold"
+    },
+    "and": {
+     "word": "and"
+    },
+    "about": {
+     "word": "about"
+    },
+    "walter": {
+     "word": "Walter"
+    },
+    "is": {
+     "word": "is"
+    }
+   },
+   "params": {
+    "component": "Switch",
+    "place": "a single key switch standing on a dark workbench, its keycap beside it, opening up part by part",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "founded",
+      "size": "medium",
+      "on": "plaque"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "switch",
+      "what": "the switch turns on its stand"
+     },
+     {
+      "at": "best",
+      "do": "badge",
+      "what": "a small brass plate rises beside it"
+     },
+     {
+      "at": "founded",
+      "do": "plaque",
+      "what": "the plate's first year writes on"
+     },
+     {
+      "at": "company",
+      "do": "glint",
+      "what": "the plate glints"
+     },
+     {
+      "at": "switches",
+      "do": "row",
+      "what": "a row of switches slides in behind"
+     },
+     {
+      "at": "sold",
+      "do": "plaqueb",
+      "what": "a second line writes on the plate"
+     },
+     {
+      "at": "and",
+      "do": "accent",
+      "what": "a soft glint runs over the brass plate as 'and' is said"
+     },
+     {
+      "at": "about",
+      "do": "accent",
+      "what": "a soft glint runs over the plate's second line as 'about' is said"
+     },
+     {
+      "at": "walter",
+      "do": "accent",
+      "what": "a soft glint runs over the plate as 'Walter' is said"
+     },
+     {
+      "at": "is",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'is' is said"
+     }
+    ],
+    "things": [
+     "key switch",
+     "brass plate",
+     "row of switches"
+    ],
+    "labels": [
+     {
+      "at": "founded",
+      "text": "founded",
+      "on": "plaque",
+      "fig": "founded"
+     },
+     {
+      "at": "sold",
+      "text": "on sale",
+      "on": "plaqueb",
+      "fig": "since"
+     }
+    ],
+    "fig": {
+     "founded": "{fact1}",
+     "since": "{fact2}"
+    },
+    "tag": "illustration",
+    "shows": "the switch turns on its stand while a brass plate rises beside it and its two years write on, and a row of switches slides in behind"
+   }
+  },
+  {
+   "id": "s_explode",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Take one apart. Inside are a stem, a spring under it, and two thin metal leaves standing side by side, not quite touching.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "apart": {
+     "word": "apart"
+    },
+    "stem": {
+     "word": "stem"
+    },
+    "spring": {
+     "word": "spring"
+    },
+    "leaves": {
+     "word": "leaves"
+    },
+    "side": {
+     "word": "side"
+    },
+    "touching": {
+     "word": "touching"
+    },
+    "two": {
+     "word": "two"
+    },
+    "not": {
+     "word": "not"
+    }
+   },
+   "params": {
+    "component": "Switch",
+    "place": "a single key switch standing on a dark workbench, its keycap beside it, opening up part by part",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "leaves",
+      "size": "medium",
+      "on": "leaves"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "switch",
+      "what": "the closed switch on the bench"
+     },
+     {
+      "at": "apart",
+      "do": "explode",
+      "what": "its top shell lifts away and the parts float apart"
+     },
+     {
+      "at": "stem",
+      "do": "stemlit",
+      "what": "the stem lights"
+     },
+     {
+      "at": "spring",
+      "do": "springlit",
+      "what": "the spring lights"
+     },
+     {
+      "at": "leaves",
+      "do": "leaflit",
+      "what": "two copper leaves light"
+     },
+     {
+      "at": "side",
+      "do": "gap",
+      "what": "a thin gap between them glows"
+     },
+     {
+      "at": "touching",
+      "do": "gappulse",
+      "what": "the gap pulses"
+     },
+     {
+      "at": "two",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'two' is said"
+     },
+     {
+      "at": "not",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'not' is said"
+     }
+    ],
+    "things": [
+     "housing",
+     "stem",
+     "spring",
+     "metal leaves"
+    ],
+    "labels": [
+     {
+      "at": "stem",
+      "text": "stem",
+      "on": "stem"
+     },
+     {
+      "at": "spring",
+      "text": "spring",
+      "on": "spring"
+     },
+     {
+      "at": "leaves",
+      "text": "metal leaves",
+      "on": "leaves"
+     }
+    ],
+    "tag": "illustration",
+    "shows": "the switch's top shell lifts off and its stem, spring and two metal leaves float apart in a row, each lighting as it is named",
+    "studied": "procedural-exploded-view"
+   }
+  },
+  {
+   "id": "s_press",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Press down, and the stem slides down past the leaves. The spring squeezes, ready to push the key back up.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "press": {
+     "word": "press"
+    },
+    "slides": {
+     "word": "slides"
+    },
+    "spring": {
+     "word": "spring"
+    },
+    "ready": {
+     "word": "ready"
+    },
+    "push": {
+     "word": "push"
+    },
+    "and": {
+     "word": "and"
+    },
+    "leaves": {
+     "word": "leaves"
+    },
+    "key": {
+     "word": "key"
+    }
+   },
+   "params": {
+    "component": "Switch",
+    "place": "a single key switch standing on a dark workbench, its keycap beside it, opening up part by part",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "spring",
+      "size": "medium",
+      "on": "stem"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "close",
+      "what": "the parts settle back together, the shell open"
+     },
+     {
+      "at": "press",
+      "do": "press",
+      "what": "the stem slides down"
+     },
+     {
+      "at": "slides",
+      "do": "slide",
+      "what": "its leg slides past the leaves"
+     },
+     {
+      "at": "spring",
+      "do": "squeeze",
+      "what": "the spring squeezes"
+     },
+     {
+      "at": "ready",
+      "do": "springglow",
+      "what": "the spring glows"
+     },
+     {
+      "at": "push",
+      "do": "release",
+      "what": "the stem springs back up"
+     },
+     {
+      "at": "and",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'and' is said"
+     },
+     {
+      "at": "leaves",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'leaves' is said"
+     },
+     {
+      "at": "key",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'key' is said"
+     }
+    ],
+    "things": [
+     "stem",
+     "spring",
+     "metal leaves"
+    ],
+    "tag": "illustration",
+    "shows": "the stem slides down past the leaves, the spring squeezes under it, then pushes the stem back up"
+   }
+  },
+  {
+   "id": "s_contact",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "As it goes down, the stem moves out of the way, and one leaf springs against the other. Metal touches metal, and a circuit closes.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "way": {
+     "word": "way"
+    },
+    "springs": {
+     "word": "springs"
+    },
+    "metal": {
+     "word": "metal"
+    },
+    "touches": {
+     "word": "touches"
+    },
+    "circuit": {
+     "word": "circuit"
+    },
+    "closes": {
+     "word": "closes"
+    },
+    "down": {
+     "word": "down"
+    },
+    "out": {
+     "word": "out"
+    }
+   },
+   "params": {
+    "component": "Switch",
+    "place": "a single key switch standing on a dark workbench, its keycap beside it, opening up part by part",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "leaves"
+     },
+     {
+      "at": "circuit",
+      "size": "medium",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "press",
+      "what": "the stem moves down"
+     },
+     {
+      "at": "way",
+      "do": "leg",
+      "what": "its leg moves off the moving leaf"
+     },
+     {
+      "at": "springs",
+      "do": "flip",
+      "what": "the leaf springs over"
+     },
+     {
+      "at": "metal",
+      "do": "spark",
+      "what": "a spark at the touch"
+     },
+     {
+      "at": "touches",
+      "do": "touch",
+      "what": "the two leaves touch"
+     },
+     {
+      "at": "circuit",
+      "do": "lamp",
+      "what": "a little lamp wired to the leaves lights"
+     },
+     {
+      "at": "closes",
+      "do": "loop",
+      "what": "current runs round the loop"
+     },
+     {
+      "at": "down",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'down' is said"
+     },
+     {
+      "at": "out",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'out' is said"
+     }
+    ],
+    "things": [
+     "metal leaves",
+     "stem",
+     "lamp",
+     "wires"
+    ],
+    "tag": "illustration",
+    "shows": "the stem's leg moves down off the moving leaf, the leaf springs over and touches the fixed one with a spark, and a lamp wired to both lights"
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "touches"
+    }
+   ]
+  },
+  {
+   "id": "s_travel",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "How far does a key go? Most MX switches travel {fact4} millimetres in all. A clicky Blue makes contact at {fact5}.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "far": {
+     "word": "far"
+    },
+    "travel": {
+     "word": "travel"
+    },
+    "millimetres": {
+     "word": "millimetres"
+    },
+    "clicky": {
+     "word": "clicky"
+    },
+    "contact": {
+     "word": "contact"
+    },
+    "all": {
+     "word": "all"
+    },
+    "tail": {
+     "end": 0.6
+    },
+    "most": {
+     "word": "Most"
+    },
+    "key": {
+     "word": "key"
+    }
+   },
+   "params": {
+    "component": "Switch",
+    "place": "a single key switch standing on a dark workbench, its keycap beside it, opening up part by part",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "travel",
+      "size": "medium",
+      "on": "ruler"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "ruler",
+      "what": "a ruler stands beside the stem"
+     },
+     {
+      "at": "far",
+      "do": "press",
+      "what": "the stem starts down"
+     },
+     {
+      "at": "travel",
+      "do": "full",
+      "what": "a bracket along the ruler opens to the full travel"
+     },
+     {
+      "at": "millimetres",
+      "do": "bottom",
+      "what": "the stem reaches the bottom"
+     },
+     {
+      "at": "clicky",
+      "do": "release",
+      "what": "the stem rises"
+     },
+     {
+      "at": "contact",
+      "do": "mark",
+      "what": "a line marks where contact happens"
+     },
+     {
+      "at": "all",
+      "do": "accent",
+      "what": "a soft glint runs over the ruler as 'all' is said"
+     },
+     {
+      "at": "tail",
+      "do": "accent",
+      "what": "the contact line on the ruler glints"
+     },
+     {
+      "at": "most",
+      "do": "accent",
+      "what": "a soft glint runs over the stem as 'Most' is said"
+     },
+     {
+      "at": "key",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'key' is said"
+     }
+    ],
+    "things": [
+     "ruler",
+     "stem",
+     "contact mark"
+    ],
+    "labels": [
+     {
+      "at": "travel",
+      "text": "travel",
+      "on": "ruler",
+      "fig": "travel"
+     },
+     {
+      "at": "contact",
+      "text": "contact",
+      "on": "mark",
+      "fig": "contact"
+     }
+    ],
+    "fig": {
+     "travel": "{fact4} mm",
+     "contact": "{fact5} mm"
+    },
+    "tag": "illustration",
+    "shows": "the stem slides down beside a ruler; a cyan bracket opens to the full travel as it bottoms out, and an amber line marks where contact happens"
+   }
+  },
+  {
+   "id": "s_pct",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So the key has done its job at about {blue_pct} of the way down. The rest is room for your finger to slow down.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "job": {
+     "word": "job"
+    },
+    "way": {
+     "word": "way"
+    },
+    "rest": {
+     "word": "rest"
+    },
+    "finger": {
+     "word": "finger"
+    },
+    "slow": {
+     "word": "slow"
+    },
+    "has": {
+     "word": "has"
+    },
+    "of": {
+     "word": "of"
+    },
+    "room": {
+     "word": "room"
+    }
+   },
+   "params": {
+    "component": "Switch",
+    "place": "a single key switch standing on a dark workbench, its keycap beside it, opening up part by part",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "ruler"
+     },
+     {
+      "at": "rest",
+      "size": "medium",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "mark",
+      "what": "the contact line on the ruler glows"
+     },
+     {
+      "at": "job",
+      "do": "press",
+      "what": "the stem goes down to the line"
+     },
+     {
+      "at": "way",
+      "do": "pctfill",
+      "what": "the ruler fills up to the line"
+     },
+     {
+      "at": "rest",
+      "do": "rest",
+      "what": "the space below the line lights pale"
+     },
+     {
+      "at": "finger",
+      "do": "finger",
+      "what": "a fingertip rides the keycap down"
+     },
+     {
+      "at": "slow",
+      "do": "soft",
+      "what": "it slows and stops at the bottom"
+     },
+     {
+      "at": "has",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'has' is said"
+     },
+     {
+      "at": "of",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'of' is said"
+     },
+     {
+      "at": "room",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'room' is said"
+     }
+    ],
+    "things": [
+     "ruler",
+     "stem",
+     "fingertip"
+    ],
+    "labels": [
+     {
+      "at": "way",
+      "text": "of the way",
+      "on": "mark",
+      "fig": "pct"
+     }
+    ],
+    "fig": {
+     "pct": "{blue_pct}"
+    },
+    "tag": "illustration"
+   }
+  },
+  {
+   "id": "s_click",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "A Blue also clicks. A small plastic sleeve around its stem snaps down near that point, so you hear and feel the moment the press counts.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "clicks": {
+     "word": "clicks"
+    },
+    "sleeve": {
+     "word": "sleeve"
+    },
+    "snaps": {
+     "word": "snaps"
+    },
+    "hear": {
+     "word": "hear"
+    },
+    "feel": {
+     "word": "feel"
+    },
+    "counts": {
+     "word": "counts"
+    },
+    "point": {
+     "word": "point"
+    },
+    "moment": {
+     "word": "moment"
+    }
+   },
+   "params": {
+    "component": "Switch",
+    "place": "a single key switch standing on a dark workbench, its keycap beside it, opening up part by part",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "stem"
+     },
+     {
+      "at": "snaps",
+      "size": "close",
+      "on": "stem"
+     },
+     {
+      "at": "feel",
+      "size": "medium",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "sleeve",
+      "what": "a white sleeve around the stem glows"
+     },
+     {
+      "at": "clicks",
+      "do": "press",
+      "what": "the stem goes down"
+     },
+     {
+      "at": "sleeve",
+      "do": "sleevelit",
+      "what": "the sleeve lights"
+     },
+     {
+      "at": "snaps",
+      "do": "snap",
+      "what": "the sleeve snaps down"
+     },
+     {
+      "at": "hear",
+      "do": "ring",
+      "what": "a ring of sound spreads"
+     },
+     {
+      "at": "feel",
+      "do": "finger",
+      "what": "a fingertip feels the bump"
+     },
+     {
+      "at": "counts",
+      "do": "lamp",
+      "what": "the lamp lights"
+     },
+     {
+      "at": "point",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'point' is said"
+     },
+     {
+      "at": "moment",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'moment' is said"
+     }
+    ],
+    "things": [
+     "sleeve",
+     "stem",
+     "sound ring",
+     "lamp"
+    ],
+    "tag": "illustration",
+    "shows": "the stem moves down, the white sleeve around it snaps down with a ring of sound and the lamp wired to the leaves lights"
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "snaps"
+    }
+   ]
+  },
+  {
+   "id": "s_why",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Why not just press two bare wires together? A spring and two springy leaves give the same feel and the same contact, press after press.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "bare": {
+     "word": "bare"
+    },
+    "spring": {
+     "word": "spring"
+    },
+    "leaves": {
+     "word": "leaves"
+    },
+    "feel": {
+     "word": "feel"
+    },
+    "contact": {
+     "word": "contact"
+    },
+    "after": {
+     "word": "after"
+    },
+    "just": {
+     "word": "just"
+    },
+    "same": {
+     "word": "same"
+    }
+   },
+   "params": {
+    "component": "Switch",
+    "place": "a single key switch standing on a dark workbench, its keycap beside it, opening up part by part",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "same",
+      "size": "medium",
+      "on": "leaves"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "wires",
+      "what": "two bare wires lie on the bench"
+     },
+     {
+      "at": "bare",
+      "do": "wiretouch",
+      "what": "they touch unevenly and flicker"
+     },
+     {
+      "at": "spring",
+      "do": "springlit",
+      "what": "the spring lights"
+     },
+     {
+      "at": "leaves",
+      "do": "leaflit",
+      "what": "the leaves light"
+     },
+     {
+      "at": "feel",
+      "do": "press",
+      "what": "the stem goes down"
+     },
+     {
+      "at": "contact",
+      "do": "spark",
+      "what": "the leaves touch with a spark"
+     },
+     {
+      "at": "after",
+      "do": "repeat",
+      "what": "the stem presses again and again"
+     },
+     {
+      "at": "just",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'just' is said"
+     }
+    ],
+    "things": [
+     "bare wires",
+     "spring",
+     "metal leaves"
+    ],
+    "tag": "illustration",
+    "shows": "two bare wires touch unevenly and flicker; then the spring and leaves light and the stem presses again and again, the leaves touching with a spark each time"
+   }
+  },
+  {
+   "id": "tease1",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "But most keyboards in the world have no metal switch at all. So what's under their keys?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "most": {
+     "word": "most"
+    },
+    "world": {
+     "word": "world"
+    },
+    "metal": {
+     "word": "metal"
+    },
+    "under": {
+     "word": "under"
+    },
+    "all": {
+     "word": "all"
+    },
+    "keys": {
+     "word": "keys"
+    }
+   },
+   "params": {
+    "component": "Switch",
+    "place": "a single key switch standing on a dark workbench, its keycap beside it, opening up part by part",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "keys",
+      "size": "medium",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "switch",
+      "what": "the switch on the bench"
+     },
+     {
+      "at": "most",
+      "do": "fadeout",
+      "what": "the switch fades to an outline"
+     },
+     {
+      "at": "world",
+      "do": "stack",
+      "what": "a stack of plain office keyboards rises behind"
+     },
+     {
+      "at": "metal",
+      "do": "noswitch",
+      "what": "a cross passes over the switch"
+     },
+     {
+      "at": "under",
+      "do": "ask",
+      "what": "a question mark lights"
+     },
+     {
+      "at": "all",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'all' is said"
+     }
+    ],
+    "things": [
+     "switch outline",
+     "office keyboards",
+     "question mark"
+    ],
+    "tag": "illustration",
+    "shows": "the switch fades to an outline, a stack of plain office keyboards rises behind it and a cross passes over the switch"
+   }
+  },
+  {
+   "id": "m_dome",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Lift a key off a cheap office keyboard, and you find a soft rubber dome.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "lift": {
+     "word": "lift"
+    },
+    "office": {
+     "word": "office"
+    },
+    "soft": {
+     "word": "soft"
+    },
+    "rubber": {
+     "word": "rubber"
+    },
+    "off": {
+     "word": "off"
+    },
+    "you": {
+     "word": "you"
+    },
+    "dome": {
+     "word": "dome"
+    }
+   },
+   "params": {
+    "component": "Membrane",
+    "place": "the inside of a cheap office keyboard: a rubber dome over three thin plastic sheets, stacked on a dark bench",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "all"
+     },
+     {
+      "at": "dome",
+      "size": "medium",
+      "on": "dome"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "cap",
+      "what": "a flat keycap sits on the stack"
+     },
+     {
+      "at": "lift",
+      "do": "lift",
+      "what": "the keycap lifts away"
+     },
+     {
+      "at": "office",
+      "do": "stack",
+      "what": "the plastic layers glint below"
+     },
+     {
+      "at": "soft",
+      "do": "dome",
+      "what": "a grey rubber dome swells up"
+     },
+     {
+      "at": "rubber",
+      "do": "squish",
+      "what": "the dome squishes once"
+     },
+     {
+      "at": "off",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'off' is said"
+     },
+     {
+      "at": "you",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'you' is said"
+     }
+    ],
+    "things": [
+     "keycap",
+     "rubber dome",
+     "plastic sheets"
+    ],
+    "labels": [
+     {
+      "at": "dome",
+      "text": "rubber dome",
+      "on": "dome"
+     }
+    ],
+    "sign": {
+     "text": "THE MEMBRANE",
+     "at": "start",
+     "on": "sign"
+    },
+    "tag": "illustration",
+    "shows": "the keycap lifts off the stack and a grey rubber dome swells up underneath, squishing once"
+   }
+  },
+  {
+   "id": "m_layers",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And under the domes? Three thin plastic sheets. The top and bottom ones carry printed tracks that conduct electricity. The middle one is a spacer, full of holes.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "three": {
+     "word": "three"
+    },
+    "top": {
+     "word": "top"
+    },
+    "tracks": {
+     "word": "tracks"
+    },
+    "electricity": {
+     "word": "electricity"
+    },
+    "middle": {
+     "word": "middle"
+    },
+    "holes": {
+     "word": "holes"
+    },
+    "plastic": {
+     "word": "plastic"
+    },
+    "ones": {
+     "word": "ones"
+    },
+    "spacer": {
+     "word": "spacer"
+    },
+    "bottom": {
+     "word": "bottom"
+    }
+   },
+   "params": {
+    "component": "Membrane",
+    "place": "the inside of a cheap office keyboard: a rubber dome over three thin plastic sheets, stacked on a dark bench",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "tracks",
+      "size": "medium",
+      "on": "layers"
+     },
+     {
+      "at": "spacer",
+      "size": "close",
+      "on": "layers"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "layers",
+      "what": "the three sheets float apart"
+     },
+     {
+      "at": "three",
+      "do": "count",
+      "what": "each sheet glints in turn"
+     },
+     {
+      "at": "top",
+      "do": "top",
+      "what": "the top sheet lifts"
+     },
+     {
+      "at": "tracks",
+      "do": "tracks",
+      "what": "silver tracks light on the top and bottom sheets"
+     },
+     {
+      "at": "electricity",
+      "do": "flow",
+      "what": "current runs along the tracks"
+     },
+     {
+      "at": "middle",
+      "do": "spacer",
+      "what": "the middle sheet lights"
+     },
+     {
+      "at": "holes",
+      "do": "holes",
+      "what": "its holes glow"
+     },
+     {
+      "at": "plastic",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'plastic' is said"
+     },
+     {
+      "at": "ones",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'ones' is said"
+     },
+     {
+      "at": "spacer",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'spacer' is said"
+     }
+    ],
+    "things": [
+     "top sheet",
+     "spacer sheet",
+     "bottom sheet",
+     "printed tracks"
+    ],
+    "labels": [
+     {
+      "at": "top",
+      "text": "top sheet",
+      "on": "top"
+     },
+     {
+      "at": "spacer",
+      "text": "spacer",
+      "on": "layers"
+     },
+     {
+      "at": "bottom",
+      "text": "bottom sheet",
+      "on": "bottom"
+     }
+    ],
+    "tag": "illustration",
+    "shows": "the three plastic sheets float apart, silver tracks lighting on the top and bottom sheets with current running along them, and the holes in the middle sheet glowing",
+    "studied": "procedural-exploded-view"
+   }
+  },
+  {
+   "id": "m_press",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Press the key. The dome collapses and pushes the top sheet down through a hole, until its track touches the one below.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "press": {
+     "word": "press"
+    },
+    "collapses": {
+     "word": "collapses"
+    },
+    "pushes": {
+     "word": "pushes"
+    },
+    "hole": {
+     "word": "hole"
+    },
+    "touches": {
+     "word": "touches"
+    },
+    "below": {
+     "word": "below"
+    },
+    "key": {
+     "word": "key"
+    },
+    "down": {
+     "word": "down"
+    }
+   },
+   "params": {
+    "component": "Membrane",
+    "place": "the inside of a cheap office keyboard: a rubber dome over three thin plastic sheets, stacked on a dark bench",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "touches",
+      "size": "close",
+      "on": "contact"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "stackup",
+      "what": "the sheets close up under the dome"
+     },
+     {
+      "at": "press",
+      "do": "press",
+      "what": "a finger presses the key"
+     },
+     {
+      "at": "collapses",
+      "do": "collapse",
+      "what": "the dome collapses"
+     },
+     {
+      "at": "pushes",
+      "do": "push",
+      "what": "the top sheet bends down"
+     },
+     {
+      "at": "hole",
+      "do": "hole",
+      "what": "it dips into the hole"
+     },
+     {
+      "at": "touches",
+      "do": "touch",
+      "what": "the two tracks touch and spark"
+     },
+     {
+      "at": "below",
+      "do": "lamp",
+      "what": "a lamp lights"
+     },
+     {
+      "at": "key",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'key' is said"
+     },
+     {
+      "at": "down",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'down' is said"
+     }
+    ],
+    "things": [
+     "rubber dome",
+     "plastic sheets",
+     "lamp"
+    ],
+    "tag": "illustration",
+    "shows": "a finger presses the key, the rubber dome collapses and pushes the top sheet down through the spacer's hole until its track touches the bottom track and a lamp lights"
+   },
+   "sfx": [
+    {
+     "kind": "pop",
+     "at": "touches"
+    }
+   ]
+  },
+  {
+   "id": "m_same",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Different parts, same idea: one key, one place where two conductors touch and close a circuit.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "different": {
+     "word": "different"
+    },
+    "idea": {
+     "word": "idea"
+    },
+    "place": {
+     "word": "place"
+    },
+    "circuit": {
+     "word": "circuit"
+    },
+    "conductors": {
+     "word": "conductors"
+    },
+    "and": {
+     "word": "and"
+    }
+   },
+   "params": {
+    "component": "Membrane",
+    "place": "the inside of a cheap office keyboard: a rubber dome over three thin plastic sheets, stacked on a dark bench",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "contact"
+     },
+     {
+      "at": "circuit",
+      "size": "medium",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "touch",
+      "what": "the two tracks touching glow"
+     },
+     {
+      "at": "different",
+      "do": "switchside",
+      "what": "the metal switch fades in beside the dome"
+     },
+     {
+      "at": "idea",
+      "do": "both",
+      "what": "both press down together"
+     },
+     {
+      "at": "place",
+      "do": "spot",
+      "what": "a ring circles each contact"
+     },
+     {
+      "at": "circuit",
+      "do": "lamp",
+      "what": "both lamps light"
+     },
+     {
+      "at": "conductors",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'conductors' is said"
+     },
+     {
+      "at": "and",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'and' is said"
+     }
+    ],
+    "things": [
+     "rubber dome",
+     "metal switch",
+     "lamps"
+    ],
+    "tag": "illustration"
+   }
+  },
+  {
+   "id": "m_cheap",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Membranes are cheap and quiet, and they usually cope better with a spill. Either way, all the chip ever sees is one contact closing.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "cheap": {
+     "word": "cheap"
+    },
+    "quiet": {
+     "word": "quiet"
+    },
+    "spill": {
+     "word": "spill"
+    },
+    "chip": {
+     "word": "chip"
+    },
+    "contact": {
+     "word": "contact"
+    },
+    "usually": {
+     "word": "usually"
+    },
+    "better": {
+     "word": "better"
+    },
+    "way": {
+     "word": "way"
+    },
+    "sees": {
+     "word": "sees"
+    }
+   },
+   "params": {
+    "component": "Membrane",
+    "place": "the inside of a cheap office keyboard: a rubber dome over three thin plastic sheets, stacked on a dark bench",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "chip",
+      "size": "medium",
+      "on": "contact"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "press",
+      "what": "the key presses"
+     },
+     {
+      "at": "cheap",
+      "do": "tag",
+      "what": "a small price tag swings from the stack"
+     },
+     {
+      "at": "quiet",
+      "do": "hush",
+      "what": "the stack presses with no sound ring"
+     },
+     {
+      "at": "spill",
+      "do": "spill",
+      "what": "drops of a spill bead and roll off the top sheet"
+     },
+     {
+      "at": "chip",
+      "do": "chip",
+      "what": "a small chip glows at the end of a track"
+     },
+     {
+      "at": "contact",
+      "do": "touch",
+      "what": "the contact glows"
+     },
+     {
+      "at": "usually",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'usually' is said"
+     },
+     {
+      "at": "better",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'better' is said"
+     },
+     {
+      "at": "way",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'way' is said"
+     },
+     {
+      "at": "sees",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'sees' is said"
+     }
+    ],
+    "things": [
+     "plastic sheets",
+     "coffee drops",
+     "chip"
+    ],
+    "tag": "illustration"
+   }
+  },
+  {
+   "id": "tease2",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "Now the chip has to find that one contact among every key on the board. How, without a wire for each?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "find": {
+     "word": "find"
+    },
+    "among": {
+     "word": "among"
+    },
+    "board": {
+     "word": "board"
+    },
+    "wire": {
+     "word": "wire"
+    },
+    "chip": {
+     "word": "chip"
+    },
+    "key": {
+     "word": "key"
+    }
+   },
+   "params": {
+    "component": "Membrane",
+    "place": "the inside of a cheap office keyboard: a rubber dome over three thin plastic sheets, stacked on a dark bench",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "contact"
+     },
+     {
+      "at": "board",
+      "size": "wide",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "touch",
+      "what": "the contact glows"
+     },
+     {
+      "at": "find",
+      "do": "pull",
+      "what": "the camera pulls back over the sheets"
+     },
+     {
+      "at": "among",
+      "do": "many",
+      "what": "many contacts light dimly across the sheets"
+     },
+     {
+      "at": "board",
+      "do": "grid",
+      "what": "the tracks meet in a grid"
+     },
+     {
+      "at": "wire",
+      "do": "ask",
+      "what": "a question mark lights"
+     },
+     {
+      "at": "chip",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'chip' is said"
+     },
+     {
+      "at": "key",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'key' is said"
+     }
+    ],
+    "things": [
+     "plastic sheets",
+     "contacts",
+     "question mark"
+    ],
+    "tag": "illustration"
+   }
+  },
+  {
+   "id": "x_guess",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "If every key had its own wire, the chip would need a pin for each one. That is a lot of wire for something so small.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "own": {
+     "word": "own"
+    },
+    "pin": {
+     "word": "pin"
+    },
+    "lot": {
+     "word": "lot"
+    },
+    "small": {
+     "word": "small"
+    },
+    "key": {
+     "word": "key"
+    },
+    "would": {
+     "word": "would"
+    },
+    "that": {
+     "word": "that"
+    },
+    "something": {
+     "word": "something"
+    },
+    "chip": {
+     "word": "chip"
+    }
+   },
+   "params": {
+    "component": "Matrix",
+    "place": "the keyboard's grid of wires laid out flat under glass, the controller chip at its edge",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "all"
+     },
+     {
+      "at": "pin",
+      "size": "medium",
+      "on": "chip"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "grid",
+      "what": "the dim grid lies under glass"
+     },
+     {
+      "at": "own",
+      "do": "perkey",
+      "what": "a wire from every key snakes to the chip"
+     },
+     {
+      "at": "pin",
+      "do": "pins",
+      "what": "pins light all round the chip"
+     },
+     {
+      "at": "lot",
+      "do": "tangle",
+      "what": "the wires pile into a tangle"
+     },
+     {
+      "at": "small",
+      "do": "tiny",
+      "what": "the chip looks tiny beside the tangle"
+     },
+     {
+      "at": "key",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'key' is said"
+     },
+     {
+      "at": "would",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'would' is said"
+     },
+     {
+      "at": "that",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'that' is said"
+     },
+     {
+      "at": "something",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'something' is said"
+     }
+    ],
+    "things": [
+     "wire tangle",
+     "chip",
+     "pins"
+    ],
+    "labels": [
+     {
+      "at": "chip",
+      "text": "chip",
+      "on": "chip"
+     }
+    ],
+    "sign": {
+     "text": "THE GRID",
+     "at": "start",
+     "on": "sign"
+    },
+    "tag": "illustration"
+   }
+  },
+  {
+   "id": "x_grid",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "What happens instead? The keys sit on a grid. Wires run along the rows, others run down the columns, and each switch joins one row to one column.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "grid": {
+     "word": "grid"
+    },
+    "rows": {
+     "word": "rows"
+    },
+    "columns": {
+     "word": "columns"
+    },
+    "switch": {
+     "word": "switch"
+    },
+    "joins": {
+     "word": "joins"
+    },
+    "keys": {
+     "word": "keys"
+    },
+    "sit": {
+     "word": "sit"
+    },
+    "along": {
+     "word": "along"
+    },
+    "down": {
+     "word": "down"
+    },
+    "to": {
+     "word": "to"
+    }
+   },
+   "params": {
+    "component": "Matrix",
+    "place": "the keyboard's grid of wires laid out flat under glass, the controller chip at its edge",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "columns",
+      "size": "medium",
+      "on": "grid"
+     },
+     {
+      "at": "switch",
+      "size": "close",
+      "on": "key"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "clear",
+      "what": "the tangle fades away"
+     },
+     {
+      "at": "grid",
+      "do": "grid",
+      "what": "the grid brightens"
+     },
+     {
+      "at": "rows",
+      "do": "rows",
+      "what": "the row wires light amber"
+     },
+     {
+      "at": "columns",
+      "do": "cols",
+      "what": "the column wires light cyan"
+     },
+     {
+      "at": "switch",
+      "do": "nodes",
+      "what": "a switch lights at every crossing"
+     },
+     {
+      "at": "joins",
+      "do": "join",
+      "what": "one switch's two legs light, one on its row, one on its column"
+     },
+     {
+      "at": "keys",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'keys' is said"
+     },
+     {
+      "at": "sit",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'sit' is said"
+     },
+     {
+      "at": "along",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'along' is said"
+     },
+     {
+      "at": "down",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'down' is said"
+     },
+     {
+      "at": "to",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'to' is said"
+     }
+    ],
+    "things": [
+     "row wires",
+     "column wires",
+     "switches"
+    ],
+    "labels": [
+     {
+      "at": "rows",
+      "text": "rows",
+      "on": "rows"
+     },
+     {
+      "at": "columns",
+      "text": "columns",
+      "on": "cols"
+     }
+    ],
+    "tag": "illustration",
+    "shows": "the wire tangle fades; amber row wires and cyan column wires light, a switch rises at every crossing, and current runs through one switch's two legs, one on its row, one on its column"
+   }
+  },
+  {
+   "id": "x_scan",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The chip powers one row at a time, and listens to every column. Then the next row, and the next, over and over, faster than you can blink.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "powers": {
+     "word": "powers"
+    },
+    "listens": {
+     "word": "listens"
+    },
+    "next": {
+     "word": "next"
+    },
+    "over": {
+     "word": "over"
+    },
+    "blink": {
+     "word": "blink"
+    },
+    "time": {
+     "word": "time"
+    },
+    "column": {
+     "word": "column"
+    },
+    "than": {
+     "word": "than"
+    }
+   },
+   "params": {
+    "component": "Matrix",
+    "place": "the keyboard's grid of wires laid out flat under glass, the controller chip at its edge",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "listens",
+      "size": "medium",
+      "on": "chip"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "grid",
+      "what": "the grid sits ready"
+     },
+     {
+      "at": "powers",
+      "do": "rowa",
+      "what": "the chip sends current down the first row"
+     },
+     {
+      "at": "listens",
+      "do": "listen",
+      "what": "the column ends at the chip glow"
+     },
+     {
+      "at": "next",
+      "do": "scan",
+      "what": "the lit row steps down the grid"
+     },
+     {
+      "at": "over",
+      "do": "scanfast",
+      "what": "the scan sweeps faster"
+     },
+     {
+      "at": "blink",
+      "do": "blur",
+      "what": "the rows flicker in turn"
+     },
+     {
+      "at": "time",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'time' is said"
+     },
+     {
+      "at": "column",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'column' is said"
+     },
+     {
+      "at": "than",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'than' is said"
+     }
+    ],
+    "things": [
+     "chip",
+     "row wires",
+     "column wires"
+    ],
+    "tag": "illustration",
+    "shows": "the chip lights one row of wire at a time, the lit row stepping down the grid, while the column ends at the chip glow as it listens"
+   }
+  },
+  {
+   "id": "x_find",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "When your J is down, its switch connects its row to its column. The moment the chip powers that row, current shows up on that one column.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "down": {
+     "word": "down"
+    },
+    "connects": {
+     "word": "connects"
+    },
+    "moment": {
+     "word": "moment"
+    },
+    "current": {
+     "word": "current"
+    },
+    "column": {
+     "word": "column"
+    },
+    "to": {
+     "word": "to"
+    },
+    "powers": {
+     "word": "powers"
+    },
+    "one": {
+     "word": "one"
+    }
+   },
+   "params": {
+    "component": "Matrix",
+    "place": "the keyboard's grid of wires laid out flat under glass, the controller chip at its edge",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "key"
+     },
+     {
+      "at": "column",
+      "size": "medium",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "scan",
+      "what": "the scan keeps sweeping"
+     },
+     {
+      "at": "down",
+      "do": "press",
+      "what": "the J switch closes"
+     },
+     {
+      "at": "connects",
+      "do": "bridge",
+      "what": "a bright link forms across the crossing"
+     },
+     {
+      "at": "moment",
+      "do": "rowj",
+      "what": "the scan reaches J's row"
+     },
+     {
+      "at": "current",
+      "do": "flow",
+      "what": "current runs through the switch"
+     },
+     {
+      "at": "column",
+      "do": "colj",
+      "what": "J's column lights all the way to the chip"
+     },
+     {
+      "at": "to",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'to' is said"
+     },
+     {
+      "at": "powers",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'powers' is said"
+     },
+     {
+      "at": "one",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'one' is said"
+     }
+    ],
+    "things": [
+     "J switch",
+     "row wire",
+     "column wire",
+     "chip"
+    ],
+    "labels": [
+     {
+      "at": "down",
+      "text": "J",
+      "on": "key"
+     }
+    ],
+    "tag": "illustration",
+    "shows": "the J switch closes, and when the scan lights its row the current crosses through the switch and runs down J's column into the chip"
+   }
+  },
+  {
+   "id": "x_cross",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Which key sits where that row meets that column? Only one. That is how the chip knows it was the J.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "meets": {
+     "word": "meets"
+    },
+    "only": {
+     "word": "only"
+    },
+    "chip": {
+     "word": "chip"
+    },
+    "knows": {
+     "word": "knows"
+    },
+    "where": {
+     "word": "where"
+    },
+    "is": {
+     "word": "is"
+    },
+    "was": {
+     "word": "was"
+    }
+   },
+   "params": {
+    "component": "Matrix",
+    "place": "the keyboard's grid of wires laid out flat under glass, the controller chip at its edge",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "key"
+     },
+     {
+      "at": "knows",
+      "size": "close",
+      "on": "chip"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "rowj",
+      "what": "J's row glows"
+     },
+     {
+      "at": "meets",
+      "do": "colj",
+      "what": "J's column glows"
+     },
+     {
+      "at": "only",
+      "do": "hit",
+      "what": "the one crossing flashes"
+     },
+     {
+      "at": "chip",
+      "do": "chipread",
+      "what": "the chip lights"
+     },
+     {
+      "at": "knows",
+      "do": "jtag",
+      "what": "a J lifts off the chip"
+     },
+     {
+      "at": "where",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'where' is said"
+     },
+     {
+      "at": "is",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'is' is said"
+     },
+     {
+      "at": "was",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'was' is said"
+     }
+    ],
+    "things": [
+     "crossing",
+     "chip"
+    ],
+    "labels": [
+     {
+      "at": "only",
+      "text": "row meets column",
+      "on": "key"
+     }
+    ],
+    "tag": "illustration"
+   },
+   "sfx": [
+    {
+     "kind": "pop",
+     "at": "only"
+    }
+   ]
+  },
+  {
+   "id": "x_wires",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So a whole keyboard is read with a few row wires and a few more column wires, instead of one wire for every key.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "whole": {
+     "word": "whole"
+    },
+    "column": {
+     "word": "column"
+    },
+    "instead": {
+     "word": "instead"
+    },
+    "every": {
+     "word": "every"
+    },
+    "read": {
+     "word": "read"
+    },
+    "row": {
+     "word": "row"
+    },
+    "and": {
+     "word": "and"
+    },
+    "one": {
+     "word": "one"
+    }
+   },
+   "params": {
+    "component": "Matrix",
+    "place": "the keyboard's grid of wires laid out flat under glass, the controller chip at its edge",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "instead",
+      "size": "wide",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "grid",
+      "what": "the full grid lights"
+     },
+     {
+      "at": "whole",
+      "do": "rows",
+      "what": "the row wires pulse"
+     },
+     {
+      "at": "column",
+      "do": "cols",
+      "what": "the column wires pulse"
+     },
+     {
+      "at": "instead",
+      "do": "ghostwires",
+      "what": "pale wires from every key flash beside it"
+     },
+     {
+      "at": "every",
+      "do": "fade",
+      "what": "the pale wires fade, the neat grid stays"
+     },
+     {
+      "at": "read",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'read' is said"
+     },
+     {
+      "at": "row",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'row' is said"
+     },
+     {
+      "at": "and",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'and' is said"
+     },
+     {
+      "at": "one",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'one' is said"
+     }
+    ],
+    "things": [
+     "row wires",
+     "column wires",
+     "chip"
+    ],
+    "tag": "illustration",
+    "shows": "the row wires and column wires pulse in turn as current runs along them, pale wires from every key flash beside the grid and fade, leaving the neat grid"
+   }
+  },
+  {
+   "id": "tease3",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "One key at a time, the grid works perfectly. Press three at once, though, and a fourth key can light up that you never touched.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "perfectly": {
+     "word": "perfectly"
+    },
+    "three": {
+     "word": "three"
+    },
+    "fourth": {
+     "word": "fourth"
+    },
+    "touched": {
+     "word": "touched"
+    },
+    "time": {
+     "word": "time"
+    },
+    "the": {
+     "word": "the"
+    },
+    "though": {
+     "word": "though"
+    },
+    "light": {
+     "word": "light"
+    },
+    "that": {
+     "word": "that"
+    }
+   },
+   "params": {
+    "component": "Matrix",
+    "place": "the keyboard's grid of wires laid out flat under glass, the controller chip at its edge",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "fourth",
+      "size": "close",
+      "on": "ghost"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "press",
+      "what": "the J switch glows"
+     },
+     {
+      "at": "perfectly",
+      "do": "ok",
+      "what": "a green tick lights"
+     },
+     {
+      "at": "three",
+      "do": "three",
+      "what": "three switches close at once"
+     },
+     {
+      "at": "fourth",
+      "do": "ghost",
+      "what": "a fourth crossing glows red"
+     },
+     {
+      "at": "touched",
+      "do": "ask",
+      "what": "a question mark hangs over it"
+     },
+     {
+      "at": "time",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'time' is said"
+     },
+     {
+      "at": "the",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'the' is said"
+     },
+     {
+      "at": "though",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'though' is said"
+     },
+     {
+      "at": "light",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'light' is said"
+     },
+     {
+      "at": "that",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'that' is said"
+     }
+    ],
+    "things": [
+     "switches",
+     "ghost key"
+    ],
+    "tag": "illustration",
+    "shows": "the J switch glows with a green tick, then three switches press down at once and a fourth crossing nobody pressed glows red"
+   }
+  },
+  {
+   "id": "g_name",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Engineers call that a ghost key. Press three keys that sit on three corners of a rectangle in the grid.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "ghost": {
+     "word": "ghost"
+    },
+    "press": {
+     "word": "press"
+    },
+    "three": {
+     "word": "three"
+    },
+    "corners": {
+     "word": "corners"
+    },
+    "rectangle": {
+     "word": "rectangle"
+    },
+    "sit": {
+     "word": "sit"
+    }
+   },
+   "params": {
+    "component": "Ghost",
+    "place": "a green circuit board seen from above, a small square of the grid: three rows, three columns, nine switches",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "all"
+     },
+     {
+      "at": "rectangle",
+      "size": "medium",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "board",
+      "what": "the green board glows under a lamp"
+     },
+     {
+      "at": "ghost",
+      "do": "ghost",
+      "what": "a faint red ghost hovers over one switch"
+     },
+     {
+      "at": "press",
+      "do": "pressa",
+      "what": "the first switch goes down"
+     },
+     {
+      "at": "three",
+      "do": "pressb",
+      "what": "the second switch goes down"
+     },
+     {
+      "at": "corners",
+      "do": "pressc",
+      "what": "the third switch goes down"
+     },
+     {
+      "at": "rectangle",
+      "do": "rect",
+      "what": "a dashed rectangle joins them, its fourth corner empty"
+     },
+     {
+      "at": "sit",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'sit' is said"
+     }
+    ],
+    "things": [
+     "circuit board",
+     "switches",
+     "rectangle"
+    ],
+    "sign": {
+     "text": "GHOST KEYS",
+     "at": "start",
+     "on": "sign"
+    },
+    "tag": "illustration",
+    "shows": "three switches on three corners of a rectangle press down one by one and a dashed rectangle joins them to the empty fourth corner"
+   }
+  },
+  {
+   "id": "g_path",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "How? Current can sneak the wrong way: along a row, back up through one pressed switch, across through another, and out on the fourth corner's column.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "sneak": {
+     "word": "sneak"
+    },
+    "row": {
+     "word": "row"
+    },
+    "back": {
+     "word": "back"
+    },
+    "across": {
+     "word": "across"
+    },
+    "column": {
+     "word": "column"
+    },
+    "way": {
+     "word": "way"
+    },
+    "one": {
+     "word": "one"
+    },
+    "and": {
+     "word": "and"
+    },
+    "fourth": {
+     "word": "fourth"
+    }
+   },
+   "params": {
+    "component": "Ghost",
+    "place": "a green circuit board seen from above, a small square of the grid: three rows, three columns, nine switches",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "column",
+      "size": "medium",
+      "on": "corner"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "rect",
+      "what": "the three pressed switches glow"
+     },
+     {
+      "at": "sneak",
+      "do": "sneak",
+      "what": "a red pulse starts along the powered row"
+     },
+     {
+      "at": "row",
+      "do": "lega",
+      "what": "it runs along the row"
+     },
+     {
+      "at": "back",
+      "do": "legb",
+      "what": "it climbs back up through a pressed switch"
+     },
+     {
+      "at": "across",
+      "do": "legc",
+      "what": "it runs across through another"
+     },
+     {
+      "at": "column",
+      "do": "legd",
+      "what": "it comes out on the fourth corner's column"
+     },
+     {
+      "at": "way",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'way' is said"
+     },
+     {
+      "at": "one",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'one' is said"
+     },
+     {
+      "at": "and",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'and' is said"
+     },
+     {
+      "at": "fourth",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'fourth' is said"
+     }
+    ],
+    "things": [
+     "red pulse",
+     "pressed switches",
+     "column wire"
+    ],
+    "tag": "illustration",
+    "shows": "a red pulse leaves the powered row, runs backwards up through one pressed switch, across through another and out along the fourth corner's column"
+   }
+  },
+  {
+   "id": "g_fake",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The chip sees current on that column, and decides the fourth key is down too. A letter you never typed appears.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "sees": {
+     "word": "sees"
+    },
+    "decides": {
+     "word": "decides"
+    },
+    "letter": {
+     "word": "letter"
+    },
+    "typed": {
+     "word": "typed"
+    },
+    "that": {
+     "word": "that"
+    },
+    "key": {
+     "word": "key"
+    },
+    "down": {
+     "word": "down"
+    }
+   },
+   "params": {
+    "component": "Ghost",
+    "place": "a green circuit board seen from above, a small square of the grid: three rows, three columns, nine switches",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "corner"
+     },
+     {
+      "at": "letter",
+      "size": "medium",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "legd",
+      "what": "red current glows on the column"
+     },
+     {
+      "at": "sees",
+      "do": "chip",
+      "what": "the chip at the board's edge lights"
+     },
+     {
+      "at": "decides",
+      "do": "fake",
+      "what": "the fourth corner's switch glows red as if pressed"
+     },
+     {
+      "at": "letter",
+      "do": "ghostletter",
+      "what": "a red letter rises out of it"
+     },
+     {
+      "at": "typed",
+      "do": "shake",
+      "what": "the letter shakes"
+     },
+     {
+      "at": "that",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'that' is said"
+     },
+     {
+      "at": "key",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'key' is said"
+     },
+     {
+      "at": "down",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'down' is said"
+     }
+    ],
+    "things": [
+     "chip",
+     "ghost key",
+     "red letter"
+    ],
+    "tag": "illustration"
+   },
+   "sfx": [
+    {
+     "kind": "glass",
+     "at": "decides"
+    }
+   ]
+  },
+  {
+   "id": "g_block",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Many cheaper keyboards dodge this by ignoring any combination that could make a ghost. So some keys you press simply don't register.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "cheaper": {
+     "word": "cheaper"
+    },
+    "ignoring": {
+     "word": "ignoring"
+    },
+    "combination": {
+     "word": "combination"
+    },
+    "press": {
+     "word": "press"
+    },
+    "register": {
+     "word": "register"
+    },
+    "dodge": {
+     "word": "dodge"
+    },
+    "make": {
+     "word": "make"
+    },
+    "some": {
+     "word": "some"
+    }
+   },
+   "params": {
+    "component": "Ghost",
+    "place": "a green circuit board seen from above, a small square of the grid: three rows, three columns, nine switches",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "press",
+      "size": "medium",
+      "on": "corner"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "rect",
+      "what": "three keys glow"
+     },
+     {
+      "at": "cheaper",
+      "do": "stack",
+      "what": "the board dims a little"
+     },
+     {
+      "at": "ignoring",
+      "do": "block",
+      "what": "a grey barrier drops over the fourth corner"
+     },
+     {
+      "at": "combination",
+      "do": "grey",
+      "what": "the third pressed key greys out"
+     },
+     {
+      "at": "press",
+      "do": "pressnone",
+      "what": "a finger presses a key that stays dark"
+     },
+     {
+      "at": "register",
+      "do": "nothing",
+      "what": "nothing lights"
+     },
+     {
+      "at": "dodge",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'dodge' is said"
+     },
+     {
+      "at": "make",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'make' is said"
+     },
+     {
+      "at": "some",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'some' is said"
+     }
+    ],
+    "things": [
+     "barrier",
+     "grey key"
+    ],
+    "tag": "illustration",
+    "shows": "a grey barrier drops over the fourth corner, the third pressed key greys out, and a finger presses a key that stays dark"
+   }
+  },
+  {
+   "id": "g_diode",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Better keyboards put a diode at every key: a one-way valve for electricity, smaller than a grain of rice.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "diode": {
+     "word": "diode"
+    },
+    "valve": {
+     "word": "valve"
+    },
+    "electricity": {
+     "word": "electricity"
+    },
+    "rice": {
+     "word": "rice"
+    },
+    "key": {
+     "word": "key"
+    },
+    "grain": {
+     "word": "grain"
+    }
+   },
+   "params": {
+    "component": "Ghost",
+    "place": "a green circuit board seen from above, a small square of the grid: three rows, three columns, nine switches",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "diode",
+      "size": "close",
+      "on": "diode"
+     },
+     {
+      "at": "rice",
+      "size": "medium",
+      "on": "diode"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "board",
+      "what": "the board brightens"
+     },
+     {
+      "at": "diode",
+      "do": "diode",
+      "what": "a small glass diode drops in beside each switch"
+     },
+     {
+      "at": "valve",
+      "do": "arrow",
+      "what": "an arrow on the diode glows one way"
+     },
+     {
+      "at": "electricity",
+      "do": "flowok",
+      "what": "current flows through it the right way"
+     },
+     {
+      "at": "rice",
+      "do": "rice",
+      "what": "a grain of rice lands beside one for size"
+     },
+     {
+      "at": "key",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'key' is said"
+     },
+     {
+      "at": "grain",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'grain' is said"
+     }
+    ],
+    "things": [
+     "diodes",
+     "grain of rice",
+     "arrow"
+    ],
+    "labels": [
+     {
+      "at": "diode",
+      "text": "diode",
+      "on": "diode"
+     }
+    ],
+    "tag": "illustration"
+   }
+  },
+  {
+   "id": "g_works",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Current flows forward through a pressed switch to its column, but never backwards. The sneaky path hits a closed door, and the ghost is gone.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "forward": {
+     "word": "forward"
+    },
+    "backwards": {
+     "word": "backwards"
+    },
+    "path": {
+     "word": "path"
+    },
+    "door": {
+     "word": "door"
+    },
+    "ghost": {
+     "word": "ghost"
+    },
+    "pressed": {
+     "word": "pressed"
+    },
+    "column": {
+     "word": "column"
+    }
+   },
+   "params": {
+    "component": "Ghost",
+    "place": "a green circuit board seen from above, a small square of the grid: three rows, three columns, nine switches",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "ghost",
+      "size": "medium",
+      "on": "corner"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "rect",
+      "what": "three keys pressed again"
+     },
+     {
+      "at": "forward",
+      "do": "flowok",
+      "what": "a white pulse flows forward through a switch"
+     },
+     {
+      "at": "backwards",
+      "do": "sneak",
+      "what": "a red pulse tries the wrong way"
+     },
+     {
+      "at": "path",
+      "do": "stop",
+      "what": "it stops dead at a diode"
+     },
+     {
+      "at": "door",
+      "do": "wall",
+      "what": "the diode flashes like a shut door"
+     },
+     {
+      "at": "ghost",
+      "do": "clean",
+      "what": "the fourth corner stays dark"
+     },
+     {
+      "at": "pressed",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'pressed' is said"
+     },
+     {
+      "at": "column",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'column' is said"
+     }
+    ],
+    "things": [
+     "diodes",
+     "white pulse",
+     "red pulse"
+    ],
+    "tag": "illustration",
+    "shows": "a white pulse passes forward through a pressed switch and its diode, a red pulse trying the wrong way stops dead at a diode, and the fourth corner stays dark"
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "path"
+    }
+   ]
+  },
+  {
+   "id": "g_all",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "With a diode at every key, the chip can tell apart any keys you hold down together, however many there are.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "diode": {
+     "word": "diode"
+    },
+    "tell": {
+     "word": "tell"
+    },
+    "hold": {
+     "word": "hold"
+    },
+    "together": {
+     "word": "together"
+    },
+    "the": {
+     "word": "the"
+    },
+    "any": {
+     "word": "any"
+    },
+    "many": {
+     "word": "many"
+    }
+   },
+   "params": {
+    "component": "Ghost",
+    "place": "a green circuit board seen from above, a small square of the grid: three rows, three columns, nine switches",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "together",
+      "size": "wide",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "clean",
+      "what": "the board is dark"
+     },
+     {
+      "at": "diode",
+      "do": "diodeglow",
+      "what": "every diode glints"
+     },
+     {
+      "at": "tell",
+      "do": "many",
+      "what": "switch after switch goes down"
+     },
+     {
+      "at": "hold",
+      "do": "allgreen",
+      "what": "each pressed switch glows white"
+     },
+     {
+      "at": "together",
+      "do": "pull",
+      "what": "the camera pulls back over the whole board"
+     },
+     {
+      "at": "the",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'the' is said"
+     },
+     {
+      "at": "any",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'any' is said"
+     },
+     {
+      "at": "many",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'many' is said"
+     }
+    ],
+    "things": [
+     "diodes",
+     "switches",
+     "circuit board"
+    ],
+    "tag": "illustration"
+   }
+  },
+  {
+   "id": "tease4",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "So the chip knows exactly which keys are down. Or does it? Look closely at the moment those metal leaves meet.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "exactly": {
+     "word": "exactly"
+    },
+    "does": {
+     "word": "does"
+    },
+    "closely": {
+     "word": "closely"
+    },
+    "leaves": {
+     "word": "leaves"
+    },
+    "are": {
+     "word": "are"
+    },
+    "moment": {
+     "word": "moment"
+    }
+   },
+   "params": {
+    "component": "Ghost",
+    "place": "a green circuit board seen from above, a small square of the grid: three rows, three columns, nine switches",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "closely",
+      "size": "close",
+      "on": "diode"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "allgreen",
+      "what": "the pressed switches glow"
+     },
+     {
+      "at": "exactly",
+      "do": "tick",
+      "what": "a green tick lights"
+     },
+     {
+      "at": "does",
+      "do": "ask",
+      "what": "a question mark lights"
+     },
+     {
+      "at": "closely",
+      "do": "zoom",
+      "what": "one switch glows brighter"
+     },
+     {
+      "at": "leaves",
+      "do": "spark",
+      "what": "a spark flickers inside it"
+     },
+     {
+      "at": "are",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'are' is said"
+     },
+     {
+      "at": "moment",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'moment' is said"
+     }
+    ],
+    "things": [
+     "switch",
+     "question mark"
+    ],
+    "tag": "illustration"
+   }
+  },
+  {
+   "id": "b_rattle",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Metal is springy. When the leaves slam together, they bounce apart and back, several times, within a few thousandths of a second.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "springy": {
+     "word": "springy"
+    },
+    "slam": {
+     "word": "slam"
+    },
+    "bounce": {
+     "word": "bounce"
+    },
+    "several": {
+     "word": "several"
+    },
+    "second": {
+     "word": "second"
+    },
+    "few": {
+     "word": "few"
+    },
+    "thousandths": {
+     "word": "thousandths"
+    }
+   },
+   "params": {
+    "component": "Bounce",
+    "place": "two metal contact leaves filling a dark stage, an oscilloscope screen glowing behind them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "all"
+     },
+     {
+      "at": "bounce",
+      "size": "medium",
+      "on": "leaves"
+     },
+     {
+      "at": "several",
+      "size": "close",
+      "on": "leaves"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "leaves",
+      "what": "two copper leaves stand apart"
+     },
+     {
+      "at": "springy",
+      "do": "wobble",
+      "what": "one leaf wobbles"
+     },
+     {
+      "at": "slam",
+      "do": "slam",
+      "what": "the leaves slam together with a spark"
+     },
+     {
+      "at": "bounce",
+      "do": "bounce",
+      "what": "they bounce apart and back"
+     },
+     {
+      "at": "several",
+      "do": "bounces",
+      "what": "they bounce again and again, sparking each time"
+     },
+     {
+      "at": "second",
+      "do": "still",
+      "what": "they settle together"
+     },
+     {
+      "at": "few",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'few' is said"
+     },
+     {
+      "at": "thousandths",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'thousandths' is said"
+     }
+    ],
+    "things": [
+     "copper leaves",
+     "sparks"
+    ],
+    "sign": {
+     "text": "BOUNCE",
+     "at": "start",
+     "on": "sign"
+    },
+    "tag": "illustration",
+    "shows": "the copper leaves slam together with a spark, bounce apart and back again and again, sparking each time, then settle"
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "slam"
+    }
+   ]
+  },
+  {
+   "id": "b_scope",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "What does the chip see? A stutter. On, off, on, off, and only then, on.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "see": {
+     "word": "see"
+    },
+    "stutter": {
+     "word": "stutter"
+    },
+    "off": {
+     "word": "off"
+    },
+    "then": {
+     "word": "then"
+    },
+    "and": {
+     "word": "and"
+    }
+   },
+   "params": {
+    "component": "Bounce",
+    "place": "two metal contact leaves filling a dark stage, an oscilloscope screen glowing behind them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "scope"
+     },
+     {
+      "at": "then",
+      "size": "medium",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "scope",
+      "what": "the scope screen glows"
+     },
+     {
+      "at": "see",
+      "do": "slow",
+      "what": "the leaves slow down and a trace starts across the screen"
+     },
+     {
+      "at": "stutter",
+      "do": "stutter",
+      "what": "the trace jumps up and down"
+     },
+     {
+      "at": "off",
+      "do": "bounce",
+      "what": "the leaves bounce in step with the trace"
+     },
+     {
+      "at": "then",
+      "do": "high",
+      "what": "the trace stays high"
+     },
+     {
+      "at": "and",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'and' is said"
+     }
+    ],
+    "things": [
+     "oscilloscope",
+     "trace",
+     "leaves"
+    ],
+    "tag": "illustration",
+    "shows": "the leaves bounce in slow motion while the trace on the scope behind them jumps on and off in step, then stays high"
+   }
+  },
+  {
+   "id": "b_fool",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "A chip that believed every flicker would type a whole row of letters for one press.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "believed": {
+     "word": "believed"
+    },
+    "flicker": {
+     "word": "flicker"
+    },
+    "row": {
+     "word": "row"
+    },
+    "press": {
+     "word": "press"
+    },
+    "type": {
+     "word": "type"
+    },
+    "letters": {
+     "word": "letters"
+    }
+   },
+   "params": {
+    "component": "Bounce",
+    "place": "two metal contact leaves filling a dark stage, an oscilloscope screen glowing behind them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "scope"
+     },
+     {
+      "at": "row",
+      "size": "medium",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "high",
+      "what": "the trace stutters"
+     },
+     {
+      "at": "believed",
+      "do": "count",
+      "what": "each spike on the trace lights"
+     },
+     {
+      "at": "flicker",
+      "do": "bounce",
+      "what": "the leaves bounce"
+     },
+     {
+      "at": "row",
+      "do": "row",
+      "what": "a row of J's types out above the scope"
+     },
+     {
+      "at": "press",
+      "do": "shake",
+      "what": "the row shakes"
+     },
+     {
+      "at": "type",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'type' is said"
+     },
+     {
+      "at": "letters",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'letters' is said"
+     }
+    ],
+    "things": [
+     "trace",
+     "row of letters"
+    ],
+    "tag": "illustration",
+    "shows": "each spike on the scope's trace lights while the leaves bounce, and a row of J's types out above the screen for one press"
+   }
+  },
+  {
+   "id": "b_wait",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So the chip debounces. When a key changes, it waits for the signal to settle, and only then counts one press.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "debounces": {
+     "word": "debounces"
+    },
+    "changes": {
+     "word": "changes"
+    },
+    "waits": {
+     "word": "waits"
+    },
+    "settle": {
+     "word": "settle"
+    },
+    "counts": {
+     "word": "counts"
+    },
+    "signal": {
+     "word": "signal"
+    }
+   },
+   "params": {
+    "component": "Bounce",
+    "place": "two metal contact leaves filling a dark stage, an oscilloscope screen glowing behind them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "scope"
+     },
+     {
+      "at": "settle",
+      "size": "close",
+      "on": "scope"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "clearrow",
+      "what": "the row of letters clears"
+     },
+     {
+      "at": "debounces",
+      "do": "timer",
+      "what": "a timer ring appears over the trace"
+     },
+     {
+      "at": "changes",
+      "do": "stutter",
+      "what": "the trace stutters again"
+     },
+     {
+      "at": "waits",
+      "do": "fill",
+      "what": "the timer ring fills"
+     },
+     {
+      "at": "settle",
+      "do": "high",
+      "what": "the trace settles high"
+     },
+     {
+      "at": "counts",
+      "do": "one",
+      "what": "a single J lights"
+     },
+     {
+      "at": "signal",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'signal' is said"
+     }
+    ],
+    "things": [
+     "timer ring",
+     "trace",
+     "single letter"
+    ],
+    "labels": [
+     {
+      "at": "debounces",
+      "text": "debounce",
+      "on": "scope"
+     }
+    ],
+    "tag": "illustration",
+    "shows": "the trace stutters while a timer ring over it fills, and only once the trace has stayed high does a single J light"
+   },
+   "sfx": [
+    {
+     "kind": "pop",
+     "at": "counts"
+    }
+   ]
+  },
+  {
+   "id": "b_release",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "It does the same when you let go, so the leaves parting can't type the letter again.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "same": {
+     "word": "same"
+    },
+    "let": {
+     "word": "let"
+    },
+    "parting": {
+     "word": "parting"
+    },
+    "again": {
+     "word": "again"
+    },
+    "so": {
+     "word": "so"
+    },
+    "type": {
+     "word": "type"
+    }
+   },
+   "params": {
+    "component": "Bounce",
+    "place": "two metal contact leaves filling a dark stage, an oscilloscope screen glowing behind them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "leaves"
+     },
+     {
+      "at": "again",
+      "size": "medium",
+      "on": "scope"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "one",
+      "what": "the J glows"
+     },
+     {
+      "at": "same",
+      "do": "part",
+      "what": "the leaves pull apart"
+     },
+     {
+      "at": "let",
+      "do": "bounce",
+      "what": "they rattle as they part"
+     },
+     {
+      "at": "parting",
+      "do": "fall",
+      "what": "the trace stutters down"
+     },
+     {
+      "at": "again",
+      "do": "fill",
+      "what": "the timer fills, one clean release"
+     },
+     {
+      "at": "so",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'so' is said"
+     },
+     {
+      "at": "type",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'type' is said"
+     }
+    ],
+    "things": [
+     "leaves",
+     "trace",
+     "timer ring"
+    ],
+    "tag": "illustration"
+   }
+  },
+  {
+   "id": "b_why",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Why so fussy? Without it, one tap could type a letter twice, and an old, worn switch would do it more and more often.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "fussy": {
+     "word": "fussy"
+    },
+    "tap": {
+     "word": "tap"
+    },
+    "twice": {
+     "word": "twice"
+    },
+    "worn": {
+     "word": "worn"
+    },
+    "often": {
+     "word": "often"
+    },
+    "type": {
+     "word": "type"
+    },
+    "do": {
+     "word": "do"
+    }
+   },
+   "params": {
+    "component": "Bounce",
+    "place": "two metal contact leaves filling a dark stage, an oscilloscope screen glowing behind them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "twice",
+      "size": "medium",
+      "on": "scope"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "leaves",
+      "what": "the leaves stand apart"
+     },
+     {
+      "at": "fussy",
+      "do": "stutter",
+      "what": "the trace stutters"
+     },
+     {
+      "at": "tap",
+      "do": "slam",
+      "what": "the leaves slam together"
+     },
+     {
+      "at": "twice",
+      "do": "row",
+      "what": "two J's type out above the scope"
+     },
+     {
+      "at": "worn",
+      "do": "bounces",
+      "what": "the leaves bounce again and again"
+     },
+     {
+      "at": "often",
+      "do": "shake",
+      "what": "the letters shake"
+     },
+     {
+      "at": "type",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'type' is said"
+     },
+     {
+      "at": "do",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'do' is said"
+     }
+    ],
+    "things": [
+     "copper leaves",
+     "trace",
+     "letters"
+    ],
+    "tag": "illustration",
+    "shows": "the leaves slam together and bounce again and again while two J's type out above the scope for one tap"
+   }
+  },
+  {
+   "id": "tease5",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "One clean press from one known key. Now it leaves the keyboard, and here's the surprise: not as a letter.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "known": {
+     "word": "known"
+    },
+    "leaves": {
+     "word": "leaves"
+    },
+    "surprise": {
+     "word": "surprise"
+    },
+    "letter": {
+     "word": "letter"
+    },
+    "press": {
+     "word": "press"
+    },
+    "and": {
+     "word": "and"
+    }
+   },
+   "params": {
+    "component": "Bounce",
+    "place": "two metal contact leaves filling a dark stage, an oscilloscope screen glowing behind them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "surprise",
+      "size": "close",
+      "on": "scope"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "one",
+      "what": "the single J glows"
+     },
+     {
+      "at": "known",
+      "do": "clean",
+      "what": "the trace sits clean"
+     },
+     {
+      "at": "leaves",
+      "do": "exit",
+      "what": "the J slides off to the side"
+     },
+     {
+      "at": "surprise",
+      "do": "drop",
+      "what": "the light drops"
+     },
+     {
+      "at": "letter",
+      "do": "crossj",
+      "what": "the J is crossed out"
+     },
+     {
+      "at": "press",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'press' is said"
+     },
+     {
+      "at": "and",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'and' is said"
+     }
+    ],
+    "things": [
+     "single letter",
+     "trace"
+    ],
+    "tag": "illustration",
+    "shows": "the single J glows over a clean trace, slides off to the side, and is crossed out"
+   }
+  },
+  {
+   "id": "u_code",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Then what does it send? The chip doesn't know the letter J, only which key position went down, so it sends a number for that position.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "doesnt": {
+     "word": "doesn't"
+    },
+    "position": {
+     "word": "position"
+    },
+    "down": {
+     "word": "down"
+    },
+    "sends": {
+     "word": "sends"
+    },
+    "number": {
+     "word": "number"
+    },
+    "send": {
+     "word": "send"
+    },
+    "letter": {
+     "word": "letter"
+    },
+    "only": {
+     "word": "only"
+    }
+   },
+   "params": {
+    "component": "Cable",
+    "place": "the keyboard's chip, its cable running across the desk to a computer whose screen shows a layout table",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "all"
+     },
+     {
+      "at": "position",
+      "size": "medium",
+      "on": "keyboard"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "desk",
+      "what": "the keyboard and computer sit on the desk"
+     },
+     {
+      "at": "doesnt",
+      "do": "jfade",
+      "what": "a J over the keyboard fades"
+     },
+     {
+      "at": "position",
+      "do": "slot",
+      "what": "a key's outline lights on a small map of the keyboard"
+     },
+     {
+      "at": "down",
+      "do": "pressmap",
+      "what": "the key on the map goes down"
+     },
+     {
+      "at": "sends",
+      "do": "code",
+      "what": "a card of lit dots forms at the chip"
+     },
+     {
+      "at": "number",
+      "do": "card",
+      "what": "the card glows"
+     },
+     {
+      "at": "send",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'send' is said"
+     },
+     {
+      "at": "letter",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'letter' is said"
+     },
+     {
+      "at": "only",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'only' is said"
+     }
+    ],
+    "things": [
+     "keyboard map",
+     "code card",
+     "chip"
+    ],
+    "labels": [
+     {
+      "at": "position",
+      "text": "key position",
+      "on": "keyboard"
+     }
+    ],
+    "sign": {
+     "text": "THE CABLE",
+     "at": "start",
+     "on": "sign"
+    },
+    "tag": "illustration",
+    "shows": "a key's outline on a small map of the keyboard presses down, and a card of lit dots slides out of the chip for that position"
+   }
+  },
+  {
+   "id": "u_usb",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Over USB, your computer asks the keyboard for news many times a second, and the keyboard answers with a short report: these keys are down.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "asks": {
+     "word": "asks"
+    },
+    "news": {
+     "word": "news"
+    },
+    "answers": {
+     "word": "answers"
+    },
+    "report": {
+     "word": "report"
+    },
+    "down": {
+     "word": "down"
+    },
+    "over": {
+     "word": "Over"
+    },
+    "second": {
+     "word": "second"
+    },
+    "short": {
+     "word": "short"
+    }
+   },
+   "params": {
+    "component": "Cable",
+    "place": "the keyboard's chip, its cable running across the desk to a computer whose screen shows a layout table",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "cable"
+     },
+     {
+      "at": "report",
+      "size": "medium",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "card",
+      "what": "the card waits at the chip"
+     },
+     {
+      "at": "asks",
+      "do": "poll",
+      "what": "a small pulse runs from the computer up the cable"
+     },
+     {
+      "at": "news",
+      "do": "polls",
+      "what": "pulse after pulse runs up"
+     },
+     {
+      "at": "answers",
+      "do": "report",
+      "what": "the card rides down the cable"
+     },
+     {
+      "at": "report",
+      "do": "arrive",
+      "what": "it reaches the computer"
+     },
+     {
+      "at": "down",
+      "do": "open",
+      "what": "the card opens on its lit key"
+     },
+     {
+      "at": "over",
+      "do": "accent",
+      "what": "a soft glint runs over the cable as 'Over' is said"
+     },
+     {
+      "at": "second",
+      "do": "accent",
+      "what": "a soft glint runs over the cable as 'second' is said"
+     },
+     {
+      "at": "short",
+      "do": "accent",
+      "what": "the card glints as 'short' is said"
+     }
+    ],
+    "things": [
+     "cable",
+     "code card",
+     "computer"
+    ],
+    "tag": "illustration",
+    "shows": "pulses run up the cable from the computer, then the card of lit dots rides down the cable from the keyboard's chip into the computer"
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "answers"
+    }
+   ]
+  },
+  {
+   "id": "u_hid",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "That report follows one shared standard that computers already understand. That is why almost any keyboard works the moment you plug it in.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "report": {
+     "word": "report"
+    },
+    "standard": {
+     "word": "standard"
+    },
+    "understand": {
+     "word": "understand"
+    },
+    "keyboard": {
+     "word": "keyboard"
+    },
+    "plug": {
+     "word": "plug"
+    },
+    "shared": {
+     "word": "shared"
+    },
+    "almost": {
+     "word": "almost"
+    },
+    "moment": {
+     "word": "moment"
+    },
+    "tail": {
+     "end": 0.6
+    },
+    "follows": {
+     "word": "follows"
+    },
+    "works": {
+     "word": "works"
+    },
+    "already": {
+     "word": "already"
+    },
+    "why": {
+     "word": "why"
+    }
+   },
+   "params": {
+    "component": "Cable",
+    "place": "the keyboard's chip, its cable running across the desk to a computer whose screen shows a layout table",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "cable"
+     },
+     {
+      "at": "plug",
+      "size": "medium",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "card",
+      "what": "the card glows on the cable"
+     },
+     {
+      "at": "report",
+      "do": "report",
+      "what": "the card rides down the cable"
+     },
+     {
+      "at": "standard",
+      "do": "arrive",
+      "what": "it slides into the computer"
+     },
+     {
+      "at": "understand",
+      "do": "open",
+      "what": "the card opens on its lit key"
+     },
+     {
+      "at": "keyboard",
+      "do": "poll",
+      "what": "pulses run up the cable"
+     },
+     {
+      "at": "plug",
+      "do": "polls",
+      "what": "pulse after pulse runs up"
+     },
+     {
+      "at": "shared",
+      "do": "accent",
+      "what": "a soft glint runs over the card as 'shared' is said"
+     },
+     {
+      "at": "almost",
+      "do": "accent",
+      "what": "a soft glint runs over the cable as 'almost' is said"
+     },
+     {
+      "at": "moment",
+      "do": "accent",
+      "what": "a soft glint runs over the computer as 'moment' is said"
+     },
+     {
+      "at": "tail",
+      "do": "accent",
+      "what": "the computer's light glints"
+     },
+     {
+      "at": "follows",
+      "do": "accent",
+      "what": "a soft glint runs over the card as 'follows' is said"
+     },
+     {
+      "at": "works",
+      "do": "accent",
+      "what": "a soft glint runs over the keyboard as 'works' is said"
+     },
+     {
+      "at": "already",
+      "do": "accent",
+      "what": "a soft glint runs over the computer as 'already' is said"
+     },
+     {
+      "at": "why",
+      "do": "accent",
+      "what": "a soft glint runs over the cable as 'why' is said"
+     }
+    ],
+    "things": [
+     "cable",
+     "code card",
+     "computer"
+    ],
+    "tag": "illustration",
+    "shows": "the card of lit dots rides down the cable and slides into the computer, then pulses run back up the cable"
+   }
+  },
+  {
+   "id": "u_letter",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Where does the J finally become a J? Inside your computer, which looks the number up in its keyboard layout setting.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "finally": {
+     "word": "finally"
+    },
+    "computer": {
+     "word": "computer"
+    },
+    "looks": {
+     "word": "looks"
+    },
+    "layout": {
+     "word": "layout"
+    },
+    "inside": {
+     "word": "inside"
+    },
+    "in": {
+     "word": "in"
+    }
+   },
+   "params": {
+    "component": "Cable",
+    "place": "the keyboard's chip, its cable running across the desk to a computer whose screen shows a layout table",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "pc"
+     },
+     {
+      "at": "layout",
+      "size": "close",
+      "on": "table"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "arrive",
+      "what": "the card sits in the computer"
+     },
+     {
+      "at": "finally",
+      "do": "table",
+      "what": "a layout table lights on the computer's screen"
+     },
+     {
+      "at": "computer",
+      "do": "scan",
+      "what": "the card slides along the table"
+     },
+     {
+      "at": "looks",
+      "do": "match",
+      "what": "it stops at its key's cell"
+     },
+     {
+      "at": "layout",
+      "do": "jout",
+      "what": "a J lifts out of that cell"
+     },
+     {
+      "at": "inside",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'inside' is said"
+     },
+     {
+      "at": "in",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'in' is said"
+     }
+    ],
+    "things": [
+     "layout table",
+     "code card",
+     "letter J"
+    ],
+    "tag": "illustration",
+    "shows": "the card slides along the layout table on the computer's screen, stops at its key's cell, and a J lifts out of it"
+   }
+  },
+  {
+   "id": "u_french",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Switch your computer to a French layout, and the key where your Q sits now types an A. The keyboard sent exactly the same number.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "french": {
+     "word": "french"
+    },
+    "q": {
+     "word": "q"
+    },
+    "types": {
+     "word": "types"
+    },
+    "keyboard": {
+     "word": "keyboard"
+    },
+    "same": {
+     "word": "same"
+    },
+    "computer": {
+     "word": "computer"
+    },
+    "key": {
+     "word": "key"
+    }
+   },
+   "params": {
+    "component": "Cable",
+    "place": "the keyboard's chip, its cable running across the desk to a computer whose screen shows a layout table",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "table"
+     },
+     {
+      "at": "same",
+      "size": "medium",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "table",
+      "what": "the layout table glows"
+     },
+     {
+      "at": "french",
+      "do": "swap",
+      "what": "the table flips to a French layout"
+     },
+     {
+      "at": "q",
+      "do": "qkey",
+      "what": "the Q key's cell lights"
+     },
+     {
+      "at": "types",
+      "do": "atype",
+      "what": "an A comes out of it"
+     },
+     {
+      "at": "keyboard",
+      "do": "card",
+      "what": "the same card glows on the cable"
+     },
+     {
+      "at": "same",
+      "do": "same",
+      "what": "a ring circles the card"
+     },
+     {
+      "at": "computer",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'computer' is said"
+     },
+     {
+      "at": "key",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'key' is said"
+     }
+    ],
+    "things": [
+     "layout table",
+     "letter A",
+     "code card"
+    ],
+    "tag": "illustration",
+    "shows": "the layout table on the screen swaps to a French layout; the cell where the Q was lights and an A rises out of it, while the same card glows on the cable"
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "french"
+    }
+   ]
+  },
+  {
+   "id": "u_screen",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Then the letter goes to the app you are typing in, and a moment later it is drawn on your screen.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "letter": {
+     "word": "letter"
+    },
+    "app": {
+     "word": "app"
+    },
+    "moment": {
+     "word": "moment"
+    },
+    "screen": {
+     "word": "screen"
+    },
+    "in": {
+     "word": "in"
+    },
+    "drawn": {
+     "word": "drawn"
+    }
+   },
+   "params": {
+    "component": "Cable",
+    "place": "the keyboard's chip, its cable running across the desk to a computer whose screen shows a layout table",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "pc"
+     },
+     {
+      "at": "screen",
+      "size": "medium",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "jout",
+      "what": "the J floats over the table"
+     },
+     {
+      "at": "letter",
+      "do": "jfly",
+      "what": "it flies into the text on screen"
+     },
+     {
+      "at": "app",
+      "do": "app",
+      "what": "the text window brightens"
+     },
+     {
+      "at": "moment",
+      "do": "caret",
+      "what": "the cursor blinks"
+     },
+     {
+      "at": "screen",
+      "do": "drawn",
+      "what": "the J sits in the line of text"
+     },
+     {
+      "at": "in",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'in' is said"
+     },
+     {
+      "at": "drawn",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'drawn' is said"
+     }
+    ],
+    "things": [
+     "letter J",
+     "text window",
+     "cursor"
+    ],
+    "tag": "illustration"
+   }
+  },
+  {
+   "id": "recap",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "Quick recap: a switch closes, the grid tells the chip where, the chip waits out the bounce, and a number races down the cable. So what wears out first?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "switch": {
+     "word": "switch"
+    },
+    "grid": {
+     "word": "grid"
+    },
+    "waits": {
+     "word": "waits"
+    },
+    "races": {
+     "word": "races"
+    },
+    "wears": {
+     "word": "wears"
+    },
+    "first": {
+     "word": "first"
+    },
+    "where": {
+     "word": "where"
+    },
+    "and": {
+     "word": "and"
+    },
+    "cable": {
+     "word": "cable"
+    }
+   },
+   "params": {
+    "component": "Xray",
+    "place": "the same keyboard floating on a dark stage, its case turning see-through over the wires inside",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "cable",
+      "size": "medium",
+      "on": "cable"
+     },
+     {
+      "at": "wears",
+      "size": "close",
+      "on": "key"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "xray",
+      "what": "the see-through keyboard turns"
+     },
+     {
+      "at": "switch",
+      "do": "sw",
+      "what": "the J switch lights"
+     },
+     {
+      "at": "grid",
+      "do": "grid",
+      "what": "the grid lights"
+     },
+     {
+      "at": "waits",
+      "do": "clean",
+      "what": "a pulse at the chip smooths out"
+     },
+     {
+      "at": "races",
+      "do": "path",
+      "what": "a pulse races down the cable"
+     },
+     {
+      "at": "wears",
+      "do": "contacts",
+      "what": "the J switch's contacts spark"
+     },
+     {
+      "at": "first",
+      "do": "ask",
+      "what": "a question mark lights"
+     },
+     {
+      "at": "where",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'where' is said"
+     },
+     {
+      "at": "and",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'and' is said"
+     },
+     {
+      "at": "cable",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'cable' is said"
+     }
+    ],
+    "things": [
+     "see-through keyboard",
+     "switch",
+     "grid",
+     "cable"
+    ],
+    "tag": "illustration",
+    "shows": "the J switch lights, the grid lights, a pulse smooths out at the chip and races down the cable; then the J switch's contacts spark under a question mark"
+   }
+  },
+  {
+   "id": "l_life",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "How long does a switch last? Cherry rates some of its switches for up to {fact3} presses.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "rates": {
+     "word": "rates"
+    },
+    "switches": {
+     "word": "switches"
+    },
+    "presses": {
+     "word": "presses"
+    },
+    "switch": {
+     "word": "switch"
+    },
+    "up": {
+     "word": "up"
+    }
+   },
+   "params": {
+    "component": "Life",
+    "place": "a test rig on a lab bench pressing one switch over and over, a counter on its side",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "all"
+     },
+     {
+      "at": "presses",
+      "size": "medium",
+      "on": "counter"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "rig",
+      "what": "the test rig stands on the bench"
+     },
+     {
+      "at": "rates",
+      "do": "run",
+      "what": "its arm starts pressing the switch"
+     },
+     {
+      "at": "switches",
+      "do": "fast",
+      "what": "the arm speeds up"
+     },
+     {
+      "at": "presses",
+      "do": "counter",
+      "what": "the counter on its side counts up"
+     },
+     {
+      "at": "switch",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'switch' is said"
+     },
+     {
+      "at": "up",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'up' is said"
+     }
+    ],
+    "things": [
+     "test rig",
+     "switch",
+     "counter"
+    ],
+    "labels": [
+     {
+      "at": "presses",
+      "text": "presses",
+      "on": "counter",
+      "fig": "life"
+     }
+    ],
+    "fig": {
+     "life": "{fact3}"
+    },
+    "sign": {
+     "text": "BUILT TO LAST",
+     "at": "start",
+     "on": "sign"
+    },
+    "tag": "illustration",
+    "shows": "the test rig's arm starts pressing the switch, speeds up, and the counter on its side counts up to the figure"
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "presses"
+    }
+   ]
+  },
+  {
+   "id": "l_years",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "To use that up, you would have to press one key every second, day and night, for years.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "use": {
+     "word": "use"
+    },
+    "second": {
+     "word": "second"
+    },
+    "day": {
+     "word": "day"
+    },
+    "night": {
+     "word": "night"
+    },
+    "years": {
+     "word": "years"
+    },
+    "would": {
+     "word": "would"
+    },
+    "press": {
+     "word": "press"
+    }
+   },
+   "params": {
+    "component": "Life",
+    "place": "a test rig on a lab bench pressing one switch over and over, a counter on its side",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "rig"
+     },
+     {
+      "at": "years",
+      "size": "medium",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "fast",
+      "what": "the arm keeps pressing"
+     },
+     {
+      "at": "use",
+      "do": "counter",
+      "what": "the counter climbs"
+     },
+     {
+      "at": "second",
+      "do": "tick",
+      "what": "a clock beside it ticks"
+     },
+     {
+      "at": "day",
+      "do": "day",
+      "what": "daylight sweeps the bench"
+     },
+     {
+      "at": "night",
+      "do": "night",
+      "what": "the light turns to night"
+     },
+     {
+      "at": "years",
+      "do": "cycle",
+      "what": "day and night flick past"
+     },
+     {
+      "at": "would",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'would' is said"
+     },
+     {
+      "at": "press",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'press' is said"
+     }
+    ],
+    "things": [
+     "test rig",
+     "clock",
+     "counter"
+    ],
+    "tag": "illustration",
+    "shows": "the rig keeps pressing while the clock ticks and daylight and night flick past the window behind"
+   }
+  },
+  {
+   "id": "l_wear",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Each of those presses rubs two metal contacts together. Over time they wear and get dirty, and a worn contact bounces more.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "rubs": {
+     "word": "rubs"
+    },
+    "metal": {
+     "word": "metal"
+    },
+    "wear": {
+     "word": "wear"
+    },
+    "dirty": {
+     "word": "dirty"
+    },
+    "bounces": {
+     "word": "bounces"
+    },
+    "over": {
+     "word": "over"
+    },
+    "worn": {
+     "word": "worn"
+    }
+   },
+   "params": {
+    "component": "Life",
+    "place": "a test rig on a lab bench pressing one switch over and over, a counter on its side",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "rig"
+     },
+     {
+      "at": "wear",
+      "size": "close",
+      "on": "switch"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "fast",
+      "what": "the arm presses"
+     },
+     {
+      "at": "rubs",
+      "do": "rub",
+      "what": "the leaves inside rub with a spark"
+     },
+     {
+      "at": "metal",
+      "do": "see",
+      "what": "the switch turns see-through"
+     },
+     {
+      "at": "wear",
+      "do": "wear",
+      "what": "the contacts dull"
+     },
+     {
+      "at": "dirty",
+      "do": "dirt",
+      "what": "dark specks gather on them"
+     },
+     {
+      "at": "bounces",
+      "do": "flicker",
+      "what": "the contact flickers"
+     },
+     {
+      "at": "over",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'over' is said"
+     },
+     {
+      "at": "worn",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'worn' is said"
+     }
+    ],
+    "things": [
+     "metal contacts",
+     "sparks",
+     "test rig"
+    ],
+    "tag": "illustration",
+    "shows": "inside the see-through switch the leaves rub with a spark on every press, dull, gather dark specks, and the contact flickers"
+   }
+  },
+  {
+   "id": "h_turn",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "cut",
+   "say": "So many of today's gaming keyboards don't touch metal at all. Their switches use an old idea that has come back: the Hall effect.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "gaming": {
+     "word": "gaming"
+    },
+    "touch": {
+     "word": "touch"
+    },
+    "switches": {
+     "word": "switches"
+    },
+    "hall": {
+     "word": "hall"
+    },
+    "at": {
+     "word": "at"
+    },
+    "old": {
+     "word": "old"
+    },
+    "come": {
+     "word": "come"
+    }
+   },
+   "params": {
+    "component": "Hall",
+    "place": "a Hall-effect switch cut in half on a dark stage: a magnet in its stem, a sensor on the board below, a depth gauge beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "all"
+     },
+     {
+      "at": "hall",
+      "size": "medium",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "switch",
+      "what": "the cut-open switch stands on the stage"
+     },
+     {
+      "at": "gaming",
+      "do": "glow",
+      "what": "its stem lights"
+     },
+     {
+      "at": "touch",
+      "do": "nocontact",
+      "what": "a ghost of two metal leaves fades out"
+     },
+     {
+      "at": "switches",
+      "do": "board",
+      "what": "the circuit board beneath lights"
+     },
+     {
+      "at": "hall",
+      "do": "sensor",
+      "what": "a small sensor chip on the board glows"
+     },
+     {
+      "at": "at",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'at' is said"
+     },
+     {
+      "at": "old",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'old' is said"
+     },
+     {
+      "at": "come",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'come' is said"
+     }
+    ],
+    "things": [
+     "Hall-effect switch",
+     "sensor",
+     "circuit board"
+    ],
+    "labels": [
+     {
+      "at": "hall",
+      "text": "Hall sensor",
+      "on": "sensor"
+     }
+    ],
+    "sign": {
+     "text": "THE MAGNET",
+     "at": "start",
+     "on": "sign"
+    },
+    "tag": "illustration",
+    "shows": "the cut-open switch turns, a ghost of two metal leaves fades out of it, and a sensor chip on the board beneath lights"
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "hall"
+    }
+   ]
+  },
+  {
+   "id": "h_magnet",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "There is a small magnet in the stem, and a sensor on the circuit board right beneath it.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "small": {
+     "word": "small"
+    },
+    "stem": {
+     "word": "stem"
+    },
+    "sensor": {
+     "word": "sensor"
+    },
+    "beneath": {
+     "word": "beneath"
+    },
+    "circuit": {
+     "word": "circuit"
+    },
+    "magnet": {
+     "word": "magnet"
+    }
+   },
+   "params": {
+    "component": "Hall",
+    "place": "a Hall-effect switch cut in half on a dark stage: a magnet in its stem, a sensor on the board below, a depth gauge beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "magnet"
+     },
+     {
+      "at": "sensor",
+      "size": "medium",
+      "on": "sensor"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "glow",
+      "what": "the stem glows"
+     },
+     {
+      "at": "small",
+      "do": "magnet",
+      "what": "a red and blue magnet lights in the stem"
+     },
+     {
+      "at": "stem",
+      "do": "stemlit",
+      "what": "the stem outline lights"
+     },
+     {
+      "at": "sensor",
+      "do": "sensor",
+      "what": "the sensor chip lights"
+     },
+     {
+      "at": "beneath",
+      "do": "line",
+      "what": "a dashed line joins them"
+     },
+     {
+      "at": "circuit",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'circuit' is said"
+     }
+    ],
+    "things": [
+     "magnet",
+     "stem",
+     "sensor"
+    ],
+    "labels": [
+     {
+      "at": "magnet",
+      "text": "magnet",
+      "on": "magnet"
+     },
+     {
+      "at": "sensor",
+      "text": "sensor",
+      "on": "sensor"
+     }
+    ],
+    "tag": "illustration"
+   }
+  },
+  {
+   "id": "h_field",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "How does a magnet feel a press? As the key goes down, the magnet gets closer, and the sensor reads a stronger and stronger field.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "down": {
+     "word": "down"
+    },
+    "closer": {
+     "word": "closer"
+    },
+    "reads": {
+     "word": "reads"
+    },
+    "stronger": {
+     "word": "stronger"
+    },
+    "field": {
+     "word": "field"
+    },
+    "feel": {
+     "word": "feel"
+    },
+    "as": {
+     "word": "as"
+    }
+   },
+   "params": {
+    "component": "Hall",
+    "place": "a Hall-effect switch cut in half on a dark stage: a magnet in its stem, a sensor on the board below, a depth gauge beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "stronger",
+      "size": "medium",
+      "on": "sensor"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "field",
+      "what": "field lines loop round the magnet"
+     },
+     {
+      "at": "down",
+      "do": "press",
+      "what": "the stem moves down"
+     },
+     {
+      "at": "closer",
+      "do": "closer",
+      "what": "the magnet nears the sensor"
+     },
+     {
+      "at": "reads",
+      "do": "meter",
+      "what": "a bar on the sensor starts to rise"
+     },
+     {
+      "at": "stronger",
+      "do": "strong",
+      "what": "the field lines brighten"
+     },
+     {
+      "at": "field",
+      "do": "full",
+      "what": "the bar rises high"
+     },
+     {
+      "at": "feel",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'feel' is said"
+     },
+     {
+      "at": "as",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'as' is said"
+     }
+    ],
+    "things": [
+     "magnet",
+     "field lines",
+     "sensor",
+     "meter bar"
+    ],
+    "tag": "illustration",
+    "shows": "the stem carries the magnet down toward the sensor, its field lines brightening, while a bar on the sensor rises with it"
+   }
+  },
+  {
+   "id": "h_depth",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So the keyboard doesn't just know if the key is down. It knows how far down it is, at every moment.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "know": {
+     "word": "know"
+    },
+    "down": {
+     "word": "down"
+    },
+    "far": {
+     "word": "far"
+    },
+    "moment": {
+     "word": "moment"
+    },
+    "keyboard": {
+     "word": "keyboard"
+    },
+    "key": {
+     "word": "key"
+    },
+    "at": {
+     "word": "at"
+    }
+   },
+   "params": {
+    "component": "Hall",
+    "place": "a Hall-effect switch cut in half on a dark stage: a magnet in its stem, a sensor on the board below, a depth gauge beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "far",
+      "size": "medium",
+      "on": "gauge"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "meter",
+      "what": "the bar glows"
+     },
+     {
+      "at": "know",
+      "do": "press",
+      "what": "the stem moves"
+     },
+     {
+      "at": "down",
+      "do": "gauge",
+      "what": "a depth gauge beside it lights"
+     },
+     {
+      "at": "far",
+      "do": "needle",
+      "what": "its marker follows the stem down and up"
+     },
+     {
+      "at": "moment",
+      "do": "wiggle",
+      "what": "the stem wiggles and the marker follows"
+     },
+     {
+      "at": "keyboard",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'keyboard' is said"
+     },
+     {
+      "at": "key",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'key' is said"
+     },
+     {
+      "at": "at",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'at' is said"
+     }
+    ],
+    "things": [
+     "depth gauge",
+     "stem",
+     "marker"
+    ],
+    "tag": "illustration"
+   }
+  },
+  {
+   "id": "h_point",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "On many of these keyboards, you choose where a press counts: anywhere from {fact6} millimetres to {fact4}.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "choose": {
+     "word": "choose"
+    },
+    "press": {
+     "word": "press"
+    },
+    "counts": {
+     "word": "counts"
+    },
+    "anywhere": {
+     "word": "anywhere"
+    },
+    "these": {
+     "word": "these"
+    },
+    "millimetres": {
+     "word": "millimetres"
+    }
+   },
+   "params": {
+    "component": "Hall",
+    "place": "a Hall-effect switch cut in half on a dark stage: a magnet in its stem, a sensor on the board below, a depth gauge beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "gauge"
+     },
+     {
+      "at": "anywhere",
+      "size": "medium",
+      "on": "gauge"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "gauge",
+      "what": "the gauge glows"
+     },
+     {
+      "at": "choose",
+      "do": "slider",
+      "what": "a trigger line slides along it"
+     },
+     {
+      "at": "press",
+      "do": "press",
+      "what": "the stem goes down to the line"
+     },
+     {
+      "at": "counts",
+      "do": "fire",
+      "what": "the line flashes as it is reached"
+     },
+     {
+      "at": "anywhere",
+      "do": "range",
+      "what": "the whole range lights from top to bottom"
+     },
+     {
+      "at": "these",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'these' is said"
+     },
+     {
+      "at": "millimetres",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'millimetres' is said"
+     }
+    ],
+    "things": [
+     "depth gauge",
+     "trigger line",
+     "stem"
+    ],
+    "labels": [
+     {
+      "at": "anywhere",
+      "text": "from",
+      "on": "gtop",
+      "fig": "top"
+     },
+     {
+      "at": "anywhere",
+      "text": "to",
+      "on": "gbottom",
+      "fig": "bottom"
+     }
+    ],
+    "fig": {
+     "top": "{fact6} mm",
+     "bottom": "{fact4} mm"
+    },
+    "tag": "illustration",
+    "shows": "a trigger line slides along the depth gauge, the stem goes down to it and the line flashes as it is reached, then the whole range lights"
+   }
+  },
+  {
+   "id": "h_pct",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Set it light, and the key fires after only {hall_pct} of its travel. A Blue switch waits until {blue_pct}.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "light": {
+     "word": "light"
+    },
+    "fires": {
+     "word": "fires"
+    },
+    "travel": {
+     "word": "travel"
+    },
+    "blue": {
+     "word": "blue"
+    },
+    "waits": {
+     "word": "waits"
+    },
+    "only": {
+     "word": "only"
+    },
+    "until": {
+     "word": "until"
+    },
+    "of": {
+     "word": "of"
+    },
+    "tail": {
+     "end": 0.7
+    }
+   },
+   "params": {
+    "component": "Hall",
+    "place": "a Hall-effect switch cut in half on a dark stage: a magnet in its stem, a sensor on the board below, a depth gauge beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "gauge"
+     },
+     {
+      "at": "blue",
+      "size": "medium",
+      "on": "both"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "slider",
+      "what": "the trigger line slides to the top"
+     },
+     {
+      "at": "light",
+      "do": "top",
+      "what": "it settles near the very top"
+     },
+     {
+      "at": "fires",
+      "do": "fire",
+      "what": "a tap fires it at once"
+     },
+     {
+      "at": "travel",
+      "do": "press",
+      "what": "the stem barely moves"
+     },
+     {
+      "at": "blue",
+      "do": "blueghost",
+      "what": "a blue switch fades in beside it"
+     },
+     {
+      "at": "waits",
+      "do": "bluemark",
+      "what": "its mark sits far lower"
+     },
+     {
+      "at": "only",
+      "do": "accent",
+      "what": "a soft glint runs over the gauge as 'only' is said"
+     },
+     {
+      "at": "until",
+      "do": "accent",
+      "what": "a soft glint runs over the blue mark as 'until' is said"
+     },
+     {
+      "at": "of",
+      "do": "accent",
+      "what": "a soft glint runs over the gauge as 'of' is said"
+     },
+     {
+      "at": "tail",
+      "do": "bluepulse",
+      "what": "the blue mark pulses once"
+     }
+    ],
+    "things": [
+     "depth gauge",
+     "blue switch"
+    ],
+    "labels": [
+     {
+      "at": "fires",
+      "text": "Hall",
+      "on": "gtop",
+      "fig": "hall"
+     },
+     {
+      "at": "waits",
+      "text": "Blue",
+      "on": "bluemark",
+      "fig": "blue"
+     }
+    ],
+    "fig": {
+     "hall": "{hall_pct}",
+     "blue": "{blue_pct}"
+    },
+    "tag": "illustration",
+    "shows": "the trigger line slides near the top of the gauge, the stem presses down a hair and the line fires; a blue switch slides in beside it with its mark far lower"
+   }
+  },
+  {
+   "id": "h_bounce",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And with no contacts touching, there is nothing to bounce and nothing to rub away.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "contacts": {
+     "word": "contacts"
+    },
+    "bounce": {
+     "word": "bounce"
+    },
+    "nothing": {
+     "word": "nothing"
+    },
+    "rub": {
+     "word": "rub"
+    }
+   },
+   "params": {
+    "component": "Hall",
+    "place": "a Hall-effect switch cut in half on a dark stage: a magnet in its stem, a sensor on the board below, a depth gauge beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "rub",
+      "size": "medium",
+      "on": "sensor"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "press",
+      "what": "the stem moves"
+     },
+     {
+      "at": "contacts",
+      "do": "nocontact",
+      "what": "the ghost leaves fade in and out"
+     },
+     {
+      "at": "bounce",
+      "do": "smooth",
+      "what": "a smooth trace runs beside the sensor"
+     },
+     {
+      "at": "nothing",
+      "do": "clean",
+      "what": "the stage brightens"
+     },
+     {
+      "at": "rub",
+      "do": "shine",
+      "what": "the sensor glints"
+     }
+    ],
+    "things": [
+     "Hall-effect switch",
+     "smooth trace"
+    ],
+    "tag": "illustration",
+    "shows": "the stem moves up and down with no leaves touching, a smooth trace draws beside the sensor and the sensor glints"
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "All of it, the switch, the grid, the wait for the bounce and the number down the cable, happens before your finger comes back up.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "switch": {
+     "word": "switch"
+    },
+    "grid": {
+     "word": "grid"
+    },
+    "bounce": {
+     "word": "bounce"
+    },
+    "cable": {
+     "word": "cable"
+    },
+    "happens": {
+     "word": "happens"
+    },
+    "finger": {
+     "word": "finger"
+    },
+    "wait": {
+     "word": "wait"
+    },
+    "number": {
+     "word": "number"
+    }
+   },
+   "params": {
+    "component": "Xray",
+    "place": "the same keyboard floating on a dark stage, its case turning see-through over the wires inside",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "cable",
+      "size": "medium",
+      "on": "cable"
+     },
+     {
+      "at": "finger",
+      "size": "medium",
+      "on": "key"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "xray",
+      "what": "the see-through keyboard"
+     },
+     {
+      "at": "switch",
+      "do": "sw",
+      "what": "the switch lights"
+     },
+     {
+      "at": "grid",
+      "do": "grid",
+      "what": "the grid lights"
+     },
+     {
+      "at": "bounce",
+      "do": "clean",
+      "what": "the pulse smooths out at the chip"
+     },
+     {
+      "at": "cable",
+      "do": "path",
+      "what": "the pulse runs down the cable"
+     },
+     {
+      "at": "happens",
+      "do": "stopwatch",
+      "what": "a ring sweeps once round the key"
+     },
+     {
+      "at": "finger",
+      "do": "up",
+      "what": "the J key springs back up"
+     },
+     {
+      "at": "wait",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'wait' is said"
+     },
+     {
+      "at": "number",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'number' is said"
+     }
+    ],
+    "things": [
+     "see-through keyboard",
+     "switch",
+     "grid",
+     "cable"
+    ],
+    "tag": "illustration",
+    "shows": "the J switch lights, the grid lights, the pulse smooths out at the chip and runs down the cable, a ring sweeps round the key and the J springs back up"
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "happens"
+    }
+   ]
+  },
+  {
+   "id": "back",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Press J again. A spring squeezes, a row is powered, a column answers, the chip waits, and a number races off to your computer.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "spring": {
+     "word": "spring"
+    },
+    "row": {
+     "word": "row"
+    },
+    "column": {
+     "word": "column"
+    },
+    "waits": {
+     "word": "waits"
+    },
+    "number": {
+     "word": "number"
+    },
+    "computer": {
+     "word": "computer"
+    },
+    "off": {
+     "word": "off"
+    }
+   },
+   "params": {
+    "component": "Desk",
+    "place": "a mechanical keyboard and a monitor on a desk at night, a text editor open on the screen",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "keys"
+     },
+     {
+      "at": "number",
+      "size": "medium",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "press",
+      "what": "a finger presses the J key"
+     },
+     {
+      "at": "spring",
+      "do": "xray",
+      "what": "the keyboard turns see-through"
+     },
+     {
+      "at": "row",
+      "do": "row",
+      "what": "a row of wire lights"
+     },
+     {
+      "at": "column",
+      "do": "col",
+      "what": "a column lights"
+     },
+     {
+      "at": "waits",
+      "do": "chip",
+      "what": "the chip glows"
+     },
+     {
+      "at": "number",
+      "do": "cable",
+      "what": "a pulse runs down the cable to the computer"
+     },
+     {
+      "at": "computer",
+      "do": "letter",
+      "what": "the J appears on the monitor"
+     },
+     {
+      "at": "off",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'off' is said"
+     }
+    ],
+    "things": [
+     "keyboard",
+     "monitor",
+     "finger",
+     "chip"
+    ],
+    "tag": "illustration",
+    "shows": "the finger presses J, the keyboard turns see-through, a row then a column of wire light, the chip glows and a pulse runs down the cable as the J appears on the monitor"
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "Which everyday machine should we open next? Tell us. And next time you press a key, remember: the chip has no wire of its own to it.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "machine": {
+     "word": "machine"
+    },
+    "tell": {
+     "word": "tell"
+    },
+    "press": {
+     "word": "press"
+    },
+    "remember": {
+     "word": "remember"
+    },
+    "wire": {
+     "word": "wire"
+    },
+    "own": {
+     "word": "own"
+    },
+    "we": {
+     "word": "we"
+    },
+    "time": {
+     "word": "time"
+    },
+    "chip": {
+     "word": "chip"
+    }
+   },
+   "params": {
+    "component": "Desk",
+    "place": "a mechanical keyboard and a monitor on a desk at night, a text editor open on the screen",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "press",
+      "size": "medium",
+      "on": "keys"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "glowscreen",
+      "what": "the monitor glows"
+     },
+     {
+      "at": "machine",
+      "do": "type",
+      "what": "letters type out on the screen"
+     },
+     {
+      "at": "tell",
+      "do": "caret",
+      "what": "the cursor blinks"
+     },
+     {
+      "at": "press",
+      "do": "press",
+      "what": "the finger presses J"
+     },
+     {
+      "at": "remember",
+      "do": "xray",
+      "what": "the keyboard turns see-through"
+     },
+     {
+      "at": "wire",
+      "do": "wire",
+      "what": "a straight line from J to the chip draws"
+     },
+     {
+      "at": "own",
+      "do": "cross",
+      "what": "a red cross snaps over it"
+     },
+     {
+      "at": "we",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'we' is said"
+     },
+     {
+      "at": "time",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'time' is said"
+     },
+     {
+      "at": "chip",
+      "do": "accent",
+      "what": "a soft glint runs over the thing in view as 'chip' is said"
+     }
+    ],
+    "things": [
+     "keyboard",
+     "monitor",
+     "finger"
+    ],
+    "tag": "illustration",
+    "shows": "back at the desk, letters type on the screen, the finger presses J, the keyboard turns see-through and a red cross snaps over a straight wire from J to the chip"
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "own"
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "scene": "end",
+   "transition": "fade",
+   "params": {
+    "cta": "Which machine should we open next?",
+    "follow": "Subscribe for the next teardown",
+    "assumption": "A simplified illustration: real switches, wires and chips are far smaller, and real keyboards differ in their layout and parts."
+   }
+  }
+ ],
+ "narrator": "af_heart",
+ "thumbnail": {
+  "layout": "custom",
+  "engine": "3d",
+  "component": "ThumbGrid",
+  "pattern_id": "P1",
+  "words": "HIDDEN *GRID*",
+  "things": [
+   "see-through keyboard",
+   "glowing wire grid",
+   "controller chip"
+  ],
+  "pattern": "the familiar keyboard seen close with its case gone see-through, the glowing grid of wires and the chip inside it lit",
+  "mark": "a full keyboard's keys over its real row-and-column wire matrix and the controller chip at its edge",
+  "references": [
+   {
+    "id": "mC5P7IGR8-M",
+    "views": 1590159,
+    "what": "a keyboard opened up, its clear membrane sheet with the printed traces showing over the board"
+   },
+   {
+    "id": "h-NM1xSSzHQ",
+    "views": 1857765,
+    "what": "keycaps and switches floating apart in a row above glowing circuit traces, a two-word claim across the top"
+   },
+   {
+    "id": "HFMtfBbJxjI",
+    "views": 5046943,
+    "what": "one keyboard as the hero on a dark stage, a row of its keys lit up, a question in big yellow type"
+   }
+  ],
+  "score": 7,
+  "why": "1,2,3,4,5,8,10 = 7; missed 6 (almost all blue and cyan), 7 (reads close to a generic glowing-grid explainer next to the hits) and 9 (the keyboard runs into the bottom-right timestamp corner)"
+ },
+ "thumbnails": [
+  {
+   "layout": "custom",
+   "engine": "3d",
+   "component": "ThumbExplode",
+   "pattern_id": "P4",
+   "words": "TAKEN *APART*",
+   "things": [
+    "exploded key switch",
+    "keycap",
+    "circuit board"
+   ],
+   "pattern": "one key taken apart in a tall stack, keycap, stem, spring, shell and copper leaves floating in order over a glowing board",
+   "mark": "a mechanical key switch's real parts: keycap, cross stem, spring, clear housing, two copper contact leaves",
+   "references": [
+    {
+     "id": "h-NM1xSSzHQ",
+     "views": 1857765,
+     "what": "keycaps and switches floating apart in a row above glowing circuit traces, a two-word claim across the top"
+    },
+    {
+     "id": "uBL9W5pNaoU",
+     "views": 2179187,
+     "what": "a keyboard with a circle inset showing the circuit board hidden inside it, an arrow to it"
+    },
+    {
+     "id": "HFMtfBbJxjI",
+     "views": 5046943,
+     "what": "one keyboard as the hero on a dark stage, a row of its keys lit up, a question in big yellow type"
+    }
+   ],
+   "score": 6,
+   "why": "1,4,5,6,8,9 = 6, plus 10 = 7, less one: the parts are small, so 2 (under 40% of the frame), 3 (hard to tell it is a key switch at phone size) and 7 (Branch's floating keycaps beside it are bigger and clearer) are missed; scored 6"
+  },
+  {
+   "layout": "custom",
+   "engine": "3d",
+   "component": "ThumbGhost",
+   "pattern_id": "P2",
+   "words": "GHOST *KEYS*",
+   "things": [
+    "keyboard",
+    "red ghost key",
+    "phantom letter"
+   ],
+   "pattern": "the keyboard glowing as the hero, one key nobody pressed burning red with a phantom letter rising out of it, plus one verdict",
+   "mark": "a keyboard whose untouched key lights red as a ghost key",
+   "references": [
+    {
+     "id": "HFMtfBbJxjI",
+     "views": 5046943,
+     "what": "one keyboard as the hero on a dark stage, a row of its keys lit up, a question in big yellow type"
+    },
+    {
+     "id": "wdgULBpRoXk",
+     "views": 3773113,
+     "what": "a single big claim in white type beside an oscilloscope screen full of signal traces"
+    },
+    {
+     "id": "uBL9W5pNaoU",
+     "views": 2179187,
+     "what": "a keyboard with a circle inset showing the circuit board hidden inside it, an arrow to it"
+    }
+   ],
+   "score": 8,
+   "why": "1,2,3,4,5,6,7,8 = 8; missed 9 (the keyboard's corner reaches the bottom-right timestamp area) and 10 only partly (a lit keyboard hero is common). In the feed it is the one dark frame with a single red key and a red phantom K: the question 'why did that key light?' is the video's ghost-key chapter"
+  }
+ ],
+ "thumbnail_pick": "c"
+}
