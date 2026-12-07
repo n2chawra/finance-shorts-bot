@@ -657,37 +657,65 @@ export const DepthStaff: React.FC<{ x: number; top: number; bottom: number; k: n
   );
 };
 
-/** Qutub Minar: five fluted storeys of red sandstone (the top two with white marble bands), balconies between,
- * a small cupola; `height` from its foot at `at`; `k` 0..1 raises it out of the ground */
+/** a cylinder whose side is fluted like Qutub Minar's lower storeys: `n` flutes, alternately round and angular */
+function flutedGeom(r0: number, r1: number, h: number, n: number, angular: boolean): THREE.BufferGeometry {
+  const g = new THREE.CylinderGeometry(r1, r0, h, n * 8, 1, false);
+  const pos = g.attributes.position!;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), z = pos.getZ(i);
+    const r = Math.hypot(x, z);
+    if (r < 0.01) continue;
+    const a = Math.atan2(x, z);
+    const u = ((a / (Math.PI * 2)) * n % 1 + 1) % 1;
+    const bump = angular ? 1 - Math.abs(u - 0.5) * 2 : Math.sin(u * Math.PI);
+    const k = 1 + 0.09 * bump;
+    pos.setX(i, x * k); pos.setZ(i, z * k);
+  }
+  g.computeVertexNormals();
+  return g;
+}
+
+/** Qutub Minar: five tapering storeys of red sandstone, the lower ones fluted (round and angular flutes), each
+ * ringed with carved bands and topped by a projecting balcony on dark corbels, the top storeys banded with pale
+ * marble; `height` from its foot at `at`; `k` 0..1 raises it out of the ground */
 export const QutubMinar: React.FC<{ at: V3; height: number; k: number }> = ({ at, height, k }) => {
-  const red = useMemo(() => new THREE.MeshStandardMaterial({ color: "#b4583d", roughness: 0.85, flatShading: true }), []);
-  const buff = useMemo(() => new THREE.MeshStandardMaterial({ color: "#d9c3a0", roughness: 0.8, flatShading: true }), []);
-  const marble = useFlat("#ece6da", 0.6);
+  const red = useMemo(() => new THREE.MeshStandardMaterial({ color: "#a9533a", roughness: 0.85 }), []);
+  const band = useMemo(() => new THREE.MeshStandardMaterial({ color: "#8a3f2b", roughness: 0.9 }), []);
+  const corbel = useMemo(() => new THREE.MeshStandardMaterial({ color: "#6e3324", roughness: 0.9 }), []);
+  const marble = useFlat("#e6ddcc", 0.6);
+  const storeys = useMemo(() => [
+    { h: 29, r0: 7.2, r1: 5.9, n: 24, ang: false },
+    { h: 15.5, r0: 5.7, r1: 4.9, n: 20, ang: true },
+    { h: 11.5, r0: 4.7, r1: 4.1, n: 18, ang: true },
+    { h: 7.5, r0: 3.9, r1: 3.5, n: 0, ang: false },
+    { h: 7.0, r0: 3.4, r1: 3.0, n: 0, ang: false },
+  ].map((st) => ({ ...st, g: st.n ? flutedGeom(st.r0, st.r1, st.h, st.n, st.ang) : new THREE.CylinderGeometry(st.r1, st.r0, st.h, 32) })), []);
   if (k <= 0.005) return null;
   const s = height / 72.5;
-  const storeys = [
-    { h: 29, r0: 7.2, r1: 5.9, m: red },
-    { h: 15.5, r0: 5.7, r1: 4.9, m: red },
-    { h: 11.5, r0: 4.7, r1: 4.1, m: buff },
-    { h: 7.5, r0: 3.9, r1: 3.5, m: marble },
-    { h: 7.0, r0: 3.4, r1: 3.0, m: red },
-  ];
   let y = 0;
   const parts = storeys.map((st, i) => {
     const y0 = y; y += st.h;
+    const rAt = (u: number) => st.r0 - (st.r0 - st.r1) * u;
     return (
       <group key={i}>
-        <mesh position={[0, y0 + st.h / 2, 0]} castShadow receiveShadow material={st.m as THREE.Material}><cylinderGeometry args={[st.r1, st.r0, st.h, i < 2 ? 24 : 16]} /></mesh>
-        {[0.3, 0.6].map((u) => <mesh key={u} position={[0, y0 + st.h * u, 0]} material={buff}><cylinderGeometry args={[st.r0 - (st.r0 - st.r1) * u + 0.12, st.r0 - (st.r0 - st.r1) * u + 0.12, 0.5, i < 2 ? 24 : 16]} /></mesh>)}
-        {i < 4 && <mesh position={[0, y, 0]} castShadow material={buff}><cylinderGeometry args={[st.r1 + 1.3, st.r1 + 0.4, 1.0, 28]} /></mesh>}
+        <mesh position={[0, y0 + st.h / 2, 0]} castShadow receiveShadow geometry={st.g} material={red} />
+        {/* carved bands round the storey */}
+        {(i < 3 ? [0.25, 0.5, 0.75] : [0.5]).map((u) => <mesh key={u} position={[0, y0 + st.h * u, 0]} material={i >= 3 ? marble : band}><cylinderGeometry args={[rAt(u) * 1.1, rAt(u) * 1.1, i < 3 ? 0.9 : 1.6, 40]} /></mesh>)}
+        {i < 4 && (
+          <group position={[0, y, 0]}>
+            <mesh position={[0, -0.9, 0]} material={corbel}><cylinderGeometry args={[st.r1 + 1.6, st.r1 + 0.2, 1.8, 40]} /></mesh>
+            <mesh position={[0, 0.25, 0]} castShadow material={red}><cylinderGeometry args={[st.r1 + 1.8, st.r1 + 1.8, 0.5, 40]} /></mesh>
+            <mesh position={[0, 0.9, 0]} material={band}><cylinderGeometry args={[st.r1 + 1.75, st.r1 + 1.75, 0.8, 40, 1, true]} /></mesh>
+          </group>
+        )}
       </group>
     );
   });
   return (
     <group position={at} scale={[s, s * sm(k), s]}>
       {parts}
-      <mesh position={[0, y + 1.6, 0]} castShadow material={marble}><cylinderGeometry args={[1.6, 2.4, 3.2, 12]} /></mesh>
-      <mesh position={[0, y + 3.8, 0]} material={marble}><sphereGeometry args={[1.5, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2]} /></mesh>
+      <mesh position={[0, y + 1.0, 0]} castShadow material={red}><cylinderGeometry args={[2.2, 2.6, 2.0, 24]} /></mesh>
+      <mesh position={[0, y + 2.0, 0]} material={band}><sphereGeometry args={[2.0, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2]} /></mesh>
     </group>
   );
 };
