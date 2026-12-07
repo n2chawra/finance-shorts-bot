@@ -317,3 +317,10 @@ scale tools, overlays, look morph). Still open:
    `ChangeRamp` (metre rails in, standard rails out, raised support rails under the rollers, unlock rails, angled guide
    rails between the wheels; `support`, `unlockRail`, `guide` glows, `shed`), `GaugeTrack` (`half`, `x0`, `x1`, `lit`),
    `Platform`, `Shed`, `LampPost`, `AlpHills`, `gaugeAt(x)`, `halfGauge(k)`, `sillY(raise)`, `GAUGE`. Illustrations, not to scale.
+8p. **MAX gear** — `MaxGear.tsx` (2026-12-08, for v-20261208-21): a stretched narrow-body jet and its semi-levered main gear, nose
+   toward +x, origin on the ground between the main wheels (so `pitch` rotates about the wheels' contact). `MaxJet` (`len`
+   (`JET.long` / `JET.short`), `pitch`, `extend` (the leg's piston slides out by `JET.ext`, lifting the body), `shrink` (the
+   shrink link pulls the piston up by `JET.shrinkBy`), `retract` (legs fold inboard about x), `spin`, `ghost`, `bodyLit`,
+   `stretchLit` (the stretch section ahead of the wing), `tailLit`, `pistonLit`, `leverLit`, `linkLit`, `legLit` + `legColor`,
+   `wellLit` + `wellColor` (the wheel wells), `bellyOnly`, `f` + `hit`), `MainLeg`, `Runway` (`shift` scrolls the centre line and
+   edge lights), `DesertRidge`, `mountY`, `bellyY`, `tailPoint`, `tailClear(len, extend, pitch)`, `JET`. Illustrations, not to scale.
