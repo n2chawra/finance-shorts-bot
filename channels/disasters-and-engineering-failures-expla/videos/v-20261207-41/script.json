@@ -1,0 +1,754 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 51873,
+ "story": "promo_failure_moment",
+ "shape": "the-loose-wheel-set",
+ "currency": "USD",
+ "style": {
+  "recipe": "archive-rebuild",
+  "palette": "ocean",
+  "genre": "undertow",
+  "key": "E",
+  "bpm": 58
+ },
+ "arms": {
+  "length": "30-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "Loose bolts, or a flawed design: which should have been caught? Comment",
+ "feed_id": "2026-12-04-mindbender-four-bolts",
+ "facts": [
+  {
+   "label": "People killed",
+   "value": 3,
+   "unit": "count",
+   "as_of": "2016-12-14",
+   "source": "Global News",
+   "url": "https://globalnews.ca/news/3140402/survivor-of-1986-west-edmonton-mall-roller-coaster-crash-wants-tribute",
+   "fixed": true
+  },
+  {
+   "label": "People seriously injured",
+   "value": 1,
+   "unit": "count",
+   "as_of": "2016-12-14",
+   "source": "Global News",
+   "url": "https://globalnews.ca/news/3140402/survivor-of-1986-west-edmonton-mall-roller-coaster-crash-wants-tribute",
+   "fixed": true
+  },
+  {
+   "label": "Bolts that worked loose",
+   "value": 4,
+   "unit": "count",
+   "as_of": "2016-12-14",
+   "source": "Global News",
+   "url": "https://globalnews.ca/news/3140402/survivor-of-1986-west-edmonton-mall-roller-coaster-crash-wants-tribute",
+   "fixed": true
+  },
+  {
+   "label": "Speed in km/h when the car hit a pillar (about)",
+   "value": 100,
+   "unit": "count",
+   "as_of": "2016-12-14",
+   "source": "Global News",
+   "url": "https://globalnews.ca/news/3140402/survivor-of-1986-west-edmonton-mall-roller-coaster-crash-wants-tribute",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "narrator": "bm_lewis",
+ "studied_skip": "the channel has no study rules yet",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "swing",
+  "sec": 4.4,
+  "words": "Off the *track*",
+  "tag": "Mindbender",
+  "angle": "question",
+  "pattern": "the niche's covers on this story show the coaster's loops in the mall atrium with a few bold words; ours shows our 3D car at the moment it swings off the red rails",
+  "references": [
+   {
+    "id": "EIKtQX89HQo",
+    "views": 1243398,
+    "what": "the coaster in the mall atrium"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "A Mindbender coaster car swung off its track.",
+   "events": {
+    "Mindbender": {
+     "word": "Mindbender"
+    },
+    "coaster": {
+     "word": "coaster"
+    },
+    "swung": {
+     "word": "swung"
+    },
+    "track": {
+     "word": "track"
+    }
+   },
+   "params": {
+    "component": "Mall",
+    "mode": "hook",
+    "place": "the Mindbender coaster's loop filling the mall's glass-roofed atrium, a car racing down the drop toward it, one wheel set under the car already glowing amber",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "coaster",
+      "size": "medium"
+     },
+     {
+      "at": "swung",
+      "size": "close"
+     },
+     {
+      "at": "track",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Mindbender",
+      "what": "wide on the red loop under West Edmonton Mall's glass roof, shoppers on the floor below, the date-place caption, the reconstruction tag and the speed plate; MINDBENDER types on"
+     },
+     {
+      "at": "coaster",
+      "what": "push in on the car racing down the drop"
+     },
+     {
+      "at": "swung",
+      "what": "close on the car's rear: its wheel set glows amber and the car twitches sideways"
+     },
+     {
+      "at": "track",
+      "what": "the car jolts off the line of the rail, sparks"
+     }
+    ],
+    "things": [
+     "Mindbender loop",
+     "coaster car",
+     "red steel rails",
+     "glass roof",
+     "mall atrium",
+     "shoppers",
+     "speed plate",
+     "date caption"
+    ],
+    "fig": {
+     "speed": "{fact4}"
+    }
+   }
+  },
+  {
+   "id": "loose",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "One of its cars had just lost a set of wheels, inside a shopping mall.",
+   "events": {
+    "One": {
+     "word": "One"
+    },
+    "cars": {
+     "word": "cars"
+    },
+    "lost": {
+     "word": "lost"
+    },
+    "wheels": {
+     "word": "wheels"
+    },
+    "mall": {
+     "word": "mall"
+    }
+   },
+   "params": {
+    "component": "Mall",
+    "mode": "loose",
+    "place": "under the coaster car on its rail, mid-ride, the rear wheel set shaking loose",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "lost",
+      "size": "close"
+     },
+     {
+      "at": "wheels",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "One",
+      "what": "medium on the car on its rail, the rear wheel set amber and rattling"
+     },
+     {
+      "at": "cars",
+      "what": "the car rocks as the wheel set shakes"
+     },
+     {
+      "at": "lost",
+      "what": "close: the wheel set drops away from under the car, red, tumbling down past the rail"
+     },
+     {
+      "at": "wheels",
+      "what": "WHEELS GONE stamps on, the car runs on with its corner sagging"
+     },
+     {
+      "at": "mall",
+      "what": "the mall's lit shopfronts slide by behind the car"
+     }
+    ],
+    "things": [
+     "coaster car",
+     "rear wheel set",
+     "red rail",
+     "falling wheels",
+     "sparks"
+    ],
+    "shows": "the amber wheel set under the car shakes, drops off the rail and tumbles away while the car runs on with that corner sagging"
+   }
+  },
+  {
+   "id": "clamp",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "What keeps a coaster car on its rail? Wheels on top, underneath and at the side.",
+   "events": {
+    "keeps": {
+     "word": "keeps"
+    },
+    "rail": {
+     "word": "rail"
+    },
+    "top": {
+     "word": "top"
+    },
+    "underneath": {
+     "word": "underneath"
+    },
+    "side": {
+     "word": "side"
+    }
+   },
+   "params": {
+    "component": "Wheels",
+    "mode": "clamp",
+    "place": "a cut-open drawing of one wheel set on the rail, seen end-on: the rail tube, the bracket and its three wheels",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "top",
+      "size": "medium"
+     },
+     {
+      "at": "side",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "keeps",
+      "what": "the rail tube draws on, the bracket slides down over it"
+     },
+     {
+      "at": "rail",
+      "what": "RAIL types on, the rail glows"
+     },
+     {
+      "at": "top",
+      "what": "the top wheel rolls down onto the rail, ROAD WHEEL types on"
+     },
+     {
+      "at": "underneath",
+      "what": "the wheel underneath swings up under the rail, UPSTOP types on"
+     },
+     {
+      "at": "side",
+      "what": "the side wheel presses in, GUIDE types on, the three wheels spin together"
+     }
+    ],
+    "things": [
+     "rail tube",
+     "wheel bracket",
+     "road wheel",
+     "upstop wheel",
+     "guide wheel"
+    ],
+    "shows": "the bracket drops over the rail tube and its three wheels close on it from above, below and the side, then spin together as the rail runs past"
+   }
+  },
+  {
+   "id": "bolts",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Those wheels were bolted to the car, and {fact3} of the bolts had worked loose.",
+   "events": {
+    "Those": {
+     "word": "Those"
+    },
+    "bolted": {
+     "word": "bolted"
+    },
+    "car": {
+     "word": "car"
+    },
+    "bolts": {
+     "word": "bolts"
+    },
+    "loose": {
+     "word": "loose"
+    }
+   },
+   "params": {
+    "component": "Wheels",
+    "mode": "bolts",
+    "place": "the same wheel set, close on the plate where it bolts to the car's frame, its bolts backing out",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bolts",
+      "size": "close"
+     },
+     {
+      "at": "loose",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Those",
+      "what": "the wheel set on the rail again"
+     },
+     {
+      "at": "bolted",
+      "what": "bolts drive in through the plate into the car's frame"
+     },
+     {
+      "at": "car",
+      "what": "the car's frame above lights up, CAR FRAME types on"
+     },
+     {
+      "at": "bolts",
+      "what": "the bolt counter lands on the figure, each bolt glowing amber"
+     },
+     {
+      "at": "loose",
+      "what": "the bolts turn and back out with every jolt, a gap opening under the plate"
+     }
+    ],
+    "things": [
+     "mounting plate",
+     "bolts",
+     "car frame",
+     "wheel set",
+     "bolt counter"
+    ],
+    "fig": {
+     "bolts": "{fact3}"
+    },
+    "shows": "bolts drive through the plate into the car's frame, then each one turns and backs out with every jolt until a gap opens under the plate"
+   }
+  },
+  {
+   "id": "swing",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "With the wheels gone, the car lost its grip on the track and swung out.",
+   "events": {
+    "With": {
+     "word": "With"
+    },
+    "gone": {
+     "word": "gone"
+    },
+    "grip": {
+     "word": "grip"
+    },
+    "track": {
+     "word": "track"
+    },
+    "swung": {
+     "word": "swung"
+    }
+   },
+   "params": {
+    "component": "Mall",
+    "mode": "swing",
+    "place": "the coaster car on the track above the atrium, its loose corner lifting off the rail",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "grip",
+      "size": "close"
+     },
+     {
+      "at": "swung",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "With",
+      "what": "medium on the car with its bare corner"
+     },
+     {
+      "at": "gone",
+      "what": "the empty bracket flashes red"
+     },
+     {
+      "at": "grip",
+      "what": "close: the car's corner lifts clear of the rail"
+     },
+     {
+      "at": "track",
+      "what": "the car slews sideways across the rails, sparks"
+     },
+     {
+      "at": "swung",
+      "what": "wide: the car swings out from the line of the track over the atrium, the shoppers below look up"
+     }
+    ],
+    "things": [
+     "coaster car",
+     "bare bracket",
+     "red rails",
+     "sparks",
+     "atrium",
+     "shoppers"
+    ],
+    "shows": "the car's bare corner lifts off the rail, the car slews sideways across the rails and swings out from the track's line"
+   }
+  },
+  {
+   "id": "inquiry",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "Why did they work loose? The inquiry blamed its West German maker's design and manufacture.",
+   "events": {
+    "Why": {
+     "word": "Why"
+    },
+    "loose": {
+     "word": "loose"
+    },
+    "inquiry": {
+     "word": "inquiry"
+    },
+    "maker's": {
+     "word": "maker's"
+    },
+    "design": {
+     "word": "design"
+    },
+    "manufacture": {
+     "word": "manufacture"
+    }
+   },
+   "params": {
+    "component": "Inquiry",
+    "mode": "inquiry",
+    "place": "an archive desk under a lamp: the provincial inquiry's report, a drawing of the wheel set clipped to it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "inquiry",
+      "size": "medium"
+     },
+     {
+      "at": "design",
+      "size": "close"
+     },
+     {
+      "at": "manufacture",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Why",
+      "what": "the report slides in under the lamp, the wheel-set drawing clipped to it"
+     },
+     {
+      "at": "loose",
+      "what": "the drawing's bolts circle in amber"
+     },
+     {
+      "at": "inquiry",
+      "what": "PROVINCIAL INQUIRY types on the cover"
+     },
+     {
+      "at": "maker's",
+      "what": "close: the finding's line is highlighted"
+     },
+     {
+      "at": "design",
+      "what": "DESIGN stamps on in red"
+     },
+     {
+      "at": "manufacture",
+      "what": "MANUFACTURE stamps on beside it"
+     }
+    ],
+    "things": [
+     "inquiry report",
+     "archive desk",
+     "desk lamp",
+     "wheel-set drawing",
+     "highlighter",
+     "stamps"
+    ]
+   }
+  },
+  {
+   "id": "fail",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "The car hit a pillar at about {fact4} kilometres an hour.",
+   "events": {
+    "car": {
+     "word": "car"
+    },
+    "hit": {
+     "word": "hit"
+    },
+    "pillar": {
+     "word": "pillar"
+    },
+    "kilometres": {
+     "word": "kilometres"
+    }
+   },
+   "params": {
+    "component": "Mall",
+    "mode": "fail",
+    "place": "beside the track where a mall pillar stands, the swung-out car closing on it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "hit",
+      "size": "close"
+     },
+     {
+      "at": "kilometres",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "car",
+      "what": "silence: the car swings toward the pillar, the speed plate counting"
+     },
+     {
+      "at": "hit",
+      "what": "close: the car reaches the pillar, a flash, dust and a sub-boom, the picture dips"
+     },
+     {
+      "at": "pillar",
+      "what": "the pillar in the dust, debris settling"
+     },
+     {
+      "at": "kilometres",
+      "what": "far wide over the atrium: the train stopped, the speed plate on the figure"
+     }
+    ],
+    "things": [
+     "coaster car",
+     "mall pillar",
+     "dust",
+     "debris",
+     "speed plate"
+    ],
+    "fig": {
+     "speed": "{fact4}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "subboom",
+     "at": "hit"
+    }
+   ]
+  },
+  {
+   "id": "toll",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "{fact1} riders were killed, and {fact2} was badly hurt.",
+   "events": {
+    "riders": {
+     "word": "riders"
+    },
+    "killed": {
+     "word": "killed"
+    },
+    "badly": {
+     "word": "badly"
+    },
+    "hurt": {
+     "word": "hurt"
+    }
+   },
+   "params": {
+    "component": "Mall",
+    "mode": "toll",
+    "place": "the atrium floor under the stopped coaster at night, the ride roped off, rescuers with lamps",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "killed",
+      "size": "medium"
+     },
+     {
+      "at": "hurt",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "riders",
+      "what": "wide: the stopped train high on the track, emergency lights sweeping the atrium"
+     },
+     {
+      "at": "killed",
+      "what": "rescuers with lamps walk in under the track, the toll plate lands on the barrier"
+     },
+     {
+      "at": "badly",
+      "what": "the second plate lands beside it"
+     },
+     {
+      "at": "hurt",
+      "what": "close on the plates on the barrier"
+     }
+    ],
+    "things": [
+     "stopped train",
+     "barrier",
+     "rescuers",
+     "emergency lights",
+     "toll plates",
+     "atrium"
+    ],
+    "fig": {
+     "killed": "{fact1}",
+     "hurt": "{fact2}"
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "Mindbender was closed, and its trains were rebuilt. Then its cars ran again.",
+   "events": {
+    "Mindbender": {
+     "word": "Mindbender"
+    },
+    "closed": {
+     "word": "closed"
+    },
+    "trains": {
+     "word": "trains"
+    },
+    "cars": {
+     "word": "cars"
+    },
+    "ran": {
+     "word": "ran"
+    }
+   },
+   "params": {
+    "component": "Mall",
+    "mode": "loop",
+    "place": "the Mindbender loop in the mall's atrium, open again, a car rolling to the top of the drop as in the first frame",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "trains",
+      "size": "medium"
+     },
+     {
+      "at": "ran",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Mindbender",
+      "what": "wide on the quiet loop, a CLOSED sign on the station gate"
+     },
+     {
+      "at": "closed",
+      "what": "the sign swings"
+     },
+     {
+      "at": "trains",
+      "what": "the sign lifts away, the lights come up"
+     },
+     {
+      "at": "cars",
+      "what": "a car rolls out to the top of the drop"
+     },
+     {
+      "at": "ran",
+      "what": "the car tips over the drop toward the loop, as in the first frame"
+     }
+    ],
+    "things": [
+     "Mindbender loop",
+     "CLOSED sign",
+     "coaster car",
+     "glass roof",
+     "mall atrium"
+    ]
+   }
+  }
+ ]
+}
