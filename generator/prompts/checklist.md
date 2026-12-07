@@ -22,6 +22,8 @@ fix any beat near a limit as well.
 - No digit in anything shown or said: figures are `{placeholders}`, and so are **the title and the
   description**. "{worth_final} in one year" is filled from the maths at ship time; a typed "$500K"
   fails. Years and dates ("2027", "October 28") are fine.
+  A directed beat's `place` and moments' `what` are your notes to the director, never drawn: a model name there
+  ("the Boeing 737", "Chapter 11") is fine (2026-12-07); a label, sign, tag or `fig` still takes placeholders.
 - `@name.key` reads a maths result or one of its own inputs (`@home.amount`). The error lists the
   keys when one is wrong.
 - An event's `word` is spelled exactly as in `say`. A figure is spoken as words, so put events on

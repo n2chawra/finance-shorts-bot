@@ -179,3 +179,14 @@ def test_a_documentary_videos_places_are_not_the_last_videos_places_again() -> N
     assert any("places were in" in p for p in craft.prop_problems(mine, [("v-old", theirs)]))
     fresh = doc(["a krispy kreme shop", "a delivery truck", "a neon sign in atlanta", "a sec filing"])
     assert not any("places were in" in p for p in craft.prop_problems(fresh, [("v-old", theirs)]))
+
+
+def test_the_directors_prose_may_name_a_model_but_labels_may_not_type_a_figure() -> None:
+    """`place` and a moment's `what` are never drawn: a model name there ("Boeing 737") is not a typed figure."""
+    from renderer.timeline.build import _resolve
+    params = {"place": "high over the Pacific, the Aloha Boeing 737 above the clouds",
+              "moments": [{"at": "seam", "what": "the Chapter 11 mark lands"}], "fig": ["{amount}"]}
+    out = _resolve(params, {"amount": "6 km"}, {}, "beat 'hook'.params")
+    assert out["place"].endswith("737 above the clouds") and out["fig"] == ["6 km"]
+    with pytest.raises(ValueError, match="typed number"):
+        _resolve({**params, "label": "737 SEATS"}, {"amount": "6 km"}, {}, "beat 'hook'.params")

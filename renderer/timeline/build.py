@@ -162,6 +162,14 @@ COLOUR = re.compile(r"^(?:#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?|[a-z]+)$")
 ROUTE = re.compile(r"^[A-Z0-9]{1,3}$")
 
 
+# a directed beat's prose for the director (2026-12-07): `place` and a moment's `what` describe the shot in words and are
+# never drawn (no kit or beat code reads them as text), so a model name in them ("the Aloha Boeing 737", "Chapter 11")
+# is not a figure on screen ("a digit in shown text" hit 57 videos on three channels in two weeks, many of them on
+# this prose). A figure the beat code
+# types into a file still fails the code check (renderer/remotion.py), and `fig`, `things` and every label are checked.
+PROSE_KEYS = frozenset({"place", "what"})
+
+
 def _bullets(v) -> bool:
     """A dive layer's line badges: [[route, colour], ...] such as [["4", "#00933c"], ["S", "gray"]]."""
     return isinstance(v, list) and all(isinstance(x, list) and len(x) == 2 and isinstance(x[0], str) and isinstance(x[1], str)
@@ -174,7 +182,7 @@ def _verbatim(k: str, v) -> bool:
         return False
     return (k in ID_KEYS and bool(_IDENT.match(v))) or (k in MEDIA_KEYS and bool(MEDIA_PATH.match(v))) \
         or (k in DATE_KEYS and bool(ISO_DATE.match(v))) or (k in FORM_KEYS and bool(FORM_NAME.match(v))) \
-        or (k in COLOUR_KEYS and bool(COLOUR.match(v)))
+        or (k in COLOUR_KEYS and bool(COLOUR.match(v))) or k in PROSE_KEYS
 
 
 def _resolve(value, figures: dict[str, str], results: dict, where: str):
@@ -197,7 +205,7 @@ def _resolve(value, figures: dict[str, str], results: dict, where: str):
         return [_resolve(v, figures, results, f"{where}[{i}]") for i, v in enumerate(value)]
     if isinstance(value, dict):
         return {k: v if _verbatim(k, v) or (k == "bullets" and _bullets(v)) else [x if _verbatim(k, x) else _resolve(x, figures, results, f"{where}.{k}[{i}]") for i, x in enumerate(v)]
-                if (k in MEDIA_KEYS or k in COLOUR_KEYS) and isinstance(v, list) else _resolve(v, figures, results, f"{where}.{k}")
+                if (k in MEDIA_KEYS or k in COLOUR_KEYS or k in PROSE_KEYS) and isinstance(v, list) else _resolve(v, figures, results, f"{where}.{k}")
                 for k, v in value.items()}
     return value
 
