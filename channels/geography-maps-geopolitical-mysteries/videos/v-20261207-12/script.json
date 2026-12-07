@@ -1,0 +1,1118 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 52731,
+  "story": "what_if_world",
+  "shape": "the-new-member",
+  "currency": "USD",
+  "style": {
+    "palette": "sky",
+    "genre": "atlas",
+    "key": "G",
+    "bpm": 94,
+    "look": {
+      "stage": "studio",
+      "header": "strip",
+      "holder": "box",
+      "entrance": "slide"
+    }
+  },
+  "arms": {
+    "length": "60-80",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "27"
+  },
+  "hook_style": "challenge",
+  "cta": "Bigger union or bigger Canada: which map would you keep? Comment",
+  "feed_id": "2026-12-05-canada-joins-the-eu",
+  "facts": [
+    {
+      "label": "Canada's total area, land and freshwater, square km",
+      "value": 9984670,
+      "unit": "km2",
+      "as_of": "2012-01-01",
+      "source": "Statistics Canada",
+      "url": "https://www150.statcan.gc.ca/n1/pub/11-402-x/2012000/chap/geo/geo-eng.htm",
+      "fixed": true
+    },
+    {
+      "label": "EU geographical size, million square km (as published, rounded)",
+      "value": 4,
+      "unit": "count_million",
+      "as_of": "2025-01-01",
+      "source": "European Union",
+      "url": "https://european-union.europa.eu/principles-countries-history/facts-and-figures-european-union_en",
+      "latest": true,
+      "checked": "2026-12-05"
+    },
+    {
+      "label": "EU population on 1 January 2026, million",
+      "value": 452.0,
+      "unit": "count_million",
+      "as_of": "2026-01-01",
+      "source": "Eurostat",
+      "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260710-3",
+      "added_by": "fact_review v-20261207-12"
+    }
+  ],
+  "maths": [],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "lift",
+    "sec": 4.0,
+    "words": "Canada joins the *EU*",
+    "tag": "Canada",
+    "angle": "claim",
+    "figure": "{fact1}",
+    "who": "narrator",
+    "references": [
+      {
+        "id": "OaUhoDqUbb8",
+        "views": 328448,
+        "what": "the demand video: Canada shown in the EU's colours on a map"
+      }
+    ],
+    "pattern": "Canada recoloured in the EU's blue on the map; ours shows Canada laid over Europe at true size"
+  },
+  "studied_skip": "",
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "directed",
+      "role": "hook",
+      "speaker": "narrator",
+      "say": "What if Canada joined the European Union?",
+      "events": {
+        "what": {
+          "word": "What"
+        },
+        "canada": {
+          "word": "Canada"
+        },
+        "joined": {
+          "word": "joined"
+        },
+        "union": {
+          "word": "Union"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Hook",
+        "place": "on the map: the North Atlantic from above, Europe in the union's blue and Canada across the ocean already painted the same blue",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "union",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "what",
+            "what": "the union's gold stars twinkle over Europe and over Canada"
+          },
+          {
+            "at": "canada",
+            "what": "Canada's border traces in light, its maple leaf flag waving on a pole"
+          },
+          {
+            "at": "joined",
+            "what": "a blue paint wave rolls across Canada"
+          },
+          {
+            "at": "union",
+            "what": "the EU flag unfurls on a pole planted in Canada"
+          }
+        ],
+        "things": [
+          "north atlantic map",
+          "europe in eu blue",
+          "canada in eu blue",
+          "eu flag on pole",
+          "canada flag"
+        ],
+        "moment": "none: joining a union is the country recoloured into the union's blue and flag, not two plates or coasts meeting"
+      },
+      "sfx": [
+        {
+          "kind": "pin",
+          "at": "joined"
+        }
+      ]
+    },
+    {
+      "id": "area",
+      "scene": "directed",
+      "role": "promise",
+      "speaker": "narrator",
+      "say": "Canada alone would bring {fact1} of land and lakes.",
+      "events": {
+        "alone": {
+          "word": "alone"
+        },
+        "bring": {
+          "word": "bring"
+        },
+        "land": {
+          "word": "land"
+        },
+        "lakes": {
+          "word": "lakes"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Area",
+        "place": "on the map: the hook's North Atlantic pushed in on Canada in the union's blue, an area counter on a sign in its middle",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "alone",
+            "size": "medium"
+          },
+          {
+            "sec": 1.2,
+            "size": "medium"
+          },
+          {
+            "sec": 1.8,
+            "size": "medium"
+          },
+          {
+            "sec": 2.4,
+            "size": "medium"
+          },
+          {
+            "sec": 3.0,
+            "size": "medium"
+          },
+          {
+            "sec": 3.6,
+            "size": "medium"
+          },
+          {
+            "sec": 4.2,
+            "size": "medium"
+          },
+          {
+            "sec": 4.8,
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "alone",
+            "what": "Canada rises off the map in the union's blue as the camera pushes in"
+          },
+          {
+            "at": "bring",
+            "what": "an area counter drops onto Canada and starts rolling"
+          },
+          {
+            "at": "land",
+            "what": "the counter lands on Canada's area"
+          },
+          {
+            "at": "lakes",
+            "what": "Canada's lakes glint as the counter punches"
+          }
+        ],
+        "things": [
+          "canada in eu blue",
+          "area counter",
+          "eu flag",
+          "lakes"
+        ],
+        "fig": {
+          "area": "{fact1}"
+        }
+      }
+    },
+    {
+      "id": "eu",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Today its members cover about {fact2} square kilometres, from Portugal to Finland.",
+      "events": {
+        "today": {
+          "word": "Today"
+        },
+        "members": {
+          "word": "members"
+        },
+        "cover": {
+          "word": "cover"
+        },
+        "square": {
+          "word": "square"
+        },
+        "portugal": {
+          "word": "Portugal"
+        },
+        "finland": {
+          "word": "Finland"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Members",
+        "place": "on the map: Europe close, the union's members lighting up one after another in blue",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "portugal",
+            "size": "close"
+          },
+          {
+            "at": "finland",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "today",
+            "what": "the camera crosses to Europe"
+          },
+          {
+            "at": "members",
+            "what": "member countries light up blue one after another"
+          },
+          {
+            "at": "cover",
+            "what": "an area board drops over Europe"
+          },
+          {
+            "at": "square",
+            "what": "the board rolls up to the union's area"
+          },
+          {
+            "at": "portugal",
+            "what": "Portugal lights at the west with a pin"
+          },
+          {
+            "at": "finland",
+            "what": "Finland lights at the north with a pin"
+          }
+        ],
+        "things": [
+          "eu members lighting",
+          "area board",
+          "portugal pin",
+          "finland pin"
+        ],
+        "fig": {
+          "area": "{fact2}"
+        },
+        "studied": "animated-country-counter"
+      },
+      "sfx": [
+        {
+          "kind": "pin",
+          "at": "portugal"
+        }
+      ]
+    },
+    {
+      "id": "france",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "France is the biggest of them, from the Channel to the Mediterranean, and it fills only a slice of this map.",
+      "events": {
+        "france": {
+          "word": "France"
+        },
+        "biggest": {
+          "word": "biggest"
+        },
+        "channel": {
+          "word": "Channel"
+        },
+        "mediterranean": {
+          "word": "Mediterranean"
+        },
+        "fills": {
+          "word": "fills"
+        },
+        "slice": {
+          "word": "slice"
+        },
+        "map": {
+          "word": "map"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "France",
+        "place": "on the map: Europe, France lifted up and glowing in its flag among the union's members",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "slice",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "france",
+            "what": "France traces and fills with its flag"
+          },
+          {
+            "at": "biggest",
+            "what": "a BIGGEST MEMBER sign drops on France"
+          },
+          {
+            "at": "channel",
+            "what": "a CHANNEL label writes on at France's north coast"
+          },
+          {
+            "at": "mediterranean",
+            "what": "a MEDITERRANEAN label writes on at its south coast"
+          },
+          {
+            "at": "fills",
+            "what": "France rises off the map"
+          },
+          {
+            "at": "slice",
+            "what": "a ring draws round France, small among the blue"
+          },
+          {
+            "at": "map",
+            "what": "the camera settles on the union around it"
+          }
+        ],
+        "things": [
+          "france in its flag",
+          "biggest member sign",
+          "eu members",
+          "ring"
+        ]
+      }
+    },
+    {
+      "id": "canada",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Now paint it in, from the Atlantic to the Pacific, every bit of it the union's blue.",
+      "events": {
+        "now": {
+          "word": "Now"
+        },
+        "paint": {
+          "word": "paint"
+        },
+        "atlantic": {
+          "word": "Atlantic"
+        },
+        "pacific": {
+          "word": "Pacific"
+        },
+        "every": {
+          "word": "every"
+        },
+        "blue": {
+          "word": "blue"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Canada",
+        "place": "on the map: across the ocean to Canada, a roller painting it blue from coast to coast",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "pacific",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "now",
+            "what": "the camera swings west across the ocean"
+          },
+          {
+            "at": "paint",
+            "what": "a paint roller starts rolling blue across Canada"
+          },
+          {
+            "at": "atlantic",
+            "what": "the roller sets off from the Atlantic coast"
+          },
+          {
+            "at": "pacific",
+            "what": "it speeds west to the Pacific"
+          },
+          {
+            "at": "every",
+            "what": "Canada fills blue behind it"
+          },
+          {
+            "at": "blue",
+            "what": "Canada's border traces and its flag waves on its pole"
+          }
+        ],
+        "things": [
+          "paint roller",
+          "canada painting blue",
+          "canada flag"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "paper",
+          "at": "paint"
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "So how does that compare with the whole union, all its members together?",
+      "events": {
+        "how": {
+          "word": "how"
+        },
+        "compare": {
+          "word": "compare"
+        },
+        "whole": {
+          "word": "whole"
+        },
+        "union": {
+          "word": "union"
+        },
+        "members": {
+          "word": "members"
+        },
+        "together": {
+          "word": "together"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Ask",
+        "place": "on the map: the North Atlantic, Canada on the left and the union on the right, a balance scale standing in the ocean",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "union",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "how",
+            "what": "a question sign drops in the middle of the ocean"
+          },
+          {
+            "at": "compare",
+            "what": "Canada and the union pulse one after the other"
+          },
+          {
+            "at": "whole",
+            "what": "the whole union glows blue"
+          },
+          {
+            "at": "union",
+            "what": "the sign swings"
+          },
+          {
+            "at": "members",
+            "what": "the members flash one after another"
+          },
+          {
+            "at": "together",
+            "what": "they glow as one blue shape"
+          }
+        ],
+        "things": [
+          "question sign",
+          "canada",
+          "eu",
+          "north atlantic"
+        ]
+      }
+    },
+    {
+      "id": "lift",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Pick Canada up and lay it over Europe at its true size.",
+      "events": {
+        "pick": {
+          "word": "Pick"
+        },
+        "canada": {
+          "word": "Canada"
+        },
+        "lay": {
+          "word": "lay"
+        },
+        "europe": {
+          "word": "Europe"
+        },
+        "true": {
+          "word": "true"
+        },
+        "size": {
+          "word": "size"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Lift",
+        "place": "on the map: Canada's shape lifted off its land and carried across the Atlantic onto Europe on a true equal-area map",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "europe",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "pick",
+            "what": "Canada lifts off the map with a shadow"
+          },
+          {
+            "at": "canada",
+            "what": "its outline glows"
+          },
+          {
+            "at": "lay",
+            "what": "it slides across the Atlantic"
+          },
+          {
+            "at": "europe",
+            "what": "it lands over Europe"
+          },
+          {
+            "at": "true",
+            "what": "a TRUE SIZE stamp lands on it"
+          },
+          {
+            "at": "size",
+            "what": "its ghost outline stays dashed at home"
+          }
+        ],
+        "things": [
+          "canada shape lifted",
+          "europe under it",
+          "true size stamp",
+          "ghost outline"
+        ],
+        "studied": "geographic-comparison-overlay"
+      },
+      "sfx": [
+        {
+          "kind": "paper",
+          "at": "pick"
+        }
+      ]
+    },
+    {
+      "id": "cover",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "It buries country after country, from the Atlantic coast far into the east.",
+      "events": {
+        "buries": {
+          "word": "buries"
+        },
+        "country": {
+          "word": "country"
+        },
+        "after": {
+          "word": "after"
+        },
+        "atlantic": {
+          "word": "Atlantic"
+        },
+        "east": {
+          "word": "east"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Cover",
+        "place": "on the map: Europe under Canada's shape, the union's countries disappearing beneath it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "atlantic",
+            "size": "close"
+          },
+          {
+            "at": "east",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "buries",
+            "what": "Canada's shape settles down over Europe"
+          },
+          {
+            "at": "country",
+            "what": "a country's name fades under it"
+          },
+          {
+            "at": "after",
+            "what": "another and another fade"
+          },
+          {
+            "at": "atlantic",
+            "what": "the camera runs along the Atlantic coast under Canada"
+          },
+          {
+            "at": "east",
+            "what": "the camera pulls back to show Canada running far to the east"
+          }
+        ],
+        "things": [
+          "canada over europe",
+          "eu countries under it",
+          "atlantic coast"
+        ]
+      }
+    },
+    {
+      "id": "arctic",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "And its Arctic islands would carry the union far up toward the North Pole.",
+      "events": {
+        "arctic": {
+          "word": "Arctic"
+        },
+        "islands": {
+          "word": "islands"
+        },
+        "carry": {
+          "word": "carry"
+        },
+        "far": {
+          "word": "far"
+        },
+        "north": {
+          "word": "North"
+        },
+        "pole": {
+          "word": "Pole"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Arctic",
+        "place": "on the map: looking down on the North Pole, Canada's Arctic islands in the union's blue reaching up toward the pole",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "pole",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "arctic",
+            "what": "the camera glides north over Canada's Arctic islands"
+          },
+          {
+            "at": "islands",
+            "what": "the islands fill blue one after another"
+          },
+          {
+            "at": "carry",
+            "what": "a line of gold stars runs north over the islands"
+          },
+          {
+            "at": "far",
+            "what": "the last island's tip pulses"
+          },
+          {
+            "at": "north",
+            "what": "a North Pole marker pops up on the ice"
+          },
+          {
+            "at": "pole",
+            "what": "the EU flag plants on the northernmost island facing the pole"
+          }
+        ],
+        "things": [
+          "canada's arctic islands in blue",
+          "gold stars",
+          "north pole marker",
+          "eu flag"
+        ]
+      }
+    },
+    {
+      "id": "border",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "And who would be the union's new neighbour? The United States, along the world's longest border.",
+      "events": {
+        "who": {
+          "word": "who"
+        },
+        "neighbour": {
+          "word": "neighbour"
+        },
+        "united": {
+          "word": "United"
+        },
+        "states": {
+          "word": "States"
+        },
+        "longest": {
+          "word": "longest"
+        },
+        "border": {
+          "word": "border"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Border",
+        "place": "on the map: Canada back in place in the union's blue, the border with the United States running across the continent",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "border",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "who",
+            "what": "Canada slides back home, still blue"
+          },
+          {
+            "at": "neighbour",
+            "what": "the United States lights up below it"
+          },
+          {
+            "at": "united",
+            "what": "the US flag waves inside it"
+          },
+          {
+            "at": "states",
+            "what": "the camera tilts down to the border"
+          },
+          {
+            "at": "longest",
+            "what": "a bright line runs along the whole border, coast to coast"
+          },
+          {
+            "at": "border",
+            "what": "a LONGEST BORDER sign drops on the line"
+          }
+        ],
+        "things": [
+          "canada in eu blue",
+          "united states in its flag",
+          "border line",
+          "longest border sign"
+        ]
+      }
+    },
+    {
+      "id": "people",
+      "scene": "directed",
+      "role": "turn",
+      "speaker": "narrator",
+      "say": "Yet almost all of the union's {fact3} people would still live on the smaller side of the ocean.",
+      "events": {
+        "yet": {
+          "word": "Yet"
+        },
+        "people": {
+          "word": "people"
+        },
+        "live": {
+          "word": "live"
+        },
+        "smaller": {
+          "word": "smaller"
+        },
+        "side": {
+          "word": "side"
+        },
+        "ocean": {
+          "word": "ocean"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "People",
+        "place": "on the map: the North Atlantic, Europe crowded with tiny people, Canada big and empty across the ocean",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "sec": 1.4,
+            "size": "wide"
+          },
+          {
+            "sec": 2.4,
+            "size": "wide"
+          },
+          {
+            "sec": 3.3,
+            "size": "wide"
+          },
+          {
+            "at": "people",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "yet",
+            "what": "the camera swings back to Europe"
+          },
+          {
+            "at": "people",
+            "what": "crowds of tiny people pop up across Europe"
+          },
+          {
+            "at": "live",
+            "what": "a people counter rolls up on Europe"
+          },
+          {
+            "at": "smaller",
+            "what": "Europe pulses, small beside Canada"
+          },
+          {
+            "at": "side",
+            "what": "an arrow points across the ocean to big Canada"
+          },
+          {
+            "at": "ocean",
+            "what": "the waves roll between them"
+          }
+        ],
+        "things": [
+          "tiny crowds in europe",
+          "people counter",
+          "big canada",
+          "ocean"
+        ],
+        "fig": {
+          "people": "{fact3}"
+        }
+      }
+    },
+    {
+      "id": "payoff",
+      "scene": "directed",
+      "role": "payoff",
+      "speaker": "narrator",
+      "say": "Add it up: the newest member alone would be more than twice the size of every other member put together.",
+      "events": {
+        "add": {
+          "word": "Add"
+        },
+        "newest": {
+          "word": "newest"
+        },
+        "member": {
+          "word": "member"
+        },
+        "alone": {
+          "word": "alone"
+        },
+        "size": {
+          "word": "size"
+        },
+        "every": {
+          "word": "every"
+        },
+        "together": {
+          "word": "together"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Payoff",
+        "place": "on the map: Canada and the union side by side at true size, Canada towering with a times sign",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "size",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "add",
+            "what": "the union's members gather into one blue shape"
+          },
+          {
+            "at": "newest",
+            "what": "Canada pulses in the union's blue"
+          },
+          {
+            "at": "member",
+            "what": "a NEW MEMBER tag drops on Canada"
+          },
+          {
+            "at": "alone",
+            "what": "Canada lifts beside the union's shape"
+          },
+          {
+            "at": "size",
+            "what": "two boards drop, Canada's area towering over the union's"
+          },
+          {
+            "at": "every",
+            "what": "the union's shape glows"
+          },
+          {
+            "at": "together",
+            "what": "Canada swells in place"
+          }
+        ],
+        "things": [
+          "union as one shape",
+          "canada",
+          "new member tag",
+          "times board"
+        ],
+        "fig": {
+          "ca": "{fact1}",
+          "eu": "{fact2}"
+        }
+      },
+      "sfx": [
+        {
+          "kind": "chime",
+          "at": "size"
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "scene": "directed",
+      "role": "loop",
+      "speaker": "narrator",
+      "say": "Bigger union or bigger Canada: which map would you keep? So, what if Canada joined the European Union?",
+      "events": {
+        "bigger": {
+          "word": "Bigger"
+        },
+        "keep": {
+          "word": "keep"
+        },
+        "so": {
+          "word": "So"
+        },
+        "canada": {
+          "word": "Canada"
+        },
+        "joined": {
+          "word": "joined"
+        },
+        "union": {
+          "word": "Union"
+        }
+      },
+      "transition": "cut",
+      "params": {
+        "component": "Loop",
+        "place": "on the map: the North Atlantic again, Europe and Canada, then Canada painted blue as at the start",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "so",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "bigger",
+            "what": "Europe and Canada light up in turn"
+          },
+          {
+            "at": "keep",
+            "what": "a question sign swings between them"
+          },
+          {
+            "at": "so",
+            "what": "the camera pulls back over the North Atlantic"
+          },
+          {
+            "at": "canada",
+            "what": "Canada's border traces"
+          },
+          {
+            "at": "joined",
+            "what": "blue paint rolls over Canada"
+          },
+          {
+            "at": "union",
+            "what": "the EU flag unfurls in Canada, as at the start"
+          }
+        ],
+        "things": [
+          "europe",
+          "canada",
+          "question sign",
+          "eu flag",
+          "paint"
+        ],
+        "moment": "none: joining a union is the country recoloured into the union's blue and flag, not two plates or coasts meeting"
+      }
+    }
+  ],
+  "narrator": "bf_emma"
+}
