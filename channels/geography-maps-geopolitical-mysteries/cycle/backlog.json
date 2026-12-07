@@ -66,7 +66,7 @@
       "metric": "heldAfterHook",
       "from": "research 2026-11-24",
       "test": "narration at the recipe's stated pace, about 185 words a minute (bm_george's speed lowered for the challenger side so a 60-80 s Short carries about 185-245 words), against the champion as rendered now, 203-226 words a minute",
-      "why": "All five reference Shorts speak slower than our slowest: 150, 174, 185, 189 and 194 wpm (median 185; Louisiana 18.7M, Chile 10.6M, One Country 2.95M, Roll Down a Hill 2.77M, Caspian 2.09M; research/sheets word counts over their length). Our last 8 Shorts: 203-226 wpm, median about 217 (render.json words over duration_sec), about 17% faster, while the recipe itself says about 185. If the challenger loses, the recipe's pace line should be corrected to what the champion actually speaks."
+      "why": "All five reference Shorts speak slower than our slowest: 150, 174, 185, 189 and 194 wpm (median 185; Louisiana 18.7M, Chile 10.6M, One Country 2.95M, Roll Down a Hill 2.77M, Caspian 2.09M; research/sheets word counts over their length). Our last 8 Shorts: 203-226 wpm, median about 217 (render.json words over duration_sec), about 17% faster, while the recipe itself says about 185. If the challenger loses, the recipe's pace line should be corrected to what the champion actually speaks. Update 2026-12-08 (research): since base_speed went 1.4 to 1.3 on 4 Dec the champion speaks 162-202 wpm over the whole Short (last 8, median about 186), already near the recipe's 185; and since the six-voice rotation (2 Dec) the pace depends on the voice at the same speed (bf_emma 191-249, bf_isabella 193-229, bm_george 161-215). The premise of this test is mostly met by the champion now: the improver may retire it unless the pace drifts back above about 205."
     },
     {
       "id": "geo-shape-morph",
@@ -144,6 +144,15 @@
       "from": "reviewer 2026-12-04",
       "test": "the whole Short stays on the hook's one place (every beat on the same region, the camera moving within it), against the champion's habit of touring other places after the second beat",
       "why": "Of this week's six Shorts, the two that toured other places held least after the hook: Alaska and Russia joined 12.5% (Bering Strait, then the North Sea, the Persian Gulf, Java, Gibraltar, the whole world by 40 s) and the Alps 13.9% (Rhine, Munich, Hannibal), against the channel's 23.4% median; the three that never left their place held 30.6-41.4% (Iceland's island 30.6%, Sahara hole 35.3%, Italy's seven states 41.4%). Iquitos (12.4%) stayed in Peru but left the city twice. No single drop isolates it, so it is a test, not a lesson."
+    },
+    {
+      "id": "geo-bed-90bpm",
+      "kind": "look",
+      "area": "sound",
+      "metric": "heldAfterHook",
+      "from": "research 2026-12-08",
+      "test": "the music bed's tempo drawn from 90-99 BPM (key and genre still rotate) against the champion's 70-89 BPM",
+      "why": "Within each story our faster beds kept more viewers to the end: what_if_world 90-99 BPM 61.0% stayed (n=8) vs 80-89 BPM 55.3% (n=10); why_shaped 80-89 BPM 61.2% (n=3) vs 70-79 BPM 54.6% (n=13) (metrics/videos.json, 34 Shorts). But held after the hook, this test's metric, goes the other way in what_if_world (0.198 vs 0.223) and genre is tied to the story (atlas = what-if, explorer = why), so the evidence is weak: last among the look tests. Tempo stays rotated within the range (variety rules)."
     }
   ],
   "running": "geo-claim-hook",
