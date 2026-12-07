@@ -1,0 +1,453 @@
+{
+  "id": "v-20261207-21",
+  "createdAt": "2026-12-07T18:10:58.200689+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "How the GoldenPass Express coaches slide their wheels apart on a ramp at Zweisimmen to go from metre-gauge to standard-gauge track",
+    "category": "trains",
+    "reach": "global",
+    "feed_id": "2026-12-07-goldenpass-gauge-change",
+    "facets": {
+      "visible": "motion",
+      "users": "few",
+      "scale": "vehicle",
+      "odd": true,
+      "era": "now",
+      "anglo": false
+    },
+    "oddity": "A train's wheels sliding apart on their axles as it rolls"
+  },
+  "title": "How Can One Swiss Train Run on Two Track Widths?",
+  "description": "Why would a Swiss train slide its own wheels apart in the middle of a journey?\nThe GoldenPass Express bogie in 3D: the ramp at Zweisimmen takes the weight off, the wheels unlock, slide out to the wider track and lock again.\nSources: GoldenPass Express.\nAnimations are simplified illustrations, not exact to scale.",
+  "hashtags": [
+    "#Shorts",
+    "#GoldenPass",
+    "#Trains",
+    "#HowItWorks",
+    "#Switzerland"
+  ],
+  "hookStyle": "question",
+  "cta": "Wider rails or one gauge everywhere: which would you build?",
+  "seed": 40719,
+  "style": {
+    "palette": "ember",
+    "genre": "circuit",
+    "key": "G",
+    "bpm": 70,
+    "look": {
+      "stage": "field",
+      "header": "ribbon",
+      "holder": "sign",
+      "entrance": "drop"
+    },
+    "voice": "am_michael",
+    "arms": {
+      "length": "45-60",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "28"
+    }
+  },
+  "voice": {
+    "name": "am_michael",
+    "base_speed": 1.0,
+    "cast": {
+      "narrator": "am_michael",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "The GoldenPass Express rides two track widths.",
+        "start": 0.4,
+        "seconds": 3.38,
+        "window": 4.1,
+        "fill": 0.824
+      },
+      {
+        "scene": "promise",
+        "text": "At Zweisimmen, it rolls over a ramp, and its wheels slide apart beneath it.",
+        "start": 4.4,
+        "seconds": 5.2,
+        "window": 5.73,
+        "fill": 0.908
+      },
+      {
+        "scene": "lift",
+        "text": "How do you slide a wheel that's carrying a coach? You don't: rails on the ramp lift the weight off it first.",
+        "start": 10.13,
+        "seconds": 6.69,
+        "window": 7.3,
+        "fill": 0.916
+      },
+      {
+        "scene": "unlock",
+        "text": "With the wheels free, the ramp lifts the latches that hold each side in place.",
+        "start": 17.43,
+        "seconds": 4.8,
+        "window": 5.37,
+        "fill": 0.894
+      },
+      {
+        "scene": "widen",
+        "text": "Guide rails push the two sides apart, from 1,000 millimetres to 1,435.",
+        "start": 22.8,
+        "seconds": 7.37,
+        "window": 7.77,
+        "fill": 0.949
+      },
+      {
+        "scene": "lock",
+        "text": "The latches drop shut, and the wheels take the coach's weight again, on the wider track.",
+        "start": 30.57,
+        "seconds": 5.59,
+        "window": 5.97,
+        "fill": 0.936
+      },
+      {
+        "scene": "turn",
+        "text": "And the platforms? Here they're higher, so the body rises from 350 to 550 millimetres.",
+        "start": 36.53,
+        "seconds": 7.48,
+        "window": 8.03,
+        "fill": 0.932
+      },
+      {
+        "scene": "payoff",
+        "text": "And the coach never stops on the ramp: it rolls across in seconds, at just 15 kilometres an hour.",
+        "start": 44.57,
+        "seconds": 6.7,
+        "window": 7.3,
+        "fill": 0.918
+      },
+      {
+        "scene": "loop",
+        "text": "One width or two: which railway would you rather build?",
+        "start": 51.87,
+        "seconds": 3.36,
+        "window": 3.87,
+        "fill": 0.868
+      }
+    ]
+  },
+  "durationSec": 56,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.4,
+    "lufs": -14.6,
+    "music_under_voice_db": 26.6,
+    "sfx_under_voice_db": 15.3
+  },
+  "experiments": {
+    "tech-title-how-it-works": "off"
+  },
+  "heard": {
+    "hookVoice": "am_michael",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "All 6 facts confirmed on gpx.swiss ramp page (1000->1435 mm, 350->550 mm, 15 km/h, 8 min, seconds on ramp); bogie drawn as sliding half-frames, no axle; payoff scoped to ramp crossing; params.tag illustration on promise-payoff cutaways; story current (through running resumed Jun 2023); disclaimer present. Note: remotion/src/videos/v-20261207-21/ not yet written - director/QA must confirm the ILLUSTRATION Tag renders on those beats."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Re-review: widen's 1,000 / 1,435 now sit low beside the bogie, readable and clear of the source line and tag in all three camera sizes; the turn figures sit by the door; layout_problems empty, 56 s, audio on target",
+        "[minor] widen 30 s: the 1,435 tag sits over the right wheel's edge; readable",
+        "[minor] lock 31 s still opens close on the transom slab (wheels now visible at the edge); latch drop reads mainly as the green light",
+        "[minor] turn 40 s: the 50% frame is a washed-out light-blue close-up; 550 sits on the door itself rather than a sign",
+        "[minor] unlock 18-22 s: glass cutaway makes the latch pin hard to pick out; four shots in a row open medium from the hook",
+        "fingerprint: c8a04b064b8923ec.d352bb73f42491b2"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-07T17:10:02.982837+00:00",
+      "finishedAt": "2026-12-07T17:10:02.982837+00:00",
+      "notes": [
+        "plan.arms must be this channel's own {\"length\": \"45-60\", \"title\": \"figure_or_name\", \"style\": \"shot\", \"category\": \"28\"} (from `improvement.arms assign`)"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-07T17:10:06.479462+00:00",
+      "finishedAt": "2026-12-07T17:10:06.479462+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-07T17:10:30.667424+00:00",
+      "finishedAt": "2026-12-07T17:10:30.667424+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-07T17:12:16.105038+00:00",
+      "finishedAt": "2026-12-07T17:12:16.105038+00:00",
+      "notes": [
+        "beat 'lift'.events.dont: no word 'dont' in this beat's spoken line"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-07T17:12:19.265106+00:00",
+      "finishedAt": "2026-12-07T17:12:19.265106+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "warning: beat 'widen' runs 6.7 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-07T17:12:23.813808+00:00",
+      "finishedAt": "2026-12-07T17:12:23.813808+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-07T17:14:07.885693+00:00",
+      "finishedAt": "2026-12-07T17:14:07.885693+00:00",
+      "notes": [
+        "Wrong drawing (promise, widen; payoff by implication): params say the wheels 'slide outward along their axles' / 'each pair of wheels slides apart along its axle'. The GoldenPass variable-gauge bogie (Prose EV09/EV18) has NO axles: each wheel is mounted individually on a bogie half-frame, and the two half-frames slide sideways relative to each other (435 mm). Redraw as two half-frames, each carrying its wheels, sliding apart; drop every 'axle' in moments/shows (sources: Prose/Wikipedia Variable gauge, railpictures Zweisimmen caption). Spoken lines can stay.",
+        "Facts OK: all six figures (1000/1435 mm, 350/550 mm, 15 km/h, eight minutes) confirmed on the cited gpx.swiss ramp page; through running resumed 11 Jun 2023 after the 2023 suspension (BLS release, Railway Gazette). Keep for the rewrite: lift beat is right (rollers on the bogie run on side auxiliary rails and lift the body so the half-frames can move); the unlock 'cam pushes the latch' detail is unconfirmed - keep it generic and tag the beat 'illustration'; show the coaches pulled by a metre-gauge loco that does not widen (locos are swapped at Zweisimmen); 'without stopping' must refer only to the ramp crossing - the train itself stops about eight minutes at Zweisimmen for the loco change."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-07T17:15:19.173122+00:00",
+      "finishedAt": "2026-12-07T17:15:19.173122+00:00",
+      "notes": [
+        "beat 'unlock': params.camera key at 'lock' is not one of this beat's events"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-07T17:15:25.209439+00:00",
+      "finishedAt": "2026-12-07T17:15:25.209439+00:00",
+      "notes": [
+        "beat 'widen': params.camera key at 'outward' is not one of this beat's events"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-07T17:15:28.761528+00:00",
+      "finishedAt": "2026-12-07T17:15:28.761528+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-07T17:15:46.287438+00:00",
+      "finishedAt": "2026-12-07T17:15:46.287438+00:00",
+      "notes": [
+        "Missing honesty tag. The unlock and lock beats draw a latch mechanism that no source describes: a roller riding up an unlock rail, a pin lifting from an inner notch and dropping into an outer one, and a transom. The sources say only that the bogie's moving parts are unlocked when the coach enters the transition zone. The rewrite was reported as tagged 'illustration', but script.json has no tag anywhere. Per the channel profile and recipe, add params.tag 'illustration' (the three kit's Tag) to unlock and lock, or to every bogie cutaway (promise, lift, unlock, widen, lock). The spoken lines are acceptable as they stand.",
+        "Re-review of the other changes passes. No 'axle' remains. The two half-frames slide apart (matches Prose/Wikipedia). The payoff 'the coach never stops on the ramp: it rolls across in seconds, at just 15 km/h' matches gpx.swiss ('only a few seconds crossing the ramp', 15 km/h). The widen line '1,000 millimetres to 1,435' is confirmed. All six facts were confirmed earlier on the cited gpx.swiss page."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-07T17:15:57.944580+00:00",
+      "finishedAt": "2026-12-07T17:15:57.944580+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-07T17:16:04.265631+00:00",
+      "finishedAt": "2026-12-07T17:16:04.265631+00:00",
+      "notes": [
+        "All 6 facts confirmed on gpx.swiss ramp page (1000->1435 mm, 350->550 mm, 15 km/h, 8 min, seconds on ramp); bogie drawn as sliding half-frames, no axle; payoff scoped to ramp crossing; params.tag illustration on promise-payoff cutaways; story current (through running resumed Jun 2023); disclaimer present. Note: remotion/src/videos/v-20261207-21/ not yet written - director/QA must confirm the ILLUSTRATION Tag renders on those beats."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-07T17:20:34.479101+00:00",
+      "finishedAt": "2026-12-07T17:20:34.479101+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-07T17:21:36.815880+00:00",
+      "finishedAt": "2026-12-07T17:21:36.815880+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-07T17:24:49.682605+00:00",
+      "finishedAt": "2026-12-07T17:29:03.705762+00:00",
+      "notes": [
+        "fingerprint: d85622e562617375.4c1c322b47c10892",
+        "text 'ILLUSTRATION' at 16.0 s is 26 px, below the 44 px minimum",
+        "2.2 s with nothing new on screen in beat 'widen' (at most 1.8 s): add an action on the phrase being said there",
+        "3 of 14 stills are mostly empty background (at 45 s, 50 s, 55 s): fill the frame (a set, the cast big, money as a thing)",
+        "the hook runs 5.1 s; keep it to 4 s or less",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-07T17:30:15.581582+00:00",
+      "finishedAt": "2026-12-07T17:30:15.581582+00:00",
+      "notes": [
+        "beat 'widen': moment at None is not one of this beat's events (name the word in `events` first)"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-07T17:30:37.810359+00:00",
+      "finishedAt": "2026-12-07T17:30:37.810359+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-07T17:33:18.183662+00:00",
+      "finishedAt": "2026-12-07T17:36:41.136490+00:00",
+      "notes": [
+        "fingerprint: c8a04b064b8923ec.817d53691c48ee54",
+        "2 of 13 stills are mostly empty background (at 5 s, 45 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-07T17:39:05.523241+00:00",
+      "finishedAt": "2026-12-07T17:42:33.626894+00:00",
+      "notes": [
+        "fingerprint: c8a04b064b8923ec.de2103d4bb4c4f92",
+        "56 s, ember/circuit (preview only)",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-07T17:42:44.466833+00:00",
+      "finishedAt": "2026-12-07T17:46:06.268857+00:00",
+      "notes": [
+        "fingerprint: c8a04b064b8923ec.71d9cc62d1faff21",
+        "56 s, ember/circuit (preview only)",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-07T17:47:10.641439+00:00",
+      "finishedAt": "2026-12-07T17:47:10.641439+00:00",
+      "notes": [
+        "[script] widen beat ~26-27 s (motion.png row 5, middle frame; Widen.tsx FigLabel3D at [bx+1.2, 2.1, -0.5]): during the close push on 'sides', the narrow-width figure '1,000 millimetres' rides up to the top of the frame and sits behind the 'Data: GoldenPass Express · Dec 2022' line and the ILLUSTRATION tag, unreadable exactly while 'from 1,000 millimetres' is spoken. Put the figure on a gauge sign/post by the track in the lower-middle of the frame (as params.place says) so both widths read clear of the source line in every camera size",
+        "[minor] turn 38-44 s: the 350/550 'before/after' figures are small chips in the top-left corner next to the logo rather than on the height bracket by the door; the 50% frame is a washed-out light-blue close-up",
+        "[minor] unlock 18-22 s: the glass cutaway makes the latch pin and its notch hard to pick out; the lift reads mostly as glow. lock 31 s opens on an extreme close-up of a blue slab you can't name",
+        "[minor] craft note: four shots in a row open medium from the hook; thumbnail shows the bogie small in the lower-left under 'Wheels that slide?'"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-07T17:48:32.470317+00:00",
+      "finishedAt": "2026-12-07T17:52:00.650659+00:00",
+      "notes": [
+        "fingerprint: c8a04b064b8923ec.d352bb73f42491b2",
+        "56 s, ember/circuit (preview only)",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-07T17:52:22.385115+00:00",
+      "finishedAt": "2026-12-07T17:52:22.385115+00:00",
+      "notes": [
+        "Re-review: widen's 1,000 / 1,435 now sit low beside the bogie, readable and clear of the source line and tag in all three camera sizes; the turn figures sit by the door; layout_problems empty, 56 s, audio on target",
+        "[minor] widen 30 s: the 1,435 tag sits over the right wheel's edge; readable",
+        "[minor] lock 31 s still opens close on the transom slab (wheels now visible at the edge); latch drop reads mainly as the green light",
+        "[minor] turn 40 s: the 50% frame is a washed-out light-blue close-up; 550 sits on the door itself rather than a sign",
+        "[minor] unlock 18-22 s: glass cutaway makes the latch pin hard to pick out; four shots in a row open medium from the hook",
+        "fingerprint: c8a04b064b8923ec.d352bb73f42491b2"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-07T17:52:29.863902+00:00",
+      "finishedAt": "2026-12-07T18:10:51.279741+00:00",
+      "notes": [
+        "56 s, ember/circuit, peak -1.0 dB, mean -16.4 dB",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-07T18:10:58.200966+00:00",
+      "finishedAt": "2026-12-07T18:10:58.200966+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261207-21",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261207-21"
+  }
+}
