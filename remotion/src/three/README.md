@@ -308,3 +308,12 @@ scale tools, overlays, look morph). Still open:
    shaft's marker turning 3θ), `RotorStack` (four units along z, a quarter-stroke apart, `fire(i)`), `RaceProto` (a 1990s Le Mans
    prototype in green and orange, `spin`, `see`, `engine`, `PROTO.engine`) and `TimingTower` (`lit`). Illustrations, not to scale.
    2026-12-06 add: `RaceProto` `name` paints the maker's name on its side; `ChequeredFlag` (`t`, `wave`), `FinishLine` (`w`); `TimingTower` default height 3.6.
+8o. **Gauge change** — `Gauge.tsx` (2026-12-07, for v-20261207-21): a variable-gauge coach and the ramp that changes it, track
+   along x, rail tops at y = 0, metres. `GaugeBogie` (no through axles: a fixed transom with lifting rollers at its ends and
+   two half-frames, each carrying its own two wheels on stub axles, that slide apart under it; `widen` 0 metre → 1 standard
+   gauge, `spin`, `unlock` lifts the transom's latch pins out of the half-frames' notches, `carried` lights the rollers on
+   the support rails, `wheelLit`, `lockLit` + `lockColor`, `ghost`), `PanoramaCoach` (dark blue body, gold band, panoramic
+   windows, doors; `widenFront` / `widenRear`, `raise` lifts the body by `GAUGE.rise`, `bodyLit`, `ghost`, `lit`),
+   `ChangeRamp` (metre rails in, standard rails out, raised support rails under the rollers, unlock rails, angled guide
+   rails between the wheels; `support`, `unlockRail`, `guide` glows, `shed`), `GaugeTrack` (`half`, `x0`, `x1`, `lit`),
+   `Platform`, `Shed`, `LampPost`, `AlpHills`, `gaugeAt(x)`, `halfGauge(k)`, `sillY(raise)`, `GAUGE`. Illustrations, not to scale.
