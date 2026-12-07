@@ -1,0 +1,962 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 58213,
+ "story": "rise_fall_short",
+ "shape": "timeline",
+ "currency": "USD",
+ "style": {
+  "palette": "forest",
+  "genre": "dossier",
+  "key": "C",
+  "bpm": 80
+ },
+ "arms": {
+  "length": "30-55",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "myth",
+ "cta": "Gold's in Venice or Gold's on the Nile: which sign have you trained under? Comment",
+ "feed_id": "2026-12-05-golds-gym-venice-to-auction-short",
+ "facts": [
+  {
+   "label": "Price RSG Group paid for Gold's Gym",
+   "value": 100,
+   "unit": "money_million",
+   "currency": "USD",
+   "as_of": "2020-07-14",
+   "source": "International Business Times",
+   "url": "https://www.ibtimes.com/golds-gym-sells-100-million-deal-what-does-it-mean-fitness-chain-3011708",
+   "fixed": true
+  },
+  {
+   "label": "TRT Holdings' losing bid at the bankruptcy auction",
+   "value": 80,
+   "unit": "money_million",
+   "currency": "USD",
+   "as_of": "2020-07-14",
+   "source": "International Business Times",
+   "url": "https://www.ibtimes.com/golds-gym-sells-100-million-deal-what-does-it-mean-fitness-chain-3011708",
+   "fixed": true
+  },
+  {
+   "label": "Company-owned Gold's gyms closed by the pandemic",
+   "value": 61,
+   "unit": "count",
+   "as_of": "2020-07-14",
+   "source": "International Business Times",
+   "url": "https://www.ibtimes.com/golds-gym-sells-100-million-deal-what-does-it-mean-fitness-chain-3011708",
+   "fixed": true
+  },
+  {
+   "label": "Franchise-owned Gold's locations closed by the pandemic (more than)",
+   "value": 600,
+   "unit": "count",
+   "as_of": "2020-07-14",
+   "source": "International Business Times",
+   "url": "https://www.ibtimes.com/golds-gym-sells-100-million-deal-what-does-it-mean-fitness-chain-3011708",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.0,
+  "words": "Sold at *auction*",
+  "angle": "product"
+ },
+ "narrator": "am_fenrir",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "Gold's Gym, from Venice Beach, was sold at a bankruptcy auction.",
+   "events": {
+    "gold's": {
+     "word": "Gold's"
+    },
+    "venice": {
+     "word": "Venice"
+    },
+    "sold": {
+     "word": "sold"
+    },
+    "bankruptcy": {
+     "word": "bankruptcy"
+    },
+    "auction": {
+     "word": "auction"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "auction",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "the faded Gold's Gym sign on a Los Angeles wall",
+     "the outdoor gym on Venice Beach"
+    ],
+    "things": [
+     "Gold's Gym sign",
+     "Venice Beach weights"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "venice",
+      "size": "wide"
+     },
+     {
+      "at": "auction",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "gold's",
+      "what": "a label names Gold's Gym on the sign"
+     },
+     {
+      "at": "venice",
+      "what": "cut to Venice Beach, a label names it"
+     },
+     {
+      "at": "sold",
+      "what": "cut back to the sign"
+     },
+     {
+      "at": "auction",
+      "what": "a stamp: AUCTIONED"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "montage",
+      "mode": "punch",
+      "grade": "warm",
+      "items": [
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-gold-s-gym-los-angeles-02-5330020e.jpg",
+        "focus": [
+         0.53,
+         0.42
+        ]
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-muscle-beach-venice-outdoor-gym-1a91b2cd.jpg",
+        "focus": [
+         0.5,
+         0.45
+        ],
+        "at": "venice"
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-gold-s-gym-los-angeles-01-0f674f12.jpg",
+        "focus": [
+         0.35,
+         0.35
+        ],
+        "at": "sold"
+       }
+      ]
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Gold's Gym",
+      "at": "gold's",
+      "out": "venice"
+     },
+     {
+      "kind": "label",
+      "text": "Venice Beach",
+      "at": "venice",
+      "out": "sold"
+     },
+     {
+      "kind": "stamp",
+      "text": "Auctioned",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.16
+      ],
+      "tilt": -6,
+      "at": "auction"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "dark",
+   "role": "promise",
+   "say": "That spring, all {fact3} gyms the company owned went dark. So how does a famous gym end up on the auction block?",
+   "events": {
+    "spring": {
+     "word": "spring"
+    },
+    "gyms": {
+     "word": "gyms"
+    },
+    "dark": {
+     "word": "dark"
+    },
+    "how": {
+     "word": "how"
+    },
+    "famous": {
+     "word": "famous"
+    },
+    "block": {
+     "word": "block"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "gyms",
+     "gain": 0.28
+    },
+    {
+     "kind": "thud",
+     "at": "dark",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "the red Gold's Gym sign over a brick gym entrance"
+    ],
+    "things": [
+     "Gold's Gym entrance",
+     "the company gyms figure"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "gyms",
+      "size": "medium"
+     },
+     {
+      "at": "how",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "spring",
+      "what": "the Gold's Gym entrance pushes in"
+     },
+     {
+      "at": "gyms",
+      "what": "the company gyms figure counts up"
+     },
+     {
+      "at": "dark",
+      "what": "a stamp: CLOSED"
+     },
+     {
+      "at": "how",
+      "what": "a stamp: WHY?"
+     },
+     {
+      "at": "famous",
+      "what": "cut to a bright Gold's Gym sign"
+     }
+    ],
+    "fig": {
+     "owned": "{fact3}"
+    },
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-entrance-to-gold-s-gym-formerly-al-s-motors-ball-a0692572.jpg",
+      "focus": [
+       0.55,
+       0.45
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "night",
+      "fit": "focus"
+     },
+     {
+      "kind": "count",
+      "figure": "owned",
+      "unit": "company gyms went dark",
+      "eyebrow": "Gold's Gym",
+      "countAt": "gyms",
+      "tone": "gold",
+      "pos": "low",
+      "at": "gyms",
+      "out": "how",
+      "dim": 0.35,
+      "blur": 0
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-gold-s-gym-rockingham-november-2026-02-1ff82b52.jpg",
+      "focus": [
+       0.58,
+       0.42
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc",
+      "fit": "focus",
+      "at": "famous"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "stamp",
+      "text": "Closed",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.16
+      ],
+      "tilt": -5,
+      "at": "dark",
+      "out": "how"
+     },
+     {
+      "kind": "stamp",
+      "text": "Why?",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.16
+      ],
+      "tilt": 5,
+      "at": "block"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "filed",
+   "role": "build",
+   "say": "More than {fact4} franchise gyms closed with them, and in May, Gold's filed for bankruptcy.",
+   "events": {
+    "franchise": {
+     "word": "franchise"
+    },
+    "closed": {
+     "word": "closed"
+    },
+    "may": {
+     "word": "May"
+    },
+    "filed": {
+     "word": "filed"
+    },
+    "bankruptcy": {
+     "word": "bankruptcy"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "franchise",
+     "gain": 0.28
+    },
+    {
+     "kind": "paper",
+     "at": "may",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "a shut Gold's Gym building in an empty car park",
+     "the Gold's Gym timeline"
+    ],
+    "things": [
+     "franchise gym",
+     "the franchise figure",
+     "timeline"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "closed",
+      "size": "wide"
+     },
+     {
+      "at": "filed",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "franchise",
+      "what": "the franchise figure counts up over the shut gym"
+     },
+     {
+      "at": "may",
+      "what": "cut to the timeline, Venice then the lockdowns"
+     },
+     {
+      "at": "filed",
+      "what": "the bankruptcy mark lands"
+     },
+     {
+      "at": "bankruptcy",
+      "what": "a stamp: CHAPTER ELEVEN"
+     }
+    ],
+    "fig": {
+     "franchise": "{fact4}"
+    },
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-gold-s-gym-rockingham-november-2026-01-83b60656.jpg",
+      "focus": [
+       0.5,
+       0.72
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "cold",
+      "fit": "focus",
+      "out": "may"
+     },
+     {
+      "kind": "count",
+      "figure": "franchise",
+      "unit": "franchise gyms closed",
+      "eyebrow": "More than",
+      "countAt": "franchise",
+      "tone": "gold",
+      "pos": "center",
+      "at": "franchise",
+      "out": "may",
+      "dim": 0.35,
+      "blur": 0
+     },
+     {
+      "kind": "timeline",
+      "y": 0.36,
+      "at": "may",
+      "marks": [
+       {
+        "year": 1965,
+        "label": "Opens in Venice",
+        "at": "may"
+       },
+       {
+        "year": 2020,
+        "label": "Bankruptcy filing",
+        "at": "filed"
+       }
+      ]
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "stamp",
+      "text": "Bankrupt",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.12
+      ],
+      "tilt": -5,
+      "at": "bankruptcy"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "bid",
+   "role": "build",
+   "say": "Then came the auction. TRT Holdings, the company that already owned Gold's, bid {fact2} to keep it.",
+   "events": {
+    "auction": {
+     "word": "auction"
+    },
+    "trt": {
+     "word": "TRT"
+    },
+    "owned": {
+     "word": "owned"
+    },
+    "bid": {
+     "word": "bid"
+    },
+    "keep": {
+     "word": "keep"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "auction",
+     "gain": 0.28
+    },
+    {
+     "kind": "tick",
+     "at": "bid",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "a Gold's Gym building on the Nile in Giza"
+    ],
+    "things": [
+     "Gold's Gym building",
+     "the bid figure",
+     "TRT Holdings"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "trt",
+      "size": "medium"
+     },
+     {
+      "at": "bid",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "auction",
+      "what": "a stamp: AUCTION"
+     },
+     {
+      "at": "trt",
+      "what": "a lower third: TRT Holdings"
+     },
+     {
+      "at": "bid",
+      "what": "the bid counts up"
+     },
+     {
+      "at": "keep",
+      "what": "a source chip: IBTimes"
+     }
+    ],
+    "fig": {
+     "trt": "{fact2}"
+    },
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-gold-s-gym-dokki-giza-941cf03d.jpg",
+      "focus": [
+       0.5,
+       0.55
+      ],
+      "move": "drift-right",
+      "amount": 0.1,
+      "grade": "doc",
+      "fit": "focus"
+     },
+     {
+      "kind": "count",
+      "figure": "trt",
+      "unit": "TRT's bid to keep Gold's",
+      "eyebrow": "The old owner",
+      "countAt": "bid",
+      "tone": "white",
+      "pos": "center",
+      "at": "bid",
+      "dim": 0.45,
+      "blur": 0
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "stamp",
+      "text": "Auction",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.16
+      ],
+      "tilt": -5,
+      "at": "auction",
+      "out": "trt"
+     },
+     {
+      "kind": "lowerThird",
+      "name": "TRT Holdings",
+      "role": "Gold's Gym's owner",
+      "at": "trt",
+      "out": "bid"
+     },
+     {
+      "kind": "source",
+      "form": "REPORT",
+      "text": "International Business Times",
+      "at": "keep"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "germany",
+   "role": "turn",
+   "say": "But a gym company from Germany bid more: RSG Group, the owner of McFit.",
+   "events": {
+    "germany": {
+     "word": "Germany"
+    },
+    "more": {
+     "word": "more"
+    },
+    "rsg": {
+     "word": "RSG"
+    },
+    "mcfit": {
+     "word": "McFit"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "germany",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "a Berlin corner tower at dusk",
+     "the RSG Group logo",
+     "the franchising news card"
+    ],
+    "things": [
+     "Berlin building",
+     "RSG Group logo",
+     "news card"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "rsg",
+      "size": "medium"
+     },
+     {
+      "at": "mcfit",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "germany",
+      "what": "cut to Berlin, a label: Germany"
+     },
+     {
+      "at": "rsg",
+      "what": "the RSG Group logo drops in"
+     },
+     {
+      "at": "mcfit",
+      "what": "the news card lands, the headline marked"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-kudamm-eck-2-2a9d734a.jpg",
+      "focus": [
+       0.4,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "night",
+      "fit": "focus"
+     },
+     {
+      "kind": "logo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-logo-der-rsg-group-716a5ed2.png",
+      "aspect": 1.78,
+      "pos": [
+       0.5,
+       0.3
+      ],
+      "size": 0.62,
+      "tilt": -4,
+      "at": "rsg",
+      "out": "mcfit"
+     },
+     {
+      "kind": "headline",
+      "items": [
+       {
+        "outlet": "Franchising.com",
+        "date": "2020-07-14",
+        "title": "RSG Group Set to Acquire Gold's Gym",
+        "style": "web",
+        "hi": "Acquire Gold's Gym"
+       }
+      ],
+      "on": [
+       "mcfit"
+      ],
+      "markAt": "mcfit",
+      "plate": false,
+      "at": "mcfit"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Germany",
+      "at": "germany",
+      "out": "rsg"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "It paid {fact1}, and the gym from Venice now belongs to a company from Germany.",
+   "events": {
+    "paid": {
+     "word": "paid"
+    },
+    "gym": {
+     "word": "gym"
+    },
+    "venice": {
+     "word": "Venice"
+    },
+    "belongs": {
+     "word": "belongs"
+    },
+    "germany": {
+     "word": "Germany"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "paid",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "the Gold's Gym on the Nile under the gold poster"
+    ],
+    "things": [
+     "Gold's Gym building",
+     "the sale price poster"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "paid",
+      "size": "close"
+     },
+     {
+      "at": "venice",
+      "size": "wide"
+     },
+     {
+      "at": "germany",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "paid",
+      "what": "the gold poster's price lands"
+     },
+     {
+      "at": "belongs",
+      "what": "a stamp: SOLD"
+     }
+    ],
+    "fig": {
+     "sale": "{fact1}"
+    },
+    "layers": [
+     {
+      "kind": "poster",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-gold-s-gym-and-ruby-tuesday-in-cairo-along-nile-0450e5ef.jpg",
+      "focus": [
+       0.55,
+       0.55
+      ],
+      "date": "2020-07-14",
+      "title": "Gold's Gym, sold at auction",
+      "figure": "sale",
+      "sub": "paid by RSG Group",
+      "on": "paid",
+      "at": "paid"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "stamp",
+      "text": "Sold",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.14
+      ],
+      "tilt": -6,
+      "at": "belongs"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "ending",
+   "role": "loop",
+   "say": "So that gold sign, in Venice or over the Nile in Cairo: which one have you trained under?",
+   "events": {
+    "gold": {
+     "word": "gold"
+    },
+    "venice": {
+     "word": "Venice"
+    },
+    "nile": {
+     "word": "Nile"
+    },
+    "cairo": {
+     "word": "Cairo"
+    },
+    "trained": {
+     "word": "trained"
+    },
+    "under": {
+     "word": "under"
+    }
+   },
+   "sfx": [],
+   "params": {
+    "place": [
+     "the faded Gold's Gym sign from the first frame"
+    ],
+    "things": [
+     "Gold's Gym sign"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "cairo",
+      "size": "medium"
+     },
+     {
+      "at": "under",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "gold",
+      "what": "an arrow to the faded sign"
+     },
+     {
+      "at": "cairo",
+      "what": "a label: Venice or Cairo?"
+     },
+     {
+      "at": "under",
+      "what": "a stamp: YOURS?"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-gold-s-gym-los-angeles-02-5330020e.jpg",
+      "focus": [
+       0.55,
+       0.4
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "warm",
+      "fit": "contain"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "arrow",
+      "from": [
+       0.8,
+       0.22
+      ],
+      "to": [
+       0.6,
+       0.44
+      ],
+      "label": "The gold sign",
+      "at": "gold",
+      "out": "cairo"
+     },
+     {
+      "kind": "label",
+      "text": "Venice or Cairo?",
+      "at": "cairo",
+      "out": "under"
+     },
+     {
+      "kind": "stamp",
+      "text": "Yours?",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.16
+      ],
+      "tilt": -5,
+      "at": "under"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  }
+ ]
+}

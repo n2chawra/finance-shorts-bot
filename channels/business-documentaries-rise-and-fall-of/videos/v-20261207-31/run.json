@@ -1,0 +1,252 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-07T00:45:27.214987+00:00",
+    "finishedAt": "2026-12-07T00:45:27.214987+00:00",
+    "notes": [
+      "demand.views 18,766 is under 100,000: pick a reference video that shows real demand",
+      "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-07T00:45:32.359253+00:00",
+    "finishedAt": "2026-12-07T00:45:32.359253+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-07T00:46:42.375248+00:00",
+    "finishedAt": "2026-12-07T00:46:42.375248+00:00",
+    "notes": [
+      "beat 'hook'.say contains a typed number; use a placeholder: \"Gold's Gym opened in Venice, California in 1965, and in 2020 it was sold at a bankruptcy auction.\"",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: the title \"Gold's Gym Opened in Venice in 1965. It Ended Up at a Bankruptcy Auction\" is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-07T00:46:49.261154+00:00",
+    "finishedAt": "2026-12-07T00:46:49.261154+00:00",
+    "notes": [
+      "beat 'filed'.params.moments[2].what contains a typed number; use a placeholder: 'the Chapter 11 mark lands'",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: the title \"Gold's Gym Opened in Venice in 1965. It Ended Up at a Bankruptcy Auction\" is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-07T00:46:53.790949+00:00",
+    "finishedAt": "2026-12-07T00:46:53.790949+00:00",
+    "notes": [
+      "doc video: 9 different pictures for 7 beats; a Short needs at least 10 (about one per cut)",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: the title \"Gold's Gym Opened in Venice in 1965. It Ended Up at a Bankruptcy Auction\" is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-07T00:47:14.274901+00:00",
+    "finishedAt": "2026-12-07T00:47:14.274901+00:00",
+    "notes": [
+      "thumbnail.words: four words at most, it is read at a glance",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: the title \"Gold's Gym Opened in Venice in 1965. It Ended Up at a Bankruptcy Auction\" is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-07T00:47:20.165772+00:00",
+    "finishedAt": "2026-12-07T00:47:20.165772+00:00",
+    "notes": [
+      "description mentions '11', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}…) or drop it",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: the title \"Gold's Gym Opened in Venice in 1965. It Ended Up at a Bankruptcy Auction\" is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-07T00:47:29.765918+00:00",
+    "finishedAt": "2026-12-07T00:47:29.765918+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-07T00:47:30.853229+00:00",
+    "finishedAt": "2026-12-07T00:47:30.853229+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: the title \"Gold's Gym Opened in Venice in 1965. It Ended Up at a Bankruptcy Auction\" is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-07T00:47:40.934225+00:00",
+    "finishedAt": "2026-12-07T00:47:40.934225+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: the title \"Gold's Gym Opened in Venice in 1965. It Ended Up at a Bankruptcy Auction\" is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-07T00:48:19.710315+00:00",
+    "finishedAt": "2026-12-07T00:48:19.710315+00:00",
+    "notes": [
+      "All 4 facts confirmed on the IBTimes page (15 Jul 2020: $100M RSG deal, TRT $80M bid, all 61 company-owned gyms and 600+ franchise locations closed, May filing); verify list confirmed on franchising.com (14 Jul 2020: founded Venice 1965, Chapter 11 on 4 May 2020, RSG owns McFIT, headline as shown); no wrongdoing claimed, no advice, description ends with the disclaimer. Note: bid beat's params.place says Los Angeles but the photo is Gold's Gym Dokki, Giza (no caption claims a place, so not a factual error)."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-07T00:48:31.333012+00:00",
+    "finishedAt": "2026-12-07T00:49:56.983314+00:00",
+    "notes": [
+      "fingerprint: e7640fb1a4c21d72.e3b0c44298fc1c14",
+      "34 s, forest/dossier (preview only)",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video -W42eyz4Z9A is one: {\"id\": \"-W42eyz4Z9A\", \"views\": 2700000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-07T00:50:58.110480+00:00",
+    "finishedAt": "2026-12-07T00:50:58.110480+00:00",
+    "notes": [
+      "[script] 0:01-0:04 hook (motion row 1, 50%): the date overlay reads 'JAN 1, 1965' from date '1965-01-01'; the day and month are invented (only the year 1965 is sourced) - a wrong fact on screen on a true-story channel. Show the year only or a sourced date.",
+      "[script] 0:18.5-0:20.9 beat 'bid' (preview 20.0s, motion row 4 at 90%): the Giza photo goes out on 'bid' and the figure sits on an empty 'products' stage (items: []) - a plain paper backdrop with the count, a figure as a slide with no place. Keep the bid figure on a thing in a place (over a Gold's sign or auction scene), drop the empty products stage.",
+      "[script] 0:20.9-0:21.5 beat 'germany' (motion row 5 at 10%): an empty black frame under 'But a gym' because the Berlin photo only arrives at 'germany'; start the first layer at the beat start.",
+      "[script] 0:14.5 beat 'filed' (motion row 3 at 90%): the red BANKRUPT stamp at pos y 0.62 lands on the caption 'FOR BANKRUPTCY.', text over text, the stamp is unreadable; move it up (e.g. y 0.16-0.25).",
+      "[minor] 0:20.0 the TRT count still shows $79M while the voice has said eighty; it lands only ~0.4 s before the cut - start the count earlier or shorten countLen.",
+      "[minor] 0:15-0:18 beat 'bid' wide Giza rooftop photo shows no Gold's sign or anything about TRT; a Gold's sign would match the line better.",
+      "[minor] 0:10.5 beat 'filed' opening frame is mostly sky over a thin dark building strip."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-07T00:51:15.804203+00:00",
+    "finishedAt": "2026-12-07T00:51:15.804203+00:00",
+    "notes": [
+      "doc video: the video uses 2 device kinds (headline, timeline); use at least 3 of document, headline, chart, timeline, split, map, polaroids, products, listing, ticker, sink, donut, montage, depth: photos, count-ups and the poster alone read as a slideshow",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: the title \"Gold's Gym Opened in Venice in 1965. It Ended Up at a Bankruptcy Auction\" is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-07T00:51:25.822163+00:00",
+    "finishedAt": "2026-12-07T00:51:25.822163+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: the title \"Gold's Gym Opened in Venice in 1965. It Ended Up at a Bankruptcy Auction\" is a statement: 13 of 20 money Shorts at 160K+ views asked a question (\"How much does…\", \"Why is … so cheap?\"); ours with a question had a median of 637 views, name-and-figure statements 456"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-07T00:51:28.689890+00:00",
+    "finishedAt": "2026-12-07T00:52:10.121465+00:00",
+    "notes": [
+      "fingerprint: 2d1a5a98d6f3bf25.e3b0c44298fc1c14",
+      "34 s, forest/dossier (preview only)",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video -W42eyz4Z9A is one: {\"id\": \"-W42eyz4Z9A\", \"views\": 2700000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-07T00:52:26.981873+00:00",
+    "finishedAt": "2026-12-07T00:53:08.652528+00:00",
+    "notes": [
+      "fingerprint: 22f59997b8d42122.e3b0c44298fc1c14",
+      "34 s, forest/dossier (preview only)",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video -W42eyz4Z9A is one: {\"id\": \"-W42eyz4Z9A\", \"views\": 2700000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-07T00:53:21.006845+00:00",
+    "finishedAt": "2026-12-07T00:54:01.471232+00:00",
+    "notes": [
+      "fingerprint: 9a9f839e2eb6d3ea.e3b0c44298fc1c14",
+      "34 s, forest/dossier (preview only)",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video -W42eyz4Z9A is one: {\"id\": \"-W42eyz4Z9A\", \"views\": 2700000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-07T00:54:14.121723+00:00",
+    "finishedAt": "2026-12-07T00:54:14.121723+00:00",
+    "notes": [
+      "Re-review after picture-only changes: spoken lines, figures ($100M, $80M, 61, 600+), facts and Franchising.com headline unchanged and still confirmed (IBTimes 15 Jul 2020; franchising.com 14 Jul 2020: Venice 1965, Chapter 11 on 4 May 2020, RSG owns McFIT). New hook montage of the LA Gold's Gym and Venice photos with 'Gold's Gym'/'Venice Beach' labels claims nothing false; removing the 1965 date overlay drops no needed claim (timeline in 'filed' still shows 1965 Venice); 'bid' count over the Giza photo claims no place. No advice, no wrongdoing claimed, description ends with the disclaimer."
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-07T00:54:16.172236+00:00",
+    "finishedAt": "2026-12-07T00:54:16.172236+00:00",
+    "notes": [
+      "Round 2: all four big problems fixed - date overlay now 'Venice Beach', TRT count sits over the Giza photo, Berlin photo from the start of 'germany', BANKRUPT stamp clear of the caption; hook opens on the whole Gold's sign; layout/craft clean, 34 s, audio on target.",
+      "[minor] 0:20.0 the TRT count still shows $79M while the voice has said eighty; it lands only ~0.4 s before the cut - start the count earlier or shorten countLen.",
+      "[minor] 0:15-0:21 beat 'bid' Giza rooftop photo shows no Gold's sign or anything about TRT; a Gold's sign would match the line better.",
+      "[minor] 0:10.5 beat 'filed' opening frame is mostly sky over a thin dark building strip.",
+      "fingerprint: 9a9f839e2eb6d3ea.e3b0c44298fc1c14"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-07T00:54:25.440558+00:00",
+    "finishedAt": "2026-12-07T00:57:34.657581+00:00",
+    "notes": [
+      "34 s, forest/dossier, peak -1.0 dB, mean -18.5 dB",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "warning: integrated loudness -16.6 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)",
+      "warning: the music sits only 17.3 dB under the voice (at least 18 in a Short)",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video -W42eyz4Z9A is one: {\"id\": \"-W42eyz4Z9A\", \"views\": 2700000, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-07T00:57:39.586045+00:00",
+    "finishedAt": "2026-12-07T00:57:39.586045+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
