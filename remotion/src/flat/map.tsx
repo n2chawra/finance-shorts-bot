@@ -137,8 +137,9 @@ export const WorldMap: React.FC<{
   lon0?: number;
   /** "world" (Natural Earth projection), "flat" (Mercator, for a region) or "polar" (azimuthal equal-area
    * looking straight down on the South Pole, the sea filling the frame; `lon0` is the meridian pointing up;
-   * Antarctica's claim slices, v-20261128-11) */
-  kind?: "world" | "flat" | "polar";
+   * Antarctica's claim slices, v-20261128-11); "arctic" the same looking down on the North Pole, `lon0` pointing
+   * down (Canada and Europe on one equal-area map, v-20261207-12) */
+  kind?: "world" | "flat" | "polar" | "arctic";
   look?: "flat" | "vintage";
   /** a political map (the references, 2026-11-18: "include border lines, country colour wherever
    * required"): every country its own muted tone at this strength (0 plain land .. 1 full), dark ink
@@ -165,9 +166,10 @@ export const WorldMap: React.FC<{
   const regionNames = Object.keys(REGIONS).filter((r) => keep?.has(r) || Object.keys(colors).some((k) => k.toLowerCase() === r));
   const all = regionNames.length ? [...base, ...regionNames.map((r) => region(r, det)).filter((c): c is Country => !!c)] : base;
   const proj = useMemo(() => {
-    if (kind === "polar") {
-      // the South Pole in the middle, meridian `lon0` pointing up; `center` is framed by moving the map under it
-      const q = geoAzimuthalEqualArea().rotate([-lon0, 90, 0]).clipAngle(75).scale(scale ?? w * 1.2).translate([w / 2, h / 2]);
+    if (kind === "polar" || kind === "arctic") {
+      // the South Pole in the middle, meridian `lon0` pointing up (arctic: the North Pole, `lon0` pointing down);
+      // `center` is framed by moving the map under it
+      const q = geoAzimuthalEqualArea().rotate([-lon0, kind === "arctic" ? -90 : 90, 0]).clipAngle(75).scale(scale ?? w * 1.2).translate([w / 2, h / 2]);
       const framed = fit?.map((n) => all.find((c) => c.properties.name.toLowerCase() === n.toLowerCase())).filter((c): c is Country => !!c);
       if (framed?.length) q.fitExtent([[pad, pad], [w - pad, h - pad]], { type: "FeatureCollection", features: framed });
       else if (center) {

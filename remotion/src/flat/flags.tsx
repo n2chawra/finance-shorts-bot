@@ -317,6 +317,10 @@ const FLAGS: Record<string, Draw> = {
       {star(x + w * 0.75, y + hh * 0.8, hh * 0.06, W)}
     </g>
   )),
+  // the European Union (for v-20261207-12): twelve gold stars in a ring on blue
+  "European Union": both(h(["#003399"]), ({ x, y, w, h: hh }) => (
+    <g>{Array.from({ length: 12 }, (_, i) => star(x + w / 2 + Math.sin((i * Math.PI) / 6) * hh / 3, y + hh / 2 - Math.cos((i * Math.PI) / 6) * hh / 3, hh / 18, "#ffcc00", i))}</g>
+  )),
   // New Zealand (for v-20261128-11): the blue ensign with the Union Jack canton and four red stars edged white
   "New Zealand": both(h(["#012169"]), ({ x, y, w, h: hh }) => union({ x, y, w: w / 2, h: hh / 2 }), ({ x, y, w, h: hh }) => (
     <g>
