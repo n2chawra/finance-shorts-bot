@@ -1,0 +1,22 @@
+{
+ "agent": "research",
+ "channel": "india-maps",
+ "day": "2026-12-08",
+ "startedAt": "2026-12-07T19:57:53Z",
+ "finishedAt": "2026-12-07T20:00:43Z",
+ "summary": "Sound night: found that the music bed is locked to the upload slot (tanpura always at 18:00, monsoon at 12:00), so the '1.54x tanpura' finding is really the slot. Queued a third-bed look test and a reporting fix, and added one size topic: Mexico plus Central America inside India.",
+ "decision": "acted",
+ "why": "26 of 27 Shorts have the bed matching their slot, because two beds, two Shorts a day and the 'not the previous genre' rule force A/B/A/B. Inside the data, stayed is monsoon 52.1% vs tanpura 48.1% and held after the hook 16.0% vs 16.9%. The new topic's reference has 895K views on 2.7K subscribers.",
+ "findings": [
+  {"title": "Music bed locked to upload slot", "detail": "All 14 Shorts at 18:00 had tanpura and 12 of 13 at 12:00 had monsoon; evaluate's genre and tempo rows are the slot's 1.54x.", "link": "channels/india-maps/research/2026-12-08.md"},
+  {"title": "Biggest size Short in the lane: India vs North America", "detail": "Inspector Monkey 895K on 2.7K subs (333x); no Americas comparison was in our feed.", "link": "https://youtube.com/shorts/gr-1-4U5LiU"},
+  {"title": "Claude Code 2.1.337 still newest", "detail": "Nothing new for the pipeline.", "link": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"}
+ ],
+ "changes": [
+  {"title": "Topic: Mexico and Central America fit inside India", "detail": "india_and_world, score 10.26, World Bank areas", "branch": "agent/research/2026-12-08/india-maps"},
+  {"title": "Challenger im-third-bed", "detail": "look/sound, heldAfterHook; breaks the bed-slot lock", "branch": "agent/research/2026-12-08/india-maps"},
+  {"title": "Proposal im-evaluate-flag-slot-locked", "detail": "adopt: evaluate marks music rows that are the same Shorts as an upload hour", "branch": "agent/research/2026-12-08/india-maps"}
+ ],
+ "nextCheck": "2026-12-09",
+ "links": [{"label": "Report", "url": "channels/india-maps/research/2026-12-08.md"}]
+}
