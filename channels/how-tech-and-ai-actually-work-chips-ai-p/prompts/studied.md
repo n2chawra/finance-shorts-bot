@@ -10,6 +10,9 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 
 ## Rules (most-seen first)
 
+- **R-exploded-3d-assembly** (3d, seen in 1 study): when when describing multi-layered physical tech components: Separate CAD layers along vertical axis, animate sequential drop into position while camera slowly pushes in.. Our kit: ExplodedView
+- **R-internal-cutaway-animation** (3d, seen in 1 study): when when explaining hidden fluid or thermal mechanics: Slice outer metal mesh, insert fluid particle emitters inside chamber cavity sync with vapor steam particles.. Build first: A 3d piece in remotion/src/three/ that does "Internal Cutaway Animation": Slice outer metal mesh, insert fluid particle emitters inside chamber cavity sync with vapor steam particles.
+- **R-slow-drift-camera** (camera, seen in 1 study): when when holding narrator voiceover on technical objects: Apply subtle constant camera movement on 3D anchor point to avoid visual stillness.. Our kit: LevelLine
 - **R-hardware-data-plaque** (text, seen in 1 study): when when presenting monetary statistics or lawsuit fines: Snap a embossed metallic label onto the 3D model drive bay upon audio mention.. Our kit: DataPlaque
 - **R-physical-string-metaphor** (3d, seen in 1 study): when when describing financial exclusivity payments between companies: Animate a realistic 3D string attaching a CPU component to PC chassis with elastic bounce physics.. Our kit: StringTie
 - **R-literal-process-simulation** (3d, seen in 1 study): when when narrating functional states like boiling or voltage transmission: Animate particle emitters and surface displacement maps synced precisely to audio timestamps.. Our kit: ProcessSim
@@ -21,6 +24,11 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 
 ## Owner asked / Gemini answered
 
+### AMD Graphics card explained (owner asked: Zooms , animation, how screen moves slowly as things go forward, script)
+- Exploded 3D assembly views demonstrate complex hardware layers clearly.
+- Continuous slow camera push maintains visual interest throughout technical breakdown.
+- Script follows issue-explanation-flaw narrative structure effectively.
+
 ### AMD Is Better, but Why People Still Use Intel? (owner asked: Animation, story telling, script)
 - Clean 3D product visualizer style using physical string props to depict financial ties.
 - Pacing stays tight with literal word-to-object transitions.
@@ -30,8 +38,3 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 - The video uses physical 3D procedural animation for every spoken concept instead of static graphic pop-ups.
 - Pacing matches visual motion to narrator keywords exactly when spoken.
 - Components physically disassemble, float, flow, boil, and snap back to visually explain technical functions.
-
-### How the 3080 sold out so fast (owner asked: This is what animation in 3d means. Our 3d is very poor compared to his. Check pacing, how he animated things how they look so real.)
-- Realistic rigid body physics create natural object weight and collisions.
-- Snappy spring/snapping easing gives mechanical components deliberate momentum.
-- Synchronized 3D camera tracking grounds graphics smoothly in space.
