@@ -2433,88 +2433,6 @@
    ]
   },
   {
-   "id": "2026-11-24-dnh-dd-merger-2020",
-   "format": "short",
-   "title": "How two union territories became one in 2020",
-   "category": "state-formation",
-   "kind": "evergreen",
-   "priority": "normal",
-   "stories": [
-    "state_formation"
-   ],
-   "currency": "INR",
-   "reach": "india",
-   "demand": {
-    "title": "How Punjab was Divided",
-    "views": 4129163,
-    "url": "https://youtube.com/watch?v=LnFMoSO6s-s"
-   },
-   "hook": "Why is one union territory made of four separate pieces of land?",
-   "templates": [
-    "any"
-   ],
-   "angle": "Dadra and Nagar Haveli and Daman and Diu, all once Portuguese, were merged into one union territory on 26 January 2020: four separate pieces of map, three districts, one capital at Daman.",
-   "why_now": "First topics for the channel, from the setup research (families.json).",
-   "facts": [
-    {
-     "label": "Year the two union territories merged",
-     "value": 2020,
-     "unit": "year",
-     "as_of": "2020-01-26",
-     "source": "Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/Dadra_and_Nagar_Haveli_and_Daman_and_Diu",
-     "fixed": true
-    },
-    {
-     "label": "Separate pieces of land in the union territory",
-     "value": 4,
-     "unit": "count",
-     "as_of": "2020-01-26",
-     "source": "Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/Dadra_and_Nagar_Haveli_and_Daman_and_Diu",
-     "fixed": true
-    },
-    {
-     "label": "Districts in the union territory",
-     "value": 3,
-     "unit": "count",
-     "as_of": "2020-01-26",
-     "source": "Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/Dadra_and_Nagar_Haveli_and_Daman_and_Diu",
-     "fixed": true
-    },
-    {
-     "label": "Area of the union territory",
-     "value": 603,
-     "unit": "km2",
-     "as_of": "2011-03-01",
-     "source": "Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/Dadra_and_Nagar_Haveli_and_Daman_and_Diu",
-     "fixed": true
-    },
-    {
-     "label": "Year Dadra and Nagar Haveli came under Indian rule",
-     "value": 1961,
-     "unit": "year",
-     "as_of": "1961-08-11",
-     "source": "Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/Dadra_and_Nagar_Haveli_and_Daman_and_Diu",
-     "fixed": true
-    },
-    {
-     "label": "Year Portugal recognised Indian sovereignty over these areas",
-     "value": 1974,
-     "unit": "year",
-     "as_of": "1974-12-31",
-     "source": "Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/Dadra_and_Nagar_Haveli_and_Daman_and_Diu",
-     "fixed": true
-    }
-   ],
-   "status": "rejected",
-   "reason": "Research 2026-12-07: an administrative merger (our institution/admin Shorts got 48-284 views); replaced by 2026-12-07-free-dadra-1954, the same place told as one dated move."
-  },
-  {
    "id": "2026-11-24-longest-border",
    "format": "short",
    "title": "Which country does India share its longest border with?",
@@ -6537,6 +6455,108 @@
    },
    "found": "2026-12-07",
    "expires": "2027-03-07",
+   "status": "new"
+  },
+  {
+   "id": "2026-12-08-mexico-central-america-in-india",
+   "format": "short",
+   "title": "Mexico and all seven Central American countries together still fit inside India",
+   "category": "india-and-world",
+   "kind": "evergreen",
+   "priority": "normal",
+   "stories": [
+    "india_and_world"
+   ],
+   "subject": [
+    "Mexico",
+    "Central America",
+    "मेक्सिको"
+   ],
+   "currency": "INR",
+   "reach": "global",
+   "demand": {
+    "title": "Russia, India and Australia vs Every Country in North America: Which Is Bigger? #countryballs",
+    "views": 895215,
+    "url": "https://youtube.com/shorts/gr-1-4U5LiU",
+    "channel": "Inspector Monkey",
+    "channelSubs": 2690,
+    "outlier": 332.8
+   },
+   "hook": "मेक्सिको और पूरा सेंट्रल अमेरिका, दोनों मिलकर भी भारत में समा जाते हैं।",
+   "templates": [
+    "any"
+   ],
+   "angle": "India's official map lit alone. Mexico lifts off the Americas and lands on India at true scale (equal-area), covering the north and centre. Then the seven Central American countries arrive one by one, Guatemala to Panama, filling the south. Payoff: India still has land left over, the gap computed by code (India area - Mexico - Central America), and India is about 1.3 times the whole lot (ratio by code). Sizes only; neighbours named respectfully; India's official outline throughout.",
+   "why_now": "The 4 Dec scan's biggest Short in the lane is a size comparison of India against North America's countries (Inspector Monkey 895K on 2.7K subs, 333x). Our size comparisons lead (india_and_world 2.06x median views). No Mexico or Central America comparison is in the feed or history (only the Mumbai-east-to-Mexico-City line).",
+   "maths": {
+    "left_over_km2": "India area - Mexico area - Central America area",
+    "ratio": "India area / (Mexico area + Central America area)"
+   },
+   "facts": [
+    {
+     "label": "India's surface area, km2",
+     "value": 3287263,
+     "unit": "count",
+     "as_of": "2024-12-31",
+     "source": "World Bank",
+     "url": "https://api.worldbank.org/v2/country/IND/indicator/AG.SRF.TOTL.K2?format=json&date=2024",
+     "fixed": true
+    },
+    {
+     "label": "Mexico's surface area, km2",
+     "value": 1957193.9,
+     "unit": "count",
+     "as_of": "2024-12-31",
+     "source": "World Bank",
+     "url": "https://api.worldbank.org/v2/country/MEX/indicator/AG.SRF.TOTL.K2?format=json&date=2024",
+     "fixed": true
+    },
+    {
+     "label": "Central America's total area, km2",
+     "value": 523780,
+     "unit": "count",
+     "as_of": "2026-12-08",
+     "source": "Wikipedia, Central America",
+     "url": "https://en.wikipedia.org/wiki/Central_America",
+     "fixed": true
+    },
+    {
+     "label": "Number of countries in Central America",
+     "value": 7,
+     "unit": "count",
+     "as_of": "2026-12-08",
+     "source": "Wikipedia, Central America",
+     "url": "https://en.wikipedia.org/wiki/Central_America",
+     "fixed": true
+    }
+   ],
+   "verify": [
+    "India 3,287,263 km2 and Mexico 1,957,193.9 km2 (World Bank AG.SRF.TOTL.K2, 2024); Wikipedia's Mexico infobox says 1,972,550 km2, either keeps the claim true",
+    "Central America 523,780 km2 (Wikipedia infobox); cross-check: the World Bank's seven countries sum to 522,177 km2 (Belize 22,966, Costa Rica 51,100, El Salvador 21,040, Guatemala 108,889, Honduras 112,492, Nicaragua 130,370 for 2023, Panama 75,320)",
+    "Even with the larger Mexico figure the total (about 2.50 million km2) is below India's 3.29 million km2"
+   ],
+   "sources": [
+    "https://data.worldbank.org/indicator/AG.SRF.TOTL.K2",
+    "https://en.wikipedia.org/wiki/Central_America",
+    "https://en.wikipedia.org/wiki/Mexico",
+    "https://youtube.com/shorts/gr-1-4U5LiU"
+   ],
+   "facets": {
+    "places": [
+     "Mexico",
+     "India",
+     "Central America"
+    ],
+    "region": "americas",
+    "scale": "continent",
+    "fame": "famous",
+    "change": "overlay",
+    "stakes": "local",
+    "era": "now",
+    "anglo": false
+   },
+   "found": "2026-12-08",
+   "expires": "2027-03-08",
    "status": "new"
   }
  ]

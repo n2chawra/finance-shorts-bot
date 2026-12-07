@@ -61,6 +61,25 @@
    "status": "new",
    "route": "template",
    "priority": "normal"
+  },
+  {
+   "id": "im-evaluate-flag-slot-locked",
+   "date": "2026-12-08",
+   "area": "pipeline",
+   "title": "Mark evaluate's music rows as slot-locked when the bed always matches the upload hour",
+   "change": "In improvement/evaluate.py's 'what performs' ranking, when every video of a value (music genre, tempo band) shares one upload hour band (or vice versa), print the row with '(same Shorts as upload hour HH:00; can't tell apart)' instead of as its own finding. India Maps today: genre tanpura = 18:00 slot = tempo 100-109 BPM, all n=12 at 1.54x; monsoon = 12:00 = 90-99 BPM, 1.00x. Reporting only; no rule changes.",
+   "evidence": [
+    "channels/india-maps/metrics/videos.json (26 Shorts: tanpura on all 14 at 18:00 IST, monsoon on 12 of 13 at 12:00 IST)",
+    "generator/variety.py line ~257: genre may not repeat the previous video's; with 2 beds and 2 Shorts a day this alternates by slot"
+   ],
+   "expectedEffect": "Agents stop reading the slot's lead as a music finding (tonight's ranking shows tanpura and 100-109 BPM at 1.54x). The same lock likely holds on every channel with two beds and an even daily count.",
+   "confidence": "high",
+   "effort": "S",
+   "risk": "none; reporting only",
+   "metric": "qa_failures",
+   "status": "new",
+   "route": "adopt",
+   "priority": "normal"
   }
  ]
 }
