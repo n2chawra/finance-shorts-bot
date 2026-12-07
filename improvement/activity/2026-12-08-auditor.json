@@ -1,0 +1,21 @@
+{
+  "agent": "auditor",
+  "day": "2026-12-08",
+  "startedAt": "2026-12-07T15:33:02Z",
+  "finishedAt": "2026-12-07T15:39:18Z",
+  "summary": "Fixed two dashboard bugs (palette search could return too few videos; the video page showed the wrong queue number for long videos) and wrote 10 new video analyses across the six channels.",
+  "decision": "acted",
+  "why": "Main is green (838 Python, 268 workers tests, dashboard clean). The data audit was fresh (3.7 h) with no errors or warnings, so tonight went to open backlog bugs and the nightly analytics.",
+  "findings": [
+    {"title": "Data audit clean (all channels)", "detail": "11 info items, all live counters waiting for the dashboard to be opened; no errors or warnings."},
+    {"title": "The second line still loses the most viewers", "detail": "Disaster Desk −29 points at 5.0 s on 'Fine sugar dust lay thick…'; How Tech −20 at 5.5 s; Naksha Bharat −20 at 7.4 s on '4,270 किलोमीटर'. Look challengers for it were queued last night."},
+    {"title": "Stale 'main's tests fail' alert (How Tech Works)", "detail": "Still red for a reason that is no longer true; only the owner can resolve that alert."}
+  ],
+  "changes": [
+    {"title": "Palette search filters deleting channels in the query (dd-016)", "detail": "apps/dashboard/src/lib/search.ts, api/search/route.ts, workers/tests/dashboard-search.test.ts", "branch": "agent/auditor/2026-12-08"},
+    {"title": "Video page queue number counted within its format (dui-009)", "detail": "apps/dashboard/src/lib/queue-order.ts, app/videos/[id]/page.tsx, workers/tests/dashboard-queue-order.test.ts", "branch": "agent/auditor/2026-12-08"},
+    {"title": "10 video analyses", "detail": "Geography 2, How Tech 3, Craze & Crash 1, Disaster Desk 1, Naksha Bharat 2, Kaise Chalta Hai 1", "branch": "agent/auditor/2026-12-08"}
+  ],
+  "nextCheck": "2026-12-09",
+  "links": [{"label": "Report", "url": "improvement/auditor/2026-12-08.md"}]
+}
