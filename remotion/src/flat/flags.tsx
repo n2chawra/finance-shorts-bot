@@ -568,3 +568,8 @@ export const FLAG_NAMES: string[] = Object.keys(FLAGS);
 /** Flags of states that no longer exist, so not on the Natural Earth map (shown on a signer, a treaty, a
  * history beat; never a map fill). The flag test checks every other name against the map. */
 export const HISTORIC_FLAGS: string[] = ["Soviet Union"];
+
+/** Flags of unions and organisations, not countries, so not on the Natural Earth map (a planted flag, a lift, a
+ * map fill standing in for a country that joins one, as in v-20261207-12). The flag test checks every other name
+ * against the map. */
+export const UNION_FLAGS: string[] = ["European Union"];
