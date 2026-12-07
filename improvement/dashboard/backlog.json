@@ -1117,10 +1117,15 @@
       "id": "agents-times-other-channels",
       "kind": "bug",
       "title": "Agents: research and reviewer times missing for five channels",
-      "detail": "lib/agent-times.ts has research/reviewer times only for geography-maps-geopolitical-mysteries; the other five live channels show 'not for this channel' for their own research (and reviewer, where they have one). Needs each channel's routine times (claude.ai → Code → Routines, or workers/lib/schedule.ts once it lists per-channel runs) before they can be filled in honestly.",
+      "detail": "lib/agent-times.ts has research/reviewer times only for geography-maps-geopolitical-mysteries; the other five live channels show 'not for this channel' for their own research (and reviewer, where they have one). Needs each channel's routine times (claude.ai → Code → Routines, or workers/lib/schedule.ts once it lists per-channel runs) before they can be filled in honestly. Filled in on 2026-12-07 from each channel's routine schedule (research, reviewer; scout and studio for How Tech, Craze & Crash and Disaster Desk).",
       "page": "agents",
       "found": "2026-12-05",
-      "status": "open"
+      "status": "done",
+      "done": "2026-12-07",
+      "lastTouched": {
+        "apps/dashboard/src/lib/agent-times.ts": "2026-12-07",
+        "apps/dashboard/e2e/smoke.spec.ts": "2026-12-07"
+      }
     },
     {
       "id": "analytics-engagement-utc-day",
@@ -1149,6 +1154,38 @@
         "apps/dashboard/src/app/analytics/page.tsx": "2026-12-06",
         "apps/dashboard/e2e/smoke.spec.ts": "2026-12-06"
       }
+    },
+    {
+      "id": "portfolio-today-phone-overlap",
+      "kind": "bug",
+      "title": "All channels: Today rows overlapped on a phone",
+      "detail": "At phone width the slot chips wrapped under the 'views 24 h' figure and the Open button, so times and view counts printed over each other. On phones each row now has name, views and Open on one line and the chips on the next. Smoke test checks no chip overlaps the views figure.",
+      "page": "portfolio",
+      "found": "2026-12-07",
+      "status": "done",
+      "done": "2026-12-07",
+      "lastTouched": {
+        "apps/dashboard/src/app/portfolio/page.tsx": "2026-12-07",
+        "apps/dashboard/e2e/smoke.spec.ts": "2026-12-07"
+      }
+    },
+    {
+      "id": "overview-outlier-badge",
+      "kind": "idea",
+      "title": "Overview/Videos: mark an outlier Short (2x the channel's median views)",
+      "detail": "YouTube Studio's new Research tab surfaces outlier videos (Nov 2026). A small 'outlier' chip on a Short that beat the channel median by 2x+ would tell the owner at a glance which topic to repeat, without opening Analytics.",
+      "page": "overview",
+      "found": "2026-12-07",
+      "status": "open"
+    },
+    {
+      "id": "phone-touch-targets",
+      "kind": "idea",
+      "title": "Phone: small buttons (All channels 'Open', Study 'Study again') under the 44 px touch target",
+      "detail": "Several inline buttons are about 28 px tall on a phone; Apple and Google ask for 44-48. Raise the hit area (padding, not visual size) on the pages the owner uses from the phone.",
+      "page": "portfolio",
+      "found": "2026-12-07",
+      "status": "open"
     }
   ]
 }

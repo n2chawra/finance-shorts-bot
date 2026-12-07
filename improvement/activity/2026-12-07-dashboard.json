@@ -1,0 +1,20 @@
+{
+  "agent": "dashboard",
+  "day": "2026-12-07",
+  "startedAt": "2026-12-07T16:34:41Z",
+  "finishedAt": "2026-12-07T16:50:45Z",
+  "summary": "Bug hunt on every page: all checks pass. Fixed overlapping rows on All channels at phone width, and the Agents page now shows every channel's own research, reviewer, scout and studio times.",
+  "decision": "acted",
+  "why": "The overlap was visible in tonight's phone screenshot; the missing times were an open bug since 5 Dec and the routine schedule now gives the real times. Each has a smoke test that fails on the old code.",
+  "findings": [
+    {"title": "All channels Today rows overlapped on a phone", "detail": "Slot chips ran under the views-24h figure and Open button."},
+    {"title": "Agents times missing for five channels", "detail": "Only geography had research and reviewer times."},
+    {"title": "Owner note on How Tech ('AI slop')", "detail": "About video craft; handed to the improver."}
+  ],
+  "changes": [
+    {"title": "All channels: Today rows stack on phones", "detail": "app/portfolio/page.tsx plus a smoke test", "branch": "agent/dashboard/2026-12-07"},
+    {"title": "Agents: every channel's own routine times", "detail": "lib/agent-times.ts plus a smoke test", "branch": "agent/dashboard/2026-12-07"}
+  ],
+  "nextCheck": "2026-12-08",
+  "links": [{"label": "Report", "url": "improvement/dashboard/2026-12-07.md"}]
+}
