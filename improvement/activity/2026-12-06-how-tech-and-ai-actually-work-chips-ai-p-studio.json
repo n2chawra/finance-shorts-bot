@@ -1,0 +1,40 @@
+{
+  "agent": "studio",
+  "day": "2026-12-06",
+  "startedAt": "2026-12-06T17:46:18Z",
+  "finishedAt": "2026-12-07T01:25:34Z",
+  "summary": "Made and shipped How Tech Works' long video L-20261206-21, \"How Does Your Keyboard Work? Inside One Key Press\" (7:24): one key press from the Cherry MX switch, through the membrane, the wire grid, ghost keys and diodes, contact bounce and the USB report, to Hall-effect magnet keys.",
+  "decision": "acted",
+  "why": "state said video (0 of 3 long videos for upload week 2026-W50). Took the first usable feed topic (2026-11-30-keyboard-one-key, 1.86M-view Branch Education reference).",
+  "findings": [
+    {
+      "title": "Fact review: failed once, then passed",
+      "detail": "Round 1 failed two lines: membranes 'shrug off a spilled coffee' (only sealed ones do) and Hall-effect keys framed as brand new (Honeywell made them around 1968). Both rewritten; all six sourced Cherry and keyboard-technology figures confirmed."
+    },
+    {
+      "title": "QA: passed on the third round",
+      "detail": "Rounds 1-2 failed on figures: screen-facing figure chips piled up at the frame edge, then closing push-ins cropped them. Figures are now painted on their objects (brass plate, ruler, depth gauge, rig counter) and those beats end on medium shots. The French-layout flip is now drawn."
+    },
+    {
+      "title": "Length estimate ran long this time",
+      "detail": "1,290 words estimated about 442 s but Kokoro spoke 404 s, under the 420 s floor; 1,400 words gave 444 s. About 3.15 spoken words a second on this channel's long voice."
+    },
+    {
+      "title": "The 3D full render took about 2 hours",
+      "detail": "13,311 frames on software WebGL (swangle) at about 15-20 min per 40 s chunk, after five stills rounds of about 18 min each."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Shipped L-20261206-21",
+      "detail": "Manifest on main (2b18f64); mp4 on media/L-20261206-21 for the release workflow. Thumbnail C (GHOST KEYS) picked at 8/10; A 7, B 6."
+    }
+  ],
+  "nextCheck": "2026-12-08",
+  "links": [
+    {
+      "label": "Script",
+      "url": "channels/how-tech-and-ai-actually-work-chips-ai-p/videos/L-20261206-21/script.json"
+    }
+  ]
+}
