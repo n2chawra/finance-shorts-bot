@@ -4,7 +4,7 @@
 import React from "react";
 import type { SceneProps } from "../../scenes/kit";
 import { Alive, Stage, View, motion } from "../../flat/kit";
-import { ALL_INDIA, AUS, Bubble, IndiaDots, NightWorld, NIGHT, OnMap, SAFFRON, Tag, W } from "./props";
+import { FlagPin, ALL_INDIA, AUS, Bubble, IndiaDots, NightWorld, NIGHT, OnMap, SAFFRON, Tag, W } from "./props";
 
 const Loop: React.FC<SceneProps> = (p) => {
   const m = motion(p);
@@ -16,8 +16,9 @@ const Loop: React.FC<SceneProps> = (p) => {
   return (
     <Stage p={p} bg={NIGHT} vignette={0.4}>
       <View zoom={1.0 + m.wave(90, 0.008)}>
-        <NightWorld center={center} scale={scale} india={ALL_INDIA(SAFFRON)} aus={{ fill: AUS, lift: 0.6 * m.pulse(bd + 4, 12), trace: 1 }}>
+        <NightWorld t={m.t} center={center} scale={scale} india={ALL_INDIA(SAFFRON)} aus={{ fill: AUS, flag: "Australia", lift: 0.6 * m.pulse(bd + 4, 12), trace: 1 }}>
           <g opacity={1 - m.lerp([ky, ky + 12], [0, 1])}><IndiaDots k={1} t={m.t} n={400} seed="lp" /></g>
+          <OnMap at={[77, 13]}>{(x, y) => <FlagPin name="India" x={x} y={y} k={1} w={110} />}</OnMap>
           <OnMap at={[134, -22]}>{(x, y) => <Tag x={x} y={y - 40 - 20 * m.pulse(bd + 4, 10)} k={1} text="ऑस्ट्रेलिया" size={56} />}</OnMap>
           <OnMap at={[79, 23]}>{(x, y) => <Tag x={x} y={y - 30 - 20 * m.pulse(bh + 4, 10)} k={1} text="भारत" size={56} bg={SAFFRON} />}</OnMap>
         </NightWorld>

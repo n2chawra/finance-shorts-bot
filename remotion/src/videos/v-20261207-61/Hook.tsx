@@ -4,7 +4,7 @@
 import React from "react";
 import type { SceneProps } from "../../scenes/kit";
 import { Alive, Stage, View, motion } from "../../flat/kit";
-import { ALL_INDIA, AUS, NightWorld, NIGHT, OnMap, Question, SAFFRON, Tag, Tumbleweed, W } from "./props";
+import { FlagPin, ALL_INDIA, AUS, NightWorld, NIGHT, OnMap, Question, SAFFRON, Tag, Tumbleweed, W } from "./props";
 
 const Hook: React.FC<SceneProps> = (p) => {
   const m = motion(p);
@@ -15,10 +15,11 @@ const Hook: React.FC<SceneProps> = (p) => {
   return (
     <Stage p={p} bg={NIGHT} vignette={0.4}>
       <View zoom={1.0 + m.wave(90, 0.008) + 0.03 * m.pulse(bd + 2, 10)}>
-        <NightWorld center={center} scale={scale} india={ALL_INDIA(SAFFRON)}
-          aus={{ fill: AUS, trace: m.lerp([au, au + 18], [0.2, 1]), lift: 0.3 + 0.6 * m.pulse(bd + 3, 12) }}>
+        <NightWorld t={m.t} center={center} scale={scale} india={ALL_INDIA(SAFFRON)}
+          aus={{ fill: AUS, flag: "Australia", trace: m.lerp([au, au + 18], [0.2, 1]), lift: 0.3 + 0.6 * m.pulse(bd + 3, 12) }}>
           <OnMap at={[134, -22]}>{(x, y) => <Alive x={x} y={y - 40} hit={au}><Tag x={x} y={y - 40 + m.wave(50, 5)} k={1 + 0.25 * m.pulse(au + 3, 10)} text="ऑस्ट्रेलिया" size={56} /></Alive>}</OnMap>
           <OnMap at={[79, 23]}>{(x, y) => <Tag x={x} y={y - 30 + m.wave(55, 5, 1)} k={(1 - push) * (1 + 0.25 * m.pulse(bh + 3, 10))} text="भारत" size={56} bg={SAFFRON} />}</OnMap>
+          <OnMap at={[77, 13]}>{(x, y) => <FlagPin name="India" x={x} y={y} k={m.pop(bh, 10)} w={110} />}</OnMap>
           <OnMap at={[132, -27]}>{(x, y) => <Tumbleweed x={x - 260 + m.lerp([kh - 6, m.end], [0, 520])} y={y + 70} r={44} t={m.t} o={m.lerp([kh - 6, kh + 2], [0, 1])} />}</OnMap>
           <OnMap at={[135, -26]}>{(x, y) => <Alive x={x + 120} y={y - 200} hit={kh + 12}><Question x={x + 120} y={y - 200} k={m.pop(kh + 4, 10)} r={72} /></Alive>}</OnMap>
         </NightWorld>

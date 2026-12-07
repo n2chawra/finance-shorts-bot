@@ -16,7 +16,7 @@ const Lift: React.FC<SceneProps> = (p) => {
   return (
     <Stage p={p} bg={NIGHT} vignette={0.4}>
       <View zoom={1.02 + m.wave(80, 0.01) + 0.05 * m.pulse(rk + 2, 8)}>
-        <IndiaView frame={frame} t={m.t}>
+        <IndiaView frame={frame} t={m.t} dim={0.15}>
           <StateUnion names={STATES} fill={SAFFRON} lift={0.2} />
           <g opacity={0.75 + 0.25 * m.pulse(ab + 4, 12)}><AusLift k={k} /></g>
           <g opacity={0.35 + 0.35 * m.pulse(hr + 4, 14)}><StateUnion names={STATES} fill="none" trace={1} traceColor={GOLD} /></g>

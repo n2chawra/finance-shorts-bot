@@ -3,6 +3,7 @@
 // pour into India and barely mark Australia's coast. India is only ever drawn by flat/india.tsx. Figures from params.fig.
 import React from "react";
 import { Block, INK, STROKE, Txt, rng } from "../../flat/kit";
+import { FlagArt } from "../../flat/flags";
 import { Lift, WorldMap, useAt, type Fill } from "../../flat/map";
 import { IndiaMap, IndiaOutline, INDIA_STATES, SeaRipples, StateUnion, frameOf, lerpFrame, type StateFx } from "../../flat/india";
 
@@ -19,13 +20,31 @@ const WORLD = ["Australia", "Papua New Guinea", "Indonesia", "Malaysia", "Thaila
 
 /** The night globe: Australia and India side by side on the Natural Earth map (both at their true share of the world).
  * `aus` colours Australia; `india` paints India's states. */
-export const NightWorld: React.FC<{ center: LL; scale: number; aus?: Fill; india?: Record<string, string>; children?: React.ReactNode }> = ({ center, scale, aus, india = {}, children }) => (
-  <WorldMap w={1080} h={1920} kind="world" lon0={110} center={center} scale={scale} only={WORLD} detail="110m" land={LAND} sea={SEA}
+export const NightWorld: React.FC<{ center: LL; scale: number; aus?: Fill; india?: Record<string, string>; t?: number; children?: React.ReactNode }> = ({ center, scale, aus, india = {}, t = 0, children }) => (
+  <g>
+  <SeaWaves t={t} />
+  <WorldMap w={1080} h={1920} kind="world" lon0={110} center={center} scale={scale} only={WORLD} detail="110m" land={LAND} sea="none"
     colors={aus ? { Australia: aus } : {}}>
     <IndiaOutline sheet="#3b4c5e" fill={india} lines={false} />
     {children}
   </WorldMap>
+  </g>
 );
+
+/** The night sea: a deep fill with rows of drifting wave marks, drawn under the map's land. */
+export const SeaWaves: React.FC<{ t: number }> = ({ t }) => {
+  const rows: React.ReactNode[] = [];
+  let i = 0;
+  for (let y = -60; y < 2000; y += 64) {
+    for (let x = -80; x < 1180; x += 96) {
+      i += 1;
+      const j = Math.sin(i * 12.9898) * 43758.5453, r = j - Math.floor(j);
+      const dx = x + ((y / 64) % 2) * 48 + 10 * Math.sin(t / 30 + r * 6);
+      rows.push(<path key={i} d={`M ${dx} ${y} q 14 -12 28 0 q 14 12 28 0`} fill="none" stroke="#5b93bd" strokeWidth={6} strokeLinecap="round" opacity={0.55 + 0.2 * r} />);
+    }
+  }
+  return <g data-probe="skip"><rect x={-400} y={-400} width={1880} height={2720} fill={SEA} />{rows}</g>;
+};
 
 /** Both countries in one frame: the hook's and the loop's camera. */
 export const W = {
@@ -37,8 +56,11 @@ export const W = {
 export const ALL_INDIA = (c: string): Record<string, string> => Object.fromEntries(STATES.map((n) => [n, c]));
 
 /** India's official map at night, the camera at `frame`. */
-export const IndiaView: React.FC<{ frame: Frame; states?: Record<string, StateFx>; dim?: number; t?: number; sheet?: string; children?: React.ReactNode }> = ({ frame, states = {}, dim = 0.6, t = 0, sheet = "#3b4c5e", children }) => (
-  <IndiaMap w={1080} h={1920} frame={frame} states={states} dim={dim} sheet={sheet}><SeaRipples t={t} color="#5f8fb0" />{children}</IndiaMap>
+export const IndiaView: React.FC<{ frame: Frame; states?: Record<string, StateFx>; dim?: number; t?: number; sheet?: string; children?: React.ReactNode }> = ({ frame, states = {}, dim = 0.45, t = 0, sheet = "#3b4c5e", children }) => (
+  <g>
+    <SeaWaves t={t} />
+    <IndiaMap w={1080} h={1920} frame={frame} states={states} dim={dim} sheet={sheet}><SeaRipples t={t} color="#8fc0e0" />{children}</IndiaMap>
+  </g>
 );
 
 const PX_DEG = 180 / Math.PI;
@@ -50,7 +72,7 @@ export const SX = 1 / Math.cos((MID[1] * Math.PI) / 180);
 export const F = {
   india: upper({ center: IND.center, scale: IND.scale * 1.15 }, 90),
   over: upper({ center: [MID[0], MID[1] - 3], scale: IND.scale * 0.62 }, 60),
-  far: upper({ center: [MID[0] + 22, MID[1] - 22], scale: IND.scale * 0.36 }, 0),
+  far: upper({ center: [MID[0] + 24, MID[1] - 20], scale: IND.scale * 0.45 }, 0),
 } satisfies Record<string, Frame>;
 
 /** Australia lifted off its home and laid at `k` of the way to India's middle, at true size. */
@@ -100,6 +122,19 @@ export const DotAt: React.FC<{ at: LL; r: number; o?: number; drop?: number }> =
 /** Australia's people: a thin string of dots on the south-east coast and a few round the rim. */
 export const COAST: LL[] = [[151.2, -33.9], [150.9, -34.4], [152.0, -32.5], [153.0, -27.5], [153.4, -28.0], [145.0, -37.8], [144.4, -38.1],
   [149.1, -35.3], [138.6, -34.9], [115.9, -32.0], [147.3, -42.9], [146.8, -19.3], [145.8, -16.9], [130.8, -12.5], [152.9, -31.4], [150.6, -23.4]];
+
+/** A small waving flag on a pole planted at (x, y) (screen pixels), grown in by `k`. */
+export const FlagPin: React.FC<{ name: string; x: number; y: number; k: number; w?: number }> = ({ name, x, y, k, w = 130 }) => {
+  if (k <= 0) return null;
+  const q = Math.min(1, k), h = w / 1.5;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${0.5 + 0.5 * q})`} opacity={Math.min(1, k * 2)}>
+      <line x1={0} y1={0} x2={0} y2={-h - 60} stroke={INK} strokeWidth={10} strokeLinecap="round" />
+      <line x1={0} y1={0} x2={0} y2={-h - 60} stroke="#d9d4c7" strokeWidth={5} strokeLinecap="round" />
+      <g transform={`translate(4 ${-h - 56})`}><rect x={3} y={5} width={w} height={h} fill={INK} opacity={0.35} /><FlagArt name={name} w={w} h={h} wave /><rect width={w} height={h} fill="none" stroke={INK} strokeWidth={4} /></g>
+    </g>
+  );
+};
 
 export const clampX = (x: number, half: number) => Math.min(Math.max(x, half + 40), 1080 - 150 - half);
 

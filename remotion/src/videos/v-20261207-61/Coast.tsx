@@ -13,8 +13,8 @@ type Params = { fig?: { ratio?: string } };
 const Coast: React.FC<SceneProps> = (p) => {
   const m = motion(p);
   const ratio = (p.beat.params as Params).fig?.ratio ?? "";
-  const au = m.at("aus", 8), zy = m.at("zyada", 40), wh = m.at("wahan", 60), sm = m.at("samandar", 80), kn = m.at("kinare", 90);
-  const back = m.lerp([zy - 4, zy + 18], [0, 1]) * (1 - m.lerp([wh, wh + 20], [0, 1]));
+  const bh = m.at("bharat", 30), au = m.at("aus", 8), zy = m.at("zyada", 40), wh = m.at("wahan", 60), sm = m.at("samandar", 80), kn = m.at("kinare", 90);
+  const back = m.lerp([bh - 4, bh + 18], [0, 1]) * (1 - m.lerp([wh, wh + 20], [0, 1]));
   const close = m.lerp([sm - 6, sm + 20], [0, 1]);
   const base = W.aus;
   const center: [number, number] = [base.center[0] + (W.both.center[0] - base.center[0]) * back + (146 - base.center[0]) * close, base.center[1] + (W.both.center[1] - base.center[1]) * back + (-31 - base.center[1]) * close];
@@ -25,9 +25,9 @@ const Coast: React.FC<SceneProps> = (p) => {
   return (
     <Stage p={p} bg={NIGHT} vignette={0.45}>
       <View zoom={1.02 + m.wave(80, 0.01) + 0.04 * m.pulse(zy + 2, 8)}>
-        <NightWorld center={center} scale={scale} aus={{ fill: "#3a2622", trace: m.lerp([0, 16], [0, 1]), outline: "#d9452f" }}>
-          <StateUnion names={STATES} fill="#2f4a63" k={m.lerp([zy - 6, zy + 6], [0, 1])} />
-          <IndiaDots k={m.lerp([zy - 6, zy + 10], [0, 1])} t={m.t} n={600} seed="in2" />
+        <NightWorld t={m.t} center={center} scale={scale} aus={{ fill: "#3a2622", trace: m.lerp([0, 16], [0, 1]), outline: "#d9452f" }}>
+          <StateUnion names={STATES} fill="#2f4a63" k={m.lerp([bh - 6, bh + 6], [0, 1])} />
+          <IndiaDots k={m.lerp([bh, zy + 10], [0, 1])} t={m.t} n={600} seed="in2" />
           {COAST.map((c, i) => {
             const from = inland[i]!, q = slide;
             const at: [number, number] = [from[0] + (c[0] - from[0]) * q, from[1] + (c[1] - from[1]) * q];
