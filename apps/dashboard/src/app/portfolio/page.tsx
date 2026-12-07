@@ -273,16 +273,16 @@ function TodayStrip({ today, channels }: { today: Today[]; channels: PortfolioCh
         {rows.map(({ t, c }) => {
           const b = channelBrand(c.id, c.name);
           return (
-            <li key={t.channelId} data-testid={`today-${t.channelId}`} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3">
-              <div className="flex min-w-0 items-center gap-2.5 sm:w-48">
+            <li key={t.channelId} data-testid={`today-${t.channelId}`} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-5 py-3 sm:flex sm:flex-wrap">
+              <div className="flex min-w-0 items-center gap-2.5 sm:w-48 sm:shrink-0">
                 <Avatar id={c.id} name={c.name} size={28} />
                 <span className="truncate text-[13.5px] font-semibold" style={{ borderBottom: `2px solid ${b.accent}` }}>{b.name}</span>
               </div>
-              <div className="flex min-w-0 flex-1 flex-wrap gap-1.5">
+              <div data-testid="today-slots" className="order-last col-span-2 flex min-w-0 flex-wrap gap-1.5 sm:order-none sm:flex-1">
                 {t.slots.length ? t.slots.map((s) => <SlotChip key={`${s.at}-${s.format}`} s={s} />) : <span className="text-[12.5px] text-muted">no uploads planned today</span>}
               </div>
-              <div className="flex items-center gap-3">
-                <span className="text-right text-[12px] leading-tight text-muted"><span className="block text-[14px] font-semibold tabular-nums text-ink">{t.views24h === null ? "—" : fmtCompact(t.views24h)}</span>views 24 h</span>
+              <div className="flex shrink-0 items-center gap-3">
+                <span data-testid="today-views" className="text-right text-[12px] leading-tight text-muted"><span className="block text-[14px] font-semibold tabular-nums text-ink">{t.views24h === null ? "—" : fmtCompact(t.views24h)}</span>views 24 h</span>
                 <button type="button" onClick={() => { switchTo(c.id); router.push("/"); }} aria-label={`Switch to ${b.name}`}
                   className="flex items-center gap-1 rounded-md px-1.5 py-1 text-[12.5px] font-medium text-ink2 transition-colors hover:bg-surface-3 hover:text-ink">Open<ArrowRight aria-hidden className="size-3.5" /></button>
               </div>
