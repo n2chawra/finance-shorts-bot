@@ -124,6 +124,12 @@ every video look the same: one skyline, floating cards, a header of text. Never 
    ~2 s; set `to` so the part named fills about half the frame, never a surface edge to edge. And every camera
    move starts where the last one ended or cuts on its word (`direct` turns a crane, orbit or fly that starts
    elsewhere within 0.4 s into a cut, `remotion/src/three/Director.ts`); never two moves with a gap of a few frames.
+   **The camera parks while a line explains** (owner, 2026-12-02, on How Tech Works' L-20261201-21: "too much
+   screen is moving while explanation is going on"; every long video's own camera code kept "drifting in slowly
+   until the next word, so it never parks"). On the 3D kit the camera moves only on a `params.camera` word, lands
+   within about 0.8 s, then holds still until the next one; what moves under the explanation is the machine acting
+   on its verb, not the frame. Build the camera with `wordCamera(events, params.camera, anchors)`
+   (`remotion/src/three/Director.ts`), never a per-video creep, slow push or orbit that runs under a whole line.
 6. **Every change lands on a word.** Popcorn bursts on "spent", the clapper snaps on "year", the counter
    counts on "kept", the lights wave on across the city on "pays". Something new at least every 2.5 s.
 7. **Light and colour set the mood.** Night blue with a TV glow, warm vault gold, a bright day for the

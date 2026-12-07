@@ -127,3 +127,56 @@ function nearPose(k: CamKey | undefined, pos: V3): boolean {
   if (!k) return false;
   return Math.hypot(k.pos[0] - pos[0], k.pos[1] - pos[1], k.pos[2] - pos[2]) < 1e-3;
 }
+
+// ------------------------------------------------------------------ the parked camera (owner, 2026-12-02)
+// On How Tech Works' L-20261201-21: "too much screen is moving while explanation is going on." Every long video's
+// own camKeys kept the camera "drifting in slowly until the next word, so it never parks": the whole frame crept
+// under every line. `wordCamera` is the shared answer: the camera moves on its word, then parks and holds still
+// (Camera3D's faint hand-held float only) while the line explains, so what moves is the machine acting on its verb.
+
+/** How far the camera stands from an anchor at each shot size (× the anchor's `d`). */
+export const SHOT_SIZE = { wide: 2.1, medium: 1, close: 0.5, extreme: 0.28 } as const;
+export type ShotSize = keyof typeof SHOT_SIZE;
+/** A place the camera can frame: looking at `look` from direction `dir`, `d` away at medium. */
+export type CamAnchor = { look: V3; dir: V3; d: number };
+/** One entry of a beat's `params.camera`: a shot size on a word (`at`) or a second (`sec`), on an anchor (`on`). */
+export type WordCam = { at?: string; sec?: number; size: ShotSize; on?: string; move?: "cut" | "dive" | "orbit" | "move" };
+
+/** Frames a move takes to land on its new framing before the camera parks (0.8 s; a dive 0.7 s). */
+export const PARK_AFTER = 24;
+
+/** params.camera → keys for <Camera3D/>: on each word the camera glides (or cuts, or dives) to its anchor at that
+ * shot size within PARK_AFTER frames, then parks until the next word. An `orbit` entry turns 7° round the same
+ * anchor in that glide and parks too. Never a creep under the whole line. Pure; tested. */
+export function wordCamera(events: Record<string, number>, cams: WordCam[], anchors: Record<string, CamAnchor>, fps = 30, fov = 38): CamKey[] {
+  const names = Object.keys(anchors);
+  if (!names.length) return [];
+  const list = (cams.length ? cams : [{ sec: 0, size: "medium" as ShotSize }])
+    .map((c) => ({ ...c, f: c.at !== undefined && events[c.at] !== undefined ? events[c.at]! : Math.round((c.sec ?? 0) * fps) }))
+    .sort((a, b) => a.f - b.f);
+  const along = (a: CamAnchor, d: number, yaw: number): V3 => {
+    const l = Math.hypot(a.dir[0], a.dir[1], a.dir[2]) || 1;
+    const [x, y, z] = [a.dir[0] / l, a.dir[1] / l, a.dir[2] / l];
+    const c = Math.cos(yaw), s = Math.sin(yaw);
+    return [a.look[0] + (x * c + z * s) * d, a.look[1] + y * d, a.look[2] + (-x * s + z * c) * d];
+  };
+  const keys: CamKey[] = [];
+  let yaw = 0, on = names[0]!;
+  list.forEach((c, i) => {
+    const prevOn = on;
+    on = c.on && anchors[c.on] ? c.on : on;
+    yaw = c.move === "orbit" && on === prevOn ? yaw + 0.12 : 0;
+    const a = anchors[on]!;
+    const pose = { pos: along(a, a.d * SHOT_SIZE[c.size], yaw), look: a.look };
+    if (i === 0) { keys.push({ f: 0, ...pose, fov }); return; }
+    const prev = keys[keys.length - 1]!;
+    const f0 = Math.max(c.f, prev.f + 1);
+    if (c.move === "cut") { keys.push({ f: f0, ...pose, fov, cut: true }); return; }
+    const dur = c.move === "dive" ? Math.round(PARK_AFTER * 0.9) : PARK_AFTER;
+    const next = list[i + 1]?.f;
+    const land = next !== undefined ? Math.min(f0 + dur, Math.max(f0 + 6, next - 2)) : f0 + dur;
+    keys.push({ f: f0, pos: prev.pos, look: prev.look, fov: prev.fov });   // parked until the word
+    keys.push({ f: land, ...pose, fov, ease: c.move === "dive" ? DIVE : Easing.inOut(Easing.cubic) });
+  });
+  return keys;
+}

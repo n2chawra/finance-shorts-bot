@@ -148,6 +148,9 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    looking ahead), and `cuts` (one hard cut per listed word: a list read out). A move without a
    start continues from where the camera is. Lower level: `moves.*` keyframe builders and
    `cameraPose`. Motion blur follows automatically (never across a cut).
+   For a directed beat's `params.camera` (sizes on words, on named anchors) use `wordCamera(events, cams,
+   anchors)`: it moves on each word, lands within `PARK_AFTER` frames and then **parks** until the next word (owner,
+   2026-12-02: "too much screen is moving while explanation is going on"); never a camera that creeps under a line.
 3. **Places** — `<Place3D kind="studio" | "serverHall" | "cleanRoom" | "desk"/>`: dark sets built
    around their origin, lit by glowing panels and a few lights; pair with `fog`.
 4. **Things** — `Proc.tsx` (blocks, boards with routed traces/vias/pads and SMD parts, chip packages

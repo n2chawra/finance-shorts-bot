@@ -183,7 +183,8 @@ lumpsum, sip_stepup also `final_flat`, `invested_flat`, `extra`), `real_final`, 
   params and `sfx` refer to events by name, so the picture moves on the word.
 - `sfx`: pop, pop-high, whoosh, clink, ding, boom, fail, tick, beep, riser, kaching.
 - `camera`: drift (default), push, pull, pan-left, pan-right, rise, still, or `punch:<event>`
-  (a jolt on that event). The camera never parks.
+  (a jolt on that event). These are the older storyboard scenes' cameras; a directed 3D beat's camera parks
+  between its words (`wordCamera`, generator/prompts/director.md rule 5).
 - `transition` into this beat: cut (default), fade, slide, slide-up, zoom, wipe, iris, whip.
 
 ## Marks with the pen (`pen` on `source`, `screen`, `chart`)
