@@ -240,6 +240,19 @@
    "on": "Sound (weekly loop, tech-sound-at-real-rate, on): during the beat where the mechanism moves, synthesize the machine's own sound at the rate its figures give (pulses per second from rpm, mesh rate from gear teeth), in time with the picture, instead of a generic whoosh or tick there. All sound stays synthesized in code; levels and ducking as the pack says.",
    "off": "Sound (weekly loop, tech-sound-at-real-rate, off): the pack's machine effects as now.",
    "why": "Glass Piston (847 subscribers) builds Shorts around the machine's sound: 'Why Some V8s Have an X Under the Car' 65K (77x), 'Why a Big Cam Makes a V8 Idle Like That' 32K (38x), against 1-7K for most of its 23 Shorts; its biggest, the gearbox shift (49K), is mechanism-led. Low confidence: one small channel, and the sound-led titles promise a sound. Our sound has never been tested (every Short: music 20+ dB under the voice, n=17)."
+  },
+  {
+   "id": "tech-own-voice-blend",
+   "kind": "look",
+   "area": "voice",
+   "metric": "heldAfterHook",
+   "priority": "normal",
+   "status": null,
+   "from": "research 2026-12-08 (Tuesday: sound and voice; owner note cmxd29jqg0001lf097p6f5iil 'ai slop')",
+   "test": "Shorts narrated by a channel-own Kokoro voice, a fixed blend of two stock style vectors (e.g. 0.6 am_michael + 0.4 am_fenrir, kokoro-onnx accepts a style array in place of a voice name), with per-line pace by role: setup lines at 1.0, the line that names the mechanism's key part at 0.94, a 0.3 s breath before the payoff line, against the champion's stock am_michael at one pace for every line. 8 Shorts a side, judged on held after the hook. All voice stays offline Kokoro; no cloning, no recorded voice.",
+   "on": "Voice (weekly loop, tech-own-voice-blend, on): the narrator is the channel's own blend (channel.json voices.shortsBlend), with the payoff line slowed and a short breath before it.",
+   "off": "Voice (weekly loop, tech-own-voice-blend, off): am_michael at the pack's speed, as now.",
+   "why": "A viewer called a How Tech Short 'ai slop' (owner note, 7 Dec). Every Short so far (n=22) uses stock am_michael at one speed, one of Kokoro's best-known default voices, and creator write-ups on the 2026 'AI slop' crackdown name an untouched stock synthetic voice with even rhythm as a giveaway viewers leave on (TheNextWeb Jun 2026, Search Engine Journal). Against that, 7 of our 27 reference shot sheets are AI-voiced and still reached 2M and 8.6M views (Inside Decoded, AI Tech 3.7), so the voice alone doesn't sink a Short: low confidence, which is why it is a test. Inside the channel there is no voice comparison at all (evaluate: voice am_michael n=22)."
   }
  ],
  "running": "tech-title-how-it-works",

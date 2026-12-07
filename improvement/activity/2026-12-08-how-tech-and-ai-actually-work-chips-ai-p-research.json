@@ -1,0 +1,51 @@
+{
+ "agent": "research",
+ "day": "2026-12-08",
+ "startedAt": "2026-12-07T19:08:28Z",
+ "finishedAt": "2026-12-07T19:14:23Z",
+ "summary": "How Tech Works, Tuesday (sound and voice): queued a voice challenger in answer to the owner's 'ai slop' note and added 3 sourced topics (airbag, NASA crawler-transporter, Wuppertal Schwebebahn).",
+ "decision": "acted",
+ "why": "Every Short so far uses the stock am_michael voice at one pace, the one 'AI' signal never tested; references show AI voices can still hit millions, so it goes to the weekly loop, not straight in. The feed needed topics on the winning values (vehicle, motion) with official figures.",
+ "findings": [
+  {
+   "title": "Our narrator has never been tested",
+   "detail": "22 of 22 Shorts: stock am_michael at one speed. 7 of 27 reference sheets are AI-voiced and still reached 2M-8.6M views, so low confidence. Queued look challenger tech-own-voice-blend (a channel-own Kokoro blend, slower payoff line).",
+   "link": "channels/how-tech-and-ai-actually-work-chips-ai-p/research/2026-12-08.md"
+  },
+  {
+   "title": "Airbag topic: 26.5M-view reference, copies at our views",
+   "detail": "Sabin Civil Engineering 26.5M on 6.96M; Sci Am figures (30 ms, 130 g to 67 L), with a warning that modern inflators mostly aren't sodium azide.",
+   "link": "https://www.youtube.com/watch?v=qCIes_xJdGo"
+  },
+  {
+   "title": "NASA crawler-transporter from NASA's own fact sheet",
+   "detail": "6.6M lb, 1 mph loaded, 18M lb capacity, 8-hour trek; reference NASA KSC 379K on 144K.",
+   "link": "https://www.nasa.gov/wp-content/uploads/2021/01/crawler-transporter2_factsheet_508compliant.pdf"
+  },
+  {
+   "title": "The 07:37 IST slot caught up",
+   "detail": "Helicopter 1,087 and rotary 1,115 views against 1,309 and 1,650 at 03:37; the earlier 189-356 gap looks like noise. Notification resolved.",
+   "link": "channels/how-tech-and-ai-actually-work-chips-ai-p/metrics/videos.json"
+  }
+ ],
+ "changes": [
+  {
+   "title": "Challenger tech-own-voice-blend queued",
+   "detail": "Look/voice, heldAfterHook, after tech-sound-at-real-rate in cycle/backlog.json; proposal mirrored.",
+   "branch": "agent/research/2026-12-08/how-tech-and-ai-actually-work-chips-ai-p",
+   "experiment": "tech-own-voice-blend"
+  },
+  {
+   "title": "3 topics added to the feed",
+   "detail": "airbag (high), NASA crawler, Wuppertal Schwebebahn; scores 6.55-7.50.",
+   "branch": "agent/research/2026-12-08/how-tech-and-ai-actually-work-chips-ai-p"
+  }
+ ],
+ "nextCheck": "2026-12-09",
+ "links": [
+  {
+   "label": "Report",
+   "url": "channels/how-tech-and-ai-actually-work-chips-ai-p/research/2026-12-08.md"
+  }
+ ]
+}

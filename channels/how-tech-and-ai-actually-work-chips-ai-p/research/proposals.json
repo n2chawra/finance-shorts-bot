@@ -188,6 +188,27 @@
    "status": "new",
    "route": "experiment",
    "priority": "normal"
+  },
+  {
+   "id": "tech-own-voice-blend",
+   "date": "2026-12-08",
+   "area": "sound",
+   "title": "A channel-own Kokoro voice with a slower payoff line",
+   "change": "Weekly-loop look challenger (cycle/backlog.json tech-own-voice-blend): on the test side renderer/engine/voice.py speaks with a blended style vector named in channel.json (voices.shortsBlend, e.g. {'am_michael':0.6,'am_fenrir':0.4}; kokoro-onnx create() takes an ndarray voice), the payoff line at 0.94 of the video's speed and 0.3 s of silence before it. Off side unchanged. Cache key must include the blend weights.",
+   "evidence": [
+    "channels/how-tech-and-ai-actually-work-chips-ai-p/metrics/feedback.json (note cmxd29jqg0001lf097p6f5iil)",
+    "https://thenextweb.com/news/youtube-ai-slop-crackdown-faceless-creators-collateral-damage",
+    "https://www.searchenginejournal.com/youtubes-ai-slop-problem-and-how-marketers-can-compete/567297/",
+    "channels/how-tech-and-ai-actually-work-chips-ai-p/research/sheets/ (7 of 27 references AI-voiced)"
+   ],
+   "expectedEffect": "Held after the hook +2 to +5 points, and fewer 'AI voice' comments",
+   "confidence": "low",
+   "effort": "S",
+   "risk": "A blend can sound muddier than either voice: the improver checks a few lines by ear-proxy (the QA audio levels) on stills before turning it on. The loop reverts at -5.",
+   "metric": "avgViewPct",
+   "status": "new",
+   "route": "experiment",
+   "priority": "normal"
   }
  ]
 }
