@@ -43,6 +43,9 @@ every video look the same: one skyline, floating cards, a header of text. Never 
   camera close (a country, a coast, a city) and let the front roll over named things the viewer knows, each going
   under on its word: a city's pin and label sinking, a landmark half under, a depth sign rising with it. Lint
   (`renderer/life.py`) fails a map beat whose line says water moves without `MapWater` or `Flood`.
+  For how high it gets, cut in on that word to `RisingWater` (`water.tsx`): the street at a person's height, the
+  water climbing the walls and the tide post, things floating up, a lamp going out (the map says where, the street
+  says how deep).
 - **The Earth turns on a globe** (owner, 2026-12-06, v-20261206-12: "showing earth spinner in the flat map is very
   bad"). A line about the Earth spinning, slowing or stopping is drawn on `WorldMap kind="globe"`: the planet as a
   lit ball in space, turned by moving `lon0` with `m.t` (and braked by easing it to a halt on "stopped"). Never a

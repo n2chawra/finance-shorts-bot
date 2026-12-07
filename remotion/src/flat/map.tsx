@@ -21,7 +21,7 @@
  * Everything is a pure function of its props: pass times from `motion(p)` (the kit), never Date or random.
  */
 import React, { createContext, useContext, useId, useMemo } from "react";
-import { geoArea, geoAzimuthalEqualArea, geoCentroid, geoGraticule, geoInterpolate, geoMercator, geoNaturalEarth1, geoOrthographic, geoPath, geoRotation, type GeoProjection } from "d3-geo";
+import { geoArea, geoAzimuthalEqualArea, geoCentroid, geoDistance, geoGraticule, geoInterpolate, geoMercator, geoNaturalEarth1, geoOrthographic, geoPath, geoRotation, type GeoProjection } from "d3-geo";
 import { feature } from "topojson-client";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
 import type { GeometryCollection, Topology } from "topojson-specification";
@@ -86,7 +86,7 @@ export function region(name: string, detail: "110m" | "50m" = "50m"): Country | 
   return out ?? undefined;
 }
 
-type Ctx = { proj: GeoProjection; path: ReturnType<typeof geoPath> };
+type Ctx = { proj: GeoProjection; path: ReturnType<typeof geoPath>; /** a globe's facing point: a place over its horizon is hidden */ front?: [number, number] };
 /** Shared with india.tsx, so MapLabel, MapPin and MapRoute work on the India map too. */
 export const MapCtx = createContext<Ctx | null>(null);
 /** The map's projection, for drawing anything else at a longitude/latitude (characters, signs). */
@@ -97,8 +97,9 @@ export const useMap = (): Ctx => {
 };
 /** [lon, lat] → [x, y] on the current map (or null when it falls behind the projection). */
 export const useAt = () => {
-  const { proj } = useMap();
-  return (lonlat: [number, number]) => proj(lonlat) as [number, number] | null;
+  const { proj, front } = useMap();
+  // on a globe a pin or label on the far side would show through the ball: it is over the horizon, so null
+  return (lonlat: [number, number]) => (front && geoDistance(lonlat, front) > Math.PI / 2 - 0.02 ? null : (proj(lonlat) as [number, number] | null));
 };
 
 export type Fill = {
@@ -219,7 +220,7 @@ export const WorldMap: React.FC<{
   const fxOf = (c: Country) => colors[c.properties.name] ?? colors[c.properties.name.toLowerCase()];
   const special = shown.filter((c) => fxOf(c));
   return (
-    <MapCtx.Provider value={{ proj, path }}>
+    <MapCtx.Provider value={{ proj, path, front: kind === "globe" ? [(center?.[0] ?? 0) + lon0, center?.[1] ?? 20] : undefined }}>
       {vintage ? (
         <defs>
           <filter id={`grain${uid}`} x="0" y="0" width="100%" height="100%">

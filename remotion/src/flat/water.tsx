@@ -12,6 +12,7 @@
  */
 import React, { useId } from "react";
 import { country, useMap } from "./map";
+import { INK } from "./kit";
 import { frontRing, reachOf, rippleD } from "./waterGeo";
 export { frontRing, reachOf, rippleD };
 
@@ -94,6 +95,100 @@ export const MapWater: React.FC<{
         <path d={shape} fill="none" stroke={foam} strokeWidth={8 + 3 * Math.sin(t / 6)} strokeLinejoin="round" opacity={0.85 * full}
           strokeDasharray="26 14" strokeDashoffset={-t * 2} />
       ) : null}
+    </g>
+  );
+};
+
+/**
+ * RisingWater: the water rising seen at a person's height, side on (owner, 2026-12-06, v-20261206-12: "how water gets
+ * growing also not shown in an engaging way"). A street of houses, a tree, a lamp post and a tide post with tick marks
+ * stand on the ground; as `k` goes 0 → 1 the water climbs from the ground up the walls with a rolling, foaming
+ * surface, everything under it goes dark and blue, a crate and a ball float up and bob on top, bubbles rise from the
+ * doors, and a lamp flickers out when the water reaches it. Use it as the cut-in after a map line that says the sea
+ * rises, floods or rolls over a place: the map shows where, this shows how high, on the word that says so.
+ * Draw it in a box: `x`, `y` (the box's top left), `w`, `h`; the ground is the box's bottom. `k` its depth (1 = the
+ * roofs are under), `t` the story clock (`m.t`), `seed` changes the street. No text: a figure goes on a `Sign`.
+ */
+export const RisingWater: React.FC<{ x: number; y: number; w: number; h: number; k: number; t: number; seed?: number; sky?: string; deep?: string; foam?: string }> = ({
+  x, y, w, h, k, t, seed = 1, sky = "#9fd3e6", deep = "#2f6f8f", foam = "#f4fbfb",
+}) => {
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const kk = Math.max(0, Math.min(1, k));
+  const ground = y + h;
+  const r = (i: number) => { const v = Math.sin((seed * 97.13 + i * 12.9898) * 43758.5453); return v - Math.floor(v); };
+  const HOUSES = ["#e8b36a", "#d9776b", "#9cc28a", "#c7a3d6", "#e8d27a", "#86b8c9"];
+  const n = Math.max(3, Math.round(w / 230));
+  const houses = Array.from({ length: n }, (_, i) => {
+    const hw = (w / n) * (0.62 + 0.18 * r(i));
+    const hh = h * (0.28 + 0.2 * r(i + 10));
+    return { x: x + (w / n) * i + (w / n - hw) / 2, w: hw, h: hh, fill: HOUSES[(i + seed) % HOUSES.length]! };
+  });
+  const tallest = Math.max(...houses.map((b) => b.h + b.w * 0.42));
+  const level = ground - kk * (tallest + h * 0.06);   // the surface's height in the box
+  const wav = (xx: number, a: number, ph: number) => level + a * Math.sin(xx / 46 + t / 5 + ph) + a * 0.5 * Math.sin(xx / 19 - t / 3 + ph);
+  const surf = (a: number, ph: number) => {
+    const pts: string[] = [];
+    for (let xx = x - 10; xx <= x + w + 10; xx += 12) pts.push(`${xx.toFixed(1)},${wav(xx, a, ph).toFixed(1)}`);
+    return pts;
+  };
+  const top = surf(9, 0);
+  const water = `M${top.join(" L")} L${x + w + 10},${ground + 10} L${x - 10},${ground + 10} Z`;
+  const lampX = x + w * 0.9, lampTop = ground - h * 0.5, lampOn = level > lampTop + 20 ? 1 : 0.5 + 0.5 * Math.sin(t * 2.7) > 0.5 ? 0.25 : 0;
+  const postX = x + w * 0.06;
+  const floaters = [{ fx: x + w * 0.3, s: 38, c: "#b0773f", box: true }, { fx: x + w * 0.66, s: 26, c: "#e8453c", box: false }];
+  return (
+    <g>
+      <defs><clipPath id={`rb${uid}`}><rect x={x} y={y} width={w} height={h + 4} /></clipPath></defs>
+      <g clipPath={`url(#rb${uid})`}>
+        <rect x={x} y={y} width={w} height={h} fill={sky} />
+        <rect x={x} y={ground - 14} width={w} height={18} fill="#8a6a48" stroke={INK} strokeWidth={4} />
+        {houses.map((b, i) => (
+          <g key={i}>
+            <rect x={b.x} y={ground - b.h} width={b.w} height={b.h} fill={b.fill} stroke={INK} strokeWidth={5} />
+            <path d={`M${b.x - 12},${ground - b.h} L${b.x + b.w / 2},${ground - b.h - b.w * 0.42} L${b.x + b.w + 12},${ground - b.h} Z`} fill="#8e4a3a" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+            <rect x={b.x + b.w * 0.4} y={ground - b.h * 0.42} width={b.w * 0.2} height={b.h * 0.42} fill="#5a3a28" stroke={INK} strokeWidth={4} />
+            {[0.18, 0.66].map((fx) => <rect key={fx} x={b.x + b.w * fx} y={ground - b.h * 0.8} width={b.w * 0.16} height={b.h * 0.2} fill="#fff3c4" stroke={INK} strokeWidth={4} />)}
+          </g>
+        ))}
+        <g>
+          <rect x={x + w * 0.8 - 10} y={ground - h * 0.3} width={20} height={h * 0.3} fill="#6b4a2e" stroke={INK} strokeWidth={4} />
+          <circle cx={x + w * 0.8} cy={ground - h * 0.33} r={h * 0.1} fill="#5f9a4f" stroke={INK} strokeWidth={5} />
+        </g>
+        <g>
+          <rect x={lampX - 6} y={lampTop} width={12} height={ground - lampTop} fill="#3a3f48" />
+          <circle cx={lampX} cy={lampTop} r={16} fill="#ffe27a" opacity={0.3 + 0.7 * lampOn} stroke={INK} strokeWidth={4} />
+          {lampOn > 0.5 ? <circle cx={lampX} cy={lampTop} r={46} fill="#ffe27a" opacity={0.25} /> : null}
+        </g>
+        {/* the tide post: the scale the water climbs */}
+        <rect x={postX - 9} y={y + h * 0.08} width={18} height={h * 0.92} fill="#f4f0e6" stroke={INK} strokeWidth={4} />
+        {Array.from({ length: 10 }, (_, i) => (
+          <rect key={i} x={postX - 9} y={ground - (i + 1) * h * 0.09} width={i % 2 ? 18 : 30} height={6} fill={i % 2 ? INK : "#d9452f"} />
+        ))}
+        {kk > 0 ? (
+          <g>
+            <path d={water} fill={deep} opacity={0.78} />
+            {[0.3, 0.55, 0.8].map((f, i) => level + (ground - level) * f < ground - 4 ? (
+              <path key={i} d={`M${x},${level + (ground - level) * f} q ${w / 8} ${-8} ${w / 4} 0 t ${w / 4} 0 t ${w / 4} 0 t ${w / 4} 0`} fill="none" stroke={foam} strokeWidth={4}
+                opacity={0.25} strokeDasharray="40 50" strokeDashoffset={-t * (2 + i)} />
+            ) : null)}
+            {houses.map((b, i) => {
+              const by = ground - 10 - ((t * 3 + i * 47) % Math.max(1, ground - level - 10));
+              return by > level + 8 ? <circle key={i} cx={b.x + b.w / 2 + 6 * Math.sin(t / 4 + i)} cy={by} r={6 + (i % 3) * 2} fill="none" stroke={foam} strokeWidth={3} opacity={0.7} /> : null;
+            })}
+            <path d={`M${surf(6, 2).join(" L")}`} fill="none" stroke={foam} strokeWidth={5} opacity={0.5} transform="translate(0 10)" />
+            <path d={`M${top.join(" L")}`} fill="none" stroke={foam} strokeWidth={10} strokeLinecap="round" strokeDasharray="30 12" strokeDashoffset={-t * 3} />
+            {kk > 0.15 ? floaters.map((f, i) => {
+              const fy = wav(f.fx, 9, 0) - f.s * 0.45, rot = 8 * Math.sin(t / 7 + i);
+              return (
+                <g key={i} transform={`translate(${f.fx} ${fy}) rotate(${rot})`}>
+                  {f.box ? <rect x={-f.s} y={-f.s * 0.7} width={f.s * 2} height={f.s * 1.4} fill={f.c} stroke={INK} strokeWidth={4} /> : <circle r={f.s} fill={f.c} stroke={INK} strokeWidth={4} />}
+                </g>
+              );
+            }) : null}
+          </g>
+        ) : null}
+      </g>
+      <rect x={x} y={y} width={w} height={h} fill="none" stroke={INK} strokeWidth={6} />
     </g>
   );
 };

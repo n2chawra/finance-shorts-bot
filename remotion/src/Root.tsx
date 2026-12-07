@@ -15,6 +15,7 @@ import { IndiaSheet } from "./sheets/IndiaSheet";
 import { IndiaAvatar, IndiaBanner } from "./sheets/IndiaBrand";
 import { FlagSheet } from "./sheets/FlagSheet";
 import { NatureSheet } from "./sheets/NatureSheet";
+import { WaterSheet } from "./sheets/WaterSheet";
 import { GeoAvatar, GeoBanner } from "./sheets/GeoBrand";
 import { TechFlatDemos } from "./flat/tech/Demo";
 import { TechAvatar, TechBanner } from "./sheets/TechBrand";
@@ -59,6 +60,7 @@ export const Root: React.FC = () => (
     <Still id="IndiaBanner" component={IndiaBanner} width={2560} height={1440} />
     <Composition id="FlagSheet" component={FlagSheet} durationInFrames={60} fps={30} width={1080} height={1920} />
     <Composition id="NatureSheet" component={NatureSheet} durationInFrames={120} fps={30} width={1080} height={1920} />
+    <Composition id="WaterSheet" component={WaterSheet} durationInFrames={120} fps={30} width={1080} height={1920} />
     <Still id="GeoAvatar" component={GeoAvatar} width={800} height={800} />
     <Still id="GeoBanner" component={GeoBanner} width={2560} height={1440} />
     <TechFlatDemos />
