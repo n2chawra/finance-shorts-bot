@@ -1,0 +1,51 @@
+{
+  "agent": "research",
+  "channel": "kaise-chalta-hai",
+  "day": "2026-12-08",
+  "startedAt": "2026-12-07T20:22:58Z",
+  "finishedAt": "2026-12-07T20:28:13Z",
+  "summary": "Kaise Chalta Hai, Tue (sound and voice): measured our voice timings, added 2 topics (Rani ki Vav stepwell, Splendor 4-stroke) and 1 fix proposal, and added evidence to two queued challengers.",
+  "decision": "acted",
+  "why": "Since the voice went to 1.44x the gaps between lines stayed at about 0.7 s, so 18-23% of every Short is silence. Two unused breakouts from the 4 Dec scan had sourced Indian anchors.",
+  "findings": [
+    {
+      "title": "Dead air grew after the speed-up",
+      "detail": "8 Shorts from 1-7 Dec: median gap 0.69-0.70 s between lines, speech only 77-82% of the Short (83% at 1.15x). Added to kch-tight-gaps.",
+      "link": "channels/kaise-chalta-hai/research/2026-12-08.md"
+    },
+    {
+      "title": "Recipe and pack still say 1.15x",
+      "detail": "Shorts speak at 1.44x via generator/pack.py OWNER_PACE; recipe.md and channel.json voiceSpeed are stale. Proposal kch-recipe-speed-text (adopt).",
+      "link": "channels/kaise-chalta-hai/research/proposals.json"
+    },
+    {
+      "title": "Narrated breakouts run long",
+      "detail": "3.56M at 92 s, 2.33M at 76 s, 1.78M at 51 s, 1.60M at 61 s; added as counter-evidence to kch-length-40.",
+      "link": "https://youtube.com/shorts/yjWYgiy8RsM"
+    },
+    {
+      "title": "Topic: Rani ki Vav stepwell",
+      "detail": "291K reference (16x); 5 CyArk facts.",
+      "link": "https://cyark.org/projects/rani-ki-vav/in-depth"
+    },
+    {
+      "title": "Topic: Splendor 4-stroke",
+      "detail": "149K reference (142x); 5 Hero MotoCorp facts; payoff computed from 8000 rpm.",
+      "link": "https://www.heromotocorp.com/en-in/splendor-plus-xtec/"
+    }
+  ],
+  "changes": [
+    {
+      "title": "2 topics, 1 proposal, 2 challenger notes",
+      "detail": "topics.json, proposals.json, cycle/backlog.json (why fields only)",
+      "branch": "agent/research/2026-12-08/kaise-chalta-hai"
+    }
+  ],
+  "nextCheck": "2026-12-09",
+  "links": [
+    {
+      "label": "Report",
+      "url": "channels/kaise-chalta-hai/research/2026-12-08.md"
+    }
+  ]
+}
