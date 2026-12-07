@@ -1,27 +1,6 @@
 {
   "merges": [
     {
-      "at": "2026-11-09T15:07:18+00:00",
-      "dayIst": "2026-11-09",
-      "agent": "auditor",
-      "branch": "claude/agent-auditor-pp4mvp",
-      "result": "blocked",
-      "reasons": [
-        ".github/workflows/publish.yml: protected file; no agent may change it",
-        "workers/lib/publishing.ts: protected file; no agent may change it",
-        "workers/publish.ts: changes the upload schedule settings (owner only)",
-        "workers/publish.ts: protected file; no agent may change it"
-      ],
-      "files": [
-        ".github/workflows/publish.yml",
-        "workers/lib/publishing.ts",
-        "workers/publish.ts",
-        "workers/tests/publishing.test.ts"
-      ],
-      "commit": "",
-      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/42641365920"
-    },
-    {
       "at": "2026-11-09T17:11:48+00:00",
       "dayIst": "2026-11-09",
       "agent": "auditor",
@@ -6584,6 +6563,22 @@
       ],
       "commit": "217250bc52f53ab74862a37eb1c4be2e0fadc45f",
       "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/47754421451"
+    },
+    {
+      "at": "2026-12-07T05:43:17+00:00",
+      "dayIst": "2026-12-07",
+      "agent": "scout",
+      "branch": "agent/scout/2026-12-07/disasters-and-engineering-failures-expla",
+      "result": "merged",
+      "reasons": [],
+      "files": [
+        "channels/disasters-and-engineering-failures-expla/longform/2026-12-07.md",
+        "channels/disasters-and-engineering-failures-expla/longform/backlog.json",
+        "channels/disasters-and-engineering-failures-expla/longform/topics.json",
+        "improvement/activity/2026-12-07-disasters-and-engineering-failures-expla-scout.json"
+      ],
+      "commit": "fc7f141a779b18a40e654dd8af2022f1ac1e20f4",
+      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/47758294327"
     }
   ]
 }
