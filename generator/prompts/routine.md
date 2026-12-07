@@ -59,7 +59,10 @@ One run makes all of the day's missing videos, so the setup above happens once a
 once per video. For each video, do sections 2 to 7 (or the failure path), then run
 `python -m generator.run state --channel <channel>` again:
 
-- If `mode` is still `video`, start the next video with the new `next_id`.
+- If `mode` is still `video`, start the next video with the new `next_id`. **Always** (owner, 2026-12-08, after a
+  run shipped one Short and left the second slot to the spare run "to keep the run lean": "Never do this mistake
+  again, make second video"): never end the loop early to save time or quota, and never leave a shortfall for the
+  spare run; only the limits below end it.
 - Otherwise the day's target is met: stop the loop.
 
 Limits per run: at most **`daily_target` shipped videos** (from `state`: 3 a day) and at
