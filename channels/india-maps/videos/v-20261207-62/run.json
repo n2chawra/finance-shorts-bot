@@ -1,0 +1,231 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-07T02:13:32.074495+00:00",
+    "finishedAt": "2026-12-07T02:13:32.074495+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-07T02:14:53.044725+00:00",
+    "finishedAt": "2026-12-07T02:14:53.044725+00:00",
+    "notes": [
+      "the source line 'Data: Wikipedia (citing Know India, Government of India) · Wikipedia · Dec 2026' is too wide for the frame (1891 of 930 px at 44 px): shorten each facts[].source to the publisher (e.g. 'Wikipedia'), one name per publisher",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-07T02:15:01.868287+00:00",
+    "finishedAt": "2026-12-07T02:15:01.868287+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-07T02:20:42.067373+00:00",
+    "finishedAt": "2026-12-07T02:20:42.067373+00:00",
+    "notes": [
+      "Opened both URLs: States_and_UTs page says '28 states and 8 union territories' (fact1, fact2 confirmed). Etymology list confirms every spoken meaning (Meghalaya, Ladakh, Himachal, Punjab, Rajasthan, UP, MP, Bihar, Jharkhand, Sikkim, Manipur, Arunachal) and shows all 11 named entries (Assam, Goa, Kerala, Maharashtra, West Bengal, Haryana, Chhattisgarh, Telangana, Tripura, Nagaland, Delhi) as uncertain or with competing theories; page states no count, so fact3 (11) is confirmed by tallying those entries, matching the topic's verify list. No theory picked for debated names, no community/religion ranking, disclaimer ends the description. Notes: fact3 should be computed by code from items in future; Ladakh (a UT) appears in the state fill but is never called a state; Bihar/Manipur meanings are hedged ('may','seems') on the page but are the accepted readings; 'Sources: Wikipedia' could name the cited sources."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-07T02:19:47.177812+00:00",
+    "finishedAt": "2026-12-07T02:22:15.512672+00:00",
+    "notes": [
+      "fingerprint: 41c99aed05f71b9a.3e411f88daa01368",
+      "text '?' at 34.0 s is 37.1 px, below the 44 px minimum",
+      "2 of 9 consecutive stills look the same (at 35 s, 40 s): change the set, the shot size or what is on screen"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-07T02:22:51.992488+00:00",
+    "finishedAt": "2026-12-07T02:22:51.992488+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-07T02:23:52.962932+00:00",
+    "finishedAt": "2026-12-07T02:26:07.552928+00:00",
+    "notes": [
+      "fingerprint: 15fd6b0ee18fd230.9a50e3a24d3a8d11",
+      "text '?' at 29.2 s is 32.2 px, below the 44 px minimum"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-07T02:26:16.417924+00:00",
+    "finishedAt": "2026-12-07T02:28:24.062984+00:00",
+    "notes": [
+      "fingerprint: 15fd6b0ee18fd230.fa1a9b9e5c41ed8f",
+      "41 s, ember/tanpura (preview only)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-07T02:29:40.134857+00:00",
+    "finishedAt": "2026-12-07T02:31:50.501452+00:00",
+    "notes": [
+      "fingerprint: 15fd6b0ee18fd230.c18d710fdfa8085b",
+      "41 s, ember/tanpura (preview only)"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-07T02:32:08.380193+00:00",
+    "finishedAt": "2026-12-07T02:32:08.380193+00:00",
+    "notes": [
+      "Re-review after loop line edit ('आपके स्टेट के नाम का मतलब, आपको पता था? कमेंट कीजिए। और याद रखिए,'): a question to the viewer only, no claim, no figure, no advice; all other beats and facts unchanged (28/8 confirmed on States_and_UTs page, 11 debated names and every spoken meaning confirmed on the Wikipedia etymology list); disclaimer ends the description. Earlier notes stand."
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-07T02:32:49.528366+00:00",
+    "finishedAt": "2026-12-07T02:32:49.528366+00:00",
+    "notes": [
+      "[script] Repeats lessons 2 and 3 (beat 'promise', 3.5-7.1 s; stills 5.0 s and motion row 2): after the Meghalaya hook the second line is a count plus a tease ('भारत के 28 स्टेट्स, और कई नामों में छिपी है एक तस्वीर।') over a pull-back to an empty pale India with a '28 स्टेट्स' board. Lesson 3 bans a count of what's coming and a pull-back to an empty India; lesson 2 says beat 2 stays on the hook's thing. Fix: beat 2 gives the first real fact on its word with Meghalaya or a neighbour still lit (e.g. go straight to the next meaning), no '28 स्टेट्स' board and no 'छिपी है एक तस्वीर'.",
+      "[script] Label covered by its own prop (beat 'middle', about 15.5-17 s; motion row 4 at 90%, still 15.0 s): the target ring sits right on the Madhya Pradesh tag ('म◎श'), so the state's name can't be read, and the north arrow cuts through the 'उत्तर प्रदेश' tag at 15.0 s. Move the ring and the arrow off the tags (different spot or tag offset).",
+      "[minor] 0:25 the Sikkim palace roof sits at the left edge, half cut by the frame, and Sikkim's tag never shows in the stills",
+      "[minor] thumbnail: a jewel covers part of the 'मणिपुर' tag ('म◆पुर'); the top third is an empty dark band under the words",
+      "[minor] 0:30-0:35 question-mark pins overlap each other in clusters (Punjab/Haryana, north-east)",
+      "[minor] Ladakh is a union territory, yet it is shown right after 'भारत के 28 स्टेट्स' as if one of them (fact review's lane)"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-07T02:33:33.278308+00:00",
+    "finishedAt": "2026-12-07T02:33:33.278308+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-07T02:34:34.437953+00:00",
+    "finishedAt": "2026-12-07T02:36:39.069843+00:00",
+    "notes": [
+      "fingerprint: 021ebfc1fac2d615.bbb58f96c587458e",
+      "39 s, ember/tanpura (preview only)",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: the first figure appears at 28.2 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-07T02:37:51.425931+00:00",
+    "finishedAt": "2026-12-07T02:39:52.976384+00:00",
+    "notes": [
+      "fingerprint: 021ebfc1fac2d615.ab147e37be588119",
+      "39 s, ember/tanpura (preview only)",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: the first figure appears at 28.2 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-07T02:40:15.064158+00:00",
+    "finishedAt": "2026-12-07T02:40:15.064158+00:00",
+    "notes": [
+      "Beat 'promise': 'और ठीक बगल में सिक्किम' (and params.place 'Meghalaya's neighbour Sikkim') is false: Sikkim does not border Meghalaya (Sikkim borders West Bengal, Nepal, Bhutan and China; Meghalaya borders Assam and Bangladesh, with West Bengal and Bangladesh between them). Drop 'ठीक बगल में' (e.g. 'और सिक्किम, यानी नया महल।' or 'और उत्तर में सिक्किम...') and fix the place. The meaning 'नया महल' itself is confirmed on the Wikipedia etymology list.",
+      "Note, not a failure on its own: the thumbnail still shows figure {fact1} (28) under 'Naam ka matlab?' with tag Meghalaya, but 28 is no longer said in the video; the thumbnail should not show a number the video never explains."
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-07T02:40:18.478644+00:00",
+    "finishedAt": "2026-12-07T02:40:18.478644+00:00",
+    "notes": [
+      "Round 2: both big problems fixed. Beat 2 stays on the hook's map, with Meghalaya still lit, and gives Sikkim = नया महल as the palace roof rises on its word (5.0 s); there is no count and no pull-back. The Madhya Pradesh and Uttar Pradesh tags are clear of the ring and the arrow (15.0 s). The loop runs from all of India back to Meghalaya. Length 39 s, layout empty, audio on target.",
+      "[minor] 0:03 'और ठीक बगल में सिक्किम': Sikkim does not border Meghalaya (Bangladesh and West Bengal lie between them); 'पास में' would be exact (fact review's lane)",
+      "[minor] 0:22 the Manipur jewels still sit partly on the 'मणिपुर' tag, also in the thumbnail",
+      "[minor] 0:35 the loop's flicker tags crowd each other (सिक्किम over बिहार) for a moment",
+      "[minor] craft note: four shots in a row open medium; vary the opening shot size",
+      "fingerprint: 021ebfc1fac2d615.ab147e37be588119"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-07T02:40:32.435715+00:00",
+    "finishedAt": "2026-12-07T02:40:32.435715+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-07T02:41:30.693991+00:00",
+    "finishedAt": "2026-12-07T02:43:37.236969+00:00",
+    "notes": [
+      "fingerprint: 5bee5b50c404005c.a839b16b314c6747",
+      "39 s, ember/tanpura (preview only)",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: the first figure appears at 28.0 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-07T02:43:52.479573+00:00",
+    "finishedAt": "2026-12-07T02:43:52.479573+00:00",
+    "notes": [
+      "Re-review after promise fix: 'और उत्तर में सिक्किम, यानी नया महल।' is true (Sikkim lies north/north-west of Meghalaya in the Himalaya; no border claimed) and place now says north-west of Meghalaya; 'New palace' confirmed on the Wikipedia etymology list. Thumbnail no longer shows {fact1}. Other beats unchanged: meanings confirmed on the etymology list, 11 debated names tallied on it (Assam, Goa, Kerala, Maharashtra, West Bengal, Haryana, Chhattisgarh, Telangana, Tripura, Nagaland, Delhi), 28/8 confirmed on States_and_UTs page; disclaimer ends description. Notes: fact1/fact2 are now unused in narration and thumbnail; fact3 should be code-computed from items in future; Ladakh (UT) in the fill is never called a state."
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-07T02:43:57.630693+00:00",
+    "finishedAt": "2026-12-07T02:43:57.630693+00:00",
+    "notes": [
+      "Round 3: beat 'promise' now says 'और उत्तर में सिक्किम, यानी नया महल।' over the same shot. Meghalaya stays lit while Sikkim paints in with its tag, the board writes नया महल and the palace roof rises on its word (5.0 s); there is no count and no pull-back. The MP and UP tags are clear. The loop runs from all of India back to Meghalaya. The thumbnail (Arunachal with its sun, Manipur's jewels off its tag) reads well. Length 39 s, layout empty, audio peak -1.0 dB, mean -16.0 dB.",
+      "[minor] 0:22 one Manipur jewel still brushes the edge of the 'मणिपुर' tag for a moment; readable",
+      "[minor] craft note: four shots in a row open medium; vary the opening shot size",
+      "fingerprint: 5bee5b50c404005c.a839b16b314c6747"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-07T02:52:14.637075+00:00",
+    "finishedAt": "2026-12-07T02:59:16.836963+00:00",
+    "notes": [
+      "39 s, ember/tanpura, peak -1.0 dB, mean -16.0 dB",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: the first figure appears at 28.0 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-07T02:59:23.382869+00:00",
+    "finishedAt": "2026-12-07T02:59:23.382869+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

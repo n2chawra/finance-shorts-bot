@@ -1,0 +1,832 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 72619,
+ "story": "every_state",
+ "shape": "fill-the-map",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "ember",
+  "genre": "tanpura",
+  "key": "D",
+  "bpm": 104,
+  "look": {
+   "stage": "field",
+   "header": "chalk",
+   "holder": "blackboard",
+   "entrance": "draw"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "secret",
+ "cta": "Aapke state ke naam ka matlab pata tha? Comment",
+ "feed_id": "2026-12-07-state-name-meanings",
+ "facts": [
+  {
+   "label": "States of India",
+   "value": 28,
+   "unit": "count",
+   "as_of": "2026-11-24",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/States_and_union_territories_of_India",
+   "fixed": true
+  },
+  {
+   "label": "Union territories of India",
+   "value": 8,
+   "unit": "count",
+   "as_of": "2026-11-24",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/States_and_union_territories_of_India",
+   "fixed": true
+  },
+  {
+   "label": "States and union territories whose name's meaning the list gives as uncertain or debated (Assam, Goa, Kerala, Maharashtra, West Bengal, Haryana, Chhattisgarh, Telangana, Tripura, Nagaland, Delhi)",
+   "value": 11,
+   "unit": "count",
+   "as_of": "2026-12-07",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Indian_state_and_union_territory_name_etymologies",
+   "fixed": true,
+   "added_by": "writer v-20261207-62 from the topic's verify list"
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "ne",
+  "sec": 4.0,
+  "words": "Naam ka *matlab*?",
+  "tag": "Meghalaya",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame of the north-east painted in on India's official map with the blackboard writing a state's meaning"
+ },
+ "narrator": "hm_omega",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "मेघालय का मतलब है, बादलों का घर।",
+   "events": {
+    "meghalaya": {
+     "word": "मेघालय"
+    },
+    "matlab": {
+     "word": "मतलब"
+    },
+    "badalon": {
+     "word": "बादलों"
+    },
+    "ghar": {
+     "word": "घर।"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "Meghalaya on India's official map, painted green with rain clouds drifting low over its hills, a blackboard hanging above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "badalon",
+      "size": "close"
+     },
+     {
+      "at": "ghar",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "meghalaya",
+      "what": "Meghalaya lifts off the sheet and its border traces bright, its name tag pops"
+     },
+     {
+      "at": "matlab",
+      "what": "the blackboard swings and chalk starts writing"
+     },
+     {
+      "at": "badalon",
+      "what": "the rain clouds roll in over Meghalaya and drizzle"
+     },
+     {
+      "at": "ghar",
+      "what": "the blackboard finishes बादलों का घर and punches"
+     }
+    ],
+    "things": [
+     "meghalaya",
+     "rain clouds",
+     "blackboard",
+     "name tag"
+    ],
+    "fig": {},
+    "labels": {
+     "Meghalaya": "बादलों का घर"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "scribble",
+     "at": "matlab"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "promise",
+   "role": "promise",
+   "transition": "match",
+   "say": "और उत्तर में सिक्किम, यानी नया महल।",
+   "events": {
+    "uttar": {
+     "word": "उत्तर"
+    },
+    "mein": {
+     "word": "में"
+    },
+    "sikkim": {
+     "word": "सिक्किम,"
+    },
+    "naya": {
+     "word": "नया"
+    },
+    "mahal": {
+     "word": "महल।"
+    }
+   },
+   "params": {
+    "component": "Promise",
+    "place": "Sikkim, up in the Himalaya north-west of Meghalaya on India's official map, a small palace roof rising on it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "sikkim",
+      "size": "close"
+     },
+     {
+      "at": "mahal",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "uttar",
+      "what": "the camera starts sliding north-west from Meghalaya"
+     },
+     {
+      "at": "mein",
+      "what": "the camera arrives over Sikkim"
+     },
+     {
+      "at": "sikkim",
+      "what": "Sikkim paints in and its tag pops"
+     },
+     {
+      "at": "naya",
+      "what": "the blackboard writes नया महल"
+     },
+     {
+      "at": "mahal",
+      "what": "a palace roof rises on Sikkim with a punch"
+     }
+    ],
+    "things": [
+     "meghalaya",
+     "sikkim",
+     "palace roof",
+     "blackboard",
+     "name tag"
+    ],
+    "fig": {},
+    "labels": {
+     "Sikkim": "नया महल"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "uttar"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "north",
+   "role": "build",
+   "transition": "match",
+   "say": "लद्दाख, ऊँचे दर्रों की धरती। हिमाचल, बर्फ़ से ढके पहाड़। पंजाब, पाँच नदियों की धरती।",
+   "events": {
+    "ladakh": {
+     "word": "लद्दाख,"
+    },
+    "darron": {
+     "word": "दर्रों"
+    },
+    "himachal": {
+     "word": "हिमाचल,"
+    },
+    "barf": {
+     "word": "बर्फ़"
+    },
+    "punjab": {
+     "word": "पंजाब,"
+    },
+    "nadiyon": {
+     "word": "नदियों"
+    }
+   },
+   "params": {
+    "component": "North",
+    "place": "India's far north: Ladakh's high passes, Himachal's snowy peaks and Punjab's rivers on the official map",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "himachal",
+      "size": "close"
+     },
+     {
+      "at": "punjab",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ladakh",
+      "what": "Ladakh paints in and its tag pops"
+     },
+     {
+      "at": "darron",
+      "what": "the blackboard writes its meaning and a mountain pass notch glows"
+     },
+     {
+      "at": "himachal",
+      "what": "the camera drops to Himachal and it paints in"
+     },
+     {
+      "at": "barf",
+      "what": "snow caps sparkle on Himachal"
+     },
+     {
+      "at": "punjab",
+      "what": "Punjab paints in"
+     },
+     {
+      "at": "nadiyon",
+      "what": "rivers draw across Punjab in blue"
+     }
+    ],
+    "things": [
+     "ladakh",
+     "himachal",
+     "punjab",
+     "blackboard",
+     "snow caps",
+     "rivers"
+    ],
+    "fig": {},
+    "labels": {
+     "Ladakh": "ऊँचे दर्रों की धरती",
+     "Himachal Pradesh": "बर्फ़ से ढके पहाड़",
+     "Punjab": "पाँच नदियों की धरती"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "ladakh"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "middle",
+   "role": "build",
+   "transition": "match",
+   "say": "राजस्थान, राजाओं की धरती। उत्तर प्रदेश, उत्तर का प्रांत। और मध्य प्रदेश, बीच की ज़मीन।",
+   "events": {
+    "rajasthan": {
+     "word": "राजस्थान,"
+    },
+    "rajaon": {
+     "word": "राजाओं"
+    },
+    "up": {
+     "word": "उत्तर",
+     "nth": 1
+    },
+    "prant": {
+     "word": "प्रांत।"
+    },
+    "mp": {
+     "word": "मध्य"
+    },
+    "beech": {
+     "word": "बीच"
+    }
+   },
+   "params": {
+    "component": "Middle",
+    "place": "the desert west and the heartland of India's map: Rajasthan, Uttar Pradesh and Madhya Pradesh",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "up",
+      "size": "wide"
+     },
+     {
+      "at": "beech",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rajasthan",
+      "what": "Rajasthan paints in"
+     },
+     {
+      "at": "rajaon",
+      "what": "a crown drops onto Rajasthan and the blackboard writes"
+     },
+     {
+      "at": "up",
+      "what": "the camera swings east and Uttar Pradesh paints in"
+     },
+     {
+      "at": "prant",
+      "what": "a north arrow points up from it"
+     },
+     {
+      "at": "mp",
+      "what": "Madhya Pradesh paints in"
+     },
+     {
+      "at": "beech",
+      "what": "a target ring lands in the middle of India, above Madhya Pradesh's tag"
+     }
+    ],
+    "things": [
+     "rajasthan",
+     "crown",
+     "uttar pradesh",
+     "north arrow",
+     "madhya pradesh",
+     "target ring",
+     "blackboard"
+    ],
+    "fig": {},
+    "labels": {
+     "Rajasthan": "राजाओं की धरती",
+     "Uttar Pradesh": "उत्तर का प्रांत",
+     "Madhya Pradesh": "बीच की ज़मीन"
+    }
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "east",
+   "role": "build",
+   "transition": "match",
+   "say": "बिहार का नाम कहाँ से आया? विहार से, यानी मठ। झारखंड, जंगलों की धरती।",
+   "events": {
+    "bihar": {
+     "word": "बिहार"
+    },
+    "vihar": {
+     "word": "विहार"
+    },
+    "math": {
+     "word": "मठ।"
+    },
+    "jharkhand": {
+     "word": "झारखंड,"
+    },
+    "jangal": {
+     "word": "जंगलों"
+    },
+    "kahan": {
+     "word": "कहाँ"
+    }
+   },
+   "params": {
+    "component": "East",
+    "place": "the east of India's map: Bihar on the Ganga plain and the forests of Jharkhand",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "math",
+      "size": "close"
+     },
+     {
+      "at": "jharkhand",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bihar",
+      "what": "Bihar paints in"
+     },
+     {
+      "at": "kahan",
+      "what": "a question mark pops over Bihar"
+     },
+     {
+      "at": "vihar",
+      "what": "the blackboard writes विहार"
+     },
+     {
+      "at": "math",
+      "what": "a small monastery stupa rises on Bihar"
+     },
+     {
+      "at": "jharkhand",
+      "what": "Jharkhand paints in"
+     },
+     {
+      "at": "jangal",
+      "what": "trees pop up across Jharkhand"
+     }
+    ],
+    "things": [
+     "bihar",
+     "stupa",
+     "jharkhand",
+     "trees",
+     "blackboard"
+    ],
+    "fig": {},
+    "labels": {
+     "Bihar": "विहार यानी मठ",
+     "Jharkhand": "जंगलों की धरती"
+    }
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "ne",
+   "role": "build",
+   "transition": "match",
+   "say": "और पूरब में? मणिपुर, रत्नों की धरती। अरुणाचल, सुबह की रोशनी के पहाड़।",
+   "events": {
+    "manipur": {
+     "word": "मणिपुर,"
+    },
+    "ratnon": {
+     "word": "रत्नों"
+    },
+    "arunachal": {
+     "word": "अरुणाचल,"
+    },
+    "subah": {
+     "word": "सुबह"
+    },
+    "purab": {
+     "word": "पूरब"
+    }
+   },
+   "params": {
+    "component": "Northeast",
+    "place": "India's north-east on its official map: Manipur and Arunachal Pradesh",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "manipur",
+      "size": "close"
+     },
+     {
+      "at": "arunachal",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "purab",
+      "what": "the camera whips east across the map to the north-east"
+     },
+     {
+      "at": "manipur",
+      "what": "Manipur paints in"
+     },
+     {
+      "at": "ratnon",
+      "what": "jewels sparkle on Manipur"
+     },
+     {
+      "at": "arunachal",
+      "what": "Arunachal paints in"
+     },
+     {
+      "at": "subah",
+      "what": "the dawn sun rises behind Arunachal and lights it gold"
+     }
+    ],
+    "things": [
+     "manipur",
+     "jewels",
+     "arunachal",
+     "dawn sun",
+     "blackboard"
+    ],
+    "fig": {},
+    "labels": {
+     "Manipur": "रत्नों की धरती",
+     "Arunachal Pradesh": "सुबह की रोशनी के पहाड़"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "subah"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "turn",
+   "role": "turn",
+   "transition": "match",
+   "say": "पर कुछ नामों का पक्का मतलब, आज तक कोई नहीं जानता।",
+   "events": {
+    "par": {
+     "word": "पर"
+    },
+    "kuch": {
+     "word": "कुछ"
+    },
+    "pakka": {
+     "word": "पक्का"
+    },
+    "aaj": {
+     "word": "आज"
+    },
+    "koi": {
+     "word": "कोई"
+    }
+   },
+   "params": {
+    "component": "Turn",
+    "place": "all of India, half painted, the rest of the states going grey one by one",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "kuch",
+      "size": "wide"
+     },
+     {
+      "at": "koi",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "par",
+      "what": "the colours dim and the blackboard is wiped"
+     },
+     {
+      "at": "kuch",
+      "what": "the camera pulls back and some states turn grey"
+     },
+     {
+      "at": "pakka",
+      "what": "the blackboard shows a big question mark"
+     },
+     {
+      "at": "aaj",
+      "what": "more states go grey"
+     },
+     {
+      "at": "koi",
+      "what": "question marks pop on the grey states"
+     }
+    ],
+    "things": [
+     "india",
+     "grey states",
+     "blackboard",
+     "question marks"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "pakka"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "transition": "match",
+   "say": "असम, गोवा, केरलम, महाराष्ट्र, बंगाल, तेलंगाना। कुल {fact3} नाम, जिन पर आज भी बहस है।",
+   "events": {
+    "assam": {
+     "word": "असम,"
+    },
+    "goa": {
+     "word": "गोवा,"
+    },
+    "keralam": {
+     "word": "केरलम,"
+    },
+    "maha": {
+     "word": "महाराष्ट्र,"
+    },
+    "bengal": {
+     "word": "बंगाल,"
+    },
+    "telangana": {
+     "word": "तेलंगाना।"
+    },
+    "kul": {
+     "word": "कुल"
+    },
+    "bahas": {
+     "word": "बहस"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": "India's map with the debated states grey, each named one by one, the tally on the blackboard",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "keralam",
+      "size": "close"
+     },
+     {
+      "at": "kul",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "assam",
+      "what": "Assam's question mark hops and its tag pops"
+     },
+     {
+      "at": "goa",
+      "what": "Goa's tag pops"
+     },
+     {
+      "at": "keralam",
+      "what": "Keralam's tag pops"
+     },
+     {
+      "at": "maha",
+      "what": "Maharashtra's tag pops"
+     },
+     {
+      "at": "bengal",
+      "what": "Bengal's tag pops"
+     },
+     {
+      "at": "telangana",
+      "what": "Telangana's tag pops"
+     },
+     {
+      "at": "kul",
+      "what": "the camera pulls back and the blackboard stamps the count with a low hit"
+     },
+     {
+      "at": "bahas",
+      "what": "all the question marks bob together"
+     }
+    ],
+    "things": [
+     "grey states",
+     "name tags",
+     "question marks",
+     "blackboard"
+    ],
+    "fig": {
+     "count": "{fact3}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "kul"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "match",
+   "say": "आपके स्टेट के नाम का मतलब, आपको पता था? कमेंट कीजिए। और याद रखिए,",
+   "events": {
+    "aapke": {
+     "word": "आपके"
+    },
+    "naam": {
+     "word": "नाम"
+    },
+    "comment": {
+     "word": "कमेंट"
+    },
+    "yaad": {
+     "word": "याद"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "India's north on the map, painted and grey, the camera gliding east back to Meghalaya and its clouds",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "comment",
+      "size": "medium"
+     },
+     {
+      "at": "yaad",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aapke",
+      "what": "every painted state lifts in a wave"
+     },
+     {
+      "at": "naam",
+      "what": "name tags flicker across the map"
+     },
+     {
+      "at": "comment",
+      "what": "a comment bubble pops"
+     },
+     {
+      "at": "yaad",
+      "what": "the camera glides back to Meghalaya as the clouds roll in, as in the first frame"
+     }
+    ],
+    "things": [
+     "india",
+     "comment bubble",
+     "meghalaya",
+     "rain clouds"
+    ],
+    "fig": {},
+    "labels": {
+     "Meghalaya": "बादलों का घर"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "comment"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ]
+}
