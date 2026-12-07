@@ -8,6 +8,7 @@
 // the ground at y = 0; the jet's origin is on the ground between the main wheels, so `pitch` turns it about the point
 // where the main wheels touch (as a real rotation does).
 import React from "react";
+import * as THREE from "three";
 import type { ThreeElements } from "@react-three/fiber";
 import { glow, mat, xray } from "./Proc";
 import { clamp01 } from "./core";
@@ -37,6 +38,16 @@ export const JET = {
   red: "#ff3b30",
   green: "#4cff9a",
 } as const;
+
+let FIN: THREE.ExtrudeGeometry | null = null;
+/** the fin's outline: a swept trapezoid, root along the tail cone, its leading edge sloping back to the tip */
+export function finGeometry(): THREE.ExtrudeGeometry {
+  if (FIN) return FIN;
+  const sh = new THREE.Shape();
+  sh.moveTo(0, 0); sh.lineTo(1.9, 0); sh.lineTo(0.75, 1.55); sh.lineTo(0.15, 1.55); sh.closePath();
+  FIN = new THREE.ExtrudeGeometry(sh, { depth: 0.06, bevelEnabled: false });
+  return FIN;
+}
 
 /** the height of the leg's mount (the wing root) above the ground for an extension 0..1 */
 export const mountY = (extend: number) => JET.wheelR - JET.lever[1] + JET.leg + JET.ext * clamp01(extend);
@@ -205,19 +216,17 @@ export const MaxJet: React.FC<MaxJetProps> = ({ len = JET.long, pitch = 0, exten
             <mesh position={[x0 + tailL / 2, cy + R * 0.32, 0]} rotation-z={-Math.PI / 2 - 0.2} scale={[1, 1, 0.9]} material={tailLit > 0.05 ? glow(JET.red, q(0.35 + tailLit * 0.6)) : skin} castShadow>
               <cylinderGeometry args={[R * 0.98, R * 0.25, tailL + 0.15, 32]} />
             </mesh>
-            {/* fin and tailplanes */}
-            <mesh position={[x0 + 0.75, cy + R + 0.75, 0]} rotation-z={0.55} material={see ? skin : mat("glossy", JET.blue)} castShadow>
-              <boxGeometry args={[1.0, 1.5, 0.06]} />
-            </mesh>
+            {/* fin: a swept trapezoid rising from the tail cone */}
+            <mesh position={[x0 + 0.2, cy + R * 0.7, -0.03]} geometry={finGeometry()} material={see ? skin : mat("glossy", JET.blue)} castShadow />
             {[-1, 1].map((s) => (
-              <mesh key={s} position={[x0 + 0.55, cy + 0.25, s * 0.9]} rotation-y={s * 0.5} material={skin}>
+              <mesh key={s} position={[x0 + 0.55, cy + 0.25, s * 0.9]} rotation-y={-s * 0.5} material={skin}>
                 <boxGeometry args={[0.55, 0.04, 1.2]} />
               </mesh>
             ))}
             {/* wings, swept, with an engine under each */}
             {[-1, 1].map((s) => (
               <group key={s}>
-                <mesh position={[0.35 - 0.6, my + 0.08, s * 2.4]} rotation-y={s * 0.45} material={skin} castShadow>
+                <mesh position={[0.35 - 0.6, my + 0.08, s * 2.4]} rotation-y={-s * 0.45} material={skin} castShadow>
                   <boxGeometry args={[0.95, 0.07, 4.2]} />
                 </mesh>
                 <mesh position={[0.95, my - 0.05, s * 1.25]} rotation-z={Math.PI / 2} material={mat("white", "#dfe4ec")} castShadow>
