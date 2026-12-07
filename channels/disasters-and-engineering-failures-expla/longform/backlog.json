@@ -271,6 +271,17 @@
       "status": "open",
       "title": "The flat honesty tag prints over the start of the board's title (L-20261205-41)",
       "detail": "QA round 2 (minor): on the Carmont video's case-board beats, the small 'general principle' / 'as reported' tag (FlatTag, shifted 96 px right of the badge) sits on top of the first letters of the board title (b-physics 'PNESS MATTERS', w-rain, w-crash, d-model, r-fine, w-score). The video's own ui.tsx Screen copies Ariane's layout; improver: when a flat board has both a title and a tag, put the tag after the title or on its own line (a shared helper would stop the next video repeating it). Also from QA: two 2D stretches of about 35 s each (176-211 s, 467-504 s) past lesson 6's 30 s limit."
+    },
+    {
+      "id": "2026-12-07-hook-line2-no-date",
+      "kind": "craft",
+      "title": "Long-video hook: line 2 shows the failure starting, not 'This was <place>, in <year>'",
+      "detail": "Titan (L-20261124-41) is our only long video with a retention curve. It lost 29% of viewers by 8 s on its date-and-setting line ('June 18, 2023. On its support ship, a screen tracks it...') and 50% by 20 s. Every long video since Fire Ball fixed line 1 (cause plus toll) but kept a setting line as line 2: 'This was the Silver Bridge... in {year}', 'This was Ariane Five's maiden flight... in June {year}', 'Near Carmont, in August {year}...', 'This was West, in April {year}'. The niche's fast-growing long videos (market.json this week: 'The Last 40 Minutes of the Chapecoense Flight', the 3D reconstructions) put the date and place on screen and keep the voice on the failure. Variant: lines 2-3 of the hook carry the next link of the cause chain or a running clock, and the place and date sit only in the mono caption ('I-90 · Schoharie Creek · 5 Apr 1987'). The first spoken year comes after 30 s. Control: the current champion opening. Judge on the 30 s hold of long videos (hookHold in analytics.json) once each side has 3 videos with 100+ views; the sample is tiny (Titan has 14 tracked viewers), so it is a test, not a fix.",
+      "where": "script",
+      "route": "experiment",
+      "priority": "normal",
+      "found": "2026-12-07",
+      "status": "open"
     }
   ]
 }

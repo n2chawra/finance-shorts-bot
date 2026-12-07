@@ -1,0 +1,19 @@
+{
+  "agent": "scout",
+  "day": "2026-12-07",
+  "startedAt": "2026-12-07T05:38:32Z",
+  "finishedAt": "2026-12-07T05:42:25Z",
+  "summary": "Disaster Desk long-form: added two sourced long topics built on our two best Shorts (Schoharie Creek bridge, Atlantic Southeast 529) and routed one hook test from Titan's retention curve.",
+  "decision": "acted",
+  "why": "Monday's focus is hooks and the first 30 seconds. Titan, our only long video with a curve, lost 29% of viewers by 8 s on a date-and-setting line, and every long video since keeps that kind of line 2. The new topics are the stories our own viewers picked: 1,344 and 1,142 views, the channel's top Shorts, with no fresh long copies.",
+  "findings": [
+    {"title": "Line 2 of the long hook loses viewers", "detail": "Titan: 1.00 to 0.71 at 8.4 s on 'June 18, 2023. On its support ship...', 0.50 by 19.5 s. Silver Bridge, Ariane 5, Carmont and West all spend line 2 on 'This was <place>, in <year>'."},
+    {"title": "Our best Shorts are long topics", "detail": "Schoharie Creek (1,344 views, 56% stayed) and Atlantic Southeast 529 (1,142, 53%) now have long topics with from_short set."}
+  ],
+  "changes": [
+    {"title": "2 long topics added", "detail": "2026-12-07-schoharie-creek-bridge (corner_cut_structure, 7 NTSB facts) and 2026-12-07-atlantic-southeast-529 (air_crash_rule, 7 facts), with outlines, verify lists and search phrases; state scores them 8.0 and 7.66.", "branch": "agent/scout/2026-12-07/disasters-and-engineering-failures-expla"},
+    {"title": "1 backlog item", "detail": "experiment: 2026-12-07-hook-line2-no-date (the place and date on screen only; voice the next cause link or a clock).", "branch": "agent/scout/2026-12-07/disasters-and-engineering-failures-expla"}
+  ],
+  "nextCheck": "2026-12-10",
+  "links": [{"label": "Report", "url": "channels/disasters-and-engineering-failures-expla/longform/2026-12-07.md"}]
+}
