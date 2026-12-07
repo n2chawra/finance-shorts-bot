@@ -1,0 +1,21 @@
+{
+  "agent": "scout",
+  "day": "2026-12-07",
+  "startedAt": "2026-12-07T05:08:36Z",
+  "finishedAt": "2026-12-07T05:11:13Z",
+  "summary": "Craze & Crash long-form scout, script-structure focus: compared our six long films' cold opens and sentences, routed two script fixes and one feed fix. No new topics needed: 10 usable topics.",
+  "decision": "acted",
+  "why": "4 of 6 films end the intro on a list of chapters instead of the recipe's one-cause question; Crocs, the only film with readable views (73, 22.5% average viewed against 1.5-2.3%), ends on an open loop. Each film has 25-57 spoken lines over 25 words at about 200 wpm.",
+  "findings": [
+    {"title": "Cold open ends on a chapter menu", "detail": "Pizza Hut, Toys R Us, Beanie Babies and Segway list 5-7 chapter nouns; the recipe asks for one cause as an open loop."},
+    {"title": "Long spoken sentences", "detail": "25-57 lines over 25 words per film at 176-201 words a minute for a largely non-native audience."},
+    {"title": "Recaps fixed", "detail": "Segway recaps every ~4 minutes (330, 571, 788 s); earlier films waited until 57-59%."}
+  ],
+  "changes": [
+    {"title": "Backlog: long-intro-one-question-not-menu (adopt, high)", "detail": "Studio ends the cold open on the one-cause question; lint warns on a promise listing 4+ items.", "branch": "agent/scout/2026-12-07/business-documentaries-rise-and-fall-of"},
+    {"title": "Backlog: long-split-long-sentences (adopt, normal)", "detail": "No spoken sentence over 25 words in a long film.", "branch": "agent/scout/2026-12-07/business-documentaries-rise-and-fall-of"},
+    {"title": "Backlog: long-research-feed-subject-search (adopt, normal)", "detail": "7 long topics in the research feed lack outline, subject and search.", "branch": "agent/scout/2026-12-07/business-documentaries-rise-and-fall-of"}
+  ],
+  "nextCheck": "2026-12-10",
+  "links": [{"label": "Report", "url": "channels/business-documentaries-rise-and-fall-of/longform/2026-12-07.md"}]
+}
