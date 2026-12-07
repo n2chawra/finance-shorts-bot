@@ -1,0 +1,110 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-07T01:38:50.084570+00:00",
+    "finishedAt": "2026-12-07T01:38:50.084570+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-07T01:40:16.023904+00:00",
+    "finishedAt": "2026-12-07T01:40:16.023904+00:00",
+    "notes": [
+      "beat 'land': moment at None is not one of this beat's events (name the word in `events` first)"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-07T01:40:19.446788+00:00",
+    "finishedAt": "2026-12-07T01:40:19.446788+00:00",
+    "notes": [
+      "33 figures computed from inputs; 33 cross-checked against closed-form formulas.",
+      "warning: beat 'count' runs 6.3 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+      "warning: beat 'coast' runs 7.2 s with 3.5 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-07T01:40:57.000309+00:00",
+    "finishedAt": "2026-12-07T01:40:57.000309+00:00",
+    "notes": [
+      "33 figures computed from inputs; 33 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-07T01:41:36.357739+00:00",
+    "finishedAt": "2026-12-07T01:41:36.357739+00:00",
+    "notes": [
+      "facts[2] Australia's population 27,194,286 (2024) is out of date: the World Bank SP.POP.TOTL series (lastupdated 2026-11-11) now has 2025 = 27,614,411; the fact's latest:true / checked 2026-12-06 is wrong. Use the 2025 value (as_of 2025-12-31).",
+      "facts[3] India's population 1,450,935,791 (2024) is out of date: the World Bank series now has 2025 = 1,463,865,525. Use the 2025 value; the coast beat's {pc_ratio} becomes about 53.0x (not 53.4x) and the payoff's {dc_ratio} about 124.8x (not 125.6x), and the description's source line should read World Bank (2025).",
+      "Confirmed otherwise: both surface areas (AUS 7,741,220 km2, IND 3,287,263 km2) exactly on the World Bank API pages cited; narration and claims (Australia ~2.4x India's land, India fits inside with land to spare, most Australians live near the coast) are accurate; no advice, tone fine, disclaimer present at the end of the description, no off-limits topics."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-07T01:42:31.820213+00:00",
+    "finishedAt": "2026-12-07T01:42:31.820213+00:00",
+    "notes": [
+      "33 figures computed from inputs; 33 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-07T01:42:32.694359+00:00",
+    "finishedAt": "2026-12-07T01:42:32.694359+00:00",
+    "notes": [
+      "feed topic '2026-12-06-australia-vs-india' can't be used: facts may be out of date (research must confirm the latest release): Australia's population (as of 2024-12-31); India's population (as of 2024-12-31)"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-07T01:42:42.322971+00:00",
+    "finishedAt": "2026-12-07T01:42:42.322971+00:00",
+    "notes": [
+      "33 figures computed from inputs; 33 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-07T01:42:43.147760+00:00",
+    "finishedAt": "2026-12-07T01:42:43.147760+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-07T01:43:27.996522+00:00",
+    "finishedAt": "2026-12-07T01:43:27.996522+00:00",
+    "notes": [
+      "All 4 facts confirmed on the cited World Bank API pages: AUS area 7,741,220 km2 and IND 3,287,263 km2 (2024, latest; no 2025 area published), AUS pop 27,614,411 and IND pop 1,463,865,525 (2025, series updated 2026-11-11); ratios 2.4x/53.0x/124.8x from code; claims accurate, no advice, tone fine, disclaimer ends the description, topic feed updated."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-07T01:46:27.697290+00:00",
+    "finishedAt": "2026-12-07T01:48:41.366782+00:00",
+    "notes": [
+      "fingerprint: 3c10442906a16fea.e79c38487aaa338c",
+      "text 'गिनती' at 21.4 s runs outside the frame",
+      "2.7 s with nothing new on screen in beat 'payoff' (at most 1.8 s): add an action on the phrase being said there",
+      "9 of 9 stills are mostly empty background (at 0 s, 5 s, 10 s, 15 s, 20 s, 25 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 6 of its 17 props were in v-20261202-62 too (comment bubble, globe, india, question mark, ruler tag, shadow): at most 30%; the story's own things, not the last video's",
+      "note: the turn starts at 46% of the video; between 50% and 85%"
+    ]
+  }
+]
