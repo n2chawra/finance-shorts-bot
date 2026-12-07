@@ -12,6 +12,7 @@ import { ActionMenu, Card, ConfirmButton, buttonClass, Empty, ErrorNote, Loading
 import { useToast } from "@/components/toast";
 import { fmtCompact, fmtDateTime, fmtDayKey, fmtDuration, fmtNum, fmtRelative, titleCase, fileSlug } from "@/lib/format";
 import { postingPlan } from "@/lib/posting-plan";
+import { queueNumber } from "@/lib/queue-order";
 import { useQueue, useSettings, useThumbWinner, useVideo, useVideoAction, useVideos } from "@/lib/queries";
 import type { VideoAction, VideoDetail } from "@/lib/schemas";
 
@@ -111,6 +112,8 @@ export default function VideoPage() {
     ? postingPlan(v.format, queue.data, [...(published.data ?? []), ...(scheduled.data ?? [])], settings.data).find((s) => s.video?.id === v.id)
     : undefined;
   const publishAt = v.upload?.publishAt ?? (planned ? new Date(planned.at).toISOString() : null);
+  // numbered within its format, like the Queue page (not the global queuePosition)
+  const queueNo = v.status === "queued" && queue.data ? queueNumber(queue.data, v.id) : null;
   const menu: MenuItem[] = [
     ...(v.status === "queued" ? [
       v.pickedAt ? { label: "Remove my pick", icon: XCircle, disabled: act.isPending, onSelect: () => run("unpick") }
@@ -181,12 +184,12 @@ export default function VideoPage() {
               <Row k={v.status === "published" ? "Published" : "Publish at"}>
                 {publishAt ? (
                   <span className="block text-right leading-tight">
-                    <span className="block tabular-nums">{fmtDateTime(publishAt)} IST{!v.upload && v.queuePosition ? ` · queue #${v.queuePosition}` : ""}</span>
+                    <span className="block tabular-nums">{fmtDateTime(publishAt)} IST{!v.upload && queueNo ? ` · queue #${queueNo}` : ""}</span>
                     {!v.upload && (planned?.state === "due"
                       ? <span className="mt-1 inline-block rounded-md bg-warning-soft px-1.5 text-[11px] font-medium text-warning-text">Due now: this slot is open</span>
                       : <span className="block text-[11px] text-muted">{fmtRelative(publishAt)}, if the queue order holds</span>)}
                   </span>
-                ) : v.queuePosition ? `Queue #${v.queuePosition}` : "—"}
+                ) : queueNo ? `Queue #${queueNo}` : "—"}
               </Row>
               <Row k="Upload">{v.upload ? `${titleCase(v.upload.state)} · ${v.upload.attempts} attempt${v.upload.attempts === 1 ? "" : "s"}` : "—"}</Row>
               <Row k="YouTube">{v.upload?.youtubeId ? <a className="font-medium text-brand-text hover:underline" href={long ? `https://youtube.com/watch?v=${v.upload.youtubeId}` : `https://youtube.com/shorts/${v.upload.youtubeId}`} target="_blank" rel="noreferrer">Open ↗</a> : <span className="text-muted">No link yet</span>}</Row>
