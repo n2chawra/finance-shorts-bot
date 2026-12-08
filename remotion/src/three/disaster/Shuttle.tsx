@@ -404,6 +404,10 @@ export const GunRange: React.FC<{ f: number; breech?: number; puff?: number; lig
     <group>
       <mesh rotation-x={-Math.PI / 2} position={[2, 0, 0]} material={M.floor} receiveShadow><planeGeometry args={[60, 30]} /></mesh>
       <mesh position={[2, 6, -6]} material={M.wall} receiveShadow><boxGeometry args={[60, 12, 0.3]} /></mesh>
+      {/* a hazard band and cable trays along the wall */}
+      <mesh position={[2, 1.2, -5.8]} material={M.yellow}><boxGeometry args={[60, 0.5, 0.05]} /></mesh>
+      {Array.from({ length: 30 }, (_, i) => <mesh key={`hz${i}`} position={[-27 + i * 2, 1.2, -5.76]} rotation-z={0.6} material={M.tile}><boxGeometry args={[0.35, 0.7, 0.02]} /></mesh>)}
+      {[3.2, 4.0].map((y) => <mesh key={`ct${y}`} position={[2, y, -5.6]} material={M.steel}><boxGeometry args={[60, 0.12, 0.4]} /></mesh>)}
       {/* yellow floor lines */}
       {[-2.2, 2.2].map((z) => <mesh key={z} position={[2, 0.01, z]} rotation-x={-Math.PI / 2} material={M.yellow}><planeGeometry args={[26, 0.08]} /></mesh>)}
       {/* work lights on the wall */}
@@ -424,6 +428,12 @@ export const GunRange: React.FC<{ f: number; breech?: number; puff?: number; lig
       ))}
       <group position={[-14.6, GUN_RANGE.y, 0]}>
         <mesh material={M.metal} castShadow><boxGeometry args={[1.4, 1.1 * breech + 0.4, 1.1]} /></mesh>
+        {[-0.45, 0.45].map((y) => [-0.4, 0.4].map((z) => <mesh key={`b${y}${z}`} position={[0.72, y * breech, z]} rotation-z={Math.PI / 2} material={M.tile}><cylinderGeometry args={[0.07, 0.07, 0.08, 10]} /></mesh>))}
+        <group position={[0, 0.75 * breech + 0.25, 0.3]}>
+          <mesh rotation-x={Math.PI / 2} material={M.white}><cylinderGeometry args={[0.28, 0.28, 0.1, 24]} /></mesh>
+          <mesh position={[0, 0, 0.06]} rotation-z={-0.6 - 1.4 * puff} material={M.tile}><boxGeometry args={[0.03, 0.22, 0.02]} /></mesh>
+        </group>
+        <mesh position={[-0.9, 0.9, 0]} rotation-z={0.9} material={M.tile}><torusGeometry args={[0.6, 0.06, 8, 20, Math.PI]} /></mesh>
         <mesh position={[-1.6, -0.3, 0]} rotation-z={Math.PI / 2} material={M.yellow}><capsuleGeometry args={[0.55, 1.6, 6, 16]} /></mesh>
       </group>
       {puff > 0.01 && puff < 1.3 ? (
