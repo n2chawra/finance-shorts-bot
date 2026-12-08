@@ -1,0 +1,213 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-07T23:06:33.893981+00:00",
+    "finishedAt": "2026-12-07T23:06:33.893981+00:00",
+    "notes": [
+      "description opens with 'why would a', already used by v-20261207-21"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-07T23:06:39.144977+00:00",
+    "finishedAt": "2026-12-07T23:06:39.144977+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-07T23:07:44.389241+00:00",
+    "finishedAt": "2026-12-07T23:07:44.389241+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-07T23:07:45.527292+00:00",
+    "finishedAt": "2026-12-07T23:07:45.527292+00:00",
+    "notes": [
+      "hashtags mentions '73', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}…) or drop it"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-07T23:07:48.808140+00:00",
+    "finishedAt": "2026-12-07T23:07:48.808140+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-07T23:07:50.022749+00:00",
+    "finishedAt": "2026-12-07T23:07:50.022749+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-07T23:08:51.544269+00:00",
+    "finishedAt": "2026-12-07T23:08:51.544269+00:00",
+    "notes": [
+      "payoff beat: say is '{fact2} percent' but {fact2} renders as '95%', so the line reads 'more than 95% percent' and is spoken 'ninety five percent percent'. Drop the word 'percent' after {fact2}. Everything else checked out: 66 in and >95% confirmed on the Aerospace Global News page (30 Aug 2018). 9.5 in: the FlightGlobal URL returns 404, so it was confirmed by search: The Air Current page ('the landing gear has added 9.5 inches') and FlightGlobal's coverage (241 mm / 9.5 in). Lever, shrink link pulling the inner cylinder up, and the same wheel well match FlightGlobal and Boeing's semi-levered shrink gear patent. The verify items are met, and the script says nothing about certification. The disclaimer ends the description."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-07T23:09:28.548828+00:00",
+    "finishedAt": "2026-12-07T23:09:28.548828+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-07T23:09:37.458971+00:00",
+    "finishedAt": "2026-12-07T23:09:37.458971+00:00",
+    "notes": [
+      "Re-check after fix: payoff now 'more than 95% ... same as the MAX models before it' (spoken once as percent; matches Aerospace Global News 'identical to previous models'); hook 'tail could scrape the runway' states the risk. Facts confirmed earlier: 66 in and >95% on the Aerospace Global News page (30 Aug 2018); 9.5 in by search (The Air Current page + FlightGlobal 241 mm/9.5 in; cited FlightGlobal URL 404). Gear mechanism, verify items and disclaimer OK; no certification claim."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-07T23:15:46.133281+00:00",
+    "finishedAt": "2026-12-07T23:15:46.133281+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-07T23:17:08.650931+00:00",
+    "finishedAt": "2026-12-07T23:17:08.650931+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-07T23:18:25.126373+00:00",
+    "finishedAt": "2026-12-07T23:18:25.126373+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-07T23:19:38.427145+00:00",
+    "finishedAt": "2026-12-07T23:24:23.937876+00:00",
+    "notes": [
+      "fingerprint: 15819200fa41d688.497f30a7f113516b",
+      "2 of 11 stills are mostly empty background (at 40 s, 45 s): fill the frame (a set, the cast big, money as a thing)",
+      "the hook runs 4.6 s; keep it to 4 s or less"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-07T23:24:57.634067+00:00",
+    "finishedAt": "2026-12-07T23:24:57.634067+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-07T23:26:03.043288+00:00",
+    "finishedAt": "2026-12-07T23:30:00.883534+00:00",
+    "notes": [
+      "fingerprint: b2ec8c57a4fe8eba.f14cd8479f35d2c5",
+      "49 s, sky/datahall (preview only)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-07T23:31:18.885754+00:00",
+    "finishedAt": "2026-12-07T23:35:10.369709+00:00",
+    "notes": [
+      "fingerprint: b2ec8c57a4fe8eba.9f88e44ba1b24977",
+      "2 of 11 stills are mostly empty background (at 40 s, 49 s): fill the frame (a set, the cast big, money as a thing)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-07T23:35:20.348274+00:00",
+    "finishedAt": "2026-12-07T23:39:12.105859+00:00",
+    "notes": [
+      "fingerprint: b2ec8c57a4fe8eba.2cf51c0df6469a64",
+      "49 s, sky/datahall (preview only)"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-07T23:40:16.184284+00:00",
+    "finishedAt": "2026-12-07T23:40:16.184284+00:00",
+    "notes": [
+      "[script] 0:36-0:44 payoff beat (Payoff.tsx): the payoff figure, the story's most surprising fact, is said at 'more than 95%' (~0:38.7, event fig, frame 96) but the stamp only starts counting at the last word 'before' (start={before}, frame 244), so it is still mid-count at the motion sheet's 90% frame (reads '22% same design') and sits at 95% for well under a second before the cut to the loop. On a phone the payoff number is effectively never seen, and the line's event (the MAX Ten matching the earlier MAX's outline: the blueprint grid, ghost outline and amber extra section in params.moments) is not visible in any still, only a cyan glow on the body. Land FigLabel3D at the 'fig' event and hold it to the beat's end, and draw the shorter MAX's outline lining up with the body with the extra section lit.",
+      "[minor] 0:10, 0:15 the 'Data: Aerospace Global News · FlightGlobal · Aug 2018' chip sits over the ILLUSTRATION tag; the chip reads, the tag peeks out behind it",
+      "[minor] 0:00-0:03 hook: the tail scrape is shown by recolouring the tail orange rather than the tail dipping toward the tarmac; and the jet carries no Boeing mark (lesson 10)",
+      "[minor] 0:00, 0:45 large flat beige ground fills about half the frame in the runway shots; emptier than the reference v-20261201-21, still readable"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-07T23:40:34.952351+00:00",
+    "finishedAt": "2026-12-07T23:44:27.918146+00:00",
+    "notes": [
+      "fingerprint: b2ec8c57a4fe8eba.0e6cbfa0f93494ab",
+      "49 s, sky/datahall (preview only)"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-07T23:44:54.257474+00:00",
+    "finishedAt": "2026-12-07T23:44:54.257474+00:00",
+    "notes": [
+      "Round 2: payoff fixed. 95% lands on the spoken figure and holds on a stamp to the beat's end (motion 50% and 90%, still 0:40). The shorter MAX's cyan outline sits on the body and the extra section glows amber. The ILLUSTRATION tag sits clear of the source chip at 0:10/0:15. The rest is unchanged and directed.",
+      "[minor] 0:00-0:03 hook: the tail scrape is shown by recolouring the tail orange rather than the tail dipping toward the tarmac; and the jet carries no Boeing mark (lesson 10)",
+      "[minor] 0:00, 0:45 large flat beige ground fills about half the frame in the runway shots; emptier than the reference v-20261201-21, still readable",
+      "[minor] 0:40 the x-ray outline of the shorter MAX is faint at phone size; a brighter edge would make the 'same design' match read better",
+      "fingerprint: b2ec8c57a4fe8eba.0e6cbfa0f93494ab"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-07T23:45:04.932475+00:00",
+    "finishedAt": "2026-12-08T00:07:58.105705+00:00",
+    "notes": [
+      "49 s, sky/datahall, peak -1.0 dB, mean -16.5 dB"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-08T00:08:02.669983+00:00",
+    "finishedAt": "2026-12-08T00:08:02.669983+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
