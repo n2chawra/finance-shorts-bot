@@ -43,7 +43,7 @@ def test_examples_pass_the_script_check() -> None:
 
 def test_a_negative_figure_is_read_as_minus() -> None:
     from renderer.engine.voice import spoken
-    assert spoken("-$19,470", "USD") == "minus nineteen thousand four hundred seventy dollars"
+    assert spoken("-$19,470", "USD") == "about minus nineteen thousand dollars"
     assert spoken("-₹15.0 L") == "minus fifteen lakh rupees"
 
 

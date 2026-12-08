@@ -54,7 +54,8 @@ def spoken(display: str, currency: str = "INR", lang: str = "en-us") -> str:
     if re.fullmatch(r"(1[89]|20)\d\d", s):      # a year fact: "2018" → "twenty eighteen"
         return year_words(int(s))
     if s[:1] in "-−" and len(s) > 1:   # '-$19,470' (a value that fell) → 'minus nineteen thousand … dollars'
-        return "minus " + spoken(s[1:], currency)
+        rest = spoken(s[1:], currency)
+        return "about minus " + rest[6:] if rest.startswith("about ") else "minus " + rest
     # a distance, area, height or depth ('4,300 km', '150 ft'), or a time ('90 s', '5 min'; the dive channel, 2026-11-21)
     m = re.fullmatch(r"([\d.,]+)\s*(km²|km|m³/s|tonnes/s|t/s|m|ft|s|min|tonnes)", s)
     if m:
@@ -130,13 +131,48 @@ def number_words(n: int, indian: bool = True) -> str:
     raise AssertionError("unreachable")
 
 
+def _sig(v: float, n: int = 2) -> float:
+    """`v` rounded to `n` significant figures: 1.234 → 1.2, 48213 → 48000."""
+    from math import floor, log10
+    if v == 0:
+        return 0.0
+    return round(v, -int(floor(log10(abs(v)))) + n - 1)
+
+
+def short_words(n: int) -> str:
+    """A big whole number the way people say it (owner, 2026-12-08: "big numbers are said very big in words when they
+    could be said in short"). Under 1,000, or up to three significant digits under a million, it stays exact
+    ('12,500' → 'twelve thousand five hundred'); otherwise two significant figures with 'about'
+    ('5,614' → 'about five thousand six hundred', '1,234,567' → 'about one point two million', '8,000,000,000' →
+    'eight billion'). The screen keeps the exact figure; only the voice rounds it."""
+    if n < 0:
+        return "minus " + short_words(-n)
+    for size, name in ((1_000_000_000_000, "trillion"), (1_000_000_000, "billion"), (1_000_000, "million")):
+        if n >= size:
+            r = _sig(n / size)
+            about = "" if r * size == n else "about "
+            head = number_words(int(r), False) if float(r).is_integer() else \
+                number_words(int(r), False) + " point " + " ".join(_ONES[int(d)] for d in _trim(f"{r:.2f}").split(".")[1])
+            return f"{about}{head} {name}"
+    if n < 1_000 or len(str(n).rstrip("0")) <= 3:
+        return number_words(n, False)
+    return "about " + number_words(int(_sig(n)), False)
+
+
 def say_numbers(text: str, indian: bool = True) -> str:
-    """Write every number in `text` out in words: '99.9' → 'ninety nine point nine', '10,000' → 'ten thousand'."""
+    """Write every number in `text` out in words: '99.9' → 'ninety nine point nine', '10,000' → 'ten thousand'.
+    The international way says a big whole number short (`short_words`); the Indian way (lakh, crore) is unchanged."""
     def word(m: re.Match) -> str:
         whole, _, frac = m.group(0).replace(",", "").partition(".")
+        if not indian and not frac:
+            return short_words(int(whole))
         out = number_words(int(whole), indian)
         return out + (" point " + " ".join(_ONES[int(d)] for d in frac) if frac else "")
     return re.sub(r"\d[\d,]*(?:\.\d+)?", word, text)
+
+
+# "nearly {x}" with x said as "about 5,600" would say "nearly about": the line's own word wins
+_DOUBLE_ABOUT = re.compile(r"\b(about|around|nearly|almost|roughly|approximately|over|under|than|some)\s+about\b", re.I)
 
 
 def year_words(y: int) -> str:
@@ -172,7 +208,7 @@ def fill_lines(lines: dict[str, str], scenes: list[str], figures: dict[str, str]
         if re.search(r"[0-9०-९₹$£€]", re.sub(r"\{[a-z][a-z0-9_]*\}", "", raw)):   # names may hold digits
             raise ValueError(f"voice.{scene} contains a typed number; use a placeholder: {raw!r}")
         try:
-            out[scene] = raw.format_map(words)
+            out[scene] = _DOUBLE_ABOUT.sub(r"\1", raw.format_map(words))
         except (KeyError, ValueError, IndexError) as e:
             raise ValueError(f"voice.{scene} has a bad placeholder ({e}). Allowed: {', '.join(figures)}") from e
     return out

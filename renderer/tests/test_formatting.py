@@ -120,7 +120,7 @@ def test_geography_units_on_screen_and_spoken():
     assert fact_value(10689, "km2", "USD") == "10,689 km²"
     assert fact_value(58, "m", "USD") == "58 m"
     assert spoken("4,300 km", "USD") == "four thousand three hundred kilometres"
-    assert spoken("10,689 km²", "USD") == "ten thousand six hundred eighty nine square kilometres"
+    assert spoken("10,689 km²", "USD") == "about eleven thousand square kilometres"
     assert spoken("58 m", "USD") == "fifty eight metres"
 
 

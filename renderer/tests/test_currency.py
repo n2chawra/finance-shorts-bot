@@ -33,7 +33,7 @@ def test_facts_in_any_currency() -> None:
 def test_the_voice_reads_each_currency() -> None:
     assert voice.spoken("$1.2M", "USD") == "one point two million dollars"
     assert voice.spoken("£12,500", "GBP") == "twelve thousand five hundred pounds"
-    assert voice.spoken("2,500,000", "USD") == "two million five hundred thousand"
+    assert voice.spoken("2,500,000", "USD") == "two point five million"   # said short (owner, 2026-12-08)
     assert voice.spoken("₹12.4 L", "INR") == "twelve point four lakh rupees"
     with pytest.raises(ValueError, match="typed number"):
         voice.fill_lines({"x": "It costs $5."}, ["x"], {}, currency="USD")
@@ -73,3 +73,16 @@ def test_a_round_million_or_billion_is_shown_in_words() -> None:
     assert [usd.full(1_234_567), usd.full(999_999_999), usd.full(999_999), usd.full(-1e9)] == \
         ["$1,234,567", "$999,999,999", "$999,999", "-$1 billion"]
     assert Money("INR").full(1e7) == "₹1,00,00,000"
+
+
+def test_big_numbers_are_said_short() -> None:
+    # owner, 2026-12-08: "big numbers are said very big in words when could be said in short"
+    assert voice.spoken("5,614 km", "USD") == "about five thousand six hundred kilometres"
+    assert voice.spoken("1,234,567", "USD") == "about one point two million"
+    assert voice.spoken("8,000,000,000", "USD") == "eight billion"
+    assert voice.spoken("17,098,246 km²", "USD") == "about seventeen million square kilometres"
+    assert voice.spoken("12,500", "USD") == "twelve thousand five hundred"
+    assert voice.spoken("999", "USD") == "nine hundred ninety nine"
+    assert voice.spoken("2018", "USD") == "twenty eighteen"
+    assert voice.fill_lines({"a": "nearly {x} long"}, ["a"], {"x": "5,614 km"}, currency="USD") == \
+        {"a": "nearly five thousand six hundred kilometres long"}
