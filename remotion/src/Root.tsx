@@ -16,6 +16,7 @@ import { IndiaAvatar, IndiaBanner } from "./sheets/IndiaBrand";
 import { FlagSheet } from "./sheets/FlagSheet";
 import { NatureSheet } from "./sheets/NatureSheet";
 import { WaterSheet } from "./sheets/WaterSheet";
+import { MechanismSheet } from "./sheets/MechanismSheet";
 import { PhysicsSheet } from "./sheets/PhysicsSheet";
 import { ChoroplethSheet } from "./sheets/ChoroplethSheet";
 import { ClaimsSheet } from "./sheets/ClaimsSheet";
@@ -30,6 +31,7 @@ import { TECH3D_DEMO, Tech3DDemo } from "./three/demo/Tech3DDemo";
 import { TECH3D_DEMO2, Tech3DDemo2 } from "./three/demo/Tech3DDemo2";
 import { DISASTER3D_DEMO, Disaster3DDemo } from "./three/demo/Disaster3DDemo";
 import { OPERATION3D_DEMO, Operation3DDemo } from "./three/demo/Operation3DDemo";
+import { STUDIED3D_DEMO, Studied3DDemo } from "./three/demo/Studied3DDemo";
 import { FACE3D_DEMO, Face3DDemo } from "./three/demo/Face3DDemo";
 import { calculateLongThumb3DMetadata, LONG_THUMB3D, LongThumb3D } from "./compositions/LongThumb3D";
 import { Thumb3DDemos } from "./three/demo/Thumb3DDemos";
@@ -68,6 +70,7 @@ export const Root: React.FC = () => (
     <Composition id="FlagSheet" component={FlagSheet} durationInFrames={60} fps={30} width={1080} height={1920} />
     <Composition id="NatureSheet" component={NatureSheet} durationInFrames={120} fps={30} width={1080} height={1920} />
     <Composition id="WaterSheet" component={WaterSheet} durationInFrames={120} fps={30} width={1080} height={1920} />
+    <Composition id="MechanismSheet" component={MechanismSheet} durationInFrames={90} fps={30} width={1080} height={1920} />
     <Composition id="PhysicsSheet" component={PhysicsSheet} durationInFrames={450} fps={30} width={1080} height={1920} />
     <Composition id="ChoroplethSheet" component={ChoroplethSheet} durationInFrames={420} fps={30} width={1080} height={1920} />
     <Composition id="ClaimsSheet" component={ClaimsSheet} durationInFrames={270} fps={30} width={1080} height={1920} />
@@ -104,6 +107,7 @@ export const Root: React.FC = () => (
     <Composition id="BicycleInvention" component={BicycleInvention} {...BICYCLE_INVENTION} />
     <Composition id="Disaster3DDemo" component={Disaster3DDemo} {...DISASTER3D_DEMO} />
     <Composition id="Operation3DDemo" component={Operation3DDemo} {...OPERATION3D_DEMO} />
+    <Composition id="Studied3DDemo" component={Studied3DDemo} {...STUDIED3D_DEMO} />
     <Composition id="Face3DDemo" component={Face3DDemo} {...FACE3D_DEMO} />
     <Thumb3DDemos />
     {/* the owner's own explainer: how the channel's motion graphics are made with Claude + Remotion */}
