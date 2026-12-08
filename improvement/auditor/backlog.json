@@ -1251,20 +1251,19 @@
       "id": "gen-013",
       "kind": "bug",
       "title": "Saturation skipped the demand part when our median views were 0",
-      "detail": "generator/saturation.py parts() tested `ours` for truth, so a channel whose median Short had 0 views at 48 h got no demand part and a full (not halved) burst penalty, as if its views were unknown. Now `ours is not None`. Test: test_our_median_of_zero_still_weighs_demand.",
+      "detail": "generator/saturation.py parts() tests `ours` for truth, so a channel whose median Short has 0 views at 48 h gets no demand part and a full (not halved) burst penalty, as if its views were unknown. Fix: `ours is not None`, with a test. The guard protects generator/saturation.py and its test, so the auditor can't ship it; low (a median of 0 views is unlikely outside a brand-new channel).",
       "files": [
         "generator/saturation.py"
       ],
       "severity": "low",
       "found": "2026-12-09",
-      "status": "fixed",
-      "fixed": "2026-12-09"
+      "status": "open"
     },
     {
       "id": "wrk-016",
       "kind": "bug",
       "title": "set-settings can't clear a channel's own setting",
-      "detail": "workers/set-settings.ts applyChannelPatch merges the patch over Channel.settings and validates it against the platform schema, so {\"backlogCap\": null} (to fall back to the platform value) fails validation; the only way back is to set the platform value explicitly. Low: the Channels page can still do it. Fix: drop keys whose patch value is null before validating, with a test.",
+      "detail": "workers/set-settings.ts applyChannelPatch merges the patch over Channel.settings and validates it against the platform schema, so patching a channel key to null (to fall back to the platform value) fails validation; the only way back is to set the platform value explicitly. Low: the Channels page can still do it. Fix: drop keys whose patch value is null before validating, with a test.",
       "files": [
         "workers/set-settings.ts"
       ],
