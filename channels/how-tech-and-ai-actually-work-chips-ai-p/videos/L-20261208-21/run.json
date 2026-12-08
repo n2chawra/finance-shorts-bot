@@ -1,0 +1,173 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-08T03:24:10.491693+00:00",
+    "finishedAt": "2026-12-08T03:24:10.491693+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-08T03:29:53.488928+00:00",
+    "finishedAt": "2026-12-08T03:29:53.488928+00:00",
+    "notes": [
+      "beat 'r_rack'.params.things[0] contains a typed number; use a placeholder: 'NVL72 rack'",
+      "note: beat 'n_turn' opens like a line in one of the last scripts ('and here is'): new words"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-08T03:30:32.441585+00:00",
+    "finishedAt": "2026-12-08T03:30:32.441585+00:00",
+    "notes": [
+      "beat 'k_lane'.params.moments[3].do contains a typed number; use a placeholder: 'fig2'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-08T03:30:52.701818+00:00",
+    "finishedAt": "2026-12-08T03:30:52.701818+00:00",
+    "notes": [
+      "description mentions '200', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}, {fact6}…) or drop it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-08T03:30:58.347217+00:00",
+    "finishedAt": "2026-12-08T03:30:58.347217+00:00",
+    "notes": [
+      "description mentions '200', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}, {fact6}…) or drop it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-08T03:31:07.286798+00:00",
+    "finishedAt": "2026-12-08T03:31:07.286798+00:00",
+    "notes": [
+      "10 figures computed from inputs; 10 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-08T03:31:10.745998+00:00",
+    "finishedAt": "2026-12-08T03:31:10.745998+00:00",
+    "notes": [
+      "10 figures computed from inputs; 10 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-08T04:01:49.879545+00:00",
+    "finishedAt": "2026-12-08T04:01:49.879545+00:00",
+    "notes": [
+      "m_more: 'NVIDIA says its newest NVLink can join up to 576 GPUs' is out of date: NVIDIA's NVLink page (nvidia.com/en-us/data-center/nvlink/) now lists sixth-generation NVLink (Rubin, 3,600 GB/s per GPU, shipping 2026); 576 is the fifth-generation (Blackwell) figure. Say: 'NVIDIA says Blackwell's NVLink can join up to {fact6} GPUs together into one connected group.'",
+      "hook: 'It's worked out on an NVIDIA chip carrying {fact1} switches' states as certain that every chatbot runs on a Blackwell GPU (many run on TPUs, Trainium, older or newer NVIDIA GPUs). Say: 'Type a question into an AI chatbot, and the answer isn't worked out in your phone. It's worked out in a data centre, often on a chip like this one: an NVIDIA GPU carrying {fact1} switches.'",
+      "plan.json description first line: 'Your question is answered in about a second, on a chip ... that is really two chips pretending to be one' has an unsourced timing and the same overgeneralisation. Say: 'Ask an AI chatbot a question and the answer is often worked out in a data centre, on a chip that is really two chips pretending to be one.'",
+      "l_scan/l_window: 'shrinks it through its lenses' / 'fixed by the machine's lenses' is wrong for the EUV layers of TSMC 4NP (EUV scanners use mirrors and reflective masks); expert viewers will catch it. Say in l_scan: 'Because of how chips are printed. A machine shines light onto a pattern called a mask, shrinks the image with its optics, and prints it onto a silicon wafer.' and in l_window: 'And that patch has a maximum size, fixed by the machine's optics. Chipmakers call it the reticle limit.'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-08T04:03:59.281706+00:00",
+    "finishedAt": "2026-12-08T04:03:59.281706+00:00",
+    "notes": [
+      "10 figures computed from inputs; 10 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-08T04:04:19.449225+00:00",
+    "finishedAt": "2026-12-08T04:04:19.449225+00:00",
+    "notes": [
+      "Re-review: all 7 facts confirmed on NVIDIA Blackwell, GB200 NVL72 and NVLink pages; m_more now Blackwell's NVLink (576), hook/description hedged ('often'), l_scan/l_window say optics (EUV-safe), k_lane says GPU; verify list met, disclaimer ends description."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-08T04:00:30.400247+00:00",
+    "finishedAt": "2026-12-08T04:25:37.562050+00:00",
+    "notes": [
+      "thumbnail is 1920x1080; a long video's must be 1280x720"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-08T04:37:34.331914+00:00",
+    "finishedAt": "2026-12-08T05:00:58.116436+00:00",
+    "notes": [
+      "fingerprint: 7fc4d91975b6a9f1.8c49b2fc95f93d09",
+      "2.2 s with nothing new on screen in beat 'm_more' (at most 1.8 s): add an action on the phrase being said there",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: 35 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: Rack draws 63 s in a row (at most 60 s): cut to another component, place or device",
+      "note: the promise starts at 30.8 s; by 30 s, or viewers leave before they know why to stay"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-08T05:03:31.794703+00:00",
+    "finishedAt": "2026-12-08T05:23:55.209811+00:00",
+    "notes": [
+      "fingerprint: 17e913621435b958.1412ab60ce250ea1",
+      "2.0 s with nothing new on screen in beat 'recap' (at most 1.8 s): add an action on the phrase being said there",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: 35 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: Rack draws 63 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-08T05:25:45.292274+00:00",
+    "finishedAt": "2026-12-08T05:25:45.292274+00:00",
+    "notes": [
+      "[script] hook 0:08-0:13: the '208B transistors' plate is drawn on top of the 'NVIDIA' sign and under the 'Data: NVIDIA ...' source line, so the hook's key figure collides with two other texts (also at 0:05 the source line runs over the phone's 'AI chat' header). Move the count plate off the sign (e.g. onto the stand's front face or below the chip) and keep the source line clear of both.",
+      "[script] s_switch 4:15-4:25: after 'A transistor is a switch' the camera parks against the gate block; the 50% and 90% frames are one flat yellow slab filling the frame, with no channel, no current dots and no on/off. The line explains gate voltage -> current flows -> current stops and none of it is visible (owner's 'AI slop' note: show it happening). Hold a medium/close shot where gate, channel, source and drain are all in frame and labelled; gate glows on 'voltage', dots run source->drain on 'flows', gate dims and dots stop on 'stops'.",
+      "[minor] back 7:30-7:41: the line retraces rack, switches, seam and calculators but the picture is only the phone and a dot; a fast reverse fly-through of those places would match it.",
+      "[minor] Rack component 5:44-6:47 (63 s) and four medium opens from the hook; recap has 2 s with nothing new; vary shot size and cut to a tray/switch close-up.",
+      "[minor] m_more 6:57-7:05: 'FURTHER OUT' sign reads like a chapter headline card; let the sign carry just the 576 GPUs count.",
+      "[minor] 3D signs cut by the frame edge: 'LIMIT' 2:30, 'SWITCHES' 4:05, 'NVLINK' 5:50; readable, but frame them fully when they are the subject.",
+      "[minor] s_mem 5:11-5:18: beads from the memory stacks into the die are hard to see in the stills; make the stream brighter/larger."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-08T05:28:12.830444+00:00",
+    "finishedAt": "2026-12-08T05:52:22.965168+00:00",
+    "notes": [
+      "fingerprint: 801d28e2b3278d28.9ad0295047f7b7ff",
+      "2.0 s with nothing new on screen in beat 'm_more' (at most 1.8 s): add an action on the phrase being said there",
+      "note: four shots in a row open medium (from 'r_rack'): vary the shot size",
+      "note: 35 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: Rack draws 63 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-08T05:54:12.547227+00:00",
+    "finishedAt": "2026-12-08T06:17:48.574289+00:00",
+    "notes": [
+      "fingerprint: 750a451d2fbe3f72.9ad0295047f7b7ff",
+      "2.0 s with nothing new on screen in beat 'n_lane' (at most 1.8 s): add an action on the phrase being said there",
+      "note: four shots in a row open medium (from 'r_rack'): vary the shot size",
+      "note: 35 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: Rack draws 63 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  }
+]
