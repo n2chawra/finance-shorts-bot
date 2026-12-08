@@ -1,11 +1,18 @@
 {
   "notifications": [
     {
-      "key": "long-L-20261206-41-test-compare",
+      "key": "long-L-20261208-41-related-video",
       "severity": "info",
-      "title": "West Fertilizer long video: optional thumbnail pick",
-      "detail": "L-20261206-41 'The West Fertilizer Explosion, Rebuilt in 3D: A Town Too Close' (9:39) goes up with thumbnail C (WEST, TEXAS over the burning shed at dusk, scored 8/10). A ('Nobody feared it', 5) and B ('One pile', 6) are in its video folder. QA thought A reads best at phone size.",
-      "fix": "1. Optional: pick a different thumbnail on the dashboard (video page, Pick the thumbnail) before it publishes. 2. Optional, after publishing: YouTube Studio, the video, Test & Compare with thumbnail.png, thumbnail-b.png and thumbnail-c.png from channels/disasters-and-engineering-failures-expla/videos/L-20261206-41/. 3. The branch claude/disaster-studio-07ol15 holds this run's work-in-progress backups only; it is safe to delete."
+      "title": "Schoharie long video: link it from its Short",
+      "detail": "L-20261208-41 'The Schoharie Creek Bridge Collapse, Rebuilt in 3D: Nothing Hit It' (8:57) expands the Short 'The Schoharie Creek Bridge Was Standing on Nothing' (v-20261130-42, youtube.com/shorts/Q2meMZOjnHc). The API can't set a Short's related video.",
+      "fix": "1. After the long video is on YouTube, open YouTube Studio, the Short 'The Schoharie Creek Bridge Was Standing on Nothing'. 2. Related video: pick 'The Schoharie Creek Bridge Collapse, Rebuilt in 3D: Nothing Hit It'. 3. Save."
+    },
+    {
+      "key": "long-L-20261208-41-test-compare",
+      "severity": "info",
+      "title": "Schoharie long video: optional thumbnail pick",
+      "detail": "It goes up with thumbnail C (SCHOHARIE over the two spans folding into the flood, 8/10). A ('Cars still crossing', 6) and B ('Standing on nothing', 5) are in its video folder.",
+      "fix": "1. Optional: pick another thumbnail on the dashboard (video page, Pick the thumbnail) before it publishes. 2. Optional, after publishing: YouTube Studio, Test & Compare with thumbnail.png, thumbnail-b.png and thumbnail-c.png from channels/disasters-and-engineering-failures-expla/videos/L-20261208-41/. 3. The branch claude/disaster-studio-ozwxcs holds this run's work-in-progress backups only; it is safe to delete."
     }
   ]
 }
