@@ -1,0 +1,1193 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 61407,
+ "story": "what_if_world",
+ "shape": "the-trapped-neighbour",
+ "currency": "USD",
+ "style": {
+  "palette": "ember",
+  "genre": "atlas",
+  "key": "A",
+  "bpm": 88,
+  "look": {
+   "stage": "field",
+   "header": "chalk",
+   "holder": "phone",
+   "entrance": "stamp"
+  }
+ },
+ "arms": {
+  "length": "60-80",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "Giant map or trapped neighbour: which surprised you more? Comment",
+ "feed_id": "2026-12-06-russia-china-one-country",
+ "facts": [
+  {
+   "label": "Russia total area, square km",
+   "value": 17098242,
+   "unit": "km2",
+   "as_of": "2023-01-01",
+   "source": "CIA World Factbook",
+   "url": "https://www.cia.gov/the-world-factbook/about/archives/2023/countries/russia",
+   "fixed": true
+  },
+  {
+   "label": "China's land area, about, square km (as published, rounded)",
+   "value": 9600000,
+   "unit": "km2",
+   "as_of": "2024-01-01",
+   "source": "Hong Kong Education Bureau",
+   "url": "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/pshe/national-geography/national-geography-resource-portal/Info_Sheet_10-territory-eng.pdf",
+   "fixed": true
+  },
+  {
+   "label": "China's population at the end of 2025, million",
+   "value": 1404.89,
+   "unit": "count_million",
+   "as_of": "2025-12-31",
+   "source": "National Bureau of Statistics of China",
+   "url": "https://www.stats.gov.cn/english/PressRelease/202602/t20260228_1962661.html",
+   "latest": true,
+   "checked": "2026-12-06"
+  },
+  {
+   "label": "Canada's total area, land and freshwater, square km",
+   "value": 9984670,
+   "unit": "km2",
+   "as_of": "2012-01-01",
+   "source": "Statistics Canada",
+   "url": "https://www150.statcan.gc.ca/n1/pub/11-402-x/2012000/chap/geo/geo-eng.htm",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "ru",
+   "kind": "share",
+   "total": 17098242,
+   "parts": 1,
+   "facts": {
+    "total": 1
+   }
+  },
+  {
+   "name": "ca",
+   "kind": "share",
+   "total": 9984670,
+   "parts": 1,
+   "facts": {
+    "total": 4
+   }
+  },
+  {
+   "name": "rc",
+   "kind": "compare",
+   "a": "ru.total",
+   "b": "ca.total"
+  }
+ ],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "mongolia",
+  "sec": 4.0,
+  "words": "*Trapped* inside",
+  "figure": "{rc_ratio}",
+  "tag": "Russia vs Canada",
+  "angle": "claim",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "YpETW9YvDYM",
+    "views": 1800000,
+    "what": "the plan's demand Short: Russia and China merged on the map in one colour"
+   }
+  ],
+  "pattern": "one merged country in one colour across Asia; ours shows Mongolia sealed inside it"
+ },
+ "narrator": "bm_lewis",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Merge Russia and China: which country gets trapped inside?",
+   "events": {
+    "merge": {
+     "word": "Merge"
+    },
+    "russia": {
+     "word": "Russia"
+    },
+    "china": {
+     "word": "China"
+    },
+    "country": {
+     "word": "country"
+    },
+    "trapped": {
+     "word": "trapped"
+    },
+    "inside": {
+     "word": "inside"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "on the map: northern Asia, Russia and China in their flags sliding toward each other along their border",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "trapped",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "merge",
+      "what": "the two countries lift and slide toward each other"
+     },
+     {
+      "at": "russia",
+      "what": "Russia's border traces with its flag"
+     },
+     {
+      "at": "china",
+      "what": "China's border traces with its flag"
+     },
+     {
+      "at": "country",
+      "what": "their shared border glows"
+     },
+     {
+      "at": "trapped",
+      "what": "the camera pushes in on the middle of the border"
+     },
+     {
+      "at": "inside",
+      "what": "a question mark pops over the land between them and a small family of people standing there looks up"
+     }
+    ],
+    "things": [
+     "russia with flag",
+     "china with flag",
+     "shared border",
+     "question mark",
+     "a small family of herders on the land between them, looking up"
+    ],
+    "studied": "textured-country-fill",
+    "moment": "none: the hook only asks; the two countries merging is drawn in the next beat, where the eraser rubs out their border"
+   }
+  },
+  {
+   "id": "erase",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "The long border where Russia meets China is rubbed right off the map.",
+   "events": {
+    "long": {
+     "word": "long"
+    },
+    "border": {
+     "word": "border"
+    },
+    "rubbed": {
+     "word": "rubbed"
+    },
+    "right": {
+     "word": "right"
+    },
+    "map": {
+     "word": "map"
+    },
+    "meets": {
+     "word": "meets"
+    },
+    "the": {
+     "word": "The"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Erase",
+    "place": "on the map: the Russia-China border from Kazakhstan to the Sea of Japan, a giant eraser rubbing it out",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "map",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "the",
+      "what": "a giant eraser drops onto the west end of the border"
+     },
+     {
+      "at": "long",
+      "what": "the border glows along its whole length"
+     },
+     {
+      "at": "meets",
+      "what": "the eraser lands on the border"
+     },
+     {
+      "at": "border",
+      "what": "the eraser starts sweeping east"
+     },
+     {
+      "at": "rubbed",
+      "what": "the line vanishes behind it with eraser crumbs"
+     },
+     {
+      "at": "right",
+      "what": "the two colours run together where the line was"
+     },
+     {
+      "at": "map",
+      "what": "the camera pulls back on one country"
+     }
+    ],
+    "things": [
+     "eraser",
+     "shared border",
+     "crumbs",
+     "russia",
+     "china"
+    ]
+   }
+  },
+  {
+   "id": "size",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Russia alone is already {rc_ratio} the size of Canada, and Canada is huge.",
+   "events": {
+    "russia": {
+     "word": "Russia"
+    },
+    "alone": {
+     "word": "alone"
+    },
+    "already": {
+     "word": "already"
+    },
+    "size": {
+     "word": "size"
+    },
+    "canada": {
+     "word": "Canada"
+    },
+    "huge": {
+     "word": "huge"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Size",
+    "place": "on the map: Russia with Canada's outline lifted and laid over it at true scale",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "canada",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "russia",
+      "what": "Russia's part glows"
+     },
+     {
+      "at": "alone",
+      "what": "China dims back"
+     },
+     {
+      "at": "already",
+      "what": "the size sign drops onto Russia"
+     },
+     {
+      "at": "size",
+      "what": "the figure on the sign punches"
+     },
+     {
+      "at": "canada",
+      "what": "Canada's flag-filled outline drops onto Russia at true scale with a dust ring"
+     },
+     {
+      "at": "huge",
+      "what": "Canada's home outline glows across the ocean"
+     }
+    ],
+    "things": [
+     "russia",
+     "canada outline",
+     "size sign"
+    ],
+    "fig": {
+     "ratio": "{rc_ratio}"
+    },
+    "studied": "geographic-comparison-overlay"
+   }
+  },
+  {
+   "id": "china",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Then China adds about {fact2}, almost a whole extra Canada, from the Himalayas to the coast.",
+   "events": {
+    "then": {
+     "word": "Then"
+    },
+    "china": {
+     "word": "China"
+    },
+    "adds": {
+     "word": "adds"
+    },
+    "almost": {
+     "word": "almost"
+    },
+    "whole": {
+     "word": "whole"
+    },
+    "extra": {
+     "word": "extra"
+    },
+    "canada": {
+     "word": "Canada"
+    },
+    "about": {
+     "word": "about"
+    },
+    "himalayas": {
+     "word": "Himalayas"
+    },
+    "coast": {
+     "word": "coast"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "China",
+    "place": "on the map: China with Canada's outline lifted over it, nearly the same size",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "sec": 2.1,
+      "size": "medium"
+     },
+     {
+      "sec": 3.0,
+      "size": "medium"
+     },
+     {
+      "at": "whole",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "then",
+      "what": "the camera slides south to China"
+     },
+     {
+      "at": "china",
+      "what": "China glows in its flag"
+     },
+     {
+      "at": "adds",
+      "what": "China lifts a little"
+     },
+     {
+      "at": "about",
+      "what": "the area sign drops onto China and counts up"
+     },
+     {
+      "at": "almost",
+      "what": "Canada's outline slides over China"
+     },
+     {
+      "at": "whole",
+      "what": "it settles, covering China almost edge to edge"
+     },
+     {
+      "at": "extra",
+      "what": "the outline pulses"
+     },
+     {
+      "at": "canada",
+      "what": "CANADA writes on the outline"
+     },
+     {
+      "at": "himalayas",
+      "what": "snowy peaks rise along China's south-west"
+     },
+     {
+      "at": "coast",
+      "what": "China's east coast flashes"
+     }
+    ],
+    "things": [
+     "china",
+     "canada outline",
+     "area sign"
+    ],
+    "fig": {
+     "area": "{fact2}"
+    }
+   }
+  },
+  {
+   "id": "reach",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "How far would it reach? All the way from the Baltic Sea to the South China Sea.",
+   "events": {
+    "far": {
+     "word": "far"
+    },
+    "reach": {
+     "word": "reach"
+    },
+    "way": {
+     "word": "way"
+    },
+    "baltic": {
+     "word": "Baltic"
+    },
+    "south": {
+     "word": "South"
+    },
+    "sea2": {
+     "word": "Sea",
+     "nth": 2
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Reach",
+    "place": "on the map: the merged country from Kaliningrad on the Baltic to Hainan on the South China Sea, a route line running across it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "baltic",
+      "size": "medium"
+     },
+     {
+      "at": "south",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "far",
+      "what": "the two flags blend into one colour"
+     },
+     {
+      "at": "reach",
+      "what": "ONE COUNTRY writes across it and a route line starts at the Baltic"
+     },
+     {
+      "at": "way",
+      "what": "the line races east"
+     },
+     {
+      "at": "baltic",
+      "what": "BALTIC SEA writes beside the start"
+     },
+     {
+      "at": "south",
+      "what": "the line runs across Asia to the south coast"
+     },
+     {
+      "at": "sea2",
+      "what": "SOUTH CHINA SEA writes at its end"
+     }
+    ],
+    "things": [
+     "merged country",
+     "route line",
+     "baltic sea",
+     "south china sea"
+    ]
+   }
+  },
+  {
+   "id": "climate",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "From Arctic ice in the north to tropical beaches on Hainan Island in the far south.",
+   "events": {
+    "arctic": {
+     "word": "Arctic"
+    },
+    "ice": {
+     "word": "ice"
+    },
+    "north": {
+     "word": "north"
+    },
+    "tropical": {
+     "word": "tropical"
+    },
+    "beaches": {
+     "word": "beaches"
+    },
+    "hainan": {
+     "word": "Hainan"
+    },
+    "south": {
+     "word": "south"
+    },
+    "far": {
+     "word": "far"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Climate",
+    "place": "on the map: the merged country's Arctic coast with ice floes, then its far south with palm trees on Hainan",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "tropical",
+      "size": "medium"
+     },
+     {
+      "at": "hainan",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "arctic",
+      "what": "ice floes drift along the Arctic coast"
+     },
+     {
+      "at": "ice",
+      "what": "a polar bear steps onto the ice"
+     },
+     {
+      "at": "north",
+      "what": "ARCTIC writes on the sea"
+     },
+     {
+      "at": "tropical",
+      "what": "the camera sweeps south"
+     },
+     {
+      "at": "beaches",
+      "what": "palm trees spring up on Hainan"
+     },
+     {
+      "at": "hainan",
+      "what": "HAINAN writes beside the island"
+     },
+     {
+      "at": "south",
+      "what": "the sun glows over it"
+     },
+     {
+      "at": "far",
+      "what": "the camera settles over Hainan"
+     }
+    ],
+    "things": [
+     "ice floes",
+     "polar bear",
+     "palm trees",
+     "hainan",
+     "labels"
+    ]
+   }
+  },
+  {
+   "id": "ring",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Its neighbours would line its whole west and south, from Norway in the north-west to Vietnam in the south.",
+   "events": {
+    "neighbours": {
+     "word": "neighbours"
+    },
+    "line": {
+     "word": "line"
+    },
+    "whole": {
+     "word": "whole"
+    },
+    "norway": {
+     "word": "Norway"
+    },
+    "vietnam": {
+     "word": "Vietnam"
+    },
+    "south2": {
+     "word": "south",
+     "nth": 2
+    },
+    "west": {
+     "word": "west"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Ring",
+    "place": "on the map: the merged country with its land neighbours lighting up along its west and south edge as an open arc, from Norway to Vietnam, the Arctic and Pacific coasts empty",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "norway",
+      "size": "medium"
+     },
+     {
+      "at": "vietnam",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "neighbours",
+      "what": "neighbours start lighting along the edge"
+     },
+     {
+      "at": "line",
+      "what": "the lit arc runs down the west side"
+     },
+     {
+      "at": "whole",
+      "what": "the arc runs on along the south"
+     },
+     {
+      "at": "west",
+      "what": "the west side pulses"
+     },
+     {
+      "at": "norway",
+      "what": "Norway traces with its flag"
+     },
+     {
+      "at": "vietnam",
+      "what": "Vietnam traces with its flag"
+     },
+     {
+      "at": "south2",
+      "what": "the open arc pulses, the Arctic and Pacific coasts left open"
+     }
+    ],
+    "things": [
+     "merged country",
+     "neighbour arc",
+     "norway",
+     "vietnam"
+    ]
+   }
+  },
+  {
+   "id": "kazakh",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "So which neighbour gets boxed in? Not Kazakhstan: it still has a border with Uzbekistan, so it can get out.",
+   "events": {
+    "which": {
+     "word": "which"
+    },
+    "neighbour": {
+     "word": "neighbour"
+    },
+    "kazakhstan": {
+     "word": "Kazakhstan"
+    },
+    "still": {
+     "word": "still"
+    },
+    "border": {
+     "word": "border"
+    },
+    "uzbekistan": {
+     "word": "Uzbekistan"
+    },
+    "out": {
+     "word": "out"
+    },
+    "boxed": {
+     "word": "boxed"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Kazakh",
+    "place": "on the map: the merged country's west, Kazakhstan beside it with its southern border to Uzbekistan",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "kazakhstan",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "which",
+      "what": "the merged country's neighbours light up one by one"
+     },
+     {
+      "at": "neighbour",
+      "what": "question marks pop over them"
+     },
+     {
+      "at": "boxed",
+      "what": "the merged country pulses"
+     },
+     {
+      "at": "kazakhstan",
+      "what": "Kazakhstan traces with its flag"
+     },
+     {
+      "at": "still",
+      "what": "its southern border glows"
+     },
+     {
+      "at": "border",
+      "what": "a gap opens in it"
+     },
+     {
+      "at": "uzbekistan",
+      "what": "Uzbekistan traces with its flag"
+     },
+     {
+      "at": "out",
+      "what": "an arrow runs out through the gap"
+     }
+    ],
+    "things": [
+     "merged country",
+     "kazakhstan",
+     "uzbekistan",
+     "escape arrow"
+    ]
+   }
+  },
+  {
+   "id": "korea",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "North Korea escapes too, through its short border with South Korea.",
+   "events": {
+    "north": {
+     "word": "North"
+    },
+    "korea": {
+     "word": "Korea"
+    },
+    "escapes": {
+     "word": "escapes"
+    },
+    "too": {
+     "word": "too"
+    },
+    "border": {
+     "word": "border"
+    },
+    "korea2": {
+     "word": "Korea",
+     "nth": 2
+    },
+    "south": {
+     "word": "South"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Korea",
+    "place": "on the map: the Korean peninsula below the merged country, an arrow running south across the border",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "south",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "north",
+      "what": "the camera slides east to Korea"
+     },
+     {
+      "at": "korea",
+      "what": "North Korea traces"
+     },
+     {
+      "at": "escapes",
+      "what": "an arrow runs south out of it"
+     },
+     {
+      "at": "too",
+      "what": "a tick stamps on it"
+     },
+     {
+      "at": "border",
+      "what": "its southern border glows"
+     },
+     {
+      "at": "south",
+      "what": "South Korea lights"
+     },
+     {
+      "at": "korea2",
+      "what": "SOUTH KOREA writes on it"
+     }
+    ],
+    "things": [
+     "north korea",
+     "south korea",
+     "escape arrow",
+     "tick"
+    ]
+   }
+  },
+  {
+   "id": "mongolia",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "But Mongolia touches only Russia and China, nothing else, so it would be sealed inside one country on every side.",
+   "events": {
+    "but": {
+     "word": "But"
+    },
+    "mongolia": {
+     "word": "Mongolia"
+    },
+    "touches": {
+     "word": "touches"
+    },
+    "only": {
+     "word": "only"
+    },
+    "sealed": {
+     "word": "sealed"
+    },
+    "inside": {
+     "word": "inside"
+    },
+    "every": {
+     "word": "every"
+    },
+    "side": {
+     "word": "side"
+    },
+    "nothing": {
+     "word": "nothing"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Mongolia",
+    "place": "on the map: Mongolia in its flag between the two, the merged country's colour closing round it, its border sealing",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "sealed",
+      "size": "close"
+     },
+     {
+      "at": "side",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "but",
+      "what": "the camera swings to Mongolia"
+     },
+     {
+      "at": "mongolia",
+      "what": "Mongolia traces with its flag"
+     },
+     {
+      "at": "touches",
+      "what": "its northern border to Russia glows"
+     },
+     {
+      "at": "only",
+      "what": "its southern border to China glows"
+     },
+     {
+      "at": "sealed",
+      "what": "the merged colour closes round it and a padlock stamps on its border"
+     },
+     {
+      "at": "inside",
+      "what": "Mongolia shrinks a little inside the ring"
+     },
+     {
+      "at": "every",
+      "what": "arrows try every side and bounce back"
+     },
+     {
+      "at": "side",
+      "what": "the ring pulses"
+     },
+     {
+      "at": "nothing",
+      "what": "Mongolia's other edges flash empty"
+     }
+    ],
+    "things": [
+     "mongolia with flag",
+     "merged ring",
+     "padlock",
+     "bouncing arrows"
+    ]
+   }
+  },
+  {
+   "id": "speck",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Today only Lesotho, San Marino and the Vatican sit wrapped inside one other country. Mongolia, far bigger, would dwarf them all.",
+   "events": {
+    "today": {
+     "word": "Today"
+    },
+    "lesotho": {
+     "word": "Lesotho"
+    },
+    "san": {
+     "word": "San"
+    },
+    "vatican": {
+     "word": "Vatican"
+    },
+    "wrapped": {
+     "word": "wrapped"
+    },
+    "mongolia": {
+     "word": "Mongolia"
+    },
+    "dwarf": {
+     "word": "dwarf"
+    },
+    "all": {
+     "word": "all"
+    },
+    "bigger": {
+     "word": "bigger"
+    },
+    "inside": {
+     "word": "inside"
+    },
+    "other": {
+     "word": "other"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Speck",
+    "place": "on the map: Mongolia with Lesotho's outline lifted and dropped onto it at true scale, a speck, and two tiny pins for San Marino and the Vatican",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "wrapped",
+      "size": "medium"
+     },
+     {
+      "at": "dwarf",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "today",
+      "what": "Mongolia stays lit inside the ring"
+     },
+     {
+      "at": "lesotho",
+      "what": "Lesotho's outline drops onto Mongolia at true scale"
+     },
+     {
+      "at": "san",
+      "what": "a tiny pin for San Marino drops beside it"
+     },
+     {
+      "at": "vatican",
+      "what": "a tinier pin for the Vatican drops"
+     },
+     {
+      "at": "wrapped",
+      "what": "rings circle the three"
+     },
+     {
+      "at": "mongolia",
+      "what": "Mongolia's border pulses"
+     },
+     {
+      "at": "dwarf",
+      "what": "the camera pulls back and the three shrink to specks"
+     },
+     {
+      "at": "all",
+      "what": "Mongolia glows"
+     },
+     {
+      "at": "bigger",
+      "what": "Mongolia lifts"
+     },
+     {
+      "at": "inside",
+      "what": "a ring closes round Lesotho"
+     },
+     {
+      "at": "other",
+      "what": "Mongolia's border flashes"
+     }
+    ],
+    "things": [
+     "mongolia",
+     "lesotho outline",
+     "san marino pin",
+     "vatican pin"
+    ]
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "Giant map or boxed-in neighbour: which surprised you more? Merge them again and ask:",
+   "events": {
+    "giant": {
+     "word": "Giant"
+    },
+    "map": {
+     "word": "map"
+    },
+    "neighbour": {
+     "word": "neighbour"
+    },
+    "surprised": {
+     "word": "surprised"
+    },
+    "merge": {
+     "word": "Merge"
+    },
+    "again": {
+     "word": "again"
+    },
+    "ask": {
+     "word": "ask"
+    },
+    "boxed": {
+     "word": "boxed-in"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Loop",
+    "place": "on the map: the merged country splitting back into Russia and China in their flags, sliding apart to the hook's picture",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "merge",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "giant",
+      "what": "the merged country glows"
+     },
+     {
+      "at": "map",
+      "what": "it pulses"
+     },
+     {
+      "at": "boxed",
+      "what": "Mongolia's padlock flashes"
+     },
+     {
+      "at": "neighbour",
+      "what": "Mongolia pulses"
+     },
+     {
+      "at": "surprised",
+      "what": "a question mark swings between them"
+     },
+     {
+      "at": "merge",
+      "what": "the merged country splits back into Russia and China"
+     },
+     {
+      "at": "again",
+      "what": "their flags return"
+     },
+     {
+      "at": "ask",
+      "what": "they slide apart into the first frame"
+     }
+    ],
+    "things": [
+     "merged country",
+     "mongolia",
+     "question mark",
+     "russia",
+     "china"
+    ],
+    "moment": "none: the loop splits the merged country back into two, the reverse of a merge, as the colours part"
+   }
+  }
+ ]
+}
