@@ -1,36 +1,7 @@
 {
   "note": "The owner's feedback from the dashboard (choices, stale videos, notes on a video or the channel). Written by the ingest workflow. Read by generator.run state (owner_feedback), the editor, the improver and research. Every agent answers the notes in its lane in improvement/feedback-acks/<agent>.json (agents/policy.md).",
-  "open": 3,
+  "open": 1,
   "notes": [
-    {
-      "id": "cmxeo8m6w0001l509lacrlteo",
-      "kind": "improve",
-      "area": null,
-      "text": "Things shown vs words spoken gap is too big. I hear around 3-5 sentences and see only on picture. Nothing moving in that duration which makes it boring.",
-      "status": "open",
-      "response": "auditor handed → studio: One picture held over several sentences in the NVIDIA long video is how Studio scripts and directs that long video's shots; kit-wide motion and the liveliness gate are the improver's. It is not a data or pipeline bug. · waiting for studio",
-      "at": "2026-12-08T12:24:26.456Z",
-      "video": {
-        "id": "L-20261208-21",
-        "title": "What's Actually Inside an NVIDIA AI Chip? (Blackwell)",
-        "format": "long",
-        "status": "queued",
-        "story": "how_ai_works",
-        "shape": null,
-        "hookStyle": "secret",
-        "hook": "Type a question into an AI chatbot, and the answer isn't worked out in your phone. It's worked out in a data centre, often on a chip like this: an NVIDIA GPU carrying {fact1} switches."
-      }
-    },
-    {
-      "id": "cmxd29jqg0001lf097p6f5iil",
-      "kind": "wrong",
-      "area": null,
-      "text": "Someone just commented ai slop in my video. I don't want this to happen.  This are most important things to keep in mind so that it's not a ai slop.\n\nVisual Accuracy: Every 3D model, component, movement, and mechanism must be technically accurate. Never show fictional, distorted, or physically impossible details. Research before animating.\nPurposeful Animation: Every scene must explain something or advance the story. No random AI-generated visuals, meaningless camera movements, or animations used merely to fill time.\nPerfect Audio-Visual Synchronization: Every visual must match the narration precisely. When something is being explained, show it happening on screen. Never let narration and visuals feel disconnected.\nProfessional Storytelling & Editing: Build a logical flow with a strong hook, progressive explanations, interesting camera angles, close-ups, cutaways, transitions, and well-paced scenes. Avoid repetitive shots and generic AI scripts.\n\nDp everything required so that no one again can ever say this in our videos.",
-      "status": "open",
-      "response": "auditor handed → improver: Accurate models, purposeful animation and picture-to-word sync are scene, director and QA work in the improver's lane (Studio answered its part for long videos); there is no data or code bug behind it. · dashboard handed → improver: The 'AI slop' note is about how the videos look, animate and match the narration (accurate models, purposeful shots, sync, editing), which is scene, kit, director and QA work in the improver's lane; the dashboard can't change it. · studio partly → improver: In the NVIDIA long video (L-20261208-21) every model follows NVIDIA's published layout (two dies side by side, memory stacks on their top and bottom edges, compute trays above and below the NVLink switch trays, the cable spine at the back), each beat shows the step its line explains on its own words, the camera only moves on a word, and the fact reviewer had 'lenses' corrected to 'optics' for EUV; the kit-wide changes (scene pieces, camera habits, QA checks) are the improver's. · waiting for improver",
-      "at": "2026-12-07T09:21:32.200Z",
-      "video": null
-    },
     {
       "id": "cmx76n0nl0001jt0910it9c3u",
       "kind": "stale",
@@ -49,6 +20,35 @@
         "hookStyle": "myth",
         "hook": "Marconi's kite caught an impossible signal."
       }
+    },
+    {
+      "id": "cmxeo8m6w0001l509lacrlteo",
+      "kind": "improve",
+      "area": null,
+      "text": "Things shown vs words spoken gap is too big. I hear around 3-5 sentences and see only on picture. Nothing moving in that duration which makes it boring.",
+      "status": "addressed",
+      "response": "auditor handed → studio: One picture held over several sentences in the NVIDIA long video is how Studio scripts and directs that long video's shots; kit-wide motion and the liveliness gate are the improver's. It is not a data or pipeline bug. · improver fixed: Found why: L-20261208-21 passed the 'something new every 1.8 s' gate with 299 fake moments (a glint 'as \"and\" is said'), while its real changes were up to 5.9 s apart and over 3 s apart in 32 of 57 beats. The gate now ignores those fillers, a long video needs a real change at least every 3 s, and a video whose moments are over a fifth fillers fails. That video (already queued) and L-20261206-21 would both fail now; no Short on any channel is affected. Re-making the queued video is Studio's call. (7dd87df)",
+      "at": "2026-12-08T12:24:26.456Z",
+      "video": {
+        "id": "L-20261208-21",
+        "title": "What's Actually Inside an NVIDIA AI Chip? (Blackwell)",
+        "format": "long",
+        "status": "queued",
+        "story": "how_ai_works",
+        "shape": null,
+        "hookStyle": "secret",
+        "hook": "Type a question into an AI chatbot, and the answer isn't worked out in your phone. It's worked out in a data centre, often on a chip like this: an NVIDIA GPU carrying {fact1} switches."
+      }
+    },
+    {
+      "id": "cmxd29jqg0001lf097p6f5iil",
+      "kind": "wrong",
+      "area": null,
+      "text": "Someone just commented ai slop in my video. I don't want this to happen.  This are most important things to keep in mind so that it's not a ai slop.\n\nVisual Accuracy: Every 3D model, component, movement, and mechanism must be technically accurate. Never show fictional, distorted, or physically impossible details. Research before animating.\nPurposeful Animation: Every scene must explain something or advance the story. No random AI-generated visuals, meaningless camera movements, or animations used merely to fill time.\nPerfect Audio-Visual Synchronization: Every visual must match the narration precisely. When something is being explained, show it happening on screen. Never let narration and visuals feel disconnected.\nProfessional Storytelling & Editing: Build a logical flow with a strong hook, progressive explanations, interesting camera angles, close-ups, cutaways, transitions, and well-paced scenes. Avoid repetitive shots and generic AI scripts.\n\nDp everything required so that no one again can ever say this in our videos.",
+      "status": "addressed",
+      "response": "auditor handed → improver: Accurate models, purposeful animation and picture-to-word sync are scene, director and QA work in the improver's lane (Studio answered its part for long videos); there is no data or code bug behind it. · dashboard handed → improver: The 'AI slop' note is about how the videos look, animate and match the narration (accurate models, purposeful shots, sync, editing), which is scene, kit, director and QA work in the improver's lane; the dashboard can't change it. · improver fixed: Fixed at the source for every channel: the director has a new rule 16 'Never AI slop' (every model of a real thing follows its published layout and names it in params.ref; every moment is a change the line names, never a glint on a word; a new picture every sentence; no more than ~25 s on one component in a long video; the camera moves only to show the next thing), QA now rejects slop as a big problem (item S: a wrong model, two sentences over one unchanging picture, decorative moments, a repeated shot), and the build gate below stops the padding that made L-20261208-21 feel empty. (af21fad) · studio partly → improver: In the NVIDIA long video (L-20261208-21) every model follows NVIDIA's published layout (two dies side by side, memory stacks on their top and bottom edges, compute trays above and below the NVLink switch trays, the cable spine at the back), each beat shows the step its line explains on its own words, the camera only moves on a word, and the fact reviewer had 'lenses' corrected to 'optics' for EUV; the kit-wide changes (scene pieces, camera habits, QA checks) are the improver's.",
+      "at": "2026-12-07T09:21:32.200Z",
+      "video": null
     },
     {
       "id": "cmx70ial90001l409ahnfxa8t",
