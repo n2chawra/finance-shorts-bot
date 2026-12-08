@@ -57,7 +57,7 @@
       "id": "geo-figures-as-quantity",
       "area": "motion",
       "format": "short",
-      "status": "running",
+      "status": "stopped",
       "startedAt": "2026-12-08",
       "templates": [
         "short_story"
@@ -70,6 +70,31 @@
       "proposal": "cycle/backlog.json geo-figures-as-quantity",
       "description": "Geography Shorts: each figure drawn on the map as the quantity it counts while its number rolls up, against the number popping onto a sign beside the map (judged on held after the hook)",
       "cycle": 3,
+      "check": {
+        "kind": "code",
+        "pattern": "countText\\(",
+        "what": "a figure rolling up on the map with countText while the things it counts appear"
+      },
+      "stoppedAt": "2026-12-08",
+      "stopReason": "owner reset 2026-12-08: the channel moved to 14 formats on a mix, so the loop restarts from 9 Dec on the new formats"
+    },
+    {
+      "id": "geo-figures-as-quantity-2",
+      "area": "motion",
+      "format": "short",
+      "status": "running",
+      "startedAt": "2026-12-09",
+      "templates": [
+        "short_story"
+      ],
+      "share": 0.5,
+      "prompt": {
+        "on": "Look (weekly loop, cycle 1, geo-figures-as-quantity-2, on): every figure after the hook is drawn as the thing it counts, appearing on the map as the number rolls up with countText on its spoken word (pins dropping onto countries, a swarm of dots spreading, pieces cracking apart, ships filling a strait); a sign only labels it. Everything else as the recipe says.",
+        "off": "Look (weekly loop, cycle 1, geo-figures-as-quantity-2, off): the champion: each figure pops onto a Sign or board beside the map with a pulse on its spoken word. Everything else as the recipe says."
+      },
+      "proposal": "cycle/backlog.json geo-figures-as-quantity-2",
+      "description": "Geography Shorts: each figure drawn on the map as the quantity it counts while its number rolls up, against the number popping onto a sign beside the map (judged on held after the hook) — restarted 9 Dec 2026 on the new formats",
+      "cycle": 1,
       "check": {
         "kind": "code",
         "pattern": "countText\\(",
