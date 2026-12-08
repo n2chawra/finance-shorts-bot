@@ -44,6 +44,11 @@ sourced `facts` entry; one narrator; captions of every word.
 
 Each: the first second · length · beats · main device and kit pieces · payoff and loop. The kit's pieces are
 listed in `remotion/src/flat/README.md` (maps, physics, choropleth, claim zones, unions, shapes, markers).
+**The new pieces only where a format needs them** (owner, 2026-12-08): physics for map_experiment, the
+choropleth for your_country, claim zones and markers for the war formats, unions and the year slider for
+maps_through_time and the war formats, cut-outs for shape_play, flag pairs for flag_lookalikes. Everything else
+is drawn with the current kit, which the owner prefers: the camera close on the place, big labels, flags and
+characters on the map. A whole-world frame is a brief establishing or payoff shot, never the video's look.
 
 ### Map experiment (`map_experiment`, 30-45 s, ~90-140 words)
 A series: the title is "Can countries ___? #N" (N counts the series' Shorts in history).

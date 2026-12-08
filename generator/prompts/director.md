@@ -67,7 +67,10 @@ every video look the same: one skyline, floating cards, a header of text. Never 
   it truly can't (no freely licensed file exists), write why in `script.experimentWaivers` ({id: "why"}).
 - **Formats and conflict maps** (owner, 2026-12-08). The recipe has a section per format (`plan.story`):
   direct its device with the kit's pieces for it (`remotion/src/flat/README.md` lists physics, choropleth,
-  claims, union, shape and marker pieces). A map experiment shows the code simulation: every country's
+  claims, union, shape and marker pieces). **Those pieces are only for the format they're marked for** in the
+  README (owner, 2026-12-08: the new pieces looked ugly next to the current kit); every other beat, and every
+  beat of why_shaped and what_if_world, keeps the current kit and its close, zoomed-in shots of the place. Even
+  a new piece is shot close: a region, not the whole world, except a brief establishing or payoff wide. A map experiment shows the code simulation: every country's
   motion and every result comes from the simulation's output in `params.fig`, never keyframed by hand. A
   disputed area is shown only as labelled claims, every side in `topic.claims` drawn as its own zone with
   "claimed by X" on it, in equal weight; never one side's border as the map. A war is told on the map:
