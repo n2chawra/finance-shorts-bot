@@ -37,8 +37,8 @@ const Die: React.FC<SceneProps> = (p) => {
     const w = on("wave") ? Math.max(0, Math.cos((r + c - (f - at("wave")) * 0.5) * 0.6)) : 0;
     return 0.15 + 0.85 * w;
   };
-  const stream = on("stream") ? MEMS.flatMap((M, m) => Array.from({ length: 7 }, (_, i): V3 => {
-    const u = ((f - at("stream")) * 0.03 + i / 7 + m * 0.1) % 1;
+  const stream = on("stream") ? MEMS.flatMap((M, m) => Array.from({ length: 10 }, (_, i): V3 => {
+    const u = ((f - at("stream")) * 0.03 + i / 10 + m * 0.1) % 1;
     const edgeZ = M[2] < 0 ? -DIE.d / 2 + 0.3 : DIE.d / 2 - 0.3;
     return [M[0] + (rnd("st", i + m * 9) - 0.5) * 1.2, 0.35, M[2] + (edgeZ - M[2]) * u];
   })) : [];
@@ -66,7 +66,7 @@ const Die: React.FC<SceneProps> = (p) => {
           {Array.from({ length: 8 }, (_, j) => <mesh key={j} position={[0, 0.02 + j * 0.06, 0]} material={mat("silicon", "#55596a", { emissive: COOL, emissiveIntensity: q(Math.max(k("stream", 10), 0.15), 10) * 0.6 })}><boxGeometry args={[2.3, 0.05, 2.0]} /></mesh>)}
         </group>
       ))}
-      <Dots pts={stream} color={COOL} size={0.14} o={0.95} />
+      <Dots pts={stream} color={COOL} size={0.3} o={1} />
       {/* the opened block: a square grid of calculators */}
       {open > 0.02 && <group position={[B0[0], 1.0 * open, B0[2]]} scale={q(open)}>
         <mesh material={mat("silicon", "#232a44")} position={[0, -0.06, 0]}><boxGeometry args={[2.4, 0.08, 2.4]} /></mesh>
@@ -76,8 +76,8 @@ const Die: React.FC<SceneProps> = (p) => {
         })}
       </group>}
       {words.map((w, i) => <Tile key={i} position={w} rotation-x={-0.9} w={0.9} h={0.5} color={GREEN} lit={0.9} />)}
-      <SignBoard b={b} at={[-5.2, 1.4, -1.5]} />
-      <Words b={b} pos={pos} px={44} signAt={() => [-5.17, 1.4, -1.44]} />
+      <SignBoard b={b} at={[-3.6, 1.3, 0.6]} />
+      <Words b={b} pos={pos} px={44} signAt={() => [-3.6, 1.3, 0.66]} />
     </Shot>
   );
 };

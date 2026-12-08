@@ -52,8 +52,8 @@ const Rack: React.FC<SceneProps> = (p) => {
         <Package f={f} lit={0.6} part={0.5 * (1 - k("seam", 14))} seam={1} one={k("seam", 14)} />
       </group>}
       {on("figl") && <Beam a={[RACK.w / 2 + 0.05, 3.4, 1.3]} b={[1.5, 3.55, 1.3]} r={0.01} color={GREEN} o={0.7} />}
-      <SignBoard b={b} at={[-2.6, 3.4, 0.6]} />
-      <Words b={b} pos={pos} px={44} signAt={() => [-2.6, 3.4, 0.66]} />
+      <SignBoard b={b} at={[-2.0, 3.0, 1.4]} />
+      <Words b={b} pos={pos} px={44} signAt={() => [-2.0, 3.0, 1.46]} />
     </Shot>
   );
 };

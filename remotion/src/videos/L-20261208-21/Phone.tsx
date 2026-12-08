@@ -32,14 +32,14 @@ const Phone: React.FC<SceneProps> = (p) => {
   const chipOn = on("chip");
   const anchors: Record<string, Anchor> = {
     phone: { look: [PH[0], 1.7, 0], dir: [0.3, 0.22, 1], d: 7.6 },
-    screen: { look: [PH[0], 2.55, 0.1], dir: [0.1, 0.05, 1], d: 3.6 },
+    screen: { look: [PH[0], 2.75, 0.1], dir: [0.1, 0.05, 1], d: 3.6 },
     chip: { look: [0, 1.0, 0], dir: [0.35, 0.5, 1], d: 5.2 },
   };
-  const pos = (on2: string): V3 => (on2 === "plate" ? [0, 2.15, 0.9] : [0, 1.3, 0]);
+  const pos = (on2: string): V3 => (on2 === "plate" ? [0, 0.42, 1.86] : [0, 1.3, 0]);
   return (
     <Shot p={p} b={b} anchors={anchors} seed="phone" backdrop={NIGHT} floor="reflect" bloom={1.15} light={0.85}
       dust={{ c: [-15, 2, -2], r0: 4, r1: 18, size: 0.07, color: "#8fc2ff" }} fog={{ color: "#03050c", near: 14, far: 40 }}
-      extra={<NvidiaMark k={chipOn ? k("chip", 12) : 0} y={150} w={360} />}>
+      extra={<NvidiaMark k={chipOn ? k("chip", 12) : 0} y={215} w={340} />}>
       {/* the desk, a lamp, the phone on its stand */}
       <mesh material={mat("clay", "#2a1e16", { roughness: 0.7 })} position={[PH[0], -0.1, -0.5]}><boxGeometry args={[9, 0.2, 5]} /></mesh>
       <mesh position={[PH[0] + 3.2, 2.4, -1.8]} material={glow("#ffd9a0", 0.7)}><sphereGeometry args={[0.22, 16, 12]} /></mesh>
