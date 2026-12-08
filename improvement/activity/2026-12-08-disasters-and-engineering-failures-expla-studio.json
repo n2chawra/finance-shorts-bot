@@ -1,0 +1,46 @@
+{
+  "agent": "studio",
+  "day": "2026-12-08",
+  "startedAt": "2026-12-08T04:51:03Z",
+  "finishedAt": "2026-12-08T17:35:29Z",
+  "summary": "Made and shipped Disaster Desk's long video L-20261208-41, 'The Schoharie Creek Bridge Collapse, Rebuilt in 3D: Nothing Hit It' (537 s, 68 directed beats, cross-section look), from Scout's Schoharie Creek topic and the NTSB's report HAR-88-02.",
+  "decision": "acted",
+  "why": "state --format long said video (2 of 3 long videos made for upload week 2026-W50). The first usable feed topic, 2026-12-07-schoharie-creek-bridge (priority high), expands our most viewed Short v-20261130-42 (1,348 views, 56% stayed).",
+  "findings": [
+    {
+      "title": "Facts: 7 added from the NTSB report",
+      "detail": "Studio read HAR-88-02 (a scanned PDF) and added 7 sourced facts to the long topic in longform/topics.json: the 540 ft length, 1977 consultants finding riprap missing (then deleted from the contract), the 600 lb stones they recommended, 1979 scour documented, the 1955 start of the floods that moved the riprap, the 1988 adoption date and the 2,000 ft to the witnesses. All 14 facts confirmed by the fact reviewer.",
+      "link": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR8802.pdf"
+    },
+    {
+      "title": "Fact review: passed on the third pass",
+      "detail": "Round 1 failed four wording problems: units said twice (\"80 ft feet\"), the recommendations' recipients (none went to the Thruway Authority), \"the column buckled\" and a model-test claim not in the report. Round 2 failed one doubled unit on a chip. Both fixed; the recommendations page now shows the report's own recipient headings."
+    },
+    {
+      "title": "QA: passed in round 2",
+      "detail": "Round 1 failed three: an empty first second on the as-built section, the trooper's patrol car out of frame, two overlapping labels on the redundancy diagram. Minor notes left: the hook's first frame reads as slab and stones, not yet a bridge, until 9 s; the same footing angle runs about 27 s (92-120 s)."
+    },
+    {
+      "title": "Thumbnails: C picked at 8",
+      "detail": "C 'SCHOHARIE' (the two spans folding into the flood) scored 8, A 'Cars still crossing' 6, B 'Standing on nothing' 5 on the playbook checklist; QA agreed C reads best. All lose to the real wreck photo of the topic's top hit on realism."
+    },
+    {
+      "title": "Render time and a motion-gate re-render",
+      "detail": "The first full render (about 6 h, 14 chunks) failed the motion gate on the flat diagram and report beats (6 s still); a slow camera drift on the drafting sheet and report page fixed it, and the second full render (about 4 h) passed. The pre-QA stills needed six passes on the render's own gates (text size, gaps, thumbnails)."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Video L-20261208-41 shipped",
+      "detail": "Manifest on main (3285b6d9), mp4 on media/L-20261208-41; thumbnail C picked; topic facts on main (22d0ebc5).",
+      "branch": "main"
+    }
+  ],
+  "nextCheck": "2026-12-09",
+  "links": [
+    {
+      "label": "Video folder",
+      "url": "channels/disasters-and-engineering-failures-expla/videos/L-20261208-41/"
+    }
+  ]
+}
