@@ -3,7 +3,7 @@
 Each lesson is a mistake that cost viewers, written by the reviewer (agents/reviewer.md) from where viewers
 left. The writer follows them and QA enforces them. A new channel starts with channel #1's general ones.
 
-## 1. One part name per line, shown as it is said; line 2 stays on the machine from the hook (How Tech Works)
+## 1. Line 2 keeps the hook's shot and shows the part it names, large and moving; one part name per line (How Tech Works)
 Seen in: starter motor v-20261128-21 (made after lesson #2 below, and it kept it: no question, date or count), 5.1 s,
 "Turn the key, and the solenoid, an electromagnet, snaps its plunger in.", −18.5 points, and another −9.9 at 8.7 s on
 the same line: about 28 points lost on one beat. The hook showed the starter on its stage; line 2 cut away to a dark
@@ -13,9 +13,10 @@ flattened. Stayed 61.8% shows the story still worked once the machine was back. 
 v-20261130-22 opened on a glowing wall socket, then line 2 (4.3 s) cut to Faraday's copper disc on a bench on a black
 stage, "Spin it between a magnet's poles, and a current flows out through two sliding contacts.": −18.7 points at
 5.0 s (a new place and three parts: disc, poles, sliding contacts). Made the day before this lesson was written.
-Fix: line 2 keeps the hook's machine in the frame and names at most one new part, which is on screen and moving as
+Added 8 Dec, three Shorts made after this lesson repeated it, each losing about 20 points on line 2 when the camera left the hook's shot for a cut-away or crop where the thing being said was small or missing: the GE9X engine v-20261204-21 (zoom_inside), hook on the fan face filling the frame, then at 5 s a small side cut-away in a hangar for "Its blades fling the air straight back..." with no air shown: −20.6 points at 5.5 s. The Panama Canal v-20261204-22 (machine_works), "...falls through tunnels under the floor, into the chamber." over a cut-open lock wall with the ship a thin strip at the top and an empty floor (5 s still); the tunnel label only appears at 10 s: −21.2 points at 6.2 s, stayed 41.9%, the channel's worst this fortnight (15.4 under the 57.3% median). The helicopter v-20261205-22 (machine_works), from the hovering Bell to a close mast cropped by a white cabin roof for "Its pilot tips one plate under the spinning rotor." (pilot never shown, plate small): −19.5 points at 5.6 s. The elevator v-20261203-21 (made before), "It dropped a few inches, then locked onto the rails" over a tilted crop where the lock isn't visible: −16.7 at 5.5 s. Against them the gearbox v-20261205-21, the fortnight's best (stayed 61.6%), kept the hook's exact camera on the cut-open gearbox and slid the sleeve in place as it was named: −14.1, under the bar.
+Fix: line 2 keeps the hook's camera (or pushes straight in on it; no cut to a new place, side cut-away or crop) and names at most one new part, which is on screen and moving as
 its name is said (the plunger snapping in, not the key). No setup place (dashboard, desk, room) before the mechanism,
-and never two or more part names in one line before 10 s; explain a term with the picture, not with a second term.
+and never two or more part names in one line before 10 s; explain a term with the picture, not with a second term. The director checks line 2's first frame: the part or flow it names (the air, the water in the tunnel, the plate tipping) is on screen, at least a quarter of the frame, and moving as the word is said.
 
 ## 2. The second line shows the machine: no second question, no date or backstory first (How Tech Works)
 Seen in: six of seven Shorts with a curve lost their biggest share at 5–8 s, on the line after the hook, whenever

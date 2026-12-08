@@ -1,0 +1,20 @@
+{
+  "agent": "reviewer",
+  "day": "2026-12-08",
+  "startedAt": "2026-12-08T16:38:07Z",
+  "finishedAt": "2026-12-08T16:40:33Z",
+  "summary": "How Tech Works: watched 6 Shorts from 3-6 Dec next to their drops; lesson 1 (line 2 keeps the hook's shot and shows what it names) rewritten and raised after three repeats, and an owner notification asks for a check in code.",
+  "decision": "acted",
+  "why": "Every Short lost its biggest share at 5-6 s on line 2. GE9X (-20.6), Panama (-21.2, stayed 41.9% vs 57.3% median) and helicopter (-19.5), all made after lesson 1, cut to a new cut-away or crop where the named thing was small or missing; the gearbox kept the hook's shot and lost 14.1 (stayed 61.6%, the best).",
+  "findings": [
+    {"title": "Line 2 cut-aways cost ~20 points", "detail": "v-20261204-21 -20.6 at 5.5 s, v-20261204-22 -21.2 at 6.2 s, v-20261205-22 -19.5 at 5.6 s, v-20261203-21 -16.7 at 5.5 s; v-20261205-21 (same shot) -14.1."},
+    {"title": "Question endings again", "detail": "v-20261205-22 -8.1 at 54.9 s on 'which would you try first?'; end holds 0.22-0.38, no clear split."},
+    {"title": "Count-up lag not seen this week", "detail": "GE9X 134,300 and helicopter 413 read as spoken in the stills."}
+  ],
+  "changes": [
+    {"title": "Lesson 1 rewritten and raised", "detail": "channels/how-tech-and-ai-actually-work-chips-ai-p/prompts/lessons.md", "branch": "agent/reviewer/2026-12-08/how-tech-and-ai-actually-work-chips-ai-p"},
+    {"title": "tech-end-on-the-picture: this week's endings", "detail": "channels/how-tech-and-ai-actually-work-chips-ai-p/cycle/backlog.json", "branch": "agent/reviewer/2026-12-08/how-tech-and-ai-actually-work-chips-ai-p"}
+  ],
+  "nextCheck": "2026-12-11",
+  "links": [{"label": "Report", "url": "channels/how-tech-and-ai-actually-work-chips-ai-p/review/2026-12-08.md"}]
+}
