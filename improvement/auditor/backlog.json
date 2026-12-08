@@ -590,13 +590,14 @@
       "id": "dd-011",
       "kind": "data",
       "title": "48-hour views mix IST publish days with YouTube's Pacific-time days",
-      "detail": "contentRow's views48 sums VideoStat days from the IST publish date to the next day, but YouTube Analytics days are Pacific time. A 12:37 IST Short goes out at 23:07 PST the day before, so its first ~1 h is left out and the window runs ~49 h. Small and consistent across videos, so benchmarks are still fair; fix only together with the other 48 h figures (metrics/videos.json views48h) so they agree.",
+      "detail": "contentRow's views48 sums VideoStat days from the IST publish date to the next day, but YouTube Analytics days are Pacific time. A 12:37 IST Short goes out at 23:07 PST the day before, so its first ~1 h is left out and the window runs ~49 h. Small and consistent across videos, so benchmarks are still fair; fix only together with the other 48 h figures (metrics/videos.json views48h) so they agree. Fixed 2026-12-09 with dd-017: every 48 h and first-week window now starts at the Pacific publish day.",
       "files": [
         "apps/dashboard/src/lib/studio.db.ts"
       ],
       "severity": "low",
       "found": "2026-11-04",
-      "status": "open"
+      "status": "fixed",
+      "fixed": "2026-12-09"
     },
     {
       "id": "wrk-005",
@@ -1229,6 +1230,47 @@
       "found": "2026-12-07",
       "status": "fixed",
       "fixed": "2026-12-07"
+    },
+    {
+      "id": "dd-017",
+      "kind": "data",
+      "title": "48-hour views left out the first hours of every Short published before ~13:30 IST",
+      "detail": "metrics/videos.json views48h/views7d (workers/lib/agents-sync.ts) and the dashboard's views48/first7 (studio.db.ts contentRow, scorecard.db.ts) counted VideoStat days from the IST publish day, but VideoStat days are YouTube's Pacific days. A 03:37-07:37 IST Short goes out the previous Pacific afternoon, so its burst day was skipped: How Tech v-20261203-24 read 35 at 48 h for 1,226 on the live counter, v-20261203-21 103 for 1,163, Disaster Desk v-20261202-43 14 for 629, Geography v-20261203-14 38 for 1,089. It skewed every reader of views48h (the evaluator's attribute ranking, the editor, topic fit, saturation's our_median, the Analytics page's verdicts), worst for How Tech since its slots moved to 03:37/07:37 on 3 Dec. Now counted from the Pacific publish day (firstViews, analyticsDayOf). Tests: workers/tests/views-48h-pacific.test.ts, dashboard-views48.test.ts.",
+      "files": [
+        "workers/lib/agents-sync.ts",
+        "apps/dashboard/src/lib/studio-calc.ts",
+        "apps/dashboard/src/lib/studio.db.ts",
+        "apps/dashboard/src/lib/scorecard.db.ts"
+      ],
+      "severity": "high",
+      "found": "2026-12-09",
+      "status": "fixed",
+      "fixed": "2026-12-09"
+    },
+    {
+      "id": "gen-013",
+      "kind": "bug",
+      "title": "Saturation skipped the demand part when our median views were 0",
+      "detail": "generator/saturation.py parts() tested `ours` for truth, so a channel whose median Short had 0 views at 48 h got no demand part and a full (not halved) burst penalty, as if its views were unknown. Now `ours is not None`. Test: test_our_median_of_zero_still_weighs_demand.",
+      "files": [
+        "generator/saturation.py"
+      ],
+      "severity": "low",
+      "found": "2026-12-09",
+      "status": "fixed",
+      "fixed": "2026-12-09"
+    },
+    {
+      "id": "wrk-016",
+      "kind": "bug",
+      "title": "set-settings can't clear a channel's own setting",
+      "detail": "workers/set-settings.ts applyChannelPatch merges the patch over Channel.settings and validates it against the platform schema, so {\"backlogCap\": null} (to fall back to the platform value) fails validation; the only way back is to set the platform value explicitly. Low: the Channels page can still do it. Fix: drop keys whose patch value is null before validating, with a test.",
+      "files": [
+        "workers/set-settings.ts"
+      ],
+      "severity": "low",
+      "found": "2026-12-09",
+      "status": "open"
     }
   ]
 }
