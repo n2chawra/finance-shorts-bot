@@ -1,0 +1,5137 @@
+{
+ "template": "long_story",
+ "format": "long",
+ "id": "L-20261208-41",
+ "seed": 120887,
+ "title": "The Schoharie Creek Bridge Collapse, Rebuilt in 3D: Nothing Hit It",
+ "story": "corner_cut_structure",
+ "narrator": "bm_lewis",
+ "currency": "USD",
+ "style": {
+  "palette": "forest",
+  "genre": "undertow",
+  "key": "A",
+  "bpm": 54,
+  "recipe": "cross-section"
+ },
+ "feed_id": "2026-12-07-schoharie-creek-bridge",
+ "hook_style": "secret",
+ "cta": "So which warning should have saved it? Tell us in the comments",
+ "facts": [
+  {
+   "label": "Year of the collapse",
+   "value": 1987,
+   "unit": "year",
+   "as_of": "1987-04-05",
+   "url": "https://www.ntsb.gov/investigations/Pages/DCA87MH005.aspx",
+   "fixed": true,
+   "source": "NTSB"
+  },
+  {
+   "label": "People killed",
+   "value": 10,
+   "unit": "count",
+   "as_of": "1987-04-05",
+   "url": "https://www.ntsb.gov/investigations/Pages/DCA87MH005.aspx",
+   "fixed": true,
+   "source": "NTSB"
+  },
+  {
+   "label": "Vehicles that fell into the creek",
+   "value": 5,
+   "unit": "count",
+   "as_of": "1987-04-05",
+   "url": "https://www.ntsb.gov/investigations/Pages/DCA87MH005.aspx",
+   "fixed": true,
+   "source": "NTSB"
+  },
+  {
+   "label": "Height the spans fell into the creek",
+   "value": 80,
+   "unit": "ft",
+   "as_of": "1987-04-05",
+   "url": "https://www.ntsb.gov/investigations/Pages/DCA87MH005.aspx",
+   "fixed": true,
+   "source": "NTSB"
+  },
+  {
+   "label": "Spans that fell when pier 3 collapsed",
+   "value": 2,
+   "unit": "count",
+   "as_of": "1987-04-05",
+   "url": "https://www.ntsb.gov/investigations/Pages/DCA87MH005.aspx",
+   "fixed": true,
+   "source": "NTSB"
+  },
+  {
+   "label": "Minutes until pier 2 and a third span fell",
+   "value": 90,
+   "unit": "min",
+   "as_of": "1987-04-05",
+   "url": "https://www.ntsb.gov/investigations/Pages/DCA87MH005.aspx",
+   "fixed": true,
+   "source": "NTSB"
+  },
+  {
+   "label": "NTSB safety recommendations",
+   "value": 12,
+   "unit": "count",
+   "as_of": "1988-01-01",
+   "url": "https://www.ntsb.gov/investigations/Pages/DCA87MH005.aspx",
+   "fixed": true,
+   "source": "NTSB"
+  },
+  {
+   "label": "Length of the bridge",
+   "value": 540,
+   "unit": "ft",
+   "as_of": "1987-04-05",
+   "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR8802.pdf",
+   "fixed": true,
+   "source": "NTSB"
+  },
+  {
+   "label": "Year consultants found riprap missing at piers 2 and 3",
+   "value": 1977,
+   "unit": "year",
+   "as_of": "1977-01-01",
+   "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR8802.pdf",
+   "fixed": true,
+   "source": "NTSB"
+  },
+  {
+   "label": "Weight of each stone the consultants recommended, in pounds",
+   "value": 600,
+   "unit": "count",
+   "as_of": "1977-01-01",
+   "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR8802.pdf",
+   "fixed": true,
+   "source": "NTSB"
+  },
+  {
+   "label": "Year a consultant documented scour at piers 2 and 3",
+   "value": 1979,
+   "unit": "year",
+   "as_of": "1979-01-01",
+   "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR8802.pdf",
+   "fixed": true,
+   "source": "NTSB"
+  },
+  {
+   "label": "First year of the floods that moved the riprap",
+   "value": 1955,
+   "unit": "year",
+   "as_of": "1955-01-01",
+   "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR8802.pdf",
+   "fixed": true,
+   "source": "NTSB"
+  },
+  {
+   "label": "Year the NTSB adopted its report",
+   "value": 1988,
+   "unit": "year",
+   "as_of": "1988-04-26",
+   "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR8802.pdf",
+   "fixed": true,
+   "source": "NTSB"
+  },
+  {
+   "label": "Distance downstream of the witnesses at the Route 5S bridge",
+   "value": 2000,
+   "unit": "ft",
+   "as_of": "1987-04-05",
+   "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR8802.pdf",
+   "fixed": true,
+   "source": "NTSB"
+  }
+ ],
+ "maths": [],
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "say": "A missing ring of stones killed {fact2} people on the New York Thruway. Nothing hit the bridge. The water took the ground from under one of its piers.",
+   "events": {
+    "missing": {
+     "word": "missing"
+    },
+    "killed": {
+     "word": "killed"
+    },
+    "Nothing": {
+     "word": "Nothing"
+    },
+    "water": {
+     "word": "water"
+    },
+    "ground": {
+     "word": "ground"
+    }
+   },
+   "params": {
+    "component": "Footing",
+    "place": "under the flooded creek at pier three: the footing slab in cutaway, its ring of stones half gone, a hollow under its front edge",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "ground",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "missing",
+      "what": "the few stones left round the slab glow amber, the gaps between them dark"
+     },
+     {
+      "at": "killed",
+      "what": "headlights of cars crossing the deck shimmer through the water overhead; the date caption types on"
+     },
+     {
+      "at": "Nothing",
+      "what": "the camera drifts along the slab under the flood"
+     },
+     {
+      "at": "water",
+      "what": "silt streaks race past into the hollow"
+     },
+     {
+      "at": "ground",
+      "what": "the hollow under the slab's front edge deepens, the slab edge glows red"
+     }
+    ],
+    "things": [
+     "footing slab",
+     "ring of stones",
+     "scour hollow",
+     "cars and their drivers crossing the deck above",
+     "date caption"
+    ],
+    "fig": {
+     "dead": "{fact2}",
+     "year": "{fact1}"
+    },
+    "cars": "traffic",
+    "shot": "hookunder",
+    "time": "flood",
+    "scour": [
+     0.55,
+     0.8
+    ],
+    "scourAt": "ground",
+    "stones": 0.35,
+    "caption": "date",
+    "hot": "ground",
+    "chips": [
+     {
+      "at": "killed",
+      "text": "KILLED · {fact2}",
+      "red": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "hook-name",
+   "scene": "directed",
+   "role": "level",
+   "say": "The Thruway's Schoharie Creek bridge, in April {fact1}. Rain and melting snow had swollen the creek into a flood.",
+   "events": {
+    "Thruway's": {
+     "word": "Thruway's"
+    },
+    "Schoharie": {
+     "word": "Schoharie"
+    },
+    "April": {
+     "word": "April"
+    },
+    "snow": {
+     "word": "snow"
+    },
+    "flood": {
+     "word": "flood"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the Schoharie Creek bridge from the riverbank in grey rain, the flood brown and fast under its spans",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "flood",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Thruway's",
+      "what": "the four-lane bridge in the rain, cars crossing"
+     },
+     {
+      "at": "Schoharie",
+      "what": "the name label types on over the bridge"
+     },
+     {
+      "at": "April",
+      "what": "a calendar plate: April {fact1}"
+     },
+     {
+      "at": "snow",
+      "what": "snow patches on the dark hills behind"
+     },
+     {
+      "at": "flood",
+      "what": "the brown water surges high under the spans"
+     }
+    ],
+    "things": [
+     "the bridge",
+     "cars",
+     "brown flood",
+     "snowy hills",
+     "name label"
+    ],
+    "fig": {
+     "year": "{fact1}"
+    },
+    "shot": "bank",
+    "time": "flood",
+    "cars": "traffic",
+    "labels": [
+     {
+      "at": "Schoharie",
+      "text": "SCHOHARIE CREEK BRIDGE",
+      "anchor": "deck"
+     }
+    ],
+    "board": {
+     "at": "April",
+     "text": "APRIL {fact1}"
+    }
+   }
+  },
+  {
+   "id": "hook-fall",
+   "scene": "directed",
+   "role": "level",
+   "say": "Pier three dropped into the hole the water had dug. {fact5} spans fell {fact4} into the creek, with traffic on them.",
+   "events": {
+    "dropped": {
+     "word": "dropped"
+    },
+    "hole": {
+     "word": "hole"
+    },
+    "spans": {
+     "word": "spans"
+    },
+    "creek": {
+     "word": "creek"
+    },
+    "traffic": {
+     "word": "traffic"
+    }
+   },
+   "params": {
+    "component": "Fall",
+    "place": "the bridge side-on in the rain as pier three tips and two spans fold into the flood",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "creek",
+      "size": "wide"
+     },
+     {
+      "at": "traffic",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "dropped",
+      "what": "pier three's upstream end sinks and tilts"
+     },
+     {
+      "at": "hole",
+      "what": "the hole under it shows in cutaway, red"
+     },
+     {
+      "at": "spans",
+      "what": "both spans fold down"
+     },
+     {
+      "at": "creek",
+      "what": "the spans hit the brown water and spray rises"
+     },
+     {
+      "at": "traffic",
+      "what": "the cars on them fall with them, tail lights"
+     }
+    ],
+    "things": [
+     "pier three",
+     "two spans",
+     "flood",
+     "cars",
+     "spray"
+    ],
+    "fig": {
+     "spans": "{fact5}",
+     "drop": "{fact4}"
+    },
+    "shot": "side",
+    "time": "flood",
+    "fall": "first",
+    "fallAt": "dropped",
+    "cars": "crossing",
+    "chips": [
+     {
+      "at": "spans",
+      "text": "SPANS DOWN · {fact5}"
+     },
+     {
+      "at": "creek",
+      "text": "FALL · {fact4}",
+      "red": true
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "subboom",
+     "at": "spans"
+    }
+   ]
+  },
+  {
+   "id": "hook-gap",
+   "scene": "directed",
+   "role": "level",
+   "say": "More cars drove into the gap. {fact6} later, a second pier went.",
+   "events": {
+    "cars": {
+     "word": "cars"
+    },
+    "gap": {
+     "word": "gap"
+    },
+    "later": {
+     "word": "later"
+    },
+    "pier": {
+     "word": "pier"
+    }
+   },
+   "params": {
+    "component": "Fall",
+    "place": "the broken bridge in the rain, headlights coming to the edge of the gap, then pier two giving way",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "later",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "cars",
+      "what": "headlights come along the deck towards the gap"
+     },
+     {
+      "at": "gap",
+      "what": "the gap glows red at its edge"
+     },
+     {
+      "at": "later",
+      "what": "the clock jumps on: time sped up"
+     },
+     {
+      "at": "pier",
+      "what": "pier two drops and a third span follows"
+     }
+    ],
+    "things": [
+     "broken bridge",
+     "cars",
+     "the gap",
+     "pier two",
+     "clock"
+    ],
+    "fig": {
+     "min": "{fact6}"
+    },
+    "shot": "gap",
+    "time": "flood",
+    "fall": "firstdone",
+    "secondAt": "pier",
+    "cars": "gap",
+    "gapAt": "gap",
+    "clock": {
+     "at": "later",
+     "from": 38700,
+     "rate": 180
+    },
+    "tag": "time sped up"
+   }
+  },
+  {
+   "id": "promise",
+   "scene": "directed",
+   "role": "promise",
+   "say": "And it was not one mistake. A foundation sitting on soil. Stones that were its only armour. Floods that carried them away. Inspections that never looked below the water. And a repair someone crossed out.",
+   "events": {
+    "mistake": {
+     "word": "mistake"
+    },
+    "foundation": {
+     "word": "foundation"
+    },
+    "Stones": {
+     "word": "Stones"
+    },
+    "Floods": {
+     "word": "Floods"
+    },
+    "Inspections": {
+     "word": "Inspections"
+    },
+    "repair": {
+     "word": "repair"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the bridge on a calm grey day years earlier, seen from high upstream, the creek low and clear",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "Stones",
+      "size": "medium"
+     },
+     {
+      "at": "repair",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "mistake",
+      "what": "the whole bridge from upstream, calm water"
+     },
+     {
+      "at": "foundation",
+      "what": "tag one: on soil"
+     },
+     {
+      "at": "Stones",
+      "what": "tag two: stones as armour, the rings round the piers light"
+     },
+     {
+      "at": "Floods",
+      "what": "tag three"
+     },
+     {
+      "at": "Inspections",
+      "what": "tag four"
+     },
+     {
+      "at": "repair",
+      "what": "tag five, red"
+     }
+    ],
+    "things": [
+     "the whole bridge",
+     "five tags",
+     "stone rings"
+    ],
+    "shot": "upstream",
+    "time": "calm",
+    "stones": 1,
+    "ringsAt": "Stones",
+    "chips": [
+     {
+      "at": "foundation",
+      "text": "A FOOTING ON SOIL"
+     },
+     {
+      "at": "Stones",
+      "text": "STONES AS ARMOUR"
+     },
+     {
+      "at": "Floods",
+      "text": "FLOODS"
+     },
+     {
+      "at": "Inspections",
+      "text": "NEVER LOOKED BELOW"
+     },
+     {
+      "at": "repair",
+      "text": "A REPAIR CROSSED OUT",
+      "red": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "title",
+   "scene": "directed",
+   "role": "level",
+   "say": "A bridge that nothing hit, lying in a river. This is its story, rebuilt from the safety board's own report.",
+   "events": {
+    "bridge": {
+     "word": "bridge"
+    },
+    "hit": {
+     "word": "hit"
+    },
+    "river": {
+     "word": "river"
+    },
+    "report": {
+     "word": "report"
+    }
+   },
+   "params": {
+    "component": "Title",
+    "place": "an engineer's drafting sheet: the chapter rows draw on, then the title",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "report",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bridge",
+      "what": "the first chapter row draws on"
+     },
+     {
+      "at": "hit",
+      "what": "the next rows draw on one by one"
+     },
+     {
+      "at": "river",
+      "what": "the collapse row draws in red"
+     },
+     {
+      "at": "report",
+      "what": "the title types: Schoharie"
+     }
+    ],
+    "things": [
+     "drafting sheet",
+     "chapter rows",
+     "title"
+    ],
+    "silent": true
+   }
+  },
+  {
+   "id": "b-road",
+   "scene": "directed",
+   "role": "level",
+   "say": "The New York State Thruway carries traffic across the state. West of the town of Amsterdam, it crossed the Schoharie Creek on a four-lane bridge, {fact8} long.",
+   "events": {
+    "Thruway": {
+     "word": "Thruway"
+    },
+    "traffic": {
+     "word": "traffic"
+    },
+    "Amsterdam": {
+     "word": "Amsterdam"
+    },
+    "four-lane": {
+     "word": "four-lane"
+    },
+    "long": {
+     "word": "long"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "high over the Schoharie valley on a clear day: the Thruway crossing the creek, the Mohawk river beyond",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "four-lane",
+      "size": "medium"
+     },
+     {
+      "at": "long",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Thruway",
+      "what": "the motorway runs across the valley"
+     },
+     {
+      "at": "traffic",
+      "what": "cars and trucks stream along it"
+     },
+     {
+      "at": "Amsterdam",
+      "what": "an arrow points east: Amsterdam"
+     },
+     {
+      "at": "four-lane",
+      "what": "the camera comes down to the bridge, four lanes"
+     },
+     {
+      "at": "long",
+      "what": "a measured line runs end to end with its figure"
+     }
+    ],
+    "things": [
+     "Thruway",
+     "the bridge",
+     "traffic",
+     "measured line"
+    ],
+    "fig": {
+     "len": "{fact8}"
+    },
+    "chapter": "THE BRIDGE",
+    "shot": "valley",
+    "time": "calm",
+    "cars": "traffic",
+    "measure": {
+     "at": "long",
+     "fig": "len"
+    },
+    "labels": [
+     {
+      "at": "Amsterdam",
+      "text": "AMSTERDAM →",
+      "anchor": "east"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b-traffic",
+   "scene": "directed",
+   "role": "level",
+   "say": "Who used it? Cars, buses and big trucks, all day and all night, crossing high above the creek at motorway speed.",
+   "events": {
+    "Cars": {
+     "word": "Cars"
+    },
+    "buses": {
+     "word": "buses"
+    },
+    "trucks": {
+     "word": "trucks"
+    },
+    "night": {
+     "word": "night"
+    },
+    "creek": {
+     "word": "creek"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "low beside the deck on a clear day, traffic streaming past the parapet",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "creek",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Cars",
+      "what": "cars stream past the parapet"
+     },
+     {
+      "at": "buses",
+      "what": "a coach passes"
+     },
+     {
+      "at": "trucks",
+      "what": "a big truck rolls by"
+     },
+     {
+      "at": "night",
+      "what": "the light dims to evening, headlights on"
+     },
+     {
+      "at": "creek",
+      "what": "the camera drops to show the water far below"
+     }
+    ],
+    "things": [
+     "cars",
+     "truck",
+     "parapet",
+     "creek below"
+    ],
+    "shot": "decklow",
+    "time": "calm",
+    "cars": "traffic",
+    "semi": true
+   }
+  },
+  {
+   "id": "b-spans",
+   "scene": "directed",
+   "role": "level",
+   "say": "Five steel spans sat on four piers of concrete. Each pier was a frame: two columns, a beam across them, and a heavy base wall.",
+   "events": {
+    "steel": {
+     "word": "steel"
+    },
+    "concrete": {
+     "word": "concrete"
+    },
+    "frame": {
+     "word": "frame"
+    },
+    "columns": {
+     "word": "columns"
+    },
+    "base": {
+     "word": "base"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "alongside one pier at water level on a calm day, the steel girders overhead",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "columns",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "steel",
+      "what": "the girders under the spans light steel blue"
+     },
+     {
+      "at": "concrete",
+      "what": "the four piers light one by one"
+     },
+     {
+      "at": "frame",
+      "what": "pier three's frame outlines"
+     },
+     {
+      "at": "columns",
+      "what": "the two columns glow"
+     },
+     {
+      "at": "base",
+      "what": "the plinth wall at the bottom glows"
+     }
+    ],
+    "things": [
+     "steel girders",
+     "pier frame",
+     "two columns",
+     "base wall"
+    ],
+    "shot": "pierside",
+    "time": "calm",
+    "glow": [
+     {
+      "at": "steel",
+      "part": "girders"
+     },
+     {
+      "at": "concrete",
+      "part": "piers"
+     },
+     {
+      "at": "columns",
+      "part": "columns"
+     },
+     {
+      "at": "base",
+      "part": "plinth"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b-two",
+   "scene": "directed",
+   "role": "level",
+   "say": "Under each span ran just two main steel girders, side by side. Take away the support at one end, and the span had nothing else to hang on.",
+   "events": {
+    "girders": {
+     "word": "girders"
+    },
+    "side": {
+     "word": "side"
+    },
+    "support": {
+     "word": "support"
+    },
+    "nothing": {
+     "word": "nothing"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "below the deck between two piers, looking along the two big girders",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "support",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "girders",
+      "what": "the two main girders light along their length"
+     },
+     {
+      "at": "side",
+      "what": "the camera slides between them"
+     },
+     {
+      "at": "support",
+      "what": "the bearing on pier three glows"
+     },
+     {
+      "at": "nothing",
+      "what": "the span's end shivers"
+     }
+    ],
+    "things": [
+     "two main girders",
+     "bearing",
+     "deck"
+    ],
+    "shot": "girders",
+    "time": "calm",
+    "glow": [
+     {
+      "at": "girders",
+      "part": "girders"
+     },
+     {
+      "at": "support",
+      "part": "bearings"
+     }
+    ],
+    "hotSpans": "nothing"
+   }
+  },
+  {
+   "id": "b-simple",
+   "scene": "directed",
+   "role": "level",
+   "say": "What made that dangerous? Each span simply rested on its piers, on its own. If one pier sank, nothing else would hold its spans up.",
+   "events": {
+    "dangerous": {
+     "word": "dangerous"
+    },
+    "rested": {
+     "word": "rested"
+    },
+    "own": {
+     "word": "own"
+    },
+    "sank": {
+     "word": "sank"
+    },
+    "nothing": {
+     "word": "nothing"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the deck from below and to the side, each span's ends resting on the pier caps",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "sank",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "dangerous",
+      "what": "the camera drifts under the deck"
+     },
+     {
+      "at": "rested",
+      "what": "the span ends light where they sit on the caps"
+     },
+     {
+      "at": "own",
+      "what": "each span outlines on its own"
+     },
+     {
+      "at": "sank",
+      "what": "pier three dips a little: a ghost of it sinking"
+     },
+     {
+      "at": "nothing",
+      "what": "the two spans on it flash red"
+     }
+    ],
+    "things": [
+     "span ends",
+     "pier caps",
+     "ghost pier"
+    ],
+    "shot": "under",
+    "time": "calm",
+    "glow": [
+     {
+      "at": "rested",
+      "part": "bearings"
+     },
+     {
+      "at": "own",
+      "part": "spans"
+     }
+    ],
+    "ghostSink": "sank",
+    "hotSpans": "nothing"
+   }
+  },
+  {
+   "id": "b-below",
+   "scene": "directed",
+   "role": "level",
+   "say": "Now look below the water. Each pier stood on a wide, flat slab of concrete: a spread footing, laid on the creek bed.",
+   "events": {
+    "below": {
+     "word": "below"
+    },
+    "slab": {
+     "word": "slab"
+    },
+    "footing": {
+     "word": "footing"
+    },
+    "bed": {
+     "word": "bed"
+    }
+   },
+   "params": {
+    "component": "Footing",
+    "place": "the creek cut open in section at pier three on a calm day: the clear water, the pier, its slab on the bed",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "footing",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "below",
+      "what": "the water and bed slice open in section"
+     },
+     {
+      "at": "slab",
+      "what": "the wide slab under the pier lights"
+     },
+     {
+      "at": "footing",
+      "what": "a label types: spread footing"
+     },
+     {
+      "at": "bed",
+      "what": "the creek bed's gravel shows round it"
+     }
+    ],
+    "things": [
+     "section cut",
+     "footing slab",
+     "creek bed",
+     "label"
+    ],
+    "shot": "section",
+    "time": "calm",
+    "scour": 0,
+    "stones": 1,
+    "cutAt": "below",
+    "labels": [
+     {
+      "at": "footing",
+      "text": "SPREAD FOOTING",
+      "anchor": "slab"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b-nopiles",
+   "scene": "directed",
+   "role": "level",
+   "say": "There were no piles driven deep into the ground beneath it. The slab sat on soil that running water could wash away.",
+   "events": {
+    "piles": {
+     "word": "piles"
+    },
+    "deep": {
+     "word": "deep"
+    },
+    "slab": {
+     "word": "slab"
+    },
+    "soil": {
+     "word": "soil"
+    },
+    "wash": {
+     "word": "wash"
+    }
+   },
+   "params": {
+    "component": "Footing",
+    "place": "the section under pier three: ghost piles that were never there, the soil layers under the slab",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "soil",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "piles",
+      "what": "ghost piles slide down under the slab"
+     },
+     {
+      "at": "deep",
+      "what": "they cross out red and fade"
+     },
+     {
+      "at": "slab",
+      "what": "the slab's underside lights"
+     },
+     {
+      "at": "soil",
+      "what": "the soil under it lights brown"
+     },
+     {
+      "at": "wash",
+      "what": "grains trickle off the soil's edge"
+     }
+    ],
+    "things": [
+     "footing slab",
+     "ghost piles",
+     "soil layers",
+     "sand grains"
+    ],
+    "shot": "section",
+    "time": "calm",
+    "scour": 0.05,
+    "stones": 1,
+    "cut": 1,
+    "ghostPiles": "piles",
+    "crossPiles": "deep",
+    "soilAt": "soil",
+    "trickle": "wash"
+   }
+  },
+  {
+   "id": "b-hold",
+   "scene": "directed",
+   "role": "level",
+   "say": "With piles driven deep, losing some soil beside the slab would not bring a pier down. Without them, that shallow soil was all that held this one up.",
+   "events": {
+    "piles": {
+     "word": "piles"
+    },
+    "losing": {
+     "word": "losing"
+    },
+    "Without": {
+     "word": "Without"
+    },
+    "soil": {
+     "word": "soil"
+    },
+    "held": {
+     "word": "held"
+    }
+   },
+   "params": {
+    "component": "Footing",
+    "place": "the section under pier three: the slab alone on its soil, a ghost pile beside it for comparison",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "Without",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "piles",
+      "what": "a ghost pile reaches deep beside the slab"
+     },
+     {
+      "at": "losing",
+      "what": "soil crumbles from beside the slab"
+     },
+     {
+      "at": "Without",
+      "what": "the ghost pile fades; the camera eases back"
+     },
+     {
+      "at": "soil",
+      "what": "the thin soil under the slab glows"
+     },
+     {
+      "at": "held",
+      "what": "the whole pier above it lights"
+     }
+    ],
+    "things": [
+     "slab",
+     "ghost pile",
+     "soil"
+    ],
+    "shot": "section",
+    "time": "calm",
+    "scour": [
+     0.05,
+     0.15
+    ],
+    "scourAt": "losing",
+    "stones": 1,
+    "cut": 1,
+    "ghostPiles": "piles",
+    "crossPiles": "Without",
+    "soilAt": "soil",
+    "glowPier": "held"
+   }
+  },
+  {
+   "id": "b-tease",
+   "scene": "directed",
+   "role": "tease",
+   "say": "So what kept the water off that soil? A ring of loose stones.",
+   "events": {
+    "kept": {
+     "word": "kept"
+    },
+    "soil": {
+     "word": "soil"
+    },
+    "ring": {
+     "word": "ring"
+    },
+    "stones": {
+     "word": "stones"
+    }
+   },
+   "params": {
+    "component": "Footing",
+    "place": "close on the slab's edge under clear water, a ring of grey stones round it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "stones",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "kept",
+      "what": "the camera slides along the slab's edge"
+     },
+     {
+      "at": "soil",
+      "what": "the soil under it glows"
+     },
+     {
+      "at": "ring",
+      "what": "the ring of stones lights round the slab"
+     },
+     {
+      "at": "stones",
+      "what": "the camera rises to see the whole ring"
+     }
+    ],
+    "things": [
+     "slab edge",
+     "ring of stones"
+    ],
+    "shot": "ring",
+    "time": "calm",
+    "scour": 0,
+    "stones": 1,
+    "cut": 1,
+    "stonesLit": "ring",
+    "soilAt": "soil"
+   }
+  },
+  {
+   "id": "p-scour",
+   "scene": "directed",
+   "role": "level",
+   "say": "What can moving water do to the ground? Fast water lifts sand and gravel and carries it off. Engineers call it scour, and a flood does it fastest.",
+   "events": {
+    "Fast": {
+     "word": "Fast"
+    },
+    "lifts": {
+     "word": "lifts"
+    },
+    "carries": {
+     "word": "carries"
+    },
+    "scour": {
+     "word": "scour"
+    },
+    "flood": {
+     "word": "flood"
+    }
+   },
+   "params": {
+    "component": "Section",
+    "place": "an engineer's cross-section of a creek bed: water flowing over sand",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "scour",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Fast",
+      "what": "flow arrows run along the water"
+     },
+     {
+      "at": "lifts",
+      "what": "grains lift off the bed"
+     },
+     {
+      "at": "carries",
+      "what": "they drift away downstream"
+     },
+     {
+      "at": "scour",
+      "what": "the word scour labels the dip forming"
+     },
+     {
+      "at": "flood",
+      "what": "the arrows double and the dip deepens"
+     }
+    ],
+    "things": [
+     "creek section",
+     "flow arrows",
+     "grains",
+     "scour dip"
+    ],
+    "chapter": "THE ARMOUR",
+    "mode": "scour",
+    "tag": "general principle"
+   }
+  },
+  {
+   "id": "p-nose",
+   "scene": "directed",
+   "role": "level",
+   "say": "When a flood meets a pier, the water piles up against its nose and dives down. At the bottom it rolls into a spinning whirl that digs at the base.",
+   "events": {
+    "meets": {
+     "word": "meets"
+    },
+    "piles": {
+     "word": "piles"
+    },
+    "dives": {
+     "word": "dives"
+    },
+    "whirl": {
+     "word": "whirl"
+    },
+    "digs": {
+     "word": "digs"
+    }
+   },
+   "params": {
+    "component": "Section",
+    "place": "the cross-section of a pier in a flood, seen from the side",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "whirl",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "meets",
+      "what": "the flow arrows reach the pier"
+     },
+     {
+      "at": "piles",
+      "what": "the water surface bulges up at the nose"
+     },
+     {
+      "at": "dives",
+      "what": "an arrow plunges down the pier's face"
+     },
+     {
+      "at": "whirl",
+      "what": "a spinning whirl curls at its foot"
+     },
+     {
+      "at": "digs",
+      "what": "a hole opens at the base"
+     }
+    ],
+    "things": [
+     "pier section",
+     "bulge",
+     "down-flow arrow",
+     "whirl",
+     "hole"
+    ],
+    "mode": "nose",
+    "tag": "general principle"
+   }
+  },
+  {
+   "id": "p-flat",
+   "scene": "directed",
+   "role": "level",
+   "say": "And once the water uncovered the wide slab, it made things worse: model tests for the investigation found the wider footing made the scour hole deeper.",
+   "events": {
+    "uncovered": {
+     "word": "uncovered"
+    },
+    "worse": {
+     "word": "worse"
+    },
+    "tests": {
+     "word": "tests"
+    },
+    "wider": {
+     "word": "wider"
+    },
+    "deeper": {
+     "word": "deeper"
+    }
+   },
+   "params": {
+    "component": "Footing",
+    "place": "under the flood at pier three's nose: the exposed edge of the slab, a whirl of silt curling round it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "deeper",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "uncovered",
+      "what": "the slab's exposed front edge lights"
+     },
+     {
+      "at": "worse",
+      "what": "silt streaks race at it"
+     },
+     {
+      "at": "tests",
+      "what": "a lab tag types on"
+     },
+     {
+      "at": "wider",
+      "what": "the edge glows amber"
+     },
+     {
+      "at": "deeper",
+      "what": "silt curls into a whirl and the hole deepens"
+     }
+    ],
+    "things": [
+     "slab edge",
+     "silt whirl",
+     "lab tag"
+    ],
+    "shot": "nose",
+    "time": "flood",
+    "scour": [
+     0.3,
+     0.5
+    ],
+    "stones": 0.5,
+    "cut": 1,
+    "whirl": "deeper",
+    "hot": "wider",
+    "scourAt": "deeper",
+    "chips": [
+     {
+      "at": "tests",
+      "text": "MODEL TESTS"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p-riprap",
+   "scene": "directed",
+   "role": "level",
+   "say": "The defence is riprap: big, heavy stones laid around the footing. The current can't roll them, so they hold the soil down like armour. Lay enough of them, deep enough, and the soil underneath never feels the current.",
+   "events": {
+    "riprap": {
+     "word": "riprap"
+    },
+    "heavy": {
+     "word": "heavy"
+    },
+    "current": {
+     "word": "current"
+    },
+    "soil": {
+     "word": "soil"
+    },
+    "armour": {
+     "word": "armour"
+    },
+    "Lay": {
+     "word": "Lay"
+    },
+    "never": {
+     "word": "never"
+    }
+   },
+   "params": {
+    "component": "Footing",
+    "place": "the section at pier three in a strong current, a full ring of heavy stones round the slab",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "current",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "riprap",
+      "what": "the stones drop into a ring round the slab"
+     },
+     {
+      "at": "heavy",
+      "what": "they settle with a thud"
+     },
+     {
+      "at": "current",
+      "what": "silt streaks race over them and slide off"
+     },
+     {
+      "at": "soil",
+      "what": "the soil under the stones glows safe blue"
+     },
+     {
+      "at": "armour",
+      "what": "the ring outlines like armour"
+     },
+     {
+      "at": "Lay",
+      "what": "a second layer of stones settles on the first"
+     },
+     {
+      "at": "never",
+      "what": "silt streaks slide over the ring, the soil below untouched"
+     }
+    ],
+    "things": [
+     "ring of stones",
+     "silt streaks",
+     "soil"
+    ],
+    "shot": "ring",
+    "time": "flood",
+    "scour": 0,
+    "stones": 1,
+    "cut": 1,
+    "dropStones": "riprap",
+    "stonesLit": "armour",
+    "safeSoil": "soil",
+    "labels": [
+     {
+      "at": "riprap",
+      "text": "RIPRAP",
+      "anchor": "stones"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p-depend",
+   "scene": "directed",
+   "role": "level",
+   "say": "How much rode on those stones? The safety board put it plainly: without piles, this bridge was completely dependent on its riprap.",
+   "events": {
+    "rode": {
+     "word": "rode"
+    },
+    "board": {
+     "word": "board"
+    },
+    "piles": {
+     "word": "piles"
+    },
+    "completely": {
+     "word": "completely"
+    },
+    "riprap": {
+     "word": "riprap"
+    }
+   },
+   "params": {
+    "component": "Section",
+    "place": "the cross-section of the footing with the stones, the board's words pinned beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "completely",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rode",
+      "what": "the stones in the section light"
+     },
+     {
+      "at": "board",
+      "what": "a quote card slides in"
+     },
+     {
+      "at": "piles",
+      "what": "a ghost pile crosses out"
+     },
+     {
+      "at": "completely",
+      "what": "the words type on, completely underlined"
+     },
+     {
+      "at": "riprap",
+      "what": "the stones glow amber"
+     }
+    ],
+    "things": [
+     "footing section",
+     "stones",
+     "quote card"
+    ],
+    "mode": "depend",
+    "tag": "as reported"
+   }
+  },
+  {
+   "id": "p-tease",
+   "scene": "directed",
+   "role": "tease",
+   "say": "So the stones had to stay put, through every flood, for as long as the bridge stood.",
+   "events": {
+    "stay": {
+     "word": "stay"
+    },
+    "every": {
+     "word": "every"
+    },
+    "long": {
+     "word": "long"
+    },
+    "bridge": {
+     "word": "bridge"
+    }
+   },
+   "params": {
+    "component": "Footing",
+    "place": "the ring of stones under a flood, a calendar of floods ticking past overhead",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bridge",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "stay",
+      "what": "the stones hold in the current"
+     },
+     {
+      "at": "every",
+      "what": "flood pulses wash over them"
+     },
+     {
+      "at": "long",
+      "what": "the camera rises up the pier"
+     },
+     {
+      "at": "bridge",
+      "what": "the whole pier and deck above"
+     }
+    ],
+    "things": [
+     "ring of stones",
+     "pier",
+     "deck"
+    ],
+    "shot": "riseup",
+    "time": "flood",
+    "scour": 0,
+    "stones": 1,
+    "cut": 1,
+    "pulses": "every"
+   }
+  },
+  {
+   "id": "s-plans",
+   "scene": "directed",
+   "role": "level",
+   "say": "Were the stones ever all there? Not even at the start. The plans and specifications were ambiguous, and the stones were never placed down to the bottom of the footings.",
+   "events": {
+    "never": {
+     "word": "never"
+    },
+    "plans": {
+     "word": "plans"
+    },
+    "ambiguous": {
+     "word": "ambiguous"
+    },
+    "stones": {
+     "word": "stones"
+    },
+    "bottom": {
+     "word": "bottom"
+    }
+   },
+   "params": {
+    "component": "Papers",
+    "place": "a drafting table: the bridge's foundation drawing, the riprap note with two readings",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bottom",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "never",
+      "what": "the foundation drawing unrolls"
+     },
+     {
+      "at": "plans",
+      "what": "the plans sheet lights"
+     },
+     {
+      "at": "ambiguous",
+      "what": "two arrows point to two readings of the riprap note"
+     },
+     {
+      "at": "stones",
+      "what": "the drawn stones sit high"
+     },
+     {
+      "at": "bottom",
+      "what": "a red gap at the slab's base"
+     }
+    ],
+    "things": [
+     "drawing",
+     "riprap note",
+     "two readings",
+     "gap"
+    ],
+    "chapter": "THE STONES",
+    "mode": "plans",
+    "tag": "as reported"
+   }
+  },
+  {
+   "id": "s-depth",
+   "scene": "directed",
+   "role": "level",
+   "say": "In cross-section, the armour stopped short of the slab's base. The lowest part of the footing's edge was left bare.",
+   "events": {
+    "cross-section": {
+     "word": "cross-section"
+    },
+    "armour": {
+     "word": "armour"
+    },
+    "short": {
+     "word": "short"
+    },
+    "base": {
+     "word": "base"
+    },
+    "bare": {
+     "word": "bare"
+    }
+   },
+   "params": {
+    "component": "Section",
+    "place": "the cross-section of the footing as built: stones on top, the slab's lower edge bare",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bare",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "cross-section",
+      "what": "the as-built section draws on"
+     },
+     {
+      "at": "armour",
+      "what": "the stones layer draws"
+     },
+     {
+      "at": "short",
+      "what": "a dimension line shows where it stops"
+     },
+     {
+      "at": "base",
+      "what": "the slab's base outlines"
+     },
+     {
+      "at": "bare",
+      "what": "the bare edge flashes red"
+     }
+    ],
+    "things": [
+     "as-built section",
+     "stones",
+     "dimension line",
+     "bare edge"
+    ],
+    "mode": "depth",
+    "tag": "as reported"
+   }
+  },
+  {
+   "id": "s-sheet",
+   "scene": "directed",
+   "role": "level",
+   "say": "And the steel sheeting driven around each pier while it was built was not left in place. The board found it would not have saved pier three, but it might have bought time.",
+   "events": {
+    "sheeting": {
+     "word": "sheeting"
+    },
+    "built": {
+     "word": "built"
+    },
+    "place": {
+     "word": "place"
+    },
+    "saved": {
+     "word": "saved"
+    },
+    "time": {
+     "word": "time"
+    }
+   },
+   "params": {
+    "component": "Footing",
+    "place": "the pier as it was being built: steel sheet piling ringing the slab in the dry, then pulled out",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "time",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sheeting",
+      "what": "a ring of steel sheets stands round the slab"
+     },
+     {
+      "at": "built",
+      "what": "the slab being cast inside it"
+     },
+     {
+      "at": "place",
+      "what": "the sheets lift out one by one"
+     },
+     {
+      "at": "saved",
+      "what": "a tag: would not have saved it"
+     },
+     {
+      "at": "time",
+      "what": "a tag: might have bought time"
+     }
+    ],
+    "things": [
+     "steel sheet piling",
+     "slab",
+     "tags"
+    ],
+    "shot": "ring",
+    "time": "calm",
+    "scour": 0,
+    "stones": 0.85,
+    "cut": 1,
+    "sheets": "place",
+    "chips": [
+     {
+      "at": "saved",
+      "text": "WOULD NOT HAVE SAVED IT"
+     },
+     {
+      "at": "time",
+      "text": "MIGHT HAVE BOUGHT TIME"
+     }
+    ]
+   }
+  },
+  {
+   "id": "f-1955",
+   "scene": "directed",
+   "role": "level",
+   "say": "Then the floods came. From {fact12} onwards, flood after flood poured through the bridge.",
+   "events": {
+    "floods": {
+     "word": "floods"
+    },
+    "onwards": {
+     "word": "onwards"
+    },
+    "flood": {
+     "word": "flood"
+    },
+    "poured": {
+     "word": "poured"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the bridge from the bank as a flood pours through, a year board counting on the bank",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "poured",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "floods",
+      "what": "brown water surges under the spans"
+     },
+     {
+      "at": "onwards",
+      "what": "the year board shows the first year"
+     },
+     {
+      "at": "flood",
+      "what": "the board's years tick on"
+     },
+     {
+      "at": "poured",
+      "what": "the water foams round the piers"
+     }
+    ],
+    "things": [
+     "the bridge",
+     "flood",
+     "year board"
+    ],
+    "fig": {
+     "from": "{fact12}",
+     "to": "{fact1}"
+    },
+    "chapter": "THE FLOODS",
+    "shot": "bank",
+    "time": "flood",
+    "years": {
+     "at": "onwards",
+     "run": "flood"
+    }
+   }
+  },
+  {
+   "id": "f-roll",
+   "scene": "directed",
+   "role": "level",
+   "say": "What does a flood do to loose stones? Each big flood rolled some of the stones downstream, out of the ring. Around piers two and three, a significant amount of the riprap moved away.",
+   "events": {
+    "flood": {
+     "word": "flood"
+    },
+    "stones": {
+     "word": "stones"
+    },
+    "downstream": {
+     "word": "downstream"
+    },
+    "piers": {
+     "word": "piers"
+    },
+    "moved": {
+     "word": "moved"
+    }
+   },
+   "params": {
+    "component": "Footing",
+    "place": "the section at pier three in a flood: stones tumbling out of the ring downstream",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "stones",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "flood",
+      "what": "the current strengthens, silt streaks race"
+     },
+     {
+      "at": "stones",
+      "what": "the upstream stones tip and roll"
+     },
+     {
+      "at": "downstream",
+      "what": "they tumble away out of frame"
+     },
+     {
+      "at": "piers",
+      "what": "a label: piers two and three"
+     },
+     {
+      "at": "moved",
+      "what": "the ring is left with gaps"
+     }
+    ],
+    "things": [
+     "ring of stones",
+     "tumbling stones",
+     "silt"
+    ],
+    "shot": "ring",
+    "time": "flood",
+    "scour": 0.1,
+    "stones": [
+     1,
+     0.65
+    ],
+    "washAt": "stones",
+    "cut": 1,
+    "labels": [
+     {
+      "at": "piers",
+      "text": "PIERS TWO AND THREE",
+      "anchor": "stones"
+     }
+    ]
+   }
+  },
+  {
+   "id": "f-thin",
+   "scene": "directed",
+   "role": "level",
+   "say": "With every passing year, the ring thinned, and the soil underneath came closer to the open water.",
+   "events": {
+    "passing": {
+     "word": "passing"
+    },
+    "thinned": {
+     "word": "thinned"
+    },
+    "soil": {
+     "word": "soil"
+    },
+    "water": {
+     "word": "water"
+    }
+   },
+   "params": {
+    "component": "Footing",
+    "place": "the same footing seen from upstream under the water, years passing, the ring thinning",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "soil",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "passing",
+      "what": "a year counter runs on"
+     },
+     {
+      "at": "thinned",
+      "what": "more stones roll away"
+     },
+     {
+      "at": "soil",
+      "what": "the soil glows where it is exposed"
+     },
+     {
+      "at": "water",
+      "what": "the water touches it"
+     }
+    ],
+    "things": [
+     "ring of stones",
+     "soil",
+     "year counter"
+    ],
+    "fig": {
+     "from": "{fact12}",
+     "to": "{fact1}"
+    },
+    "shot": "upstream-under",
+    "time": "flood",
+    "scour": [
+     0.1,
+     0.25
+    ],
+    "scourAt": "soil",
+    "stones": [
+     0.65,
+     0.35
+    ],
+    "washAt": "thinned",
+    "cut": 1,
+    "soilAt": "soil",
+    "years": {
+     "at": "passing",
+     "run": "water"
+    }
+   }
+  },
+  {
+   "id": "f-bend",
+   "scene": "directed",
+   "role": "level",
+   "say": "Pier three had it worst. Upstream, the creek swings round a bend, and its fastest water ran straight at that pier.",
+   "events": {
+    "worst": {
+     "word": "worst"
+    },
+    "bend": {
+     "word": "bend"
+    },
+    "fastest": {
+     "word": "fastest"
+    },
+    "pier": {
+     "word": "pier"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "high above the valley: the creek's bend upstream and the bridge, the fastest current drawn in red",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "pier",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "worst",
+      "what": "pier three glows"
+     },
+     {
+      "at": "bend",
+      "what": "the bend in the creek lights"
+     },
+     {
+      "at": "fastest",
+      "what": "red current lines run round the bend"
+     },
+     {
+      "at": "pier",
+      "what": "they hit pier three"
+     }
+    ],
+    "things": [
+     "the creek's bend",
+     "the bridge",
+     "current lines"
+    ],
+    "shot": "bend",
+    "time": "flood",
+    "current": "fastest",
+    "glowPier": "worst"
+   }
+  },
+  {
+   "id": "recap1",
+   "scene": "directed",
+   "role": "level",
+   "say": "Put it together: a slab on soil, armoured only by stones, and the floods carrying the stones away. Was anyone watching them?",
+   "events": {
+    "together": {
+     "word": "together"
+    },
+    "slab": {
+     "word": "slab"
+    },
+    "armoured": {
+     "word": "armoured"
+    },
+    "carrying": {
+     "word": "carrying"
+    },
+    "watching": {
+     "word": "watching"
+    }
+   },
+   "params": {
+    "component": "Footing",
+    "place": "the footing in section, three tags stacking beside it, then the camera looking up through the water",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "watching",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "together",
+      "what": "the footing in section"
+     },
+     {
+      "at": "slab",
+      "what": "tag: a slab on soil"
+     },
+     {
+      "at": "armoured",
+      "what": "tag: armoured only by stones"
+     },
+     {
+      "at": "carrying",
+      "what": "tag: floods carry them off"
+     },
+     {
+      "at": "watching",
+      "what": "the camera looks up through the brown water to the deck"
+     }
+    ],
+    "things": [
+     "footing",
+     "three tags",
+     "deck above"
+    ],
+    "shot": "recapup",
+    "time": "flood",
+    "scour": 0.25,
+    "stones": 0.35,
+    "cut": 1,
+    "chips": [
+     {
+      "at": "slab",
+      "text": "A SLAB ON SOIL"
+     },
+     {
+      "at": "armoured",
+      "text": "ONLY STONES"
+     },
+     {
+      "at": "carrying",
+      "text": "FLOODS TAKE THEM",
+      "red": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "w-inspect",
+   "scene": "directed",
+   "role": "level",
+   "say": "The Thruway Authority did inspect its bridge. But its inspections never recorded the creek bed, or anything under the water.",
+   "events": {
+    "inspect": {
+     "word": "inspect"
+    },
+    "bridge": {
+     "word": "bridge"
+    },
+    "never": {
+     "word": "never"
+    },
+    "bed": {
+     "word": "bed"
+    },
+    "water": {
+     "word": "water"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "on the bridge deck on a calm day: an inspector's van and clipboard at the rail, the water far below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "water",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "inspect",
+      "what": "an inspection van parks on the deck, its beacon turning"
+     },
+     {
+      "at": "bridge",
+      "what": "a checklist plate lights: deck, girders, bearings"
+     },
+     {
+      "at": "never",
+      "what": "the plate's last line is blank"
+     },
+     {
+      "at": "bed",
+      "what": "a dashed red line down to the creek bed"
+     },
+     {
+      "at": "water",
+      "what": "the camera tips down to the brown water"
+     }
+    ],
+    "things": [
+     "inspection van",
+     "checklist plate",
+     "rail"
+    ],
+    "chapter": "THE WARNINGS",
+    "shot": "deck",
+    "time": "calm",
+    "van": true,
+    "checklist": {
+     "at": "bridge",
+     "blank": "never"
+    }
+   }
+  },
+  {
+   "id": "w-never",
+   "scene": "directed",
+   "role": "level",
+   "say": "The parts below the waterline, the footings and the stones, had never had an underwater inspection.",
+   "events": {
+    "below": {
+     "word": "below"
+    },
+    "footings": {
+     "word": "footings"
+    },
+    "stones": {
+     "word": "stones"
+    },
+    "inspection": {
+     "word": "inspection"
+    }
+   },
+   "params": {
+    "component": "Footing",
+    "place": "under the water at pier three, murky, a torch beam that never arrives",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "inspection",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "below",
+      "what": "the waterline cuts across the frame"
+     },
+     {
+      "at": "footings",
+      "what": "the slab outlines in the murk"
+     },
+     {
+      "at": "stones",
+      "what": "the thin ring outlines"
+     },
+     {
+      "at": "inspection",
+      "what": "a red stamp: no underwater inspection"
+     }
+    ],
+    "things": [
+     "waterline",
+     "footing",
+     "stones",
+     "stamp"
+    ],
+    "shot": "murk",
+    "time": "flood",
+    "scour": 0.2,
+    "stones": 0.4,
+    "cut": 1,
+    "stamp": {
+     "at": "inspection",
+     "text": "NOT INSPECTED BELOW"
+    }
+   }
+  },
+  {
+   "id": "w-1977",
+   "scene": "directed",
+   "role": "level",
+   "say": "Did anyone ever notice? Yes. In {fact9}, consultants hired by the Thruway Authority found the problem: riprap was missing around piers two and three.",
+   "events": {
+    "notice": {
+     "word": "notice"
+    },
+    "Yes": {
+     "word": "Yes"
+    },
+    "consultants": {
+     "word": "consultants"
+    },
+    "Authority": {
+     "word": "Authority"
+    },
+    "problem": {
+     "word": "problem"
+    },
+    "missing": {
+     "word": "missing"
+    },
+    "three": {
+     "word": "three"
+    }
+   },
+   "params": {
+    "component": "Papers",
+    "place": "a consultant's inspection file open on a desk, a sketch of the piers with gaps marked",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "missing",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "notice",
+      "what": "a red question mark over the file"
+     },
+     {
+      "at": "Yes",
+      "what": "it turns to a blue YES"
+     },
+     {
+      "at": "consultants",
+      "what": "the inspection file slides in"
+     },
+     {
+      "at": "Authority",
+      "what": "its cover lights: for the Thruway Authority"
+     },
+     {
+      "at": "problem",
+      "what": "the pier sketch shows"
+     },
+     {
+      "at": "missing",
+      "what": "red rings mark the gaps at piers two and three"
+     },
+     {
+      "at": "three",
+      "what": "the gaps in the drawn stones flash"
+     }
+    ],
+    "things": [
+     "inspection file",
+     "pier sketch",
+     "red rings"
+    ],
+    "fig": {
+     "year": "{fact9}"
+    },
+    "mode": "consult",
+    "tag": "as reported"
+   }
+  },
+  {
+   "id": "w-600",
+   "scene": "directed",
+   "role": "level",
+   "say": "Their repair plans said to put it back with heavier stone, about {fact10} pounds a piece.",
+   "events": {
+    "repair": {
+     "word": "repair"
+    },
+    "heavier": {
+     "word": "heavier"
+    },
+    "pounds": {
+     "word": "pounds"
+    },
+    "piece": {
+     "word": "piece"
+    }
+   },
+   "params": {
+    "component": "Footing",
+    "place": "a crane's hook lowering one big stone into the gap beside the slab, its scale reading the weight",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "pounds",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "repair",
+      "what": "a crane's hook lowers through the water"
+     },
+     {
+      "at": "heavier",
+      "what": "one big stone hangs on it"
+     },
+     {
+      "at": "pounds",
+      "what": "the scale's needle swings to the figure"
+     },
+     {
+      "at": "piece",
+      "what": "the stone settles into the gap"
+     }
+    ],
+    "things": [
+     "crane hook",
+     "big stone",
+     "scale"
+    ],
+    "fig": {
+     "lb": "{fact10}"
+    },
+    "shot": "ring",
+    "time": "calm",
+    "scour": 0.15,
+    "stones": 0.45,
+    "cut": 1,
+    "crane": "heavier",
+    "load": {
+     "at": "pounds",
+     "fig": "lb"
+    },
+    "tag": "as planned · never done"
+   }
+  },
+  {
+   "id": "w-deleted",
+   "scene": "directed",
+   "role": "level",
+   "say": "Then the Thruway Authority deleted the riprap from the contract. The stones were never put back.",
+   "events": {
+    "Authority": {
+     "word": "Authority"
+    },
+    "deleted": {
+     "word": "deleted"
+    },
+    "contract": {
+     "word": "contract"
+    },
+    "never": {
+     "word": "never"
+    }
+   },
+   "params": {
+    "component": "Papers",
+    "place": "the repair contract on the desk, the riprap item struck through",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "deleted",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Authority",
+      "what": "the contract slides in"
+     },
+     {
+      "at": "deleted",
+      "what": "a red line strikes the riprap item"
+     },
+     {
+      "at": "contract",
+      "what": "a DELETED stamp slams"
+     },
+     {
+      "at": "never",
+      "what": "the item fades grey"
+     }
+    ],
+    "things": [
+     "contract",
+     "riprap item",
+     "strike line",
+     "stamp"
+    ],
+    "mode": "deleted",
+    "tag": "as reported"
+   }
+  },
+  {
+   "id": "w-1979",
+   "scene": "directed",
+   "role": "level",
+   "say": "Two years later, in {fact11}, a consultant inspecting for the state's transport department documented scour at those same two piers.",
+   "events": {
+    "later": {
+     "word": "later"
+    },
+    "consultant": {
+     "word": "consultant"
+    },
+    "scour": {
+     "word": "scour"
+    },
+    "piers": {
+     "word": "piers"
+    }
+   },
+   "params": {
+    "component": "Papers",
+    "place": "a second report on the desk, a page with the piers ringed",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "scour",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "later",
+      "what": "a second file lands on the first"
+     },
+     {
+      "at": "consultant",
+      "what": "its cover lights: for the state"
+     },
+     {
+      "at": "scour",
+      "what": "the word scour circled in red"
+     },
+     {
+      "at": "piers",
+      "what": "the same two piers ringed"
+     }
+    ],
+    "things": [
+     "second report",
+     "circled word",
+     "pier sketch"
+    ],
+    "fig": {
+     "year": "{fact11}"
+    },
+    "mode": "state",
+    "tag": "as reported"
+   }
+  },
+  {
+   "id": "w-nothing",
+   "scene": "directed",
+   "role": "level",
+   "say": "Nobody acted on it. The ring went on thinning, out of sight, under the brown water.",
+   "events": {
+    "Nobody": {
+     "word": "Nobody"
+    },
+    "ring": {
+     "word": "ring"
+    },
+    "thinning": {
+     "word": "thinning"
+    },
+    "sight": {
+     "word": "sight"
+    },
+    "water": {
+     "word": "water"
+    }
+   },
+   "params": {
+    "component": "Footing",
+    "place": "the footing under the murky flood, the last stones slipping away",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "thinning",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Nobody",
+      "what": "the files' red rings fade out"
+     },
+     {
+      "at": "ring",
+      "what": "the thin ring of stones"
+     },
+     {
+      "at": "thinning",
+      "what": "two more stones roll away"
+     },
+     {
+      "at": "sight",
+      "what": "the murk closes in"
+     },
+     {
+      "at": "water",
+      "what": "the hollow edges forward"
+     }
+    ],
+    "things": [
+     "footing",
+     "last stones",
+     "murk"
+    ],
+    "shot": "murk",
+    "time": "flood",
+    "scour": [
+     0.25,
+     0.35
+    ],
+    "scourAt": "water",
+    "stones": [
+     0.35,
+     0.25
+    ],
+    "washAt": "thinning",
+    "cut": 1
+   }
+  },
+  {
+   "id": "w-grasp",
+   "scene": "directed",
+   "role": "level",
+   "say": "The board found that inspectors, and some of their supervisors, either did not grasp how much the riprap mattered, or did not see that enough of it had gone to put the bridge in danger.",
+   "events": {
+    "inspectors": {
+     "word": "inspectors"
+    },
+    "supervisors": {
+     "word": "supervisors"
+    },
+    "riprap": {
+     "word": "riprap"
+    },
+    "gone": {
+     "word": "gone"
+    },
+    "danger": {
+     "word": "danger"
+    }
+   },
+   "params": {
+    "component": "Footing",
+    "place": "under the brown water, the footing and the gaps in its ring, an inspector's checklist ghosted over it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "danger",
+      "size": "extreme"
+     }
+    ],
+    "moments": [
+     {
+      "at": "inspectors",
+      "what": "a ghosted checklist floats over the murk"
+     },
+     {
+      "at": "supervisors",
+      "what": "a second line ghosts in"
+     },
+     {
+      "at": "riprap",
+      "what": "the remaining stones light"
+     },
+     {
+      "at": "gone",
+      "what": "the empty gaps glow red"
+     },
+     {
+      "at": "danger",
+      "what": "the camera pushes right in on the slab's exposed edge"
+     }
+    ],
+    "things": [
+     "footing",
+     "gaps in the ring",
+     "checklist"
+    ],
+    "shot": "murk",
+    "time": "flood",
+    "scour": 0.35,
+    "stones": 0.25,
+    "cut": 1,
+    "stonesLit": "riprap",
+    "hot": "danger",
+    "chips": [
+     {
+      "at": "inspectors",
+      "text": "NOT GRASPED"
+     },
+     {
+      "at": "gone",
+      "text": "NOT SEEN",
+      "red": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "w-tease",
+   "scene": "directed",
+   "role": "tease",
+   "say": "Then came the spring of {fact1}.",
+   "events": {
+    "came": {
+     "word": "came"
+    },
+    "spring": {
+     "word": "spring"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the bridge at dawn in rain, the creek risen high and brown",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "spring",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "came",
+      "what": "rain sweeps across the valley"
+     },
+     {
+      "at": "spring",
+      "what": "the calendar plate: the year"
+     }
+    ],
+    "things": [
+     "the bridge",
+     "rain",
+     "calendar plate"
+    ],
+    "fig": {
+     "year": "{fact1}"
+    },
+    "shot": "dawn",
+    "time": "flood",
+    "board": {
+     "at": "spring",
+     "text": "SPRING {fact1}"
+    }
+   }
+  },
+  {
+   "id": "d-snow",
+   "scene": "directed",
+   "role": "level",
+   "say": "In early April, heavy rain fell on the snow still lying in the hills, and all that water ran into the Schoharie Creek.",
+   "events": {
+    "rain": {
+     "word": "rain"
+    },
+    "snow": {
+     "word": "snow"
+    },
+    "hills": {
+     "word": "hills"
+    },
+    "water": {
+     "word": "water"
+    },
+    "creek": {
+     "word": "creek"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "high over the hills upstream: rain over snowy slopes, streams running down into the creek",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "creek",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rain",
+      "what": "rain sheets sweep the hills"
+     },
+     {
+      "at": "snow",
+      "what": "the snow on the slopes darkens"
+     },
+     {
+      "at": "hills",
+      "what": "small streams glint down the slopes"
+     },
+     {
+      "at": "water",
+      "what": "the streams run together"
+     },
+     {
+      "at": "creek",
+      "what": "the creek swells brown towards the bridge"
+     }
+    ],
+    "things": [
+     "hills",
+     "snow",
+     "rain",
+     "streams",
+     "creek"
+    ],
+    "chapter": "THE LAST MORNING",
+    "shot": "hills",
+    "time": "flood",
+    "streams": "hills"
+   }
+  },
+  {
+   "id": "d-rise",
+   "scene": "directed",
+   "role": "level",
+   "say": "The creek had been rising since the afternoon before. By morning, the weather service was warning of flooding along its banks.",
+   "events": {
+    "rising": {
+     "word": "rising"
+    },
+    "afternoon": {
+     "word": "afternoon"
+    },
+    "morning": {
+     "word": "morning"
+    },
+    "warning": {
+     "word": "warning"
+    },
+    "banks": {
+     "word": "banks"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the bridge from the bank, the brown water climbing the piers, a water gauge beside the frame",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "warning",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rising",
+      "what": "the water climbs the piers"
+     },
+     {
+      "at": "afternoon",
+      "what": "the gauge's level rises"
+     },
+     {
+      "at": "morning",
+      "what": "grey morning light"
+     },
+     {
+      "at": "warning",
+      "what": "a warning tag types on"
+     },
+     {
+      "at": "banks",
+      "what": "the water spills over the banks' edge"
+     }
+    ],
+    "things": [
+     "the bridge",
+     "rising water",
+     "gauge",
+     "warning tag"
+    ],
+    "shot": "bank",
+    "time": "flood",
+    "rise": "rising",
+    "gauge": {
+     "at": "afternoon"
+    },
+    "chips": [
+     {
+      "at": "warning",
+      "text": "FLOOD WARNING"
+     }
+    ]
+   }
+  },
+  {
+   "id": "d-whirl",
+   "scene": "directed",
+   "role": "level",
+   "say": "And below the water? At pier three, the whirl was digging. The flood scoured the soil from beside the slab, then from underneath it.",
+   "events": {
+    "pier": {
+     "word": "pier"
+    },
+    "whirl": {
+     "word": "whirl"
+    },
+    "scoured": {
+     "word": "scoured"
+    },
+    "beside": {
+     "word": "beside"
+    },
+    "underneath": {
+     "word": "underneath"
+    }
+   },
+   "params": {
+    "component": "Footing",
+    "place": "under the flood at pier three's nose: the whirl in the silt, the soil going",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "underneath",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pier",
+      "what": "pier three's footing in the flood"
+     },
+     {
+      "at": "whirl",
+      "what": "the silt whirl spins at the nose"
+     },
+     {
+      "at": "scoured",
+      "what": "the soil beside the slab streams away"
+     },
+     {
+      "at": "beside",
+      "what": "the hollow grows at the side"
+     },
+     {
+      "at": "underneath",
+      "what": "it reaches under the slab"
+     }
+    ],
+    "things": [
+     "footing",
+     "silt whirl",
+     "scour hollow"
+    ],
+    "shot": "nose",
+    "time": "flood",
+    "scour": [
+     0.35,
+     0.6
+    ],
+    "scourAt": "scoured",
+    "stones": 0.25,
+    "cut": 1,
+    "whirl": "whirl",
+    "hot": "underneath"
+   }
+  },
+  {
+   "id": "d-hollow",
+   "scene": "directed",
+   "role": "level",
+   "say": "Bit by bit, the front end of the footing was left hanging over a hole.",
+   "events": {
+    "Bit": {
+     "word": "Bit"
+    },
+    "front": {
+     "word": "front"
+    },
+    "hanging": {
+     "word": "hanging"
+    },
+    "hole": {
+     "word": "hole"
+    }
+   },
+   "params": {
+    "component": "Footing",
+    "place": "the section under pier three: the slab's front end over an open hole, the stress glowing amber to red",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "hole",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Bit",
+      "what": "grains trickle out from under the slab"
+     },
+     {
+      "at": "front",
+      "what": "the slab's front end lights amber"
+     },
+     {
+      "at": "hanging",
+      "what": "it goes red"
+     },
+     {
+      "at": "hole",
+      "what": "the camera eases back: the whole hole under it"
+     }
+    ],
+    "things": [
+     "slab",
+     "hole",
+     "stress glow"
+    ],
+    "shot": "hookunder",
+    "time": "flood",
+    "scour": [
+     0.6,
+     0.85
+    ],
+    "scourAt": "Bit",
+    "stones": 0.25,
+    "cut": 1,
+    "hot": "front",
+    "trickle": "Bit"
+   }
+  },
+  {
+   "id": "d-trooper",
+   "scene": "directed",
+   "role": "level",
+   "say": "At about twenty to eleven, a state trooper drove across the bridge. He noticed nothing unusual.",
+   "events": {
+    "eleven": {
+     "word": "eleven"
+    },
+    "trooper": {
+     "word": "trooper"
+    },
+    "across": {
+     "word": "across"
+    },
+    "nothing": {
+     "word": "nothing"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "on the deck in the rain: a patrol car crossing, the clock beside the frame",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "nothing",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "eleven",
+      "what": "the clock shows the time"
+     },
+     {
+      "at": "trooper",
+      "what": "a patrol car drives onto the bridge"
+     },
+     {
+      "at": "across",
+      "what": "it crosses, wipers going"
+     },
+     {
+      "at": "nothing",
+      "what": "the camera holds on the calm deck as it leaves"
+     }
+    ],
+    "things": [
+     "patrol car",
+     "deck",
+     "clock"
+    ],
+    "shot": "deckrain",
+    "time": "flood",
+    "cars": "trooper",
+    "clock": {
+     "at": "eleven",
+     "from": 38400
+    }
+   }
+  },
+  {
+   "id": "d-light",
+   "scene": "directed",
+   "role": "level",
+   "say": "It was raining lightly. Traffic was light to moderate, and drivers could see well through the rain. Up on the deck, nothing looked wrong.",
+   "events": {
+    "raining": {
+     "word": "raining"
+    },
+    "Traffic": {
+     "word": "Traffic"
+    },
+    "drivers": {
+     "word": "drivers"
+    },
+    "deck": {
+     "word": "deck"
+    },
+    "wrong": {
+     "word": "wrong"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "low along the deck in the rain, cars and a tractor-trailer passing, wipers and headlights",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "wrong",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "raining",
+      "what": "light rain over the deck"
+     },
+     {
+      "at": "Traffic",
+      "what": "cars pass, headlights on"
+     },
+     {
+      "at": "drivers",
+      "what": "a tractor-trailer rolls by"
+     },
+     {
+      "at": "deck",
+      "what": "the camera follows it along the deck"
+     },
+     {
+      "at": "wrong",
+      "what": "the deck looks normal from end to end"
+     }
+    ],
+    "things": [
+     "cars",
+     "tractor-trailer",
+     "deck",
+     "rain"
+    ],
+    "shot": "decklow",
+    "time": "flood",
+    "cars": "traffic",
+    "semi": true
+   }
+  },
+  {
+   "id": "c-give",
+   "scene": "directed",
+   "role": "level",
+   "say": "About five minutes later, pier three gave way.",
+   "events": {
+    "minutes": {
+     "word": "minutes"
+    },
+    "pier": {
+     "word": "pier"
+    },
+    "way": {
+     "word": "way"
+    }
+   },
+   "params": {
+    "component": "Fall",
+    "place": "close on pier three's base in the rain, the water tearing past, the clock on the frame",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "way",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "minutes",
+      "what": "the clock runs on to the time"
+     },
+     {
+      "at": "pier",
+      "what": "pier three's base in the flood, glowing red"
+     },
+     {
+      "at": "way",
+      "what": "the base lurches; silence, then a deep boom"
+     }
+    ],
+    "things": [
+     "pier three",
+     "clock",
+     "flood"
+    ],
+    "chapter": "THE COLLAPSE",
+    "shot": "pierclose",
+    "time": "flood",
+    "clock": {
+     "at": "minutes",
+     "from": 38700
+    },
+    "hot": "pier",
+    "fall": "first",
+    "fallAt": "way",
+    "slow": true
+   },
+   "sfx": [
+    {
+     "kind": "subboom",
+     "at": "way"
+    }
+   ]
+  },
+  {
+   "id": "c-drop",
+   "scene": "directed",
+   "role": "level",
+   "say": "Its base wall split, and the upstream end dropped into the scour hole. The column above it came down, and both spans it carried fell {fact4} into the creek.",
+   "events": {
+    "split": {
+     "word": "split"
+    },
+    "dropped": {
+     "word": "dropped"
+    },
+    "column": {
+     "word": "column"
+    },
+    "spans": {
+     "word": "spans"
+    },
+    "creek": {
+     "word": "creek"
+    }
+   },
+   "params": {
+    "component": "Fall",
+    "place": "the pier in cutaway in the flood as it tips into the hole, the spans above folding down, the height tape beside the frame",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "creek",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "split",
+      "what": "the base wall cracks red"
+     },
+     {
+      "at": "dropped",
+      "what": "the upstream end sinks into the hole and tips"
+     },
+     {
+      "at": "column",
+      "what": "the column above comes down"
+     },
+     {
+      "at": "spans",
+      "what": "both spans fold"
+     },
+     {
+      "at": "creek",
+      "what": "they plunge; the height tape runs down"
+     }
+    ],
+    "things": [
+     "pier three",
+     "scour hole",
+     "column",
+     "two spans",
+     "height tape"
+    ],
+    "fig": {
+     "drop": "{fact4}"
+    },
+    "shot": "cutfall",
+    "time": "flood",
+    "fall": "first",
+    "fallAt": "dropped",
+    "scour": 0.9,
+    "stones": 0.2,
+    "cut": 1,
+    "alt": {
+     "at": "spans",
+     "fig": "drop"
+    },
+    "slow": true,
+    "tag": "slow motion"
+   }
+  },
+  {
+   "id": "c-cars",
+   "scene": "directed",
+   "role": "level",
+   "say": "Who was up there? A car and a tractor-trailer were crossing those spans as they fell.",
+   "events": {
+    "car": {
+     "word": "car"
+    },
+    "tractor-trailer": {
+     "word": "tractor-trailer"
+    },
+    "crossing": {
+     "word": "crossing"
+    },
+    "fell": {
+     "word": "fell"
+    }
+   },
+   "params": {
+    "component": "Fall",
+    "place": "on the deck as the spans tilt: a car and a tractor-trailer sliding with them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "fell",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "car",
+      "what": "the car on the tilting span"
+     },
+     {
+      "at": "tractor-trailer",
+      "what": "the tractor-trailer beside it"
+     },
+     {
+      "at": "crossing",
+      "what": "their headlights swing"
+     },
+     {
+      "at": "fell",
+      "what": "they drop out of frame with the deck"
+     }
+    ],
+    "things": [
+     "car",
+     "tractor-trailer",
+     "tilting span"
+    ],
+    "shot": "deckfall",
+    "time": "flood",
+    "fall": "first",
+    "fallAt": "crossing",
+    "cars": "crossing",
+    "semi": true
+   }
+  },
+  {
+   "id": "c-heard",
+   "scene": "directed",
+   "role": "level",
+   "say": "About {fact14} downstream, volunteer firemen were watching the water. They heard a loud noise, looked up, and saw two sections of the bridge come down.",
+   "events": {
+    "downstream": {
+     "word": "downstream"
+    },
+    "firemen": {
+     "word": "firemen"
+    },
+    "noise": {
+     "word": "noise"
+    },
+    "looked": {
+     "word": "looked"
+    },
+    "sections": {
+     "word": "sections"
+    }
+   },
+   "params": {
+    "component": "Fall",
+    "place": "far downstream at the Route 5S bridge in the rain, watchers at the rail, the Thruway bridge in the distance falling",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "sections",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "downstream",
+      "what": "the far bridge downstream, watchers at the rail"
+     },
+     {
+      "at": "firemen",
+      "what": "a tag: volunteer firemen"
+     },
+     {
+      "at": "noise",
+      "what": "the quote types on as text"
+     },
+     {
+      "at": "looked",
+      "what": "the watchers turn"
+     },
+     {
+      "at": "sections",
+      "what": "far off, the spans fall into the water"
+     }
+    ],
+    "things": [
+     "downstream bridge",
+     "watchers",
+     "far collapse",
+     "quote"
+    ],
+    "fig": {
+     "dist": "{fact14}"
+    },
+    "shot": "far",
+    "time": "flood",
+    "fall": "first",
+    "fallAt": "sections",
+    "watchers": true,
+    "readout": {
+     "at": "downstream",
+     "fig": "dist",
+     "label": "FEET DOWNSTREAM"
+    },
+    "quote": {
+     "at": "noise",
+     "text": "“LIKE AN EXPLOSION OR THUNDER” · WITNESSES"
+    }
+   }
+  },
+  {
+   "id": "c-gap",
+   "scene": "directed",
+   "role": "level",
+   "say": "Moments later, two more cars drove into the gap. A second after that, a car from the other side went in too.",
+   "events": {
+    "Moments": {
+     "word": "Moments"
+    },
+    "gap": {
+     "word": "gap"
+    },
+    "second": {
+     "word": "second"
+    },
+    "side": {
+     "word": "side"
+    }
+   },
+   "params": {
+    "component": "Fall",
+    "place": "the broken deck's edge in the rain, headlights reaching the gap from both sides",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "gap",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Moments",
+      "what": "headlights come along the deck"
+     },
+     {
+      "at": "gap",
+      "what": "the edge of the gap glows red"
+     },
+     {
+      "at": "second",
+      "what": "a car's lights tip over the edge"
+     },
+     {
+      "at": "side",
+      "what": "lights from the far side reach their edge too"
+     }
+    ],
+    "things": [
+     "deck edge",
+     "headlights",
+     "the gap"
+    ],
+    "shot": "gapclose",
+    "time": "flood",
+    "fall": "firstdone",
+    "cars": "gap",
+    "gapAt": "gap"
+   }
+  },
+  {
+   "id": "c-toll",
+   "scene": "directed",
+   "role": "level",
+   "say": "{fact3} vehicles went into the fast brown water. {fact2} people died.",
+   "events": {
+    "vehicles": {
+     "word": "vehicles"
+    },
+    "water": {
+     "word": "water"
+    },
+    "people": {
+     "word": "people"
+    },
+    "died": {
+     "word": "died"
+    }
+   },
+   "params": {
+    "component": "Fall",
+    "place": "the wide valley in rain from far off, the bridge broken, rescuers' lamps on the bank, a memorial plate",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "died",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "vehicles",
+      "what": "the broken bridge from far off in rain"
+     },
+     {
+      "at": "water",
+      "what": "the brown water rushes through the gap"
+     },
+     {
+      "at": "people",
+      "what": "rescuers' lamps move on the bank"
+     },
+     {
+      "at": "died",
+      "what": "the memorial plate's figures land"
+     }
+    ],
+    "things": [
+     "broken bridge",
+     "rescuers",
+     "memorial plate"
+    ],
+    "fig": {
+     "veh": "{fact3}",
+     "dead": "{fact2}"
+    },
+    "shot": "farwide",
+    "time": "flood",
+    "fall": "firstdone",
+    "rescuers": true,
+    "memorial": {
+     "veh": "veh",
+     "dead": "dead"
+    }
+   }
+  },
+  {
+   "id": "c-90",
+   "scene": "directed",
+   "role": "level",
+   "say": "And it still wasn't over. {fact6} after the first fall, pier two collapsed, and a third span went down.",
+   "events": {
+    "still": {
+     "word": "still"
+    },
+    "minutes": {
+     "word": "minutes"
+    },
+    "pier": {
+     "word": "pier"
+    },
+    "span": {
+     "word": "span"
+    }
+   },
+   "params": {
+    "component": "Fall",
+    "place": "the broken bridge from the bank, the clock running on, pier two dropping",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "span",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "still",
+      "what": "the clock runs fast"
+     },
+     {
+      "at": "minutes",
+      "what": "the timer counts the minutes"
+     },
+     {
+      "at": "pier",
+      "what": "pier two drops at its downstream end"
+     },
+     {
+      "at": "span",
+      "what": "the next span falls into the creek"
+     }
+    ],
+    "things": [
+     "broken bridge",
+     "pier two",
+     "clock"
+    ],
+    "fig": {
+     "min": "{fact6}"
+    },
+    "shot": "side",
+    "time": "flood",
+    "fall": "firstdone",
+    "secondAt": "pier",
+    "clock": {
+     "at": "still",
+     "from": 38700,
+     "rate": 180
+    },
+    "timer": {
+     "at": "minutes",
+     "fig": "min"
+    },
+    "tag": "time sped up"
+   },
+   "sfx": [
+    {
+     "kind": "subboom",
+     "at": "span"
+    }
+   ]
+  },
+  {
+   "id": "c-why2",
+   "scene": "directed",
+   "role": "level",
+   "say": "The wreckage in the creek had turned the current. The faster water tore the soil out from under pier two.",
+   "events": {
+    "wreckage": {
+     "word": "wreckage"
+    },
+    "turned": {
+     "word": "turned"
+    },
+    "faster": {
+     "word": "faster"
+    },
+    "soil": {
+     "word": "soil"
+    }
+   },
+   "params": {
+    "component": "Footing",
+    "place": "under the water at pier two: fallen girders upstream bending the current, the soil streaming away",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "soil",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "wreckage",
+      "what": "fallen girders lie in the creek"
+     },
+     {
+      "at": "turned",
+      "what": "red current lines bend round them"
+     },
+     {
+      "at": "faster",
+      "what": "they speed up at pier two"
+     },
+     {
+      "at": "soil",
+      "what": "the soil under pier two streams away"
+     }
+    ],
+    "things": [
+     "fallen girders",
+     "current lines",
+     "pier two footing"
+    ],
+    "shot": "pierbunder",
+    "time": "flood",
+    "pierb": true,
+    "current": "turned",
+    "scour": [
+     0.2,
+     0.8
+    ],
+    "scourAt": "soil",
+    "stones": 0.3,
+    "cut": 1
+   }
+  },
+  {
+   "id": "recap2",
+   "scene": "directed",
+   "role": "turn",
+   "say": "Line up the links: a slab on soil, stones washed away, inspections that never went underwater, and a repair crossed out. Which one does the safety board blame?",
+   "events": {
+    "links": {
+     "word": "links"
+    },
+    "slab": {
+     "word": "slab"
+    },
+    "stones": {
+     "word": "stones"
+    },
+    "inspections": {
+     "word": "inspections"
+    },
+    "repair": {
+     "word": "repair"
+    },
+    "blame": {
+     "word": "blame"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "the broken bridge at dusk after the flood, tags stacking over it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "blame",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "links",
+      "what": "the broken bridge at dusk"
+     },
+     {
+      "at": "slab",
+      "what": "tag one"
+     },
+     {
+      "at": "stones",
+      "what": "tag two"
+     },
+     {
+      "at": "inspections",
+      "what": "tag three"
+     },
+     {
+      "at": "repair",
+      "what": "tag four, red"
+     },
+     {
+      "at": "blame",
+      "what": "the camera pushes towards pier three's stump"
+     }
+    ],
+    "things": [
+     "broken bridge",
+     "four tags"
+    ],
+    "shot": "dusk",
+    "time": "dusk",
+    "fall": "seconddone",
+    "chips": [
+     {
+      "at": "slab",
+      "text": "A SLAB ON SOIL"
+     },
+     {
+      "at": "stones",
+      "text": "STONES WASHED AWAY"
+     },
+     {
+      "at": "inspections",
+      "text": "NEVER LOOKED BELOW"
+     },
+     {
+      "at": "repair",
+      "text": "REPAIR CROSSED OUT",
+      "red": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "r-adopt",
+   "scene": "directed",
+   "role": "level",
+   "say": "In {fact13}, the National Transportation Safety Board adopted its report. What did it find?",
+   "events": {
+    "National": {
+     "word": "National"
+    },
+    "Board": {
+     "word": "Board"
+    },
+    "adopted": {
+     "word": "adopted"
+    },
+    "report": {
+     "word": "report"
+    }
+   },
+   "params": {
+    "component": "Report",
+    "place": "the NTSB report on the investigator's desk, its cover page",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "report",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "National",
+      "what": "the report slides onto the desk"
+     },
+     {
+      "at": "Board",
+      "what": "the agency line highlights"
+     },
+     {
+      "at": "adopted",
+      "what": "the title line underlines"
+     },
+     {
+      "at": "report",
+      "what": "a stamp: adopted, with the year"
+     }
+    ],
+    "things": [
+     "report cover",
+     "stamp"
+    ],
+    "fig": {
+     "year": "{fact13}"
+    },
+    "chapter": "THE FINDINGS",
+    "mode": "cover"
+   }
+  },
+  {
+   "id": "r-cause",
+   "scene": "directed",
+   "role": "level",
+   "say": "The probable cause: the Thruway Authority failed to maintain enough riprap around the piers, and the soil beneath the footings eroded away.",
+   "events": {
+    "probable": {
+     "word": "probable"
+    },
+    "maintain": {
+     "word": "maintain"
+    },
+    "riprap": {
+     "word": "riprap"
+    },
+    "eroded": {
+     "word": "eroded"
+    }
+   },
+   "params": {
+    "component": "Report",
+    "place": "the report's probable-cause page, the sentence highlighted",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "eroded",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "probable",
+      "what": "the page lights"
+     },
+     {
+      "at": "maintain",
+      "what": "the cause line highlights"
+     },
+     {
+      "at": "riprap",
+      "what": "riprap underlines"
+     },
+     {
+      "at": "eroded",
+      "what": "the quote card types on"
+     }
+    ],
+    "things": [
+     "report page",
+     "highlight",
+     "quote card"
+    ],
+    "mode": "cause"
+   }
+  },
+  {
+   "id": "r-contrib",
+   "scene": "directed",
+   "role": "level",
+   "say": "Contributing were ambiguous plans, a weak inspection program, and too little oversight by the state and federal highway agencies.",
+   "events": {
+    "Contributing": {
+     "word": "Contributing"
+    },
+    "plans": {
+     "word": "plans"
+    },
+    "inspection": {
+     "word": "inspection"
+    },
+    "oversight": {
+     "word": "oversight"
+    }
+   },
+   "params": {
+    "component": "Report",
+    "place": "the same page, the contributing factors highlighted one by one",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "oversight",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Contributing",
+      "what": "the next lines light"
+     },
+     {
+      "at": "plans",
+      "what": "ambiguous plans highlights"
+     },
+     {
+      "at": "inspection",
+      "what": "the inspection program underlines"
+     },
+     {
+      "at": "oversight",
+      "what": "the quote card types on"
+     }
+    ],
+    "things": [
+     "report page",
+     "highlights",
+     "quote card"
+    ],
+    "mode": "contrib"
+   }
+  },
+  {
+   "id": "r-under",
+   "scene": "directed",
+   "role": "level",
+   "say": "And underwater checks? The board found the federal highway agency had been slow to get states to adopt proper underwater inspection programs.",
+   "events": {
+    "checks": {
+     "word": "checks"
+    },
+    "federal": {
+     "word": "federal"
+    },
+    "slow": {
+     "word": "slow"
+    },
+    "underwater": {
+     "word": "underwater"
+    },
+    "programs": {
+     "word": "programs"
+    }
+   },
+   "params": {
+    "component": "Report",
+    "place": "the report's oversight page, the line about underwater inspection highlighted",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "underwater",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "checks",
+      "what": "the page slides in"
+     },
+     {
+      "at": "federal",
+      "what": "the agency line lights"
+     },
+     {
+      "at": "slow",
+      "what": "particularly slow highlights"
+     },
+     {
+      "at": "underwater",
+      "what": "the quote card types on"
+     },
+     {
+      "at": "programs",
+      "what": "the quote card's red bar fills"
+     }
+    ],
+    "things": [
+     "report page",
+     "highlight",
+     "quote card"
+    ],
+    "mode": "under"
+   }
+  },
+  {
+   "id": "r-redund",
+   "scene": "directed",
+   "role": "level",
+   "say": "What made it fall so fast? The board pointed to the design: with no structural redundancy, one failed pier dropped its spans at once.",
+   "events": {
+    "fast": {
+     "word": "fast"
+    },
+    "design": {
+     "word": "design"
+    },
+    "redundancy": {
+     "word": "redundancy"
+    },
+    "pier": {
+     "word": "pier"
+    },
+    "once": {
+     "word": "once"
+    }
+   },
+   "params": {
+    "component": "Section",
+    "place": "an engineer's elevation of the five spans and four piers, one pier failing",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "pier",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "fast",
+      "what": "the bridge elevation draws on"
+     },
+     {
+      "at": "design",
+      "what": "each span outlines on its own"
+     },
+     {
+      "at": "redundancy",
+      "what": "a label: no redundancy"
+     },
+     {
+      "at": "pier",
+      "what": "pier three's support fails red"
+     },
+     {
+      "at": "once",
+      "what": "both spans hinge down"
+     }
+    ],
+    "things": [
+     "bridge elevation",
+     "spans",
+     "failing pier"
+    ],
+    "mode": "redund",
+    "tag": "as reported"
+   }
+  },
+  {
+   "id": "r-600",
+   "scene": "directed",
+   "role": "level",
+   "say": "And one finding stings. Had the missing riprap been replaced with those {fact10}-pound stones, as advised in {fact9}, the bridge probably would not have collapsed.",
+   "events": {
+    "finding": {
+     "word": "finding"
+    },
+    "replaced": {
+     "word": "replaced"
+    },
+    "stones": {
+     "word": "stones"
+    },
+    "advised": {
+     "word": "advised"
+    },
+    "bridge": {
+     "word": "bridge"
+    },
+    "collapsed": {
+     "word": "collapsed"
+    }
+   },
+   "params": {
+    "component": "Report",
+    "place": "the report's findings page, finding twenty highlighted",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "collapsed",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "finding",
+      "what": "the findings page slides in"
+     },
+     {
+      "at": "replaced",
+      "what": "the line highlights"
+     },
+     {
+      "at": "stones",
+      "what": "the stone weight figure lands"
+     },
+     {
+      "at": "advised",
+      "what": "the year lands beside it"
+     },
+     {
+      "at": "bridge",
+      "what": "the page's last line lights"
+     },
+     {
+      "at": "collapsed",
+      "what": "the quote card types on"
+     }
+    ],
+    "things": [
+     "findings page",
+     "highlight",
+     "figures"
+    ],
+    "fig": {
+     "lb": "{fact10}",
+     "year": "{fact9}",
+     "flood": "{fact1}"
+    },
+    "mode": "finding"
+   }
+  },
+  {
+   "id": "r-kept",
+   "scene": "directed",
+   "role": "level",
+   "say": "It went further. Even the stones first laid, kept topped up as they were placed, would probably have saved it.",
+   "events": {
+    "further": {
+     "word": "further"
+    },
+    "laid": {
+     "word": "laid"
+    },
+    "topped": {
+     "word": "topped"
+    },
+    "saved": {
+     "word": "saved"
+    }
+   },
+   "params": {
+    "component": "Footing",
+    "place": "the footing in section in a flood, the ring of stones whole as first laid, the soil safe beneath",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "saved",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "further",
+      "what": "the camera drifts along the slab"
+     },
+     {
+      "at": "laid",
+      "what": "the full ring of stones lights"
+     },
+     {
+      "at": "topped",
+      "what": "a few fresh stones drop into place"
+     },
+     {
+      "at": "saved",
+      "what": "the soil under it glows safe blue"
+     }
+    ],
+    "things": [
+     "full ring of stones",
+     "slab",
+     "soil"
+    ],
+    "shot": "ring",
+    "time": "flood",
+    "scour": 0,
+    "stones": [
+     0.8,
+     1
+    ],
+    "washAt": "topped",
+    "refill": true,
+    "cut": 1,
+    "stonesLit": "laid",
+    "safeSoil": "saved",
+    "tag": "as reported"
+   }
+  },
+  {
+   "id": "x-recs",
+   "scene": "directed",
+   "role": "level",
+   "say": "Its report carried {fact7} recommendations: to the Federal Highway Administration and the US transport department, to New York's transport department, and to the associations of highway officials.",
+   "events": {
+    "recommendations": {
+     "word": "recommendations"
+    },
+    "tick": {
+     "sec": 5.4
+    },
+    "Federal": {
+     "word": "Federal"
+    },
+    "New": {
+     "word": "New"
+    },
+    "officials": {
+     "word": "officials"
+    }
+   },
+   "params": {
+    "component": "Report",
+    "place": "the report's recommendations page, the three recipients lighting",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "officials",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "recommendations",
+      "what": "the count lands"
+     },
+     {
+      "at": "tick",
+      "what": "the count card pulses"
+     },
+     {
+      "at": "Federal",
+      "what": "the Federal Highway Administration row lights"
+     },
+     {
+      "at": "New",
+      "what": "the New York transport department row lights"
+     },
+     {
+      "at": "officials",
+      "what": "the state officials row lights"
+     }
+    ],
+    "things": [
+     "recommendations page",
+     "count",
+     "three rows"
+    ],
+    "fig": {
+     "recs": "{fact7}"
+    },
+    "chapter": "WHAT CHANGED",
+    "mode": "recs"
+   }
+  },
+  {
+   "id": "x-dive",
+   "scene": "directed",
+   "role": "level",
+   "say": "And on the rivers themselves? After Schoharie, highway officials pushed every state to check its bridges over water for scour, and to send divers down to inspect what sits below the waterline.",
+   "events": {
+    "Schoharie": {
+     "word": "Schoharie"
+    },
+    "scour": {
+     "word": "scour"
+    },
+    "divers": {
+     "word": "divers"
+    },
+    "check": {
+     "word": "check"
+    },
+    "inspect": {
+     "word": "inspect"
+    },
+    "waterline": {
+     "word": "waterline"
+    }
+   },
+   "params": {
+    "component": "Footing",
+    "place": "under clear water at a pier: a diver with a lamp working along the footing, measuring the bed",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "divers",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Schoharie",
+      "what": "the calm creek bed at a rebuilt pier"
+     },
+     {
+      "at": "scour",
+      "what": "a survey line sweeps the bed"
+     },
+     {
+      "at": "divers",
+      "what": "a diver's lamp comes down the pier"
+     },
+     {
+      "at": "check",
+      "what": "the survey line glows along the bed"
+     },
+     {
+      "at": "inspect",
+      "what": "the lamp sweeps the stones"
+     },
+     {
+      "at": "waterline",
+      "what": "the camera looks up at the bright waterline"
+     }
+    ],
+    "things": [
+     "diver",
+     "lamp",
+     "pier footing",
+     "stones"
+    ],
+    "shot": "dive",
+    "time": "clear",
+    "scour": 0,
+    "stones": 1,
+    "cut": 1,
+    "diver": "divers",
+    "survey": "scour"
+   }
+  },
+  {
+   "id": "x-refill",
+   "scene": "directed",
+   "role": "level",
+   "say": "And the board said that when inspectors find riprap missing at a bridge that depends on it, the stones must be put back to the design.",
+   "events": {
+    "inspectors": {
+     "word": "inspectors"
+    },
+    "missing": {
+     "word": "missing"
+    },
+    "depends": {
+     "word": "depends"
+    },
+    "stones": {
+     "word": "stones"
+    },
+    "design": {
+     "word": "design"
+    }
+   },
+   "params": {
+    "component": "Footing",
+    "place": "the footing in section, the gaps in the ring filled stone by stone",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "design",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "inspectors",
+      "what": "the ring with gaps"
+     },
+     {
+      "at": "missing",
+      "what": "the gaps glow red"
+     },
+     {
+      "at": "depends",
+      "what": "the slab lights"
+     },
+     {
+      "at": "stones",
+      "what": "new stones drop into the gaps"
+     },
+     {
+      "at": "design",
+      "what": "the full ring glows blue"
+     }
+    ],
+    "things": [
+     "ring with gaps",
+     "new stones",
+     "slab"
+    ],
+    "shot": "ring",
+    "time": "clear",
+    "scour": 0,
+    "stones": [
+     0.5,
+     1
+    ],
+    "washAt": "stones",
+    "refill": true,
+    "cut": 1,
+    "stonesLit": "design"
+   }
+  },
+  {
+   "id": "x-find",
+   "scene": "directed",
+   "role": "level",
+   "say": "It also told the federal agency to find every bridge like this one: two girders, spans resting on their own, and shallow footings in a stream, and check what lay beneath them.",
+   "events": {
+    "federal": {
+     "word": "federal"
+    },
+    "girders": {
+     "word": "girders"
+    },
+    "resting": {
+     "word": "resting"
+    },
+    "footings": {
+     "word": "footings"
+    },
+    "beneath": {
+     "word": "beneath"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "place": "high over the rebuilt crossing on a clear day, then down along its piers",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "footings",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "federal",
+      "what": "the valley in clear light"
+     },
+     {
+      "at": "girders",
+      "what": "the girders light along the spans"
+     },
+     {
+      "at": "resting",
+      "what": "each span outlines on its own"
+     },
+     {
+      "at": "footings",
+      "what": "the camera drops toward a pier at the waterline"
+     },
+     {
+      "at": "beneath",
+      "what": "the water clears to show the footing"
+     }
+    ],
+    "things": [
+     "the bridge",
+     "girders",
+     "piers",
+     "footings"
+    ],
+    "shot": "upstream",
+    "time": "clear",
+    "glow": [
+     {
+      "at": "girders",
+      "part": "girders"
+     },
+     {
+      "at": "resting",
+      "part": "spans"
+     }
+    ],
+    "ringsAt": "beneath"
+   }
+  },
+  {
+   "id": "x-score",
+   "scene": "directed",
+   "role": "level",
+   "say": "A slab on soil. Stones that washed away. Inspections that stayed above the water. A repair deleted from a contract. And a bridge with no backup.",
+   "events": {
+    "slab": {
+     "word": "slab"
+    },
+    "Stones": {
+     "word": "Stones"
+    },
+    "Inspections": {
+     "word": "Inspections"
+    },
+    "repair": {
+     "word": "repair"
+    },
+    "backup": {
+     "word": "backup"
+    }
+   },
+   "params": {
+    "component": "Board",
+    "place": "the cause scorecard pinned on the drafting table",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "backup",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "slab",
+      "what": "link one stamps"
+     },
+     {
+      "at": "Stones",
+      "what": "link two stamps"
+     },
+     {
+      "at": "Inspections",
+      "what": "link three stamps"
+     },
+     {
+      "at": "repair",
+      "what": "link four stamps red"
+     },
+     {
+      "at": "backup",
+      "what": "link five stamps"
+     }
+    ],
+    "things": [
+     "scorecard",
+     "five links",
+     "stamps"
+    ],
+    "tag": "as reported"
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "say": "Nothing hit the Schoharie Creek bridge. The water only took what had been left unguarded. The fix was on paper in {fact9}, and someone crossed it out.",
+   "events": {
+    "Nothing": {
+     "word": "Nothing"
+    },
+    "hit": {
+     "word": "hit"
+    },
+    "took": {
+     "word": "took"
+    },
+    "unguarded": {
+     "word": "unguarded"
+    },
+    "paper": {
+     "word": "paper"
+    },
+    "crossed": {
+     "word": "crossed"
+    }
+   },
+   "params": {
+    "component": "Footing",
+    "place": "under the flood at pier three again: the slab over its hole, the stones gone, the crossed-out contract line floating as a tag",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "crossed",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Nothing",
+      "what": "the slab over the hole in the flood"
+     },
+     {
+      "at": "hit",
+      "what": "the camera drifts past the gaps"
+     },
+     {
+      "at": "took",
+      "what": "the hollow under the slab pulses darker"
+     },
+     {
+      "at": "unguarded",
+      "what": "the empty places in the ring glow red"
+     },
+     {
+      "at": "paper",
+      "what": "a tag types: the fix, with its year"
+     },
+     {
+      "at": "crossed",
+      "what": "a red line strikes it through"
+     }
+    ],
+    "things": [
+     "slab",
+     "scour hole",
+     "tag"
+    ],
+    "fig": {
+     "year": "{fact9}"
+    },
+    "shot": "hookunder",
+    "time": "flood",
+    "scour": 0.8,
+    "stones": 0.3,
+    "cut": 1,
+    "hot": "paper",
+    "fixTag": {
+     "at": "paper",
+     "strike": "crossed"
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "level",
+   "say": "So which warning should have saved it? Tell us in the comments.",
+   "events": {
+    "warning": {
+     "word": "warning"
+    },
+    "saved": {
+     "word": "saved"
+    },
+    "comments": {
+     "word": "comments"
+    }
+   },
+   "params": {
+    "component": "Footing",
+    "place": "under the flooded creek at pier three: the footing slab, the last stones, the hollow under it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "comments",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "warning",
+      "what": "the slab under the flood, two warning tags"
+     },
+     {
+      "at": "saved",
+      "what": "one tag pulses"
+     },
+     {
+      "at": "comments",
+      "what": "the camera pushes towards the hollow"
+     }
+    ],
+    "things": [
+     "footing slab",
+     "stones",
+     "hollow",
+     "two tags"
+    ],
+    "shot": "hookunder",
+    "time": "flood",
+    "scour": 0.6,
+    "stones": 0.35,
+    "cut": 1,
+    "chips": [
+     {
+      "at": "warning",
+      "text": "MISSING STONES"
+     },
+     {
+      "at": "warning",
+      "text": "SCOUR AT TWO PIERS",
+      "red": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "outro",
+   "scene": "end",
+   "transition": "fade",
+   "params": {
+    "cta": "Which warning should have saved this bridge?",
+    "follow": "Subscribe for the next investigation",
+    "assumption": "From the NTSB's highway accident report on the Schoharie Creek Bridge collapse. The scenes are reconstructions, not actual footage; the bridge, creek and footings are simplified."
+   }
+  }
+ ],
+ "thumbnail": {
+  "layout": "custom",
+  "engine": "3d",
+  "component": "Thumb",
+  "words": "Cars still *crossing*",
+  "pattern_id": "P2",
+  "things": [
+   "the Schoharie Creek bridge in the flood with cars and a truck on its deck",
+   "pier three's footing cut open over a red-lit hole",
+   "the brown flood"
+  ],
+  "pattern": "the structure with the people on it at true scale, the failing part lit red below them",
+  "mark": "the Thruway bridge's steel spans on concrete frame piers over the brown Schoharie flood",
+  "references": [
+   {
+    "id": "WcEZOpUT3S4",
+    "views": 649426,
+    "what": "the collapsed Schoharie bridge itself over the flood, SCHOHARIE huge in black on white above it"
+   },
+   {
+    "id": "zRM2AnwNY20",
+    "views": 11157040,
+    "what": "the failed structure from above, the breach torn open in the middle, no words"
+   }
+  ],
+  "unique": "renderer.thumbs refs found two videos: Brick Immortar's Schoharie Creek Bridge collapse and the plan's demand reference (Practical Engineering's Taum Sauk dam); no third hit on this story, so these follow the channel's thumbnail playbook patterns",
+  "score": 6,
+  "why": "1,5,6,7,8,9 = 6; missed 2 (our stylised low-poly 3D next to the real photo of the wreck), 3 (the cars on the deck are too small to read at phone size), 4 (nothing names Schoharie) and 10 (beside Brick Immortar's real photo it would lose the click)."
+ },
+ "thumbnails": [
+  {
+   "layout": "custom",
+   "engine": "3d",
+   "component": "ThumbB",
+   "words": "Standing on *nothing*",
+   "pattern_id": "P3",
+   "things": [
+    "pier three's footing slab hanging over its scour hole",
+    "the last stones of its ring",
+    "the pier rising out of frame"
+   ],
+   "pattern": "the one part that changed, as it was meant to be and as it was: the slab whose armour washed away, the hole under it red",
+   "mark": "the concrete frame pier and its wide spread-footing slab, cut open under the brown water",
+   "references": [
+    {
+     "id": "WcEZOpUT3S4",
+     "views": 649426,
+     "what": "the collapsed Schoharie bridge itself over the flood, SCHOHARIE huge in black on white above it"
+    },
+    {
+     "id": "zRM2AnwNY20",
+     "views": 11157040,
+     "what": "the failed structure from above, the breach torn open in the middle, no words"
+    }
+   ],
+   "unique": "renderer.thumbs refs found two videos: Brick Immortar's Schoharie Creek Bridge collapse and the plan's demand reference (Practical Engineering's Taum Sauk dam); no third hit on this story, so these follow the channel's thumbnail playbook patterns",
+   "score": 5,
+   "why": "5,6,7,8,9 = 5; missed 1 and 3 (the cutaway pier and slab read as abstract blocks at phone size), 2 (stylised 3D), 4 (nothing names the event) and 10 (it reads as a diagram next to the real photo)."
+  },
+  {
+   "layout": "custom",
+   "engine": "3d",
+   "component": "ThumbC",
+   "words": "*SCHOHARIE*",
+   "pattern_id": "P4",
+   "things": [
+    "the bridge side-on as pier three tips and two spans fold into the flood",
+    "the brown flood",
+    "rain"
+   ],
+   "pattern": "the event's name huge over its realistic place, as the topic's own hit names it",
+   "mark": "the Schoharie Creek bridge's five spans with the two over pier three folding, the name SCHOHARIE in the words",
+   "references": [
+    {
+     "id": "WcEZOpUT3S4",
+     "views": 649426,
+     "what": "the collapsed Schoharie bridge itself over the flood, SCHOHARIE huge in black on white above it"
+    },
+    {
+     "id": "zRM2AnwNY20",
+     "views": 11157040,
+     "what": "the failed structure from above, the breach torn open in the middle, no words"
+    }
+   ],
+   "unique": "renderer.thumbs refs found two videos: Brick Immortar's Schoharie Creek Bridge collapse and the plan's demand reference (Practical Engineering's Taum Sauk dam); no third hit on this story, so these follow the channel's thumbnail playbook patterns",
+   "score": 8,
+   "why": "1,3,4,5,6,7,8,9 = 8; missed 2 (our 3D is stylised next to the real photo) and 10 (Brick Immortar's real wreck photo is more real). SCHOHARIE names the event as the topic's own hit does, the two spans fold red into the brown flood across most of the frame, one word, the bottom-right corner is clear."
+  }
+ ],
+ "thumbnail_pick": "c"
+}
