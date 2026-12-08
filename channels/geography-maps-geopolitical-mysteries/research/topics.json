@@ -26,12 +26,12 @@
       "why_now": "First topics for the channel, from the setup research (families.json: the two core kinds).",
       "facts": [
         {
-          "label": "The Gambia, total area",
-          "value": 11300,
+          "label": "The Gambia's surface area, square km",
+          "value": 11295,
           "unit": "km2",
-          "as_of": "2022-01-01",
-          "source": "CIA World Factbook (2022)",
-          "url": "https://www.cia.gov/the-world-factbook/about/archives/2022/countries/gambia-the",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
           "fixed": true
         },
         {
@@ -120,7 +120,13 @@
         "stakes": "local",
         "era": "past",
         "anglo": true
-      }
+      },
+      "sources": [
+        "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf"
+      ],
+      "verify": [
+        "Areas re-sourced 2026-12-09 to UN Demographic Yearbook 2025 table 3 (the CIA World Factbook was retired in Feb 2026); hooks and comparisons are computed from these values"
+      ]
     },
     {
       "id": "2026-11-17-lesotho-inside-south-africa",
@@ -242,131 +248,6 @@
       }
     },
     {
-      "id": "2026-11-17-bolivia-navy-no-sea",
-      "format": "short",
-      "title": "Why does Bolivia have a navy when it has no sea?",
-      "category": "borders",
-      "kind": "evergreen",
-      "priority": "normal",
-      "stories": [
-        "why_shaped"
-      ],
-      "currency": "USD",
-      "reach": "global",
-      "demand": {
-        "title": "Why Bolivia Has a Navy ⚓ The Landlocked Country That Lost Its Coast",
-        "views": 28553,
-        "url": "https://youtube.com/shorts/_CLw3XwiaNA",
-        "channel": "Geo59",
-        "channelSubs": 3290,
-        "outlier": 8.7
-      },
-      "hook": "Why does a country with no coast keep a navy?",
-      "templates": [
-        "any"
-      ],
-      "angle": "Bolivia lost its coast to Chile in the War of the Pacific and still keeps a navy on Lake Titicaca and its rivers.",
-      "why_now": "First topics for the channel, from the setup research (families.json: the two core kinds).",
-      "facts": [
-        {
-          "label": "Bolivian Navy personnel (about)",
-          "value": 5000,
-          "unit": "count",
-          "as_of": "2018-01-01",
-          "source": "Wikipedia, Bolivian Navy",
-          "url": "https://en.wikipedia.org/wiki/Bolivian_Navy",
-          "latest": true,
-          "checked": "2026-11-19"
-        },
-        {
-          "label": "The War of the Pacific, in which Bolivia lost its coast, began",
-          "value": 1879,
-          "unit": "year",
-          "as_of": "2018-01-01",
-          "source": "Wikipedia, Bolivian Navy",
-          "url": "https://en.wikipedia.org/wiki/Bolivian_Navy",
-          "fixed": true
-        }
-      ],
-      "demand_checked": "2026-11-20",
-      "facets": {
-        "places": [
-          "Bolivia",
-          "Lake Titicaca",
-          "Chile"
-        ],
-        "region": "americas",
-        "scale": "country",
-        "fame": "known",
-        "fame_views": 97861,
-        "change": "oddity",
-        "stakes": "powers",
-        "era": "past",
-        "anglo": false
-      }
-    },
-    {
-      "id": "2026-11-17-china-one-time-zone",
-      "format": "short",
-      "title": "Why does China use one clock for a country as wide as five time zones?",
-      "category": "geography",
-      "kind": "evergreen",
-      "priority": "normal",
-      "stories": [
-        "why_shaped"
-      ],
-      "currency": "USD",
-      "reach": "global",
-      "demand": {
-        "title": "Why Does All of India Have Just ONE Time Zone?",
-        "views": 19959,
-        "url": "https://youtube.com/shorts/7b8ggcaofoQ",
-        "channel": "Whistling Facts",
-        "channelSubs": 190,
-        "outlier": 105.0
-      },
-      "hook": "Why does the sun rise at ten in the morning in part of China?",
-      "templates": [
-        "any"
-      ],
-      "angle": "China spans about 4,800 km but has run on Beijing time since 1949.",
-      "why_now": "First topics for the channel, from the setup research (families.json: the two core kinds).",
-      "facts": [
-        {
-          "label": "China's east-west span (about)",
-          "value": 4800,
-          "unit": "km",
-          "as_of": "2024-01-01",
-          "source": "Time and Date (China's single time zone)",
-          "url": "https://www.timeanddate.com/time/china/one-time-zone.html",
-          "fixed": true
-        },
-        {
-          "label": "Year China replaced its five time zones with Beijing Time",
-          "value": 1949,
-          "unit": "year",
-          "as_of": "2024-01-01",
-          "source": "Time and Date (China's single time zone)",
-          "url": "https://www.timeanddate.com/time/china/one-time-zone.html",
-          "fixed": true
-        }
-      ],
-      "demand_checked": "2026-11-20",
-      "facets": {
-        "places": [
-          "China"
-        ],
-        "region": "east_asia",
-        "scale": "country",
-        "fame": "famous",
-        "fame_views": 398520,
-        "change": "rule",
-        "stakes": "local",
-        "era": "now",
-        "anglo": false
-      }
-    },
-    {
       "id": "2026-11-17-russia-eleven-time-zones",
       "format": "short",
       "title": "Why does Russia need eleven time zones?",
@@ -415,59 +296,6 @@
         "change": "rule",
         "stakes": "local",
         "era": "now",
-        "anglo": false
-      }
-    },
-    {
-      "id": "2026-11-17-vatican-country-in-a-city",
-      "format": "short",
-      "title": "Why is the Vatican a whole country inside one city?",
-      "category": "borders",
-      "kind": "evergreen",
-      "priority": "normal",
-      "stories": [
-        "why_shaped"
-      ],
-      "currency": "USD",
-      "reach": "global",
-      "demand": {
-        "title": "World's Smallest Country | Vatican City Is Surprisingly Tiny!",
-        "views": 26395,
-        "url": "https://youtube.com/shorts/7CzFh2qcnzU",
-        "channel": "Factsxm",
-        "channelSubs": 1800,
-        "outlier": 14.7
-      },
-      "hook": "Why can you walk across a whole country in twenty minutes?",
-      "templates": [
-        "any"
-      ],
-      "angle": "The Vatican, the smallest country on Earth, is a walled state inside Rome.",
-      "why_now": "First topics for the channel, from the setup research (families.json: the two core kinds).",
-      "facts": [
-        {
-          "label": "Vatican City, area",
-          "value": 0.44,
-          "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "Britannica (smallest countries by area)",
-          "url": "https://www.britannica.com/topic/list-of-the-smallest-countries-by-area",
-          "fixed": true
-        }
-      ],
-      "demand_checked": "2026-11-20",
-      "facets": {
-        "places": [
-          "Vatican City",
-          "Rome"
-        ],
-        "region": "europe",
-        "scale": "local",
-        "fame": "known",
-        "fame_views": 121160,
-        "change": "oddity",
-        "stakes": "local",
-        "era": "past",
         "anglo": false
       }
     },
@@ -1145,89 +973,6 @@
       "found": "2026-11-19",
       "expires": "2027-02-17",
       "status": "new",
-      "id": "2026-11-19-bir-tawil-no-country-wants",
-      "title": "Why does no country want Bir Tawil?",
-      "category": "borders",
-      "priority": "normal",
-      "stories": [
-        "why_shaped"
-      ],
-      "demand": {
-        "title": "The piece of desert that no country on Earth wants",
-        "views": 42591,
-        "url": "https://youtube.com/shorts/055wKnWeerQ",
-        "channel": "Odd Atlas",
-        "channelSubs": 5250,
-        "outlier": 8.1
-      },
-      "hook": "Why is there land in Africa that no country on Earth claims?",
-      "angle": "Two British lines between Egypt and Sudan, a straight one in 1899 and a crooked one in 1902, leave Bir Tawil and the far richer Hala'ib Triangle on opposite sides; claiming Bir Tawil would mean giving up Hala'ib, so both countries refuse it.",
-      "why_now": "Odd Atlas's Short has 42.6K views on 5.25K subscribers (8.1x); only 3 Shorts on it in the niche scan, a gap lane.",
-      "device": "erase and redraw",
-      "facts": [
-        {
-          "label": "Bir Tawil, area",
-          "value": 2060,
-          "unit": "km2",
-          "as_of": "2026-11-19",
-          "source": "Wikipedia, Bir Tawil",
-          "url": "https://en.wikipedia.org/wiki/Bir_Tawil",
-          "fixed": true
-        },
-        {
-          "label": "Year of the straight political boundary between Egypt and Sudan",
-          "value": 1899,
-          "unit": "year",
-          "as_of": "1899-01-19",
-          "source": "Wikipedia, Bir Tawil",
-          "url": "https://en.wikipedia.org/wiki/Bir_Tawil",
-          "fixed": true
-        },
-        {
-          "label": "Year of the irregular administrative boundary",
-          "value": 1902,
-          "unit": "year",
-          "as_of": "1902-11-04",
-          "source": "Wikipedia, Bir Tawil",
-          "url": "https://en.wikipedia.org/wiki/Bir_Tawil",
-          "fixed": true
-        }
-      ],
-      "verify": [
-        "Hala'ib Triangle's area (about ten times Bir Tawil's), from a reputable source, before it is shown",
-        "Disputed area drawn per the recipe: show both lines and say both countries' positions, no side taken"
-      ],
-      "sources": [
-        "https://en.wikipedia.org/wiki/Bir_Tawil"
-      ],
-      "facets": {
-        "places": [
-          "Bir Tawil",
-          "Egypt",
-          "Sudan",
-          "Hala'ib Triangle"
-        ],
-        "region": "africa",
-        "scale": "local",
-        "fame": "obscure",
-        "fame_views": 17915,
-        "change": "claim",
-        "stakes": "powers",
-        "era": "past",
-        "anglo": true
-      }
-    },
-    {
-      "format": "short",
-      "kind": "evergreen",
-      "currency": "USD",
-      "reach": "global",
-      "templates": [
-        "any"
-      ],
-      "found": "2026-11-19",
-      "expires": "2027-02-17",
-      "status": "new",
       "id": "2026-11-19-what-if-malacca-closed",
       "title": "What if the Strait of Malacca closed?",
       "category": "straits",
@@ -1319,178 +1064,6 @@
         "stakes": "world",
         "era": "future",
         "anglo": false
-      }
-    },
-    {
-      "format": "short",
-      "kind": "evergreen",
-      "currency": "USD",
-      "reach": "global",
-      "templates": [
-        "any"
-      ],
-      "found": "2026-11-19",
-      "expires": "2027-02-17",
-      "status": "new",
-      "id": "2026-11-19-what-if-greenland-ice-melted",
-      "title": "What if all of Greenland's ice melted?",
-      "category": "ice",
-      "priority": "normal",
-      "stories": [
-        "what_if_world"
-      ],
-      "demand": {
-        "title": "Every Country Melts, and Only One Is Left",
-        "views": 49911,
-        "url": "https://youtube.com/shorts/9Lljm9uzah4",
-        "channel": "Had I Known",
-        "channelSubs": 3210,
-        "outlier": 15.5
-      },
-      "hook": "What if the ice on the world's biggest island all turned to water?",
-      "angle": "Greenland's ice sheet is over 3 km thick at its deepest; melted, it would raise the sea about 7.4 m, and the video floods real coastlines on the map step by step.",
-      "why_now": "'Every Country Melts' has 49.9K views on 3.2K subscribers (15.5x), from the same channel as the 2.8M 'Can Countries Roll Down a Hill'.",
-      "device": "flood or grow",
-      "facts": [
-        {
-          "label": "Sea-level rise if the whole Greenland Ice Sheet melted (about)",
-          "value": 7.4,
-          "unit": "m",
-          "as_of": "2026-11-19",
-          "source": "US National Snow and Ice Data Center",
-          "url": "https://nsidc.org/learn/parts-cryosphere/ice-sheets/ice-sheet-quick-facts",
-          "fixed": true
-        },
-        {
-          "label": "Greenland Ice Sheet area (million square kilometres)",
-          "value": 1.7,
-          "unit": "count_million",
-          "as_of": "2026-11-19",
-          "source": "US National Snow and Ice Data Center",
-          "url": "https://nsidc.org/learn/parts-cryosphere/ice-sheets/ice-sheet-quick-facts",
-          "fixed": true
-        },
-        {
-          "label": "Greenland Ice Sheet thickness at its thickest, over",
-          "value": 3,
-          "unit": "km",
-          "as_of": "2026-11-19",
-          "source": "US National Snow and Ice Data Center",
-          "url": "https://nsidc.org/learn/parts-cryosphere/ice-sheets/ice-sheet-quick-facts",
-          "fixed": true
-        }
-      ],
-      "verify": [
-        "Which cities lie under 7.4 m needs its own source (e.g. a sea-level map from Climate Central or NOAA) before any city is flooded on screen",
-        "Not the same video as the Antarctica topic: one island, one figure"
-      ],
-      "sources": [
-        "https://nsidc.org/learn/parts-cryosphere/ice-sheets/ice-sheet-quick-facts"
-      ],
-      "facets": {
-        "places": [
-          "Greenland"
-        ],
-        "region": "polar",
-        "scale": "world",
-        "fame": "famous",
-        "fame_views": 438143,
-        "change": "transform",
-        "stakes": "world",
-        "era": "future",
-        "anglo": true
-      }
-    },
-    {
-      "format": "short",
-      "kind": "evergreen",
-      "currency": "USD",
-      "reach": "global",
-      "templates": [
-        "any"
-      ],
-      "found": "2026-11-19",
-      "expires": "2027-02-17",
-      "status": "new",
-      "id": "2026-11-19-diomede-tomorrow-island",
-      "title": "Why can you see tomorrow from Alaska?",
-      "category": "borders",
-      "priority": "normal",
-      "stories": [
-        "why_shaped"
-      ],
-      "demand": {
-        "title": "The Distance Between the US and Russia is Less Than You Think – Diomede Islands",
-        "views": 27483,
-        "url": "https://youtube.com/shorts/mGOZcCaRDTc",
-        "channel": "BorderBits",
-        "channelSubs": 753,
-        "outlier": 36.5
-      },
-      "hook": "Why can you stand in America and look across at tomorrow?",
-      "angle": "Two islands in the Bering Strait, 3.8 km apart: Little Diomede is American, Big Diomede Russian, and the date line between them puts Big Diomede 21 hours ahead.",
-      "why_now": "BorderBits' Short has 27.5K views on 753 subscribers (36.5x); only 2 Diomede Shorts in the scan, none from a big channel.",
-      "device": "zoom from space",
-      "facts": [
-        {
-          "label": "Distance between Big and Little Diomede at their closest",
-          "value": 3.8,
-          "unit": "km",
-          "as_of": "2026-11-19",
-          "source": "Wikipedia, Diomede Islands",
-          "url": "https://en.wikipedia.org/wiki/Diomede_Islands",
-          "fixed": true
-        },
-        {
-          "label": "Hours Big Diomede is ahead of Little Diomede (outside summer)",
-          "value": 21,
-          "unit": "count",
-          "as_of": "2026-11-19",
-          "source": "Wikipedia, Diomede Islands",
-          "url": "https://en.wikipedia.org/wiki/Diomede_Islands",
-          "fixed": true
-        },
-        {
-          "label": "Little Diomede's population (January 2023)",
-          "value": 77,
-          "unit": "count",
-          "as_of": "2023-01-01",
-          "source": "Wikipedia, Diomede Islands",
-          "url": "https://en.wikipedia.org/wiki/Diomede_Islands",
-          "latest": true,
-          "checked": "2026-11-19"
-        },
-        {
-          "label": "Year of the treaty in which the US bought Alaska from Russia",
-          "value": 1867,
-          "unit": "year",
-          "as_of": "1867-03-30",
-          "source": "Wikipedia, Diomede Islands",
-          "url": "https://en.wikipedia.org/wiki/Diomede_Islands",
-          "fixed": true
-        }
-      ],
-      "verify": [
-        "The 1867 treaty's line runs between the two islands (the article's sentence lacks a citation: confirm on the treaty text or Britannica)",
-        "Big Diomede has no permanent civilian population (confirm before saying so)"
-      ],
-      "sources": [
-        "https://en.wikipedia.org/wiki/Diomede_Islands"
-      ],
-      "facets": {
-        "places": [
-          "Diomede Islands",
-          "Bering Strait",
-          "Alaska"
-        ],
-        "region": "polar",
-        "scale": "local",
-        "fame": "obscure",
-        "fame_views": 11987,
-        "change": "oddity",
-        "stakes": "local",
-        "era": "now",
-        "anglo": true
       }
     },
     {
@@ -2274,102 +1847,6 @@
       }
     },
     {
-      "id": "2026-11-24-canada-most-lakes",
-      "title": "Why does Canada have more lakes than any other country?",
-      "category": "lakes",
-      "kind": "evergreen",
-      "priority": "normal",
-      "stories": [
-        "why_shaped"
-      ],
-      "currency": "USD",
-      "reach": "global",
-      "demand": {
-        "title": "Why Canada Has the Weirdest Lake Names 🇨🇦🤯 2 Million Lakes",
-        "views": 3485070,
-        "url": "https://youtube.com/shorts/D0AWufa4iv4",
-        "channel": "GeoGlobeTales",
-        "channelSubs": 2090000,
-        "outlier": 1.7
-      },
-      "hook": "One country holds more than half of all the big lakes on Earth. And it isn't Russia.",
-      "angle": "Canada has about 879,800 lakes of 10 hectares or more against Russia's 201,200, out of 1.42 million in the world; the reason is on the map: the ice sheet that covered almost all of Canada scraped the hollows the lakes now fill.",
-      "why_now": "3.49M views on a 2.09M channel (beats its audience); a new category (lakes) and a map answer you can watch happen (the ice spreads, retreats, and the blue dots appear).",
-      "map_answer": "an ice sheet spreading over Canada, then melting back north, leaving the Canadian Shield freckled with blue; Russia beside it with far fewer dots",
-      "templates": [
-        "any"
-      ],
-      "format": "short",
-      "facts": [
-        {
-          "label": "Lakes of 10 hectares or larger in Canada",
-          "value": 879800,
-          "unit": "count",
-          "as_of": "2016-12-01",
-          "source": "McGill University study, Nature Communications 2016 (via WorldAtlas)",
-          "url": "https://www.worldatlas.com/articles/which-country-has-the-most-lakes-in-the-world.html",
-          "latest": true,
-          "checked": "2026-11-24"
-        },
-        {
-          "label": "Lakes of 10 hectares or larger in Russia, the next country",
-          "value": 201200,
-          "unit": "count",
-          "as_of": "2016-12-01",
-          "source": "McGill University study, Nature Communications 2016 (via WorldAtlas)",
-          "url": "https://www.worldatlas.com/articles/which-country-has-the-most-lakes-in-the-world.html",
-          "latest": true,
-          "checked": "2026-11-24"
-        },
-        {
-          "label": "Lakes of 10 hectares or larger in the whole world, in millions",
-          "value": 1.42,
-          "unit": "count_million",
-          "as_of": "2016-12-01",
-          "source": "McGill University study, Nature Communications 2016 (via WorldAtlas)",
-          "url": "https://www.worldatlas.com/articles/which-country-has-the-most-lakes-in-the-world.html",
-          "latest": true,
-          "checked": "2026-11-24"
-        },
-        {
-          "label": "Canadian lakes larger than 100 square kilometres",
-          "value": 563,
-          "unit": "count",
-          "as_of": "2024-01-01",
-          "source": "Environment and Climate Change Canada",
-          "url": "https://www.canada.ca/en/environment-climate-change/services/water-overview/sources/lakes.html",
-          "fixed": true
-        }
-      ],
-      "verify": [
-        "Canada's share of the world's lakes is computed by code from the two counts (about 62%), never typed; counts differ between studies (HydroLAKES about 863,550; a 2012 Canadian analysis about 910,400), so name the study and say 'about'",
-        "Never say Canada has more lakes than the rest of the world combined (Snopes rates that false); 'more than half of the big lakes' only if the computed share supports it",
-        "The glacial origin (the Laurentide ice sheet scouring the Canadian Shield) from an official or encyclopaedic source (Atlas of Canada, The Canadian Encyclopedia); the fact reviewer confirms it"
-      ],
-      "sources": [
-        "https://www.worldatlas.com/articles/which-country-has-the-most-lakes-in-the-world.html",
-        "https://www.canada.ca/en/environment-climate-change/services/water-overview/sources/lakes.html",
-        "https://en.wikipedia.org/wiki/List_of_lakes_of_Canada"
-      ],
-      "found": "2026-11-24",
-      "expires": "2027-02-22",
-      "status": "new",
-      "facets": {
-        "places": [
-          "Canada",
-          "Russia"
-        ],
-        "region": "americas",
-        "scale": "country",
-        "fame": "famous",
-        "fame_views": 380365,
-        "change": "transform",
-        "stakes": "local",
-        "era": "past",
-        "anglo": true
-      }
-    },
-    {
       "kind": "evergreen",
       "priority": "normal",
       "templates": [
@@ -2749,187 +2226,6 @@
         "stakes": "local",
         "era": "past",
         "anglo": false
-      }
-    },
-    {
-      "kind": "evergreen",
-      "priority": "normal",
-      "templates": [
-        "any"
-      ],
-      "currency": "USD",
-      "reach": "global",
-      "found": "2026-11-25",
-      "expires": "2027-02-23",
-      "status": "new",
-      "format": "short",
-      "id": "2026-11-25-half-the-world-in-one-circle",
-      "title": "Why do more than half the world's people live inside one circle?",
-      "category": "population",
-      "stories": [
-        "why_shaped"
-      ],
-      "demand": {
-        "title": "Did you know half the world lives here? 🌏 #geography #population #map",
-        "views": 37165,
-        "url": "https://youtube.com/shorts/-rbahnmNXdI",
-        "channel": "Mapstory",
-        "channelSubs": 74,
-        "outlier": 502.2
-      },
-      "hook": "Draw one circle on the map of Asia. More people live inside it than in the whole rest of the world. Where is it?",
-      "angle": "An LSE economist found the smallest circle holding a majority of humanity is centred near Mong Khet, Myanmar, with a 3,300 km radius (2015 data); the earlier Reddit-famous circle was about 4,000 km. Why there: monsoon rice plains of the Ganges, the Yangtze and Java.",
-      "why_now": "502x its channel (37K on 74 subs) this week; an evergreen map oddity whose answer is a circle drawn on the map.",
-      "map_answer": "a circle drawn from Myanmar out to India, China, Japan and Indonesia, the world outside it fading while a counter of people inside rises past half",
-      "facts": [
-        {
-          "label": "Radius of the smallest circle holding a majority of the world's people, in kilometres",
-          "value": 3300,
-          "unit": "count",
-          "as_of": "2015-12-16",
-          "source": "LSE (Danny Quah)",
-          "url": "https://blogs.lse.ac.uk/maths/2015/12/16/the-worlds-tightest-cluster-of-people/",
-          "latest": true,
-          "checked": "2026-11-25"
-        },
-        {
-          "label": "Radius of the earlier, larger circle, in kilometres",
-          "value": 4000,
-          "unit": "count",
-          "as_of": "2015-12-16",
-          "source": "LSE (Danny Quah)",
-          "url": "https://blogs.lse.ac.uk/maths/2015/12/16/the-worlds-tightest-cluster-of-people/",
-          "latest": true,
-          "checked": "2026-11-25"
-        },
-        {
-          "label": "World population",
-          "value": 8215424893,
-          "unit": "count",
-          "as_of": "2025-12-31",
-          "source": "World Bank (SP.POP.TOTL)",
-          "url": "https://api.worldbank.org/v2/country/WLD/indicator/SP.POP.TOTL?format=json&mrv=1",
-          "latest": true,
-          "checked": "2026-11-22"
-        }
-      ],
-      "verify": [
-        "The circle is from 2015 population data; say so (populations have shifted since)",
-        "Centre near Mong Khet, Myanmar (LSE)",
-        "Why the rice plains are so crowded needs a source or is left as a question"
-      ],
-      "sources": [
-        "https://blogs.lse.ac.uk/maths/2015/12/16/the-worlds-tightest-cluster-of-people/"
-      ],
-      "facets": {
-        "places": [
-          "Mong Khet",
-          "India",
-          "China"
-        ],
-        "region": "southeast_asia",
-        "scale": "continent",
-        "fame": "obscure",
-        "fame_views": 110,
-        "change": "oddity",
-        "stakes": "world",
-        "era": "now",
-        "anglo": false
-      }
-    },
-    {
-      "kind": "evergreen",
-      "priority": "normal",
-      "templates": [
-        "any"
-      ],
-      "currency": "USD",
-      "reach": "global",
-      "found": "2026-11-25",
-      "expires": "2027-02-23",
-      "status": "new",
-      "format": "short",
-      "id": "2026-11-25-everest-not-tallest",
-      "title": "Is Everest really the tallest mountain on Earth?",
-      "category": "mountains_rank",
-      "stories": [
-        "ranking_map"
-      ],
-      "demand": {
-        "title": "The Tallest Mountain On Earth Isn't Everest",
-        "views": 20444,
-        "url": "https://youtube.com/shorts/jcZ4KSIUIes",
-        "channel": "Geo Scope",
-        "channelSubs": 898,
-        "outlier": 22.8
-      },
-      "hook": "Everest is the highest mountain on Earth. It isn't the tallest, and it isn't the closest to space. Which one is?",
-      "angle": "NOAA: Everest's summit is 8,848 m above sea level, Mauna Kea is more than 10,210 m from its sea-floor base to peak, and Ecuador's Chimborazo (6,268 m) sits over 2,072 m farther from Earth's centre than Everest because the planet bulges at the equator. Three winners, three rulers.",
-      "why_now": "23x its channel this week, and Thoughty2/RealLifeLore long videos on it hold about a million each; an official NOAA page gives every figure. A ranking_map (low tier) test with a map answer: the three peaks on the globe.",
-      "map_answer": "a globe with its equator bulge exaggerated, three pins (Nepal, Hawaii, Ecuador) and three rulers measuring from sea level, from the sea floor and from Earth's centre",
-      "facts": [
-        {
-          "label": "Height of Everest's summit above sea level in metres",
-          "value": 8848,
-          "unit": "count",
-          "as_of": "2026-09-23",
-          "source": "NOAA",
-          "url": "https://oceanservice.noaa.gov/facts/highestpoint.html",
-          "latest": true,
-          "checked": "2026-11-25"
-        },
-        {
-          "label": "Height of Mauna Kea from base to peak in metres (more than)",
-          "value": 10210,
-          "unit": "count",
-          "as_of": "2026-09-23",
-          "source": "NOAA",
-          "url": "https://oceanservice.noaa.gov/facts/highestpoint.html",
-          "latest": true,
-          "checked": "2026-11-25"
-        },
-        {
-          "label": "Height of Chimborazo's summit above sea level in metres",
-          "value": 6268,
-          "unit": "count",
-          "as_of": "2026-09-23",
-          "source": "NOAA",
-          "url": "https://oceanservice.noaa.gov/facts/highestpoint.html",
-          "latest": true,
-          "checked": "2026-11-25"
-        },
-        {
-          "label": "How much farther Chimborazo's summit is from Earth's centre than Everest's, in metres (over)",
-          "value": 2072,
-          "unit": "count",
-          "as_of": "2026-09-23",
-          "source": "NOAA",
-          "url": "https://oceanservice.noaa.gov/facts/highestpoint.html",
-          "latest": true,
-          "checked": "2026-11-25"
-        }
-      ],
-      "verify": [
-        "Say 'more than' for Mauna Kea and 'over' for Chimborazo's distance, as NOAA does",
-        "Everest's newer survey figure (8,848.86 m, 2020) differs; use NOAA's as published and don't mix them"
-      ],
-      "sources": [
-        "https://oceanservice.noaa.gov/facts/highestpoint.html"
-      ],
-      "facets": {
-        "places": [
-          "Mount Everest",
-          "Mauna Kea",
-          "Chimborazo"
-        ],
-        "region": "world",
-        "scale": "world",
-        "fame": "known",
-        "fame_views": 175693,
-        "change": "rule",
-        "stakes": "local",
-        "era": "now",
-        "anglo": true
       }
     },
     {
@@ -3718,109 +3014,6 @@
         "scale": "world",
         "fame": "obscure",
         "fame_views": 19508,
-        "change": "transform",
-        "stakes": "world",
-        "era": "future",
-        "anglo": true
-      }
-    },
-    {
-      "kind": "evergreen",
-      "templates": [
-        "any"
-      ],
-      "currency": "USD",
-      "reach": "global",
-      "found": "2026-11-27",
-      "expires": "2027-02-25",
-      "status": "new",
-      "format": "short",
-      "id": "2026-11-27-what-if-ice-age-returned",
-      "priority": "normal",
-      "title": "What if the ice age came back?",
-      "category": "glaciers",
-      "stories": [
-        "what_if_world"
-      ],
-      "demand": {
-        "title": "What If The Ice Age Came Back Tomorrow? 🥶",
-        "views": 216000,
-        "url": "https://youtube.com/shorts/SC2NNb684-8",
-        "channel": "Paper Files",
-        "channelSubs": 9750,
-        "outlier": 22.2
-      },
-      "hook": "Twenty thousand years ago, this city was under a kilometre of ice.",
-      "angle": "At the last glacial maximum, 26,000 to 20,000 years ago, ice covered about a quarter of the land, the world was about 6 °C colder and the sea stood about 125 m lower. Which of today's cities would be under the ice, and which would gain a coast?",
-      "why_now": "216K on a 9.75K channel (22x) and 76K on a second Short; a glaciers category the feed doesn't have. Told from the real ice-age map, not a forecast.",
-      "map_answer": "the northern hemisphere with the ice sheet growing down over Canada and northern Europe, city pins (Chicago, Berlin, Oslo) going white one by one, coasts pushing out where the sea fell",
-      "facts": [
-        {
-          "label": "Share of the land covered by ice at the last glacial maximum",
-          "value": 25,
-          "unit": "percent",
-          "as_of": "2026-11-27",
-          "source": "USGS, via Wikipedia, Last Glacial Maximum",
-          "url": "https://en.wikipedia.org/wiki/Last_Glacial_Maximum",
-          "fixed": true
-        },
-        {
-          "label": "How much colder the world was about 21,000 years ago, in degrees Celsius",
-          "value": 6,
-          "unit": "count",
-          "as_of": "2026-11-27",
-          "source": "Wikipedia, Last Glacial Maximum",
-          "url": "https://en.wikipedia.org/wiki/Last_Glacial_Maximum",
-          "fixed": true
-        },
-        {
-          "label": "How far below today's level the sea stood at the last glacial maximum, in metres",
-          "value": 125,
-          "unit": "count",
-          "as_of": "2026-11-27",
-          "source": "USGS",
-          "url": "https://pubs.usgs.gov/fs/fs2-00/",
-          "fixed": true
-        },
-        {
-          "label": "Start of the last glacial maximum, in years ago",
-          "value": 26000,
-          "unit": "count",
-          "as_of": "2026-11-27",
-          "source": "Wikipedia, Last Glacial Maximum",
-          "url": "https://en.wikipedia.org/wiki/Last_Glacial_Maximum",
-          "fixed": true
-        },
-        {
-          "label": "End of the last glacial maximum, in years ago",
-          "value": 20000,
-          "unit": "count",
-          "as_of": "2026-11-27",
-          "source": "Wikipedia, Last Glacial Maximum",
-          "url": "https://en.wikipedia.org/wiki/Last_Glacial_Maximum",
-          "fixed": true
-        }
-      ],
-      "verify": [
-        "Which cities were under the ice must follow the mapped ice-sheet extent (Laurentide, Fennoscandian)",
-        "No climate forecast or claim that an ice age is coming; it is a what-if from the real past",
-        "Dates of the LGM vary by source: say 'about'"
-      ],
-      "sources": [
-        "https://en.wikipedia.org/wiki/Last_Glacial_Maximum",
-        "https://pubs.usgs.gov/fs/fs2-00/"
-      ],
-      "facets": {
-        "places": [
-          "Canada",
-          "Chicago",
-          "Berlin",
-          "Oslo"
-        ],
-        "region": "world",
-        "scale": "world",
-        "fame": "famous",
-        "fame_views": 380365,
         "change": "transform",
         "stakes": "world",
         "era": "future",
@@ -4997,30 +4190,30 @@
           "fixed": true
         },
         {
-          "label": "United States total area, square km",
+          "label": "United States's surface area, square km",
           "value": 9833517,
           "unit": "km2",
-          "as_of": "2023-01-01",
-          "source": "CIA World Factbook (2023 archive)",
-          "url": "https://www.cia.gov/the-world-factbook/about/archives/2023/countries/united-states",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
           "fixed": true
         },
         {
-          "label": "Mexico total area, square km",
+          "label": "Mexico's surface area, square km",
           "value": 1964375,
           "unit": "km2",
-          "as_of": "2023-01-01",
-          "source": "CIA World Factbook (2023 archive); INEGI",
-          "url": "https://www.cia.gov/the-world-factbook/about/archives/2023/countries/mexico",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
           "fixed": true
         },
         {
-          "label": "Russia total area, square km",
-          "value": 17098242,
+          "label": "Russia's surface area, square km",
+          "value": 17098246,
           "unit": "km2",
-          "as_of": "2023-01-01",
-          "source": "CIA World Factbook (2023 archive)",
-          "url": "https://www.cia.gov/the-world-factbook/about/archives/2023/countries/russia",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
           "fixed": true
         },
         {
@@ -5037,13 +4230,15 @@
       "verify": [
         "Russia's area as the Factbook archive gives it (17,098,242 km²); the combined area and the gap to Russia are computed by code",
         "No claim that any of the three countries plans to merge; it is a what-if",
-        "Area definitions match (total area incl. inland water for all three and Russia)"
+        "Area definitions match (total area incl. inland water for all three and Russia)",
+        "Areas re-sourced 2026-12-09 to UN Demographic Yearbook 2025 table 3 (the CIA World Factbook was retired in Feb 2026); hooks and comparisons are computed from these values"
       ],
       "sources": [
         "https://www150.statcan.gc.ca/n1/pub/11-402-x/2012000/chap/geo/geo-eng.htm",
         "https://www.cia.gov/the-world-factbook/about/archives/2023/countries/united-states",
         "https://www.cia.gov/the-world-factbook/about/archives/2023/countries/mexico",
-        "https://census.gov/newsroom/press-releases/2026/population-growth-slows.html"
+        "https://census.gov/newsroom/press-releases/2026/population-growth-slows.html",
+        "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf"
       ],
       "found": "2026-12-05",
       "expires": "2027-03-05",
@@ -5200,12 +4395,12 @@
       "map_answer": "Asia with the Russia-China border dissolving into one colour across the continent, then Canada's outline slid alongside at true size",
       "facts": [
         {
-          "label": "Russia total area, square km",
-          "value": 17098242,
+          "label": "Russia's surface area, square km",
+          "value": 17098246,
           "unit": "km2",
-          "as_of": "2023-01-01",
-          "source": "CIA World Factbook (2023 archive)",
-          "url": "https://www.cia.gov/the-world-factbook/about/archives/2023/countries/russia",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
           "fixed": true
         },
         {
@@ -5241,12 +4436,14 @@
         "China's area as published is 'approximately 9.6 million km2'; say 'about'. The merged area and its margin over Canada come from code",
         "Draw China's outline without Taiwan and without the areas disputed with India (left unshaded), per profile.md",
         "No military or alliance framing and no claim either country plans to merge; a what-if",
-        "Russia's population is left out: Rosstat has not published 1 January 2026 and its 1 Jan 2025 page was not read"
+        "Russia's population is left out: Rosstat has not published 1 January 2026 and its 1 Jan 2025 page was not read",
+        "Areas re-sourced 2026-12-09 to UN Demographic Yearbook 2025 table 3 (the CIA World Factbook was retired in Feb 2026); hooks and comparisons are computed from these values"
       ],
       "sources": [
         "https://www.stats.gov.cn/english/PressRelease/202602/t20260228_1962661.html",
         "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/pshe/national-geography/national-geography-resource-portal/Info_Sheet_10-territory-eng.pdf",
-        "https://www150.statcan.gc.ca/n1/pub/11-402-x/2012000/chap/geo/geo-eng.htm"
+        "https://www150.statcan.gc.ca/n1/pub/11-402-x/2012000/chap/geo/geo-eng.htm",
+        "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf"
       ],
       "found": "2026-12-06",
       "expires": "2027-03-06",
@@ -5466,107 +4663,6 @@
       }
     },
     {
-      "id": "2026-12-07-japan-germany-swap",
-      "title": "What if Japan and Germany swapped places?",
-      "category": "size",
-      "kind": "evergreen",
-      "priority": "normal",
-      "stories": [
-        "what_if_world"
-      ],
-      "currency": "USD",
-      "reach": "global",
-      "format": "short",
-      "subject": [
-        "Japan",
-        "Germany"
-      ],
-      "demand": {
-        "title": "What If Germany And Japan Switched Places?",
-        "views": 604771,
-        "url": "https://youtube.com/shorts/pc8joI25hDE",
-        "channel": "60SecondClub",
-        "channelSubs": 539000,
-        "outlier": 1.1
-      },
-      "hook": "Drop Japan onto Europe at its real size, and it doesn't stay inside Germany.",
-      "templates": [
-        "any"
-      ],
-      "angle": "Japan looks small beside China, but it has more land than Germany; laid on Europe at true size its long arc runs far past Germany's borders, and its biggest island prefecture, Hokkaido, outweighs Bavaria. All ratios from code.",
-      "angle_vs_crowd": "Japan true-size copies this month: 33K, 8.1K, 2.5K, several under 500; 60SecondClub's swap has 604K. Copies at or above our ~1K views, so demand. Ours is the swap both ways: Germany dropped into the Pacific next to Japan's arc as well.",
-      "why_now": "Country-swap and true-size Shorts are this fortnight's breakouts (Portugal moved to India 625K on 11.8K subs; Germany-Japan 604K); our own true-size overlay, Mexico on Spain, had our best stayed-to-watch (64%).",
-      "map_answer": "Japan's outline lifted off Asia and laid on Germany at true size, its arc spilling over the neighbours; then Germany's outline set beside Japan in the Pacific; Hokkaido and Bavaria lit side by side with their sizes on signs",
-      "facts": [
-        {
-          "label": "Japan's national area, square km (1 April 2026)",
-          "value": 377974.87,
-          "unit": "km2",
-          "as_of": "2026-04-01",
-          "source": "Geospatial Information Authority of Japan (GSI), prefecture area ranking",
-          "url": "https://www.gsi.go.jp/KOKUJYOHO/MENCHO/backnumber/R8_04_sanko.pdf",
-          "latest": true,
-          "checked": "2026-12-07"
-        },
-        {
-          "label": "Hokkaido's area, square km (1 April 2026)",
-          "value": 83422.22,
-          "unit": "km2",
-          "as_of": "2026-04-01",
-          "source": "Geospatial Information Authority of Japan (GSI), prefecture area ranking",
-          "url": "https://www.gsi.go.jp/KOKUJYOHO/MENCHO/backnumber/R8_04_sanko.pdf",
-          "latest": true,
-          "checked": "2026-12-07"
-        },
-        {
-          "label": "Germany's total area, square km",
-          "value": 357683,
-          "unit": "km2",
-          "as_of": "2024-12-31",
-          "source": "Destatis, land use by Land",
-          "url": "https://www.destatis.de/EN/Themes/Economic-Sectors-Enterprises/Agriculture-Forestry-Fisheries/Land-Use/Tables/areas-laender.html",
-          "latest": true,
-          "checked": "2026-12-07"
-        },
-        {
-          "label": "Bavaria's total area, square km",
-          "value": 70542,
-          "unit": "km2",
-          "as_of": "2024-12-31",
-          "source": "Destatis, land use by Land",
-          "url": "https://www.destatis.de/EN/Themes/Economic-Sectors-Enterprises/Agriculture-Forestry-Fisheries/Land-Use/Tables/areas-laender.html",
-          "latest": true,
-          "checked": "2026-12-07"
-        }
-      ],
-      "verify": [
-        "GSI's national total includes the Northern Territories (its notes count their six villages); draw Japan as Japan's official map shows it, or leave those islands out and say the area is GSI's figure",
-        "Destatis table's reference date (the land-use survey date) before quoting 'as of'",
-        "Japan minus Germany and Hokkaido minus Bavaria computed by code",
-        "Where Japan's arc reaches on Europe comes from the overlay code, never typed"
-      ],
-      "sources": [
-        "https://www.gsi.go.jp/KOKUJYOHO/MENCHO/backnumber/R8_04_sanko.pdf",
-        "https://www.destatis.de/EN/Themes/Economic-Sectors-Enterprises/Agriculture-Forestry-Fisheries/Land-Use/Tables/areas-laender.html"
-      ],
-      "found": "2026-12-07",
-      "expires": "2027-03-07",
-      "status": "new",
-      "facets": {
-        "places": [
-          "Japan",
-          "Germany"
-        ],
-        "region": "east_asia",
-        "scale": "country",
-        "fame": "famous",
-        "change": "overlay",
-        "stakes": "powers",
-        "era": "now",
-        "anglo": false
-      }
-    },
-    {
       "id": "2026-12-08-every-country-shrinks",
       "title": "What if every country shrank 10 km a day until only one was left?",
       "category": "size",
@@ -5773,185 +4869,6 @@
       }
     },
     {
-      "id": "2026-12-08-states-roll-down-hill",
-      "format": "short",
-      "title": "Can US states roll down a hill?",
-      "category": "map experiment",
-      "kind": "evergreen",
-      "priority": "normal",
-      "stories": [
-        "map_experiment"
-      ],
-      "currency": "USD",
-      "reach": "global",
-      "demand": {
-        "title": "Can Countries Roll Down a Hill #geography #animation",
-        "views": 2774711,
-        "url": "https://youtube.com/shorts/23XjUKrto-U",
-        "channel": "Had I Known",
-        "channelSubs": 3210,
-        "outlier": 864.4
-      },
-      "hook": "All 50 states start at the top of the same hill. Colorado doesn't move an inch.",
-      "templates": [
-        "any"
-      ],
-      "angle": "Simulation rule: roll down a hill. Each state's outline is a rigid wheel; how far it rolls depends on how round it is (computed from the Census-matched Natural Earth outline). Square states (Colorado, Wyoming) stall at once, jagged ones (Maryland, Michigan) tip over, the roundest go furthest. Every result, rank and distance is computed by the simulation from Natural Earth shapes; no result is typed.",
-      "why_now": "Category plan 2026-12-08: map_experiment is a new format with proven demand in the re-labelled scan (research/categories-2026-12-08.md); this is one of its first topics.",
-      "map_answer": "every US state's outline rolling down one slope, lined up on the start line; the distance each travels on the slope is the answer, the winner's outline at the bottom of the hill",
-      "facts": [
-        {
-          "label": "Colorado's total area, square miles",
-          "value": 104094,
-          "unit": "sq mi",
-          "as_of": "2010-01-01",
-          "source": "US Census Bureau, State Area Measurements and Internal Point Coordinates (2010)",
-          "url": "https://www.census.gov/geographies/reference-files/2010/geo/state-area.html",
-          "fixed": true
-        },
-        {
-          "label": "Wyoming's total area, square miles",
-          "value": 97813,
-          "unit": "sq mi",
-          "as_of": "2010-01-01",
-          "source": "US Census Bureau, State Area Measurements and Internal Point Coordinates (2010)",
-          "url": "https://www.census.gov/geographies/reference-files/2010/geo/state-area.html",
-          "fixed": true
-        },
-        {
-          "label": "Alaska's total area, square miles",
-          "value": 665384,
-          "unit": "sq mi",
-          "as_of": "2010-01-01",
-          "source": "US Census Bureau, State Area Measurements and Internal Point Coordinates (2010)",
-          "url": "https://www.census.gov/geographies/reference-files/2010/geo/state-area.html",
-          "fixed": true
-        },
-        {
-          "label": "Rhode Island's total area, square miles",
-          "value": 1545,
-          "unit": "sq mi",
-          "as_of": "2010-01-01",
-          "source": "US Census Bureau, State Area Measurements and Internal Point Coordinates (2010)",
-          "url": "https://www.census.gov/geographies/reference-files/2010/geo/state-area.html",
-          "fixed": true
-        }
-      ],
-      "verify": [
-        "Roundness and distances come from the simulation, never from the script",
-        "State areas copied from the Census table (total area)"
-      ],
-      "sources": [
-        "https://www.census.gov/geographies/reference-files/2010/geo/state-area.html",
-        "https://youtube.com/shorts/23XjUKrto-U"
-      ],
-      "found": "2026-12-08",
-      "expires": "2027-03-08",
-      "status": "waiting-kit",
-      "facets": {
-        "places": [
-          "United States",
-          "Colorado",
-          "Wyoming",
-          "Alaska"
-        ],
-        "region": "americas",
-        "scale": "country",
-        "fame": "famous",
-        "change": "rule",
-        "stakes": "local",
-        "era": "now",
-        "anglo": true
-      },
-      "waiting": "the physics kit has country outlines only, no US states yet (lead, 2026-12-08); set status back to \"new\" once it is"
-    },
-    {
-      "id": "2026-12-08-countries-through-gibraltar",
-      "format": "short",
-      "title": "Which countries can squeeze through the Strait of Gibraltar?",
-      "category": "map experiment",
-      "kind": "evergreen",
-      "priority": "normal",
-      "stories": [
-        "map_experiment"
-      ],
-      "currency": "USD",
-      "reach": "global",
-      "demand": {
-        "title": "Can Countries Skip Across a Lake #geography #animation",
-        "views": 96726,
-        "url": "https://youtube.com/shorts/M0ag03Q0yC8",
-        "channel": "Had I Known",
-        "channelSubs": 3210,
-        "outlier": 30.1
-      },
-      "hook": "The Strait of Gibraltar is 13 km wide. Every country on Earth tries to slide through it.",
-      "templates": [
-        "any"
-      ],
-      "angle": "Simulation rule: fit through a gap. Every country, at true scale, turns to its narrowest side and slides at the strait; it fits only if its narrowest width (computed from its Natural Earth outline) is under the strait's width. Almost every country jams; a handful of micro-states and one long thin surprise get close. Every result, rank and distance is computed by the simulation from Natural Earth shapes; no result is typed.",
-      "why_now": "Category plan 2026-12-08: map_experiment is a new format with proven demand in the re-labelled scan (research/categories-2026-12-08.md); this is one of its first topics.",
-      "map_answer": "the Strait of Gibraltar between Spain and Morocco at true scale, every country's outline sliding into the gap; the narrowest width of each against the strait's width is the answer",
-      "facts": [
-        {
-          "label": "Strait of Gibraltar's width at its narrowest, km",
-          "value": 13,
-          "unit": "km",
-          "as_of": "2024-01-01",
-          "source": "Encyclopaedia Britannica, Strait of Gibraltar",
-          "url": "https://www.britannica.com/place/Strait-of-Gibraltar",
-          "fixed": true
-        },
-        {
-          "label": "Monaco's total area, square km",
-          "value": 2,
-          "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "CIA World Factbook, field: Area (country comparison)",
-          "url": "https://www.cia.gov/the-world-factbook/field/area/",
-          "fixed": true
-        },
-        {
-          "label": "Vatican City (Holy See)'s total area, square km",
-          "value": 0.44,
-          "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "Encyclopaedia Britannica, Vatican City",
-          "url": "https://www.britannica.com/place/Vatican-City",
-          "fixed": true
-        }
-      ],
-      "verify": [
-        "Britannica gives the strait as 8 miles (13 km) wide at its narrowest; use 13 km",
-        "Widths computed in code from the outlines"
-      ],
-      "sources": [
-        "https://www.britannica.com/place/Strait-of-Gibraltar",
-        "https://www.britannica.com/place/Vatican-City",
-        "https://www.cia.gov/the-world-factbook/field/area/",
-        "https://youtube.com/shorts/M0ag03Q0yC8"
-      ],
-      "found": "2026-12-08",
-      "expires": "2027-03-08",
-      "status": "waiting-kit",
-      "facets": {
-        "places": [
-          "Strait of Gibraltar",
-          "Spain",
-          "Morocco",
-          "Monaco"
-        ],
-        "region": "europe",
-        "scale": "world",
-        "fame": "famous",
-        "change": "rule",
-        "stakes": "world",
-        "era": "now",
-        "anglo": false
-      },
-      "waiting": "the physics kit simulates roll and balance only; fit-through-a-gap isn't built yet (lead, 2026-12-08); set status back to \"new\" once it is"
-    },
-    {
       "id": "2026-12-08-countries-stand-up",
       "format": "short",
       "title": "Can countries stand up on their own?",
@@ -5980,39 +4897,40 @@
       "map_answer": "every country's outline stood upright on its southern tip, its centroid marked; whether the centroid sits above the tip decides who stands, Italy's boot tipping over",
       "facts": [
         {
-          "label": "Italy's total area, square km",
-          "value": 301340,
+          "label": "Italy's surface area, square km",
+          "value": 302068,
           "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "CIA World Factbook, field: Area (country comparison)",
-          "url": "https://www.cia.gov/the-world-factbook/field/area/",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
           "fixed": true
         },
         {
-          "label": "Chile's total area, square km",
+          "label": "Chile's surface area, square km",
           "value": 756102,
           "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "CIA World Factbook, field: Area (country comparison)",
-          "url": "https://www.cia.gov/the-world-factbook/field/area/",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
           "fixed": true
         },
         {
-          "label": "United States's total area, square km",
+          "label": "United States's surface area, square km",
           "value": 9833517,
           "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "CIA World Factbook, field: Area (country comparison)",
-          "url": "https://www.cia.gov/the-world-factbook/field/area/",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
           "fixed": true
         }
       ],
       "verify": [
-        "Balance results only from the simulation"
+        "Balance results only from the simulation",
+        "Areas re-sourced 2026-12-09 to UN Demographic Yearbook 2025 table 3 (the CIA World Factbook was retired in Feb 2026); hooks and comparisons are computed from these values"
       ],
       "sources": [
-        "https://www.cia.gov/the-world-factbook/field/area/",
-        "https://youtube.com/shorts/hTzs5vGDa18"
+        "https://youtube.com/shorts/hTzs5vGDa18",
+        "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf"
       ],
       "found": "2026-12-08",
       "expires": "2027-03-08",
@@ -6032,90 +4950,6 @@
         "era": "now",
         "anglo": true
       }
-    },
-    {
-      "id": "2026-12-08-states-balance-on-capital",
-      "format": "short",
-      "title": "Can US states balance on their own capital?",
-      "category": "map experiment",
-      "kind": "evergreen",
-      "priority": "normal",
-      "stories": [
-        "map_experiment"
-      ],
-      "currency": "USD",
-      "reach": "global",
-      "demand": {
-        "title": "Are Country Capitals Perfectly Balanced #geography #animation",
-        "views": 555809,
-        "url": "https://youtube.com/shorts/hTzs5vGDa18",
-        "channel": "Had I Known",
-        "channelSubs": 3210,
-        "outlier": 173.1
-      },
-      "hook": "Put every state on a pin under its capital. Alaska crashes instantly.",
-      "templates": [
-        "any"
-      ],
-      "angle": "Simulation rule: balance on a pin at the capital. Each state rests on a pin under its capital; the distance from the capital to the state's centroid (computed from Natural Earth outlines) decides how far it tips. Capitals far off-centre (Juneau, Tallahassee, Carson City) tip hardest; a few near the middle (Jefferson City, Pierre) almost balance. Every result, rank and distance is computed by the simulation from Natural Earth shapes; no result is typed.",
-      "why_now": "Category plan 2026-12-08: map_experiment is a new format with proven demand in the re-labelled scan (research/categories-2026-12-08.md); this is one of its first topics.",
-      "map_answer": "every US state's outline resting on a pin under its capital city; the gap between the capital and the state's centre of mass decides which way and how far it tips",
-      "facts": [
-        {
-          "label": "Alaska's total area, square miles",
-          "value": 665384,
-          "unit": "sq mi",
-          "as_of": "2010-01-01",
-          "source": "US Census Bureau, State Area Measurements and Internal Point Coordinates (2010)",
-          "url": "https://www.census.gov/geographies/reference-files/2010/geo/state-area.html",
-          "fixed": true
-        },
-        {
-          "label": "Florida's total area, square miles",
-          "value": 65758,
-          "unit": "sq mi",
-          "as_of": "2010-01-01",
-          "source": "US Census Bureau, State Area Measurements and Internal Point Coordinates (2010)",
-          "url": "https://www.census.gov/geographies/reference-files/2010/geo/state-area.html",
-          "fixed": true
-        },
-        {
-          "label": "Missouri's total area, square miles",
-          "value": 69707,
-          "unit": "sq mi",
-          "as_of": "2010-01-01",
-          "source": "US Census Bureau, State Area Measurements and Internal Point Coordinates (2010)",
-          "url": "https://www.census.gov/geographies/reference-files/2010/geo/state-area.html",
-          "fixed": true
-        }
-      ],
-      "verify": [
-        "Capital coordinates from the US Census or each state's official site",
-        "Tip angles computed, never typed"
-      ],
-      "sources": [
-        "https://www.census.gov/geographies/reference-files/2010/geo/state-area.html",
-        "https://youtube.com/shorts/hTzs5vGDa18"
-      ],
-      "found": "2026-12-08",
-      "expires": "2027-03-08",
-      "status": "waiting-kit",
-      "facets": {
-        "places": [
-          "United States",
-          "Alaska",
-          "Florida",
-          "Missouri"
-        ],
-        "region": "americas",
-        "scale": "country",
-        "fame": "famous",
-        "change": "rule",
-        "stakes": "local",
-        "era": "now",
-        "anglo": true
-      },
-      "waiting": "the physics kit has country outlines only, no US states yet (lead, 2026-12-08); set status back to \"new\" once it is"
     },
     {
       "id": "2026-12-08-countries-as-rafts",
@@ -6146,58 +4980,59 @@
       "map_answer": "every country's outline floating on one ocean as a raft its own size; how low each sits, set by its people per square km of area, is the answer, the densest sinking",
       "facts": [
         {
-          "label": "Monaco's total area, square km",
+          "label": "Monaco's surface area, square km",
           "value": 2,
           "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "CIA World Factbook, field: Area (country comparison)",
-          "url": "https://www.cia.gov/the-world-factbook/field/area/",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
           "fixed": true
         },
         {
-          "label": "Singapore's total area, square km",
-          "value": 719,
+          "label": "Singapore's surface area, square km",
+          "value": 736,
           "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "CIA World Factbook, field: Area (country comparison)",
-          "url": "https://www.cia.gov/the-world-factbook/field/area/",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
           "fixed": true
         },
         {
-          "label": "Bangladesh's total area, square km",
+          "label": "Bangladesh's surface area, square km",
           "value": 148460,
           "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "CIA World Factbook, field: Area (country comparison)",
-          "url": "https://www.cia.gov/the-world-factbook/field/area/",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
           "fixed": true
         },
         {
-          "label": "Mongolia's total area, square km",
+          "label": "Mongolia's surface area, square km",
           "value": 1564116,
           "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "CIA World Factbook, field: Area (country comparison)",
-          "url": "https://www.cia.gov/the-world-factbook/field/area/",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
           "fixed": true
         },
         {
-          "label": "Canada's total area, square km",
+          "label": "Canada's surface area, square km",
           "value": 9984670,
           "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "CIA World Factbook, field: Area (country comparison)",
-          "url": "https://www.cia.gov/the-world-factbook/field/area/",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
           "fixed": true
         }
       ],
       "verify": [
         "Add each country's population from the World Bank (SP.POP.TOTL, latest release) to facts before scripting; density computed in code",
-        "The raft's sinking threshold is the simulation's rule: say on screen it is a rule of the experiment, not physics"
+        "The raft's sinking threshold is the simulation's rule: say on screen it is a rule of the experiment, not physics",
+        "Areas re-sourced 2026-12-09 to UN Demographic Yearbook 2025 table 3 (the CIA World Factbook was retired in Feb 2026); hooks and comparisons are computed from these values"
       ],
       "sources": [
-        "https://www.cia.gov/the-world-factbook/field/area/",
-        "https://youtube.com/shorts/M0ag03Q0yC8"
+        "https://youtube.com/shorts/M0ag03Q0yC8",
+        "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf"
       ],
       "found": "2026-12-08",
       "expires": "2027-03-08",
@@ -6218,91 +5053,6 @@
         "era": "now",
         "anglo": true
       }
-    },
-    {
-      "id": "2026-12-08-shake-countries-apart",
-      "format": "short",
-      "title": "Shake every country: which ones fall apart?",
-      "category": "map experiment",
-      "kind": "evergreen",
-      "priority": "normal",
-      "stories": [
-        "map_experiment"
-      ],
-      "currency": "USD",
-      "reach": "global",
-      "demand": {
-        "title": "Can Countries Survive an Earthquake #geography #animation",
-        "views": 381009,
-        "url": "https://youtube.com/shorts/GypBY_v4iZ0",
-        "channel": "Had I Known",
-        "channelSubs": 3210,
-        "outlier": 118.7
-      },
-      "hook": "Shake every country as hard as you can. The Philippines falls into 7,641 pieces.",
-      "templates": [
-        "any"
-      ],
-      "angle": "Simulation rule: earthquake shake. Every country is shaken; whatever is not joined by land (islands, exclaves) flies apart. The number of pieces each breaks into is counted from its Natural Earth polygons. Solid blocks (Kazakhstan, Mongolia) stay whole; archipelagos and countries with exclaves scatter. Every result, rank and distance is computed by the simulation from Natural Earth shapes; no result is typed.",
-      "why_now": "Category plan 2026-12-08: map_experiment is a new format with proven demand in the re-labelled scan (research/categories-2026-12-08.md); this is one of its first topics.",
-      "map_answer": "every country's outline shaking on the world map; its islands and exclaves fly off as separate pieces, the count of pieces each breaks into is the answer",
-      "facts": [
-        {
-          "label": "Islands in the Philippines",
-          "value": 7641,
-          "unit": "count",
-          "as_of": "2017-01-01",
-          "source": "NAMRIA (Philippine mapping agency) via Encyclopaedia Britannica, Philippines",
-          "url": "https://www.britannica.com/place/Philippines",
-          "fixed": true
-        },
-        {
-          "label": "Philippines's total area, square km",
-          "value": 300000,
-          "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "CIA World Factbook, field: Area (country comparison)",
-          "url": "https://www.cia.gov/the-world-factbook/field/area/",
-          "fixed": true
-        },
-        {
-          "label": "Kazakhstan's total area, square km",
-          "value": 2724900,
-          "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "CIA World Factbook, field: Area (country comparison)",
-          "url": "https://www.cia.gov/the-world-factbook/field/area/",
-          "fixed": true
-        }
-      ],
-      "verify": [
-        "Piece counts on screen come from the simulation's polygons (Natural Earth 1:10m has far fewer than 7,641 islands): show 7,641 only as the sourced count, the shake's count as computed",
-        "Check the Philippines' island count wording on Britannica (7,641 after the 2017 NAMRIA survey)"
-      ],
-      "sources": [
-        "https://www.britannica.com/place/Philippines",
-        "https://www.cia.gov/the-world-factbook/field/area/",
-        "https://youtube.com/shorts/GypBY_v4iZ0"
-      ],
-      "found": "2026-12-08",
-      "expires": "2027-03-08",
-      "status": "waiting-kit",
-      "facets": {
-        "places": [
-          "Philippines",
-          "Indonesia",
-          "Kazakhstan",
-          "United States"
-        ],
-        "region": "world",
-        "scale": "world",
-        "fame": "famous",
-        "change": "rule",
-        "stakes": "world",
-        "era": "now",
-        "anglo": true
-      },
-      "waiting": "the physics kit simulates roll and balance only; the earthquake shake isn't built yet (lead, 2026-12-08); set status back to \"new\" once it is"
     },
     {
       "id": "2026-12-08-find-yours-neighbours",
@@ -6361,7 +5111,8 @@
         }
       ],
       "verify": [
-        "Counts for every other country computed from the map; only the three sourced counts are named as facts"
+        "Counts for every other country computed from the map; only the three sourced counts are named as facts",
+        "The CIA World Factbook was retired in Feb 2026: a fact still citing it must be confirmed by web search (two reputable sources agreeing) or replaced"
       ],
       "sources": [
         "https://www.cia.gov/the-world-factbook/countries/china/",
@@ -6609,71 +5360,6 @@
       }
     },
     {
-      "id": "2026-12-08-bald-eagle-of-countries",
-      "format": "short",
-      "title": "Every part of this bald eagle is a real country",
-      "category": "shape play",
-      "kind": "evergreen",
-      "priority": "normal",
-      "stories": [
-        "shape_play"
-      ],
-      "currency": "USD",
-      "reach": "global",
-      "demand": {
-        "title": "Every part of this chicken is a real country 🐔",
-        "views": 6698018,
-        "url": "https://youtube.com/shorts/3ZUCGEAptFI",
-        "channel": "MossBox",
-        "channelSubs": 32100,
-        "outlier": 208.7
-      },
-      "hook": "This bald eagle is made of real countries. Its beak is Italy.",
-      "templates": [
-        "any"
-      ],
-      "angle": "A bald eagle built only from real Natural Earth outlines, moved, rotated and scaled, never redrawn; each part named as its country, then every piece flies home to the world map.",
-      "why_now": "Category plan 2026-12-08: shape_play is a new format with proven demand in the re-labelled scan (research/categories-2026-12-08.md); this is one of its first topics.",
-      "map_answer": "a bald eagle drawn from real country outlines (wings, beak, talons each a country); the pieces fly back to their places on the world map",
-      "facts": [
-        {
-          "label": "Year the bald eagle went on the Great Seal of the United States",
-          "value": 1782,
-          "unit": "year",
-          "as_of": "1782-06-20",
-          "source": "US Fish and Wildlife Service, The bald eagle",
-          "url": "https://www.fws.gov/story/bald-eagle-americas-national-symbol",
-          "fixed": true
-        }
-      ],
-      "verify": [
-        "Which country makes which part is a design choice in the beat code; outlines only from Natural Earth"
-      ],
-      "sources": [
-        "https://www.fws.gov/story/bald-eagle-americas-national-symbol",
-        "https://youtube.com/shorts/3ZUCGEAptFI"
-      ],
-      "found": "2026-12-08",
-      "expires": "2027-03-08",
-      "status": "parked",
-      "facets": {
-        "places": [
-          "United States",
-          "Italy",
-          "Chile",
-          "Norway"
-        ],
-        "region": "world",
-        "scale": "world",
-        "fame": "famous",
-        "change": "transform",
-        "stakes": "world",
-        "era": "now",
-        "anglo": true
-      },
-      "waiting": "lead 2026-12-08: the title copies MossBox's own Short ('Every part of this eagle is a real country', 1.0M); their words and their signature series, not just a technique. Re-pitch with our own device and title before using."
-    },
-    {
       "id": "2026-12-08-most-perfect-square-state",
       "format": "short",
       "title": "Which US state is the most perfect square?",
@@ -6785,21 +5471,22 @@
       "map_answer": "seven real country outlines lined up as the letters of AMERICA; each one turned back and flown to its place on the world map",
       "facts": [
         {
-          "label": "United States's total area, square km",
+          "label": "United States's surface area, square km",
           "value": 9833517,
           "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "CIA World Factbook, field: Area (country comparison)",
-          "url": "https://www.cia.gov/the-world-factbook/field/area/",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
           "fixed": true
         }
       ],
       "verify": [
-        "Letter matches come from a computed similarity score; a long thin I (Chile or Malawi) is the obvious one"
+        "Letter matches come from a computed similarity score; a long thin I (Chile or Malawi) is the obvious one",
+        "Areas re-sourced 2026-12-09 to UN Demographic Yearbook 2025 table 3 (the CIA World Factbook was retired in Feb 2026); hooks and comparisons are computed from these values"
       ],
       "sources": [
-        "https://www.cia.gov/the-world-factbook/field/area/",
-        "https://youtube.com/shorts/ujkPy0yfOgU"
+        "https://youtube.com/shorts/ujkPy0yfOgU",
+        "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf"
       ],
       "found": "2026-12-08",
       "expires": "2027-03-08",
@@ -6849,21 +5536,22 @@
       "map_answer": "every country's outline overlaid with its best-fitting triangle; the share that matches is the score, the winner's outline lighting up inside its triangle",
       "facts": [
         {
-          "label": "Bosnia and Herzegovina's total area, square km",
-          "value": 51197,
+          "label": "Bosnia and Herzegovina's surface area, square km",
+          "value": 51209,
           "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "CIA World Factbook, field: Area (country comparison)",
-          "url": "https://www.cia.gov/the-world-factbook/field/area/",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
           "fixed": true
         }
       ],
       "verify": [
-        "Scores computed, never typed"
+        "Scores computed, never typed",
+        "Areas re-sourced 2026-12-09 to UN Demographic Yearbook 2025 table 3 (the CIA World Factbook was retired in Feb 2026); hooks and comparisons are computed from these values"
       ],
       "sources": [
-        "https://www.cia.gov/the-world-factbook/field/area/",
-        "https://youtube.com/shorts/RcWXcvZ_xyY"
+        "https://youtube.com/shorts/RcWXcvZ_xyY",
+        "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf"
       ],
       "found": "2026-12-08",
       "expires": "2027-03-08",
@@ -6881,348 +5569,6 @@
         "stakes": "world",
         "era": "now",
         "anglo": false
-      }
-    },
-    {
-      "id": "2026-12-08-smallest-every-continent",
-      "format": "short",
-      "title": "The smallest country on every continent",
-      "category": "every continent",
-      "kind": "evergreen",
-      "priority": "normal",
-      "stories": [
-        "every_continent"
-      ],
-      "currency": "USD",
-      "reach": "global",
-      "demand": {
-        "title": "The NEWEST Country of Every Continent! #geography #maps #country",
-        "views": 311973,
-        "url": "https://youtube.com/shorts/4G724uC_XQM",
-        "channel": "Globe Addict David",
-        "channelSubs": 293000,
-        "outlier": 1.1
-      },
-      "hook": "Europe's smallest country fits inside a city. South America's is bigger than Florida.",
-      "templates": [
-        "any"
-      ],
-      "angle": "Continent by continent, the smallest UN-member country by area (Factbook): Vatican City, the Maldives, Seychelles, Nauru, Saint Kitts and Nevis, Suriname. South America's smallest is the surprise: still bigger than many US states.",
-      "why_now": "Category plan 2026-12-08: every_continent is a new format with proven demand in the re-labelled scan (research/categories-2026-12-08.md); this is one of its first topics.",
-      "map_answer": "the world map with one tiny country circled on each continent, each shown at true scale next to a US state",
-      "facts": [
-        {
-          "label": "Vatican City's area, square km",
-          "value": 0.44,
-          "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "Encyclopaedia Britannica, Vatican City",
-          "url": "https://www.britannica.com/place/Vatican-City",
-          "fixed": true
-        },
-        {
-          "label": "Maldives's total area, square km",
-          "value": 298,
-          "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "CIA World Factbook, field: Area (country comparison)",
-          "url": "https://www.cia.gov/the-world-factbook/field/area/",
-          "fixed": true
-        },
-        {
-          "label": "Seychelles's total area, square km",
-          "value": 455,
-          "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "CIA World Factbook, field: Area (country comparison)",
-          "url": "https://www.cia.gov/the-world-factbook/field/area/",
-          "fixed": true
-        },
-        {
-          "label": "Nauru's total area, square km",
-          "value": 21,
-          "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "CIA World Factbook, field: Area (country comparison)",
-          "url": "https://www.cia.gov/the-world-factbook/field/area/",
-          "fixed": true
-        },
-        {
-          "label": "Saint Kitts and Nevis's total area, square km",
-          "value": 261,
-          "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "CIA World Factbook, field: Area (country comparison)",
-          "url": "https://www.cia.gov/the-world-factbook/field/area/",
-          "fixed": true
-        },
-        {
-          "label": "Suriname's total area, square km",
-          "value": 163820,
-          "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "CIA World Factbook, field: Area (country comparison)",
-          "url": "https://www.cia.gov/the-world-factbook/field/area/",
-          "fixed": true
-        }
-      ],
-      "verify": [
-        "Count only sovereign states; say how Antarctica is left out (no countries)",
-        "Factbook areas copied exactly; check Seychelles 455 and Saint Kitts and Nevis 261"
-      ],
-      "sources": [
-        "https://www.britannica.com/place/Vatican-City",
-        "https://www.cia.gov/the-world-factbook/field/area/",
-        "https://youtube.com/shorts/4G724uC_XQM"
-      ],
-      "found": "2026-12-08",
-      "expires": "2027-03-08",
-      "status": "new",
-      "facets": {
-        "places": [
-          "Vatican City",
-          "Maldives",
-          "Seychelles",
-          "Nauru",
-          "Saint Kitts and Nevis",
-          "Suriname"
-        ],
-        "region": "world",
-        "scale": "world",
-        "fame": "known",
-        "change": "overlay",
-        "stakes": "world",
-        "era": "now",
-        "anglo": true
-      }
-    },
-    {
-      "id": "2026-12-08-highest-point-every-continent",
-      "format": "short",
-      "title": "The highest mountain on every continent",
-      "category": "every continent",
-      "kind": "evergreen",
-      "priority": "normal",
-      "stories": [
-        "every_continent"
-      ],
-      "currency": "USD",
-      "reach": "global",
-      "demand": {
-        "title": "The OLDEST Country on Every Continent! #geography #maps #countries",
-        "views": 514160,
-        "url": "https://youtube.com/shorts/N52zpLPrijk",
-        "channel": "Globe Addict David",
-        "channelSubs": 293000,
-        "outlier": 1.8
-      },
-      "hook": "Everyone knows Asia's. Almost nobody knows Oceania's.",
-      "templates": [
-        "any"
-      ],
-      "angle": "The Seven Summits on the map, continent by continent, each height from the reference: Everest, Aconcagua, Denali, Kilimanjaro, Elbrus, Vinson, Puncak Jaya (with Kosciuszko as Australia's own). The surprise: Europe's is in Russia.",
-      "why_now": "Category plan 2026-12-08: every_continent is a new format with proven demand in the re-labelled scan (research/categories-2026-12-08.md); this is one of its first topics.",
-      "map_answer": "the world map with each continent's highest summit pinned, each drawn as a peak at its true height next to the others",
-      "facts": [
-        {
-          "label": "Mount Everest's height, metres",
-          "value": 8849,
-          "unit": "m",
-          "as_of": "2020-12-08",
-          "source": "Encyclopaedia Britannica, 7 or 8 summits",
-          "url": "https://www.britannica.com/story/7-or-8-summits-the-worlds-highest-mountains-by-continent",
-          "fixed": true
-        },
-        {
-          "label": "Aconcagua's height, metres",
-          "value": 6961,
-          "unit": "m",
-          "as_of": "2024-01-01",
-          "source": "Encyclopaedia Britannica, 7 or 8 summits",
-          "url": "https://www.britannica.com/story/7-or-8-summits-the-worlds-highest-mountains-by-continent",
-          "fixed": true
-        },
-        {
-          "label": "Denali's height, metres",
-          "value": 6190,
-          "unit": "m",
-          "as_of": "2015-09-02",
-          "source": "Encyclopaedia Britannica, 7 or 8 summits",
-          "url": "https://www.britannica.com/story/7-or-8-summits-the-worlds-highest-mountains-by-continent",
-          "fixed": true
-        },
-        {
-          "label": "Kilimanjaro's height, metres",
-          "value": 5895,
-          "unit": "m",
-          "as_of": "2024-01-01",
-          "source": "Encyclopaedia Britannica, 7 or 8 summits",
-          "url": "https://www.britannica.com/story/7-or-8-summits-the-worlds-highest-mountains-by-continent",
-          "fixed": true
-        },
-        {
-          "label": "Elbrus's height, metres",
-          "value": 5642,
-          "unit": "m",
-          "as_of": "2024-01-01",
-          "source": "Encyclopaedia Britannica, 7 or 8 summits",
-          "url": "https://www.britannica.com/story/7-or-8-summits-the-worlds-highest-mountains-by-continent",
-          "fixed": true
-        },
-        {
-          "label": "Vinson Massif's height, metres",
-          "value": 4892,
-          "unit": "m",
-          "as_of": "2024-01-01",
-          "source": "Encyclopaedia Britannica, 7 or 8 summits",
-          "url": "https://www.britannica.com/story/7-or-8-summits-the-worlds-highest-mountains-by-continent",
-          "fixed": true
-        },
-        {
-          "label": "Puncak Jaya's height, metres",
-          "value": 4884,
-          "unit": "m",
-          "as_of": "2024-01-01",
-          "source": "Encyclopaedia Britannica, 7 or 8 summits",
-          "url": "https://www.britannica.com/story/7-or-8-summits-the-worlds-highest-mountains-by-continent",
-          "fixed": true
-        }
-      ],
-      "verify": [
-        "Sources differ by a few metres (Aconcagua 6,961/6,962, Kilimanjaro 5,895/5,893): copy every value from the one Britannica page",
-        "Elbrus vs Mont Blanc depends on where Europe ends: say so"
-      ],
-      "sources": [
-        "https://www.britannica.com/story/7-or-8-summits-the-worlds-highest-mountains-by-continent",
-        "https://youtube.com/shorts/N52zpLPrijk"
-      ],
-      "found": "2026-12-08",
-      "expires": "2027-03-08",
-      "status": "new",
-      "facets": {
-        "places": [
-          "Everest",
-          "Aconcagua",
-          "Denali",
-          "Kilimanjaro",
-          "Elbrus",
-          "Vinson",
-          "Puncak Jaya"
-        ],
-        "region": "world",
-        "scale": "world",
-        "fame": "famous",
-        "change": "rule",
-        "stakes": "world",
-        "era": "now",
-        "anglo": true
-      }
-    },
-    {
-      "id": "2026-12-08-longest-river-every-continent",
-      "format": "short",
-      "title": "The longest river on every continent",
-      "category": "every continent",
-      "kind": "evergreen",
-      "priority": "normal",
-      "stories": [
-        "every_continent"
-      ],
-      "currency": "USD",
-      "reach": "global",
-      "demand": {
-        "title": "Largest Country in Every Continent 🌍🤯",
-        "views": 88296,
-        "url": "https://youtube.com/shorts/iuubWu5oW_0",
-        "channel": "Factsxm",
-        "channelSubs": 1800,
-        "outlier": 49.1
-      },
-      "hook": "The Nile and the Amazon still argue about first place.",
-      "templates": [
-        "any"
-      ],
-      "angle": "Continent by continent, the longest river drawn along its real course: the Nile, the Amazon, the Yangtze, the Mississippi system, the Volga, the Murray. The twist: whether the Nile or the Amazon is longest depends on where you say the Amazon starts.",
-      "why_now": "Category plan 2026-12-08: every_continent is a new format with proven demand in the re-labelled scan (research/categories-2026-12-08.md); this is one of its first topics.",
-      "map_answer": "the world map with each continent's longest river traced from source to sea, all six then laid side by side at true length",
-      "facts": [
-        {
-          "label": "Nile's length, km",
-          "value": 6650,
-          "unit": "km",
-          "as_of": "2024-01-01",
-          "source": "Encyclopaedia Britannica, Nile River",
-          "url": "https://www.britannica.com/place/Nile-River",
-          "fixed": true
-        },
-        {
-          "label": "Amazon's length, km",
-          "value": 6400,
-          "unit": "km",
-          "as_of": "2024-01-01",
-          "source": "Encyclopaedia Britannica, Amazon River",
-          "url": "https://www.britannica.com/place/Amazon-River",
-          "fixed": true
-        },
-        {
-          "label": "Yangtze's length, km",
-          "value": 6300,
-          "unit": "km",
-          "as_of": "2024-01-01",
-          "source": "Encyclopaedia Britannica, Yangtze River",
-          "url": "https://www.britannica.com/place/Yangtze-River",
-          "fixed": true
-        },
-        {
-          "label": "Volga's length, km",
-          "value": 3530,
-          "unit": "km",
-          "as_of": "2024-01-01",
-          "source": "Encyclopaedia Britannica, Volga River",
-          "url": "https://www.britannica.com/place/Volga-River",
-          "fixed": true
-        },
-        {
-          "label": "Murray River's length, km",
-          "value": 2508,
-          "unit": "km",
-          "as_of": "2024-01-01",
-          "source": "Murray-Darling Basin Authority, The Murray River",
-          "url": "https://www.mdba.gov.au/water-management/catchments/murray",
-          "fixed": true
-        }
-      ],
-      "verify": [
-        "Add the Mississippi (or Mississippi-Missouri) length from USGS or the National Park Service, and say which system is meant",
-        "River lengths vary by source: copy each value from the page named, and show the Nile-Amazon dispute as a dispute"
-      ],
-      "sources": [
-        "https://www.britannica.com/place/Amazon-River",
-        "https://www.britannica.com/place/Nile-River",
-        "https://www.britannica.com/place/Volga-River",
-        "https://www.britannica.com/place/Yangtze-River",
-        "https://www.mdba.gov.au/water-management/catchments/murray",
-        "https://youtube.com/shorts/iuubWu5oW_0"
-      ],
-      "found": "2026-12-08",
-      "expires": "2027-03-08",
-      "status": "new",
-      "facets": {
-        "places": [
-          "Nile",
-          "Amazon",
-          "Yangtze",
-          "Mississippi",
-          "Volga",
-          "Murray"
-        ],
-        "region": "world",
-        "scale": "world",
-        "fame": "famous",
-        "change": "route",
-        "stakes": "world",
-        "era": "now",
-        "anglo": true
       }
     },
     {
@@ -7599,21 +5945,21 @@
           "fixed": true
         },
         {
-          "label": "United States's total area, square km",
+          "label": "United States's surface area, square km",
           "value": 9833517,
           "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "CIA World Factbook, field: Area (country comparison)",
-          "url": "https://www.cia.gov/the-world-factbook/field/area/",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
           "fixed": true
         },
         {
-          "label": "Canada's total area, square km",
+          "label": "Canada's surface area, square km",
           "value": 9984670,
           "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "CIA World Factbook, field: Area (country comparison)",
-          "url": "https://www.cia.gov/the-world-factbook/field/area/",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
           "fixed": true
         }
       ],
@@ -7621,12 +5967,13 @@
       "verify": [
         "Say 'a thought experiment' first",
         "Never mention the war in Ukraine or predict anything about Russia today",
-        "Britannica gives 8,650,000 sq mi (22,400,000 sq km)"
+        "Britannica gives 8,650,000 sq mi (22,400,000 sq km)",
+        "Areas re-sourced 2026-12-09 to UN Demographic Yearbook 2025 table 3 (the CIA World Factbook was retired in Feb 2026); hooks and comparisons are computed from these values"
       ],
       "sources": [
         "https://www.britannica.com/place/Soviet-Union",
-        "https://www.cia.gov/the-world-factbook/field/area/",
-        "https://youtube.com/shorts/GiVF88RRG1o"
+        "https://youtube.com/shorts/GiVF88RRG1o",
+        "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf"
       ],
       "found": "2026-12-08",
       "expires": "2027-03-08",
@@ -7760,94 +6107,6 @@
       }
     },
     {
-      "id": "2026-12-08-kuril-islands-claims",
-      "format": "short",
-      "title": "Why do Japan and Russia both claim these islands?",
-      "category": "contested places",
-      "kind": "evergreen",
-      "priority": "normal",
-      "stories": [
-        "war_contested"
-      ],
-      "currency": "USD",
-      "reach": "global",
-      "demand": {
-        "title": "Three countries claim the exact same slice of Antarctica",
-        "views": 102613,
-        "url": "https://youtube.com/shorts/1Lu7H8T1lmQ",
-        "channel": "Odd Atlas",
-        "channelSubs": 5250,
-        "outlier": 19.5
-      },
-      "hook": "Four islands north of Japan. Russia runs them. Japan says they're Japan's.",
-      "templates": [
-        "any"
-      ],
-      "angle": "The Kuril chain between Hokkaido and Kamchatka; why four southern islands matter (a passage to the Pacific, fishing); Russia's position (held since 1945) and Japan's (its 'Northern Territories'), each drawn and labelled as a claim; why no peace treaty was ever signed. Neutral.",
-      "why_now": "Category plan 2026-12-08: war_contested is a new format with proven demand in the re-labelled scan (research/categories-2026-12-08.md); this is one of its first topics.",
-      "map_answer": "the Kuril Islands strung from Hokkaido to Kamchatka, the four southern islands outlined twice, 'administered by Russia' and 'claimed by Japan', the strait to the Pacific between them",
-      "facts": [
-        {
-          "label": "Kuril Islands chain length, km",
-          "value": 1200,
-          "unit": "km",
-          "as_of": "2024-01-01",
-          "source": "Encyclopaedia Britannica, Kuril Islands",
-          "url": "https://www.britannica.com/place/Kuril-Islands",
-          "fixed": true
-        },
-        {
-          "label": "Year the Soviet Union took the southern Kurils",
-          "value": 1945,
-          "unit": "year",
-          "as_of": "1945-09-01",
-          "source": "Encyclopaedia Britannica, Kuril Islands",
-          "url": "https://www.britannica.com/place/Kuril-Islands",
-          "fixed": true
-        }
-      ],
-      "conflict": true,
-      "claims": [
-        {
-          "party": "Japan",
-          "claim": "the four southern islands (Etorofu, Kunashiri, Shikotan, Habomai) as its 'Northern Territories'",
-          "source": "https://www.mofa.go.jp/region/europe/russia/territory/overview.html"
-        },
-        {
-          "party": "Russia",
-          "claim": "all the Kuril Islands, held since 1945 under the end-of-war agreements",
-          "source": "https://www.britannica.com/place/Kuril-Islands"
-        }
-      ],
-      "verify": [
-        "Russia's position from its foreign ministry or Britannica; Japan's from its Ministry of Foreign Affairs page",
-        "Britannica: the chain extends about 750 miles (1,200 km)"
-      ],
-      "sources": [
-        "https://www.britannica.com/place/Kuril-Islands",
-        "https://www.mofa.go.jp/region/europe/russia/territory/overview.html",
-        "https://youtube.com/shorts/1Lu7H8T1lmQ"
-      ],
-      "found": "2026-12-08",
-      "expires": "2027-03-08",
-      "status": "new",
-      "facets": {
-        "places": [
-          "Kuril Islands",
-          "Japan",
-          "Russia",
-          "Hokkaido"
-        ],
-        "region": "east_asia",
-        "scale": "region",
-        "fame": "known",
-        "change": "claim",
-        "stakes": "powers",
-        "era": "past",
-        "anglo": false
-      }
-    },
-    {
       "id": "2026-12-08-gibraltar-claims",
       "format": "short",
       "title": "Why is a rock in Spain British?",
@@ -7885,12 +6144,12 @@
           "fixed": true
         },
         {
-          "label": "Gibraltar's area, square km",
-          "value": 7,
+          "label": "Gibraltar's surface area, square km",
+          "value": 6,
           "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "CIA World Factbook, Gibraltar",
-          "url": "https://www.cia.gov/the-world-factbook/countries/gibraltar/",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
           "fixed": true
         },
         {
@@ -7918,13 +6177,15 @@
       ],
       "verify": [
         "Spain's position from its foreign ministry page, the UK's from gov.uk or Britannica",
-        "Not the Gibraltar strait-width topic: this one is about the territory"
+        "Not the Gibraltar strait-width topic: this one is about the territory",
+        "Areas re-sourced 2026-12-09 to UN Demographic Yearbook 2025 table 3 (the CIA World Factbook was retired in Feb 2026); hooks and comparisons are computed from these values"
       ],
       "sources": [
         "https://www.britannica.com/place/Gibraltar",
         "https://www.cia.gov/the-world-factbook/countries/gibraltar/",
         "https://www.exteriores.gob.es/en/PoliticaExterior/Paginas/Gibraltar.aspx",
-        "https://youtube.com/shorts/oGrW_SVy-UI"
+        "https://youtube.com/shorts/oGrW_SVy-UI",
+        "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf"
       ],
       "found": "2026-12-08",
       "expires": "2027-03-08",
@@ -7983,12 +6244,12 @@
           "fixed": true
         },
         {
-          "label": "Chile's total area, square km",
+          "label": "Chile's surface area, square km",
           "value": 756102,
           "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "CIA World Factbook, field: Area (country comparison)",
-          "url": "https://www.cia.gov/the-world-factbook/field/area/",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
           "fixed": true
         },
         {
@@ -8013,13 +6274,16 @@
       "conflict": true,
       "verify": [
         "Say 'a thought experiment' in the first line; never 'who wins'",
-        "Check the 1984 treaty on the Britannica page (Beagle Channel dispute, papal mediation)"
+        "Check the 1984 treaty on the Britannica page (Beagle Channel dispute, papal mediation)",
+        "Areas re-sourced 2026-12-09 to UN Demographic Yearbook 2025 table 3 (the CIA World Factbook was retired in Feb 2026); hooks and comparisons are computed from these values",
+        "The CIA World Factbook was retired in Feb 2026: a fact still citing it must be confirmed by web search (two reputable sources agreeing) or replaced"
       ],
       "sources": [
         "https://www.britannica.com/place/Beagle-Channel",
         "https://www.cia.gov/the-world-factbook/countries/argentina/",
         "https://www.cia.gov/the-world-factbook/field/area/",
-        "https://youtube.com/shorts/KA6DV7yrJc4"
+        "https://youtube.com/shorts/KA6DV7yrJc4",
+        "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf"
       ],
       "found": "2026-12-08",
       "expires": "2027-03-08",
@@ -8068,32 +6332,33 @@
       "map_answer": "the Andaman and Nicobar Islands reaching south to Sumatra, the gap between them measured, the Strait of Malacca's shipping lane running past both",
       "facts": [
         {
-          "label": "India's total area, square km",
+          "label": "India's surface area, square km",
           "value": 3287263,
           "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "CIA World Factbook, field: Area (country comparison)",
-          "url": "https://www.cia.gov/the-world-factbook/field/area/",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
           "fixed": true
         },
         {
-          "label": "Indonesia's total area, square km",
-          "value": 1904569,
+          "label": "Indonesia's surface area, square km",
+          "value": 1892410,
           "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "CIA World Factbook, field: Area (country comparison)",
-          "url": "https://www.cia.gov/the-world-factbook/field/area/",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
           "fixed": true
         }
       ],
       "conflict": true,
       "verify": [
         "Distances computed from Natural Earth; the hook's claim (closer to Indonesia than to the mainland) must hold in the computed numbers, else change the hook",
-        "Not the Malacca closure topic (v-20261123-12 told 'What if the Strait of Malacca closed?'): Malacca is one beat"
+        "Not the Malacca closure topic (v-20261123-12 told 'What if the Strait of Malacca closed?'): Malacca is one beat",
+        "Areas re-sourced 2026-12-09 to UN Demographic Yearbook 2025 table 3 (the CIA World Factbook was retired in Feb 2026); hooks and comparisons are computed from these values"
       ],
       "sources": [
-        "https://www.cia.gov/the-world-factbook/field/area/",
-        "https://youtube.com/shorts/QFN0hxZPL9s"
+        "https://youtube.com/shorts/QFN0hxZPL9s",
+        "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf"
       ],
       "found": "2026-12-08",
       "expires": "2027-03-08",
@@ -8247,33 +6512,34 @@
           "fixed": true
         },
         {
-          "label": "United States's total area, square km",
+          "label": "United States's surface area, square km",
           "value": 9833517,
           "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "CIA World Factbook, field: Area (country comparison)",
-          "url": "https://www.cia.gov/the-world-factbook/field/area/",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
           "fixed": true
         },
         {
-          "label": "Canada's total area, square km",
+          "label": "Canada's surface area, square km",
           "value": 9984670,
           "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "CIA World Factbook, field: Area (country comparison)",
-          "url": "https://www.cia.gov/the-world-factbook/field/area/",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
           "fixed": true
         }
       ],
       "conflict": true,
       "verify": [
         "Britannica says some 9 million square miles (23 million square km); Guinness says 24 million: use Britannica's 23 million and say 'about'",
-        "The hook holds only if 23M > US + Canada (19.8M): computed"
+        "The hook holds only if 23M > US + Canada (19.8M): computed",
+        "Areas re-sourced 2026-12-09 to UN Demographic Yearbook 2025 table 3 (the CIA World Factbook was retired in Feb 2026); hooks and comparisons are computed from these values"
       ],
       "sources": [
         "https://www.britannica.com/place/Mongol-empire",
-        "https://www.cia.gov/the-world-factbook/field/area/",
-        "https://youtube.com/shorts/sNHiK-ONC7c"
+        "https://youtube.com/shorts/sNHiK-ONC7c",
+        "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf"
       ],
       "found": "2026-12-08",
       "expires": "2027-03-08",
@@ -8323,48 +6589,49 @@
       "map_answer": "the four countries named Guinea lit up on the world map, three on Africa's west coast side by side and one north of Australia",
       "facts": [
         {
-          "label": "Guinea's total area, square km",
-          "value": 245857,
+          "label": "Guinea's surface area, square km",
+          "value": 245836,
           "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "CIA World Factbook, field: Area (country comparison)",
-          "url": "https://www.cia.gov/the-world-factbook/field/area/",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
           "fixed": true
         },
         {
-          "label": "Guinea-Bissau's total area, square km",
+          "label": "Guinea-Bissau's surface area, square km",
           "value": 36125,
           "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "CIA World Factbook, field: Area (country comparison)",
-          "url": "https://www.cia.gov/the-world-factbook/field/area/",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
           "fixed": true
         },
         {
-          "label": "Equatorial Guinea's total area, square km",
+          "label": "Equatorial Guinea's surface area, square km",
           "value": 28051,
           "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "CIA World Factbook, field: Area (country comparison)",
-          "url": "https://www.cia.gov/the-world-factbook/field/area/",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
           "fixed": true
         },
         {
-          "label": "Papua New Guinea's total area, square km",
+          "label": "Papua New Guinea's surface area, square km",
           "value": 462840,
           "unit": "km2",
-          "as_of": "2024-01-01",
-          "source": "CIA World Factbook, field: Area (country comparison)",
-          "url": "https://www.cia.gov/the-world-factbook/field/area/",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
           "fixed": true
         }
       ],
       "verify": [
-        "The naming of New Guinea (Yñigo Ortiz de Retez, 1545) and the origin of 'Guinea' from Britannica's New Guinea and Guinea pages; add as facts with the year"
+        "The naming of New Guinea (Yñigo Ortiz de Retez, 1545) and the origin of 'Guinea' from Britannica's New Guinea and Guinea pages; add as facts with the year",
+        "Areas re-sourced 2026-12-09 to UN Demographic Yearbook 2025 table 3 (the CIA World Factbook was retired in Feb 2026); hooks and comparisons are computed from these values"
       ],
       "sources": [
-        "https://www.cia.gov/the-world-factbook/field/area/",
-        "https://youtube.com/shorts/ceoy7KOLqIw"
+        "https://youtube.com/shorts/ceoy7KOLqIw",
+        "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf"
       ],
       "found": "2026-12-08",
       "expires": "2027-03-08",
@@ -8521,6 +6788,332 @@
         "stakes": "local",
         "era": "past",
         "anglo": false
+      }
+    },
+    {
+      "format": "short",
+      "kind": "evergreen",
+      "priority": "normal",
+      "currency": "USD",
+      "reach": "global",
+      "templates": [
+        "any"
+      ],
+      "found": "2026-12-09",
+      "expires": "2027-03-09",
+      "status": "new",
+      "id": "2026-12-09-napoleon-crosses-channel",
+      "title": "What if Napoleon's army had crossed the Channel in 1805?",
+      "category": "alternate history",
+      "stories": [
+        "war_alt_history"
+      ],
+      "subject": [
+        "Napoleon",
+        "Channel"
+      ],
+      "demand": {
+        "title": "What If Napoleon Came Back to Beat Britain?",
+        "views": 2068175,
+        "url": "https://youtube.com/shorts/y2SJXEBVBBo",
+        "channel": "Iffy Atlas",
+        "channelSubs": 7730,
+        "outlier": 267.6
+      },
+      "hook": "A thought experiment: in 1805 Napoleon's army waited at Boulogne, a short sail from England. What if it had crossed?",
+      "angle": "A thought experiment on the map: the real camp at Boulogne and the narrowest crossing of the Channel (distance computed from Natural Earth), why the army needed the fleet first, the real fork (the army marched east in August 1805; Trafalgar in October), then the one change: it crosses. The map of 1805 Europe redrawn, ending on the real map. Not Waterloo (a burst of copies this week); this is the less-told turn of the same story the 2M breakout tells.",
+      "why_now": "Iffy Atlas's 'What If Napoleon Came Back to Beat Britain?' is the channel niche's second-biggest breakout this week (2.07M on 7.7K subs, 1 Dec). Waterloo itself has 7+ copies in the last week; the 1805 invasion has one (192 views).",
+      "map_answer": "Boulogne and the Strait of Dover with the crossing measured, the French army's camps along the coast, then the army turning east to the Danube instead of west to England",
+      "facts": [
+        {
+          "label": "Year of the Battle of Trafalgar",
+          "value": 1805,
+          "unit": "year",
+          "as_of": "1805-10-21",
+          "source": "Napoleon & Empire, Battle of Trafalgar",
+          "url": "https://www.napoleon-empire.org/en/battles/trafalgar.php",
+          "fixed": true
+        },
+        {
+          "label": "Year of the medal commemorating the camp at Boulogne and the planned invasion of England",
+          "value": 1804,
+          "unit": "year",
+          "as_of": "1804-01-01",
+          "source": "Royal Museums Greenwich, collections",
+          "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-38270",
+          "fixed": true
+        },
+        {
+          "label": "United Kingdom's surface area, square km",
+          "value": 244378,
+          "unit": "km2",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+          "fixed": true
+        },
+        {
+          "label": "France's surface area, square km",
+          "value": 551500,
+          "unit": "km2",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+          "fixed": true
+        }
+      ],
+      "conflict": true,
+      "verify": [
+        "Say 'a thought experiment' in the first line and on screen",
+        "Troop numbers at Boulogne vary by source (60,000 to 200,000): give none",
+        "The Channel crossing distance is computed from Natural Earth, never typed",
+        "No battle scenes, no winner: the ending says what the sea favoured"
+      ],
+      "sources": [
+        "https://www.napoleon-empire.org/en/battles/trafalgar.php",
+        "https://www.rmg.co.uk/collections/objects/rmgc-object-38270",
+        "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+        "https://youtube.com/shorts/y2SJXEBVBBo"
+      ],
+      "facets": {
+        "places": [
+          "English Channel",
+          "France",
+          "United Kingdom"
+        ],
+        "region": "europe",
+        "scale": "region",
+        "fame": "famous",
+        "change": "route",
+        "stakes": "powers",
+        "era": "past",
+        "anglo": true
+      }
+    },
+    {
+      "format": "short",
+      "kind": "evergreen",
+      "priority": "normal",
+      "currency": "USD",
+      "reach": "global",
+      "templates": [
+        "any"
+      ],
+      "found": "2026-12-09",
+      "expires": "2027-03-09",
+      "status": "new",
+      "id": "2026-12-09-british-empire-peak",
+      "title": "How big was the British Empire at its peak?",
+      "category": "empires",
+      "stories": [
+        "war_empires"
+      ],
+      "subject": [
+        "British Empire"
+      ],
+      "demand": {
+        "title": "The Rise Of The British Empire 🇬🇧 #history #shorts",
+        "views": 2600000,
+        "url": "https://youtube.com/shorts/tFhUMBMxWbU",
+        "channel": "ImThatGeographyGuy",
+        "channelSubs": 116000,
+        "outlier": 22.4
+      },
+      "hook": "At its peak the British Empire was 139 times the size of the United Kingdom.",
+      "angle": "The empire's 1922 extent laid over today's map in the first frame, then the island it was run from shrunk beside it at true scale (the ratio computed from the two areas); the share of the world's land computed from Natural Earth. Map-only, neutral words (held, ruled), no battles. Ends on today's UK beside the outline.",
+      "why_now": "Copies this week sit far above our views (112K in 3 days, 110K in 1 day), so the story is demand, not a dead pile; empires is a format we have not told yet.",
+      "map_answer": "every territory held in 1922 lit on the world map, then the UK's outline cut out and placed beside it at true scale",
+      "facts": [
+        {
+          "label": "British Empire's area at its largest, square km",
+          "value": 34000000,
+          "unit": "km2",
+          "as_of": "1922",
+          "source": "Guinness World Records, Largest empire (absolute)",
+          "url": "https://www.guinnessworldrecords.com/world-records/largest-empire-(absolute)",
+          "fixed": true
+        },
+        {
+          "label": "United Kingdom's surface area, square km",
+          "value": 244378,
+          "unit": "km2",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+          "fixed": true
+        }
+      ],
+      "conflict": true,
+      "verify": [
+        "Guinness gives 34 million square km in 1922; other sources give 35.5 million in 1920: use Guinness's figure and year, say 'about'",
+        "The hook's ratio (139x) must be computed from the two facts, never typed; if the code gives another number the hook follows it",
+        "Neutral words only (held, ruled, governed); no 'conquered'"
+      ],
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/largest-empire-(absolute)",
+        "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+        "https://youtube.com/shorts/tFhUMBMxWbU"
+      ],
+      "facets": {
+        "places": [
+          "British Empire",
+          "United Kingdom"
+        ],
+        "region": "world",
+        "scale": "world",
+        "fame": "famous",
+        "change": "growth",
+        "stakes": "powers",
+        "era": "past",
+        "anglo": true
+      }
+    },
+    {
+      "format": "short",
+      "kind": "evergreen",
+      "priority": "normal",
+      "currency": "USD",
+      "reach": "global",
+      "templates": [
+        "any"
+      ],
+      "found": "2026-12-09",
+      "expires": "2027-03-09",
+      "status": "new",
+      "id": "2026-12-09-brazil-nigeria-atlantic-decides",
+      "title": "If Brazil and Nigeria ever fought, the Atlantic decides",
+      "category": "the map decides",
+      "stories": [
+        "war_map_decides"
+      ],
+      "subject": [
+        "Brazil",
+        "Nigeria"
+      ],
+      "demand": {
+        "title": "E se o BRASIL invadisse a ÁFRICA ?",
+        "views": 327951,
+        "url": "https://youtube.com/watch?v=mmz-ovBUnkY",
+        "channel": "História Ltda",
+        "channelSubs": 6440,
+        "outlier": 50.9
+      },
+      "hook": "A thought experiment: Brazil and Nigeria have never fought. If they did, an ocean would decide first.",
+      "angle": "Two powers that have never fought, on one map: the Atlantic between them at its narrowest (Natal to the West African bulge) and from Brazil's coast to Lagos, both computed from Natural Earth; Brazil's size beside Nigeria's (computed ratio). Ends on what the ocean favours (whoever has to cross it loses), never a winner.",
+      "why_now": "Brazil-vs-Africa map Shorts are hot this week (32K in 5 days, 17K in 1 day, 11K in 9 hours); the 'invade' framing is all of them, the map-decides framing none.",
+      "map_answer": "the South Atlantic with the narrowest crossing measured from Brazil's eastern tip to West Africa, then the longer line to Lagos",
+      "facts": [
+        {
+          "label": "Brazil's surface area, square km",
+          "value": 8510417,
+          "unit": "km2",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+          "fixed": true
+        },
+        {
+          "label": "Nigeria's surface area, square km",
+          "value": 923768,
+          "unit": "km2",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+          "fixed": true
+        }
+      ],
+      "conflict": true,
+      "verify": [
+        "Say 'a thought experiment' in the first line and on screen",
+        "Both distances computed from Natural Earth; no military figures unless from SIPRI or the IISS",
+        "No winner: the ending names what the ocean favours"
+      ],
+      "sources": [
+        "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+        "https://youtube.com/watch?v=mmz-ovBUnkY"
+      ],
+      "facets": {
+        "places": [
+          "Brazil",
+          "Nigeria",
+          "Atlantic Ocean"
+        ],
+        "region": "oceans",
+        "scale": "continent",
+        "fame": "famous",
+        "fame_views": 287738,
+        "change": "route",
+        "stakes": "powers",
+        "era": "now",
+        "anglo": false
+      }
+    },
+    {
+      "format": "short",
+      "kind": "evergreen",
+      "priority": "normal",
+      "currency": "USD",
+      "reach": "global",
+      "templates": [
+        "any"
+      ],
+      "found": "2026-12-09",
+      "expires": "2027-03-09",
+      "status": "new",
+      "id": "2026-12-09-california-not-falling",
+      "title": "Will California fall into the ocean?",
+      "category": "tectonics",
+      "stories": [
+        "why_shaped"
+      ],
+      "subject": [
+        "California",
+        "San Andreas"
+      ],
+      "demand": {
+        "title": "Will California Fall Into the Ocean? 🌊",
+        "views": 602000,
+        "url": "https://youtube.com/shorts/QtJ66ixpjck",
+        "channel": "One Line Maps",
+        "channelSubs": 449,
+        "outlier": 1340.8
+      },
+      "hook": "California will never fall into the ocean. It's sliding north instead.",
+      "angle": "The myth answered on the map: the San Andreas Fault drawn from the Salton Sea to Cape Mendocino, the Pacific side sliding northwest at the USGS rate; Los Angeles moves toward San Francisco, and the years until they sit side by side are computed from the distance and the rate. Payoff: LA and SF become neighbours.",
+      "why_now": "One Line Maps' Short is at 602K on 449 subscribers in 6 days (the market scan's biggest outlier). Copies this week: 5.3K, 2K, 1K, 542, 211, 174, near our own views, so demand not a dead pile.",
+      "map_answer": "California with the San Andreas Fault drawn, the strip west of it sliding north, Los Angeles moving up the coast until it sits beside San Francisco",
+      "facts": [
+        {
+          "label": "Speed the Pacific Plate moves northwest past the North American Plate, millimetres a year",
+          "value": 46,
+          "unit": "mm_per_year",
+          "as_of": "2024-01-01",
+          "source": "U.S. Geological Survey, FAQ: Will California eventually fall into the ocean?",
+          "url": "https://www.usgs.gov/faqs/will-california-eventually-fall-ocean",
+          "fixed": true
+        }
+      ],
+      "verify": [
+        "USGS says 'approximately 46 millimeters per year': say about",
+        "The years until LA meets SF are computed from the Natural Earth distance and the rate, never typed; USGS gives no year count"
+      ],
+      "sources": [
+        "https://www.usgs.gov/faqs/will-california-eventually-fall-ocean",
+        "https://youtube.com/shorts/QtJ66ixpjck"
+      ],
+      "facets": {
+        "places": [
+          "California",
+          "Los Angeles",
+          "San Francisco"
+        ],
+        "region": "americas",
+        "scale": "country",
+        "fame": "famous",
+        "change": "transform",
+        "stakes": "local",
+        "era": "future",
+        "anglo": true
       }
     }
   ]
