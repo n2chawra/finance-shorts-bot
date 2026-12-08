@@ -208,3 +208,49 @@ def test_new_format_map_answers_pass(answer: str) -> None:
 
 def test_off_map_answers_still_fail() -> None:
     assert planrules.map_answer_problems({"topic": {"map_answer": "how the turbine machine spins the slope"}})
+
+
+# ---- mixSince and the early stop (owner, 2026-12-08: "I don't want my views to go down") ----
+
+def put_cfg(root: Path, entries: list[dict], **top) -> None:
+    (root / formats.FILE).parent.mkdir(parents=True, exist_ok=True)
+    (root / formats.FILE).write_text(json.dumps({"formats": entries, **top}), encoding="utf-8")
+
+
+def dated(story: str, day: str, i: int) -> dict:
+    return {**entry(i), "id": f"v-{i}", "story": story, "format": "short", "created_at": f"{day}T05:00:00+00:00"}
+
+
+def test_mix_since_leaves_older_shorts_out_of_the_quota(root: Path) -> None:
+    put_cfg(root, MIXED, mixSince="2026-12-09")
+    old = [dated("why_shaped", "2026-12-0" + str(1 + i % 7), i) for i in range(6)]
+    row = {r["id"]: r for r in formats.due(old, root)}["why_shaped"]
+    assert not row["blocked"] and row["count"] == 0
+    new = old + [dated("why_shaped", "2026-12-09", 10)]
+    assert {r["id"]: r for r in formats.due(new, root)}["why_shaped"]["blocked"]   # quota 1 in MIXED
+
+
+def test_a_format_whose_first_three_shorts_flop_pauses(root: Path) -> None:
+    put_cfg(root, MIXED, mixSince="2026-12-09", earlyStop={"first": 3, "minViews48h": 700})
+    es = [dated("shape_play", f"2026-12-{9 + i}", i) for i in range(3)] + [dated("your_country", "2026-12-12", 9)]
+    (root / "metrics").mkdir(parents=True, exist_ok=True)
+    stats = {"videos": [{"id": "v-0", "views48h": 300}, {"id": "v-1", "views48h": 650}, {"id": "v-2", "views48h": 120},
+                        {"id": "v-9", "views48h": 100}]}
+    (root / "metrics" / "videos.json").write_text(json.dumps(stats), encoding="utf-8")
+    stopped = formats.early_stops(es, root)
+    assert "shape_play" in stopped and "your_country" not in stopped      # one Short is not three
+    assert "early stop" in {r["id"]: r for r in formats.due(es, root)}["shape_play"]["why"]
+    # one of the three over the floor: no stop
+    stats["videos"][1]["views48h"] = 900
+    (root / "metrics" / "videos.json").write_text(json.dumps(stats), encoding="utf-8")
+    assert formats.early_stops(es, root) == {}
+    # the third still waiting on its 48 h views: no stop yet
+    stats["videos"][1]["views48h"], stats["videos"][2]["views48h"] = 650, None
+    (root / "metrics" / "videos.json").write_text(json.dumps(stats), encoding="utf-8")
+    assert formats.early_stops(es, root) == {}
+    # the owner's override resumes it
+    stats["videos"][2]["views48h"] = 120
+    (root / "metrics" / "videos.json").write_text(json.dumps(stats), encoding="utf-8")
+    put_cfg(root, [f if f["id"] != "shape_play" else {**f, "earlyStopOverride": True} for f in MIXED],
+            mixSince="2026-12-09", earlyStop={"first": 3, "minViews48h": 700})
+    assert formats.early_stops(es, root) == {}

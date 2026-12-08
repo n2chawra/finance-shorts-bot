@@ -106,9 +106,63 @@ def _mix(f: dict) -> float:
     return float(m) if isinstance(m, (int, float)) and not isinstance(m, bool) and m > 0 else 0.0
 
 
-def _window(entries: list[dict]) -> list[dict]:
-    """The last MIX_WINDOW Shorts (promo Shorts, which tell their long video's story, left out)."""
-    return [e for e in entries if e.get("format", "short") == "short" and not e.get("promo_of")][-MIX_WINDOW:]
+def _settings(root: Path = ROOT) -> dict:
+    """The file's top-level mix settings: `mixSince` (a date: only Shorts made from it count toward the mix) and
+    `earlyStop` ({first, minViews48h}: a format whose first Shorts since `mixSince` all stay under the floor pauses)."""
+    path = cpath(root, FILE)
+    try:
+        data = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    except ValueError:
+        return {}
+    return {k: data[k] for k in ("mixSince", "earlyStop") if k in data}
+
+
+def _since(e: dict, since: str | None) -> bool:
+    return not since or str(e.get("created_at") or "")[:10] >= since
+
+
+def _window(entries: list[dict], since: str | None = None) -> list[dict]:
+    """The last MIX_WINDOW Shorts (promo Shorts, which tell their long video's story, left out), made on or after
+    `since` when the channel sets `mixSince` (owner, 2026-12-08: Shorts from before the category plan don't block the
+    proven formats)."""
+    return [e for e in entries if e.get("format", "short") == "short" and not e.get("promo_of")
+            and _since(e, since)][-MIX_WINDOW:]
+
+
+EARLY_STOP = {"first": 3, "minViews48h": 700}
+
+
+def early_stops(entries: list[dict], root: Path = ROOT) -> dict[str, str]:
+    """Formats paused by the early-stop rule (owner, 2026-12-08: "I don't want my views to go down"): when a format's
+    first `first` Shorts made since `mixSince` all have their 48-hour views in and every one is under `minViews48h`,
+    it pauses without waiting for the category verdict. A format with `"earlyStopOverride": true` (the owner's call)
+    is never paused. Reads metrics/videos.json (views48h, written by ingest) and the history's stories."""
+    cfg = _settings(root)
+    rule = {**EARLY_STOP, **(cfg.get("earlyStop") or {})}
+    since = cfg.get("mixSince")
+    if "earlyStop" not in cfg and not since:
+        return {}
+    from .variety import story_of
+    try:
+        stats = json.loads(cpath(root, "metrics/videos.json").read_text(encoding="utf-8")).get("videos", [])
+    except (OSError, ValueError):
+        return {}
+    views = {v.get("id"): v.get("views48h") for v in stats if isinstance(v, dict)}
+    override = {f["id"] for f in _all(root) if f.get("earlyStopOverride")}
+    by: dict[str, list] = {}
+    for e in entries:
+        if e.get("format", "short") == "short" and not e.get("promo_of") and _since(e, since):
+            by.setdefault(story_of(e) or "", []).append(e)
+    out = {}
+    n, floor = int(rule["first"]), float(rule["minViews48h"])
+    for story, es in by.items():
+        first = sorted(es, key=lambda e: str(e.get("created_at") or ""))[:n]
+        got = [views.get(e.get("id")) for e in first]
+        if story and story not in override and len(first) == n and all(isinstance(v, (int, float)) for v in got) \
+                and all(v < floor for v in got):
+            out[story] = (f"early stop: its first {n} Shorts since {since} all stayed under {floor:,.0f} views at 48 h "
+                          f"({', '.join(f'{int(v):,}' for v in got)}); paused until the owner sets earlyStopOverride")
+    return out
 
 
 def due(entries: list[dict], root: Path = ROOT, fmt: str = "short") -> list[dict]:
@@ -117,7 +171,8 @@ def due(entries: list[dict], root: Path = ROOT, fmt: str = "short") -> list[dict
     if not has_mix(root, fmt):
         return []
     from .variety import story_of
-    told = [story_of(e) for e in _window(entries)]
+    told = [story_of(e) for e in _window(entries, _settings(root).get("mixSince"))]
+    stopped = early_stops(entries, root)
     every = load(root, fmt, plannable=False)
     group_of = {f["id"]: f.get("group") for f in every}
     in_group: dict[str, int] = {}
@@ -130,6 +185,8 @@ def due(entries: list[dict], root: Path = ROOT, fmt: str = "short") -> list[dict
         why = []
         if mix > 0 and count >= (quota := max(1, math.ceil(mix))):
             why.append(f"told {count} of the last {MIX_WINDOW} Shorts (quota {quota})")
+        if f["id"] in stopped:
+            why.append(stopped[f["id"]])
         if mix <= 0 and group != "trial":
             why.append("no mix share (mix 0)")
         if group in GROUP_CAPS and in_group.get(group, 0) >= GROUP_CAPS[group]:

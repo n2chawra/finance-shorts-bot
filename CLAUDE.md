@@ -133,6 +133,8 @@ next run. Two earlier channels were removed this way on 2026-11-23.
   find-your-country, shape play, the old two, continents, maps through time, four war formats, three trials). A
   plan on a war, empire or disputed place sets `topic.conflict` (and `topic.claims`, each side sourced) and is
   checked for neutrality by the fact reviewer; the war rules live in the channel's `profile.md`.
+  `mixSince` counts only Shorts from a date; `earlyStop` pauses a format whose first 3 Shorts since then all
+  stay under 700 views at 48 h (owner: "I don't want my views to go down"); `earlyStopOverride` on a format resumes it.
 - **Never a gap.** Each channel makes its `dailyVideoTarget` Shorts a day and every ready one goes out
   in its upload slots; one long video per slot on its long days. Each format fills from its own queue,
   so a missing long video never costs a Short its slot. A long topic never needs one of our Shorts

@@ -1,5 +1,12 @@
 {
   "note": "The geography channel's formats (owner-approved category plan, 2026-12-08). Tiers and examples from the re-labelled scan (research/families.json, research/categories-2026-12-08.md); mix = target Shorts per 14, group caps over the last 14: war <= 3, trial <= 1; length [min, max] s overrides the channel's length for a Short in that format. demand: the niche hits each rests on.",
+  "mixSince": "2026-12-09",
+  "earlyStop": {
+    "first": 3,
+    "minViews48h": 700,
+    "note": "owner 2026-12-08: a format whose first 3 Shorts since mixSince all stay under 700 views at 48 h pauses (generator/formats.py early_stops); the owner resumes it with earlyStopOverride: true on the format"
+  },
+  "mixNote": "owner 2026-12-08 rebalance by breadth of proof (channels with a 100K+ Short in the scan): why_shaped 14, war_contested 9, your_country 8, shape_play 6, maps_through_time 6, war_alt_history 4, what_if_world 3, every_continent 2, map_experiment 1. why_shaped and what_if_world stay at 2 each as the proven floor (~1,100 views on this channel).",
   "seen": [],
   "formats": [
     {
@@ -10,7 +17,7 @@
       ],
       "name": "Map experiments: can countries ___? (a physical rule applied to every country, simulated in code)",
       "tier": "core",
-      "mix": 2,
+      "mix": 1,
       "length": [
         30,
         45
@@ -50,7 +57,7 @@
       ],
       "name": "Every country on one map: find yours",
       "tier": "core",
-      "mix": 1,
+      "mix": 2,
       "length": [
         30,
         50

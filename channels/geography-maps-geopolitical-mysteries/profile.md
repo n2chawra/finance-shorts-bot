@@ -9,20 +9,24 @@ told through places and drawn on the map. Since 2026-12-08 (owner; 40 Shorts of 
 question", all stopped at about 1,000-1,400 views) the channel tells several kinds, each a format in
 `research/formats.json` with its own share of every 14 Shorts and its own length:
 
-- **Map experiments** (2 in 14; one creator's series proves it, so a bet, not a staple): "Can countries ___?", one physical rule applied to every country (roll down a
+- **Map experiments** (1 in 14; one creator's series proves it, so a bet, not a staple): "Can countries ___?", one physical rule applied to every country (roll down a
   hill, float, balance on a pin, survive an earthquake), simulated in code, a winner at the end.
-- **Every country on one map: find yours** (1): each country coloured by one sourced value, the viewer
+- **Every country on one map: find yours** (2): each country coloured by one sourced value, the viewer
   finds their own.
 - **Shape play** (2): what a country's outline looks like or does (a chicken made of countries, the most
   perfect circle; our own devices, never another channel's "every part of this ___" series).
 - **Why a place is shaped or placed like that** (2) and **what if one rule changed the whole world** (2):
-  the old two, now only famous, odd places and whole-world rules, at 45-65 s (34 channels prove the demand; ours
-  stalled on length and the explainer style, not the topic).
+  the old two, now only famous, odd places and whole-world rules, at 45-65 s (14 channels have a 100K+ Short in why-shaped;
+  ours stalled on length and the explainer style, not the topic). They are the channel's floor (~1,100 views).
 - Tests: **the biggest or most ___ of every continent** (1), **how a map changed over time** (1), and
   **wars and empires told through the map** (3 in 14 at most, all four kinds together): alternate history,
   why a place is fought over, the map decides (two powers that never fought), empires and conquest.
   Military geography (bases, chokepoints, no-fly zones, routes) from public, sourced facts.
 - Trials (1 in 14 at most): why a place is called that, a journey at true scale, flags.
+
+The mix counts only Shorts made from 9 Dec 2026 (`mixSince`), so the proven formats run from day one; a format
+whose first 3 Shorts all stay under 700 views at 48 h pauses at once (`earlyStop`, owner 2026-12-08: "I don't
+want my views to go down").
 
 Resources and the economy are told as place stories ("why is a desert country rich?"), not economics
 lessons; money and control stories score worst and are retired as a format.

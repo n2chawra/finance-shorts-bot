@@ -248,6 +248,11 @@ challenger list instead of being applied.
 4. Proposal status → `testing`.
 
 ## 4b. Categories: keep, kill or extend each format (owner, 2026-12-08)
+
+**Early stop** (owner, 2026-12-08): `state.formats_due` blocks a format whose first 3 Shorts since `mixSince` all
+stayed under 700 views at 48 h (`generator/formats.py` `early_stops`). Don't wait for its verdict: set it `retired`
+with `retiredWhy` ("early stop"), move its mix to the format with the best breadth of proof that is still live, and
+write one owner notification naming the 3 Shorts. Only the owner sets `earlyStopOverride`.
 A channel whose formats carry `mix` also tests its categories, alongside the one challenger. Per channel run
 `CHANNEL=<slug> python -m improvement.categories` (→ `channels/<slug>/analysis/categories.json`: per format,
 over Shorts 7+ days old, n, median views, stayed, vs similar length, shares per 1,000 views, breakouts, and a
