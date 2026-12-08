@@ -11,7 +11,7 @@ import {
   type AiVideo, type BreakdownKind, type ContentRow, type Day, type Fmt, type Range, type Slice, type Studio, type VideoStudio,
 } from "./studio-schema";
 import {
-  averageCurve, fillDays, hourlyGains, istSlot, istWeekday, latest, lengthBucket, median, quickVerdict, sumByDay, totalsOf, views48Of, whatWorks, type Curve,
+  analyticsDayOf, averageCurve, fillDays, hourlyGains, istSlot, istWeekday, latest, lengthBucket, median, quickVerdict, sumByDay, totalsOf, views48Of, whatWorks, type Curve,
 } from "./studio-calc";
 import { z } from "zod";
 
@@ -85,7 +85,7 @@ function contentRow(v: Loaded): Omit<ContentRow, "vs48" | "vsPct" | "verdict"> &
   const t = totalsOf(days);
   const views = u.liveViews ?? t.views;   // YouTube's live counter when known, as everywhere (lib/totals.ts)
   const reach = reachOf(u.stats);
-  const publishDay = istDay(u.publishAt);
+  const publishDay = analyticsDayOf(u.publishAt);   // Analytics days are Pacific
   const firstDays = days.filter((d) => d.day >= publishDay && d.day <= addDays(publishDay, 6));
   const ageDays = (Date.now() - u.publishAt.getTime()) / DAY_MS;
   const curve = (u.retention as Curve | null) ?? [];

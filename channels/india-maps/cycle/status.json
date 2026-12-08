@@ -1,23 +1,32 @@
 {
-  "generatedAt": "2026-12-08T12:34:22.300234+00:00",
+  "generatedAt": "2026-12-08T15:52:39.084832+00:00",
   "cycle": 1,
-  "running": "im-claim-hook",
+  "running": "im-claim-hook-2",
   "thresholds": {
     "keepPoints": 5,
     "revertPoints": -5,
     "confidence": 0.8
   },
-  "channelStayed14d": 0.535,
+  "channelStayed14d": 0.539,
   "cycleVideos": {
     "im-claim-hook": [
       {
+        "id": "v-20261208-62",
+        "title": "Italy bada ya Maharashtra? 🇮🇹",
+        "side": "off",
+        "publishAt": "2026-12-08T12:47:00.000Z",
+        "counted": false,
+        "value": null,
+        "views": 290
+      },
+      {
         "id": "v-20261208-61",
         "title": "Azadi ke baad bhi Goa Portugal ka kyun raha? 🗺️",
         "side": "on",
         "publishAt": "2026-12-08T06:37:00.000Z",
         "counted": false,
         "value": null,
-        "views": 0
+        "views": 430
       },
       {
         "id": "v-20261207-62",
@@ -26,7 +35,7 @@
         "publishAt": "2026-12-07T12:47:00.000Z",
         "counted": false,
         "value": null,
-        "views": 184
+        "views": 214
       },
       {
         "id": "v-20261207-61",
@@ -53,7 +62,7 @@
         "publishAt": "2026-12-06T06:37:00.000Z",
         "counted": false,
         "value": 0.611,
-        "views": 190
+        "views": 192
       },
       {
         "id": "v-20261205-62",
@@ -69,7 +78,7 @@
         "title": "Chile India se lamba kaise? 🇨🇱",
         "side": "on",
         "publishAt": "2026-12-05T06:37:00.000Z",
-        "counted": false,
+        "counted": true,
         "value": 0.696,
         "views": 1154
       },
@@ -89,7 +98,7 @@
         "publishAt": "2026-12-04T06:37:00.000Z",
         "counted": true,
         "value": 0.525,
-        "views": 295
+        "views": 296
       },
       {
         "id": "v-20261203-62",
@@ -161,7 +170,7 @@
         "publishAt": "2026-11-30T06:37:00.000Z",
         "counted": true,
         "value": 0.497,
-        "views": 469
+        "views": 471
       },
       {
         "id": "v-20261129-62",
@@ -199,227 +208,38 @@
         "value": 0.532,
         "views": 1101
       }
-    ]
+    ],
+    "im-claim-hook-2": []
   },
   "experiment": {
-    "id": "im-claim-hook",
+    "id": "im-claim-hook-2",
     "kind": "first-second",
     "area": "hook",
-    "description": "India Maps Shorts: a claim on the lit map whose answer waits for the payoff as the first line, against the title's question (judged on stayed to watch)",
-    "on": "First second (weekly loop, cycle 1, im-claim-hook, on): the first spoken line is a claim about the map whose explanation waits for the payoff, said over the lit state it's about with the state named within 1 s, under 12 words, in Hindi, with no figure (e.g. 'भारत का एक राज्य कभी अलग देश था, उसका अपना राजा था।'); not a question. The title keeps its question; the title's question may be the second line. The payoff gives the answer. Everything else as the recipe says.",
-    "off": "First second (weekly loop, cycle 1, im-claim-hook, off): the champion: the first spoken line is the title's question, under 12 words, in Hindi, over the lit state it's about, the state or subject named within 1 s. Everything else as the recipe says.",
-    "startedAt": "2026-11-27",
+    "description": "India Maps Shorts: a claim on the lit map whose answer waits for the payoff as the first line, against the title's question (judged on stayed to watch) — restarted 9 Dec 2026 on the new topics",
+    "on": "First second (weekly loop, cycle 1, im-claim-hook-2, on): the first spoken line is a claim about the map whose explanation waits for the payoff, said over the lit state it's about with the state named within 1 s, under 12 words, in Hindi, with no figure (e.g. 'भारत का एक राज्य कभी अलग देश था, उसका अपना राजा था।'); not a question. The title keeps its question; the title's question may be the second line. The payoff gives the answer. Everything else as the recipe says.",
+    "off": "First second (weekly loop, cycle 1, im-claim-hook-2, off): the champion: the first spoken line is the title's question, under 12 words, in Hindi, over the lit state it's about, the state or subject named within 1 s. Everything else as the recipe says.",
+    "startedAt": "2026-12-09",
     "metric": "stayed",
     "minPerArm": 8,
-    "maxDays": 14,
-    "extended": true,
+    "maxDays": 7,
+    "extended": false,
     "published": {
-      "on": 11,
-      "off": 10
+      "on": 0,
+      "off": 0
     },
     "counted": {
-      "on": 8,
-      "off": 8
+      "on": 0,
+      "off": 0
     },
     "value": {
-      "on": 0.562,
-      "off": 0.538
+      "on": null,
+      "off": null
     },
-    "points": 2.4,
-    "pOnBetter": 0.732,
-    "days": 11,
+    "points": null,
+    "pOnBetter": 0.5,
+    "days": -1,
     "verdict": "wait",
-    "why": "8 of 8 Shorts a side have two days of data; day 11 of 14",
-    "videos": [
-      {
-        "id": "v-20261208-61",
-        "title": "Azadi ke baad bhi Goa Portugal ka kyun raha? 🗺️",
-        "side": "on",
-        "publishAt": "2026-12-08T06:37:00.000Z",
-        "counted": false,
-        "value": null,
-        "views": 0
-      },
-      {
-        "id": "v-20261207-62",
-        "title": "Aapke state ke naam ka matlab kya hai? 🗺️",
-        "side": "off",
-        "publishAt": "2026-12-07T12:47:00.000Z",
-        "counted": false,
-        "value": null,
-        "views": 184
-      },
-      {
-        "id": "v-20261207-61",
-        "title": "Australia itna bada, phir bhi khaali kyun? 🇦🇺",
-        "side": "on",
-        "publishAt": "2026-12-07T06:37:00.000Z",
-        "counted": false,
-        "value": null,
-        "views": 986
-      },
-      {
-        "id": "v-20261206-62",
-        "title": "Ek poora desh Keralam mein samaa jayega? 🇧🇹",
-        "side": "on",
-        "publishAt": "2026-12-06T12:47:00.000Z",
-        "counted": false,
-        "value": null,
-        "views": 1020
-      },
-      {
-        "id": "v-20261206-61",
-        "title": "Manipur, Meghalaya, Tripura ek hi din state kaise bane? 🗺️",
-        "side": "off",
-        "publishAt": "2026-12-06T06:37:00.000Z",
-        "counted": false,
-        "value": 0.611,
-        "views": 190
-      },
-      {
-        "id": "v-20261205-62",
-        "title": "Aapka state kitna purana hai? 🗺️",
-        "side": "off",
-        "publishAt": "2026-12-05T12:47:00.000Z",
-        "counted": false,
-        "value": 0.517,
-        "views": 1069
-      },
-      {
-        "id": "v-20261205-61",
-        "title": "Chile India se lamba kaise? 🇨🇱",
-        "side": "on",
-        "publishAt": "2026-12-05T06:37:00.000Z",
-        "counted": false,
-        "value": 0.696,
-        "views": 1154
-      },
-      {
-        "id": "v-20261204-62",
-        "title": "Goa ka apna High Court kyun nahi? ⚖️",
-        "side": "off",
-        "publishAt": "2026-12-04T12:47:00.000Z",
-        "counted": true,
-        "value": 0.373,
-        "views": 226
-      },
-      {
-        "id": "v-20261204-61",
-        "title": "Andhra ki rajdhani Telangana mein kyun thi? 🗺️",
-        "side": "on",
-        "publishAt": "2026-12-04T06:37:00.000Z",
-        "counted": true,
-        "value": 0.525,
-        "views": 295
-      },
-      {
-        "id": "v-20261203-62",
-        "title": "Mumbai-Ahmedabad bullet train kin states se guzregi? 🚄",
-        "side": "off",
-        "publishAt": "2026-12-03T12:47:00.000Z",
-        "counted": true,
-        "value": 0.516,
-        "views": 126
-      },
-      {
-        "id": "v-20261203-61",
-        "title": "Kis state ke paas do classical dance hain? 💃",
-        "side": "on",
-        "publishAt": "2026-12-03T06:37:00.000Z",
-        "counted": true,
-        "value": 0.504,
-        "views": 265
-      },
-      {
-        "id": "v-20261202-62",
-        "title": "School ke map mein Greenland itna bada kyun? 🌍",
-        "side": "on",
-        "publishAt": "2026-12-02T12:47:00.000Z",
-        "counted": true,
-        "value": 0.551,
-        "views": 1143
-      },
-      {
-        "id": "v-20261202-61",
-        "title": "Gujarat aur Maharashtra ek hi din kyun bane? 🗺️",
-        "side": "off",
-        "publishAt": "2026-12-02T06:37:00.000Z",
-        "counted": true,
-        "value": 0.578,
-        "views": 520
-      },
-      {
-        "id": "v-20261201-62",
-        "title": "Arunachal mein suraj pehle, phir bhi ghadi ek? 🌅",
-        "side": "off",
-        "publishAt": "2026-12-01T12:47:00.000Z",
-        "counted": true,
-        "value": 0.426,
-        "views": 117
-      },
-      {
-        "id": "v-20261201-61",
-        "title": "Maharashtra mein do sadan, Gujarat mein ek? 🏛️",
-        "side": "on",
-        "publishAt": "2026-12-01T06:37:00.000Z",
-        "counted": true,
-        "value": 0.354,
-        "views": 51
-      },
-      {
-        "id": "v-20261130-62",
-        "title": "Karka rekha Bharat ke kitne states se guzarti hai? 🌍",
-        "side": "on",
-        "publishAt": "2026-11-30T12:47:00.000Z",
-        "counted": true,
-        "value": 0.427,
-        "views": 255
-      },
-      {
-        "id": "v-20261130-61",
-        "title": "Punjab ek hi din mein teen hisson mein kaise bant gaya? 🗺️",
-        "side": "off",
-        "publishAt": "2026-11-30T06:37:00.000Z",
-        "counted": true,
-        "value": 0.497,
-        "views": 469
-      },
-      {
-        "id": "v-20261129-62",
-        "title": "Kerala ka naam ab Kerala nahi? Naam badalne wale states 🗺️",
-        "side": "off",
-        "publishAt": "2026-11-29T12:47:00.000Z",
-        "counted": true,
-        "value": 0.597,
-        "views": 1239
-      },
-      {
-        "id": "v-20261129-61",
-        "title": "Bharat ka sabse dakshini kona Kanyakumari nahi? 🧭",
-        "side": "on",
-        "publishAt": "2026-11-29T06:37:00.000Z",
-        "counted": true,
-        "value": 0.545,
-        "views": 1168
-      },
-      {
-        "id": "v-20261128-62",
-        "title": "UP, Maharashtra ya Assam: sabse zyada padosi kiske? 🗺️",
-        "side": "on",
-        "publishAt": "2026-11-28T12:47:00.000Z",
-        "counted": true,
-        "value": 0.511,
-        "views": 1015
-      },
-      {
-        "id": "v-20261128-61",
-        "title": "Mumbai ki seedh mein duniya ka kaunsa bada shehar? 🌏",
-        "side": "off",
-        "publishAt": "2026-11-28T06:37:00.000Z",
-        "counted": true,
-        "value": 0.532,
-        "views": 1101
-      }
-    ]
+    "why": "0 of 8 Shorts a side have two days of data; day -1 of 7",
+    "videos": []
   }
 }

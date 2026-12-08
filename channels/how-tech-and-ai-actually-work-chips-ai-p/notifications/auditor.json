@@ -4,7 +4,7 @@
       "key": "stale-tests-fail-critical",
       "severity": "info",
       "title": "A stale 'main's tests fail' alert keeps How Tech Works red",
-      "detail": "The channel's health still lists \"main's tests fail, so no agent branch can merge\" as a critical reason, but tonight every check on main passes again (7 Dec at 15:35 UTC: Python 838 tests, workers 265 tests and typecheck, dashboard typecheck and lint), and every agent branch logged since 4 Dec merged. No agent's notifications file carries that alert, so nothing will close it on its own.",
+      "detail": "The channel's health still lists \"main's tests fail, so no agent branch can merge\" as a critical reason, but every check on main passes (8 Dec at 15:40 UTC: Python 843 tests, workers 269 tests and typecheck, dashboard typecheck and lint), and every auditor branch logged since 3 Dec merged. No agent's notifications file carries that alert, so nothing will close it on its own.",
       "fix": "1. Open the dashboard's notifications for How Tech Works. 2. Resolve the alert titled \"main's tests fail, so no agent branch can merge\". 3. If it comes back, its dedupe key in Supabase's Notification table names the source; tell the auditor."
     }
   ]
