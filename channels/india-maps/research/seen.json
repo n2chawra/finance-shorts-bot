@@ -1,8 +1,9 @@
 {
  "claudeCode": {
-  "latest": "2.1.337",
-  "checked": "2026-12-08",
+  "latest": "2.1.339",
+  "checked": "2026-12-09",
   "notes": [
+   "2.1.339 (new since 2.1.337): Haiku 5.5 in /model on Bedrock, Vertex and Foundry; Remote Control, /background and /fork in Code Mode; live output for running commands in Remote Control; fixes (CRLF edits, dropped replies, multi-line paste). Nothing for the pipeline: routines run on the Pro plan, not Bedrock/Vertex (2026-12-09).",
    "2.1.337 still the newest on 2026-12-08.",
    "2.1.336-2.1.337: Enterprise hook settings, Bedrock sign-in, plugin validate warnings, fixes for lost cloud/Remote Control messages and large-edit freezes; mod panes, /plugin install from git, Run in background for skills in cloud sessions. Nothing to change in the pipeline (2026-12-05).",
    "2.1.335: `claude mcp add --web` (remote MCP server as a claude.ai connector), an Interrupt hook event, /claude-api harness-audit, tab completion, Windows/VS Code/cloud fixes. Nothing for the pipeline (2026-12-04).",
@@ -34,7 +35,11 @@
   "britannica": "britannica.com returns 403 to WebFetch, seen 2026-12-05",
   "wikimedia-pageviews": "wikimedia.org REST pageviews API: 'too many requests' on 2026-12-06 and a non-JSON answer on 2026-12-07; set fame by judgment when it does",
   "vidiq-channel-guess": "vidiq channel pages need the exact handle: @geoventra 404, @FarmanGeo 301, seen 2026-12-06",
-  "youtube-watch-curl": "curl of youtube.com watch pages returns a 437-byte stub from the container and WebFetch gets only the footer, seen 2026-12-07: demand references come from market.json"
+  "youtube-watch-curl": "curl of youtube.com watch pages returns a 437-byte stub from the container and WebFetch gets only the footer, seen 2026-12-07: demand references come from market.json",
+  "https://aibrify.com/en/blog/youtube-shorts-retention-curve-playbook": {
+   "seen": "2026-12-09",
+   "note": "Vendor blog: a visual change every 1.5-2 s, faster than ~1.2 s reads as noise; no study cited. Not evidence."
+  }
  },
  "videos": [
   "8zRLN0xOtTU",
