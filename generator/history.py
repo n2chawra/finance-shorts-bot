@@ -22,6 +22,23 @@ def ist_day(iso: str) -> str:
     return datetime.fromisoformat(iso).astimezone(IST).strftime("%Y-%m-%d")
 
 
+def slot_day(iso: str, upload_times: list[str] | None) -> str:
+    """The IST day of the first upload slot at or after an ISO timestamp: the day a Short made then goes out.
+
+    Owner, 2026-12-08 ("Your job is to create 2 shorts every run"): How Tech's run starts at 21:37 IST to fill
+    the next morning's 03:37 and 07:37 slots, but the daily count used the calendar day, so a Short made at
+    05:38 for that morning's slot counted against the evening run, which then made only one. Counting by the
+    slot a Short feeds gives every run the whole day's target. With no upload times it is the IST day."""
+    dt = datetime.fromisoformat(iso).astimezone(IST)
+    times = sorted(t for t in (upload_times or []) if isinstance(t, str) and ":" in t)
+    if not times:
+        return dt.strftime("%Y-%m-%d")
+    now = dt.strftime("%H:%M")
+    if any(t >= now for t in times):
+        return dt.strftime("%Y-%m-%d")
+    return (dt + timedelta(days=1)).strftime("%Y-%m-%d")
+
+
 def _read(path: Path) -> list[dict]:
     if not path.is_file():
         return []
