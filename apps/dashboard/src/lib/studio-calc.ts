@@ -37,7 +37,15 @@ export function sumByDay(rows: Day[]): Day[] {
 
 export const zeroDay = (day: string): Day => ({ day, views: 0, engagedViews: 0, watchMinutes: 0, avgViewPct: 0, avgViewSec: 0, likes: 0, comments: 0, shares: 0, subsGained: 0, subsLost: 0 });
 
-/** Views in the first 48 hours: the publish day (IST) and the next, or null until Analytics has the
+const pacific = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" });
+/** A video's first Analytics day: its publish day in Pacific time, the zone of YouTube's report days (as the stats
+ *  queries start, workers/lib/analytics.ts `analyticsStartDay`). Counting from the IST day (12.5-13.5 h later) left
+ *  out a pre-13:30 IST Short's first hours, its busiest (auditor 2026-12-09). */
+export function analyticsDayOf(publishAt: Date): string {
+  return pacific.format(publishAt);
+}
+
+/** Views in the first 48 hours: the publish day (`analyticsDayOf`) and the next, or null until Analytics has the
  *  second day (same rule as metrics/videos.json `views48h` in workers/lib/agents-sync.ts). Before it, a
  *  partial sum of the publish day alone made the newest videos look like misses. */
 export function views48Of(days: { day: string; views: number }[], publishDay: string): number | null {
