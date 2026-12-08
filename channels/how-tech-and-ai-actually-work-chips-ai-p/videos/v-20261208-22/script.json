@@ -1,0 +1,1002 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 61847,
+ "story": "gadget_inside",
+ "shape": "tier-by-tier",
+ "currency": "USD",
+ "style": {
+  "palette": "ember",
+  "genre": "circuit",
+  "key": "A",
+  "bpm": 74,
+  "look": {
+   "stage": "night",
+   "header": "chalk",
+   "holder": "sign",
+   "entrance": "stamp"
+  }
+ },
+ "arms": {
+  "length": "45-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "secret",
+ "cta": "Range lever or splitter button: which would trip you up first?",
+ "feed_id": "2026-12-06-eaton-18-speed-one-stick",
+ "facts": [
+  {
+   "label": "Forward speeds in an Eaton Fuller 18-speed transmission",
+   "value": 18,
+   "unit": "count",
+   "as_of": "2026-12-06",
+   "source": "Eaton",
+   "url": "https://www.eaton.com/content/dam/eaton/products/transmissions/vehicle-transmissions/service-manuals/eaton-heavy-duty-13-18-speed-manual-transmissions-service-manual-trsm-0670-en-us.pdf"
+  },
+  {
+   "label": "Reverse speeds in an Eaton Fuller 18-speed transmission",
+   "value": 4,
+   "unit": "count",
+   "as_of": "2026-12-06",
+   "source": "Eaton",
+   "url": "https://www.eaton.com/content/dam/eaton/products/transmissions/vehicle-transmissions/service-manuals/eaton-heavy-duty-13-18-speed-manual-transmissions-service-manual-trsm-0670-en-us.pdf"
+  },
+  {
+   "label": "Speeds in the transmission's front section",
+   "value": 5,
+   "unit": "count",
+   "as_of": "2026-12-06",
+   "source": "Eaton",
+   "url": "https://www.eaton.com/content/dam/eaton/products/transmissions/vehicle-transmissions/service-manuals/eaton-heavy-duty-13-18-speed-manual-transmissions-service-manual-trsm-0670-en-us.pdf"
+  },
+  {
+   "label": "Speeds in the transmission's auxiliary section",
+   "value": 4,
+   "unit": "count",
+   "as_of": "2026-12-06",
+   "source": "Eaton",
+   "url": "https://www.eaton.com/content/dam/eaton/products/transmissions/vehicle-transmissions/service-manuals/eaton-heavy-duty-13-18-speed-manual-transmissions-service-manual-trsm-0670-en-us.pdf"
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 0.8,
+  "words": "One stick, *every gear*",
+  "tag": "Truck gearbox",
+  "angle": "secret",
+  "references": [
+   {
+    "id": "Y8qXLYv0tmk",
+    "views": 3700000,
+    "what": "a driver's hand on an 18-speed knob with its range lever and splitter, the cab interior around it"
+   }
+  ],
+  "pattern": "the shift knob with its lever and button big in frame, a hand on it; ours puts the knob and its slotted gate over the cut-open gearbox on our dark stage, and two words on the trick"
+ },
+ "studied_skip": "the measured rules with kit pieces (data plaque, string tie, process sim, exploded view, heap, restock) don't match these lines; the gear lamps and collars are this story's own",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "This truck's gear stick has {fact3} forward slots.",
+   "events": {
+    "truck's": {
+     "word": "truck's"
+    },
+    "stick": {
+     "word": "stick"
+    },
+    "forward": {
+     "word": "forward"
+    },
+    "slots": {
+     "word": "slots"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": [
+     "the cut-open cab of a semi truck on a dark stage, its gear stick standing in a slotted gate on top of the cut-open Eaton gearbox"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "stick"
+     },
+     {
+      "at": "slots",
+      "size": "close",
+      "on": "stick"
+     }
+    ],
+    "moments": [
+     {
+      "at": "truck's",
+      "what": "the driver's stick swings across the gate"
+     },
+     {
+      "at": "stick",
+      "what": "the knob lights, its label writes on"
+     },
+     {
+      "at": "slots",
+      "what": "the five forward slots of the gate light one after another, the count on the gate plate"
+     },
+     {
+      "at": "forward",
+      "what": "the stick drops into the first slot and the slot glows"
+     }
+    ],
+    "things": [
+     "gear stick",
+     "slotted shift gate",
+     "cut-open truck gearbox",
+     "gearbox plate"
+    ],
+    "fig": {
+     "slots": "{fact3}"
+    },
+    "ref": "Eaton Fuller 13/18-speed service manual: five-speed front section, auxiliary range and splitter section behind it"
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "stick"
+    }
+   ],
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "box",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "cut",
+   "say": "The gearbox under it has {fact1} gears.",
+   "events": {
+    "gearbox": {
+     "word": "gearbox"
+    },
+    "under": {
+     "word": "under"
+    },
+    "has": {
+     "word": "has"
+    },
+    "gears": {
+     "word": "gears"
+    }
+   },
+   "params": {
+    "component": "Box",
+    "place": [
+     "below the cab floor: the cut-open Eaton gearbox under the stick, all its gears turning"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "stick"
+     },
+     {
+      "at": "gearbox",
+      "size": "medium",
+      "on": "box"
+     }
+    ],
+    "moments": [
+     {
+      "at": "gearbox",
+      "what": "the camera drops from the knob down the stick to the cut-open gearbox, all its gears spinning"
+     },
+     {
+      "at": "under",
+      "what": "the cab floor fades and the gearbox's case lights as a see-through shell"
+     },
+     {
+      "at": "has",
+      "what": "the countershaft gears light in a wave from front to back"
+     },
+     {
+      "at": "gears",
+      "what": "the gear count lands on a plate on the gearbox"
+     }
+    ],
+    "things": [
+     "gear stick",
+     "cut-open truck gearbox",
+     "countershaft gears",
+     "gearbox plate"
+    ],
+    "fig": {
+     "gears": "{fact1}"
+    },
+    "ref": "Eaton Fuller 13/18-speed service manual: five-speed front section with auxiliary section behind"
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "gearbox"
+    }
+   ]
+  },
+  {
+   "id": "front",
+   "role": "build",
+   "say": "Each slot slides a collar in the front box and locks one gear to the shaft.",
+   "events": {
+    "slot": {
+     "word": "slot"
+    },
+    "slides": {
+     "word": "slides"
+    },
+    "collar": {
+     "word": "collar"
+    },
+    "front": {
+     "word": "front"
+    },
+    "locks": {
+     "word": "locks"
+    },
+    "gear": {
+     "word": "gear"
+    },
+    "shaft": {
+     "word": "shaft"
+    },
+    "one": {
+     "word": "one"
+    }
+   },
+   "params": {
+    "component": "Front",
+    "place": [
+     "inside the front section of the cut-open gearbox, along its main shaft"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "box"
+     },
+     {
+      "at": "collar",
+      "size": "close",
+      "on": "collar"
+     },
+     {
+      "at": "shaft",
+      "size": "medium",
+      "on": "front"
+     }
+    ],
+    "moments": [
+     {
+      "at": "slot",
+      "what": "the stick drops into a slot of the gate above the box"
+     },
+     {
+      "at": "slides",
+      "what": "a collar slides along the main shaft"
+     },
+     {
+      "at": "collar",
+      "what": "the camera pushes in as the collar's label writes on"
+     },
+     {
+      "at": "front",
+      "what": "the front box's five gear pairs light in a row, its label writing on"
+     },
+     {
+      "at": "locks",
+      "what": "the collar's teeth bite into the gear beside it, which flashes"
+     },
+     {
+      "at": "one",
+      "what": "the gear beside the collar lifts a little as it is singled out"
+     },
+     {
+      "at": "gear",
+      "what": "the locked gear turns with the shaft, the other gears freewheel"
+     },
+     {
+      "at": "shaft",
+      "what": "the main shaft lights from end to end"
+     }
+    ],
+    "things": [
+     "front gear section",
+     "sliding collar",
+     "main shaft",
+     "countershaft gears",
+     "gear stick"
+    ],
+    "fig": {},
+    "shows": "The stick drops into a slot, its collar slides along the main shaft and bites into one gear, which then turns the shaft while the others freewheel.",
+    "ref": "Eaton Fuller service manual: front section mainshaft gears engaged by sliding clutches"
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "locks"
+    }
+   ],
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "gaps",
+   "role": "build",
+   "say": "But with only those, each shift is a big jump in engine speed. So where do the rest hide?",
+   "events": {
+    "only": {
+     "word": "only"
+    },
+    "shift": {
+     "word": "shift"
+    },
+    "jump": {
+     "word": "jump"
+    },
+    "engine": {
+     "word": "engine"
+    },
+    "where": {
+     "word": "where"
+    },
+    "rest": {
+     "word": "rest"
+    },
+    "hide": {
+     "word": "hide"
+    }
+   },
+   "params": {
+    "component": "Gaps",
+    "place": [
+     "a dark cab dashboard: a big tachometer above five steps of a staircase of gear blocks"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "tach"
+     },
+     {
+      "at": "jump",
+      "size": "close",
+      "on": "tach"
+     },
+     {
+      "at": "where",
+      "size": "wide",
+      "on": "tach"
+     }
+    ],
+    "moments": [
+     {
+      "at": "only",
+      "what": "five tall gear blocks stand in a staircase with wide gaps"
+     },
+     {
+      "at": "shift",
+      "what": "a marker climbs one block to the next"
+     },
+     {
+      "at": "jump",
+      "what": "the tachometer needle drops a long way and bounces"
+     },
+     {
+      "at": "engine",
+      "what": "the needle climbs back up the dial"
+     },
+     {
+      "at": "where",
+      "what": "empty gaps between the blocks light as outlines"
+     },
+     {
+      "at": "rest",
+      "what": "question-mark outlines blink inside the gaps"
+     }
+    ],
+    "things": [
+     "tachometer",
+     "gear blocks staircase",
+     "step marker",
+     "gap outlines",
+     "the front gearbox turning below"
+    ],
+    "fig": {},
+    "shows": "A marker climbs from one tall block to the next while the tachometer needle falls a long way and climbs again, then the gaps between the blocks light up empty."
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "jump"
+    }
+   ],
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "range",
+   "role": "build",
+   "say": "Behind it sits a second gearbox. Flip the knob's lever, and its range collar slides from low to high.",
+   "events": {
+    "behind": {
+     "word": "Behind"
+    },
+    "second": {
+     "word": "second"
+    },
+    "flip": {
+     "word": "Flip"
+    },
+    "lever": {
+     "word": "lever"
+    },
+    "range": {
+     "word": "range"
+    },
+    "slides": {
+     "word": "slides"
+    },
+    "high": {
+     "word": "high"
+    }
+   },
+   "params": {
+    "component": "Range",
+    "place": [
+     "the back of the cut-open gearbox, the rear section's case pulled apart from the front one"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "rear"
+     },
+     {
+      "at": "lever",
+      "size": "close",
+      "on": "knob"
+     },
+     {
+      "at": "range",
+      "size": "medium",
+      "on": "rear"
+     }
+    ],
+    "moments": [
+     {
+      "at": "behind",
+      "what": "the rear section slides out from behind the front box, lit"
+     },
+     {
+      "at": "second",
+      "what": "the rear section's own gears start spinning, its label writing on"
+     },
+     {
+      "at": "flip",
+      "what": "the camera cuts to the knob"
+     },
+     {
+      "at": "lever",
+      "what": "the lever on the knob's front flips up"
+     },
+     {
+      "at": "range",
+      "what": "back in the rear box, the range collar lights"
+     },
+     {
+      "at": "slides",
+      "what": "it slides from the low gear to the high gear"
+     },
+     {
+      "at": "high",
+      "what": "the HIGH label writes on as the shaft speeds up"
+     }
+    ],
+    "things": [
+     "rear range section",
+     "range collar",
+     "shift knob",
+     "range lever",
+     "main shaft"
+    ],
+    "fig": {},
+    "shows": "The lever on the knob flips up, and in the rear box the range collar slides off the low gear onto the high one, so the output shaft spins faster.",
+    "ref": "Eaton Fuller service manual: range selector lever on the shift knob shifts the auxiliary section between low and high range"
+   },
+   "sfx": [
+    {
+     "kind": "pop",
+     "at": "lever"
+    }
+   ],
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "high",
+   "role": "build",
+   "say": "Now the same slots, all but the lowest, give a new set of taller gears.",
+   "events": {
+    "same": {
+     "word": "same"
+    },
+    "slots": {
+     "word": "slots"
+    },
+    "lowest": {
+     "word": "lowest"
+    },
+    "new": {
+     "word": "new"
+    },
+    "taller": {
+     "word": "taller"
+    },
+    "gears": {
+     "word": "gears"
+    }
+   },
+   "params": {
+    "component": "High",
+    "place": [
+     "the shift gate from above, a row of gear lamps on a board behind it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "gate"
+     },
+     {
+      "at": "lowest",
+      "size": "close",
+      "on": "gate"
+     },
+     {
+      "at": "taller",
+      "size": "medium",
+      "on": "lamps"
+     }
+    ],
+    "moments": [
+     {
+      "at": "same",
+      "what": "the stick runs through the gate's slots again"
+     },
+     {
+      "at": "slots",
+      "what": "each slot lights amber as the stick passes"
+     },
+     {
+      "at": "lowest",
+      "what": "the lowest slot dims and stays dark"
+     },
+     {
+      "at": "new",
+      "what": "a new row of lamps lights on the board, one per amber slot"
+     },
+     {
+      "at": "taller",
+      "what": "the new lamps rise taller than the first row"
+     },
+     {
+      "at": "gears",
+      "what": "the board's count ticks up"
+     }
+    ],
+    "things": [
+     "shift gate",
+     "gear stick",
+     "gear lamp board",
+     "range lever"
+    ],
+    "fig": {},
+    "shows": "The stick runs through the same slots with the range lever up; each slot but the lowest lights a new, taller lamp on the board."
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "new"
+    }
+   ],
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "half",
+   "role": "turn",
+   "say": "That's only half of them. So what's under the driver's thumb? The splitter button.",
+   "events": {
+    "only": {
+     "word": "only"
+    },
+    "half": {
+     "word": "half"
+    },
+    "what's": {
+     "word": "what's"
+    },
+    "thumb": {
+     "word": "thumb"
+    },
+    "splitter": {
+     "word": "splitter"
+    },
+    "button": {
+     "word": "button"
+    }
+   },
+   "params": {
+    "component": "Half",
+    "place": [
+     "a close look at the shift knob in the driver's hand, the half-empty lamp board behind"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "lamps"
+     },
+     {
+      "at": "thumb",
+      "size": "close",
+      "on": "knob"
+     },
+     {
+      "at": "button",
+      "size": "extreme",
+      "on": "button"
+     }
+    ],
+    "moments": [
+     {
+      "at": "only",
+      "what": "the lamp board shows one lit row and one dark row"
+     },
+     {
+      "at": "half",
+      "what": "the dark row flashes red outlines"
+     },
+     {
+      "at": "thumb",
+      "what": "the thumb slides toward a small button on the knob's side"
+     },
+     {
+      "at": "what's",
+      "what": "the camera moves to the knob, a thumb resting on its side"
+     },
+     {
+      "at": "splitter",
+      "what": "the button's label writes on"
+     },
+     {
+      "at": "button",
+      "what": "the thumb presses the button in"
+     }
+    ],
+    "things": [
+     "shift knob",
+     "splitter button",
+     "driver's thumb",
+     "lamp board"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "splitter"
+    }
+   ],
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "split",
+   "role": "build",
+   "say": "Press it, and a third collar in the back picks a gear a little taller, halfway to the next step.",
+   "events": {
+    "press": {
+     "word": "press"
+    },
+    "third": {
+     "word": "third"
+    },
+    "collar": {
+     "word": "collar"
+    },
+    "back": {
+     "word": "back"
+    },
+    "picks": {
+     "word": "picks"
+    },
+    "taller": {
+     "word": "taller"
+    },
+    "halfway": {
+     "word": "halfway"
+    },
+    "step": {
+     "word": "step"
+    }
+   },
+   "params": {
+    "component": "Split",
+    "place": [
+     "the splitter gears at the very back of the rear section, with the step staircase above"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "split"
+     },
+     {
+      "at": "collar",
+      "size": "close",
+      "on": "split"
+     },
+     {
+      "at": "halfway",
+      "size": "medium",
+      "on": "stairs"
+     }
+    ],
+    "moments": [
+     {
+      "at": "press",
+      "what": "the button sinks, an air line from it lights to the rear box"
+     },
+     {
+      "at": "third",
+      "what": "a third collar at the back lights"
+     },
+     {
+      "at": "picks",
+      "what": "the collar slides onto the neighbouring splitter gear"
+     },
+     {
+      "at": "taller",
+      "what": "the output shaft speeds up a little"
+     },
+     {
+      "at": "halfway",
+      "what": "above, a half-height block drops into the gap between two steps"
+     },
+     {
+      "at": "step",
+      "what": "the step marker hops onto the half block"
+     }
+    ],
+    "things": [
+     "splitter gears",
+     "splitter collar",
+     "air line",
+     "step staircase",
+     "half block"
+    ],
+    "fig": {},
+    "shows": "The button sinks, the splitter collar slides onto its other gear, and a half-height block drops into the gap between two steps of the staircase.",
+    "ref": "Eaton Fuller service manual: splitter button on the shift knob selects the auxiliary splitter gear in low and high range"
+   },
+   "sfx": [
+    {
+     "kind": "pop",
+     "at": "picks"
+    }
+   ],
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "So every slot in both ranges works twice. That's how one short stick reaches every gear.",
+   "events": {
+    "every": {
+     "word": "every",
+     "nth": 1
+    },
+    "ranges": {
+     "word": "ranges"
+    },
+    "twice": {
+     "word": "twice"
+    },
+    "that's": {
+     "word": "That's"
+    },
+    "stick": {
+     "word": "stick"
+    },
+    "reaches": {
+     "word": "reaches"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": [
+     "the full gear lamp board standing over the cut-open gearbox"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "lamps"
+     },
+     {
+      "at": "twice",
+      "size": "close",
+      "on": "lamps"
+     },
+     {
+      "at": "stick",
+      "size": "wide",
+      "on": "lamps"
+     }
+    ],
+    "moments": [
+     {
+      "at": "every",
+      "what": "the board's lamps light slot by slot"
+     },
+     {
+      "at": "ranges",
+      "what": "the low and high rows both light"
+     },
+     {
+      "at": "twice",
+      "what": "every lamp splits into two, the counter on the board counting up"
+     },
+     {
+      "at": "that's",
+      "what": "all the lamps flash together"
+     },
+     {
+      "at": "stick",
+      "what": "the camera pulls back to the gear stick standing in front of the board"
+     },
+     {
+      "at": "reaches",
+      "what": "the counter lands on the figure"
+     }
+    ],
+    "things": [
+     "gear lamp board",
+     "gear counter",
+     "gear stick",
+     "gearbox"
+    ],
+    "fig": {
+     "gears": "{fact1}"
+    },
+    "shows": "Each lamp splits into two as its slot is counted, and the counter on the board counts up to the figure."
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "twice"
+    }
+   ],
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "say": "Range lever or splitter button: which would trip you up first, on a stick with {fact3} slots?",
+   "events": {
+    "range": {
+     "word": "range"
+    },
+    "lever": {
+     "word": "lever"
+    },
+    "splitter": {
+     "word": "splitter"
+    },
+    "button": {
+     "word": "button"
+    },
+    "trip": {
+     "word": "trip"
+    },
+    "first": {
+     "word": "first"
+    },
+    "stick": {
+     "word": "stick"
+    },
+    "which": {
+     "word": "which"
+    },
+    "slots": {
+     "word": "slots"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": [
+     "back in the cut-open truck cab, the gear stick in its slotted gate over the gearbox"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "knob"
+     },
+     {
+      "at": "trip",
+      "size": "medium",
+      "on": "stick"
+     },
+     {
+      "at": "stick",
+      "size": "medium",
+      "on": "stick"
+     }
+    ],
+    "moments": [
+     {
+      "at": "range",
+      "what": "the range lever flips on the knob"
+     },
+     {
+      "at": "splitter",
+      "what": "the splitter button clicks in"
+     },
+     {
+      "at": "trip",
+      "what": "the camera pulls back to the stick in its gate"
+     },
+     {
+      "at": "first",
+      "what": "the stick swings across the gate"
+     },
+     {
+      "at": "which",
+      "what": "the splitter button springs back out of the knob"
+     },
+     {
+      "at": "stick",
+      "what": "the camera settles on the hook's opening framing"
+     },
+     {
+      "at": "slots",
+      "what": "the gate's five forward slots light together"
+     }
+    ],
+    "things": [
+     "shift knob",
+     "range lever",
+     "splitter button",
+     "gear stick",
+     "slotted shift gate"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "stick"
+    }
+   ],
+   "scene": "directed",
+   "transition": "cut"
+  }
+ ],
+ "narrator": "am_michael"
+}
