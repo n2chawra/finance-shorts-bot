@@ -110,7 +110,7 @@ millions in the channel's niche (`profile.md`). News is not a source of ideas on
    (the improver does that from our results).
 2c. **The channel's recipe decides the mix** (`channels/<channel>/prompts/recipe.md`: its topic kinds and
    their shares, `channels/<channel>/research/formats.json` tiers). At least two thirds of the topics
-   you add are in a `tier: core` format, each with its own curiosity question. **Weigh the crowd, don't
+   you add are in a `tier: core` format (a channel with `mix`: 2d instead), each with its own curiosity question. **Weigh the crowd, don't
    just count it** (owner, 2026-11-28: Craze & Crash and Disaster Desk told the week's most-retold stories, FedEx's
    blackjack night, Nike's $35 logo, Colgan 3407, and got 0-75 views beside 15-30 copies that also got almost none;
    2026-12-03: a told story whose copies still get views is demand, not a reason to skip it). Before adding a topic,
@@ -122,6 +122,16 @@ millions in the channel's niche (`profile.md`). News is not a source of ideas on
    part ranks a dead pile low (nothing is blocked). Give every
    new topic a `subject`: the 1-3 words that name its story in any title (`["Colgan", "3407"]`, `["Tamagotchi"]`), so
    the count matches the right videos.
+2d. **A channel whose formats carry `mix`** (owner, 2026-12-08; the geography channel): feed every format in
+   `formats.json` that is not `retired`, guided by `state.formats_due` (the most-behind formats first). Keep at
+   least 3 unused topics for every non-trial format and 1-2 per trial format, each with the format's `story`
+   id and a `demand` reference in that same format. Topics for a `group: "war"` format follow the channel
+   profile's war rules (through the map only; no live war, no winner, no side, no tolls, no nuclear doom, no
+   religious or ethnic conflict maps): set `"conflict": true`, and a disputed place lists `"claims"`
+   `[{"party", "claim", "source"}]` for every side, each with its URL; military figures only from SIPRI, the IISS
+   Military Balance or an official source. A map experiment's topic names the physical rule and needs no
+   `facts` for its results (the simulation computes them); a your-country topic names its one sourced
+   dataset covering every country.
 3. **Write 6-10 topics into the feed** (section 4). Give each topic **the biggest video on its own
    idea** as `demand` (search the idea itself, not just the format), and spread them across formats, including ones we have not told yet: the feed is ranked
    by demand (capped at 10M), our own results per format, and a bonus for untried formats

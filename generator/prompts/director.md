@@ -65,6 +65,13 @@ every video look the same: one skyline, floating cards, a header of text. Never 
   `CHANNEL=<channel>`), and direct exactly what your side's `instruction` says (the off side says what the
   champion does). Lint fails a video that doesn't (`generator/experiments.py` `adherence_problems`); if
   it truly can't (no freely licensed file exists), write why in `script.experimentWaivers` ({id: "why"}).
+- **Formats and conflict maps** (owner, 2026-12-08). The recipe has a section per format (`plan.story`):
+  direct its device with the kit's pieces for it (`remotion/src/flat/README.md` lists physics, choropleth,
+  claims, union, shape and marker pieces). A map experiment shows the code simulation: every country's
+  motion and every result comes from the simulation's output in `params.fig`, never keyframed by hand. A
+  disputed area is shown only as labelled claims, every side in `topic.claims` drawn as its own zone with
+  "claimed by X" on it, in equal weight; never one side's border as the map. A war is told on the map:
+  markers, routes, zones and arrows, never weapons hitting people, explosions on people or bodies.
 - **No two videos the same** (owner, 2026-11-18): a channel's recipe may list story devices (route and
   race, countdown, lift and compare, timeline…); direct the device the plan names, and never the same
   opening picture, camera path or device as the last videos.

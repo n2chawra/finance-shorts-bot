@@ -80,7 +80,8 @@ promo of one of the channel's long videos and the topic feed is empty on purpose
 Run `python -m improvement.arms assign --video <id>` and copy its JSON into the plan as `"arms"`
 (`check-plan` fails a plan without it or with options changed). While the variant system is off it returns the
 same options for every Short and decides nothing else:
-- `length` "28-35": the Short's length in seconds (tell the writer; the render checks it).
+- `length` "28-35": the Short's length in seconds (tell the writer; the render checks it). A format with
+  its own `length` overrides it (step 1 below).
 - `title` "figure_or_name": a money figure or a famous name in the title (the recipe asks for the
   name, and at most one figure, never the payoff's).
 - `style` "shot": shot/build beats, no board cards.
@@ -104,6 +105,17 @@ millions is curiosity, awe, envy and the fear of being cheated, in the shapes th
    **Core formats first** (owner, 2026-10-30): at least 2 of every 3 Shorts use a `tier: core` format
    (`core_formats` in `state`). When `core_needed` is true this one must. The third may test any
    format; `tier: low` formats only when nothing better fits.
+   **A channel whose formats carry `mix`** (owner, 2026-12-08; the geography channel) uses the mix rule
+   instead: each format has a share of every 14 Shorts, and `state.formats_due` lists the formats under
+   quota, most behind first. Take the first one that has a usable feed topic (check-plan fails a format
+   over its quota). Group caps over the last 14 Shorts: `group: "war"` at most 3, `group: "trial"` at most 1.
+   A format marked `retired` is never planned. A format's `length` ([min, max] s) is this Short's length
+   band (it wins over the channel's length setting): pass it to the writer. A format's `rules` paragraph
+   binds the plan and the script like the profile.
+   **Conflict plans** (any `group: "war"` format, or a topic about a war, an empire or a disputed place): set
+   `topic.conflict: true`; a disputed place also lists `topic.claims`: `[{"party", "claim", "source"}]`, one
+   per side, each with its source URL. Follow the channel profile's war rules: never a war happening now as
+   news or prediction, never a winner or a side.
 1b. **Pick the shape** (`shape`): how the beats are arranged, from `shapes` in `state` (the library,
    least used first; `blocked` ones were used in the last 3 videos). Choose by the topic: one hidden
    answer is a `reveal`, two people one difference a `versus`, a ladder people climb `levels` (at

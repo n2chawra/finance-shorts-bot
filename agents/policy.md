@@ -45,6 +45,13 @@ The Shorts improve themselves one tested change at a time, with no owner review 
   `remotion/src/flat/` by default). This is the owner's decision, part of the champion; look challengers
   test changes inside it (a kit piece, a camera habit, a light), never a return to the old shot, build
   or board beats.
+- **Categories are judged too** (owner, 2026-12-08). A channel whose `research/formats.json` carries `mix`
+  (a share of every 14 Shorts per format, group caps: war at most 3, trial at most 1) has each format judged
+  by code (`improvement/categories.py` → `analysis/categories.json`): after 6 Shorts `keep` (a breakout, 1.5x
+  the baseline's median views, +0.10 vs similar length, or 1.7 shares per 1,000 views), `kill` (no breakout,
+  views and vs similar at or under the baseline) or `extend` (6 more). The improver applies verdicts to
+  `formats.json` (agents/improver.md 4b); a format the owner marks `adsLimited` is killed. This runs beside
+  the one Shorts challenger, not instead of it, and only the improver changes `mix`, `retired` or `length`.
 - **Escalation.** Three cycles in a row under 45% stayed to watch: the next challenger is a `format`
   one. Six: the improver raises one owner notification (change niche or stop) and keeps testing.
 - **Lessons from our own videos** (owner, 2026-11-12): the reviewer agent (`agents/reviewer.md`) watches

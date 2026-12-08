@@ -247,6 +247,22 @@ challenger list instead of being applied.
 3. `python -m pytest renderer generator improvement -q` must pass.
 4. Proposal status → `testing`.
 
+## 4b. Categories: keep, kill or extend each format (owner, 2026-12-08)
+A channel whose formats carry `mix` also tests its categories, alongside the one challenger. Per channel run
+`CHANNEL=<slug> python -m improvement.categories` (→ `channels/<slug>/analysis/categories.json`: per format,
+over Shorts 7+ days old, n, median views, stayed, vs similar length, shares per 1,000 views, breakouts, and a
+verdict after 6 Shorts against the channel's baseline). Apply each new verdict in
+`channels/<slug>/research/formats.json`, once, and log it in `channels/<slug>/changes.json`:
+- **kill**: `"retired": true` and `"retiredWhy"` (the numbers); its `mix` moves to the best keeper.
+- **keep**: nothing, except a keeper with a breakout takes +1 `mix` from the weakest non-retired format.
+- **extend**: nothing; it is judged again after 6 more Shorts.
+The mix keeps summing to 14 over non-trial formats. A format the owner marked `"adsLimited": true` is
+killed the same way (`retiredWhy`: "ads limited"). **War formats**: when the channel's first 3 `group: "war"`
+Shorts are published, raise one owner notification (key `war-ads-check`) in
+`channels/<slug>/notifications/improver.json`: "Check the ad-suitability icon on <ids> in YouTube Studio; if
+ads are limited, set `adsLimited: true` on that format." Never raise it twice. Put the week's category verdicts
+in the cycle notification.
+
 ## 5. Claude updates
 If research found a Claude capability that improves the pipeline within your lane (prompt
 structure, how subagents are used in `generator/prompts/*.md` except `routine.md`), you may apply it

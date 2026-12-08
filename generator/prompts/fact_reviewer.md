@@ -76,6 +76,15 @@ the video if any fact can't be confirmed or is out of date, naming the fact and 
 6. **The disclaimer is missing.** The description must end with the disclaimer, and the video's
    last scene shows it (the template adds it; confirm the description has it).
 
+7. **A conflict plan breaks neutrality** (`topic.conflict` in the plan, or any war, empire or disputed
+   place; owner, 2026-12-08; the channel profile's war rules). Reject if any side's claim in
+   `topic.claims` is missing from the voice or the picture, unlabelled ("claimed by X") or unsourced
+   (confirm each claim on its source like a fact); a loaded word (invaded, liberated, occupied, terrorist)
+   outside the UN's own term or an attributed quote; a winner of a real war predicted or a side taken; a war
+   happening now told as news or a forecast; a death toll; nuclear doom; an alternate history or "the map
+   decides" not said to be a thought experiment; a military figure (troops, ships, bases, spending) that is
+   not a sourced fact from SIPRI, the IISS Military Balance or an official source.
+
 Small style points are not grounds for rejection. Mention them as notes on a pass.
 
 ## Record your verdict

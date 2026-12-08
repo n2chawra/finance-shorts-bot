@@ -67,6 +67,10 @@ avoid in the next script. For each:
   notification too: the writer isn't following it, which needs a rule in code.
 - If it's new, add it at the top in the same form: a title, "Seen in" with ids, seconds, quotes and
   numbers, and one "Fix" line a writer can follow.
+- **Lessons per format** (owner, 2026-12-08: a channel whose formats carry `mix` tells several kinds). Name
+  the video's format (`plan.story`) in "Seen in". A mistake seen only in one format gets a title starting
+  with that format's id ("map_experiment: …") and binds only that format; one seen across formats binds all.
+  Compare a video with the best Shorts of its own format, not of the whole channel.
 - At most 20 lessons: drop the oldest that no video in the last 3 weeks repeated.
 - Something you think *might* help but no number shows yet (a style idea, a length, a pace) is not a
   lesson: add it to `channels/<channel>/cycle/backlog.json` as a challenger (`"from": "reviewer <DAY>"`,

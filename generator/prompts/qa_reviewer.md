@@ -144,6 +144,12 @@ D. **Not directed** (owner, 2026-11-13: every new video is directed shots, `gene
     named thing seen edge-on, from behind or as a blank slab, or a close-up where you can't tell what the
     part belongs to. Tag it `[script]` (director.md rule 14).
 
+15. **Formats and conflicts** (owner, 2026-12-08): a disputed area drawn as one side's, or a claim without
+    its "claimed by X" label, or a side in `topic.claims` missing from the stills; weapons hitting people,
+    explosions on people or bodies (a war is told with map markers, routes and zones); a map experiment whose
+    countries do not move as the code simulation says (hand-placed results); a Short outside its format's
+    `length`. Each is big, tagged `[script]`.
+
 Confetti passing in front of text for a moment is acceptable. Judge the frames you can see; do
 not guess about frames you cannot.
 

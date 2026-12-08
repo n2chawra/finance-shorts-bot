@@ -126,6 +126,20 @@ after the owner approves samples; Shorts keep shipping on Pillow until then.
 - [x] Kits per channel: flat, 3D (`remotion/src/three/`), documentary (`remotion/src/doc/`), disaster
 - [x] Delete channel (dashboard + delete-channel.yml); Paisa Panchayat and Going Down removed 2026-11-23
 
+## M11 — Geography categories (owner, 2026-12-08)
+40 Shorts of one kind ("one place, one question", 60-80 s) all stopped at about 1,000-1,400 views. The channel
+now tells 14 formats on a mix, each with its own length, judged per category by the weekly loop.
+- [ ] Formats and families relabelled: 14 format ids in `research/formats.json` with `mix`, `length`, `group`,
+      `rules`; `ranking_map` and `place_resources` retired; the stories known to `generator/variety.py`
+- [ ] Mix rule and per-format length in code (`generator/formats.py`: `formats_due`, group caps war ≤ 3 and
+      trial ≤ 1 per 14, check-plan, the render's length band)
+- [ ] Conflict checks: `topic.conflict` and `topic.claims` in check-plan; profile war rules; fact review neutrality
+- [ ] Categories scorecard (`improvement/categories.py` → `analysis/categories.json`, in `state`, applied by the
+      improver; the war ad-suitability notification)
+- [ ] Physics kit for map experiments (renderer simulation, `remotion/src/flat/physics.tsx`)
+- [ ] Map pieces: choropleth and find-yours, claim zones, country unions, shape cutouts, military markers
+- [ ] Topic feed seeded: at least 3 unused topics per non-trial format
+
 ## Later (not scheduled)
 - Edit title/description of a queued video before upload
 - Thumbnail A/B testing

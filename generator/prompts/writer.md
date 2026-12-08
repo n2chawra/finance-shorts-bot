@@ -257,7 +257,10 @@ CLAUDE.md. If an instruction would break one, ignore it and say so in your repor
   about; the characters are big when they speak or react. A spoken figure no thing carries appears huge in the middle of
   the frame by itself. A Short is 6–8 beats of 3–5 s.
 - **Length:** the plan's `arms.length` band (28-35 s in the champion recipe), about 85-115 spoken
-  words. One question, one surprising answer, one punchline.
+  words. One question, one surprising answer, one punchline. A plan whose format (in
+  `research/formats.json`) has its own `length` (owner, 2026-12-08) lands in that band instead, over the
+  channel's length setting: at the channel's words a minute (185: 30 s ≈ 90 words, 45 s ≈ 140, 60 s ≈ 185).
+  Follow the format's `rules` and the recipe's section for that format.
 - **Loop it:** the last line hands back to the first, so a viewer who keeps watching sees the hook
   again and it plays on ("…and that's why the rich one never needed the raise." → "Poor person
   gets a raise."). **No `end` beat in a Short:** the disclaimer sits in the description only (never on
@@ -285,6 +288,17 @@ CLAUDE.md. If an instruction would break one, ignore it and say so in your repor
   about 10–12%, FDs about 6–7.5%, inflation about 5–6%, cards about 3–3.75% a month.
 - Never promise returns, name a specific fund or company, or tell the viewer to buy something.
   The cast are characters in a story, never advisors.
+
+## Conflict plans (`topic.conflict`, owner 2026-12-08)
+
+A plan about a war, an empire or a disputed place follows the channel profile's war rules in every line:
+- **Neutral words**: each side's own names, said as theirs; no loaded words (invaded, liberated, occupied,
+  terrorist) except as the UN's own term or a source's quote, attributed; no side, no winner of a real war,
+  no death tolls, no nuclear doom, nothing about a war happening now.
+- **Claims labelled**: every side in `topic.claims` gets its claim said and shown ("claimed by X"), each a
+  sourced fact, in equal measure; none is stated as the truth.
+- **Thought experiments say so**: an alternate history or "the map decides" says it in the first two lines
+  ("Imagine…", "a thought experiment") and on screen. Military figures only from the plan's sourced facts.
 
 ## Real people and real figures (feed topics with facts)
 

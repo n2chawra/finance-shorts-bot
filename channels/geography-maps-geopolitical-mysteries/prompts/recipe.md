@@ -6,30 +6,125 @@ sourced `facts` entry; one narrator; captions of every word.
 
 ## The story
 
-- **One place, one question.** Every Short is about a real place (a country, border, river, sea, city,
-  route) and asks one question about it: *why is it like that?* or *what if it changed?*
-- **Topic kinds:** what if: a world that changed (1 in 2); why a place is shaped or placed like that
-  (1 in 2); a ranking now and then as a test. Resources and the economy only as a place story.
-- **True:** every figure and claim is a sourced fact (area, distance, population, date, count). A
-  "what if" is clearly a thought experiment, built from real figures ("8 billion citizens", "about
-  180 currencies").
-- **Disputed borders** follow the official map of the country the video is about, or are left out.
+- **Formats, not one kind** (owner, 2026-12-08). Our first 40 Shorts were all "one place, one question",
+  60-80 s, and every one stopped at the first test batch (about 1,000-1,400 views). Each Short is now one
+  format from `research/formats.json`, picked by the planner from `state.formats_due` (the most-behind one
+  first). Its share of every 14 Shorts (`mix`), its length (`length`) and its `rules` come from that file.
+- **Topic kinds (the mix per 14 Shorts):** map experiment 3, your country 2, shape play 2, why shaped 1,
+  what if world 1, every continent 1, maps through time 1, war formats 3 at most together (alternate
+  history 1, contested 1, the map decides and empires half each), trials 1 at most (name mystery, scale
+  journey, flag lookalikes). The weekly loop's category verdicts move these numbers (`analysis/categories.json`).
+- **True:** every figure and claim is a sourced fact (area, distance, population, date, count) or computed
+  by code (a simulation's result, a ranking, a sum). A "what if", an alternate history and "the map decides"
+  are said to be thought experiments, built from real figures.
+- **Wars and disputed places** follow the profile's rules ("The rules of its field"): through the map only,
+  every side's claim labelled "claimed by X" and sourced, no winner, no side, no tolls, no live war.
+- Resources and the economy only as a place story.
 
-## The first second
+## The first second (every format)
 
-- The title's question is the first spoken line, over the map it's about, the place named in it.
-- No figure in the first 3 seconds; the first figure arrives by about 10 s, as a comparison the viewer
-  can feel ("1,000 km longer than India from Kashmir to Kanyakumari", "you could fit Belgium in it 40
-  times").
-- A claim whose answer waits for the end is allowed ("Only one country here rolls like a real wheel").
+- The title's promise is the first spoken line, over the map it's about, the place or the rule named in it
+  (the running weekly test, geo-claim-hook, decides whether it is a question or a claim; follow your side).
+- Frame 0 already shows the odd thing, big (lessons 1 and 3); the second line gives a thing you can see,
+  not a setup (lesson 2).
+- No figure in the first 3 seconds; the first figure arrives by about 10 s (by 6 s in a Short under 30 s),
+  as a comparison the viewer can feel ("you could fit Belgium in it 40 times").
 - Talk to the viewer once ("your country is in there somewhere").
 
 ## Length and pace
 
-- **60–80 seconds**, about 185 words a minute, 180–240 words.
-- A chain of causes: each cause is a new place or a change on the map, every 3 seconds or so.
-- The payoff is the most surprising fact, near the end; the last line loops into the first frame.
+- **The format's `length`** (formats.json), never the channel's old 60-80 s. About 185 words a minute:
+  15 s ≈ 45 words, 30 s ≈ 90, 45 s ≈ 140, 60 s ≈ 185. Write to the middle of the band.
+- A chain of causes or steps: each one a new place or a change on the map, every 3 seconds or so.
+- The payoff is the most surprising fact (or the experiment's winner), near the end; the last line loops
+  into the first frame.
 - A countdown or a race (DAY 1…7, "14 of 170 still rolling") is welcome when the story has steps.
+
+## The formats
+
+Each: the first second · length · beats · main device and kit pieces · payoff and loop. The kit's pieces are
+listed in `remotion/src/flat/README.md` (maps, physics, choropleth, claim zones, unions, shapes, markers).
+
+### Map experiment (`map_experiment`, 30-45 s, ~90-140 words)
+A series: the title is "Can countries ___? #N" (N counts the series' Shorts in history).
+- **First second:** the rule said and shown at once ("Every country is dropped on a hill. Which rolls
+  farthest?"), the countries already on the slope, the viewer's region visible.
+- **Beats:** the rule → the start (real country shapes as the contestants) → first eliminations, a counter
+  ("170 still rolling") → the viewer's region (the US, UK, India, Canada or Australia: how theirs did) → the
+  last few → the winner and why its shape won.
+- **Device:** the code simulation (the renderer's physics, drawn by the kit's physics piece): every country's motion and
+  every result (who stops, the distance, the order, the winner) is computed by the simulation and read from
+  `params.fig`; never chosen by the writer. The narration only says what the simulation shows.
+- **Payoff and loop:** the winner, the surprise in its shape ("a thin country wins because…"); the last line
+  hands back to the rule ("…so drop them again").
+
+### Your country (`your_country`, 30-50 s, ~90-155 words)
+- **First second:** the whole world already coloured by one value, the question over it ("What year was
+  your country the strongest?").
+- **Beats:** the legend in one line → a "find yours" pan across regions (the Americas, Europe, Africa, Asia,
+  Oceania), with the US, UK, India, Canada and Australia called out on their word → the extremes (the
+  highest, the lowest) → the oddest one.
+- **Device:** a choropleth (every country filled by a sourced value, one source for all, "Data: …"; the
+  values copied into the script's `tables` from their source page, `renderer/timeline/tables.py`, never typed
+  in a beat), a moving magnifier or camera pan, labels on the called-out countries.
+- **Payoff and loop:** the strangest value; the last line asks the viewer to find theirs ("Comment yours"),
+  back to the full map.
+
+### Shape play (`shape_play`, 15-30 s, ~45-90 words)
+- **First second:** the outline reveal: a country's shape already cut out and turning into the thing (a
+  chicken, a boot, a near-perfect circle), the thing named in the first words.
+- **Beats:** the shape → how it matches (lift, rotate, overlay at true scale) → one surprising fact about it
+  → the punchline shape.
+- **Device:** shape cutouts lifted off the map, rotated and laid over a drawn object or another country.
+- **Payoff and loop:** the punchline shape, the most unexpected one; the last frame returns to the first outline.
+
+### Why shaped (`why_shaped`, 45-65 s, ~140-200 words)
+One place, one question: why is it shaped or placed like that? Only famous, odd places. A chain of causes
+on the map; the device from "Every video its own story device"; the payoff the most surprising cause.
+
+### What if world (`what_if_world`, 45-65 s, ~140-200 words)
+One place, one question: what if one rule changed the whole world? A whole-world rule, never one strait or
+canal closing. Said to be a thought experiment; consequences one per step (a countdown suits it).
+
+### Every continent (`every_continent`, 25-40 s, ~75-125 words)
+- **First second:** the world with the question ("The biggest country on every continent"), the first
+  continent's answer already lifting out.
+- **Beats:** one continent a beat (6 or 7), each answer traced and labelled with its sourced value; one
+  surprise among them.
+- **Device:** continent-by-continent whips over a world map, each winner raised with its flag.
+- **Payoff and loop:** the most surprising continent last; back to the whole world.
+
+### Maps through time (`maps_through_time`, 30-50 s, ~90-155 words)
+- **First second:** today's map with a year counter already moving back.
+- **Beats:** one dated step per beat (a year, a border redrawn, a country filling or splitting), dates as
+  sourced facts.
+- **Device:** a year slider, borders redrawn, unions merging and splitting.
+- **Payoff and loop:** the most surprising map; the counter runs forward to today = the first frame.
+
+### War formats (`war_alt_history`, `war_contested`, `war_map_decides`, `war_empires`; 40-60 s, ~125-185 words)
+At most 3 in 14 together. Every plan sets `topic.conflict: true`; the profile's war rules hold in every line
+and every frame: maps only, no weapons hitting people, no tolls, no winner of a real war, no side.
+- **Alternate history:** first line says it's a thought experiment ("Imagine Germany had won World War
+  One"); the real map, then the other path redrawn step by step; the payoff is the biggest map change.
+  Device: erase and redraw, a year slider.
+- **Contested:** first frame the place with every claim already drawn, each labelled "claimed by X"
+  (`topic.claims`, each sourced); beats: why the place matters on the map (a route, a sea, a pass) → each
+  claim in turn, equal time → what the map shows. Device: claim zones that overlap. Payoff: the map fact that
+  explains why it is wanted, never who should have it.
+- **The map decides:** two powers that never fought; said to be a thought experiment; beats: distance,
+  seas, mountains, supply routes, each drawn; the payoff is what the map makes hard ("the ocean between them
+  decides"), never "X wins". Military figures only sourced (SIPRI, IISS, official), shown as markers.
+- **Empires:** how one grew, or why nobody took all of Europe; the empire as a union of countries growing
+  on a year slider; the payoff is the map feature that stopped it.
+- **Loop:** back to the opening map.
+
+### Trials (at most 1 in 14)
+- **Name mystery** (`name_mystery`, 25-40 s): the name and the place in the first frame; the payoff is the
+  real origin, sourced.
+- **Scale journey** (`scale_journey`, 40-60 s): A and B pinned in the first frame; the route drawn at true
+  scale with distance and days computed by code; the payoff is the step that makes it (im)possible.
+- **Flag lookalikes** (`flag_lookalikes`, 20-30 s): two flags side by side in the first frame; the
+  difference, the hidden meaning or the change; the payoff is the strangest one.
 
 ## The look (directed 2D)
 
@@ -53,7 +148,8 @@ sourced `facts` entry; one narrator; captions of every word.
 
 - Plain words; a place name the first time it's used comes with where it is ("Gambia, a thin strip in
   West Africa").
-- No "Did you know" as a first line, no "Watch this"; the question is the hook.
+- No "Did you know" as a first line, no "Watch this"; the question or the rule is the hook.
+- In a war format: each side's own names for places, said as theirs; no loaded words (the profile's list).
 
 ## Every video its own story device and animation (owner, 2026-11-18)
 
@@ -67,6 +163,10 @@ the story is told through, different from the last three videos, and names it in
 - **zoom from space**: the globe, then a dive to the place, then back out for the payoff
 - **erase and redraw**: borders rubbed out and drawn again a new way (a what-if)
 - **flood or grow**: water, desert or people spreading across the map as the figure climbs
+- **simulate** (map experiments): the countries as bodies moved by the code simulation
+- **find yours** (your country): a coloured world map panned region by region
+- **cut out** (shape play): an outline lifted off the map and turned into a thing
+- **claims** (contested): each side's claim drawn as a labelled zone
 The look stays the channel's (the vintage map, its sound); the device, the camera's path, the colours
 in play and the places change. Two videos in a row never open on the same picture.
 
@@ -76,4 +176,3 @@ in play and the places change. Two videos in a row never open on the same pictur
   bale, a car carrier, a tanker, one after another). Write lists that can be pictured.
 - Something new on screen at least every 1.8 s (`channel.json` `motion.maxGapSec`), and small life in
   between: ships sailing, labels writing on, pins pulsing, the camera drifting over the map.
-

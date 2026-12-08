@@ -17,7 +17,7 @@ from the `Channel` table; `status` setup, review, active, paused or deleting). C
 
 | Slug | Channel | Look (`channel.json` → `look`) |
 |---|---|---|
-| `geography-maps-geopolitical-mysteries` | Geography, maps & geopolitical mysteries | flat political maps with small characters (flat kit) |
+| `geography-maps-geopolitical-mysteries` | Geography, maps & geopolitical mysteries | flat political maps with small characters (flat kit); 14 formats on a mix, map experiments simulated in code |
 | `how-tech-and-ai-actually-work-chips-ai-p` | How Tech Works | 3D studio explainer (`look.engine: three`, `remotion/src/three/`) |
 | `business-documentaries-rise-and-fall-of` | Craze & Crash | hybrid documentary (`look.engine: doc`, `remotion/src/doc/`) |
 | `disasters-and-engineering-failures-expla` | Disaster Desk | investigative reconstruction (`look.kits`: three, flat, doc; `remotion/src/disaster/`) |
@@ -70,6 +70,9 @@ next run. Two earlier channels were removed this way on 2026-11-23.
     (`workers/study.ts`, Gemini free tier, `GEMINI_API_KEY`) turns them and ours into shot sheets
     (`workers/lib/sheets.ts`), writes techniques to `prompts/studied.md` and queues the biggest look
     difference as a challenger. Technique only: never their words, characters or art.
+  - **Categories** (owner, 2026-12-08): on a channel whose formats carry `mix`, each format is judged too
+    (`improvement/categories.py` → `analysis/categories.json`): keep, kill or extend after 6 Shorts; the
+    improver retires killed formats and moves their mix.
   - **Escalation**: three cycles under 45% stayed to watch, the next test is a format change; six, one
     owner notification (change niche or stop).
 - **True stories** (owner, 2026-11-12). A channel whose `stories` is `true` tells sourced facts about
@@ -123,6 +126,13 @@ next run. Two earlier channels were removed this way on 2026-11-23.
   `generator/saturation.py` turns that into the topic score's `crowd` part, weighed against the channel's own median
   views: a told story whose copies still beat us is demand, a burst of copies with few views sinks. A plan on a
   crowded story sets `topic.angle_vs_crowd` (check-plan); history keeps the crowd so our results can be read by it.
+- **Categories** (owner, 2026-12-08). A channel's `research/formats.json` may give each format a `mix` (Shorts
+  per 14), a `length` ([min, max] s, over the channel's length setting), a `group` and `rules`; the planner
+  takes the most-behind format from `state.formats_due` (`generator/formats.py`), with group caps over the last
+  14 Shorts: war at most 3, trial at most 1. The geography channel runs 14 formats this way (map experiments,
+  find-your-country, shape play, the old two, continents, maps through time, four war formats, three trials). A
+  plan on a war, empire or disputed place sets `topic.conflict` (and `topic.claims`, each side sourced) and is
+  checked for neutrality by the fact reviewer; the war rules live in the channel's `profile.md`.
 - **Never a gap.** Each channel makes its `dailyVideoTarget` Shorts a day and every ready one goes out
   in its upload slots; one long video per slot on its long days. Each format fills from its own queue,
   so a missing long video never costs a Short its slot. A long topic never needs one of our Shorts

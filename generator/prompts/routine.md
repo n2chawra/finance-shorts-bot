@@ -87,6 +87,10 @@ the flat kit; section 3c): the video run grows that kit itself when a topic need
 
 Follow `generator/prompts/planner.md`. Use the id from `next_id` for the whole run.
 
+**A channel with a format mix** (`state.formats_due`; owner, 2026-12-08): the most-behind format comes first,
+its `length` is the Short's length band for every later step (writer, render, QA), and a plan with
+`topic.conflict` goes through the fact reviewer's neutrality check (fact_reviewer.md, item 7).
+
 **A promo channel** (`state` has a `promo` block; owner, 2026-11-25): every Short promotes one of the channel's long
 videos (the planner's "A promo channel" section and the channel's recipe). Read that long video's `script.json` and its
 beat code in `remotion/src/videos/<L-id>/` before writing: the facts, places and vehicle are the long video's, cut to

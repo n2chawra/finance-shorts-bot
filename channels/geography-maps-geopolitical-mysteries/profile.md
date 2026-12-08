@@ -5,26 +5,56 @@ country has a strange shape, why a border runs where it does, what would happen 
 English, global. Most of them are not students; they watch for the "huh, I never knew that" moment.
 
 **What it covers.** Why countries, borders, resources and the world economy work the way they do,
-told through places: a country's shape, a border, a river, a mountain range, a sea, a capital, a trade
-route, and "what if" worlds where one thing changed. Two kinds carry the channel (research, 17 Nov
-2026): **what if: a world that changed** and **why a place is shaped or placed like that**. Resources
-and the economy are told as place stories ("why is a desert country rich?"), not economics lessons.
+told through places and drawn on the map. Since 2026-12-08 (owner; 40 Shorts of one kind, "one place, one
+question", all stopped at about 1,000-1,400 views) the channel tells several kinds, each a format in
+`research/formats.json` with its own share of every 14 Shorts and its own length:
 
-**What it never covers.** Breaking news for its own sake; taking sides in a war; disputed borders drawn
-any way but the official map of the country a video is about (or left out); conspiracy theories;
-anything about a private person; sports and celebrity topics that only use a map as decoration.
+- **Map experiments** (3 in 14): "Can countries ___?", one physical rule applied to every country (roll down a
+  hill, float, balance on a pin, survive an earthquake), simulated in code, a winner at the end.
+- **Every country on one map: find yours** (2): each country coloured by one sourced value, the viewer
+  finds their own.
+- **Shape play** (2): what a country's outline looks like or does (a chicken made of countries, the most
+  perfect circle).
+- **Why a place is shaped or placed like that** (1) and **what if one rule changed the whole world** (1):
+  the old two, now only famous, odd places and whole-world rules.
+- Tests: **the biggest or most ___ of every continent** (1), **how a map changed over time** (1), and
+  **wars and empires told through the map** (3 in 14 at most, all four kinds together): alternate history,
+  why a place is fought over, the map decides (two powers that never fought), empires and conquest.
+  Military geography (bases, chokepoints, no-fly zones, routes) from public, sourced facts.
+- Trials (1 in 14 at most): why a place is called that, a journey at true scale, flags.
+
+Resources and the economy are told as place stories ("why is a desert country rich?"), not economics
+lessons; money and control stories score worst and are retired as a format.
+
+**What it never covers.** A war happening now as news or as a prediction; who would win a real war;
+taking a side; death tolls; nuclear doom; religious or ethnic conflict maps; weapons hitting people (the
+pictures are maps); a disputed area drawn as one side's; conspiracy theories; anything about a private
+person; sports and celebrity topics that only use a map as decoration; breaking news for its own sake.
 
 **Where facts come from.** Every figure and claim is sourced (CLAUDE.md, sourced facts): national
 statistics offices, the CIA World Factbook, the World Bank, the UN, Britannica, peer-reviewed or
-official sources for history; Natural Earth (public domain) for map shapes. A claim that rests on
+official sources for history; SIPRI, the IISS Military Balance and governments' own
+figures for anything military; Natural Earth (public domain) for map shapes. A claim that rests on
 reports ("according to multiple reports") is attributed on screen. Figures are simple: areas,
 distances, populations, dates, counts; no financial advice.
 
-**The rules of its field.** Maps are simplified and say so. A disputed region is shown as the country
-the video is about recognises it, or not shown. Historical events are told as historians agree on
-them; where they don't, the video says so. Real people appear as photo heads on our cartoon bodies and
-never speak. No footage, no faces on camera.
+**The rules of its field.** Maps are simplified and say so. Historical events are told as historians
+agree on them; where they don't, the video says so. Real people appear as photo heads on our cartoon bodies
+and never speak. No footage, no faces on camera. Wars and conflicts (owner, 2026-12-08):
+- **Through the map only**: wars, empires and conflicts are told as what the map shows (terrain, seas,
+  distance, borders, routes, who held what when). Never as news of a war happening now, never as a
+  prediction, never "X wins"; no side is taken, no death toll is given, no nuclear doom.
+- **A disputed area** is drawn with each side's claim, each labelled "claimed by X" and sourced (the plan's
+  `topic.claims`); never one side's map as the truth, never left unlabelled. A map that only passes through
+  a disputed area may leave it out (`hide`).
+- **Thought experiments say so**: alternate history and "the map decides" say in the first lines and on
+  screen that this is a thought experiment.
+- **Military figures** (troops, ships, aircraft, bases, spending) only as sourced facts from SIPRI, the IISS
+  Military Balance or an official government source.
+- **Words stay neutral**: the place names and terms each side and the UN use, no loaded words (invaded,
+  liberated, occupied, terrorist) except as the UN's own term or a source's quote,
+  attributed.
 
 **How it looks and sounds.** Flat political maps with small cartoon characters doing something in each
 place, figures on signs and labels, a camera that pushes in, pulls out and follows routes; one British
-narrator (`bm_george`), about 185 words a minute; 60–80 seconds a Short.
+narrator (`bm_george`), about 185 words a minute; 15-65 s by format (`research/formats.json` `length`).
