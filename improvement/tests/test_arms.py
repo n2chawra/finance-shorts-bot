@@ -97,3 +97,25 @@ def test_an_api_upload_without_arms_counts_as_the_category_it_went_out_with(tmp_
     later = {**short(3, 30, 100, manual=False), "publishAt": "2026-11-05T01:37:00Z"}
     assert arms.infer(later, root)["category"] == "22"
     assert arms.infer(short(4, 30, 100, manual=False), root)["category"] == "27"   # API upload of 25 Oct
+
+
+def test_a_channel_with_a_pack_takes_its_formats_own_length(tmp_path, monkeypatch):
+    """Owner, 2026-12-08: a format's `length` (formats.json) is the Short's assigned length band."""
+    monkeypatch.setenv("CHANNEL", "mix-test")
+    ch = tmp_path / "channels" / "mix-test"
+    (ch / "research").mkdir(parents=True)
+    (ch / "channel.json").write_text("{}")
+    ex = [{"title": "t", "views": 5_000_000}]
+    (ch / "research" / "formats.json").write_text(json.dumps({"formats": [
+        {"id": "shape_play", "format": "short", "length": [15, 30], "examples": ex},
+        {"id": "why_shaped", "format": "short", "examples": ex}]}))
+    plain = arms.own_channel(tmp_path)
+    assert arms.own_channel(tmp_path, "why_shaped") == plain
+    own = arms.own_channel(tmp_path, "shape_play")
+    assert own["length"] == "15-30" and plain["length"] != "15-30"
+    assert arms.assign("v-1", tmp_path, story="shape_play") == own
+    (ch / "videos" / "v-2").mkdir(parents=True)
+    (ch / "videos" / "v-2" / "plan.json").write_text(json.dumps({"story": "shape_play"}))
+    assert arms.assign("v-2", tmp_path) == own   # read from the plan
+    assert arms.plan_problems({"story": "shape_play", "arms": own}, tmp_path) == []
+    assert any("--story shape_play" in p for p in arms.plan_problems({"story": "shape_play", "arms": plain}, tmp_path))

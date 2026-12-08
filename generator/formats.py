@@ -11,6 +11,7 @@ News stopped deciding what we make: before the reset the feed was news first, an
 1-60 views each while viewers watched 20-35% of every Short.
 """
 import json
+import math
 import re
 from pathlib import Path
 
@@ -30,6 +31,29 @@ def load(root: Path = ROOT, fmt: str = "short", plannable: bool = True) -> list[
     return [f for f in json.loads(path.read_text(encoding="utf-8")).get("formats", [])
             if isinstance(f, dict) and f.get("id") and f.get("format") == fmt and not f.get("retired")
             and (not plannable or best_views(f) >= MIN_VIEWS)]
+
+
+def _all(root: Path = ROOT) -> list[dict]:
+    """Every entry in the file, retired ones too (a video made in a format keeps its length after it retires)."""
+    path = cpath(root, FILE)
+    try:
+        data = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    except ValueError:
+        return []
+    return [f for f in data.get("formats", []) if isinstance(f, dict) and f.get("id")]
+
+
+def length_of(story: str | None, root: Path = ROOT, fmt: str = "short") -> tuple[int, int] | None:
+    """A Short format's own length (`"length": [min, max]` s, owner 2026-12-08: a shape-play Short is 15-30 s, a
+    what-if 45-65 s), or None: the channel's lengthMinSec/lengthMaxSec then apply. Long videos never use it."""
+    if fmt != "short" or not story:
+        return None
+    f = next((f for f in _all(root) if f["id"] == story and f.get("format") == "short"), None)
+    rng = (f or {}).get("length")
+    if (isinstance(rng, list) and len(rng) == 2 and all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in rng)
+            and 0 < rng[0] <= rng[1]):
+        return int(rng[0]), int(math.ceil(rng[1]))
+    return None
 
 
 def best_views(f: dict) -> int:
@@ -54,7 +78,7 @@ def core_ids(root: Path = ROOT, fmt: str = "short") -> list[str]:
 
 def core_needed(entries: list[dict], root: Path = ROOT, fmt: str = "short") -> bool:
     """Must the next Short be a core format? (the last ones already used the window's other slots)"""
-    if fmt != "short":
+    if fmt != "short" or has_mix(root, fmt):   # a channel with a mix uses its quotas instead (mix_due)
         return False
     core = set(core_ids(root, fmt))
     if not core:
@@ -62,6 +86,69 @@ def core_needed(entries: list[dict], root: Path = ROOT, fmt: str = "short") -> b
     need, window = CORE_MIN
     last = [e.get("story") for e in entries[-(window - 1):]]
     return sum(1 for s in last if s not in core) >= window - need
+
+
+# The mix rule (owner, 2026-12-08, geography): a channel whose formats carry `mix` (target Shorts per MIX_WINDOW)
+# fills each format to its share instead of the 2-of-3 core rule. A format is over quota once it was told
+# max(1, ceil(mix)) times in the last MIX_WINDOW Shorts; a group (`group`: war, trial) has its own cap over the same
+# window. A mix-0 format only comes in through its group (the trial group's one in 14).
+MIX_WINDOW = 14
+GROUP_CAPS = {"war": 3, "trial": 1}
+
+
+def has_mix(root: Path = ROOT, fmt: str = "short") -> bool:
+    """Whether the channel's live formats carry `mix` (only then the mix rule replaces the 2-of-3 core rule)."""
+    return fmt == "short" and any("mix" in f for f in load(root, fmt, plannable=False))
+
+
+def _mix(f: dict) -> float:
+    m = f.get("mix")
+    return float(m) if isinstance(m, (int, float)) and not isinstance(m, bool) and m > 0 else 0.0
+
+
+def _window(entries: list[dict]) -> list[dict]:
+    """The last MIX_WINDOW Shorts (promo Shorts, which tell their long video's story, left out)."""
+    return [e for e in entries if e.get("format", "short") == "short" and not e.get("promo_of")][-MIX_WINDOW:]
+
+
+def due(entries: list[dict], root: Path = ROOT, fmt: str = "short") -> list[dict]:
+    """Each plannable format with its share of the last MIX_WINDOW Shorts, most behind first, blocked ones last:
+    [{id, name, mix, count, deficit, blocked, why}]. Empty for a channel without `mix`."""
+    if not has_mix(root, fmt):
+        return []
+    from .variety import story_of
+    told = [story_of(e) for e in _window(entries)]
+    every = load(root, fmt, plannable=False)
+    group_of = {f["id"]: f.get("group") for f in every}
+    in_group: dict[str, int] = {}
+    for s in told:
+        if (g := group_of.get(s)) in GROUP_CAPS:
+            in_group[g] = in_group.get(g, 0) + 1
+    out = []
+    for f in load(root, fmt):
+        mix, count, group = _mix(f), told.count(f["id"]), f.get("group")
+        why = []
+        if mix > 0 and count >= (quota := max(1, math.ceil(mix))):
+            why.append(f"told {count} of the last {MIX_WINDOW} Shorts (quota {quota})")
+        if mix <= 0 and group != "trial":
+            why.append("no mix share (mix 0)")
+        if group in GROUP_CAPS and in_group.get(group, 0) >= GROUP_CAPS[group]:
+            why.append(f"the {group} group already has {in_group[group]} of the last {MIX_WINDOW} (cap {GROUP_CAPS[group]})")
+        out.append({"id": f["id"], "name": f.get("name"), "mix": f.get("mix", 0), "count": count,
+                    "deficit": round(mix - count, 2), "blocked": bool(why), "why": "; ".join(why)})
+    return sorted(out, key=lambda r: (r["blocked"], -r["deficit"]))
+
+
+def mix_due_problems(plan: dict, entries: list[dict], root: Path = ROOT, fmt: str = "short") -> list[str]:
+    """The mix rule on a plan: its format is under quota and its group under its cap. Never deadlocks: when every
+    format is blocked (a file mid-edit, odd shares) the rule steps aside."""
+    rows = due(entries, root, fmt)
+    row = next((r for r in rows if r["id"] == plan.get("story")), None)
+    if row is None or not row["blocked"] or all(r["blocked"] for r in rows):
+        return []
+    most = [r["id"] for r in rows if not r["blocked"]][:3]
+    return [f"story {row['id']!r} is over its share of the mix: {row['why']}. Tell the most-due format instead "
+            f"({', '.join(most)}; state.formats_due)"]
 
 
 # Since 2026-11-04 every Short is big money unless the variant system (improvement/arms.py) assigns the
@@ -73,6 +160,8 @@ BUDGET_ARM = "budget"
 def mix_problems(plan: dict, entries: list[dict], root: Path = ROOT, fmt: str = "short") -> list[str]:
     from improvement import arms as _arms
     from . import pack as _pack
+    if fmt == "short" and has_mix(root, fmt):
+        return mix_due_problems(plan, entries, root, fmt)
     if _pack.path(root=root).is_file():
         # the fixed run, the "personal budget" tiers and the variant system were channel #1's (2026-11-11);
         # another channel's low-tier formats are just less proven, not personal budget. Keep only the
@@ -164,7 +253,9 @@ def for_state(root: Path = ROOT, fmt: str = "short") -> list[dict]:
     out = []
     for f in load(root, fmt):
         best = max(f.get("examples") or [{}], key=lambda e: e.get("views", 0))
-        out.append({k: f.get(k) for k in ("id", "name", "tier", "emotion", "hook", "beats", "titles", "markets")} | {"best_example": best})
+        out.append({k: f.get(k) for k in ("id", "name", "tier", "emotion", "hook", "beats", "titles", "markets")} | {"best_example": best}
+                   # a format's own length, its share of the mix, its group and do/don't (shown only when set)
+                   | {k: f[k] for k in ("length", "mix", "group", "rules") if k in f})
     return out
 
 

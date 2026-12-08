@@ -77,7 +77,7 @@ promo of one of the channel's long videos and the topic feed is empty on purpose
   long video and its other promo as the same story, so the category and the topic may repeat.
 
 ## Step 0 for a Short: take the variant system's options
-Run `python -m improvement.arms assign --video <id>` and copy its JSON into the plan as `"arms"`
+Run `python -m improvement.arms assign --video <id> --story <format id>` (the format you'll tell, so a format's own `length` is in it) and copy its JSON into the plan as `"arms"`
 (`check-plan` fails a plan without it or with options changed). While the variant system is off it returns the
 same options for every Short and decides nothing else:
 - `length` "28-35": the Short's length in seconds (tell the writer; the render checks it). A format with

@@ -211,22 +211,35 @@ def _save(root: Path, st_: dict, verdicts: list[dict], obs: dict, now: datetime)
         (cpath(root, LOG)).write_text(json.dumps(log, indent=2) + "\n", encoding="utf-8")
 
 
-def own_channel(root: Path = ROOT) -> dict | None:
+def own_channel(root: Path = ROOT, story: str | None = None) -> dict | None:
     """The variant system was channel #1's (it had no pack). A channel with its own pack takes its own length
     and upload category instead (multi-channel, 2026-11-17: a geography Short assigned "28-35" failed its
-    own 60-80 s recipe); None for a channel without a pack."""
-    from generator import pack, settings
+    own 60-80 s recipe); None for a channel without a pack. A Short whose `story` is a format with its own
+    `length` (formats.json, 2026-12-08) takes that length."""
+    from generator import formats, pack, settings
     if not pack.path(root=root).is_file():
         return None
     s = settings.load(root)
-    return {"length": f"{s['lengthMinSec']}-{s['lengthMaxSec']}", "title": "figure_or_name", "style": "shot",
+    lo, hi = formats.length_of(story, root) or (s["lengthMinSec"], s["lengthMaxSec"])
+    return {"length": f"{lo}-{hi}", "title": "figure_or_name", "style": "shot",
             "category": str(pack.load(root=root).get("uploadCategory", "22"))}
 
 
-def assign(video_id: str, root: Path = ROOT) -> dict:
+def _planned_story(video_id: str, root: Path) -> str | None:
+    """The story of the video's plan.json, when the planner has written one."""
+    f = cpath(root, "videos") / video_id / "plan.json"
+    try:
+        story = json.loads(f.read_text(encoding="utf-8")).get("story") if f.is_file() else None
+    except (OSError, ValueError, AttributeError):
+        return None
+    return story if isinstance(story, str) else None
+
+
+def assign(video_id: str, root: Path = ROOT, story: str | None = None) -> dict:
     """The options for a new Short: Thompson sampling on log-views per dimension, at most `maxChanged`
-    dimensions away from the defaults. Deterministic for a video id and the same data."""
-    if (own := own_channel(root)) is not None:
+    dimensions away from the defaults. Deterministic for a video id and the same data. `story` (else the
+    video's plan.json story) picks a format's own length on a channel with a pack."""
+    if (own := own_channel(root, story or _planned_story(video_id, root))) is not None:
         return own
     if frozen(root):
         return {d: s["default"] for d, s in state(root).items()}
@@ -265,8 +278,9 @@ def assign(video_id: str, root: Path = ROOT) -> dict:
 def plan_problems(plan: dict, root: Path = ROOT) -> list[str]:
     """A Short's plan carries a valid assignment (`python -m improvement.arms assign --video <id>`)."""
     arms, st_ = plan.get("arms"), state(root)
-    if (own := own_channel(root)) is not None:
-        return [] if arms == own else [f"plan.arms must be this channel's own {json.dumps(own)} (from `improvement.arms assign`)"]
+    if (own := own_channel(root, plan.get("story"))) is not None:
+        return [] if arms == own else [f"plan.arms must be this channel's own {json.dumps(own)} (from `improvement.arms assign "
+                                       f"--video <id> --story {plan.get('story')}`)"]
     if not st_:
         return []
     if not isinstance(arms, dict):
@@ -308,6 +322,7 @@ def main(argv: list[str] | None = None) -> int:
     a = sub.add_parser("assign")
     a.add_argument("--video", required=True)
     a.add_argument("--channel", help="the channel the Short is for (sets CHANNEL)")
+    a.add_argument("--story", help="the plan's format id: a format with its own length (formats.json) sets arms.length")
     sub.add_parser("judge")
     sub.add_parser("status")
     args = p.parse_args(argv)
@@ -315,7 +330,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.channel:
             from generator import channels
             channels.use(args.channel)
-        print(json.dumps(assign(args.video)))
+        print(json.dumps(assign(args.video, story=args.story)))
     elif args.cmd == "judge":
         v = judge()
         print(json.dumps({"verdicts": v}, indent=2))

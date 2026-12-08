@@ -97,6 +97,8 @@ def score(vid: str, root: Path = ROOT, attrs: dict | None = None, taste: dict | 
     parts["quality"] = round((0.5 if lively and lively >= 5 else 0.0) - min(1.5, 0.5 * craft) - min(1.0, 0.1 * retries), 2)
     settings = load_settings(root)
     lo, hi = (settings["lengthMinSec"], settings["lengthMaxSec"]) if fmt == "short" else (settings["longLengthMinSec"], settings["longLengthMaxSec"])
+    if fmt == "short" and (own := formats.length_of(story, root)):   # the format's own length (formats.json)
+        lo, hi = own
     sec = render.get("duration_sec")
     parts["length"] = 0.0 if sec is None or lo <= sec <= hi else -1.0
     now = now or datetime.now(timezone.utc)

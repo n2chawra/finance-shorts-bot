@@ -282,3 +282,33 @@ def test_one_default_change_at_a_time_per_channel(repo: Path) -> None:
     change(repo, "channels/space-facts/changes.json", json.dumps({"changes": [entry("a"), entry("b")]}))
     r = guard.check("improver", "main", "HEAD")
     assert any("one change at a time" in x for x in r["reasons"]), r["reasons"]
+
+
+def test_the_improver_applies_category_verdicts_but_never_their_rules(repo: Path) -> None:
+    """Owner, 2026-12-08: the improver retires formats and moves mix in formats.json and keeps categories.json."""
+    slug = "geography-maps-geopolitical-mysteries"
+    change(repo, f"channels/{slug}/research/formats.json", json.dumps({"formats": [{"id": "a", "group": "war", "mix": 3}]}))
+    change(repo, f"channels/{slug}/analysis/categories.json", "{}\n")
+    r = guard.check("improver", "main", "HEAD")
+    assert r["ok"], r["reasons"]
+    change(repo, "improvement/categories.py", "MIN_N = 1\n")
+    assert any("protected" in x for x in guard.check("improver", "main", "HEAD")["reasons"])
+
+
+def test_research_may_edit_formats(repo: Path) -> None:
+    sh(repo, "checkout", "-q", "-b", "agent/research/x/geography-maps-geopolitical-mysteries")
+    change(repo, "channels/geography-maps-geopolitical-mysteries/research/formats.json", json.dumps({"formats": []}))
+    r = guard.check("research", "main", "HEAD", channel="geography-maps-geopolitical-mysteries")
+    assert r["ok"], r["reasons"]
+
+
+def test_the_war_group_stays_at_most_three_in_fourteen(repo: Path) -> None:
+    change(repo, "channels/demo/research/formats.json", json.dumps({"formats": [
+        {"id": "a", "group": "war", "mix": 2}, {"id": "b", "group": "war", "mix": 1.5}, {"id": "c", "group": "war", "mix": 5, "retired": True}]}))
+    assert any("war formats' mix adds up to 3.5" in x for x in guard.invariants("HEAD"))
+    change(repo, "channels/demo/research/formats.json", json.dumps({"formats": [{"id": "a", "group": "war", "mix": 3}]}))
+    assert guard.invariants("HEAD") == []
+    change(repo, "generator/formats.py", 'GROUP_CAPS = {"war": 4, "trial": 1}\n')
+    assert any("GROUP_CAPS" in x for x in guard.invariants("HEAD"))
+    change(repo, "generator/formats.py", 'GROUP_CAPS = {"war": 3, "trial": 1}\n')
+    assert guard.invariants("HEAD") == []

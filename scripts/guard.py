@@ -27,6 +27,8 @@ ALLOW: dict[str, list[str]] = {
                  "config/experiments.json", "improvement/experiments.json",
                  "improvement/journal.md", "improvement/weekly/*", "improvement/template-decisions.json",
                  "improvement/research/proposals.json", "improvement/research/shapes.json", "improvement/longform/backlog.json",
+                 # the category loop (owner, 2026-12-08): it applies verdicts (retire, mix) and keeps their tally
+                 "improvement/research/formats.json", "improvement/analysis/categories.json",
                  "improvement/feedback-acks/improver.json", "improvement/cycle/*",
                  "improvement/activity/*-improver.json", "improvement/notifications/improver.json",
                  "channels/*/changes.json",   # each channel's default changes, one at a time (multi-channel step 4)
@@ -56,6 +58,7 @@ UNLOCK: dict[str, list[str]] = {
 FORBID = [
     ".github/*", "workers/*", "scripts/*", "agents/*", "CLAUDE.md", "PLAN.md", "netlify.toml", "config/settings.json",
     "history/*", "videos/*", "metrics/*", "improvement/evaluate.py",
+    "improvement/categories.py",   # the category verdicts' rules: the measuring stick, like the evaluator (2026-12-08)
     "channel/*", "channel/profile.md", "config/market.json",   # who the channel is for and what it watches: the owner's
     "improvement/tests/*", "improvement/merge-log.json",   # were inside the comment above until 2026-11-13
     # the Study page's results are written by workers/study.ts, never by hand (owner, 2026-11-13)
@@ -200,6 +203,35 @@ def invariants(head: str) -> list[str]:
         if len(running) > 1:
             out.append(f"{exp_file} runs {len(running)} Shorts experiments ({', '.join(map(str, running))}); "
                        f"the weekly loop allows one challenger at a time")
+    out += war_cap_problems(head, listed)
+    return out
+
+
+WAR_CAP = 3   # war-told Shorts in every 14 at most (owner, 2026-12-08: the biggest tails, the lowest median)
+
+
+def war_cap_problems(head: str, listed: list[str]) -> list[str]:
+    """No change raises the war group above WAR_CAP in 14: neither the code's cap (generator/formats.py GROUP_CAPS) nor
+    a channel's live war formats' summed `mix` (research/formats.json)."""
+    out = []
+    code = show(head, "generator/formats.py")
+    if code is not None:
+        m = re.search(r"^GROUP_CAPS = \{[^}]*[\"']war[\"']\s*:\s*([\d.]+)", code, re.M)
+        if m is None or float(m.group(1)) > WAR_CAP:
+            out.append(f"generator/formats.py: GROUP_CAPS must keep the war group at most {WAR_CAP} in 14")
+    for f in ["improvement/research/formats.json", *sorted(x for x in listed if re.fullmatch(r"channels/[^/]+/research/formats\.json", x))]:
+        text = show(head, f)
+        if text is None:
+            continue
+        try:
+            entries = json.loads(text).get("formats", [])
+        except (ValueError, AttributeError):
+            out.append(f"{f} is not valid JSON")
+            continue
+        war = sum(float(e.get("mix") or 0) for e in entries if isinstance(e, dict) and e.get("group") == "war"
+                  and not e.get("retired") and isinstance(e.get("mix") or 0, (int, float)))
+        if war > WAR_CAP:
+            out.append(f"{f}: the war formats' mix adds up to {war:g} in 14; at most {WAR_CAP}")
     return out
 
 

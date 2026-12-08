@@ -154,6 +154,15 @@ def sample_settings(settings: dict, script: dict) -> dict:
     return {**settings, keys[0]: int(want[0]), keys[1]: int(want[1])}
 
 
+def length_settings(settings: dict, script: dict, root: Path = ROOT) -> dict:
+    """The settings a video's length is held to: a Short whose `story` is a format with its own `length` (formats.json,
+    owner 2026-12-08) uses that range instead of the channel's lengthMinSec/lengthMaxSec; a setup channel's sample
+    length (sample_settings) still wins. Long videos keep the channel's long length."""
+    if plan_format(script) == "short" and (own := formats.length_of(script.get("story"), root)):
+        settings = {**settings, "lengthMinSec": own[0], "lengthMaxSec": own[1]}
+    return sample_settings(settings, script)
+
+
 def length_range(settings: dict, fmt: str) -> tuple[int, int]:
     if fmt == "long":
         return settings["longLengthMinSec"], settings["longLengthMaxSec"]
@@ -287,6 +296,10 @@ def state(root: Path = ROOT, fmt: str = "short") -> dict:
         "formats": formats.for_state(root, fmt),
         # big money first (owner, 2026-10-30): core formats fill at least 2 of every 3 Shorts
         "core_formats": formats.core_ids(root, fmt), "core_needed": formats.core_needed(entries, root, fmt),
+        # the mix (owner, 2026-12-08): a channel whose formats carry `mix` fills the most-behind format first
+        **({"formats_due": formats.due(entries, root, fmt)} if formats.has_mix(root, fmt) else {}),
+        # the weekly loop's category verdicts (improvement/categories.py), when it has written them
+        **({"categories": cats} if fmt == "short" and (cats := categories_for_state(root)) else {}),
         # how the beats are arranged: a growing library, least used first (improvement/research/shapes.json)
         "shapes": shapes.for_state(entries, root),
         # the board's look for this video (generator/looks.py): options and what the last videos used
@@ -300,8 +313,25 @@ def state(root: Path = ROOT, fmt: str = "short") -> dict:
         "recent_topics": [e["topic"]["title"] for e in entries[-40:]],
         "recent_openings": sorted({variety.opening(e[f]) for e in entries[-variety.OPENING_WINDOW:] for f in ("title", "description")}),
         "length_range_sec": list(length_range(settings, fmt)),
+        **({"length_note": "a format with its own `length` (formats[].length) uses that range instead"}
+           if fmt == "short" and any("length" in f for f in formats.for_state(root, fmt)) else {}),
         "disclaimer": pack.load(root=root)["disclaimer"],   # the channel's own (generator/pack.py)
     }
+
+
+def categories_for_state(root: Path = ROOT) -> dict | None:
+    """A compact view of analysis/categories.json (improvement/categories.py): each judged format's n, medians and
+    verdict. None when the file is missing or unreadable."""
+    f = cpath(root, "improvement/analysis/categories.json")
+    try:
+        data = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else None
+    except (OSError, ValueError):
+        return None
+    if not isinstance(data, dict):
+        return None
+    keep = ("n", "medianViews", "medianStayed", "medianVsSimilar", "sharesPer1k", "breakouts", "verdict", "why")
+    return {"generatedAt": data.get("generatedAt"), "baseline": data.get("baseline"),
+            "formats": {k: {x: v.get(x) for x in keep if x in v} for k, v in (data.get("formats") or {}).items() if isinstance(v, dict)}}
 
 
 # ---------------- steps ----------------
@@ -398,7 +428,10 @@ def check_plan(vid: str, root: Path = ROOT) -> list[str]:
         if not 20 <= len(plan["title"]) <= 90:
             problems.append("title must be 20–90 characters")
         if fmt == "short":
-            problems += formats.title_problems(plan["title"], plan.get("arms"))
+            # a channel on the category mix (formats.json `mix`, owner 2026-12-08) titles by its formats' own
+            # patterns: "What year was your country strongest?" names no place and is still the format
+            if not formats.has_mix(root):
+                problems += formats.title_problems(plan["title"], plan.get("arms"))
             problems += formats.subject_problems(plan)
             problems += arms.plan_problems(plan, root)
         if fmt == "long":
@@ -696,7 +729,7 @@ def lint(vid: str, root: Path = ROOT) -> list[str]:
         # the channel's own thumbnail rules (channel.json `thumbs`, from its thumbnail playbook, 2026-11-20)
         problems += [f"thumbnails: {p}" for p in thumbs.channel_problems(thumbs.specs(script), pack.load(root=root).get("thumbs"), script.get("thumbnail_pick"))]
         problems += [f"thumbnails: {p}" for p in thumbs.realism_problems(vid, thumbs.specs(script), pack.load(root=root).get("thumbs"), root)]
-    lo, hi = length_range(sample_settings(load_settings(root), script), plan_format(script))
+    lo, hi = length_range(length_settings(load_settings(root), script, root), plan_format(script))
     sec_ = tl["durationInFrames"] / tl["fps"]
     if not lo * 0.95 <= sec_ <= hi * 1.05:
         problems.append(f"length about {sec_:.0f} s on the estimated voice; it must land in {lo}–{hi} s")
@@ -725,7 +758,8 @@ def render(vid: str, preview: bool = False, root: Path = ROOT, force: bool = Fal
         script = _read(d / "script.json")
         if script.get("template") not in TEMPLATES:
             raise ValueError(f"template must be one of {', '.join(TEMPLATES)}")
-        settings = sample_settings(settings, script)   # a setup channel's sample may set its own length
+        # a format's own length (formats.json `length`); a setup channel's sample may set its own
+        settings = length_settings(settings, script, root)
         # voices rotate per video (CLAUDE.md): a missing narrator, or the previous video's, gives way to the
         # one used longest ago; it is saved in the script so a re-render keeps the same voice. The narrator
         # never shares a voice with a cast member who speaks in the same video (Sharma, Sikka)
