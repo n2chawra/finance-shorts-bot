@@ -1,0 +1,975 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 38214,
+ "story": "machine_works",
+ "shape": "chain-reaction",
+ "currency": "USD",
+ "style": {
+  "palette": "ocean",
+  "genre": "datahall",
+  "key": "D",
+  "bpm": 66,
+  "look": {
+   "stage": "studio",
+   "header": "neon",
+   "holder": "box",
+   "entrance": "drop"
+  }
+ },
+ "arms": {
+  "length": "45-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "question",
+ "cta": "Kick or button: which would you trust on a cold morning?",
+ "feed_id": "2026-12-07-bullet-kick-start",
+ "facts": [
+  {
+   "label": "Engine displacement of the kick-start Royal Enfield Bullet 350, in cubic centimetres",
+   "value": 346,
+   "unit": "count",
+   "as_of": "2022-01-01",
+   "source": "Royal Enfield",
+   "url": "https://www.royalenfield.com/content/dam/royal-enfield/india/motorcycles/bullet/bullet-350/specifications/bullet-350-specification.pdf"
+  },
+  {
+   "label": "Maximum torque of the Bullet 350, in newton-metres",
+   "value": 28,
+   "unit": "count",
+   "as_of": "2022-01-01",
+   "source": "Royal Enfield",
+   "url": "https://www.royalenfield.com/content/dam/royal-enfield/india/motorcycles/bullet/bullet-350/specifications/bullet-350-specification.pdf"
+  },
+  {
+   "label": "Engine speed of the Bullet 350's maximum torque, in rpm",
+   "value": 4000,
+   "unit": "count",
+   "as_of": "2022-01-01",
+   "source": "Royal Enfield",
+   "url": "https://www.royalenfield.com/content/dam/royal-enfield/india/motorcycles/bullet/bullet-350/specifications/bullet-350-specification.pdf"
+  },
+  {
+   "label": "Year the Bullet started, per Royal Enfield",
+   "value": 1932,
+   "unit": "year",
+   "as_of": "2022-01-01",
+   "source": "Royal Enfield",
+   "url": "https://www.royalenfield.com/content/dam/royal-enfield/india/motorcycles/bullet/bullet-350/specifications/bullet-350-specification.pdf"
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.2,
+  "words": "One *kick*",
+  "tag": "Royal Enfield",
+  "angle": "question",
+  "references": [
+   {
+    "id": "gMmXxQSTmK8",
+    "views": 184000,
+    "what": "a bike engine shown cut open with the kick lever pressed, the crank turning inside"
+   }
+  ],
+  "pattern": "the cut-open engine with the kick lever pressed and the crank visible; ours shows the whole Bullet engine side-on on our dark stage with the boot on the lever"
+ },
+ "studied_skip": "no measured rule with a kit piece fits a kick-start chain; the chain-reaction is shown with this engine's own parts",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "One kick spins a Royal Enfield Bullet to life.",
+   "events": {
+    "kick": {
+     "word": "kick"
+    },
+    "spins": {
+     "word": "spins"
+    },
+    "royal": {
+     "word": "Royal"
+    },
+    "bullet": {
+     "word": "Bullet"
+    },
+    "life": {
+     "word": "life"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": [
+     "a dark studio stage: the Bullet's engine cut open side-on, a rider's boot on the kick lever"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "engine"
+     },
+     {
+      "at": "spins",
+      "size": "close",
+      "on": "pedal"
+     },
+     {
+      "at": "bullet",
+      "size": "medium",
+      "on": "engine"
+     }
+    ],
+    "moments": [
+     {
+      "at": "kick",
+      "what": "the boot stamps the kick lever down"
+     },
+     {
+      "at": "spins",
+      "what": "the lever swings through its arc and the crank's flywheels whirl"
+     },
+     {
+      "at": "royal",
+      "what": "the engine's label writes on"
+     },
+     {
+      "at": "bullet",
+      "what": "the piston races up and down the barrel"
+     },
+     {
+      "at": "life",
+      "what": "the spark plug flashes and the charge burns orange"
+     }
+    ],
+    "things": [
+     "cut-open single-cylinder engine",
+     "kick lever",
+     "rider's boot",
+     "crankshaft",
+     "piston",
+     "spark plug",
+     "the Bullet's fuel tank and frame above the engine",
+     "Royal Enfield wordmark sticker"
+    ],
+    "fig": {},
+    "ref": "Royal Enfield UCE Classic 500/350 service manual: a spring-loaded pawl in the kick-start shaft drives the kick gear; a trip plate holds the pawl out at rest; drive through the gearbox, the wet multiplate clutch and the duplex primary chain",
+    "shows": "The boot stamps the lever down, the crank's flywheels whirl, the piston races up the barrel and the plug flashes."
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "pushes"
+    }
+   ]
+  },
+  {
+   "id": "pawl",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "cut",
+   "say": "As the lever turns, a pawl swings out and grabs the kick gear.",
+   "events": {
+    "lever": {
+     "word": "lever"
+    },
+    "turns": {
+     "word": "turns"
+    },
+    "pawl": {
+     "word": "pawl"
+    },
+    "swings": {
+     "word": "swings"
+    },
+    "grabs": {
+     "word": "grabs"
+    },
+    "kick": {
+     "word": "kick"
+    },
+    "gear": {
+     "word": "gear"
+    }
+   },
+   "params": {
+    "component": "Pawl",
+    "place": [
+     "the same cut-open engine, pushed in on the kick-start shaft behind the lever"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "quadrant"
+     },
+     {
+      "at": "pawl",
+      "size": "close",
+      "on": "quadrant"
+     }
+    ],
+    "moments": [
+     {
+      "at": "lever",
+      "what": "the lever swings off its rest, the shaft lit where it meets it"
+     },
+     {
+      "at": "turns",
+      "what": "the kick-start shaft turns and the pawl leaves the trip plate"
+     },
+     {
+      "at": "pawl",
+      "what": "the pawl lights, labelled"
+     },
+     {
+      "at": "swings",
+      "what": "the pawl swings out from the shaft"
+     },
+     {
+      "at": "grabs",
+      "what": "its tip locks into a tooth inside the kick gear with a jolt"
+     },
+     {
+      "at": "kick",
+      "what": "the kick gear starts turning with the lever, lit amber"
+     },
+     {
+      "at": "gear",
+      "what": "the kick gear's label writes on"
+     }
+    ],
+    "things": [
+     "kick-start shaft",
+     "pawl",
+     "trip plate",
+     "kick gear with inner ratchet teeth",
+     "kick lever"
+    ],
+    "fig": {},
+    "shows": "The lever turns its shaft, the pawl swings out off the trip plate and locks into the teeth inside the kick gear, which then turns with the lever.",
+    "ref": "Royal Enfield UCE Classic 500/350 service manual: a spring-loaded pawl in the kick-start shaft drives the kick gear; a trip plate holds the pawl out at rest; drive through the gearbox, the wet multiplate clutch and the duplex primary chain"
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "quadrant"
+    }
+   ]
+  },
+  {
+   "id": "gear",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "That gear spins a gearbox gear, and the gearbox shaft turns with it.",
+   "events": {
+    "gear": {
+     "word": "gear"
+    },
+    "spins": {
+     "word": "spins"
+    },
+    "gearbox": {
+     "word": "gearbox",
+     "nth": 1
+    },
+    "shaft": {
+     "word": "shaft"
+    },
+    "turns": {
+     "word": "turns"
+    },
+    "with": {
+     "word": "with"
+    },
+    "that": {
+     "word": "That"
+    },
+    "and": {
+     "word": "and"
+    }
+   },
+   "params": {
+    "component": "Gear",
+    "place": [
+     "the gearbox end of the cut-open crankcase, the kick gear meshing with the gearbox gear above it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "ratchet"
+     },
+     {
+      "at": "gearbox",
+      "size": "close",
+      "on": "ratchet"
+     },
+     {
+      "at": "turns",
+      "size": "medium",
+      "on": "ratchet"
+     }
+    ],
+    "moments": [
+     {
+      "at": "that",
+      "what": "the kick gear, still gripped by the pawl, turns with the lever"
+     },
+     {
+      "at": "gear",
+      "what": "the kick gear turns under the gearbox gear, its teeth lit"
+     },
+     {
+      "at": "spins",
+      "what": "its teeth push the gearbox gear above round the other way"
+     },
+     {
+      "at": "gearbox",
+      "what": "the gearbox gear's label writes on"
+     },
+     {
+      "at": "and",
+      "what": "the gearbox gear speeds up, spinning faster than the kick gear"
+     },
+     {
+      "at": "shaft",
+      "what": "the gearbox shaft lights from the gear to the clutch"
+     },
+     {
+      "at": "turns",
+      "what": "the clutch drum starts to turn on the shaft"
+     },
+     {
+      "at": "with",
+      "what": "the chain starts to creep forward from the clutch"
+     }
+    ],
+    "things": [
+     "kick gear",
+     "gearbox gear",
+     "gearbox shaft",
+     "clutch drum",
+     "turn arrows"
+    ],
+    "fig": {},
+    "shows": "The big kick gear's teeth spin the small gearbox gear the other way, faster, and the gearbox shaft and clutch drum spin with it.",
+    "ref": "Royal Enfield UCE Classic 500/350 service manual: a spring-loaded pawl in the kick-start shaft drives the kick gear; a trip plate holds the pawl out at rest; drive through the gearbox, the wet multiplate clutch and the duplex primary chain"
+   },
+   "sfx": [
+    {
+     "kind": "pop",
+     "at": "grips"
+    }
+   ]
+  },
+  {
+   "id": "chain",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "From the clutch, a chain carries the turn forward to the crankshaft.",
+   "events": {
+    "clutch": {
+     "word": "clutch"
+    },
+    "chain": {
+     "word": "chain"
+    },
+    "carries": {
+     "word": "carries"
+    },
+    "turn": {
+     "word": "turn"
+    },
+    "crankshaft": {
+     "word": "crankshaft"
+    }
+   },
+   "params": {
+    "component": "Chain",
+    "place": [
+     "the opened primary case: the clutch drum at the back, the chain running forward to the engine sprocket"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "primary"
+     },
+     {
+      "at": "chain",
+      "size": "medium",
+      "on": "primary"
+     }
+    ],
+    "moments": [
+     {
+      "at": "clutch",
+      "what": "the clutch drum turns, labelled"
+     },
+     {
+      "at": "chain",
+      "what": "the chain lights"
+     },
+     {
+      "at": "carries",
+      "what": "a glow runs forward along the chain"
+     },
+     {
+      "at": "turn",
+      "what": "the engine sprocket turns"
+     },
+     {
+      "at": "crankshaft",
+      "what": "the crank flywheels spin up"
+     }
+    ],
+    "things": [
+     "clutch drum",
+     "primary chain",
+     "engine sprocket",
+     "crank flywheels"
+    ],
+    "fig": {},
+    "shows": "The turn passes from the gearbox shaft into the clutch drum, along the lit chain to the engine sprocket, and the crank spins.",
+    "ref": "Royal Enfield UCE Classic 500/350 service manual: a spring-loaded pawl in the kick-start shaft drives the kick gear; a trip plate holds the pawl out at rest; drive through the gearbox, the wet multiplate clutch and the duplex primary chain"
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "chain"
+    }
+   ]
+  },
+  {
+   "id": "piston",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The crank shoves the piston up, squeezing fuel and air into {fact1} cubic centimetres.",
+   "events": {
+    "crank": {
+     "word": "crank"
+    },
+    "shoves": {
+     "word": "shoves"
+    },
+    "piston": {
+     "word": "piston"
+    },
+    "squeezing": {
+     "word": "squeezing"
+    },
+    "fuel": {
+     "word": "fuel"
+    },
+    "air": {
+     "word": "air"
+    },
+    "cubic": {
+     "word": "cubic"
+    },
+    "up": {
+     "word": "up"
+    },
+    "into": {
+     "word": "into"
+    },
+    "centimetres": {
+     "word": "centimetres"
+    }
+   },
+   "params": {
+    "component": "Piston",
+    "place": [
+     "the cut-open barrel, the piston rising toward the head"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "barrel"
+     },
+     {
+      "at": "squeezing",
+      "size": "close",
+      "on": "head"
+     },
+     {
+      "at": "cubic",
+      "size": "medium",
+      "on": "barrel"
+     }
+    ],
+    "moments": [
+     {
+      "at": "crank",
+      "what": "the crank pin swings up"
+     },
+     {
+      "at": "shoves",
+      "what": "the con rod pushes the piston"
+     },
+     {
+      "at": "piston",
+      "what": "the piston rises, labelled"
+     },
+     {
+      "at": "up",
+      "what": "the piston slides up past the barrel's middle"
+     },
+     {
+      "at": "squeezing",
+      "what": "the space above it glows as it shrinks"
+     },
+     {
+      "at": "fuel",
+      "what": "the glowing charge thickens"
+     },
+     {
+      "at": "air",
+      "what": "the piston nears the top, the glow squeezed thin"
+     },
+     {
+      "at": "cubic",
+      "what": "the displacement figure lands on the barrel"
+     },
+     {
+      "at": "into",
+      "what": "the piston reaches the top and the glow is squeezed into a thin disc"
+     },
+     {
+      "at": "centimetres",
+      "what": "the camera settles back on the barrel as the crank pin tips over the top"
+     }
+    ],
+    "things": [
+     "piston",
+     "con rod",
+     "crank pin",
+     "barrel",
+     "glowing charge",
+     "barrel plate"
+    ],
+    "fig": {
+     "cc": "{fact1}"
+    },
+    "shows": "The crank pin swings up, the rod pushes the piston up the barrel and the glowing charge above it shrinks.",
+    "ref": "Royal Enfield Bullet 350 (kick-start) layout: kick-start quadrant drives the ratchet on the gearbox mainshaft, the turn reaches the crank through the clutch and primary chain"
+   }
+  },
+  {
+   "id": "question",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "cut",
+   "say": "So once it fires, why doesn't the spinning engine whip the lever round?",
+   "events": {
+    "once": {
+     "word": "once"
+    },
+    "fires": {
+     "word": "fires"
+    },
+    "why": {
+     "word": "why"
+    },
+    "spinning": {
+     "word": "spinning"
+    },
+    "engine": {
+     "word": "engine"
+    },
+    "whip": {
+     "word": "whip"
+    },
+    "lever": {
+     "word": "lever"
+    },
+    "round": {
+     "word": "round"
+    }
+   },
+   "params": {
+    "component": "Question",
+    "place": [
+     "the boot still on the pedal, the engine beside it about to fire"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "engine"
+     },
+     {
+      "at": "whip",
+      "size": "close",
+      "on": "pedal"
+     }
+    ],
+    "moments": [
+     {
+      "at": "once",
+      "what": "the plug's tip glows"
+     },
+     {
+      "at": "fires",
+      "what": "a spark jumps"
+     },
+     {
+      "at": "why",
+      "what": "the crank lurches forward"
+     },
+     {
+      "at": "spinning",
+      "what": "the flywheels whirl faster"
+     },
+     {
+      "at": "whip",
+      "what": "the lever twitches under the boot"
+     },
+     {
+      "at": "lever",
+      "what": "a red arrow sweeps round the lever's arc"
+     },
+     {
+      "at": "round",
+      "what": "the boot lifts slightly"
+     }
+    ],
+    "things": [
+     "spark plug",
+     "kick lever",
+     "rider's boot",
+     "red arrow",
+     "the Bullet's fuel tank and frame above the engine"
+    ],
+    "fig": {},
+    "shows": "The plug sparks, the crank lurches and the flywheels whirl faster while the lever twitches under the boot."
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "why"
+    }
+   ]
+  },
+  {
+   "id": "spark",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "At the top, the plug sparks, the fuel burns, and the piston is driven down.",
+   "events": {
+    "top": {
+     "word": "top"
+    },
+    "plug": {
+     "word": "plug"
+    },
+    "sparks": {
+     "word": "sparks"
+    },
+    "burns": {
+     "word": "burns"
+    },
+    "driven": {
+     "word": "driven"
+    },
+    "down": {
+     "word": "down"
+    }
+   },
+   "params": {
+    "component": "Spark",
+    "place": [
+     "inside the head and barrel, close on the plug and the piston crown"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "head"
+     },
+     {
+      "at": "driven",
+      "size": "medium",
+      "on": "barrel"
+     }
+    ],
+    "moments": [
+     {
+      "at": "top",
+      "what": "the piston stops at the top"
+     },
+     {
+      "at": "plug",
+      "what": "the plug lights"
+     },
+     {
+      "at": "sparks",
+      "what": "a spark jumps"
+     },
+     {
+      "at": "burns",
+      "what": "orange fire fills the chamber"
+     },
+     {
+      "at": "driven",
+      "what": "the piston is hammered down"
+     },
+     {
+      "at": "down",
+      "what": "the piston hits the bottom and the crank spins on without the kick"
+     }
+    ],
+    "things": [
+     "spark plug",
+     "combustion chamber",
+     "piston",
+     "crank"
+    ],
+    "fig": {},
+    "shows": "The plug sparks, the squeezed charge bursts orange, and the fire drives the piston down so the crank keeps turning by itself.",
+    "ref": "Royal Enfield UCE Classic 500/350 service manual: a spring-loaded pawl in the kick-start shaft drives the kick gear; a trip plate holds the pawl out at rest; drive through the gearbox, the wet multiplate clutch and the duplex primary chain"
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "burns"
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "The engine outruns the kick gear, so the pawl clicks over its teeth, and a spring snaps the lever up, where a plate tucks the pawl away.",
+   "events": {
+    "outruns": {
+     "word": "outruns"
+    },
+    "pawl": {
+     "word": "pawl"
+    },
+    "clicks": {
+     "word": "clicks"
+    },
+    "teeth": {
+     "word": "teeth"
+    },
+    "spring": {
+     "word": "spring"
+    },
+    "snaps": {
+     "word": "snaps"
+    },
+    "plate": {
+     "word": "plate"
+    },
+    "tucks": {
+     "word": "tucks"
+    },
+    "engine": {
+     "word": "engine"
+    },
+    "away": {
+     "word": "away"
+    },
+    "lever": {
+     "word": "lever"
+    },
+    "gear": {
+     "word": "gear"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": [
+     "the kick gear and its pawl beside the running engine"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "ratchet"
+     },
+     {
+      "at": "clicks",
+      "size": "close",
+      "on": "quadrant"
+     },
+     {
+      "at": "snaps",
+      "size": "medium",
+      "on": "engine"
+     }
+    ],
+    "moments": [
+     {
+      "at": "engine",
+      "what": "the crank's flywheels whirl faster"
+     },
+     {
+      "at": "outruns",
+      "what": "the gearbox gear spins the kick gear faster than the lever moves"
+     },
+     {
+      "at": "gear",
+      "what": "the kick gear spins round under the pawl, faster than the lever"
+     },
+     {
+      "at": "pawl",
+      "what": "the pawl lights"
+     },
+     {
+      "at": "clicks",
+      "what": "it rides over the ratchet teeth, bobbing tooth to tooth"
+     },
+     {
+      "at": "teeth",
+      "what": "the teeth slide past it, never catching"
+     },
+     {
+      "at": "spring",
+      "what": "the return spring lights"
+     },
+     {
+      "at": "snaps",
+      "what": "the lever whips back up"
+     },
+     {
+      "at": "plate",
+      "what": "the trip plate lights as the pawl reaches it"
+     },
+     {
+      "at": "tucks",
+      "what": "the pawl folds back into the shaft"
+     },
+     {
+      "at": "lever",
+      "what": "the lever swings past the boot"
+     },
+     {
+      "at": "away",
+      "what": "the boot lifts clear of the pedal"
+     }
+    ],
+    "things": [
+     "pawl",
+     "kick gear ratchet teeth",
+     "return spring",
+     "kick lever",
+     "trip plate"
+    ],
+    "fig": {},
+    "shows": "The kick gear spins faster than the lever, so the pawl rides over its teeth without catching; the spring returns the lever and the trip plate folds the pawl in.",
+    "ref": "Royal Enfield UCE Classic 500/350 service manual: a spring-loaded pawl in the kick-start shaft drives the kick gear; a trip plate holds the pawl out at rest; drive through the gearbox, the wet multiplate clutch and the duplex primary chain"
+   },
+   "sfx": [
+    {
+     "kind": "pop",
+     "at": "snaps"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "Kick or button: which would you trust on a cold morning?",
+   "events": {
+    "kick": {
+     "word": "Kick"
+    },
+    "button": {
+     "word": "button"
+    },
+    "which": {
+     "word": "which"
+    },
+    "trust": {
+     "word": "trust"
+    },
+    "cold": {
+     "word": "cold"
+    },
+    "morning": {
+     "word": "morning"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": [
+     "back on the dark stage: the engine running, the boot lifting onto the kick lever again"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "pedal"
+     },
+     {
+      "at": "trust",
+      "size": "medium",
+      "on": "engine"
+     },
+     {
+      "at": "morning",
+      "size": "medium",
+      "on": "engine"
+     }
+    ],
+    "moments": [
+     {
+      "at": "kick",
+      "what": "the lever is up and ready"
+     },
+     {
+      "at": "button",
+      "what": "a starter button blinks on the bar above"
+     },
+     {
+      "at": "which",
+      "what": "the boot lifts onto the pedal"
+     },
+     {
+      "at": "trust",
+      "what": "the engine idles, piston bobbing"
+     },
+     {
+      "at": "cold",
+      "what": "frost creeps on the fins"
+     },
+     {
+      "at": "morning",
+      "what": "the camera settles on the hook's opening framing"
+     }
+    ],
+    "things": [
+     "cut-open engine",
+     "kick lever",
+     "rider's boot",
+     "starter button",
+     "the Bullet's fuel tank and frame above the engine"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "lever"
+    }
+   ]
+  }
+ ],
+ "narrator": "am_michael"
+}
