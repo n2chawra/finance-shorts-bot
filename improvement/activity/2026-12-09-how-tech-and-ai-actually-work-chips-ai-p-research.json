@@ -1,0 +1,56 @@
+{
+ "agent": "research",
+ "day": "2026-12-09",
+ "startedAt": "2026-12-08T19:09:24Z",
+ "finishedAt": "2026-12-08T19:20:51Z",
+ "summary": "How Tech Works, Wednesday (pacing and motion): measured our Shorts' shot pace against how many viewers held, added the evidence to the queued one-machine-one-place look test, and added 4 sourced topics (airbag, HMS Queen Elizabeth's anchor chain, Hovertravel hovercraft, Cochran's dishwasher).",
+ "decision": "acted",
+ "why": "Seconds per beat correlates +0.37 with held after the hook across 23 Shorts (8-beat Shorts 0.319 median vs 0.239 for 10-beat); correlation only, so it feeds the weekly loop, not the recipe. Backlog is 0 of 30, so the feed needed topics on the winning values (motion, vehicle), each with a reference that beats its channel's subscribers and copies above our median views.",
+ "findings": [
+  {
+   "title": "Fewer, longer beats hold viewers past the hook",
+   "detail": "8 beats: 0.319 median held after the hook (n=8); 9: 0.266 (n=10); 10: 0.239 (n=5). Stayed to watch doesn't follow. Added to tech-one-machine-one-place.",
+   "link": "channels/how-tech-and-ai-actually-work-chips-ai-p/research/2026-12-09.md"
+  },
+  {
+   "title": "Airbag Short: 207K views on a 100-subscriber channel",
+   "detail": "Copies this month 14-88K. Added with IIHS/NHTSA figures (70,059 lives saved through 2019).",
+   "link": "https://youtube.com/shorts/KwF1WdK9GOo"
+  },
+  {
+   "title": "Ship anchors: 654K on 25.6K, copies 34-55K this month",
+   "detail": "Added as HMS Queen Elizabeth's 13-tonne anchor and 90-tonne chain (Forces News).",
+   "link": "https://youtube.com/shorts/lhLt-vOGStU"
+  },
+  {
+   "title": "NASA crawler-transporter is a dead pile",
+   "detail": "15+ copies in two weeks at 0.03-3.6K views: not added.",
+   "link": "channels/how-tech-and-ai-actually-work-chips-ai-p/research/2026-12-09.md"
+  },
+  {
+   "title": "Claude Code 2.1.339",
+   "detail": "Haiku 5.5 on Bedrock/Vertex/Foundry, Code Mode features; nothing changes our routines.",
+   "link": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md"
+  }
+ ],
+ "changes": [
+  {
+   "title": "4 topics added to the feed",
+   "detail": "2026-12-09-airbag-30ms, 2026-12-09-hms-qe-anchor-chain, 2026-12-09-hovertravel-solent, 2026-12-09-cochran-dishwasher",
+   "branch": "agent/research/2026-12-09/how-tech-and-ai-actually-work-chips-ai-p"
+  },
+  {
+   "title": "Pacing evidence added to tech-one-machine-one-place",
+   "detail": "cycle/backlog.json, look, heldAfterHook",
+   "branch": "agent/research/2026-12-09/how-tech-and-ai-actually-work-chips-ai-p",
+   "experiment": "tech-one-machine-one-place"
+  }
+ ],
+ "nextCheck": "2026-12-10",
+ "links": [
+  {
+   "label": "Report",
+   "url": "channels/how-tech-and-ai-actually-work-chips-ai-p/research/2026-12-09.md"
+  }
+ ]
+}
