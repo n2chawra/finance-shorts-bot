@@ -1,7 +1,7 @@
 {
   "claudeCode": {
-    "latest": "2.1.337",
-    "checked": "2026-12-08",
+    "latest": "2.1.339",
+    "checked": "2026-12-09",
     "notes": [
       "2.1.325: scheduled tasks ask before running a skill that declares allowed-tools or hooks unless Skill(name) is in permissions.allow",
       "2.1.328: auto mode on more cloud platforms; mcp_tool hooks can block on a failed call. Nothing for the pipeline.",
@@ -20,13 +20,14 @@
       "2.1.335: cloud sessions load plugins and mods from a repo's .claude/skills (a hook reaching out with ../ fails there; our 4 skills have no hooks); /claude-api harness-audit; Interrupt hook event. Nothing to change.",
       "2.1.336: Admin Console hooks/status line for enterprise orgs, BASH_DEFAULT_BACKGROUND_TIMEOUT_MS, a subagent retry-watchdog limit, fixes. Nothing for the pipeline.",
       "2.1.337: 'Run in background' for skills in cloud/Remote Control sessions, /plugin install <git address>, mod UI additions, fixes. Nothing for the pipeline.",
-      "2026-12-07: still 2.1.337, no new release. Nothing for the pipeline."
+      "2026-12-07: still 2.1.337, no new release. Nothing for the pipeline.",
+      "2.1.339: Haiku 5.5 on Bedrock/Vertex/Foundry, a prompt before continuing under another account, fixes (scheduled task timing among them). Nothing for the pipeline on the Pro plan."
     ]
   },
   "sources": {
     "cia-world-factbook": "retired (live pages show a sunset notice), seen 2026-11-19",
     "worldbank-api": "api.worldbank.org/v2 JSON works from routines (data.worldbank.org pages return 403 to fetch), seen 2026-11-20",
-    "britannica": "403 to fetch from routines; use Wikipedia or official pages, seen 2026-11-20",
+    "britannica": "403 to fetch from routines; use Wikipedia or official pages, seen 2026-11-20; curl gets a Cloudflare challenge and WebFetch a 403: use Guinness, RMG, USGS or UN pages instead (2026-12-09)",
     "youtube-pages": "youtube.com/shorts pages return only navigation to fetch; identify a reference from the niche scan title, seen 2026-11-21",
     "mpa-singapore": "mpa.gov.sg media releases carry the yearly port figures (2025: 44.66M TEU), seen 2026-11-23",
     "nature-com": "article pages redirect to a sign-in to fetch; cite the study through a reputable outlet that names it, seen 2026-11-24",
@@ -51,11 +52,16 @@
     "youtube-watch-bot-wall-2026-12-07": "YouTube watch and shorts pages answer 'Sign in to confirm you're not a bot' to curl; search result pages still read. Seen 2026-12-07",
     "gsi-curl-blocked": "gsi.go.jp refuses curl; WebFetch saves the PDF and pdftotext reads it. Seen 2026-12-07",
     "monaco-britannica-blocked": "gouv.mc timed out and britannica.com answered 403 to WebFetch; the Indonesia/Monaco same-flag topic waits for sourced figures. Seen 2026-12-07",
-    "wikimedia-pageviews": "Wikimedia pageviews API returned no JSON again (2026-12-07); topics carry fame without fame_views",
+    "wikimedia-pageviews": "Wikimedia pageviews API returned no JSON again (2026-12-07); topics carry fame without fame_views; 1 of 4 answered (Brazil 287,738/month); the rest returned non-JSON even 6 s apart (2026-12-09)",
     "un-dyb-2025": {
       "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
       "seen": "2026-12-08",
       "note": "UN Demographic Yearbook 2025: areas and populations by country (table 3) and continent (table 1); pdftotext -layout reads it, but footnote numbers are glued to some figures. The CIA World Factbook sunset on 4 Feb 2026, so use this instead."
+    },
+    "un-dyb-2025-table3": {
+      "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+      "checked": "2026-12-09",
+      "note": "Surface areas used to re-source 27 feed facts that still cited the retired CIA Factbook; footnote numbers are glued to some figures (Argentina 2 796 42770, Indonesia 1 892 41098, Singapore 736125): read the 3-digit groups"
     }
   },
   "references": [
@@ -101,7 +107,12 @@
     "https://youtube.com/shorts/6mT1eboas2U",
     "https://youtube.com/shorts/IYX11jBiO2g",
     "https://youtube.com/shorts/Pu3pAIRYJ74",
-    "https://youtube.com/shorts/Lbeo9D_wSc8"
+    "https://youtube.com/shorts/Lbeo9D_wSc8",
+    "https://youtube.com/shorts/y2SJXEBVBBo",
+    "https://youtube.com/shorts/W5mzuskOy8U",
+    "https://youtube.com/shorts/VDwibVnEVxY",
+    "https://youtube.com/shorts/QtJ66ixpjck",
+    "https://youtube.com/shorts/tFhUMBMxWbU"
   ],
   "teardowns": {
     "2026-11-22": [
