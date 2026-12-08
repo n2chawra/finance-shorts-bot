@@ -1,18 +1,199 @@
 {
-  "note": "The geography channel's formats, tiers from research/families.json (17 Nov 2026). demand: the niche hits each rests on.",
+  "note": "The geography channel's formats (owner-approved category plan, 2026-12-08). Tiers and examples from the re-labelled scan (research/families.json, research/categories-2026-12-08.md); mix = target Shorts per 14, group caps over the last 14: war <= 3, trial <= 1; length [min, max] s overrides the channel's length for a Short in that format. demand: the niche hits each rests on.",
   "seen": [],
   "formats": [
+    {
+      "id": "map_experiment",
+      "format": "short",
+      "markets": [
+        "global"
+      ],
+      "name": "Map experiments: can countries ___? (a physical rule applied to every country, simulated in code)",
+      "tier": "core",
+      "mix": 3,
+      "length": [
+        30,
+        45
+      ],
+      "emotion": "a contest: which country survives the rule, and does mine?",
+      "hook": "The rule and the first failures at once, every country on screen: 'Every country rolls down the same hill. Most stop in a second.'",
+      "beats": "the rule shown on one famous country (the test run) -> every country on the start line -> the big famous ones fail first -> an underdog lasts longer than anyone expects -> the last few, one by one, the US placed for the viewer -> the winner and the computed figure that made it win (its roundness, its balance point, its width) -> loop to the start line",
+      "rules": "One physical rule per Short, applied to every country (or every one in a region), simulated in code from Natural Earth shapes: roll down a hill (roundness), balance on a pin at the centroid (or the capital), float or sink by area, fit through a gap (width), an earthquake shake. Every result, rank and figure is computed, never typed; the topic's angle names the rule. Show the whole field, not a top 5, and the computed winner. Name the rule in the first line; no history lecture.",
+      "examples": [
+        {
+          "title": "Can Countries Roll Down a Hill #geography #animation",
+          "views": 2774711,
+          "url": "https://youtube.com/shorts/23XjUKrto-U"
+        },
+        {
+          "title": "Are Country Capitals Perfectly Balanced #geography #animation",
+          "views": 555809,
+          "url": "https://youtube.com/shorts/hTzs5vGDa18"
+        },
+        {
+          "title": "Can Countries Survive an Earthquake #geography #animation",
+          "views": 381009,
+          "url": "https://youtube.com/shorts/GypBY_v4iZ0"
+        },
+        {
+          "title": "Can Countries Skip Across a Lake #geography #animation",
+          "views": 96726,
+          "url": "https://youtube.com/shorts/M0ag03Q0yC8"
+        }
+      ]
+    },
+    {
+      "id": "your_country",
+      "format": "short",
+      "markets": [
+        "global"
+      ],
+      "name": "Every country on one map: find yours",
+      "tier": "core",
+      "mix": 2,
+      "length": [
+        30,
+        50
+      ],
+      "emotion": "find yours: where does my country land?",
+      "hook": "'Find your country' with the measure, the world map already filling in: 'Find your country: this is the year it was strongest.'",
+      "beats": "the measure in one line -> the whole world map fills in, colour by colour -> the US and the biggest audiences named early -> the surprise country nobody expects -> the extremes, top and bottom, with their figures -> 'find yours' ending that loops to the full map",
+      "rules": "Every country (or every one in the named region) on one map, coloured by one measure from one sourced dataset (World Bank, UN, CIA World Factbook, a Wikipedia list page, a national statistics office), with source and year on screen; values only from the topic's facts or computed. Name the US within the first 10 seconds (most viewers are American). One measure per Short.",
+      "examples": [
+        {
+          "title": "🌍 Every Country’s Longest and Shortest Ruling Leader 👑 #europe #geographythroughmaps",
+          "views": 387694,
+          "url": "https://youtube.com/shorts/jSAB71-x2Bc"
+        },
+        {
+          "title": "What Year Was Your Country the Strongest? 💪#europe #geographythroughmaps",
+          "views": 224126,
+          "url": "https://youtube.com/shorts/QYOvl3gOlzA"
+        },
+        {
+          "title": "Find your country: did it grow ⬆️ or shrink ⬇️?",
+          "views": 1486943,
+          "url": "https://youtube.com/shorts/LnV6iaGPv8Y"
+        },
+        {
+          "title": "The World at Night Tells the Truth 🌍 What Night Lights Reveal About Countries",
+          "views": 1234958,
+          "url": "https://youtube.com/shorts/c8xJS1xuu9U"
+        }
+      ]
+    },
+    {
+      "id": "shape_play",
+      "format": "short",
+      "markets": [
+        "global"
+      ],
+      "name": "Shape play: what a country's outline looks like or does",
+      "tier": "core",
+      "mix": 2,
+      "length": [
+        15,
+        30
+      ],
+      "emotion": "delight: once you see it you can't unsee it",
+      "hook": "The odd picture first, built from real outlines: 'Every part of this chicken is a real country.'",
+      "beats": "the finished picture (or the outline) in the first frame -> each part named as its country, fast -> the hardest one to guess -> zoom out to the world map, each piece flying home -> loop to the picture",
+      "rules": "Outlines are real Natural Earth shapes, only moved, rotated and scaled, never redrawn; any score (how round, how square, how much it looks like X) is computed in code. Fast: 15-30 s, one picture or one score, no history lecture.",
+      "examples": [
+        {
+          "title": "Every part of this chicken is a real country 🐔",
+          "views": 6698018,
+          "url": "https://youtube.com/shorts/3ZUCGEAptFI"
+        },
+        {
+          "title": "Which Country Is Almost a PERFECT Circle? 🔵",
+          "views": 396415,
+          "url": "https://youtube.com/shorts/Ab5CgfvwTmM"
+        },
+        {
+          "title": "Every part of this man is a real country 🌍",
+          "views": 2683443,
+          "url": "https://youtube.com/shorts/ujkPy0yfOgU"
+        },
+        {
+          "title": "This Country Is a 93.4% Perfect Circle 🤯 #shorts #geogrphy #map #facts",
+          "views": 139565,
+          "url": "https://youtube.com/shorts/RcWXcvZ_xyY"
+        }
+      ]
+    },
+    {
+      "id": "why_shaped",
+      "format": "short",
+      "markets": [
+        "global"
+      ],
+      "name": "Why a place is shaped or placed like that (famous, odd places only)",
+      "tier": "core",
+      "mix": 1,
+      "length": [
+        45,
+        65
+      ],
+      "emotion": "the satisfaction of an odd map finally making sense",
+      "hook": "Name a place viewers have seen and wondered about, and ask why, the odd shape on screen: 'Why is Chile so long and thin?'",
+      "beats": "the famous odd place and the question -> its shape laid on a map the viewer knows (the US for scale) -> the first cause (a river, a mountain range, a coast) on the map -> the second cause (a treaty, a war, a purchase) -> the payoff: the one fact that explains it -> loop",
+      "rules": "Famous, odd places only: a shape, border or spot a broad audience has seen and wondered about (Chile, Bir Tawil, the Darien Gap, the Kentucky Bend, Point Roberts, Lesotho, the Caprivi Strip, straight US borders). Not a small regional curiosity, not a resource or money story.",
+      "examples": [
+        {
+          "title": "Why Chile Is So Long & Narrow",
+          "views": 10605551,
+          "url": "https://youtube.com/shorts/7iZflr3qD-4"
+        },
+        {
+          "title": "The Only TRIPLE Landlocked State in the World! #geography #maps #usa",
+          "views": 2450502,
+          "url": "https://youtube.com/shorts/CbOsnWF5JDw"
+        },
+        {
+          "title": "This tiny triangle belonged to nobody for over 100 years",
+          "views": 554132,
+          "url": "https://youtube.com/shorts/avLWBkiDNGg"
+        },
+        {
+          "title": "This Island Looks Like a Glitch on the Map 🤯 #Short",
+          "views": 382248,
+          "url": "https://youtube.com/shorts/6A4Lb1z-yYs"
+        },
+        {
+          "title": "Why Are US State Borders So Straight? 🗺️ #shorts #usa #america",
+          "views": 276759,
+          "url": "https://youtube.com/shorts/z17rQi70wP0"
+        },
+        {
+          "title": "Why Nobody Can Cross Darien Gap 🤔 What's Wrong here? 🤯",
+          "views": 9700000,
+          "url": "https://youtube.com/shorts/tT-BzWbyqkw"
+        },
+        {
+          "title": "Point Nemo. The Middle of Nowhere or the Farthest Place from Land 🌍",
+          "views": 10000000,
+          "url": "https://youtube.com/shorts/j8v96JZc6G8"
+        }
+      ]
+    },
     {
       "id": "what_if_world",
       "format": "short",
       "markets": [
         "global"
       ],
-      "name": "What if: a world that changed",
+      "name": "What if: a world that changed (one rule changes the whole world)",
       "tier": "core",
+      "mix": 1,
+      "length": [
+        45,
+        65
+      ],
       "emotion": "wonder and play: imagine it with me",
-      "hook": "The what-if question is the first line, over the map it changes: 'What if the entire world became one country?'",
-      "beats": "the question -> what changes first (a figure the viewer knows) -> a countdown or a race of consequences, one place each -> the twist nobody expects -> the payoff that answers the title -> a last line that loops to the first frame",
+      "hook": "The world-scale what-if is the first line, over the whole map it changes: 'What if the entire world became one country?'",
+      "beats": "the question -> the whole world map changes at once -> what changes first (a figure the viewer knows) -> a race of consequences, one place each, the US among them -> the twist nobody expects -> the payoff that answers the title -> a last line that loops to the first frame",
+      "rules": "World-scale rules only: one rule changes every country at once (one country for all, borders by language, every country the same population, sea level, Pangea). Never one strait, canal or chokepoint closing, never one country's policy, never a war.",
       "examples": [
         {
           "title": "What If Pangea Came Back? 🌍",
@@ -20,19 +201,9 @@
           "url": "https://youtube.com/shorts/ovyoQMhGsYU"
         },
         {
-          "title": "What If Mediterranean Sea Becomes Lake??",
-          "views": 6900000,
-          "url": "https://youtube.com/shorts/yOcOkexajMk"
-        },
-        {
           "title": "What If the Entire World Became One Country",
           "views": 2951628,
           "url": "https://youtube.com/watch?v=R1zt38xJ_V0"
-        },
-        {
-          "title": "Can Countries Roll Down a Hill",
-          "views": 2774711,
-          "url": "https://youtube.com/watch?v=23XjUKrto-U"
         },
         {
           "title": "What If Borders Were Drawn by Language",
@@ -48,55 +219,373 @@
           "title": "What If Each Country's Maritime Territory Became Land",
           "views": 199000,
           "url": "https://youtube.com/shorts/hH5g7P5Djso"
+        },
+        {
+          "title": "What If Every Country Closed Its Borders Forever",
+          "views": 161369,
+          "url": "https://youtube.com/shorts/Qwr3Sh00ULg"
+        },
+        {
+          "title": "What If Every Country Had the Same Population",
+          "views": 160024,
+          "url": "https://youtube.com/shorts/56NEMo32Lc4"
         }
       ]
     },
     {
-      "id": "why_shaped",
+      "id": "every_continent",
       "format": "short",
       "markets": [
         "global"
       ],
-      "name": "Why a place is shaped or placed like that",
-      "tier": "core",
-      "emotion": "the satisfaction of an odd map finally making sense",
-      "hook": "Name the place and ask why in the first line, the odd shape on screen: 'Why does Gambia sit inside Senegal?'",
-      "beats": "the place and the question -> its shape put on a map the viewer knows, for scale -> the first cause (a river, mountains, a coast) shown on the map -> the second cause (a treaty, a war, a trade) -> the payoff: the one fact that explains it -> loop",
+      "name": "The biggest/most ___ of every continent (superlatives on a map)",
+      "tier": "test",
+      "mix": 1,
+      "length": [
+        25,
+        40
+      ],
+      "emotion": "guess before the reveal, seven times",
+      "hook": "The measure and the first answer at once: 'The largest country on every continent. Asia's is obvious. Europe's isn't.'",
+      "beats": "the measure -> continent by continent, a beat to guess before each reveal -> the one continent with a surprise winner -> all seven winners on the world map together -> loop",
+      "rules": "Each winner from a sourced list (the topic's facts) or computed from Natural Earth (area, length, coastline); continents in a stated order, Antarctica only when it has an answer; say what counts when a country spans two continents (Russia, Turkey, Egypt). Replaces ranking_map.",
       "examples": [
         {
-          "title": "Why Chile Is So Long & Narrow",
-          "views": 10605551,
-          "url": "https://youtube.com/watch?v=7iZflr3qD-4"
+          "title": "Largest Country in Every Continent 🌍🤯",
+          "views": 88296,
+          "url": "https://youtube.com/shorts/iuubWu5oW_0"
         },
         {
-          "title": "How America Bought Louisiana",
-          "views": 18713576,
-          "url": "https://youtube.com/watch?v=BmNSUb8HxCA"
+          "title": "Strongest Country in Every Continent 🌍🔥",
+          "views": 67611,
+          "url": "https://youtube.com/shorts/8ShRagJH30E"
         },
         {
-          "title": "Who Owns Antarctica? ❄️ Nobody's Land 🗺️",
-          "views": 16000000,
-          "url": "https://youtube.com/shorts/KXvobbCxeRQ"
+          "title": "The OLDEST Country on Every Continent! #geography #maps #countries",
+          "views": 514160,
+          "url": "https://youtube.com/shorts/N52zpLPrijk"
         },
         {
-          "title": "Point Nemo. The Middle of Nowhere or the Farthest Place from Land 🌍",
-          "views": 10000000,
-          "url": "https://youtube.com/shorts/j8v96JZc6G8"
+          "title": "The NEWEST Country of Every Continent! #geography #maps #country",
+          "views": 311973,
+          "url": "https://youtube.com/shorts/4G724uC_XQM"
+        }
+      ]
+    },
+    {
+      "id": "maps_through_time",
+      "format": "short",
+      "markets": [
+        "global"
+      ],
+      "name": "How a map changed over time (year slider)",
+      "tier": "test",
+      "mix": 1,
+      "length": [
+        30,
+        50
+      ],
+      "emotion": "watching the map you know being built",
+      "hook": "The map at its strangest year first: 'In 1803 the United States ended at the Mississippi.'",
+      "beats": "the map today -> slide back to the start year -> the year slider runs, one change per spoken year -> the biggest jump -> today again, the difference named -> loop",
+      "rules": "Every border and year from a dated source (Britannica, Wikipedia's territorial-evolution pages, an official history); the year on screen at every change. No partition violence, religious maps or death tolls.",
+      "examples": [
+        {
+          "title": "How India’s Map Changed Over Time 🇮🇳 | History of India",
+          "views": 177269,
+          "url": "https://youtube.com/shorts/Lv0AvvIfXCI"
         },
         {
-          "title": "Why Nobody Can Cross Darien Gap 🤔 What's Wrong here? 🤯",
-          "views": 9700000,
-          "url": "https://youtube.com/shorts/tT-BzWbyqkw"
+          "title": "🌍 How Much Did the Economy Change in Each European Region Since 1926? 📈",
+          "views": 185066,
+          "url": "https://youtube.com/shorts/PfrSBK2X84c"
         },
         {
-          "title": "How Spain Became One Country Castile + Aragon = ?",
-          "views": 138913,
-          "url": "https://youtube.com/shorts/AChdfTeQvJY"
+          "title": "When Did Every Country Become a Country? 🌍 (Year by Year)",
+          "views": 126550,
+          "url": "https://youtube.com/shorts/w2HK26cXRmM"
         },
         {
-          "title": "Egypt’s Plan for a Qattara Canal",
-          "views": 7100000,
-          "url": "https://youtube.com/shorts/wK-4c7mJs8E"
+          "title": "Countries That Used to Be ONE Country!",
+          "views": 65109,
+          "url": "https://youtube.com/shorts/Q0Y5tHQgil0"
+        }
+      ]
+    },
+    {
+      "id": "war_alt_history",
+      "format": "short",
+      "markets": [
+        "global"
+      ],
+      "name": "Alternate history: if a war or empire had gone the other way (thought experiment)",
+      "tier": "test",
+      "mix": 1,
+      "group": "war",
+      "length": [
+        40,
+        60
+      ],
+      "emotion": "the thrill of a map that almost was",
+      "hook": "'A thought experiment:' then the question over the map it would redraw: 'What if the Spanish Armada had won?'",
+      "beats": "the real event in one sourced line -> the one thing that goes the other way -> the map redraws, step by step -> the place the viewer knows that would change most (the US first) -> what really happened, the real map back -> loop",
+      "rules": "War and sensitive rules (owner, 2026-12-08): map-only, told as geography. Never a war happening now as news or prediction, never death tolls, nuclear doom, religious or ethnic conflict maps, a prediction of who wins a real war, a side taken, or weapons hitting people. Alternate history and map-decides say it is a thought experiment on screen and in the first lines. A disputed area is drawn with each side's claim, each labelled 'claimed by X' and sourced; the plan sets topic.conflict: true (and topic.claims [{party, claim, source}] for war_contested). Military figures (troops, ships, bases) only as sourced facts (SIPRI, IISS Military Balance, an official source). The fact reviewer checks neutrality: every side's claim, no loaded words, no winner. Alternate history is about past wars and empires that ended long ago, never a live one.",
+      "examples": [
+        {
+          "title": "What if Germany had won World War One",
+          "views": 837950,
+          "url": "https://youtube.com/shorts/htWNb7XmPkk"
+        },
+        {
+          "title": "What If Russia Disappeared Tonight? 🤯 #shorts #map #russia #whatif",
+          "views": 733351,
+          "url": "https://youtube.com/shorts/Ts-wDZNWxkc"
+        },
+        {
+          "title": "What if the Soviet Union came back tomorrow",
+          "views": 172555,
+          "url": "https://youtube.com/shorts/GiVF88RRG1o"
+        },
+        {
+          "title": "What If the Roman Empire Never Fell",
+          "views": 61630,
+          "url": "https://youtube.com/shorts/Z4SW5kMRPuE"
+        }
+      ]
+    },
+    {
+      "id": "war_contested",
+      "format": "short",
+      "markets": [
+        "global"
+      ],
+      "name": "Why this place is fought over (each side's claim drawn and labelled as a claim)",
+      "tier": "test",
+      "mix": 1,
+      "group": "war",
+      "length": [
+        40,
+        60
+      ],
+      "emotion": "the tension of one small place several countries want",
+      "hook": "The place and how many claim it, the claims drawn over it: 'Six governments claim parts of this sea.'",
+      "beats": "the place on a map the viewer knows -> why it matters (a route, a resource, a position) -> the first claim drawn and labelled 'claimed by X' -> the second claim (and more), each labelled -> what exists on the ground today (who administers what, sourced) -> loop",
+      "rules": "War and sensitive rules (owner, 2026-12-08): map-only, told as geography. Never a war happening now as news or prediction, never death tolls, nuclear doom, religious or ethnic conflict maps, a prediction of who wins a real war, a side taken, or weapons hitting people. Alternate history and map-decides say it is a thought experiment on screen and in the first lines. A disputed area is drawn with each side's claim, each labelled 'claimed by X' and sourced; the plan sets topic.conflict: true (and topic.claims [{party, claim, source}] for war_contested). Military figures (troops, ships, bases) only as sourced facts (SIPRI, IISS Military Balance, an official source). The fact reviewer checks neutrality: every side's claim, no loaded words, no winner. Each claim from its party's own statement or a neutral reference (UN, Britannica, CIA World Factbook); no side's claim is called right.",
+      "examples": [
+        {
+          "title": "Why Is the South China Sea So Controversial?🤯",
+          "views": 289989,
+          "url": "https://youtube.com/shorts/a3hmwozMyog"
+        },
+        {
+          "title": "Why Is Gibraltar British 🇬🇧🇪🇸 The Rock Spain Wants Back 🤯",
+          "views": 6697245,
+          "url": "https://youtube.com/shorts/oGrW_SVy-UI"
+        },
+        {
+          "title": "Why do only 12 countries recognize Taiwan?",
+          "views": 359365,
+          "url": "https://youtube.com/shorts/zXhRjPQN23Q"
+        },
+        {
+          "title": "Three countries claim the exact same slice of Antarctica",
+          "views": 102613,
+          "url": "https://youtube.com/shorts/1Lu7H8T1lmQ"
+        }
+      ]
+    },
+    {
+      "id": "war_map_decides",
+      "format": "short",
+      "markets": [
+        "global"
+      ],
+      "name": "If two powers that never fought did: the map decides (terrain, seas, distance; never who wins)",
+      "tier": "test",
+      "mix": 0.5,
+      "group": "war",
+      "length": [
+        40,
+        60
+      ],
+      "emotion": "a thought experiment where the map is the hero",
+      "hook": "'A thought experiment: if X and Y ever fought, the map decides first.' over the distance between them",
+      "beats": "the two powers and the distance between them -> the first barrier (an ocean, mountains, a desert) -> the second (supply lines, a chokepoint, winter) -> what the map favours and why, never who wins -> loop",
+      "rules": "War and sensitive rules (owner, 2026-12-08): map-only, told as geography. Never a war happening now as news or prediction, never death tolls, nuclear doom, religious or ethnic conflict maps, a prediction of who wins a real war, a side taken, or weapons hitting people. Alternate history and map-decides say it is a thought experiment on screen and in the first lines. A disputed area is drawn with each side's claim, each labelled 'claimed by X' and sourced; the plan sets topic.conflict: true (and topic.claims [{party, claim, source}] for war_contested). Military figures (troops, ships, bases) only as sourced facts (SIPRI, IISS Military Balance, an official source). The fact reviewer checks neutrality: every side's claim, no loaded words, no winner. Only powers that have never fought each other and are not at war now; the ending says what the terrain favours, never a winner.",
+      "examples": [
+        {
+          "title": "Kya hoga Agar India, china ka war ho jaye? 😱 #shorts",
+          "views": 361735,
+          "url": "https://youtube.com/shorts/pMM1HDHw5vg"
+        },
+        {
+          "title": "What If North Korea Went to War With the United States?",
+          "views": 619622,
+          "url": "https://youtube.com/shorts/QFN0hxZPL9s"
+        },
+        {
+          "title": "Why Is Russia So Difficult to Invade",
+          "views": 94501,
+          "url": "https://youtube.com/shorts/KA6DV7yrJc4"
+        },
+        {
+          "title": "Why Is Switzerland So Difficult to Invade",
+          "views": 80390,
+          "url": "https://youtube.com/shorts/4-HYdtg3lHk"
+        }
+      ]
+    },
+    {
+      "id": "war_empires",
+      "format": "short",
+      "markets": [
+        "global"
+      ],
+      "name": "Empires and conquest on a map (how one grew, why nobody took all of Europe)",
+      "tier": "test",
+      "mix": 0.5,
+      "group": "war",
+      "length": [
+        40,
+        60
+      ],
+      "emotion": "the scale of an empire on the map you know",
+      "hook": "The empire's peak laid over today's map in the first frame: 'At its peak the Mongol Empire was bigger than the whole of North America.'",
+      "beats": "the empire's start, one spot -> growth on the map with years -> the peak: its area computed against a modern country the viewer knows -> the barrier it never crossed (a sea, a desert, a mountain range) -> loop",
+      "rules": "War and sensitive rules (owner, 2026-12-08): map-only, told as geography. Never a war happening now as news or prediction, never death tolls, nuclear doom, religious or ethnic conflict maps, a prediction of who wins a real war, a side taken, or weapons hitting people. Alternate history and map-decides say it is a thought experiment on screen and in the first lines. A disputed area is drawn with each side's claim, each labelled 'claimed by X' and sourced; the plan sets topic.conflict: true (and topic.claims [{party, claim, source}] for war_contested). Military figures (troops, ships, bases) only as sourced facts (SIPRI, IISS Military Balance, an official source). The fact reviewer checks neutrality: every side's claim, no loaded words, no winner. Empires that ended long ago; areas and years sourced, comparisons computed.",
+      "examples": [
+        {
+          "title": "Why Has Nobody Ever Conquered All of Europe",
+          "views": 566875,
+          "url": "https://youtube.com/shorts/zm5F0TACqIU"
+        },
+        {
+          "title": "How Russia got So Big ?🗺️⚔️💪",
+          "views": 2840261,
+          "url": "https://youtube.com/shorts/TjFt2IyudxU"
+        },
+        {
+          "title": "The Largest Land EMPIRE in History Mapped! #geography #maps #mongols",
+          "views": 1117320,
+          "url": "https://youtube.com/shorts/sNHiK-ONC7c"
+        }
+      ]
+    },
+    {
+      "id": "name_mystery",
+      "format": "short",
+      "markets": [
+        "global"
+      ],
+      "name": "Why is it called that? (Red Sea, Greenland vs Iceland, same-name countries)",
+      "tier": "trial",
+      "mix": 0,
+      "group": "trial",
+      "length": [
+        25,
+        40
+      ],
+      "emotion": "a small 'wait, really?' about a name everyone knows",
+      "hook": "The name and its contradiction on screen: 'The Red Sea isn't red.'",
+      "beats": "the name -> the contradiction shown on the map -> the real origin (sourced) -> a second surprise about the same name -> loop",
+      "rules": "Every origin from an etymology source (Britannica, an official or academic page); when the origin is disputed, say the leading explanations as such.",
+      "examples": [
+        {
+          "title": "Why Is the Red Sea Called RED?! (It's Not Red) 😳 #shorts #geography",
+          "views": 448658,
+          "url": "https://youtube.com/shorts/ceoy7KOLqIw"
+        },
+        {
+          "title": "Why Is Greenland Icy and Iceland is Green?❄️ Opposite Name🤯",
+          "views": 245695,
+          "url": "https://youtube.com/shorts/1bs1gKK-nYE"
+        },
+        {
+          "title": "Countries That Changed Their Names (One Went Right Back!)",
+          "views": 114773,
+          "url": "https://youtube.com/shorts/3mcL049nS-g"
+        },
+        {
+          "title": "These Places Exist TWICE — In Two Different Countries",
+          "views": 76248,
+          "url": "https://youtube.com/shorts/cQzt_OnI_bI"
+        }
+      ]
+    },
+    {
+      "id": "scale_journey",
+      "format": "short",
+      "markets": [
+        "global"
+      ],
+      "name": "Can you walk/drive/sail from A to B? (a journey at true scale)",
+      "tier": "trial",
+      "mix": 0,
+      "group": "trial",
+      "length": [
+        40,
+        60
+      ],
+      "emotion": "the size of the world felt in footsteps",
+      "hook": "The journey as a question over both ends: 'Can you walk from Spain to Argentina?'",
+      "beats": "the start and the end -> the route drawn at true scale -> the first obstacle (a sea, a gap, a border) -> the distance and the days computed -> the impossible part and the way round -> payoff, loop",
+      "rules": "Distances and times computed in code from the route (great-circle or road length from a source); walking pace and speeds stated as assumptions.",
+      "examples": [
+        {
+          "title": "¿Se puede ir de España a Argentina andando? (30.000 km a pie) 🌍",
+          "views": 670037,
+          "url": "https://youtube.com/shorts/DABYjZOxB00"
+        },
+        {
+          "title": "A man has been walking home for 28 years 🚶",
+          "views": 1436213,
+          "url": "https://youtube.com/shorts/fPR7ry1smn0"
+        },
+        {
+          "title": "This world map is 90 metres long 🌍",
+          "views": 699898,
+          "url": "https://youtube.com/shorts/Pkv1Bzf_gVc"
+        },
+        {
+          "title": "¿Se puede ir de España a Nueva Zelanda andando? (25.000 km a pie) 🌏",
+          "views": 35685,
+          "url": "https://youtube.com/shorts/o3XPfnE-Kqs"
+        }
+      ]
+    },
+    {
+      "id": "flag_lookalikes",
+      "format": "short",
+      "markets": [
+        "global"
+      ],
+      "name": "Flags: lookalikes, hidden meanings, flags that changed",
+      "tier": "trial",
+      "mix": 0,
+      "group": "trial",
+      "length": [
+        20,
+        30
+      ],
+      "emotion": "spot the difference",
+      "hook": "Two near-identical flags side by side in the first frame: 'These are two different countries.'",
+      "beats": "the two flags -> the one difference highlighted -> where each country is on the map (far apart) -> why they look alike (sourced) -> the next pair, faster -> loop",
+      "rules": "Flags drawn in code from their official specifications (colours and proportions); meanings from the country's official source or Britannica.",
+      "examples": [
+        {
+          "title": "Countries With Almost IDENTICAL Flags 🤯",
+          "views": 387155,
+          "url": "https://youtube.com/shorts/TL_Vl6YfBC0"
+        },
+        {
+          "title": "Every Country's Flag Hiding in Plain Sight #geography #maps #shorts",
+          "views": 875059,
+          "url": "https://youtube.com/shorts/vCz9Z6DkOKo"
+        },
+        {
+          "title": "Most Similar Flag To Your Country Flag🏳️🚩",
+          "views": 127211,
+          "url": "https://youtube.com/shorts/xeZpyaBkVO0"
         }
       ]
     },
@@ -117,7 +606,9 @@
           "views": 387694,
           "url": ""
         }
-      ]
+      ],
+      "retired": true,
+      "retiredWhy": "Retired 2026-12-08: replaced by every_continent (superlatives per continent, 6.6x median in the 2026-12-08 re-label) and your_country (every country on one map)."
     },
     {
       "id": "place_resources",
@@ -137,7 +628,9 @@
           "views": 0,
           "url": ""
         }
-      ]
+      ],
+      "retired": true,
+      "retiredWhy": "Retired 2026-12-08: money and control stories scored worst in the scan ('rich, poor and resources' 0.33x on 43 Shorts) and the format never had a 100K reference."
     }
   ]
 }

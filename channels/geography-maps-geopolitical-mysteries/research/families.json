@@ -1,61 +1,314 @@
 {
- "note": "Topic families from Claude's labels, ranked by the scan's numbers (workers/niche-research.ts). Tiers: core ≥1.5× or ≥20% hits, avoid <0.7×, unknown under 5 scored videos. gap: core and posted by ≤3 channels in 30 days.",
- "rankedAt": "2026-11-17T14:03:12.880Z",
- "labelled": 1941,
- "of": 3600,
+ "note": "Short families re-labelled 2026-12-08 into the channel's format ids (title rules in Python, checked by eye; off-niche Shorts dropped: Roblox, cricket/IPL, celebrities, animals, space sounds, UPSC lectures, music, religion). Ranked by workers/lib/research.ts familyTrends on the 2026-11-17 scan: medianOutlier and hitRate (share at >=5x the channel median) with small channels counted twice; tiers core >=1.5x or >=20% hits, avoid <0.7x, unknown under 5 scored videos; gap = core and posted by <=3 channels in 30 days. Long families are the 2026-11-17 labels, unchanged. Report: research/categories-2026-12-08.md.",
+ "rankedAt": "2026-12-08T12:00:00.000Z",
+ "labelled": 2015,
+ "of": 3049,
+ "dropped": 1034,
  "families": [
   {
-   "family": "what if: a world that changed",
+   "family": "map_experiment",
    "kind": "short",
-   "n": 136,
-   "medianOutlier": 1.79,
-   "hitRate": 0.2,
-   "medianViews": 32763,
+   "n": 10,
+   "medianOutlier": 28.2,
+   "hitRate": 0.8,
+   "medianViews": 292523,
    "tier": "core",
    "examples": [
-    "pMM1HDHw5vg",
     "23XjUKrto-U",
-    "AH_4pHwyfqI"
+    "AH_4pHwyfqI",
+    "hTzs5vGDa18"
    ],
-   "recent30": 70,
-   "crowding30": 11,
-   "direction": 24.02,
-   "gap": false
+   "recent30": 10,
+   "crowding30": 1,
+   "direction": null,
+   "gap": true
   },
   {
-   "family": "why a place is shaped or placed like that",
+   "family": "every_continent",
    "kind": "short",
-   "n": 219,
-   "medianOutlier": 1.47,
-   "hitRate": 0.2,
-   "medianViews": 8782,
+   "n": 10,
+   "medianOutlier": 6.58,
+   "hitRate": 0.67,
+   "medianViews": 88296,
    "tier": "core",
    "examples": [
-    "7iZflr3qD-4",
-    "hTzs5vGDa18",
-    "Ab5CgfvwTmM"
+    "iuubWu5oW_0",
+    "8ShRagJH30E",
+    "PTZ4xDB0lTE"
    ],
-   "recent30": 79,
-   "crowding30": 23,
-   "direction": 26.41,
+   "recent30": 6,
+   "crowding30": 4,
+   "direction": null,
    "gap": false
   },
   {
-   "family": "rankings and comparisons",
+   "family": "shape_play",
    "kind": "short",
-   "n": 157,
-   "medianOutlier": 1.27,
-   "hitRate": 0.17,
-   "medianViews": 10268,
-   "tier": "low",
+   "n": 48,
+   "medianOutlier": 4.3,
+   "hitRate": 0.43,
+   "medianViews": 72722,
+   "tier": "core",
+   "examples": [
+    "Ab5CgfvwTmM",
+    "P4iuDKYxPQY",
+    "3ZUCGEAptFI"
+   ],
+   "recent30": 20,
+   "crowding30": 13,
+   "direction": 191.65,
+   "gap": false
+  },
+  {
+   "family": "war_alt_history",
+   "kind": "short",
+   "n": 7,
+   "medianOutlier": 3.11,
+   "hitRate": 0.36,
+   "medianViews": 429564,
+   "tier": "core",
+   "examples": [
+    "Ts-wDZNWxkc",
+    "htWNb7XmPkk",
+    "GiVF88RRG1o"
+   ],
+   "recent30": 4,
+   "crowding30": 2,
+   "direction": 9.65,
+   "gap": true
+  },
+  {
+   "family": "war_contested",
+   "kind": "short",
+   "n": 43,
+   "medianOutlier": 2.51,
+   "hitRate": 0.3,
+   "medianViews": 97752,
+   "tier": "core",
+   "examples": [
+    "ZVziBnAQd1Q",
+    "a3hmwozMyog",
+    "rpKCV7DilvE"
+   ],
+   "recent30": 14,
+   "crowding30": 8,
+   "direction": 3.92,
+   "gap": false
+  },
+  {
+   "family": "flag_lookalikes",
+   "kind": "short",
+   "n": 25,
+   "medianOutlier": 2.28,
+   "hitRate": 0.34,
+   "medianViews": 51617,
+   "tier": "core",
+   "examples": [
+    "TL_Vl6YfBC0",
+    "d2stGYSD-As",
+    "xeZpyaBkVO0"
+   ],
+   "recent30": 11,
+   "crowding30": 3,
+   "direction": 19.19,
+   "gap": true
+  },
+  {
+   "family": "scale_journey",
+   "kind": "short",
+   "n": 44,
+   "medianOutlier": 2.22,
+   "hitRate": 0.34,
+   "medianViews": 12122,
+   "tier": "core",
+   "examples": [
+    "DABYjZOxB00",
+    "aB6RnRn42Lo",
+    "q4kZ9SKon4o"
+   ],
+   "recent30": 17,
+   "crowding30": 9,
+   "direction": 50.8,
+   "gap": false
+  },
+  {
+   "family": "maps_through_time",
+   "kind": "short",
+   "n": 31,
+   "medianOutlier": 2.05,
+   "hitRate": 0.31,
+   "medianViews": 52665,
+   "tier": "core",
+   "examples": [
+    "Lv0AvvIfXCI",
+    "PfrSBK2X84c",
+    "B7upwl5fhAc"
+   ],
+   "recent30": 11,
+   "crowding30": 7,
+   "direction": 0.4,
+   "gap": false
+  },
+  {
+   "family": "your_country",
+   "kind": "short",
+   "n": 82,
+   "medianOutlier": 1.93,
+   "hitRate": 0.15,
+   "medianViews": 21994,
+   "tier": "core",
    "examples": [
     "jSAB71-x2Bc",
     "QYOvl3gOlzA",
-    "X_wVMYLbZSc"
+    "c8xJS1xuu9U"
    ],
-   "recent30": 60,
-   "crowding30": 20,
-   "direction": 19.23,
+   "recent30": 18,
+   "crowding30": 13,
+   "direction": 11.74,
+   "gap": false
+  },
+  {
+   "family": "what_if_world",
+   "kind": "short",
+   "n": 83,
+   "medianOutlier": 1.42,
+   "hitRate": 0.09,
+   "medianViews": 22354,
+   "tier": "low",
+   "examples": [
+    "R1zt38xJ_V0",
+    "_CkbwocT_jA",
+    "tQvf4SalnH4"
+   ],
+   "recent30": 39,
+   "crowding30": 9,
+   "direction": 28.26,
+   "gap": false
+  },
+  {
+   "family": "name_mystery",
+   "kind": "short",
+   "n": 45,
+   "medianOutlier": 1.35,
+   "hitRate": 0.19,
+   "medianViews": 16273,
+   "tier": "low",
+   "examples": [
+    "ceoy7KOLqIw",
+    "WR6GVKedJ5k",
+    "3mcL049nS-g"
+   ],
+   "recent30": 18,
+   "crowding30": 11,
+   "direction": 2.01,
+   "gap": false
+  },
+  {
+   "family": "war_empires",
+   "kind": "short",
+   "n": 45,
+   "medianOutlier": 1.27,
+   "hitRate": 0.17,
+   "medianViews": 3587,
+   "tier": "low",
+   "examples": [
+    "nfTmXZGrg1Y",
+    "zm5F0TACqIU",
+    "Yt2vrhgsinU"
+   ],
+   "recent30": 17,
+   "crowding30": 9,
+   "direction": 1.63,
+   "gap": false
+  },
+  {
+   "family": "india_states",
+   "kind": "short",
+   "n": 136,
+   "medianOutlier": 1.17,
+   "hitRate": 0.17,
+   "medianViews": 17060,
+   "tier": "low",
+   "examples": [
+    "u_V6jv5jYYM",
+    "Of7CnvSQY0Q",
+    "9G7itSXZRLk"
+   ],
+   "recent30": 41,
+   "crowding30": 7,
+   "direction": 6.85,
+   "gap": false
+  },
+  {
+   "family": "why_shaped",
+   "kind": "short",
+   "n": 380,
+   "medianOutlier": 1.08,
+   "hitRate": 0.1,
+   "medianViews": 3233,
+   "tier": "low",
+   "examples": [
+    "7iZflr3qD-4",
+    "IAEfIM909wA",
+    "6A4Lb1z-yYs"
+   ],
+   "recent30": 129,
+   "crowding30": 21,
+   "direction": 10.65,
+   "gap": false
+  },
+  {
+   "family": "geopolitics_news",
+   "kind": "short",
+   "n": 276,
+   "medianOutlier": 0.88,
+   "hitRate": 0.06,
+   "medianViews": 6418,
+   "tier": "low",
+   "examples": [
+    "heY8FQH5auo",
+    "quGO7-MiLiM",
+    "MI1RKKGd8qE"
+   ],
+   "recent30": 102,
+   "crowding30": 25,
+   "direction": 9.95,
+   "gap": false
+  },
+  {
+   "family": "war_map_decides",
+   "kind": "short",
+   "n": 86,
+   "medianOutlier": 0.85,
+   "hitRate": 0.06,
+   "medianViews": 10551,
+   "tier": "low",
+   "examples": [
+    "pMM1HDHw5vg",
+    "QFN0hxZPL9s",
+    "dI2JDt_EkzY"
+   ],
+   "recent30": 27,
+   "crowding30": 11,
+   "direction": 42.13,
+   "gap": false
+  },
+  {
+   "family": "other",
+   "kind": "short",
+   "n": 664,
+   "medianOutlier": 0.73,
+   "hitRate": 0.02,
+   "medianViews": 3469,
+   "tier": "low",
+   "examples": [
+    "d2Th8rm8-JY",
+    "wUQFKLTRtvk",
+    "fbdbADGu0Vk"
+   ],
+   "recent30": 171,
+   "crowding30": 31,
+   "direction": 13.66,
    "gap": false
   },
   {
@@ -95,24 +348,6 @@
    "gap": false
   },
   {
-   "family": "other geography facts",
-   "kind": "short",
-   "n": 386,
-   "medianOutlier": 1.09,
-   "hitRate": 0.14,
-   "medianViews": 5297,
-   "tier": "low",
-   "examples": [
-    "u_V6jv5jYYM",
-    "ceoy7KOLqIw",
-    "P4iuDKYxPQY"
-   ],
-   "recent30": 150,
-   "crowding30": 29,
-   "direction": 14.4,
-   "gap": false
-  },
-  {
    "family": "today's geopolitics: wars, power, alliances",
    "kind": "long",
    "n": 150,
@@ -131,42 +366,6 @@
    "gap": false
   },
   {
-   "family": "flags and symbols",
-   "kind": "short",
-   "n": 71,
-   "medianOutlier": 1,
-   "hitRate": 0.13,
-   "medianViews": 29894,
-   "tier": "low",
-   "examples": [
-    "TL_Vl6YfBC0",
-    "xeZpyaBkVO0",
-    "vCz9Z6DkOKo"
-   ],
-   "recent30": 52,
-   "crowding30": 3,
-   "direction": 8.52,
-   "gap": false
-  },
-  {
-   "family": "today's geopolitics: wars, power, alliances",
-   "kind": "short",
-   "n": 124,
-   "medianOutlier": 0.98,
-   "hitRate": 0.09,
-   "medianViews": 19090,
-   "tier": "low",
-   "examples": [
-    "quGO7-MiLiM",
-    "a3hmwozMyog",
-    "uy2Bzd3WzHI"
-   ],
-   "recent30": 41,
-   "crowding30": 15,
-   "direction": 10.26,
-   "gap": false
-  },
-  {
    "family": "other geography facts",
    "kind": "long",
    "n": 21,
@@ -182,42 +381,6 @@
    "recent30": 12,
    "crowding30": 6,
    "direction": 0.04,
-   "gap": false
-  },
-  {
-   "family": "empires and how maps changed",
-   "kind": "short",
-   "n": 282,
-   "medianOutlier": 0.95,
-   "hitRate": 0.07,
-   "medianViews": 6255,
-   "tier": "low",
-   "examples": [
-    "Lv0AvvIfXCI",
-    "PTZ4xDB0lTE",
-    "nfTmXZGrg1Y"
-   ],
-   "recent30": 39,
-   "crowding30": 13,
-   "direction": 26.1,
-   "gap": false
-  },
-  {
-   "family": "India's maps and states",
-   "kind": "short",
-   "n": 293,
-   "medianOutlier": 0.89,
-   "hitRate": 0.1,
-   "medianViews": 4525,
-   "tier": "low",
-   "examples": [
-    "9G7itSXZRLk",
-    "heY8FQH5auo",
-    "BvVYrEbA4L8"
-   ],
-   "recent30": 82,
-   "crowding30": 17,
-   "direction": 5.25,
    "gap": false
   },
   {
@@ -307,24 +470,6 @@
    "recent30": 3,
    "crowding30": 2,
    "direction": null,
-   "gap": false
-  },
-  {
-   "family": "rich, poor and resources",
-   "kind": "short",
-   "n": 43,
-   "medianOutlier": 0.33,
-   "hitRate": 0.08,
-   "medianViews": 5556,
-   "tier": "avoid",
-   "examples": [
-    "PfrSBK2X84c",
-    "7cteyeo8d60",
-    "imp6gp5EBN8"
-   ],
-   "recent30": 11,
-   "crowding30": 7,
-   "direction": 43.11,
    "gap": false
   }
  ]
