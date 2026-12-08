@@ -12,7 +12,8 @@
  */
 import React from "react";
 import { geoCentroid } from "d3-geo";
-import { INK, STROKE, shade } from "./kit";
+import { INK, STROKE, shade, useFrameSize } from "./kit";
+import { labelZone } from "./zone";
 import { Ring, life, useClock } from "./life";
 import { FlagArt, RATIO, hasFlag } from "./flags";
 import { country, useAt, useMap } from "./map";
@@ -89,8 +90,12 @@ const CONT_COLORS = ["#e8453c", "#3a7fd5", "#f2b43c", "#3fa66b", "#9a5bc4", "#ef
  * punches that badge; `frame` + `maxY` keep badges inside the frame, above the captions.
  */
 export const ContinentPodium: React.FC<{ winners: Winner[]; hi?: number; frame?: [number, number]; minY?: number; maxY?: number; size?: number; flags?: boolean }> = ({
-  winners, hi, frame = [1080, 1920], minY = 140, maxY = 1300, size = 50, flags = true,
+  winners, hi, frame: frame0, minY: minY0, maxY = 1300, size = 50, flags = true,
 }) => {
+  const fs = useFrameSize();
+  const frame: [number, number] = frame0 ?? [fs.w, fs.h];   // the Stage's frame (1080 × 1920 outside one)
+  const z = labelZone(frame[0], frame[1]);
+  const minY = minY0 ?? z.minY;
   const { path } = useMap();
   const toXY = useAt();
   const { t, fps } = useClock();
@@ -111,8 +116,8 @@ export const ContinentPodium: React.FC<{ winners: Winner[]; hi?: number; frame?:
         const bw = Math.max(textWidth(wn.badge, size * 0.8, true), textWidth(label, size, true), wn.text ? textWidth(wn.text, size * 1.1, true) : 0) + size * 1.2;
         const bh = size * (wn.text ? 3.7 : 2.6);
         let bx = mid[0] + (wn.dx ?? 0), by = mid[1] + (wn.dy ?? -(bh / 2 + 120));
-        bx = Math.min(Math.max(bx, 50 + bw / 2), frame[0] - 110 - bw / 2);
-        by = Math.min(Math.max(by, minY + bh / 2), Math.min(maxY, frame[1] - 340) - bh / 2);
+        bx = Math.min(Math.max(bx, z.minX + bw / 2), z.maxX - bw / 2);
+        by = Math.min(Math.max(by, minY + bh / 2), Math.min(maxY, z.maxY) - bh / 2);
         const pinDrop = (1 - Math.min(1, kk)) * 140;
         return (
           <g key={`${wn.name}${i}`}>

@@ -19,6 +19,7 @@ import { life, useClock } from "./life";
 import { WorldMap, countries, country, useAt, useMap } from "./map";
 import { FlagArt, hasFlag } from "./flags";
 import { textWidth } from "../design/fit";
+import { labelZone } from "./zone";
 
 /** A per-country table as Python hands it over ("@table.<name>"): values, their shown text, bins or categories. */
 export type TableData = {
@@ -207,8 +208,9 @@ export function regionOf(name: string, stops: RegionStop[] = REGION_TOUR): numbe
  * WorldMap's `center` and `scale`, which stop is in view (`i`, -1 on the whole world) and how settled the camera is
  * there (`settle`, 0 moving .. 1 holding), for callouts.
  */
-export function findYoursCamera(k: number, stops: RegionStop[] = REGION_TOUR, establish = 0, w = 1080): { center: [number, number]; scale: number; i: number; settle: number } {
-  const sc = w / 1080;
+export function findYoursCamera(k: number, stops: RegionStop[] = REGION_TOUR, establish = 0, w = 1080, h = 1920): { center: [number, number]; scale: number; i: number; settle: number } {
+  // a Short frames each region across its 1080 px width; a long frame (1920 × 1080) holds the same region in its height
+  const sc = h > w ? w / 1080 : h / 1080;
   const kk = clamp01(k);
   const views: { center: [number, number]; scale: number; stop: number }[] = [
     ...(establish > 0 ? [{ ...WHOLE, stop: -1 }] : []), ...stops.map((s, i) => ({ center: s.center, scale: s.scale, stop: i })),
@@ -243,7 +245,9 @@ export const shortName = (n: string) => SHORT[n] ?? n;
 export const Callout: React.FC<{
   name: string; text?: string; at?: [number, number]; k?: number; hit?: number; out?: number; color?: string;
   dx?: number; dy?: number; w?: number; h?: number; minY?: number; maxY?: number; size?: number; flag?: boolean; cardY?: number;
-}> = ({ name, text, at, cardY, k = 1, hit, out, color = "#ffd84a", dx = 0, dy = -170, w = 1080, h = 1920, minY = 140, maxY = 1280, size = 52, flag = true }) => {
+  /** the card's middle x (a column of cards down one side of a long frame); kept inside the frame */
+  cardX?: number;
+}> = ({ name, text, at, cardY, cardX, k = 1, hit, out, color = "#ffd84a", dx = 0, dy = -170, w = 1080, h = 1920, minY = 140, maxY = 1280, size = 52, flag = true }) => {
   const toXY = useAt();
   const { t, fps } = useClock();
   const c = country(name, "110m");
@@ -258,8 +262,9 @@ export const Callout: React.FC<{
   const cw = Math.max(textWidth(label, size, true) + fw + fgap, text ? textWidth(text, vSize, true) : 0) + size * 1.2;
   const ch = text ? size * 3 : size * 1.6;
   let cx = xy[0] + dx, cy = cardY ?? xy[1] + dy;
-  cx = Math.min(Math.max(cx, 50 + cw / 2), w - 110 - cw / 2);   // clear of the right-edge buttons
-  cy = Math.min(Math.max(cy, minY + ch / 2), Math.min(maxY, h - 340) - ch / 2);
+  const z = labelZone(w, h);   // a Short: clear of the right-edge buttons and above the captions; a long video: its own
+  cx = Math.min(Math.max(cardX ?? cx, z.minX + cw / 2), z.maxX - cw / 2);
+  cy = Math.min(Math.max(cy, minY + ch / 2), Math.min(maxY, z.maxY) - ch / 2);
   const kk = Math.min(1, k);
   const tip = [xy[0], xy[1]] as const;
   const base = [cx, cy + (cy < tip[1] ? ch / 2 : -ch / 2)] as const;
@@ -296,11 +301,12 @@ export const FindYours: React.FC<{
   ramp?: keyof typeof RAMPS; colors?: string[]; legend?: boolean | { x: number; y: number; k?: number }; look?: "flat" | "vintage";
   sea?: string; political?: number; children?: React.ReactNode;
 }> = ({ w, h, data, k, fill = 1, callouts = [], stops = REGION_TOUR, establish = 0, ramp = "heat", colors, legend = true, look = "flat", sea, political, children }) => {
-  const cam = findYoursCamera(k, stops, establish, w);
+  const cam = findYoursCamera(k, stops, establish, w, h);
+  const wide = w > h;   // a long frame: the legend top left, the callouts in a column down the right
   const pal = colors ?? tableColors(data, ramp);
   const inView = callouts.filter((n) => regionOf(n, stops) === cam.i);
   const lg = legend === true ? { x: 50, y: 120, k: 1 } : legend || null;
-  const minY = lg ? lg.y + legendHeight(data) + 30 : 140;
+  const minY = wide ? 60 : lg ? lg.y + legendHeight(data) + 30 : 140;
   return (
     <g>
       <WorldMap w={w} h={h} center={cam.center} scale={cam.scale} lon0={cam.center[0]} look={look} sea={sea} political={political} detail={cam.scale > 900 ? "50m" : "110m"}>
@@ -308,7 +314,7 @@ export const FindYours: React.FC<{
         {children}
         {inView.map((n, i) => (
           <Callout key={n} name={n} text={data.text?.[n]} k={cam.settle > 0 ? clamp01(cam.settle * 1.6 - i * 0.25) : 0}
-            dx={i % 2 ? 80 : -80} cardY={minY + 52 * 1.5 + i * (52 * 3 + 26)} w={w} h={h} minY={minY} />
+            dx={i % 2 ? 80 : -80} cardY={minY + 52 * 1.5 + i * (52 * 3 + 26)} cardX={wide ? w : undefined} w={w} h={h} minY={minY} />
         ))}
       </WorldMap>
       {lg ? <Legend data={data} x={lg.x} y={lg.y} k={lg.k ?? 1} colors={pal} /> : null}

@@ -12,7 +12,8 @@
  */
 import React, { useId, useMemo } from "react";
 import { geoCircle, geoInterpolate } from "d3-geo";
-import { INK, STROKE, shade } from "./kit";
+import { INK, STROKE, shade, useFrameSize } from "./kit";
+import { labelZone } from "./zone";
 import { ImpactRing, life, useClock } from "./life";
 import { FlagArt } from "./flags";
 import { MapRoute, useAt, useMap } from "./map";
@@ -21,9 +22,14 @@ import { textWidth } from "../design/fit";
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
 /** A small label board under a map marker, kept inside the frame (at least 44 px). */
-const Board: React.FC<{ x: number; y: number; text: string; size?: number; color?: string; frame?: [number, number] }> = ({ x, y, text, size = 46, color = "#fffaf0", frame = [1080, 1920] }) => {
+const Board: React.FC<{ x: number; y: number; text: string; size?: number; color?: string; frame?: [number, number] }> = ({ x, y, text, size = 46, color = "#fffaf0", frame: frame0 }) => {
+  const fs = useFrameSize();
+  const frame: [number, number] = frame0 ?? [fs.w, fs.h];   // the Stage's frame (1080 × 1920 outside one)
+  const z = labelZone(frame[0], frame[1]);
   const w = textWidth(text, size, true) + size * 0.9, h = size * 1.45;
-  const cx = Math.min(Math.max(x, 50 + w / 2), frame[0] - 110 - w / 2);
+  const cx = Math.min(Math.max(x, z.minX + w / 2), z.maxX - w / 2);
+  // a long frame also keeps the board above the captions (a Short's boards are placed as before)
+  if (frame[0] > frame[1]) y = Math.min(y, z.maxY - h);
   return (
     <g>
       <rect x={cx - w / 2 + 6} y={y + 7} width={w} height={h} rx={12} fill={INK} opacity={0.3} />

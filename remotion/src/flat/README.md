@@ -231,8 +231,8 @@ establishing or payoff moment. Nothing here changes `WorldMap` or any older piec
 | `NoFlyZone` | a hatched red circle of `km` round `center` (or a `poly`), marching dashed rim, crossed-plane badge, `label` | war_contested, war_map_decides |
 | `Fleet`, `Ship` | ships in line astern sailing a great-circle route (`MapRoute` under them), wakes, `label` | war_contested, war_map_decides, war_empires |
 | `Front` | an alternate-history line moving from `from` to `to` ([lon, lat] lines), the ground it sweeps shaded, teeth pointing its way; no people | war_alt_history only |
-| `Union` (`union.tsx`) | several modern countries as one empire: one fill, no inner borders, ink outside; grows name by name on `k` (or `at` frames), `label`, `trace`, `lift`, `pattern="hatch"` | war_empires, war_alt_history, maps_through_time |
-| `YearSlider`, `sliderAt` | a slider with a notch per stop and a knob that slides on each stop's frame, an odometer year counter (`Ticker`) over it; years from params; `sliderAt(stops, t)` drives a `Union` | maps_through_time, war_empires, war_alt_history |
+| `Union` (`union.tsx`) | several modern countries as one empire: one fill, no inner borders, ink outside; grows name by name on `k` (or `at` frames), `label`, `trace`, `lift`, `pattern="hatch"` | war_empires, war_alt_history, maps_through_time, map_history (long) |
+| `YearSlider`, `sliderAt` | a slider with a notch per stop and a knob that slides on each stop's frame, an odometer year counter (`Ticker`) over it; years from params; `sliderAt(stops, t)` drives a `Union` | maps_through_time, war_empires, war_alt_history, map_history (long) |
 | `Cutout`, `shapeOf` (`shapes.tsx`) | a country's outline as a paper cut-out (shadow, paper edge, `flag`), lifted off its map (inside a `WorldMap`) or dropped in, flown to x, y, `size`, `rot` (`sx` -1 mirrors) | shape_play only |
 | `Assemble` | cut-outs flying in one by one into a figure (`pieces` from params), `hi` glows one | shape_play only |
 | `OutlineTrace` | a country alone on a ruled page, outline traced on, then filled, name under it (no map needed) | shape_play only |
@@ -248,3 +248,56 @@ and the table's source joins the "Data: …" line. Test reels (Root): `Choroplet
 (`58`, `115`, `150`, `178`, `235`), `FlagPlaySheet` (`80`, `170`). Disputed areas: Natural Earth (public domain),
 `scripts/build_disputed_areas.py`; the Israeli-Palestinian areas are left out (the channel never draws religious or ethnic
 conflict maps).
+
+## Long-video map pieces (2026-12-08): the geography channel's long formats, 1920 × 1080
+
+Owner, 2026-12-08: the geography channel starts **long videos** (4-6 min) in three formats. Same look as the Shorts (the
+camera close on the place, big labels, flags); a whole-world frame only briefly, to establish or for the payoff. Each
+piece below is opt-in for the format it is marked for; nothing in `WorldMap` or a Short piece changed its look.
+
+**The older pieces in the long frame.** Every 2026-12-08 piece above was checked at 1920 × 1080 (`LongKitSheet` in
+Root: `--frame=60`, `250`, `400`, `500`, `590`, `680`, `770`, `860`). Fixed additively, Short numbers unchanged: where a
+card, pill or badge may sit now comes from `labelZone(w, h)` (`zone.ts`: a Short keeps 50 px left, 110 px right for the
+buttons, 140 px top and above its captions at 340 px from the bottom, exactly as before; a long frame keeps 50 px each
+side and stays above its captions at `LONG_CAPTION_TOP`). `ClaimZone`/`ClaimPill`, `ContinentPodium` and the military
+boards read the frame from the `Stage` when `frame` isn't passed (outside a Stage: 1080 × 1920, as before); a long
+frame also keeps military boards above the captions. `Callout` takes `cardX` (a column of cards); `FindYours` in a long
+frame puts the legend top left and the callouts in a column down the right, and `findYoursCamera(k, stops, establish,
+w, h)` holds each region in the frame's height. `WorldMap names` in a long frame writes names anywhere above the
+captions (a Short still keeps them out of its top bar, buttons and captions). `FrameSize` (kit) gives a test reel
+outside a `Stage` its frame.
+
+| Piece | What it draws | For |
+|---|---|---|
+| `Eliminate` (`eliminate.tsx`) | the game board inside a `WorldMap`: every country of `field` painted `fill` (or `fills[name]`); each of `rounds` (`{ at, out, dur, order }`) takes its losers on its frame, rippling across the map in `order` ("west" first by default) over `dur` frames: `style` "crack" (cracks run out from the middle with a flash, then it drops away tipping and shrinking, an impact ring where it stood), "drop" or "fade"; where a loser was the map shows `sea` with a dashed `ghost` of its outline (it is gone from the map); `hi` (the last survivors) glows them; `hit` flashes every survivor once | elimination_round (long) |
+| `RoundSign` | the round's rule on a sign hanging on two chains in the scene: a coloured tab (`round`, "ROUND 3") over a cream board (`rule`, from the script; a figure in it only from params.fig); swings down on `k`, rocks to a stop; on `hit` (the rule's word) a highlighter sweeps under the rule and the board jolts; `out`. At least 44 px | elimination_round (long) |
+| `SurvivorBoard` | the survivors counter: a scoreboard on chains, `label` over an odometer (`Ticker`) that rolls through `steps` (`{ at, value }`, each value a string from params.fig) and jolts on each change | elimination_round (long) |
+| `SurvivorPlate` | a survivor's plate (flag, name, optional `text` from params) on a stem from its main piece's middle (Norway's mainland, not Svalbard), kept in the frame and above the captions | elimination_round (long) |
+| `fitView(names, w, h, {pad, kind, main})`, `lerpView(a, b, k)`, `outFrames`, `mainPiece`, `mainCentroid` | the camera's last move onto the survivors: a `center` + `scale` that frames their main pieces clear of the captions, and an eased log-scale move between two framings; when each loser starts to go | elimination_round (long) |
+| `SizedBy` (`sizedby.tsx`) | "the world sized by ___": each country of a table (`data` = `"@table.<name>"`) scaled about its own middle (a far island group about its own) so its map area follows its share of the table's total, as `k` goes 0 → 1 (biggest changes first, `stagger`); its true place emptied to `sea` under a dashed ghost; warm growers, cool shrinkers (`color` "change") or one `fill`; growers drawn over shrinkers; `only` limits it to a region; `labels` (names from params) get plates (flag, short name, ▲/▼ and the table's `text`), kept apart from each other, in the frame and above the captions, with a stem when moved off their country. A resize in place, not a contiguous cartogram: neighbours may overlap | world_rule (long) |
+| `sizeFactors(data, cap)`, `biggestMovers(factors, n, among)` | each country's linear scale (√(value share ÷ land share), land measured from the map's outlines; capped at 12× / ÷12, only microstates reach it) — geometry, never shown; `factors` from params replaces it when Python supplies them; the `n` biggest movers either way | world_rule (long) |
+| `Realm` (`history.tsx`) | a state at a date: today's countries in `names` (or `REGIONS`) plus `add` rings minus `cut` rings ([lon, lat] from params), one fill (or `pattern` "hatch"), no line inside, an ink outline round the outside only (cut edges included); paints in from `from` on `k`; `shift` ([dx, dy] px) eases the halves of a split apart; `lift`, `label`/`labelAt`, `hit`, `out` | map_history (long) |
+| `BorderShift` | a border moving across the land from the `from` line to the `to` line ([lon, lat], same direction) as `k` goes 0 → 1; the ground it passes over takes `color` (the gaining side), on `land` only (never the sea); a map-border line (ink with a dashed light core); a `label` pill (a year or treaty from params) at its middle on the gaining side or at `labelAt` | map_history (long) |
+| `SplitLine` | a new border cut across a state (a partition, a treaty line): `via` drawn on with a glowing tip, red dashes over ink, kept on `land` | map_history (long) |
+| `ringFeature(ring)` | a [lon, lat] ring as a polygon the map draws, wound the way d3 expects whichever way it was given | map_history (long) |
+
+`Union` and `YearSlider` (above) also serve map_history: a merge is a `Union` growing name by name, the year a
+`YearSlider`.
+
+**Where the numbers come from.** Who is in the game, who goes out in which round, how many are left, every value on a
+plate and every year are params (Python's results from the script's sourced `tables` and facts, shown strings from
+`params.fig`); the pieces only draw them. The rings and lines of a map-history beat come from the script's sources
+through the director's params, never typed in a .tsx.
+
+**Historical borders: no dataset (licence).** The free historical-borders dataset made for this,
+aourednik/historical-basemaps, is **GPL-3.0** (its `LICENSE`, checked 2026-12-08) and its README says it was collected
+from diverse sources, some only via the Wayback Machine, and is work in progress to be checked against other sources.
+CLAUDE.md allows only public domain, CC0, CC BY or CC BY-SA assets, so it is not shipped. Borders are drawn from Natural
+Earth's current countries (public domain) plus the director's per-video rings and lines (merges and splits of today's
+states, a moving line, a region's fill), which covers most "how X got its shape" stories. A story that needs many
+historical provinces would need Natural Earth's admin-1 states (public domain; not installed here) built like
+`data/india.json`.
+
+Test reels (Root, 1920 × 1080): `EliminationSheet` (`--frame=70`, `130`, `185`, `290`, `350`), `SizedBySheet` (`55`,
+`115`, `220`), `HistorySheet` (`30`, `90`, `140`, `215`, `290`), `LongKitSheet` (above). Each draws a sample caption
+band (`sheets/longBand.tsx`) so a still shows whether labels clear the captions.

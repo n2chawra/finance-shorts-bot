@@ -12,7 +12,7 @@ const W = 1080, H = 1920;
 const k = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 const STAGES = [
   ["Italy", "Greece", "Albania", "Slovenia", "Croatia"],
-  ["Spain", "Portugal", "France", "Tunisia", "Turkey", "Bosnia and Herz.", "Montenegro", "Serbia", "North Macedonia", "Bulgaria"],
+  ["Spain", "Portugal", "France", "Tunisia", "Turkey", "Bosnia and Herz.", "Montenegro", "Serbia", "Macedonia", "Bulgaria"],
   ["Egypt", "Libya", "Syria", "Lebanon", "Israel", "Jordan", "Belgium", "Switzerland", "Austria", "Algeria", "Morocco", "United Kingdom", "Cyprus", "Romania", "Hungary"],
 ];
 

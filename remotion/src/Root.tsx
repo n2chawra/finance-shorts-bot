@@ -24,6 +24,10 @@ import { MilitarySheet } from "./sheets/MilitarySheet";
 import { UnionSheet } from "./sheets/UnionSheet";
 import { ShapesSheet } from "./sheets/ShapesSheet";
 import { FlagPlaySheet } from "./sheets/FlagPlaySheet";
+import { LongKitSheet } from "./sheets/LongKitSheet";
+import { EliminationSheet } from "./sheets/EliminationSheet";
+import { SizedBySheet } from "./sheets/SizedBySheet";
+import { HistorySheet } from "./sheets/HistorySheet";
 import { GeoAvatar, GeoBanner } from "./sheets/GeoBrand";
 import { TechFlatDemos } from "./flat/tech/Demo";
 import { TechAvatar, TechBanner } from "./sheets/TechBrand";
@@ -78,6 +82,11 @@ export const Root: React.FC = () => (
     <Composition id="UnionSheet" component={UnionSheet} durationInFrames={180} fps={30} width={1080} height={1920} />
     <Composition id="ShapesSheet" component={ShapesSheet} durationInFrames={240} fps={30} width={1080} height={1920} />
     <Composition id="FlagPlaySheet" component={FlagPlaySheet} durationInFrames={180} fps={30} width={1080} height={1920} />
+    {/* the geography channel's long videos (1920 × 1080): the older map pieces checked at landscape size */}
+    <Composition id="LongKitSheet" component={LongKitSheet} durationInFrames={870} fps={30} width={1920} height={1080} />
+    <Composition id="EliminationSheet" component={EliminationSheet} durationInFrames={360} fps={30} width={1920} height={1080} />
+    <Composition id="SizedBySheet" component={SizedBySheet} durationInFrames={240} fps={30} width={1920} height={1080} />
+    <Composition id="HistorySheet" component={HistorySheet} durationInFrames={300} fps={30} width={1920} height={1080} />
     <Still id="GeoAvatar" component={GeoAvatar} width={800} height={800} />
     <Still id="GeoBanner" component={GeoBanner} width={2560} height={1440} />
     <TechFlatDemos />

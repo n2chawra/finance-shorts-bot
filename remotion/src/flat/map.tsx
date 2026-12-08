@@ -371,7 +371,9 @@ export const WorldMap: React.FC<{
       {names ? shown.filter((c) => !fxOf(c) && (names === true || names.includes(c.properties.name))).map((c) => {
         const [x, y] = path.centroid(c);
         const [[x0, y0], [x1, y1]] = path.bounds(c);
-        if (!isFinite(x) || x < 60 || x > w - 160 || y < 200 || y > h - 600 || x1 - x0 < 160 || y1 - y0 < 60) return null;
+        // a Short keeps names out of the top bar, the right-edge buttons and the captions; a long frame only out of its captions
+        const nz = h > w ? { x0: 60, x1: w - 160, y0: 200, y1: h - 600 } : { x0: 60, x1: w - 60, y0: 60, y1: h * 0.84 - 40 };
+        if (!isFinite(x) || x < nz.x0 || x > nz.x1 || y < nz.y0 || y > nz.y1 || x1 - x0 < 160 || y1 - y0 < 60) return null;
         return <text key={`n${c.id ?? c.properties.name}`} x={x} y={y} fontFamily="Poppins" fontWeight={700} fontSize={36} letterSpacing={4} textAnchor="middle"
           dominantBaseline="middle" fill={shade(ink, 0.15)} opacity={0.7} data-probe="skip">{c.properties.name.toUpperCase()}</text>;
       }) : null}

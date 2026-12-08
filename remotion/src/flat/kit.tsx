@@ -98,6 +98,10 @@ export function countText(final: string, k: number): string {
 
 const FrameCtx = createContext({ w: 1080, h: 1920, maxZoom: Infinity });
 export const useFrameSize = () => useContext(FrameCtx);
+/** The frame size for pieces drawn outside a `Stage` (a test reel at 1920 × 1080): `Stage` provides it in a video. */
+export const FrameSize: React.FC<{ w: number; h: number; children: React.ReactNode }> = ({ w, h, children }) => (
+  <FrameCtx.Provider value={{ w, h, maxZoom: Infinity }}>{children}</FrameCtx.Provider>
+);
 
 export { MAX_ZOOM, MAX_ZOOM_SINCE, maxZoomFor } from "./camera";
 

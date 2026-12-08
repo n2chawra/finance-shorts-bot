@@ -16,7 +16,8 @@
 import React, { useId } from "react";
 import { geoCentroid } from "d3-geo";
 import type { Feature, Geometry } from "geojson";
-import { INK, STROKE, shade } from "./kit";
+import { INK, STROKE, shade, useFrameSize } from "./kit";
+import { labelZone } from "./zone";
 import { life, useClock } from "./life";
 import { country, useAt, useMap } from "./map";
 import { textWidth } from "../design/fit";
@@ -77,7 +78,9 @@ const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 export const ClaimZone: React.FC<{
   area?: string; poly?: [number, number][]; claims: Claim[]; k?: number; hi?: number; hit?: number; out?: number;
   labels?: boolean; size?: number; frame?: [number, number]; maxY?: number; hatch?: number; halo?: boolean;
-}> = ({ area, poly, claims, k = 1, hi, hit, out, labels = true, size = 50, frame = [1080, 1920], maxY = 1300, hatch = 26, halo }) => {
+}> = ({ area, poly, claims, k = 1, hi, hit, out, labels = true, size = 50, frame: frame0, maxY = 1300, hatch = 26, halo }) => {
+  const fs = useFrameSize();
+  const frame: [number, number] = frame0 ?? [fs.w, fs.h];   // the Stage's frame (1080 × 1920 outside one)
   const { path } = useMap();
   const toXY = useAt();
   const { t, fps } = useClock();
@@ -172,14 +175,17 @@ export const ClaimZone: React.FC<{
 
 /** A claim's pill: a rounded tag in the party's colour, ink-edged, dropping in with `k`, kept inside the frame. */
 export const ClaimPill: React.FC<{ x: number; y: number; text: string; color: string; k?: number; hit?: number; out?: number; size?: number; frame?: [number, number]; maxY?: number }> = ({
-  x, y, text, color, k = 1, hit, out, size = 46, frame = [1080, 1920], maxY = 1300,
+  x, y, text, color, k = 1, hit, out, size = 46, frame: frame0, maxY = 1300,
 }) => {
+  const fs = useFrameSize();
+  const frame: [number, number] = frame0 ?? [fs.w, fs.h];
+  const z = labelZone(frame[0], frame[1]);
   const { t, fps } = useClock();
   const L = life(t, fps, { k, hit, out, idle: 0.4, seed: text, punch: 0.12 });
   if (k <= 0 || L.o <= 0.001) return null;
   const w = textWidth(text, size, true) + size * 1.1, h = size * 1.55;
-  const cx = Math.min(Math.max(x, 50 + w / 2), frame[0] - 110 - w / 2);
-  const cy = Math.min(Math.max(y, 140 + h / 2), Math.min(maxY, frame[1] - 340) - h / 2);
+  const cx = Math.min(Math.max(x, z.minX + w / 2), z.maxX - w / 2);
+  const cy = Math.min(Math.max(y, z.minY + h / 2), Math.min(maxY, z.maxY) - h / 2);
   const light = luminance(color) > 0.55;
   return (
     <g transform={`translate(${cx + L.shake} ${cy + L.dy - (1 - Math.min(1, k)) * 40}) scale(${L.s * L.sx} ${L.s * L.sy}) rotate(${L.rot})`} opacity={L.o * Math.min(1, k * 2)}>
