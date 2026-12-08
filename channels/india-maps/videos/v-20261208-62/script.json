@@ -1,0 +1,737 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 30771,
+ "story": "state_vs_country",
+ "shape": "the-three-pairs",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "ocean",
+  "genre": "tanpura",
+  "key": "G",
+  "bpm": 104,
+  "look": {
+   "stage": "street",
+   "header": "sticky",
+   "holder": "box",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "challenge",
+ "cta": "Aapka state kis desh jitna? Comment",
+ "feed_id": "2026-12-01-europe-in-three-states",
+ "facts": [
+  {
+   "label": "Maharashtra's area",
+   "value": 307713,
+   "unit": "km2",
+   "as_of": "2011-03-01",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/States_and_union_territories_of_India",
+   "fixed": true
+  },
+  {
+   "label": "Italy's surface area, 2024",
+   "value": 302070,
+   "unit": "km2",
+   "as_of": "2024-12-31",
+   "source": "World Bank",
+   "url": "https://api.worldbank.org/v2/country/ITA/indicator/AG.SRF.TOTL.K2?format=json",
+   "fixed": true
+  },
+  {
+   "label": "Madhya Pradesh's area",
+   "value": 308252,
+   "unit": "km2",
+   "as_of": "2011-03-01",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/States_and_union_territories_of_India",
+   "fixed": true
+  },
+  {
+   "label": "Poland's surface area, 2024",
+   "value": 313940,
+   "unit": "km2",
+   "as_of": "2024-12-31",
+   "source": "World Bank",
+   "url": "https://api.worldbank.org/v2/country/POL/indicator/AG.SRF.TOTL.K2?format=json",
+   "fixed": true
+  },
+  {
+   "label": "Uttar Pradesh's area",
+   "value": 240928,
+   "unit": "km2",
+   "as_of": "2011-03-01",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/States_and_union_territories_of_India",
+   "fixed": true
+  },
+  {
+   "label": "United Kingdom's surface area, 2024",
+   "value": 243610,
+   "unit": "km2",
+   "as_of": "2024-12-31",
+   "source": "World Bank",
+   "url": "https://api.worldbank.org/v2/country/GBR/indicator/AG.SRF.TOTL.K2?format=json",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "up",
+   "kind": "rate",
+   "part": 240928,
+   "whole": 243610,
+   "facts": {
+    "part": 5,
+    "whole": 6
+   }
+  },
+  {
+   "name": "mp",
+   "kind": "rate",
+   "part": 308252,
+   "whole": 313940,
+   "facts": {
+    "part": 3,
+    "whole": 4
+   }
+  },
+  {
+   "name": "it",
+   "kind": "rate",
+   "part": 302070,
+   "whole": 307713,
+   "facts": {
+    "part": 2,
+    "whole": 1
+   }
+  }
+ ],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "italy",
+  "sec": 2.6,
+  "words": "Italy *bada*?",
+  "figure": "{it_pct}",
+  "tag": "Italy vs Maharashtra",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame of Italy's flag-filled boot hovering over a lit Maharashtra on India's official map"
+ },
+ "narrator": "hm_omega",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "यूपी, एमपी, महाराष्ट्र, तीनों यूरोप के देशों जितने।",
+   "events": {
+    "up": {
+     "word": "यूपी,"
+    },
+    "mp": {
+     "word": "एमपी,"
+    },
+    "mh": {
+     "word": "महाराष्ट्र,"
+    },
+    "europe": {
+     "word": "यूरोप"
+    },
+    "bade": {
+     "word": "जितने।"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "India's official map from the Himalaya to the Deccan: Uttar Pradesh, Madhya Pradesh and Maharashtra lit, the UK, Poland and Italy hovering beside them filled with their flags",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "europe",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "up",
+      "what": "Uttar Pradesh traces round its border and lifts"
+     },
+     {
+      "at": "mp",
+      "what": "Madhya Pradesh traces and lifts"
+     },
+     {
+      "at": "mh",
+      "what": "Maharashtra traces and lifts"
+     },
+     {
+      "at": "europe",
+      "what": "the three flag-filled countries bob closer to their states"
+     },
+     {
+      "at": "bade",
+      "what": "a question mark pops between them"
+     }
+    ],
+    "things": [
+     "uttar pradesh",
+     "madhya pradesh",
+     "maharashtra",
+     "uk",
+     "poland",
+     "italy"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "britain",
+   "role": "promise",
+   "transition": "match",
+   "say": "ब्रिटेन को उठाकर यूपी पर रखा, तो यूपी निकला ब्रिटेन का {up_pct}।",
+   "events": {
+    "britain": {
+     "word": "ब्रिटेन"
+    },
+    "uthakar": {
+     "word": "उठाकर"
+    },
+    "up": {
+     "word": "यूपी"
+    },
+    "rakha": {
+     "word": "रखा,"
+    },
+    "nikla": {
+     "word": "निकला"
+    },
+    "brit2": {
+     "word": "ब्रिटेन",
+     "nth": 2
+    }
+   },
+   "params": {
+    "component": "Britain",
+    "place": "Uttar Pradesh close on the Gangetic plain, the UK's own outline with its flag lifted and laid on it at true scale, a share board over the hills",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "rakha",
+      "size": "close"
+     },
+     {
+      "at": "nikla",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "britain",
+      "what": "the UK punches with its flag"
+     },
+     {
+      "at": "uthakar",
+      "what": "it lifts with a shadow under it"
+     },
+     {
+      "at": "up",
+      "what": "it slides over Uttar Pradesh"
+     },
+     {
+      "at": "rakha",
+      "what": "it drops onto Uttar Pradesh with a thud, the edges that stick out flash"
+     },
+     {
+      "at": "brit2",
+      "what": "the UK's flag pulses on the state"
+     },
+     {
+      "at": "nikla",
+      "what": "the share board drops in"
+     }
+    ],
+    "things": [
+     "uk outline",
+     "uttar pradesh",
+     "share board"
+    ],
+    "fig": {
+     "pct": "{up_pct}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "rakha"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "zara",
+   "role": "build",
+   "transition": "match",
+   "say": "यानी ब्रिटेन बस ज़रा सा बड़ा निकला। अब बारी पोलैंड की।",
+   "events": {
+    "yaani": {
+     "word": "यानी"
+    },
+    "britain": {
+     "word": "ब्रिटेन"
+    },
+    "zara": {
+     "word": "ज़रा"
+    },
+    "baari": {
+     "word": "बारी"
+    },
+    "poland": {
+     "word": "पोलैंड"
+    }
+   },
+   "params": {
+    "component": "Zara",
+    "place": "the UK still laid on Uttar Pradesh, a magnifier showing its edges poking past the state, then Poland flying in from over the Bay of Bengal",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "poland",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "yaani",
+      "what": "a magnifier slides over the overlap"
+     },
+     {
+      "at": "britain",
+      "what": "the UK's poking edges flash red"
+     },
+     {
+      "at": "zara",
+      "what": "a small UK +1 style tick stamps on the bigger side"
+     },
+     {
+      "at": "baari",
+      "what": "the camera starts to pan south-west"
+     },
+     {
+      "at": "poland",
+      "what": "Poland's flag-filled outline swoops in from over the Bay of Bengal"
+     }
+    ],
+    "things": [
+     "magnifier",
+     "uk outline",
+     "uttar pradesh",
+     "poland"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "poland",
+   "role": "build",
+   "transition": "match",
+   "say": "मध्य प्रदेश पर पोलैंड रखा, तो एमपी पोलैंड का {mp_pct}।",
+   "events": {
+    "madhya": {
+     "word": "मध्य"
+    },
+    "poland": {
+     "word": "पोलैंड"
+    },
+    "rakha": {
+     "word": "रखा,"
+    },
+    "mp": {
+     "word": "एमपी"
+    },
+    "pradesh": {
+     "word": "प्रदेश"
+    },
+    "pol2": {
+     "word": "पोलैंड",
+     "nth": 2
+    }
+   },
+   "params": {
+    "component": "Poland",
+    "place": "Madhya Pradesh in the middle of India, Poland laid on it at true scale, a share board",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "rakha",
+      "size": "close"
+     },
+     {
+      "at": "mp",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "madhya",
+      "what": "Madhya Pradesh traces round its border"
+     },
+     {
+      "at": "pradesh",
+      "what": "the Madhya Pradesh tag punches"
+     },
+     {
+      "at": "poland",
+      "what": "Poland hovers over it"
+     },
+     {
+      "at": "rakha",
+      "what": "Poland drops onto Madhya Pradesh with a thud"
+     },
+     {
+      "at": "mp",
+      "what": "the share board drops in"
+     },
+     {
+      "at": "pol2",
+      "what": "Poland's flag hops on the state"
+     }
+    ],
+    "things": [
+     "madhya pradesh",
+     "poland outline",
+     "share board"
+    ],
+    "fig": {
+     "pct": "{mp_pct}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "rakha"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "kinare",
+   "role": "build",
+   "transition": "match",
+   "say": "पोलैंड भी ज़रा सा बड़ा, उसके किनारे एमपी से बाहर झाँकते हैं।",
+   "events": {
+    "poland": {
+     "word": "पोलैंड"
+    },
+    "zara": {
+     "word": "ज़रा"
+    },
+    "kinare": {
+     "word": "किनारे"
+    },
+    "mp": {
+     "word": "एमपी"
+    },
+    "jhankte": {
+     "word": "झाँकते"
+    }
+   },
+   "params": {
+    "component": "Kinare",
+    "place": "Poland laid on Madhya Pradesh, close on the edges where Poland pokes out past the state's border, a scoreboard counting Europe's wins",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "jhankte",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "poland",
+      "what": "Poland pulses on the state and a scoreboard drops with Europe's first tick"
+     },
+     {
+      "at": "zara",
+      "what": "the camera slides to Poland's western edge"
+     },
+     {
+      "at": "kinare",
+      "what": "Poland flushes red where it pokes past the state"
+     },
+     {
+      "at": "mp",
+      "what": "Madhya Pradesh's border lights white under it"
+     },
+     {
+      "at": "jhankte",
+      "what": "Europe's second tick stamps on the scoreboard"
+     }
+    ],
+    "things": [
+     "poland outline",
+     "madhya pradesh",
+     "red flush",
+     "scoreboard"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "italy",
+   "role": "turn",
+   "transition": "match",
+   "say": "दो बार यूरोप जीता। तो क्या इटली भी महाराष्ट्र से बड़ा निकलेगा?",
+   "events": {
+    "do": {
+     "word": "दो"
+    },
+    "europe": {
+     "word": "यूरोप"
+    },
+    "italy": {
+     "word": "इटली"
+    },
+    "mh": {
+     "word": "महाराष्ट्र"
+    },
+    "bada": {
+     "word": "बड़ा"
+    }
+   },
+   "params": {
+    "component": "Italy",
+    "place": "Maharashtra on the west coast, Italy's boot with its flag hovering over the sea to the south, a scoreboard of two ticks",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "italy",
+      "size": "medium"
+     },
+     {
+      "at": "bada",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "do",
+      "what": "the scoreboard with Europe's two ticks punches"
+     },
+     {
+      "at": "europe",
+      "what": "the ticks punch"
+     },
+     {
+      "at": "italy",
+      "what": "Italy's boot swoops up from the sea"
+     },
+     {
+      "at": "mh",
+      "what": "Maharashtra traces and lifts"
+     },
+     {
+      "at": "bada",
+      "what": "a question mark pops between them"
+     }
+    ],
+    "things": [
+     "scoreboard",
+     "italy outline",
+     "maharashtra",
+     "question mark"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "transition": "match",
+   "say": "इस बार उल्टा! महाराष्ट्र बड़ा, और पूरा इटली उसका बस {it_pct}।",
+   "events": {
+    "ulta": {
+     "word": "उल्टा!"
+    },
+    "mh": {
+     "word": "महाराष्ट्र"
+    },
+    "poora": {
+     "word": "पूरा"
+    },
+    "italy": {
+     "word": "इटली"
+    },
+    "bas": {
+     "word": "बस"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": "Italy laid on Maharashtra at true scale, Maharashtra's coast and corners showing round it, the scoreboard turning, the share board",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "poora",
+      "size": "close"
+     },
+     {
+      "at": "bas",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ulta",
+      "what": "Italy drops onto Maharashtra with a boom"
+     },
+     {
+      "at": "mh",
+      "what": "Maharashtra's uncovered edges light up gold"
+     },
+     {
+      "at": "poora",
+      "what": "the camera pushes in on the boot inside the state"
+     },
+     {
+      "at": "italy",
+      "what": "the boot pulses"
+     },
+     {
+      "at": "bas",
+      "what": "the share board drops and the scoreboard gets a tick on India's side"
+     }
+    ],
+    "things": [
+     "italy outline",
+     "maharashtra",
+     "share board",
+     "scoreboard"
+    ],
+    "fig": {
+     "pct": "{it_pct}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "ulta"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "match",
+   "say": "अगली बार कौन सा स्टेट किस देश पर नापें, राजस्थान या गुजरात? कमेंट में बताइए।",
+   "events": {
+    "agli": {
+     "word": "अगली"
+    },
+    "state": {
+     "word": "स्टेट"
+    },
+    "rajasthan": {
+     "word": "राजस्थान"
+    },
+    "gujarat": {
+     "word": "गुजरात?"
+    },
+    "comment": {
+     "word": "कमेंट"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "north-west India: Rajasthan and Gujarat waiting with question marks, then the camera pulls back to the three lit states and the hovering countries of the first frame",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "comment",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "agli",
+      "what": "the camera pans to the north-west"
+     },
+     {
+      "at": "state",
+      "what": "a tape measure unrolls across the map"
+     },
+     {
+      "at": "rajasthan",
+      "what": "Rajasthan traces and lifts with a question mark"
+     },
+     {
+      "at": "gujarat",
+      "what": "Gujarat traces and lifts with a question mark"
+     },
+     {
+      "at": "comment",
+      "what": "the camera pulls back to the opening frame and the three countries float back to their hover spots"
+     }
+    ],
+    "things": [
+     "rajasthan",
+     "gujarat",
+     "tape measure",
+     "question marks"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ]
+}
