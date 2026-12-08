@@ -392,7 +392,7 @@ export const BigDie: React.FC<{ tone: (i: number) => number; lift?: (i: number) 
 
 /** One transistor (a FinFET), fin along x, gate across it along z; centred on the origin, the substrate top at y = 0.
  * `gate` glows the gate, `flow` shows current dots streaming along the fin, `wrap` 0..1 brings the gate's sides down. */
-export const FIN = { len: 3.2, w: 0.22, h: 0.55, gate: 0.6 } as const;
+export const FIN = { len: 3.2, w: 0.16, h: 0.95, gate: 0.6 } as const;
 export const FinFET3D: React.FC<Group & { gate?: number; flow?: number; wrap?: number; f?: number; fin?: number; hi?: number; contacts?: boolean }> = ({ gate = 0, flow = 0, wrap = 1, f = 0, fin = 0, hi = 0, contacts = true, ...g }) => (
   <group {...g}>
     <mesh material={mat("silicon", "#3a3f50")} position={[0, -0.15, 0]}><boxGeometry args={[FIN.len + 0.6, 0.3, 2.0]} /></mesh>
@@ -403,7 +403,7 @@ export const FinFET3D: React.FC<Group & { gate?: number; flow?: number; wrap?: n
       <boxGeometry args={[FIN.len, FIN.h, FIN.w]} />
     </mesh>
     {/* source and drain contacts at the fin's ends */}
-    {contacts && [-1, 1].map((s) => <Block key={s} size={[0.5, 0.75, 0.6]} radius={0.03} material={mat("brushed", "#b9a06c")} position={[s * (FIN.len / 2 - 0.1), 0.38, 0]} />)}
+    {contacts && [-1, 1].map((s) => <Block key={s} size={[0.5, 1.05, 0.6]} radius={0.03} material={mat("brushed", "#b9a06c")} position={[s * (FIN.len / 2 - 0.1), 0.52, 0]} />)}
     {/* the gate: a top bar and two sides wrapping the fin */}
     <group>
       <mesh position={[0, FIN.h + 0.12, 0]} material={mat("brushed", "#8a5a3a", { emissive: TECH.amber, emissiveIntensity: q(gate, 10) * 1.2 })}><boxGeometry args={[FIN.gate, 0.2, 1.4]} /></mesh>

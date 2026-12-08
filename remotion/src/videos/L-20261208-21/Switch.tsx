@@ -56,7 +56,7 @@ const Switch: React.FC<SceneProps> = (p) => {
       <InstancedField position={[0, -0.3, FIELD_Z]} cols={24} rows={24} spacing={1.15} shape="transistor" start={-60} reveal={1} wave={on("field") || on("dive") || on("flicker") || on("ripple") ? (on("ripple") ? 12 : 6) : 0} waveColor={TECH.cyan} pick={pick} pickColor={TECH.amber} seed="L0821-field" />
       {/* the one transistor, drawn big */}
       <group>
-        <Hit f={f} hit={hitFrames(b)}><FinFET3D contacts={!side} f={f} gate={gate} flow={flow} wrap={wrap} fin={Math.max(k("fin", 12), k("finup", 12))} hi={Math.max(k("one", 12) * (1 - k("fin", 10)), 0)} /></Hit>
+        <Hit f={f} hit={hitFrames(b)}><FinFET3D contacts={!side} f={f} gate={gate} flow={flow} wrap={wrap} fin={Math.max(k("fin", 12), k("finup", 12)) * (1 - k("off", 8))} hi={Math.max(k("one", 12) * (1 - k("fin", 10)), 0)} /></Hit>
       </group>
       {/* the tiny calculator block */}
       {calcK > 0.02 && <group position={CALC} scale={q(calcK)}>

@@ -35,7 +35,7 @@ const Phone: React.FC<SceneProps> = (p) => {
     screen: { look: [PH[0], 2.75, 0.1], dir: [0.1, 0.05, 1], d: 3.6 },
     chip: { look: [0, 1.0, 0], dir: [0.35, 0.5, 1], d: 5.2 },
   };
-  const pos = (on2: string): V3 => (on2 === "plate" ? [0, 0.42, 1.86] : [0, 1.3, 0]);
+  const pos = (on2: string): V3 => (on2 === "plate" ? [2.0, 1.25, 0.6] : [0, 1.3, 0]);
   return (
     <Shot p={p} b={b} anchors={anchors} seed="phone" backdrop={NIGHT} floor="reflect" bloom={1.15} light={0.85}
       dust={{ c: [-15, 2, -2], r0: 4, r1: 18, size: 0.07, color: "#8fc2ff" }} fog={{ color: "#03050c", near: 14, far: 40 }}
