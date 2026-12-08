@@ -228,6 +228,14 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    `chamberParticles`), `ProblemSolutionMorph` (the simple version fails on its word, shaking and glowing red with the
    problem's tag, then morphs into the fixed design with the fix's label; `problemFixState`). Poses in `studiedGeo.ts`;
    stills in the `Studied3DDemo` composition. The micro-macro zoom rule is `ScaleZoom`.
+8k. **Truck gearbox** — `TruckBox.tsx` (2026-12-08, for v-20261208-22): `TruckGearbox` (an Eaton Fuller-style 18-speed
+   range-and-splitter box cut open, main shaft along x: input gear, five front-section gears over a countershaft each with a
+   `SlideCollar`, then the rear section in its own case with the splitter pair and the range pair and their collars; `engaged`
+   0..4 and `lock` pick the front gear, `range`/`split` 0..1 slide the rear collars, `pull` slides the rear section out, `*Lit`
+   glow the parts, `cases` x-ray shells), `SpurGear`, `SlideCollar`, `ShiftGate` (an H gate, slots R, LO, 1-4 as `GATE_SLOTS`,
+   `lit`/`dim` per slot), `TruckStick` (a long lever with a barrel knob: a range lever on its front flips with `range`, a
+   splitter button on its side presses with `split`; `stickTilt(slot)` leans it into a slot, `knobAt` finds the knob),
+   `Thumb`, `CabShell` (a see-through truck cab) and `StepBlock` (one lit step of a gear staircase). Illustrations, not to scale.
 9. **The cast** — `Character3D` "Byte" (poses `idle | point | pointLeft | shrug | surprised | wave |
    think`, faces, seeded blinks, `talk` ranges).
 

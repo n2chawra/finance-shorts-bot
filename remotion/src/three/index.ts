@@ -44,3 +44,4 @@ export * from "./Rotary";
 export * from "./Gauge";
 export * from "./MaxGear";
 export * from "./Studied";
+export * from "./TruckBox";
