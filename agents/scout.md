@@ -64,7 +64,8 @@ a launch, a collapse from the last 14 days) that people are watching right now. 
 
 - **Every topic is one of the long formats in `channels/<channel>/research/formats.json`** (`format:
   long`). The topic names its format in `stories` and its reference video in `demand` (title, views,
-  url; 500,000+ views). Add a new long format there when 2+ videos with 1M+ views share a shape we
+  url; 500,000+ views, unless the channel's `profile.md` "Long videos" sets its own demand rule: the geography
+  channel's may rest on a proven family of its 2026-12-08 long scan, re-checked in the market data each time). Add a new long format there when 2+ videos with 1M+ views share a shape we
   don't have (and propose the story id if `generator/variety.py` lacks it).
 - **Chapters**: one per item, every chapter a mini story with a figure and a cliffhanger into the next;
   a recap-and-tease every 2–3 minutes; the strongest item last.
@@ -74,6 +75,14 @@ a launch, a collapse from the last 14 days) that people are watching right now. 
   like the Shorts (`generator/reach.py`).
 - Every figure is a sourced fact or comes from `maths`. If a format needs a calculation we lack, route
   a `template` proposal.
+
+## 1b. Rotation and the stop rule (channels whose formats file sets them; geography since 2026-12-08)
+`state --format long` may show `long_formats_due` (the long formats take turns: one of each in a week of three) and
+`long_stop` (`generator/formats.py`). Keep at least one usable topic for **every** format in the rotation, the next
+`due` one first: a due format with `open_topic: false` is tonight's first job. Never add a topic that repeats a
+`long_stop.killed` video's format and angle (its topic shows `blocked_by` "killed by the long stop rule"; check-plan
+refuses it): mark that feed topic `"status": "rejected"` with the reason, and say in the report which angle died and
+what you tried instead. When `long_stop.paused` is true, add no topics; report it (the owner was notified once).
 
 ## 2. Every run: find topics (at most 10 searches, 12 page reads)
 Every fact is the **latest release** (search for a newer annual or quarterly figure first). Re-check

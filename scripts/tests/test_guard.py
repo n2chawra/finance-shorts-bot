@@ -308,7 +308,43 @@ def test_the_war_group_stays_at_most_three_in_fourteen(repo: Path) -> None:
     assert any("war formats' mix adds up to 3.5" in x for x in guard.invariants("HEAD"))
     change(repo, "channels/demo/research/formats.json", json.dumps({"formats": [{"id": "a", "group": "war", "mix": 3}]}))
     assert guard.invariants("HEAD") == []
-    change(repo, "generator/formats.py", 'GROUP_CAPS = {"war": 4, "trial": 1}\n')
+    change(repo, "generator/formats.py", 'GROUP_CAPS = {"war": 4, "trial": 1}\n' + LONG_STOP)
     assert any("GROUP_CAPS" in x for x in guard.invariants("HEAD"))
-    change(repo, "generator/formats.py", 'GROUP_CAPS = {"war": 3, "trial": 1}\n')
+    change(repo, "generator/formats.py", 'GROUP_CAPS = {"war": 3, "trial": 1}\n' + LONG_STOP)
     assert guard.invariants("HEAD") == []
+
+
+LONG_STOP = 'LONG_STOP = {"days": 7, "minImpressions": 1000, "minCtr": 0.03, "first": 4, "minViews7d": 2000, "reachGraceDays": 7}\n'
+
+
+@pytest.mark.parametrize("loose", ['"minImpressions": 500', '"minCtr": 0.02', '"minViews7d": 1000', '"days": 14', '"first": 6'])
+def test_the_long_stop_floors_never_loosen(repo: Path, loose: str) -> None:
+    """Owner, 2026-12-08: no impressions means viewers don't want it; an agent can't lower the bar in code."""
+    change(repo, "generator/formats.py", 'GROUP_CAPS = {"war": 3, "trial": 1}\n' + LONG_STOP)
+    assert guard.invariants("HEAD") == []
+    key = loose.split(":")[0]
+    import re
+    change(repo, "generator/formats.py", 'GROUP_CAPS = {"war": 3, "trial": 1}\n' + re.sub(key + r": [\d.]+", loose, LONG_STOP))
+    assert any("LONG_STOP" in x for x in guard.invariants("HEAD"))
+    change(repo, "generator/formats.py", 'GROUP_CAPS = {"war": 3, "trial": 1}\n')
+    assert any("must keep LONG_STOP" in x for x in guard.invariants("HEAD"))
+
+
+def test_the_stop_rules_in_a_formats_file_are_the_owners(repo: Path) -> None:
+    slug = "geography-maps-geopolitical-mysteries"
+    f = f"channels/{slug}/research/formats.json"
+    base = {"longStop": {"minViews7d": 2000}, "earlyStop": {"first": 3}, "formats": [{"id": "a", "mix": 1}]}
+    sh(repo, "checkout", "-q", "main")
+    change(repo, f, json.dumps(base))
+    sh(repo, "checkout", "-q", "-B", "agent/improver/x")
+    change(repo, f, json.dumps({**base, "formats": [{"id": "a", "mix": 2}]}))   # the mix is the improver's
+    assert guard.check("improver", "main", "HEAD")["ok"]
+    change(repo, f, json.dumps({**base, "longStop": {"minViews7d": 2000, "override": True}}))
+    assert any("`longStop` is the owner's" in x for x in guard.check("improver", "main", "HEAD")["reasons"])
+    change(repo, f, json.dumps({**base, "formats": [{"id": "a", "mix": 1, "earlyStopOverride": True}]}))
+    assert any("earlyStopOverride" in x for x in guard.check("improver", "main", "HEAD")["reasons"])
+    sh(repo, "checkout", "-q", "-B", "agent/scout/x/" + slug, "main")
+    change(repo, f"channels/{slug}/longform/topics.json", json.dumps({"topics": []}))
+    change(repo, f"channels/{slug}/longform/backlog.json", json.dumps({"items": []}))
+    r = guard.check("scout", "main", "HEAD", channel=slug)
+    assert r["ok"], r["reasons"]

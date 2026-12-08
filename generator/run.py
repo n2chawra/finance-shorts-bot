@@ -257,6 +257,19 @@ def state(root: Path = ROOT, fmt: str = "short") -> dict:
     allowed = variety.allowed_templates(entries, enabled)
     blocked = variety.blocked_categories(entries)
     feed = topics.for_state(entries, today, blocked, allowed, root, fmt)
+    # the long stop rule (owner, 2026-12-08; formats.json `longStop`): a flop kills its topic and angle, and the first
+    # long videos all under the views floor pause long videos with one owner notification
+    long_stop = formats.long_stop(entries, root, history.now()) if fmt == "long" else None
+    if long_stop:
+        for t in feed["topics"]:
+            if (k := formats.killed_like(t, long_stop["killed"], root)):
+                t["usable_now"] = False
+                t["blocked_by"] = f"killed by the long stop rule: {k['video']} ({k['title']}) {k['why']}; same format and angle"
+        if long_stop["paused"] and not sample and mode in ("video", "idle"):
+            mode, why = "paused", f"long stop rule: {long_stop['why']}"
+            long_stop["notified_now"] = formats.notify_long_pause(long_stop, root)
+    long_due = (formats.long_due(entries, root, {s for t in feed["topics"] if t.get("usable_now") for s in t.get("stories") or []})
+                if fmt == "long" else [])
     # a channel whose Shorts only promote its long videos (generator/promo.py; owner, 2026-11-25): no Shorts feed,
     # the long videos that still need a promo instead, and nothing to make when none does
     promos = promo.for_state(everything, history.now(), root) if fmt == "short" and not sample else None
@@ -298,6 +311,9 @@ def state(root: Path = ROOT, fmt: str = "short") -> dict:
         "core_formats": formats.core_ids(root, fmt), "core_needed": formats.core_needed(entries, root, fmt),
         # the mix (owner, 2026-12-08): a channel whose formats carry `mix` fills the most-behind format first
         **({"formats_due": formats.due(entries, root, fmt)} if formats.has_mix(root, fmt) else {}),
+        # long formats in turn (formats.json `longRotation`): the first `due` row is the next long video's format
+        **({"long_formats_due": long_due} if long_due else {}),
+        **({"long_stop": long_stop} if long_stop else {}),
         # the weekly loop's category verdicts (improvement/categories.py), when it has written them
         **({"categories": cats} if fmt == "short" and (cats := categories_for_state(root)) else {}),
         # how the beats are arranged: a growing library, least used first (improvement/research/shapes.json)
@@ -406,6 +422,28 @@ def long_narrator(current: str | None, previous: str | None, earlier: list[dict]
     return next_narrator(earlier, taken, free)
 
 
+def long_plan_problems(plan: dict, entries: list[dict], root: Path = ROOT) -> list[str]:
+    """A long plan on a channel with `longRotation` / `longStop` (formats.json): its format is due in the rotation, its
+    topic and angle weren't killed by the stop rule, and long videos aren't paused."""
+    today = history.ist_day(history.now().isoformat())
+    feed = [t for t in topics.of_format(topics.load(root, "long"), "long")
+            if topics.why_unavailable(t, entries, today) is None and topics.blocked_reason(t, today, "long", root) is None]
+    stop = formats.long_stop(entries, root, history.now())
+    killed = stop["killed"] if stop else []
+    open_stories = {s for t in feed if not formats.killed_like(t, killed, root) for s in t.get("stories") or []}
+    out = formats.long_rotation_problems(plan, entries, root, open_stories)
+    if stop:
+        feed_id = (plan.get("topic") or {}).get("feed_id")
+        topic = topics.get(feed_id, root, "long") if feed_id else None
+        if (k := formats.killed_like(topic or {"title": (plan.get("topic") or {}).get("title"), "stories": [plan.get("story")],
+                                                  "angle": (plan.get("topic") or {}).get("angle")}, killed, root)):
+            out.append(f"this topic repeats {k['video']} ({k['title']}), killed by the long stop rule ({k['why']}): pick another "
+                       f"topic or angle")
+        if stop["paused"]:
+            out.append(f"long videos are paused by the long stop rule: {stop['why']}")
+    return out
+
+
 def check_plan(vid: str, root: Path = ROOT) -> list[str]:
     plan = _read(_dir(vid, root) / "plan.json")
     missing = [k for k in PLAN_KEYS if k not in plan]
@@ -437,6 +475,7 @@ def check_plan(vid: str, root: Path = ROOT) -> list[str]:
         if fmt == "long":
             # owner, 2026-11-23: a long title says the story's common name as people search it, then the curiosity
             problems += thumbs.long_title_problems(plan["title"], thumbs.topic_search(vid, root))
+            problems += long_plan_problems(plan, entries, root)
         if fmt == "short" and "#shorts" not in [h.lower() for h in plan["hashtags"]]:
             problems.append("hashtags must include #Shorts")
         # every plan names its money, from the channel's own currencies (generator/pack.py; channel #1: USD

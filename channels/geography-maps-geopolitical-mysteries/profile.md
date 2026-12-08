@@ -63,3 +63,17 @@ and never speak. No footage, no faces on camera. Wars and conflicts (owner, 2026
 **How it looks and sounds.** Flat political maps with small cartoon characters doing something in each
 place, figures on signs and labels, a camera that pushes in, pulls out and follows routes; one British
 narrator (`bm_george`), about 185 words a minute; 15-65 s by format (`research/formats.json` `length`).
+
+**Long videos** (owner, 2026-12-08; `research/long-2026-12-08.md`). Three a week, 4-6 min, one of each long format in turn
+(`research/formats.json` `longRotation`): elimination rounds on real data, the world by one rule ("what if every
+country" / "sized by"), and how a country's borders got their shape (true history to today, never an invented
+future). Only those families: the scan found most of their videos past 10K views from channels of a few thousand
+subscribers. **Scout's demand rule on this channel**: a long topic's reference may be a video of one of these three
+families in the 2026-12-08 scan (with its views, subscribers and URL in `demand`, `demand_family` naming the family)
+instead of a 500K+ video, as long as the family still holds: before adding a topic, Scout re-checks the family in the
+week's market data (`git show origin/market-data:geography-maps-geopolitical-mysteries/market.json`, `long`) and a
+YouTube search filtered to this month, and records it in `demand_check` ("market 2026-12-15: 7 of 9 new elimination
+videos past 10K"). When most of the family's recent videos no longer pass 10K, it adds no new topic of that family and
+says so in its report. Other channels keep Scout's 500K rule. The stop rule (`longStop`): a long video under 1,000
+impressions or 3% click-through at 7 days kills its topic, and Scout never proposes that format's same angle again
+(`state --format long` → `long_stop.killed`); none of the first 4 past 2,000 views at 7 days pauses long videos.

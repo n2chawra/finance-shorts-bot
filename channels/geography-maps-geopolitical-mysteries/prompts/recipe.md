@@ -181,3 +181,67 @@ in play and the places change. Two videos in a row never open on the same pictur
   bale, a car carrier, a tanker, one after another). Write lists that can be pictured.
 - Something new on screen at least every 1.8 s (`channel.json` `motion.maxGapSec`), and small life in
   between: ships sailing, labels writing on, pins pulsing, the camera drifting over the map.
+
+## Long videos (owner, 2026-12-08)
+
+Three long videos a week, **240-360 s** (4-6 min; about 185 words a minute: **750-1,050 words in 45-65 beats**, a beat
+3-6 s), one of each long format in turn (`state --format long` → `long_formats_due`: tell the first `due` one). Only the
+families most proven in `research/long-2026-12-08.md`. 1920×1080, the same flat kit and the same look as the Shorts:
+**close shots on the place** (a region, a border, a coast), big labels, flags and small characters on the map; a
+whole-world frame only to set up or pay off a round, never held past 4 s. Something new every 1.8 s
+(`motion.maxGapSec`), a new picture every 3-6 s, a recap-and-tease every 2 minutes or so.
+
+Rules for all three:
+- **Real data only.** Every value a round, a size or a date rests on is a sourced fact or a sourced table (the topic's
+  `facts` and `tables`: World Bank, CIA World Factbook final edition, UN, Natural Earth, Britannica, official
+  histories), and every deletion, size, share and difference is computed by code from it. A table's figure that goes
+  on screen is a `facts` entry with its URL; "Data: <source> · <month>" shows it.
+- **No invented future**: no "to the year 10000", no forecast, no "will". A "what if" is said to be a thought
+  experiment on real numbers in the first 10 s and on screen.
+- **War**: if a war, partition or disputed place appears (map history often has one), the profile's war rules hold:
+  through the map only, no tolls, no side, no winner, neutral names, each claim drawn and labelled "claimed by X"; the
+  plan sets `topic.conflict: true` (and `topic.claims` for a disputed area).
+- `topic.map_answer` names what the map shows (check-plan), as for a Short.
+- **Title**: 40-65 characters, the words people search (the topic's `search`; check-plan's long-title rule), never a
+  title copied from the scan or a reference ("If a Line Touches Your Country…" is theirs). **Thumbnail**: the changed
+  world map (or the country's changed outline) filling the frame, readable at phone size: the one country that matters
+  in a strong colour, the rest muted; 1-3 huge words that add to the title; at most one face, reacting.
+- **Payoff** near the end is the most surprising computed result or dated fact; the last line loops to the first frame.
+- **Stop rule** (formats.json `longStop`): a long video under 1,000 impressions or 3% click-through at 7 days kills its
+  topic and angle; if none of the first 4 reaches 2,000 views at 7 days, long videos pause and the owner is told.
+
+### Elimination on real data (`long_elimination`)
+- **First 5 seconds:** the whole world map with the rule on a sign ("Fewer than 2 neighbours? Deleted.") and the first
+  countries already greying out on the word; the viewer's region in view by 5 s. No figure in the first 3 s.
+- **Beats:** the rules board (each round's measured quantity and its source) → round 1: threshold, countries grey out
+  region by region in close shots, a survivors counter on a sign (code) → rounds 2-5, each a new sourced quantity
+  (population, area, coastline, neighbours, highest point, land border length) and a closer camera → the viewer's
+  region checked every round (the US, UK, India, Canada, Australia) → recap at ~2:00 → the last 3 face off value by
+  value → the survivor.
+- **Pace:** rounds speed up; the biggest single cut (e.g. every landlocked country at once) at ~60%.
+- **Payoff:** the survivor and the one number that saved it, and how close the runner-up came (a computed difference).
+- **Device:** choropleth grey-out on words; the physics kit's rolling ball (renderer/physics, `remotion/src/flat/physics.tsx`)
+  only as a said, visible tie-break between two real values, never to decide who survives.
+- **Title:** the rule as people search it ("Fewer Neighbours Than This? Your Country Is Deleted"); our own rule every
+  time, never theirs (a line, a ball, a flag, a city).
+
+### The world by one rule (`long_world_rule`)
+- **First 5 seconds:** the changed world map already on screen in frame 0 (countries swollen or vanished), the real map
+  ghosted under it, the rule said: "This is the world if every country were as big as its coastline."
+- **Beats:** the rule and its source (what is counted) → continent by continent in close shots, the biggest swaps named
+  (who grew, who vanished; shares computed) → recap and tease at ~2:00 ("one small country is about to become a
+  giant") → the surprise at ~70% → the viewer's country → the top 3 → back to the normal map, the difference named.
+- **Payoff:** the most surprising size change, computed.
+- **Device:** a cartogram on the flat map (each country scaled by its value, the real outline ghosted).
+- **Rule choice:** one sourced, measured value per country that nobody in the scan used this month (not McDonald's,
+  TikTok, Facebook, Starbucks, YouTube, population or the same clock).
+
+### How the borders got their shape (`long_map_history`)
+- **First 5 seconds:** today's outline of the country, its strangest past outline laid over it, the year counter
+  already moving: "Poland's borders have moved hundreds of kilometres. Here is every step."
+- **Beats:** one dated step per beat or two on a year slider (a union, a treaty, a partition, a sale), each year a
+  sourced fact, the camera close on the border that moves → the biggest loss or gain at ~60% → recap at ~2:00 → the last
+  change → today's outline, each era's outline ghosted over it.
+- **Payoff:** the most surprising true change (how much was lost or gained, computed from the shapes).
+- **Device:** year slider, borders erased and redrawn, pieces lifting off to the neighbour that took them.
+- **True to today**: where historians disagree, say so; the war years follow the war rules.

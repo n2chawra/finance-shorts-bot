@@ -114,7 +114,7 @@ def _settings(root: Path = ROOT) -> dict:
         data = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
     except ValueError:
         return {}
-    return {k: data[k] for k in ("mixSince", "earlyStop") if k in data}
+    return {k: data[k] for k in ("mixSince", "earlyStop", "longRotation", "longStop") if k in data}
 
 
 def _since(e: dict, since: str | None) -> bool:
@@ -206,6 +206,183 @@ def mix_due_problems(plan: dict, entries: list[dict], root: Path = ROOT, fmt: st
     most = [r["id"] for r in rows if not r["blocked"]][:3]
     return [f"story {row['id']!r} is over its share of the mix: {row['why']}. Tell the most-due format instead "
             f"({', '.join(most)}; state.formats_due)"]
+
+
+# ---------------- long videos (owner, 2026-12-08, geography: research/long-2026-12-08.md) ----------------
+# Long formats (`"format": "long"`) never enter the Shorts mix: load()/has_mix()/due() read one format at a time.
+# A channel's formats file may set `longRotation` ({formats: [...]}: one of each in turn, so 3 a week are one of
+# each) and `longStop` (the stop rule below). Without them nothing here applies (the other channels' long videos).
+
+def long_rotation(root: Path = ROOT) -> list[str]:
+    """The long formats that take turns (formats.json `longRotation.formats`, live ones only), or []."""
+    cfg = _settings(root).get("longRotation")
+    if not isinstance(cfg, dict):
+        return []
+    live = {f["id"] for f in load(root, "long")}
+    return [i for i in cfg.get("formats") or [] if isinstance(i, str) and i in live]
+
+
+def long_due(entries: list[dict], root: Path = ROOT, open_stories: set[str] | None = None) -> list[dict]:
+    """Each rotating long format, the one told longest ago first: [{id, name, last_told, due, open_topic, why}]. A format
+    told in the last len(rotation) - 1 long videos is not due. `open_stories`: the stories of the long feed's open topics
+    (a due format without one is flagged so Scout fills it)."""
+    rot = long_rotation(root)
+    if not rot:
+        return []
+    from .variety import story_of
+    told = [story_of(e) for e in entries if e.get("format", "long") == "long"]
+    recent = told[-(len(rot) - 1):] if len(rot) > 1 else []
+    names = {f["id"]: f.get("name") for f in load(root, "long")}
+    out = []
+    for i in rot:
+        last = max((n for n, s in enumerate(told) if s == i), default=-1)
+        why = f"told in the last {len(rot) - 1} long videos (one of each in turn)" if i in recent else ""
+        row = {"id": i, "name": names.get(i), "last_told": (len(told) - last) if last >= 0 else None,
+               "due": i not in recent, "why": why}
+        if open_stories is not None:
+            row["open_topic"] = i in open_stories
+        out.append(row)
+    return sorted(out, key=lambda r: (not r["due"], -(r["last_told"] or 10_000)))
+
+
+def long_rotation_problems(plan: dict, entries: list[dict], root: Path = ROOT, open_stories: set[str] | None = None) -> list[str]:
+    """A long plan tells a due rotating format. Steps aside when no due format has an open feed topic (never a gap)."""
+    rows = long_due(entries, root, open_stories)
+    row = next((r for r in rows if r["id"] == plan.get("story")), None)
+    if row is None or row["due"]:
+        return []
+    due = [r for r in rows if r["due"]]
+    if open_stories is not None and not any(r.get("open_topic") for r in due):
+        return []
+    return [f"story {row['id']!r} was {row['why']}: tell {' or '.join(r['id'] for r in due)} (state.long_formats_due)"]
+
+
+LONG_STOP = {"days": 7, "minImpressions": 1000, "minCtr": 0.03, "first": 4, "minViews7d": 2000, "reachGraceDays": 7}
+
+
+def _json(root: Path, rel_path: str) -> dict:
+    try:
+        d = json.loads(cpath(root, rel_path).read_text(encoding="utf-8"))
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _num(v) -> float | None:
+    return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+
+
+def long_stop(entries: list[dict], root: Path = ROOT, now=None) -> dict | None:
+    """The long stop rule (owner, 2026-12-08: "if I make a video and it gets no impressions they don't want it"), or None
+    when the channel's formats file has no `longStop`.
+
+    - **Topic kill**: a long video `days` (7) or more after it went out with under `minImpressions` (1,000) impressions or
+      under `minCtr` (3%) click-through kills its topic: Scout never proposes that format's same angle again
+      (`killed_like`), and check-plan refuses it. Impressions and CTR are metrics/analytics.json's totals (ingest, from
+      the Reporting API's reach report); a video whose reach report still hasn't arrived `reachGraceDays` after day 7
+      counts as 0 impressions (ingest leaves a video with none at null).
+    - **Pause**: once the channel's first `first` (4) long videos made since `since` all have their 7-day views
+      (metrics/videos.json `views7d`) and none reached `minViews7d` (2,000), long videos pause until the owner sets
+      `override: true`."""
+    cfg = _settings(root).get("longStop")
+    if not isinstance(cfg, dict):
+        return None
+    from datetime import datetime, timedelta, timezone
+    from .variety import story_of
+    rule = {**LONG_STOP, **{k: v for k, v in cfg.items() if k in LONG_STOP and _num(v) is not None}}
+    now = now or datetime.now(timezone.utc)
+    since = cfg.get("since") if isinstance(cfg.get("since"), str) else None
+    stats = {v.get("id"): v for v in _json(root, "metrics/videos.json").get("videos", []) if isinstance(v, dict)}
+    reach = {v.get("id"): v for v in _json(root, "metrics/analytics.json").get("videos", []) if isinstance(v, dict)}
+    longs = [e for e in entries if e.get("format") == "long" and _since(e, since)]
+    killed, waiting = [], []
+    for e in longs:
+        s, r = stats.get(e.get("id")) or {}, reach.get(e.get("id")) or {}
+        pub = s.get("publishAt") or r.get("publishAt")
+        if not pub:
+            continue    # not out yet
+        try:
+            age = (now - datetime.fromisoformat(str(pub).replace("Z", "+00:00"))).total_seconds() / 86400
+        except ValueError:
+            continue
+        if age < rule["days"]:
+            continue
+        imp, ctr = _num(r.get("impressions")), _num(r.get("ctr"))
+        if imp is None and age >= rule["days"] + rule["reachGraceDays"]:
+            imp = 0.0
+        if imp is None:
+            waiting.append(e.get("id"))
+            continue
+        why = []
+        if imp < rule["minImpressions"]:
+            why.append(f"{int(imp):,} impressions (floor {int(rule['minImpressions']):,})")
+        if imp > 0 and ctr is not None and ctr < rule["minCtr"]:
+            why.append(f"{ctr:.1%} click-through (floor {rule['minCtr']:.0%})")
+        if why:
+            t = e.get("topic") if isinstance(e.get("topic"), dict) else {}
+            killed.append({"video": e.get("id"), "feed_id": t.get("feed_id"), "story": story_of(e), "title": t.get("title") or e.get("title"),
+                           "why": f"at {rule['days']:g}+ days: " + " and ".join(why)})
+    first = sorted(longs, key=lambda e: str(e.get("created_at") or ""))[:int(rule["first"])]
+    views = [_num((stats.get(e.get("id")) or {}).get("views7d")) for e in first]
+    paused = (len(first) == int(rule["first"]) and all(v is not None for v in views)
+              and all(v < rule["minViews7d"] for v in views) and cfg.get("override") is not True)
+    why = (f"none of the first {int(rule['first'])} long videos reached {int(rule['minViews7d']):,} views at 7 days "
+           f"({', '.join(str(e.get('id')) + ' ' + format(int(v), ',') for e, v in zip(first, views))}): long videos pause until the owner sets "
+           f"longStop.override in research/formats.json") if paused else None
+    return {"rule": rule, "killed": killed, "waiting_for_reach": waiting, "paused": paused, "why": why,
+            "first": [{"video": e.get("id"), "views7d": v} for e, v in zip(first, views)],
+            "override": cfg.get("override") is True}
+
+
+def _words(v) -> set[str]:
+    items = v if isinstance(v, list) else [v]
+    return {w for x in items if isinstance(x, str) for w in re.findall(r"[a-z0-9]+", x.lower()) if len(w) > 2}
+
+
+def killed_like(topic: dict, killed: list[dict], root: Path = ROOT) -> dict | None:
+    """The killed long video this topic repeats: its own feed topic, or the same format with the same angle (a title or
+    angle at word-overlap 0.5+, or the same `subject`)."""
+    from .variety import similarity
+    from . import topics as _topics
+    stories = set(topic.get("stories") or ([topic["story"]] if topic.get("story") else []))
+    for k in killed:
+        if k.get("feed_id") and k["feed_id"] == topic.get("id"):
+            return k
+        if k.get("story") not in stories:
+            continue
+        old = _topics.get(k["feed_id"], root, "long") if k.get("feed_id") else None
+        old = old or {"title": k.get("title")}
+        if similarity(topic.get("title") or "", old.get("title") or "") >= 0.5 \
+                or (topic.get("angle") and old.get("angle") and similarity(topic["angle"], old["angle"]) >= 0.5) \
+                or (_words(topic.get("subject")) and _words(topic.get("subject")) == _words(old.get("subject"))):
+            return k
+    return None
+
+
+LONG_STOP_NOTICE = "long-stop-paused"
+
+
+def notify_long_pause(stop: dict, root: Path = ROOT) -> bool:
+    """Write the one owner notification for a paused long side (notifications/studio.json, key long-stop-paused).
+    Returns True when it was added now; never twice."""
+    if not stop or not stop.get("paused"):
+        return False
+    f = cpath(root, "improvement/notifications/studio.json")
+    try:
+        data = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+    except (OSError, ValueError):
+        return False    # never overwrite a file we can't read
+    items = data.get("notifications") if isinstance(data.get("notifications"), list) else []
+    if any(isinstance(n, dict) and n.get("key") == LONG_STOP_NOTICE for n in items):
+        return False
+    items.append({"key": LONG_STOP_NOTICE, "severity": "warning",
+                  "title": "Long videos paused: none of the first 4 reached 2,000 views in a week",
+                  "detail": stop.get("why") or "",
+                  "fix": "Decide: keep long videos off (nothing to do), or set longStop.override to true in "
+                         "research/formats.json to resume them (owner rule, 2026-12-08)."})
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps({**data, "notifications": items}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return True
 
 
 # Since 2026-11-04 every Short is big money unless the variant system (improvement/arms.py) assigns the

@@ -1,0 +1,724 @@
+{
+  "note": "The geography channel's long-video feed (owner 2026-12-08: 3 long videos a week, 4-6 min, only the families most proven in research/long-2026-12-08.md). Scout keeps it (agents/scout.md, the channel's profile.md 'Long videos'); Studio reads it through state --format long. Seeded 2026-12-08 with 2 topics per long format.",
+  "topics": [
+    {
+      "format": "long",
+      "kind": "evergreen",
+      "priority": "high",
+      "templates": [
+        "long_story"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "found": "2026-12-08",
+      "expires": "2027-12-08",
+      "status": "new",
+      "id": "2026-12-08-five-real-map-rules",
+      "title": "Every Country vs 5 Real Map Rules: Only 1 Survives",
+      "category": "elimination",
+      "stories": [
+        "long_elimination"
+      ],
+      "subject": [
+        "every country",
+        "map rules"
+      ],
+      "search": "only one country survives",
+      "demand": {
+        "title": "If a Line Touches Your Country, It's Deleted. Only 1 Survives",
+        "views": 508999,
+        "url": "https://youtube.com/watch?v=uwbsAvo2QBA",
+        "channel": "Panic Maps",
+        "channelSubs": 4320,
+        "durationSec": 538,
+        "outlier": 117.8,
+        "ageDays": 34,
+        "from": "research/long-2026-12-08.md (long-scan.json)"
+      },
+      "demand_family": "elimination round: 34 videos in the scan, 30 past 10K, 16 past 100K, median 95K, 20 channels (long-2026-12-08.md)",
+      "hook": "Every country on Earth plays five rounds of real geography. Lose one, and you're deleted.",
+      "angle": "Five rounds, each one measured number from a public table: people, land, coastline, neighbours, highest point. Each round's threshold deletes countries region by region until one is left; the survivor and why are computed by code, not chosen. Our rule set, not a line, ball or flag.",
+      "map_answer": "each round greys out countries on the world map by a measured area, coastline, border or elevation until one country is left",
+      "why_now": "The elimination family is the scan's strongest long family by breadth (20 channels, small ones breaking out); nobody in it uses several real-data rounds.",
+      "tables": [
+        {
+          "what": "population, every country",
+          "source": "World Bank (SP.POP.TOTL)",
+          "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+        },
+        {
+          "what": "total area, every country",
+          "source": "World Bank (AG.SRF.TOTL.K2)",
+          "url": "https://data.worldbank.org/indicator/AG.SRF.TOTL.K2"
+        },
+        {
+          "what": "coastline, every country",
+          "source": "CIA World Factbook (final edition; the Factbook stopped publishing on 4 Feb 2026, archive pages remain)",
+          "url": "https://www.cia.gov/the-world-factbook/about/archives/2022/field/coastline"
+        },
+        {
+          "what": "land boundaries and border countries",
+          "source": "CIA World Factbook (final edition; the Factbook stopped publishing on 4 Feb 2026, archive pages remain)",
+          "url": "https://www.cia.gov/the-world-factbook/about/archives/2023/field/land-boundaries"
+        },
+        {
+          "what": "highest point, every country",
+          "source": "CIA World Factbook (final edition; the Factbook stopped publishing on 4 Feb 2026, archive pages remain)",
+          "url": "https://www.cia.gov/the-world-factbook/about/archives/2023/field/elevation"
+        },
+        {
+          "what": "country shapes",
+          "source": "Natural Earth 1:10m admin-0 (public domain)",
+          "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Canada's coastline, the world's longest, in km",
+          "value": 202080,
+          "unit": "km",
+          "as_of": "2022",
+          "source": "CIA World Factbook (final edition; the Factbook stopped publishing on 4 Feb 2026, archive pages remain)",
+          "url": "https://www.cia.gov/the-world-factbook/about/archives/2022/field/coastline",
+          "fixed": true
+        },
+        {
+          "label": "Russia's total area, the world's largest, in km2",
+          "value": 17098242,
+          "unit": "km2",
+          "as_of": "2023",
+          "source": "CIA World Factbook (final edition; the Factbook stopped publishing on 4 Feb 2026, archive pages remain)",
+          "url": "https://www.cia.gov/the-world-factbook/about/archives/2023/countries/russia",
+          "fixed": true
+        },
+        {
+          "label": "Countries bordering China",
+          "value": 14,
+          "unit": "count",
+          "as_of": "2023",
+          "source": "CIA World Factbook (final edition; the Factbook stopped publishing on 4 Feb 2026, archive pages remain)",
+          "url": "https://www.cia.gov/the-world-factbook/about/archives/2023/field/land-boundaries",
+          "fixed": true
+        },
+        {
+          "label": "Countries bordering Russia",
+          "value": 14,
+          "unit": "count",
+          "as_of": "2023",
+          "source": "CIA World Factbook (final edition; the Factbook stopped publishing on 4 Feb 2026, archive pages remain)",
+          "url": "https://www.cia.gov/the-world-factbook/about/archives/2023/field/land-boundaries",
+          "fixed": true
+        },
+        {
+          "label": "Mount Everest's height in metres (China-Nepal border), surveyed 2020",
+          "value": 8849,
+          "unit": "m",
+          "as_of": "2020-12-08",
+          "source": "Britannica (Mount Everest)",
+          "url": "https://www.britannica.com/place/Mount-Everest",
+          "fixed": true
+        }
+      ],
+      "outline": [
+        "hook (show first, each on its word: the whole world map -> the first round's rule on a sign -> the first countries greying out): every country, five real rules, one survivor",
+        "the rules board: the five rounds named, each with its source; the survivor counter at the full count (code)",
+        "round 1 people: a population floor, small states grey out (Pacific, Caribbean, Europe's micro-states), close shots region by region",
+        "round 2 land: an area floor, the next wave goes; the viewer's region checked",
+        "recap and tease at ~1:40: who is still standing, and the round that will cut the most",
+        "round 3 coastline: every landlocked country deleted at once (the biggest single cut), then a coastline floor",
+        "round 4 neighbours: fewer than N bordering countries out; the map now only giants",
+        "round 5 highest point: the last few face off peak by peak",
+        "the survivor (computed), and the one number that saved it; how close the runner-up came",
+        "climb back out: the full world map, everyone back, the survivor glowing -> loop to the first frame"
+      ],
+      "maths": "every round: the threshold applied to the table, the survivor count after it and the deleted list (code); the final comparison as a difference",
+      "verify": [
+        "each round's table values as published (World Bank latest year; Factbook final edition)",
+        "the survivor follows from the thresholds as coded",
+        "Everest 8,849 m (8,848.86 m, China and Nepal 2020)"
+      ],
+      "sources": [
+        "https://data.worldbank.org/indicator/SP.POP.TOTL",
+        "https://data.worldbank.org/indicator/AG.SRF.TOTL.K2",
+        "https://www.cia.gov/the-world-factbook/about/archives/2022/field/coastline",
+        "https://www.cia.gov/the-world-factbook/about/archives/2023/field/land-boundaries",
+        "https://www.cia.gov/the-world-factbook/about/archives/2023/field/elevation",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/"
+      ]
+    },
+    {
+      "format": "long",
+      "kind": "evergreen",
+      "priority": "normal",
+      "templates": [
+        "long_story"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "found": "2026-12-08",
+      "expires": "2027-12-08",
+      "status": "new",
+      "id": "2026-12-08-most-neighbours-deleted",
+      "title": "Fewer Neighbours Than This? Your Country Is Deleted",
+      "category": "neighbours",
+      "stories": [
+        "long_elimination"
+      ],
+      "subject": [
+        "neighbours",
+        "border countries"
+      ],
+      "search": "country with the most neighbours",
+      "demand": {
+        "title": "If a City Has More People Than Your Country, It's Deleted",
+        "views": 262473,
+        "url": "https://youtube.com/watch?v=hhmAjBnJogU",
+        "channel": "Eight Billion Dots",
+        "channelSubs": 1740,
+        "durationSec": 604,
+        "outlier": 150.8,
+        "ageDays": 24,
+        "from": "research/long-2026-12-08.md (long-scan.json)"
+      },
+      "demand_family": "elimination round (long-2026-12-08.md); 'If Your Neighbour Is Deleted, You're Deleted' (Untaleables, 92K) uses neighbours as a chain, not a count: ours is the count",
+      "hook": "Every island nation is already gone. Now, if your country touches fewer than two others, it's next.",
+      "angle": "Rounds on one real number, how many countries each one borders: islands first (0), then 1, 2, 3... up to the last two giants, China and Russia, tied at 14. The tie is broken by total land border length: 22,457 km against 22,407 km, a 50 km finish.",
+      "map_answer": "every country's land borders counted on the map, countries with fewer neighbours greyed out round by round until two giants share the longest borders",
+      "why_now": "An elimination with a real photo-finish nobody in the scan has told; the count and lengths are fixed facts, so no stale data.",
+      "tables": [
+        {
+          "what": "border countries and land boundary length, every country",
+          "source": "CIA World Factbook (final edition; the Factbook stopped publishing on 4 Feb 2026, archive pages remain)",
+          "url": "https://www.cia.gov/the-world-factbook/about/archives/2023/field/land-boundaries"
+        },
+        {
+          "what": "country shapes and shared borders",
+          "source": "Natural Earth 1:10m admin-0 (public domain)",
+          "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Countries bordering China",
+          "value": 14,
+          "unit": "count",
+          "as_of": "2023",
+          "source": "CIA World Factbook (final edition; the Factbook stopped publishing on 4 Feb 2026, archive pages remain)",
+          "url": "https://www.cia.gov/the-world-factbook/about/archives/2023/field/land-boundaries",
+          "fixed": true
+        },
+        {
+          "label": "Countries bordering Russia",
+          "value": 14,
+          "unit": "count",
+          "as_of": "2023",
+          "source": "CIA World Factbook (final edition; the Factbook stopped publishing on 4 Feb 2026, archive pages remain)",
+          "url": "https://www.cia.gov/the-world-factbook/about/archives/2023/field/land-boundaries",
+          "fixed": true
+        },
+        {
+          "label": "China's total land boundary in km",
+          "value": 22457,
+          "unit": "km",
+          "as_of": "2023",
+          "source": "CIA World Factbook (final edition; the Factbook stopped publishing on 4 Feb 2026, archive pages remain)",
+          "url": "https://www.cia.gov/the-world-factbook/about/archives/2023/field/land-boundaries",
+          "fixed": true
+        },
+        {
+          "label": "Russia's total land boundary in km",
+          "value": 22407,
+          "unit": "km",
+          "as_of": "2023",
+          "source": "CIA World Factbook (final edition; the Factbook stopped publishing on 4 Feb 2026, archive pages remain)",
+          "url": "https://www.cia.gov/the-world-factbook/about/archives/2023/field/land-boundaries",
+          "fixed": true
+        }
+      ],
+      "outline": [
+        "hook (each on its word: the world map -> every island nation flashing grey -> a counter of what's left): the islands are gone first",
+        "the rule: count the countries you touch; each round raises the bar by one (code counts)",
+        "round 1 (1 neighbour): the one-border countries (Portugal, Denmark, Haiti, South Korea...) go, close shots on each border",
+        "round 2-3: the map thins, Europe and Africa change most; the viewer's region",
+        "recap and tease at ~2:00: who has the most neighbours on each continent",
+        "rounds 4-8: Brazil (10 neighbours) and Germany (9) hold on, then fall",
+        "the last two: China and Russia, 14 each, borders drawn country by country",
+        "the tie-break: total land border, 22,457 km against 22,407 km; the 50 km difference shown at true scale (code)",
+        "back to the full map, every country back -> loop"
+      ],
+      "maths": "the neighbour count per round from the table; the survivors after each round; the tie-break difference 22,457 - 22,407",
+      "verify": [
+        "China and Russia 14 border countries each and their land-boundary totals in the Factbook's final edition",
+        "Brazil 10 and Germany 9 border countries (Factbook)",
+        "how the Factbook counts territories (Hong Kong and Macau are not counted as China's neighbours)"
+      ],
+      "sources": [
+        "https://www.cia.gov/the-world-factbook/about/archives/2023/field/land-boundaries",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/"
+      ]
+    },
+    {
+      "format": "long",
+      "kind": "evergreen",
+      "priority": "normal",
+      "templates": [
+        "long_story"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "found": "2026-12-08",
+      "expires": "2027-12-08",
+      "status": "new",
+      "id": "2026-12-08-sized-by-coastline",
+      "title": "What If Every Country Were as Big as Its Coastline?",
+      "category": "coastline",
+      "stories": [
+        "long_world_rule"
+      ],
+      "subject": [
+        "coastline"
+      ],
+      "search": "countries sized by coastline",
+      "demand": {
+        "title": "The World If Countries Were Sized By Tiktok Users",
+        "views": 111919,
+        "url": "https://youtube.com/watch?v=iSYS4g8KJ38",
+        "channel": "SoupapiYet",
+        "channelSubs": 10100,
+        "durationSec": 477,
+        "outlier": 11.1,
+        "ageDays": 42,
+        "from": "research/long-2026-12-08.md (long-scan.json)"
+      },
+      "demand_family": "'same / sized by' family: 14 videos, 12 past 10K, median 65-75K, 11 channels; no coastline video in the scan",
+      "hook": "This is the world if every country were as big as its coastline. Canada is the giant. Russia shrinks.",
+      "angle": "Each country redrawn at a size proportional to its coastline length: Canada's 202,080 km makes it a giant, landlocked countries vanish entirely, island nations (Indonesia, the Philippines, Japan, Norway's fjords) swell, Russia and China shrink. A cartogram computed from one public table.",
+      "map_answer": "a world map with every country's size set by its coastline length, landlocked countries gone and island nations swollen",
+      "why_now": "The sized-by family works across 11 channels and nobody in the scan used coastline; landlocked countries vanishing is a big, clear picture for the thumbnail.",
+      "tables": [
+        {
+          "what": "coastline, every country",
+          "source": "CIA World Factbook (final edition; the Factbook stopped publishing on 4 Feb 2026, archive pages remain)",
+          "url": "https://www.cia.gov/the-world-factbook/about/archives/2022/field/coastline"
+        },
+        {
+          "what": "country shapes",
+          "source": "Natural Earth 1:10m admin-0 (public domain)",
+          "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Canada's coastline in km",
+          "value": 202080,
+          "unit": "km",
+          "as_of": "2022",
+          "source": "CIA World Factbook (final edition; the Factbook stopped publishing on 4 Feb 2026, archive pages remain)",
+          "url": "https://www.cia.gov/the-world-factbook/about/archives/2022/field/coastline",
+          "fixed": true
+        },
+        {
+          "label": "Indonesia's coastline in km",
+          "value": 54716,
+          "unit": "km",
+          "as_of": "2022",
+          "source": "CIA World Factbook (final edition; the Factbook stopped publishing on 4 Feb 2026, archive pages remain)",
+          "url": "https://www.cia.gov/the-world-factbook/about/archives/2022/field/coastline",
+          "fixed": true
+        },
+        {
+          "label": "Norway's coastline in km (mainland, fjords and small islands)",
+          "value": 25148,
+          "unit": "km",
+          "as_of": "2022",
+          "source": "CIA World Factbook (final edition; the Factbook stopped publishing on 4 Feb 2026, archive pages remain)",
+          "url": "https://www.cia.gov/the-world-factbook/about/archives/2022/field/coastline",
+          "fixed": true
+        },
+        {
+          "label": "The world's total coastline in km",
+          "value": 356000,
+          "unit": "km",
+          "as_of": "2022",
+          "source": "CIA World Factbook (final edition; the Factbook stopped publishing on 4 Feb 2026, archive pages remain)",
+          "url": "https://www.cia.gov/the-world-factbook/about/archives/2022/field/coastline",
+          "fixed": true
+        }
+      ],
+      "outline": [
+        "hook (each on its word: the familiar map -> countries swelling and shrinking -> landlocked countries fading out): the world by coastline",
+        "the rule: size = coastline, and why coastlines are hard to measure (the Factbook notes scale)",
+        "North America: Canada's islands make it the giant (share of the world's coastline, code)",
+        "Europe: Norway's fjords against Russia; Greece and Italy grow",
+        "recap and tease at ~2:00: one small country is about to become a giant",
+        "Asia and Oceania: Indonesia's islands, the Philippines, Japan; China shrinks",
+        "Africa and South America: whole interiors vanish (landlocked countries count from code)",
+        "the viewer's country, then the top 3",
+        "back to the normal map, the difference named -> loop"
+      ],
+      "maths": "each country's share of the world total; Canada's share; how many countries have no coastline (count from the table)",
+      "verify": [
+        "coastline figures as in the Factbook's final edition",
+        "the Factbook's note that coastline figures depend on measuring scale"
+      ],
+      "sources": [
+        "https://www.cia.gov/the-world-factbook/about/archives/2022/field/coastline",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/"
+      ]
+    },
+    {
+      "format": "long",
+      "kind": "evergreen",
+      "priority": "normal",
+      "templates": [
+        "long_story"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "found": "2026-12-08",
+      "expires": "2027-12-08",
+      "status": "new",
+      "id": "2026-12-08-sized-by-airports",
+      "title": "Every Country Resized by Its Airports: A New World Map",
+      "category": "airports",
+      "stories": [
+        "long_world_rule"
+      ],
+      "subject": [
+        "airports"
+      ],
+      "search": "countries sized by airports",
+      "demand": {
+        "title": "The World If Countries Were Sized By McDonald's Locations",
+        "views": 224186,
+        "url": "https://youtube.com/watch?v=PGV7eeytejw",
+        "channel": "Signal & Nonsense",
+        "channelSubs": 15900,
+        "durationSec": 481,
+        "outlier": 14.1,
+        "ageDays": 43,
+        "from": "research/long-2026-12-08.md (long-scan.json)"
+      },
+      "demand_family": "'same / sized by' family (long-2026-12-08.md); no airports video in the scan",
+      "hook": "The United States has more airports than the next several countries together. This is the world sized by them.",
+      "angle": "Every country redrawn by its number of airports (paved and unpaved, the Factbook's count): the US swells to dominate, Brazil and Australia are next, much of Africa and Asia shrinks. A count that is mostly small airstrips, which is the surprise.",
+      "map_answer": "a world map with every country's size set by its number of airports, the United States swollen and large parts of Asia shrunk",
+      "why_now": "The sized-by family's counts (McDonald's, Starbucks) are all brands; a public infrastructure count is fresh and sourced.",
+      "tables": [
+        {
+          "what": "airports, every country (2025 estimates)",
+          "source": "CIA World Factbook (final edition; the Factbook stopped publishing on 4 Feb 2026, archive pages remain)",
+          "url": "https://www.cia.gov/the-world-factbook/field/airports/country-comparison"
+        },
+        {
+          "what": "country shapes",
+          "source": "Natural Earth 1:10m admin-0 (public domain)",
+          "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Airports in the United States (2025 est.)",
+          "value": 16116,
+          "unit": "count",
+          "as_of": "2025",
+          "source": "CIA World Factbook (final edition; the Factbook stopped publishing on 4 Feb 2026, archive pages remain)",
+          "url": "https://www.cia.gov/the-world-factbook/field/airports/country-comparison",
+          "fixed": false,
+          "latest": true,
+          "checked": "2026-12-08",
+          "note": "the Factbook stopped publishing in Feb 2026: its 2025 estimates are the latest"
+        },
+        {
+          "label": "Airports in Brazil (2025 est.)",
+          "value": 5297,
+          "unit": "count",
+          "as_of": "2025",
+          "source": "CIA World Factbook (final edition; the Factbook stopped publishing on 4 Feb 2026, archive pages remain)",
+          "url": "https://www.cia.gov/the-world-factbook/field/airports/country-comparison",
+          "fixed": false,
+          "latest": true,
+          "checked": "2026-12-08",
+          "note": "the Factbook stopped publishing in Feb 2026: its 2025 estimates are the latest"
+        }
+      ],
+      "outline": [
+        "hook (each on its word: the US swelling -> the rest of the world shrinking -> a tiny airstrip pin): the world by airports",
+        "the rule and what counts as an airport (most are small strips; the Factbook definition)",
+        "North America: the US against Canada and Mexico",
+        "South America: Brazil second; Bolivia and Argentina",
+        "recap and tease at ~2:00: which big country almost disappears",
+        "Europe and Russia",
+        "Asia: China and India shrink beside their populations (counts from the table)",
+        "Africa and Oceania: Australia grows, island states",
+        "the top 3, the viewer's country, back to the normal map -> loop"
+      ],
+      "maths": "each country's share of the table's total; the US against the sum of the next ones (code)",
+      "verify": [
+        "US 16,116 and Brazil 5,297 airports, 2025 estimates, Factbook country comparison",
+        "the Factbook's definition of an airport"
+      ],
+      "sources": [
+        "https://www.cia.gov/the-world-factbook/field/airports/country-comparison",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/"
+      ]
+    },
+    {
+      "format": "long",
+      "kind": "evergreen",
+      "priority": "high",
+      "templates": [
+        "long_story"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "found": "2026-12-08",
+      "expires": "2027-12-08",
+      "status": "new",
+      "id": "2026-12-08-poland-borders-moved",
+      "title": "How Poland's Borders Moved West: The Whole Story",
+      "category": "borders_europe",
+      "stories": [
+        "long_map_history"
+      ],
+      "subject": [
+        "Poland"
+      ],
+      "search": "poland borders history",
+      "demand": {
+        "title": "Evolution of Indonesia 2000 BC - 10000 (Map Animation)",
+        "views": 821552,
+        "url": "https://youtube.com/watch?v=6QJf7dAxLkQ",
+        "channel": "Map Empire",
+        "channelSubs": 7490,
+        "durationSec": 316,
+        "outlier": 109.7,
+        "ageDays": 33,
+        "from": "research/long-2026-12-08.md (long-scan.json)"
+      },
+      "demand_family": "'Evolution of [country]': 18 videos, 16 past 10K, 12 past 100K, median 158K (long-2026-12-08.md). On Poland itself the scan has 'Poland's Borders Are Wrong' (General Knowledge, 474K on 945K subs: an argument, not the history) and 'How Poland Disappeared for 123 Years' (406 views): ours is the whole dated story to today",
+      "hook": "Poland has moved. Not its people, its whole map: hundreds of kilometres west in 1945. Here is every step.",
+      "angle": "True history in dated steps on one map, from the first Polish state to today: the union with Lithuania, the three partitions that erased it from the map (1772, 1793, 1795), its return in 1918, the 1921 eastern border, and the 1945 shift west to the Oder-Neisse line, confirmed by the 1990 treaty. The war years follow the war rules: borders only, no tolls, neutral names.",
+      "map_answer": "Poland's border redrawn on the map step by step, shrinking to nothing in the partitions and shifting west to the Oder-Neisse line",
+      "conflict": true,
+      "why_now": "Map-history is the scan's highest-median long family; Poland is the most dramatic true border story in Europe and the scan has no history of it.",
+      "facts": [
+        {
+          "label": "First partition of Poland",
+          "value": 1772,
+          "unit": "year",
+          "as_of": "1772",
+          "source": "Britannica (Partitions of Poland)",
+          "url": "https://www.britannica.com/event/Partitions-of-Poland",
+          "fixed": true
+        },
+        {
+          "label": "Second partition of Poland",
+          "value": 1793,
+          "unit": "year",
+          "as_of": "1793",
+          "source": "Britannica (Partitions of Poland)",
+          "url": "https://www.britannica.com/event/Partitions-of-Poland",
+          "fixed": true
+        },
+        {
+          "label": "Third partition: Poland gone from the map",
+          "value": 1795,
+          "unit": "year",
+          "as_of": "1795",
+          "source": "Britannica (Partitions of Poland)",
+          "url": "https://www.britannica.com/event/Partitions-of-Poland",
+          "fixed": true
+        },
+        {
+          "label": "Union of Lublin: Poland and Lithuania joined",
+          "value": 1569,
+          "unit": "year",
+          "as_of": "1569",
+          "source": "Britannica (Union of Lublin)",
+          "url": "https://www.britannica.com/event/Union-of-Lublin",
+          "fixed": true
+        },
+        {
+          "label": "Poland independent again",
+          "value": 1918,
+          "unit": "year",
+          "as_of": "1918",
+          "source": "Britannica (Poland: history)",
+          "url": "https://www.britannica.com/place/Poland/History",
+          "fixed": true
+        },
+        {
+          "label": "Treaty of Riga sets the eastern border",
+          "value": 1921,
+          "unit": "year",
+          "as_of": "1921",
+          "source": "Britannica (Treaty of Riga)",
+          "url": "https://www.britannica.com/event/Treaty-of-Riga",
+          "fixed": true
+        },
+        {
+          "label": "Potsdam Conference moves the western border to the Oder-Neisse line",
+          "value": 1945,
+          "unit": "year",
+          "as_of": "1945",
+          "source": "Britannica (Oder-Neisse Line)",
+          "url": "https://www.britannica.com/print/article/425069",
+          "fixed": true
+        },
+        {
+          "label": "German-Polish Border Treaty confirms the line",
+          "value": 1990,
+          "unit": "year",
+          "as_of": "1990",
+          "source": "Britannica (Oder-Neisse Line)",
+          "url": "https://www.britannica.com/print/article/425069",
+          "fixed": true
+        }
+      ],
+      "outline": [
+        "hook (each on its word: today's outline -> the 1945 shift drawn as an arrow west -> the year counter): Poland moved",
+        "the first Polish state around Gniezno and the Piast lands (dated, Britannica)",
+        "1569: the union with Lithuania, the map at its largest",
+        "1772, 1793, 1795: three bites by three neighbours until nothing is left (each partition its own shot)",
+        "recap and tease at ~2:00: 123 years off the map, then back",
+        "1918 and 1921: Poland returns, its eastern border set at Riga",
+        "1939-1945 through the map only: the border erased and redrawn, then moved west at Potsdam (no tolls, neutral names)",
+        "1990: the line confirmed; today's outline",
+        "today's map with each era's outline ghosted over it -> loop"
+      ],
+      "maths": "years between steps (1918 - 1795 = 123); the distance the border moved, measured on Natural Earth shapes by code",
+      "verify": [
+        "every year above against Britannica",
+        "the 123 years off the map (1795-1918)",
+        "neutral wording for 1939-1945 per profile.md"
+      ],
+      "sources": [
+        "https://www.britannica.com/event/Partitions-of-Poland",
+        "https://www.britannica.com/place/Poland/History",
+        "https://www.britannica.com/event/Treaty-of-Riga",
+        "https://www.britannica.com/print/article/425069",
+        "https://www.britannica.com/event/Union-of-Lublin"
+      ]
+    },
+    {
+      "format": "long",
+      "kind": "evergreen",
+      "priority": "normal",
+      "templates": [
+        "long_story"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "found": "2026-12-08",
+      "expires": "2027-12-08",
+      "status": "new",
+      "id": "2026-12-08-mexico-borders-shape",
+      "title": "How Mexico Got Its Borders (and Lost Half Its Map)",
+      "category": "borders_americas",
+      "stories": [
+        "long_map_history"
+      ],
+      "subject": [
+        "Mexico"
+      ],
+      "search": "mexico borders history",
+      "demand": {
+        "title": "Evolution of Vietnam 2879 BC - 10000 (Map Animation)",
+        "views": 572748,
+        "url": "https://youtube.com/watch?v=gDDACyCp2Tk",
+        "channel": "Map Empire",
+        "channelSubs": 7490,
+        "durationSec": 314,
+        "outlier": 76.5,
+        "ageDays": 30,
+        "from": "research/long-2026-12-08.md (long-scan.json)"
+      },
+      "demand_family": "'Evolution of [country]' (long-2026-12-08.md); no Mexico video in the scan",
+      "hook": "In 1821 Mexico was bigger than the United States. Thirty-two years later, about half of it was gone.",
+      "angle": "True history in dated steps: independence in 1821 with a map reaching Oregon's border, Central America leaving in 1823, Texas in 1836 and its US annexation in 1845, the 1848 Treaty of Guadalupe Hidalgo (about 55% of Mexico's territory ceded), the 1853 Gadsden Purchase that drew today's southern line. The 1846-48 war is told through the map only: no side, no tolls, each country's own name for it.",
+      "map_answer": "Mexico's border redrawn on the map from 1821 to 1853, the northern half moving to the United States and the line settling where it is today",
+      "conflict": true,
+      "why_now": "Map-history is the scan's highest-median long family; Mexico's 32 years of change is the biggest single border loss in the Americas and the scan has no video on it.",
+      "facts": [
+        {
+          "label": "Mexico's independence (Treaty of Córdoba)",
+          "value": 1821,
+          "unit": "year",
+          "as_of": "1821",
+          "source": "Britannica (Treaty of Córdoba)",
+          "url": "https://www.britannica.com/topic/Treaty-of-Cordoba",
+          "fixed": true
+        },
+        {
+          "label": "Texas declares independence from Mexico",
+          "value": 1836,
+          "unit": "year",
+          "as_of": "1836",
+          "source": "Office of the Historian (Texas annexation)",
+          "url": "https://history.state.gov/milestones/1830-1860/texas-annexation",
+          "fixed": true
+        },
+        {
+          "label": "The United States annexes Texas",
+          "value": 1845,
+          "unit": "year",
+          "as_of": "1845",
+          "source": "Office of the Historian (Texas annexation)",
+          "url": "https://history.state.gov/milestones/1830-1860/texas-annexation",
+          "fixed": true
+        },
+        {
+          "label": "Treaty of Guadalupe Hidalgo",
+          "value": 1848,
+          "unit": "year",
+          "as_of": "1848",
+          "source": "US National Archives (Treaty of Guadalupe Hidalgo)",
+          "url": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+          "fixed": true
+        },
+        {
+          "label": "Share of Mexico's territory ceded in 1848, percent (about)",
+          "value": 55,
+          "unit": "percent",
+          "as_of": "1848",
+          "source": "US National Archives (Treaty of Guadalupe Hidalgo)",
+          "url": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+          "fixed": true
+        },
+        {
+          "label": "Gadsden Purchase sets today's southern line",
+          "value": 1853,
+          "unit": "year",
+          "as_of": "1853",
+          "source": "Office of the Historian (Gadsden Purchase)",
+          "url": "https://history.state.gov/milestones/1830-1860/gadsden-purchase",
+          "fixed": true
+        }
+      ],
+      "outline": [
+        "hook (each on its word: today's Mexico -> its 1821 outline laid over it, far bigger -> the northern half lifting away): Mexico lost half its map",
+        "1821: independence, the map from Central America to the Oregon country",
+        "1823: Central America leaves",
+        "1836: Texas declares independence; 1845: the US annexes it (the border disagreement drawn as two claimed lines, each labelled)",
+        "recap and tease at ~2:00: the biggest change is next",
+        "1846-48 through the map only, then the 1848 treaty: about 55% of the territory ceded, California to New Mexico",
+        "1853: the Gadsden Purchase, the last strip, today's line",
+        "today's map, each lost piece named by the US states now on it -> loop"
+      ],
+      "maths": "years from independence to the last change (1853 - 1821); areas of the lost pieces measured on Natural Earth shapes by code",
+      "verify": [
+        "every year above (Britannica, history.state.gov, archives.gov)",
+        "the ~55% share (archives.gov or two reputable sources; sources differ)",
+        "the Texas border claims (Nueces vs Rio Grande) drawn with each side's claim, neutral words"
+      ],
+      "sources": [
+        "https://www.britannica.com/topic/Treaty-of-Cordoba",
+        "https://history.state.gov/milestones/1830-1860/texas-annexation",
+        "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+        "https://history.state.gov/milestones/1830-1860/gadsden-purchase",
+        "https://www.britannica.com/event/Treaty-of-Guadalupe-Hidalgo"
+      ]
+    }
+  ]
+}

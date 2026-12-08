@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "id": "geo-long-start",
+      "kind": "idea",
+      "title": "Long videos start: 3 a week, 4-6 min, one of each long format in turn",
+      "detail": "Owner-approved 2026-12-08 (research/long-2026-12-08.md): long_elimination, long_world_rule and long_map_history (research/formats.json, format long) take turns (longRotation; state --format long shows long_formats_due). Settings: longPerWeek 3, 240-360 s, upload days Tue/Thu/Sat. Recipe: prompts/recipe.md 'Long videos'. Worked when the first week ships one of each with no gap.",
+      "where": "script",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-08",
+      "status": "open"
+    },
+    {
+      "id": "geo-long-stop-rule",
+      "kind": "idea",
+      "title": "The long stop rule: no impressions means viewers don't want it",
+      "detail": "formats.json longStop (generator/formats.py long_stop): a long video under 1,000 impressions or 3% click-through at 7 days kills its topic and angle (state long_stop.killed; check-plan refuses it; Scout never proposes the same format and angle again). If none of the first 4 long videos reaches 2,000 views at 7 days, state --format long says paused and writes one owner notification (notifications/studio.json, long-stop-paused). Scout reads long_stop every run and reports it under Feed health.",
+      "where": "script",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-08",
+      "status": "open"
+    },
+    {
+      "id": "geo-long-elimination-kit",
+      "kind": "craft",
+      "title": "Elimination rounds need a survivors counter and region-by-region greying on the world map",
+      "detail": "long_elimination greys out every country failing a round's threshold, region by region, with a counter of survivors (computed by code from the round's table). Check remotion/src/flat (choropleth, map, physics) has: a per-country grey-out on a word, a survivors counter on a sign, a face-off of the last 3 values. If not, build them additively behind a flag. Worked when the first elimination video's stills show the rounds without a full-world frame held more than 4 s.",
+      "where": "scene",
+      "route": "template",
+      "priority": "normal",
+      "found": "2026-12-08",
+      "status": "open"
+    },
+    {
+      "id": "geo-long-cartogram",
+      "kind": "craft",
+      "title": "A 'sized by' cartogram piece for long_world_rule",
+      "detail": "long_world_rule redraws every country at a size proportional to one sourced value (coastline, airports). The flat kit needs a cartogram (each country scaled about its centroid, overlaps eased, the real map ghosted under it), driven by values from params.fig placeholders. Build additively behind a flag; worked when the coastline video's stills read the swollen and vanished countries at phone size.",
+      "where": "scene",
+      "route": "template",
+      "priority": "normal",
+      "found": "2026-12-08",
+      "status": "open"
+    },
+    {
+      "id": "geo-long-map-history-true",
+      "kind": "craft",
+      "title": "Map history stops at today: no invented future",
+      "detail": "The family's hits (Map Empire) run to the year 10000; ours is true history only (channel stories: true). Every dated step is a sourced fact with its year, the year slider ends on today's outline. Judge on the stop rule: if the first two map-history videos are killed, route an owner note (the family may need the future, which we won't make).",
+      "where": "script",
+      "route": "experiment",
+      "priority": "normal",
+      "found": "2026-12-08",
+      "status": "open"
+    }
+  ]
+}

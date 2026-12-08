@@ -140,6 +140,17 @@ now tells 14 formats on a mix, each with its own length, judged per category by 
 - [x] Map pieces: choropleth and find-yours, claim zones, country unions, shape cutouts, military markers
 - [ ] Topic feed seeded: at least 3 unused topics per non-trial format
 
+## M12 — Geography long videos (owner, 2026-12-08; `research/long-2026-12-08.md`)
+Three a week, 4-6 min, only the families where most videos passed 10K from small channels.
+- [x] Three long formats in `research/formats.json` (`long_elimination`, `long_world_rule`, `long_map_history`), in turn
+      (`longRotation`, `state --format long` → `long_formats_due`, check-plan); never in the Shorts mix
+- [x] Recipe's "Long videos" section; profile's long note (Scout's demand rule for this channel)
+- [x] Long feed seeded: 6 topics, 2 per format (`longform/topics.json`), `longform/backlog.json`
+- [x] Stop rule in code (`longStop`, `generator/formats.py` `long_stop`): flop kills topic and angle; first 4 under
+      2,000 views at 7 days pauses long videos with one owner notification; the guard keeps the floors and the owner's keys
+- [ ] Owner: settings longPerWeek 3, 240-360 s, upload days Tue/Thu/Sat; Studio and Scout routines for the channel
+- [ ] Kit pieces: survivors counter and region grey-out, a cartogram (`longform/backlog.json`, route template)
+
 ## Later (not scheduled)
 - Edit title/description of a queued video before upload
 - Thumbnail A/B testing

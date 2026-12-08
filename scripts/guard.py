@@ -204,6 +204,57 @@ def invariants(head: str) -> list[str]:
             out.append(f"{exp_file} runs {len(running)} Shorts experiments ({', '.join(map(str, running))}); "
                        f"the weekly loop allows one challenger at a time")
     out += war_cap_problems(head, listed)
+    out += long_stop_code_problems(head)
+    return out
+
+
+# the long stop rule (owner, 2026-12-08): its floors in code never loosen (generator/formats.py LONG_STOP)
+LONG_STOP_FLOORS = {"minImpressions": (1000, "min"), "minCtr": (0.03, "min"), "minViews7d": (2000, "min"),
+                    "days": (7, "max"), "first": (4, "max")}
+
+
+def long_stop_code_problems(head: str) -> list[str]:
+    code = show(head, "generator/formats.py")
+    if code is None:
+        return []
+    m = re.search(r"^LONG_STOP = \{([^}]*)\}", code, re.M)
+    if m is None:
+        return ["generator/formats.py must keep LONG_STOP (the long stop rule's floors, owner 2026-12-08)"]
+    out = []
+    for key, (bound, kind) in LONG_STOP_FLOORS.items():
+        v = re.search(rf"[\"']{key}[\"']\s*:\s*([\d.]+)", m.group(1))
+        if v is None or (float(v.group(1)) < bound if kind == "min" else float(v.group(1)) > bound):
+            out.append(f"generator/formats.py: LONG_STOP {key} must stay {'at least' if kind == 'min' else 'at most'} {bound:g}")
+    return out
+
+
+# the owner's stop rules in a channel's formats file (owner, 2026-12-08): `earlyStop`, `longStop` and a format's
+# `earlyStopOverride` are his to set; an agent's branch may not change them (the improver may still edit the file)
+STOP_KEYS = ("earlyStop", "longStop")
+
+
+def stop_rule_changes(base: str, head: str, files: list[tuple[str, str]]) -> list[str]:
+    out = []
+    for _, path in files:
+        if not re.fullmatch(r"(improvement|channels/[^/]+)/research/formats\.json", path):
+            continue
+
+        def rules(rev: str) -> tuple[dict, dict]:
+            try:
+                data = json.loads(show(rev, path) or "{}")
+            except ValueError:
+                return {}, {}
+            if not isinstance(data, dict):
+                return {}, {}
+            return ({k: data.get(k) for k in STOP_KEYS},
+                    {f.get("id"): f.get("earlyStopOverride") for f in data.get("formats", []) if isinstance(f, dict)})
+        (top_b, ov_b), (top_h, ov_h) = rules(base), rules(head)
+        for k in STOP_KEYS:
+            if top_b.get(k) != top_h.get(k):
+                out.append(f"{path}: `{k}` is the owner's stop rule; an agent may not change it")
+        for fid, v in ov_h.items():
+            if v != ov_b.get(fid) and v:
+                out.append(f"{path}: `earlyStopOverride` on {fid!r} is the owner's call; an agent may not set it")
     return out
 
 
@@ -348,6 +399,7 @@ def check(agent: str, base: str, head: str, now: datetime | None = None, channel
                 reasons.append(f"{current}: the renderer may not use the network or download anything")
     reasons += invariants(head)
     reasons += changes_added(base, head, files)
+    reasons += stop_rule_changes(base, head, files)
     if merges_today(agent, now, channel) >= MAX_MERGES_PER_DAY:
         where = f" for channels/{channel}/" if agent in PER_CHANNEL_AGENTS and channel else ""
         reasons.append(f"the {agent} agent already merged {MAX_MERGES_PER_DAY} changes today{where}")

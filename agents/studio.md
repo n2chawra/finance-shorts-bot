@@ -51,6 +51,12 @@ make one, using `next_id` as the id for the whole run.
 `priority: high`. If the feed is empty, stop with an activity entry saying so and raise an `info`
 notification for the owner — do not invent a topic, Scout's research is what makes these good.
 
+On a channel whose formats take turns (`long_formats_due` in `state`), take the first usable topic of the first `due`
+format; check-plan refuses a format told in the last long videos while a due one has a topic. When `state` says
+`paused` because of the long stop rule (`long_stop.paused`), the owner notification is already in
+`channels/<channel>/notifications/studio.json` (key `long-stop-paused`): keep it in that file and commit it with your
+activity file; never remove it yourself.
+
 ## 2. Plan
 Write `channels/<channel>/videos/<id>/plan.json`, following `generator/prompts/planner.md` for the fields, with:
 - `template`: `long_story`
