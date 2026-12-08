@@ -265,3 +265,13 @@ def test_a_nordic_figure_in_free_text_matches_its_input() -> None:
     from generator import numbers
     ok = numbers.allowed_numbers({"currency": "DKK", "inputs": {"revenue": 83.5e9}}, {})
     assert {"83.5b", "dkk83.5b"} <= ok
+
+
+def test_tables_are_sourced_from_the_feed() -> None:
+    from generator.numbers import table_problems
+    t = {"name": "leader", "label": "Years", "unit": "count", "as_of": "2025-01-01", "source": "X",
+         "url": "https://example.org/a", "values": {"India": 17}}
+    assert table_problems({"tables": [t]}, {"sources": ["https://example.org/a"]}) == []
+    assert table_problems({"tables": [t]}, {"facts": [{"url": "https://other.org"}]})
+    assert table_problems({"tables": [{**t, "url": ""}]}, None)
+    assert table_problems({"tables": [t]}, {"tables": [{**t, "values": {"India": 18}}]})

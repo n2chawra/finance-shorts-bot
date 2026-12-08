@@ -35,6 +35,8 @@ from renderer.engine.formatting import LEGACY_CURRENCY, Money, fact_value, money
 from renderer.engine import sfx_sets
 from renderer.engine.style import resolve_style
 from renderer.models import maths
+from renderer.physics.sim import clock as physics_clock
+from renderer.timeline.tables import as_results as table_results, tables as table_data
 
 FPS = 30
 SIZES = {"long": (1920, 1080), "short": (1080, 1920)}
@@ -336,8 +338,19 @@ def _facts(script: dict) -> tuple[dict[str, str], str | None]:
         figures[f"fact{i}"] = fact_value(f["value"], f["unit"], f.get("currency") or money_for(script).currency)
         if f["source"] not in sources:
             sources.append(f["source"])
-    line = f"Data: {' · '.join(sources)} · {month_year(max(f['as_of'] for f in facts))}" if facts else None
+    # a sourced per-country table (renderer/timeline/tables.py) joins the "Data: …" line like a fact
+    _, t_sources, t_dates = table_data(script, money_for(script).currency)
+    sources += [s for s in t_sources if s not in sources]
+    dates = [f["as_of"] for f in facts] + t_dates
+    line = f"Data: {' · '.join(sources)} · {month_year(max(dates))}" if dates else None
     return figures, line
+
+
+def _table_results(script: dict, results: dict) -> dict:
+    """The script's `tables` as the maths-like result "table" ("@table.<name>" in a beat's params)."""
+    if "table" in results and script.get("tables"):
+        raise ValueError("a maths named 'table' clashes with the script's tables (\"@table.<name>\"): rename it")
+    return table_results(table_data(script, money_for(script).currency)[0])
 
 
 # what a thumbnail leads with (a note on the thumbnail; the three-variant Test & Compare ended 2026-10-29)
@@ -852,6 +865,7 @@ def check_script(script: dict) -> dict:
     results = maths.compute(script.get("maths", []), fm)
     fact_figures, sources = _facts(script)
     figures = {**maths.placeholders(results), **fact_figures}
+    results = {**results, **_table_results(script, results)}   # "@table.<name>": a sourced per-country table (tables.py)
     lang = script_language(script)   # a Hindi channel's figures are spoken in Hindi (renderer/engine/hindi_numbers.py)
     beats = [Beat(**b) for b in script.get("beats", [])]
     if not beats:
@@ -924,6 +938,7 @@ def build(script: dict, out: Path, voice: str = "kokoro") -> dict:
     results = maths.compute(script.get("maths", []), fm)
     fact_figures, sources = _facts(script)
     figures = {**maths.placeholders(results), **fact_figures}
+    results = {**results, **_table_results(script, results)}   # "@table.<name>": a sourced per-country table (tables.py)
     narrator = script.get("narrator") or random.Random(f"narrator:{seed}").choice(NARRATOR_VOICES)
     # the channel's language and disclaimer (generator/pack.py; channel #1's values when it has no pack)
     pack = channel_pack.load()
@@ -1074,6 +1089,7 @@ def build(script: dict, out: Path, voice: str = "kokoro") -> dict:
     peak, mean = mixer.levels()
     lufs = integrated_lufs(mixer.master())
 
+    physics_clock(timeline_beats, tempo)   # a map experiment's start frame on each beat that shows it (renderer/physics)
     p = style.palette
     hexc = lambda c: "#%02x%02x%02x" % c   # noqa: E731
     timeline = {

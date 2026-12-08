@@ -361,9 +361,18 @@ def compare(m: dict, fm: Money, results: dict[str, Result]) -> Result:
     }
 
 
+def physics(m: dict, fm: Money = Money()) -> Result:
+    """A map experiment simulated in code (renderer/physics/sim.py): countries as rigid cut-outs of their real
+    outlines rolled down a hill (`experiment: "roll"`) or balanced on a pin at their capital ("balance"). Its
+    figures are the results (`{name_rank_1}`, `{name_distance_chile}`, `{name_dir_france}`...); its series
+    `track` is the shapes and poses remotion/src/flat/physics.tsx draws (`"sim": "@name.track"` in a beat's params)."""
+    from renderer.physics.sim import run
+    return run(m)
+
+
 KINDS = {"sip": sip, "lumpsum": lumpsum, "emi": emi, "card_min_due": card_min_due, "sip_stepup": sip_stepup,
          "loan_prepay": loan_prepay, "real_return": real_return, "price_rise": price_rise, "income_tax_bands": income_tax_bands, "fee_take": fee_take,
-         "share": share, "compare": compare, "rate": rate}
+         "share": share, "compare": compare, "rate": rate, "physics": physics}
 
 # the inputs each kind needs, for messages a writer can act on
 INPUTS = {
@@ -380,6 +389,7 @@ INPUTS = {
     "share": ("total", "parts"),
     "compare": ("a", "b"),
     "rate": ("part", "whole"),
+    "physics": ("experiment", "countries"),
 }
 
 # money inputs that must be above zero wherever a kind takes them

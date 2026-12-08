@@ -16,6 +16,13 @@ import { IndiaAvatar, IndiaBanner } from "./sheets/IndiaBrand";
 import { FlagSheet } from "./sheets/FlagSheet";
 import { NatureSheet } from "./sheets/NatureSheet";
 import { WaterSheet } from "./sheets/WaterSheet";
+import { PhysicsSheet } from "./sheets/PhysicsSheet";
+import { ChoroplethSheet } from "./sheets/ChoroplethSheet";
+import { ClaimsSheet } from "./sheets/ClaimsSheet";
+import { MilitarySheet } from "./sheets/MilitarySheet";
+import { UnionSheet } from "./sheets/UnionSheet";
+import { ShapesSheet } from "./sheets/ShapesSheet";
+import { FlagPlaySheet } from "./sheets/FlagPlaySheet";
 import { GeoAvatar, GeoBanner } from "./sheets/GeoBrand";
 import { TechFlatDemos } from "./flat/tech/Demo";
 import { TechAvatar, TechBanner } from "./sheets/TechBrand";
@@ -61,6 +68,13 @@ export const Root: React.FC = () => (
     <Composition id="FlagSheet" component={FlagSheet} durationInFrames={60} fps={30} width={1080} height={1920} />
     <Composition id="NatureSheet" component={NatureSheet} durationInFrames={120} fps={30} width={1080} height={1920} />
     <Composition id="WaterSheet" component={WaterSheet} durationInFrames={120} fps={30} width={1080} height={1920} />
+    <Composition id="PhysicsSheet" component={PhysicsSheet} durationInFrames={450} fps={30} width={1080} height={1920} />
+    <Composition id="ChoroplethSheet" component={ChoroplethSheet} durationInFrames={420} fps={30} width={1080} height={1920} />
+    <Composition id="ClaimsSheet" component={ClaimsSheet} durationInFrames={270} fps={30} width={1080} height={1920} />
+    <Composition id="MilitarySheet" component={MilitarySheet} durationInFrames={240} fps={30} width={1080} height={1920} />
+    <Composition id="UnionSheet" component={UnionSheet} durationInFrames={180} fps={30} width={1080} height={1920} />
+    <Composition id="ShapesSheet" component={ShapesSheet} durationInFrames={240} fps={30} width={1080} height={1920} />
+    <Composition id="FlagPlaySheet" component={FlagPlaySheet} durationInFrames={180} fps={30} width={1080} height={1920} />
     <Still id="GeoAvatar" component={GeoAvatar} width={800} height={800} />
     <Still id="GeoBanner" component={GeoBanner} width={2560} height={1440} />
     <TechFlatDemos />

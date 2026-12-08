@@ -445,6 +445,42 @@ def number_check(script: dict, plan: dict | None = None, feed_topic: dict | None
             notes.append(f"script.feed_id {script['feed_id']!r} does not match the plan's topic.feed_id (or topic.trend.id) {feed_id!r}")
     if "facts" in script:
         notes += topics.check_facts(script, feed_topic)
+    if "tables" in script:
+        notes += table_problems(script, feed_topic)
     if notes:
         return False, notes
     return True, [f"{len(shown)} figures computed from inputs; {len(expected)} cross-checked against closed-form formulas."]
+
+
+def _urls(topic: dict) -> set[str]:
+    out = {f.get("url") for f in topic.get("facts") or [] if isinstance(f, dict)}
+    out |= {u if isinstance(u, str) else (u or {}).get("url") for u in topic.get("sources") or []}
+    out |= {t.get("url") for t in topic.get("tables") or [] if isinstance(t, dict)}
+    return {u for u in out if isinstance(u, str) and u}
+
+
+def table_problems(script: dict, feed_topic: dict | None = None) -> list[str]:
+    """A script's `tables` (one sourced value per country, renderer/timeline/tables.py; owner 2026-12-08) are sourced
+    facts too: each names its source and URL, and that URL is one the research feed topic published (its facts,
+    `sources` or `tables`). A table the feed topic carries by name must be copied unchanged. The fact reviewer then
+    confirms the values on the source page."""
+    from renderer.timeline.tables import TABLE_KEYS
+    out = []
+    tables = script.get("tables")
+    if not isinstance(tables, list) or not tables:
+        return ["script.tables must be a list of tables"]
+    known = _urls(feed_topic) if feed_topic else set()
+    feed_tables = {t.get("name"): t for t in (feed_topic or {}).get("tables") or [] if isinstance(t, dict)}
+    for t in tables:
+        name = t.get("name") if isinstance(t, dict) else None
+        if not isinstance(t, dict) or (missing := [k for k in TABLE_KEYS if not t.get(k)]):
+            out.append(f"table {name!r} needs {', '.join(missing) if isinstance(t, dict) else 'to be an object'}")
+            continue
+        if not str(t["url"]).startswith(("http://", "https://")):
+            out.append(f"table {name!r}: url must be the source page's http(s) address")
+        if feed_topic is not None and t["url"] not in known:
+            out.append(f"table {name!r}: its url {t['url']!r} is not one the feed topic published (facts, sources or "
+                       f"tables): research puts a table's source in the topic feed first, like a sourced fact")
+        if name in feed_tables and feed_tables[name].get("values") != t.get("values"):
+            out.append(f"table {name!r}: values differ from the feed topic's table of that name; copy them unchanged")
+    return out

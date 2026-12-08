@@ -178,3 +178,65 @@ kit gets the same life: an entrance with weight, a reaction on `hit`, idle life,
 | `Bubbles` | bubbles rising from a point on the story clock |
 | `Splash` | a splash crown and foam rings as `p` goes 0 → 1 |
 | `Submarine` | a small submarine surfacing (`k`), its hatch opening (`hatch`) |
+
+## `physics.tsx` (map experiments, 2026-12-08; for map_experiment only)
+
+Opt-in pieces for the geography channel's `map_experiment` Shorts ("Can countries roll down a hill?", "Are capitals
+perfectly balanced?"); no other format imports them, and nothing else in the kit changed. Python simulates
+(`renderer/physics/sim.py`, maths `kind: "physics"`): each country a rigid cut-out of its Natural Earth outline, a
+fixed-step seeded solver; the beat's `params.sim` (`"@roll.track"`) carries the shapes and every frame's pose, and
+`params.simAt` the story frame the experiment starts on (`params.simStart` names the event; it runs on across later
+beats). Results reach the screen only as figures (`{roll_rank_1}`, `{roll_distance_chile}`, `{bal_dir_france}`) via
+`params.fig`. Frame it close: the camera follows the leading countries (`followCam`), big shapes and labels; a wide
+shot only briefly for the start line or the result.
+
+| Piece | What it draws (for map_experiment only) |
+|---|---|
+| `simOf(p)`, `poseAt`, `tiltAt`, `crossFrame`, `progressAt`, `bodyOf` | the track and the experiment's frame now; a body's pose or tilt between samples; when it crosses the bottom; how far along its run it is |
+| `rollLens(s, cx, cy, px, py)`, `followCam(track, f, {names, lag, minX, maxX})`, `groundY` | sim units to pixels; a camera that trails the leader |
+| `Hill` | sky, sun, parallax far hills, the slope and flat in grass over soil, tufts, the start gate |
+| `FinishLine` | a chequered banner on posts at the bottom (`label` a word), `flash` rings it as a country crosses |
+| `Cutout` | a country's cut-out at a pose: shadow, fill, ink edge, its flag clipped inside, an upright name `Tag`; `ghost` |
+| `RollRace` | every body on the hill: `focus` ones solid, the rest dashed ghosts (each rolled alone on the same hill) |
+| `Leaderboard` | a hanging scoreboard: rows slide into the live order, each `figs` string (Python's) counting up as its country travels |
+| `StopTag` | a tag stamped on a country that stops short of the bottom (`text`: a word or a figure) |
+| `PinPlate`, `plateFrame` | a country as a plate on a pin at its capital, seen from above at `elev`°, camera turned `az`°: tips to the sim's tilt; the pin, edge, shadow, flag, a star on the capital, `com` its centre of mass; `plateFrame` frames it close |
+| `TipArrow` | an arrow over the plate from the capital toward where it tips, `label` (e.g. `{bal_dir_france}`) on its head |
+
+`PhysicsSheet` (Root) is a test reel (`python -m renderer.physics.demo` writes its data):
+`npx remotion still src/index.ts PhysicsSheet out.png --frame=120` (`--frame=340` / `430` for the plates).
+
+## New-format map pieces (2026-12-08): opt-in, one format each
+
+Owner, 2026-12-08: these are used **only in the format each is marked for**, never change the existing look, and are
+designed for **close shots** (the camera on a region, labels and flags big). A whole-world frame is only a brief
+establishing or payoff moment. Nothing here changes `WorldMap` or any older piece. All inside a `WorldMap` unless noted.
+
+| Piece | What it draws | For |
+|---|---|---|
+| `Choropleth` (`choropleth.tsx`) | every country of a table filled by its bin's colour, swept in on `k` (`sweep` west/east/north/south or a point), `focus` + `dim` to pick some out, `hit`, `out`; frame it on one region | your_country only |
+| `Legend` | the table's bins (or categories) with Python's labels on a card, rows dropping in on `k`, `hi` a row | your_country only |
+| `FindYours`, `findYoursCamera`, `REGION_TOUR`, `regionOf` | the find-yours map as close regional shots (North and South America, Europe, Africa, West and South Asia, East Asia, Oceania; `establish` adds a brief whole world at each end), each region's `callouts` popping up with flag, name and value while the camera holds | your_country only |
+| `Callout` | a card on a stem: the country's flag, short name and value (`text` from the table) | your_country only |
+| `ClaimZone`, `ClaimPill`, `DISPUTED` (`claims.tsx`) | a disputed area with every side's claim hatched in its colour at its own angle, dashed edges, "CLAIMED BY X" pills stacked above it; `area` = a Natural Earth disputed area (`data/disputed.json`, ids/names, `admin`, `claimedBy`) or a country, or a claim's own `poly` / `line` ([lon, lat] from the script: a sea claim, an EEZ edge); specks of islands get a ring (`halo`); frame it tight | war_contested only |
+| `Base` (`military.tsx`) | a base: fenced pad, runway, hangar, turning radar dish, flag on a mast; `label`; no weapons | war_contested, war_map_decides, war_empires |
+| `NoFlyZone` | a hatched red circle of `km` round `center` (or a `poly`), marching dashed rim, crossed-plane badge, `label` | war_contested, war_map_decides |
+| `Fleet`, `Ship` | ships in line astern sailing a great-circle route (`MapRoute` under them), wakes, `label` | war_contested, war_map_decides, war_empires |
+| `Front` | an alternate-history line moving from `from` to `to` ([lon, lat] lines), the ground it sweeps shaded, teeth pointing its way; no people | war_alt_history only |
+| `Union` (`union.tsx`) | several modern countries as one empire: one fill, no inner borders, ink outside; grows name by name on `k` (or `at` frames), `label`, `trace`, `lift`, `pattern="hatch"` | war_empires, war_alt_history, maps_through_time |
+| `YearSlider`, `sliderAt` | a slider with a notch per stop and a knob that slides on each stop's frame, an odometer year counter (`Ticker`) over it; years from params; `sliderAt(stops, t)` drives a `Union` | maps_through_time, war_empires, war_alt_history |
+| `Cutout`, `shapeOf` (`shapes.tsx`) | a country's outline as a paper cut-out (shadow, paper edge, `flag`), lifted off its map (inside a `WorldMap`) or dropped in, flown to x, y, `size`, `rot` (`sx` -1 mirrors) | shape_play only |
+| `Assemble` | cut-outs flying in one by one into a figure (`pieces` from params), `hi` glows one | shape_play only |
+| `OutlineTrace` | a country alone on a ruled page, outline traced on, then filled, name under it (no map needed) | shape_play only |
+| `CircleFit` | a country with its equal-area circle drawn round (land outside glowing), roundness `text` from params on a tag (no map needed) | shape_play only |
+| `FlagPair` (`flagplay.tsx`) | two flags big, stacked (or side by side), swinging in, each difference ringed on its word (`diffs`, frame-relative) (no map needed) | flag_lookalikes only |
+| `ContinentPodium` | each continent's winner filled, its flag on it, a badge (continent, name, value from params) on a stem, on its word; move the camera continent to continent | every_continent only |
+
+**Per-country data** comes from the script, never a .tsx: a script's `tables` (`[{name, label, unit, as_of, source, url,
+values: {country: number | word}, bins?}]`, Natural Earth names) is pulled into a beat with `"@table.<name>"`;
+`renderer/timeline/tables.py` adds each country's shown `text`, quantile `bins` with code-made labels, `cats` and `rank`,
+and the table's source joins the "Data: …" line. Test reels (Root): `ChoroplethSheet` (`--frame=60`, `125`, `220`, `405`),
+`ClaimsSheet` (`60`, `170`, `260`), `MilitarySheet` (`100`, `230`), `UnionSheet` (`40`, `100`, `175`), `ShapesSheet`
+(`58`, `115`, `150`, `178`, `235`), `FlagPlaySheet` (`80`, `170`). Disputed areas: Natural Earth (public domain),
+`scripts/build_disputed_areas.py`; the Israeli-Palestinian areas are left out (the channel never draws religious or ethnic
+conflict maps).

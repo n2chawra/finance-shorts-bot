@@ -165,6 +165,9 @@ millions in the channel's niche (`profile.md`). News is not a source of ideas on
 5. **Learn from our own numbers:** each night, compare our 3 best and 3 worst Shorts by
    `avgViewPct` with their format's reference video (first 2 seconds, number of characters, beat
    count, length, title) and write one concrete change as a proposal.
+   A `your_country` topic carries its per-country data as `tables` ([{name, label, unit, as_of, source, url,
+   values: {Natural Earth country name: number}}], `renderer/timeline/tables.py`), copied from one source page;
+   the number check accepts a script's table only from a URL the topic published.
 
 The calendar (`channels/<channel>/research/calendar.json`, where a channel has one) holds seasonal
 moments and anniversaries, each told in a format. Announcement
