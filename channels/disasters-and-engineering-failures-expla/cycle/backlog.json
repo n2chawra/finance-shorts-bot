@@ -63,6 +63,15 @@
    "why": "Our four Shorts change shot size at one even rhythm from start to end: v-20261121-42 33 sizes in 49 s, v-20261122-41 28 in 48 s, v-20261123-41 27 in 47 s, v-20261124-41 27 in 46 s (params.camera), about one every 1.6 s, 6-7 in the first 10 s. The references speed up the hook and then hold: Athena's 7.4M Short about ten cuts in the first 10 s, then 5-7 s 3D shots; Inside Decoded's 1.9M Learjet Short holds 7-20 s shots with a telemetry panel; World explained's 2.5M keeps one vertical-speed meter through every shot (research/sheets, sampled, so their cut counts are lower bounds). Lac-Megantic, our only Short with retention, holds 43% stayed but only 23% after the hook. Unsure: a held shot can also feel slow, so it is a test on held after the hook; the liveliness gate (no 4 s stretch with nothing moving) and three shot sizes per video still apply. Built in the director prompt's camera plan behind a flag"
   },
   {
+   "id": "dd-moment-floor",
+   "kind": "look",
+   "area": "motion",
+   "metric": "heldAfterHook",
+   "from": "research 2026-12-09",
+   "test": "a floor of one picture moment per spoken second after the hook: the director gives every beat from beat 2 on at least as many params.moments as its line has seconds (each on a spoken word: a part moving, a figure changing on a thing, a camera size change), against the champion's free count (0.74-1.18 moments a second today)",
+   "why": "research 2026-12-09, all 21 Shorts with held-after-hook data: moments per second (params.moments over the length) correlate with held after the hook r=0.49 (0.35 without Mars Climate Orbiter and the partial Edmund Fitzgerald) and with % viewed r=0.45; camera changes per second r=0.38; not with stayed (0.04), so it is the middle of the Short. Under 0.9 a second (8 Shorts: Colgan stick pusher 0.76, Colgan stall 0.74, Mars Climate Orbiter 0.79, Titan 0.88, Air Midwest 0.84, Zeebrugge 0.84, Schoharie 0.85, Grayrigg 0.89) hold 0.189 mean / 0.153 median; at 0.9 or more (13) 0.270 / 0.24. Beats per video, seconds per beat and length don't separate (|r|<0.22). Topic-confounded and n=8 low: a test, not a rule. It pulls the other way from dd-hold-after-hook (held shots); whichever runs first, the other's result decides it. Liveliness and craft gates unchanged"
+  },
+  {
    "id": "dd-silent-card",
    "kind": "first-second",
    "test": "a 3-4 s silent date/warning card before the cold open against straight into the 3D cold open",
