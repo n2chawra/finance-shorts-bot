@@ -4,8 +4,8 @@
  * Shorts (relRetention), 48-hour views and the engagement counters. Written by workers/stats.ts every 3 h.
  */
 import { prisma } from "./prisma";
-import { RESET_DAY, type Curve, type Scorecard, type ScoreShort, istDayOf, relativeScore, secondLineLoss } from "./scorecard";
-import { views48Of } from "./studio-calc";
+import { RESET_DAY, type Curve, type Scorecard, type ScoreShort, relativeScore, secondLineLoss } from "./scorecard";
+import { analyticsDayOf, views48Of } from "./studio-calc";
 
 const DAY_MS = 86_400_000;
 const LIMIT = 90;   // the newest Shorts; ranges go up to 28 days at 3 a day
@@ -24,7 +24,7 @@ export async function getScorecard(): Promise<Scorecard> {
     const statViews = sum("views");
     const curve = ((u.retention as Curve | null) ?? []);
     const sorted = [...curve].sort((a, b) => a[0] - b[0]);
-    const publishDay = istDayOf(u.publishAt.toISOString());
+    const publishDay = analyticsDayOf(u.publishAt);   // Analytics days are Pacific
     const old = Date.now() - u.publishAt.getTime() >= 2 * DAY_MS;
     return {
       id: v.id, title: v.title, thumbnailUrl: `/api/media/${v.id}/thumbnail`, publishAt: u.publishAt.toISOString(), durationSec: v.durationSec,

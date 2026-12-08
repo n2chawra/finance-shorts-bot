@@ -15,6 +15,7 @@ import path from "node:path";
 import { Prisma, type PrismaClient } from "@prisma/client";
 import { z } from "zod";
 
+import { analyticsStartDay } from "./analytics.ts";
 import { notify, resolveOthers } from "./notify.ts";
 import { istDay, isUrgent } from "./publishing.ts";
 import { CHANNEL_ONE, allChannels, cpath } from "./channels.ts";
@@ -299,14 +300,8 @@ export async function exportMetrics(prisma: PrismaClient, root: string, now = ne
   const videos = published.map((v) => {
     const u = v.upload!;
     const style = (v.style ?? {}) as Style;
-    const day0 = istDay(u.publishAt);
-    const day1 = istDay(new Date(u.publishAt.getTime() + DAY_MS));
     const byDay = new Map(u.stats.map((s) => [s.day.toISOString().slice(0, 10), s]));
-    // views in the publish day and the next: only once Analytics has the second day
-    const views48h = byDay.has(day1) ? (byDay.get(day0)?.views ?? 0) + byDay.get(day1)!.views : null;
-    // the first week, for long videos whose views come slowly: only once Analytics has day seven
-    const week = Array.from({ length: 7 }, (_, i) => istDay(new Date(u.publishAt.getTime() + i * DAY_MS)));
-    const views7d = byDay.has(week[6]!) ? week.reduce((a, d) => a + (byDay.get(d)?.views ?? 0), 0) : null;
+    const { views48h, views7d } = firstViews(byDay, u.publishAt);
     const totalViews = u.stats.reduce((a, s) => a + s.views, 0);
     const avgViewPct = totalViews > 0 ? Math.round(u.stats.reduce((a, s) => a + s.avgViewPct * s.views, 0) / totalViews * 10) / 10 : null;
     return {
@@ -375,6 +370,18 @@ export function endHoldOf(retention: unknown): number | null {
 export function heldAfterHook(hookHold: number | null | undefined, endHold: number | null): number | null {
   if (hookHold == null || endHold == null || hookHold <= 0) return null;
   return Math.round(Math.min(1.5, endHold / hookHold) * 1000) / 1000;
+}
+
+/** Views in the publish day and the next (`views48h`, once Analytics has the second day) and in the first week
+ * (`views7d`, for long videos whose views come slowly; once it has day seven). The days are YouTube's report days,
+ * Pacific time, counted from the publish day the stats queries start at (lib/analytics.ts `analyticsStartDay`).
+ * Until 2026-12-09 they counted from the IST publish day, 12.5-13.5 h later, so a Short published before ~13:30 IST
+ * lost its first hours, a Short's busiest: How Tech's 03:37 Shorts read 35 views at 48 h for 1,226 on the counter. */
+export function firstViews(byDay: ReadonlyMap<string, { views: number }>, publishAt: Date): { views48h: number | null; views7d: number | null } {
+  const start = Date.parse(`${analyticsStartDay(publishAt)}T00:00:00Z`);
+  const days = Array.from({ length: 7 }, (_, i) => new Date(start + i * DAY_MS).toISOString().slice(0, 10));
+  const sum = (n: number) => days.slice(0, n).reduce((a, d) => a + (byDay.get(d)?.views ?? 0), 0);
+  return { views48h: byDay.has(days[1]!) ? sum(2) : null, views7d: byDay.has(days[6]!) ? sum(7) : null };
 }
 
 /** The public view count 48 hours after publishing: the first snapshot 48–51 h after it, else a straight line
