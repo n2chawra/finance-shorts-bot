@@ -12,8 +12,8 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 
 - **R-counter-example-morph** (3d, seen in 1 study): when When addressing common misconceptions: Morph primary model into alternative geometry and apply force simulation.. Our kit: MisconceptionMorph
 - **R-cross-section-highlight** (3d, seen in 1 study): when When explaining specific mechanical parts: Isolate model segment, colorize with bright solid shader while darkening surroundings.. Our kit: SegmentSpotlight
-- **R-particle-stress-visualization** (3d, seen in 1 study): when When discussing contact forces: Spawn small red sphere particles at contact point moving downwards.. Our kit: ContactStress
-- **R-internal-cutaway-reveal** (camera, seen in 1 study): when when explaining hidden mechanical operations: Hide vehicle body parts while zooming camera into internal gear systems.. Our kit: CutawayReveal
+- **R-particle-stress-visualization** (3d, seen in 1 study): when When discussing contact forces: Spawn small red sphere particles at contact point moving downwards.. Our kit: ContactStress, ProcessSim
+- **R-internal-cutaway-reveal** (camera, seen in 1 study): when when explaining hidden mechanical operations: Hide vehicle body parts while zooming camera into internal gear systems.. Our kit: CutawayReveal, GearStick, GearTrain, LayGear, SpeedGear
 - **R-mechanical-evolution-timeline** (3d, seen in 1 study): when when explaining historical technical progression: Animate key historical iterations in sequence, morphing components sequentially.. Our kit: EvolutionTimeline
 - **R-problem-highlighting-animation** (3d, seen in 1 study): when when explaining why old technology failed: Highlight friction or fluid leaks in bright colors before introducing solutions.. Our kit: FaultHighlight
 

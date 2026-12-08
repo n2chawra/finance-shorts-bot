@@ -20,8 +20,10 @@ export const HONESTY = {
 } as const;
 export type HonestyKey = keyof typeof HONESTY;
 
-/** The honesty tag, top-left in mono: a preset key or the channel's own text. Fine print (probe skips it). */
-export const HonestyTag: React.FC<LookProp & { t: number; tag: HonestyKey | string; at?: number; sub?: string }> = ({ look, t, tag, at, sub }) => {
+/** The honesty tag in mono, a preset key or the channel's own text; fine print (probe skips it), typed on in a corner. `corner="topRight"` (long videos) keeps it off a
+ * board's or screen's title written top left, next to the channel badge (L-20261205-41: the tag printed over the first
+ * letters of every case-board title); the default stays top left. */
+export const HonestyTag: React.FC<LookProp & { t: number; tag: HonestyKey | string; at?: number; sub?: string; corner?: "topLeft" | "topRight" }> = ({ look, t, tag, at, sub, corner = "topLeft" }) => {
   const L = useDisasterLook(look);
   const { width: w, height: h } = useVideoConfig();
   const v = h > w, u = Math.min(w, h) / 1080;
@@ -30,7 +32,7 @@ export const HonestyTag: React.FC<LookProp & { t: number; tag: HonestyKey | stri
   if (k <= 0) return null;
   const size = (v ? 30 : 24) * u;
   return (
-    <div data-probe="skip" style={{ position: "absolute", left: (v ? 48 : 56) * u, top: (v ? 210 : 48) * u, opacity: k, fontFamily: L.fonts.mono, color: L.ink,
+    <div data-probe="skip" style={{ position: "absolute", ...(corner === "topRight" && !v ? { right: 56 * u } : { left: (v ? 48 : 56) * u }), top: (v ? 210 : 48) * u, opacity: k, fontFamily: L.fonts.mono, color: L.ink,
       fontSize: size, letterSpacing: size * 0.12, background: L.panel, padding: `${size * 0.3}px ${size * 0.55}px`, borderLeft: `${4 * u}px solid ${L.label}`, borderRadius: 4 * u }}>
       {typed(text, t, at, 2.2)}
       {sub ? <div style={{ fontSize: size * 0.8, opacity: 0.7, marginTop: size * 0.2 }}>{sub}</div> : null}

@@ -20,6 +20,13 @@
    "title": "Creators report a 'repetitive content' demonetisation wave (unconfirmed)",
    "detail": "A third-party guide (revid.ai, checked 24 Nov 2026) says creators on X reported channels demonetised for 'repetitive' or 'inauthentic' content between 16 and 23 Nov 2026; YouTube has not confirmed it and its policy page still dates the wording to July 2025. The page names 'content that appears to use a template' and 'templated storylines' as not allowed, and series where each video has its own storyline as fine. Naksha Bharat's closest risk is the every-state fill (same map, a different label). It is not in the Partner Program yet, so nothing is at stake today.",
    "fix": "1. Nothing to do now. 2. Before applying for the Partner Program, watch five Shorts in a row on the channel page and ask whether they feel like one template; if so, leave a channel note and the improver will vary the every-state device further. 3. If YouTube confirms a change, research will report it."
+  },
+  {
+   "key": "im-music-locked-to-slot",
+   "severity": "info",
+   "title": "The music bed is locked to the upload slot, so its effect can't be measured",
+   "detail": "With two beds (tanpura, monsoon), two Shorts a day and the variety rule 'genre not the same as the previous video', every 18:00 Short gets tanpura and every 12:00 Short gets monsoon (26 of 27 so far). The analytics row 'tanpura 1.54x' is just the 18:00 slot. Research queued a third-bed look test (im-third-bed), which breaks the lock without touching the variety rules. generator/variety.py is yours alone, so research didn't propose changing it.",
+   "fix": "1. Nothing to do: the third-bed test will break the lock when its turn comes. 2. If you'd rather keep two beds, you could let the genre alternate by day instead of by video in generator/variety.py (owner-only file)."
   }
  ]
 }

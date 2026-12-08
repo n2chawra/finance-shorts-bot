@@ -1,0 +1,217 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-07T14:51:11.004569+00:00",
+    "finishedAt": "2026-12-07T14:51:11.004569+00:00",
+    "notes": [
+      "title must be 20–90 characters",
+      "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-07T14:51:27.294090+00:00",
+    "finishedAt": "2026-12-07T14:51:27.294090+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-07T14:52:55.293874+00:00",
+    "finishedAt": "2026-12-07T14:52:55.293874+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: 1 questions in about 47 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-07T14:53:06.124809+00:00",
+    "finishedAt": "2026-12-07T14:53:06.124809+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-07T14:54:21.641311+00:00",
+    "finishedAt": "2026-12-07T14:54:21.641311+00:00",
+    "notes": [
+      "beat 'loop': 'Mindbender stayed shut for over a year' is not confirmed: Global News (2016) says 'more than a year', but Wikipedia says it reopened January 1987 (~7 months) and Taproot Edmonton dates the reopening to 15 Aug 1987 while also saying it was 'shut for seven months'. Sources disagree; drop the duration, e.g. 'Mindbender was closed and its trains rebuilt. Then its cars ran again.' (reopening with modified/three-car trains is agreed by Global News, Wikipedia and Taproot)",
+      "Confirmed on the Global News page (globalnews.ca/news/3140402): 14 June 1986, 3 killed, 1 seriously injured (only survivor of the last car), four bolts worked loose letting a wheel assembly fall off, about 100 km/h into a pillar, inquiry blamed a defunct West German company for design and manufacturing flaws. Wikipedia/Taproot agree on 3 killed + 1 critical and wheel assembly failure. Minor (not a fail): Wikipedia and Taproot also cite inadequate maintenance; the inquiry line names design and manufacture only, which matches Global News wording"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-07T14:54:39.072913+00:00",
+    "finishedAt": "2026-12-07T14:54:39.072913+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-07T14:54:47.756135+00:00",
+    "finishedAt": "2026-12-07T14:54:47.756135+00:00",
+    "notes": [
+      "Re-review after fix: beat 'loop' now 'Mindbender was closed, and its trains were rebuilt. Then its cars ran again.' with no closure length; the rebuilt trains are supported by Wikipedia (redesigned 4-car to 3-car trains, anti-rollback), Taproot Edmonton (cars modified) and Global News (reopened after safety modifications). Facts 1-4 (3 killed, 1 seriously injured, 4 bolts loose, ~100 km/h into a pillar) and the inquiry blame (West German maker, design and manufacturing flaws) were confirmed earlier on the Global News page; the disclaimer is in the description. Note: other sources also cite inadequate maintenance"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-07T15:01:37.451249+00:00",
+    "finishedAt": "2026-12-07T15:01:37.451249+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-07T15:03:23.544849+00:00",
+    "finishedAt": "2026-12-07T15:03:23.544849+00:00",
+    "notes": [
+      "Re-review of changed hook/loose: 'A Mindbender coaster car swung off its track.' and 'One of its cars had just lost a set of wheels, inside a shopping mall.' are true (West Edmonton Mall; the wheel assembly came off the last car, per Global News, Wikipedia, Taproot); the place is still named in the hook picture, title and description. Other beats and facts 1-4 unchanged and confirmed earlier on the Global News page; disclaimer present. Style notes: 'One of its cars' after 'a coaster car' reads oddly (the car's cars); the hook's speed plate shows the ~100 km/h impact speed while the car races down the drop, so label it as impact speed or show it only at 'fail'"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-07T15:03:10.088154+00:00",
+    "finishedAt": "2026-12-07T15:09:36.073760+00:00",
+    "notes": [
+      "fingerprint: d80226cc09434f93.601e042bd21e8253",
+      "2 of 11 stills are mostly empty background (at 10 s, 15 s): fill the frame (a set, the cast big, money as a thing)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-07T15:12:09.724284+00:00",
+    "finishedAt": "2026-12-07T15:17:20.424560+00:00",
+    "notes": [
+      "fingerprint: d80226cc09434f93.d9194e0cb4468955",
+      "text 'RAIL' at 12.9 s runs outside the frame",
+      "text 'ROAD WHEEL' at 12.9 s runs outside the frame"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-07T15:19:04.338469+00:00",
+    "finishedAt": "2026-12-07T15:24:45.574649+00:00",
+    "notes": [
+      "fingerprint: d80226cc09434f93.3f6af96230c038f7",
+      "46 s, ocean/undertow (preview only)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-07T15:26:48.085508+00:00",
+    "finishedAt": "2026-12-07T15:32:58.084625+00:00",
+    "notes": [
+      "fingerprint: d80226cc09434f93.ce254f79631e5653",
+      "46 s, ocean/undertow (preview only)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-07T15:34:40.541741+00:00",
+    "finishedAt": "2026-12-07T15:41:44.730583+00:00",
+    "notes": [
+      "fingerprint: d80226cc09434f93.d58ab940739f7040",
+      "46 s, ocean/undertow (preview only)"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-07T15:42:51.615817+00:00",
+    "finishedAt": "2026-12-07T15:42:51.615817+00:00",
+    "notes": [
+      "[script] hook 0.0-3.8 s: the IMPACT SPEED · KM/H plate counts 1 -> 79 -> 100 during the hook, so the first frame reads '0' and by 3 s the impact speed (the fail beat's figure, spoken at ~33 s) is already on screen. Repeats lesson 16 (a figure the line doesn't say yet isn't counted yet) and gives the crash figure away up front. Take the speed plate out of the hook (keep MINDBENDER and the date-place caption); count it only in 'fail' on the word 'about'.",
+      "[script] loose 4.1-9.1 s (motion row 2, 5.0 s still): the line says the car 'lost a set of wheels', but no wheel set drops off on screen. All three frames show the car running on its rail looking the same, with an unexplained cream rectangle beside it. Only the WHEELS GONE stamp stands for the event. Show the amber wheel set coming off under the car and tumbling past the rail on 'lost', big and close, as params.shows asks (lesson 0: when the line says something happened, it happens on screen on those words).",
+      "[script] swing 20.0-24.8 s (20.0 s still, motion row 5): 'lost its grip on the track and swung out' is never drawn. At 10% and 50% the car sits level on the rail (only a pink blob and a NO WHEELS · NO GRIP label), and at 90% it cuts to a wide where the train is a small speck still on the track under an OFF THE TRACK stamp. Show the bare corner lifting and the car slewing out from the rail line, big in frame (director rule 11: no speck on a wide).",
+      "[minor] fail 31.4-35.7 s: the hit itself is mild. The 50% frame has the car hanging beside the pillar, then the 90% frame pulls out to a far wide where the train is tiny. Hold closer on the car meeting the pillar.",
+      "[minor] inquiry 30 s: the DESIGN stamp overlaps the top of MANUFACTURE, and the PROVINCIAL INQUIRY tag sits over the report's 'PROVINCE OF ALBERTA' title ('...TA' sticks out). Both readable; separate them.",
+      "[minor] bolts 19 s: the BOLTS WORKED LOOSE 4 plate covers the road wheel and sits on the RAIL label. Also clamp+bolts hold one diagram for ~11 s (9.1-20.0 s), longer than lesson 6's 3-6 s insert.",
+      "[minor] hook frame 0: the cars are small at mid-frame and no wheel set is amber yet (lesson 7 wants the failing part already amber in frame 1). loop 40 s: no CLOSED sign is visible on 'closed'. The loop back to frame 1 works.",
+      "[minor] thumbnail: 'OFF THE TRACK' over a car still sitting level on its rail. Pick a frame where the car has actually swung out."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-07T15:45:21.640994+00:00",
+    "finishedAt": "2026-12-07T15:50:20.177772+00:00",
+    "notes": [
+      "fingerprint: be1e8a8d753d2ee6.14575ac660234467",
+      "46 s, ocean/undertow (preview only)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-07T15:51:54.575718+00:00",
+    "finishedAt": "2026-12-07T15:57:01.610476+00:00",
+    "notes": [
+      "fingerprint: be1e8a8d753d2ee6.55193ca9e9a60052",
+      "46 s, ocean/undertow (preview only)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-07T15:58:32.970341+00:00",
+    "finishedAt": "2026-12-07T16:03:38.502683+00:00",
+    "notes": [
+      "fingerprint: be1e8a8d753d2ee6.249690b3b4d8ce7e",
+      "46 s, ocean/undertow (preview only)"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-07T16:04:03.824475+00:00",
+    "finishedAt": "2026-12-07T16:04:03.824475+00:00",
+    "notes": [
+      "Round 2: all three big problems are fixed. The hook no longer has a speed plate; the speed counts only in fail and reaches 100 on its words. In loose the wheel set is down on the floor under the rail at 50%. In swing the car is off the rail and slewed out, close, on 'swung'. Code checks are clean and the loop runs back.",
+      "[minor] bolts 90% (~19.5 s): the RAIL label now sits under the captions ('RA' shows before 'bolts had worked'). Move it left or up, clear of the caption band.",
+      "[minor] loose 50%: the fallen wheel set on the floor is small. Keep the camera on it a little closer as it lands.",
+      "[minor] hook frame 0 and swing 10/50%: the amber wheel set is a small glowing ball that is hard to make out at phone size. Thumbnail: the same orange sphere reads as a blob rather than a wheel set, and the car is blurred. Readable, but a sharper car off the rail would sell 'OFF THE TRACK' better.",
+      "[minor] clamp 10% (~9.5 s): the diagram is mostly empty while the rail draws on. Clamp and bolts hold one diagram for ~11 s, longer than lesson 6's 3-6 s insert.",
+      "fingerprint: be1e8a8d753d2ee6.249690b3b4d8ce7e"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-07T16:04:13.249091+00:00",
+    "finishedAt": "2026-12-07T16:36:28.790220+00:00",
+    "notes": [
+      "46 s, ocean/undertow, peak -1.0 dB, mean -17.7 dB"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-07T16:36:37.154888+00:00",
+    "finishedAt": "2026-12-07T16:36:37.154888+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

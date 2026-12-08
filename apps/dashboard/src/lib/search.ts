@@ -15,3 +15,12 @@ export const matches = (q: string, ...fields: string[]): boolean => {
   const n = q.toLowerCase();
   return fields.some((f) => f.toLowerCase().includes(n));
 };
+
+/** The videos the palette may find: matching title or id, not deleted, and not on a channel being
+ * deleted. The channel filter sits in the query (not after `take`), so a deleted channel's newest
+ * videos can't crowd older matches out of the 20 results. */
+export const videoSearchWhere = (q: string) => ({
+  deletedAt: null,
+  channel: { status: { not: "deleting" as const } },
+  OR: [{ title: { contains: q, mode: "insensitive" as const } }, { id: { contains: q, mode: "insensitive" as const } }],
+});

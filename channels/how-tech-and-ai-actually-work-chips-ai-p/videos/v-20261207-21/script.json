@@ -1,0 +1,974 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 40719,
+ "story": "zoom_inside",
+ "shape": "before-after",
+ "currency": "USD",
+ "style": {
+  "palette": "ember",
+  "genre": "circuit",
+  "key": "G",
+  "bpm": 70,
+  "look": {
+   "stage": "field",
+   "header": "ribbon",
+   "holder": "sign",
+   "entrance": "drop"
+  }
+ },
+ "arms": {
+  "length": "45-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "question",
+ "cta": "Wider rails or one gauge everywhere: which would you build?",
+ "feed_id": "2026-12-07-goldenpass-gauge-change",
+ "facts": [
+  {
+   "label": "Metre-gauge track width the bogie starts from, in millimetres",
+   "value": 1000,
+   "unit": "count",
+   "as_of": "2022-12-11",
+   "source": "GoldenPass Express",
+   "url": "https://www.gpx.swiss/en/service-providers/goldenpass-express-gauge-adapting-ramp",
+   "fixed": true
+  },
+  {
+   "label": "Standard-gauge track width the wheels extend to, in millimetres",
+   "value": 1435,
+   "unit": "count",
+   "as_of": "2022-12-11",
+   "source": "GoldenPass Express",
+   "url": "https://www.gpx.swiss/en/service-providers/goldenpass-express-gauge-adapting-ramp",
+   "fixed": true
+  },
+  {
+   "label": "Coach body height before the change, in millimetres",
+   "value": 350,
+   "unit": "count",
+   "as_of": "2022-12-11",
+   "source": "GoldenPass Express",
+   "url": "https://www.gpx.swiss/en/service-providers/goldenpass-express-gauge-adapting-ramp",
+   "fixed": true
+  },
+  {
+   "label": "Coach body height after the change, in millimetres",
+   "value": 550,
+   "unit": "count",
+   "as_of": "2022-12-11",
+   "source": "GoldenPass Express",
+   "url": "https://www.gpx.swiss/en/service-providers/goldenpass-express-gauge-adapting-ramp",
+   "fixed": true
+  },
+  {
+   "label": "Speed over the gauge adapting ramp, in km/h",
+   "value": 15,
+   "unit": "count",
+   "as_of": "2022-12-11",
+   "source": "GoldenPass Express",
+   "url": "https://www.gpx.swiss/en/service-providers/goldenpass-express-gauge-adapting-ramp",
+   "fixed": true
+  },
+  {
+   "label": "Minutes the gauge width change takes",
+   "value": 8,
+   "unit": "count",
+   "as_of": "2022-12-11",
+   "source": "GoldenPass Express",
+   "url": "https://www.gpx.swiss/en/service-providers/goldenpass-express-gauge-adapting-ramp",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "promise",
+  "sec": 2.5,
+  "words": "Wheels that *slide?*",
+  "tag": "GoldenPass Express",
+  "angle": "question",
+  "references": [
+   {
+    "id": "cDkGUnqLXUk",
+    "views": 5032271,
+    "what": "a variable-gauge coach rolling slowly through the changeover, its wheels seen close as they move apart"
+   }
+  ],
+  "pattern": "the coach's wheels seen close as they change width; ours takes our lit 3D bogie on the ramp with its wheels mid-slide and asks in three words"
+ },
+ "narrator": "am_michael",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "The GoldenPass Express rides two track widths.",
+   "events": {
+    "goldenpass": {
+     "word": "GoldenPass"
+    },
+    "express": {
+     "word": "Express"
+    },
+    "rides": {
+     "word": "rides"
+    },
+    "track": {
+     "word": "track"
+    },
+    "widths": {
+     "word": "widths"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": [
+     "Zweisimmen station at dusk, where a narrow metre-gauge track and a wider standard-gauge track end side by side, a dark blue GoldenPass coach rolling along the narrow one"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "track",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "goldenpass",
+      "what": "the dark blue coach rolls toward camera, wheels turning, its name label writing on"
+     },
+     {
+      "at": "express",
+      "what": "the coach glides along the narrow track"
+     },
+     {
+      "at": "rides",
+      "what": "the wider track beside it lights"
+     },
+     {
+      "at": "track",
+      "what": "the camera comes down onto both pairs of rails, the narrow track's plaque showing its width"
+     },
+     {
+      "at": "widths",
+      "what": "the wide track's plaque shows its width"
+     }
+    ],
+    "things": [
+     "GoldenPass coach",
+     "metre-gauge track",
+     "standard-gauge track",
+     "gauge plaques on sleepers",
+     "station lamps"
+    ],
+    "fig": {
+     "narrow": "{fact1}",
+     "wide": "{fact2}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "goldenpass"
+    }
+   ]
+  },
+  {
+   "id": "promise",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "cut",
+   "say": "At Zweisimmen, it rolls over a ramp, and its wheels slide apart beneath it.",
+   "events": {
+    "zweisimmen": {
+     "word": "Zweisimmen"
+    },
+    "rolls": {
+     "word": "rolls"
+    },
+    "ramp": {
+     "word": "ramp"
+    },
+    "wheels": {
+     "word": "wheels"
+    },
+    "slide": {
+     "word": "slide"
+    },
+    "apart": {
+     "word": "apart"
+    },
+    "beneath": {
+     "word": "beneath"
+    }
+   },
+   "params": {
+    "component": "Ramp",
+    "place": [
+     "the gauge-change ramp in its shed, seen low from the side, the coach's front bogie rolling onto it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "wheels",
+      "size": "close"
+     },
+     {
+      "at": "beneath",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "zweisimmen",
+      "what": "the shed's sign lights"
+     },
+     {
+      "at": "rolls",
+      "what": "the coach rolls onto the ramp, wheels turning"
+     },
+     {
+      "at": "ramp",
+      "what": "the ramp's side rails glow amber"
+     },
+     {
+      "at": "wheels",
+      "what": "the camera drops to the front bogie"
+     },
+     {
+      "at": "slide",
+      "what": "the bogie's two half-frames, each carrying its own wheels, slide sideways away from each other"
+     },
+     {
+      "at": "apart",
+      "what": "the gap between the wheels widens"
+     },
+     {
+      "at": "beneath",
+      "what": "the camera eases back to the whole coach on the ramp"
+     }
+    ],
+    "things": [
+     "GoldenPass coach",
+     "gauge-change ramp",
+     "bogie half-frames",
+     "wheels",
+     "shed sign"
+    ],
+    "fig": {},
+    "shows": "The coach rolls onto the ramp and, under it, the bogie's two half-frames, each with its own wheels and no axle between them, slide apart while the coach keeps moving.",
+    "tag": "illustration"
+   }
+  },
+  {
+   "id": "lift",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "How do you slide a wheel that's carrying a coach? You don't: rails on the ramp lift the weight off it first.",
+   "events": {
+    "slide": {
+     "word": "slide"
+    },
+    "wheel": {
+     "word": "wheel"
+    },
+    "carrying": {
+     "word": "carrying"
+    },
+    "coach": {
+     "word": "coach"
+    },
+    "dont": {
+     "word": "don't"
+    },
+    "rails": {
+     "word": "rails"
+    },
+    "lift": {
+     "word": "lift"
+    },
+    "weight": {
+     "word": "weight"
+    },
+    "first": {
+     "word": "first"
+    }
+   },
+   "params": {
+    "component": "Lift",
+    "place": [
+     "beside the bogie at track level on the ramp, the side support rails rising under the bogie frame"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "rails",
+      "size": "close"
+     },
+     {
+      "at": "first",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "slide",
+      "what": "a wheel strains sideways and stops, a red arrow pressing on it"
+     },
+     {
+      "at": "carrying",
+      "what": "the coach body bears down, a weight arrow over the wheel"
+     },
+     {
+      "at": "dont",
+      "what": "the arrow fades"
+     },
+     {
+      "at": "rails",
+      "what": "the ramp's support rails light amber beside the wheels"
+     },
+     {
+      "at": "lift",
+      "what": "the bogie frame settles onto the rails"
+     },
+     {
+      "at": "weight",
+      "what": "the weight arrow moves from the wheel onto the rail"
+     },
+     {
+      "at": "first",
+      "what": "the wheel lifts clear of the running rail by a hair, now free"
+     }
+    ],
+    "things": [
+     "bogie frame",
+     "support rails",
+     "wheel",
+     "running rail",
+     "weight arrows"
+    ],
+    "fig": {},
+    "shows": "The coach's weight arrow sits on the wheel; the ramp's support rails rise under the bogie frame and the arrow moves onto them, leaving the wheel free.",
+    "tag": "illustration"
+   }
+  },
+  {
+   "id": "unlock",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "With the wheels free, the ramp lifts the latches that hold each side in place.",
+   "events": {
+    "with": {
+     "word": "With"
+    },
+    "free": {
+     "word": "free"
+    },
+    "ramp": {
+     "word": "ramp"
+    },
+    "lifts": {
+     "word": "lifts"
+    },
+    "latches": {
+     "word": "latches"
+    },
+    "hold": {
+     "word": "hold"
+    },
+    "side": {
+     "word": "side"
+    },
+    "place": {
+     "word": "place"
+    }
+   },
+   "params": {
+    "component": "Unlock",
+    "place": [
+     "a close cutaway of the bogie's transom over one half-frame, the latch pin in its notch, the ramp's unlock rail beside it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "latches",
+      "size": "close"
+     },
+     {
+      "at": "place",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "with",
+      "what": "the bogie's transom turns to glass"
+     },
+     {
+      "at": "free",
+      "what": "the unloaded wheels hang just clear of the rails"
+     },
+     {
+      "at": "ramp",
+      "what": "the unlock rail on the ramp lights cyan"
+     },
+     {
+      "at": "lifts",
+      "what": "the latch's roller rides up the rail"
+     },
+     {
+      "at": "latches",
+      "what": "the latch pin lifts out of its notch, glowing"
+     },
+     {
+      "at": "hold",
+      "what": "the empty inner notch shows on the half-frame's beam"
+     },
+     {
+      "at": "side",
+      "what": "the other side's latch lifts too"
+     },
+     {
+      "at": "place",
+      "what": "the camera eases back to the whole bogie"
+     }
+    ],
+    "things": [
+     "transom",
+     "latch pin",
+     "notched half-frame beam",
+     "unlock rail",
+     "roller"
+    ],
+    "fig": {},
+    "shows": "The latch's roller rides up the ramp's unlock rail, lifting the pin out of the half-frame's notch so that side can slide.",
+    "tag": "illustration"
+   }
+  },
+  {
+   "id": "widen",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Guide rails push the two sides apart, from {fact1} millimetres to {fact2}.",
+   "events": {
+    "guide": {
+     "word": "Guide"
+    },
+    "push": {
+     "word": "push"
+    },
+    "sides": {
+     "word": "sides"
+    },
+    "apart": {
+     "word": "apart"
+    },
+    "from": {
+     "word": "from"
+    },
+    "millimetres": {
+     "word": "millimetres"
+    },
+    "to": {
+     "word": "to"
+    },
+    "fig_mid": {
+     "word": -3
+    },
+    "fig_end": {
+     "word": -1
+    }
+   },
+   "params": {
+    "component": "Widen",
+    "place": [
+     "the bogie seen from the front on the ramp, a gauge counter on a sign by the track"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "sides",
+      "size": "close"
+     },
+     {
+      "at": "to",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "guide",
+      "what": "the guide rails glow along the ramp, angled outward between the wheels"
+     },
+     {
+      "at": "push",
+      "what": "the wheels press against them"
+     },
+     {
+      "at": "sides",
+      "what": "the two half-frames slide away from each other under the transom"
+     },
+     {
+      "at": "apart",
+      "what": "the bracket between the wheels widens"
+     },
+     {
+      "at": "from",
+      "what": "the narrow width shows on the sign"
+     },
+     {
+      "at": "millimetres",
+      "what": "the half-frames keep sliding"
+     },
+     {
+      "at": "to",
+      "what": "the wide width lands on the sign as they stop"
+     },
+     {
+      "what": "the wheels settle over the wide rails",
+      "at": "fig_mid"
+     },
+     {
+      "what": "the wide figure punches",
+      "at": "fig_end"
+     }
+    ],
+    "things": [
+     "bogie half-frames",
+     "guide rails",
+     "wheels",
+     "gauge counter sign"
+    ],
+    "fig": {
+     "start": "{fact1}",
+     "end": "{fact2}"
+    },
+    "shows": "Angled guide rails press the free half-frames outward; they slide apart under the transom and the sign's counter climbs from the narrow width to the wide one.",
+    "studied": "tactile-foley-sync",
+    "tag": "illustration"
+   },
+   "sfx": [
+    {
+     "kind": "glass",
+     "at": "sides"
+    }
+   ]
+  },
+  {
+   "id": "lock",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The latches drop shut, and the wheels take the coach's weight again, on the wider track.",
+   "events": {
+    "latches": {
+     "word": "latches"
+    },
+    "drop": {
+     "word": "drop"
+    },
+    "shut": {
+     "word": "shut"
+    },
+    "wheels": {
+     "word": "wheels"
+    },
+    "weight": {
+     "word": "weight"
+    },
+    "again": {
+     "word": "again"
+    },
+    "wider": {
+     "word": "wider"
+    },
+    "track": {
+     "word": "track"
+    }
+   },
+   "params": {
+    "component": "Relock",
+    "place": [
+     "the same latch close-up, the pin above the half-frame's outer notch, then the bogie on the wide rails"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "wheels",
+      "size": "medium"
+     },
+     {
+      "at": "track",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "latches",
+      "what": "the roller runs off the unlock rail"
+     },
+     {
+      "at": "drop",
+      "what": "the pin drops into the outer notch, a flash"
+     },
+     {
+      "at": "shut",
+      "what": "the latch glows green"
+     },
+     {
+      "at": "wheels",
+      "what": "the camera pulls back to the bogie"
+     },
+     {
+      "at": "weight",
+      "what": "the support rails end and the wheels settle onto the wide rails"
+     },
+     {
+      "at": "wider",
+      "what": "the wide rails light"
+     },
+     {
+      "at": "track",
+      "what": "the coach rolls on along the standard-gauge track"
+     }
+    ],
+    "things": [
+     "lock latch",
+     "outer notch",
+     "bogie",
+     "standard-gauge rails"
+    ],
+    "fig": {},
+    "shows": "The latch pin drops into the outer notch, the support rails end and the wheels take the weight on the wide rails.",
+    "studied": "tactile-foley-sync",
+    "tag": "illustration"
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "drop"
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "cut",
+   "say": "And the platforms? Here they're higher, so the body rises from {fact3} to {fact4} millimetres.",
+   "events": {
+    "platforms": {
+     "word": "platforms"
+    },
+    "here": {
+     "word": "Here"
+    },
+    "higher": {
+     "word": "higher"
+    },
+    "body": {
+     "word": "body"
+    },
+    "rises": {
+     "word": "rises"
+    },
+    "from": {
+     "word": "from"
+    },
+    "to": {
+     "word": "to"
+    },
+    "millimetres": {
+     "word": "millimetres"
+    }
+   },
+   "params": {
+    "component": "Raise",
+    "place": [
+     "the standard-gauge platform edge at Zweisimmen, the coach's door beside it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "higher",
+      "size": "close"
+     },
+     {
+      "at": "millimetres",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "platforms",
+      "what": "the high platform's edge lights"
+     },
+     {
+      "at": "here",
+      "what": "the low metre-gauge platform glows across the track for comparison"
+     },
+     {
+      "at": "higher",
+      "what": "the step up between the door and the edge shows"
+     },
+     {
+      "at": "body",
+      "what": "the coach body glows"
+     },
+     {
+      "at": "rises",
+      "what": "the body rises on its bogies, an arrow beside the door"
+     },
+     {
+      "at": "from",
+      "what": "the 'before' height on the sign"
+     },
+     {
+      "at": "to",
+      "what": "the body keeps rising"
+     },
+     {
+      "at": "millimetres",
+      "what": "the sill lines up with the platform edge, the 'after' height on the sign"
+     }
+    ],
+    "things": [
+     "coach body",
+     "platform edge",
+     "height bracket",
+     "door"
+    ],
+    "fig": {
+     "low": "{fact3}",
+     "high": "{fact4}"
+    },
+    "shows": "The coach body rises on its bogies while a bracket's figure climbs, until its door sill lines up with the higher platform.",
+    "tag": "illustration"
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "And the coach never stops on the ramp: it rolls across in seconds, at just {fact5} kilometres an hour.",
+   "events": {
+    "never": {
+     "word": "never"
+    },
+    "stops": {
+     "word": "stops"
+    },
+    "ramp": {
+     "word": "ramp"
+    },
+    "rolls": {
+     "word": "rolls"
+    },
+    "seconds": {
+     "word": "seconds"
+    },
+    "just": {
+     "word": "just"
+    },
+    "kilometres": {
+     "word": "kilometres"
+    },
+    "hour": {
+     "word": "hour"
+    },
+    "across": {
+     "word": "across"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": [
+     "the whole gauge-change ramp from high above, the coach rolling through it, a speed sign at the entrance"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "seconds",
+      "size": "medium"
+     },
+     {
+      "at": "just",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "never",
+      "what": "the coach rolls in from the narrow track"
+     },
+     {
+      "at": "stops",
+      "what": "its wheels keep turning"
+     },
+     {
+      "at": "ramp",
+      "what": "the ramp lights along its length"
+     },
+     {
+      "at": "rolls",
+      "what": "it crosses, its bogies widening under it"
+     },
+     {
+      "at": "seconds",
+      "what": "it rolls off onto the wide track"
+     },
+     {
+      "at": "just",
+      "what": "the speed sign by the ramp lights up, its figure counting"
+     },
+     {
+      "at": "across",
+      "what": "the rear bogie reaches the guide rails"
+     },
+     {
+      "at": "kilometres",
+      "what": "the sign's red ring flashes"
+     },
+     {
+      "at": "hour",
+      "what": "the coach's rear bogie rolls off the ramp, wide"
+     }
+    ],
+    "things": [
+     "GoldenPass coach",
+     "gauge-change ramp",
+     "speed sign",
+     "both tracks"
+    ],
+    "fig": {
+     "speed": "{fact5}"
+    },
+    "tag": "illustration"
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "stops"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "One width or two: which railway would you rather build?",
+   "events": {
+    "one": {
+     "word": "One"
+    },
+    "width": {
+     "word": "width"
+    },
+    "two": {
+     "word": "two"
+    },
+    "which": {
+     "word": "which"
+    },
+    "railway": {
+     "word": "railway"
+    },
+    "build": {
+     "word": "build"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": [
+     "back at Zweisimmen station at dusk, the next coach rolling along the narrow track"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "which",
+      "size": "medium"
+     },
+     {
+      "at": "build",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "one",
+      "what": "the narrow track lights"
+     },
+     {
+      "at": "width",
+      "what": "its plaque glows"
+     },
+     {
+      "at": "two",
+      "what": "the wide track lights beside it"
+     },
+     {
+      "at": "which",
+      "what": "the camera glides toward the next coach"
+     },
+     {
+      "at": "railway",
+      "what": "its wheels turn on the narrow rails"
+     },
+     {
+      "at": "build",
+      "what": "the camera settles on the hook's opening framing"
+     }
+    ],
+    "things": [
+     "GoldenPass coach",
+     "metre-gauge track",
+     "standard-gauge track",
+     "station lamps"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "build"
+    }
+   ]
+  }
+ ]
+}

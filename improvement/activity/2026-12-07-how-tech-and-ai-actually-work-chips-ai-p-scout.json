@@ -1,0 +1,22 @@
+{
+  "agent": "scout",
+  "day": "2026-12-07",
+  "startedAt": "2026-12-07T04:38:06Z",
+  "finishedAt": "2026-12-07T04:40:56Z",
+  "summary": "How Tech Works: studied where long viewers leave. On the microscope long, the spoken route map cost 17 points in 9 seconds and the typical viewer was gone by 1:30, at the end of a theory-only first chapter; filed two high-priority script fixes for Studio and a stats export so the middle of our curves can be read. No new topics: 6 are usable today.",
+  "decision": "acted",
+  "why": "L-20261201-21 (143 views) is our only long with a curve: drops of 13.8, 8.1 and 9.2 points at 6.5, 15 and 23.7 s on hook2 and the two route lines; 56.4% at 30 s, 20.8% average viewed. The keyboard long still speaks a four-stop route. Feed has 8 open, 6 usable.",
+  "findings": [
+    {"title": "The spoken route map is where long viewers leave", "detail": "Microscope long: -8.1 and -9.2 points on the two lines listing every stop (15 s and 23.7 s), after -13.8 on hook2.", "link": "https://support.google.com/youtube/answer/9314415?hl=en"},
+    {"title": "Chapter one was theory with no machine on screen", "detail": "20.8% average viewed of 430 s puts the typical exit near 1:30, the end of eight beats on wavelength; Google's guide says move what holds everyone earlier."},
+    {"title": "Only the first 25 s of our curves are visible", "detail": "analytics.json keeps the top 3 drops; all fall before 25 s, so chapter cliffs can't be read."}
+  ],
+  "changes": [
+    {"title": "Backlog: route not spoken (adopt, high)", "detail": "Route as a picture, one line at most, naming only the ending's question.", "branch": "agent/scout/2026-12-07/how-tech-and-ai-actually-work-chips-ai-p"},
+    {"title": "Backlog: first chapter concrete (adopt, high)", "detail": "Chapter one shows the titled object doing the thing; theory later, 3 beats at most.", "branch": "agent/scout/2026-12-07/how-tech-and-ai-actually-work-chips-ai-p"},
+    {"title": "Backlog: chapter hold export (adopt, auditor)", "detail": "Hold at each chapter start plus 60 s and 120 s for long videos in analytics.json.", "branch": "agent/scout/2026-12-07/how-tech-and-ai-actually-work-chips-ai-p"},
+    {"title": "Thumbnail examples", "detail": "3 in-lane explainers from market-data added to research/thumbnails.json.", "branch": "agent/scout/2026-12-07/how-tech-and-ai-actually-work-chips-ai-p"}
+  ],
+  "nextCheck": "2026-12-10",
+  "links": [{"label": "Report", "url": "channels/how-tech-and-ai-actually-work-chips-ai-p/longform/2026-12-07.md"}]
+}

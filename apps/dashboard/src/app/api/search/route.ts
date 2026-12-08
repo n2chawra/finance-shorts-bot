@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 import { channelBrand } from "@/lib/channel-brand";
 import { prismaAll as db } from "@/lib/prisma";
-import { matches, type SearchResult, SearchQuerySchema } from "@/lib/search";
+import { matches, type SearchResult, SearchQuerySchema, videoSearchWhere } from "@/lib/search";
 import { sampleSearch } from "@/lib/search.sample";
 
 export const dynamic = "force-dynamic";
@@ -18,7 +18,7 @@ export async function GET(req: NextRequest) {
   const [chans, rows] = await Promise.all([
     db.channel.findMany({ where: { status: { not: "deleting" } }, select: { id: true, name: true, status: true } }),
     db.video.findMany({
-      where: { deletedAt: null, OR: [{ title: { contains: q, mode: "insensitive" } }, { id: { contains: q, mode: "insensitive" } }] },
+      where: videoSearchWhere(q),
       orderBy: { createdAt: "desc" },
       take: 20,
       select: {

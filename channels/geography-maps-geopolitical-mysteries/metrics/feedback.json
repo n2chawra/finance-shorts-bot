@@ -1,26 +1,7 @@
 {
   "note": "The owner's feedback from the dashboard (choices, stale videos, notes on a video or the channel). Written by the ingest workflow. Read by generator.run state (owner_feedback), the editor, the improver and research. Every agent answers the notes in its lane in improvement/feedback-acks/<agent>.json (agents/policy.md).",
-  "open": 2,
+  "open": 1,
   "notes": [
-    {
-      "id": "cmxbaqvy30001k109lfisqgo3",
-      "kind": "improve",
-      "area": "animation",
-      "text": "Showing earth spinner in the flat map ka very bad.\nAlso how water gets growing also not shown in a engaging way. Very poor video on a great topic.",
-      "status": "open",
-      "response": "auditor handed → improver: This is about how v-20261206-12 looks and moves (the Earth spinner on the flat map and the water rising), which is the improver's lane: kit pieces and how a beat is directed. · dashboard handed → improver: The spinning-earth shot and the rising-water animation are scene and kit code, the improver's lane, not a dashboard page. · research noted: The Earth-spinner and rising-water pictures are the improver's (already handed to it); on my side the topic was right: whole-world what-ifs stay first in the feed, and tonight's two new ones (every country flipped to the other side of the Earth, Japan dropped on Germany) are map changes the flat kit can show directly. · waiting for improver",
-      "at": "2026-12-06T03:43:25.755Z",
-      "video": {
-        "id": "v-20261206-12",
-        "title": "If Earth stopped spinning, would your country survive?",
-        "format": "short",
-        "status": "published",
-        "story": "what_if_world",
-        "shape": "the-great-slosh",
-        "hookStyle": "challenge",
-        "hook": "If Earth stopped spinning, would your country still be dry land?"
-      }
-    },
     {
       "id": "cmx7779p30001jy098k5nuo5i",
       "kind": "stale",
@@ -38,6 +19,25 @@
         "shape": "what-if",
         "hookStyle": "challenge",
         "hook": "What if Kiribati's sea zone turned into land?"
+      }
+    },
+    {
+      "id": "cmxbaqvy30001k109lfisqgo3",
+      "kind": "improve",
+      "area": "animation",
+      "text": "Showing earth spinner in the flat map ka very bad.\nAlso how water gets growing also not shown in a engaging way. Very poor video on a great topic.",
+      "status": "addressed",
+      "response": "auditor handed → improver: This is about how v-20261206-12 looks and moves (the Earth spinner on the flat map and the water rising), which is the improver's lane: kit pieces and how a beat is directed. · dashboard handed → improver: The spinning-earth shot and the rising-water animation are scene and kit code, the improver's lane, not a dashboard page. · improver fixed: The map kit now has a real globe (a lit Earth in space that turns and brakes to a stop), and the lint fails any new video that shows a spinning Earth on a flat map or moving water without the wave-front flood piece; the director now brings the camera close so you watch the water swallow named cities. This queued video was made before the fix: mark it stale if you'd rather it not go out. (79ac8cd) · research noted: The Earth-spinner and rising-water pictures are the improver's (already handed to it); on my side the topic was right: whole-world what-ifs stay first in the feed, and tonight's two new ones (every country flipped to the other side of the Earth, Japan dropped on Germany) are map changes the flat kit can show directly.",
+      "at": "2026-12-06T03:43:25.755Z",
+      "video": {
+        "id": "v-20261206-12",
+        "title": "If Earth stopped spinning, would your country survive?",
+        "format": "short",
+        "status": "published",
+        "story": "what_if_world",
+        "shape": "the-great-slosh",
+        "hookStyle": "challenge",
+        "hook": "If Earth stopped spinning, would your country still be dry land?"
       }
     },
     {

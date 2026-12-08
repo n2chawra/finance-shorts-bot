@@ -53,5 +53,17 @@
     "evidence": "renderer/timeline/build.py: an event may be {\"word\": \"toys\", \"nth\": 2}; check_script fails an nth past the word's count; lint notes an event on a repeated word without nth.",
     "commit": "9a017a6",
     "hypothesis": "A fix from Scout's adopt route; no A/B."
+  },
+  {
+    "id": "long-thumb-one-device-rotation",
+    "area": "thumbnail",
+    "format": "long",
+    "status": "adopted",
+    "startedAt": "2026-12-07",
+    "templates": [
+      "long_story"
+    ],
+    "description": "Long thumbnails rotate devices: a drawn crack, grid paper, a crash arrow or chart, or a VS badge on either of the last two shipped long thumbnails is not used on the next (renderer/thumbs.py rotation_problems).",
+    "evidence": "Research: the same drawn black crack on 4 of 5 Craze & Crash long thumbnails (Crocs, Pizza Hut, Toys R Us, Beanie Babies), 3 of 5 on grid paper with a crash arrow; the niche's risers that week were each their own picture."
   }
 ]

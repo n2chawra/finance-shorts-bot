@@ -92,6 +92,7 @@ For `channels/disasters-and-engineering-failures-expla/` (build spec: its
   `Dam` (gravity / arch, `level` of the reservoir; a seeded valley terrain that frames a 9:16 shot
   from downstream; above 1 a streaming sheet pours over the crest and down the face, spray at the toe), `Building` (floors, bays,
   skin frame / glass / atrium, hung `walkways`), `Ride` (arm or coaster segment), `Member` (a strut a→b).
+- **Coaster** (`Coaster.tsx`, 2026-12-07, for v-20261207-41): `CoasterTrack` (twin tubular rails, a spine, cross-ties and support columns along `points` in the x-y plane, z drift allowed so a loop exits beside its entry; `hot` {u, k} lights a stretch), `coasterCurve` / `coasterPose(curve, u)` (a car's position and quaternion: x along the track, y the track's up, inside a loop), `CoasterCar` (a moulded two-row car with lap bars, chassis and four wheel sets, each a plate with four bolts and a bracket carrying the road wheel on top of the rail, the upstop under it and the guide wheel at the side; `part` picks the story's set, `hot` ramps it, `loose` rattles it and backs its bolts out, `drop` lets it fall away), `COASTER` (gauge, rail, car size) and `MallAtrium` (a glass-roofed mall hall: tiled floor, two levels of lit shopfronts with a balcony rail, side walls, roof truss and glazing, round concrete `pillars`; `lights`). Illustrations, not to scale.
 - **SuspensionBridge** (`Suspension.tsx`, 2026-11-24, for v-20261124-41 Tacoma Narrows): two lattice-braced steel towers, parabolic main cables, hangers per deck segment, anchorages and side spans; the main span is `segments` deck pieces whose height and roll follow `deckPose(s, {twist, bounce, waves, phase})` (the one-node torsional twist, the galloping wave), `girder` "plate" (solid side plates) or "truss" (open stiffening truss), `hot` paints the rolling parts along the ramp, `gap` + `fall` drop a stretch of deck (its hangers go), `sway` swings the stubs, `cars` puts cars on the deck. `DeckSection` is one slice of deck for close shots.
 - **Every hero has `wrap` hooks** on the part that fails (`wrap.tailplane`, `wrapSpan[1]`,
   `wrapWalkway[4]`, `wrapArm`, `wrap[i]` per carriage…): put a `Failure3D` there.
@@ -148,6 +149,9 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    looking ahead), and `cuts` (one hard cut per listed word: a list read out). A move without a
    start continues from where the camera is. Lower level: `moves.*` keyframe builders and
    `cameraPose`. Motion blur follows automatically (never across a cut).
+   For a directed beat's `params.camera` (sizes on words, on named anchors) use `wordCamera(events, cams,
+   anchors)`: it moves on each word, lands within `PARK_AFTER` frames and then **parks** until the next word (owner,
+   2026-12-02: "too much screen is moving while explanation is going on"); never a camera that creeps under a line.
 3. **Places** — `<Place3D kind="studio" | "serverHall" | "cleanRoom" | "desk"/>`: dark sets built
    around their origin, lit by glowing panels and a few lights; pair with `fog`.
 4. **Things** — `Proc.tsx` (blocks, boards with routed traces/vias/pads and SMD parts, chip packages
@@ -169,7 +173,7 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
 8. **Words and figures** — `Label3D` (leader line + label, fixed screen size, kept inside the safe
    frame), `FigLabel3D` (a figure counting up on a thing; billboard or painted on a surface),
    `Bracket3D` (dimension bracket with its figure); overlays `LowerThird` (long videos),
-   `TopPill` (Shorts), `Tag` (`recreation` "3D RECREATION", `illustration`, `notToScale`).
+   `TopPill` (Shorts), `Tag` (`recreation` "3D RECREATION", `illustration`, `notToScale`; `corner` bottomLeft, topLeft or topRight: a long video with chapter signs at the top left puts it top right, tech-long-badge-vs-sign).
    **Every figure is a string from `p.beat.params.fig`** (Python formats it); the kit only counts it
    up (`countText`). `renderer/remotion.py` fails a beat file with a typed figure.
 8b. **Air** — `Aero.tsx` (2026-11-26): `Airfoil` (a NACA 4-digit wing section extruded along z, flow
@@ -304,3 +308,19 @@ scale tools, overlays, look morph). Still open:
    shaft's marker turning 3θ), `RotorStack` (four units along z, a quarter-stroke apart, `fire(i)`), `RaceProto` (a 1990s Le Mans
    prototype in green and orange, `spin`, `see`, `engine`, `PROTO.engine`) and `TimingTower` (`lit`). Illustrations, not to scale.
    2026-12-06 add: `RaceProto` `name` paints the maker's name on its side; `ChequeredFlag` (`t`, `wave`), `FinishLine` (`w`); `TimingTower` default height 3.6.
+8o. **Gauge change** — `Gauge.tsx` (2026-12-07, for v-20261207-21): a variable-gauge coach and the ramp that changes it, track
+   along x, rail tops at y = 0, metres. `GaugeBogie` (no through axles: a fixed transom with lifting rollers at its ends and
+   two half-frames, each carrying its own two wheels on stub axles, that slide apart under it; `widen` 0 metre → 1 standard
+   gauge, `spin`, `unlock` lifts the transom's latch pins out of the half-frames' notches, `carried` lights the rollers on
+   the support rails, `wheelLit`, `lockLit` + `lockColor`, `ghost`), `PanoramaCoach` (dark blue body, gold band, panoramic
+   windows, doors; `widenFront` / `widenRear`, `raise` lifts the body by `GAUGE.rise`, `bodyLit`, `ghost`, `lit`),
+   `ChangeRamp` (metre rails in, standard rails out, raised support rails under the rollers, unlock rails, angled guide
+   rails between the wheels; `support`, `unlockRail`, `guide` glows, `shed`), `GaugeTrack` (`half`, `x0`, `x1`, `lit`),
+   `Platform`, `Shed`, `LampPost`, `AlpHills`, `gaugeAt(x)`, `halfGauge(k)`, `sillY(raise)`, `GAUGE`. Illustrations, not to scale.
+8p. **MAX gear** — `MaxGear.tsx` (2026-12-08, for v-20261208-21): a stretched narrow-body jet and its semi-levered main gear, nose
+   toward +x, origin on the ground between the main wheels (so `pitch` rotates about the wheels' contact). `MaxJet` (`len`
+   (`JET.long` / `JET.short`), `pitch`, `extend` (the leg's piston slides out by `JET.ext`, lifting the body), `shrink` (the
+   shrink link pulls the piston up by `JET.shrinkBy`), `retract` (legs fold inboard about x), `spin`, `ghost`, `bodyLit`,
+   `stretchLit` (the stretch section ahead of the wing), `tailLit`, `pistonLit`, `leverLit`, `linkLit`, `legLit` + `legColor`,
+   `wellLit` + `wellColor` (the wheel wells), `bellyOnly`, `f` + `hit`), `MainLeg`, `Runway` (`shift` scrolls the centre line and
+   edge lights), `DesertRidge`, `mountY`, `bellyY`, `tailPoint`, `tailClear(len, extend, pitch)`, `JET`. Illustrations, not to scale.

@@ -1,0 +1,758 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 19611,
+ "story": "state_formation",
+ "shape": "timeline",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "paper",
+  "genre": "monsoon",
+  "key": "E",
+  "bpm": 96,
+  "look": {
+   "stage": "night",
+   "header": "neon",
+   "holder": "receipt",
+   "entrance": "drop"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "myth",
+ "cta": "Goa gaye ho kabhi? Comment",
+ "feed_id": "2026-11-24-goa-1961",
+ "facts": [
+  {
+   "label": "Year Goa became part of India",
+   "value": 1961,
+   "unit": "year",
+   "as_of": "1961-12-19",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Indian_annexation_of_Goa",
+   "fixed": true
+  },
+  {
+   "label": "Years of Portuguese rule that ended",
+   "value": 451,
+   "unit": "count",
+   "as_of": "1961-12-19",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Indian_annexation_of_Goa",
+   "fixed": true
+  },
+  {
+   "label": "Hours the operation lasted (over)",
+   "value": 36,
+   "unit": "count",
+   "as_of": "1961-12-19",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Indian_annexation_of_Goa",
+   "fixed": true
+  },
+  {
+   "label": "Year Goa became a state",
+   "value": 1987,
+   "unit": "year",
+   "as_of": "1987-05-30",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/States_and_union_territories_of_India",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "utra",
+  "sec": 1.0,
+  "words": "Goa *Portugal* ka?",
+  "figure": "{fact1}",
+  "tag": "Goa",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame of Goa lit on the west coast with Portugal's flag planted on it while the rest of India fills in"
+ },
+ "narrator": "hm_omega",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "गोवा पर आज़ादी के बाद भी पुर्तगाली झंडा रहा।",
+   "events": {
+    "goa": {
+     "word": "गोवा"
+    },
+    "azadi": {
+     "word": "आज़ादी"
+    },
+    "purtgal": {
+     "word": "पुर्तगाली"
+    },
+    "jhanda": {
+     "word": "झंडा"
+    },
+    "raha": {
+     "word": "रहा।"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "India's west coast on the official map: Goa painted and lifted with Portugal's flag planted on it, the rest of India filling with free India's colours around it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "jhanda",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "goa",
+      "what": "Goa traces round its border and its tag pops"
+     },
+     {
+      "at": "azadi",
+      "what": "the states around Goa brush in saffron and green, Goa stays apart"
+     },
+     {
+      "at": "purtgal",
+      "what": "the Portuguese flag punches on its pole"
+     },
+     {
+      "at": "jhanda",
+      "what": "the camera pushes in on the flag"
+     },
+     {
+      "at": "raha",
+      "what": "the flag waves big"
+     }
+    ],
+    "things": [
+     "goa",
+     "portuguese flag on a pole",
+     "neighbour states painting",
+     "goa tag"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "azadi"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "utra",
+   "role": "promise",
+   "transition": "match",
+   "say": "ये झंडा उतरा {fact1} के दिसंबर में।",
+   "events": {
+    "jhanda": {
+     "word": "झंडा"
+    },
+    "utra": {
+     "word": "उतरा"
+    },
+    "disambar": {
+     "word": "दिसंबर"
+    }
+   },
+   "params": {
+    "component": "Utra",
+    "place": "the flagpole on Goa, close: the Portuguese flag sliding down the pole and India's tricolour going up, a big year tag over the sea",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "disambar",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "jhanda",
+      "what": "the Portuguese flag shivers at the top of the pole"
+     },
+     {
+      "at": "utra",
+      "what": "it slides down the pole and drops away"
+     },
+     {
+      "at": "disambar",
+      "what": "India's flag runs up the pole, the year tag stamps over the sea with a low hit and Goa repaints saffron"
+     }
+    ],
+    "things": [
+     "flagpole",
+     "portuguese flag",
+     "indian flag",
+     "year tag",
+     "goa"
+    ],
+    "fig": {
+     "year": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "disambar"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "prant",
+   "role": "build",
+   "transition": "match",
+   "say": "क्योंकि पुर्तगाल ने गोवा को अपना ही प्रांत बता दिया, और जाने से मना कर दिया।",
+   "events": {
+    "purtgal": {
+     "word": "पुर्तगाल"
+    },
+    "goa": {
+     "word": "गोवा"
+    },
+    "prant": {
+     "word": "प्रांत"
+    },
+    "mana": {
+     "word": "मना"
+    }
+   },
+   "params": {
+    "component": "Prant",
+    "place": "the Arabian Sea west of Goa: a long dashed line runs from Goa out over the sea toward Portugal, a प्रांत stamp lands on Goa and a red मना sign drops beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "prant",
+      "size": "medium"
+     },
+     {
+      "at": "mana",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "purtgal",
+      "what": "Portugal's flag drops back on Goa and a dashed line runs west over the sea toward Portugal"
+     },
+     {
+      "at": "goa",
+      "what": "Goa lifts teal again"
+     },
+     {
+      "at": "prant",
+      "what": "a प्रांत stamp slams on Goa"
+     },
+     {
+      "at": "mana",
+      "what": "a red मना sign drops and swings beside the flag"
+     }
+    ],
+    "things": [
+     "dashed sea line",
+     "portugal arrow label",
+     "prant stamp",
+     "mana sign",
+     "portuguese flag"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "baat",
+   "role": "build",
+   "transition": "match",
+   "say": "भारत बरसों बात करता रहा, पर बात नहीं बनी।",
+   "events": {
+    "bharat": {
+     "word": "भारत"
+    },
+    "barson": {
+     "word": "बरसों"
+    },
+    "baat": {
+     "word": "बात",
+     "nth": 2
+    },
+    "nahi": {
+     "word": "नहीं"
+    },
+    "bani": {
+     "word": "बनी।"
+    }
+   },
+   "params": {
+    "component": "Baat",
+    "place": "India from Delhi down to Goa: letters fly from Delhi to Goa along a curve and bounce back off the Portuguese flag",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "nahi",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bharat",
+      "what": "a Delhi pin drops and India's states glow saffron"
+     },
+     {
+      "at": "barson",
+      "what": "the first letter flies from Delhi toward Goa"
+     },
+     {
+      "at": "baat",
+      "what": "a second letter follows on the same curve"
+     },
+     {
+      "at": "nahi",
+      "what": "the letters hit Goa, a red cross stamps on them"
+     },
+     {
+      "at": "bani",
+      "what": "the letters bounce back toward Delhi"
+     }
+    ],
+    "things": [
+     "delhi pin",
+     "letters",
+     "route curve",
+     "red cross",
+     "goa"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "sena",
+   "role": "build",
+   "transition": "match",
+   "say": "फिर भारतीय सेना गोवा में उतरी, ज़मीन, समुद्र और आसमान से।",
+   "events": {
+    "sena": {
+     "word": "सेना"
+    },
+    "goa": {
+     "word": "गोवा"
+    },
+    "utri": {
+     "word": "उतरी,"
+    },
+    "zameen": {
+     "word": "ज़मीन,"
+    },
+    "samudra": {
+     "word": "समुद्र"
+    },
+    "aasmaan": {
+     "word": "आसमान"
+    }
+   },
+   "params": {
+    "component": "Sena",
+    "place": "Goa and its coast, close: soldiers marching in over the land border, navy ships sailing in from the sea, planes crossing the sky",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "utri",
+      "size": "close"
+     },
+     {
+      "at": "aasmaan",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sena",
+      "what": "a column of small soldiers appears at Goa's land border"
+     },
+     {
+      "at": "goa",
+      "what": "Goa traces round its border"
+     },
+     {
+      "at": "utri",
+      "what": "the soldiers march in over the border"
+     },
+     {
+      "at": "zameen",
+      "what": "three saffron arrows push into Goa from the north, east and south"
+     },
+     {
+      "at": "samudra",
+      "what": "two ships sail in from the sea"
+     },
+     {
+      "at": "aasmaan",
+      "what": "three planes cross over Goa"
+     }
+    ],
+    "things": [
+     "soldiers",
+     "land arrows",
+     "navy ships",
+     "planes",
+     "goa"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "aasmaan"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "hathiyar",
+   "role": "build",
+   "transition": "match",
+   "say": "और पुर्तगाल ने हथियार डाल दिए।",
+   "events": {
+    "purtgal": {
+     "word": "पुर्तगाल"
+    },
+    "hathiyar": {
+     "word": "हथियार"
+    },
+    "daal": {
+     "word": "डाल"
+    }
+   },
+   "params": {
+    "component": "Hathiyar",
+    "place": "Goa's governor's flagpole: a white flag runs up beside the Portuguese flag, which falls",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "daal",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "purtgal",
+      "what": "the Portuguese flag sags on its pole"
+     },
+     {
+      "at": "hathiyar",
+      "what": "a white flag runs up and waves"
+     },
+     {
+      "at": "daal",
+      "what": "the Portuguese flag falls, Goa paints saffron"
+     }
+    ],
+    "things": [
+     "white flag",
+     "portuguese flag",
+     "goa"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "ruko",
+   "role": "turn",
+   "transition": "match",
+   "say": "पर भारत का होकर भी, गोवा को स्टेट बनने के लिए {fact4} तक रुकना पड़ा।",
+   "events": {
+    "bharat": {
+     "word": "भारत"
+    },
+    "goa": {
+     "word": "गोवा"
+    },
+    "state": {
+     "word": "स्टेट"
+    },
+    "tak": {
+     "word": "तक"
+    },
+    "rukna": {
+     "word": "रुकना"
+    },
+    "bhi": {
+     "word": "भी,"
+    },
+    "lie": {
+     "word": "लिए"
+    },
+    "pada": {
+     "word": "पड़ा।"
+    }
+   },
+   "params": {
+    "component": "Ruko",
+    "place": "Goa beside Maharashtra and Karnataka in grey with a केंद्र शासित board on it and an hourglass by the coast, a year tag waiting",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "tak",
+      "size": "close"
+     },
+     {
+      "at": "rukna",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bharat",
+      "what": "Goa fades to grey"
+     },
+     {
+      "at": "goa",
+      "what": "a केंद्र शासित board drops on Goa"
+     },
+     {
+      "at": "state",
+      "what": "an hourglass drops by the coast and runs"
+     },
+     {
+      "at": "tak",
+      "what": "the year tag stamps with a low hit"
+     },
+     {
+      "at": "rukna",
+      "what": "the sand runs out, the board flies off and Goa paints and lifts as a state"
+     },
+     {
+      "at": "bhi",
+      "what": "the board swings"
+     },
+     {
+      "at": "lie",
+      "what": "the hourglass hops"
+     },
+     {
+      "at": "pada",
+      "what": "Goa lifts higher"
+     }
+    ],
+    "things": [
+     "ut board",
+     "hourglass",
+     "year tag",
+     "goa",
+     "state tag"
+    ],
+    "fig": {
+     "year": "{fact4}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "tak"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "transition": "match",
+   "say": "और पुर्तगाल का वो राज? {fact2} साल चला, और ख़त्म हुआ बस {fact3} घंटे से कुछ ज़्यादा में।",
+   "events": {
+    "raj": {
+     "word": "राज?"
+    },
+    "chala": {
+     "word": "चला,"
+    },
+    "khatam": {
+     "word": "ख़त्म"
+    },
+    "bas": {
+     "word": "बस"
+    },
+    "ghante": {
+     "word": "घंटे"
+    },
+    "zyada": {
+     "word": "ज़्यादा"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": "the sea off Goa: a long scroll of years unrolling from Goa out across the sea, then a tiny clock beside it that cuts it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "bas",
+      "size": "close"
+     },
+     {
+      "at": "zyada",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "raj",
+      "what": "a ghost of the Portuguese flag rises over Goa"
+     },
+     {
+      "at": "chala",
+      "what": "a long scroll unrolls from Goa across the sea with its years board"
+     },
+     {
+      "at": "khatam",
+      "what": "the scroll stops and shakes"
+     },
+     {
+      "at": "bas",
+      "what": "a small clock drops beside the scroll"
+     },
+     {
+      "at": "ghante",
+      "what": "its hand spins once and its hours board pops"
+     },
+     {
+      "at": "zyada",
+      "what": "scissors snip the scroll, it falls away and the flag ghost vanishes"
+     }
+    ],
+    "things": [
+     "scroll of years",
+     "years board",
+     "clock",
+     "hours board",
+     "scissors"
+    ],
+    "fig": {
+     "years": "{fact2}",
+     "hours": "{fact3}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "zyada"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "match",
+   "say": "गोवा में आपकी पसंद, पुराने चर्च या बीच? कमेंट कीजिए।",
+   "events": {
+    "goa": {
+     "word": "गोवा"
+    },
+    "pasand": {
+     "word": "पसंद,"
+    },
+    "church": {
+     "word": "चर्च"
+    },
+    "beach": {
+     "word": "बीच?"
+    },
+    "comment": {
+     "word": "कमेंट"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "Goa on the west coast again: an old white church with its bell tower on one side, a beach with a palm tree on the other, the Portuguese flag's ghost waving back over Goa",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "comment",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "goa",
+      "what": "Goa lifts and its tag pops"
+     },
+     {
+      "at": "pasand",
+      "what": "the camera drifts over Goa"
+     },
+     {
+      "at": "church",
+      "what": "an old white church with a bell tower rises on Goa"
+     },
+     {
+      "at": "beach",
+      "what": "a palm tree pops on the beach by the coast"
+     },
+     {
+      "at": "comment",
+      "what": "the Portuguese flag fades back in over Goa as the camera returns to the opening frame"
+     }
+    ],
+    "things": [
+     "goa",
+     "church",
+     "palm tree",
+     "portuguese flag ghost"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ]
+}

@@ -1,5 +1,110 @@
 [
   {
+    "id": "problem-solution-cadence",
+    "name": "Iterative Problem-Solution Progression",
+    "when": "Introducing each new mechanical component",
+    "how": "Show simple state fail, articulate problem, morph model to fix problem, text label appears.",
+    "area": "pacing",
+    "from": [
+      {
+        "studyId": "cmxcyix2r0001l8096f6ap48y",
+        "youtubeId": "RYyIJe3zfpk",
+        "title": "How a Plank Becomes an Airliner Wing #shorts",
+        "at": "2026-12-07T07:37:59.615Z"
+      }
+    ],
+    "kit": {
+      "have": [],
+      "lack": "A pacing piece in remotion/src/three/ that does \"Iterative Problem-Solution Progression\": Show simple state fail, articulate problem, morph model to fix problem, text label appears."
+    },
+    "judged": "tfqrqt"
+  },
+  {
+    "id": "tactile-foley-sync",
+    "name": "Action-Gated Tactile Audio Syncing",
+    "when": "When 3D parts move, transform, slide, or attach",
+    "how": "Pair realistic mechanical sound effect sample directly on keyframe movement start to create tangible physical feedback.",
+    "area": "sound",
+    "from": [
+      {
+        "studyId": "cmxcyix2r0001l8096f6ap48y",
+        "youtubeId": "RYyIJe3zfpk",
+        "title": "How a Plank Becomes an Airliner Wing #shorts",
+        "at": "2026-12-07T07:37:59.615Z"
+      }
+    ],
+    "kit": {
+      "have": [
+        "sfx on a named event",
+        "music bed ducking"
+      ],
+      "lack": null
+    },
+    "judged": "tfqrqt"
+  },
+  {
+    "id": "exploded-3d-assembly",
+    "name": "Exploded 3D Assembly",
+    "when": "when describing multi-layered physical tech components",
+    "how": "Separate CAD layers along vertical axis, animate sequential drop into position while camera slowly pushes in.",
+    "area": "3d",
+    "from": [
+      {
+        "studyId": "cmxcyb3nq0001js0944gvm4v6",
+        "youtubeId": "wOEStFse9tM",
+        "title": "AMD Graphics card explained",
+        "at": "2026-12-07T07:32:09.261Z"
+      }
+    ],
+    "kit": {
+      "have": [],
+      "lack": "A 3d piece in remotion/src/three/ that does \"Exploded 3D Assembly\": Separate CAD layers along vertical axis, animate sequential drop into position while camera slowly pushes in."
+    },
+    "judged": "tfqrqt"
+  },
+  {
+    "id": "internal-cutaway-animation",
+    "name": "Internal Cutaway Animation",
+    "when": "when explaining hidden fluid or thermal mechanics",
+    "how": "Slice outer metal mesh, insert fluid particle emitters inside chamber cavity sync with vapor steam particles.",
+    "area": "3d",
+    "from": [
+      {
+        "studyId": "cmxcyb3nq0001js0944gvm4v6",
+        "youtubeId": "wOEStFse9tM",
+        "title": "AMD Graphics card explained",
+        "at": "2026-12-07T07:32:09.261Z"
+      }
+    ],
+    "kit": {
+      "have": [],
+      "lack": "A 3d piece in remotion/src/three/ that does \"Internal Cutaway Animation\": Slice outer metal mesh, insert fluid particle emitters inside chamber cavity sync with vapor steam particles."
+    },
+    "judged": "tfqrqt"
+  },
+  {
+    "id": "slow-drift-camera",
+    "name": "Slow Drift Camera",
+    "when": "when holding narrator voiceover on technical objects",
+    "how": "Apply subtle constant camera movement on 3D anchor point to avoid visual stillness.",
+    "area": "camera",
+    "from": [
+      {
+        "studyId": "cmxcyb3nq0001js0944gvm4v6",
+        "youtubeId": "wOEStFse9tM",
+        "title": "AMD Graphics card explained",
+        "at": "2026-12-07T07:32:09.261Z"
+      }
+    ],
+    "kit": {
+      "have": [
+        "LevelLine"
+      ],
+      "lack": null
+    },
+    "judged": "tfqrqt"
+  },
+  {
     "id": "hardware-data-plaque",
     "name": "3D Hardware Tag Plaque",
     "when": "when presenting monetary statistics or lawsuit fines",
@@ -19,7 +124,7 @@
       ],
       "lack": null
     },
-    "judged": "c56bw"
+    "judged": "tfqrqt"
   },
   {
     "id": "physical-string-metaphor",
@@ -41,7 +146,7 @@
       ],
       "lack": null
     },
-    "judged": "c56bw"
+    "judged": "tfqrqt"
   },
   {
     "id": "literal-process-simulation",
@@ -63,7 +168,7 @@
       ],
       "lack": null
     },
-    "judged": "c56bw"
+    "judged": "tfqrqt"
   },
   {
     "id": "procedural-exploded-view",
@@ -85,7 +190,7 @@
       ],
       "lack": null
     },
-    "judged": "c56bw"
+    "judged": "tfqrqt"
   },
   {
     "id": "sub-nanometer-zoom-through",
@@ -102,15 +207,10 @@
       }
     ],
     "kit": {
-      "have": [
-        "ScaleZoom",
-        "camera push",
-        "camera zoom punch",
-        "transition zoom-through"
-      ],
-      "lack": null
+      "have": [],
+      "lack": "A camera piece in remotion/src/three/ that does \"Continuous Micro-Macro Zoom\": Seamless camera push-in through geometric shells while cross-fading level-of-detail models."
     },
-    "judged": "c56bw"
+    "judged": "tfqrqt"
   },
   {
     "id": "mechanical-assembly-fly-in",
@@ -132,7 +232,7 @@
       ],
       "lack": null
     },
-    "judged": "c56bw"
+    "judged": "tfqrqt"
   },
   {
     "id": "physics-heap-collapse",
@@ -154,7 +254,7 @@
       ],
       "lack": null
     },
-    "judged": "c56bw"
+    "judged": "tfqrqt"
   },
   {
     "id": "reverse-assembly-restock",
@@ -176,6 +276,6 @@
       ],
       "lack": null
     },
-    "judged": "c56bw"
+    "judged": "tfqrqt"
   }
 ]

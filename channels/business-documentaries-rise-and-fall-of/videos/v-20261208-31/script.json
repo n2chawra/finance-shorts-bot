@@ -1,0 +1,1063 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 61937,
+ "story": "business_war_short",
+ "shape": "the-flop-returns",
+ "currency": "USD",
+ "style": {
+  "palette": "forest",
+  "genre": "dossier",
+  "key": "A",
+  "bpm": 81
+ },
+ "arms": {
+  "length": "30-55",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "shock_number",
+ "cta": "Virtual Boy or PlayStation: which one sat by your TV? Comment",
+ "feed_id": "2026-12-08-virtual-boy-vs-playstation-short",
+ "facts": [
+  {
+   "label": "Virtual Boy units Nintendo reported sold by June 1996",
+   "value": 770,
+   "unit": "count_thousand",
+   "as_of": "2026-08-30",
+   "source": "Engadget",
+   "url": "https://www.engadget.com/2242784/nintendo-most-unsuccessful-console-not-gamecube-wii-u/",
+   "fixed": true
+  },
+  {
+   "label": "Virtual Boy US launch price",
+   "value": 179.95,
+   "unit": "money",
+   "currency": "USD",
+   "as_of": "2025-08-14",
+   "source": "Nintendo Wire",
+   "url": "https://nintendowire.com/features/nintendos-biggest-flop-the-virtual-boy-launched-in-the-united-states-30-years-ago-today/",
+   "fixed": true
+  },
+  {
+   "label": "Wii U units sold, Nintendo's next-worst console",
+   "value": 13.6,
+   "unit": "count_million",
+   "as_of": "2026-08-30",
+   "source": "Engadget",
+   "url": "https://www.engadget.com/2242784/nintendo-most-unsuccessful-console-not-gamecube-wii-u/",
+   "fixed": true
+  },
+  {
+   "label": "Original PlayStation cumulative worldwide sell-in",
+   "value": 102.4,
+   "unit": "count_million",
+   "as_of": "2012-03-31",
+   "source": "Sony Interactive Entertainment",
+   "url": "https://sonyinteractive.com/en/our-company/business-data-sales/",
+   "latest": true,
+   "checked": "2026-12-08"
+  },
+  {
+   "label": "Price of Nintendo's 2026 Virtual Boy replica accessory",
+   "value": 100,
+   "unit": "money",
+   "currency": "USD",
+   "as_of": "2026-08-30",
+   "source": "Engadget",
+   "url": "https://www.engadget.com/2242784/nintendo-most-unsuccessful-console-not-gamecube-wii-u/",
+   "fixed": true
+  },
+  {
+   "label": "Price of the cardboard Virtual Boy version",
+   "value": 25,
+   "unit": "money",
+   "currency": "USD",
+   "as_of": "2026-08-30",
+   "source": "Engadget",
+   "url": "https://www.engadget.com/2242784/nintendo-most-unsuccessful-console-not-gamecube-wii-u/",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.0,
+  "words": "Nintendo *hid* it",
+  "angle": "product"
+ },
+ "narrator": "am_fenrir",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "Nintendo sold {fact1} Virtual Boys.",
+   "events": {
+    "nintendo": {
+     "word": "Nintendo"
+    },
+    "sold": {
+     "word": "sold"
+    },
+    "boys": {
+     "word": "Boys"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "boys",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "the Virtual Boy on its stand",
+     "the Virtual Boy on a parquet floor"
+    ],
+    "things": [
+     "Virtual Boy",
+     "units sold figure"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "sold",
+      "size": "close"
+     },
+     {
+      "at": "boys",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "nintendo",
+      "what": "a label names the Nintendo Virtual Boy"
+     },
+     {
+      "at": "sold",
+      "what": "the units sold figure counts up over the visor"
+     },
+     {
+      "at": "boys",
+      "what": "cut to the red visor on a floor, the launch date slams in"
+     }
+    ],
+    "fig": {
+     "sold": "{fact1}"
+    },
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-virtual-boy-set-691e2904.png",
+      "focus": [
+       0.5,
+       0.3
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc",
+      "fit": "focus",
+      "out": "boys"
+     },
+     {
+      "kind": "count",
+      "figure": "sold",
+      "unit": "Virtual Boys sold",
+      "eyebrow": "Nintendo",
+      "countAt": "sold",
+      "tone": "gold",
+      "pos": "low",
+      "at": "sold",
+      "out": "boys",
+      "dim": 0.3,
+      "blur": 0
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-nintendo-virtual-boy-2-7460facc.jpg",
+      "focus": [
+       0.45,
+       0.45
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "warm",
+      "fit": "focus",
+      "at": "boys"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Nintendo Virtual Boy",
+      "at": "nintendo",
+      "out": "sold"
+     },
+     {
+      "kind": "date",
+      "date": "1995-08-14",
+      "sub": "US launch",
+      "pos": "top",
+      "at": "boys"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "price",
+   "role": "promise",
+   "say": "Its red visor cost {fact2}, and a month later, Sony's PlayStation arrived. So why did Nintendo hide it?",
+   "events": {
+    "red": {
+     "word": "red"
+    },
+    "cost": {
+     "word": "cost"
+    },
+    "month": {
+     "word": "month"
+    },
+    "playstation": {
+     "word": "PlayStation"
+    },
+    "why": {
+     "word": "why"
+    },
+    "hide": {
+     "word": "hide"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "cost",
+     "gain": 0.28
+    },
+    {
+     "kind": "thud",
+     "at": "hide",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "the Virtual Boy on a shop display",
+     "the grey PlayStation"
+    ],
+    "things": [
+     "Virtual Boy on display",
+     "price label",
+     "PlayStation"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "playstation",
+      "size": "wide"
+     },
+     {
+      "at": "hide",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "red",
+      "what": "the red visor on its display pushes in"
+     },
+     {
+      "at": "cost",
+      "what": "a price label lands on the Virtual Boy"
+     },
+     {
+      "at": "month",
+      "what": "the PlayStation's launch date slams in"
+     },
+     {
+      "at": "playstation",
+      "what": "cut to the PlayStation, a label names it"
+     },
+     {
+      "at": "why",
+      "what": "cut to the red shell opened up"
+     },
+     {
+      "at": "hide",
+      "what": "a stamp: HIDDEN"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-nintendo-virtual-boy-1995-1-54bc1cfa.jpg",
+      "focus": [
+       0.5,
+       0.18
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "doc",
+      "fit": "focus",
+      "out": "playstation"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-psx-console-wcontroller-4fdc43ba.jpg",
+      "focus": [
+       0.55,
+       0.5
+      ],
+      "move": "drift-left",
+      "amount": 0.1,
+      "grade": "doc",
+      "fit": "contain",
+      "at": "playstation",
+      "out": "why"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-nintendo-virtual-boy-breakdown-fl-1-aae63d7b.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "night",
+      "fit": "contain",
+      "at": "why"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "{fact2}",
+      "sub": "each, at launch",
+      "at": "cost",
+      "out": "playstation"
+     },
+     {
+      "kind": "date",
+      "date": "1995-09-09",
+      "sub": "PlayStation US launch",
+      "pos": "top",
+      "at": "month",
+      "out": "why"
+     },
+     {
+      "kind": "label",
+      "text": "Sony PlayStation",
+      "at": "playstation",
+      "out": "why"
+     },
+     {
+      "kind": "stamp",
+      "text": "Hidden",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.2
+      ],
+      "tilt": -6,
+      "at": "hide"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "japan",
+   "role": "build",
+   "say": "In Japan, Nintendo stopped making it that December, only months after launch.",
+   "events": {
+    "japan": {
+     "word": "Japan"
+    },
+    "stopped": {
+     "word": "stopped"
+    },
+    "december": {
+     "word": "December"
+    },
+    "months": {
+     "word": "months"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "stopped",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "the map of Japan",
+     "Nintendo's head office in Kyoto"
+    ],
+    "things": [
+     "map of Japan",
+     "Kyoto pin",
+     "Nintendo head office"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "stopped",
+      "size": "medium"
+     },
+     {
+      "at": "months",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "japan",
+      "what": "Japan lights up, a pin lands on Kyoto"
+     },
+     {
+      "at": "stopped",
+      "what": "cut to Nintendo's head office"
+     },
+     {
+      "at": "december",
+      "what": "a stamp: STOPPED"
+     },
+     {
+      "at": "months",
+      "what": "the building pushes in"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "map",
+      "fit": [
+       "Japan"
+      ],
+      "hi": [
+       "Japan"
+      ],
+      "pins": [
+       {
+        "lonlat": [
+         135.77,
+         35.0
+        ],
+        "label": "Kyoto",
+        "on": "japan"
+       }
+      ],
+      "out": "stopped"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-nintendo-headquarters-in-kyoto-7067f509.jpg",
+      "focus": [
+       0.6,
+       0.4
+      ],
+      "move": "push",
+      "amount": 0.14,
+      "grade": "cold",
+      "fit": "focus",
+      "at": "stopped"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "stamp",
+      "text": "Stopped",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.2
+      ],
+      "tilt": 5,
+      "at": "december"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "dropped",
+   "role": "build",
+   "say": "Within a year, Nintendo quietly dropped it in America too.",
+   "events": {
+    "within": {
+     "word": "Within"
+    },
+    "year": {
+     "word": "year"
+    },
+    "quietly": {
+     "word": "quietly"
+    },
+    "dropped": {
+     "word": "dropped"
+    },
+    "america": {
+     "word": "America"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "paper",
+     "at": "dropped",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "the Virtual Boy taken apart on a white table"
+    ],
+    "things": [
+     "Virtual Boy parts",
+     "America label"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "dropped",
+      "size": "medium"
+     },
+     {
+      "at": "america",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "within",
+      "what": "the console's parts lie spread out"
+     },
+     {
+      "at": "dropped",
+      "what": "a stamp: DROPPED"
+     },
+     {
+      "at": "america",
+      "what": "a label: United States"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-nintendo-virtual-boy-parts-2191b1a2.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "night",
+      "fit": "contain"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "stamp",
+      "text": "Dropped",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.2
+      ],
+      "tilt": -5,
+      "at": "dropped"
+     },
+     {
+      "kind": "label",
+      "text": "United States",
+      "at": "america"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "wiiu",
+   "role": "build",
+   "say": "How small is that? Even the Wii U, Nintendo's next weakest console, sold {fact3}.",
+   "events": {
+    "small": {
+     "word": "small"
+    },
+    "wii": {
+     "word": "Wii"
+    },
+    "weakest": {
+     "word": "weakest"
+    },
+    "sold": {
+     "word": "sold"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "sold",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "the white Wii U and its gamepad",
+     "the Engadget report"
+    ],
+    "things": [
+     "Wii U",
+     "Engadget headline",
+     "Wii U sales figure"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "weakest",
+      "size": "wide"
+     },
+     {
+      "at": "sold",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "wii",
+      "what": "the Wii U pushes in, a label names it"
+     },
+     {
+      "at": "weakest",
+      "what": "the Engadget headline lands"
+     },
+     {
+      "at": "sold",
+      "what": "the Wii U figure counts up"
+     }
+    ],
+    "fig": {
+     "wiiu": "{fact3}"
+    },
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-wii-u-console-and-gamepad-b5c5d1fa.jpg",
+      "focus": [
+       0.42,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc",
+      "fit": "focus"
+     },
+     {
+      "kind": "headline",
+      "items": [
+       {
+        "outlet": "Engadget",
+        "date": "2026-08-30",
+        "title": "Nintendo's most unsuccessful console isn't the GameCube or Wii U",
+        "style": "web"
+       }
+      ],
+      "on": [
+       "weakest"
+      ],
+      "plate": false,
+      "at": "weakest",
+      "out": "sold"
+     },
+     {
+      "kind": "count",
+      "figure": "wiiu",
+      "unit": "Wii U consoles sold",
+      "eyebrow": "Nintendo",
+      "countAt": "sold",
+      "tone": "white",
+      "pos": "low",
+      "at": "sold",
+      "dim": 0.35,
+      "blur": 0
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Wii U",
+      "at": "wii",
+      "out": "weakest"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "swing",
+   "role": "turn",
+   "say": "And Sony's PlayStation, the console that arrived a month later, sold more than {fact4}.",
+   "events": {
+    "sony's": {
+     "word": "Sony's"
+    },
+    "arrived": {
+     "word": "arrived"
+    },
+    "later": {
+     "word": "later"
+    },
+    "sold": {
+     "word": "sold"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "sold",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "the grey PlayStation controller",
+     "the sales bars"
+    ],
+    "things": [
+     "PlayStation controller",
+     "sales bars",
+     "PlayStation figure"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "later",
+      "size": "medium"
+     },
+     {
+      "at": "sold",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sony's",
+      "what": "the PlayStation controller pushes in"
+     },
+     {
+      "at": "later",
+      "what": "two bars draw, the Virtual Boy's a sliver"
+     },
+     {
+      "at": "sold",
+      "what": "the PlayStation figure counts up"
+     }
+    ],
+    "fig": {
+     "ps": "{fact4}"
+    },
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-psx-original-controller-05c85ed9.jpg",
+      "focus": [
+       0.5,
+       0.45
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc",
+      "fit": "focus"
+     },
+     {
+      "kind": "chart",
+      "type": "bar",
+      "values": [
+       0.77,
+       102.4
+      ],
+      "labels": [
+       "Virtual Boy",
+       "PlayStation"
+      ],
+      "title": "Consoles sold",
+      "figure": "ps",
+      "figLabel": "PlayStations sold",
+      "hiBar": 1,
+      "tone": "rise",
+      "drawAt": "later",
+      "countAt": "sold",
+      "plate": false,
+      "at": "later"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "source",
+      "form": "REPORT",
+      "text": "Sony Interactive Entertainment",
+      "at": "sold"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "And now, three decades later, Nintendo sells the Virtual Boy again: a {fact5} replica, and a {fact6} cardboard version, for its newest console.",
+   "events": {
+    "now": {
+     "word": "now"
+    },
+    "decades": {
+     "word": "decades"
+    },
+    "sells": {
+     "word": "sells"
+    },
+    "again": {
+     "word": "again"
+    },
+    "replica": {
+     "word": "replica"
+    },
+    "cardboard": {
+     "word": "cardboard"
+    },
+    "newest": {
+     "word": "newest"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "again",
+     "gain": 0.3
+    }
+   ],
+   "params": {
+    "place": [
+     "the new red Virtual Boy holding a Switch"
+    ],
+    "things": [
+     "Virtual Boy replica",
+     "poster figure"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "again",
+      "size": "medium"
+     },
+     {
+      "at": "cardboard",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "now",
+      "what": "the new red visor pushes in"
+     },
+     {
+      "at": "again",
+      "what": "the poster's figure lands"
+     },
+     {
+      "at": "cardboard",
+      "what": "the subline names the cardboard version"
+     },
+     {
+      "at": "newest",
+      "what": "the picture keeps pushing"
+     }
+    ],
+    "fig": {
+     "replica": "{fact5}"
+    },
+    "layers": [
+     {
+      "kind": "poster",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-nintendo-switch-virtual-boy-operation-demonstrat-6d41d072.png",
+      "focus": [
+       0.5,
+       0.4
+      ],
+      "date": "2026-08-30",
+      "title": "The Virtual Boy, again",
+      "figure": "replica",
+      "sub": "replica · cardboard {fact6}",
+      "on": "now"
+     }
+    ],
+    "overlays": []
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "ending",
+   "role": "loop",
+   "say": "Virtual Boy or PlayStation: which one sat by your TV? Nintendo's red flop now waits for the console in your hands.",
+   "events": {
+    "boy": {
+     "word": "Boy"
+    },
+    "playstation": {
+     "word": "PlayStation"
+    },
+    "which": {
+     "word": "which"
+    },
+    "red": {
+     "word": "red"
+    },
+    "flop": {
+     "word": "flop"
+    },
+    "hands": {
+     "word": "hands"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "which",
+     "gain": 0.25
+    }
+   ],
+   "params": {
+    "place": [
+     "the Nintendo Switch 2 in its dock",
+     "the Virtual Boy on its stand"
+    ],
+    "things": [
+     "Switch",
+     "Virtual Boy"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "red",
+      "size": "wide"
+     },
+     {
+      "at": "hands",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "boy",
+      "what": "the Switch 2 sits in its dock"
+     },
+     {
+      "at": "which",
+      "what": "an arrow points at the Switch 2 logo"
+     },
+     {
+      "at": "red",
+      "what": "cut back to the red Virtual Boy"
+     },
+     {
+      "at": "flop",
+      "what": "a stamp: FLOP"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-nintendo-switch-2-in-docking-console-26a1c4f0.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.1,
+      "grade": "doc",
+      "fit": "contain",
+      "out": "red"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-virtual-boy-set-691e2904.png",
+      "focus": [
+       0.5,
+       0.3
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc",
+      "fit": "focus",
+      "at": "red"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "arrow",
+      "from": [
+       0.3,
+       0.3
+      ],
+      "to": [
+       0.47,
+       0.45
+      ],
+      "label": "Nintendo's newest console",
+      "at": "which",
+      "out": "red"
+     },
+     {
+      "kind": "stamp",
+      "text": "Flop",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.2
+      ],
+      "tilt": -6,
+      "at": "flop"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  }
+ ]
+}

@@ -21,7 +21,7 @@
  * Everything is a pure function of its props: pass times from `motion(p)` (the kit), never Date or random.
  */
 import React, { createContext, useContext, useId, useMemo } from "react";
-import { geoArea, geoAzimuthalEqualArea, geoCentroid, geoGraticule, geoInterpolate, geoMercator, geoNaturalEarth1, geoPath, geoRotation, type GeoProjection } from "d3-geo";
+import { geoArea, geoAzimuthalEqualArea, geoCentroid, geoDistance, geoGraticule, geoInterpolate, geoMercator, geoNaturalEarth1, geoOrthographic, geoPath, geoRotation, type GeoProjection } from "d3-geo";
 import { feature } from "topojson-client";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
 import type { GeometryCollection, Topology } from "topojson-specification";
@@ -86,7 +86,7 @@ export function region(name: string, detail: "110m" | "50m" = "50m"): Country | 
   return out ?? undefined;
 }
 
-type Ctx = { proj: GeoProjection; path: ReturnType<typeof geoPath> };
+type Ctx = { proj: GeoProjection; path: ReturnType<typeof geoPath>; /** a globe's facing point: a place over its horizon is hidden */ front?: [number, number] };
 /** Shared with india.tsx, so MapLabel, MapPin and MapRoute work on the India map too. */
 export const MapCtx = createContext<Ctx | null>(null);
 /** The map's projection, for drawing anything else at a longitude/latitude (characters, signs). */
@@ -97,8 +97,9 @@ export const useMap = (): Ctx => {
 };
 /** [lon, lat] → [x, y] on the current map (or null when it falls behind the projection). */
 export const useAt = () => {
-  const { proj } = useMap();
-  return (lonlat: [number, number]) => proj(lonlat) as [number, number] | null;
+  const { proj, front } = useMap();
+  // on a globe a pin or label on the far side would show through the ball: it is over the horizon, so null
+  return (lonlat: [number, number]) => (front && geoDistance(lonlat, front) > Math.PI / 2 - 0.02 ? null : (proj(lonlat) as [number, number] | null));
 };
 
 export type Fill = {
@@ -138,8 +139,12 @@ export const WorldMap: React.FC<{
   /** "world" (Natural Earth projection), "flat" (Mercator, for a region) or "polar" (azimuthal equal-area
    * looking straight down on the South Pole, the sea filling the frame; `lon0` is the meridian pointing up;
    * Antarctica's claim slices, v-20261128-11); "arctic" the same looking down on the North Pole, `lon0` pointing
-   * down (Canada and Europe on one equal-area map, v-20261207-12) */
-  kind?: "world" | "flat" | "polar" | "arctic";
+   * down (Canada and Europe on one equal-area map, v-20261207-12); or "globe" (the Earth as a ball hanging in space, lit from the
+   * top left with a dark rim and a thin blue atmosphere: the face toward the camera is [`center`[0] + `lon0`,
+   * `center`[1]] (default [0, 20]), `scale` its radius in px (default 42% of the width); **turn it by moving `lon0`
+   * with `m.t`** — the way to show the Earth spinning, slowing or stopping, never a flat map panned sideways
+   * (owner, 2026-12-06, v-20261206-12: "showing earth spinner in the flat map is very bad")) */
+  kind?: "world" | "flat" | "polar" | "arctic" | "globe";
   look?: "flat" | "vintage";
   /** a political map (the references, 2026-11-18: "include border lines, country colour wherever
    * required"): every country its own muted tone at this strength (0 plain land .. 1 full), dark ink
@@ -178,6 +183,10 @@ export const WorldMap: React.FC<{
       }
       return q;
     }
+    if (kind === "globe") {
+      const face: [number, number] = [(center?.[0] ?? 0) + lon0, center?.[1] ?? 20];
+      return geoOrthographic().rotate([-face[0], -face[1], 0]).clipAngle(90).scale(scale ?? w * 0.42).translate([w / 2, h / 2]);
+    }
     const p = kind === "flat" ? geoMercator() : geoNaturalEarth1();
     if (lon0) p.rotate([-lon0, 0]);
     const framed = fit?.map((n) => all.find((c) => c.properties.name.toLowerCase() === n.toLowerCase())).filter((c): c is Country => !!c);
@@ -211,7 +220,7 @@ export const WorldMap: React.FC<{
   const fxOf = (c: Country) => colors[c.properties.name] ?? colors[c.properties.name.toLowerCase()];
   const special = shown.filter((c) => fxOf(c));
   return (
-    <MapCtx.Provider value={{ proj, path }}>
+    <MapCtx.Provider value={{ proj, path, front: kind === "globe" ? [(center?.[0] ?? 0) + lon0, center?.[1] ?? 20] : undefined }}>
       {vintage ? (
         <defs>
           <filter id={`grain${uid}`} x="0" y="0" width="100%" height="100%">
@@ -230,9 +239,23 @@ export const WorldMap: React.FC<{
           <clipPath id={`land${uid}`}>{shown.map((c) => <path key={`c${c.id ?? c.properties.name}`} d={d(c)} />)}</clipPath>
         </defs>
       ) : null}
-      {kind === "world" ? <path d={sphere} fill={sea} stroke={INK} strokeWidth={STROKE} /> : <rect x={-w} y={-h} width={w * 3} height={h * 3} fill={sea} />}
+      {kind === "globe" ? (() => {
+        const [gx, gy] = proj.translate(), gr = proj.scale();
+        return (
+          <g>
+            <defs>
+              <radialGradient id={`atmo${uid}`} cx="50%" cy="50%" r="50%">
+                <stop offset="88%" stopColor="#8fd3ff" stopOpacity={0.55} /><stop offset="100%" stopColor="#8fd3ff" stopOpacity={0} />
+              </radialGradient>
+              <clipPath id={`sph${uid}`}><path d={sphere} /></clipPath>
+            </defs>
+            <circle cx={gx} cy={gy} r={gr * 1.08} fill={`url(#atmo${uid})`} />
+            <path d={sphere} fill={sea} stroke={INK} strokeWidth={STROKE} />
+          </g>
+        );
+      })() : kind === "world" ? <path d={sphere} fill={sea} stroke={INK} strokeWidth={STROKE} /> : <rect x={-w} y={-h} width={w * 3} height={h * 3} fill={sea} />}
       {vintage ? (
-        <g>
+        <g clipPath={kind === "globe" ? `url(#sph${uid})` : undefined}>
           {/* rings of shallow water along every coast, like an old chart */}
           {[34, 18].map((sw, i) => (
             <g key={sw} opacity={i ? 0.3 : 0.18}>{shown.map((c) => <path key={`r${sw}${c.id ?? c.properties.name}`} d={d(c)} fill="none" stroke="#d8efe9" strokeWidth={sw * Math.min(2, Math.max(0.6, ks))} strokeLinejoin="round" />)}</g>
@@ -300,8 +323,10 @@ export const WorldMap: React.FC<{
         </g>
       ) : null}
       {vintage ? (
-        <g transform={`translate(${anchor[0]} ${anchor[1]}) scale(${ks})`} opacity={0.45}>
-          <rect x={local.x} y={local.y} width={local.w} height={local.h} filter={`url(#grain${uid})`} />
+        <g clipPath={kind === "globe" ? `url(#sph${uid})` : undefined}>
+          <g transform={`translate(${anchor[0]} ${anchor[1]}) scale(${ks})`} opacity={0.45}>
+            <rect x={local.x} y={local.y} width={local.w} height={local.h} filter={`url(#grain${uid})`} />
+          </g>
         </g>
       ) : null}
       {/* flags: the whole flag, true to its shape, as big as fits inside the country, over the colour and the map's
@@ -329,6 +354,20 @@ export const WorldMap: React.FC<{
           </g>
         );
       })}
+      {kind === "globe" ? (() => {
+        const [gx, gy] = proj.translate(), gr = proj.scale();
+        return (
+          <g data-probe="skip">
+            <defs>
+              <radialGradient id={`lit${uid}`} cx="36%" cy="30%" r="75%">
+                <stop offset="0%" stopColor="#fffbe8" stopOpacity={0.28} /><stop offset="45%" stopColor="#ffffff" stopOpacity={0} />
+                <stop offset="82%" stopColor="#0b1230" stopOpacity={0.3} /><stop offset="100%" stopColor="#0b1230" stopOpacity={0.62} />
+              </radialGradient>
+            </defs>
+            <circle cx={gx} cy={gy} r={gr} fill={`url(#lit${uid})`} />
+          </g>
+        );
+      })() : null}
       {names ? shown.filter((c) => !fxOf(c) && (names === true || names.includes(c.properties.name))).map((c) => {
         const [x, y] = path.centroid(c);
         const [[x0, y0], [x1, y1]] = path.bounds(c);

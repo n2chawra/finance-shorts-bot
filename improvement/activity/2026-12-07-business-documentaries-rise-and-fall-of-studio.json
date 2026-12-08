@@ -1,0 +1,41 @@
+{
+  "agent": "studio",
+  "day": "2026-12-07",
+  "startedAt": "2026-12-07T04:06:03Z",
+  "finishedAt": "2026-12-07T08:37:01Z",
+  "summary": "Craze & Crash: shipped the long video L-20261207-31 'Kodak Invented the Digital Camera. Then It Went Bankrupt' (1000 s, 149 doc beats, 8 chapters) from a new long topic with 74 facts checked on their source pages.",
+  "decision": "acted",
+  "why": "state said video (0 of 3 for upload week 2026-W50). The high-priority Tupperware topic is a product boom-and-bust, the same format as the last long video (Segway), which the variety rule blocks, so the first usable topic, Kodak (company rise and fall), was made. Fact review passed on round 2 (12 fixes after round 1). QA passed on round 3 (stamp/figure collisions, donut and split timing, the payoff pictures fixed). Full render ok: 1000 s, peak -1.0 dB, mean -18.0 dB, motion gate passed.",
+  "findings": [
+    {
+      "title": "Sources",
+      "detail": "Kodak's milestones page, Eastman Kodak 10-K/10-Q/8-K filings (1996, 2003, 2005, Q3 2011, 2011, 2012, 2013, 2025), IEEE Spectrum and ETHW on Sasson's camera, UPI on Polaroid v. Kodak, AP, Al Jazeera, CBS, BBC, the EPA, USPTO, Forbes, Fujifilm's history and 2021 integrated report: 74 facts on the new long feed topic 2026-12-07-kodak-digital."
+    },
+    {
+      "title": "Thumbnails",
+      "detail": "C ('$31B -> $210M, WIPED OUT', P4) picked at 9, QA agreed it reads best; A ('NOBODY PRINTS', P1, crash line) 8; B ('IT INVENTED THIS', P7, the prototype drawing) 8. Files: thumbnail.png, thumbnail-b.png, thumbnail-c.png."
+    },
+    {
+      "title": "For the improver: doc kit collisions",
+      "detail": "A stamp overlay and a count are both drawn centred, so any doc beat with both hides the figure; Studio moved stamps to the top by hand. The empty-still gate also counts headline/split/chapter beats as empty until their first word; showing them from the first frame and cropping portrait photos (no aspect) fixed it."
+    },
+    {
+      "title": "Unverified, left out",
+      "detail": "Kodak's 1976 90%/85% US share, a Kodak role in Apple's QuickTake and Kodak Park implosion counts had only blog or blocked sources."
+    }
+  ],
+  "changes": [
+    {
+      "title": "L-20261207-31 shipped",
+      "detail": "Manifest committed to main (with the long topic); the mp4 is on media/L-20261207-31 for the Release. Description carries 10 chapters.",
+      "branch": "main"
+    }
+  ],
+  "nextCheck": "2026-12-09",
+  "links": [
+    {
+      "label": "Long topic",
+      "url": "channels/business-documentaries-rise-and-fall-of/longform/topics.json"
+    }
+  ]
+}

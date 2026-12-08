@@ -48,9 +48,10 @@
       "cycle": 2,
       "guard": "qa_failures",
       "minPerArm": 8,
-      "maxDays": 7,
+      "maxDays": 14,
       "hypothesis": "A statement title that names the thing and promises how it works keeps more of the viewers YouTube shows a tech Short to than a question title: 16 of the 19 reference videos at 500K+ in this niche use one; all of ours so far ask.",
-      "proposal": "cycle/backlog.json tech-title-how-it-works"
+      "proposal": "cycle/backlog.json tech-title-how-it-works",
+      "extended": true
     },
     {
       "id": "tech-credit-author-doubled",
@@ -88,6 +89,18 @@
       "evidence": "Same fix as Disaster Desk's 2026-12-05-fact-check-wrong-feed: a long plan's facts are traced to the long feed first.",
       "commit": "ffbd150",
       "hypothesis": "A fix from Scout's adopt route; no A/B."
+    },
+    {
+      "id": "tech-long-badge-vs-sign",
+      "area": "look",
+      "format": "long",
+      "status": "adopted",
+      "startedAt": "2026-12-06",
+      "templates": [
+        "long_story"
+      ],
+      "description": "3D kit Tag takes corner=\"topRight\" so the honesty tag stops covering top-left chapter signs.",
+      "evidence": "L-20261201-21 QA round 1: the ILLUSTRATION badge sat on 'THE VACUUM' and 'MAGNETIC LENSES'; moving it top right fixed it."
     }
   ]
 }

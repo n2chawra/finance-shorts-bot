@@ -1,0 +1,942 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 38164,
+ "story": "invention_story",
+ "shape": "the-moving-ramp",
+ "currency": "INR",
+ "style": {
+  "palette": "ember",
+  "genre": "acoustic",
+  "key": "D",
+  "bpm": 92,
+  "look": {
+   "stage": "city",
+   "header": "chalk",
+   "holder": "sign",
+   "entrance": "pop"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "secret",
+ "cta": "Lift or escalator: which one do you take at the metro?",
+ "feed_id": "2026-12-01-escalator",
+ "facts": [
+  {
+   "label": "Year it ran at Coney Island's Iron Pier",
+   "value": 1896,
+   "unit": "year",
+   "as_of": "2026-12-01",
+   "source": "National Inventors Hall of Fame",
+   "url": "https://www.invent.org/inductees/jesse-wilford-reno",
+   "fixed": true
+  },
+  {
+   "label": "Incline of Reno's conveyor in degrees",
+   "value": 25,
+   "unit": "count",
+   "as_of": "2026-12-01",
+   "source": "National Inventors Hall of Fame",
+   "url": "https://www.invent.org/inductees/jesse-wilford-reno",
+   "fixed": true
+  },
+  {
+   "label": "Height it lifted riders, in feet",
+   "value": 7,
+   "unit": "count",
+   "as_of": "2026-12-01",
+   "source": "National Inventors Hall of Fame",
+   "url": "https://www.invent.org/inductees/jesse-wilford-reno",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.0,
+  "words": "Steps from the *floor*?",
+  "tag": "Escalator",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "-26jyJ13XsA",
+    "views": 2245210,
+    "what": "the elevator cut open in 3D, the hidden machine lit"
+   }
+  ],
+  "pattern": "the reference sells the hidden machine; ours shows steps rising out of a metro floor at the comb, three words over the hall"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "मेट्रो की एस्केलेटर में, फ़र्श से सीढ़ियाँ निकल आती हैं।",
+   "events": {
+    "मेट्रो": {
+     "word": "मेट्रो"
+    },
+    "एस्केलेटर": {
+     "word": "एस्केलेटर"
+    },
+    "फ़र्श": {
+     "word": "फ़र्श"
+    },
+    "सीढ़ियाँ": {
+     "word": "सीढ़ियाँ"
+    },
+    "निकल": {
+     "word": "निकल"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "the foot of an up escalator in a bright elevated metro station, the comb plate and the floor plate, a commuter stepping on",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "फ़र्श",
+      "size": "close"
+     },
+     {
+      "at": "निकल",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "मेट्रो",
+      "what": "flat grooved plates slide out from under the yellow comb, the escalator already running, a commuter's feet on one"
+     },
+     {
+      "at": "एस्केलेटर",
+      "what": "the plate under the commuter lifts and the next one drops behind it: a step opens"
+     },
+     {
+      "at": "फ़र्श",
+      "what": "close on the comb: a flat plate comes out of the floor, the next right behind it"
+     },
+     {
+      "at": "सीढ़ियाँ",
+      "what": "the plates rise one after another into a staircase going up"
+     },
+     {
+      "at": "निकल",
+      "what": "the camera lifts: the whole staircase climbing to the platform level, riders on it"
+     }
+    ],
+    "things": [
+     "metro escalator",
+     "yellow comb plate",
+     "flat floor plate",
+     "rising steps",
+     "commuter",
+     "handrail"
+    ]
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "clink",
+     "at": "फ़र्श"
+    }
+   ]
+  },
+  {
+   "id": "ask",
+   "role": "promise",
+   "say": "पर ये सपाट प्लेट, अपने आप सीढ़ी कैसे बन जाती है?",
+   "events": {
+    "सपाट": {
+     "word": "सपाट"
+    },
+    "प्लेट": {
+     "word": "प्लेट"
+    },
+    "अपने": {
+     "word": "अपने"
+    },
+    "सीढ़ी": {
+     "word": "सीढ़ी"
+    },
+    "बन": {
+     "word": "बन"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Ask",
+    "place": "along the side of the running escalator from the lower landing up the slope",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "प्लेट",
+      "size": "close"
+     },
+     {
+      "at": "सीढ़ी",
+      "size": "medium"
+     },
+     {
+      "at": "बन",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "सपाट",
+      "what": "the camera rides beside one flat plate as it leaves the landing"
+     },
+     {
+      "at": "प्लेट",
+      "what": "close: the plate, a step's flat top with grooves, carrying a rider's feet"
+     },
+     {
+      "at": "अपने",
+      "what": "the plate starts up the slope, the one behind it sinking lower"
+     },
+     {
+      "at": "सीढ़ी",
+      "what": "a riser opens between them: the plate is now a step"
+     },
+     {
+      "at": "बन",
+      "what": "pull back: the whole flight of steps climbing with riders on it"
+     }
+    ],
+    "things": [
+     "flat plate",
+     "step riser",
+     "riders",
+     "handrail",
+     "station hall"
+    ],
+    "shows": "a flat plate leaves the landing and, as it starts up the slope, the plate behind it drops and a riser opens between them, turning the plates into steps"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "first",
+   "role": "build",
+   "say": "{fact1} की पहली एस्केलेटर में, सीढ़ी थी ही नहीं।",
+   "events": {
+    "पहली": {
+     "word": "पहली"
+    },
+    "एस्केलेटर": {
+     "word": "एस्केलेटर"
+    },
+    "सीढ़ी": {
+     "word": "सीढ़ी"
+    },
+    "थी": {
+     "word": "थी"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "First",
+    "place": "an old wooden pier over the sea on a sunny afternoon, a moving ramp at its end",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "एस्केलेटर",
+      "size": "medium"
+     },
+     {
+      "at": "थी",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पहली",
+      "what": "cut to the old pier: a sign with the year swings on its post beside a long sloping ramp"
+     },
+     {
+      "at": "एस्केलेटर",
+      "what": "the ramp's belt is running, wooden cleats crawling up it"
+     },
+     {
+      "at": "सीढ़ी",
+      "what": "the steps of today's escalator flash in ghost-white over the ramp and fade"
+     },
+     {
+      "at": "थी",
+      "what": "close on the bare belt: only slats crawling up a slope, no steps"
+     }
+    ],
+    "things": [
+     "wooden pier",
+     "sea",
+     "moving ramp",
+     "belt with cleats",
+     "year sign",
+     "ghost steps"
+    ],
+    "fig": {
+     "year": "{fact1}"
+    },
+    "shows": "a sloping belt with slats crawls up the ramp; ghost steps appear over it and fade, leaving only the belt",
+    "studied": "mechanical-evolution-timeline"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "creak",
+     "at": "एस्केलेटर"
+    }
+   ]
+  },
+  {
+   "id": "pier",
+   "role": "build",
+   "say": "न्यूयॉर्क के कोनी आइलैंड पर, {fact2} डिग्री की एक चलती ढलान।",
+   "events": {
+    "न्यूयॉर्क": {
+     "word": "न्यूयॉर्क"
+    },
+    "कोनी": {
+     "word": "कोनी"
+    },
+    "आइलैंड": {
+     "word": "आइलैंड"
+    },
+    "डिग्री": {
+     "word": "डिग्री"
+    },
+    "चलती": {
+     "word": "चलती"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Pier",
+    "place": "Coney Island's iron pier from beside the ramp, the beach and fairground tents behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "आइलैंड",
+      "size": "medium"
+     },
+     {
+      "at": "चलती",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "न्यूयॉर्क",
+      "what": "the camera swings round the pier: striped fairground tents and flags on the shore"
+     },
+     {
+      "at": "कोनी",
+      "what": "waves roll under the pier's iron legs"
+     },
+     {
+      "at": "आइलैंड",
+      "what": "the ramp comes into view from the side, people queueing at its foot"
+     },
+     {
+      "at": "डिग्री",
+      "what": "an angle arc draws between the ramp and the pier deck, its figure painted on it"
+     },
+     {
+      "at": "चलती",
+      "what": "close on the belt running over its roller at the bottom, then tilting up along the slope"
+     }
+    ],
+    "things": [
+     "iron pier",
+     "fairground tents",
+     "waves",
+     "angle arc",
+     "belt roller",
+     "queue"
+    ],
+    "fig": {
+     "angle": "{fact2}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "rush",
+     "at": "कोनी"
+    }
+   ]
+  },
+  {
+   "id": "ride",
+   "role": "build",
+   "say": "लोग इस पर खड़े होकर, {fact3} फ़ुट ऊपर पहुँचते थे।",
+   "events": {
+    "लोग": {
+     "word": "लोग"
+    },
+    "खड़े": {
+     "word": "खड़े"
+    },
+    "फ़ुट": {
+     "word": "फ़ुट"
+    },
+    "ऊपर": {
+     "word": "ऊपर"
+    },
+    "पहुँचते": {
+     "word": "पहुँचते"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Ride",
+    "place": "on the moving ramp with the riders",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "खड़े",
+      "size": "close"
+     },
+     {
+      "at": "पहुँचते",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "लोग",
+      "what": "riders step onto the belt one by one at its foot"
+     },
+     {
+      "at": "खड़े",
+      "what": "close: a rider standing still while the belt carries her up"
+     },
+     {
+      "at": "फ़ुट",
+      "what": "a height pole beside the top fills with a yellow bar, its figure painted on"
+     },
+     {
+      "at": "ऊपर",
+      "what": "the riders arrive at the top and step off onto the upper deck"
+     },
+     {
+      "at": "पहुँचते",
+      "what": "pull back: a stream of people riding up the ramp"
+     }
+    ],
+    "things": [
+     "riders",
+     "moving belt",
+     "height pole",
+     "upper deck",
+     "crowd"
+    ],
+    "fig": {
+     "height": "{fact3}"
+    },
+    "shows": "the belt carries standing riders up the slope to the upper deck while the height pole fills"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "tilt",
+   "role": "build",
+   "say": "पर ढलान पर पैर टेढ़े रहते हैं, तो सीढ़ी सीधी कैसे बने?",
+   "events": {
+    "ढलान": {
+     "word": "ढलान"
+    },
+    "पैर": {
+     "word": "पैर"
+    },
+    "टेढ़े": {
+     "word": "टेढ़े"
+    },
+    "सीढ़ी": {
+     "word": "सीढ़ी"
+    },
+    "सीधी": {
+     "word": "सीधी"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Tilt",
+    "place": "close on a rider's shoes on the sloping belt",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "पैर",
+      "size": "close"
+     },
+     {
+      "at": "सीधी",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ढलान",
+      "what": "the camera drops to the belt as it crawls up"
+     },
+     {
+      "at": "पैर",
+      "what": "close on a pair of shoes on the slats, the belt moving under them"
+     },
+     {
+      "at": "टेढ़े",
+      "what": "a red tilt arc lights between the shoe's sole and a level line: the feet stand tilted"
+     },
+     {
+      "at": "सीढ़ी",
+      "what": "a ghost level step slides in under the shoes"
+     },
+     {
+      "at": "सीधी",
+      "what": "the shoes settle flat on it, the arc turns green"
+     }
+    ],
+    "things": [
+     "shoes",
+     "sloping belt",
+     "tilt arc",
+     "level line",
+     "ghost step"
+    ],
+    "shows": "shoes on the sloping belt are tipped at the belt's angle, a red arc shows the tilt; a level step slides under them and the arc turns green",
+    "studied": "problem-highlighting-animation"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "wheels",
+   "role": "turn",
+   "say": "इसलिए आज की हर सीढ़ी के नीचे, दो जोड़ी पहिए हैं।",
+   "events": {
+    "इसलिए": {
+     "word": "इसलिए"
+    },
+    "आज": {
+     "word": "आज"
+    },
+    "सीढ़ी": {
+     "word": "सीढ़ी"
+    },
+    "नीचे": {
+     "word": "नीचे"
+    },
+    "दो": {
+     "word": "दो"
+    },
+    "पहिए": {
+     "word": "पहिए"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Wheels",
+    "place": "back in the metro station, the escalator's side panel turned to glass",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "सीढ़ी",
+      "size": "medium"
+     },
+     {
+      "at": "पहिए",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "इसलिए",
+      "what": "cut back to the metro escalator running"
+     },
+     {
+      "at": "आज",
+      "what": "the steel side panel turns to glass"
+     },
+     {
+      "at": "सीढ़ी",
+      "what": "one step lights while the others dim"
+     },
+     {
+      "at": "नीचे",
+      "what": "the camera dips under its tread"
+     },
+     {
+      "at": "दो",
+      "what": "the front pair of wheels lights blue"
+     },
+     {
+      "at": "पहिए",
+      "what": "the back pair lights orange, both turning"
+     }
+    ],
+    "things": [
+     "metro escalator",
+     "glass side panel",
+     "one step",
+     "front wheels",
+     "back wheels"
+    ],
+    "shows": "the side panel turns to glass, one step lights up and under it a blue pair of wheels at the front and an orange pair at the back roll along",
+    "studied": "cross-section-highlight"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "tracks",
+   "role": "build",
+   "say": "आगे के पहिए एक पटरी पर, पीछे के पहिए दूसरी पर।",
+   "events": {
+    "आगे": {
+     "word": "आगे"
+    },
+    "पहिए": {
+     "word": "पहिए"
+    },
+    "पटरी": {
+     "word": "पटरी"
+    },
+    "पीछे": {
+     "word": "पीछे"
+    },
+    "दूसरी": {
+     "word": "दूसरी"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Tracks",
+    "place": "inside the escalator's frame beside the steps, the two rails",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "पटरी",
+      "size": "close"
+     },
+     {
+      "at": "दूसरी",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "आगे",
+      "what": "the front wheels roll forward"
+     },
+     {
+      "at": "पहिए",
+      "what": "the blue wheels glow"
+     },
+     {
+      "at": "पटरी",
+      "what": "a blue rail lights under them along the whole escalator"
+     },
+     {
+      "at": "पीछे",
+      "what": "the orange back wheels roll"
+     },
+     {
+      "at": "दूसरी",
+      "what": "a second rail lights orange under them, beside the blue one"
+     }
+    ],
+    "things": [
+     "front wheels",
+     "blue rail",
+     "back wheels",
+     "orange rail",
+     "step chain"
+    ],
+    "shows": "the front wheels roll on a rail that lights blue and the back wheels roll on a second rail that lights orange"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "stairs",
+   "role": "build",
+   "say": "ढलान पर पटरियाँ दूर होती हैं: हर सीढ़ी सीधी, पिछली से ऊँची रहती है।",
+   "events": {
+    "ढलान": {
+     "word": "ढलान"
+    },
+    "पटरियाँ": {
+     "word": "पटरियाँ"
+    },
+    "दूर": {
+     "word": "दूर"
+    },
+    "सीढ़ी": {
+     "word": "सीढ़ी"
+    },
+    "पिछली": {
+     "word": "पिछली"
+    },
+    "ऊँची": {
+     "word": "ऊँची"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Stairs",
+    "place": "beside the slope, the two lit rails running up it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "दूर",
+      "size": "close"
+     },
+     {
+      "at": "ऊँची",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ढलान",
+      "what": "the camera follows a step onto the slope"
+     },
+     {
+      "at": "पटरियाँ",
+      "what": "both rails glow"
+     },
+     {
+      "at": "दूर",
+      "what": "the gap between the blue and orange rails opens and a white bracket marks it"
+     },
+     {
+      "at": "सीढ़ी",
+      "what": "a level line on the step's tread stays flat"
+     },
+     {
+      "at": "पिछली",
+      "what": "the step behind lights"
+     },
+     {
+      "at": "ऊँची",
+      "what": "a riser glows between them: the step is higher than the last"
+     }
+    ],
+    "things": [
+     "two rails",
+     "gap marker",
+     "level step",
+     "riser",
+     "escalator slope"
+    ],
+    "shows": "on the slope the orange rail runs apart from the blue one, which keeps each step's tread level while it climbs above the step behind"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "flat",
+   "role": "build",
+   "say": "सिरे पर पटरियाँ पास आती हैं, और सीढ़ियाँ सपाट हो जाती हैं।",
+   "events": {
+    "सिरे": {
+     "word": "सिरे"
+    },
+    "पटरियाँ": {
+     "word": "पटरियाँ"
+    },
+    "पास": {
+     "word": "पास"
+    },
+    "सीढ़ियाँ": {
+     "word": "सीढ़ियाँ"
+    },
+    "सपाट": {
+     "word": "सपाट"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Flat",
+    "place": "the top landing of the escalator under the platform, the rails meeting",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "पास",
+      "size": "close"
+     },
+     {
+      "at": "सपाट",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "सिरे",
+      "what": "the camera rides up to the top landing"
+     },
+     {
+      "at": "पटरियाँ",
+      "what": "the two rails glow as they curve level"
+     },
+     {
+      "at": "पास",
+      "what": "the gap between them closes"
+     },
+     {
+      "at": "सीढ़ियाँ",
+      "what": "the risers sink"
+     },
+     {
+      "at": "सपाट",
+      "what": "the steps lie flat in a line and slide under the comb"
+     }
+    ],
+    "things": [
+     "top landing",
+     "rails meeting",
+     "sinking risers",
+     "flat steps",
+     "comb plate"
+    ],
+    "shows": "at the top the orange rail comes back to the blue one, the risers between steps sink and the steps lie flat and slide under the comb"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "return",
+   "role": "payoff",
+   "say": "फिर हर सीढ़ी, फ़र्श के नीचे उलटी होकर, वापस लौटती है।",
+   "events": {
+    "फिर": {
+     "word": "फिर"
+    },
+    "सीढ़ी": {
+     "word": "सीढ़ी"
+    },
+    "फ़र्श": {
+     "word": "फ़र्श"
+    },
+    "नीचे": {
+     "word": "नीचे"
+    },
+    "उलटी": {
+     "word": "उलटी"
+    },
+    "वापस": {
+     "word": "वापस"
+    },
+    "लौटती": {
+     "word": "लौटती"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Return",
+    "place": "under the floor of the station, the escalator cut open from end to end",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "फ़र्श",
+      "size": "wide"
+     },
+     {
+      "at": "उलटी",
+      "size": "close"
+     },
+     {
+      "at": "लौटती",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "फिर",
+      "what": "a step slides under the comb at the top"
+     },
+     {
+      "at": "सीढ़ी",
+      "what": "it follows the rails round the big wheel"
+     },
+     {
+      "at": "फ़र्श",
+      "what": "the floor turns to glass: the whole loop of steps under it"
+     },
+     {
+      "at": "नीचे",
+      "what": "the steps run back under the slope"
+     },
+     {
+      "at": "उलटी",
+      "what": "close: upside down, treads facing the ground"
+     },
+     {
+      "at": "वापस",
+      "what": "they turn round the bottom wheel"
+     },
+     {
+      "at": "लौटती",
+      "what": "they come up out of the floor at the comb again (the first frame)"
+     }
+    ],
+    "things": [
+     "step loop",
+     "glass floor",
+     "upside-down steps",
+     "drive wheel",
+     "comb plate"
+    ],
+    "shows": "the step goes round the top wheel, runs back under the escalator upside down, turns round the bottom wheel and rises out of the floor again"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ],
+ "narrator": "hm_omega"
+}

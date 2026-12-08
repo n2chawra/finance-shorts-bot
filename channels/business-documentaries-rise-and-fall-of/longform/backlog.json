@@ -143,7 +143,9 @@
       "route": "adopt",
       "priority": "high",
       "found": "2026-12-03",
-      "status": "open"
+      "status": "adopted",
+      "adopted": "2026-12-07",
+      "note": "renderer/thumbs.py rotation_problems: a drawn crack, grid paper, a crash arrow/chart or a VS badge on either of the last two shipped long thumbnails fails the next video's thumbnails (spec and code); long_story README rule."
     },
     {
       "id": "long-title-search-phrase-first",
@@ -165,6 +167,39 @@
       "route": "adopt",
       "priority": "high",
       "found": "2026-12-03",
+      "status": "open"
+    },
+    {
+      "id": "long-intro-one-question-not-menu",
+      "kind": "craft",
+      "title": "End the cold open on the one-cause question, not a list of the chapters",
+      "detail": "4 of our 6 films end the cold open on a menu of 5-7 chapter nouns: Pizza Hut ('the red roofs, the delivery promise, the confession, the app, the closures, the sale…'), Toys R Us ('the shop, the deal, the buyout, the bill, and the bankruptcy'), Beanie Babies ('the toy, the tags, the market, the notice, the vote and the crash'), Segway ('the secret, the reveal, t…' plus 'Along the way: …'). The channel recipe (prompts/recipe.md, 'The first 60 seconds' step 5) asks for the promise of ONE cause as an open loop by ~65 s; the menu comes from the shared long_story README line 44 ('every chapter named at once'), which the channel recipe overrides. Crocs, the only film with enough views to read (73 views, 22.5% average viewed against 1.5-2.3% for Pizza Hut and Toys R Us), ends on an open loop: 'It wasn't a rival, and it wasn't a better shoe. It was what the company did with the shoe it already had. Twice. Once wrong, and once right.' Studio: the last promise beat names what it was NOT, then asks the one question the film answers, and lists no chapters (chapter names live in the description's timestamps). Improver: the doc-engine lint warns when a role:promise beat's say has 4+ comma-separated items. Known working: share still watching at 30 s (long-intro-metric) and average % viewed on the next two films against these four.",
+      "where": "script",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-07",
+      "status": "open"
+    },
+    {
+      "id": "long-split-long-sentences",
+      "kind": "craft",
+      "title": "No spoken sentence over 25 words in a long film",
+      "detail": "At 176-201 words a minute (recipe speed, owner's choice, unchanged), our films carry many long spoken lines: beats with a say over 25 words were Toys R Us 57 of 124, Pizza Hut 45 of 130, Beanie Babies 41, Buffett 35, Crocs 25 of 158, Segway 25. The audience is global and many are not native speakers (profile.md); a 30-word sentence at 200 wpm is 9 s of clauses with one caption box. Crocs and Segway, the two with the fewest, are the newest and the best-held. Studio: split every spoken sentence over 25 words in two, keeping the figure in the second, shorter one. Improver: a lint warning (not a failure) for a long beat with a sentence over 25 words, and the count in render.json. Known working: average % viewed and the chapter dips (long-chapter-dips) on films with 0 against the six above.",
+      "where": "script",
+      "route": "adopt",
+      "priority": "normal",
+      "found": "2026-12-07",
+      "status": "open"
+    },
+    {
+      "id": "long-research-feed-subject-search",
+      "kind": "bug",
+      "title": "Seven long topics in the research feed have no outline, subject or search",
+      "detail": "Kodak, New Coke, Pepsi UK, Sega vs Sony, Toblerone, Blockbuster and Red Lobster (research/topics.json, found 2026-11-19, format long) carry no `outline`, `subject` or `search`. Without `subject` the saturation count can't match titles reliably and without `search` the market job can't find their thumbnail references (renderer.thumbs refs). They rank 1st, 3rd and 4th in the long feed. Research (their file's owner): add subject and search; scout will write outlines into longform/topics.json copies only if research hands them over.",
+      "where": "template",
+      "route": "adopt",
+      "priority": "normal",
+      "found": "2026-12-07",
       "status": "open"
     }
   ]

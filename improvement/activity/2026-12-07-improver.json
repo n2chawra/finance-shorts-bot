@@ -1,0 +1,76 @@
+{
+  "agent": "improver",
+  "day": "2026-12-07",
+  "startedAt": "2026-12-07T15:45:50Z",
+  "finishedAt": "2026-12-07T16:08:24Z",
+  "summary": "Answered your two open notes at their source: the map kit now shows a flood at street height and a turning globe (re-delivering yesterday's globe work, whose merge was cancelled), and the 3D camera now parks while a line explains. Also stopped a false number-check failure, made long thumbnails rotate their devices, and fixed the Disaster Desk tag over board titles. No weekly-loop verdict tonight: two tests extended, four still waiting.",
+  "decision": "acted",
+  "why": "The owner's notes come first (policy). Yesterday's improver branch never merged (its agent-merge run was cancelled), so tonight's branch carries its commits. The evaluator says extend on Kaise Chalta Hai (How Tech's extension was in yesterday's branch) and wait elsewhere, so no new challenger.",
+  "findings": [
+    {
+      "title": "Weekly-loop tests",
+      "detail": "Geography geo-claim-hook 10/8 a side, day 13 of 14 (wait); How Tech tech-title-how-it-works no clear difference (extended to 14; on 7, off 4); Craze & Crash doc-document-first 6/8, day 13 of 14; Disaster Desk dd-wide-to-medium 1/8, day 4 of 7 (long dd-long-title-3d 0/4); Naksha Bharat im-claim-hook 7/8, day 10 of 14; Kaise Chalta Hai kch-question-first no clear difference at day 7 (extended; on 2, off 1)."
+    },
+    {
+      "title": "Impact, week of 30 Nov (median 48 h views | % viewed | stayed to watch)",
+      "detail": "Geography 648 | 62.4% | 54.3% (n 8); How Tech 124 | 86.0% | 54.9% (7); Craze & Crash 85 | 67.8% | 39.3% (8); Disaster Desk 65.5 | 55.7% | 48.9% (8); Naksha Bharat 240 | 56.4% | 48.4% (8); Kaise Chalta Hai 296 | 52.1% | 48.1% (3). Stayed to watch fell week on week on five of six channels."
+    },
+    {
+      "title": "Yesterday's improver branch never merged",
+      "detail": "agent/improver/2026-12-06 (globe + spin/water lint, 3D Tag top-right, How Tech extension, W49 summaries) had its agent-merge run cancelled. Its four commits are cherry-picked onto tonight's branch."
+    },
+    {
+      "title": "Recurring failure: digits in the director's prose",
+      "detail": "'A digit in shown text' hit 57 videos on How Tech, Craze & Crash and Disaster Desk in 14 days, many on params.place or a moment's what ('the Aloha Boeing 737', 'Chapter 11'), which are never drawn."
+    },
+    {
+      "title": "Study rules not built",
+      "detail": "How Tech's problem-solution-cadence and internal-cutaway-animation and Geography's two kit.lack rules stay unbuilt: the guard still forbids channels/<slug>/study/built.json (improvement/study/* is the study worker's), so a piece can't be recorded; the owner notification stays."
+    },
+    {
+      "title": "Tests",
+      "detail": "Python 797 passed; Remotion typecheck and 4193 tests pass."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Rising water at street height + globe horizon",
+      "detail": "Geography (flat kit, shared): RisingWater in flat/water.tsx (houses, tide post, water climbing with foam, floaters, a lamp going out) as the cut-in after a map line that says the sea rises; a globe's pins and labels over the horizon hide themselves; WaterSheet stills checked; director rule. Owner note cmxbaqvy30001k109lfisqgo3 (with yesterday's globe and lint).",
+      "branch": "agent/improver/2026-12-07"
+    },
+    {
+      "title": "3D camera parks while a line explains",
+      "detail": "How Tech (3D kit, shared): wordCamera in three/Director.ts moves on each params.camera word, lands within 0.8 s, then holds; director rule 5, checklist, 3D README, long_story README. 3 tests. Owner note cmx5sj6oi0001l209k032uqrm.",
+      "branch": "agent/improver/2026-12-07"
+    },
+    {
+      "title": "Number check reads director prose as prose",
+      "detail": "All channels: a directed beat's place and moments' what pass the typed-number check (never drawn); labels, fig and code are still checked. Test + checklist line.",
+      "branch": "agent/improver/2026-12-07"
+    },
+    {
+      "title": "Long thumbnails rotate devices",
+      "detail": "Craze & Crash (all channels' long videos): renderer/thumbs.py fails a long thumbnail that reuses a drawn crack, grid paper, crash arrow/chart or VS badge from either of the last two shipped ones. Test + long_story README.",
+      "branch": "agent/improver/2026-12-07",
+      "experiment": "long-thumb-one-device-rotation"
+    },
+    {
+      "title": "Disaster honesty tag off board titles",
+      "detail": "Disaster Desk: HonestyTag corner=\"topRight\" for long videos whose board writes its title top left; default unchanged.",
+      "branch": "agent/improver/2026-12-07",
+      "experiment": "2026-12-05-tag-over-board-title"
+    },
+    {
+      "title": "kch-question-first extended",
+      "detail": "Kaise Chalta Hai: extended true, maxDays 14.",
+      "branch": "agent/improver/2026-12-07",
+      "experiment": "kch-question-first"
+    },
+    {
+      "title": "Carried from 2026-12-06",
+      "detail": "Globe kind + spin/water lint (79ac8cd), 3D Tag top-right (adopt tech-long-badge-vs-sign), tech-title-how-it-works extended to 14 days, W49 weekly summaries.",
+      "branch": "agent/improver/2026-12-07"
+    }
+  ],
+  "nextCheck": "2026-12-08"
+}

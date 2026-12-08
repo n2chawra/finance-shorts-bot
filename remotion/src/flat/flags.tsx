@@ -290,6 +290,13 @@ const FLAGS: Record<string, Draw> = {
       {star(x + w * 0.72, y + hh * 0.36, hh * 0.08, W)}
     </g>
   )),
+  // added for v-20261208-12: blue, thin white, wide red, thin white, blue; a white disc with a red star toward the hoist
+  "North Korea": both(h(["#024fa2", W, "#ed1c27", W, "#024fa2"], [6, 1, 17, 1, 6]), ({ x, y, w, h: hh }) => (
+    <g>
+      <circle cx={x + w * 0.35} cy={y + hh / 2} r={hh * 0.21} fill={W} />
+      {star(x + w * 0.35, y + hh / 2, hh * 0.2, "#ed1c27")}
+    </g>
+  )),
   "South Korea": both(h([W]), ({ x, y, w, h: hh }) => {
     const r = hh * 0.25, cx = x + w / 2, cy = y + hh / 2;
     return (

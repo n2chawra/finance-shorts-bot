@@ -1,0 +1,857 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 52391,
+ "story": "machine_works",
+ "shape": "fix-by-fix",
+ "currency": "USD",
+ "style": {
+  "palette": "sky",
+  "genre": "datahall",
+  "key": "C",
+  "bpm": 63,
+  "look": {
+   "stage": "desert",
+   "header": "strip",
+   "holder": "box",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "45-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "conflict",
+ "cta": "Stretchy legs or a whole new plane: which would you build?",
+ "feed_id": "2026-12-05-max10-shrinking-gear",
+ "facts": [
+  {
+   "label": "Inches the MAX 10 fuselage was extended",
+   "value": 66,
+   "unit": "count",
+   "as_of": "2018-08-30",
+   "source": "Aerospace Global News",
+   "url": "https://aerospaceglobalnews.com/news/boeings-shrinking-part-for-the-max-10/",
+   "fixed": true
+  },
+  {
+   "label": "Percent of the MAX 10 design identical to previous models",
+   "value": 95,
+   "unit": "percent",
+   "as_of": "2018-08-30",
+   "source": "Aerospace Global News",
+   "url": "https://aerospaceglobalnews.com/news/boeings-shrinking-part-for-the-max-10/",
+   "fixed": true
+  },
+  {
+   "label": "Inches the levered main gear extends on takeoff rotation",
+   "value": 9.5,
+   "unit": "count",
+   "as_of": "2018-08-30",
+   "source": "FlightGlobal",
+   "url": "https://flightglobal.com/news/articles/boeing-details-max-10-landing-gear-design-451546",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.6,
+  "words": "Tail *strike?*",
+  "tag": "Boeing MAX Ten",
+  "angle": "question",
+  "references": [
+   {
+    "id": "F4IGl4OizM4",
+    "views": 1378376,
+    "what": "the MAX Ten's main gear in an animation, the leg extending and shortening"
+   }
+  ],
+  "pattern": "the main gear and the tail near the runway; ours shows our 3D jet at rotation, tail a hand's width off the tarmac, and asks in two words"
+ },
+ "narrator": "am_michael",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "Boeing's MAX Ten could scrape its tail.",
+   "events": {
+    "boeing": {
+     "word": "Boeing's"
+    },
+    "max": {
+     "word": "MAX"
+    },
+    "scrape": {
+     "word": "scrape"
+    },
+    "tail": {
+     "word": "tail"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": [
+     "a long runway at dusk, a long-bodied Boeing jet racing along it, seen low from behind its wing"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "tail",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "boeing",
+      "what": "the jet races past, its name writing on"
+     },
+     {
+      "at": "max",
+      "what": "its long body glows along its length as the nose begins to lift"
+     },
+     {
+      "at": "scrape",
+      "what": "the tail sinks toward the tarmac"
+     },
+     {
+      "at": "tail",
+      "what": "the camera drops to the tail, a red gap bracket under it, the runway's edge lights streaking past"
+     }
+    ],
+    "things": [
+     "Boeing jet",
+     "runway",
+     "tail",
+     "gap bracket"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "boeing"
+    }
+   ]
+  },
+  {
+   "id": "promise",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "cut",
+   "say": "So as the nose lifts, its main landing legs grow taller.",
+   "events": {
+    "nose": {
+     "word": "nose"
+    },
+    "lifts": {
+     "word": "lifts"
+    },
+    "main": {
+     "word": "main"
+    },
+    "landing": {
+     "word": "landing"
+    },
+    "legs": {
+     "word": "legs"
+    },
+    "grow": {
+     "word": "grow"
+    },
+    "taller": {
+     "word": "taller"
+    }
+   },
+   "params": {
+    "component": "Grow",
+    "place": [
+     "the jet's main landing gear seen side-on as it rotates on the runway"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "legs",
+      "size": "close"
+     },
+     {
+      "at": "taller",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "nose",
+      "what": "the nose rises"
+     },
+     {
+      "at": "lifts",
+      "what": "the body tilts back over the main wheels"
+     },
+     {
+      "at": "main",
+      "what": "the main gear lights cyan"
+     },
+     {
+      "at": "legs",
+      "what": "the camera moves in on the leg"
+     },
+     {
+      "at": "grow",
+      "what": "the leg stretches, its shiny inner piston sliding out"
+     },
+     {
+      "at": "taller",
+      "what": "the body rides higher and the tail gap opens"
+     }
+    ],
+    "things": [
+     "main landing gear",
+     "inner piston",
+     "wheels",
+     "runway"
+    ],
+    "fig": {},
+    "shows": "As the nose lifts, the main gear's leg stretches, its inner piston sliding out, and the whole body rides higher so the tail clears.",
+    "tag": "illustration"
+   }
+  },
+  {
+   "id": "stretch",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Why? Its body is {fact1} inches longer than the MAX it came from, so its tail swings lower.",
+   "events": {
+    "why": {
+     "word": "Why"
+    },
+    "body": {
+     "word": "body"
+    },
+    "longer": {
+     "word": "longer"
+    },
+    "came": {
+     "word": "came"
+    },
+    "tail": {
+     "word": "tail"
+    },
+    "swings": {
+     "word": "swings"
+    },
+    "lower": {
+     "word": "lower"
+    }
+   },
+   "params": {
+    "component": "Stretch",
+    "place": [
+     "the MAX Ten side by side with a shorter MAX on the runway, both at true relative length"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "longer",
+      "size": "medium"
+     },
+     {
+      "at": "lower",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "why",
+      "what": "the shorter MAX rolls in beside the MAX Ten"
+     },
+     {
+      "at": "body",
+      "what": "the two jets line up nose to nose"
+     },
+     {
+      "at": "longer",
+      "what": "the extra length lights amber, a bracket with its figure"
+     },
+     {
+      "at": "came",
+      "what": "the shorter MAX glows faint"
+     },
+     {
+      "at": "tail",
+      "what": "both noses lift together"
+     },
+     {
+      "at": "swings",
+      "what": "the longer tail sweeps down in an arc"
+     },
+     {
+      "at": "lower",
+      "what": "its tail stops just above the tarmac, the shorter one well clear"
+     }
+    ],
+    "things": [
+     "MAX Ten",
+     "shorter MAX",
+     "stretch bracket",
+     "runway"
+    ],
+    "fig": {
+     "stretch": "{fact1}"
+    },
+    "tag": "illustration"
+   }
+  },
+  {
+   "id": "lever",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The fix: a lever at the foot of each leg lets it extend about {fact3} inches as the nose comes up.",
+   "events": {
+    "fix": {
+     "word": "fix"
+    },
+    "lever": {
+     "word": "lever"
+    },
+    "foot": {
+     "word": "foot"
+    },
+    "leg": {
+     "word": "leg"
+    },
+    "extend": {
+     "word": "extend"
+    },
+    "about": {
+     "word": "about"
+    },
+    "nose": {
+     "word": "nose"
+    },
+    "inches": {
+     "word": "inches"
+    },
+    "as": {
+     "word": "as"
+    }
+   },
+   "params": {
+    "component": "Lever",
+    "place": [
+     "a cutaway of the main gear's lower end beside the wheels, close"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "lever",
+      "size": "close"
+     },
+     {
+      "at": "nose",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "fix",
+      "what": "the leg turns to glass, its inner piston showing"
+     },
+     {
+      "at": "lever",
+      "what": "the lever at the leg's foot lights amber"
+     },
+     {
+      "at": "foot",
+      "what": "the lever pivots"
+     },
+     {
+      "at": "leg",
+      "what": "the leg's inner piston lights cyan"
+     },
+     {
+      "at": "extend",
+      "what": "the piston slides down, the leg lengthening"
+     },
+     {
+      "at": "about",
+      "what": "a bracket on the leg shows the extra length"
+     },
+     {
+      "at": "inches",
+      "what": "the figure settles on the bracket"
+     },
+     {
+      "at": "as",
+      "what": "the wheels press down on the runway"
+     },
+     {
+      "at": "nose",
+      "what": "the body above tips up, riding higher"
+     }
+    ],
+    "things": [
+     "main gear leg",
+     "lever",
+     "inner piston",
+     "wheels",
+     "length bracket"
+    ],
+    "fig": {
+     "extra": "{fact3}"
+    },
+    "shows": "The lever at the leg's foot pivots and the inner piston slides out, so the leg gets longer as the body tips up.",
+    "tag": "illustration",
+    "studied": "tactile-foley-sync"
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "lever"
+    }
+   ]
+  },
+  {
+   "id": "well",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "But then the longer leg won't fit the wheel well. So where does it go?",
+   "events": {
+    "longer": {
+     "word": "longer"
+    },
+    "leg": {
+     "word": "leg"
+    },
+    "fit": {
+     "word": "fit"
+    },
+    "wheel": {
+     "word": "wheel"
+    },
+    "well": {
+     "word": "well"
+    },
+    "where": {
+     "word": "where"
+    },
+    "go": {
+     "word": "go"
+    }
+   },
+   "params": {
+    "component": "Well",
+    "place": [
+     "under the jet's belly after takeoff, the gear swinging up toward the round wheel well"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "well",
+      "size": "close"
+     },
+     {
+      "at": "go",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "longer",
+      "what": "the stretched leg starts to swing inward"
+     },
+     {
+      "at": "leg",
+      "what": "it rises toward the belly"
+     },
+     {
+      "at": "fit",
+      "what": "the wheels hit the well's edge and stop, a red flash"
+     },
+     {
+      "at": "wheel",
+      "what": "the empty wheel well lights"
+     },
+     {
+      "at": "well",
+      "what": "the camera moves in on the too-small opening"
+     },
+     {
+      "at": "where",
+      "what": "a red outline shows the overlap"
+     },
+     {
+      "at": "go",
+      "what": "the leg swings back down"
+     }
+    ],
+    "things": [
+     "main gear",
+     "wheel well",
+     "belly",
+     "red outline"
+    ],
+    "fig": {},
+    "shows": "The long leg swings up, its wheels jam at the edge of the wheel well with a red flash, and it drops back.",
+    "tag": "illustration"
+   }
+  },
+  {
+   "id": "shrink",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "cut",
+   "say": "As it folds, a shrink link pulls the piston back up, so the leg fits the same wheel well as before.",
+   "events": {
+    "folds": {
+     "word": "folds"
+    },
+    "shrink": {
+     "word": "shrink"
+    },
+    "link": {
+     "word": "link"
+    },
+    "pulls": {
+     "word": "pulls"
+    },
+    "piston": {
+     "word": "piston"
+    },
+    "leg": {
+     "word": "leg"
+    },
+    "fits": {
+     "word": "fits"
+    },
+    "same": {
+     "word": "same"
+    },
+    "before": {
+     "word": "before"
+    }
+   },
+   "params": {
+    "component": "Shrink",
+    "place": [
+     "the same belly and wheel well, the gear folding with its shrink link working"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "link",
+      "size": "close"
+     },
+     {
+      "at": "before",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "folds",
+      "what": "the leg begins to swing up"
+     },
+     {
+      "at": "shrink",
+      "what": "the shrink link at the top lights"
+     },
+     {
+      "at": "link",
+      "what": "the camera moves in on the link"
+     },
+     {
+      "at": "pulls",
+      "what": "the link pulls"
+     },
+     {
+      "at": "piston",
+      "what": "the inner piston slides up into the leg"
+     },
+     {
+      "at": "leg",
+      "what": "the leg is shorter now"
+     },
+     {
+      "at": "fits",
+      "what": "the wheels tuck neatly into the well"
+     },
+     {
+      "at": "same",
+      "what": "the well glows green"
+     },
+     {
+      "at": "before",
+      "what": "the camera eases back to the belly with the gear stowed"
+     }
+    ],
+    "things": [
+     "main gear",
+     "shrink link",
+     "inner piston",
+     "wheel well"
+    ],
+    "fig": {},
+    "shows": "As the leg swings up, the shrink link pulls the inner piston up into the leg, so the shortened gear tucks into the wheel well.",
+    "tag": "illustration",
+    "studied": "tactile-foley-sync"
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "pulls"
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "And that is the point: more than {fact2} of the MAX Ten's design is the same as the MAX models before it.",
+   "events": {
+    "point": {
+     "word": "point"
+    },
+    "more": {
+     "word": "more"
+    },
+    "design": {
+     "word": "design"
+    },
+    "same": {
+     "word": "same"
+    },
+    "max": {
+     "word": "MAX",
+     "nth": 2
+    },
+    "before": {
+     "word": "before"
+    },
+    "models": {
+     "word": "models"
+    },
+    "that": {
+     "word": "that"
+    },
+    "tens": {
+     "word": "Ten's"
+    },
+    "than": {
+     "word": "than"
+    },
+    "is": {
+     "word": "is",
+     "nth": 2
+    },
+    "it": {
+     "word": "it"
+    },
+    "fig": {
+     "word": 8
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": [
+     "the jet climbing out over the desert at sunset, gear tucked away"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "design",
+      "size": "medium"
+     },
+     {
+      "at": "before",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "point",
+      "what": "the jet climbs away, gear tucked"
+     },
+     {
+      "at": "more",
+      "what": "a blueprint grid slides over the body"
+     },
+     {
+      "at": "design",
+      "what": "the body lines up with the shorter MAX's outline"
+     },
+     {
+      "at": "same",
+      "what": "the matching parts glow cyan"
+     },
+     {
+      "at": "max",
+      "what": "only the extra section glows amber"
+     },
+     {
+      "at": "before",
+      "what": "the figure lands on the blueprint stamp"
+     },
+     {
+      "at": "models",
+      "what": "the shorter MAX's outline glows beside it"
+     },
+     {
+      "at": "that",
+      "what": "the climbing jet's gear doors stay shut, the belly smooth"
+     },
+     {
+      "at": "than",
+      "what": "the ghost outline drifts closer"
+     },
+     {
+      "at": "tens",
+      "what": "the MAX Ten's long body lights along its length"
+     },
+     {
+      "at": "is",
+      "what": "the matching outline snaps onto the body"
+     },
+     {
+      "at": "it",
+      "what": "the stamp's figure punches"
+     },
+     {
+      "at": "fig",
+      "what": "the cyan glow sweeps from nose to tail"
+     }
+    ],
+    "things": [
+     "Boeing jet",
+     "blueprint outline",
+     "stamp"
+    ],
+    "fig": {
+     "same": "{fact2}"
+    },
+    "tag": "illustration"
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "design"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "Stretchy legs or a whole new plane: which would you build?",
+   "events": {
+    "stretchy": {
+     "word": "Stretchy"
+    },
+    "legs": {
+     "word": "legs"
+    },
+    "whole": {
+     "word": "whole"
+    },
+    "plane": {
+     "word": "plane"
+    },
+    "which": {
+     "word": "which"
+    },
+    "build": {
+     "word": "build"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": [
+     "back on the runway at dusk, the next long Boeing jet starting its takeoff run"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "which",
+      "size": "medium"
+     },
+     {
+      "at": "build",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "stretchy",
+      "what": "the main gear lights cyan"
+     },
+     {
+      "at": "legs",
+      "what": "the leg flexes"
+     },
+     {
+      "at": "whole",
+      "what": "the whole jet lights"
+     },
+     {
+      "at": "plane",
+      "what": "the jet rolls"
+     },
+     {
+      "at": "which",
+      "what": "the camera glides low behind the wing"
+     },
+     {
+      "at": "build",
+      "what": "it settles on the hook's opening framing"
+     }
+    ],
+    "things": [
+     "Boeing jet",
+     "runway",
+     "main gear"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "build"
+    }
+   ]
+  }
+ ]
+}

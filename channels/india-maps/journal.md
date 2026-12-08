@@ -10,3 +10,5 @@
 2026-12-03 acted: owner note on v-20261203-62 (bullet train looked congested on a big map) fixed at source: director rule 5 and the checklist now follow a route close, one stop at a time, at most two boards, the whole route once (1edb45f). waited: im-claim-hook (on 2, off 3, day 6 of 7) because too few Shorts have data. Re-check 2026-12-04.
 2026-12-04 acted: im-claim-hook extended once (no clear difference, on 3 off 4; maxDays 14) because the evaluator said extend. Re-check 2026-12-08.
 2026-12-05 waited: im-claim-hook has 5 of 8 a side (day 8 of 14, extended) because the evaluator says wait. Re-check 2026-12-06.
+2026-12-06 waited: im-claim-hook has 6 of 8 a side at day 9 of 14. Re-check 2026-12-08.
+2026-12-07 waited: im-claim-hook 7/8 a side, day 10 of 14, because the evaluator says wait. Re-check 2026-12-09.

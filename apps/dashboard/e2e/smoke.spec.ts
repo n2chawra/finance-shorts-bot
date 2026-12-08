@@ -1025,3 +1025,43 @@ test("analytics realtime says so when no video moved in 48 hours, instead of an 
   const card = page.locator(".panel").filter({ has: page.getByText("Top videos right now", { exact: true }) }).first();
   await expect(card).toContainText("No views in these 48 hours", { timeout: 30_000 });
 });
+
+test("all channels: today's slot chips never run under the views figure, also on a phone", async ({ page }) => {
+  await signIn(page);
+  await page.goto("/portfolio");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("All channels", { timeout: 30_000 });
+  const rows = page.locator("[data-testid^='today-']").filter({ has: page.getByTestId("today-views") });
+  await expect(rows.first()).toBeVisible();
+  // On a phone the chips wrapped under the "1.5K views 24 h" figure and the Open button (2026-12-07)
+  const hits = await rows.evaluateAll((lis) => lis.flatMap((li) => {
+    const v = li.querySelector("[data-testid='today-views']")!.parentElement!.getBoundingClientRect();
+    return [...li.querySelectorAll("[data-testid='today-slots'] > *")].filter((chip) => {
+      const c = chip.getBoundingClientRect();
+      return c.left < v.right && c.right > v.left && c.top < v.bottom && c.bottom > v.top;
+    }).map((chip) => `${li.getAttribute("data-testid")}: ${chip.textContent}`);
+  }));
+  expect(hits, "slot chips overlapping the views figure").toEqual([]);
+});
+
+test("agents page shows each channel's own research, reviewer, scout and studio times", async ({ page }) => {
+  await signIn(page);
+  // the sample data has one live channel, so answer the switcher's question with the channel under test
+  let current = "";
+  await page.route("**/api/channels", async (route) => {
+    const res = await route.fetch();
+    await route.fulfill({ response: res, json: { ...(await res.json()), current } });
+  });
+  // only the geography channel had its own times; the other five read "not for this channel" for their own research (2026-12-07)
+  for (const [slug, times] of [
+    ["business-documentaries-rise-and-fall-of", [["Research", "01:02"], ["Reviewer", "21:07"]]],
+    ["how-tech-and-ai-actually-work-chips-ai-p", [["Research", "00:37"], ["Scout", "10:07"], ["Studio", "08:50"]]],
+  ] as const) {
+    current = slug;
+    await page.goto("/agents");
+    for (const [name, time] of times) {
+      const card = page.locator(".panel").filter({ has: page.getByText(name, { exact: true }) }).first();
+      await expect(card).toContainText(time, { timeout: 30_000 });
+      await expect(card).not.toContainText(/not for this channel/i);
+    }
+  }
+});

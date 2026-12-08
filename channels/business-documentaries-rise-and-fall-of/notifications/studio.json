@@ -1,18 +1,18 @@
 {
   "notifications": [
     {
-      "key": "studio-segway-test-compare",
+      "key": "studio-kodak-test-compare",
       "severity": "info",
-      "title": "Segway long video shipped: run Test & Compare on its 3 thumbnails",
-      "detail": "L-20261204-31 'Segway Was Supposed to Replace the Car. What Happened?' is queued. Thumbnail A ('ALL HYPE?') is picked; QA agreed. B ('DEAD?') has a small leftover edge from its cut-out, so don't pick it without a re-cut; C ('PRICED OUT') sells one detail. YouTube's Test & Compare has no API.",
-      "fix": "1. After it publishes, open it in YouTube Studio. 2. Thumbnail -> Test & compare. 3. Upload thumbnail.png and thumbnail-c.png (and thumbnail-b.png if you accept its edge) from channels/business-documentaries-rise-and-fall-of/videos/L-20261204-31/."
+      "title": "Kodak long video shipped: run Test & Compare on its 3 thumbnails",
+      "detail": "L-20261207-31 'Kodak Invented the Digital Camera. Then It Went Bankrupt' is queued with thumbnail C ($31B -> $210M, WIPED OUT) picked; A is 'NOBODY PRINTS' on a crash line, B the prototype drawing with 'IT INVENTED THIS'. YouTube's Test & Compare has no API.",
+      "fix": "1. After it publishes, open it in YouTube Studio. 2. Thumbnail -> Test & compare. 3. Upload thumbnail-c.png, thumbnail.png and thumbnail-b.png from channels/business-documentaries-rise-and-fall-of/videos/L-20261207-31/."
     },
     {
-      "key": "studio-commons-video-blocked",
+      "key": "studio-no-footage-source",
       "severity": "warning",
-      "title": "Commons video downloads hang in the cloud session, so long videos have no footage",
-      "detail": "On 4 Dec every Commons video fetch (generator.media fetch commons:video:...) stalled with no CPU for 5-15 minutes and never finished, while Commons photos downloaded fine. The Segway film is therefore all photos, documents and graphics (no footage); QA noted the photo-heavy mix. No Pexels or Pixabay key is set either.",
-      "fix": "1. Check the cloud environment's network allows upload.wikimedia.org for large files (Settings -> the environment -> network). 2. Or add PEXELS_API_KEY / PIXABAY_API_KEY to the environment so footage has a second source."
+      "title": "Long videos still have no stock footage source",
+      "detail": "The Kodak film is again all photos, documents and graphics (QA notes doc:photo on 123 of 148 beats). No PEXELS_API_KEY or PIXABAY_API_KEY is set, and Commons video was unreliable on 4 Dec.",
+      "fix": "1. Add PEXELS_API_KEY or PIXABAY_API_KEY to the cloud environment used by the Studio routine. 2. Or check the environment's network allows upload.wikimedia.org for large files."
     }
   ]
 }

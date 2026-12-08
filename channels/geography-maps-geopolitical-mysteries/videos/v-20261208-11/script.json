@@ -1,0 +1,1229 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 37719,
+ "story": "why_shaped",
+ "shape": "the-two-walls",
+ "currency": "USD",
+ "style": {
+  "palette": "forest",
+  "genre": "explorer",
+  "key": "D",
+  "bpm": 78,
+  "look": {
+   "stage": "desert",
+   "header": "sticky",
+   "holder": "sign",
+   "entrance": "draw"
+  }
+ },
+ "arms": {
+  "length": "60-80",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "conflict",
+ "cta": "Mountain wall or desert war: which shaped Chile more? Comment",
+ "feed_id": "2026-11-22-chile-long-thin",
+ "facts": [
+  {
+   "label": "Chile's length from north to south in kilometres",
+   "value": 4270,
+   "unit": "count",
+   "as_of": "2026-11-22",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Geography_of_Chile",
+   "fixed": true
+  },
+  {
+   "label": "Chile's average width in kilometres",
+   "value": 177,
+   "unit": "count",
+   "as_of": "2026-11-22",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Geography_of_Chile",
+   "fixed": true
+  },
+  {
+   "label": "Chile's total area in square kilometres",
+   "value": 756102,
+   "unit": "count",
+   "as_of": "2026-11-22",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Geography_of_Chile",
+   "fixed": true
+  },
+  {
+   "label": "Height of Ojos del Salado, Chile's highest peak, in metres",
+   "value": 6893,
+   "unit": "count",
+   "as_of": "2026-11-22",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Geography_of_Chile",
+   "fixed": true
+  },
+  {
+   "label": "Length of Chile's coastline in kilometres",
+   "value": 6435,
+   "unit": "count",
+   "as_of": "2026-11-22",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Geography_of_Chile",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "len",
+   "kind": "share",
+   "total": 4270,
+   "parts": 1,
+   "facts": {
+    "total": 1
+   }
+  },
+  {
+   "name": "wid",
+   "kind": "share",
+   "total": 177,
+   "parts": 1,
+   "facts": {
+    "total": 2
+   }
+  },
+  {
+   "name": "ratio",
+   "kind": "compare",
+   "a": "len.total",
+   "b": "wid.total"
+  }
+ ],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "andes",
+  "sec": 5.5,
+  "words": "Chile's *wall*",
+  "figure": "{fact1}",
+  "tag": "Over the USA",
+  "angle": "claim",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "knvkSSxR71Q",
+    "views": 100833,
+    "what": "the plan's demand Short: Chile's thin strip down the map with its length and width"
+   }
+  ],
+  "pattern": "Chile's thin strip shown whole against a bigger map; ours lays it sideways over the United States on our vintage map"
+ },
+ "narrator": "bm_lewis",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Sideways, Chile nearly spans the United States.",
+   "events": {
+    "sideways": {
+     "word": "Sideways"
+    },
+    "chile": {
+     "word": "Chile"
+    },
+    "nearly": {
+     "word": "nearly"
+    },
+    "spans": {
+     "word": "spans"
+    },
+    "united": {
+     "word": "United"
+    },
+    "states": {
+     "word": "States"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "on the map: the United States from the Pacific to the Atlantic, Chile's flag-filled strip lying sideways across it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "nearly",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sideways",
+      "what": "Chile's strip, already lying across the US, swings the last few degrees flat with a thud and dust"
+     },
+     {
+      "at": "chile",
+      "what": "CHILE writes on the strip and its flag plants on it"
+     },
+     {
+      "at": "nearly",
+      "what": "the camera eases in along the strip"
+     },
+     {
+      "at": "spans",
+      "what": "pins drop on the Pacific and Atlantic coasts at its two tips"
+     },
+     {
+      "at": "united",
+      "what": "the US traces round its border and its flag plants"
+     },
+     {
+      "at": "states",
+      "what": "UNITED STATES label punches"
+     }
+    ],
+    "things": [
+     "chile strip with flag",
+     "united states with flag",
+     "coast pins",
+     "labels"
+    ],
+    "studied": "geographic-comparison-overlay"
+   }
+  },
+  {
+   "id": "length",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "Tip to tip, that ribbon of Chile is {fact1} kilometres long.",
+   "events": {
+    "tip": {
+     "word": "tip"
+    },
+    "ribbon": {
+     "word": "ribbon"
+    },
+    "chile": {
+     "word": "Chile"
+    },
+    "long": {
+     "word": "long"
+    },
+    "tip2": {
+     "word": "tip",
+     "nth": 2
+    },
+    "is": {
+     "word": "is"
+    },
+    "kilometres": {
+     "word": "kilometres"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Length",
+    "place": "on the map: the same strip across the United States, a measuring tape running along it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "long",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "tip",
+      "what": "a tape hook clips onto the strip's north tip"
+     },
+     {
+      "at": "tip2",
+      "what": "the tape runs out along the strip"
+     },
+     {
+      "at": "ribbon",
+      "what": "the strip glows along its length"
+     },
+     {
+      "at": "chile",
+      "what": "the CHILE label punches"
+     },
+     {
+      "at": "long",
+      "what": "the camera pulls back to the whole strip as the sign settles"
+     },
+     {
+      "at": "is",
+      "what": "the length sign drops onto the US and starts counting"
+     },
+     {
+      "at": "kilometres",
+      "what": "the sign lands on the figure and punches"
+     }
+    ],
+    "things": [
+     "chile strip",
+     "measuring tape",
+     "length sign"
+    ],
+    "fig": {
+     "len": "{fact1}"
+    },
+    "studied": "animated-country-counter"
+   }
+  },
+  {
+   "id": "width",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "But straight across, it averages only {fact2} kilometres.",
+   "events": {
+    "but": {
+     "word": "But"
+    },
+    "straight": {
+     "word": "straight"
+    },
+    "across": {
+     "word": "across"
+    },
+    "averages": {
+     "word": "averages"
+    },
+    "only": {
+     "word": "only"
+    },
+    "kilometres": {
+     "word": "kilometres"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Width",
+    "place": "on the map: close on the middle of the strip lying on the US, a short ruler across its width",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "across",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "but",
+      "what": "the camera slides to the middle of the strip"
+     },
+     {
+      "at": "straight",
+      "what": "a short ruler swings across it"
+     },
+     {
+      "at": "across",
+      "what": "the ruler's ends clamp onto both edges"
+     },
+     {
+      "at": "averages",
+      "what": "the narrow width flashes between the ruler's jaws"
+     },
+     {
+      "at": "only",
+      "what": "the width sign pops beside it"
+     },
+     {
+      "at": "kilometres",
+      "what": "the sign's figure pulses"
+     }
+    ],
+    "things": [
+     "chile strip",
+     "ruler",
+     "width sign"
+    ],
+    "fig": {
+     "wid": "{fact2}"
+    }
+   }
+  },
+  {
+   "id": "ratio",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "That makes Chile {ratio_ratio} longer than it is wide: a ribbon, not a block.",
+   "events": {
+    "that": {
+     "word": "That"
+    },
+    "makes": {
+     "word": "makes"
+    },
+    "chile": {
+     "word": "Chile"
+    },
+    "longer": {
+     "word": "longer"
+    },
+    "wide": {
+     "word": "wide"
+    },
+    "ribbon": {
+     "word": "ribbon"
+    },
+    "block": {
+     "word": "block"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Ratio",
+    "place": "on the map: the strip across the US, square tiles as wide as Chile laid one after another along its length",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "longer",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "that",
+      "what": "a first square tile, as wide as the strip, stamps onto it"
+     },
+     {
+      "at": "makes",
+      "what": "tiles start dropping along the strip one by one"
+     },
+     {
+      "at": "chile",
+      "what": "the CHILE label pulses"
+     },
+     {
+      "at": "longer",
+      "what": "the tiles race to the far tip and the camera pulls back"
+     },
+     {
+      "at": "wide",
+      "what": "the times sign stamps down over the US"
+     },
+     {
+      "at": "ribbon",
+      "what": "the strip ripples like a ribbon"
+     },
+     {
+      "at": "block",
+      "what": "a chunky block outline flashes and is crossed out"
+     }
+    ],
+    "things": [
+     "chile strip",
+     "square tiles",
+     "times sign"
+    ],
+    "fig": {
+     "ratio": "{ratio_ratio}"
+    }
+   }
+  },
+  {
+   "id": "home",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Slide it back home, down the west edge of South America, and see what squeezes it.",
+   "events": {
+    "slide": {
+     "word": "Slide"
+    },
+    "back": {
+     "word": "back"
+    },
+    "home": {
+     "word": "home"
+    },
+    "west": {
+     "word": "west"
+    },
+    "edge": {
+     "word": "edge"
+    },
+    "south": {
+     "word": "South"
+    },
+    "america": {
+     "word": "America"
+    },
+    "squeezes": {
+     "word": "squeezes"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Home",
+    "place": "on the map: the strip sliding south-east from the United States down to South America's west coast and turning upright into place",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "west",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "slide",
+      "what": "the strip lifts off the US"
+     },
+     {
+      "at": "back",
+      "what": "it glides south over Mexico and the Caribbean as the camera follows"
+     },
+     {
+      "at": "home",
+      "what": "it swings upright"
+     },
+     {
+      "at": "west",
+      "what": "it drops into place on the west coast with a dust ring"
+     },
+     {
+      "at": "edge",
+      "what": "the coast flashes along it"
+     },
+     {
+      "at": "south",
+      "what": "South America traces round"
+     },
+     {
+      "at": "america",
+      "what": "SOUTH AMERICA writes on the continent"
+     },
+     {
+      "at": "squeezes",
+      "what": "Chile's edges pulse inward"
+     }
+    ],
+    "things": [
+     "chile strip",
+     "south america",
+     "labels"
+    ],
+    "moment": "none: the line only promises the squeeze the next beats show; here Chile's edges pulse inward on 'squeezes'"
+   }
+  },
+  {
+   "id": "andes",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "On its east side rise the Andes, with peaks up to {fact4} metres high.",
+   "events": {
+    "east": {
+     "word": "east"
+    },
+    "side": {
+     "word": "side"
+    },
+    "rise": {
+     "word": "rise"
+    },
+    "andes": {
+     "word": "Andes"
+    },
+    "peaks": {
+     "word": "peaks"
+    },
+    "high": {
+     "word": "high"
+    },
+    "metres": {
+     "word": "metres"
+    },
+    "with": {
+     "word": "with"
+    },
+    "up": {
+     "word": "up"
+    },
+    "to": {
+     "word": "to"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Andes",
+    "place": "on the map: Chile upright on South America's west coast, the Andes rising as a ridge of snowy peaks along its whole east side",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "peaks",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "east",
+      "what": "Chile's east edge flashes"
+     },
+     {
+      "at": "side",
+      "what": "peaks start pushing up along it from north to south"
+     },
+     {
+      "at": "rise",
+      "what": "the ridge rises down the whole length"
+     },
+     {
+      "at": "andes",
+      "what": "ANDES writes along the ridge"
+     },
+     {
+      "at": "peaks",
+      "what": "the camera pushes in on Ojos del Salado, its peak growing tallest"
+     },
+     {
+      "at": "high",
+      "what": "a height sign drops beside the summit"
+     },
+     {
+      "at": "metres",
+      "what": "the height sign's figure punches"
+     },
+     {
+      "at": "with",
+      "what": "the ridge flashes north to south"
+     },
+     {
+      "at": "up",
+      "what": "the height sign drops and starts counting"
+     },
+     {
+      "at": "to",
+      "what": "Ojos del Salado's pin bounces on the summit"
+     }
+    ],
+    "things": [
+     "chile",
+     "andes ridge",
+     "snowy peaks",
+     "ojos del salado",
+     "height sign"
+    ],
+    "fig": {
+     "high": "{fact4}"
+    }
+   }
+  },
+  {
+   "id": "treaty",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "In a treaty, Chile and Argentina agreed to run their border right along those highest peaks, from north to south.",
+   "events": {
+    "chile": {
+     "word": "Chile"
+    },
+    "argentina": {
+     "word": "Argentina"
+    },
+    "agreed": {
+     "word": "agreed"
+    },
+    "border": {
+     "word": "border"
+    },
+    "highest": {
+     "word": "highest"
+    },
+    "peaks": {
+     "word": "peaks"
+    },
+    "treaty": {
+     "word": "treaty"
+    },
+    "run": {
+     "word": "run"
+    },
+    "along": {
+     "word": "along"
+    },
+    "north": {
+     "word": "north"
+    },
+    "south": {
+     "word": "south"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Treaty",
+    "place": "on the map: the Andes between Chile and Argentina, two small envoys with their flags on either side and a border line inking along the summits",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "border",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "chile",
+      "what": "an envoy with Chile's flag pops up west of the ridge"
+     },
+     {
+      "at": "argentina",
+      "what": "Argentina traces in its flag and its envoy pops up east of the ridge"
+     },
+     {
+      "at": "agreed",
+      "what": "the two envoys raise their hands toward each other"
+     },
+     {
+      "at": "border",
+      "what": "a red border line inks along the summits north to south as the camera pulls back"
+     },
+     {
+      "at": "highest",
+      "what": "the tallest peaks along it flash one after another"
+     },
+     {
+      "at": "peaks",
+      "what": "the finished border pulses"
+     },
+     {
+      "at": "run",
+      "what": "the border line's pen touches the northern summit"
+     },
+     {
+      "at": "along",
+      "what": "the line runs on along the ridge"
+     },
+     {
+      "at": "north",
+      "what": "the northern end of the border flashes"
+     },
+     {
+      "at": "south",
+      "what": "the border reaches the south and pulses"
+     }
+    ],
+    "things": [
+     "andes ridge",
+     "argentina with flag",
+     "two envoys",
+     "border line"
+    ]
+   }
+  },
+  {
+   "id": "pacific",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "On its west side lies the Pacific Ocean, along a coastline of {fact5} kilometres.",
+   "events": {
+    "west": {
+     "word": "west"
+    },
+    "side": {
+     "word": "side"
+    },
+    "lies": {
+     "word": "lies"
+    },
+    "pacific": {
+     "word": "Pacific"
+    },
+    "ocean": {
+     "word": "Ocean"
+    },
+    "coastline": {
+     "word": "coastline"
+    },
+    "along": {
+     "word": "along"
+    },
+    "kilometres": {
+     "word": "kilometres"
+    },
+    "of": {
+     "word": "of"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Pacific",
+    "place": "on the map: Chile's west coast with the Pacific rolling in, waves breaking along the whole shore",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "coastline",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "west",
+      "what": "the camera slides west onto the ocean"
+     },
+     {
+      "at": "side",
+      "what": "Chile's west edge flashes"
+     },
+     {
+      "at": "lies",
+      "what": "waves roll in toward the shore"
+     },
+     {
+      "at": "pacific",
+      "what": "PACIFIC OCEAN writes on the sea"
+     },
+     {
+      "at": "ocean",
+      "what": "a ship sails up the coast"
+     },
+     {
+      "at": "along",
+      "what": "the waves flash white along the shore"
+     },
+     {
+      "at": "coastline",
+      "what": "the coastline draws on in white foam north to south and a coast sign drops"
+     },
+     {
+      "at": "kilometres",
+      "what": "the coast sign's figure punches and the foam line flashes"
+     },
+     {
+      "at": "of",
+      "what": "the coast sign drops and starts counting"
+     }
+    ],
+    "things": [
+     "pacific waves",
+     "coastline",
+     "ship",
+     "coast sign"
+    ],
+    "fig": {
+     "coast": "{fact5}"
+    }
+   }
+  },
+  {
+   "id": "turn",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "So two walls, the mountains and the sea, mostly made it thin. But what stretched it so far north?",
+   "events": {
+    "two": {
+     "word": "two"
+    },
+    "thin": {
+     "word": "thin"
+    },
+    "what": {
+     "word": "what"
+    },
+    "mountains": {
+     "word": "mountains"
+    },
+    "sea": {
+     "word": "sea"
+    },
+    "north": {
+     "word": "north"
+    },
+    "stretched": {
+     "word": "stretched"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Squeeze",
+    "place": "on the map: Chile pressed between the Andes ridge and the Pacific waves, then a question mark over its desert north",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "thin",
+      "size": "close"
+     },
+     {
+      "at": "what",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "two",
+      "what": "the Andes ridge and the waves both glow"
+     },
+     {
+      "at": "mountains",
+      "what": "the Andes ridge glows"
+     },
+     {
+      "at": "sea",
+      "what": "the waves glow on the other side"
+     },
+     {
+      "at": "thin",
+      "what": "both walls press in and Chile squeezes thinner with a shake"
+     },
+     {
+      "at": "what",
+      "what": "the camera rises to Chile's northern end"
+     },
+     {
+      "at": "stretched",
+      "what": "Chile's northern end glows"
+     },
+     {
+      "at": "north",
+      "what": "a question mark pops over the northern desert"
+     }
+    ],
+    "things": [
+     "andes ridge",
+     "pacific waves",
+     "chile",
+     "question mark"
+    ]
+   }
+  },
+  {
+   "id": "war",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "In the War of the Pacific, Chile took the desert coast beyond its old border from Bolivia and Peru, stretching itself further up the map.",
+   "events": {
+    "war": {
+     "word": "War"
+    },
+    "chile": {
+     "word": "Chile"
+    },
+    "took": {
+     "word": "took"
+    },
+    "desert": {
+     "word": "desert"
+    },
+    "coast": {
+     "word": "coast"
+    },
+    "bolivia": {
+     "word": "Bolivia"
+    },
+    "peru": {
+     "word": "Peru"
+    },
+    "stretching": {
+     "word": "stretching"
+    },
+    "border": {
+     "word": "border"
+    },
+    "pacific": {
+     "word": "Pacific"
+    },
+    "further": {
+     "word": "further"
+    },
+    "map": {
+     "word": "map"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "War",
+    "place": "on the map: the Atacama coast north of old Chile, Bolivia and Peru beside it, Chile's colour spreading north over the desert",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bolivia",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "war",
+      "what": "crossed sabres stamp on the desert"
+     },
+     {
+      "at": "chile",
+      "what": "Chile's old northern border shows as a dashed line"
+     },
+     {
+      "at": "took",
+      "what": "Chile's flag colour starts spreading north past the dashed line"
+     },
+     {
+      "at": "desert",
+      "what": "dunes and cacti pop up across the Atacama"
+     },
+     {
+      "at": "coast",
+      "what": "the desert coast lights"
+     },
+     {
+      "at": "border",
+      "what": "the old border flashes as the spread passes it to today's northern tip"
+     },
+     {
+      "at": "bolivia",
+      "what": "Bolivia traces with its flag"
+     },
+     {
+      "at": "peru",
+      "what": "Peru traces with its flag"
+     },
+     {
+      "at": "stretching",
+      "what": "the camera pulls back to show Chile's full length up the map"
+     },
+     {
+      "at": "pacific",
+      "what": "PACIFIC writes on the sea beside the desert"
+     },
+     {
+      "at": "further",
+      "what": "Chile's northern tip flashes"
+     },
+     {
+      "at": "map",
+      "what": "CHILE writes down the whole strip"
+     }
+    ],
+    "things": [
+     "sabres",
+     "old border dashed",
+     "atacama dunes",
+     "bolivia",
+     "peru"
+    ],
+    "moment": "none: a border moving north over land after a war, drawn as the colour spreading past the old dashed border"
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "Bolivia lost its only coast in that war, and it has had no sea ever since.",
+   "events": {
+    "bolivia": {
+     "word": "Bolivia"
+    },
+    "lost": {
+     "word": "lost"
+    },
+    "only": {
+     "word": "only"
+    },
+    "coast": {
+     "word": "coast"
+    },
+    "sea": {
+     "word": "sea"
+    },
+    "ever": {
+     "word": "ever"
+    },
+    "war": {
+     "word": "war"
+    },
+    "had": {
+     "word": "had"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Payoff",
+    "place": "on the map: close on Bolivia, its old strip of coast lighting and then sinking into Chile's colour, Bolivia left inland with a small boat on Lake Titicaca",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "coast",
+      "size": "close"
+     },
+     {
+      "at": "ever",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bolivia",
+      "what": "Bolivia lifts with its flag"
+     },
+     {
+      "at": "lost",
+      "what": "its old coastal strip lights in Bolivia's colours"
+     },
+     {
+      "at": "only",
+      "what": "the strip flashes"
+     },
+     {
+      "at": "coast",
+      "what": "the strip fades into Chile's colour and Bolivia's coast pin falls"
+     },
+     {
+      "at": "sea",
+      "what": "a small navy boat bobs alone on Lake Titicaca"
+     },
+     {
+      "at": "ever",
+      "what": "a padlock stamps on Bolivia's border and the camera eases out"
+     },
+     {
+      "at": "war",
+      "what": "the old coast's port pin finishes falling and Chile's red closes over the strip"
+     },
+     {
+      "at": "had",
+      "what": "the BOLIVIA label punches inland"
+     }
+    ],
+    "things": [
+     "bolivia with flag",
+     "old coast strip",
+     "lake titicaca boat",
+     "padlock"
+    ]
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "Mountain wall or desert war: which shaped Chile more? Either way, here's how long it really is:",
+   "events": {
+    "mountain": {
+     "word": "Mountain"
+    },
+    "wall": {
+     "word": "wall"
+    },
+    "desert": {
+     "word": "desert"
+    },
+    "war": {
+     "word": "war"
+    },
+    "shaped": {
+     "word": "shaped"
+    },
+    "chile": {
+     "word": "Chile"
+    },
+    "either": {
+     "word": "Either"
+    },
+    "long": {
+     "word": "long"
+    },
+    "really": {
+     "word": "really"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Loop",
+    "place": "on the map: Chile on South America lifting off and swinging up toward the United States, back to the hook's picture",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "long",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "mountain",
+      "what": "the Andes ridge glows"
+     },
+     {
+      "at": "wall",
+      "what": "the ridge pulses"
+     },
+     {
+      "at": "desert",
+      "what": "the sabres pop on the desert north"
+     },
+     {
+      "at": "war",
+      "what": "the sabres flash"
+     },
+     {
+      "at": "shaped",
+      "what": "a question mark swings between them"
+     },
+     {
+      "at": "chile",
+      "what": "the CHILE label punches"
+     },
+     {
+      "at": "either",
+      "what": "Chile lifts off South America"
+     },
+     {
+      "at": "long",
+      "what": "it swings sideways and glides north"
+     },
+     {
+      "at": "really",
+      "what": "it settles over the United States as in the first frame"
+     }
+    ],
+    "things": [
+     "chile strip",
+     "andes ridge",
+     "question mark",
+     "united states"
+    ]
+   }
+  }
+ ]
+}

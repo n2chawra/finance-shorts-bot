@@ -1,0 +1,40 @@
+{
+  "agent": "studio",
+  "day": "2026-12-08",
+  "startedAt": "2026-12-08T03:21:07Z",
+  "finishedAt": "2026-12-08T12:10:23Z",
+  "summary": "Made and shipped How Tech Works' long video L-20261208-21, \"What's Actually Inside an NVIDIA AI Chip? (Blackwell)\" (7:54): from a chatbot question to the data-centre rack, the liquid-cooled tray, the package's two reticle-limited dies and memory stacks, why one die can't be bigger, the 10 TB/s link between the dies, transistors and Tensor Cores, then NVLink wiring 72 GPUs into one giant GPU.",
+  "decision": "acted",
+  "why": "state said video (1 of 3 long videos for upload week 2026-W50). Took the first usable feed topic, 2026-11-19-inside-nvidia-ai-chip (priority high, 1.02M-view Silicon Up Close reference); told as how_ai_works because the last long video used inside_when_you.",
+  "findings": [
+    {
+      "title": "Fact review: failed once, then passed",
+      "detail": "Round 1 flagged an overgeneralised hook (every chatbot answer on this chip), 'lenses' where EUV printers use mirrors, the 576-GPU NVLink figure needing 'Blackwell's' (sixth-generation NVLink is out), and an unsourced 'about a second' in the description. All fixed; every NVIDIA figure confirmed on its page. Added one sourced fact to the topic: 72 GPUs per NVL72 rack (NVIDIA GB200 NVL72 page)."
+    },
+    {
+      "title": "QA: passed on the third review (nine stills rounds)",
+      "detail": "QA failed the hook's figure plate (colliding with the NVIDIA wordmark, then cut at the frame bottom) and a transistor shot that parked on a flat gate slab; both fixed. Most extra rounds were the 1.8 s picture-gap gate failing on spoken figures (no event can sit inside 'five hundred seventy six'): solved with timed moments."
+    },
+    {
+      "title": "3D kit bug: large rounded Blocks render black on software GL",
+      "detail": "In this video's rack and hall scenes, big rounded <Block> meshes (RoundedBox) made whole frames render black at some frames under swangle; plain box meshes fixed it. Worth an improver check of the kit (Block for anything over ~2 units)."
+    },
+    {
+      "title": "Full render took about 4 hours",
+      "detail": "14,227 frames in 12 chunks on swangle, about 20 min a chunk."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Shipped L-20261208-21",
+      "detail": "Manifest on main (9dbe085); mp4 on media/L-20261208-21 for the release workflow. Thumbnail A (SECRETLY TWO) picked at 8/10; B 7, C 6."
+    }
+  ],
+  "nextCheck": "2026-12-10",
+  "links": [
+    {
+      "label": "Script",
+      "url": "channels/how-tech-and-ai-actually-work-chips-ai-p/videos/L-20261208-21/script.json"
+    }
+  ]
+}

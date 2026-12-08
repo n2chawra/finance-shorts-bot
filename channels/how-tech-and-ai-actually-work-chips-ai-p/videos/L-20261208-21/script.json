@@ -1,0 +1,6987 @@
+{
+ "template": "long_story",
+ "format": "long",
+ "seed": 120821,
+ "story": "how_ai_works",
+ "currency": "USD",
+ "style": {
+  "palette": "night",
+  "genre": "circuit",
+  "key": "C",
+  "bpm": 70
+ },
+ "hook_style": "secret",
+ "cta": "Which chip should we take apart next? Tell us below.",
+ "feed_id": "2026-11-19-inside-nvidia-ai-chip",
+ "title": "What's Actually Inside an NVIDIA AI Chip? (Blackwell)",
+ "facts": [
+  {
+   "label": "Transistors in an NVIDIA Blackwell GPU, in billions",
+   "value": 208,
+   "unit": "count_billion",
+   "as_of": "2026-11-19",
+   "source": "NVIDIA (Blackwell architecture)",
+   "url": "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/",
+   "fixed": true
+  },
+  {
+   "label": "Dies in every Blackwell product (reticle-limited)",
+   "value": 2,
+   "unit": "count",
+   "as_of": "2026-11-19",
+   "source": "NVIDIA (Blackwell architecture)",
+   "url": "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/",
+   "fixed": true
+  },
+  {
+   "label": "Chip-to-chip link between the two dies, in terabytes per second",
+   "value": 10,
+   "unit": "count",
+   "as_of": "2026-11-19",
+   "source": "NVIDIA (Blackwell architecture)",
+   "url": "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/",
+   "fixed": true
+  },
+  {
+   "label": "NVLink bandwidth per GPU, in terabytes per second",
+   "value": 1.8,
+   "unit": "count",
+   "as_of": "2026-11-19",
+   "source": "NVIDIA (Blackwell architecture)",
+   "url": "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/",
+   "fixed": true
+  },
+  {
+   "label": "GPU bandwidth across one 72-GPU NVLink domain (NVL72), in terabytes per second",
+   "value": 130,
+   "unit": "count",
+   "as_of": "2026-11-19",
+   "source": "NVIDIA (Blackwell architecture)",
+   "url": "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/",
+   "fixed": true
+  },
+  {
+   "label": "GPUs fifth-generation NVLink can connect, up to",
+   "value": 576,
+   "unit": "count",
+   "as_of": "2026-11-19",
+   "source": "NVIDIA (Blackwell architecture)",
+   "url": "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/",
+   "fixed": true
+  },
+  {
+   "label": "Blackwell GPUs in one GB200 NVL72 rack",
+   "value": 72,
+   "unit": "count",
+   "as_of": "2026-12-08",
+   "source": "NVIDIA (Grace Blackwell rack system)",
+   "url": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "link",
+   "kind": "rate",
+   "part": 1.8,
+   "whole": 10.0,
+   "facts": {
+    "part": 4,
+    "whole": 3
+   }
+  }
+ ],
+ "narrator": "am_michael",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "Type a question into an AI chatbot, and the answer isn't worked out in your phone. It's worked out in a data centre, often on a chip like this: an NVIDIA GPU carrying {fact1} switches.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "chatbot": {
+     "word": "chatbot"
+    },
+    "answer": {
+     "word": "answer"
+    },
+    "phone": {
+     "word": "phone"
+    },
+    "centre": {
+     "word": "centre"
+    },
+    "carrying": {
+     "word": "carrying"
+    },
+    "switches": {
+     "word": "switches"
+    },
+    "into": {
+     "word": "into"
+    },
+    "out": {
+     "word": "out"
+    },
+    "its": {
+     "word": "It's"
+    },
+    "data": {
+     "word": "data"
+    },
+    "often": {
+     "word": "often"
+    },
+    "like": {
+     "word": "like"
+    },
+    "nvidia": {
+     "word": "NVIDIA"
+    },
+    "gpu": {
+     "word": "GPU"
+    }
+   },
+   "params": {
+    "component": "Phone",
+    "place": [
+     "a phone propped on a dark desk at night, a chatbot open on its screen",
+     "the bare NVIDIA chip on a lit stand in a dark data-centre aisle"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "phone"
+     },
+     {
+      "at": "answer",
+      "size": "close",
+      "on": "screen"
+     },
+     {
+      "at": "centre",
+      "size": "medium",
+      "on": "chip",
+      "move": "cut"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "type",
+      "what": "a question types itself into the chatbot box on the phone"
+     },
+     {
+      "at": "chatbot",
+      "do": "bubble",
+      "what": "the question bubble grows on the screen as the words type in"
+     },
+     {
+      "at": "answer",
+      "do": "send",
+      "what": "the question lifts off the screen as a glowing dot"
+     },
+     {
+      "at": "phone",
+      "do": "beam",
+      "what": "the dot climbs out of the phone and away"
+     },
+     {
+      "at": "centre",
+      "do": "chip",
+      "what": "cut: the bare chip glows on its stand in a data-centre aisle, the NVIDIA wordmark over it"
+     },
+     {
+      "at": "carrying",
+      "do": "fig",
+      "what": "the transistor count writes on across a plate under the chip"
+     },
+     {
+      "at": "switches",
+      "do": "pulse",
+      "what": "a pulse of light sweeps across the chip's silicon"
+     },
+     {
+      "at": "into",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'into' is said"
+     },
+     {
+      "at": "out",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'out' is said"
+     },
+     {
+      "at": "its",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'It's' is said"
+     },
+     {
+      "at": "data",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'data' is said"
+     },
+     {
+      "at": "often",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'often' is said"
+     },
+     {
+      "at": "like",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'like' is said"
+     },
+     {
+      "at": "nvidia",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'NVIDIA' is said"
+     },
+     {
+      "at": "gpu",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'GPU' is said"
+     }
+    ],
+    "things": [
+     "phone",
+     "chatbot screen",
+     "glowing question dot",
+     "NVIDIA chip on a stand",
+     "figure plate"
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "carrying",
+      "text": "transistors",
+      "on": "plate",
+      "fig": "trans"
+     }
+    ],
+    "fig": {
+     "trans": "{fact1}"
+    },
+    "shows": "a question types into a phone and flies off as a dot; cut to the NVIDIA chip, its switch count writing on a plate"
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "centre"
+    }
+   ]
+  },
+  {
+   "id": "hook2",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "Look closely, though. It isn't really one chip. Down the middle runs a seam, and on either side of it sits a separate piece of silicon.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "isnt": {
+     "word": "isn't"
+    },
+    "separate": {
+     "word": "separate"
+    },
+    "silicon": {
+     "word": "silicon"
+    },
+    "seam": {
+     "word": "seam"
+    },
+    "though": {
+     "word": "though"
+    },
+    "chip": {
+     "word": "chip"
+    },
+    "middle": {
+     "word": "middle"
+    },
+    "either": {
+     "word": "either"
+    },
+    "sits": {
+     "word": "sits"
+    }
+   },
+   "params": {
+    "component": "Package",
+    "place": "the chip lifted onto a dark bench, lit from the side",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "dies"
+     },
+     {
+      "at": "seam",
+      "size": "close",
+      "on": "seam"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "turn",
+      "what": "the chip turns slowly on its stand"
+     },
+     {
+      "at": "isnt",
+      "do": "seam",
+      "what": "a thin line of light runs down the middle of the silicon"
+     },
+     {
+      "at": "separate",
+      "do": "part",
+      "what": "the two halves slide a hair apart, each glowing on its own"
+     },
+     {
+      "at": "silicon",
+      "do": "join",
+      "what": "they slide back together into one"
+     },
+     {
+      "at": "though",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'though' is said"
+     },
+     {
+      "at": "chip",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'chip' is said"
+     },
+     {
+      "at": "middle",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'middle' is said"
+     },
+     {
+      "at": "either",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'either' is said"
+     },
+     {
+      "at": "sits",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'sits' is said"
+     }
+    ],
+    "things": [
+     "chip package",
+     "two dies",
+     "glowing seam"
+    ],
+    "tag": "illustration",
+    "shows": "the chip's top lights along a centre seam and its two halves part slightly, then rejoin"
+   }
+  },
+  {
+   "id": "hook3",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "Two chips, built to pretend they're one. And that's only the first disguise. The machine that really answers you is far bigger.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "pretend": {
+     "word": "pretend"
+    },
+    "first": {
+     "word": "first"
+    },
+    "machine": {
+     "word": "machine"
+    },
+    "bigger": {
+     "word": "bigger"
+    },
+    "built": {
+     "word": "built"
+    },
+    "one": {
+     "word": "one"
+    },
+    "only": {
+     "word": "only"
+    },
+    "really": {
+     "word": "really"
+    },
+    "far": {
+     "word": "far"
+    }
+   },
+   "params": {
+    "component": "Package",
+    "place": "the chip lifted onto a dark bench, lit from the side",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "machine",
+      "size": "wide",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "part",
+      "what": "the halves sit apart, each lit"
+     },
+     {
+      "at": "pretend",
+      "do": "join",
+      "what": "they close up and glow as one tile"
+     },
+     {
+      "at": "first",
+      "do": "mask",
+      "what": "a thin outline of one big chip settles over the pair"
+     },
+     {
+      "at": "machine",
+      "do": "shadow",
+      "what": "a tall rack-shaped shadow rises behind the chip"
+     },
+     {
+      "at": "bigger",
+      "do": "dim",
+      "what": "the chip shrinks small against it"
+     },
+     {
+      "at": "built",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'built' is said"
+     },
+     {
+      "at": "one",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'one' is said"
+     },
+     {
+      "at": "only",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'only' is said"
+     },
+     {
+      "at": "really",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'really' is said"
+     },
+     {
+      "at": "far",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'far' is said"
+     }
+    ],
+    "things": [
+     "chip package",
+     "two dies",
+     "outline of one chip",
+     "rack silhouette"
+    ],
+    "tag": "illustration",
+    "shows": "the two halves close into one glowing tile, then a towering rack silhouette rises behind the small chip"
+   }
+  },
+  {
+   "id": "route",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "cut",
+   "say": "So let's take it apart, layer by layer, down to a single switch, and then find out what really answered your question.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "layer": {
+     "word": "layer"
+    },
+    "single": {
+     "word": "single"
+    },
+    "find": {
+     "word": "find"
+    },
+    "question": {
+     "word": "question"
+    },
+    "take": {
+     "word": "take"
+    },
+    "down": {
+     "word": "down"
+    },
+    "and": {
+     "word": "and"
+    },
+    "really": {
+     "word": "really"
+    }
+   },
+   "params": {
+    "component": "Package",
+    "place": "the chip exploded into its layers, floating over the aisle",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "stack"
+     },
+     {
+      "at": "single",
+      "size": "close",
+      "on": "dies"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "explode",
+      "what": "the cold plate, the chip and its base lift apart into a tall stack"
+     },
+     {
+      "at": "layer",
+      "do": "lightplate",
+      "what": "the cold plate lights"
+     },
+     {
+      "at": "single",
+      "do": "lightdie",
+      "what": "one die lights and a single bright point glows on it"
+     },
+     {
+      "at": "find",
+      "do": "shadow",
+      "what": "the rack silhouette lights behind the stack"
+     },
+     {
+      "at": "question",
+      "do": "beam",
+      "what": "a glowing dot drops through every layer to the point"
+     },
+     {
+      "at": "take",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'take' is said"
+     },
+     {
+      "at": "down",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'down' is said"
+     },
+     {
+      "at": "and",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'and' is said"
+     },
+     {
+      "at": "really",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'really' is said"
+     }
+    ],
+    "things": [
+     "cold plate",
+     "chip",
+     "memory stacks",
+     "base",
+     "single switch point"
+    ],
+    "tag": "illustration",
+    "shows": "the chip floats apart into its layers, each lighting in turn, a dot falling through them to one point on a die",
+    "studied": "procedural-exploded-view"
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "start"
+    }
+   ]
+  },
+  {
+   "id": "r_hall",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Where does your question go first? Into a data centre: a long hall of tall black racks, with pipes of coolant running in and out.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "question": {
+     "word": "question"
+    },
+    "racks": {
+     "word": "racks"
+    },
+    "hall": {
+     "word": "hall"
+    },
+    "coolant": {
+     "word": "coolant"
+    },
+    "into": {
+     "word": "Into"
+    },
+    "centre": {
+     "word": "centre"
+    },
+    "tall": {
+     "word": "tall"
+    },
+    "pipes": {
+     "word": "pipes"
+    },
+    "and": {
+     "word": "and"
+    }
+   },
+   "params": {
+    "component": "Racks",
+    "place": "a data-centre hall of tall black racks, blue status lights, cold mist over the floor",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "hall"
+     },
+     {
+      "at": "racks",
+      "size": "medium",
+      "on": "row"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "drift",
+      "what": "status lights blink down the long rows"
+     },
+     {
+      "at": "question",
+      "do": "dot",
+      "what": "a glowing dot flies in from the far end"
+     },
+     {
+      "at": "racks",
+      "do": "rows",
+      "what": "the rows of racks light up one after another"
+     },
+     {
+      "at": "hall",
+      "do": "trays",
+      "what": "the trays in the nearest rack glow"
+     },
+     {
+      "at": "coolant",
+      "do": "pipes",
+      "what": "blue coolant pulses through the pipes overhead"
+     },
+     {
+      "at": "into",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'Into' is said"
+     },
+     {
+      "at": "centre",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'centre' is said"
+     },
+     {
+      "at": "tall",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'tall' is said"
+     },
+     {
+      "at": "pipes",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'pipes' is said"
+     },
+     {
+      "at": "and",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'and' is said"
+     }
+    ],
+    "things": [
+     "rows of racks",
+     "status lights",
+     "coolant pipes",
+     "glowing question dot"
+    ],
+    "tag": "illustration",
+    "sign": {
+     "text": "THE RACK",
+     "at": "start",
+     "on": "sign"
+    },
+    "shows": "a dot flies down a data-centre hall into one rack while coolant pulses through overhead pipes"
+   }
+  },
+  {
+   "id": "r_rack",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "One of these is NVIDIA's rack-sized system. It holds {fact7} of these graphics chips, called GPUs, in flat trays stacked from the floor to the top, with switches in the middle.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "at5p1": {
+     "sec": 5.1
+    },
+    "at1p1": {
+     "sec": 1.1
+    },
+    "at3p3": {
+     "sec": 3.3
+    },
+    "graphics": {
+     "word": "graphics"
+    },
+    "gpus": {
+     "word": "GPUs"
+    },
+    "floor": {
+     "word": "floor"
+    },
+    "nvidias": {
+     "word": "NVIDIA's"
+    },
+    "racksized": {
+     "word": "rack-sized"
+    },
+    "holds": {
+     "word": "holds"
+    },
+    "flat": {
+     "word": "flat"
+    },
+    "from": {
+     "word": "from"
+    },
+    "top": {
+     "word": "top"
+    },
+    "switches": {
+     "word": "switches"
+    }
+   },
+   "params": {
+    "component": "Rack",
+    "place": "one NVIDIA rack, front panel off, trays stacked from floor to top",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "front"
+     },
+     {
+      "at": "gpus",
+      "size": "medium",
+      "on": "top"
+     }
+    ],
+    "moments": [
+     {
+      "at": "at5p1",
+      "do": "accent",
+      "what": "the part in view catches a glint of light"
+     },
+     {
+      "at": "at1p1",
+      "do": "accent",
+      "what": "the part in view catches a glint of light"
+     },
+     {
+      "at": "at3p3",
+      "do": "accent",
+      "what": "the part in view catches a glint of light"
+     },
+     {
+      "at": "start",
+      "do": "front",
+      "what": "the rack stands lit, its front open"
+     },
+     {
+      "at": "graphics",
+      "do": "trays",
+      "what": "the compute trays glow one by one from the bottom up"
+     },
+     {
+      "at": "gpus",
+      "do": "count",
+      "what": "the GPU count writes on across the rack's top panel"
+     },
+     {
+      "at": "floor",
+      "do": "sweep",
+      "what": "a light sweeps from the floor of the rack to its top"
+     },
+     {
+      "at": "nvidias",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'NVIDIA's' is said"
+     },
+     {
+      "at": "racksized",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'rack-sized' is said"
+     },
+     {
+      "at": "holds",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'holds' is said"
+     },
+     {
+      "at": "flat",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'flat' is said"
+     },
+     {
+      "at": "from",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'from' is said"
+     },
+     {
+      "at": "top",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'top' is said"
+     },
+     {
+      "at": "switches",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'switches' is said"
+     }
+    ],
+    "things": [
+     "rack-sized system",
+     "compute trays",
+     "switch trays",
+     "top panel"
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "gpus",
+      "text": "GPUs",
+      "on": "top",
+      "fig": "gpus"
+     }
+    ],
+    "fig": {
+     "gpus": "{fact7}"
+    },
+    "shows": "a light sweeps up the rack, its trays lighting from the bottom up, and the GPU count writes on the top panel"
+   }
+  },
+  {
+   "id": "r_tray",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Slide one tray out. Can air keep it cool? Not here. The whole rack is cooled by liquid, which flows through metal plates pressed onto the chips.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "at4p5": {
+     "sec": 4.5
+    },
+    "at3p0": {
+     "sec": 3.0
+    },
+    "tray": {
+     "word": "tray"
+    },
+    "air": {
+     "word": "air"
+    },
+    "liquid": {
+     "word": "liquid"
+    },
+    "plates": {
+     "word": "plates"
+    },
+    "cool": {
+     "word": "cool"
+    },
+    "the": {
+     "word": "The"
+    },
+    "cooled": {
+     "word": "cooled"
+    },
+    "flows": {
+     "word": "flows"
+    },
+    "onto": {
+     "word": "onto"
+    }
+   },
+   "params": {
+    "component": "Rack",
+    "place": "the same rack, one tray sliding out toward the camera",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "front"
+     },
+     {
+      "at": "tray",
+      "size": "medium",
+      "on": "tray"
+     },
+     {
+      "at": "plates",
+      "size": "close",
+      "on": "tray"
+     }
+    ],
+    "moments": [
+     {
+      "at": "at4p5",
+      "do": "accent",
+      "what": "the part in view catches a glint of light"
+     },
+     {
+      "at": "at3p0",
+      "do": "accent",
+      "what": "the part in view catches a glint of light"
+     },
+     {
+      "at": "start",
+      "do": "front",
+      "what": "the rack stands lit"
+     },
+     {
+      "at": "tray",
+      "do": "slide",
+      "what": "one tray slides out of the rack on its rails"
+     },
+     {
+      "at": "air",
+      "do": "air",
+      "what": "faint air streaks blow over the tray and fade"
+     },
+     {
+      "at": "liquid",
+      "do": "coolant",
+      "what": "blue coolant runs down the manifold at the rack's back"
+     },
+     {
+      "at": "plates",
+      "do": "plates",
+      "what": "the metal cold plates on the tray glow blue"
+     },
+     {
+      "at": "cool",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'cool' is said"
+     },
+     {
+      "at": "the",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'The' is said"
+     },
+     {
+      "at": "cooled",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'cooled' is said"
+     },
+     {
+      "at": "flows",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'flows' is said"
+     },
+     {
+      "at": "onto",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'onto' is said"
+     }
+    ],
+    "things": [
+     "rack",
+     "sliding compute tray",
+     "coolant manifold",
+     "cold plates"
+    ],
+    "tag": "illustration",
+    "shows": "a tray slides out of the rack and blue coolant runs from the manifold into the plates on its chips"
+   }
+  },
+  {
+   "id": "r_board",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "What's on the tray? Boards, each with one ordinary processor, the CPU, and beside it two GPUs. The CPU runs the server and hands the GPUs their work.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "boards": {
+     "word": "Boards"
+    },
+    "cpu": {
+     "word": "CPU"
+    },
+    "gpus": {
+     "word": "GPUs"
+    },
+    "hands": {
+     "word": "hands"
+    },
+    "two": {
+     "word": "two"
+    },
+    "the": {
+     "word": "the"
+    },
+    "with": {
+     "word": "with"
+    },
+    "processor": {
+     "word": "processor"
+    },
+    "beside": {
+     "word": "beside"
+    },
+    "runs": {
+     "word": "runs"
+    },
+    "server": {
+     "word": "server"
+    },
+    "their": {
+     "word": "their"
+    }
+   },
+   "params": {
+    "component": "Tray",
+    "place": "the tray, lid off, seen from above: boards, cold plates, coolant tubes",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "cpu",
+      "size": "medium",
+      "on": "cpu"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "coolant",
+      "what": "coolant flows through the tubes between the plates"
+     },
+     {
+      "at": "boards",
+      "do": "boards",
+      "what": "the two boards light along their edges"
+     },
+     {
+      "at": "cpu",
+      "do": "cpu",
+      "what": "the processor in the middle of a board lights"
+     },
+     {
+      "at": "gpus",
+      "do": "gpus",
+      "what": "the two GPUs beside it light"
+     },
+     {
+      "at": "hands",
+      "do": "work",
+      "what": "glowing work packets travel from the CPU into each GPU"
+     },
+     {
+      "at": "the",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'the' is said"
+     },
+     {
+      "at": "with",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'with' is said"
+     },
+     {
+      "at": "processor",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'processor' is said"
+     },
+     {
+      "at": "beside",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'beside' is said"
+     },
+     {
+      "at": "runs",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'runs' is said"
+     },
+     {
+      "at": "server",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'server' is said"
+     },
+     {
+      "at": "their",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'their' is said"
+     }
+    ],
+    "things": [
+     "compute tray",
+     "board",
+     "Grace CPU",
+     "two GPUs",
+     "coolant tubes"
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "cpu",
+      "text": "CPU",
+      "on": "cpu"
+     },
+     {
+      "at": "two",
+      "text": "GPU",
+      "on": "gpu"
+     }
+    ],
+    "shows": "on the open tray the CPU lights and sends glowing work packets along the board into the two GPUs beside it"
+   }
+  },
+  {
+   "id": "r_lift",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Lift the cold plate off one GPU. Underneath is the chip that does the maths for your answer.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "lift": {
+     "word": "Lift"
+    },
+    "chip": {
+     "word": "chip"
+    },
+    "maths": {
+     "word": "maths"
+    },
+    "cold": {
+     "word": "cold"
+    },
+    "one": {
+     "word": "one"
+    },
+    "underneath": {
+     "word": "Underneath"
+    },
+    "does": {
+     "word": "does"
+    },
+    "your": {
+     "word": "your"
+    }
+   },
+   "params": {
+    "component": "Tray",
+    "place": "the tray from above, close on one GPU",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "gpu"
+     },
+     {
+      "at": "chip",
+      "size": "close",
+      "on": "gpu"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "coolant",
+      "what": "coolant flows through the tubes"
+     },
+     {
+      "at": "lift",
+      "do": "lift",
+      "what": "the cold plate over one GPU rises and swings away"
+     },
+     {
+      "at": "chip",
+      "do": "reveal",
+      "what": "the bare package shines underneath"
+     },
+     {
+      "at": "maths",
+      "do": "pulse",
+      "what": "a pulse of light ripples across its silicon"
+     },
+     {
+      "at": "cold",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'cold' is said"
+     },
+     {
+      "at": "one",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'one' is said"
+     },
+     {
+      "at": "underneath",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'Underneath' is said"
+     },
+     {
+      "at": "does",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'does' is said"
+     },
+     {
+      "at": "your",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'your' is said"
+     }
+    ],
+    "things": [
+     "cold plate",
+     "GPU package",
+     "board"
+    ],
+    "tag": "illustration",
+    "shows": "a cold plate lifts off a GPU and the bare package under it shines"
+   }
+  },
+  {
+   "id": "tease1",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "From up here, it looks like one flat tile. So why do the engineers who built it describe two?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "flat": {
+     "word": "flat"
+    },
+    "two": {
+     "word": "two"
+    },
+    "here": {
+     "word": "here"
+    },
+    "like": {
+     "word": "like"
+    },
+    "why": {
+     "word": "why"
+    },
+    "engineers": {
+     "word": "engineers"
+    },
+    "built": {
+     "word": "built"
+    }
+   },
+   "params": {
+    "component": "Tray",
+    "place": "the bare package on the tray, close",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "gpu"
+     },
+     {
+      "at": "two",
+      "size": "close",
+      "on": "gpu",
+      "move": "orbit"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "reveal",
+      "what": "the bare package shines"
+     },
+     {
+      "at": "flat",
+      "do": "tile",
+      "what": "a frame outlines the whole silicon as one tile"
+     },
+     {
+      "at": "two",
+      "do": "seam",
+      "what": "a thin line of light splits the tile down the middle"
+     },
+     {
+      "at": "here",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'here' is said"
+     },
+     {
+      "at": "like",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'like' is said"
+     },
+     {
+      "at": "why",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'why' is said"
+     },
+     {
+      "at": "engineers",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'engineers' is said"
+     },
+     {
+      "at": "built",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'built' is said"
+     }
+    ],
+    "things": [
+     "GPU package",
+     "one-tile outline",
+     "seam"
+    ],
+    "tag": "illustration",
+    "shows": "an outline around the silicon frames it as one tile, then a line of light splits it in two"
+   }
+  },
+  {
+   "id": "p_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Look closer. In the middle sit two slabs of silicon, side by side. Each one is a die: a single piece cut from a wafer and covered in circuits.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "middle": {
+     "word": "middle"
+    },
+    "side": {
+     "word": "side"
+    },
+    "die": {
+     "word": "die"
+    },
+    "wafer": {
+     "word": "wafer"
+    },
+    "the": {
+     "word": "the"
+    },
+    "slabs": {
+     "word": "slabs"
+    },
+    "each": {
+     "word": "Each"
+    },
+    "one": {
+     "word": "one"
+    },
+    "single": {
+     "word": "single"
+    },
+    "from": {
+     "word": "from"
+    },
+    "covered": {
+     "word": "covered"
+    }
+   },
+   "params": {
+    "component": "Package",
+    "place": "the package lifted onto a dark bench, lit from the side",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "die",
+      "size": "close",
+      "on": "dies"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "turn",
+      "what": "the package turns slowly on the bench"
+     },
+     {
+      "at": "middle",
+      "do": "dies",
+      "what": "the two dies light"
+     },
+     {
+      "at": "side",
+      "do": "part",
+      "what": "they ease a hair apart"
+     },
+     {
+      "at": "die",
+      "do": "pick",
+      "what": "one die lifts slightly and its circuit blocks glint"
+     },
+     {
+      "at": "wafer",
+      "do": "wafer",
+      "what": "a round wafer appears faintly behind it, a matching patch marked on it"
+     },
+     {
+      "at": "the",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'the' is said"
+     },
+     {
+      "at": "slabs",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'slabs' is said"
+     },
+     {
+      "at": "each",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'Each' is said"
+     },
+     {
+      "at": "one",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'one' is said"
+     },
+     {
+      "at": "single",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'single' is said"
+     },
+     {
+      "at": "from",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'from' is said"
+     },
+     {
+      "at": "covered",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'covered' is said"
+     }
+    ],
+    "things": [
+     "GPU package",
+     "two dies",
+     "wafer",
+     "bench"
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "die",
+      "text": "die",
+      "on": "die"
+     }
+    ],
+    "sign": {
+     "text": "THE PACKAGE",
+     "at": "start",
+     "on": "sign"
+    },
+    "shows": "the two dies light, one lifts and a faint wafer behind shows the patch it was cut from"
+   }
+  },
+  {
+   "id": "p_mem",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Along their top and bottom edges stand stacks of memory chips, piled up like floors of a building. They hold the numbers the AI works with.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "memory": {
+     "word": "memory"
+    },
+    "floors": {
+     "word": "floors"
+    },
+    "numbers": {
+     "word": "numbers"
+    },
+    "and": {
+     "word": "and"
+    },
+    "stand": {
+     "word": "stand"
+    },
+    "piled": {
+     "word": "piled"
+    },
+    "building": {
+     "word": "building"
+    },
+    "hold": {
+     "word": "hold"
+    },
+    "works": {
+     "word": "works"
+    }
+   },
+   "params": {
+    "component": "Package",
+    "place": "the package on the bench, close on its memory stacks",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "floors",
+      "size": "close",
+      "on": "mem"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "join",
+      "what": "the dies sit together"
+     },
+     {
+      "at": "memory",
+      "do": "mem",
+      "what": "the memory stacks along the edges light"
+     },
+     {
+      "at": "floors",
+      "do": "floors",
+      "what": "one stack lifts apart into its thin layers, like floors"
+     },
+     {
+      "at": "numbers",
+      "do": "numbers",
+      "what": "glowing beads flow out of the stack toward the die"
+     },
+     {
+      "at": "and",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'and' is said"
+     },
+     {
+      "at": "stand",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'stand' is said"
+     },
+     {
+      "at": "piled",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'piled' is said"
+     },
+     {
+      "at": "building",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'building' is said"
+     },
+     {
+      "at": "hold",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'hold' is said"
+     },
+     {
+      "at": "works",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'works' is said"
+     }
+    ],
+    "things": [
+     "memory stacks",
+     "stack layers",
+     "dies",
+     "glowing beads"
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "memory",
+      "text": "memory",
+      "on": "mem"
+     }
+    ],
+    "shows": "a memory stack beside the dies lifts apart into thin layers that fill with glowing beads"
+   }
+  },
+  {
+   "id": "p_close",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Why keep the memory so close? Every number has to travel from the memory to the die and back, and a shorter trip is a faster one.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "memory": {
+     "word": "memory"
+    },
+    "travel": {
+     "word": "travel"
+    },
+    "back": {
+     "word": "back"
+    },
+    "shorter": {
+     "word": "shorter"
+    },
+    "close": {
+     "word": "close"
+    },
+    "has": {
+     "word": "has"
+    },
+    "from": {
+     "word": "from"
+    },
+    "die": {
+     "word": "die"
+    },
+    "faster": {
+     "word": "faster"
+    }
+   },
+   "params": {
+    "component": "Package",
+    "place": "the package on the bench, close on one memory stack and the die beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "mem"
+     },
+     {
+      "at": "shorter",
+      "size": "medium",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "mem",
+      "what": "the memory stacks glow"
+     },
+     {
+      "at": "memory",
+      "do": "pick",
+      "what": "one stack beside a die brightens"
+     },
+     {
+      "at": "travel",
+      "do": "numbers",
+      "what": "beads travel from the stack into the die"
+     },
+     {
+      "at": "back",
+      "do": "back",
+      "what": "beads travel back out"
+     },
+     {
+      "at": "shorter",
+      "do": "short",
+      "what": "a short bright path between stack and die pulses"
+     },
+     {
+      "at": "close",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'close' is said"
+     },
+     {
+      "at": "has",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'has' is said"
+     },
+     {
+      "at": "from",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'from' is said"
+     },
+     {
+      "at": "die",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'die' is said"
+     },
+     {
+      "at": "faster",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'faster' is said"
+     }
+    ],
+    "things": [
+     "memory stack",
+     "die",
+     "beads",
+     "short path"
+    ],
+    "tag": "illustration",
+    "shows": "beads travel from a memory stack into the die beside it and back along a short bright path"
+   }
+  },
+  {
+   "id": "p_base",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Underneath everything is one shared base, laced with wiring far finer than a hair, joining the dies to the memory.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "underneath": {
+     "word": "Underneath"
+    },
+    "wiring": {
+     "word": "wiring"
+    },
+    "joining": {
+     "word": "joining"
+    },
+    "one": {
+     "word": "one"
+    },
+    "base": {
+     "word": "base"
+    },
+    "than": {
+     "word": "than"
+    },
+    "dies": {
+     "word": "dies"
+    }
+   },
+   "params": {
+    "component": "Package",
+    "place": "the package on the bench, seen from a low angle",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "wiring",
+      "size": "medium",
+      "on": "low"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "mem",
+      "what": "the memory stacks glow"
+     },
+     {
+      "at": "underneath",
+      "do": "explode",
+      "what": "the dies and memory lift off the base"
+     },
+     {
+      "at": "wiring",
+      "do": "base",
+      "what": "fine wires draw across the base from each stack to the dies"
+     },
+     {
+      "at": "joining",
+      "do": "drop",
+      "what": "the dies and stacks settle back onto the wires"
+     },
+     {
+      "at": "one",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'one' is said"
+     },
+     {
+      "at": "base",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'base' is said"
+     },
+     {
+      "at": "than",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'than' is said"
+     },
+     {
+      "at": "dies",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'dies' is said"
+     }
+    ],
+    "things": [
+     "base",
+     "fine wiring",
+     "dies",
+     "memory stacks"
+    ],
+    "tag": "illustration",
+    "shows": "the dies and memory lift off their base, fine wires draw across it between them, then they settle back"
+   }
+  },
+  {
+   "id": "p_count",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Together, the {fact2} dies hold {fact1} transistors. And NVIDIA doesn't call them two chips. It calls the pair a single GPU.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "together": {
+     "word": "Together"
+    },
+    "call": {
+     "word": "call"
+    },
+    "pair": {
+     "word": "pair"
+    },
+    "single": {
+     "word": "single"
+    },
+    "dies": {
+     "word": "dies"
+    },
+    "hold": {
+     "word": "hold"
+    },
+    "transistors": {
+     "word": "transistors"
+    },
+    "and": {
+     "word": "And"
+    },
+    "two": {
+     "word": "two"
+    },
+    "calls": {
+     "word": "calls"
+    }
+   },
+   "params": {
+    "component": "Package",
+    "place": "the package on the bench, a brushed plate beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "single",
+      "size": "close",
+      "on": "dies"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "dies",
+      "what": "both dies glow"
+     },
+     {
+      "at": "together",
+      "do": "fig",
+      "what": "the counts write on across the plate beside the package"
+     },
+     {
+      "at": "call",
+      "do": "part",
+      "what": "the dies part"
+     },
+     {
+      "at": "pair",
+      "do": "one",
+      "what": "they close and one outline glows round both, labelled as one"
+     },
+     {
+      "at": "dies",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'dies' is said"
+     },
+     {
+      "at": "hold",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'hold' is said"
+     },
+     {
+      "at": "transistors",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'transistors' is said"
+     },
+     {
+      "at": "and",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'And' is said"
+     },
+     {
+      "at": "two",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'two' is said"
+     },
+     {
+      "at": "calls",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'calls' is said"
+     }
+    ],
+    "things": [
+     "two dies",
+     "figure plate",
+     "one-GPU outline"
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "together",
+      "text": "dies",
+      "on": "plateL",
+      "fig": "dies"
+     },
+     {
+      "at": "together",
+      "text": "transistors",
+      "on": "plate",
+      "fig": "trans"
+     },
+     {
+      "at": "single",
+      "text": "one GPU",
+      "on": "die"
+     }
+    ],
+    "fig": {
+     "dies": "{fact2}",
+     "trans": "{fact1}"
+    },
+    "shows": "the counts write on a plate, then the two dies slide together and one outline glows round both"
+   }
+  },
+  {
+   "id": "p_q",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "But one die would be simpler: no seam, no second piece. Why not just make a single, bigger one?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "at2p8": {
+     "sec": 2.8
+    },
+    "at1p3": {
+     "sec": 1.3
+    },
+    "simpler": {
+     "word": "simpler"
+    },
+    "bigger": {
+     "word": "bigger"
+    },
+    "die": {
+     "word": "die"
+    },
+    "second": {
+     "word": "second"
+    },
+    "why": {
+     "word": "Why"
+    },
+    "make": {
+     "word": "make"
+    }
+   },
+   "params": {
+    "component": "Package",
+    "place": "the package on the bench",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "dies"
+     },
+     {
+      "at": "bigger",
+      "size": "medium",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "at2p8",
+      "do": "accent",
+      "what": "the part in view catches a glint of light"
+     },
+     {
+      "at": "at1p3",
+      "do": "accent",
+      "what": "the part in view catches a glint of light"
+     },
+     {
+      "at": "start",
+      "do": "one",
+      "what": "one outline glows round both dies"
+     },
+     {
+      "at": "simpler",
+      "do": "merge",
+      "what": "the seam fades as if the two were one die"
+     },
+     {
+      "at": "bigger",
+      "do": "grow",
+      "what": "the outline stretches wider, past the dies, flickering"
+     },
+     {
+      "at": "die",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'die' is said"
+     },
+     {
+      "at": "second",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'second' is said"
+     },
+     {
+      "at": "why",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'Why' is said"
+     },
+     {
+      "at": "make",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'make' is said"
+     }
+    ],
+    "things": [
+     "two dies",
+     "stretching outline"
+    ],
+    "tag": "illustration",
+    "shows": "the outline round the dies stretches wider than the silicon and flickers"
+   }
+  },
+  {
+   "id": "l_scan",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Because of how chips are printed. A machine shines light onto a pattern called a mask, shrinks the image with its optics, and prints it onto a silicon wafer.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "light": {
+     "word": "light"
+    },
+    "mask": {
+     "word": "mask"
+    },
+    "shrinks": {
+     "word": "shrinks"
+    },
+    "wafer": {
+     "word": "wafer"
+    },
+    "chips": {
+     "word": "chips"
+    },
+    "machine": {
+     "word": "machine"
+    },
+    "pattern": {
+     "word": "pattern"
+    },
+    "with": {
+     "word": "with"
+    },
+    "and": {
+     "word": "and"
+    },
+    "silicon": {
+     "word": "silicon"
+    }
+   },
+   "params": {
+    "component": "Litho",
+    "place": "inside a chip-printing machine: a optics column over a wafer on a moving stage",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "all"
+     },
+     {
+      "at": "mask",
+      "size": "medium",
+      "on": "mask"
+     },
+     {
+      "at": "wafer",
+      "size": "medium",
+      "on": "wafer"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "stage",
+      "what": "the wafer stage glides under the optics column"
+     },
+     {
+      "at": "light",
+      "do": "light",
+      "what": "light switches on at the top of the column"
+     },
+     {
+      "at": "mask",
+      "do": "mask",
+      "what": "the mask plate lights with its pattern"
+     },
+     {
+      "at": "shrinks",
+      "do": "shrink",
+      "what": "the beam narrows down through the optics column"
+     },
+     {
+      "at": "wafer",
+      "do": "print",
+      "what": "a bright patch lands on the wafer"
+     },
+     {
+      "at": "chips",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'chips' is said"
+     },
+     {
+      "at": "machine",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'machine' is said"
+     },
+     {
+      "at": "pattern",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'pattern' is said"
+     },
+     {
+      "at": "with",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'with' is said"
+     },
+     {
+      "at": "and",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'and' is said"
+     },
+     {
+      "at": "silicon",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'silicon' is said"
+     }
+    ],
+    "things": [
+     "optics column",
+     "mask",
+     "light beam",
+     "wafer stage",
+     "wafer"
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "mask",
+      "text": "mask",
+      "on": "mask"
+     },
+     {
+      "at": "wafer",
+      "text": "wafer",
+      "on": "wafer"
+     }
+    ],
+    "sign": {
+     "text": "THE LIMIT",
+     "at": "start",
+     "on": "sign"
+    },
+    "shows": "light passes through the mask, narrows through the optics column and prints a bright patch on the wafer"
+   }
+  },
+  {
+   "id": "l_step",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "It prints one patch at a time. Flash, step, flash, step, until the whole wafer is covered in copies of the same pattern.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "flash": {
+     "word": "Flash"
+    },
+    "step": {
+     "word": "step"
+    },
+    "covered": {
+     "word": "covered"
+    },
+    "one": {
+     "word": "one"
+    },
+    "time": {
+     "word": "time"
+    },
+    "until": {
+     "word": "until"
+    },
+    "whole": {
+     "word": "whole"
+    },
+    "copies": {
+     "word": "copies"
+    },
+    "same": {
+     "word": "same"
+    }
+   },
+   "params": {
+    "component": "Litho",
+    "place": "the wafer under the optics, close",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "wafer"
+     },
+     {
+      "at": "covered",
+      "size": "medium",
+      "on": "wafer",
+      "move": "orbit"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "print",
+      "what": "a patch is printed"
+     },
+     {
+      "at": "flash",
+      "do": "step",
+      "what": "the stage steps and the next patch flashes"
+     },
+     {
+      "at": "step",
+      "do": "steps",
+      "what": "patch after patch is printed across the wafer"
+     },
+     {
+      "at": "covered",
+      "do": "full",
+      "what": "the whole wafer is tiled with printed patches"
+     },
+     {
+      "at": "one",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'one' is said"
+     },
+     {
+      "at": "time",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'time' is said"
+     },
+     {
+      "at": "until",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'until' is said"
+     },
+     {
+      "at": "whole",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'whole' is said"
+     },
+     {
+      "at": "copies",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'copies' is said"
+     },
+     {
+      "at": "same",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'same' is said"
+     }
+    ],
+    "things": [
+     "wafer",
+     "printed patches",
+     "stage"
+    ],
+    "tag": "illustration",
+    "shows": "the stage steps under the beam and patch after patch flashes onto the wafer until it is tiled"
+   }
+  },
+  {
+   "id": "l_window",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And that patch has a maximum size, fixed by the machine's optics. Chipmakers call it the reticle limit.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "at2p7": {
+     "sec": 2.7
+    },
+    "at1p2": {
+     "sec": 1.2
+    },
+    "maximum": {
+     "word": "maximum"
+    },
+    "optics": {
+     "word": "optics"
+    },
+    "reticle": {
+     "word": "reticle"
+    },
+    "patch": {
+     "word": "patch"
+    },
+    "the": {
+     "word": "the"
+    },
+    "call": {
+     "word": "call"
+    }
+   },
+   "params": {
+    "component": "Litho",
+    "place": "the wafer under the optics, a bracket over one patch",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "wafer"
+     },
+     {
+      "at": "maximum",
+      "size": "close",
+      "on": "window"
+     }
+    ],
+    "moments": [
+     {
+      "at": "at2p7",
+      "do": "accent",
+      "what": "the part in view catches a glint of light"
+     },
+     {
+      "at": "at1p2",
+      "do": "accent",
+      "what": "the part in view catches a glint of light"
+     },
+     {
+      "at": "start",
+      "do": "full",
+      "what": "the wafer sits tiled"
+     },
+     {
+      "at": "maximum",
+      "do": "window",
+      "what": "a bright frame outlines one patch"
+     },
+     {
+      "at": "optics",
+      "do": "shrink",
+      "what": "the beam from the optics fills exactly that frame"
+     },
+     {
+      "at": "reticle",
+      "do": "bracket",
+      "what": "brackets snap onto the frame's two sides"
+     },
+     {
+      "at": "patch",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'patch' is said"
+     },
+     {
+      "at": "the",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'the' is said"
+     },
+     {
+      "at": "call",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'call' is said"
+     }
+    ],
+    "things": [
+     "printing window",
+     "brackets",
+     "wafer"
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "reticle",
+      "text": "reticle limit",
+      "on": "window"
+     }
+    ],
+    "shows": "a frame outlines one printed patch, the beam fills exactly that frame and brackets mark its sides"
+   }
+  },
+  {
+   "id": "l_full",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Each Blackwell die is reticle-limited. In other words, it's about as big as one shot of light can print, edge to edge.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "blackwell": {
+     "word": "Blackwell"
+    },
+    "big": {
+     "word": "big"
+    },
+    "shot": {
+     "word": "shot"
+    },
+    "reticlelimited": {
+     "word": "reticle-limited"
+    },
+    "other": {
+     "word": "other"
+    },
+    "about": {
+     "word": "about"
+    },
+    "can": {
+     "word": "can"
+    },
+    "edge": {
+     "word": "edge"
+    }
+   },
+   "params": {
+    "component": "Litho",
+    "place": "the printing window, close, a die inside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "window"
+     },
+     {
+      "at": "shot",
+      "size": "close",
+      "on": "window",
+      "move": "orbit"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "window",
+      "what": "the frame glows on the wafer"
+     },
+     {
+      "at": "blackwell",
+      "do": "die",
+      "what": "a die outline grows inside the frame"
+     },
+     {
+      "at": "big",
+      "do": "fill",
+      "what": "it fills the frame edge to edge"
+     },
+     {
+      "at": "reticlelimited",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'reticle-limited' is said"
+     },
+     {
+      "at": "other",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'other' is said"
+     },
+     {
+      "at": "about",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'about' is said"
+     },
+     {
+      "at": "can",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'can' is said"
+     },
+     {
+      "at": "edge",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'edge' is said"
+     }
+    ],
+    "things": [
+     "printing window",
+     "die outline"
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "blackwell",
+      "text": "one die",
+      "on": "window"
+     }
+    ],
+    "shows": "a die outline grows inside the printing frame until it fills it edge to edge"
+   }
+  },
+  {
+   "id": "l_bigger",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Want more circuits on that die? There's nowhere left to put them. One shot of light can't print past the edge of the window.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "more": {
+     "word": "more"
+    },
+    "nowhere": {
+     "word": "nowhere"
+    },
+    "edge": {
+     "word": "edge"
+    },
+    "window": {
+     "word": "window"
+    },
+    "that": {
+     "word": "that"
+    },
+    "put": {
+     "word": "put"
+    },
+    "one": {
+     "word": "One"
+    },
+    "light": {
+     "word": "light"
+    },
+    "print": {
+     "word": "print"
+    }
+   },
+   "params": {
+    "component": "Litho",
+    "place": "the printing window, close",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "window"
+     },
+     {
+      "at": "nowhere",
+      "size": "medium",
+      "on": "wafer"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "fill",
+      "what": "the die fills the frame"
+     },
+     {
+      "at": "more",
+      "do": "grow",
+      "what": "the die outline tries to stretch wider"
+     },
+     {
+      "at": "nowhere",
+      "do": "red",
+      "what": "the part past the frame turns red"
+     },
+     {
+      "at": "edge",
+      "do": "block",
+      "what": "light stops dead at the frame's edge"
+     },
+     {
+      "at": "window",
+      "do": "snap",
+      "what": "the outline snaps back inside"
+     },
+     {
+      "at": "that",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'that' is said"
+     },
+     {
+      "at": "put",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'put' is said"
+     },
+     {
+      "at": "one",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'One' is said"
+     },
+     {
+      "at": "light",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'light' is said"
+     },
+     {
+      "at": "print",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'print' is said"
+     }
+    ],
+    "things": [
+     "die outline",
+     "printing window",
+     "red overflow"
+    ],
+    "tag": "illustration",
+    "shows": "the die outline stretches past the printing frame, the overflow turns red and snaps back"
+   }
+  },
+  {
+   "id": "l_two",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So NVIDIA took two full-size dies and put them right next to each other.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "two": {
+     "word": "two"
+    },
+    "next": {
+     "word": "next"
+    },
+    "dies": {
+     "word": "dies"
+    },
+    "them": {
+     "word": "them"
+    },
+    "each": {
+     "word": "each"
+    }
+   },
+   "params": {
+    "component": "Litho",
+    "place": "the wafer, then two finished dies lifting off it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "wafer"
+     },
+     {
+      "at": "next",
+      "size": "close",
+      "on": "pair"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "fill",
+      "what": "one die glows in its frame"
+     },
+     {
+      "at": "two",
+      "do": "two",
+      "what": "two finished dies lift off the wafer"
+     },
+     {
+      "at": "next",
+      "do": "pair",
+      "what": "they glide together side by side"
+     },
+     {
+      "at": "dies",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'dies' is said"
+     },
+     {
+      "at": "them",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'them' is said"
+     },
+     {
+      "at": "each",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'each' is said"
+     }
+    ],
+    "things": [
+     "two dies",
+     "wafer"
+    ],
+    "tag": "illustration",
+    "shows": "two full-size dies lift off the wafer and glide together side by side"
+   }
+  },
+  {
+   "id": "tease2",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "But two dies side by side are still two chips. What makes them behave like one?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "still": {
+     "word": "still"
+    },
+    "one": {
+     "word": "one"
+    },
+    "dies": {
+     "word": "dies"
+    },
+    "are": {
+     "word": "are"
+    },
+    "what": {
+     "word": "What"
+    },
+    "them": {
+     "word": "them"
+    }
+   },
+   "params": {
+    "component": "Litho",
+    "place": "the two dies side by side above the wafer",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "pair"
+     },
+     {
+      "at": "one",
+      "size": "close",
+      "on": "pair",
+      "move": "orbit"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "pair",
+      "what": "the two dies sit side by side"
+     },
+     {
+      "at": "still",
+      "do": "gap",
+      "what": "a dark gap opens between them"
+     },
+     {
+      "at": "one",
+      "do": "spark",
+      "what": "a spark crosses the gap"
+     },
+     {
+      "at": "dies",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'dies' is said"
+     },
+     {
+      "at": "are",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'are' is said"
+     },
+     {
+      "at": "what",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'What' is said"
+     },
+     {
+      "at": "them",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'them' is said"
+     }
+    ],
+    "things": [
+     "two dies",
+     "gap"
+    ],
+    "tag": "illustration",
+    "shows": "a dark gap opens between the two dies and a single spark crosses it"
+   }
+  },
+  {
+   "id": "k_seam",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The answer is the seam where they meet. A dense row of tiny connections runs straight across the gap, from one die into the other.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "seam": {
+     "word": "seam"
+    },
+    "connections": {
+     "word": "connections"
+    },
+    "other": {
+     "word": "other"
+    },
+    "answer": {
+     "word": "answer"
+    },
+    "meet": {
+     "word": "meet"
+    },
+    "row": {
+     "word": "row"
+    },
+    "across": {
+     "word": "across"
+    },
+    "from": {
+     "word": "from"
+    },
+    "die": {
+     "word": "die"
+    }
+   },
+   "params": {
+    "component": "Seam",
+    "place": "the edge where the two dies meet, seen very close",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "seam"
+     },
+     {
+      "at": "connections",
+      "size": "extreme",
+      "on": "wires"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "edge",
+      "what": "the two dies' edges glint under a raking light"
+     },
+     {
+      "at": "seam",
+      "do": "seam",
+      "what": "the seam lights"
+     },
+     {
+      "at": "connections",
+      "do": "wires",
+      "what": "rows of tiny wires draw across the gap"
+     },
+     {
+      "at": "other",
+      "do": "flow",
+      "what": "beads of data start crossing the wires both ways"
+     },
+     {
+      "at": "answer",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'answer' is said"
+     },
+     {
+      "at": "meet",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'meet' is said"
+     },
+     {
+      "at": "row",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'row' is said"
+     },
+     {
+      "at": "across",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'across' is said"
+     },
+     {
+      "at": "from",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'from' is said"
+     },
+     {
+      "at": "die",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'die' is said"
+     }
+    ],
+    "things": [
+     "die edges",
+     "seam",
+     "tiny wires",
+     "data beads"
+    ],
+    "tag": "illustration",
+    "sign": {
+     "text": "THE LINK",
+     "at": "start",
+     "on": "sign"
+    },
+    "shows": "rows of tiny wires draw across the gap between the dies and beads of data start crossing both ways"
+   }
+  },
+  {
+   "id": "k_hard",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "That's the hard part. Inside one die, data moves freely. Crossing to another die is usually a slow, narrow road. This one had to be a highway.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "at6p6": {
+     "sec": 6.6
+    },
+    "inside": {
+     "word": "Inside"
+    },
+    "crossing": {
+     "word": "Crossing"
+    },
+    "road": {
+     "word": "road"
+    },
+    "highway": {
+     "word": "highway"
+    },
+    "hard": {
+     "word": "hard"
+    },
+    "data": {
+     "word": "data"
+    },
+    "another": {
+     "word": "another"
+    },
+    "slow": {
+     "word": "slow"
+    },
+    "had": {
+     "word": "had"
+    }
+   },
+   "params": {
+    "component": "Seam",
+    "place": "the seam, close, wires across the gap",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "wires"
+     },
+     {
+      "at": "inside",
+      "size": "medium",
+      "on": "seam"
+     },
+     {
+      "at": "highway",
+      "size": "close",
+      "on": "wires"
+     }
+    ],
+    "moments": [
+     {
+      "at": "at6p6",
+      "do": "accent",
+      "what": "the part in view catches a glint of light"
+     },
+     {
+      "at": "start",
+      "do": "wires",
+      "what": "the wires span the gap"
+     },
+     {
+      "at": "inside",
+      "do": "inside",
+      "what": "beads race around inside one die"
+     },
+     {
+      "at": "crossing",
+      "do": "narrow",
+      "what": "only a trickle of beads crosses the gap"
+     },
+     {
+      "at": "road",
+      "do": "dim",
+      "what": "the wires dim"
+     },
+     {
+      "at": "highway",
+      "do": "fast",
+      "what": "the wires blaze and a flood of beads crosses"
+     },
+     {
+      "at": "hard",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'hard' is said"
+     },
+     {
+      "at": "data",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'data' is said"
+     },
+     {
+      "at": "another",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'another' is said"
+     },
+     {
+      "at": "slow",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'slow' is said"
+     },
+     {
+      "at": "had",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'had' is said"
+     }
+    ],
+    "things": [
+     "die",
+     "wires",
+     "data beads"
+    ],
+    "tag": "illustration",
+    "shows": "beads race inside one die while only a trickle crosses the gap, then the wires blaze and a flood crosses"
+   }
+  },
+  {
+   "id": "k_speed",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "How much crosses? NVIDIA rates this link at {fact3} terabytes every second.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "crosses": {
+     "word": "crosses"
+    },
+    "rates": {
+     "word": "rates"
+    },
+    "link": {
+     "word": "link"
+    },
+    "terabytes": {
+     "word": "terabytes"
+    }
+   },
+   "params": {
+    "component": "Seam",
+    "place": "the seam, close",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "wires"
+     },
+     {
+      "at": "rates",
+      "size": "medium",
+      "on": "seam"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "flow",
+      "what": "beads stream across the seam"
+     },
+     {
+      "at": "crosses",
+      "do": "fast",
+      "what": "the stream speeds up into streaks"
+     },
+     {
+      "at": "rates",
+      "do": "fig",
+      "what": "the link speed writes on across a plate over the seam"
+     },
+     {
+      "at": "link",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'link' is said"
+     },
+     {
+      "at": "terabytes",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'terabytes' is said"
+     }
+    ],
+    "things": [
+     "seam",
+     "data streaks",
+     "figure plate"
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "rates",
+      "text": "terabytes per second",
+      "on": "plate",
+      "fig": "link"
+     }
+    ],
+    "fig": {
+     "link": "{fact3}"
+    },
+    "shows": "the data stream across the seam speeds into streaks and the link speed writes on a plate above it"
+   }
+  },
+  {
+   "id": "k_lane",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Is that a lot? The same GPU talks to every other GPU in the rack at {fact4} terabytes a second.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "lot": {
+     "word": "lot"
+    },
+    "talks": {
+     "word": "talks"
+    },
+    "every": {
+     "word": "every"
+    },
+    "same": {
+     "word": "same"
+    },
+    "rack": {
+     "word": "rack"
+    },
+    "terabytes": {
+     "word": "terabytes"
+    },
+    "second": {
+     "word": "second"
+    }
+   },
+   "params": {
+    "component": "Seam",
+    "place": "the whole GPU from above, its outward link lane on one edge",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "seam"
+     },
+     {
+      "at": "lot",
+      "size": "medium",
+      "on": "gpu",
+      "move": "cut"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "fast",
+      "what": "the seam streams"
+     },
+     {
+      "at": "lot",
+      "do": "wide",
+      "what": "the view widens to the whole GPU"
+     },
+     {
+      "at": "talks",
+      "do": "lane",
+      "what": "a thinner lane of beads flows out from the GPU's edge"
+     },
+     {
+      "at": "every",
+      "do": "figlane",
+      "what": "its speed writes on beside the lane"
+     },
+     {
+      "at": "same",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'same' is said"
+     },
+     {
+      "at": "rack",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'rack' is said"
+     },
+     {
+      "at": "terabytes",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'terabytes' is said"
+     },
+     {
+      "at": "second",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'second' is said"
+     }
+    ],
+    "things": [
+     "GPU",
+     "seam stream",
+     "outward lane"
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "every",
+      "text": "terabytes per second",
+      "on": "lane",
+      "fig": "lane"
+     }
+    ],
+    "fig": {
+     "lane": "{fact4}"
+    },
+    "shows": "from above, a fat stream crosses the seam while a thin lane of beads flows out of the GPU's edge"
+   }
+  },
+  {
+   "id": "k_pct",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So its whole connection to the rack carries only {link_pct} of what flows across this one seam.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "whole": {
+     "word": "whole"
+    },
+    "flows": {
+     "word": "flows"
+    },
+    "seam": {
+     "word": "seam"
+    },
+    "the": {
+     "word": "the"
+    },
+    "only": {
+     "word": "only"
+    },
+    "what": {
+     "word": "what"
+    },
+    "this": {
+     "word": "this"
+    }
+   },
+   "params": {
+    "component": "Seam",
+    "place": "the whole GPU from above, two pipes compared",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "gpu"
+     },
+     {
+      "at": "seam",
+      "size": "medium",
+      "on": "gpu",
+      "move": "orbit"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "lane",
+      "what": "the outward lane flows"
+     },
+     {
+      "at": "whole",
+      "do": "pipes",
+      "what": "two glowing pipes grow side by side, the seam's fat, the lane's thin"
+     },
+     {
+      "at": "flows",
+      "do": "figp",
+      "what": "the share writes on over the thin pipe"
+     },
+     {
+      "at": "the",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'the' is said"
+     },
+     {
+      "at": "only",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'only' is said"
+     },
+     {
+      "at": "what",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'what' is said"
+     },
+     {
+      "at": "this",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'this' is said"
+     }
+    ],
+    "things": [
+     "seam pipe",
+     "lane pipe",
+     "share plate"
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "flows",
+      "text": "of the seam",
+      "on": "pipe",
+      "fig": "pct"
+     }
+    ],
+    "fig": {
+     "pct": "{link_pct}"
+    },
+    "shows": "two pipes grow side by side, the seam's wide and the outward lane's thin, the share written over the thin one",
+    "ratio": "@link.pct"
+   }
+  },
+  {
+   "id": "k_why",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Why so much? So neither half ever waits for the other. Software sees one GPU, not two.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "neither": {
+     "word": "neither"
+    },
+    "waits": {
+     "word": "waits"
+    },
+    "software": {
+     "word": "Software"
+    },
+    "much": {
+     "word": "much"
+    },
+    "the": {
+     "word": "the"
+    },
+    "gpu": {
+     "word": "GPU"
+    }
+   },
+   "params": {
+    "component": "Seam",
+    "place": "the seam, close, the two dies lit as one",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "wires"
+     },
+     {
+      "at": "software",
+      "size": "medium",
+      "on": "seam"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "flow",
+      "what": "beads stream across the seam"
+     },
+     {
+      "at": "neither",
+      "do": "wait",
+      "what": "one die dims for an instant, its beads stalled"
+     },
+     {
+      "at": "waits",
+      "do": "go",
+      "what": "the stalled beads rush across and it relights"
+     },
+     {
+      "at": "software",
+      "do": "one",
+      "what": "one outline glows round both dies"
+     },
+     {
+      "at": "much",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'much' is said"
+     },
+     {
+      "at": "the",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'the' is said"
+     },
+     {
+      "at": "gpu",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'GPU' is said"
+     }
+    ],
+    "things": [
+     "seam",
+     "stalled data",
+     "one-GPU outline"
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "software",
+      "text": "one GPU",
+      "on": "one"
+     }
+    ],
+    "shows": "one die dims as its data stalls, the beads rush across the seam, and one outline glows round both"
+   }
+  },
+  {
+   "id": "tease3",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "So the halves act as one. But what is all that data actually doing in there?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "data": {
+     "word": "data"
+    },
+    "there": {
+     "word": "there"
+    },
+    "act": {
+     "word": "act"
+    },
+    "but": {
+     "word": "But"
+    },
+    "all": {
+     "word": "all"
+    },
+    "doing": {
+     "word": "doing"
+    }
+   },
+   "params": {
+    "component": "Seam",
+    "place": "the seam, the dies lit as one",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "seam"
+     },
+     {
+      "at": "there",
+      "size": "close",
+      "on": "die",
+      "move": "dive"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "one",
+      "what": "one outline glows round both dies"
+     },
+     {
+      "at": "data",
+      "do": "flow",
+      "what": "beads stream across"
+     },
+     {
+      "at": "there",
+      "do": "dive",
+      "what": "the camera dives toward one die's surface"
+     },
+     {
+      "at": "act",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'act' is said"
+     },
+     {
+      "at": "but",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'But' is said"
+     },
+     {
+      "at": "all",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'all' is said"
+     },
+     {
+      "at": "doing",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'doing' is said"
+     }
+    ],
+    "things": [
+     "dies",
+     "data beads"
+    ],
+    "tag": "illustration",
+    "shows": "beads stream across the seam and the camera dives toward one die's surface"
+   }
+  },
+  {
+   "id": "s_die",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Look down on one die. Its surface is a grid of repeated blocks, like city blocks, and each one is a small processor in its own right.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "grid": {
+     "word": "grid"
+    },
+    "city": {
+     "word": "city"
+    },
+    "processor": {
+     "word": "processor"
+    },
+    "one": {
+     "word": "one"
+    },
+    "surface": {
+     "word": "surface"
+    },
+    "repeated": {
+     "word": "repeated"
+    },
+    "each": {
+     "word": "each"
+    },
+    "small": {
+     "word": "small"
+    },
+    "own": {
+     "word": "own"
+    }
+   },
+   "params": {
+    "component": "Die",
+    "place": "one die from above, its surface a city of repeated blocks",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "die"
+     },
+     {
+      "at": "processor",
+      "size": "close",
+      "on": "block"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "die",
+      "what": "the die surface glints"
+     },
+     {
+      "at": "grid",
+      "do": "grid",
+      "what": "the blocks light row by row"
+     },
+     {
+      "at": "city",
+      "do": "city",
+      "what": "tiny lights flicker in every block like windows at night"
+     },
+     {
+      "at": "processor",
+      "do": "pick",
+      "what": "one block lifts slightly, lit amber"
+     },
+     {
+      "at": "one",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'one' is said"
+     },
+     {
+      "at": "surface",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'surface' is said"
+     },
+     {
+      "at": "repeated",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'repeated' is said"
+     },
+     {
+      "at": "each",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'each' is said"
+     },
+     {
+      "at": "small",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'small' is said"
+     },
+     {
+      "at": "own",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'own' is said"
+     }
+    ],
+    "things": [
+     "die",
+     "repeated blocks",
+     "one lit block"
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "processor",
+      "text": "processor block",
+      "on": "block"
+     }
+    ],
+    "sign": {
+     "text": "THE SWITCHES",
+     "at": "start",
+     "on": "sign"
+    },
+    "shows": "the die's grid of blocks lights row by row and one block lifts out, lit"
+   }
+  },
+  {
+   "id": "s_zoom",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Keep zooming, far past anything your eye could see, and you reach the transistors.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "eye": {
+     "word": "eye"
+    },
+    "transistors": {
+     "word": "transistors"
+    },
+    "past": {
+     "word": "past"
+    },
+    "see": {
+     "word": "see"
+    },
+    "reach": {
+     "word": "reach"
+    }
+   },
+   "params": {
+    "component": "Switch",
+    "place": "down among the transistors, a forest of tiny fins under a dark sky",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "array"
+     },
+     {
+      "at": "transistors",
+      "size": "medium",
+      "on": "fin"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "dive",
+      "what": "the camera sinks into a field of tiny structures"
+     },
+     {
+      "at": "eye",
+      "do": "field",
+      "what": "rows of transistors appear in every direction"
+     },
+     {
+      "at": "transistors",
+      "do": "one",
+      "what": "one transistor ahead lights"
+     },
+     {
+      "at": "past",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'past' is said"
+     },
+     {
+      "at": "see",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'see' is said"
+     },
+     {
+      "at": "reach",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'reach' is said"
+     }
+    ],
+    "things": [
+     "field of transistors",
+     "one transistor"
+    ],
+    "tag": "notToScale",
+    "labels": [
+     {
+      "at": "transistors",
+      "text": "transistor",
+      "on": "fin"
+     }
+    ],
+    "shows": "the view sinks into a field of transistor rows and one ahead lights up",
+    "studied": "sub-nanometer-zoom-through"
+   }
+  },
+  {
+   "id": "s_switch",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "A transistor is a switch with no moving parts. Put a small voltage on its gate, and current flows through the channel. Take it away, and the current stops.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "switch": {
+     "word": "switch"
+    },
+    "voltage": {
+     "word": "voltage"
+    },
+    "current": {
+     "word": "current"
+    },
+    "stops": {
+     "word": "stops"
+    },
+    "gate": {
+     "word": "gate"
+    },
+    "channel": {
+     "word": "channel"
+    },
+    "transistor": {
+     "word": "transistor"
+    },
+    "moving": {
+     "word": "moving"
+    },
+    "put": {
+     "word": "Put"
+    },
+    "through": {
+     "word": "through"
+    },
+    "away": {
+     "word": "away"
+    }
+   },
+   "params": {
+    "component": "Switch",
+    "place": "one transistor, close, among its neighbours",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "fin"
+     },
+     {
+      "at": "voltage",
+      "size": "close",
+      "on": "fin"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "one",
+      "what": "the transistor sits dark"
+     },
+     {
+      "at": "switch",
+      "do": "fin",
+      "what": "the gate and the channel under it highlight"
+     },
+     {
+      "at": "voltage",
+      "do": "gate",
+      "what": "the gate glows amber"
+     },
+     {
+      "at": "current",
+      "do": "flow",
+      "what": "dots of current stream through the channel"
+     },
+     {
+      "at": "stops",
+      "do": "off",
+      "what": "the gate goes dark and the dots stop"
+     },
+     {
+      "at": "transistor",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'transistor' is said"
+     },
+     {
+      "at": "moving",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'moving' is said"
+     },
+     {
+      "at": "put",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'Put' is said"
+     },
+     {
+      "at": "through",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'through' is said"
+     },
+     {
+      "at": "away",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'away' is said"
+     }
+    ],
+    "things": [
+     "transistor",
+     "gate",
+     "channel",
+     "current dots"
+    ],
+    "tag": "notToScale",
+    "labels": [
+     {
+      "at": "gate",
+      "text": "gate",
+      "on": "gate"
+     },
+     {
+      "at": "channel",
+      "text": "channel",
+      "on": "fin"
+     }
+    ],
+    "shows": "the gate glows and dots of current stream through the channel; the gate goes dark and the dots stop"
+   }
+  },
+  {
+   "id": "s_fin",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "In chips like this one, the channel is a thin fin of silicon standing on its edge, and the gate wraps over three sides of it to grip it tightly.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "fin": {
+     "word": "fin"
+    },
+    "gate": {
+     "word": "gate"
+    },
+    "tightly": {
+     "word": "tightly"
+    },
+    "wraps": {
+     "word": "wraps"
+    },
+    "like": {
+     "word": "like"
+    },
+    "the": {
+     "word": "the"
+    },
+    "thin": {
+     "word": "thin"
+    },
+    "standing": {
+     "word": "standing"
+    },
+    "edge": {
+     "word": "edge"
+    },
+    "sides": {
+     "word": "sides"
+    },
+    "grip": {
+     "word": "grip"
+    }
+   },
+   "params": {
+    "component": "Switch",
+    "place": "the transistor turned side-on, the fin standing up",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "side"
+     },
+     {
+      "at": "wraps",
+      "size": "medium",
+      "on": "fin"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "turn",
+      "what": "the transistor turns side-on"
+     },
+     {
+      "at": "fin",
+      "do": "finup",
+      "what": "the silicon fin lights, standing up"
+     },
+     {
+      "at": "gate",
+      "do": "wrap",
+      "what": "the gate wraps down over the fin's top and both sides"
+     },
+     {
+      "at": "tightly",
+      "do": "flow",
+      "what": "current flows through the gripped fin"
+     },
+     {
+      "at": "like",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'like' is said"
+     },
+     {
+      "at": "the",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'the' is said"
+     },
+     {
+      "at": "thin",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'thin' is said"
+     },
+     {
+      "at": "standing",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'standing' is said"
+     },
+     {
+      "at": "edge",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'edge' is said"
+     },
+     {
+      "at": "sides",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'sides' is said"
+     },
+     {
+      "at": "grip",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'grip' is said"
+     }
+    ],
+    "things": [
+     "silicon fin",
+     "wrapping gate",
+     "current dots"
+    ],
+    "tag": "notToScale",
+    "labels": [
+     {
+      "at": "fin",
+      "text": "fin",
+      "on": "fin2"
+     }
+    ],
+    "shows": "seen side-on, the gate wraps over a standing silicon fin and current flows through it"
+   }
+  },
+  {
+   "id": "s_onoff",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Flick enough of these on and off in the right patterns, and they can add, compare and store numbers. Underneath, that's all a computer is.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "flick": {
+     "word": "Flick"
+    },
+    "add": {
+     "word": "add"
+    },
+    "compare": {
+     "word": "compare"
+    },
+    "store": {
+     "word": "store"
+    },
+    "computer": {
+     "word": "computer"
+    },
+    "these": {
+     "word": "these"
+    },
+    "off": {
+     "word": "off"
+    },
+    "the": {
+     "word": "the"
+    },
+    "they": {
+     "word": "they"
+    },
+    "thats": {
+     "word": "that's"
+    }
+   },
+   "params": {
+    "component": "Switch",
+    "place": "the field of transistors, patterns flickering across it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "array"
+     },
+     {
+      "at": "computer",
+      "size": "wide",
+      "on": "array"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "field",
+      "what": "the transistor rows sit dark"
+     },
+     {
+      "at": "flick",
+      "do": "flicker",
+      "what": "patterns of transistors flick on and off"
+     },
+     {
+      "at": "add",
+      "do": "patadd",
+      "what": "a patch of transistors flips in a pattern that sweeps across it"
+     },
+     {
+      "at": "compare",
+      "do": "patcmp",
+      "what": "a second patch lights in another"
+     },
+     {
+      "at": "store",
+      "do": "patstore",
+      "what": "a third patch holds its lights steady"
+     },
+     {
+      "at": "computer",
+      "do": "all",
+      "what": "the whole field flickers in patterns"
+     },
+     {
+      "at": "these",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'these' is said"
+     },
+     {
+      "at": "off",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'off' is said"
+     },
+     {
+      "at": "the",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'the' is said"
+     },
+     {
+      "at": "they",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'they' is said"
+     },
+     {
+      "at": "thats",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'that's' is said"
+     }
+    ],
+    "things": [
+     "field of transistors",
+     "flickering patterns"
+    ],
+    "tag": "notToScale",
+    "shows": "patches of transistors flick on and off in patterns that sweep across the field"
+   }
+  },
+  {
+   "id": "s_q",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So what do {fact1} switches do with your question? Mostly one thing: they multiply and add.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "at4p7": {
+     "sec": 4.7
+    },
+    "what": {
+     "word": "what"
+    },
+    "switches": {
+     "word": "switches"
+    },
+    "question": {
+     "word": "question"
+    },
+    "thing": {
+     "word": "thing"
+    },
+    "multiply": {
+     "word": "multiply"
+    },
+    "with": {
+     "word": "with"
+    }
+   },
+   "params": {
+    "component": "Switch",
+    "place": "the field of transistors, a calculator block rising out of it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "array"
+     },
+     {
+      "at": "thing",
+      "size": "medium",
+      "on": "calc"
+     }
+    ],
+    "moments": [
+     {
+      "at": "at4p7",
+      "do": "accent",
+      "what": "the part in view catches a glint of light"
+     },
+     {
+      "at": "start",
+      "do": "field",
+      "what": "the transistor rows flicker on and off"
+     },
+     {
+      "at": "what",
+      "do": "ripple",
+      "what": "a ripple of light runs across the whole field"
+     },
+     {
+      "at": "switches",
+      "do": "gang",
+      "what": "a group of transistors lights together"
+     },
+     {
+      "at": "question",
+      "do": "flicker",
+      "what": "the transistors around it flicker on and off"
+     },
+     {
+      "at": "thing",
+      "do": "calc",
+      "what": "they fold into one small calculator block"
+     },
+     {
+      "at": "multiply",
+      "do": "signs",
+      "what": "a multiply and a plus symbol light on its face"
+     },
+     {
+      "at": "with",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'with' is said"
+     }
+    ],
+    "things": [
+     "transistor field",
+     "calculator block",
+     "multiply and add symbols"
+    ],
+    "tag": "illustration",
+    "shows": "a group of transistors lights together and folds into one small calculator block marked multiply and add"
+   }
+  },
+  {
+   "id": "s_mac",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Your words arrive as long lists of numbers. Each tiny calculator takes two numbers in, multiplies them, and adds the result to a running total. Then it does the same with the next pair.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "lists": {
+     "word": "lists"
+    },
+    "two": {
+     "word": "two"
+    },
+    "multiplies": {
+     "word": "multiplies"
+    },
+    "adds": {
+     "word": "adds"
+    },
+    "total": {
+     "word": "total"
+    },
+    "pair": {
+     "word": "pair"
+    },
+    "arrive": {
+     "word": "arrive"
+    },
+    "numbers": {
+     "word": "numbers"
+    },
+    "calculator": {
+     "word": "calculator"
+    },
+    "result": {
+     "word": "result"
+    },
+    "does": {
+     "word": "does"
+    },
+    "with": {
+     "word": "with"
+    }
+   },
+   "params": {
+    "component": "Switch",
+    "place": "the calculator block, close, two number tiles entering it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "calc"
+     },
+     {
+      "at": "two",
+      "size": "close",
+      "on": "calc"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "calc",
+      "what": "the calculator block sits lit"
+     },
+     {
+      "at": "lists",
+      "do": "list",
+      "what": "a long row of number tiles slides in from the left"
+     },
+     {
+      "at": "two",
+      "do": "in",
+      "what": "two tiles slide into the calculator"
+     },
+     {
+      "at": "multiplies",
+      "do": "mul",
+      "what": "the multiply side presses and flashes"
+     },
+     {
+      "at": "adds",
+      "do": "add",
+      "what": "a product tile drops onto the running-total bar, which grows"
+     },
+     {
+      "at": "total",
+      "do": "grow",
+      "what": "the running-total bar rises a step"
+     },
+     {
+      "at": "pair",
+      "do": "again",
+      "what": "the next two tiles slide toward the calculator"
+     },
+     {
+      "at": "arrive",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'arrive' is said"
+     },
+     {
+      "at": "numbers",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'numbers' is said"
+     },
+     {
+      "at": "calculator",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'calculator' is said"
+     },
+     {
+      "at": "result",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'result' is said"
+     },
+     {
+      "at": "does",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'does' is said"
+     },
+     {
+      "at": "with",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'with' is said"
+     }
+    ],
+    "things": [
+     "number tiles",
+     "calculator block",
+     "running-total bar"
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "total",
+      "text": "running total",
+      "on": "total"
+     }
+    ],
+    "shows": "two number tiles slide into the calculator, it presses on 'multiplies' and a product tile drops onto a running-total bar that grows"
+   }
+  },
+  {
+   "id": "s_tensor",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "NVIDIA packs these into units called Tensor Cores, which multiply whole grids of numbers at once, not just one pair.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "tensor": {
+     "word": "Tensor"
+    },
+    "grids": {
+     "word": "grids"
+    },
+    "pair": {
+     "word": "pair"
+    },
+    "into": {
+     "word": "into"
+    },
+    "which": {
+     "word": "which"
+    },
+    "once": {
+     "word": "once"
+    },
+    "not": {
+     "word": "not"
+    }
+   },
+   "params": {
+    "component": "Die",
+    "place": "a block on the die opened up, a grid of calculators inside",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "block"
+     },
+     {
+      "at": "grids",
+      "size": "close",
+      "on": "grid"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "pick",
+      "what": "one block is lit"
+     },
+     {
+      "at": "tensor",
+      "do": "open",
+      "what": "the block opens on a square grid of calculators"
+     },
+     {
+      "at": "grids",
+      "do": "wave",
+      "what": "a wave of multiplications sweeps across the whole grid"
+     },
+     {
+      "at": "pair",
+      "do": "single",
+      "what": "one cell flashes alone, then the whole grid again"
+     },
+     {
+      "at": "into",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'into' is said"
+     },
+     {
+      "at": "which",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'which' is said"
+     },
+     {
+      "at": "once",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'once' is said"
+     },
+     {
+      "at": "not",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'not' is said"
+     }
+    ],
+    "things": [
+     "processor block",
+     "grid of calculators",
+     "wave of light"
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "tensor",
+      "text": "Tensor Core",
+      "on": "grid"
+     }
+    ],
+    "shows": "a processor block opens on a grid of calculators and a wave of multiplications sweeps across the whole grid at once"
+   }
+  },
+  {
+   "id": "s_mem",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And the other numbers? The model's learned values stream in from those memory stacks, for every word of the answer.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "other": {
+     "word": "other"
+    },
+    "stream": {
+     "word": "stream"
+    },
+    "every": {
+     "word": "every"
+    },
+    "word": {
+     "word": "word"
+    },
+    "models": {
+     "word": "model's"
+    },
+    "from": {
+     "word": "from"
+    },
+    "stacks": {
+     "word": "stacks"
+    },
+    "answer": {
+     "word": "answer"
+    }
+   },
+   "params": {
+    "component": "Die",
+    "place": "the die from above with its memory stacks along the edges",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "die"
+     },
+     {
+      "at": "other",
+      "size": "medium",
+      "on": "edge"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "die",
+      "what": "the die sits lit"
+     },
+     {
+      "at": "other",
+      "do": "wide",
+      "what": "the view widens to show the memory stacks along the edges"
+     },
+     {
+      "at": "stream",
+      "do": "stream",
+      "what": "streams of beads pour from the stacks into the die"
+     },
+     {
+      "at": "every",
+      "do": "wave",
+      "what": "a wave sweeps the blocks each time a stream lands"
+     },
+     {
+      "at": "word",
+      "do": "tick",
+      "what": "a word tile pops out of the die's edge"
+     },
+     {
+      "at": "models",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'model's' is said"
+     },
+     {
+      "at": "from",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'from' is said"
+     },
+     {
+      "at": "stacks",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'stacks' is said"
+     },
+     {
+      "at": "answer",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'answer' is said"
+     }
+    ],
+    "things": [
+     "die",
+     "memory stacks",
+     "bead streams",
+     "word tile"
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "stream",
+      "text": "memory",
+      "on": "mem"
+     }
+    ],
+    "shows": "streams of beads pour from the memory stacks into the die, the blocks flash, and a word tile pops out"
+   }
+  },
+  {
+   "id": "s_fast",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "One word of the reply can take an enormous number of these multiply-and-adds. So the chip runs them side by side, by the thousand, every tick of its clock.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "at9p2": {
+     "sec": 9.2
+    },
+    "word": {
+     "word": "word"
+    },
+    "side": {
+     "word": "side"
+    },
+    "clock": {
+     "word": "clock"
+    },
+    "reply": {
+     "word": "reply"
+    },
+    "enormous": {
+     "word": "enormous"
+    },
+    "number": {
+     "word": "number"
+    },
+    "multiplyandadds": {
+     "word": "multiply-and-adds"
+    },
+    "chip": {
+     "word": "chip"
+    },
+    "thousand": {
+     "word": "thousand"
+    },
+    "every": {
+     "word": "every"
+    },
+    "its": {
+     "word": "its"
+    }
+   },
+   "params": {
+    "component": "Die",
+    "place": "the die from above, waves sweeping it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "die"
+     },
+     {
+      "at": "side",
+      "size": "wide",
+      "on": "die"
+     }
+    ],
+    "moments": [
+     {
+      "at": "at9p2",
+      "do": "accent",
+      "what": "the part in view catches a glint of light"
+     },
+     {
+      "at": "start",
+      "do": "wave",
+      "what": "waves sweep the blocks"
+     },
+     {
+      "at": "word",
+      "do": "tick",
+      "what": "a word tile pops out"
+     },
+     {
+      "at": "side",
+      "do": "all",
+      "what": "every block lights at once"
+     },
+     {
+      "at": "clock",
+      "do": "clock",
+      "what": "the whole die pulses in time, over and over"
+     },
+     {
+      "at": "reply",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'reply' is said"
+     },
+     {
+      "at": "enormous",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'enormous' is said"
+     },
+     {
+      "at": "number",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'number' is said"
+     },
+     {
+      "at": "multiplyandadds",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'multiply-and-adds' is said"
+     },
+     {
+      "at": "chip",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'chip' is said"
+     },
+     {
+      "at": "thousand",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'thousand' is said"
+     },
+     {
+      "at": "every",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'every' is said"
+     },
+     {
+      "at": "its",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'its' is said"
+     }
+    ],
+    "things": [
+     "die",
+     "processor blocks",
+     "word tiles"
+    ],
+    "tag": "illustration",
+    "shows": "waves sweep across every block of the die at once while word tiles slide out of its edge"
+   }
+  },
+  {
+   "id": "recap",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "So far: two dies as big as light can print them, joined by a seam that moves {fact3} terabytes a second, and filled with tiny calculators. That's one GPU.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "light": {
+     "word": "light"
+    },
+    "seam": {
+     "word": "seam"
+    },
+    "calculators": {
+     "word": "calculators"
+    },
+    "one": {
+     "word": "one"
+    },
+    "gpu": {
+     "word": "GPU"
+    },
+    "two": {
+     "word": "two"
+    },
+    "big": {
+     "word": "big"
+    },
+    "print": {
+     "word": "print"
+    },
+    "joined": {
+     "word": "joined"
+    },
+    "terabytes": {
+     "word": "terabytes"
+    },
+    "second": {
+     "word": "second"
+    },
+    "filled": {
+     "word": "filled"
+    }
+   },
+   "params": {
+    "component": "Package",
+    "place": "the whole package back on the bench",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "seam",
+      "size": "close",
+      "on": "seam"
+     },
+     {
+      "at": "gpu",
+      "size": "medium",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "turn",
+      "what": "the package turns on the bench"
+     },
+     {
+      "at": "light",
+      "do": "dies",
+      "what": "the two dies light"
+     },
+     {
+      "at": "seam",
+      "do": "seam",
+      "what": "the seam glows"
+     },
+     {
+      "at": "calculators",
+      "do": "blocks",
+      "what": "the blocks on both dies glint"
+     },
+     {
+      "at": "one",
+      "do": "mask",
+      "what": "a thin outline starts to close round both dies"
+     },
+     {
+      "at": "gpu",
+      "do": "one",
+      "what": "one outline glows round the whole package"
+     },
+     {
+      "at": "two",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'two' is said"
+     },
+     {
+      "at": "big",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'big' is said"
+     },
+     {
+      "at": "print",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'print' is said"
+     },
+     {
+      "at": "joined",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'joined' is said"
+     },
+     {
+      "at": "terabytes",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'terabytes' is said"
+     },
+     {
+      "at": "second",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'second' is said"
+     },
+     {
+      "at": "filled",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'filled' is said"
+     }
+    ],
+    "things": [
+     "package",
+     "two dies",
+     "seam",
+     "one-GPU outline"
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "seam",
+      "text": "terabytes per second",
+      "on": "plate",
+      "fig": "link"
+     }
+    ],
+    "fig": {
+     "link": "{fact3}"
+    },
+    "shows": "the dies, then the seam, then the blocks light, and one outline closes round the whole package"
+   }
+  },
+  {
+   "id": "tease4",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "But NVIDIA doesn't build this chip to work alone. Where does it plug in?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "alone": {
+     "word": "alone"
+    },
+    "plug": {
+     "word": "plug"
+    },
+    "build": {
+     "word": "build"
+    },
+    "chip": {
+     "word": "chip"
+    },
+    "does": {
+     "word": "does"
+    }
+   },
+   "params": {
+    "component": "Package",
+    "place": "the package on the bench, the rack's silhouette behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "alone",
+      "size": "wide",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "one",
+      "what": "the package glows as one"
+     },
+     {
+      "at": "alone",
+      "do": "shadow",
+      "what": "the tall rack silhouette lights up behind it"
+     },
+     {
+      "at": "plug",
+      "do": "lane",
+      "what": "a lane of light runs from the package back toward the rack"
+     },
+     {
+      "at": "build",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'build' is said"
+     },
+     {
+      "at": "chip",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'chip' is said"
+     },
+     {
+      "at": "does",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'does' is said"
+     }
+    ],
+    "things": [
+     "package",
+     "rack silhouette",
+     "lane of light"
+    ],
+    "tag": "illustration",
+    "shows": "a tall rack silhouette lights behind the chip and a lane of light runs from it back to the rack"
+   }
+  },
+  {
+   "id": "n_lane",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Back in the rack, every GPU has its own fast lane out, called NVLink, carrying {fact4} terabytes a second.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "carrying": {
+     "word": "carrying"
+    },
+    "at5p5": {
+     "sec": 5.5
+    },
+    "gpu": {
+     "word": "GPU"
+    },
+    "lane": {
+     "word": "lane"
+    },
+    "nvlink": {
+     "word": "NVLink"
+    },
+    "the": {
+     "word": "the"
+    },
+    "its": {
+     "word": "its"
+    },
+    "terabytes": {
+     "word": "terabytes"
+    },
+    "second": {
+     "word": "second"
+    }
+   },
+   "params": {
+    "component": "Rack",
+    "place": "the rack again, its front glowing, lanes of light running inside",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "front"
+     },
+     {
+      "at": "lane",
+      "size": "close",
+      "on": "tray"
+     }
+    ],
+    "moments": [
+     {
+      "at": "carrying",
+      "do": "mesh",
+      "what": "beads start racing along the lanes"
+     },
+     {
+      "at": "at5p5",
+      "do": "accent",
+      "what": "the part in view catches a glint of light"
+     },
+     {
+      "at": "start",
+      "do": "front",
+      "what": "the rack stands lit"
+     },
+     {
+      "at": "gpu",
+      "do": "gpus",
+      "what": "every GPU in the trays glows"
+     },
+     {
+      "at": "lane",
+      "do": "lanes",
+      "what": "a lane of light runs out from each GPU"
+     },
+     {
+      "at": "nvlink",
+      "do": "figl",
+      "what": "the lane speed writes on a plate on the rack"
+     },
+     {
+      "at": "the",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'the' is said"
+     },
+     {
+      "at": "its",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'its' is said"
+     },
+     {
+      "at": "terabytes",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'terabytes' is said"
+     },
+     {
+      "at": "second",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'second' is said"
+     }
+    ],
+    "things": [
+     "rack",
+     "GPUs",
+     "NVLink lanes",
+     "figure plate"
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "nvlink",
+      "text": "terabytes per second",
+      "on": "plate",
+      "fig": "lane"
+     }
+    ],
+    "fig": {
+     "lane": "{fact4}"
+    },
+    "sign": {
+     "text": "NVLINK",
+     "at": "start",
+     "on": "sign"
+    },
+    "shows": "every GPU in the rack lights and a lane of light runs out of each one"
+   }
+  },
+  {
+   "id": "n_switch",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Where do those lanes go? Not from GPU to GPU. They run into switch chips in the middle of the rack, and the switches connect every GPU to every other.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "at11p2": {
+     "sec": 11.2
+    },
+    "lanes": {
+     "word": "lanes"
+    },
+    "switch": {
+     "word": "switch"
+    },
+    "connect": {
+     "word": "connect"
+    },
+    "not": {
+     "word": "Not"
+    },
+    "gpu": {
+     "word": "GPU"
+    },
+    "run": {
+     "word": "run"
+    },
+    "the": {
+     "word": "the"
+    },
+    "rack": {
+     "word": "rack"
+    },
+    "and": {
+     "word": "and"
+    },
+    "other": {
+     "word": "other"
+    }
+   },
+   "params": {
+    "component": "Rack",
+    "place": "the rack, close on its middle, switch trays glowing",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "front"
+     },
+     {
+      "at": "switch",
+      "size": "close",
+      "on": "mid"
+     }
+    ],
+    "moments": [
+     {
+      "at": "at11p2",
+      "do": "accent",
+      "what": "the part in view catches a glint of light"
+     },
+     {
+      "at": "start",
+      "do": "lanes",
+      "what": "lanes of light glow"
+     },
+     {
+      "at": "lanes",
+      "do": "route",
+      "what": "the lanes bend toward the middle of the rack"
+     },
+     {
+      "at": "switch",
+      "do": "switch",
+      "what": "the switch trays in the middle light"
+     },
+     {
+      "at": "connect",
+      "do": "mesh",
+      "what": "beads leave one GPU, pass through a switch and arrive at another"
+     },
+     {
+      "at": "not",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'Not' is said"
+     },
+     {
+      "at": "gpu",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'GPU' is said"
+     },
+     {
+      "at": "run",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'run' is said"
+     },
+     {
+      "at": "the",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'the' is said"
+     },
+     {
+      "at": "rack",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'rack' is said"
+     },
+     {
+      "at": "and",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'and' is said"
+     },
+     {
+      "at": "other",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'other' is said"
+     }
+    ],
+    "things": [
+     "NVLink lanes",
+     "switch trays",
+     "GPUs",
+     "data beads"
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "switch",
+      "text": "NVLink switches",
+      "on": "mid"
+     }
+    ],
+    "shows": "lanes from every GPU bend into the switch trays in the middle and beads go from one GPU through a switch to another"
+   }
+  },
+  {
+   "id": "n_why",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Why not wire them straight to each other? Linking every GPU directly to every other would take a tangle of cables. Through the switches, any GPU reaches any other in a single hop.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "at10p9": {
+     "sec": 10.9
+    },
+    "at9p0": {
+     "sec": 9.0
+    },
+    "straight": {
+     "word": "straight"
+    },
+    "tangle": {
+     "word": "tangle"
+    },
+    "switches": {
+     "word": "switches"
+    },
+    "hop": {
+     "word": "hop"
+    },
+    "wire": {
+     "word": "wire"
+    },
+    "other": {
+     "word": "other"
+    },
+    "gpu": {
+     "word": "GPU"
+    },
+    "directly": {
+     "word": "directly"
+    },
+    "would": {
+     "word": "would"
+    },
+    "cables": {
+     "word": "cables"
+    },
+    "reaches": {
+     "word": "reaches"
+    },
+    "single": {
+     "word": "single"
+    }
+   },
+   "params": {
+    "component": "Rack",
+    "place": "the rack, close on its middle, a tangle of direct cables shown then cleared",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "front"
+     },
+     {
+      "at": "switches",
+      "size": "close",
+      "on": "mid"
+     }
+    ],
+    "moments": [
+     {
+      "at": "at10p9",
+      "do": "accent",
+      "what": "the part in view catches a glint of light"
+     },
+     {
+      "at": "at9p0",
+      "do": "accent",
+      "what": "the part in view catches a glint of light"
+     },
+     {
+      "at": "start",
+      "do": "switch",
+      "what": "the switch trays glow"
+     },
+     {
+      "at": "straight",
+      "do": "tangle",
+      "what": "a tangle of direct lines draws between the trays"
+     },
+     {
+      "at": "tangle",
+      "do": "red",
+      "what": "the tangle flickers red"
+     },
+     {
+      "at": "switches",
+      "do": "clear",
+      "what": "the tangle clears and lanes run neatly into the switches"
+     },
+     {
+      "at": "hop",
+      "do": "hop",
+      "what": "a bead goes from a GPU to a switch and on to another GPU"
+     },
+     {
+      "at": "wire",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'wire' is said"
+     },
+     {
+      "at": "other",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'other' is said"
+     },
+     {
+      "at": "gpu",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'GPU' is said"
+     },
+     {
+      "at": "directly",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'directly' is said"
+     },
+     {
+      "at": "would",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'would' is said"
+     },
+     {
+      "at": "cables",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'cables' is said"
+     },
+     {
+      "at": "reaches",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'reaches' is said"
+     },
+     {
+      "at": "single",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'single' is said"
+     }
+    ],
+    "things": [
+     "direct cable tangle",
+     "switch trays",
+     "lanes",
+     "data bead"
+    ],
+    "tag": "illustration",
+    "shows": "a red tangle of direct lines between trays clears into neat lanes through the switches, and a bead hops through one switch"
+   }
+  },
+  {
+   "id": "n_back",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Round the back, bundles of cables run up and down the rack, tying every tray to those switches.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "cables": {
+     "word": "cables"
+    },
+    "tray": {
+     "word": "tray"
+    },
+    "switches": {
+     "word": "switches"
+    },
+    "back": {
+     "word": "back"
+    },
+    "and": {
+     "word": "and"
+    },
+    "rack": {
+     "word": "rack"
+    }
+   },
+   "params": {
+    "component": "Rack",
+    "place": "behind the rack: a spine of cables running down its back",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "back"
+     },
+     {
+      "at": "cables",
+      "size": "close",
+      "on": "back"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "spine",
+      "what": "the back of the rack shows a spine of cable bundles"
+     },
+     {
+      "at": "cables",
+      "do": "cables",
+      "what": "the cable bundles light from top to bottom"
+     },
+     {
+      "at": "tray",
+      "do": "trays",
+      "what": "the trays' back ends light where the cables plug in"
+     },
+     {
+      "at": "switches",
+      "do": "switch",
+      "what": "the switch trays light in the middle"
+     },
+     {
+      "at": "back",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'back' is said"
+     },
+     {
+      "at": "and",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'and' is said"
+     },
+     {
+      "at": "rack",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'rack' is said"
+     }
+    ],
+    "things": [
+     "cable spine",
+     "tray backs",
+     "switch trays"
+    ],
+    "tag": "illustration",
+    "shows": "seen from behind, bundles of cables light from top to bottom, plugging every tray into the switches"
+   }
+  },
+  {
+   "id": "n_turn",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "cut",
+   "say": "Now the twist. With all {fact7} GPUs wired like this, NVIDIA says the whole rack acts as a single, massive GPU.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "twist": {
+     "word": "twist"
+    },
+    "wired": {
+     "word": "wired"
+    },
+    "whole": {
+     "word": "whole"
+    },
+    "massive": {
+     "word": "massive"
+    },
+    "all": {
+     "word": "all"
+    },
+    "nvidia": {
+     "word": "NVIDIA"
+    },
+    "acts": {
+     "word": "acts"
+    }
+   },
+   "params": {
+    "component": "Rack",
+    "place": "the rack from the front, its outline glowing as one block",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "front"
+     },
+     {
+      "at": "whole",
+      "size": "wide",
+      "on": "front"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "mesh",
+      "what": "beads cross the rack"
+     },
+     {
+      "at": "twist",
+      "do": "dim",
+      "what": "the room lights dim"
+     },
+     {
+      "at": "wired",
+      "do": "gpus",
+      "what": "all the GPUs light at once"
+     },
+     {
+      "at": "whole",
+      "do": "whole",
+      "what": "one glowing outline closes round the entire rack"
+     },
+     {
+      "at": "massive",
+      "do": "giant",
+      "what": "it glows as one giant chip"
+     },
+     {
+      "at": "all",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'all' is said"
+     },
+     {
+      "at": "nvidia",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'NVIDIA' is said"
+     },
+     {
+      "at": "acts",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'acts' is said"
+     }
+    ],
+    "things": [
+     "rack",
+     "one-GPU outline",
+     "all GPUs lit"
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "wired",
+      "text": "GPUs",
+      "on": "top",
+      "fig": "gpus"
+     },
+     {
+      "at": "massive",
+      "text": "one GPU",
+      "on": "side"
+     }
+    ],
+    "fig": {
+     "gpus": "{fact7}"
+    },
+    "shows": "all the GPUs in the rack light together and one glowing outline closes round the whole rack"
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "twist"
+    }
+   ]
+  },
+  {
+   "id": "n_total",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Add up all that traffic, and the rack moves {fact5} terabytes a second between its GPUs.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "traffic": {
+     "word": "traffic"
+    },
+    "rack": {
+     "word": "rack"
+    },
+    "second": {
+     "word": "second"
+    },
+    "all": {
+     "word": "all"
+    },
+    "moves": {
+     "word": "moves"
+    },
+    "terabytes": {
+     "word": "terabytes"
+    },
+    "its": {
+     "word": "its"
+    }
+   },
+   "params": {
+    "component": "Rack",
+    "place": "the rack glowing as one, a plate at its foot",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "front"
+     },
+     {
+      "at": "rack",
+      "size": "medium",
+      "on": "foot"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "giant",
+      "what": "the rack glows as one"
+     },
+     {
+      "at": "traffic",
+      "do": "mesh",
+      "what": "beads stream in every direction"
+     },
+     {
+      "at": "rack",
+      "do": "figt",
+      "what": "the total writes on a plate at the rack's foot"
+     },
+     {
+      "at": "second",
+      "do": "pass",
+      "what": "more beads stream between the trays through the switches"
+     },
+     {
+      "at": "all",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'all' is said"
+     },
+     {
+      "at": "moves",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'moves' is said"
+     },
+     {
+      "at": "terabytes",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'terabytes' is said"
+     },
+     {
+      "at": "its",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'its' is said"
+     }
+    ],
+    "things": [
+     "rack",
+     "data beads",
+     "figure plate"
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "rack",
+      "text": "terabytes per second",
+      "on": "foot",
+      "fig": "total"
+     }
+    ],
+    "fig": {
+     "total": "{fact5}"
+    },
+    "shows": "beads stream every way through the rack and the total writes on a plate at its foot"
+   }
+  },
+  {
+   "id": "n_split",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So who answers your question? Often not one chip. A large model can be split across many GPUs, each doing its share and passing results through the switches.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "at8p0": {
+     "sec": 8.0
+    },
+    "question": {
+     "word": "question"
+    },
+    "split": {
+     "word": "split"
+    },
+    "share": {
+     "word": "share"
+    },
+    "passing": {
+     "word": "passing"
+    },
+    "answers": {
+     "word": "answers"
+    },
+    "not": {
+     "word": "not"
+    },
+    "large": {
+     "word": "large"
+    },
+    "can": {
+     "word": "can"
+    },
+    "many": {
+     "word": "many"
+    },
+    "doing": {
+     "word": "doing"
+    },
+    "through": {
+     "word": "through"
+    }
+   },
+   "params": {
+    "component": "Rack",
+    "place": "the rack, tiles of work flowing into its trays",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "front"
+     },
+     {
+      "at": "split",
+      "size": "close",
+      "on": "tray"
+     },
+     {
+      "at": "passing",
+      "size": "medium",
+      "on": "mid"
+     }
+    ],
+    "moments": [
+     {
+      "at": "at8p0",
+      "do": "accent",
+      "what": "the part in view catches a glint of light"
+     },
+     {
+      "at": "start",
+      "do": "mesh",
+      "what": "beads cross the rack"
+     },
+     {
+      "at": "question",
+      "do": "dot",
+      "what": "the question dot drops into the rack"
+     },
+     {
+      "at": "split",
+      "do": "split",
+      "what": "the work breaks into tiles that fly into different trays"
+     },
+     {
+      "at": "share",
+      "do": "gpus",
+      "what": "each GPU lights as its tile lands"
+     },
+     {
+      "at": "passing",
+      "do": "pass",
+      "what": "results pass between trays through the switches"
+     },
+     {
+      "at": "answers",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'answers' is said"
+     },
+     {
+      "at": "not",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'not' is said"
+     },
+     {
+      "at": "large",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'large' is said"
+     },
+     {
+      "at": "can",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'can' is said"
+     },
+     {
+      "at": "many",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'many' is said"
+     },
+     {
+      "at": "doing",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'doing' is said"
+     },
+     {
+      "at": "through",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'through' is said"
+     }
+    ],
+    "things": [
+     "question dot",
+     "work tiles",
+     "GPUs",
+     "switches"
+    ],
+    "tag": "illustration",
+    "shows": "the question breaks into tiles of work that fly into different trays, then results pass between trays through the switches"
+   }
+  },
+  {
+   "id": "n_two",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Two dies pretending to be one GPU, inside a rack of GPUs pretending to be one more.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "at6p3": {
+     "sec": 6.3
+    },
+    "dies": {
+     "word": "dies"
+    },
+    "gpu": {
+     "word": "GPU"
+    },
+    "rack": {
+     "word": "rack"
+    },
+    "more": {
+     "word": "more"
+    },
+    "pretending": {
+     "word": "pretending"
+    },
+    "gpus": {
+     "word": "GPUs"
+    }
+   },
+   "params": {
+    "component": "Racks",
+    "place": "the hall, the glowing rack among its neighbours, a single chip's twin dies shown over it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "one"
+     },
+     {
+      "at": "rack",
+      "size": "medium",
+      "on": "row"
+     }
+    ],
+    "moments": [
+     {
+      "at": "at6p3",
+      "do": "accent",
+      "what": "the part in view catches a glint of light"
+     },
+     {
+      "at": "start",
+      "do": "one",
+      "what": "the rack glows as one in its row"
+     },
+     {
+      "at": "dies",
+      "do": "inset",
+      "what": "a lit package with its two dies floats over the rack"
+     },
+     {
+      "at": "gpu",
+      "do": "seam",
+      "what": "the package's two dies close into one"
+     },
+     {
+      "at": "rack",
+      "do": "whole",
+      "what": "the outline round the rack pulses"
+     },
+     {
+      "at": "more",
+      "do": "flash",
+      "what": "the outline round the rack flashes bright"
+     },
+     {
+      "at": "pretending",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'pretending' is said"
+     },
+     {
+      "at": "gpus",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'GPUs' is said"
+     }
+    ],
+    "things": [
+     "rack",
+     "package with two dies",
+     "outline"
+    ],
+    "tag": "illustration",
+    "shows": "beside the glowing rack a package's two dies close into one, then the outline round the whole rack pulses"
+   }
+  },
+  {
+   "id": "tease5",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "And even that isn't the limit. How far can it stretch?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "limit": {
+     "word": "limit"
+    },
+    "stretch": {
+     "word": "stretch"
+    },
+    "that": {
+     "word": "that"
+    },
+    "far": {
+     "word": "far"
+    }
+   },
+   "params": {
+    "component": "Racks",
+    "place": "the data-centre hall, the rack among its neighbours",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "row"
+     },
+     {
+      "at": "stretch",
+      "size": "wide",
+      "on": "hall"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "one",
+      "what": "the rack glows as one in its row"
+     },
+     {
+      "at": "limit",
+      "do": "next",
+      "what": "the neighbouring racks light up"
+     },
+     {
+      "at": "stretch",
+      "do": "link",
+      "what": "lines of light reach from rack to rack"
+     },
+     {
+      "at": "that",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'that' is said"
+     },
+     {
+      "at": "far",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'far' is said"
+     }
+    ],
+    "things": [
+     "rack",
+     "neighbouring racks",
+     "links"
+    ],
+    "tag": "illustration",
+    "shows": "the lit rack's neighbours light up and lines of light reach from rack to rack"
+   }
+  },
+  {
+   "id": "m_more",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "NVIDIA says Blackwell's NVLink can join up to {fact6} GPUs together into one connected group.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "at1p0": {
+     "sec": 1.0
+    },
+    "nvlink": {
+     "word": "NVLink"
+    },
+    "join": {
+     "word": "join"
+    },
+    "gpus": {
+     "word": "GPUs"
+    },
+    "to": {
+     "word": "to"
+    },
+    "at5p6": {
+     "sec": 5.6
+    },
+    "group": {
+     "word": "group"
+    },
+    "into": {
+     "word": "into"
+    }
+   },
+   "params": {
+    "component": "Racks",
+    "place": "the hall from above, racks joining up",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "hall"
+     },
+     {
+      "at": "group",
+      "size": "medium",
+      "on": "sign"
+     }
+    ],
+    "moments": [
+     {
+      "at": "at1p0",
+      "do": "accent",
+      "what": "the part in view catches a glint of light"
+     },
+     {
+      "at": "start",
+      "do": "link",
+      "what": "links run between racks"
+     },
+     {
+      "at": "nvlink",
+      "do": "more",
+      "what": "more racks light along the row"
+     },
+     {
+      "at": "join",
+      "do": "join",
+      "what": "links join them all"
+     },
+     {
+      "at": "gpus",
+      "do": "next",
+      "what": "the racks beside the first light up"
+     },
+     {
+      "at": "to",
+      "do": "count",
+      "what": "rack after rack pulses along the row"
+     },
+     {
+      "at": "at5p6",
+      "do": "flow",
+      "what": "beads stream along the links between the racks"
+     },
+     {
+      "at": "group",
+      "do": "fig",
+      "what": "the GPU count writes on a sign above the row"
+     },
+     {
+      "at": "into",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'into' is said"
+     }
+    ],
+    "things": [
+     "row of racks",
+     "links",
+     "overhead sign"
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "group",
+      "text": "GPUs",
+      "on": "sign",
+      "fig": "max"
+     }
+    ],
+    "fig": {
+     "max": "{fact6}"
+    },
+    "sign": {
+     "text": "FURTHER OUT",
+     "at": "start",
+     "on": "sign"
+    },
+    "shows": "rack after rack lights along the row, links join them and the GPU count writes on an overhead sign"
+   }
+  },
+  {
+   "id": "m_racks",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "That's several racks' worth of GPUs, all trading data as if they were one machine.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "several": {
+     "word": "several"
+    },
+    "trading": {
+     "word": "trading"
+    },
+    "machine": {
+     "word": "machine"
+    },
+    "gpus": {
+     "word": "GPUs"
+    },
+    "data": {
+     "word": "data"
+    },
+    "were": {
+     "word": "were"
+    }
+   },
+   "params": {
+    "component": "Racks",
+    "place": "the hall from above, the linked row glowing",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "sign"
+     },
+     {
+      "at": "trading",
+      "size": "wide",
+      "on": "hall"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "join",
+      "what": "the row is linked"
+     },
+     {
+      "at": "several",
+      "do": "count",
+      "what": "rack after rack pulses along the row"
+     },
+     {
+      "at": "trading",
+      "do": "flow",
+      "what": "beads stream between racks"
+     },
+     {
+      "at": "machine",
+      "do": "all",
+      "what": "the whole row glows as one"
+     },
+     {
+      "at": "gpus",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'GPUs' is said"
+     },
+     {
+      "at": "data",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'data' is said"
+     },
+     {
+      "at": "were",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'were' is said"
+     }
+    ],
+    "things": [
+     "row of racks",
+     "links",
+     "data beads"
+    ],
+    "tag": "illustration",
+    "shows": "rack after rack pulses along the row and beads stream between them until the row glows as one"
+   }
+  },
+  {
+   "id": "m_wait",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Why go to all this trouble? Because a GPU waiting for data does no maths at all. Every link is there so the calculators never sit idle.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "trouble": {
+     "word": "trouble"
+    },
+    "waiting": {
+     "word": "waiting"
+    },
+    "link": {
+     "word": "link"
+    },
+    "idle": {
+     "word": "idle"
+    },
+    "all": {
+     "word": "all"
+    },
+    "gpu": {
+     "word": "GPU"
+    },
+    "does": {
+     "word": "does"
+    },
+    "maths": {
+     "word": "maths"
+    },
+    "the": {
+     "word": "the"
+    },
+    "calculators": {
+     "word": "calculators"
+    }
+   },
+   "params": {
+    "component": "Racks",
+    "place": "the row of racks, close on one tray",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "row"
+     },
+     {
+      "at": "waiting",
+      "size": "close",
+      "on": "idle"
+     },
+     {
+      "at": "idle",
+      "size": "medium",
+      "on": "row"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "join",
+      "what": "the racks are linked"
+     },
+     {
+      "at": "trouble",
+      "do": "row",
+      "what": "the view slides along the row"
+     },
+     {
+      "at": "waiting",
+      "do": "idle",
+      "what": "one rack goes dim red, its data stalled"
+     },
+     {
+      "at": "link",
+      "do": "go",
+      "what": "beads arrive over the links and it lights again"
+     },
+     {
+      "at": "idle",
+      "do": "all",
+      "what": "every rack in the row glows"
+     },
+     {
+      "at": "all",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'all' is said"
+     },
+     {
+      "at": "gpu",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'GPU' is said"
+     },
+     {
+      "at": "does",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'does' is said"
+     },
+     {
+      "at": "maths",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'maths' is said"
+     },
+     {
+      "at": "the",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'the' is said"
+     },
+     {
+      "at": "calculators",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'calculators' is said"
+     }
+    ],
+    "things": [
+     "racks",
+     "stalled rack",
+     "links",
+     "data beads"
+    ],
+    "tag": "illustration",
+    "shows": "one rack dims red as its data stalls, beads arrive over the links and it lights again with the rest"
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "So the answer on your screen didn't come from one chip. It came from two dies acting as one, and from a rack of {fact7} GPUs acting as one more.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "screen": {
+     "word": "screen"
+    },
+    "dies": {
+     "word": "dies"
+    },
+    "acting": {
+     "word": "acting"
+    },
+    "rack": {
+     "word": "rack"
+    },
+    "answer": {
+     "word": "answer"
+    },
+    "come": {
+     "word": "come"
+    },
+    "chip": {
+     "word": "chip"
+    },
+    "two": {
+     "word": "two"
+    },
+    "and": {
+     "word": "and"
+    },
+    "gpus": {
+     "word": "GPUs"
+    },
+    "more": {
+     "word": "more"
+    }
+   },
+   "params": {
+    "component": "Racks",
+    "place": "the hall, the camera rising back up the row",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "row"
+     },
+     {
+      "at": "dies",
+      "size": "close",
+      "on": "one"
+     },
+     {
+      "at": "rack",
+      "size": "medium",
+      "on": "one"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "all",
+      "what": "the row glows"
+     },
+     {
+      "at": "screen",
+      "do": "dot",
+      "what": "a glowing dot rises out of one rack"
+     },
+     {
+      "at": "dies",
+      "do": "inset",
+      "what": "a package with two dies glows over the rack"
+     },
+     {
+      "at": "acting",
+      "do": "seam",
+      "what": "its dies close into one"
+     },
+     {
+      "at": "rack",
+      "do": "whole",
+      "what": "an outline closes round the whole rack"
+     },
+     {
+      "at": "answer",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'answer' is said"
+     },
+     {
+      "at": "come",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'come' is said"
+     },
+     {
+      "at": "chip",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'chip' is said"
+     },
+     {
+      "at": "two",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'two' is said"
+     },
+     {
+      "at": "and",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'and' is said"
+     },
+     {
+      "at": "gpus",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'GPUs' is said"
+     },
+     {
+      "at": "more",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'more' is said"
+     }
+    ],
+    "things": [
+     "rack",
+     "package with two dies",
+     "outline",
+     "rising dot"
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "rack",
+      "text": "GPUs",
+      "on": "one",
+      "fig": "gpus"
+     }
+    ],
+    "fig": {
+     "gpus": "{fact7}"
+    },
+    "shows": "a dot rises from the rack, a package's two dies close into one over it, and an outline closes round the rack"
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "screen"
+    }
+   ]
+  },
+  {
+   "id": "back",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Your question went into a rack, through the NVLink switches, across the seam between two dies, into tiny calculators made of switches, and came back to you as words.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "rack": {
+     "word": "rack"
+    },
+    "seam": {
+     "word": "seam"
+    },
+    "words": {
+     "word": "words"
+    },
+    "went": {
+     "word": "went"
+    },
+    "the": {
+     "word": "the"
+    },
+    "across": {
+     "word": "across"
+    },
+    "dies": {
+     "word": "dies"
+    },
+    "tiny": {
+     "word": "tiny"
+    },
+    "made": {
+     "word": "made"
+    },
+    "came": {
+     "word": "came"
+    },
+    "you": {
+     "word": "you"
+    }
+   },
+   "params": {
+    "component": "Phone",
+    "place": "the phone on the dark desk, the answer arriving on its screen",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "phone"
+     },
+     {
+      "at": "words",
+      "size": "close",
+      "on": "screen"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "beam",
+      "what": "a glowing dot falls back down toward the phone"
+     },
+     {
+      "at": "rack",
+      "do": "trail",
+      "what": "a trail of light behind it shows where it came from"
+     },
+     {
+      "at": "seam",
+      "do": "land",
+      "what": "the dot lands in the phone"
+     },
+     {
+      "at": "words",
+      "do": "stream",
+      "what": "the answer streams onto the screen word by word"
+     },
+     {
+      "at": "went",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'went' is said"
+     },
+     {
+      "at": "the",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'the' is said"
+     },
+     {
+      "at": "across",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'across' is said"
+     },
+     {
+      "at": "dies",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'dies' is said"
+     },
+     {
+      "at": "tiny",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'tiny' is said"
+     },
+     {
+      "at": "made",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'made' is said"
+     },
+     {
+      "at": "came",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'came' is said"
+     },
+     {
+      "at": "you",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'you' is said"
+     }
+    ],
+    "things": [
+     "phone",
+     "glowing dot",
+     "answer text"
+    ],
+    "tag": "illustration",
+    "shows": "a glowing dot falls back into the phone and the answer streams onto its screen word by word"
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "Which chip should we take apart next? Tell us below. And the next time you ask an AI something, remember what may be answering: two chips, pretending to be one.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "chip": {
+     "word": "chip"
+    },
+    "ask": {
+     "word": "ask"
+    },
+    "chips": {
+     "word": "chips"
+    },
+    "pretending": {
+     "word": "pretending"
+    },
+    "take": {
+     "word": "take"
+    },
+    "tell": {
+     "word": "Tell"
+    },
+    "below": {
+     "word": "below"
+    },
+    "time": {
+     "word": "time"
+    },
+    "something": {
+     "word": "something"
+    },
+    "what": {
+     "word": "what"
+    },
+    "answering": {
+     "word": "answering"
+    },
+    "one": {
+     "word": "one"
+    }
+   },
+   "params": {
+    "component": "Phone",
+    "place": "the phone on the dark desk, a new question typing",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "phone"
+     },
+     {
+      "at": "chips",
+      "size": "medium",
+      "on": "chip",
+      "move": "cut"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "stream",
+      "what": "the answer sits on the screen"
+     },
+     {
+      "at": "chip",
+      "do": "clear",
+      "what": "the screen clears"
+     },
+     {
+      "at": "ask",
+      "do": "type",
+      "what": "a new question starts typing"
+     },
+     {
+      "at": "chips",
+      "do": "chip",
+      "what": "cut: the bare chip glows on its stand"
+     },
+     {
+      "at": "pretending",
+      "do": "seam",
+      "what": "its seam lights and the two halves glow"
+     },
+     {
+      "at": "take",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'take' is said"
+     },
+     {
+      "at": "tell",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'Tell' is said"
+     },
+     {
+      "at": "below",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'below' is said"
+     },
+     {
+      "at": "time",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'time' is said"
+     },
+     {
+      "at": "something",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'something' is said"
+     },
+     {
+      "at": "what",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'what' is said"
+     },
+     {
+      "at": "answering",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'answering' is said"
+     },
+     {
+      "at": "one",
+      "do": "accent",
+      "what": "the part in view lights briefly as 'one' is said"
+     }
+    ],
+    "things": [
+     "phone",
+     "chatbot screen",
+     "NVIDIA chip"
+    ],
+    "tag": "illustration",
+    "shows": "a new question types into the phone; cut to the chip, its seam lighting between two glowing halves"
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "chips"
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "scene": "end",
+   "transition": "fade",
+   "params": {
+    "cta": "Which chip should we take apart next?",
+    "follow": "Subscribe for the next teardown",
+    "assumption": "A simplified illustration: real dies, wires and transistors are far smaller and more numerous, and the rack's layout is drawn in outline."
+   }
+  }
+ ],
+ "thumbnail": {
+  "layout": "custom",
+  "engine": "3d",
+  "component": "ThumbSeam",
+  "pattern_id": "P1",
+  "words": "SECRETLY *TWO*",
+  "things": [
+   "NVIDIA GPU package",
+   "two glowing dies",
+   "green seam"
+  ],
+  "pattern": "the bare GPU package seen close, its two dies lit and parted a hair with the seam between them blazing green",
+  "mark": "a Blackwell-style package: two dies side by side, memory stacks along the top and bottom edges, the green substrate",
+  "references": [
+   {
+    "id": "oBKrR3i6jWM",
+    "views": 1024094,
+    "what": "a chip package sliced open, its copper insides lit warm, INSIDE ONE CHIP in tall words"
+   },
+   {
+    "id": "d3L2uPuxOxU",
+    "views": 5082529,
+    "what": "an NVIDIA chip close up on its board, its lid lit, stacked white words on the left"
+   },
+   {
+    "id": "WeQWi9Q3x1g",
+    "views": 523467,
+    "what": "one NVIDIA chip glowing on a dark ground with a single verdict word and a question mark"
+   }
+  ],
+  "score": 8,
+  "why": "1,2,3,4,5,6,8,10 = 8; missed 7 (reads close to CNBC's chip close-up next to it) and 9 (the package runs into the bottom-right timestamp corner)"
+ },
+ "thumbnails": [
+  {
+   "layout": "custom",
+   "engine": "3d",
+   "component": "ThumbRack",
+   "pattern_id": "P2",
+   "words": "ONE GIANT *GPU*",
+   "things": [
+    "glowing rack",
+    "lit GPU windows",
+    "small chip package"
+   ],
+   "pattern": "a whole rack glowing as one giant GPU on a dark stage, one small chip beside it",
+   "mark": "a rack-scale system laid out like NVIDIA's: compute trays above and below, NVLink switch trays in the middle",
+   "references": [
+    {
+     "id": "WeQWi9Q3x1g",
+     "views": 523467,
+     "what": "one NVIDIA chip glowing on a dark ground with a single verdict word and a question mark"
+    },
+    {
+     "id": "1JkzrR-hznE",
+     "views": 3841937,
+     "what": "the chip-making machine filling the frame, a big white claim on the left"
+    },
+    {
+     "id": "RBmOgQi4Fr0",
+     "views": 2290977,
+     "what": "a grid of AI chips seen from above, logos on them, a question in white"
+    }
+   ],
+   "score": 7,
+   "why": "1,2,3,4,6,8,10 = 7; missed 5 (a glowing rack poses less of a question than the split chip), 7 (similar to other glowing-hardware covers) and 9 (the small chip sits in the bottom-right corner)"
+  },
+  {
+   "layout": "custom",
+   "engine": "3d",
+   "component": "ThumbStack",
+   "pattern_id": "P4",
+   "words": "OPENED *UP*",
+   "things": [
+    "exploded GPU stack",
+    "cold plate",
+    "lit dies and memory"
+   ],
+   "pattern": "the GPU pulled apart in a tall stack: cold plate on top, the lit dies and memory stacks floating, the substrate below",
+   "mark": "the layers of a GPU package: nickel cold plate, two dies, memory stacks, green substrate",
+   "references": [
+    {
+     "id": "oBKrR3i6jWM",
+     "views": 1024094,
+     "what": "a chip package sliced open, its copper insides lit warm, INSIDE ONE CHIP in tall words"
+    },
+    {
+     "id": "yB9SC4HbH5o",
+     "views": 2417662,
+     "what": "two AI accelerator boards side by side, bright green and white"
+    },
+    {
+     "id": "d3L2uPuxOxU",
+     "views": 5082529,
+     "what": "an NVIDIA chip close up on its board, its lid lit, stacked white words on the left"
+    }
+   ],
+   "score": 6,
+   "why": "1,4,5,8,9,10 = 6; missed 2 (the stack fills well under 40% of the frame), 3 (hard to tell what it is at phone size), 6 (low contrast, mostly blue) and 7"
+  }
+ ],
+ "thumbnail_pick": "a"
+}

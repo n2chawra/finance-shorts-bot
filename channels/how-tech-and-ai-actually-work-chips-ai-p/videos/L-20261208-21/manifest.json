@@ -1,0 +1,846 @@
+{
+  "id": "L-20261208-21",
+  "createdAt": "2026-12-08T12:08:49.847694+00:00",
+  "status": "qa_passed",
+  "format": "long",
+  "template": "long_story",
+  "topic": {
+    "title": "What's Actually Inside NVIDIA's AI Chip?",
+    "category": "chips",
+    "feed_id": "2026-11-19-inside-nvidia-ai-chip",
+    "reach": "global"
+  },
+  "title": "What's Actually Inside an NVIDIA AI Chip? (Blackwell)",
+  "description": "Ask an AI chatbot a question and the answer is often worked out in a data centre, on a chip that is really two chips pretending to be one.\nWe open an NVIDIA Blackwell GPU in 3D: the rack and its liquid-cooled trays, the package with its memory stacks, why one die can't be made any bigger, the link that joins the two dies, the transistors and the tiny calculators they form, and the NVLink switches that wire a whole rack of GPUs into one machine.\n\nChapters:\n0:00 Two chips pretending to be one\n0:37 The rack\n1:32 The package\n2:22 Why one die can't get bigger\n3:13 The link between the dies\n4:01 The switches\n5:44 NVLink: one giant GPU\n6:57 Further out\n\nSources: NVIDIA (Blackwell architecture), NVIDIA (Grace Blackwell rack system).\nAnimations are simplified illustrations, not exact to scale.",
+  "hashtags": [
+    "#NVIDIA",
+    "#Blackwell",
+    "#GPU",
+    "#AIChip",
+    "#HowItWorks"
+  ],
+  "hookStyle": "secret",
+  "cta": "Which chip should we take apart next? Tell us below.",
+  "seed": 120821,
+  "style": {
+    "palette": "night",
+    "genre": "circuit",
+    "key": "C",
+    "bpm": 70,
+    "voice": "am_michael"
+  },
+  "voice": {
+    "name": "am_michael",
+    "base_speed": 1.15,
+    "cast": {
+      "narrator": "am_michael",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "Type a question into an AI chatbot, and the answer isn't worked out in your phone. It's worked out in a data centre, often on a chip like this: an NVIDIA GPU carrying 208B switches.",
+        "start": 0.27,
+        "seconds": 13.07,
+        "window": 13.67,
+        "fill": 0.956
+      },
+      {
+        "scene": "hook2",
+        "text": "Look closely, though. It isn't really one chip. Down the middle runs a seam, and on either side of it sits a separate piece of silicon.",
+        "start": 13.93,
+        "seconds": 7.58,
+        "window": 8.1,
+        "fill": 0.936
+      },
+      {
+        "scene": "hook3",
+        "text": "Two chips, built to pretend they're one. And that's only the first disguise. The machine that really answers you is far bigger.",
+        "start": 22.03,
+        "seconds": 7.68,
+        "window": 8.2,
+        "fill": 0.937
+      },
+      {
+        "scene": "route",
+        "text": "So let's take it apart, layer by layer, down to a single switch, and then find out what really answered your question.",
+        "start": 30.23,
+        "seconds": 7.11,
+        "window": 7.47,
+        "fill": 0.952
+      },
+      {
+        "scene": "r_hall",
+        "text": "Where does your question go first? Into a data centre: a long hall of tall black racks, with pipes of coolant running in and out.",
+        "start": 37.7,
+        "seconds": 7.98,
+        "window": 8.4,
+        "fill": 0.95
+      },
+      {
+        "scene": "r_rack",
+        "text": "One of these is NVIDIA's rack-sized system. It holds 72 of these graphics chips, called GPUs, in flat trays stacked from the floor to the top, with switches in the middle.",
+        "start": 46.1,
+        "seconds": 11.37,
+        "window": 11.97,
+        "fill": 0.95
+      },
+      {
+        "scene": "r_tray",
+        "text": "Slide one tray out. Can air keep it cool? Not here. The whole rack is cooled by liquid, which flows through metal plates pressed onto the chips.",
+        "start": 58.07,
+        "seconds": 8.83,
+        "window": 9.43,
+        "fill": 0.936
+      },
+      {
+        "scene": "r_board",
+        "text": "What's on the tray? Boards, each with one ordinary processor, the CPU, and beside it two GPUs. The CPU runs the server and hands the GPUs their work.",
+        "start": 67.5,
+        "seconds": 11.35,
+        "window": 12.0,
+        "fill": 0.946
+      },
+      {
+        "scene": "r_lift",
+        "text": "Lift the cold plate off one GPU. Underneath is the chip that does the maths for your answer.",
+        "start": 79.5,
+        "seconds": 5.8,
+        "window": 6.37,
+        "fill": 0.911
+      },
+      {
+        "scene": "tease1",
+        "text": "From up here, it looks like one flat tile. So why do the engineers who built it describe two?",
+        "start": 85.87,
+        "seconds": 5.66,
+        "window": 6.07,
+        "fill": 0.932
+      },
+      {
+        "scene": "p_open",
+        "text": "Look closer. In the middle sit two slabs of silicon, side by side. Each one is a die: a single piece cut from a wafer and covered in circuits.",
+        "start": 91.93,
+        "seconds": 9.14,
+        "window": 9.73,
+        "fill": 0.939
+      },
+      {
+        "scene": "p_mem",
+        "text": "Along their top and bottom edges stand stacks of memory chips, piled up like floors of a building. They hold the numbers the AI works with.",
+        "start": 101.67,
+        "seconds": 8.48,
+        "window": 9.0,
+        "fill": 0.942
+      },
+      {
+        "scene": "p_close",
+        "text": "Why keep the memory so close? Every number has to travel from the memory to the die and back, and a shorter trip is a faster one.",
+        "start": 110.67,
+        "seconds": 7.53,
+        "window": 8.03,
+        "fill": 0.938
+      },
+      {
+        "scene": "p_base",
+        "text": "Underneath everything is one shared base, laced with wiring far finer than a hair, joining the dies to the memory.",
+        "start": 118.7,
+        "seconds": 7.25,
+        "window": 7.8,
+        "fill": 0.929
+      },
+      {
+        "scene": "p_count",
+        "text": "Together, the 2 dies hold 208B transistors. And NVIDIA doesn't call them two chips. It calls the pair a single GPU.",
+        "start": 126.5,
+        "seconds": 9.14,
+        "window": 9.7,
+        "fill": 0.942
+      },
+      {
+        "scene": "p_q",
+        "text": "But one die would be simpler: no seam, no second piece. Why not just make a single, bigger one?",
+        "start": 136.2,
+        "seconds": 6.19,
+        "window": 6.57,
+        "fill": 0.942
+      },
+      {
+        "scene": "l_scan",
+        "text": "Because of how chips are printed. A machine shines light onto a pattern called a mask, shrinks the image with its optics, and prints it onto a silicon wafer.",
+        "start": 142.77,
+        "seconds": 9.45,
+        "window": 9.87,
+        "fill": 0.957
+      },
+      {
+        "scene": "l_step",
+        "text": "It prints one patch at a time. Flash, step, flash, step, until the whole wafer is covered in copies of the same pattern.",
+        "start": 152.63,
+        "seconds": 7.62,
+        "window": 8.17,
+        "fill": 0.933
+      },
+      {
+        "scene": "l_window",
+        "text": "And that patch has a maximum size, fixed by the machine's optics. Chipmakers call it the reticle limit.",
+        "start": 160.8,
+        "seconds": 6.39,
+        "window": 6.87,
+        "fill": 0.93
+      },
+      {
+        "scene": "l_full",
+        "text": "Each Blackwell die is reticle-limited. In other words, it's about as big as one shot of light can print, edge to edge.",
+        "start": 167.67,
+        "seconds": 7.16,
+        "window": 7.77,
+        "fill": 0.921
+      },
+      {
+        "scene": "l_bigger",
+        "text": "Want more circuits on that die? There's nowhere left to put them. One shot of light can't print past the edge of the window.",
+        "start": 175.43,
+        "seconds": 7.12,
+        "window": 7.67,
+        "fill": 0.928
+      },
+      {
+        "scene": "l_two",
+        "text": "So NVIDIA took two full-size dies and put them right next to each other.",
+        "start": 183.1,
+        "seconds": 4.4,
+        "window": 4.8,
+        "fill": 0.917
+      },
+      {
+        "scene": "tease2",
+        "text": "But two dies side by side are still two chips. What makes them behave like one?",
+        "start": 187.9,
+        "seconds": 4.62,
+        "window": 5.23,
+        "fill": 0.883
+      },
+      {
+        "scene": "k_seam",
+        "text": "The answer is the seam where they meet. A dense row of tiny connections runs straight across the gap, from one die into the other.",
+        "start": 193.13,
+        "seconds": 7.59,
+        "window": 8.13,
+        "fill": 0.934
+      },
+      {
+        "scene": "k_hard",
+        "text": "That's the hard part. Inside one die, data moves freely. Crossing to another die is usually a slow, narrow road. This one had to be a highway.",
+        "start": 201.27,
+        "seconds": 9.34,
+        "window": 9.93,
+        "fill": 0.941
+      },
+      {
+        "scene": "k_speed",
+        "text": "How much crosses? NVIDIA rates this link at 10 terabytes every second.",
+        "start": 211.2,
+        "seconds": 4.61,
+        "window": 5.03,
+        "fill": 0.917
+      },
+      {
+        "scene": "k_lane",
+        "text": "Is that a lot? The same GPU talks to every other GPU in the rack at 1.8 terabytes a second.",
+        "start": 216.23,
+        "seconds": 7.05,
+        "window": 7.53,
+        "fill": 0.936
+      },
+      {
+        "scene": "k_pct",
+        "text": "So its whole connection to the rack carries only 18% of what flows across this one seam.",
+        "start": 223.77,
+        "seconds": 5.71,
+        "window": 6.23,
+        "fill": 0.917
+      },
+      {
+        "scene": "k_why",
+        "text": "Why so much? So neither half ever waits for the other. Software sees one GPU, not two.",
+        "start": 230.0,
+        "seconds": 5.61,
+        "window": 6.17,
+        "fill": 0.909
+      },
+      {
+        "scene": "tease3",
+        "text": "So the halves act as one. But what is all that data actually doing in there?",
+        "start": 236.17,
+        "seconds": 4.69,
+        "window": 5.1,
+        "fill": 0.92
+      },
+      {
+        "scene": "s_die",
+        "text": "Look down on one die. Its surface is a grid of repeated blocks, like city blocks, and each one is a small processor in its own right.",
+        "start": 241.27,
+        "seconds": 8.37,
+        "window": 8.8,
+        "fill": 0.951
+      },
+      {
+        "scene": "s_zoom",
+        "text": "Keep zooming, far past anything your eye could see, and you reach the transistors.",
+        "start": 250.07,
+        "seconds": 4.87,
+        "window": 5.47,
+        "fill": 0.89
+      },
+      {
+        "scene": "s_switch",
+        "text": "A transistor is a switch with no moving parts. Put a small voltage on its gate, and current flows through the channel. Take it away, and the current stops.",
+        "start": 255.53,
+        "seconds": 9.59,
+        "window": 10.2,
+        "fill": 0.94
+      },
+      {
+        "scene": "s_fin",
+        "text": "In chips like this one, the channel is a thin fin of silicon standing on its edge, and the gate wraps over three sides of it to grip it tightly.",
+        "start": 265.73,
+        "seconds": 8.38,
+        "window": 8.93,
+        "fill": 0.938
+      },
+      {
+        "scene": "s_onoff",
+        "text": "Flick enough of these on and off in the right patterns, and they can add, compare and store numbers. Underneath, that's all a computer is.",
+        "start": 274.67,
+        "seconds": 8.04,
+        "window": 8.53,
+        "fill": 0.943
+      },
+      {
+        "scene": "s_q",
+        "text": "So what do 208B switches do with your question? Mostly one thing: they multiply and add.",
+        "start": 283.2,
+        "seconds": 6.32,
+        "window": 6.9,
+        "fill": 0.916
+      },
+      {
+        "scene": "s_mac",
+        "text": "Your words arrive as long lists of numbers. Each tiny calculator takes two numbers in, multiplies them, and adds the result to a running total. Then it does the same with the next pair.",
+        "start": 290.1,
+        "seconds": 11.87,
+        "window": 12.4,
+        "fill": 0.957
+      },
+      {
+        "scene": "s_tensor",
+        "text": "NVIDIA packs these into units called Tensor Cores, which multiply whole grids of numbers at once, not just one pair.",
+        "start": 302.5,
+        "seconds": 7.66,
+        "window": 8.17,
+        "fill": 0.938
+      },
+      {
+        "scene": "s_mem",
+        "text": "And the other numbers? The model's learned values stream in from those memory stacks, for every word of the answer.",
+        "start": 310.67,
+        "seconds": 6.61,
+        "window": 7.0,
+        "fill": 0.944
+      },
+      {
+        "scene": "s_fast",
+        "text": "One word of the reply can take an enormous number of these multiply-and-adds. So the chip runs them side by side, by the thousand, every tick of its clock.",
+        "start": 317.67,
+        "seconds": 10.03,
+        "window": 10.47,
+        "fill": 0.958
+      },
+      {
+        "scene": "recap",
+        "text": "So far: two dies as big as light can print them, joined by a seam that moves 10 terabytes a second, and filled with tiny calculators. That's one GPU.",
+        "start": 328.13,
+        "seconds": 10.76,
+        "window": 11.23,
+        "fill": 0.958
+      },
+      {
+        "scene": "tease4",
+        "text": "But NVIDIA doesn't build this chip to work alone. Where does it plug in?",
+        "start": 339.37,
+        "seconds": 4.21,
+        "window": 4.6,
+        "fill": 0.915
+      },
+      {
+        "scene": "n_lane",
+        "text": "Back in the rack, every GPU has its own fast lane out, called NVLink, carrying 1.8 terabytes a second.",
+        "start": 343.97,
+        "seconds": 7.91,
+        "window": 8.37,
+        "fill": 0.945
+      },
+      {
+        "scene": "n_switch",
+        "text": "Where do those lanes go? Not from GPU to GPU. They run into switch chips in the middle of the rack, and the switches connect every GPU to every other.",
+        "start": 352.33,
+        "seconds": 9.87,
+        "window": 10.43,
+        "fill": 0.946
+      },
+      {
+        "scene": "n_why",
+        "text": "Why not wire them straight to each other? Linking every GPU directly to every other would take a tangle of cables. Through the switches, any GPU reaches any other in a single hop.",
+        "start": 362.77,
+        "seconds": 11.32,
+        "window": 11.9,
+        "fill": 0.951
+      },
+      {
+        "scene": "n_back",
+        "text": "Round the back, bundles of cables run up and down the rack, tying every tray to those switches.",
+        "start": 374.67,
+        "seconds": 5.62,
+        "window": 6.23,
+        "fill": 0.902
+      },
+      {
+        "scene": "n_turn",
+        "text": "Now the twist. With all 72 GPUs wired like this, NVIDIA says the whole rack acts as a single, massive GPU.",
+        "start": 380.9,
+        "seconds": 8.4,
+        "window": 8.97,
+        "fill": 0.936
+      },
+      {
+        "scene": "n_total",
+        "text": "Add up all that traffic, and the rack moves 130 terabytes a second between its GPUs.",
+        "start": 389.87,
+        "seconds": 6.02,
+        "window": 6.53,
+        "fill": 0.922
+      },
+      {
+        "scene": "n_split",
+        "text": "So who answers your question? Often not one chip. A large model can be split across many GPUs, each doing its share and passing results through the switches.",
+        "start": 396.4,
+        "seconds": 9.95,
+        "window": 10.53,
+        "fill": 0.945
+      },
+      {
+        "scene": "n_two",
+        "text": "Two dies pretending to be one GPU, inside a rack of GPUs pretending to be one more.",
+        "start": 406.93,
+        "seconds": 6.01,
+        "window": 6.53,
+        "fill": 0.92
+      },
+      {
+        "scene": "tease5",
+        "text": "And even that isn't the limit. How far can it stretch?",
+        "start": 413.47,
+        "seconds": 3.05,
+        "window": 3.5,
+        "fill": 0.871
+      },
+      {
+        "scene": "m_more",
+        "text": "NVIDIA says Blackwell's NVLink can join up to 576 GPUs together into one connected group.",
+        "start": 416.97,
+        "seconds": 7.92,
+        "window": 8.43,
+        "fill": 0.94
+      },
+      {
+        "scene": "m_racks",
+        "text": "That's several racks' worth of GPUs, all trading data as if they were one machine.",
+        "start": 425.4,
+        "seconds": 5.07,
+        "window": 5.63,
+        "fill": 0.901
+      },
+      {
+        "scene": "m_wait",
+        "text": "Why go to all this trouble? Because a GPU waiting for data does no maths at all. Every link is there so the calculators never sit idle.",
+        "start": 431.03,
+        "seconds": 8.86,
+        "window": 9.43,
+        "fill": 0.94
+      },
+      {
+        "scene": "payoff",
+        "text": "So the answer on your screen didn't come from one chip. It came from two dies acting as one, and from a rack of 72 GPUs acting as one more.",
+        "start": 440.47,
+        "seconds": 9.41,
+        "window": 9.9,
+        "fill": 0.951
+      },
+      {
+        "scene": "back",
+        "text": "Your question went into a rack, through the NVLink switches, across the seam between two dies, into tiny calculators made of switches, and came back to you as words.",
+        "start": 450.37,
+        "seconds": 10.6,
+        "window": 11.2,
+        "fill": 0.946
+      },
+      {
+        "scene": "loop",
+        "text": "Which chip should we take apart next? Tell us below. And the next time you ask an AI something, remember what may be answering: two chips, pretending to be one.",
+        "start": 461.57,
+        "seconds": 10.03,
+        "window": 10.4,
+        "fill": 0.964
+      }
+    ]
+  },
+  "durationSec": 474,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -17.1,
+    "lufs": -15.3,
+    "music_under_voice_db": 25.8,
+    "sfx_under_voice_db": 12.5
+  },
+  "experiments": {},
+  "heard": {
+    "hookVoice": "am_michael",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "10 figures computed from inputs; 10 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-review: all 7 facts confirmed on NVIDIA Blackwell, GB200 NVL72 and NVLink pages; m_more now Blackwell's NVLink (576), hook/description hedged ('often'), l_scan/l_window say optics (EUV-safe), k_lane says GPU; verify list met, disclaimer ends description."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 9 stills: hook 208B plate beside the chip, fully in frame and clear of wordmark, source line and captions; s_switch shows the whole transistor, gate lit on 'voltage', current stops on 'stops'; s_fin now a medium shot with the gate straddling a tall thin fin, no glare; length 474 s, layout empty, audio -1/-17 dB, disclaimer in description, thumbnail A readable and on-promise.",
+        "[minor] n_lane 5:44-5:52: the NVLINK sign is cut by the left edge at 50% and 90% ('LINK'), and the racing beads are hard to see at this size; frame the sign fully and make the beads brighter.",
+        "[minor] back 7:30-7:41: the line retraces rack, switches, seam and calculators over only the phone and a dot.",
+        "[minor] Rack component 5:44-6:47 runs about 63 s; break it with a tray or switch close-up.",
+        "fingerprint: 5a5304272a911aca.2fcde2c5fda8134a"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-08T03:24:10.491693+00:00",
+      "finishedAt": "2026-12-08T03:24:10.491693+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-08T03:29:53.488928+00:00",
+      "finishedAt": "2026-12-08T03:29:53.488928+00:00",
+      "notes": [
+        "beat 'r_rack'.params.things[0] contains a typed number; use a placeholder: 'NVL72 rack'",
+        "note: beat 'n_turn' opens like a line in one of the last scripts ('and here is'): new words"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-08T03:30:32.441585+00:00",
+      "finishedAt": "2026-12-08T03:30:32.441585+00:00",
+      "notes": [
+        "beat 'k_lane'.params.moments[3].do contains a typed number; use a placeholder: 'fig2'"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-08T03:30:52.701818+00:00",
+      "finishedAt": "2026-12-08T03:30:52.701818+00:00",
+      "notes": [
+        "description mentions '200', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}, {fact6}…) or drop it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-08T03:30:58.347217+00:00",
+      "finishedAt": "2026-12-08T03:30:58.347217+00:00",
+      "notes": [
+        "description mentions '200', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}, {fact6}…) or drop it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-08T03:31:07.286798+00:00",
+      "finishedAt": "2026-12-08T03:31:07.286798+00:00",
+      "notes": [
+        "10 figures computed from inputs; 10 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-08T03:31:10.745998+00:00",
+      "finishedAt": "2026-12-08T03:31:10.745998+00:00",
+      "notes": [
+        "10 figures computed from inputs; 10 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-08T04:01:49.879545+00:00",
+      "finishedAt": "2026-12-08T04:01:49.879545+00:00",
+      "notes": [
+        "m_more: 'NVIDIA says its newest NVLink can join up to 576 GPUs' is out of date: NVIDIA's NVLink page (nvidia.com/en-us/data-center/nvlink/) now lists sixth-generation NVLink (Rubin, 3,600 GB/s per GPU, shipping 2026); 576 is the fifth-generation (Blackwell) figure. Say: 'NVIDIA says Blackwell's NVLink can join up to {fact6} GPUs together into one connected group.'",
+        "hook: 'It's worked out on an NVIDIA chip carrying {fact1} switches' states as certain that every chatbot runs on a Blackwell GPU (many run on TPUs, Trainium, older or newer NVIDIA GPUs). Say: 'Type a question into an AI chatbot, and the answer isn't worked out in your phone. It's worked out in a data centre, often on a chip like this one: an NVIDIA GPU carrying {fact1} switches.'",
+        "plan.json description first line: 'Your question is answered in about a second, on a chip ... that is really two chips pretending to be one' has an unsourced timing and the same overgeneralisation. Say: 'Ask an AI chatbot a question and the answer is often worked out in a data centre, on a chip that is really two chips pretending to be one.'",
+        "l_scan/l_window: 'shrinks it through its lenses' / 'fixed by the machine's lenses' is wrong for the EUV layers of TSMC 4NP (EUV scanners use mirrors and reflective masks); expert viewers will catch it. Say in l_scan: 'Because of how chips are printed. A machine shines light onto a pattern called a mask, shrinks the image with its optics, and prints it onto a silicon wafer.' and in l_window: 'And that patch has a maximum size, fixed by the machine's optics. Chipmakers call it the reticle limit.'"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-08T04:03:59.281706+00:00",
+      "finishedAt": "2026-12-08T04:03:59.281706+00:00",
+      "notes": [
+        "10 figures computed from inputs; 10 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-08T04:04:19.449225+00:00",
+      "finishedAt": "2026-12-08T04:04:19.449225+00:00",
+      "notes": [
+        "Re-review: all 7 facts confirmed on NVIDIA Blackwell, GB200 NVL72 and NVLink pages; m_more now Blackwell's NVLink (576), hook/description hedged ('often'), l_scan/l_window say optics (EUV-safe), k_lane says GPU; verify list met, disclaimer ends description."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-08T04:00:30.400247+00:00",
+      "finishedAt": "2026-12-08T04:25:37.562050+00:00",
+      "notes": [
+        "thumbnail is 1920x1080; a long video's must be 1280x720"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-08T04:37:34.331914+00:00",
+      "finishedAt": "2026-12-08T05:00:58.116436+00:00",
+      "notes": [
+        "fingerprint: 7fc4d91975b6a9f1.8c49b2fc95f93d09",
+        "2.2 s with nothing new on screen in beat 'm_more' (at most 1.8 s): add an action on the phrase being said there",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size",
+        "note: 35 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: Rack draws 63 s in a row (at most 60 s): cut to another component, place or device",
+        "note: the promise starts at 30.8 s; by 30 s, or viewers leave before they know why to stay"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-08T05:03:31.794703+00:00",
+      "finishedAt": "2026-12-08T05:23:55.209811+00:00",
+      "notes": [
+        "fingerprint: 17e913621435b958.1412ab60ce250ea1",
+        "2.0 s with nothing new on screen in beat 'recap' (at most 1.8 s): add an action on the phrase being said there",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size",
+        "note: 35 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: Rack draws 63 s in a row (at most 60 s): cut to another component, place or device"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-08T05:25:45.292274+00:00",
+      "finishedAt": "2026-12-08T05:25:45.292274+00:00",
+      "notes": [
+        "[script] hook 0:08-0:13: the '208B transistors' plate is drawn on top of the 'NVIDIA' sign and under the 'Data: NVIDIA ...' source line, so the hook's key figure collides with two other texts (also at 0:05 the source line runs over the phone's 'AI chat' header). Move the count plate off the sign (e.g. onto the stand's front face or below the chip) and keep the source line clear of both.",
+        "[script] s_switch 4:15-4:25: after 'A transistor is a switch' the camera parks against the gate block; the 50% and 90% frames are one flat yellow slab filling the frame, with no channel, no current dots and no on/off. The line explains gate voltage -> current flows -> current stops and none of it is visible (owner's 'AI slop' note: show it happening). Hold a medium/close shot where gate, channel, source and drain are all in frame and labelled; gate glows on 'voltage', dots run source->drain on 'flows', gate dims and dots stop on 'stops'.",
+        "[minor] back 7:30-7:41: the line retraces rack, switches, seam and calculators but the picture is only the phone and a dot; a fast reverse fly-through of those places would match it.",
+        "[minor] Rack component 5:44-6:47 (63 s) and four medium opens from the hook; recap has 2 s with nothing new; vary shot size and cut to a tray/switch close-up.",
+        "[minor] m_more 6:57-7:05: 'FURTHER OUT' sign reads like a chapter headline card; let the sign carry just the 576 GPUs count.",
+        "[minor] 3D signs cut by the frame edge: 'LIMIT' 2:30, 'SWITCHES' 4:05, 'NVLINK' 5:50; readable, but frame them fully when they are the subject.",
+        "[minor] s_mem 5:11-5:18: beads from the memory stacks into the die are hard to see in the stills; make the stream brighter/larger."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-08T05:28:12.830444+00:00",
+      "finishedAt": "2026-12-08T05:52:22.965168+00:00",
+      "notes": [
+        "fingerprint: 801d28e2b3278d28.9ad0295047f7b7ff",
+        "2.0 s with nothing new on screen in beat 'm_more' (at most 1.8 s): add an action on the phrase being said there",
+        "note: four shots in a row open medium (from 'r_rack'): vary the shot size",
+        "note: 35 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: Rack draws 63 s in a row (at most 60 s): cut to another component, place or device"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-08T05:54:12.547227+00:00",
+      "finishedAt": "2026-12-08T06:17:48.574289+00:00",
+      "notes": [
+        "fingerprint: 750a451d2fbe3f72.9ad0295047f7b7ff",
+        "2.0 s with nothing new on screen in beat 'n_lane' (at most 1.8 s): add an action on the phrase being said there",
+        "note: four shots in a row open medium (from 'r_rack'): vary the shot size",
+        "note: 35 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: Rack draws 63 s in a row (at most 60 s): cut to another component, place or device"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-08T06:20:23.180871+00:00",
+      "finishedAt": "2026-12-08T06:20:23.180871+00:00",
+      "notes": [
+        "[script] hook 0:11-0:13 (beat 90%): the 208B figure plate now sits on the stand's front face but runs off the bottom edge of the frame. Its 'transistors' label is cut off, and the plate sits right under the '208B switches' caption. The hook's one figure must be fully in frame and clear of the captions: raise the plate (e.g. onto the stand's top rim beside the chip, or a brushed plate at chip height) or pull the camera back/up so the plate and its label sit above the caption band. NVIDIA wordmark and source line are now clear (fixed).",
+        "[minor] s_switch 4:15-4:25 is fixed (whole transistor in frame, gate lit on 'voltage', dark on 'stops'), but at 'stops' the channel still glows near the drain; fade the channel glow with the dots.",
+        "[minor] s_fin 4:26-4:35: the fin reads as a flat slab more than a thin fin standing on its edge; make it taller and narrower so the gate visibly wraps three sides."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-08T06:22:39.035628+00:00",
+      "finishedAt": "2026-12-08T06:48:25.214757+00:00",
+      "notes": [
+        "fingerprint: fc574cb7c025f3fd.2fcde2c5fda8134a",
+        "2.0 s with nothing new on screen in beat 'n_lane' (at most 1.8 s): add an action on the phrase being said there",
+        "note: four shots in a row open medium (from 'r_rack'): vary the shot size",
+        "note: 35 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: Rack draws 63 s in a row (at most 60 s): cut to another component, place or device"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-08T06:49:58.675896+00:00",
+      "finishedAt": "2026-12-08T07:15:36.993718+00:00",
+      "notes": [
+        "fingerprint: 9ccd9d57c18e60f9.2fcde2c5fda8134a",
+        "1.9 s with nothing new on screen in beat 'r_tray' (at most 1.8 s): add an action on the phrase being said there",
+        "note: four shots in a row open medium (from 'r_rack'): vary the shot size",
+        "note: 35 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: Rack draws 63 s in a row (at most 60 s): cut to another component, place or device"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-08T07:18:30.934087+00:00",
+      "finishedAt": "2026-12-08T07:44:04.276206+00:00",
+      "notes": [
+        "fingerprint: 5a5304272a911aca.2fcde2c5fda8134a",
+        "474 s, night/circuit (preview only)",
+        "note: four shots in a row open medium (from 'r_rack'): vary the shot size",
+        "note: 35 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: Rack draws 63 s in a row (at most 60 s): cut to another component, place or device"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-08T07:44:37.141027+00:00",
+      "finishedAt": "2026-12-08T07:44:37.141027+00:00",
+      "notes": [
+        "Round 9 stills: hook 208B plate beside the chip, fully in frame and clear of wordmark, source line and captions; s_switch shows the whole transistor, gate lit on 'voltage', current stops on 'stops'; s_fin now a medium shot with the gate straddling a tall thin fin, no glare; length 474 s, layout empty, audio -1/-17 dB, disclaimer in description, thumbnail A readable and on-promise.",
+        "[minor] n_lane 5:44-5:52: the NVLINK sign is cut by the left edge at 50% and 90% ('LINK'), and the racing beads are hard to see at this size; frame the sign fully and make the beads brighter.",
+        "[minor] back 7:30-7:41: the line retraces rack, switches, seam and calculators over only the phone and a dot.",
+        "[minor] Rack component 5:44-6:47 runs about 63 s; break it with a tray or switch close-up.",
+        "fingerprint: 5a5304272a911aca.2fcde2c5fda8134a"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-08T07:44:44.807575+00:00",
+      "finishedAt": "2026-12-08T12:08:23.627405+00:00",
+      "notes": [
+        "474 s, night/circuit, peak -1.0 dB, mean -17.1 dB",
+        "note: four shots in a row open medium (from 'r_rack'): vary the shot size",
+        "note: 35 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: Rack draws 63 s in a row (at most 60 s): cut to another component, place or device"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-08T12:08:49.848086+00:00",
+      "finishedAt": "2026-12-08T12:08:49.848086+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-L-20261208-21",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/L-20261208-21"
+  },
+  "thumbnails": [
+    {
+      "file": "thumbnail.png",
+      "angle": null,
+      "layout": "custom",
+      "pattern": "the bare GPU package seen close, its two dies lit and parted a hair with the seam between them blazing green",
+      "score": 8,
+      "why": "1,2,3,4,5,6,8,10 = 8; missed 7 (reads close to CNBC's chip close-up next to it) and 9 (the package runs into the bottom-right timestamp corner)",
+      "picked": true
+    },
+    {
+      "file": "thumbnail-b.png",
+      "angle": null,
+      "layout": "custom",
+      "pattern": "a whole rack glowing as one giant GPU on a dark stage, one small chip beside it",
+      "score": 7,
+      "why": "1,2,3,4,6,8,10 = 7; missed 5 (a glowing rack poses less of a question than the split chip), 7 (similar to other glowing-hardware covers) and 9 (the small chip sits in the bottom-right corner)",
+      "picked": false
+    },
+    {
+      "file": "thumbnail-c.png",
+      "angle": null,
+      "layout": "custom",
+      "pattern": "the GPU pulled apart in a tall stack: cold plate on top, the lit dies and memory stacks floating, the substrate below",
+      "score": 6,
+      "why": "1,4,5,8,9,10 = 6; missed 2 (the stack fills well under 40% of the frame), 3 (hard to tell what it is at phone size), 6 (low contrast, mostly blue) and 7",
+      "picked": false
+    }
+  ],
+  "thumbnailModel": {
+    "pattern": "the bare GPU package seen close, its two dies lit and parted a hair with the seam between them blazing green",
+    "references": [
+      "oBKrR3i6jWM",
+      "d3L2uPuxOxU",
+      "WeQWi9Q3x1g"
+    ]
+  }
+}

@@ -256,7 +256,8 @@
       "route": "adopt",
       "priority": "normal",
       "found": "2026-12-01",
-      "status": "open"
+      "status": "adopted",
+      "resolved": "2026-12-06: improver added corner=\"topRight\" to the 3D kit Tag; Studio puts it there when places carry top-left signs."
     },
     {
       "id": "tech-long-qa-limit-microscope",
@@ -273,7 +274,7 @@
       "id": "tech-long-hook-open-loop",
       "kind": "craft",
       "title": "Long hooks keep one question open for 30 s, and never announce the route",
-      "detail": "All four of our long hooks close or flatten their question by the second line, then announce the plan: electron microscope (L-20261201-21) 'no light microscope can show you one atom' -> line 2 shows the atoms ('This is what it takes instead') -> line 3 'Today we follow one electron'; ChatGPT (L-20261127-21) and ASML (L-20261124-21) open on a statement of fact and line 3 is 'Here is the whole trip' / 'Follow the light through it'. The owner rated the microscope hook 5/10, 'not creating curiosity for a regular viewer' (note of 2 Dec). YouTube Studio's Intro moment is the share still watching at 30 s, and the hook guides agree on one rule: an open loop (a question, contradiction or wrong belief) that is paid off later, no 'today we...' lines. Studio, from the next long video: line 1 = the viewer's own object on screen plus the contradiction ('Your phone's glass is made of atoms. No microscope with a lens can see one. Yet here is one.'); line 2 raises the stakes or names the wrong guess, and does NOT explain; line 3 promises the one reveal saved for ~70% ('and the trick that finally worked was to stop using light'); the route map comes after 20 s as a picture, never as 'today we follow / here is the whole trip'. Known it worked: the owner's next hook rating above 5/10, and the long video's 30-s intro retention above the microscope's once both have 100+ views.",
+      "detail": "All four of our long hooks close or flatten their question by the second line, then announce the plan: electron microscope (L-20261201-21) 'no light microscope can show you one atom' -> line 2 shows the atoms ('This is what it takes instead') -> line 3 'Today we follow one electron'; ChatGPT (L-20261127-21) and ASML (L-20261124-21) open on a statement of fact and line 3 is 'Here is the whole trip' / 'Follow the light through it'. The owner rated the microscope hook 5/10, 'not creating curiosity for a regular viewer' (note of 2 Dec). YouTube Studio's Intro moment is the share still watching at 30 s, and the hook guides agree on one rule: an open loop (a question, contradiction or wrong belief) that is paid off later, no 'today we...' lines. Studio, from the next long video: line 1 = the viewer's own object on screen plus the contradiction ('Your phone's glass is made of atoms. No microscope with a lens can see one. Yet here is one.'); line 2 raises the stakes or names the wrong guess, and does NOT explain; line 3 promises the one reveal saved for ~70% ('and the trick that finally worked was to stop using light'); the route map comes after 20 s as a picture, never as 'today we follow / here is the whole trip'. Known it worked: the owner's next hook rating above 5/10, and the long video's 30-s intro retention above the microscope's once both have 100+ views. Evidence 2026-12-07: the microscope's retention drops land exactly on hook2 (-13.8 at 6.5 s) and the two route lines (-8.1, -9.2); see tech-long-route-not-spoken.",
       "where": "script",
       "route": "adopt",
       "priority": "high",
@@ -300,6 +301,39 @@
       "route": "adopt",
       "priority": "normal",
       "found": "2026-12-03",
+      "status": "open"
+    },
+    {
+      "id": "tech-long-route-not-spoken",
+      "kind": "craft",
+      "title": "The spoken route map is where long viewers leave: show it, don't narrate the stops",
+      "detail": "Electron microscope (L-20261201-21, 143 views, the only long video with a retention curve): the three biggest drops are hook2 at 6.5 s (-13.8 points), then the two route lines, 'Today we follow one electron... leaves a gun at the top, then falls through a column' at 15 s (-8.1) and 'Magnetic lenses bend it, it passes through a thin slice, and a detector catches it' at 23.7 s (-9.2): 17 points in 9 seconds while the narrator lists every stop, i.e. tells the whole video in two lines. 56.4% were left at 30 s. The keyboard long (L-20261206-21) opens well (an open loop, 'phantom letters') but still speaks a four-stop route at beat 4 ('starts in the switch... crosses a grid of wires to a tiny chip, gets cleaned up, and leaves down the cable'). Studio, from the next long video: the route is a picture (the object's parts lighting up in order, 6-8 s, music up) with at most one spoken line, and that line names only the question the ending answers ('...and the one part that stops letters you never typed'), never the list of stops. Known it worked: no drop deeper than 5 points on the route beat and the 30-s hold above 56% on the next long video with 100+ views (analytics.json drops).",
+      "where": "script",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-07",
+      "status": "open"
+    },
+    {
+      "id": "tech-long-first-chapter-concrete",
+      "kind": "craft",
+      "title": "Chapter one is the machine doing its thing, never the theory behind it",
+      "detail": "The microscope long kept 20.8% on average of 430 s, so the typical viewer left by about 1:30, the end of chapter one: eight beats (w_wave .. w_atoms) on what a wavelength is and why light can't resolve an atom, with no microscope on screen, for a click that promised a photo of an atom. YouTube's own retention guide: if the moments that hold everyone come late, move them earlier (support.google.com/youtube/answer/9314415). Guo, Kim and Rubin's study of 6.9M edX video sessions recommends chunks under 6 minutes: each chapter must earn the next on its own. Studio: chapter one starts at the object the title names, doing the thing (the beam leaving the gun, the key going down), and the theory comes later, at most 3 beats, as the answer to a question the viewer has just been made to ask. The keyboard long already does this (s_open: pull off a keycap). Known it worked: average % viewed of the next long videos above the microscope's 20.8% once they pass 100 views.",
+      "where": "script",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-07",
+      "status": "open"
+    },
+    {
+      "id": "tech-long-chapter-hold-export",
+      "kind": "bug",
+      "title": "We can't see where long viewers leave after 25 s: export the hold at each chapter start",
+      "detail": "stats.yml fetches the whole 100-point retention curve (workers/lib/youtube.ts, elapsedVideoTimeRatio), but the channel's metrics/analytics.json keeps only the top three drops of 10+ points, and for the microscope long all three fall in the first 24 s. So the 1:00-7:00 shape, the test for tech-long-walk-the-object ('no chapter-boundary cliff deeper than 10 points') and tech-long-no-progress-on-screen ('the 2:00-4:00 slope flattens'), can't be read by Scout, Studio or the reviewer. Auditor: for long videos, add to each analytics.json entry a 'chapters' list ({beat, at, hold}) with the audienceWatchRatio at the start of every chapter, tease and recap beat (beat times from the video's timeline/render.json), plus the hold at 60 s and 120 s. Known it's fixed: L-20261201-21's entry shows a hold for each of its ~9 chapters.",
+      "where": "template",
+      "route": "adopt",
+      "priority": "normal",
+      "found": "2026-12-07",
       "status": "open"
     }
   ]

@@ -63,6 +63,26 @@
       "priority": "normal",
       "resolution": "Nothing for the improver: research already filters the feed; the planner reads the owner notes.",
       "resolvedAt": "2026-12-04"
+    },
+    {
+      "id": "kch-recipe-speed-text",
+      "date": "2026-12-08",
+      "area": "voice",
+      "title": "Recipe still says the voice is 1.15x; Shorts are spoken at 1.44x since 30 Nov",
+      "change": "Two stale texts say the Shorts voice is 1.15x while every Short since 1 Dec speaks at 1.44x (generator/pack.py OWNER_PACE, from the owner's 30 Nov note 'increase the pace by 1.25'): (1) channels/kaise-chalta-hai/prompts/recipe.md, Voice section: 'Speed 1.15x, soft start' -> 'Speed 1.44x (owner, 30 Nov), soft start'; (2) channels/kaise-chalta-hai/channel.json voiceSpeed.short 1.15 and its _why -> 1.44 with the owner's 30 Nov note, so the pack, the recipe and the renderer agree and nobody 'restores' 1.15 from the pack. Text fixes matching the owner's change, not a recipe change.",
+      "evidence": [
+        "channels/kaise-chalta-hai/journal.md 2026-11-30",
+        "generator/pack.py voice_speed (OWNER_PACE overrides channel.json)",
+        "channels/kaise-chalta-hai/videos/v-20261207-71/timeline.json speed 1.44"
+      ],
+      "expectedEffect": "No wrong guidance to the writer about line lengths (at 1.44x a line holds ~25% more words than the recipe implies).",
+      "confidence": "high",
+      "effort": "S",
+      "risk": "none",
+      "metric": "qa_failures",
+      "status": "new",
+      "route": "adopt",
+      "priority": "normal"
     }
   ]
 }
