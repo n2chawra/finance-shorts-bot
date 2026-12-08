@@ -5,7 +5,7 @@
       "area": "hook",
       "metric": "stayed",
       "format": "short",
-      "status": "running",
+      "status": "abandoned",
       "startedAt": "2026-11-24",
       "templates": [
         "short_story"
@@ -19,7 +19,18 @@
       "description": "Craze & Crash Shorts: frame 1 is the document with the figure highlighted, against the object-first frame (judged on stayed to watch)",
       "cycle": 1,
       "extended": true,
-      "maxDays": 14
+      "maxDays": 14,
+      "closedAt": "2026-12-08",
+      "result": {
+        "verdict": "abandon",
+        "value_on": 0.446,
+        "value_off": 0.396,
+        "points": 5.0,
+        "confidence": 0.888,
+        "n_on": 11,
+        "n_off": 6,
+        "why": "no clear difference in stayed to watch after the extension (evaluator, 8 Dec)"
+      }
     }
   ]
 }

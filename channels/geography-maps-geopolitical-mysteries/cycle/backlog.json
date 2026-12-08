@@ -2,18 +2,6 @@
   "note": "The weekly loop's first challengers, from the research (17 Nov 2026): what the research was unsure of, ranked, alternating first-second and look tests.",
   "candidates": [
     {
-      "id": "geo-figures-as-quantity",
-      "kind": "look",
-      "area": "motion",
-      "metric": "heldAfterHook",
-      "from": "owner note cmx5rkaje0001l509nlixw2sl (2026-12-02, on v-20261202-12)",
-      "test": "a figure is shown as the quantity it counts, filling the map while its number rolls up (193 countries as 193 pins dropping onto the world, 7,000 languages as a swarm of dots spreading over it, New Guinea cracking into its pieces one by one), instead of popping onto a sign or board beside the map",
-      "on": "Every figure after the hook is drawn as the thing it counts, appearing on the map as the number rolls up with countText on its spoken word (pins, dots, pieces, ships); a sign only labels it.",
-      "off": "Figures pop onto a Sign or board beside the map with a pulse on their spoken word (the champion).",
-      "why": "Owner, 2026-12-02: 'The showing numbers in the board animation is very poor/boring. try something else more engaging.' On v-20261202-12 both figure beats (Rule, Shatter) pop a number onto a Sign next to a still map.",
-      "status": "queued"
-    },
-    {
       "id": "geo-length-45",
       "kind": "first-second",
       "test": "45-55 s Shorts against the 60-80 s champion",
@@ -155,8 +143,8 @@
       "why": "Within each story our faster beds kept more viewers to the end: what_if_world 90-99 BPM 61.0% stayed (n=8) vs 80-89 BPM 55.3% (n=10); why_shaped 80-89 BPM 61.2% (n=3) vs 70-79 BPM 54.6% (n=13) (metrics/videos.json, 34 Shorts). But held after the hook, this test's metric, goes the other way in what_if_world (0.198 vs 0.223) and genre is tied to the story (atlas = what-if, explorer = why), so the evidence is weak: last among the look tests. Tempo stays rotated within the range (variety rules)."
     }
   ],
-  "running": "geo-claim-hook",
-  "cycle": 2,
+  "running": "geo-figures-as-quantity",
+  "cycle": 3,
   "history": [
     {
       "cycle": 1,
@@ -175,11 +163,34 @@
       "from": "research 2026-11-17",
       "cycle": 2,
       "started": "2026-11-24",
-      "verdict": null,
-      "note": "geo-length-45 is above it on the list but needs Shorts under the owner's 60-80 s length setting, so it waits for the owner."
+      "verdict": "abandon",
+      "note": "geo-length-45 is above it on the list but needs Shorts under the owner's 60-80 s length setting, so it waits for the owner.",
+      "closed": "2026-12-08",
+      "result": "stayed to watch 57.6% with it vs 56.3% without (10 vs 11 Shorts), +1.3 points at 72% confidence after the extension: no clear difference"
+    },
+    {
+      "id": "geo-figures-as-quantity",
+      "kind": "look",
+      "area": "motion",
+      "metric": "heldAfterHook",
+      "from": "owner note cmx5rkaje0001l509nlixw2sl (2026-12-02, on v-20261202-12)",
+      "test": "a figure is shown as the quantity it counts, filling the map while its number rolls up (193 countries as 193 pins dropping onto the world, 7,000 languages as a swarm of dots spreading over it, New Guinea cracking into its pieces one by one), instead of popping onto a sign or board beside the map",
+      "on": "Every figure after the hook is drawn as the thing it counts, appearing on the map as the number rolls up with countText on its spoken word (pins, dots, pieces, ships); a sign only labels it.",
+      "off": "Figures pop onto a Sign or board beside the map with a pulse on their spoken word (the champion).",
+      "why": "Owner, 2026-12-02: 'The showing numbers in the board animation is very poor/boring. try something else more engaging.' On v-20261202-12 both figure beats (Rule, Shatter) pop a number onto a Sign next to a still map.",
+      "cycle": 3,
+      "started": "2026-12-08",
+      "verdict": null
     }
   ],
-  "stayedByCycle": [],
+  "stayedByCycle": [
+    {
+      "cycle": 2,
+      "champion": 0.563,
+      "challenger": 0.576,
+      "verdict": "abandon"
+    }
+  ],
   "challengers": [
     {
       "id": "study-secPerShot",

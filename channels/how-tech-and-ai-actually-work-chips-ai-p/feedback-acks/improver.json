@@ -60,6 +60,18 @@
       "action": "fixed",
       "commit": "c8116b3",
       "note": "The calmer camera across the whole 3D kit: every long video's own camera code kept 'drifting in slowly until the next word, so it never parks', so the frame crept under every line. The 3D kit now has wordCamera (three/Director.ts): it moves on its word, lands within 0.8 s and holds still until the next one, so what moves while a line explains is the machine, not the screen. The director must use it (director.md rule 5) and the checklist says so. Zoomed-out framing was fixed on 4 Dec; Studio already answered the hook."
+    },
+    {
+      "id": "cmxd29jqg0001lf097p6f5iil",
+      "action": "fixed",
+      "commit": "af21fad",
+      "note": "Fixed at the source for every channel: the director has a new rule 16 'Never AI slop' (every model of a real thing follows its published layout and names it in params.ref; every moment is a change the line names, never a glint on a word; a new picture every sentence; no more than ~25 s on one component in a long video; the camera moves only to show the next thing), QA now rejects slop as a big problem (item S: a wrong model, two sentences over one unchanging picture, decorative moments, a repeated shot), and the build gate below stops the padding that made L-20261208-21 feel empty."
+    },
+    {
+      "id": "cmxeo8m6w0001l509lacrlteo",
+      "action": "fixed",
+      "commit": "7dd87df",
+      "note": "Found why: L-20261208-21 passed the 'something new every 1.8 s' gate with 299 fake moments (a glint 'as \"and\" is said'), while its real changes were up to 5.9 s apart and over 3 s apart in 32 of 57 beats. The gate now ignores those fillers, a long video needs a real change at least every 3 s, and a video whose moments are over a fifth fillers fails. That video (already queued) and L-20261206-21 would both fail now; no Short on any channel is affected. Re-making the queued video is Studio's call."
     }
   ]
 }
