@@ -1,5 +1,7 @@
 # India Maps: advice for the Launch review
 
+> **Superseded 2026-12-08** for topic kinds and audience: the owner repositioned the channel to pop maps for adults 18-35 in six pillars (`research/repositioning-2026-12-08.md`, profile.md, prompts/recipe.md). The kinds and shares below are the launch's, kept as history; the look and sound sections still hold.
+
 From the scan of 24 Nov 2026 (26 on-niche channels), `families.json` (2,310 titles labelled), four reference Shorts
 watched (`research/sheets/`) and the sound probe (`research/sound.md`).
 
