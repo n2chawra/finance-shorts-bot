@@ -1,5 +1,7 @@
 # Owner-run: change dashboard settings without the Settings page (workers/set-settings.ts).
 #   gh workflow run set-settings.yml -f patch='{"uploadTimes": ["05:37", "12:37", "19:07", "23:37"]}'
+# One channel (its own settings, and pause/resume):
+#   gh workflow run set-settings.yml -f channel=<slug> -f status=paused -f patch='{"generationPaused": true, "uploadsPaused": true}'
 # The ingest run that follows writes the new values to config/settings.json for the routines.
 name: Set settings
 
@@ -8,7 +10,16 @@ on:
     inputs:
       patch:
         description: 'JSON of the settings to change, e.g. {"longUploadTimes": ["06:07"]}'
-        required: true
+        required: false
+        default: '{}'
+      channel:
+        description: 'Channel slug: patch that channel''s own settings instead of the platform''s'
+        required: false
+        default: ''
+      status:
+        description: 'With channel: active or paused (empty keeps it)'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -27,6 +38,8 @@ jobs:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
       DIRECT_URL: ${{ secrets.DIRECT_URL }}
       SETTINGS_PATCH: ${{ inputs.patch }}
+      SETTINGS_CHANNEL: ${{ inputs.channel }}
+      SETTINGS_STATUS: ${{ inputs.status }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { applyPatch } from "../set-settings.ts";
+import { applyChannelPatch, applyPatch } from "../set-settings.ts";
+import { DEFAULT_SETTINGS } from "../lib/settings.ts";
 
 const STORED = { uploadTimes: ["12:37", "19:07"], agents: { paused: false, research: true, improver: true, dashboard: true, maxActiveExperiments: 3 } };
 
@@ -17,4 +18,11 @@ test("rejects unknown keys and invalid values", () => {
   assert.throws(() => applyPatch(STORED, { nope: 1 } as never), /unknown setting/);
   assert.throws(() => applyPatch(STORED, { uploadTimes: ["25:00"] }));
   assert.throws(() => applyPatch(STORED, { uploadTimes: ["01:00", "02:00", "03:00", "04:00", "05:00"] }));
+});
+
+test("a channel patch keeps its other settings and refuses platform-only keys", () => {
+  const next = applyChannelPatch(DEFAULT_SETTINGS, { dailyVideoTarget: 2 }, { generationPaused: true, uploadsPaused: true });
+  assert.deepEqual(next, { dailyVideoTarget: 2, generationPaused: true, uploadsPaused: true });
+  assert.throws(() => applyChannelPatch(DEFAULT_SETTINGS, {}, { agents: {} } as never), /not a channel setting/);
+  assert.throws(() => applyChannelPatch(DEFAULT_SETTINGS, {}, { uploadTimes: ["25:00"] }));
 });
