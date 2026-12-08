@@ -1,0 +1,683 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 71942,
+ "story": "promo_why_it_failed",
+ "shape": "the-pile-above-the-joint",
+ "currency": "USD",
+ "style": {
+  "recipe": "chalk-site",
+  "palette": "sky",
+  "genre": "undertow",
+  "key": "D",
+  "bpm": 56
+ },
+ "arms": {
+  "length": "30-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "challenge",
+ "cta": "The thin plates, or the gravel parked above them: which should have been caught? Comment",
+ "feed_id": "2026-12-07-i35w-gravel-over-u10",
+ "facts": [
+  {
+   "label": "Height the main span fell into the river, feet",
+   "value": 108,
+   "unit": "count",
+   "as_of": "2026-12-07",
+   "source": "NTSB",
+   "url": "https://www.ntsb.gov/investigations/Pages/HWY07MH024.aspx",
+   "fixed": true
+  },
+  {
+   "label": "Vehicles on the part of the bridge that collapsed",
+   "value": 111,
+   "unit": "count",
+   "as_of": "2026-12-07",
+   "source": "NTSB",
+   "url": "https://www.ntsb.gov/investigations/Pages/HWY07MH024.aspx",
+   "fixed": true
+  },
+  {
+   "label": "People who died",
+   "value": 13,
+   "unit": "count",
+   "as_of": "2026-12-07",
+   "source": "NTSB",
+   "url": "https://www.ntsb.gov/investigations/Pages/HWY07MH024.aspx",
+   "fixed": true
+  },
+  {
+   "label": "Travel lanes closed for roadwork that day",
+   "value": 4,
+   "unit": "count",
+   "as_of": "2026-12-07",
+   "source": "NTSB",
+   "url": "https://www.ntsb.gov/investigations/Pages/HWY07MH024.aspx",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "narrator": "bm_lewis",
+ "studied_skip": "the channel has no study rules yet",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "fail",
+  "sec": 3.0,
+  "words": "Spot *it*?",
+  "tag": "Minneapolis",
+  "angle": "challenge",
+  "pattern": "the niche's covers show the fallen span in the river with big words; ours shows the span mid-drop with the gravel piles still on its deck",
+  "references": [
+   {
+    "id": "iijHgqUmah8",
+    "views": 1350261,
+    "what": "the collapsed bridge in the river"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Spot what's wrong with I-thirty-five-W.",
+   "events": {
+    "Spot": {
+     "word": "Spot"
+    },
+    "wrong": {
+     "word": "wrong"
+    },
+    "with": {
+     "word": "with"
+    },
+    "bridge": {
+     "word": "I-thirty-five-W"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "mode": "hook",
+    "place": "the I-35W deck truss over the Mississippi in Minneapolis in the early evening, traffic moving, grey piles in two coned-off lanes near mid-span",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "bridge",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Spot",
+      "what": "the bridge over the river with traffic moving and the city behind, the date caption and the reconstruction tag"
+     },
+     {
+      "at": "wrong",
+      "what": "a question tag types on over the deck"
+     },
+     {
+      "at": "bridge",
+      "what": "push toward the middle of the span, the grey piles in the closed lanes in view, the joint under them glinting amber"
+     }
+    ],
+    "things": [
+     "deck truss bridge",
+     "river",
+     "traffic",
+     "grey piles",
+     "cones",
+     "skyline"
+    ]
+   }
+  },
+  {
+   "id": "lanes",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "Roadwork had closed {fact4} of its lanes, and piles of sand and gravel sat in two of them.",
+   "events": {
+    "Roadwork": {
+     "word": "Roadwork"
+    },
+    "closed": {
+     "word": "closed"
+    },
+    "lanes": {
+     "word": "lanes"
+    },
+    "piles": {
+     "word": "piles"
+    },
+    "gravel": {
+     "word": "gravel"
+    },
+    "two": {
+     "word": "two"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "mode": "lanes",
+    "place": "on the deck near mid-span: the closed lanes behind cones, a loader beside heaps of sand and gravel, traffic passing in the open lanes",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "piles",
+      "size": "close"
+     },
+     {
+      "at": "two",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Roadwork",
+      "what": "the deck at lane height, cones in a line"
+     },
+     {
+      "at": "closed",
+      "what": "the lanes-closed plate lands with the figure"
+     },
+     {
+      "at": "lanes",
+      "what": "traffic squeezes past the cones"
+     },
+     {
+      "at": "piles",
+      "what": "close on the grey heaps growing as the loader tips more"
+     },
+     {
+      "at": "gravel",
+      "what": "SAND AND GRAVEL types on"
+     },
+     {
+      "at": "two",
+      "what": "the two closed lanes outlined, heaps in both"
+     }
+    ],
+    "things": [
+     "bridge deck",
+     "cones",
+     "gravel heaps",
+     "loader",
+     "cars",
+     "lane lines"
+    ],
+    "fig": {
+     "lanes": "{fact4}"
+    }
+   }
+  },
+  {
+   "id": "joint",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Right under the piles, steel beams met at joints, held by plates called gussets.",
+   "events": {
+    "Right": {
+     "word": "Right"
+    },
+    "under": {
+     "word": "under"
+    },
+    "beams": {
+     "word": "beams"
+    },
+    "joints": {
+     "word": "joints"
+    },
+    "plates": {
+     "word": "plates"
+    },
+    "gussets": {
+     "word": "gussets"
+    }
+   },
+   "params": {
+    "component": "Joint",
+    "mode": "joint",
+    "place": "under the deck inside the steel truss: one joint where the top chord, diagonals and vertical meet between two riveted plates",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "plates",
+      "size": "close"
+     },
+     {
+      "at": "gussets",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Right",
+      "what": "the camera drops down past the deck edge into the truss"
+     },
+     {
+      "at": "under",
+      "what": "the joint under the piles comes into frame"
+     },
+     {
+      "at": "beams",
+      "what": "the beams meeting at the joint light one by one"
+     },
+     {
+      "at": "joints",
+      "what": "JOINT types on"
+     },
+     {
+      "at": "plates",
+      "what": "close on the riveted plate"
+     },
+     {
+      "at": "gussets",
+      "what": "GUSSET PLATE types on, the plate edged in yellow"
+     }
+    ],
+    "things": [
+     "truss joint",
+     "top chord",
+     "diagonals",
+     "vertical",
+     "gusset plates",
+     "rivets"
+    ]
+   }
+  },
+  {
+   "id": "thin",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "But those plates were designed too thin, a mistake made before the bridge was even built.",
+   "events": {
+    "But": {
+     "word": "But"
+    },
+    "plates": {
+     "word": "plates"
+    },
+    "designed": {
+     "word": "designed"
+    },
+    "thin": {
+     "word": "thin"
+    },
+    "mistake": {
+     "word": "mistake"
+    },
+    "built": {
+     "word": "built"
+    }
+   },
+   "params": {
+    "component": "Plate",
+    "mode": "thin",
+    "place": "a chalk drawing of the joint on a site board: the plate between the beams, its edge seen side-on",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "thin",
+      "size": "close"
+     },
+     {
+      "at": "built",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "But",
+      "what": "the joint draws on in chalk"
+     },
+     {
+      "at": "plates",
+      "what": "the two plates seen edge-on, sandwiching the beams"
+     },
+     {
+      "at": "designed",
+      "what": "a drawing sheet slides in with the plate outline"
+     },
+     {
+      "at": "thin",
+      "what": "the plate's edge narrows to a thin line, TOO THIN stamps on"
+     },
+     {
+      "at": "mistake",
+      "what": "a red ring circles the plate"
+     },
+     {
+      "at": "built",
+      "what": "the sheet's DESIGN label is struck through in red"
+     }
+    ],
+    "things": [
+     "chalk joint drawing",
+     "gusset plates edge-on",
+     "design sheet",
+     "stamp",
+     "red ring"
+    ]
+   }
+  },
+  {
+   "id": "turn",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "They held for decades. So why fail that evening? The extra weight sat right above them.",
+   "events": {
+    "held": {
+     "word": "held"
+    },
+    "decades": {
+     "word": "decades"
+    },
+    "fail": {
+     "word": "fail"
+    },
+    "evening": {
+     "word": "evening"
+    },
+    "weight": {
+     "word": "weight"
+    },
+    "sat": {
+     "word": "sat"
+    },
+    "above": {
+     "word": "above"
+    }
+   },
+   "params": {
+    "component": "Joint",
+    "mode": "turn",
+    "place": "the same joint under the deck, the evening light, load arrows pressing down from the gravel above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "weight",
+      "size": "close"
+     },
+     {
+      "at": "above",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "held",
+      "what": "the joint quiet, traffic shadows flickering over it"
+     },
+     {
+      "at": "decades",
+      "what": "HELD FOR DECADES types on"
+     },
+     {
+      "at": "evening",
+      "what": "the light turns orange"
+     },
+     {
+      "at": "weight",
+      "what": "load arrows press down on the top chord"
+     },
+     {
+      "at": "sat",
+      "what": "the plates warm from grey to amber"
+     },
+     {
+      "at": "above",
+      "what": "the plates bow outward, amber turning red"
+     }
+    ],
+    "things": [
+     "truss joint",
+     "gusset plates",
+     "load arrows",
+     "evening light"
+    ],
+    "shows": "load arrows from the gravel press down on the top chord, and the gusset plates between the beams warm to amber and bow outward under them"
+   }
+  },
+  {
+   "id": "fail",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "A joint gave way, and the main span dropped {fact1} feet into the Mississippi.",
+   "events": {
+    "joint": {
+     "word": "joint"
+    },
+    "gave": {
+     "word": "gave"
+    },
+    "main": {
+     "word": "main"
+    },
+    "span": {
+     "word": "span"
+    },
+    "dropped": {
+     "word": "dropped"
+    },
+    "Mississippi": {
+     "word": "Mississippi"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "mode": "fail",
+    "place": "the bridge from upstream at river level as the main span falls into the river",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "main",
+      "size": "wide"
+     },
+     {
+      "at": "Mississippi",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "joint",
+      "what": "silence, the plate tears with a red crack"
+     },
+     {
+      "at": "gave",
+      "what": "a sub-boom, the joint parts"
+     },
+     {
+      "at": "main",
+      "what": "cut wide: the main span sags in the middle"
+     },
+     {
+      "at": "span",
+      "what": "the whole span drops between its piers"
+     },
+     {
+      "at": "dropped",
+      "what": "the drop height readout counts as it falls"
+     },
+     {
+      "at": "Mississippi",
+      "what": "the span hits the water, spray bursts"
+     }
+    ],
+    "things": [
+     "torn joint",
+     "falling main span",
+     "piers",
+     "river",
+     "spray",
+     "height readout"
+    ],
+    "fig": {
+     "drop": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "subboom",
+     "at": "gave"
+    },
+    {
+     "kind": "rush",
+     "at": "Mississippi"
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "{fact2} vehicles were on the part that fell. {fact3} people died.",
+   "events": {
+    "vehicles": {
+     "word": "vehicles"
+    },
+    "part": {
+     "word": "part"
+    },
+    "fell": {
+     "word": "fell"
+    },
+    "people": {
+     "word": "people"
+    },
+    "died": {
+     "word": "died"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "mode": "payoff",
+    "place": "the fallen span lying in the river at dusk, rescuers in hi-vis with lamps on its deck, rescue boats' lights on the water",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "people",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "vehicles",
+      "what": "the vehicle count lands on a plate over the fallen deck"
+     },
+     {
+      "at": "part",
+      "what": "the cars on the fallen deck catch the light"
+     },
+     {
+      "at": "fell",
+      "what": "rescuers with head lamps move across the fallen deck, boat lights sweep the water"
+     },
+     {
+      "at": "people",
+      "what": "push in, the toll on its plate"
+     },
+     {
+      "at": "died",
+      "what": "the lights hold still"
+     }
+    ],
+    "things": [
+     "fallen span",
+     "cars on the deck",
+     "rescuers with lamps",
+     "rescue boats",
+     "vehicle plate",
+     "toll plate"
+    ],
+    "fig": {
+     "vehicles": "{fact2}",
+     "died": "{fact3}"
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "And the gravel was right there, on the deck.",
+   "events": {
+    "gravel": {
+     "word": "gravel"
+    },
+    "right": {
+     "word": "right"
+    },
+    "deck": {
+     "word": "deck"
+    }
+   },
+   "params": {
+    "component": "Bridge",
+    "mode": "loop",
+    "place": "the bridge whole again over the river, traffic moving, the piles in the closed lanes",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "deck",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "gravel",
+      "what": "close on the grey piles in the closed lanes"
+     },
+     {
+      "at": "right",
+      "what": "a ring draws round them"
+     },
+     {
+      "at": "deck",
+      "what": "pull back to the hook's first framing"
+     }
+    ],
+    "things": [
+     "deck truss bridge",
+     "gravel piles",
+     "traffic"
+    ]
+   }
+  }
+ ]
+}

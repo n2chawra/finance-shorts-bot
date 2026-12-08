@@ -1,30 +1,6 @@
 {
   "merges": [
     {
-      "at": "2026-11-11T09:19:36+00:00",
-      "dayIst": "2026-11-11",
-      "agent": "dashboard",
-      "branch": "agent/dashboard/2026-11-11",
-      "result": "merged",
-      "reasons": [],
-      "files": [
-        "apps/dashboard/e2e/smoke.spec.ts",
-        "apps/dashboard/src/app/videos/[id]/page.tsx",
-        "apps/dashboard/src/app/videos/page.tsx",
-        "apps/dashboard/src/components/origin.tsx",
-        "apps/dashboard/src/lib/origin.ts",
-        "apps/dashboard/src/lib/schemas.ts",
-        "apps/dashboard/src/lib/store.db.ts",
-        "apps/dashboard/src/lib/store.sample.ts",
-        "improvement/activity/2026-11-11-dashboard.json",
-        "improvement/dashboard/2026-11-11.md",
-        "improvement/dashboard/backlog.json",
-        "improvement/feedback-acks/dashboard.json"
-      ],
-      "commit": "7f8fd6307a0a665799ecca5cc8106b0b8886e475",
-      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/42993769282"
-    },
-    {
       "at": "2026-11-11T09:24:14+00:00",
       "dayIst": "2026-11-11",
       "agent": "studio",
@@ -6632,6 +6608,26 @@
       ],
       "commit": "9e08a50a1bd736e643112101d33cd0a2e377a516",
       "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/48108888095"
+    },
+    {
+      "at": "2026-12-08T16:46:53+00:00",
+      "dayIst": "2026-12-08",
+      "agent": "dashboard",
+      "branch": "agent/dashboard/2026-12-08",
+      "result": "blocked",
+      "reasons": [
+        "apps/dashboard/src/app/channels/page.tsx: changes the upload schedule settings (owner only)"
+      ],
+      "files": [
+        "apps/dashboard/e2e/smoke.spec.ts",
+        "apps/dashboard/src/app/channels/page.tsx",
+        "apps/dashboard/src/app/queue/page.tsx",
+        "improvement/activity/2026-12-08-dashboard.json",
+        "improvement/dashboard/2026-12-08.md",
+        "improvement/dashboard/backlog.json"
+      ],
+      "commit": "",
+      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/48110032354"
     }
   ]
 }
