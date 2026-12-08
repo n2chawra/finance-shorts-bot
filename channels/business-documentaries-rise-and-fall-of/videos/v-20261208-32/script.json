@@ -1,0 +1,1158 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 24876,
+ "story": "product_craze_short",
+ "shape": "the-wrong-legend",
+ "currency": "USD",
+ "style": {
+  "palette": "ember",
+  "genre": "ledger",
+  "key": "D",
+  "bpm": 78
+ },
+ "arms": {
+  "length": "30-55",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "myth",
+ "cta": "Plastic or metal: which fidget spinner did you own? Comment",
+ "feed_id": "2026-12-03-fidget-spinner-peak-short",
+ "facts": [
+  {
+   "label": "Fidget spinners' share of daily online toy sales at the peak (Slice Intelligence)",
+   "value": 17,
+   "unit": "percent",
+   "as_of": "2017-05-05",
+   "source": "Fortune",
+   "url": "https://fortune.com/2017/06/13/the-fidget-spinner-trend-is-ending-and-you-missed-it/",
+   "fixed": true
+  },
+  {
+   "label": "Fidget spinners' share of Amazon's top ten products in April 2017 (Jumpshot)",
+   "value": 14,
+   "unit": "percent",
+   "as_of": "2017-04-30",
+   "source": "Fortune",
+   "url": "https://fortune.com/2017/06/13/the-fidget-spinner-trend-is-ending-and-you-missed-it/",
+   "fixed": true
+  },
+  {
+   "label": "Amazon toy bestseller spots fidget spinners held on 12 June 2017",
+   "value": 3,
+   "unit": "count",
+   "as_of": "2017-06-12",
+   "source": "Fortune",
+   "url": "https://fortune.com/2017/06/13/the-fidget-spinner-trend-is-ending-and-you-missed-it/",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.0,
+  "words": "The *wrong* inventor",
+  "angle": "product"
+ },
+ "narrator": "am_fenrir",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "Fidget spinners took over every playground.",
+   "events": {
+    "fidget": {
+     "word": "Fidget"
+    },
+    "took": {
+     "word": "took"
+    },
+    "every": {
+     "word": "every"
+    },
+    "playground": {
+     "word": "playground"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "playground",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "a yellow fidget spinner on a wooden desk",
+     "a spinner in a hand",
+     "a Tokyo shop rack of spinners",
+     "a school playground"
+    ],
+    "things": [
+     "fidget spinner",
+     "inventor label",
+     "playground"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "took",
+      "size": "medium"
+     },
+     {
+      "at": "playground",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "fidget",
+      "what": "a label names the fidget spinner"
+     },
+     {
+      "at": "took",
+      "what": "cut to a spinner in a hand, a WRONG INVENTOR stamp slams over it"
+     },
+     {
+      "at": "every",
+      "what": "cut to a shop rack full of spinners"
+     },
+     {
+      "at": "playground",
+      "what": "cut to a playground"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "montage",
+      "mode": "punch",
+      "grade": "warm",
+      "items": [
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-fidget-spinner-yellow-2026-01-4b8ca263.jpg",
+        "focus": [
+         0.5,
+         0.5
+        ]
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-fidget-spinner-in-hand-eda9236d.jpg",
+        "focus": [
+         0.55,
+         0.45
+        ],
+        "at": "took"
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-fidgetspinnersforsale-tokyoarea-july23-2017-e00038aa.jpg",
+        "focus": [
+         0.6,
+         0.55
+        ],
+        "at": "every"
+       }
+      ],
+      "out": "playground"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-children-s-playground-geograph-org-uk-5606737-98085c5f.jpg",
+      "focus": [
+       0.6,
+       0.5
+      ],
+      "move": "drift-left",
+      "amount": 0.1,
+      "grade": "doc",
+      "fit": "focus",
+      "at": "playground"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Fidget spinner",
+      "at": "fidget",
+      "out": "took"
+     },
+     {
+      "kind": "stamp",
+      "text": "Wrong inventor",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.22
+      ],
+      "tilt": -6,
+      "at": "took",
+      "out": "playground"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "peak",
+   "role": "promise",
+   "say": "That April, it filled {fact2} of Amazon's top ten products. And the famous story of its inventor was wrong.",
+   "events": {
+    "april": {
+     "word": "April"
+    },
+    "amazon": {
+     "word": "Amazon's"
+    },
+    "products": {
+     "word": "products"
+    },
+    "famous": {
+     "word": "famous"
+    },
+    "inventor": {
+     "word": "inventor"
+    },
+    "wrong": {
+     "word": "wrong"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "amazon",
+     "gain": 0.28
+    },
+    {
+     "kind": "thud",
+     "at": "wrong",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "a red fidget spinner on a white table",
+     "an orange spinner under a studio light"
+    ],
+    "things": [
+     "red spinner",
+     "top ten share",
+     "orange spinner",
+     "inventor label"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "amazon",
+      "size": "close"
+     },
+     {
+      "at": "famous",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "april",
+      "what": "the red spinner pushes in"
+     },
+     {
+      "at": "amazon",
+      "what": "the top ten share counts up over it"
+     },
+     {
+      "at": "famous",
+      "what": "cut to the orange spinner, a label reads The inventor"
+     },
+     {
+      "at": "wrong",
+      "what": "a stamp: MYTH"
+     }
+    ],
+    "fig": {
+     "top": "{fact2}"
+    },
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-fidget-spinner-red-cropped-8e52080d.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc",
+      "fit": "focus",
+      "out": "famous"
+     },
+     {
+      "kind": "count",
+      "figure": "top",
+      "unit": "of Amazon's top ten products",
+      "eyebrow": "April",
+      "countAt": "amazon",
+      "tone": "gold",
+      "pos": "low",
+      "at": "amazon",
+      "out": "famous",
+      "dim": 0.35,
+      "blur": 0
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-fidgetspinner-03f226b6.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "warm",
+      "fit": "focus",
+      "at": "famous"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "The inventor?",
+      "at": "inventor",
+      "out": "wrong"
+     },
+     {
+      "kind": "stamp",
+      "text": "Myth",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.2
+      ],
+      "tilt": 5,
+      "at": "wrong"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "amazon",
+   "role": "build",
+   "say": "By late May, spinners were {fact1} of a day's online toy sales in America.",
+   "events": {
+    "late": {
+     "word": "late"
+    },
+    "spinners": {
+     "word": "spinners"
+    },
+    "online": {
+     "word": "online"
+    },
+    "america": {
+     "word": "America"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "online",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "an Amazon warehouse"
+    ],
+    "things": [
+     "Amazon warehouse",
+     "online sales share"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "online",
+      "size": "medium"
+     },
+     {
+      "at": "america",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "late",
+      "what": "the warehouse pushes in"
+     },
+     {
+      "at": "online",
+      "what": "the online sales share counts up"
+     },
+     {
+      "at": "america",
+      "what": "a stamp: CRAZE"
+     }
+    ],
+    "fig": {
+     "share": "{fact1}"
+    },
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-amazon-warehouse-dsa6-geograph-org-uk-7688795-f2a275e5.jpg",
+      "focus": [
+       0.62,
+       0.45
+      ],
+      "move": "push",
+      "amount": 0.14,
+      "grade": "cold",
+      "fit": "focus"
+     },
+     {
+      "kind": "count",
+      "figure": "share",
+      "unit": "of a day's online toy sales",
+      "eyebrow": "Late May",
+      "countAt": "online",
+      "tone": "white",
+      "pos": "low",
+      "at": "online",
+      "dim": 0.35,
+      "blur": 0
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "stamp",
+      "text": "Craze",
+      "tone": "white",
+      "pos": [
+       0.5,
+       0.2
+      ],
+      "tilt": 4,
+      "at": "america"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "fading",
+   "role": "build",
+   "say": "By the middle of June, fewer people searched for them, but spinners still held Amazon's top {fact3} toy spots.",
+   "events": {
+    "june": {
+     "word": "June"
+    },
+    "fewer": {
+     "word": "fewer"
+    },
+    "searched": {
+     "word": "searched"
+    },
+    "still": {
+     "word": "still"
+    },
+    "spots": {
+     "word": "spots"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "paper",
+     "at": "fewer",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "a spinner zipped in its case",
+     "the Fortune report",
+     "a lit spinner in a hand"
+    ],
+    "things": [
+     "spinner case",
+     "Fortune headline",
+     "toy spots"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "searched",
+      "size": "wide"
+     },
+     {
+      "at": "spots",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "june",
+      "what": "the spinner in its case pushes in"
+     },
+     {
+      "at": "fewer",
+      "what": "the Fortune headline lands"
+     },
+     {
+      "at": "still",
+      "what": "cut to a spinner lit up in a hand"
+     },
+     {
+      "at": "spots",
+      "what": "a label: the top toy spots"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-fidget-spinner-yellow-2026-02-6b359e11.jpg",
+      "focus": [
+       0.62,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc",
+      "fit": "focus"
+     },
+     {
+      "kind": "headline",
+      "items": [
+       {
+        "outlet": "Fortune",
+        "date": "2017-06-13",
+        "title": "The Fidget Spinner Trend Is Ending, and You Missed It",
+        "style": "web"
+       }
+      ],
+      "on": [
+       "fewer"
+      ],
+      "plate": false,
+      "at": "fewer",
+      "out": "still"
+     },
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-led-fidget-spinner-7cc05222.jpg",
+      "focus": [
+       0.4,
+       0.6
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc",
+      "fit": "focus",
+      "at": "still"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "Top {fact3} toys",
+      "sub": "on Amazon",
+      "at": "still"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "legend",
+   "role": "build",
+   "say": "Newspapers named its inventor: Catherine Hettinger, whose toy patent had lapsed before the craze.",
+   "events": {
+    "newspapers": {
+     "word": "Newspapers"
+    },
+    "inventor": {
+     "word": "inventor"
+    },
+    "catherine": {
+     "word": "Catherine"
+    },
+    "patent": {
+     "word": "patent"
+    },
+    "lapsed": {
+     "word": "lapsed"
+    },
+    "craze": {
+     "word": "craze"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "paper",
+     "at": "patent",
+     "gain": 0.28
+    },
+    {
+     "kind": "thud",
+     "at": "lapsed",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "a blue spinner on a white table",
+     "the Bloomberg report"
+    ],
+    "things": [
+     "blue spinner",
+     "Bloomberg headline",
+     "LAPSED stamp"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "patent",
+      "size": "medium"
+     },
+     {
+      "at": "lapsed",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "newspapers",
+      "what": "the Bloomberg headline lands over the blue spinner"
+     },
+     {
+      "at": "catherine",
+      "what": "the highlighter swipes Origin Story"
+     },
+     {
+      "at": "lapsed",
+      "what": "the headline slides out, the spinner pushes in"
+     },
+     {
+      "at": "craze",
+      "what": "a stamp: LAPSED"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-fidget-spinner-in-blue-4e4ac70b.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc",
+      "fit": "contain"
+     },
+     {
+      "kind": "headline",
+      "items": [
+       {
+        "outlet": "Bloomberg",
+        "date": "2017-05-11",
+        "title": "How the Fidget Spinner Origin Story Spun Out of Control",
+        "style": "web",
+        "hi": "Origin Story"
+       }
+      ],
+      "on": [
+       "newspapers"
+      ],
+      "markAt": "catherine",
+      "plate": false,
+      "at": "newspapers",
+      "out": "lapsed"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "stamp",
+      "text": "Lapsed",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.16
+      ],
+      "tilt": -5,
+      "at": "craze"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "turn",
+   "role": "turn",
+   "say": "But patent experts read it, and it didn't cover the spinners being sold.",
+   "events": {
+    "patent": {
+     "word": "patent"
+    },
+    "experts": {
+     "word": "experts"
+    },
+    "read": {
+     "word": "read"
+    },
+    "cover": {
+     "word": "cover"
+    },
+    "sold": {
+     "word": "sold"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "cover",
+     "gain": 0.28
+    }
+   ],
+   "params": {
+    "place": [
+     "a spinner on its box",
+     "the Fordham law journal page"
+    ],
+    "things": [
+     "Fordham IPLJ headline",
+     "NOT THIS TOY stamp"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "read",
+      "size": "close"
+     },
+     {
+      "at": "sold",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "patent",
+      "what": "the Fordham law journal card lands over a spinner on its box"
+     },
+     {
+      "at": "read",
+      "what": "the highlighter swipes the headline"
+     },
+     {
+      "at": "cover",
+      "what": "a stamp: NOT THIS TOY"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-hand-spinner-d32939d2.jpg",
+      "focus": [
+       0.5,
+       0.62
+      ],
+      "move": "push",
+      "amount": 0.12,
+      "grade": "doc",
+      "fit": "focus"
+     },
+     {
+      "kind": "headline",
+      "items": [
+       {
+        "outlet": "Fordham Intellectual Property, Media & Entertainment Law Journal",
+        "date": "2017-11-03",
+        "title": "Fidget Spinner Myth Debunked",
+        "style": "paper",
+        "hi": "Myth Debunked"
+       }
+      ],
+      "on": [
+       "patent"
+      ],
+      "markAt": "read",
+      "plate": false,
+      "at": "patent"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "stamp",
+      "text": "Not this toy",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.78
+      ],
+      "tilt": -5,
+      "at": "cover"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "expire",
+   "role": "build",
+   "say": "And even if she had kept paying for it, it would have run out years before the craze.",
+   "events": {
+    "even": {
+     "word": "even"
+    },
+    "paying": {
+     "word": "paying"
+    },
+    "run": {
+     "word": "run"
+    },
+    "years": {
+     "word": "years"
+    },
+    "craze": {
+     "word": "craze"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "run",
+     "gain": 0.25
+    }
+   ],
+   "params": {
+    "place": [
+     "a fidget spinner kiosk in a station passage"
+    ],
+    "things": [
+     "spinner kiosk",
+     "EXPIRED stamp"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "run",
+      "size": "medium"
+     },
+     {
+      "at": "craze",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "even",
+      "what": "the kiosk pushes in"
+     },
+     {
+      "at": "run",
+      "what": "a stamp: EXPIRED"
+     },
+     {
+      "at": "craze",
+      "what": "an arrow points at the FIDGET SPINNERS sign"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-fidget-spinners-37463238280-02d5f62d.jpg",
+      "focus": [
+       0.72,
+       0.45
+      ],
+      "move": "push",
+      "amount": 0.14,
+      "grade": "doc",
+      "fit": "focus"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "stamp",
+      "text": "Expired",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.2
+      ],
+      "tilt": 6,
+      "at": "run"
+     },
+     {
+      "kind": "arrow",
+      "from": [
+       0.3,
+       0.3
+      ],
+      "to": [
+       0.55,
+       0.42
+      ],
+      "label": "The craze",
+      "at": "craze"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "So the woman famous for missing the fidget spinner fortune never held a patent on the spinners people bought.",
+   "events": {
+    "woman": {
+     "word": "woman"
+    },
+    "missing": {
+     "word": "missing"
+    },
+    "fortune": {
+     "word": "fortune"
+    },
+    "never": {
+     "word": "never"
+    },
+    "patent": {
+     "word": "patent"
+    },
+    "bought": {
+     "word": "bought"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "never",
+     "gain": 0.3
+    }
+   ],
+   "params": {
+    "place": [
+     "spinner prints on a desk"
+    ],
+    "things": [
+     "three spinner prints",
+     "NO PATENT stamp"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "fortune",
+      "size": "medium"
+     },
+     {
+      "at": "never",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "woman",
+      "what": "a metal spinner print lifts"
+     },
+     {
+      "at": "fortune",
+      "what": "a plastic spinner print lifts, a label: the lost fortune"
+     },
+     {
+      "at": "never",
+      "what": "a stamp: NO PATENT"
+     },
+     {
+      "at": "bought",
+      "what": "a rose gold spinner print lifts"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "polaroids",
+      "items": [
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-edc-hand-spinner-ab50af85.jpg",
+        "caption": "Metal",
+        "at": "woman"
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-fidget-spinner-cropped-ca2d387c.jpg",
+        "caption": "Plastic",
+        "at": "fortune"
+       },
+       {
+        "src": "media/business-documentaries-rise-and-fall-of/commons-photo-rose-gold-pink-fidget-spinner-a998dfc5.jpg",
+        "caption": "Rose gold",
+        "at": "bought"
+       }
+      ],
+      "surface": "desk",
+      "bw": false
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "label",
+      "text": "The lost fortune",
+      "at": "fortune",
+      "out": "never"
+     },
+     {
+      "kind": "stamp",
+      "text": "No patent",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.2
+      ],
+      "tilt": -6,
+      "at": "never"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  },
+  {
+   "id": "ending",
+   "role": "loop",
+   "say": "Plastic or metal: which one did you own? The fidget spinner in your drawer never had that inventor.",
+   "events": {
+    "plastic": {
+     "word": "Plastic"
+    },
+    "metal": {
+     "word": "metal"
+    },
+    "own": {
+     "word": "own"
+    },
+    "drawer": {
+     "word": "drawer"
+    },
+    "inventor": {
+     "word": "inventor"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "own",
+     "gain": 0.25
+    }
+   ],
+   "params": {
+    "place": [
+     "the yellow fidget spinner on the desk"
+    ],
+    "things": [
+     "yellow fidget spinner"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "own",
+      "size": "medium"
+     },
+     {
+      "at": "drawer",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "plastic",
+      "what": "the yellow spinner pushes in"
+     },
+     {
+      "at": "own",
+      "what": "an arrow points at the spinner"
+     },
+     {
+      "at": "inventor",
+      "what": "a stamp: WRONG"
+     }
+    ],
+    "layers": [
+     {
+      "kind": "photo",
+      "src": "media/business-documentaries-rise-and-fall-of/commons-photo-fidget-spinner-yellow-2026-01-4b8ca263.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "move": "push",
+      "amount": 0.14,
+      "grade": "warm",
+      "fit": "focus"
+     }
+    ],
+    "overlays": [
+     {
+      "kind": "arrow",
+      "from": [
+       0.25,
+       0.28
+      ],
+      "to": [
+       0.45,
+       0.45
+      ],
+      "label": "Yours?",
+      "at": "own",
+      "out": "inventor"
+     },
+     {
+      "kind": "stamp",
+      "text": "Wrong",
+      "tone": "red",
+      "pos": [
+       0.5,
+       0.22
+      ],
+      "tilt": -6,
+      "at": "inventor"
+     }
+    ]
+   },
+   "scene": "doc",
+   "speaker": "narrator"
+  }
+ ]
+}
