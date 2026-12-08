@@ -1,0 +1,46 @@
+{
+ "agent": "research",
+ "channel": "india-maps",
+ "day": "2026-12-09",
+ "startedAt": "2026-12-08T19:58:03Z",
+ "finishedAt": "2026-12-08T20:00:41Z",
+ "summary": "Pacing night: the lane's 300K+ Shorts are either 13-18 s visual stacks or 54-112 s narrated explainers, and ours sit at 29-47 s in between. Queued a length challenger for narrated swaps, borders and debates (55-75 s) and added evidence to the two length tests already queued. No new topics: the feed's 29 cover every format.",
+ "decision": "acted",
+ "why": "8 Dec scan: Inspector Monkey 13-17 s (857K-1.18M on 6,950 subs), Lathas 16 s (412K on 830), Ankit map 18 s; Farman Geo's swap 54 s (404K on 6,590), Globe Gappe's Chicken's Neck 112 s (471K on 585), GT Explains 70 s (406K). Our length rows are flat (30-34 s 0.94x, 35-39 s 1.05x), so it goes to the weekly loop, not straight into the recipe.",
+ "findings": [
+  {
+   "title": "Winning Shorts in the lane are 13-18 s or 54-112 s; ours are 29-47 s",
+   "detail": "Top-30 median 31.5 s but quartiles 18 s and 65 s; nothing at 300K+ in our band.",
+   "link": "https://youtube.com/shorts/gr-1-4U5LiU"
+  },
+  {
+   "title": "Narrated explainers that break out run long",
+   "detail": "Globe Gappe's Chicken's Neck, 112 s, 471K on 585 subscribers (804x).",
+   "link": "https://youtube.com/shorts/38GuWWrb0vY"
+  },
+  {
+   "title": "Claude Code 2.1.339",
+   "detail": "Haiku 5.5 on Bedrock/Vertex, Code Mode Remote Control; nothing for the pipeline.",
+   "link": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+  }
+ ],
+ "changes": [
+  {
+   "title": "Challenger im-explainer-60 queued",
+   "detail": "what_if_swap, borders_strategy and sensitive_debate at 55-75 s vs the champion's 25-40/50 s; judged on stayed to watch.",
+   "branch": "agent/research/2026-12-09/india-maps"
+  },
+  {
+   "title": "Evidence added to im-size-short-20 and im-length-60",
+   "detail": "8 Dec scan lengths.",
+   "branch": "agent/research/2026-12-09/india-maps"
+  }
+ ],
+ "nextCheck": "2026-12-10",
+ "links": [
+  {
+   "label": "Report",
+   "url": "channels/india-maps/research/2026-12-09.md"
+  }
+ ]
+}
