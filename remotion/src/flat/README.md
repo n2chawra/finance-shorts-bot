@@ -179,6 +179,14 @@ kit gets the same life: an entrance with weight, a reaction on `hit`, idle life,
 | `Splash` | a splash crown and foam rings as `p` goes 0 → 1 |
 | `Submarine` | a small submarine surfacing (`k`), its hatch opening (`hatch`) |
 
+## `mechanism.tsx` (study rule, 2026-12-08)
+
+`MechanismMacro` is an extreme close-up of a switch's insides in macro, with shallow depth of field: sharp metal
+contacts, a soft housing edge in front and bokeh behind. On the click word (`click` 0 → 1) the metal rocker arm turns
+on its pivot, the coil spring under it compresses and the contact snaps shut with a spark (`mechanismPose`, in
+`mechanismGeo.ts`). Use it when a line explains how the inside of a switch, lock, relay or button works. Stills are in
+the `MechanismSheet` composition.
+
 ## `physics.tsx` (map experiments, 2026-12-08; for map_experiment only)
 
 Opt-in pieces for the geography channel's `map_experiment` Shorts ("Can countries roll down a hill?", "Are capitals

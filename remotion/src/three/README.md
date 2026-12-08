@@ -221,6 +221,13 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    snaps onto a model with a sheen), `StringTie` (a twisted string tying one part to another, draws out, settles with an
    elastic bounce, `tugs` yank it; `elastic`), `ProcessSim` (`boil`: a displaced liquid surface, rising bubbles, steam;
    `current`: charge glows streaming along a wire whose surface bulges as they pass; level from word `cues`, `cueLevel`).
+8j. **Study pieces** (2026-12-08, owner-approved, How Tech studies): `Studied.tsx`: `ExplodedStack3D` (a layered part's
+   CAD layers hang apart along y, each named, and drop into place one by one on their words with a small bounce while the
+   stack slowly pushes in; `stackOffset`), `InternalFluidCutaway` (a sealed metal chamber's shell slices open on its word;
+   liquid creeps along the wick to the hot spot, boils into vapor that rises, crosses and condenses back;
+   `chamberParticles`), `ProblemSolutionMorph` (the simple version fails on its word, shaking and glowing red with the
+   problem's tag, then morphs into the fixed design with the fix's label; `problemFixState`). Poses in `studiedGeo.ts`;
+   stills in the `Studied3DDemo` composition. The micro-macro zoom rule is `ScaleZoom`.
 9. **The cast** — `Character3D` "Byte" (poses `idle | point | pointLeft | shrug | surprised | wave |
    think`, faces, seeded blinks, `talk` ranges).
 
