@@ -1,0 +1,476 @@
+{
+  "id": "v-20261208-41",
+  "createdAt": "2026-12-08T16:52:54.168924+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "Columbia, 2003: after the accident, investigators fired a 1.67-lb block of the external tank's foam at 777 ft/s into a real wing leading-edge panel 8, and it punched a 16-by-16-inch hole: the strike engineers had judged harmless in orbit",
+    "category": "space",
+    "reach": "global",
+    "feed_id": "2026-12-08-columbia-foam-panel-8",
+    "angle_vs_crowd": "the recent copies retell why NASA thought the strike was harmless; ours is the test itself: the gas gun, the real carbon panel 8, mass times speed turning a light foam block into a hammer, and the hole it left, shown in cutaway"
+  },
+  "title": "Columbia's Foam Test: What One Light Block Did to the Wing",
+  "description": "A piece of foam hit Space Shuttle Columbia's wing on launch. Could something that light really break it?\nWe rebuild the 2003 test in 3D from the investigation's published findings: the foam strike, the wing's carbon leading edge, and the shot fired at a real wing panel to settle it.\nSources: FlightGlobal.\nBased on official investigation reports and published sources. 3D scenes are reconstructions, not actual footage.",
+  "hashtags": [
+    "#Shorts",
+    "#Columbia",
+    "#SpaceShuttle",
+    "#NASA",
+    "#Engineering"
+  ],
+  "hookStyle": "myth",
+  "cta": "The foam, or the call that it was harmless: which really lost Columbia? Comment",
+  "seed": 30317,
+  "style": {
+    "palette": "ember",
+    "genre": "brace",
+    "key": "C",
+    "bpm": 70,
+    "voice": "bm_lewis",
+    "arms": {
+      "length": "30-50",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "bm_lewis",
+    "base_speed": 1.0,
+    "cast": {
+      "narrator": "bm_lewis",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "Could foam break Space Shuttle Columbia's wing?",
+        "start": 0.4,
+        "seconds": 3.0,
+        "window": 3.8,
+        "fill": 0.789
+      },
+      {
+        "scene": "strike",
+        "text": "A block weighing 1.67 pounds tore off the fuel tank and smashed into the left wing's edge.",
+        "start": 4.1,
+        "seconds": 6.43,
+        "window": 7.1,
+        "fill": 0.906
+      },
+      {
+        "scene": "judged",
+        "text": "In orbit, engineers judged it no danger to the flight.",
+        "start": 11.2,
+        "seconds": 3.66,
+        "window": 4.27,
+        "fill": 0.857
+      },
+      {
+        "scene": "edge",
+        "text": "That edge is carbon panels that keep out the heat of re-entry.",
+        "start": 15.47,
+        "seconds": 4.02,
+        "window": 4.67,
+        "fill": 0.861
+      },
+      {
+        "scene": "slow",
+        "text": "So how? The foam slowed in the rushing air, and the climbing wing slammed into it.",
+        "start": 20.13,
+        "seconds": 5.28,
+        "window": 5.9,
+        "fill": 0.895
+      },
+      {
+        "scene": "gun",
+        "text": "Months later, investigators loaded a block of the same foam into a gas gun.",
+        "start": 26.03,
+        "seconds": 5.11,
+        "window": 5.73,
+        "fill": 0.892
+      },
+      {
+        "scene": "hit",
+        "text": "They fired it at a real wing panel, at 777 feet a second.",
+        "start": 31.77,
+        "seconds": 5.21,
+        "window": 5.9,
+        "fill": 0.883
+      },
+      {
+        "scene": "payoff",
+        "text": "It punched a hole 16 inches wide. Columbia came home with a hole in that same wing edge, and broke apart.",
+        "start": 37.67,
+        "seconds": 7.15,
+        "window": 7.73,
+        "fill": 0.925
+      },
+      {
+        "scene": "loop",
+        "text": "All of it, from one block of foam.",
+        "start": 45.4,
+        "seconds": 2.01,
+        "window": 2.67,
+        "fill": 0.753
+      }
+    ]
+  },
+  "durationSec": 48,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -18.6,
+    "lufs": -16.4,
+    "music_under_voice_db": 22.2,
+    "sfx_under_voice_db": 13.3
+  },
+  "experiments": {
+    "dd-wide-to-medium": "off"
+  },
+  "heard": {
+    "hookVoice": "bm_lewis",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: beat 'loop' opens like a line in one of the last scripts ('all of it'): new words"
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-check after the fixes: the gun line now says 'a block of the same foam' and the payoff says 'a hole in that same wing edge' (CAIB: breach at the left wing leading edge, RCC panel 8), with no size claimed for the real breach. 1.67 lb, 777 ft/s and the 16-in test hole are confirmed on FlightGlobal. The strike beat's 1.67 lb for the in-flight piece matches NASA TM-2008-215115 ('a 1.7-lb piece of External Tank Foam'). The description ends with the disclaimer. Note: the crew deaths are not stated."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 3 (camera orbit/drift only): every still keeps its place and figure; labels stay inside the frame, breakup at 0:45 still reads, thumbnail shows the block streaking at the panel. No new big problems.",
+        "[minor] 0:35 hit: FEET A SECOND still reads 622 while '777' is spoken (lesson 16: finish the count at the figure's word).",
+        "[minor] 0:25 FOAM label sits close to the right edge after the drift; readable.",
+        "fingerprint: 06856689588faedc.dc48581d60117b06"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-08T14:49:22.984072+00:00",
+      "finishedAt": "2026-12-08T14:49:22.984072+00:00",
+      "notes": [
+        "style.bpm must be 66–76 for brace",
+        "plan.arms must be this channel's own {\"length\": \"30-50\", \"title\": \"figure_or_name\", \"style\": \"shot\", \"category\": \"27\"} (from `improvement.arms assign`)",
+        "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-08T14:49:25.827980+00:00",
+      "finishedAt": "2026-12-08T14:49:25.827980+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-08T14:50:00.584528+00:00",
+      "finishedAt": "2026-12-08T14:50:00.584528+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-08T14:51:31.622545+00:00",
+      "finishedAt": "2026-12-08T14:51:31.622545+00:00",
+      "notes": [
+        "beat 'strike': sfx kind must be one of pop, pop-high, whoosh, clink, ding, boom, fail, tick, beep, riser, kaching, scribble, paper, pin, pin-high, thud, chime, swell, glass, groan, creak, rivet, squelch, clatter, rush, subboom",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: beat 'loop' opens like a line in one of the last scripts ('all from one'): new words"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-08T14:51:35.483840+00:00",
+      "finishedAt": "2026-12-08T14:51:35.483840+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "warning: beat 'payoff' runs 8.7 s with 3.7 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "note: beat 'loop' opens like a line in one of the last scripts ('it started with'): new words"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-08T14:51:46.648033+00:00",
+      "finishedAt": "2026-12-08T14:51:46.648033+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: beat 'loop' opens like a line in one of the last scripts ('all of it'): new words"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-08T14:52:34.130131+00:00",
+      "finishedAt": "2026-12-08T14:52:34.130131+00:00",
+      "notes": [
+        "All 4 facts confirmed on the FlightGlobal source page (WebFetch): 0.76kg (1.67lb) foam, fired at 777ft/s at RCC panel 8, 400x400mm (16x16in) hole, test 7 July 2003. Cause chain (foam off the tank about 82 s into the climb, left wing leading edge, on-orbit judgement of no danger, breach at panel 8, hot gas in at re-entry) matches the CAIB report and NASA's APPEL case study. No blame of named people, no gore. Description ends with the channel disclaimer. Notes: the seven crew deaths are not said (the feed's verify list expected it, stated once). The breach Columbia flew home with was smaller than the test hole, which 'a hole like it' covers. Keep the 3D-reconstruction tag on the realistic shots."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-08T15:01:49.927451+00:00",
+      "finishedAt": "2026-12-08T15:01:49.927451+00:00",
+      "notes": [
+        "description mentions '8,', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}…) or drop it",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 43 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+        "note: beat 'loop' opens like a line in one of the last scripts ('all of it'): new words"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-08T15:01:56.842705+00:00",
+      "finishedAt": "2026-12-08T15:01:56.842705+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-08T15:01:57.743980+00:00",
+      "finishedAt": "2026-12-08T15:01:57.743980+00:00",
+      "notes": [
+        "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: beat 'loop' opens like a line in one of the last scripts ('all of it'): new words"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-08T15:04:11.459163+00:00",
+      "finishedAt": "2026-12-08T15:04:11.459163+00:00",
+      "notes": [
+        "payoff: 'It punched a hole 16 inches wide. Columbia came home with a hole like that' now says Columbia's own breach was about 16 inches. The sources (FlightGlobal, NASA TM-2008-215115) give 16 x 16 in only for the July 2003 test panel; no cited source gives the size of the real breach. Say what is sourced, e.g. 'Columbia came home with a hole in that same wing edge, and broke apart.'",
+        "gun: 'investigators loaded the same foam into a gas gun' can be heard as the very piece that hit Columbia, which was never recovered. Say 'a block of the same foam' as the earlier version did.",
+        "Rest re-checked and fine: 1.67 lb, 777 ft/s and 16 in confirmed on the FlightGlobal page. The strike beat now gives 1.67 lb for the in-flight piece, which NASA TM-2008-215115 confirms ('a 1.7-lb piece of External Tank Foam'); relabel fact1 from 'fired in the test' to the strike piece's estimated weight. 'Months later' is correct (test 7 July 2003). The description ends with the disclaimer and no longer names panel 8."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-08T15:03:18.499641+00:00",
+      "finishedAt": "2026-12-08T15:08:26.451891+00:00",
+      "notes": [
+        "fingerprint: 5302ac84ca145ea3.22e11510661fd3d2",
+        "text 'SHUTTLE CL' at 24.0 s runs outside the frame",
+        "4 of 11 stills are mostly empty background (at 20 s, 30 s, 35 s, 40 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: beat 'loop' opens like a line in one of the last scripts ('all of it'): new words",
+        "note: the turn starts at 42% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-08T15:08:57.409849+00:00",
+      "finishedAt": "2026-12-08T15:08:57.409849+00:00",
+      "notes": [
+        "beat 'payoff'.events.like: no word 'like' in this beat's spoken line",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: beat 'loop' opens like a line in one of the last scripts ('all of it'): new words"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-08T15:09:02.878227+00:00",
+      "finishedAt": "2026-12-08T15:09:02.878227+00:00",
+      "notes": [
+        "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: beat 'loop' opens like a line in one of the last scripts ('all of it'): new words"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-08T15:10:19.277290+00:00",
+      "finishedAt": "2026-12-08T15:10:19.277290+00:00",
+      "notes": [
+        "Re-check after the fixes: the gun line now says 'a block of the same foam' and the payoff says 'a hole in that same wing edge' (CAIB: breach at the left wing leading edge, RCC panel 8), with no size claimed for the real breach. 1.67 lb, 777 ft/s and the 16-in test hole are confirmed on FlightGlobal. The strike beat's 1.67 lb for the in-flight piece matches NASA TM-2008-215115 ('a 1.7-lb piece of External Tank Foam'). The description ends with the disclaimer. Note: the crew deaths are not stated."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-08T15:10:12.411494+00:00",
+      "finishedAt": "2026-12-08T15:14:34.758207+00:00",
+      "notes": [
+        "fingerprint: 569bdc4a79efd302.89b4d72d4026d2c0",
+        "2 of 11 stills are mostly empty background (at 20 s, 30 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: beat 'loop' opens like a line in one of the last scripts ('all of it'): new words",
+        "note: the turn starts at 41% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-08T15:17:20.777807+00:00",
+      "finishedAt": "2026-12-08T15:22:11.303152+00:00",
+      "notes": [
+        "fingerprint: 569bdc4a79efd302.9957746e48f70fbf",
+        "48 s, ember/brace (preview only)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: beat 'loop' opens like a line in one of the last scripts ('all of it'): new words",
+        "note: the turn starts at 41% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-08T15:23:44.805943+00:00",
+      "finishedAt": "2026-12-08T15:23:44.805943+00:00",
+      "notes": [
+        "[script] 0:45 payoff beat (Lab.tsx sky, after 'apart'): 'and broke apart' plays over white balls on orange sticks and a blurred pinwheel; the orbiter is gone and nothing reads as Columbia breaking up. The climax picture tells a different story than its line. Pull SKY_MED back so the orbiter and its trail are both in frame and let the one glowing trail visibly split into streaks with orbiter pieces (no lollipop spheres).",
+        "[script] 0:25 slow beat (Physics.tsx, end-of-beat zoom): the CLIMBING label (x=150) is pushed off the left edge to a stray 'CI', and AIR DRAG (x=760) is clipped at the right edge. Text cut off; move the labels inside the zoomed frame or ease the zoom.",
+        "[script] thumbnail: thumbnail.sec 1.6 of hit is before the block leaves the barrel: an empty dark panel on a frame with a blurred counter, no foam, no shuttle, no impact, unlike the plan's pattern. Move it to the smash (about 4.5-4.8 s into hit, at 'feet').",
+        "[minor] 0:35 hit: FEET A SECOND reads 578 (458 mid-beat) while '777' is being spoken; it lands at 'feet', just after the number ends (lesson 16 wants it on the figure's word).",
+        "[minor] 0:20 slow beat opens on 'So how?'; fine after 10 s but the channel avoids So-how openers.",
+        "[minor] 0:00 the foam block in the first frame is small; lesson 7 wants the failing part bigger and already amber."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-08T15:26:43.590076+00:00",
+      "finishedAt": "2026-12-08T15:31:41.221935+00:00",
+      "notes": [
+        "fingerprint: 06856689588faedc.8c08db8ce1472ca8",
+        "48 s, ember/brace (preview only)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: beat 'loop' opens like a line in one of the last scripts ('all of it'): new words",
+        "note: the turn starts at 41% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-08T15:31:59.430514+00:00",
+      "finishedAt": "2026-12-08T15:31:59.430514+00:00",
+      "notes": [
+        "Round 2: breakup at 0:45 now reads as glowing pieces with streaks over the Earth; physics labels inside the frame; thumbnail shows the block at the panel. All three big problems fixed.",
+        "[minor] 0:35 hit: FEET A SECOND still reads 622 while '777' is being spoken; it should finish counting at the start of the spoken figure (lesson 16).",
+        "[minor] 0:45 breakup: the orbiter is gone in the still; a frame where the whole orbiter is visibly splitting would read stronger.",
+        "fingerprint: 06856689588faedc.8c08db8ce1472ca8"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-08T15:32:15.583894+00:00",
+      "finishedAt": "2026-12-08T16:03:52.224779+00:00",
+      "notes": [
+        "motion median 2.72 is under 3.0 for a short video in the shot system: more camera moves, money in motion, set changes (the showcase scored 9.3)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: beat 'loop' opens like a line in one of the last scripts ('all of it'): new words",
+        "note: the turn starts at 41% of the video; between 50% and 85%",
+        "warning: integrated loudness -16.4 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-08T16:08:48.716632+00:00",
+      "finishedAt": "2026-12-08T16:08:48.717570+00:00",
+      "notes": [
+        "full render refused: the script, plan or beat code changed after QA passed the stills; render the stills (`python -m generator.run render v-20261208-41 --preview`), have QA pass them, then the full render"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-08T16:12:23.550675+00:00",
+      "finishedAt": "2026-12-08T16:16:20.966742+00:00",
+      "notes": [
+        "fingerprint: 06856689588faedc.dc48581d60117b06",
+        "48 s, ember/brace (preview only)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: beat 'loop' opens like a line in one of the last scripts ('all of it'): new words",
+        "note: the turn starts at 41% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-08T16:16:35.718922+00:00",
+      "finishedAt": "2026-12-08T16:16:35.718922+00:00",
+      "notes": [
+        "Round 3 (camera orbit/drift only): every still keeps its place and figure; labels stay inside the frame, breakup at 0:45 still reads, thumbnail shows the block streaking at the panel. No new big problems.",
+        "[minor] 0:35 hit: FEET A SECOND still reads 622 while '777' is spoken (lesson 16: finish the count at the figure's word).",
+        "[minor] 0:25 FOAM label sits close to the right edge after the drift; readable.",
+        "fingerprint: 06856689588faedc.dc48581d60117b06"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-08T16:21:33.258912+00:00",
+      "finishedAt": "2026-12-08T16:52:41.070781+00:00",
+      "notes": [
+        "48 s, ember/brace, peak -1.0 dB, mean -18.6 dB",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: beat 'loop' opens like a line in one of the last scripts ('all of it'): new words",
+        "note: the turn starts at 41% of the video; between 50% and 85%",
+        "warning: integrated loudness -16.4 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-08T16:52:54.169265+00:00",
+      "finishedAt": "2026-12-08T16:52:54.169265+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261208-41",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261208-41"
+  }
+}

@@ -1,0 +1,748 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 30317,
+ "story": "promo_how_it_works",
+ "shape": "the-test-shot",
+ "currency": "USD",
+ "style": {
+  "recipe": "investigators-desk",
+  "palette": "ember",
+  "genre": "brace",
+  "key": "C",
+  "bpm": 70
+ },
+ "arms": {
+  "length": "30-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "myth",
+ "cta": "The foam, or the call that it was harmless: which really lost Columbia? Comment",
+ "feed_id": "2026-12-08-columbia-foam-panel-8",
+ "facts": [
+  {
+   "label": "Weight of the foam block, pounds",
+   "value": 1.67,
+   "unit": "count",
+   "as_of": "2026-12-08",
+   "source": "FlightGlobal",
+   "url": "https://flightglobal.com/latest-test-proves-foam-caused-columbia-disaster/49873.article",
+   "fixed": true
+  },
+  {
+   "label": "Speed of the foam block, feet per second",
+   "value": 777,
+   "unit": "count",
+   "as_of": "2026-12-08",
+   "source": "FlightGlobal",
+   "url": "https://flightglobal.com/latest-test-proves-foam-caused-columbia-disaster/49873.article",
+   "fixed": true
+  },
+  {
+   "label": "Width of the hole in the panel, inches",
+   "value": 16,
+   "unit": "count",
+   "as_of": "2026-12-08",
+   "source": "FlightGlobal",
+   "url": "https://flightglobal.com/latest-test-proves-foam-caused-columbia-disaster/49873.article",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "narrator": "bm_lewis",
+ "studied_skip": "the channel has no study rules yet",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hit",
+  "sec": 4.7,
+  "words": "Just *foam*?",
+  "tag": "Columbia",
+  "angle": "contradiction",
+  "pattern": "the niche's covers show the shuttle breaking up in the sky with big words; ours shows the gas-gun test the instant the foam block smashes into the real wing panel",
+  "references": [
+   {
+    "id": "qHWrcECKH-E",
+    "views": 5346848,
+    "what": "the shuttle in the sky with the title words"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Could foam break Space Shuttle Columbia's wing?",
+   "events": {
+    "Could": {
+     "word": "Could"
+    },
+    "foam": {
+     "word": "foam"
+    },
+    "break": {
+     "word": "break"
+    },
+    "Columbia": {
+     "word": "Columbia's"
+    },
+    "wing": {
+     "word": "wing"
+    }
+   },
+   "params": {
+    "component": "Launch",
+    "mode": "hook",
+    "place": "high over the Atlantic in a dark blue sky, Space Shuttle Columbia climbing on its orange fuel tank and two white boosters, a foam block tumbling beside its left wing",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "Columbia",
+      "size": "close"
+     },
+     {
+      "at": "wing",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Could",
+      "what": "the stack climbs, a block of foam tumbles away from the tank toward the left wing"
+     },
+     {
+      "at": "foam",
+      "what": "FOAM BLOCK types on beside the block"
+     },
+     {
+      "at": "break",
+      "what": "the edge panel glows amber where the block will strike"
+     },
+     {
+      "at": "Columbia",
+      "what": "COLUMBIA types on, push in on the left wing's grey front edge"
+     },
+     {
+      "at": "wing",
+      "what": "ease back to the wing and the tumbling block"
+     }
+    ],
+    "things": [
+     "space shuttle orbiter",
+     "orange external tank",
+     "two solid rocket boosters",
+     "foam block",
+     "left wing leading edge",
+     "engine plumes"
+    ]
+   }
+  },
+  {
+   "id": "strike",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "A block weighing {fact1} pounds tore off the fuel tank and smashed into the left wing's edge.",
+   "events": {
+    "block": {
+     "word": "block"
+    },
+    "weighing": {
+     "word": "weighing"
+    },
+    "tore": {
+     "word": "tore"
+    },
+    "tank": {
+     "word": "tank"
+    },
+    "smashed": {
+     "word": "smashed"
+    },
+    "edge": {
+     "word": "edge"
+    }
+   },
+   "params": {
+    "component": "Launch",
+    "mode": "strike",
+    "place": "close beside the climbing shuttle stack, the bipod ramp on the orange tank and the orbiter's left wing below it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "smashed",
+      "size": "close"
+     },
+     {
+      "at": "edge",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "block",
+      "what": "a chunk of foam on the tank's ramp near the orbiter's nose"
+     },
+     {
+      "at": "weighing",
+      "what": "the weight plate lands with the figure"
+     },
+     {
+      "at": "tore",
+      "what": "the chunk tears off the ramp"
+     },
+     {
+      "at": "tank",
+      "what": "FUEL TANK FOAM types on, the block falls back along the fuselage"
+     },
+     {
+      "at": "smashed",
+      "what": "the block bursts into white powder on the wing's front edge, a flash"
+     },
+     {
+      "at": "edge",
+      "what": "LEFT WING · EDGE types on, the edge glowing amber"
+     }
+    ],
+    "things": [
+     "orange external tank",
+     "foam ramp",
+     "orbiter fuselage",
+     "left wing",
+     "foam burst"
+    ],
+    "fig": {
+     "weight": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "clatter",
+     "at": "smashed"
+    }
+   ]
+  },
+  {
+   "id": "judged",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "In orbit, engineers judged it no danger to the flight.",
+   "events": {
+    "orbit": {
+     "word": "orbit"
+    },
+    "engineers": {
+     "word": "engineers"
+    },
+    "judged": {
+     "word": "judged"
+    },
+    "danger": {
+     "word": "danger"
+    },
+    "flight": {
+     "word": "flight"
+    }
+   },
+   "params": {
+    "component": "Orbit",
+    "mode": "judged",
+    "place": "Columbia in orbit over the blue curve of the Earth, its payload bay doors open, then the ground analysis screen beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "engineers",
+      "size": "medium"
+     },
+     {
+      "at": "danger",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "orbit",
+      "what": "Columbia glides over the Earth, bay doors open"
+     },
+     {
+      "at": "engineers",
+      "what": "an analysis screen slides in with the wing's outline and a strike marker pulsing on its edge"
+     },
+     {
+      "at": "judged",
+      "what": "the marker turns from amber to green"
+     },
+     {
+      "at": "danger",
+      "what": "NO SAFETY ISSUE stamps on the screen"
+     },
+     {
+      "at": "flight",
+      "what": "push in on the stamp"
+     }
+    ],
+    "things": [
+     "shuttle in orbit",
+     "open payload bay",
+     "Earth's curve",
+     "analysis screen",
+     "strike marker",
+     "stamp"
+    ]
+   }
+  },
+  {
+   "id": "edge",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "That edge is carbon panels that keep out the heat of re-entry.",
+   "events": {
+    "edge": {
+     "word": "edge"
+    },
+    "carbon": {
+     "word": "carbon"
+    },
+    "panels": {
+     "word": "panels"
+    },
+    "heat": {
+     "word": "heat"
+    },
+    "re-entry": {
+     "word": "re-entry"
+    }
+   },
+   "params": {
+    "component": "Wing",
+    "mode": "edge",
+    "place": "the orbiter's left wing seen from the front and above, its leading edge a row of curved carbon panels, then the same edge glowing in re-entry heat",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "panels",
+      "size": "close"
+     },
+     {
+      "at": "heat",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "edge",
+      "what": "the wing turns into view, its front edge grey, the panels lighting root to tip"
+     },
+     {
+      "at": "carbon",
+      "what": "one panel slides forward out of the row, CARBON PANEL types on"
+     },
+     {
+      "at": "panels",
+      "what": "the panel settles back into the row"
+     },
+     {
+      "at": "heat",
+      "what": "plasma glow washes over the edge, orange and white"
+     },
+     {
+      "at": "re-entry",
+      "what": "the heat streams back over the wing, RE-ENTRY HEAT types on"
+     }
+    ],
+    "things": [
+     "orbiter wing",
+     "carbon leading-edge panels",
+     "panel number tags",
+     "re-entry plasma"
+    ]
+   }
+  },
+  {
+   "id": "slow",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "So how? The foam slowed in the rushing air, and the climbing wing slammed into it.",
+   "events": {
+    "foam": {
+     "word": "foam"
+    },
+    "slowed": {
+     "word": "slowed"
+    },
+    "rushing": {
+     "word": "rushing"
+    },
+    "climbing": {
+     "word": "climbing"
+    },
+    "slammed": {
+     "word": "slammed"
+    }
+   },
+   "params": {
+    "component": "Physics",
+    "mode": "slow",
+    "place": "an investigator's desk: a side-view diagram of the shuttle stack climbing, the foam block and the wing, drawn on graph paper",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "slowed",
+      "size": "medium"
+     },
+     {
+      "at": "slammed",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "foam",
+      "what": "the diagram draws on: the stack climbing up the sheet, the block beside the tank"
+     },
+     {
+      "at": "slowed",
+      "what": "the block lags behind as air-drag arrows push it back"
+     },
+     {
+      "at": "rushing",
+      "what": "air streaks pour down past the stack"
+     },
+     {
+      "at": "climbing",
+      "what": "a big arrow shows the stack and its wing driving up the sheet"
+     },
+     {
+      "at": "slammed",
+      "what": "the wing's edge meets the block, a red impact burst"
+     }
+    ],
+    "things": [
+     "graph paper",
+     "shuttle stack diagram",
+     "foam block",
+     "drag arrows",
+     "climb arrow",
+     "impact burst"
+    ],
+    "shows": "the block falls behind the climbing stack as drag arrows push it back, while a big arrow drives the wing up the sheet into the block, and they meet in a red burst at the wing's edge",
+    "moment": "none: a diagram of motion, not a map event"
+   }
+  },
+  {
+   "id": "gun",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Months later, investigators loaded a block of the same foam into a gas gun.",
+   "events": {
+    "Months": {
+     "word": "Months"
+    },
+    "investigators": {
+     "word": "investigators"
+    },
+    "loaded": {
+     "word": "loaded"
+    },
+    "foam": {
+     "word": "foam"
+    },
+    "gun": {
+     "word": "gun"
+    }
+   },
+   "params": {
+    "component": "Lab",
+    "mode": "gun",
+    "place": "a test range: a long gas-gun barrel on its stand pointing down the hall at a real carbon wing panel bolted to a steel frame",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "loaded",
+      "size": "close"
+     },
+     {
+      "at": "gun",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Months",
+      "what": "the long gun barrel and the panel at the far end, work lights on"
+     },
+     {
+      "at": "investigators",
+      "what": "JULY 2003 · TEST RANGE caption"
+     },
+     {
+      "at": "loaded",
+      "what": "the foam block slides into the barrel's breech"
+     },
+     {
+      "at": "foam",
+      "what": "FOAM BLOCK types on at the breech"
+     },
+     {
+      "at": "gun",
+      "what": "the breech closes, GAS GUN types on, the camera slides along the barrel toward the panel"
+     }
+    ],
+    "things": [
+     "gas gun barrel",
+     "breech",
+     "foam block",
+     "carbon wing panel",
+     "steel test frame",
+     "work lights"
+    ]
+   }
+  },
+  {
+   "id": "hit",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "They fired it at a real wing panel, at {fact2} feet a second.",
+   "events": {
+    "fired": {
+     "word": "fired"
+    },
+    "real": {
+     "word": "real"
+    },
+    "panel": {
+     "word": "panel"
+    },
+    "feet": {
+     "word": "feet"
+    },
+    "second": {
+     "word": "second"
+    }
+   },
+   "params": {
+    "component": "Lab",
+    "mode": "hit",
+    "place": "beside the carbon wing panel on its frame as the foam block streaks out of the barrel",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "feet",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "fired",
+      "what": "the gun fires, a puff at the muzzle, the speed starts counting"
+     },
+     {
+      "at": "real",
+      "what": "the block streaks down the hall toward the carbon panel on its frame"
+     },
+     {
+      "at": "panel",
+      "what": "REAL WING PANEL types on"
+     },
+     {
+      "at": "feet",
+      "what": "the block smashes into the panel, white foam bursting, a sub-boom, the speed lands"
+     },
+     {
+      "at": "second",
+      "what": "carbon fragments fly and the panel shakes on its frame"
+     }
+    ],
+    "things": [
+     "foam block in flight",
+     "muzzle puff",
+     "carbon panel",
+     "foam burst",
+     "carbon fragments",
+     "speed readout"
+    ],
+    "shows": "the foam block leaves the barrel, crosses the hall and smashes into the panel, bursting into powder as carbon fragments fly off the panel",
+    "fig": {
+     "speed": "{fact2}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "subboom",
+     "at": "feet"
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "It punched a hole {fact3} inches wide. Columbia came home with a hole in that same wing edge, and broke apart.",
+   "events": {
+    "punched": {
+     "word": "punched"
+    },
+    "hole": {
+     "word": "hole"
+    },
+    "inches": {
+     "word": "inches"
+    },
+    "Columbia": {
+     "word": "Columbia"
+    },
+    "came": {
+     "word": "came"
+    },
+    "apart": {
+     "word": "apart"
+    },
+    "same": {
+     "word": "same"
+    }
+   },
+   "params": {
+    "component": "Lab",
+    "mode": "payoff",
+    "place": "the panel on its frame as the foam dust clears, the hole through it, then Columbia high over Texas in re-entry glow",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "inches",
+      "size": "medium"
+     },
+     {
+      "at": "Columbia",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "punched",
+      "what": "the foam dust clears off the panel"
+     },
+     {
+      "at": "hole",
+      "what": "the jagged hole shows through the panel"
+     },
+     {
+      "at": "inches",
+      "what": "a tape measure stretches across the hole with its width"
+     },
+     {
+      "at": "Columbia",
+      "what": "cut to Columbia high over the Earth in re-entry glow"
+     },
+     {
+      "at": "came",
+      "what": "the date caption types on"
+     },
+     {
+      "at": "same",
+      "what": "red glow pours into the left wing's edge"
+     },
+     {
+      "at": "apart",
+      "what": "the glowing orbiter breaks into pieces, each trailing its own streak across the sky"
+     }
+    ],
+    "things": [
+     "holed carbon panel",
+     "tape measure",
+     "foam dust",
+     "orbiter in re-entry",
+     "plasma trail",
+     "streaks"
+    ],
+    "fig": {
+     "hole": "{fact3}"
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "All of it, from one block of foam.",
+   "events": {
+    "All": {
+     "word": "All"
+    },
+    "block": {
+     "word": "block"
+    },
+    "foam": {
+     "word": "foam"
+    }
+   },
+   "params": {
+    "component": "Launch",
+    "mode": "loop",
+    "place": "the dark blue sky again, Columbia climbing whole on its tank and boosters",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "block",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "All",
+      "what": "close on the foam on the tank's ramp, still in place"
+     },
+     {
+      "at": "block",
+      "what": "pull back to the climbing stack, the hook's framing"
+     },
+     {
+      "at": "foam",
+      "what": "the block starts to lift off the ramp"
+     }
+    ],
+    "things": [
+     "shuttle stack",
+     "foam ramp",
+     "engine plumes"
+    ]
+   }
+  }
+ ]
+}
