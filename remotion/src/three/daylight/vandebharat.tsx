@@ -764,8 +764,8 @@ function dialTex(): THREE.CanvasTexture {
  * dial (`speed` 0..1 sweeps the needle), the desk screen whose label and figure are props (`screen` 0..1 lights
  * it), the power lever (`lever` 0..1 forward), the windscreen's frame, and the driver in a white shirt.
  */
-export const Cab: React.FC<{ head: number; z?: number; speed: number; lever: number; screen: number; label: string; text: string }> = ({
-  head, z = VBX.vbZ, speed, lever, screen, label, text,
+export const Cab: React.FC<{ head: number; z?: number; speed: number; lever: number; screen: number; label: string; text: string; lean?: number }> = ({
+  head, z = VBX.vbZ, speed, lever, screen, label, text, lean = 0.12,
 }) => {
   const x0 = head - VBX.noseLen;
   const tex = useMemo(() => canvasTex(`vbscreen-${label}-${text}`, 1024, 600, (g) => {
@@ -822,7 +822,7 @@ export const Cab: React.FC<{ head: number; z?: number; speed: number; lever: num
       <mesh position={[(lx + knob[0]) / 2, (deskTop + knob[1]) / 2, lz]} rotation-z={-(-0.5 + lever)} material={mat("lever", std("#b0b4b8", 0.3, 0.9))}><boxGeometry args={[0.04, 0.34, 0.04]} /></mesh>
       <mesh position={knob} material={mat("knob", std("#c0392b", 0.4, 0.2))}><sphereGeometry args={[0.06, 14, 10]} /></mesh>
       {/* the driver, seated (crouched) at the desk, right hand on the lever */}
-      <Person feet={[x0 + 0.9, VBX.bodyLo + 0.35, z - 0.6]} yaw={0} crouch={1} lean={0.12} hands={[[x0 + 1.75, deskTop + 0.12, z - 1.0], knob]} shirt="#f4f4f0" />
+      <Person feet={[x0 + 0.9, VBX.bodyLo + 0.35, z - 0.6]} yaw={0} crouch={1} lean={lean} hands={[[x0 + 1.75, deskTop + 0.12, z - 1.0], knob]} shirt="#f4f4f0" />
     </group>
   );
 };
