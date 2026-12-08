@@ -236,6 +236,13 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    `lit`/`dim` per slot), `TruckStick` (a long lever with a barrel knob: a range lever on its front flips with `range`, a
    splitter button on its side presses with `split`; `stickTilt(slot)` leans it into a slot, `knobAt` finds the knob),
    `Thumb`, `CabShell` (a see-through truck cab) and `StepBlock` (one lit step of a gear staircase). Illustrations, not to scale.
+8l. **Kick-start engine** — `KickStart.tsx` (2026-12-08, for v-20261208-23): `KickEngine` (a single-cylinder motorcycle
+   engine side-on in the x-y plane, the kick-start Royal Enfield Bullet's layout: crank flywheels, rod, piston in an x-ray
+   barrel, head and plug, the primary chain from the engine sprocket to the clutch, a gearbox gear on the mainshaft, the
+   kick gear on the kick-start shaft with its spring-out `pawl` and the trip plate, the return spring and the kick lever;
+   `kick` 0..1 strokes the lever, `crank`, `clutch`, `ratchet`, `kickGear` turn the parts, `squeeze`/`spark`/`fire` light
+   the cylinder, `*Lit` glow the parts; `pistonY`, `leverAngle`, `pedalAt`), `Boot` (a rider's boot for the pedal) and
+   `BikeTop` (tank, seat, frame tubes and handlebar over the engine). Illustrations, not to scale.
 9. **The cast** — `Character3D` "Byte" (poses `idle | point | pointLeft | shrug | surprised | wave |
    think`, faces, seeded blinks, `talk` ranges).
 
