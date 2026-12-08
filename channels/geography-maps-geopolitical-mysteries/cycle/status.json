@@ -1,24 +1,33 @@
 {
-  "generatedAt": "2026-12-08T12:34:18.470124+00:00",
-  "cycle": 2,
-  "running": "geo-claim-hook",
+  "generatedAt": "2026-12-08T16:05:22.107099+00:00",
+  "cycle": 3,
+  "running": "geo-figures-as-quantity",
   "thresholds": {
     "keepPoints": 5,
     "revertPoints": -5,
     "confidence": 0.8
   },
-  "channelStayed14d": 0.571,
+  "channelStayed14d": 0.572,
   "cycleVideos": {
     "geo-flag-fill": [],
     "geo-claim-hook": [
       {
+        "id": "v-20261208-12",
+        "title": "Merge Russia and China: which country gets trapped inside?",
+        "side": "off",
+        "publishAt": "2026-12-08T15:07:00.000Z",
+        "counted": false,
+        "value": null,
+        "views": 102
+      },
+      {
         "id": "v-20261207-12",
         "title": "What if Canada joined the European Union?",
         "side": "on",
         "publishAt": "2026-12-07T19:50:00.000Z",
         "counted": false,
         "value": null,
-        "views": 266
+        "views": 279
       },
       {
         "id": "v-20261207-11",
@@ -27,7 +36,7 @@
         "publishAt": "2026-12-07T15:07:00.000Z",
         "counted": false,
         "value": null,
-        "views": 87
+        "views": 90
       },
       {
         "id": "v-20261206-11",
@@ -36,7 +45,7 @@
         "publishAt": "2026-12-06T19:07:00.000Z",
         "counted": false,
         "value": null,
-        "views": 972
+        "views": 1029
       },
       {
         "id": "v-20261206-12",
@@ -63,14 +72,14 @@
         "publishAt": "2026-12-05T15:07:00.000Z",
         "counted": false,
         "value": 0.617,
-        "views": 1532
+        "views": 1548
       },
       {
         "id": "v-20261204-11",
         "title": "Your map makes Greenland as big as Africa. It's a trick",
         "side": "on",
         "publishAt": "2026-12-04T19:07:00.000Z",
-        "counted": false,
+        "counted": true,
         "value": 0.508,
         "views": 1024
       },
@@ -81,7 +90,7 @@
         "publishAt": "2026-12-04T15:07:00.000Z",
         "counted": true,
         "value": 0.505,
-        "views": 1195
+        "views": 1196
       },
       {
         "id": "v-20261203-14",
@@ -117,7 +126,7 @@
         "publishAt": "2026-12-02T15:07:00.000Z",
         "counted": true,
         "value": 0.571,
-        "views": 1276
+        "views": 1277
       },
       {
         "id": "v-20261202-11",
@@ -126,7 +135,7 @@
         "publishAt": "2026-12-02T04:07:00.000Z",
         "counted": true,
         "value": 0.51,
-        "views": 719
+        "views": 721
       },
       {
         "id": "v-20261201-12",
@@ -243,7 +252,7 @@
         "publishAt": "2026-11-25T15:07:00.000Z",
         "counted": true,
         "value": 0.641,
-        "views": 1091
+        "views": 1093
       },
       {
         "id": "v-20261125-11",
@@ -254,281 +263,38 @@
         "value": 0.498,
         "views": 1135
       }
-    ]
+    ],
+    "geo-figures-as-quantity": []
   },
   "experiment": {
-    "id": "geo-claim-hook",
-    "kind": "first-second",
-    "area": "hook",
-    "description": "Geography Shorts: a claim whose answer waits for the end as the first line, against the title's question (judged on stayed to watch)",
-    "on": "First second (weekly loop, cycle 2, geo-claim-hook, on): the first spoken line is a claim about the map whose explanation waits for the payoff ('Only one country here rolls like a real wheel'), said over the map it's about with the place named in it; not a question. The title states the same claim, with no question mark. The payoff gives the answer. Everything else as the recipe says.",
-    "off": "First second (weekly loop, cycle 2, geo-claim-hook, off): the champion: the title's question ('Why does ...?') is the first spoken line, over the map it's about, the place named in it. Everything else as the recipe says.",
-    "startedAt": "2026-11-24",
-    "metric": "stayed",
+    "id": "geo-figures-as-quantity",
+    "kind": "look",
+    "area": "motion",
+    "description": "Geography Shorts: each figure drawn on the map as the quantity it counts while its number rolls up, against the number popping onto a sign beside the map (judged on held after the hook)",
+    "on": "Look (weekly loop, cycle 3, geo-figures-as-quantity, on): every figure after the hook is drawn as the thing it counts, appearing on the map as the number rolls up with countText on its spoken word (pins dropping onto countries, a swarm of dots spreading, pieces cracking apart, ships filling a strait); a sign only labels it. Everything else as the recipe says.",
+    "off": "Look (weekly loop, cycle 3, geo-figures-as-quantity, off): the champion: each figure pops onto a Sign or board beside the map with a pulse on its spoken word. Everything else as the recipe says.",
+    "startedAt": "2026-12-08",
+    "metric": "heldAfterHook",
     "minPerArm": 8,
-    "maxDays": 14,
-    "extended": true,
+    "maxDays": 7,
+    "extended": false,
     "published": {
-      "on": 13,
-      "off": 14
+      "on": 0,
+      "off": 0
     },
     "counted": {
-      "on": 10,
-      "off": 11
+      "on": 0,
+      "off": 0
     },
     "value": {
-      "on": 0.576,
-      "off": 0.563
+      "on": null,
+      "off": null
     },
-    "points": 1.3,
-    "pOnBetter": 0.717,
-    "days": 14,
-    "verdict": "abandon",
-    "why": "no clear difference in stayed to watch after the extension; remove it and start the next challenger",
-    "videos": [
-      {
-        "id": "v-20261207-12",
-        "title": "What if Canada joined the European Union?",
-        "side": "on",
-        "publishAt": "2026-12-07T19:50:00.000Z",
-        "counted": false,
-        "value": null,
-        "views": 266
-      },
-      {
-        "id": "v-20261207-11",
-        "title": "Why is Point Nemo a spacecraft graveyard?",
-        "side": "off",
-        "publishAt": "2026-12-07T15:07:00.000Z",
-        "counted": false,
-        "value": null,
-        "views": 87
-      },
-      {
-        "id": "v-20261206-11",
-        "title": "Russia once owned Alaska. Why did it sell?",
-        "side": "off",
-        "publishAt": "2026-12-06T19:07:00.000Z",
-        "counted": false,
-        "value": null,
-        "views": 972
-      },
-      {
-        "id": "v-20261206-12",
-        "title": "If Earth stopped spinning, would your country survive?",
-        "side": "on",
-        "publishAt": "2026-12-06T15:07:00.000Z",
-        "counted": false,
-        "value": null,
-        "views": 1089
-      },
-      {
-        "id": "v-20261205-11",
-        "title": "Egypt is almost all desert, yet it's packed with people",
-        "side": "on",
-        "publishAt": "2026-12-05T19:07:00.000Z",
-        "counted": false,
-        "value": 0.586,
-        "views": 1023
-      },
-      {
-        "id": "v-20261205-12",
-        "title": "Erase two borders: would Russia lose its crown?",
-        "side": "off",
-        "publishAt": "2026-12-05T15:07:00.000Z",
-        "counted": false,
-        "value": 0.617,
-        "views": 1532
-      },
-      {
-        "id": "v-20261204-11",
-        "title": "Your map makes Greenland as big as Africa. It's a trick",
-        "side": "on",
-        "publishAt": "2026-12-04T19:07:00.000Z",
-        "counted": false,
-        "value": 0.508,
-        "views": 1024
-      },
-      {
-        "id": "v-20261204-12",
-        "title": "In one model, Pangaea returns and New York hits Africa",
-        "side": "off",
-        "publishAt": "2026-12-04T15:07:00.000Z",
-        "counted": true,
-        "value": 0.505,
-        "views": 1195
-      },
-      {
-        "id": "v-20261203-14",
-        "title": "What if Russia's borders followed its forest instead?",
-        "side": "on",
-        "publishAt": "2026-12-03T19:33:00.000Z",
-        "counted": true,
-        "value": 0.629,
-        "views": 1099
-      },
-      {
-        "id": "v-20261203-13",
-        "title": "What if every country, from India to Tuvalu, had the same number of people?",
-        "side": "off",
-        "publishAt": "2026-12-03T15:07:00.000Z",
-        "counted": true,
-        "value": 0.56,
-        "views": 1136
-      },
-      {
-        "id": "v-20261203-11",
-        "title": "How did two kingdoms become one Spain?",
-        "side": "off",
-        "publishAt": "2026-12-03T04:07:00.000Z",
-        "counted": true,
-        "value": 0.547,
-        "views": 1131
-      },
-      {
-        "id": "v-20261202-12",
-        "title": "Redraw every border by language and one island beats all of Europe",
-        "side": "off",
-        "publishAt": "2026-12-02T15:07:00.000Z",
-        "counted": true,
-        "value": 0.571,
-        "views": 1276
-      },
-      {
-        "id": "v-20261202-11",
-        "title": "Half a million people live in Iquitos, and you can't drive there",
-        "side": "on",
-        "publishAt": "2026-12-02T04:07:00.000Z",
-        "counted": true,
-        "value": 0.51,
-        "views": 719
-      },
-      {
-        "id": "v-20261201-12",
-        "title": "What if Alaska and Russia were joined by land?",
-        "side": "on",
-        "publishAt": "2026-12-01T15:07:00.000Z",
-        "counted": true,
-        "value": 0.583,
-        "views": 1036
-      },
-      {
-        "id": "v-20261201-11",
-        "title": "Why is there a hole in the Sahara below sea level?",
-        "side": "off",
-        "publishAt": "2026-12-01T04:07:00.000Z",
-        "counted": true,
-        "value": 0.605,
-        "views": 991
-      },
-      {
-        "id": "v-20261130-12",
-        "title": "Who owns an island off Iceland that didn't exist yesterday?",
-        "side": "on",
-        "publishAt": "2026-11-30T15:07:00.000Z",
-        "counted": true,
-        "value": 0.465,
-        "views": 463
-      },
-      {
-        "id": "v-20261130-11",
-        "title": "Why was Italy once seven countries?",
-        "side": "off",
-        "publishAt": "2026-11-30T04:07:00.000Z",
-        "counted": true,
-        "value": 0.496,
-        "views": 1130
-      },
-      {
-        "id": "v-20261129-13",
-        "title": "Flatten the Alps and eight countries lose their wall",
-        "side": "on",
-        "publishAt": "2026-11-29T15:07:00.000Z",
-        "counted": true,
-        "value": 0.616,
-        "views": 1076
-      },
-      {
-        "id": "v-20261129-12",
-        "title": "Why does China hold the Mekong's tap?",
-        "side": "off",
-        "publishAt": "2026-11-29T04:07:00.000Z",
-        "counted": true,
-        "value": 0.549,
-        "views": 1013
-      },
-      {
-        "id": "v-20261128-12",
-        "title": "Drop Mexico on Spain and it won't stop at Spain",
-        "side": "off",
-        "publishAt": "2026-11-28T15:07:00.000Z",
-        "counted": true,
-        "value": 0.64,
-        "views": 1023
-      },
-      {
-        "id": "v-20261128-11",
-        "title": "Britain, Chile and Argentina all claim the same ice",
-        "side": "on",
-        "publishAt": "2026-11-28T04:07:00.000Z",
-        "counted": true,
-        "value": 0.583,
-        "views": 1066
-      },
-      {
-        "id": "v-20261127-12",
-        "title": "What if you could drive from Russia to Alaska?",
-        "side": "on",
-        "publishAt": "2026-11-27T15:07:00.000Z",
-        "counted": true,
-        "value": 0.519,
-        "views": 1206
-      },
-      {
-        "id": "v-20261127-11",
-        "title": "Why does the road from Alaska to Argentina stop in Panama?",
-        "side": "off",
-        "publishAt": "2026-11-27T04:07:00.000Z",
-        "counted": true,
-        "value": 0.622,
-        "views": 1970
-      },
-      {
-        "id": "v-20261126-12",
-        "title": "Why would the Mediterranean turn into a salt desert?",
-        "side": "off",
-        "publishAt": "2026-11-26T15:07:00.000Z",
-        "counted": true,
-        "value": 0.572,
-        "views": 1144
-      },
-      {
-        "id": "v-20261126-11",
-        "title": "This piece of Russia doesn't touch Russia",
-        "side": "on",
-        "publishAt": "2026-11-26T04:07:00.000Z",
-        "counted": true,
-        "value": 0.623,
-        "views": 1135
-      },
-      {
-        "id": "v-20261125-12",
-        "title": "What if Africa split in two?",
-        "side": "on",
-        "publishAt": "2026-11-25T15:07:00.000Z",
-        "counted": true,
-        "value": 0.641,
-        "views": 1091
-      },
-      {
-        "id": "v-20261125-11",
-        "title": "What is Australia's 5,614 km fence keeping out?",
-        "side": "off",
-        "publishAt": "2026-11-25T04:07:00.000Z",
-        "counted": true,
-        "value": 0.498,
-        "views": 1135
-      }
-    ]
+    "points": null,
+    "pOnBetter": 0.5,
+    "days": 0,
+    "verdict": "wait",
+    "why": "0 of 8 Shorts a side have two days of data; day 0 of 7",
+    "videos": []
   }
 }

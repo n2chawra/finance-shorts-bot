@@ -190,3 +190,32 @@ def test_the_directors_prose_may_name_a_model_but_labels_may_not_type_a_figure()
     assert out["place"].endswith("737 above the clouds") and out["fig"] == ["6 km"]
     with pytest.raises(ValueError, match="typed number"):
         _resolve({**params, "label": "737 SEATS"}, {"amount": "6 km"}, {}, "beat 'hook'.params")
+    # the model's published source (director rule 16, owner 2026-12-08) is prose too
+    assert _resolve({**params, "ref": "NVIDIA GB200 NVL72 datasheet"}, {"amount": "6 km"}, {}, "b")["ref"].endswith("NVL72 datasheet")
+
+
+def test_filler_moments_never_count_as_something_new() -> None:
+    # owner, 2026-12-08 (How Tech, L-20261208-21): 299 "accent" moments met the picture gap with a glint on a word
+    filler = [{"at": "w", "do": "accent", "what": "the part in view lights briefly as 'and' is said"},
+              {"at": "x", "what": "the part in view lights briefly as 'stand' is said"}]
+    frames = int((craft.visual_gap() + 0.5) * 30)          # one moment each second would pass; fillers don't count
+    lazy = directed(0, "close", "vault", 0, frames=frames, moments=filler)
+    problems = craft.picture_problems(tl_of([lazy], frames / 30))
+    assert any("nothing new on screen" in p for p in problems)
+    assert any("fillers" in p for p in problems)
+    real = directed(0, "close", "vault", 0, frames=frames, moments=[{"at": "w", "what": "the door opens"}, {"at": "x", "what": "the lamp swings"}])
+    real["events"] = {"w": frames // 3, "x": 2 * frames // 3}
+    assert craft.picture_problems(tl_of([real], frames / 30)) == []
+    assert craft.is_filler({"do": "glint"}) and not craft.is_filler({"do": "open", "what": "the lid opens as the line says open"})
+
+
+def test_a_long_video_needs_a_real_change_at_least_every_three_seconds() -> None:
+    gap = craft.visual_gap("long")
+    assert gap >= craft.LONG_REAL_GAP
+    frames = int((gap + 1.5) * 30)
+    one = directed(0, "close", "vault", 0, frames=frames, moments=[{"at": "w", "what": "the door opens"}])
+    one["events"] = {"w": 30}
+    assert any("nothing new on screen" in p for p in craft.picture_problems({**tl_of([one], frames / 30), "format": "long"}))
+    two = directed(0, "close", "vault", 0, frames=frames, moments=[{"at": "w", "what": "the door opens"}, {"at": "x", "what": "the lamp swings"}])
+    two["events"] = {"w": frames // 3, "x": 2 * frames // 3}
+    assert craft.picture_problems({**tl_of([two], frames / 30), "format": "long"}) == []

@@ -3,7 +3,17 @@
 Each lesson is a mistake that cost viewers, written by the reviewer (agents/reviewer.md) from where viewers
 left. The writer follows them and QA enforces them. A new channel starts with channel #1's general ones.
 
-## 1. The first frame shows the odd thing big, not only the familiar country (new, 4 Dec 2026)
+## 1. The first frame shows the odd thing big, not only the familiar country (4 Dec 2026; three more seen 8 Dec)
+Three more (8 Dec review), the three lowest of the week, all made the night before this lesson was written:
+- v-20261203-11 (two kingdoms, one Spain, stayed 54.7%) **16.8% at 1.5 s**: frame 0 is Spain filled with its
+  flag, the map everyone knows; the two kingdoms only crack apart after the fall, the same mistake as Italy.
+- v-20261204-12 (Pangaea returns, stayed 50.5%, 7.8 under the 58.3% median) **15.3% at 1.7 s**: frame 0 is a
+  plain world map with nothing named, no New York, nothing moving, under the aside "One model:" before the oddity.
+- v-20261204-11 (Greenland and Africa, stayed 50.8%) **15.0% at 1.5 s**: Greenland with its flag at the top,
+  Africa plain and unlabelled; the two never look the same size in frame 0 and the ruler the plan named isn't there.
+It works when followed: the Shorts made after it lost 12.3% (erase two borders, the eraser already on the
+Canada-US line, stayed 61.7%) and under 7.1% (Egypt, the green Nile already crowded with people) in the first
+second; Russia's forest (stayed 62.9%, the week's best) lost under 8.6% with Russia filling the frame in its flag.
 Seen in: the two steepest first-second falls the channel has had, on its two lowest stayed-to-watch Shorts of
 the week:
 - v-20261130-12 (Iceland's new island, stayed 47.6%, 11.4 points under the 59.0% median) **18.4% at 1.5 s** on
@@ -19,7 +29,14 @@ already in seven colours, the new island large and steaming, the bridge already 
 country is its frame, not a flag filling the screen. The hook line says the oddity in the first five words, with
 no aside ("the boot of Europe") before it.
 
-## 2. The second line delivers a thing you can see, not a setup (24 Nov 2026; repeated 6 times since, raised 1 and 4 Dec)
+## 2. The second line delivers a thing you can see, not a setup (24 Nov 2026; repeated 7 times since, raised 1, 4 and 8 Dec)
+Repeated again (8 Dec review), made after this lesson:
+- v-20261203-11 (Spain, made 2 Dec 23:59 UTC, stayed 54.7%) **16.1% at 5.8 s** on "Castile held the big middle
+  of Spain, and Aragon held the east coast and islands.": two kingdom names nobody knows, no fact or figure; at
+  5 s CASTILE is labelled and Aragon's label is cut to "AR" at the frame edge.
+Close to it: v-20261205-11 (Egypt) **16.0% at 6.3 s** on "It's home to 116M people, but out on these dunes,
+there's almost no one at all.": at 5 s, while the caption already says 116M, the sign still counts up at 44M
+over a faded flag; the figure wasn't readable on its word. Director: a figure shows its full value on its word.
 Repeated again (4 Dec review), all three made after this lesson:
 - v-20261130-12 (Iceland's island, made 30 Nov) **22.3% at 5.7 s**, the channel's steepest second-beat fall
   after Dinorwig and Mekong: "In 1963, a fishing crew saw black smoke rising from the sea right here." A date and

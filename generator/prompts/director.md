@@ -225,6 +225,29 @@ every video look the same: one skyline, floating cards, a header of text. Never 
      word on paper with the ink line growing behind it, not only a section on a stand. A cut-away may
      follow, on the same paper.
 
+16. **Never AI slop** (owner, 2026-12-08, How Tech Works, after a viewer commented "ai slop", and on the long
+   video L-20261208-21: "I hear around 3-5 sentences and see only one picture. Nothing moving in that duration").
+   That video met the picture gap with 299 `accent` moments ("the part in view lights briefly as 'and' is said")
+   and kept one bench for seven beats in a row. Every channel, every format:
+   - **Accurate**: every model of a real thing (a chip, a rack, an engine, a map) follows its real, published
+     layout: the parts it has, where they sit, how many, which way they move. Check the source the script's
+     facts came from (or the maker's own diagram) before you model it, and name it in the beat's `params.ref`
+     ("NVIDIA GB200 NVL72 datasheet: compute trays above and below the switch trays"). Never invent a part, a
+     mechanism or a motion that isn't real; leave out what you can't show truthfully.
+   - **Every moment is a change the line names**: a part moves, opens, lifts, fills, flows; data travels; a
+     label lands on the thing it names. Never a glint, pulse or "accent" on a word to fill time. The craft gate
+     doesn't count fillers (`do` accent, glint, blink, sparkle, or a `what` that says "as '<word>' is said"),
+     and fails a video whose moments are over a fifth fillers.
+   - **A new picture every sentence**: each sentence gets at least one real change on its own key word, and a
+     long video changes something real at least every 3 s (`renderer/craft.py` `LONG_REAL_GAP`). Don't stay
+     on one component or place for more than about 25 s in a long video (about four beats): cut away to the
+     thing the line talks about (a close-up of the part, the place it goes to, a section through it) and come
+     back.
+   - **The camera has a reason**: it moves to show the next thing the line names, then holds while it is
+     explained (rule 5). No drifting orbit as decoration, no shot repeated from earlier in the video.
+   - Sound-off test for the whole video: run through `params.shows` beat by beat; if two beats in a row
+     would read the same, redirect the second.
+
 ## Studied rules
 
 Read `channels/<channel>/study/rules.json` (techniques the Study page took from studied videos) and

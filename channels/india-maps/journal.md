@@ -12,3 +12,4 @@
 2026-12-05 waited: im-claim-hook has 5 of 8 a side (day 8 of 14, extended) because the evaluator says wait. Re-check 2026-12-06.
 2026-12-06 waited: im-claim-hook has 6 of 8 a side at day 9 of 14. Re-check 2026-12-08.
 2026-12-07 waited: im-claim-hook 7/8 a side, day 10 of 14, because the evaluator says wait. Re-check 2026-12-09.
+2026-12-08 waited: im-claim-hook-2 starts 9 Dec (0 Shorts yet); rejected research adopt im-evaluate-flag-slot-locked (improvement/evaluate.py is owner-only), raised to the owner. Re-check 2026-12-16.

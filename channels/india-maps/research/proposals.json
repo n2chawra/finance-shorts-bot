@@ -77,9 +77,10 @@
    "effort": "S",
    "risk": "none; reporting only",
    "metric": "qa_failures",
-   "status": "new",
+   "status": "rejected",
    "route": "adopt",
-   "priority": "normal"
+   "priority": "normal",
+   "reason": "improvement/evaluate.py is owner-only (scripts/guard.py FORBID), so no agent may change it; raised to the owner as an info notification (improver, 8 Dec)."
   }
  ]
 }

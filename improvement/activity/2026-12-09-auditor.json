@@ -1,0 +1,46 @@
+{
+  "agent": "auditor",
+  "day": "2026-12-09",
+  "startedAt": "2026-12-08T15:33:11Z",
+  "finishedAt": "2026-12-08T15:39:59Z",
+  "summary": "Fixed the 48-hour views, which left out the first hours of every Short published before 13:30 IST (How Tech's read 35 for 1,226), and wrote 13 video analyses across six channels.",
+  "decision": "acted",
+  "why": "Data audit clean (0 errors, 0 warnings), all checks green; the 48-hour bug was found by comparing Analytics' 48 h views with the live counter at 48 h: 0.02-0.09 of it for Shorts at 03:37-06:07 IST, 0.9-1.0 for evening Shorts.",
+  "findings": [
+    {
+      "title": "48-hour views were wrong for morning-IST Shorts (all channels; worst How Tech)",
+      "detail": "Analytics days are Pacific, the window started at the IST day. How Tech v-20261203-24: 35 vs 1,226; Disaster Desk v-20261202-43: 14 vs 629; Geography v-20261203-14: 38 vs 1,089. Fed the editor, topic fit, saturation and the Analytics page."
+    },
+    {
+      "title": "Second-line drops continue",
+      "detail": "Disaster Desk −34 and −23 points at ~5.4 s on weather lines; How Tech −20 at 5.6 s; Naksha Bharat −27 at 6.2 s on a spoken date. Look challengers already queued."
+    },
+    {
+      "title": "How Tech still red from a stale alert",
+      "detail": "\"main's tests fail\" is not true: all checks pass. Owner notification kept."
+    },
+    {
+      "title": "Saturation skips demand when our median is 0 (not shipped)",
+      "detail": "generator/saturation.py is guard-protected; logged as gen-013, low."
+    }
+  ],
+  "changes": [
+    {
+      "title": "48-hour and first-week views count from the Pacific publish day",
+      "detail": "workers/lib/agents-sync.ts firstViews; dashboard studio-calc analyticsDayOf in studio.db.ts and scorecard.db.ts; tests added.",
+      "branch": "agent/auditor/2026-12-09"
+    },
+    {
+      "title": "13 video analyses",
+      "detail": "Geography 2, How Tech 2, Craze & Crash 4, Disaster Desk 2, Naksha Bharat 2, Kaise Chalta Hai 1.",
+      "branch": "agent/auditor/2026-12-09"
+    }
+  ],
+  "nextCheck": "2026-12-10",
+  "links": [
+    {
+      "label": "Report",
+      "url": "improvement/auditor/2026-12-09.md"
+    }
+  ]
+}

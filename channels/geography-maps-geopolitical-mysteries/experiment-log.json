@@ -51,7 +51,7 @@
    "id": "geo-claim-hook",
    "area": "hook",
    "format": "short",
-   "status": "running",
+   "status": "abandoned",
    "startedAt": "2026-11-24",
    "templates": [
     "short_story"
@@ -61,7 +61,18 @@
    "extended": true,
    "maxDays": 14,
    "hypothesis": "A claim that withholds its explanation keeps more viewers past the first second than a 'Why...?' question: the claim-led reference (2.7M) and our own contradiction opener (74.7% viewed) beat our plain question openers (48-55%).",
-   "cycle": 2
+   "cycle": 2,
+   "closedAt": "2026-12-08",
+   "result": {
+    "verdict": "abandon",
+    "value_on": 0.576,
+    "value_off": 0.563,
+    "points": 1.3,
+    "confidence": 0.717,
+    "n_on": 10,
+    "n_off": 11,
+    "why": "no clear difference in stayed to watch after the extension (evaluator, 8 Dec)"
+   }
   },
   {
    "id": "geo-map-water",
@@ -104,6 +115,21 @@
    "evidence": "generator/editor.py alternate_first: when the top two ready Shorts tell different formats, which opens the day alternates by IST day; editor.md keeps that pair.",
    "commit": "012764b",
    "hypothesis": "A fix from research's adopt route; no A/B."
+  },
+  {
+   "id": "geo-figures-as-quantity",
+   "area": "motion",
+   "format": "short",
+   "status": "running",
+   "startedAt": "2026-12-08",
+   "templates": [
+    "short_story"
+   ],
+   "guard": "qa_failures",
+   "minPerArm": 8,
+   "maxDays": 7,
+   "cycle": 3,
+   "hypothesis": "Viewers hold longer past the hook when a figure grows on the map as the thing it counts (pins, dots, pieces) than when a number pops onto a board beside a still map; the owner called the board animation 'very poor/boring' on v-20261202-12."
   }
  ]
 }

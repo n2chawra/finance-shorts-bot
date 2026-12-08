@@ -1,64 +1,6 @@
 {
   "merges": [
     {
-      "at": "2026-11-11T03:46:22+00:00",
-      "dayIst": "2026-11-11",
-      "agent": "studio",
-      "branch": "agent/studio/2026-11-11",
-      "result": "merged",
-      "reasons": [],
-      "files": [
-        "improvement/activity/2026-11-11-studio.json",
-        "improvement/longform/backlog.json",
-        "improvement/notifications/studio.json"
-      ],
-      "commit": "48152f56cc1a36f41f2e1fc8ec88c0b0a6aaf03b",
-      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/42954895734"
-    },
-    {
-      "at": "2026-11-11T08:44:38+00:00",
-      "dayIst": "2026-11-11",
-      "agent": "auditor",
-      "branch": "agent/auditor/2026-11-12",
-      "result": "merged",
-      "reasons": [],
-      "files": [
-        "generator/feedback.py",
-        "generator/tests/test_feedback_agents.py",
-        "improvement/activity/2026-11-12-auditor.json",
-        "improvement/analysis/videos.json",
-        "improvement/auditor/2026-11-12.md",
-        "improvement/auditor/backlog.json",
-        "improvement/auditor/state.json",
-        "improvement/feedback-acks/auditor.json",
-        "improvement/notifications/auditor.json",
-        "workers/lib/agents-sync.ts",
-        "workers/tests/agents-sync.test.ts"
-      ],
-      "commit": "7a5109935553c70da0d4b1b856b0ec1d71a74111",
-      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/42989245742"
-    },
-    {
-      "at": "2026-11-11T08:51:32+00:00",
-      "dayIst": "2026-11-11",
-      "agent": "research",
-      "branch": "agent/research/2026-11-12",
-      "result": "merged",
-      "reasons": [],
-      "files": [
-        "improvement/activity/2026-11-12-research.json",
-        "improvement/feedback-acks/research.json",
-        "improvement/notifications/research.json",
-        "improvement/research/2026-11-12.md",
-        "improvement/research/formats.json",
-        "improvement/research/proposals.json",
-        "improvement/research/seen.json",
-        "improvement/research/topics.json"
-      ],
-      "commit": "b9b4b329ca33755c4bad30e550967cc81b0270cd",
-      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/42990333248"
-    },
-    {
       "at": "2026-11-11T09:06:52+00:00",
       "dayIst": "2026-11-11",
       "agent": "improver",
@@ -6614,6 +6556,100 @@
       ],
       "commit": "b2c41ec754d64a4b9e9c192825ceeb469f04c6a1",
       "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/48056921057"
+    },
+    {
+      "at": "2026-12-08T15:47:45+00:00",
+      "dayIst": "2026-12-08",
+      "agent": "auditor",
+      "branch": "agent/auditor/2026-12-09",
+      "result": "merged",
+      "reasons": [],
+      "files": [
+        "apps/dashboard/src/lib/scorecard.db.ts",
+        "apps/dashboard/src/lib/studio-calc.ts",
+        "apps/dashboard/src/lib/studio.db.ts",
+        "channels/business-documentaries-rise-and-fall-of/analysis/videos.json",
+        "channels/disasters-and-engineering-failures-expla/analysis/videos.json",
+        "channels/geography-maps-geopolitical-mysteries/analysis/videos.json",
+        "channels/geography-maps-geopolitical-mysteries/notifications/auditor.json",
+        "channels/how-tech-and-ai-actually-work-chips-ai-p/analysis/videos.json",
+        "channels/how-tech-and-ai-actually-work-chips-ai-p/feedback-acks/auditor.json",
+        "channels/how-tech-and-ai-actually-work-chips-ai-p/notifications/auditor.json",
+        "channels/india-maps/analysis/videos.json",
+        "channels/kaise-chalta-hai/analysis/videos.json",
+        "improvement/activity/2026-12-09-auditor.json",
+        "improvement/auditor/2026-12-09.md",
+        "improvement/auditor/backlog.json",
+        "improvement/auditor/state.json",
+        "workers/lib/agents-sync.ts",
+        "workers/tests/dashboard-views48.test.ts",
+        "workers/tests/views-48h-pacific.test.ts"
+      ],
+      "commit": "109e8b41ad1f6ac20a54bb0d7902b2c4e22fa66e",
+      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/48096498171"
+    },
+    {
+      "at": "2026-12-08T16:00:50+00:00",
+      "dayIst": "2026-12-08",
+      "agent": "improver",
+      "branch": "agent/improver/2026-12-08",
+      "result": "merged",
+      "reasons": [],
+      "files": [
+        "channels/business-documentaries-rise-and-fall-of/cycle/backlog.json",
+        "channels/business-documentaries-rise-and-fall-of/experiment-log.json",
+        "channels/business-documentaries-rise-and-fall-of/experiments.json",
+        "channels/business-documentaries-rise-and-fall-of/journal.md",
+        "channels/business-documentaries-rise-and-fall-of/notifications/improver.json",
+        "channels/business-documentaries-rise-and-fall-of/weekly/impact.json",
+        "channels/disasters-and-engineering-failures-expla/journal.md",
+        "channels/disasters-and-engineering-failures-expla/weekly/impact.json",
+        "channels/geography-maps-geopolitical-mysteries/cycle/backlog.json",
+        "channels/geography-maps-geopolitical-mysteries/experiment-log.json",
+        "channels/geography-maps-geopolitical-mysteries/experiments.json",
+        "channels/geography-maps-geopolitical-mysteries/feedback-acks/improver.json",
+        "channels/geography-maps-geopolitical-mysteries/journal.md",
+        "channels/geography-maps-geopolitical-mysteries/notifications/improver.json",
+        "channels/geography-maps-geopolitical-mysteries/weekly/impact.json",
+        "channels/how-tech-and-ai-actually-work-chips-ai-p/feedback-acks/improver.json",
+        "channels/how-tech-and-ai-actually-work-chips-ai-p/journal.md",
+        "channels/how-tech-and-ai-actually-work-chips-ai-p/notifications/improver.json",
+        "channels/how-tech-and-ai-actually-work-chips-ai-p/weekly/impact.json",
+        "channels/india-maps/journal.md",
+        "channels/india-maps/notifications/improver.json",
+        "channels/india-maps/research/proposals.json",
+        "channels/india-maps/weekly/impact.json",
+        "channels/kaise-chalta-hai/journal.md",
+        "channels/kaise-chalta-hai/notifications/improver.json",
+        "channels/kaise-chalta-hai/research/proposals.json",
+        "channels/kaise-chalta-hai/weekly/impact.json",
+        "generator/prompts/checklist.md",
+        "generator/prompts/director.md",
+        "generator/prompts/qa_reviewer.md",
+        "improvement/activity/2026-12-08-improver.json",
+        "renderer/craft.py",
+        "renderer/tests/test_directed.py",
+        "renderer/timeline/build.py"
+      ],
+      "commit": "16ea3c3f321425321f7397d5de5e4d58472213a7",
+      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/48100145126"
+    },
+    {
+      "at": "2026-12-08T16:12:46+00:00",
+      "dayIst": "2026-12-08",
+      "agent": "reviewer",
+      "branch": "agent/reviewer/2026-12-08/geography-maps-geopolitical-mysteries",
+      "result": "merged",
+      "reasons": [],
+      "files": [
+        "channels/geography-maps-geopolitical-mysteries/cycle/backlog.json",
+        "channels/geography-maps-geopolitical-mysteries/notifications/reviewer.json",
+        "channels/geography-maps-geopolitical-mysteries/prompts/lessons.md",
+        "channels/geography-maps-geopolitical-mysteries/review/2026-12-08.md",
+        "improvement/activity/2026-12-08-geography-maps-geopolitical-mysteries-reviewer.json"
+      ],
+      "commit": "dfac47b16bc9cfbf219d6453d1aafaddefcfd893",
+      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/48102747059"
     }
   ]
 }
