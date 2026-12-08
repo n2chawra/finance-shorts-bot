@@ -1,0 +1,46 @@
+# One-off research (owner, 2026-12-08): which long-video topics on maps, history and war get views right now
+# (workers/long-scan.ts). Run by hand only. Publishes long-scan.json on the `long-scan-data` branch, one commit,
+# no history. Public YouTube data, read with the default channel's sign-in on the shared quota.
+name: Long scan
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      DIRECT_URL: ${{ secrets.DIRECT_URL }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      SESSION_SECRET: ${{ secrets.SESSION_SECRET }}
+      YT_WEB_CLIENT_ID: ${{ secrets.YT_WEB_CLIENT_ID }}
+      YT_WEB_CLIENT_SECRET: ${{ secrets.YT_WEB_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: workers/package-lock.json
+      - run: npm ci
+        working-directory: workers
+      - run: npm run generate
+        working-directory: workers
+      - name: Scan
+        working-directory: workers
+        run: npx tsx long-scan.ts "$RUNNER_TEMP/long-scan" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Publish on long-scan-data
+        run: |
+          cd "$RUNNER_TEMP/long-scan"
+          git init -q -b long-scan-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Long scan $(date -u +%F)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" long-scan-data
