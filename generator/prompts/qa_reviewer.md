@@ -147,6 +147,16 @@ D. **Not directed** (owner, 2026-11-13: every new video is directed shots, `gene
 Confetti passing in front of text for a moment is acceptable. Judge the frames you can see; do
 not guess about frames you cannot.
 
+S. **AI slop** (owner, 2026-12-08, How Tech Works: a viewer commented "ai slop"; "I hear around 3-5 sentences
+   and see only one picture"). Big, reject `[script]` naming the beats, when:
+   - a model of a real thing is wrong for what it shows (parts that don't exist, the wrong count or layout,
+     a physically impossible motion) against the source in the script or `params.ref`;
+   - two or more sentences in a row play over the same picture with nothing changing but a glint, a pulse or
+     a slow drift (contact-sheet stills of consecutive beats that look alike, `params.shows` that read alike);
+   - a beat's moments are decoration (accents on words, sparkles, a camera orbit) rather than the thing the
+     line explains happening;
+   - the same shot (component, framing and moment) comes back later in the video for a different line.
+
 ## Record your verdict
 
 Pass:

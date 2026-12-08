@@ -1,1 +1,11 @@
-{"notifications": []}
+{
+  "notifications": [
+    {
+      "key": "evaluate-slot-locked",
+      "severity": "info",
+      "title": "Evaluator: music rows can't be told apart from the upload slot (research's suggestion; the evaluator is yours)",
+      "detail": "On Naksha Bharat the tanpura bed ran on all 14 Shorts at 18:00 and monsoon on 12 of 13 at 12:00, so the 'what performs' table shows tanpura and 100-109 BPM at 1.54x when that is the slot, not the music. Research proposed marking such rows '(same Shorts as upload hour; can't tell apart)'. Reporting only. improvement/evaluate.py is owner-only in the guard, so no agent can make it.",
+      "fix": "1. If you want it: allow the change by asking Claude in a session to edit improvement/evaluate.py's attributes() ranking to label a value whose Shorts all share one upload-hour band. 2. Otherwise ignore; agents read those rows as slot effects."
+    }
+  ]
+}

@@ -337,7 +337,7 @@ def _visual_times(b: dict, fps: int, figures: set[str] | None = None) -> list[fl
     t = lambda k: (ev[k["at"]] / fps) if isinstance(k.get("at"), str) and k["at"] in ev else (k["sec"] if isinstance(k.get("sec"), (int, float)) else None)  # noqa: E731
     out = [0.0]
     for k in [*(p.get("camera") or []), *(p.get("actions") or []), *(p.get("objects") or []), *(p.get("moments") or [])]:
-        if isinstance(k, dict) and (x := t(k)) is not None:
+        if isinstance(k, dict) and not is_filler(k) and (x := t(k)) is not None:
             out.append(x)
     for a in p.get("actors") or []:
         for k in a.get("acting") or []:
@@ -353,14 +353,47 @@ def _visual_times(b: dict, fps: int, figures: set[str] | None = None) -> list[fl
     return sorted(out)
 
 
-def visual_gap() -> float:
+def visual_gap(fmt: str = "short") -> float:
     """The longest a picture may hold still: the channel's own (channel.json motion.maxGapSec: the
-    geography channel keeps things moving, owner 2026-11-18), else VISUAL_GAP."""
+    geography channel keeps things moving, owner 2026-11-18), else VISUAL_GAP. A long video's gap is
+    measured on real changes only (fillers never count, below), at most LONG_REAL_GAP apart."""
     try:
         from generator import pack
-        return float(((pack.load().get("motion") or {}).get("maxGapSec")) or VISUAL_GAP)
+        gap = float(((pack.load().get("motion") or {}).get("maxGapSec")) or VISUAL_GAP)
     except Exception:
-        return VISUAL_GAP
+        gap = VISUAL_GAP
+    return max(gap, LONG_REAL_GAP) if fmt == "long" else gap
+
+
+# ---------------- no filler moments (owner, 2026-12-08, How Tech Works) ----------------
+# "Someone just commented ai slop in my video ... No random visuals, meaningless camera movements, or animations used
+# merely to fill time" and, on L-20261208-21, "I hear around 3-5 sentences and see only one picture. Nothing moving".
+# That video met the 1.8 s picture gap with 299 "accent" moments ("the part in view lights briefly as 'and' is said"):
+# a glint on a word, not a change. Its real changes were up to 5.9 s apart, and over 3 s apart in 32 of 57 beats.
+# A filler never counts as something new; a long video needs a real change at least every LONG_REAL_GAP seconds
+# (the channel's own gap when that is longer), and a video whose moments are mostly filler fails.
+FILLER_DO = {"accent", "glint", "blink", "sparkle"}
+FILLER_WHAT = re.compile(r"\bas ['\"‘“][^'\"’”]{1,30}['\"’”] is (said|spoken|heard)\b", re.I)
+LONG_REAL_GAP = 3.0
+FILLER_SHARE_MAX = 0.2
+
+
+def is_filler(m: dict) -> bool:
+    """A moment that marks a spoken word instead of showing a change the line names (a glint, an accent)."""
+    return str(m.get("do") or "").lower() in FILLER_DO or bool(FILLER_WHAT.search(str(m.get("what") or "")))
+
+
+def filler_problems(tl: dict) -> list[str]:
+    """A video whose directed moments are padded with fillers (owner, 2026-12-08: no animation merely to fill time)."""
+    moments = [(b["id"], m) for b in tl.get("beats") or [] if b.get("scene") in ("directed", "doc")
+               for m in (b.get("params") or {}).get("moments") or [] if isinstance(m, dict)]
+    fill = [i for i, m in moments if is_filler(m)]
+    if moments and len(fill) / len(moments) > FILLER_SHARE_MAX:
+        seen = list(dict.fromkeys(fill))
+        return [f"{len(fill)} of {len(moments)} moments are fillers (an accent or glint on a word; beats {', '.join(seen[:6])}): "
+                f"at most {FILLER_SHARE_MAX:.0%}. A moment shows a change the line names (a part moves, opens, lights because the "
+                f"line says why, data flows, a label lands on the thing); fillers never count for the picture gap (owner: no AI slop)"]
+    return []
 
 
 def picture_problems(tl: dict) -> list[str]:
@@ -375,10 +408,11 @@ def picture_problems(tl: dict) -> list[str]:
         gap = max((y - x for x, y in zip(times, times[1:])), default=0.0)
         if gap > worst[0]:
             worst = (gap, b["id"])
-    gap_max = visual_gap()
+    gap_max = visual_gap(tl.get("format", "short"))
     if worst[0] > gap_max:
         out.append(f"{worst[0]:.1f} s with nothing new on screen in beat {worst[1]!r} (at most {gap_max} s): "
-                   f"add an action on the phrase being said there")
+                   f"add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)")
+    out += filler_problems(tl)
     for b in tl["beats"]:
         if b["scene"] not in ("build", "board") or not b.get("voice"):
             continue

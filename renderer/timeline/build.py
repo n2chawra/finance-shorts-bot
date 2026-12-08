@@ -167,7 +167,9 @@ ROUTE = re.compile(r"^[A-Z0-9]{1,3}$")
 # is not a figure on screen ("a digit in shown text" hit 57 videos on three channels in two weeks, many of them on
 # this prose). A figure the beat code
 # types into a file still fails the code check (renderer/remotion.py), and `fig`, `things` and every label are checked.
-PROSE_KEYS = frozenset({"place", "what"})
+# `ref` (owner, 2026-12-08, director rule 16): the published layout a model follows ("NVIDIA GB200 NVL72 datasheet"),
+# for the fact reviewer and QA; never drawn either.
+PROSE_KEYS = frozenset({"place", "what", "ref"})
 
 
 def _bullets(v) -> bool:

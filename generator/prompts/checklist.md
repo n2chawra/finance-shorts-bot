@@ -94,6 +94,10 @@ fix any beat near a limit as well.
 - **Four places or more in a Short**, none the same as a recent video's (a note from the craft gate);
   a place returns only when the story goes back there.
 - **Something new at least every 2.5 s**, each change on the word that names it (`moments`).
+- **No filler moments** (owner, 2026-12-08: "ai slop"): an `accent`, glint or "lights as '<word>' is said" is not a
+  change and never counts for the gap; over a fifth of a video's moments as fillers fails. In a long video a real
+  change at least every 3 s, a new picture every sentence, no more than ~25 s on one component, and every model of a
+  real thing follows its published layout (`params.ref`; `generator/prompts/director.md` rule 16).
 - **The figure lives on a thing** in the place (slate, counter, billboard, tag, screen, hull), at least
   44 px after the camera's zoom in a Short (30 in a long video); fine print is `<Txt deco>`.
 - **No figure typed into code**: read `p.beat.params.fig.<name>` (the code check fails "$11B" in a file).

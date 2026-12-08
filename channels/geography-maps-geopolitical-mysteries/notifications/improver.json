@@ -6,6 +6,13 @@
    "title": "The guard blocks study/built.json, which agents/improver.md now asks the improver to write",
    "detail": "scripts/guard.py allows improvement/study/built.json for the improver, but FORBID lists improvement/study/* and is checked first, so any built.json change blocks the whole branch. 16 pieces now wait for it: Geography MapWhip, TexturedTerritory; How Tech DataPlaque, StringTie, ProcessSim, ExplodedView, AssemblyFlyIn, HeapCollapse, RestockBox, and ScaleZoom (already in the kit, given a doc comment on 5 Dec for sub-nanometer-zoom-through); Kaise Chalta Hai MisconceptionMorph, SegmentSpotlight, ContactStress, CutawayReveal, EvolutionTimeline, FaultHighlight. The 4 Dec branch that built them was blocked by a merge conflict and landed only with the 5 Dec improver branch. The Study remap can match them through their doc comments, but it isn't certain to. Agents may not edit scripts/.",
    "fix": "1. In scripts/guard.py, exempt improvement/study/built.json from FORBID (e.g. add it to UNLOCK['improver'] and keep it out of LOCKED). 2. The next improver run writes each channel's study/built.json for the pieces above."
+  },
+  {
+   "key": "cycle-2",
+   "severity": "info",
+   "title": "Geography cycle 2 (claim-first hook) abandoned: no clear difference; cycle 3 tests figures drawn on the map",
+   "detail": "Tested: a first line that states a claim about the map and keeps the answer for the payoff, against the title's 'Why...?' question. After 14 days: stayed to watch 57.6% with it (10 Shorts) vs 56.3% without (11), +1.3 points at 72% confidence, so it is dropped and the question stays the champion. Starting now (cycle 3, a look test judged on held after the hook): your 2 Dec note, every figure after the hook drawn as the thing it counts (pins dropping, dots spreading, pieces cracking apart) while its number rolls up, against the number popping onto a sign. Stayed to watch: 54.7% in the week of 30 Nov vs 58.6% the week of 23 Nov.",
+   "fix": "No action needed; this is the weekly digest."
   }
  ]
 }

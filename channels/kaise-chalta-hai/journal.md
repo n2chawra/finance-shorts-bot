@@ -9,3 +9,4 @@
 2026-12-05 waited: kch-question-first has 0 of 8 with data (day 5 of 7) because the evaluator says wait; expect extend on 7 Dec. Re-check 2026-12-07.
 2026-12-06 waited: kch-question-first has 1 of 8 a side at day 6 of 7; expect an extension. Re-check 2026-12-07.
 2026-12-07 acted: extended kch-question-first to 14 days (extended: true), because the evaluator found no clear difference at day 7 (on 2, off 1). Re-check 2026-12-14.
+2026-12-08 waited: kch-question-first 2 of 8 Shorts a side with data (day 8 of 14), because the data isn't in; research adopt kch-recipe-speed-text is outside the improver's lane (recipe.md, channel.json), raised to the owner. Re-check 2026-12-12.

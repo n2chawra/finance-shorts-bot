@@ -1,0 +1,26 @@
+{
+  "agent": "improver",
+  "day": "2026-12-08",
+  "startedAt": "2026-12-08T15:46:11Z",
+  "finishedAt": "2026-12-08T15:58:34Z",
+  "summary": "Answered your two How Tech notes at their source: the long NVIDIA video passed the 'something new on screen' gate with 299 fake moments (a glint on a word), so fillers no longer count, a long video needs a real change every 3 s, and the director and QA now have explicit rules against AI slop. Closed two weekly-loop tests (both abandoned, no clear difference) and started Geography's cycle 3 on your figures-on-the-map note.",
+  "decision": "acted",
+  "why": "Owner notes come first (policy). The evaluator said abandon for geo-claim-hook (+1.3 points, 72%) and doc-document-first (+5.0 points but only 6 Shorts on the off side) after their extensions; every other test is still collecting Shorts.",
+  "findings": [
+    {"title": "Why the NVIDIA long video felt like one picture", "detail": "L-20261208-21 (How Tech): 299 of its 551 moments were 'accent' glints ('the part in view lights briefly as \"and\" is said'), which met the channel's 1.8 s picture gap. Its real changes were up to 5.9 s apart and over 3 s apart in 32 of 57 beats; the Package component held seven beats in a row. L-20261206-21 had 165 fillers. No Short on any channel used them."},
+    {"title": "Weekly-loop verdicts", "detail": "Geography geo-claim-hook ABANDON: stayed 57.6% on (10) vs 56.3% off (11), +1.3 pts, p 0.72. Craze & Crash doc-document-first ABANDON: 44.6% on (11) vs 39.6% off (6), +5.0 pts, p 0.89, off side short of 8. Waiting: How Tech tech-title-how-it-works (5 of 8 a side, day 9 of 14); Disaster Desk dd-wide-to-medium (1 of 8, day 5 of 7) and dd-long-title-3d (0 of 4 long); Naksha Bharat im-claim-hook-2 (starts 9 Dec); Kaise Chalta Hai kch-question-first (2 of 8, day 8 of 14)."},
+    {"title": "Impact, week of 30 Nov (median 48 h views | % viewed | stayed to watch)", "detail": "Geography 648 | 62.5% | 54.7% (n 10); How Tech 124 | 79.2% | 55.7% (9); Craze & Crash 89 | 68.6% | 39.7% (10); Disaster Desk 65.5 | 57.5% | 49.2% (10); Naksha Bharat 240 | 57.9% | 47.5% (10); Kaise Chalta Hai 296 | 49.5% | 52.3% (5)."},
+    {"title": "Study rules still not built", "detail": "Geography mechanical-cutaway-explain and How Tech's problem-solution-cadence, exploded-3d-assembly, internal-cutaway-animation, sub-nanometer-zoom-through stay unbuilt: scripts/guard.py forbids improvement/study/* before it allows study/built.json. The owner notification stays."},
+    {"title": "Research adopt items outside the lane", "detail": "Naksha Bharat im-evaluate-flag-slot-locked (improvement/evaluate.py is owner-only) and Kaise Chalta Hai kch-recipe-speed-text (recipe.md, channel.json) rejected for the improver and raised to the owner with exact edits."},
+    {"title": "Health line 'main's tests fail'", "detail": "Stale: Python 845, scripts 46 tests pass on main tonight; the auditor already raised the stale database alert."},
+    {"title": "Tests", "detail": "Python (renderer, generator, improvement, scripts) 845 passed. No Remotion files changed."}
+  ],
+  "changes": [
+    {"title": "Filler moments never count; a real change every 3 s in long videos", "detail": "All channels (renderer/craft.py): a moment whose do is accent/glint/blink/sparkle or whose what is 'as \"<word>\" is said' is not something new; long videos' picture gap is at least 3 s measured on real changes; a video with over 20% filler moments fails. 2 tests. Owner note cmxeo8m6w0001l509lacrlteo.", "branch": "agent/improver/2026-12-08"},
+    {"title": "Director rule 16 and QA item S: never AI slop", "detail": "All channels: accurate models with their published source in params.ref (prose for the number check), every moment a change the line names, a new picture every sentence, at most ~25 s on one component in a long video, a camera with a reason; QA rejects a wrong model, two sentences over one unchanging picture, decorative moments or a repeated shot; checklist line. Owner note cmxd29jqg0001lf097p6f5iil.", "branch": "agent/improver/2026-12-08"},
+    {"title": "Geography cycle 2 closed, cycle 3 started", "detail": "geo-claim-hook abandoned; geo-figures-as-quantity running (look, held after the hook, 7 days, lint checks the on side uses countText).", "branch": "agent/improver/2026-12-08", "experiment": "geo-figures-as-quantity"},
+    {"title": "Craze & Crash cycle 1 closed", "detail": "doc-document-first abandoned; next challenger waits until the channel is active.", "branch": "agent/improver/2026-12-08", "experiment": "doc-document-first"}
+  ],
+  "nextCheck": "2026-12-10",
+  "links": [{"label": "Director rule 16", "url": "generator/prompts/director.md"}]
+}

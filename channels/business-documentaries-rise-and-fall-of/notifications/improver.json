@@ -6,6 +6,13 @@
    "title": "Craze & Crash can now show Danish, Swedish, Norwegian and Swiss money; channel.json must allow them",
    "detail": "Research left a LEGO story out because its sourced figures are in Danish kroner. Tonight the pipeline learned DKK, SEK, NOK and CHF: shown as 'DKK 83.5B', read aloud as 'eighty three point five billion Danish kroner', accepted by the number check. check-plan still only allows the currencies listed in the channel's channel.json (USD, GBP, EUR, INR), and agents may not edit that file.",
    "fix": "Only if you want LEGO, Novo Nordisk, IKEA, H&M, Spotify or Nestle stories told in their own currency: 1. Open channels/business-documentaries-rise-and-fall-of/channel.json. 2. Add \"DKK\", \"SEK\", \"NOK\", \"CHF\" to the `currencies` list. 3. Commit to main. Otherwise nothing to do: those stories stay out of the feed."
+  },
+  {
+   "key": "cycle-1",
+   "severity": "info",
+   "title": "Craze & Crash cycle 1 (document-first frame) abandoned; no new test while the channel is paused",
+   "detail": "Tested: frame 1 is the document with its figure highlighted, against the object the viewer knows. After 14 days: stayed to watch 44.6% with it (11 Shorts) vs 39.6% without (only 6), +5.0 points at 89% confidence, but the off side never reached 8 Shorts, so the evaluator abandons it and the object-first frame stays. The channel is paused, so the next challenger (doc-beat2-cut-rate, a look test) starts the night it is active again; a test started now would only run out its days with no Shorts. Stayed to watch: 39.7% in the week of 30 Nov vs 41.2% the week of 23 Nov, under the 45% floor.",
+   "fix": "No action needed. When you un-pause Craze & Crash, the improver starts cycle 2 that night."
   }
  ]
 }
