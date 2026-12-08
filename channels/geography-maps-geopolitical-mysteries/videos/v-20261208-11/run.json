@@ -1,0 +1,242 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-07T23:21:14.944645+00:00",
+    "finishedAt": "2026-12-07T23:21:14.944645+00:00",
+    "notes": [
+      "style.palette must be one of ember, forest, mint, night, ocean, paper, plum, sky",
+      "style.bpm must be 72–80 for explorer"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-07T23:21:19.036724+00:00",
+    "finishedAt": "2026-12-07T23:21:19.036724+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-07T23:22:34.707339+00:00",
+    "finishedAt": "2026-12-07T23:22:34.707339+00:00",
+    "notes": [
+      "beat 'treaty'.say contains a typed number; use a placeholder: 'In 1881, Chile and Argentina agreed to run their border along those highest peaks.'",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-07T23:22:50.232236+00:00",
+    "finishedAt": "2026-12-07T23:22:50.232236+00:00",
+    "notes": [
+      "the source line 'Data: Wikipedia, Geography of Chile · Nov 2026' is too wide for the frame (1110 of 930 px at 44 px): shorten each facts[].source to the publisher (e.g. 'Wikipedia'), one name per publisher",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-07T23:22:53.264274+00:00",
+    "finishedAt": "2026-12-07T23:22:53.264274+00:00",
+    "notes": [
+      "18 figures computed from inputs; 18 cross-checked against closed-form formulas.",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-07T23:24:09.339049+00:00",
+    "finishedAt": "2026-12-07T23:24:09.339049+00:00",
+    "notes": [
+      "turn + war beats: 'But what made it so long?' answered only by the War of the Pacific misleads. Before the war Chile's northern border was already the 24th parallel (1866/1874 treaties, Britannica); the war moved it to about 17.5S, roughly 700 km of today's 4,270 km. Reword e.g. 'what stretched it even further north?' / 'the war added the desert north', and keep the CTA consistent",
+      "turn beat: 'two walls, the mountains and the sea, made it thin' states the explanation as certain; the topic's verify list requires 'mostly' (the Andes as the main reason is the explanation, Britannica/Pueyo). Say 'mostly made it thin'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-07T23:24:45.359504+00:00",
+    "finishedAt": "2026-12-07T23:24:45.359504+00:00",
+    "notes": [
+      "18 figures computed from inputs; 18 cross-checked against closed-form formulas.",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-07T23:24:56.507301+00:00",
+    "finishedAt": "2026-12-07T23:24:56.507301+00:00",
+    "notes": [
+      "Re-review after fix: facts 4,270 km length, 177 km avg width, 756,102 km2, Ojos del Salado 6,893 m, 6,435 km coast confirmed on Wikipedia Geography of Chile; turn now hedged 'mostly' (verify item) and war now 'beyond its old border ... further up the map' (pre-war border 24S per 1866/1874 treaties, Britannica); hook within US widest span 4,509-4,654 km; 1881 treaty wording, Bolivia's lost coast correct; disclaimer present. Notes: prefer Britannica over Wikipedia in description sources; draw the hook overlay at true scale along the widest line"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-07T23:28:44.790699+00:00",
+    "finishedAt": "2026-12-07T23:28:44.790699+00:00",
+    "notes": [
+      "18 figures computed from inputs; 18 cross-checked against closed-form formulas.",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-07T23:40:26.662625+00:00",
+    "finishedAt": "2026-12-07T23:42:34.023583+00:00",
+    "notes": [
+      "render.ts stills failed:\n[Tab 0, node_modules/react-dom/cjs/react-dom.production.min.js:23]\n[Tab 0, node_modules/react-dom/cjs/react-dom.production.min.js:23]\n[Tab 0, node_modules/react-dom/cjs/react-dom.production.min.js:23]\n[Tab 0, node_modules/react-dom/cjs/react-dom.production.min.js:23]\n[Tab 0, node_modules/react-dom/cjs/react-dom.production.min.js:23]\n[Tab 0, node_modules/react-dom/cjs/react-dom.production.min.js:23]\n[Tab 0, node_modules/react-dom/cjs/react-dom.production.min.js:23]\n[Tab 0, node_modules/react-dom/cjs/react-dom.production.min.js:23]\n[Tab 0, node_modules/react-dom/cjs/react-dom.production.min.js:23]\n[Tab 0, node_modules/react-dom/cjs/react-dom.production.min.js:23]\n[Tab 0, node_modules/react-dom/cjs/react-dom.production.min.js:23]\n[Tab 0, node_modules/react-dom/cjs/react-dom.production.min.js:23]\n[Tab 0, node_modules/react-dom/cjs/react-dom.production.min.js:23]\n[Tab 0, node_modules/react-dom/cjs/react-dom.production.min.js:23]\n[Tab 0, node_modules/react-dom/cjs/react-dom.production.min.js:23]\n[Tab 0, node_modules/react-dom/cjs/react-dom.production.min.js:23]\n[Tab 0, node_modules/react-dom/cjs/react-dom.production.min.js:23]\n[Tab 0, node_modules/react-dom/cjs/react-dom.production.min.js:23]\n[Tab 0, node_modules/its-fine/dist/index.js:64] Error: useMap() outside <WorldMap>\n    at useMap (http://localhost:3002/bundle.js:16807:17)\n    at usePx (http://localhost:3002/bundle.js:188043:79)\n    at Ruler (http://localhost:3002/bundle.js:187879:59)\n    at Nh (http://localhost:3002/bundle.js:191000:137)\n    at Vk (http://localhost:3002/bundle.js:191129:337)\n    at Uk (http://localhost:3002/bundle.js:191119:389)\n    at Tk (http://localhost:3002/bundle.js:191119:320)\n    at Ik (http://localhost:3002/bundle.js:191119:180)\n    at Nk (http://localhost:3002/bundle.js:191110:88)\n    at Gk (http://localhost:3002/bundle.js:191107:429)\nError: useMap() outside <WorldMap>\n    at useMap (http://localhost:3002/bundle.js:16807:17)\n    at usePx (http://localhost:3002/bundle.js:188043:79)\n    at Ruler (http://localhost:3002/bundle.js:187879:59)\n    at Nh (http://localhost:3002/bundle.js:191000:137)\n    at Vk (http://localhost:3002/bundle.js:191129:337)\n    at Uk (http://localhost:3002/bundle.js:191119:389)\n    at Tk (http://localhost:3002/bundle.js:191119:320)\n    at Ik (http://localhost:3002/bundle.js:191119:180)\n    at Nk (http://localhost:3002/bundle.js:191110:88)\n    at Gk (http://localhost:3002/bundle.js:191107:429)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-07T23:42:39.192488+00:00",
+    "finishedAt": "2026-12-07T23:46:36.117129+00:00",
+    "notes": [
+      "fingerprint: 12aea0a3fdcdb66c.8b13931a32a63adf",
+      "text 'PACIFIC' at 3.2 s runs outside the frame",
+      "text 'ATLANTIC' at 3.2 s runs outside the frame",
+      "1.8 s with nothing new on screen in beat 'treaty' (at most 1.8 s): add an action on the phrase being said there",
+      "3 of 15 stills are mostly empty background (at 25 s, 30 s, 60 s): fill the frame (a set, the cast big, money as a thing)",
+      "the hook runs 4.5 s; keep it to 4 s or less",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-07T23:47:39.916382+00:00",
+    "finishedAt": "2026-12-07T23:47:39.916382+00:00",
+    "notes": [
+      "18 figures computed from inputs; 18 cross-checked against closed-form formulas.",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-07T23:48:46.612793+00:00",
+    "finishedAt": "2026-12-07T23:52:59.076815+00:00",
+    "notes": [
+      "fingerprint: 74ff710c851aa207.d3acc5df9bda58ec",
+      "1.8 s with nothing new on screen in beat 'treaty' (at most 1.8 s): add an action on the phrase being said there",
+      "the cover looks like v-20261207-11's: pick another frame (`thumbnail.at`) or layout, so the channel page doesn't show the same picture twice",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-07T23:53:11.274321+00:00",
+    "finishedAt": "2026-12-07T23:57:20.858026+00:00",
+    "notes": [
+      "fingerprint: 566b43cb806f404d.d225db6661a9ca18",
+      "65 s, forest/explorer (preview only)",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-07T23:57:33.695563+00:00",
+    "finishedAt": "2026-12-08T00:01:34.032421+00:00",
+    "notes": [
+      "fingerprint: 566b43cb806f404d.0f5977a71ea48b24",
+      "65 s, forest/explorer (preview only)",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-08T00:01:48.580553+00:00",
+    "finishedAt": "2026-12-08T00:01:48.580553+00:00",
+    "notes": [
+      "Re-review of changed hook/loop: hook 'Sideways, Chile nearly spans the United States' holds (Chile 4,270 km vs US widest 4,509-4,654 km, Wikipedia/USGS) and matches the title; loop 'here's how long it really is:' leads into the hook and the 4,270 km length beat, no new claim; other lines unchanged from the earlier pass (all 5 facts confirmed on Wikipedia Geography of Chile, 'mostly' hedge, war beyond the 24S pre-war border). Notes: overlay at true scale along the US's widest line; prefer Britannica in description sources"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-08T00:02:09.046690+00:00",
+    "finishedAt": "2026-12-08T00:02:09.046690+00:00",
+    "notes": [
+      "[script] thumbnail.png (thumbnail.sec 4.5, beat andes): grabbed mid count-up, the sign reads 4,214 M while the sourced peak is 6,893 m, and the sign covers the OJOS DEL SALADO label; move thumbnail.sec to after the counter lands (around the 90% frame of the andes beat, where motion.png shows 6,893 M) so the figure is the real one and the label is clear",
+      "[minor] 0:30-0:35 treaty: the Argentina flags overlap the Chile flags and envoy, readable but crowded",
+      "[minor] 0:40 pacific: the coastline sign is still counting (6,061 KM) at mid-beat; fine in motion"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-08T00:02:35.345944+00:00",
+    "finishedAt": "2026-12-08T00:06:29.627550+00:00",
+    "notes": [
+      "fingerprint: 88a0b7d08a385835.d6e493407105b863",
+      "65 s, forest/explorer (preview only)",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-08T00:06:38.083172+00:00",
+    "finishedAt": "2026-12-08T00:10:44.408194+00:00",
+    "notes": [
+      "fingerprint: 88a0b7d08a385835.c64ffb8b2f0b0b7c",
+      "65 s, forest/explorer (preview only)",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-08T00:10:50.270267+00:00",
+    "finishedAt": "2026-12-08T00:14:53.817054+00:00",
+    "notes": [
+      "fingerprint: 88a0b7d08a385835.e077b5860816c85c",
+      "65 s, forest/explorer (preview only)",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-08T00:15:14.420973+00:00",
+    "finishedAt": "2026-12-08T00:15:14.420973+00:00",
+    "notes": [
+      "Round 2: thumbnail now reads 6,893 M with OJOS DEL SALADO clear above the pin; treaty beat cleaner (envoys + Argentina flag fill only); every beat directed on the map, figures match sourced facts, hook and loop fine, layout/craft clean, 65 s, audio on target",
+      "[minor] 0:40 pacific: the coastline sign is still counting (6,061 KM) mid-beat; it lands on 6,435 KM on its word",
+      "fingerprint: 88a0b7d08a385835.e077b5860816c85c"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-08T00:15:26.153713+00:00",
+    "finishedAt": "2026-12-08T00:46:45.278212+00:00",
+    "notes": [
+      "65 s, forest/explorer, peak -1.0 dB, mean -19.1 dB",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "warning: integrated loudness -17.5 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-08T00:46:59.921489+00:00",
+    "finishedAt": "2026-12-08T00:46:59.921489+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
