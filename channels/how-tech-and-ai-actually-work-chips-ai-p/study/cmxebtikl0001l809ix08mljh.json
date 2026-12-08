@@ -1,0 +1,295 @@
+{
+  "writtenAt": "2026-12-08T19:09:17.773Z",
+  "studyId": "cmxebtikl0001l809ix08mljh",
+  "youtubeId": "jdWxYHA8Jso",
+  "title": "Yamaha Patented An Engine That Makes Zero Power",
+  "channel": "The Bike Anatomy",
+  "note": "How moving things are animated sp that it looks eye pleasing. Not zig zag camera moves but a nice transitions",
+  "theirs": {
+    "artStyle": "3D animation",
+    "durationSec": 24.25,
+    "measures": {
+      "durationSec": 24.3,
+      "shots": 10,
+      "secPerShot": 2.42,
+      "cutsFirst3s": 1,
+      "firstFigureSec": 2.3,
+      "subjectNamedSec": 0,
+      "figureShare": 0.08,
+      "characterShare": 0,
+      "textShare": 1,
+      "movingShare": 0.6,
+      "motion": 2.07,
+      "wordsPerMin": 233,
+      "payoffAt": 0.2,
+      "hookQuestion": false,
+      "loops": true,
+      "captions": "phrase",
+      "artStyle": "3D animation",
+      "momentsPerLine": 0.7,
+      "animatedEntranceShare": 0.43,
+      "wordSyncShare": 0.7,
+      "morphShare": 0,
+      "momentsPerMin": 17.3
+    },
+    "hook": {
+      "firstFrame": "3D render of an engine assembly on dark backdrop",
+      "firstLine": "Yamaha patented an engine that makes zero power.",
+      "question": false,
+      "subjectNamedAtSec": 0,
+      "figureShownAtSec": 2.25,
+      "figureSpokenAtSec": 2.25
+    },
+    "techniques": [
+      {
+        "id": "x-ray-opacity-reveal",
+        "name": "X-Ray Material Dissolve",
+        "when": "when explaining interior mechanical parts",
+        "how": "Animate outer shell opacity from 100% to 15% over 0.5s while starting interior motion.",
+        "area": "3d",
+        "seenAt": [
+          1,
+          23.25
+        ]
+      },
+      {
+        "id": "color-glowing-focus",
+        "name": "Accent Color Callout",
+        "when": "when narrating a specific key component",
+        "how": "Fade in emissive blue or yellow material on target mesh over 0.3s with pointer line.",
+        "area": "3d",
+        "seenAt": [
+          5.25,
+          7.25,
+          16
+        ]
+      },
+      {
+        "id": "smooth-glide-pan",
+        "name": "Linear Smooth Pan",
+        "when": "when moving visual context across long assemblies",
+        "how": "Translate camera smoothly along Y axis with linear ease over 1.5 seconds.",
+        "area": "camera",
+        "seenAt": [
+          7,
+          20
+        ]
+      }
+    ],
+    "shots": [
+      {
+        "start": 0,
+        "end": 1,
+        "picture": "Solid black engine model standing still"
+      },
+      {
+        "start": 1,
+        "end": 3,
+        "picture": "Engine shell turns transparent revealing internal moving gears and piston"
+      },
+      {
+        "start": 3,
+        "end": 5,
+        "picture": "Transparent engine cycling with text badge on top"
+      },
+      {
+        "start": 5,
+        "end": 7,
+        "picture": "Piston line callout and yellow highlight on moving rod"
+      },
+      {
+        "start": 7,
+        "end": 9,
+        "picture": "Pan down to blue sound resonator cylinder at base"
+      },
+      {
+        "start": 9,
+        "end": 11,
+        "picture": "Full transparent view of engine vibrating and pumping air"
+      },
+      {
+        "start": 11,
+        "end": 15,
+        "picture": "Close-up on top cylinder head showing unsealed valve and piston"
+      },
+      {
+        "start": 15,
+        "end": 20,
+        "picture": "Blue translucent electric motor drive highlighted on main shaft"
+      },
+      {
+        "start": 20,
+        "end": 23,
+        "picture": "Red traffic light visual with kick starter lever motion"
+      },
+      {
+        "start": 23,
+        "end": 24.25,
+        "picture": "Solid black engine housing model returns to initial position"
+      }
+    ]
+  },
+  "ours": {
+    "videoId": "v-20261206-22",
+    "title": "How Does Mazda's Rotary Engine Run With No Pistons?",
+    "matched": "auto",
+    "measures": {
+      "durationSec": 58.4,
+      "shots": 10,
+      "secPerShot": 5.84,
+      "wordsPerMin": 152,
+      "momentsPerLine": 8.4,
+      "animatedEntranceShare": 0.33,
+      "wordSyncShare": 1,
+      "morphShare": 0.06,
+      "momentsPerMin": 86.3
+    },
+    "measuredFrom": "timeline"
+  },
+  "gaps": [
+    {
+      "key": "secPerShot",
+      "label": "seconds per picture",
+      "ours": "5.8 s",
+      "twins": "2.4 s",
+      "direction": "less"
+    },
+    {
+      "key": "firstFigureSec",
+      "label": "seconds until the first money figure",
+      "ours": "never",
+      "twins": "2.3 s",
+      "direction": "less"
+    },
+    {
+      "key": "subjectNamedSec",
+      "label": "seconds until the subject is named",
+      "ours": "never",
+      "twins": "0 s",
+      "direction": "less"
+    },
+    {
+      "key": "wordsPerMin",
+      "label": "spoken words a minute",
+      "ours": "152",
+      "twins": "233",
+      "direction": "more"
+    },
+    {
+      "key": "durationSec",
+      "label": "length",
+      "ours": "58.4 s",
+      "twins": "24.3 s",
+      "direction": "less"
+    },
+    {
+      "key": "momentsPerLine",
+      "label": "picture changes timed to words, per spoken line",
+      "ours": "8.4",
+      "twins": "0.7",
+      "direction": "less"
+    },
+    {
+      "key": "wordSyncShare",
+      "label": "spoken lines with a change landing on a word",
+      "ours": "100%",
+      "twins": "70%",
+      "direction": "less"
+    },
+    {
+      "key": "momentsPerMin",
+      "label": "timed picture changes a minute",
+      "ours": "86.3",
+      "twins": "17.3",
+      "direction": "less"
+    }
+  ],
+  "applied": {
+    "writer": [
+      "X-ray opacity dissolves keep spatial awareness without cuts.",
+      "Targeted color glow directs viewer focus to moving components.",
+      "Smooth linear camera pans maintain clear visual hierarchy.",
+      "Seconds until the first money figure: theirs 2.3 s, ours never.",
+      "Seconds until the subject is named: theirs 0 s, ours never."
+    ],
+    "challenger": null
+  },
+  "writer": [
+    "X-ray opacity dissolves keep spatial awareness without cuts.",
+    "Targeted color glow directs viewer focus to moving components.",
+    "Smooth linear camera pans maintain clear visual hierarchy.",
+    "Seconds until the first money figure: theirs 2.3 s, ours never.",
+    "Seconds until the subject is named: theirs 0 s, ours never."
+  ],
+  "answer": [
+    "Animations look pleasing by using smooth X-ray opacity transitions instead of sudden cuts.",
+    "Continuous camera gliding combined with color-coded component highlights guides viewer attention cleanly without disorienting movement."
+  ],
+  "rules": [
+    {
+      "id": "x-ray-opacity-reveal",
+      "name": "X-Ray Material Dissolve",
+      "area": "3d",
+      "when": "when explaining interior mechanical parts",
+      "how": "Animate outer shell opacity from 100% to 15% over 0.5s while starting interior motion.",
+      "kit": {
+        "have": [
+          "MotionField"
+        ],
+        "lack": null
+      },
+      "from": [
+        {
+          "studyId": "cmxebtikl0001l809ix08mljh",
+          "youtubeId": "jdWxYHA8Jso",
+          "title": "Yamaha Patented An Engine That Makes Zero Power",
+          "at": "2026-12-08T19:09:17.761Z"
+        }
+      ]
+    },
+    {
+      "id": "color-glowing-focus",
+      "name": "Accent Color Callout",
+      "area": "3d",
+      "when": "when narrating a specific key component",
+      "how": "Fade in emissive blue or yellow material on target mesh over 0.3s with pointer line.",
+      "kit": {
+        "have": [
+          "SegmentalSpan",
+          "transition fade"
+        ],
+        "lack": null
+      },
+      "from": [
+        {
+          "studyId": "cmxebtikl0001l809ix08mljh",
+          "youtubeId": "jdWxYHA8Jso",
+          "title": "Yamaha Patented An Engine That Makes Zero Power",
+          "at": "2026-12-08T19:09:17.761Z"
+        }
+      ]
+    },
+    {
+      "id": "smooth-glide-pan",
+      "name": "Linear Smooth Pan",
+      "area": "camera",
+      "when": "when moving visual context across long assemblies",
+      "how": "Translate camera smoothly along Y axis with linear ease over 1.5 seconds.",
+      "kit": {
+        "have": [
+          "ExplodedView"
+        ],
+        "lack": null
+      },
+      "from": [
+        {
+          "studyId": "cmxebtikl0001l809ix08mljh",
+          "youtubeId": "jdWxYHA8Jso",
+          "title": "Yamaha Patented An Engine That Makes Zero Power",
+          "at": "2026-12-08T19:09:17.761Z"
+        }
+      ]
+    }
+  ],
+  "build": null
+}

@@ -1,5 +1,138 @@
 [
   {
+    "id": "exploded-3d-assembly",
+    "name": "Synchronized Exploded Assembly",
+    "when": "When script names internal hardware components",
+    "how": "Animate individual 3D mesh components sliding outwards along primary axial grid over 0.5s synced to voice nouns.",
+    "area": "3d",
+    "from": [
+      {
+        "studyId": "cmxcyb3nq0001js0944gvm4v6",
+        "youtubeId": "wOEStFse9tM",
+        "title": "AMD Graphics card explained",
+        "at": "2026-12-07T07:32:09.261Z"
+      },
+      {
+        "studyId": "cmxd20hfr0001jo0955qktx3k",
+        "youtubeId": "cUTu6BWJpVA",
+        "title": "What's Inside the Xbox Series X?",
+        "at": "2026-12-08T19:07:58.822Z"
+      }
+    ],
+    "kit": {
+      "have": [
+        "ExplodedStack3D",
+        "ExplodedView"
+      ],
+      "lack": null
+    },
+    "judged": "lke8zz"
+  },
+  {
+    "id": "color-glowing-focus",
+    "name": "Accent Color Callout",
+    "when": "when narrating a specific key component",
+    "how": "Fade in emissive blue or yellow material on target mesh over 0.3s with pointer line.",
+    "area": "3d",
+    "from": [
+      {
+        "studyId": "cmxebtikl0001l809ix08mljh",
+        "youtubeId": "jdWxYHA8Jso",
+        "title": "Yamaha Patented An Engine That Makes Zero Power",
+        "at": "2026-12-08T19:09:17.761Z"
+      }
+    ],
+    "kit": {
+      "have": [],
+      "lack": "A 3d piece in remotion/src/three/ that does \"Accent Color Callout\": Fade in emissive blue or yellow material on target mesh over 0.3s with pointer line."
+    },
+    "judged": "lke8zz"
+  },
+  {
+    "id": "smooth-glide-pan",
+    "name": "Linear Smooth Pan",
+    "when": "when moving visual context across long assemblies",
+    "how": "Translate camera smoothly along Y axis with linear ease over 1.5 seconds.",
+    "area": "camera",
+    "from": [
+      {
+        "studyId": "cmxebtikl0001l809ix08mljh",
+        "youtubeId": "jdWxYHA8Jso",
+        "title": "Yamaha Patented An Engine That Makes Zero Power",
+        "at": "2026-12-08T19:09:17.761Z"
+      }
+    ],
+    "kit": {
+      "have": [],
+      "lack": "A camera piece in remotion/src/three/ that does \"Linear Smooth Pan\": Translate camera smoothly along Y axis with linear ease over 1.5 seconds."
+    },
+    "judged": "lke8zz"
+  },
+  {
+    "id": "x-ray-opacity-reveal",
+    "name": "X-Ray Material Dissolve",
+    "when": "when explaining interior mechanical parts",
+    "how": "Animate outer shell opacity from 100% to 15% over 0.5s while starting interior motion.",
+    "area": "3d",
+    "from": [
+      {
+        "studyId": "cmxebtikl0001l809ix08mljh",
+        "youtubeId": "jdWxYHA8Jso",
+        "title": "Yamaha Patented An Engine That Makes Zero Power",
+        "at": "2026-12-08T19:09:17.761Z"
+      }
+    ],
+    "kit": {
+      "have": [
+        "CutawayReveal"
+      ],
+      "lack": null
+    },
+    "judged": "lke8zz"
+  },
+  {
+    "id": "directional-particle-flow",
+    "name": "Thermal Flow Particle Stream",
+    "when": "When script describes cooling or air movement",
+    "how": "Emit small colored point particles traveling vertically along internal ducts matching narration tempo.",
+    "area": "3d",
+    "from": [
+      {
+        "studyId": "cmxd20hfr0001jo0955qktx3k",
+        "youtubeId": "cUTu6BWJpVA",
+        "title": "What's Inside the Xbox Series X?",
+        "at": "2026-12-08T19:07:58.822Z"
+      }
+    ],
+    "kit": {
+      "have": [],
+      "lack": "A 3d piece in remotion/src/three/ that does \"Thermal Flow Particle Stream\": Emit small colored point particles traveling vertically along internal ducts matching narration tempo."
+    },
+    "judged": "lke8zz"
+  },
+  {
+    "id": "internal-cutaway-reveal",
+    "name": "Component Cutaway Reveal",
+    "when": "When script explains hidden internal mechanics",
+    "how": "Hinge or slice top mesh face open over 0.4s to showcase internal liquid or particle visualizers beneath.",
+    "area": "3d",
+    "from": [
+      {
+        "studyId": "cmxd20hfr0001jo0955qktx3k",
+        "youtubeId": "cUTu6BWJpVA",
+        "title": "What's Inside the Xbox Series X?",
+        "at": "2026-12-08T19:07:58.822Z"
+      }
+    ],
+    "kit": {
+      "have": [
+        "CutawayReveal"
+      ],
+      "lack": null
+    },
+    "judged": "lke8zz"
+  },
+  {
     "id": "problem-solution-cadence",
     "name": "Iterative Problem-Solution Progression",
     "when": "Introducing each new mechanical component",
@@ -14,10 +147,12 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A pacing piece in remotion/src/three/ that does \"Iterative Problem-Solution Progression\": Show simple state fail, articulate problem, morph model to fix problem, text label appears."
+      "have": [
+        "FaultHighlight"
+      ],
+      "lack": null
     },
-    "judged": "tfqrqt"
+    "judged": "lke8zz"
   },
   {
     "id": "tactile-foley-sync",
@@ -40,27 +175,7 @@
       ],
       "lack": null
     },
-    "judged": "tfqrqt"
-  },
-  {
-    "id": "exploded-3d-assembly",
-    "name": "Exploded 3D Assembly",
-    "when": "when describing multi-layered physical tech components",
-    "how": "Separate CAD layers along vertical axis, animate sequential drop into position while camera slowly pushes in.",
-    "area": "3d",
-    "from": [
-      {
-        "studyId": "cmxcyb3nq0001js0944gvm4v6",
-        "youtubeId": "wOEStFse9tM",
-        "title": "AMD Graphics card explained",
-        "at": "2026-12-07T07:32:09.261Z"
-      }
-    ],
-    "kit": {
-      "have": [],
-      "lack": "A 3d piece in remotion/src/three/ that does \"Exploded 3D Assembly\": Separate CAD layers along vertical axis, animate sequential drop into position while camera slowly pushes in."
-    },
-    "judged": "tfqrqt"
+    "judged": "lke8zz"
   },
   {
     "id": "internal-cutaway-animation",
@@ -77,10 +192,13 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A 3d piece in remotion/src/three/ that does \"Internal Cutaway Animation\": Slice outer metal mesh, insert fluid particle emitters inside chamber cavity sync with vapor steam particles."
+      "have": [
+        "CutawayReveal",
+        "ProcessSim"
+      ],
+      "lack": null
     },
-    "judged": "tfqrqt"
+    "judged": "lke8zz"
   },
   {
     "id": "slow-drift-camera",
@@ -102,7 +220,7 @@
       ],
       "lack": null
     },
-    "judged": "tfqrqt"
+    "judged": "lke8zz"
   },
   {
     "id": "hardware-data-plaque",
@@ -124,7 +242,7 @@
       ],
       "lack": null
     },
-    "judged": "tfqrqt"
+    "judged": "lke8zz"
   },
   {
     "id": "physical-string-metaphor",
@@ -146,7 +264,7 @@
       ],
       "lack": null
     },
-    "judged": "tfqrqt"
+    "judged": "lke8zz"
   },
   {
     "id": "literal-process-simulation",
@@ -168,7 +286,7 @@
       ],
       "lack": null
     },
-    "judged": "tfqrqt"
+    "judged": "lke8zz"
   },
   {
     "id": "procedural-exploded-view",
@@ -190,7 +308,7 @@
       ],
       "lack": null
     },
-    "judged": "tfqrqt"
+    "judged": "lke8zz"
   },
   {
     "id": "sub-nanometer-zoom-through",
@@ -207,10 +325,15 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A camera piece in remotion/src/three/ that does \"Continuous Micro-Macro Zoom\": Seamless camera push-in through geometric shells while cross-fading level-of-detail models."
+      "have": [
+        "ScaleZoom",
+        "camera push",
+        "camera zoom punch",
+        "transition zoom-through"
+      ],
+      "lack": null
     },
-    "judged": "tfqrqt"
+    "judged": "lke8zz"
   },
   {
     "id": "mechanical-assembly-fly-in",
@@ -232,7 +355,7 @@
       ],
       "lack": null
     },
-    "judged": "tfqrqt"
+    "judged": "lke8zz"
   },
   {
     "id": "physics-heap-collapse",
@@ -254,7 +377,7 @@
       ],
       "lack": null
     },
-    "judged": "tfqrqt"
+    "judged": "lke8zz"
   },
   {
     "id": "reverse-assembly-restock",
@@ -276,6 +399,6 @@
       ],
       "lack": null
     },
-    "judged": "tfqrqt"
+    "judged": "lke8zz"
   }
 ]

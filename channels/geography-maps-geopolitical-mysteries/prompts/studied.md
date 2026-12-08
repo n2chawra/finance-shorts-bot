@@ -10,12 +10,12 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 
 ## Rules (most-seen first)
 
-- **R-animated-country-counter** (text, seen in 1 study): when when narration lists or totals items: Display bold central counter digit, scale up 1.2x on each increment synced to vocal stress.. Our kit: Display, moments on a spoken word
-- **R-geographic-comparison-overlay** (map, seen in 1 study): when when comparing geographic area size to familiar entity: Slide secondary country/city vector polygon over base polygon with transparency overlay.. Our kit: CityWindow, DropOn, Lift, Slide, fx slide, fx slide-up
+- **R-animated-country-counter** (text, seen in 1 study): when when narration lists or totals items: Display bold central counter digit, scale up 1.2x on each increment synced to vocal stress.. Build first: A text piece in remotion/src/flat/ that does "Spoken Count Increment": Display bold central counter digit, scale up 1.2x on each increment synced to vocal stress.
+- **R-geographic-comparison-overlay** (map, seen in 1 study): when when comparing geographic area size to familiar entity: Slide secondary country/city vector polygon over base polygon with transparency overlay.. Our kit: Lift, fx slide, fx slide-up
 - **R-map-whip-transition** (transition, seen in 1 study): when when moving between distant geographic regions: Apply high speed horizontal pan blur combined with 15% quick zoom out and zoom in to smooth location cuts.. Our kit: MapWhip, camera zoom punch, transition whip, transition zoom-through
-- **R-textured-country-fill** (map, seen in 1 study): when when country or region is first named: Overlay semi-transparent colored pattern inside border vector with glowing stroke perimeter.. Our kit: TexturedTerritory, BorderLine
-- **R-mechanical-cutaway-explain** (camera, seen in 1 study): when When explaining how internal components work: Macro depth-of-field shot focused on contacts. Animate metal arm rotation and spring compression on click.. Build first: A camera piece in remotion/src/flat/ that does "Extreme close-up mechanism preview": Macro depth-of-field shot focused on contacts. Animate metal arm rotation and spring compression on click.
-- **R-real-world-context-shift** (transition, seen in 1 study): when When transitioning from theoretical concept to daily use: Pan camera continuously off breadboard into textured 3D character bedroom environment.. Our kit: TexturedTerritory
+- **R-textured-country-fill** (map, seen in 1 study): when when country or region is first named: Overlay semi-transparent colored pattern inside border vector with glowing stroke perimeter.. Our kit: TexturedTerritory
+- **R-mechanical-cutaway-explain** (camera, seen in 1 study): when When explaining how internal components work: Macro depth-of-field shot focused on contacts. Animate metal arm rotation and spring compression on click.. Our kit: MechanismMacro
+- **R-real-world-context-shift** (transition, seen in 1 study): when When transitioning from theoretical concept to daily use: Pan camera continuously off breadboard into textured 3D character bedroom environment.. Build first: A transition piece in remotion/src/flat/ that does "Abstract schema to narrative scene": Pan camera continuously off breadboard into textured 3D character bedroom environment.
 
 ## Owner asked / Gemini answered
 
