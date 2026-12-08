@@ -10,8 +10,8 @@ sourced `facts` entry; one narrator; captions of every word.
   60-80 s, and every one stopped at the first test batch (about 1,000-1,400 views). Each Short is now one
   format from `research/formats.json`, picked by the planner from `state.formats_due` (the most-behind one
   first). Its share of every 14 Shorts (`mix`), its length (`length`) and its `rules` come from that file.
-- **Topic kinds (the mix per 14 Shorts):** map experiment 3, your country 2, shape play 2, why shaped 1,
-  what if world 1, every continent 1, maps through time 1, war formats 3 at most together (alternate
+- **Topic kinds (the mix per 14 Shorts):** map experiment 2, your country 1, shape play 2, why shaped 2,
+  what if world 2, every continent 1, maps through time 1, war formats 3 at most together (alternate
   history 1, contested 1, the map decides and empires half each), trials 1 at most (name mystery, scale
   journey, flag lookalikes). The weekly loop's category verdicts move these numbers (`analysis/categories.json`).
 - **True:** every figure and claim is a sourced fact (area, distance, population, date, count) or computed
