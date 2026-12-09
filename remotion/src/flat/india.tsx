@@ -23,7 +23,7 @@
  */
 import React, { useEffect, useId, useMemo, useState } from "react";
 import { continueRender, delayRender, staticFile } from "remotion";
-import { geoEquirectangular, geoPath } from "d3-geo";
+import { geoAzimuthalEqualArea, geoCentroid, geoEquirectangular, geoPath } from "d3-geo";
 import type { Feature, Geometry } from "geojson";
 
 import { INK, STROKE, shade } from "./kit";
@@ -539,6 +539,35 @@ export const IndiaOutline: React.FC<{ sheet?: string; fill?: Record<string, stri
       ))}
       {lines ? DATA.states.map((s) => <path key={`l${s.properties.name}`} d={ctx.path(s) ?? undefined} fill="none" stroke="#ffffff" strokeWidth={sw} strokeLinejoin="round" opacity={0.85} />) : null}
       <path d={outline} fill="none" stroke={INK} strokeWidth={Math.max(2.5, STROKE * 0.6)} strokeLinejoin="round" />
+    </g>
+  );
+};
+
+/** India's official outline (or one state, `state`) lifted off its place and laid at true scale (equal-area, the same
+ * way `Lift` lays a country) with its middle at `to` [lon, lat], sliding there from home as `k` goes 0 -> 1; on any
+ * map with the map context (`WorldMap`, `IndiaMap`). For size battles that tile India over a continent: India's shape
+ * here is always the official one from `data/india.json` (2026-12-09, for v-20261209-62). */
+export const IndiaLift: React.FC<{ to: [number, number]; k?: number; state?: string; fill?: string; o?: number; rot?: number; lines?: boolean }> = ({
+  to, k = 1, state, fill = "#f08a3c", o = 1, rot = 0, lines = true,
+}) => {
+  const ctx = React.useContext(MapCtx);
+  if (!ctx || o <= 0) return null;
+  const shape = state ? byName(state) : DATA.outline;
+  if (!shape) return null;
+  const home = geoCentroid(shape);
+  const q = clamp(k);
+  const here: [number, number] = [home[0] + (to[0] - home[0]) * q, home[1] + (to[1] - home[1]) * q];
+  const xy = ctx.proj(here);
+  if (!xy || !isFinite(xy[0])) return null;
+  const own = geoAzimuthalEqualArea().rotate([-home[0], -home[1]]).scale(ctx.proj.scale()).translate([0, 0]);
+  const path = geoPath(own);
+  const d = path(shape) ?? undefined;
+  return (
+    <g transform={`translate(${xy[0]},${xy[1]}) rotate(${rot})`} opacity={clamp(o)}>
+      <path d={d} fill={INK} opacity={0.35} transform="translate(7,9)" />
+      <path d={d} fill={fill} />
+      {lines && !state ? DATA.states.map((s) => <path key={s.properties.name} d={path(s) ?? undefined} fill="none" stroke="#ffffff" strokeWidth={1.5} strokeLinejoin="round" opacity={0.7} />) : null}
+      <path d={d} fill="none" stroke={INK} strokeWidth={Math.max(2.5, STROKE * 0.6)} strokeLinejoin="round" />
     </g>
   );
 };
