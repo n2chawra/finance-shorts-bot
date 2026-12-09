@@ -130,3 +130,39 @@ def test_like_rate_is_a_small_tiebreaker() -> None:
     assert down["likes_category"] < 0
     # off without the flag
     assert "likes_category" not in topics.score_parts(topic("a", category="buildings"), TODAY, {**ctx(RULES), "category_likes": cl})
+
+
+KCH = {"facets": "kch", "demand": "gate", "sweep": {"facet": "lane", "per": 2, "bonus": 1.5, "until": "2026-10-20"},
+       "maxShare": {"lane=infra": 0.2, "window": 10}}
+
+
+def test_kch_vocab_normalizes() -> None:
+    """Kaise Chalta Hai's lanes (owner, 2026-12-09) are a facet vocabulary topic fit learns from views."""
+    from generator import facets as F, topicfit
+    f = F.normalize({"lane": "Danger", "stakes": "life", "users": "everyone", "fame": "known", "odd": True,
+                     "india": True, "visible": "motion"}, "kch")
+    assert f == {"lane": "danger", "stakes": "life", "users": "everyone", "fame": "known", "odd": True, "india": True}
+    assert "lane=danger" in F.pairs(f, "kch") and "india=yes" in F.pairs(f, "kch")
+    assert "kch" in topicfit.REACH_VOCABS
+
+
+def test_sweep_tries_every_lane_before_the_date() -> None:
+    made = [{"lane": "infra"}, {"lane": "infra"}, {"lane": "danger"}]
+    assert topics.sweep_part({"lane": "body"}, made, KCH["sweep"], TODAY) == 1.5      # never made
+    assert topics.sweep_part({"lane": "danger"}, made, KCH["sweep"], TODAY) == 1.5    # made once
+    assert topics.sweep_part({"lane": "infra"}, made, KCH["sweep"], TODAY) == 0.0     # made twice
+    assert topics.sweep_part({"lane": "body"}, made, KCH["sweep"], "2026-10-21") == 0.0   # sweep over
+    assert topics.sweep_part({"lane": "body"}, made, None, TODAY) == 0.0
+
+
+def test_infra_share_is_capped() -> None:
+    """Infrastructure at most 1 in 5 of the last 10 Shorts (owner, 2026-12-09): over it, the topic ranks lower."""
+    one = [{"lane": "infra"}] + [{"lane": "danger"}] * 9
+    two = [{"lane": "infra"}] * 2 + [{"lane": "danger"}] * 8
+    assert topics.share_part({"lane": "infra"}, one, KCH["maxShare"]) == 0.0
+    assert topics.share_part({"lane": "infra"}, two, KCH["maxShare"]) == topics.MAX_SHARE_PENALTY
+    assert topics.share_part({"lane": "danger"}, two, KCH["maxShare"]) == 0.0
+    parts = topics.score_parts(topic("i", facets={"lane": "infra"}), TODAY, {**ctx(KCH), "made_facets": two})
+    assert parts["share"] == topics.MAX_SHARE_PENALTY and "sweep" not in parts
+    parts = topics.score_parts(topic("b", facets={"lane": "body"}), TODAY, {**ctx(KCH), "made_facets": two})
+    assert parts["sweep"] == 1.5 and "share" not in parts

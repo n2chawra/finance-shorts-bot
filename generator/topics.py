@@ -112,8 +112,14 @@ BIG_CHANNEL_PENALTY = -0.6                           # fewer views than the chan
 #   "requireFacets": true  a Short's plan carries its topic's facets, so topic fit learns from every Short
 #                         (owner, 2026-12-05: "don't make it a hard rule": what works is learned, not fixed)
 #   "requireVisible": true a Short whose payoff is invisible (`facets.visible` "signal") can't be made (no channel uses it)
+#   "sweep": {"facet": "lane", "per": 2, "bonus": x, "until": "YYYY-MM-DD"}
+#                         a topic sweep (owner, 2026-12-09, Kaise Chalta Hai): until the date, a topic whose facet value
+#                         has fewer than `per` Shorts made gets `bonus`, so every lane is tried before topic fit decides
+#   "maxShare": {"lane=infra": 0.2, "window": 10}
+#                         a facet value already over its share of the last `window` Shorts ranks MAX_SHARE_PENALTY lower
 # A channel without the block ranks exactly as before.
 GATE_VIEWS, GATE_PASS, GATE_FAIL = 100_000, 5.0, 4.0
+MAX_SHARE_PENALTY = -1.5
 INVISIBLE = ("its payoff is invisible (facets.visible signal): How Tech Works Shorts must show something visibly "
              "moving (owner, 2026-12-05)")
 
@@ -195,7 +201,11 @@ def context(entries: list[dict], root: Path = ROOT) -> dict:
     crowds = {e["id"]: saturation.group(e.get("crowd")) for e in entries if e.get("id")}
     from . import topicfit
     shorts = [e for e in entries if e.get("format", "short") == "short"]
+    from . import facets as F
+    feed, kind = topicfit._feed(root), F.kind_of(root)
     return {"recent": recent,
+            # each Short's facets, oldest first: the sweep and maxShare rules count these (made, not measured)
+            "made_facets": [topicfit.facets_of_entry(e, feed, kind) for e in shorts],
             # the channel's own topic rules (channel.json `topics`)
             "rules": rules(root),
             # what a topic is about (owner, 2026-12-04; generator/topicfit.py): facet values vs our stayed to watch
@@ -283,6 +293,39 @@ def traction(demand: dict | None) -> float:
     return round(value*fade, 2)
 
 
+def sweep_part(facets: dict, made: list[dict], conf: object, today: str) -> float:
+    """The sweep bonus: until `until`, a facet value with fewer than `per` Shorts made gets `bonus`."""
+    if not isinstance(conf, dict) or not isinstance(conf.get("facet"), str):
+        return 0.0
+    try:
+        if date.fromisoformat(today) > date.fromisoformat(str(conf.get("until"))):
+            return 0.0
+    except ValueError:
+        return 0.0
+    v = facets.get(conf["facet"])
+    if not isinstance(v, str) or not v:
+        return 0.0
+    n = sum(1 for f in made if isinstance(f, dict) and f.get(conf["facet"]) == v)
+    return float(conf.get("bonus", 1.0)) if n < int(conf.get("per", 2)) else 0.0
+
+
+def share_part(facets: dict, made: list[dict], conf: object) -> float:
+    """MAX_SHARE_PENALTY when a topic's facet value already holds over its share of the last `window` Shorts."""
+    if not isinstance(conf, dict):
+        return 0.0
+    window = int(conf.get("window", 10))
+    recent = [f for f in made[-window:] if isinstance(f, dict)]
+    if not recent:
+        return 0.0
+    for key, cap in conf.items():
+        if "=" not in key or not isinstance(cap, (int, float)):
+            continue
+        k, v = key.split("=", 1)
+        if facets.get(k) == v and sum(1 for f in recent if f.get(k) == v) / window >= cap:
+            return MAX_SHARE_PENALTY
+    return 0.0
+
+
 def score_parts(topic: dict, today: str, ctx: dict | None = None) -> dict[str, float]:
     """Why a topic ranks where it does (owner, 2026-10-26: "rank on the topic too, not just views";
     "test all kinds of video"): proven demand (its reference video, capped), our own results with
@@ -321,6 +364,12 @@ def score_parts(topic: dict, today: str, ctx: dict | None = None) -> dict[str, f
         parts["ours_category"] = own_part(c, float(w) if isinstance(w, (int, float)) and not isinstance(w, bool) else CATEGORY_WEIGHT)
     if ctx and conf.get("likes") and (lc := (ctx.get("category_likes") or {}).get(topic.get("category") or "")):
         parts["likes_category"] = likes_part(lc)
+    if ctx and topic.get("format", "short") != "long" and isinstance(topic.get("facets"), dict):
+        made = ctx.get("made_facets") or []
+        if (sw := sweep_part(topic["facets"], made, conf.get("sweep"), today)):
+            parts["sweep"] = sw
+        if (sh := share_part(topic["facets"], made, conf.get("maxShare"))):
+            parts["share"] = sh
     # what the topic is about: its place, scale, fame and map change against our own viewers (generator/topicfit.py)
     if ctx and ctx.get("fit") and topic.get("format", "short") != "long" and topic.get("facets"):
         from . import topicfit

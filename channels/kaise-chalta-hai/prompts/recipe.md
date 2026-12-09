@@ -12,7 +12,9 @@ vs new race). Shared from the kit (`remotion/src/three/daylight/`): only the lig
 grammar, `CutTube`, `Person`, the flow simulator. Never re-dress the hand pump or the village.
 
 ## The story (30–45 s, 7–10 short lines)
-1. **The machine working in its real place at frame 0**, and the question in the first line, in plain Hindi.
+1. **The stakes at frame 0** (owner, 2026-12-09): the moment that matters to the viewer, in its real place: the
+   family asleep by the angithi, the needle at the skin, the trigger clicking in the film scene, the stolen phone
+   in a thief's hand. The first line asks the stakes question in plain Hindi; the machine comes in the next beat.
 2. **The old way or the wrong shape**, 4–6 s, so the answer has a reason.
 3. **Inside, moving**: the mechanism runs at real speed while it is explained; each part the line names
    moves on its word. Never explain over a still machine.
@@ -45,8 +47,15 @@ clearest way in; lift a small part onto a stand when it needs a close look.
 ## Voice and words
 - Hindi, conversational ("दबाओ", "देखो"), short sentences; English technical words where Indians use them
   (पिस्टन, वाल्व, गियर). Speed 1.15x, soft start.
-- Titles: English, like the niche's hits ("Why are railway tracks I-shaped?"), no clickbait beyond the truth.
+- **Titles in Hindi** (owner, 2026-12-09; every Hindi breakout of the scan titles in Hindi, ours in English stalled):
+  Devanagari or Roman Hindi, the stakes as a short question, under ~70 characters, one English keyword where Indians
+  use it, then "(3D)": "बंद कमरे में अंगीठी: सोते-सोते परिवार क्यों नहीं उठता? (3D)", "Sholay mein 3 baar trigger
+  daba, goli kyun nahi chali? (3D)". A feed topic's `title_hi` is the starting point. No clickbait beyond the truth.
 
-## Topic kinds
-- how a machine works (2 in 4), why it is shaped like this (1 in 4), how it was invented (1 in 4).
-- Never: magic tricks, weapons, anything dangerous to copy.
+## Topic kinds (owner, 2026-12-09)
+- Lanes from the profile: danger, body, system, famous, film, defence, everyday (with stakes), infra (at most 1 in 5).
+  Until 2026-12-27 a topic sweep tries every lane twice (`channel.json` `topics.sweep`); after that topic fit ranks
+  lanes by our own views and likes, and research keeps about 1 in 5 topics on untried or losing lanes.
+- Every plan carries its topic's `facets` (lane, stakes, users, fame, odd, india; `generator/facets.py` "kch").
+- Story shapes inside a lane: how it works inside, why it is shaped like this, how it was invented, film vs real.
+- Never: magic tricks, how to make or use a weapon, gore, anything dangerous to copy.

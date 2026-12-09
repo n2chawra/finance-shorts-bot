@@ -1,16 +1,28 @@
 # Kaise Chalta Hai (कैसे चलता है)
 
 **Who it is for.** Hindi-speaking viewers in India, mostly 14–35, on phones, curious about the machines around
-them: the hand pump in the village, the pressure cooker in the kitchen, the train they ride, the crane on the
-building site. They are not engineers. They want to *see* the inside move, not hear a lecture.
+them and what is at stake in them: the needle in their arm, the stove in a closed room, the phone the police
+trace, the rifle in a film scene. They are not engineers. They want to *see* the inside move, not hear a lecture.
 
-**What it covers.** How everyday machines and inventions work, why they are shaped the way they are, and how
-they were invented: pumps, cookers, locks, fans, bicycles, cars, trains, bridges, tools, clocks. One machine per
-Short, shown working in its real place, then opened up so the mechanism moves on screen while the voice names it.
+**What it covers.** How the machines in a viewer's life work inside, told through what is at stake for them
+(owner, 2026-12-09: our first 11 Shorts, neutral infrastructure and objects, all stalled near 1K views while the
+niche's breakouts carry stakes). The lanes (`channel.json` `topics`, facet `lane`; topic fit learns which win):
+- **danger**: life-or-death safety mechanics (a closed-room angithi, a lift's safety brake, a cooker's valve).
+- **body**: medical machines and the body's own (syringe, IV cannula, X-ray, BP machine, pacemaker).
+- **system**: India's systems people deal with (IMEI tracking, FASTag, UPI, EVM, Kavach, speed cameras).
+- **famous**: a famous Indian name or place (how Parle-G is made, Haji Ali in the sea, Pamban bridge).
+- **film**: a famous film scene or viral belief tested against the real mechanism (Sholay's trigger).
+- **defence**: how a weapon or military machine works inside (INSAS, BrahMos, Tejas, ejection seat, Siachen gear).
+- **everyday**: an everyday object only with a stakes angle (why the pen cap has a hole).
+- **infra**: bridges, railways, dams, rockets, giant machines: at most 1 in 5 Shorts, famous places first.
+One machine per Short, shown at its stakes moment, then opened up so the mechanism moves on screen while the voice
+names it.
 
-**What it never covers.** Weapons and how to make or modify them, explosives or firecrackers, anything a viewer
-could hurt themselves copying (gas, high voltage, opening pressurised things), magic tricks, medical claims,
-politics, brands' ads. No fake "life hacks".
+**What it never covers.** How to make, modify, obtain, aim or use a weapon (the defence lane shows how one works
+inside, owner 2026-12-09, never a how-to), explosives or firecrackers, gore, anything a viewer could hurt
+themselves copying (gas, high voltage, opening pressurised things), magic tricks, medical advice or claims (the
+body lane explains the device), politics, brands' ads (a famous factory story explains the process). No fake
+"life hacks".
 
 **Where facts come from.** Manufacturers' and standards bodies' pages (BIS, Indian Railways, UNICEF/WHO for water
 supply), Wikipedia only with its cited source checked, encyclopaedias, university and museum pages. A date or a
@@ -24,4 +36,5 @@ its own machine, place, people, light and way of showing the inside (owner, 2026
 
 **Risks turned into rules.** The niche is crowded with copied 3D clips and reused footage: we build every
 machine ourselves, never use another channel's models or shots, and never retell a story another channel told
-this week (the saturation gate). The reference channel's weakest videos were magic tricks and weapons; we skip both.
+this week (the saturation gate). Magic tricks are the niche's weakest family; we skip them. The niche map is a
+multi-channel scan (research/families.json, 2026-12-09), not one channel's.

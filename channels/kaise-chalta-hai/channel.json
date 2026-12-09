@@ -87,5 +87,23 @@
   "pace": {
     "_why": "owner 2026-11-29: long lines (7-8 s) made the picture wait; a line says one thing and shows it (renderer/craft.py _pace_problems)",
     "maxLineSec": 4.5
+  },
+  "topics": {
+    "note": "Topic overhaul (owner, 2026-12-09): our Shorts stalled at ~1K on neutral infrastructure while the niche's breakouts carry stakes (danger, the body, India's systems, famous names, film myths, defence). Lanes are facets that topic fit learns from views and likes; a sweep tries every lane twice first; infrastructure at most 1 in 5 Shorts.",
+    "facets": "kch",
+    "demand": "gate",
+    "categoryWeight": 0.6,
+    "requireFacets": true,
+    "likes": true,
+    "sweep": {
+      "facet": "lane",
+      "per": 2,
+      "bonus": 1.5,
+      "until": "2026-12-27"
+    },
+    "maxShare": {
+      "lane=infra": 0.2,
+      "window": 10
+    }
   }
 }

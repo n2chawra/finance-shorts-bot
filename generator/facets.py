@@ -59,7 +59,29 @@ TECH: dict[str, tuple[str, ...]] = {
 TECH_BOOL = ("odd",     # frame 0 can show something that looks wrong (a metro on rubber tyres, a floating train)
              "anglo")   # anchored in the US, UK, Canada or Australia
 
-VOCABS: dict[str, tuple[dict[str, tuple[str, ...]], tuple[str, ...]]] = {"geo": (VOCAB, BOOL), "tech": (TECH, TECH_BOOL)}
+# Kaise Chalta Hai (owner, 2026-12-09): its Shorts stalled at ~1K on neutral infrastructure while the niche's
+# breakouts carry stakes for the viewer (danger, the body, India's systems, famous names, film myths, defence)
+KCH: dict[str, tuple[str, ...]] = {
+    # the topic lane
+    "lane": ("danger",     # life-or-death safety mechanics (a closed-room angithi, a lift's safety brake)
+             "body",       # medical machines and the body's own (syringe, X-ray, pacemaker)
+             "system",     # India's systems people deal with (IMEI tracking, FASTag, UPI, EVM, Kavach)
+             "famous",     # a famous Indian name or place (Parle-G, Haji Ali, Pamban bridge)
+             "film",       # a famous film scene or viral belief tested against the real mechanism
+             "defence",    # how a weapon or military machine works inside (never making, modifying or using one)
+             "everyday",   # an everyday object, with a stakes angle
+             "infra"),     # bridges, railways, dams, rockets, giant machines
+    # what the viewer has at stake
+    "stakes": ("life", "money", "power", "none"),
+    "users": ("everyone", "many", "few"),
+    # is the subject a name people know (Sholay, AK-47, Parle-G)
+    "fame": ("famous", "known", "obscure"),
+}
+KCH_BOOL = ("odd",     # frame 0 can show something that looks wrong or surprising
+            "india")   # anchored in India
+
+VOCABS: dict[str, tuple[dict[str, tuple[str, ...]], tuple[str, ...]]] = {
+    "geo": (VOCAB, BOOL), "tech": (TECH, TECH_BOOL), "kch": (KCH, KCH_BOOL)}
 
 
 def kind_of(root: Path | None = None, slug: str | None = None) -> str:

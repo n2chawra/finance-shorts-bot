@@ -49,7 +49,7 @@ VERDICT_N, VERDICT_DAYS, VERDICT_STAY = 3, 7, 0.02
 # (a visibly moving payoff 1-1.7K, an invisible one 20-300), so its vocabulary also learns each value's effect on
 # views: log2 of a Short's views over our recent average (geometric mean, recency-weighted), clamped. A vocabulary in REACH_VOCABS gets this part and
 # its verdicts come from reach. Other channels are scored exactly as before.
-REACH_VOCABS = ("tech",)
+REACH_VOCABS = ("tech", "kch")   # kch: Kaise Chalta Hai, judged on views too (owner, 2026-12-09)
 REACH_W = 0.50            # score per doubling of views (owner, 2026-12-05: views decide what to make more of, learned
                           # every day, so a facet value that stops working sinks and one that starts rises)
 REACH_CLAMP = 4.0         # a Short counts at most 16x above or below the median
