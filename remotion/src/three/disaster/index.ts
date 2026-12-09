@@ -16,3 +16,4 @@ export * from "./Coaster";
 export * from "./Shuttle";
 export * from "./DeckTruss";
 export * from "./Jackscrew";
+export * from "./CarCarrier";
