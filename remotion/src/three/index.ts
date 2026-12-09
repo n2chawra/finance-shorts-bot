@@ -47,3 +47,5 @@ export * from "./Studied";
 export * from "./TruckBox";
 export * from "./KickStart";
 export * from "./Studied2";
+export * from "./SecurityCam";
+export * from "./Airbag";
