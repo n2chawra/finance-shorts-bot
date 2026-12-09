@@ -1,0 +1,360 @@
+{
+  "id": "v-20261209-11",
+  "createdAt": "2026-12-08T23:49:53.725983+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "Which country has the most time zones?",
+    "category": "every country",
+    "reach": "global",
+    "feed_id": "2026-12-08-find-yours-time-zones",
+    "map_answer": "every country coloured by how many time zones it runs, region by region, until France's overseas pieces light up in every ocean on the map: the scattered islands are why it has the most",
+    "facets": {
+      "places": [
+        "France",
+        "Russia",
+        "United States"
+      ],
+      "region": "world",
+      "scale": "world",
+      "fame": "famous",
+      "change": "rule",
+      "stakes": "world",
+      "era": "now",
+      "anglo": true
+    }
+  },
+  "title": "Russia has 11 time zones. One country has more",
+  "description": "Russia, the US or France: which country runs on the most clocks?\nEvery country on one map, coloured by its time zones, overseas islands included. Find yours.\nSources: Guinness World Records, timeanddate.com.\nMaps simplified. Borders as recognised by the country each video is about.",
+  "hashtags": [
+    "#Shorts",
+    "#TimeZones",
+    "#France",
+    "#Geography",
+    "#Maps"
+  ],
+  "hookStyle": "myth",
+  "cta": "One clock or many: what does your country run on? Comment",
+  "seed": 40917,
+  "style": {
+    "palette": "ocean",
+    "genre": "explorer",
+    "key": "D",
+    "bpm": 76,
+    "look": {
+      "stage": "studio",
+      "header": "neon",
+      "holder": "blackboard",
+      "entrance": "pop"
+    },
+    "voice": "bf_isabella",
+    "arms": {
+      "length": "30-50",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "bf_isabella",
+    "base_speed": 1.3,
+    "cast": {
+      "narrator": "bf_isabella",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "Russia has 11 time zones, and one country has even more.",
+        "start": 0.4,
+        "seconds": 3.68,
+        "window": 4.47,
+        "fill": 0.823
+      },
+      {
+        "scene": "us",
+        "text": "It isn't the US, even with its islands far out in the Pacific.",
+        "start": 4.77,
+        "seconds": 3.14,
+        "window": 3.8,
+        "fill": 0.826
+      },
+      {
+        "scene": "legend",
+        "text": "Find yours: every country here is coloured by how many clocks it runs.",
+        "start": 8.57,
+        "seconds": 3.34,
+        "window": 3.97,
+        "fill": 0.841
+      },
+      {
+        "scene": "americas",
+        "text": "In the Americas, Canada, Mexico and Brazil each run several.",
+        "start": 12.53,
+        "seconds": 3.37,
+        "window": 4.0,
+        "fill": 0.843
+      },
+      {
+        "scene": "europe",
+        "text": "Most of Europe runs on one, but Britain, Spain and Portugal keep islands on other clocks.",
+        "start": 16.53,
+        "seconds": 4.38,
+        "window": 5.07,
+        "fill": 0.864
+      },
+      {
+        "scene": "china",
+        "text": "China, one of the widest countries on Earth, keeps just one.",
+        "start": 21.6,
+        "seconds": 2.8,
+        "window": 3.33,
+        "fill": 0.841
+      },
+      {
+        "scene": "oceania",
+        "text": "Australia and New Zealand spread theirs over small islands far out at sea.",
+        "start": 24.93,
+        "seconds": 3.49,
+        "window": 4.13,
+        "fill": 0.845
+      },
+      {
+        "scene": "winner",
+        "text": "So who beats Russia? The winner sits in Europe, with islands in three oceans.",
+        "start": 29.07,
+        "seconds": 3.64,
+        "window": 4.3,
+        "fill": 0.847
+      },
+      {
+        "scene": "france",
+        "text": "It's France: 12 time zones, from the Caribbean to the South Pacific.",
+        "start": 33.37,
+        "seconds": 3.49,
+        "window": 4.07,
+        "fill": 0.857
+      },
+      {
+        "scene": "loop",
+        "text": "One clock or many: comment what yours runs on, then look again at Russia.",
+        "start": 37.43,
+        "seconds": 3.4,
+        "window": 4.07,
+        "fill": 0.835
+      }
+    ]
+  },
+  "durationSec": 42,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.1,
+    "lufs": -13.7,
+    "music_under_voice_db": 30.4,
+    "sfx_under_voice_db": 23.5
+  },
+  "experiments": {
+    "geo-figures-as-quantity-2": "off"
+  },
+  "heard": {
+    "hookVoice": "bf_isabella",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "France 12 confirmed on Guinness page (12, 13 during St Pierre DST; US and Russia 11) and timeanddate; Russia 11 confirmed on timeanddate; table tz checked on timeanddate: France 12, Russia 11, USA 11, UK 9, Australia 9, Canada 6, Denmark 5, NZ 5, Brazil 4, Mexico 4, Chile 3, Indonesia 3, Kiribati 3, China 1 all match their buckets; verify items met (says 12; US count not spoken); no conflict content; disclaimer present. Note: Australia's zones are mostly mainland, not only far islands."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 2: Russia now red in its flag for the whole Loop beat (37.4-41.8 s), matching the legend's six or more; the Winner RUSSIA sign is fully in frame at 29.1 s. Hook, map colouring, France payoff and loop back to Russia all read on mute.",
+        "[minor] Loop beat opens on the same world map + legend + magnifier composition as the Legend beat (10 s); clocks and the comment bubble differ, but a closer framing would separate them.",
+        "[minor] Second line 'It isn't the US...' is a negation rather than a new fact (lesson 2 territory); the NOT IT stamp and Hawaii/Guam pins carry it.",
+        "[minor] Audio mean -16.1 dB, about 2 dB above the -18 target (peak -1.0 ok).",
+        "fingerprint: 20ac2947825b40f1.3aa08afc5d9797ca"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-08T23:21:52.370953+00:00",
+      "finishedAt": "2026-12-08T23:21:52.370953+00:00",
+      "notes": [
+        "style.bpm must be 72–80 for explorer",
+        "the description's first two lines must name the subject 'France' (\"Elon Musk's record pay deal...\"): YouTube reads it to know who the video is about, even when the title keeps the name back"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-08T23:21:56.182847+00:00",
+      "finishedAt": "2026-12-08T23:21:56.182847+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-08T23:23:40.506809+00:00",
+      "finishedAt": "2026-12-08T23:23:40.506809+00:00",
+      "notes": [
+        "beat 'oceania'.events.far: no word 'far' in this beat's spoken line",
+        "note: 5 whip or zoom-through transitions (us, europe, china, oceania, winner); at most 4: cut or match between beats, so the picture doesn't zig-zag",
+        "note: 0 questions in about 35 s of speech; at least 1 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-08T23:23:48.901614+00:00",
+      "finishedAt": "2026-12-08T23:23:48.901614+00:00",
+      "notes": [
+        "table 'tz': its url 'https://en.wikipedia.org/wiki/List_of_time_zones_by_country' is not one the feed topic published (facts, sources or tables): research puts a table's source in the topic feed first, like a sourced fact"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-08T23:23:57.153897+00:00",
+      "finishedAt": "2026-12-08T23:23:57.153897+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-08T23:24:49.295557+00:00",
+      "finishedAt": "2026-12-08T23:24:49.295557+00:00",
+      "notes": [
+        "France 12 confirmed on Guinness page (12, 13 during St Pierre DST; US and Russia 11) and timeanddate; Russia 11 confirmed on timeanddate; table tz checked on timeanddate: France 12, Russia 11, USA 11, UK 9, Australia 9, Canada 6, Denmark 5, NZ 5, Brazil 4, Mexico 4, Chile 3, Indonesia 3, Kiribati 3, China 1 all match their buckets; verify items met (says 12; US count not spoken); no conflict content; disclaimer present. Note: Australia's zones are mostly mainland, not only far islands."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-08T23:29:13.129667+00:00",
+      "finishedAt": "2026-12-08T23:31:42.715419+00:00",
+      "notes": [
+        "fingerprint: 755309944ac711b8.aabb21b6a791986e",
+        "text 'Time zones, overseas islands included' at 11.0 s is 0 px, below the 44 px minimum",
+        "text '?' at 31.8 s is 35.9 px, below the 44 px minimum",
+        "3 of 10 stills are mostly empty background (at 10 s, 25 s, 42 s): fill the frame (a set, the cast big, money as a thing)"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-08T23:33:28.726461+00:00",
+      "finishedAt": "2026-12-08T23:35:34.055039+00:00",
+      "notes": [
+        "fingerprint: 755309944ac711b8.ca32c3f8dcd4467c",
+        "text 'Time zones' at 11.0 s is 0 px, below the 44 px minimum"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-08T23:35:40.046089+00:00",
+      "finishedAt": "2026-12-08T23:37:46.429305+00:00",
+      "notes": [
+        "fingerprint: 755309944ac711b8.4fd4c972031aa5a7",
+        "42 s, ocean/explorer (preview only)"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-08T23:39:05.224817+00:00",
+      "finishedAt": "2026-12-08T23:41:17.624232+00:00",
+      "notes": [
+        "fingerprint: 20ac2947825b40f1.89a0586431cebc19",
+        "42 s, ocean/explorer (preview only)"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-08T23:42:10.368001+00:00",
+      "finishedAt": "2026-12-08T23:42:10.368001+00:00",
+      "notes": [
+        "[scene] Loop beat (remotion/src/videos/v-20261209-11/Loop.tsx), 37.4-40.5 s (motion row 10 at 10% and 50%, contact still 40.0s): Russia is drawn in plain beige, the legend's 'one' colour, right under the Time zones legend while the line says 'look again at Russia'. Cause: TZMap removes flagged countries from the choropleth data and the Russia flag fill has k=0 until 'Russia', so Russia shows as uncoloured land. It contradicts the hook's 11 zones and the table ('six or more'). Fix: keep Russia in its table colour (six or more red) until the flag fills, e.g. pass Russia's COLORS fill as the flagged base or only flag it from 'russia' on.",
+        "[minor] Winner beat 29.1 s: the RUSSIA sign sliding away is cut off at the top edge for its first frames.",
+        "[minor] Loop beat opens on the same world map + legend + magnifier composition as the Legend beat (10 s); clocks and the comment bubble differ, but a closer framing would separate them.",
+        "[minor] Second line 'It isn't the US...' is a negation rather than a new fact (lesson 2 territory); the NOT IT stamp and Hawaii/Guam pins carry it.",
+        "[minor] Audio mean -16.1 dB, about 2 dB above the -18 target (peak -1.0 ok)."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-08T23:43:26.550596+00:00",
+      "finishedAt": "2026-12-08T23:45:15.238649+00:00",
+      "notes": [
+        "fingerprint: 20ac2947825b40f1.3aa08afc5d9797ca",
+        "42 s, ocean/explorer (preview only)"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-08T23:45:27.987027+00:00",
+      "finishedAt": "2026-12-08T23:45:27.987027+00:00",
+      "notes": [
+        "Round 2: Russia now red in its flag for the whole Loop beat (37.4-41.8 s), matching the legend's six or more; the Winner RUSSIA sign is fully in frame at 29.1 s. Hook, map colouring, France payoff and loop back to Russia all read on mute.",
+        "[minor] Loop beat opens on the same world map + legend + magnifier composition as the Legend beat (10 s); clocks and the comment bubble differ, but a closer framing would separate them.",
+        "[minor] Second line 'It isn't the US...' is a negation rather than a new fact (lesson 2 territory); the NOT IT stamp and Hawaii/Guam pins carry it.",
+        "[minor] Audio mean -16.1 dB, about 2 dB above the -18 target (peak -1.0 ok).",
+        "fingerprint: 20ac2947825b40f1.3aa08afc5d9797ca"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-08T23:45:59.327756+00:00",
+      "finishedAt": "2026-12-08T23:49:47.546791+00:00",
+      "notes": [
+        "42 s, ocean/explorer, peak -1.0 dB, mean -16.1 dB"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-08T23:49:53.726157+00:00",
+      "finishedAt": "2026-12-08T23:49:53.726157+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261209-11",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261209-11"
+  }
+}
