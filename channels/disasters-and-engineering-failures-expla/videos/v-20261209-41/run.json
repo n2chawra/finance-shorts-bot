@@ -1,0 +1,161 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-09T14:49:14.552017+00:00",
+    "finishedAt": "2026-12-09T14:49:14.552017+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-09T14:52:42.871626+00:00",
+    "finishedAt": "2026-12-09T14:52:42.871626+00:00",
+    "notes": [
+      "beat 'hook'.params.things[0] contains a typed number; use a placeholder: 'MD-83 jet'",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-09T14:52:50.949427+00:00",
+    "finishedAt": "2026-12-09T14:52:50.949427+00:00",
+    "notes": [
+      "title mentions '261', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}…) or drop it",
+      "description mentions '261,', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}…) or drop it",
+      "description mentions '83', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}…) or drop it",
+      "description mentions '02', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}…) or drop it",
+      "description mentions '01', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}…) or drop it",
+      "hashtags mentions '83', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}…) or drop it"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-09T14:53:00.769949+00:00",
+    "finishedAt": "2026-12-09T14:53:00.769949+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-09T14:53:01.796114+00:00",
+    "finishedAt": "2026-12-09T14:53:01.796114+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+      "warning: beat 'fail' runs 7.7 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-09T14:53:07.341732+00:00",
+    "finishedAt": "2026-12-09T14:53:07.341732+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-09T14:53:54.067785+00:00",
+    "finishedAt": "2026-12-09T14:53:54.067785+00:00",
+    "notes": [
+      "All 5 facts confirmed on the FAA Lessons Learned N963AS page (curl 200): 88 aboard all killed, stabilizer stopped responding passing 23,400 ft, dive from cruise 31,050 ft, ~90% thread thickness worn before the rest sheared, 16 NTSB recommendations with the final report; insufficient lubrication and absence of a fail-safe as NTSB found; topic verify items met (toll once, crew not voiced, no interval numbers); final report 2002 still current; description ends with the disclaimer. Notes: the fail/payoff beats compress the first dive (recovered) and the final dive ~10 min later into one; 'nothing else could hold the tail' paraphrases the NTSB's 'absence of a fail-safe mechanism'."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-09T14:59:37.951000+00:00",
+    "finishedAt": "2026-12-09T14:59:37.951000+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-09T15:02:48.272090+00:00",
+    "finishedAt": "2026-12-09T15:02:48.272090+00:00",
+    "notes": [
+      "Re-check after edit: new hook 'What held up the tail of Alaska two-sixty-one?' makes no new claim; payoff picture now adds rescuers in orange on search-boat decks sweeping lamps (a real Coast Guard/boat search took place; no victims, bodies or gore shown). Earlier pass stands: all 5 facts (88, 23,400 ft, 31,050 ft, ~90% thread worn, 16 recommendations) confirmed on the FAA Lessons Learned N963AS page; description ends with the disclaimer. Notes: the first dive (recovered) and the final dive are told as one; 'nothing else could hold the tail' paraphrases the NTSB's 'absence of a fail-safe mechanism'."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-09T15:02:40.459636+00:00",
+    "finishedAt": "2026-12-09T15:09:12.041045+00:00",
+    "notes": [
+      "fingerprint: 3e226bc5d43bf7f7.7d75e07e4f8a15ed",
+      "text 'JANUARY · CLIMBING OUT OF MEXICO' at 2.8 s is 42 px, below the 44 px minimum",
+      "3 of 11 stills are mostly empty background (at 10 s, 20 s, 25 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-09T15:09:29.706451+00:00",
+    "finishedAt": "2026-12-09T15:14:47.535486+00:00",
+    "notes": [
+      "fingerprint: 3e226bc5d43bf7f7.de5e876a6a32a72b",
+      "3 of 11 stills are mostly empty background (at 10 s, 20 s, 25 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-09T15:16:34.082017+00:00",
+    "finishedAt": "2026-12-09T15:22:01.341706+00:00",
+    "notes": [
+      "fingerprint: 3e226bc5d43bf7f7.c8d458bec662e766",
+      "47 s, ocean/brace (preview only)",
+      "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-09T15:23:28.920055+00:00",
+    "finishedAt": "2026-12-09T15:23:28.920055+00:00",
+    "notes": [
+      "Directed 3D throughout: jet climbing (Alaska 261 named in line 1, label by 2 s), tail jam with 23,400 on its word, cutaway jackscrew and nut, grease/wear cut-through, 90% worn nut, shear and nose-down from 31,050, search boats over the fin section, loop back to the climb; 47 s, layout clean, audio -1/-18.5 dB, disclaimer in description",
+      "[minor] 0:00 first frame is the whole jet climbing normally; lesson 7 wants the failing part already amber in frame 1 (the jackscrew only shows amber by ~2 s)",
+      "[minor] 0:40 payoff: the ON BOARD 88 plate fades in on the end of 'eighty-eight' (cue at people-8f); land it before the word starts (lesson 16)",
+      "[minor] 0:16-0:26 the flat GENERAL PRINCIPLE cut-through runs ~10 s over two beats; lesson 6 wants diagram inserts of 3-6 s",
+      "[minor] 0:16 'So what was wrong?' and 0:26 'How much was gone...?' are mid-beat questions; the lessons show 'So what/how' openers losing viewers around 16 s",
+      "[minor] Alaska livery has no logo on the tail (lesson 14), and the hook/jam close on the stabiliser reads as a big blank cream slab",
+      "fingerprint: 3e226bc5d43bf7f7.c8d458bec662e766"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-09T15:23:43.436662+00:00",
+    "finishedAt": "2026-12-09T16:01:44.821368+00:00",
+    "notes": [
+      "47 s, ocean/brace, peak -1.0 dB, mean -18.5 dB",
+      "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "warning: integrated loudness -16.4 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-09T16:03:48.783689+00:00",
+    "finishedAt": "2026-12-09T16:03:48.783689+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

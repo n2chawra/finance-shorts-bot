@@ -1,0 +1,771 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 26131,
+ "story": "promo_failure_moment",
+ "shape": "the-last-thread",
+ "currency": "USD",
+ "style": {
+  "recipe": "instrument-panel",
+  "palette": "ocean",
+  "genre": "brace",
+  "key": "F",
+  "bpm": 70
+ },
+ "arms": {
+  "length": "30-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "Grease intervals or a second path for the load: which fix matters more? Comment",
+ "feed_id": "2026-12-06-alaska-261-jackscrew-threads",
+ "facts": [
+  {
+   "label": "People on board, all killed",
+   "value": 88,
+   "unit": "count",
+   "as_of": "2026-12-06",
+   "source": "FAA Lessons Learned",
+   "url": "https://www.faa.gov/lessons_learned/transport_airplane/accidents/N963AS",
+   "fixed": true
+  },
+  {
+   "label": "Share of the nut's thread thickness worn away before the rest sheared, percent",
+   "value": 90,
+   "unit": "percent",
+   "as_of": "2026-12-06",
+   "source": "FAA Lessons Learned",
+   "url": "https://www.faa.gov/lessons_learned/transport_airplane/accidents/N963AS",
+   "fixed": true
+  },
+  {
+   "label": "Altitude where the stabiliser first stopped responding, feet",
+   "value": 23400,
+   "unit": "count",
+   "as_of": "2026-12-06",
+   "source": "FAA Lessons Learned",
+   "url": "https://www.faa.gov/lessons_learned/transport_airplane/accidents/N963AS",
+   "fixed": true
+  },
+  {
+   "label": "Cruise altitude where the dive began, feet",
+   "value": 31050,
+   "unit": "count",
+   "as_of": "2026-12-06",
+   "source": "FAA Lessons Learned",
+   "url": "https://www.faa.gov/lessons_learned/transport_airplane/accidents/N963AS",
+   "fixed": true
+  },
+  {
+   "label": "NTSB safety recommendations in the final report",
+   "value": 16,
+   "unit": "count",
+   "as_of": "2026-12-06",
+   "source": "FAA Lessons Learned",
+   "url": "https://www.faa.gov/lessons_learned/transport_airplane/accidents/N963AS",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "narrator": "bm_lewis",
+ "studied_skip": "the channel has no study rules yet",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "fail",
+  "sec": 2.0,
+  "words": "One *screw*",
+  "tag": "Alaska Airlines",
+  "angle": "question",
+  "pattern": "the niche's covers show the jet upside down over the sea; ours shows the jackscrew inside the tail at the moment its nut's thread shears",
+  "references": [
+   {
+    "id": "9Ewehd9b0_o",
+    "views": 5883869,
+    "what": "the MD-83 flying inverted"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "What held up the tail of Alaska two-sixty-one?",
+   "events": {
+    "What": {
+     "word": "What"
+    },
+    "held": {
+     "word": "held"
+    },
+    "tail": {
+     "word": "tail"
+    },
+    "Alaska": {
+     "word": "Alaska"
+    }
+   },
+   "params": {
+    "component": "Sky",
+    "mode": "hook",
+    "place": "the Alaska Airlines MD-83 climbing over the Pacific in afternoon sun, seen from behind its T-tail, the stabiliser on top of the fin",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "held",
+      "size": "medium"
+     },
+     {
+      "at": "tail",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "What",
+      "what": "the jet climbs over the cloud deck, the date caption and the reconstruction tag, the altitude readout counting"
+     },
+     {
+      "at": "held",
+      "what": "push to the T-tail, the stabiliser on top of the fin"
+     },
+     {
+      "at": "tail",
+      "what": "close on the fin top, the jackscrew showing amber through an x-ray window in the fin"
+     },
+     {
+      "at": "Alaska",
+      "what": "ALASKA AIRLINES types on"
+     }
+    ],
+    "things": [
+     "T-tail airliner",
+     "T-tail",
+     "horizontal stabiliser",
+     "x-ray fin window",
+     "jackscrew",
+     "cloud deck",
+     "altitude readout"
+    ],
+    "fig": {
+     "alt": "{fact3}"
+    }
+   }
+  },
+  {
+   "id": "jam",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "Its tail jammed at {fact3} feet and stopped answering the pilots.",
+   "events": {
+    "tail": {
+     "word": "tail"
+    },
+    "jammed": {
+     "word": "jammed"
+    },
+    "stopped": {
+     "word": "stopped"
+    },
+    "answering": {
+     "word": "answering"
+    },
+    "pilots": {
+     "word": "pilots"
+    }
+   },
+   "params": {
+    "component": "Sky",
+    "mode": "jam",
+    "place": "beside the climbing jet's tail over the Pacific, the stabiliser's trailing edge in view",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "jammed",
+      "size": "close"
+     },
+     {
+      "at": "pilots",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "tail",
+      "what": "the stabiliser twitches as the trim tries to move it"
+     },
+     {
+      "at": "jammed",
+      "what": "the stabiliser locks, its edge glows amber, TRIM JAMMED stamps on, the altitude plate lands"
+     },
+     {
+      "at": "stopped",
+      "what": "the trim motor's click arrows flash and nothing moves"
+     },
+     {
+      "at": "pilots",
+      "what": "pull to the jet still climbing with its stabiliser stuck amber"
+     }
+    ],
+    "things": [
+     "T-tail airliner",
+     "stabiliser",
+     "trim arrows",
+     "jam stamp",
+     "altitude plate"
+    ],
+    "fig": {
+     "alt": "{fact3}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "creak",
+     "at": "jammed"
+    }
+   ]
+  },
+  {
+   "id": "screw",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Inside the tail, one long screw turns through a nut and tilts the whole stabiliser.",
+   "events": {
+    "Inside": {
+     "word": "Inside"
+    },
+    "screw": {
+     "word": "screw"
+    },
+    "turns": {
+     "word": "turns"
+    },
+    "nut": {
+     "word": "nut"
+    },
+    "tilts": {
+     "word": "tilts"
+    },
+    "stabiliser": {
+     "word": "stabiliser"
+    }
+   },
+   "params": {
+    "component": "Tail",
+    "mode": "screw",
+    "place": "inside the top of the fin, cut away: the vertical jackscrew from its gearbox and motors up through the bronze nut to the stabiliser's front spar",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "screw",
+      "size": "medium"
+     },
+     {
+      "at": "nut",
+      "size": "close"
+     },
+     {
+      "at": "stabiliser",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Inside",
+      "what": "the fin's skin fades to show its frame and the screw inside"
+     },
+     {
+      "at": "screw",
+      "what": "JACKSCREW types on beside the steel screw"
+     },
+     {
+      "at": "turns",
+      "what": "the motors spin and the screw turns"
+     },
+     {
+      "at": "nut",
+      "what": "close on the bronze nut, NUT types on"
+     },
+     {
+      "at": "tilts",
+      "what": "the screw climbs through the nut and the stabiliser tilts on its hinge"
+     },
+     {
+      "at": "stabiliser",
+      "what": "the stabiliser tips back the other way as the screw reverses"
+     }
+    ],
+    "things": [
+     "jackscrew",
+     "bronze nut",
+     "gimbal",
+     "gearbox",
+     "trim motors",
+     "stabiliser",
+     "fin frame"
+    ],
+    "shows": "the motors turn the screw, the screw climbs through the fixed nut and pushes the stabiliser's front up, tilting it about its rear hinge"
+   }
+  },
+  {
+   "id": "grease",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "So what was wrong? That nut's thread needs grease, and this one wasn't getting enough.",
+   "events": {
+    "wrong": {
+     "word": "wrong"
+    },
+    "thread": {
+     "word": "thread"
+    },
+    "grease": {
+     "word": "grease"
+    },
+    "wasn't": {
+     "word": "wasn't"
+    },
+    "enough": {
+     "word": "enough"
+    }
+   },
+   "params": {
+    "component": "Nut",
+    "mode": "grease",
+    "place": "a flat cut through the nut and screw on the instrument-panel grid: the screw's square thread meshing with the nut's",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "thread",
+      "size": "close"
+     },
+     {
+      "at": "enough",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "wrong",
+      "what": "the cut-through draws on, screw teeth and nut teeth interlocking"
+     },
+     {
+      "at": "thread",
+      "what": "the nut's teeth light, THREAD types on"
+     },
+     {
+      "at": "grease",
+      "what": "an amber grease film flows between the teeth"
+     },
+     {
+      "at": "wasn't",
+      "what": "the film thins and breaks into dry patches"
+     },
+     {
+      "at": "enough",
+      "what": "a grease gauge needle drops into red"
+     }
+    ],
+    "things": [
+     "screw thread section",
+     "nut thread section",
+     "grease film",
+     "grease gauge"
+    ]
+   }
+  },
+  {
+   "id": "wear",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Turn after turn, the steel screw ground the softer thread thinner.",
+   "events": {
+    "Turn": {
+     "word": "Turn",
+     "nth": 1
+    },
+    "steel": {
+     "word": "steel"
+    },
+    "ground": {
+     "word": "ground"
+    },
+    "softer": {
+     "word": "softer"
+    },
+    "thinner": {
+     "word": "thinner"
+    }
+   },
+   "params": {
+    "component": "Nut",
+    "mode": "wear",
+    "place": "the same cut through the nut, dry now, the screw sliding past the nut's teeth",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "ground",
+      "size": "close"
+     },
+     {
+      "at": "thinner",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Turn",
+      "what": "the screw's teeth slide up and down past the nut's"
+     },
+     {
+      "at": "steel",
+      "what": "STEEL labels the screw"
+     },
+     {
+      "at": "ground",
+      "what": "sparks and bronze dust at the contact"
+     },
+     {
+      "at": "softer",
+      "what": "BRONZE labels the nut's teeth"
+     },
+     {
+      "at": "thinner",
+      "what": "the nut's teeth shrink to slivers, the gap between them grows"
+     }
+    ],
+    "things": [
+     "screw thread section",
+     "worn nut teeth",
+     "bronze dust",
+     "sparks"
+    ],
+    "shows": "the steel screw's teeth slide over the bronze nut's teeth with no grease, dust comes off, and the nut's teeth shrink to thin slivers"
+   }
+  },
+  {
+   "id": "turn",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "How much was gone by that flight? About {fact2} of its thickness.",
+   "events": {
+    "gone": {
+     "word": "gone"
+    },
+    "flight": {
+     "word": "flight"
+    },
+    "About": {
+     "word": "About"
+    },
+    "thickness": {
+     "word": "thickness"
+    }
+   },
+   "params": {
+    "component": "Tail",
+    "mode": "turn",
+    "place": "back inside the fin, close on the real nut, its thread worn to slivers and glowing amber",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "thickness",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "gone",
+      "what": "the nut in its gimbal, the screw turning slowly"
+     },
+     {
+      "at": "flight",
+      "what": "the nut's thread slivers glow amber"
+     },
+     {
+      "at": "About",
+      "what": "the worn-away readout plate lands"
+     },
+     {
+      "at": "thickness",
+      "what": "close on the slivers of thread left in the nut, amber turning red, WORN AWAY stamps on"
+     }
+    ],
+    "things": [
+     "jackscrew",
+     "worn nut",
+     "thread slivers",
+     "worn-away readout",
+     "stamp"
+    ],
+    "fig": {
+     "worn": "{fact2}"
+    }
+   }
+  },
+  {
+   "id": "fail",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Off Los Angeles, the last of it sheared, and the tail shoved the nose down from {fact4} feet.",
+   "events": {
+    "Los": {
+     "word": "Los"
+    },
+    "last": {
+     "word": "last"
+    },
+    "sheared": {
+     "word": "sheared"
+    },
+    "tail": {
+     "word": "tail"
+    },
+    "shoved": {
+     "word": "shoved"
+    },
+    "nose": {
+     "word": "nose"
+    },
+    "down": {
+     "word": "down"
+    }
+   },
+   "params": {
+    "component": "Tail",
+    "mode": "fail",
+    "place": "inside the fin as the nut's last thread shears, then the jet over the sea off Los Angeles pitching into a dive",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "tail",
+      "size": "wide"
+     },
+     {
+      "at": "down",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Los",
+      "what": "silence, the nut red hot in close-up"
+     },
+     {
+      "at": "last",
+      "what": "the last thread slivers tremble"
+     },
+     {
+      "at": "sheared",
+      "what": "the thread shears off in curls of metal, a sub-boom, the screw jumps up out of the nut"
+     },
+     {
+      "at": "tail",
+      "what": "cut wide: the jet with its stabiliser snapped leading-edge up"
+     },
+     {
+      "at": "shoved",
+      "what": "the nose pitches down hard"
+     },
+     {
+      "at": "down",
+      "what": "the altitude plate falling from the cruise figure as the jet dives"
+     }
+    ],
+    "things": [
+     "sheared nut",
+     "metal curls",
+     "jackscrew",
+     "diving jet",
+     "stabiliser",
+     "altitude plate"
+    ],
+    "fig": {
+     "alt": "{fact4}"
+    },
+    "shows": "the nut's last thread shears into curls, the screw jumps free, the stabiliser's front swings up and the jet's nose drops into a dive"
+   },
+   "sfx": [
+    {
+     "kind": "subboom",
+     "at": "sheared"
+    },
+    {
+     "kind": "rush",
+     "at": "shoved"
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "Nothing else could hold the tail. All {fact1} people aboard were killed.",
+   "events": {
+    "Nothing": {
+     "word": "Nothing"
+    },
+    "hold": {
+     "word": "hold"
+    },
+    "tail": {
+     "word": "tail"
+    },
+    "people": {
+     "word": "people"
+    },
+    "killed": {
+     "word": "killed"
+    }
+   },
+   "params": {
+    "component": "Sea",
+    "mode": "payoff",
+    "place": "the Pacific off Anacapa Island at dusk, rescuers in orange on the decks of search boats sweeping their lamps over the water where the jet went down",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "hold",
+      "size": "medium"
+     },
+     {
+      "at": "people",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Nothing",
+      "what": "the empty sea, rings spreading on the water"
+     },
+     {
+      "at": "hold",
+      "what": "NO BACKUP types on a plate"
+     },
+     {
+      "at": "tail",
+      "what": "a piece of the fin floats on the swell under a searchlight"
+     },
+     {
+      "at": "people",
+      "what": "the toll lands on a plate, the rescuers on the boats' decks sweep their lamps"
+     },
+     {
+      "at": "killed",
+      "what": "the lamps hold still on the water"
+     }
+    ],
+    "things": [
+     "dusk sea",
+     "search boats",
+     "searchlights",
+     "fin piece",
+     "toll plate",
+     "island",
+     "rescuers in orange on the boat decks"
+    ],
+    "fig": {
+     "toll": "{fact1}"
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "One screw, one nut, holding up the tail.",
+   "events": {
+    "screw": {
+     "word": "screw"
+    },
+    "nut": {
+     "word": "nut"
+    },
+    "holding": {
+     "word": "holding"
+    },
+    "tail": {
+     "word": "tail"
+    }
+   },
+   "params": {
+    "component": "Sky",
+    "mode": "loop",
+    "place": "the jet whole again, climbing over the cloud deck, its T-tail in the sun",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "holding",
+      "size": "medium"
+     },
+     {
+      "at": "tail",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "screw",
+      "what": "the jackscrew lights amber through the fin"
+     },
+     {
+      "at": "nut",
+      "what": "the nut glows at its middle"
+     },
+     {
+      "at": "holding",
+      "what": "the camera rises behind the tail"
+     },
+     {
+      "at": "tail",
+      "what": "pull back to the hook's first framing"
+     }
+    ],
+    "things": [
+     "T-tail airliner",
+     "T-tail",
+     "jackscrew",
+     "cloud deck"
+    ]
+   }
+  }
+ ]
+}
