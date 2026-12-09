@@ -21,14 +21,14 @@ const dayKey = (d: Date) => d.toISOString().slice(0, 10);
 const media = (id: string, f: string) => `/api/media/${id}/${f}`;
 
 type StatRow = { day: Date; views: number; engagedViews: number; watchMinutes: number; avgViewPct: number; avgViewSec: number; likes: number; comments: number; shares: number; subsGained: number; subsLost: number; impressions: number | null; ctr: number | null };
-const toDay = (s: StatRow | (Omit<StatRow, "impressions" | "ctr">)): Day => ({
+export const toDay = (s: StatRow | (Omit<StatRow, "impressions" | "ctr">)): Day => ({
   day: dayKey(s.day), views: s.views, engagedViews: s.engagedViews, watchMinutes: s.watchMinutes, avgViewPct: s.avgViewPct, avgViewSec: s.avgViewSec,
   likes: s.likes, comments: s.comments, shares: s.shares, subsGained: s.subsGained, subsLost: s.subsLost,
 });
-const reachOf = (rows: { impressions: number | null; ctr: number | null }[]) => rows.reduce((a, r) => (r.impressions ? { impressions: a.impressions + r.impressions, clicks: a.clicks + r.impressions * (r.ctr ?? 0) } : a), { impressions: 0, clicks: 0 });
+export const reachOf = (rows: { impressions: number | null; ctr: number | null }[]) => rows.reduce((a, r) => (r.impressions ? { impressions: a.impressions + r.impressions, clicks: a.clicks + r.impressions * (r.ctr ?? 0) } : a), { impressions: 0, clicks: 0 });
 
 /** Tables that only exist after the 2026-11-03 migration: an empty answer until then, never a broken page. */
-async function safe<T>(p: Promise<T>, fallback: T): Promise<T> {
+export async function safe<T>(p: Promise<T>, fallback: T): Promise<T> {
   try {
     return await p;
   } catch {
@@ -36,7 +36,7 @@ async function safe<T>(p: Promise<T>, fallback: T): Promise<T> {
   }
 }
 
-function slices(rows: { kind: string; key: string; views: number; share: number; watchMinutes: number; extra: unknown }[]): Record<BreakdownKind, Slice[]> {
+export function slices(rows: { kind: string; key: string; views: number; share: number; watchMinutes: number; extra: unknown }[]): Record<BreakdownKind, Slice[]> {
   const out = Object.fromEntries(BREAKDOWNS.map((k) => [k, [] as Slice[]])) as Record<BreakdownKind, Slice[]>;
   for (const r of rows) {
     if (!(BREAKDOWNS as readonly string[]).includes(r.kind)) continue;
@@ -48,12 +48,12 @@ function slices(rows: { kind: string; key: string; views: number; share: number;
   return out;
 }
 
-async function setting(key: string): Promise<string | null> {
+export async function setting(key: string): Promise<string | null> {
   const row = await prisma.setting.findUnique({ where: { key } });
   return typeof row?.value === "string" ? row.value : null;
 }
 
-async function aiDocs(): Promise<{ channel: Studio["ai"]["channel"]; videos: AiVideo[] }> {
+export async function aiDocs(): Promise<{ channel: Studio["ai"]["channel"]; videos: AiVideo[] }> {
   const docs = await prisma.repoDoc.findMany({ where: { key: { in: ["aiChannel", "aiVideos"] } } });
   const ch = AiChannelSchema.safeParse(docs.find((d) => d.key === "aiChannel")?.value);
   const vs = z.object({ videos: z.array(z.unknown()) }).safeParse(docs.find((d) => d.key === "aiVideos")?.value);
@@ -65,9 +65,9 @@ async function aiDocs(): Promise<{ channel: Studio["ai"]["channel"]; videos: AiV
 
 const published = (format: Fmt) => ({ deletedAt: null, status: "published" as const, ...(format === "all" ? {} : { format }), upload: { youtubeId: { not: null } } });
 
-type Loaded = Awaited<ReturnType<typeof loadVideos>>[number];
+export type Loaded = Awaited<ReturnType<typeof loadVideos>>[number];
 const publishedAt = (v: Loaded) => v.upload!.publishAt;
-async function loadVideos(format: Fmt) {
+export async function loadVideos(format: Fmt) {
   const vs = await prisma.video.findMany({ where: published(format), include: { topic: true, upload: { include: { stats: { orderBy: { day: "asc" } } } } } });
   // only the two script fields the attributes read, not the whole 13-17 KB script (Supabase egress, lib/prisma.ts)
   const ids = vs.map((v) => v.id);
@@ -79,7 +79,7 @@ async function loadVideos(format: Fmt) {
 }
 
 /** One video's row in the content table, from its daily stats and live counters. */
-function contentRow(v: Loaded): Omit<ContentRow, "vs48" | "vsPct" | "verdict"> & { pctRaw: number | null } {
+export function contentRow(v: Loaded): Omit<ContentRow, "vs48" | "vsPct" | "verdict"> & { pctRaw: number | null } {
   const u = v.upload!;
   const days = u.stats.map(toDay);
   const t = totalsOf(days);
@@ -102,7 +102,7 @@ function contentRow(v: Loaded): Omit<ContentRow, "vs48" | "vsPct" | "verdict"> &
 }
 
 /** Rows with their benchmark against the median of their format and a verdict. */
-function benchmarked(rows: ReturnType<typeof contentRow>[], ai: Map<string, AiVideo>): ContentRow[] {
+export function benchmarked(rows: ReturnType<typeof contentRow>[], ai: Map<string, AiVideo>): ContentRow[] {
   const med = (f: string, k: "views48" | "pctRaw") => median(rows.filter((r) => r.format === f && r[k] !== null).map((r) => r[k]!));
   const m = { short: { v: med("short", "views48"), p: med("short", "pctRaw") }, long: { v: med("long", "views48"), p: med("long", "pctRaw") } };
   return rows.map(({ pctRaw, ...r }) => {
@@ -128,7 +128,7 @@ function attrsOf(v: Loaded): Record<string, string | null> {
 }
 
 /** Longest the page waits for fresh YouTube counters before answering with the stored ones (they land next minute). */
-const COUNTERS_WAIT_MS = 1_500;
+export const COUNTERS_WAIT_MS = 1_500;
 
 export async function getStudio(range: Range, format: Fmt): Promise<Studio> {
   // Speed (owner, 2026-11-19: 15 s of skeletons): every read below runs at once, in parallel with the

@@ -98,6 +98,8 @@ model Video {
   pickedAt      DateTime?
   pickReason    String?
   orderLocked   Boolean     @default(false)
+  // a long video's chapters from its timeline, [{ title, startSec }] (ingest; Long videos tab, owner 2026-12-09)
+  chapters      Json?
   channelId     String      @default("geography-maps-geopolitical-mysteries")
   channel       Channel     @relation(fields: [channelId], references: [id])
   qaChecks      QaCheck[]
@@ -146,6 +148,8 @@ model Upload {
   // three steepest drops matched to the script's spoken lines (workers/lib/retention.ts dropPoints)
   relRetention Json?
   drops        Json?
+  // cumulative public views at each hour since publish, hours 0..72 (watchdog, kept after LiveSnapshot's 7 days)
+  launch       Json?
   snapshots    LiveSnapshot[]
   comments     Comment[]
 }

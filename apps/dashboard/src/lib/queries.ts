@@ -14,6 +14,7 @@ import { AgentsSchema, AnalyticsSchema, FeedbackSchema, NotificationsSchema, Ove
 import { HandUploadSchema } from "./hand-uploads";
 import { ImpactSchema } from "./impact";
 import { StudioSchema, VideoStudioSchema, type Fmt, type Range } from "./studio-schema";
+import { LongSchema, type LongRange } from "./long-schema";
 import type { FeedbackCreate, ManualUpload, NotificationAction, Settings, VideoAction, VideoEdit } from "./schemas";
 
 export const useOverview = () => useQuery({ queryKey: ["overview"], queryFn: () => getJson("/api/overview", OverviewSchema) });
@@ -27,6 +28,8 @@ export const useAnalytics = () => useQuery({ queryKey: ["analytics"], queryFn: (
 /** Studio-grade analytics (refetched with the rest of the dashboard, every 5 min: Supabase egress). */
 export const useStudio = (range: Range, format: Fmt) => useQuery({ queryKey: ["studio", range, format], queryFn: () => getJson(`/api/analytics/studio?range=${range}&format=${format}`, StudioSchema),
   placeholderData: keepPreviousData });
+/** The Long videos tab (one request per range; tabs never refetch). */
+export const useLong = (range: LongRange) => useQuery({ queryKey: ["long", range], queryFn: () => getJson(`/api/long?range=${range}`, LongSchema), placeholderData: keepPreviousData, staleTime: 5 * 60_000 });
 export const useVideoStudio = (id: string) => useQuery({ queryKey: ["video-studio", id], queryFn: () => getJson(`/api/videos/${id}/studio`, VideoStudioSchema) });
 export const useSettings = () => useQuery({ queryKey: ["settings"], queryFn: () => getJson("/api/settings", SettingsSchema) });
 export const useVideo = (id: string) => useQuery({ queryKey: ["video", id], queryFn: () => getJson(`/api/videos/${id}`, VideoDetailSchema) });

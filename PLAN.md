@@ -151,6 +151,12 @@ Three a week, 4-6 min, only the families where most videos passed 10K from small
 - [ ] Owner: settings longPerWeek 3, 240-360 s, upload days Tue/Thu/Sat; Studio and Scout routines for the channel
 - [ ] Kit pieces: survivors counter and region grey-out, a cartogram (`longform/backlog.json`, route template)
 
+## M13 — Long videos tab (owner, 2026-12-09; `docs/plans/long-videos-tab.md`)
+A dashboard page for long videos only: reach, watch time, retention by chapter, monetization progress, the stop rule.
+- [x] Step 1: `/long` route, nav, `/api/long`, Overview on existing data, Videos tab
+- [x] Step 2: Retention, Reach and Audience tabs
+- [x] Step 3: new data (chapter starts, launch curves, Lifetime range), monetization rings, stop-rule card, Pipeline tab
+
 ## Later (not scheduled)
 - Edit title/description of a queued video before upload
 - Thumbnail A/B testing

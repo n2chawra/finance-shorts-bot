@@ -17,6 +17,7 @@ import { Prisma, PrismaClient } from "@prisma/client";
 
 import { releaseAssetUrl, repoSlug } from "./lib/github.ts";
 import { formatOfId, Manifest, type ShippedManifest } from "./lib/manifest.ts";
+import { type Chapter, videoChapters } from "./lib/chapters.ts";
 import { istDay } from "./lib/publishing.ts";
 import { applyTemplateDecisions, exportMetrics, importActivity, importAgentNotifications, importEditorRanking, importFeedbackAcks, snapshotDocs } from "./lib/agents-sync.ts";
 import { type FeedTopic, loadFeeds, sourceWithTopic } from "./lib/origin.ts";
@@ -76,6 +77,18 @@ async function syncTemplates(prisma: PrismaClient): Promise<void> {
   await prisma.template.updateMany({ where: { id: { notIn: templateIds() } }, data: { enabled: false, description: RETIRED } });
 }
 
+/** A long video's chapters (lib/chapters.ts) from its description and the render.json in its folder. */
+export function chaptersOf(dir: string, description: string | null | undefined): Chapter[] {
+  const report = path.join(dir, "render.json");
+  let rendered: unknown = null;
+  try {
+    rendered = existsSync(report) ? (readJson(report) as { chapters?: unknown }).chapters : null;
+  } catch {
+    rendered = null;   // a broken report: the description's list alone
+  }
+  return videoChapters(description, rendered);
+}
+
 function runRows(videoId: string, steps: ShippedManifest["agentRuns"]): Prisma.AgentRunCreateManyInput[] {
   return steps.map((s, i) => ({
     id: `${videoId}:${i}`, videoId, agent: s.agent, status: s.status, log: s.notes,
@@ -124,6 +137,7 @@ async function ingestOne(prisma: PrismaClient, file: string, repo: string | null
         thumbnailUrl: `${path.relative(ROOT, dir).replace(/\\/g, "/")}/thumbnail.png`, durationSec: m.durationSec, title: m.title, description: m.description,
         tags: m.hashtags.map((h) => h.replace(/^#/, "")), hookStyle: m.hookStyle, cta: m.cta,
         queuePosition, createdAt,
+        ...(m.format === "long" ? { chapters: chaptersOf(dir, m.description) as unknown as Prisma.InputJsonArray } : {}),
     } satisfies Prisma.VideoUncheckedCreateInput;
     if (resume) await tx.video.update({ where: { id: m.id }, data: { ...data, failReason: null } });
     else await tx.video.create({ data });
@@ -176,6 +190,27 @@ async function backfillSources(prisma: PrismaClient, feeds: Map<string, FeedTopi
     if (style.source && withThumbs === style && !snap) continue;
     await prisma.video.update({ where: { id: v.id }, data: { style: { ...withThumbs, source: style.source ? { ...(style.source as object), ...(snap ? { topic: snap } : {}) } : sourceWithTopic(m.data, feeds) } as Prisma.InputJsonValue }, select: { id: true } });
   }
+}
+
+/** Long videos' chapters (Long videos tab, owner 2026-12-09): set on rows ingested before `Video.chapters` existed
+ * (only while still null, so each is read once), and kept in step with the description of one still waiting to be
+ * posted (backfillSources may have just replaced it). Reads only the small render.json of each. */
+async function backfillChapters(prisma: PrismaClient): Promise<number> {
+  const rows = await prisma.video.findMany({
+    where: { format: "long", deletedAt: null, status: { not: "failed" }, OR: [{ chapters: { equals: Prisma.AnyNull } }, { status: "queued" }] },
+    select: { id: true, description: true, chapters: true },
+  });
+  let n = 0;
+  for (const v of rows) {
+    const file = manifestFile(v.id);
+    if (!file) continue;
+    const chapters = chaptersOf(path.dirname(file), v.description);
+    if (!chapters.length && v.chapters === null) continue;   // nothing to tell yet: try again next run
+    if (JSON.stringify(chapters) === JSON.stringify(v.chapters)) continue;
+    await prisma.video.update({ where: { id: v.id }, data: { chapters: chapters as unknown as Prisma.InputJsonArray }, select: { id: true } });
+    n++;
+  }
+  return n;
 }
 
 async function syncTemplateWork(prisma: PrismaClient): Promise<void> {
@@ -327,6 +362,7 @@ async function main(): Promise<void> {
     }
     await backfillSources(prisma, feeds);
     lap("sources and thumbnails");
+    lap(`long chapters (${await backfillChapters(prisma)} set)`);
     await syncTemplateWork(prisma);
     await seedSettings(prisma);
 

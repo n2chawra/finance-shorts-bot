@@ -148,6 +148,8 @@ export const DOCS: Record<string, string> = {
   topicFeed: "improvement/research/topics.json",
   longTopicFeed: "improvement/longform/topics.json",
   longBacklog: "improvement/longform/backlog.json",
+  // the long rotation and stop rule (generator/formats.py long_due / long_stop) for the Long videos tab; trimmed by trimDoc
+  longRules: "improvement/research/formats.json",
   // the auditor's AI analysis of the numbers (2026-11-03), shown on the Analytics page
   aiChannel: "improvement/analysis/channel.json",
   aiVideos: "improvement/analysis/videos.json",
@@ -200,10 +202,25 @@ function withUsage(value: unknown, root: string): unknown {
  * reads it on every visit (Supabase egress, 2026-11-23). The repo files keep everything. */
 const KEEP_LAST: Record<string, [string, number]> = { mergeLog: ["merges", 60], armsLog: ["entries", 30] };
 export function trimDoc(key: string, value: unknown): unknown {
+  if (key === "longRules") return longRulesOf(value);
   const keep = KEEP_LAST[key];
   if (!keep || !value || typeof value !== "object") return value;
   const list = (value as Record<string, unknown>)[keep[0]];
   return Array.isArray(list) && list.length > keep[1] ? { ...(value as object), [keep[0]]: list.slice(-keep[1]) } : value;
+}
+
+/** Only the long-video parts of research/formats.json (~40 KB, almost all Shorts formats): `longRotation`, `longStop` and
+ * the long formats' ids, names, retired flags and best reference views (long_rotation keeps only live ones: not retired, a
+ * reference at 100K+, generator/formats.py load). */
+const bestViews = (examples: unknown): number => Math.max(0, ...(Array.isArray(examples) ? examples : [])
+  .map((e) => (e && typeof e === "object" ? (e as { views?: unknown }).views : null)).filter((x): x is number => Number.isInteger(x)));
+export function longRulesOf(value: unknown): unknown {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  const v = value as Record<string, unknown>;
+  const formats = (Array.isArray(v.formats) ? v.formats : [])
+    .filter((f): f is Record<string, unknown> => Boolean(f) && typeof f === "object" && (f as Record<string, unknown>).format === "long")
+    .map((f) => ({ id: f.id, name: f.name ?? null, format: "long", retired: Boolean(f.retired), bestViews: bestViews(f.examples) }));
+  return { ...(v.longRotation !== undefined ? { longRotation: v.longRotation } : {}), ...(v.longStop !== undefined ? { longStop: v.longStop } : {}), formats };
 }
 
 /**
