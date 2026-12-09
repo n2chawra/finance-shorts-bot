@@ -250,6 +250,20 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    `kick` 0..1 strokes the lever, `crank`, `clutch`, `ratchet`, `kickGear` turn the parts, `squeeze`/`spark`/`fire` light
    the cylinder, `*Lit` glow the parts; `pistonY`, `leverAngle`, `pedalAt`), `Boot` (a rider's boot for the pedal) and
    `BikeTop` (tank, seat, frame tubes and handlebar over the engine). Illustrations, not to scale.
+8m. **Security camera** — `SecurityCam.tsx` (2026-12-09, for v-20261209-21): `SecurityCamera` (a white bullet camera on a wall
+   bracket, lens toward its local +z, tilted down by `SCAM.tilt`; `ghost` x-rays the shell; inside, the lens barrel, the IR-cut
+   filter carriage on an upright rail (cyan IR-cut glass with clear glass above it; `filter` 0..1 slides it down out of the light
+   path, `jolt` snaps it), the sensor chip on its board (`sensorLit`); a ring of `SCAM.ledN` infrared lights round the lens
+   (`leds` or `ledOn(i)`, `push` moves one forward); `f`/`hit` punch it), `camWorld(local)` (camera space to world), `BrickWall`
+   (`warm` sunset tint), `BackYard` (grass, path, fence, a sun that sets with `sun`, `light`), `IRBeam` (the infrared cone over the
+   yard), `Cat3D` (a walking cat: `walk`, `eyes`, `bright`), `PixelGrid` (a sensor's red/green/blue pixel grid: `lit`, `grey`),
+   `SpectrumStrip` (visible light violet to red then dark, `VIS_END`), `ClickRing`. Illustrations, not to scale.
+8n. **Airbag** — `Airbag.tsx` (2026-12-09, for v-20261209-22): `SteeringWheel` (rim, spokes, column; the hub with its cover that
+   splits along a seam into two flaps with `open`, `ghost` to glass, the folded bag `folded`, the round inflator with its igniter
+   `spark` and the gas `gas`, `seamLit`; `f`/`hit`), `AirbagBag` (the filled bag in front of the hub: `fill`, `soft`, `press`, two
+   vent holes on its back with `ventLit` and gas puffs `vent`), `CrashCar` (side-on, nose toward +x: `x`, `crush`, `ghost`, the
+   crash sensor `sensorLit` and the wire to the wheel `wire`), `CrashBarrier`, `TestTrack`, `BAG` (shared layout). Illustrations,
+   not to scale.
 9. **The cast** — `Character3D` "Byte" (poses `idle | point | pointLeft | shrug | surprised | wave |
    think`, faces, seeded blinks, `talk` ranges).
 
