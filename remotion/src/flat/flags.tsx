@@ -404,7 +404,7 @@ const FLAGS: Record<string, Draw> = {
     </g>
   )),
   // DR Congo ("Dem. Rep. Congo" in Natural Earth): sky blue, a yellow-edged red band from bottom-left to top-right, a
-  // yellow star in the top-left (simplified; added for v-20261209-62)
+  // yellow star in the top-left (simplified; added for v-20261209-63)
   "Dem. Rep. Congo": ({ x, y, w, h: hh }) => {
     const d = hh * 0.22;
     return (

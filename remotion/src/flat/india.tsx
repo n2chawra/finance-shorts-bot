@@ -546,7 +546,7 @@ export const IndiaOutline: React.FC<{ sheet?: string; fill?: Record<string, stri
 /** India's official outline (or one state, `state`) lifted off its place and laid at true scale (equal-area, the same
  * way `Lift` lays a country) with its middle at `to` [lon, lat], sliding there from home as `k` goes 0 -> 1; on any
  * map with the map context (`WorldMap`, `IndiaMap`). For size battles that tile India over a continent: India's shape
- * here is always the official one from `data/india.json` (2026-12-09, for v-20261209-62). */
+ * here is always the official one from `data/india.json` (2026-12-09, for v-20261209-63). */
 export const IndiaLift: React.FC<{ to: [number, number]; k?: number; state?: string; fill?: string; o?: number; rot?: number; lines?: boolean }> = ({
   to, k = 1, state, fill = "#f08a3c", o = 1, rot = 0, lines = true,
 }) => {
