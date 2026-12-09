@@ -1,79 +1,21 @@
 {
- "note": "The tech channel's formats, tiers from research/families.json and the labels (18 Nov 2026). examples: the niche hits each rests on.",
+ "note": "The tech channel's formats, tiers from research/families.json and the labels (18 Nov 2026); Shorts category quotas (owner-approved 2026-12-09): mix = target Shorts per 14 (generator/formats.py due), only Shorts made from mixSince count. examples: the niche hits each rests on.",
+ "mixSince": "2026-12-10",
+ "earlyStop": {
+  "first": 3,
+  "minViews48h": 700,
+  "note": "owner 2026-12-09 (as geography 2026-12-08): a format whose first 3 Shorts since mixSince all stay under 700 views at 48 h pauses (generator/formats.py early_stops); the owner resumes it with earlyStopOverride: true on the format"
+ },
+ "mixNote": "owner 2026-12-09: since 5 Dec every How Tech Short was a machine or vehicle. Machines get a reliable ~1.2K views but cap at ~1.7K (Paris Metro 1,743), the channel promises chips, AI and phones, and the long videos on chips and AI find no viewers, so the Shorts get fixed quotas per 14: machine_works 5 (famous named machines first: Ducati, Mazda, Boeing did best), gadget_inside 3 (phones, gadgets, consoles with a part that moves; everyday objects), ai_robots 3 (AI you can watch move: robots, self-driving cars), tech_icons 3 (famous brand hardware; our own: NVIDIA's first chip 1,502 views, brick phone 1,417, Tesla battery can 1,250, Dyson 1,227, DLSS 1,021). invention_story, zoom_inside and ai_skit go to 0 (zoom_inside 0.15x and invention_story 0.20x of the channel's median); they stay for long-video cuts and later tests.",
  "seen": [],
  "formats": [
-  {
-   "id": "invention_story",
-   "format": "short",
-   "markets": [
-    "global"
-   ],
-   "name": "How a thing you use was invented",
-   "tier": "core",
-   "emotion": "the delight of a familiar thing's odd origin",
-   "hook": "The thing on screen, already moving, and the question in the first line: 'Your keyboard isn't in ABC order. Why?'",
-   "beats": "the everyday thing and the question -> the first version, built in 3D in front of you -> the problem it had -> the fix that shaped what you hold today -> the payoff: the surprising reason -> loop to the thing in your hand",
-   "examples": [
-    {
-     "title": "How Mr. Potato Head Was Invented 🤔",
-     "views": 35566426,
-     "url": "https://youtube.com/watch?v=XFY7-td3LA8"
-    },
-    {
-     "title": "How You Accidentally Invented the Mechanical Typewriter⌨️",
-     "views": 6599644,
-     "url": "https://youtube.com/watch?v=ZDhDxu5eNig"
-    },
-    {
-     "title": "Most Important Invention In History, Part 2: The Radio",
-     "views": 3964739,
-     "url": "https://youtube.com/watch?v=qylpF98bjZI"
-    }
-   ],
-   "_why": "tech-history Shorts: modern inventions 142 videos, median 22K, 25% hits (families.json, labels)"
-  },
-  {
-   "id": "zoom_inside",
-   "format": "short",
-   "markets": [
-    "global"
-   ],
-   "name": "Zoom inside: one dive through scales or one part taken apart",
-   "tier": "core",
-   "emotion": "awe at how small and precise it is",
-   "hook": "Frame 0 is the familiar object already moving; by 1.5 s the camera dives into it. First line names it and the scale: 'Inside this chip are 92 billion switches.'",
-   "beats": "the object -> the dive (each scale a beat, a scale badge and a familiar comparison) -> the smallest part doing its job -> the payoff figure felt at body scale -> pull back out to the first frame (loop)",
-   "examples": [
-    {
-     "title": "This $8 Billion Cable Makes Your Internet Work",
-     "views": 3726670,
-     "url": "https://youtube.com/shorts/dsQQPVvpmXI"
-    },
-    {
-     "title": "How GPUs Are Printed With Light",
-     "views": 1002871,
-     "url": "https://youtube.com/watch?v=_gbDFq5h9KI"
-    },
-    {
-     "title": "The Flattest Surface in the World",
-     "views": 764783,
-     "url": "https://youtube.com/watch?v=VUPxowV0fsk"
-    },
-    {
-     "title": "Zooming Into a CPU (It's Incredible)",
-     "views": 504377,
-     "url": "https://youtube.com/watch?v=Bez-2cvYja0"
-    }
-   ],
-   "_why": "the reference channel's top Shorts (outlier up to 3.1); chips Shorts 19% hits, one point under core; cut from the week's long video"
-  },
   {
    "id": "machine_works",
    "format": "short",
    "markets": [
     "global"
    ],
-   "name": "How a machine works (power, vehicles, rockets, drones)",
+   "name": "How a famous machine works (named vehicles, engines, aircraft, trains, rockets, power)",
    "tier": "core",
    "emotion": "finally seeing the inside of something huge",
    "hook": "A cutaway of the machine running at frame 0, the question in the first line: 'How does a dam turn falling water into your lights?'",
@@ -108,7 +50,9 @@
      "note": "21 s, 145x its channel, 11 days old (29 Nov teardown)"
     }
    ],
-   "_why": "machines-vehicles Shorts: 630 videos, 21% hits, but crowded (24 channels in 30 days); kept to tech machines"
+   "_why": "machines-vehicles Shorts: 630 videos, 21% hits, but crowded (24 channels in 30 days); kept to tech machines",
+   "mix": 5,
+   "rules": "A famous, named machine or vehicle first: a brand or model people know (Ducati's Desmo, Mazda's rotary, Boeing's 737 MAX, the Paris Metro did best for us); a generic or obscure machine (a canal lock, a truck gearbox) comes last. Name the machine in the first line and keep its moving part on screen; one mechanism per Short."
   },
   {
    "id": "gadget_inside",
@@ -116,11 +60,11 @@
    "markets": [
     "global"
    ],
-   "name": "How an everyday thing works (something nearly everyone has used)",
+   "name": "How a gadget in your hand works (phones, consoles, earbuds, everyday objects) by the part that moves",
    "tier": "core",
    "emotion": "the thing I use every day is cleverer than I thought",
-   "hook": "The thing doing its job at frame 0, showing what looks wrong about it, the question in the first line",
-   "beats": "the thing in use -> cutaway -> the one part that moves -> payoff -> loop",
+   "hook": "The gadget doing its job at frame 0, the moving part already visible or about to be revealed, the question in the first line: 'Why doesn't your phone's video shake when your hand does?'",
+   "beats": "the gadget in use -> cutaway into it -> the one part that moves, close -> what it does for you, felt -> payoff -> loop",
    "examples": [
     {
      "title": "How Electrical Outlets Work 🤔",
@@ -133,7 +77,166 @@
      "url": "https://youtube.com/watch?v=yG94_SxKiUw"
     }
    ],
-   "_why": "owner, 2026-12-05: core for everyday objects (elevator, car key, toilet flush, outlet, zipper, lock, fridge), the mass-reach bet: the niche's biggest Shorts are outlets 77M and starter motors 280M. Was low (gadget-inside Shorts 0.72x, median 1.7K in the 18 Nov scan)."
+   "_why": "owner, 2026-12-05: core for everyday objects (elevator, car key, toilet flush, outlet, zipper, lock, fridge), the mass-reach bet: the niche's biggest Shorts are outlets 77M and starter motors 280M. Was low (gadget-inside Shorts 0.72x, median 1.7K in the 18 Nov scan). Refocused 2026-12-09 (owner): phones, gadgets and consoles with a part that moves first, everyday objects second, so the channel's phone promise is kept.",
+   "mix": 3,
+   "rules": "Phones, gadgets and consoles with a part that visibly moves: camera OIS, the haptic motor, a foldable's hinge, AirPods, controller triggers, PS5 cooling, Joy-Con rails; or an everyday object nearly everyone has used (elevator, car key, zipper, lock, outlet). The moving part is the picture and the payoff; never a software-only or invisible-signal story."
+  },
+  {
+   "id": "ai_robots",
+   "format": "short",
+   "markets": [
+    "global"
+   ],
+   "name": "How AI you can watch works: robots, self-driving cars, AI machines",
+   "tier": "core",
+   "emotion": "watching a machine think with its body",
+   "hook": "The machine already moving at frame 0 (a robot hand closing, a lidar spinning, a vacuum sweeping its map), the question in the first line: 'How does this robot know where your sofa is?'",
+   "beats": "the machine moving -> what it senses, drawn in the room (lidar points, the camera's view, the map filling in) -> the decision shown as motion (the path it picks, the grip it adjusts) -> the part that does it (the motor, the joint, the wheel) -> payoff -> loop to the first motion",
+   "examples": [
+    {
+     "title": "How Self Driving Car Works? (3D) by Professor of AI",
+     "views": 8395984,
+     "url": "https://youtube.com/watch?v=n8MwM1H5q5o",
+     "channel": "Professor Of AI",
+     "channelSubs": 400000,
+     "note": "79 s; niche scan 2026-11-18"
+    },
+    {
+     "title": "BMW Fired These Robots",
+     "views": 7503434,
+     "url": "https://youtube.com/watch?v=UYKVv-vEQhY",
+     "channel": "ProjectTomorrow",
+     "channelSubs": 259000,
+     "note": "31 s, 148x its channel; niche scan 2026-11-20"
+    },
+    {
+     "title": "3 Years of Wok Skills in One Robot",
+     "views": 146487,
+     "url": "https://youtube.com/watch?v=tDk2dpOx1Jw",
+     "channel": "Signal 404",
+     "channelSubs": 20700,
+     "note": "5 s; niche scan 2026-11-19"
+    }
+   ],
+   "_why": "owner 2026-12-09: the channel promises AI, but AI told as signals (DLSS, Face ID dots) found no viewers; AI shown through a machine that moves is the bridge from our machine audience. Robot and self-driving Shorts reach millions in the niche scans (the self-driving skit 8.4M, BMW's robots 7.5M).",
+   "mix": 3,
+   "rules": "The AI is shown through something physically moving: humanoid robot hands (Optimus, Atlas), Waymo's spinning lidar, a robot vacuum mapping a room, warehouse robots, data-centre robot arms. Name the real machine and its maker. Never an invisible-signal-only payoff: the machine moves on screen in the payoff beat. No speculation about AI taking over; what it does, sourced."
+  },
+  {
+   "id": "tech_icons",
+   "format": "short",
+   "markets": [
+    "global"
+   ],
+   "name": "Famous tech hardware: the chip, rocket or brand machine everyone has heard of",
+   "tier": "core",
+   "emotion": "finally seeing how the famous thing actually works",
+   "hook": "The famous name and its hardware at frame 0, a part already moving (the booster falling to the tower's arms, the wafer stage sliding), the question in the first line: 'How does SpaceX catch a rocket out of the sky?'",
+   "beats": "the brand's machine at work -> the one part that makes it famous, close -> how that part moves, step by step -> the figure that makes it hard, felt -> payoff -> loop",
+   "examples": [
+    {
+     "title": "How Tesla Roadster Fly? (3D) by Professor of SI",
+     "views": 13521453,
+     "url": "https://youtube.com/watch?v=aTdJDcyMYnw",
+     "channel": "Professor Of AI",
+     "channelSubs": 400000,
+     "note": "54 s, 10x its channel; niche scan 2026-11-18"
+    },
+    {
+     "title": "The iPhone That Bent in Your Pocket",
+     "views": 11785586,
+     "url": "https://youtube.com/watch?v=sglSftkhmGA",
+     "channel": "Signal 404",
+     "channelSubs": 20700,
+     "note": "10 s, 240x its channel; niche scan 2026-11-19"
+    },
+    {
+     "title": "SpaceX Made History (3D) by Professor of How",
+     "views": 4796888,
+     "url": "https://youtube.com/watch?v=KKy4pg2A1y0",
+     "channel": "Professor Of How",
+     "channelSubs": 16200000,
+     "note": "90 s; under its channel's subscribers, shows the subject's reach, not a breakout; niche scan 2026-11-20"
+    },
+    {
+     "title": "NVIDIA's First Chip",
+     "views": 1784885,
+     "url": "https://youtube.com/shorts/f13XH7gvEK8",
+     "channel": "True Campside Stories",
+     "channelSubs": 29800,
+     "note": "60x its channel (research/topics.json, 2026-11-25)"
+    }
+   ],
+   "_why": "owner 2026-12-09: the brand names did best of our non-machine Shorts (NVIDIA's first chip 1,502 views, brick phone 1,417, Tesla battery can 1,250, Dyson 1,227, DLSS 1,021) and keep the chips/AI/phones promise; brand-hardware Shorts break out in the niche scans (Tesla Roadster 13.5M, the bent iPhone 11.8M, NVIDIA's first chip 1.78M on 29.8K subscribers).",
+   "mix": 3,
+   "rules": "A brand everyone has heard of (NVIDIA, SpaceX's booster catch or Starship, ASML, Apple, Tesla, Sony) and a part of its hardware that moves on screen: the brand + the moving part, never a pure-signal or business-only story (no stock price, no lawsuit). Name the brand and the product in the first line."
+  },
+  {
+   "id": "invention_story",
+   "format": "short",
+   "markets": [
+    "global"
+   ],
+   "name": "How a thing you use was invented",
+   "tier": "core",
+   "emotion": "the delight of a familiar thing's odd origin",
+   "hook": "The thing on screen, already moving, and the question in the first line: 'Your keyboard isn't in ABC order. Why?'",
+   "beats": "the everyday thing and the question -> the first version, built in 3D in front of you -> the problem it had -> the fix that shaped what you hold today -> the payoff: the surprising reason -> loop to the thing in your hand",
+   "examples": [
+    {
+     "title": "How Mr. Potato Head Was Invented 🤔",
+     "views": 35566426,
+     "url": "https://youtube.com/watch?v=XFY7-td3LA8"
+    },
+    {
+     "title": "How You Accidentally Invented the Mechanical Typewriter⌨️",
+     "views": 6599644,
+     "url": "https://youtube.com/watch?v=ZDhDxu5eNig"
+    },
+    {
+     "title": "Most Important Invention In History, Part 2: The Radio",
+     "views": 3964739,
+     "url": "https://youtube.com/watch?v=qylpF98bjZI"
+    }
+   ],
+   "_why": "tech-history Shorts: modern inventions 142 videos, median 22K, 25% hits (families.json, labels)",
+   "mix": 0
+  },
+  {
+   "id": "zoom_inside",
+   "format": "short",
+   "markets": [
+    "global"
+   ],
+   "name": "Zoom inside: one dive through scales or one part taken apart",
+   "tier": "core",
+   "emotion": "awe at how small and precise it is",
+   "hook": "Frame 0 is the familiar object already moving; by 1.5 s the camera dives into it. First line names it and the scale: 'Inside this chip are 92 billion switches.'",
+   "beats": "the object -> the dive (each scale a beat, a scale badge and a familiar comparison) -> the smallest part doing its job -> the payoff figure felt at body scale -> pull back out to the first frame (loop)",
+   "examples": [
+    {
+     "title": "This $8 Billion Cable Makes Your Internet Work",
+     "views": 3726670,
+     "url": "https://youtube.com/shorts/dsQQPVvpmXI"
+    },
+    {
+     "title": "How GPUs Are Printed With Light",
+     "views": 1002871,
+     "url": "https://youtube.com/watch?v=_gbDFq5h9KI"
+    },
+    {
+     "title": "The Flattest Surface in the World",
+     "views": 764783,
+     "url": "https://youtube.com/watch?v=VUPxowV0fsk"
+    },
+    {
+     "title": "Zooming Into a CPU (It's Incredible)",
+     "views": 504377,
+     "url": "https://youtube.com/watch?v=Bez-2cvYja0"
+    }
+   ],
+   "_why": "the reference channel's top Shorts (outlier up to 3.1); chips Shorts 19% hits, one point under core; cut from the week's long video",
+   "mix": 0
   },
   {
    "id": "ai_skit",
@@ -158,7 +261,8 @@
      "url": "https://youtube.com/watch?v=n8MwM1H5q5o"
     }
    ],
-   "_why": "median 1.14M but all 81 skits from one channel: a weekly-loop test (backlog), not a core format"
+   "_why": "median 1.14M but all 81 skits from one channel: a weekly-loop test (backlog), not a core format",
+   "mix": 0
   },
   {
    "id": "inside_when_you",
