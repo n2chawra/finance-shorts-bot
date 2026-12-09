@@ -14,6 +14,7 @@ import { FeedbackThread } from "@/components/feedback-thread";
 import { useToast } from "@/components/toast";
 import { fmtRelative, titleCase } from "@/lib/format";
 import { useAddFeedback, useFeedback, usePatchFeedback } from "@/lib/queries";
+import { isTaste } from "@/lib/recent";
 import { FEEDBACK_AREAS, type Feedback, type Video } from "@/lib/schemas";
 
 /** The editor's rank and score, with its reason on hover. */
@@ -79,7 +80,7 @@ function Note({ f, showVideo }: { f: Feedback; showVideo?: boolean }) {
         {showVideo && f.videoTitle && <a href={`/videos/${f.videoId}`} className="truncate font-semibold text-ink2 underline-offset-2 hover:underline">{f.videoTitle}</a>}
         {showVideo && !f.videoId && <span>Channel</span>}
         <span>· {fmtRelative(f.createdAt)}</span>
-        {f.status === "addressed" ? <Badge tone="good" icon={CheckCircle2}>Answered</Badge> : f.response ? <Badge tone="info">In progress</Badge> : <Badge tone="brand">Open</Badge>}
+        {isTaste(f) ? <Badge>Noted</Badge> : f.status === "addressed" ? <Badge tone="good" icon={CheckCircle2}>Answered</Badge> : f.response ? <Badge tone="info">In progress</Badge> : <Badge tone="brand">Open</Badge>}
       </div>
       <p className="mt-2 text-[14.5px] font-semibold leading-snug">“{f.text}”</p>
       {f.response && <div className="mt-2.5 rounded-xl bg-surface-2 p-3"><FeedbackThread response={f.response} at={f.addressedAt} /></div>}

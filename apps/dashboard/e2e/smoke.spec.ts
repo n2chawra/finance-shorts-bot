@@ -599,6 +599,31 @@ test("feedback form names the kind it will save", async ({ page }) => {
   await expect(kind).toHaveText("General");
 });
 
+test("feedback: picks and stales never pile up as open notes, an old open note still shows", async ({ page }) => {
+  await signIn(page);
+  // nobody answers a pick or a stale (the owner's taste, not a task), so they stayed "Open" for good
+  const DAY = 86_400_000;
+  const at = (days: number) => new Date(Date.now() - days * DAY).toISOString();
+  const note = (id: string, kind: string, text: string, days: number) =>
+    ({ id, videoId: null, videoTitle: null, kind, area: null, text, status: "open", response: null, addressedAt: null, createdAt: at(days) });
+  await page.route("**/api/feedback", (route) => route.request().method() !== "GET" ? route.fallback() : route.fulfill({ json: [
+    note("t1", "general", "An old note nobody answered yet", 9),
+    note("t2", "choice", "Old pick: strong map", 5),
+    note("t3", "stale", "Old stale: off topic", 6),
+    note("t4", "choice", "Fresh pick: great hook", 0.5),
+  ] }));
+  await page.goto("/feedback");
+  await expect(page.getByRole("heading", { level: 1 }).first()).toHaveText(/Feedback/, { timeout: 30_000 });
+  const open = page.getByRole("tab", { name: /Open/ });
+  await expect(open).toContainText("1");
+  await expect(page.getByText("An old note nobody answered yet")).toBeVisible();
+  await expect(page.getByText("Fresh pick: great hook")).toHaveCount(0);
+  await page.getByRole("tab", { name: /All/ }).click();
+  await expect(page.getByText("Fresh pick: great hook")).toBeVisible();
+  await expect(page.getByText("Old pick: strong map")).toHaveCount(0);
+  await expect(page.getByText("Old stale: off topic")).toHaveCount(0);
+});
+
 test("analytics switches tab when the link's hash changes on the page", async ({ page }) => {
   await signIn(page);
   await page.goto("/analytics#content");

@@ -1186,6 +1186,40 @@
       "page": "portfolio",
       "found": "2026-12-07",
       "status": "open"
+    },
+    {
+      "id": "feedback-taste-stuck-open",
+      "kind": "bug",
+      "title": "Feedback: picks and stales sat in the Open tab forever",
+      "detail": "No agent answers a pick or a stale (the owner's taste, agents/policy.md), so their status stays open: they counted as Open notes for good, with an 'Open' badge and no Mark done button, and the video page's notes called them Open too. Now they show for two days as 'Noted' (All tab), never as open.",
+      "page": "feedback",
+      "found": "2026-12-09",
+      "status": "done",
+      "done": "2026-12-09",
+      "lastTouched": {
+        "apps/dashboard/src/app/feedback/page.tsx": "2026-12-09",
+        "apps/dashboard/src/lib/recent.ts": "2026-12-09",
+        "apps/dashboard/src/components/feedback.tsx": "2026-12-09",
+        "apps/dashboard/e2e/smoke.spec.ts": "2026-12-09"
+      }
+    },
+    {
+      "id": "overview-stats-freshness",
+      "kind": "idea",
+      "title": "Overview/Analytics: say how old the YouTube numbers are, amber when stale",
+      "detail": "When YouTube sign-in breaks, stats stop but the cards keep showing the last numbers as if current. Palantir's and Qualtrics' freshness widgets show 'last updated' (relative within a day, a date after) and when the next update is due; a small 'Stats from 9 h ago' chip that turns amber past two missed stats runs (stats.yml every 3 h) would tell the owner the numbers are frozen without opening Notifications.",
+      "page": "overview",
+      "found": "2026-12-09",
+      "status": "open"
+    },
+    {
+      "id": "analytics-empty-says-why",
+      "kind": "idea",
+      "title": "Analytics: an empty chart says why (stats not synced vs nothing in range)",
+      "detail": "NN/g on empty states: an inaccurate status message is worse than none. Today an empty Analytics card reads the same whether stats.yml hasn't synced (e.g. sign-in broken) or the range really has no videos. Naming the cause, with a link to the sign-in notification when that's it, turns a blank card into the fix.",
+      "page": "analytics",
+      "found": "2026-12-09",
+      "status": "open"
     }
   ]
 }
