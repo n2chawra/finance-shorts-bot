@@ -1,0 +1,713 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 30365,
+ "story": "size_battle",
+ "shape": "the-stack-up",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "sky",
+  "genre": "tanpura",
+  "key": "A",
+  "bpm": 108,
+  "look": {
+   "stage": "desert",
+   "header": "chalk",
+   "holder": "box",
+   "entrance": "pop"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "challenge",
+ "cta": "Egypt ya Kenya: Africa mein kahan jaoge? Comment",
+ "feed_id": "2026-12-08-india-vs-africa-giants",
+ "facts": [
+  {
+   "label": "India's surface area, km2",
+   "value": 3287263,
+   "unit": "km2",
+   "as_of": "2024-12-31",
+   "source": "World Bank",
+   "url": "https://api.worldbank.org/v2/country/IND/indicator/AG.SRF.TOTL.K2?format=json&date=2024",
+   "fixed": true
+  },
+  {
+   "label": "Algeria's area, km2 (Africa's largest country)",
+   "value": 2381741,
+   "unit": "km2",
+   "as_of": "2026-12-08",
+   "source": "Britannica",
+   "url": "https://www.britannica.com/topic/list-of-African-countries-by-area",
+   "fixed": true
+  },
+  {
+   "label": "DR Congo's area, km2 (Africa's second largest)",
+   "value": 2344858,
+   "unit": "km2",
+   "as_of": "2026-12-08",
+   "source": "Britannica",
+   "url": "https://www.britannica.com/topic/list-of-African-countries-by-area",
+   "fixed": true
+  },
+  {
+   "label": "Africa's area, km2",
+   "value": 30365000,
+   "unit": "km2",
+   "as_of": "2026-12-08",
+   "source": "Britannica",
+   "url": "https://www.britannica.com/place/Africa",
+   "fixed": true
+  },
+  {
+   "label": "Africa's population, 2024 (thousands x 1000)",
+   "value": 1515141000,
+   "unit": "count",
+   "as_of": "2024-07-01",
+   "source": "UN Statistics Division",
+   "url": "https://unstats.un.org/unsd/demographic-social/products/vitstats/seratab1.pdf",
+   "fixed": true
+  },
+  {
+   "label": "India's population, 2024",
+   "value": 1450935791,
+   "unit": "count",
+   "as_of": "2024-12-31",
+   "source": "World Bank",
+   "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=IN",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "dz",
+   "kind": "rate",
+   "part": 2381741,
+   "whole": 3287263,
+   "facts": {
+    "part": 2,
+    "whole": 1
+   }
+  },
+  {
+   "name": "dzc",
+   "kind": "compare",
+   "a": "dz.whole",
+   "b": "dz.part"
+  },
+  {
+   "name": "af",
+   "kind": "rate",
+   "part": 3287263,
+   "whole": 30365000,
+   "facts": {
+    "part": 1,
+    "whole": 4
+   }
+  },
+  {
+   "name": "afc",
+   "kind": "compare",
+   "a": "af.whole",
+   "b": "af.part"
+  },
+  {
+   "name": "pp",
+   "kind": "rate",
+   "part": 1450935791,
+   "whole": 1515141000,
+   "facts": {
+    "part": 6,
+    "whole": 5
+   }
+  }
+ ],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "count",
+  "sec": 1.5,
+  "words": "Africa mein kitne *India*?",
+  "figure": "{afc_ratio}",
+  "tag": "Africa",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame of Africa tiled with India's official outlines at true size and the count on a board"
+ },
+ "narrator": "hm_omega",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "अफ्रीका में कितने भारत समा जाएँगे?",
+   "events": {
+    "africa": {
+     "word": "अफ्रीका"
+    },
+    "kitne": {
+     "word": "कितने"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "sama": {
+     "word": "समा"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "the world map with all of Africa lit warm and India's official outline lifted off its place, floating over the Indian Ocean beside Africa, a question badge on Africa",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "sama",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "africa",
+      "what": "Africa traces bright round its coast"
+     },
+     {
+      "at": "kitne",
+      "what": "a question badge pops on Africa"
+     },
+     {
+      "at": "bharat",
+      "what": "India's outline lifts off its home and rises"
+     },
+     {
+      "at": "sama",
+      "what": "India glides toward Africa's coast"
+     }
+    ],
+    "things": [
+     "africa",
+     "india outline",
+     "question badge"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "sama"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "algeria",
+   "role": "promise",
+   "transition": "match",
+   "say": "अफ्रीका का सबसे बड़ा देश, अल्जीरिया, उठाकर भारत पर रखिए। भारत फिर भी {dzc_ratio} बड़ा निकलता है।",
+   "events": {
+    "bada": {
+     "word": "बड़ा"
+    },
+    "algeria": {
+     "word": "अल्जीरिया,"
+    },
+    "rakhiye": {
+     "word": "रखिए।"
+    },
+    "phir": {
+     "word": "फिर"
+    },
+    "bada2": {
+     "word": "बड़ा",
+     "nth": 2
+    }
+   },
+   "params": {
+    "component": "Algeria",
+    "place": "India's official map at home: Algeria's own shape with its flag lifted off Africa and laid at true size over India's middle, India's edges showing all round it, a ratio sign",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "rakhiye",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bada",
+      "what": "Algeria lights up in North Africa"
+     },
+     {
+      "at": "algeria",
+      "what": "Algeria fills with its flag and lifts"
+     },
+     {
+      "at": "rakhiye",
+      "what": "Algeria slides onto India and lands with a bump"
+     },
+     {
+      "at": "phir",
+      "what": "India's edges flash round it"
+     },
+     {
+      "at": "bada2",
+      "what": "the ratio sign stamps over India"
+     }
+    ],
+    "things": [
+     "algeria with flag",
+     "india",
+     "ratio sign"
+    ],
+    "fig": {
+     "ratio": "{dzc_ratio}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "rakhiye"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "congo",
+   "role": "build",
+   "transition": "match",
+   "say": "दूसरे नंबर का कांगो भी, भारत से छोटा।",
+   "events": {
+    "dusre": {
+     "word": "दूसरे"
+    },
+    "congo": {
+     "word": "कांगो"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "chhota": {
+     "word": "छोटा।"
+    }
+   },
+   "params": {
+    "component": "Congo",
+    "place": "the same India map: Algeria slides away and DR Congo's shape with its flag lands on India instead, India's edges again showing round it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "chhota",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "dusre",
+      "what": "Algeria slides off India"
+     },
+     {
+      "at": "congo",
+      "what": "DR Congo with its flag slides onto India"
+     },
+     {
+      "at": "bharat",
+      "what": "India traces round its edge"
+     },
+     {
+      "at": "chhota",
+      "what": "a smaller tag pops on Congo"
+     }
+    ],
+    "things": [
+     "congo with flag",
+     "india",
+     "smaller tag"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "tile",
+   "role": "build",
+   "transition": "match",
+   "say": "तो पूरे अफ्रीका में? एक के बाद एक, भारत पर भारत रखते जाइए।",
+   "events": {
+    "poore": {
+     "word": "पूरे"
+    },
+    "africa": {
+     "word": "अफ्रीका"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "rakhte": {
+     "word": "रखते"
+    },
+    "jaiye": {
+     "word": "जाइए।"
+    }
+   },
+   "params": {
+    "component": "Tile",
+    "place": "back on the world map over Africa: copies of India's official outline drop onto the continent one after another at true size, a running count on a board",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "rakhte",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "poore",
+      "what": "the camera flies back out to Africa"
+     },
+     {
+      "at": "africa",
+      "what": "Africa lights warm"
+     },
+     {
+      "at": "bharat",
+      "what": "the first India drops onto North Africa"
+     },
+     {
+      "at": "rakhte",
+      "what": "a second and third India drop beside it"
+     },
+     {
+      "at": "jaiye",
+      "what": "more Indias keep dropping south"
+     }
+    ],
+    "things": [
+     "india tiles",
+     "africa",
+     "count board"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "poore"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "count",
+   "role": "build",
+   "transition": "match",
+   "say": "पूरे {afc_ratio} भारत लगते हैं, तब जाकर पूरा अफ्रीका भरता है।",
+   "events": {
+    "poore": {
+     "word": "पूरे"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "tab": {
+     "word": "तब"
+    },
+    "africa": {
+     "word": "अफ्रीका"
+    },
+    "bharta": {
+     "word": "भरता"
+    }
+   },
+   "params": {
+    "component": "Count",
+    "place": "Africa filled with India tiles to the south tip, the last part-India squeezed in at the bottom, a big count board on the continent",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "africa",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "poore",
+      "what": "the count board stamps on Africa"
+     },
+     {
+      "at": "bharat",
+      "what": "the last tiles drop in the south"
+     },
+     {
+      "at": "tab",
+      "what": "a part-India squeezes in at the tip"
+     },
+     {
+      "at": "africa",
+      "what": "the camera pulls back over the full continent"
+     },
+     {
+      "at": "bharta",
+      "what": "every tile flashes once"
+     }
+    ],
+    "things": [
+     "count board",
+     "india tiles",
+     "africa"
+    ],
+    "fig": {
+     "ratio": "{afc_ratio}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "poore"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "log",
+   "role": "turn",
+   "transition": "match",
+   "say": "पर अब ज़मीन छोड़िए, लोग गिनिए। इसमें कौन आगे?",
+   "events": {
+    "zameen": {
+     "word": "ज़मीन"
+    },
+    "chhodiye": {
+     "word": "छोड़िए,"
+    },
+    "log": {
+     "word": "लोग"
+    },
+    "giniye": {
+     "word": "गिनिए।"
+    },
+    "aage": {
+     "word": "आगे?"
+    }
+   },
+   "params": {
+    "component": "Log",
+    "place": "India and Africa side by side on the world map, the India tiles gone, two people counters standing on them, dots of people starting to pour into both",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "aage",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "zameen",
+      "what": "the India tiles fade off Africa"
+     },
+     {
+      "at": "chhodiye",
+      "what": "India glides back home"
+     },
+     {
+      "at": "log",
+      "what": "people dots start pouring into Africa"
+     },
+     {
+      "at": "giniye",
+      "what": "people dots pour into India, packing tight"
+     },
+     {
+      "at": "aage",
+      "what": "a question badge pops between the two"
+     }
+    ],
+    "things": [
+     "people dots",
+     "india",
+     "africa",
+     "question badge"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "transition": "match",
+   "say": "अफ्रीका के {pp_pct} जितने लोग, अकेले भारत में, उसकी नौवें हिस्से जितनी ज़मीन पर।",
+   "events": {
+    "africa": {
+     "word": "अफ्रीका"
+    },
+    "log": {
+     "word": "लोग,"
+    },
+    "akele": {
+     "word": "अकेले"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "zameen": {
+     "word": "ज़मीन"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": "India's official map packed bright with people dots beside a dim Africa, a big share sign on India",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "akele",
+      "size": "close"
+     },
+     {
+      "at": "zameen",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "africa",
+      "what": "Africa's dots dim"
+     },
+     {
+      "at": "log",
+      "what": "the share sign stamps on India"
+     },
+     {
+      "at": "akele",
+      "what": "the camera pushes in on India glowing with dots"
+     },
+     {
+      "at": "bharat",
+      "what": "India traces bright"
+     },
+     {
+      "at": "zameen",
+      "what": "Africa's outline pulses big beside small India"
+     }
+    ],
+    "things": [
+     "share sign",
+     "people dots",
+     "india",
+     "africa"
+    ],
+    "fig": {
+     "pct": "{pp_pct}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "akele"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "match",
+   "say": "अफ्रीका में कहाँ जाएँगे, मिस्र या केन्या? कमेंट कीजिए।",
+   "events": {
+    "africa": {
+     "word": "अफ्रीका"
+    },
+    "kahan": {
+     "word": "कहाँ"
+    },
+    "misr": {
+     "word": "मिस्र"
+    },
+    "kenya": {
+     "word": "केन्या?"
+    },
+    "comment": {
+     "word": "कमेंट"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "Africa on the world map again with Egypt and Kenya lifted with their flags, a pick card on each, then India floating beside Africa as in the first frame",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "comment",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "africa",
+      "what": "the camera drifts over Africa"
+     },
+     {
+      "at": "kahan",
+      "what": "Africa's coast traces"
+     },
+     {
+      "at": "misr",
+      "what": "Egypt fills with its flag and lifts"
+     },
+     {
+      "at": "kenya",
+      "what": "Kenya fills with its flag and lifts"
+     },
+     {
+      "at": "comment",
+      "what": "the flags fade and India floats beside Africa as in the first frame"
+     }
+    ],
+    "things": [
+     "egypt flag",
+     "kenya flag",
+     "india outline",
+     "africa"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ]
+}

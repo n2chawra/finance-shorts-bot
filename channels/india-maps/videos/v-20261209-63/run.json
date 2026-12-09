@@ -1,0 +1,147 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-09T02:05:48.275461+00:00",
+    "finishedAt": "2026-12-09T02:05:48.275461+00:00",
+    "notes": [
+      "music genre 'tanpura' was used by the previous video",
+      "hook style 'challenge' was used by the previous video",
+      "note: topic fit: facets.stakes 'global' is not one of world, powers, local"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-09T02:06:18.028705+00:00",
+    "finishedAt": "2026-12-09T02:06:18.028705+00:00",
+    "notes": [
+      "beat 'algeria'.events.rakhiye: no word 'रखिए:' in this beat's spoken line"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-09T02:06:22.378505+00:00",
+    "finishedAt": "2026-12-09T02:06:22.378505+00:00",
+    "notes": [
+      "the source line 'Data: World Bank · Britannica, list of African countries by area · Britannica, Africa · UN Statistics Division, Population by region 2023-2024 · Dec 2026' is too wide for the frame (3655 of 930 px at 44 px): shorten each facts[].source to the publisher (e.g. 'World Bank'), one name per publisher"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-09T02:06:25.760665+00:00",
+    "finishedAt": "2026-12-09T02:06:25.760665+00:00",
+    "notes": [
+      "25 figures computed from inputs; 25 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-09T02:13:18.997740+00:00",
+    "finishedAt": "2026-12-09T02:13:18.997740+00:00",
+    "notes": [
+      "25 figures computed from inputs; 25 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-09T02:15:22.125416+00:00",
+    "finishedAt": "2026-12-09T02:15:22.125416+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-09T02:15:52.285091+00:00",
+    "finishedAt": "2026-12-09T02:15:52.285091+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-09T02:15:53.596910+00:00",
+    "finishedAt": "2026-12-09T02:15:53.596910+00:00",
+    "notes": [
+      "25 figures computed from inputs; 25 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-09T02:18:15.395184+00:00",
+    "finishedAt": "2026-12-09T02:18:15.395184+00:00",
+    "notes": [
+      "All 6 facts confirmed: India area 3,287,263 km2 and pop 1,450,935,791 (2024) on the World Bank API pages; Africa 1,515,141 thousand (2024) on the UN seratab1.pdf table; Britannica (403) by search: Africa 30,365,000 km2 in its main article, Algeria 2,381,741 km2 #1; DR Congo 2,344,858 km2 #2 matches CIA Factbook archive (Britannica rounds to 2,345,000; figure is not shown or spoken). Verify list checked, same-year 2024 people comparison, official outline, no conflict content, title is a question, disclaimer ends description. Note: 'नौवें हिस्से' is a rounded 1/9.2, fine."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-09T02:17:29.894006+00:00",
+    "finishedAt": "2026-12-09T02:20:25.161139+00:00",
+    "notes": [
+      "fingerprint: 7008692af32bb42b.2d8bda421e581079",
+      "4 of 8 stills are mostly empty background (at 0 s, 10 s, 25 s, 33 s): fill the frame (a set, the cast big, money as a thing)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-09T02:24:01.250181+00:00",
+    "finishedAt": "2026-12-09T02:26:58.884085+00:00",
+    "notes": [
+      "fingerprint: 7008692af32bb42b.9234868056e055b5",
+      "4 of 8 stills are mostly empty background (at 0 s, 10 s, 25 s, 33 s): fill the frame (a set, the cast big, money as a thing)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-09T02:28:51.651033+00:00",
+    "finishedAt": "2026-12-09T02:32:06.986509+00:00",
+    "notes": [
+      "fingerprint: 7008692af32bb42b.9e31ddec01377eb0",
+      "33 s, sky/tanpura (preview only)"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-09T02:32:49.603960+00:00",
+    "finishedAt": "2026-12-09T02:32:49.603960+00:00",
+    "notes": [
+      "Africa and India on the world map with a ? at frame 0; Algeria and DR Congo flags laid on India's official map with 1.4x board; India tiles fill Africa to a 9.2x board; people dots packed on India vs dim Africa with 96% board; loops back to the opening frame. Places, flags and figures on things; nothing big.",
+      "[minor] 29-32s loop: only Egypt gets its flag and pick card; Kenya (named in the line) gets no card and sits grey like non-African land from 30s; give both choices a card",
+      "[minor] 24-29s payoff: 'नौवें हिस्से' (a ninth) is spoken as a typed word, not a placeholder; prefer one from the af ratio",
+      "[minor] audio mean -16.2 dB, about 2 dB above the -18 target",
+      "[minor] 5.0s algeria beat opens on India alone under a dark vignette before Algeria lands; could lay Algeria sooner",
+      "fingerprint: 7008692af32bb42b.9e31ddec01377eb0"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-09T02:33:02.777308+00:00",
+    "finishedAt": "2026-12-09T02:37:32.567849+00:00",
+    "notes": [
+      "33 s, sky/tanpura, peak -1.0 dB, mean -16.2 dB"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-09T02:37:37.776348+00:00",
+    "finishedAt": "2026-12-09T02:37:37.776348+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
