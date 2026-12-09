@@ -3,41 +3,7 @@
 Each lesson is a mistake that cost viewers, written by the reviewer (agents/reviewer.md) from where viewers
 left. The writer follows them and QA enforces them. A new channel starts with channel #1's general ones.
 
-## 1. A "why" hook starts at the moment of its answer, not with the history before it (new, 5 Dec 2026)
-Seen in:
-- v-20261202-61 (Gujarat and Maharashtra's shared birthday; stayed 51.4%) lost 33.3% at 5.4 s, the steepest drop
-  on the channel's second beats, on "1950 में ये दोनों एक ही स्टेट थे, बॉम्बे स्टेट, राजधानी मुंबई।": the hook asked
-  why they share a birthday, and beat 2 went back ten years. At 5.0 s the still still shows the two states apart
-  (yellow and blue) under the caption; the answer (1 May 1960, the cut, the "2" card) waits until 25 s.
-- Earlier, v-20261127-62 (Sikkim's king; stayed 45.3%) lost 20.0% at 5.2 s on the backstory "यहाँ के राजा को चोग्याल
-  कहते थे…" and 15.5% at 9.8 s on "फिर 1975 में…", before the vote that answers it.
-- Against them, v-20261130-61 (Punjab split in one day) went straight to the 1966 cut in beat 2 and lost 18.4% at
-  5.0 s; v-20261203-61 (two classical dances; stayed 63.6%, the channel's best) gave a fact on its stage in beat 2.
-Fix: in a "why/how did X happen" Short, beat 2 says the event itself with its date (the day it was cut, voted,
-renamed) and the picture draws it on that word; the history before it comes after, in one line, as the reason.
-Director: the change the line names (merge, cut, new border) is on screen by its word, not a beat later.
-
-## 2. The second beat stays on the thing the hook asked about (2 Dec 2026; raised 5 Dec)
-Seen in:
-- v-20261129-62 (Kerala to Keralam; stayed 60.0%, made after lesson 2) lost 36.1% at 5.2 s, the steepest drop
-  on the channel, on "केरल अकेला नहीं। 1950 में यूनाइटेड प्रोविंसेज़ बना उत्तर प्रदेश।": the hook asked about
-  Kerala's name, and the second beat left Kerala (green on the map at 0 s) for an orange UP with a 1950 card.
-  Kerala's answer (Keralam, 2026) waits until 25 s.
-- v-20261126-62 (Rajasthan vs Germany; stayed 50.5%, held after the hook 4.9% and end hold 5%, both the channel's
-  lowest) loses 20.8% at 6.1 s on Rajasthan's area alone (a pull-back to all of India), then 13.5% at 10.9 s on
-  "पहले वियतनाम…" and 10.0% at 15.6 s on "फ़िनलैंड…": two countries nobody asked about before Germany at 25 s.
-- Against them, v-20261129-61 (Kanyakumari; 54.0%) stayed on Kanyakumari's pin in beat 2 and lost 18.3%, the
-  smallest second-beat drop of the eight Shorts watched this week.
-- Raised 5 Dec with three more, all scripted before the lesson: v-20261202-62 (Greenland on the school map; held
-  after the hook 5.4%, end hold 5.6%) lost 20.8% at 5.9 s when beat 2 left the wall map with both lands for India
-  alone with its 32,87,263 km² board; v-20261201-62 (Arunachal's sunrise; stayed 41.0%, 10.8 points under the
-  51.8% median) lost 11.6% at 9.6 s on "और लद्दाख से कन्याकुमारी, 3,214 km लंबा।", a length nobody asked about in a
-  sunrise question.
-Fix: until the hook's question is answered, every line is about the thing it named (Kerala's new name, Germany
-next to Rajasthan); others ("X अकेला नहीं", other states, other countries) come after that answer, as the
-pile-on. Director: beat 2 keeps the hook's state or country lit and framed; no cut to another state, no pull-back.
-
-## 3. The second beat gives the first answer, not a setup (28 Nov 2026; raised 2 Dec and 5 Dec)
+## 1. The second beat gives the first answer, not a setup (28 Nov 2026; raised 2 Dec, 5 Dec and 9 Dec; repeated three times after it was written)
 Seen in: all three Shorts with drop points lose their steepest share at the second beat (5.3-6.5 s), and each
 second line made the viewer wait instead of telling them something:
 - v-20261125-61 (MP, UP, Bihar; stayed 57.9%) 22.9% at 5.4 s: "नवंबर, सन दो हज़ार। हर एक के अंदर से एक नया स्टेट
@@ -60,11 +26,59 @@ second line made the viewer wait instead of telling them something:
   (Tropic of Cancer, made 30 Nov, after this lesson; stayed 42.7%, 9.1 points under the median), lost 12.9% at
   6.2 s on "भारत के 28 स्टेट्स में से, ये सबसे पहले छूती है गुजरात को।" over a pull-back to an empty pale India with a
   "28" card: a count before the answer. First repeat after the lesson was written.
+- Raised 9 Dec: v-20261204-62 (Goa's High Court, every_state; made 4 Dec, after this lesson; stayed 37.3%, 14.7
+  points under the 52.0% median, the channel's second lowest) lost 16.7% at 4.7 s on "भारत में 25 हाई कोर्ट हैं, पर
+  गोवा का हाई कोर्ट है, बॉम्बे हाई कोर्ट।": the line opens on a national count, and the 5 s still shows a "हाई कोर्ट 25"
+  board beside Goa; the answer (Bombay High Court, Maharashtra lit) comes on the next words, at 7-10 s. With
+  v-20261130-62's "28" and v-20261203-61 below, the third repeat after the lesson was written.
+- Also v-20261203-61 (two classical dances, state_culture; made 3 Dec, after this lesson): with its drop points in,
+  it lost 29.3% at 5.0 s and 12.0% more at 8.7 s on "भरतनाट्यम उन 8 शास्त्रीय नृत्यों में से एक है, जिन्हें संगीत नाटक
+  अकादमी मानती है। बाकी कहाँ?": a national count and a question in beat 2. Its stayed fell from 63.6% to 50.4%.
+- Against it, v-20261205-61 (Chile longer than India, india_and_world; stayed 69.6%, the channel's best) gave beat 2
+  wholly to the hook's Chile ("चिली, उत्तर से दक्षिण, पूरा 4,270 किलोमीटर लंबा है।") with no count.
 Fix: the second line is one short sentence (under 5 s) that gives the first real fact on its word: a state
-with its plate, a date with the cut drawn, a neighbour with its length. Never "पहले देखिए", "...को देखिए",
+with its plate, a date with the cut drawn, a neighbour with its length. Never a national total before it ("भारत में 25 हाई कोर्ट हैं", "28 स्टेट्स में से"), "पहले देखिए", "...को देखिए",
 "पर कैसे?", "चलिए"/"चलते हैं", a count of what's coming, or the hook's question asked again. Director: the second beat stays on
 the hook's object (the plate, the flags, the three states) and adds the new thing to it, never a pull-back to an
 empty India.
+
+## 2. A "why" hook starts at the moment of its answer, not with the history before it (5 Dec 2026; raised 9 Dec)
+Seen in:
+- v-20261202-61 (Gujarat and Maharashtra's shared birthday; stayed 51.4%) lost 33.3% at 5.4 s, the steepest drop
+  on the channel's second beats, on "1950 में ये दोनों एक ही स्टेट थे, बॉम्बे स्टेट, राजधानी मुंबई।": the hook asked
+  why they share a birthday, and beat 2 went back ten years. At 5.0 s the still still shows the two states apart
+  (yellow and blue) under the caption; the answer (1 May 1960, the cut, the "2" card) waits until 25 s.
+- Earlier, v-20261127-62 (Sikkim's king; stayed 45.3%) lost 20.0% at 5.2 s on the backstory "यहाँ के राजा को चोग्याल
+  कहते थे…" and 15.5% at 9.8 s on "फिर 1975 में…", before the vote that answers it.
+- Against them, v-20261130-61 (Punjab split in one day) went straight to the 1966 cut in beat 2 and lost 18.4% at
+  5.0 s. (v-20261203-61, cited here on 5 Dec as the best at 63.6%, has since settled at 50.4%; see lesson 1.)
+- Also v-20261204-61 (Andhra's capital in Telangana, state_formation; scripted 4 Dec, before this lesson; stayed
+  52.5%) lost 10.2% more at 9.7 s on "उससे पहले ये दोनों एक ही स्टेट थे: एक बड़ा आंध्र प्रदेश।", going back before
+  the 2014 cut it had just named; at 10 s the still still shows the two states apart (green and pale blue), the
+  merged orange state comes at 15 s.
+Fix: in a "why/how did X happen" Short, beat 2 says the event itself with its date (the day it was cut, voted,
+renamed) and the picture draws it on that word; the history before it comes after, in one line, as the reason.
+Director: the change the line names (merge, cut, new border) is on screen by its word, not a beat later.
+
+## 3. The second beat stays on the thing the hook asked about (2 Dec 2026; raised 5 Dec)
+Seen in:
+- v-20261129-62 (Kerala to Keralam; stayed 60.0%, made after lesson 2) lost 36.1% at 5.2 s, the steepest drop
+  on the channel, on "केरल अकेला नहीं। 1950 में यूनाइटेड प्रोविंसेज़ बना उत्तर प्रदेश।": the hook asked about
+  Kerala's name, and the second beat left Kerala (green on the map at 0 s) for an orange UP with a 1950 card.
+  Kerala's answer (Keralam, 2026) waits until 25 s.
+- v-20261126-62 (Rajasthan vs Germany; stayed 50.5%, held after the hook 4.9% and end hold 5%, both the channel's
+  lowest) loses 20.8% at 6.1 s on Rajasthan's area alone (a pull-back to all of India), then 13.5% at 10.9 s on
+  "पहले वियतनाम…" and 10.0% at 15.6 s on "फ़िनलैंड…": two countries nobody asked about before Germany at 25 s.
+- Against them, v-20261129-61 (Kanyakumari; 54.0%) stayed on Kanyakumari's pin in beat 2 and lost 18.3%, the
+  smallest second-beat drop of the eight Shorts watched this week.
+- Raised 5 Dec with three more, all scripted before the lesson: v-20261202-62 (Greenland on the school map; held
+  after the hook 5.4%, end hold 5.6%) lost 20.8% at 5.9 s when beat 2 left the wall map with both lands for India
+  alone with its 32,87,263 km² board; v-20261201-62 (Arunachal's sunrise; stayed 41.0%, 10.8 points under the
+  51.8% median) lost 11.6% at 9.6 s on "और लद्दाख से कन्याकुमारी, 3,214 km लंबा।", a length nobody asked about in a
+  sunrise question.
+Fix: until the hook's question is answered, every line is about the thing it named (Kerala's new name, Germany
+next to Rajasthan); others ("X अकेला नहीं", other states, other countries) come after that answer, as the
+pile-on. Director: beat 2 keeps the hook's state or country lit and framed; no cut to another state, no pull-back.
 
 ## 4. The first frame shows the thing the question is about (new, 28 Nov 2026)
 Seen in: v-20261124-61 (Telangana TS to TG) opens on a yellow Telangana with no plate on it, so with the sound
