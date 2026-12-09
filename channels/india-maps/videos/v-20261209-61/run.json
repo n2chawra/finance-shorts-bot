@@ -1,0 +1,188 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-09T01:39:08.514989+00:00",
+    "finishedAt": "2026-12-09T01:39:08.514989+00:00",
+    "notes": [
+      "the description's first two lines must name the subject 'Siliguri Corridor' (\"Elon Musk's record pay deal...\"): YouTube reads it to know who the video is about, even when the title keeps the name back"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-09T01:39:11.421095+00:00",
+    "finishedAt": "2026-12-09T01:39:11.421095+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-09T01:40:51.671808+00:00",
+    "finishedAt": "2026-12-09T01:40:51.671808+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-09T01:40:53.034013+00:00",
+    "finishedAt": "2026-12-09T01:40:53.034013+00:00",
+    "notes": [
+      "beat 'hook'.events.neck: no word 'नेक:' in this beat's spoken line",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-09T01:40:57.987305+00:00",
+    "finishedAt": "2026-12-09T01:40:57.987305+00:00",
+    "notes": [
+      "the source line 'Data: Manohar Parrikar Institute for Defence Studies and Analyses (IDSA), Journal of Defence Studies · Ministry of Home Affairs, North East Division · Dec 2026' is too wide for the frame (3931 of 930 px at 44 px): shorten each facts[].source to the publisher (e.g. 'Manohar Parrikar Institute for Defence Studies and Analyses'), one name per publisher"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-09T01:41:01.190399+00:00",
+    "finishedAt": "2026-12-09T01:41:01.190399+00:00",
+    "notes": [
+      "facts[0].source must be 'Manohar Parrikar Institute for Defence Studies and Analyses (IDSA), Journal of Defence Studies' as in the feed, or its start cut at a word or before '(' (e.g. 'Manohar Parrikar Institute for Defence Studies and Analyses')",
+      "facts[1].source must be 'Ministry of Home Affairs, North East Division' as in the feed, or its start cut at a word or before '(' (e.g. 'Ministry of Home Affairs')"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-09T01:41:05.466635+00:00",
+    "finishedAt": "2026-12-09T01:41:05.466635+00:00",
+    "notes": [
+      "facts[0].source must be 'Manohar Parrikar Institute for Defence Studies and Analyses (IDSA), Journal of Defence Studies' as in the feed, or its start cut at a word or before '(' (e.g. 'Manohar Parrikar Institute for Defence Studies and Analyses')"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-09T01:41:09.322873+00:00",
+    "finishedAt": "2026-12-09T01:41:09.322873+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-09T01:48:24.637844+00:00",
+    "finishedAt": "2026-12-09T01:48:24.637844+00:00",
+    "notes": [
+      "Facts confirmed: 22 km narrowest width on the IDSA source PDF (V.S. Ranade, JDS: 'The famed Siliguri Corridor is 22 kms wide at its narrowest point'), said as 'about'; 8 NER states confirmed by web search on MHA's own North East Division page (mha.gov.in returned 403 to fetch), listing the same 8 states named in beat paar. Topic verify items all hold (neighbours Nepal W, Bangladesh S, Bhutan N; no China/military/conflict claims). Evergreen, not superseded. Neutral tone, India's official map, disclaimer in description, no advice. NOTE (fix before render): beat naap says '{fact1} किलोमीटर' and fact1 renders '22 km', so it is spoken 'बाईस किलोमीटर किलोमीटर' - drop the word किलोमीटर from the line. Minor: beat raasta 'सब' is true for routes through Indian land; transit via Bangladesh exists, and the payoff's 'ज़मीन के रास्ते, बाकी भारत से' frames it correctly."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-09T01:47:41.450281+00:00",
+    "finishedAt": "2026-12-09T01:50:35.894224+00:00",
+    "notes": [
+      "fingerprint: 9097ca7b6c2f43b4.3bab64fd3df540aa",
+      "text 'मिज़ोरम' at 22.6 s is 19.3 px, below the 44 px minimum",
+      "text 'सड़क + रेल' at 17.5 s runs outside the frame"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-09T01:50:51.430217+00:00",
+    "finishedAt": "2026-12-09T01:50:51.430217+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-09T01:52:03.101262+00:00",
+    "finishedAt": "2026-12-09T01:54:17.336993+00:00",
+    "notes": [
+      "fingerprint: 288795c5b95529df.b6eecc99c59ec762",
+      "text 'मिज़ोरम' at 22.1 s is 19.3 px, below the 44 px minimum",
+      "text 'सड़क + रेल' at 17.0 s runs outside the frame"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-09T01:55:49.517536+00:00",
+    "finishedAt": "2026-12-09T01:58:03.037314+00:00",
+    "notes": [
+      "fingerprint: 288795c5b95529df.2afb9a5a2cf1022c",
+      "33 s, forest/monsoon (preview only)"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-09T01:58:22.846643+00:00",
+    "finishedAt": "2026-12-09T01:58:22.846643+00:00",
+    "notes": [
+      "Re-review after the naap fix: line now 'सबसे पतली जगह पर, बस {fact1} के आसपास।', spoken 'बस बाईस किलोमीटर के आसपास' (no doubled word). Rest of the script and both facts are unchanged: 22 km confirmed on IDSA PDF (Ranade, JDS), 8 NER states confirmed by search on MHA North East Division page. Neutral, official map, disclaimer present."
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-09T01:59:02.817433+00:00",
+    "finishedAt": "2026-12-09T01:59:02.817433+00:00",
+    "notes": [
+      "[script] 28.7-32.9 s, beat loop (Loop.tsx): the closing pick-one 'सिक्किम या मेघालय?' is not drawn. In motion.png all three frames are the same map; Sikkim and Meghalaya do not visibly lift and the mountain/waterfall cards show only as a tiny grey speck near the top at 50% (Card is placed inside MapView, so its 260 px is scaled down by the map transform). Draw the two picks big enough to read (cards outside the map group or scaled up, at least a fifth of the frame), each on its word, then return to the strip on 'कमेंट'.",
+      "[minor] 23.3 s paar: tags crowd (असम half under नागालैंड, मिज़ोरम under त्रिपुरा) but readable; सिक्किम tag hugs the left edge.",
+      "[minor] 10-11 s padosi: Bangladesh's flag disc fills a third of the frame and outshouts the corridor for a moment.",
+      "[minor] 11.5-13 s kyun: first two-thirds of the beat are the same still until the ज़रूरी sign and ? land."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-09T02:02:38.841704+00:00",
+    "finishedAt": "2026-12-09T02:04:47.991824+00:00",
+    "notes": [
+      "fingerprint: 288795c5b95529df.4882dd98abcbf173",
+      "33 s, forest/monsoon (preview only)"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-09T02:05:50.782574+00:00",
+    "finishedAt": "2026-12-09T02:05:50.782574+00:00",
+    "notes": [
+      "Round 2: the loop beat now draws the pick-one: at 30.7 s the mountain card pops on 'सिक्किम', at 31.2 s Meghalaya traces and lifts with the waterfall card, and on 'कमेंट' the cards fade back to the glowing strip as in frame 0 (checked on extra stills at frames 922/937/948, since the motion sheet's 50% frame lands as the Sikkim card starts to pop and its 90% frame after the fade). The rest is unchanged and passed in round 1.",
+      "[minor] 30.7-31.6 s loop: the mountain card at (300,430) sits over Sikkim itself, so Sikkim's lift is hidden until the cards fade; put the card beside the state next time.",
+      "[minor] 23.3 s paar: tags crowd (असम half under नागालैंड, मिज़ोरम under त्रिपुरा) but readable.",
+      "[minor] 10-11 s padosi: Bangladesh's flag disc fills a third of the frame for a moment.",
+      "fingerprint: 288795c5b95529df.4882dd98abcbf173"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-09T02:06:22.326086+00:00",
+    "finishedAt": "2026-12-09T02:12:45.859663+00:00",
+    "notes": [
+      "33 s, forest/monsoon, peak -1.0 dB, mean -16.2 dB"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-09T02:15:01.359605+00:00",
+    "finishedAt": "2026-12-09T02:15:01.359605+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

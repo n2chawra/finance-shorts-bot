@@ -1,0 +1,662 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 22814,
+ "story": "borders_strategy",
+ "shape": "the-bottleneck",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "forest",
+  "genre": "monsoon",
+  "key": "D",
+  "bpm": 92,
+  "look": {
+   "stage": "flat",
+   "header": "strip",
+   "holder": "sign",
+   "entrance": "draw"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "North-East mein favourite: Sikkim ya Meghalaya? Comment",
+ "feed_id": "2026-12-08-siliguri-chickens-neck-22km",
+ "facts": [
+  {
+   "label": "Narrowest width of the Siliguri Corridor, km",
+   "value": 22,
+   "unit": "km",
+   "as_of": "2026-12-08",
+   "source": "Manohar Parrikar Institute",
+   "url": "https://idsa.in/system/files/jds/11_17-1-2023-VS-Ranade.pdf",
+   "fixed": true
+  },
+  {
+   "label": "States in India's North Eastern Region",
+   "value": 8,
+   "unit": "count",
+   "as_of": "2026-12-08",
+   "source": "Ministry of Home Affairs",
+   "url": "https://www.mha.gov.in/en/commoncontent/north-east-division",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "naap",
+  "sec": 1.6,
+  "words": "Chicken's *Neck*",
+  "figure": "{fact1}",
+  "tag": "Siliguri",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame of the thin Siliguri strip in north Bengal with a ruler laid across it between Nepal and Bangladesh"
+ },
+ "narrator": "hm_omega",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "चिकन्स नेक: भारत का सबसे पतला गला कितना चौड़ा है?",
+   "events": {
+    "neck": {
+     "word": "नेक"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "patla": {
+     "word": "पतला"
+    },
+    "gala": {
+     "word": "गला"
+    },
+    "chauda": {
+     "word": "चौड़ा"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "eastern India on the official map: the thin Siliguri strip in north Bengal glowing bright between dimmed Nepal and Bangladesh, the northeast hanging off it, a चिकन्स नेक tag on the strip",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "gala",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "neck",
+      "what": "the strip traces bright and its चिकन्स नेक tag pops"
+     },
+     {
+      "at": "bharat",
+      "what": "India's states west of the strip brush in"
+     },
+     {
+      "at": "patla",
+      "what": "the strip lifts and pulses thin"
+     },
+     {
+      "at": "gala",
+      "what": "the camera pushes toward the strip"
+     },
+     {
+      "at": "chauda",
+      "what": "two arrows pinch in from both sides of the strip"
+     }
+    ],
+    "things": [
+     "siliguri strip",
+     "chicken's neck tag",
+     "northeast block",
+     "pinch arrows"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "gala"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "naap",
+   "role": "promise",
+   "transition": "match",
+   "say": "सबसे पतली जगह पर, बस {fact1} के आसपास।",
+   "events": {
+    "patli": {
+     "word": "पतली"
+    },
+    "jagah": {
+     "word": "जगह"
+    },
+    "bas": {
+     "word": "बस"
+    },
+    "km": {
+     "word": "के"
+    },
+    "aaspaas": {
+     "word": "आसपास।"
+    }
+   },
+   "params": {
+    "component": "Naap",
+    "place": "the narrowest point of the corridor, close: a yellow ruler laid across the strip from Nepal's edge to Bangladesh's edge, a big km sign beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "jagah",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "patli",
+      "what": "the strip glows and the rest of the map dims"
+     },
+     {
+      "at": "jagah",
+      "what": "a pin drops on the narrowest point"
+     },
+     {
+      "at": "bas",
+      "what": "a ruler draws across the strip edge to edge"
+     },
+     {
+      "at": "km",
+      "what": "the km sign stamps beside the ruler with a low hit"
+     },
+     {
+      "at": "aaspaas",
+      "what": "the ruler's ends tick"
+     }
+    ],
+    "things": [
+     "ruler",
+     "km sign",
+     "pin",
+     "siliguri strip"
+    ],
+    "fig": {
+     "width": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "km"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "padosi",
+   "role": "build",
+   "transition": "match",
+   "say": "इसके एक तरफ़ नेपाल, दूसरी तरफ़ बांग्लादेश, और ऊपर भूटान।",
+   "events": {
+    "nepal": {
+     "word": "नेपाल,"
+    },
+    "dusri": {
+     "word": "दूसरी"
+    },
+    "bangla": {
+     "word": "बांग्लादेश,"
+    },
+    "upar": {
+     "word": "ऊपर"
+    },
+    "bhutan": {
+     "word": "भूटान।"
+    }
+   },
+   "params": {
+    "component": "Padosi",
+    "place": "the corridor with its three neighbours: Nepal to the west, Bangladesh to the south, Bhutan to the north-east, each filling with its flag on its name",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bhutan",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "nepal",
+      "what": "Nepal fills with its flag and its name tag pops"
+     },
+     {
+      "at": "dusri",
+      "what": "the camera slides toward Bangladesh"
+     },
+     {
+      "at": "bangla",
+      "what": "Bangladesh fills with its flag and its name tag pops"
+     },
+     {
+      "at": "upar",
+      "what": "the camera tilts up"
+     },
+     {
+      "at": "bhutan",
+      "what": "Bhutan fills with its flag and its name tag pops"
+     }
+    ],
+    "things": [
+     "nepal flag",
+     "bangladesh flag",
+     "bhutan flag",
+     "neighbour tags",
+     "siliguri strip"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "bhutan"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "kyun",
+   "role": "build",
+   "transition": "match",
+   "say": "पर ये पतली सी पट्टी इतनी ज़रूरी क्यों है?",
+   "events": {
+    "patti": {
+     "word": "पट्टी"
+    },
+    "zaroori": {
+     "word": "ज़रूरी"
+    },
+    "kyun": {
+     "word": "क्यों"
+    }
+   },
+   "params": {
+    "component": "Kyun",
+    "place": "the strip seen from higher up with all of the northeast to its right, a big question sign planted on the strip",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "kyun",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "patti",
+      "what": "the strip pulses bright between the flags"
+     },
+     {
+      "at": "zaroori",
+      "what": "a red ज़रूरी sign drops onto the strip"
+     },
+     {
+      "at": "kyun",
+      "what": "a big question mark pops over the northeast"
+     }
+    ],
+    "things": [
+     "question sign",
+     "zaroori sign",
+     "siliguri strip"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "raasta",
+   "role": "build",
+   "transition": "match",
+   "say": "क्योंकि नॉर्थ-ईस्ट जाने वाली सड़कें और रेल लाइनें, सब इसी पट्टी से गुज़रती हैं।",
+   "events": {
+    "jaane": {
+     "word": "जाने"
+    },
+    "sadak": {
+     "word": "सड़कें"
+    },
+    "rail": {
+     "word": "रेल"
+    },
+    "sab": {
+     "word": "सब"
+    },
+    "guzarti": {
+     "word": "गुज़रती"
+    }
+   },
+   "params": {
+    "component": "Raasta",
+    "place": "a road and a railway line running from the rest of India through the narrow strip into Assam, a truck and a train moving along them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "sab",
+      "size": "close"
+     },
+     {
+      "at": "guzarti",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "jaane",
+      "what": "an arrow runs from the west toward the northeast"
+     },
+     {
+      "at": "sadak",
+      "what": "a road draws through the strip and a truck starts along it"
+     },
+     {
+      "at": "rail",
+      "what": "a railway line draws beside it and a train starts along it"
+     },
+     {
+      "at": "sab",
+      "what": "the camera pushes in where both squeeze through the strip"
+     },
+     {
+      "at": "guzarti",
+      "what": "the truck and the train come out the far side into Assam"
+     }
+    ],
+    "things": [
+     "road",
+     "railway",
+     "truck",
+     "train",
+     "siliguri strip"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "sadak"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "paar",
+   "role": "turn",
+   "transition": "match",
+   "say": "और उस पार कौन? सिक्किम, असम, अरुणाचल, नागालैंड, मणिपुर, मिज़ोरम, त्रिपुरा और मेघालय।",
+   "events": {
+    "sikkim": {
+     "word": "सिक्किम,"
+    },
+    "assam": {
+     "word": "असम,"
+    },
+    "arunachal": {
+     "word": "अरुणाचल,"
+    },
+    "nagaland": {
+     "word": "नागालैंड,"
+    },
+    "manipur": {
+     "word": "मणिपुर,"
+    },
+    "mizoram": {
+     "word": "मिज़ोरम,"
+    },
+    "tripura": {
+     "word": "त्रिपुरा"
+    },
+    "meghalaya": {
+     "word": "मेघालय।"
+    }
+   },
+   "params": {
+    "component": "Paar",
+    "place": "the northeast beyond the strip: each of its states painting in its own colour with its Hindi name tag as it is named, in a loop from Sikkim round to Meghalaya",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "nagaland",
+      "size": "close"
+     },
+     {
+      "at": "meghalaya",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sikkim",
+      "what": "Sikkim paints and its tag pops"
+     },
+     {
+      "at": "assam",
+      "what": "Assam paints and its tag pops"
+     },
+     {
+      "at": "arunachal",
+      "what": "Arunachal Pradesh paints and its tag pops"
+     },
+     {
+      "at": "nagaland",
+      "what": "Nagaland paints and its tag pops"
+     },
+     {
+      "at": "manipur",
+      "what": "Manipur paints and its tag pops"
+     },
+     {
+      "at": "mizoram",
+      "what": "Mizoram paints and its tag pops"
+     },
+     {
+      "at": "tripura",
+      "what": "Tripura paints and its tag pops"
+     },
+     {
+      "at": "meghalaya",
+      "what": "Meghalaya paints and its tag pops"
+     }
+    ],
+    "things": [
+     "northeast states",
+     "state tags",
+     "siliguri strip"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "pin-high",
+     "at": "meghalaya"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "transition": "match",
+   "say": "यानी पूरे {fact2} स्टेट्स, ज़मीन के रास्ते, बाकी भारत से बस इसी गले से जुड़े हैं।",
+   "events": {
+    "poore": {
+     "word": "पूरे"
+    },
+    "zameen": {
+     "word": "ज़मीन"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "gale": {
+     "word": "गले"
+    },
+    "jude": {
+     "word": "जुड़े"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": "all of India: the eight painted northeastern states lifted as one block, a count sign on them, and the only land link a thin glowing thread through the strip to the rest of India",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bharat",
+      "size": "wide"
+     },
+     {
+      "at": "jude",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "poore",
+      "what": "the eight states lift together and the count sign stamps on them"
+     },
+     {
+      "at": "zameen",
+      "what": "a glowing thread runs from the northeast into the strip"
+     },
+     {
+      "at": "bharat",
+      "what": "the camera pulls back to all of India as the rest of India brushes in"
+     },
+     {
+      "at": "gale",
+      "what": "the strip flashes, the only link"
+     },
+     {
+      "at": "jude",
+      "what": "the thread pulses from the northeast through the strip into India"
+     }
+    ],
+    "things": [
+     "count sign",
+     "northeast block",
+     "link thread",
+     "siliguri strip"
+    ],
+    "fig": {
+     "count": "{fact2}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "gale"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "match",
+   "say": "नॉर्थ-ईस्ट में आपका फ़ेवरेट कौन, सिक्किम या मेघालय? कमेंट कीजिए।",
+   "events": {
+    "aapka": {
+     "word": "आपका"
+    },
+    "sikkim": {
+     "word": "सिक्किम"
+    },
+    "meghalaya": {
+     "word": "मेघालय?"
+    },
+    "comment": {
+     "word": "कमेंट"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "the northeast with Sikkim and Meghalaya lifted as the two picks, a vote card on each, then back to the glowing strip as in the first frame",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "comment",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aapka",
+      "what": "the camera drifts over the northeast"
+     },
+     {
+      "at": "sikkim",
+      "what": "Sikkim lifts with a mountain card"
+     },
+     {
+      "at": "meghalaya",
+      "what": "Meghalaya lifts with a waterfall card"
+     },
+     {
+      "at": "comment",
+      "what": "the cards fade and the strip glows again as the camera returns to the opening frame"
+     }
+    ],
+    "things": [
+     "sikkim card",
+     "meghalaya card",
+     "siliguri strip"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ]
+}
