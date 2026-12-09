@@ -1,0 +1,18 @@
+{
+  "agent": "dashboard",
+  "day": "2026-12-09",
+  "startedAt": "2026-12-09T16:31:42Z",
+  "finishedAt": "2026-12-09T16:41:52Z",
+  "summary": "Bug hunt on every page (all checks pass) and one fix: picks and stales no longer sit in the Feedback page's Open tab forever.",
+  "decision": "acted",
+  "why": "Picks and stales are never answered by any agent, so they stayed 'Open' and inflated the Open count for good. One real bug, fixed with a smoke test; nothing else was ready to ship properly.",
+  "findings": [
+    {"title": "Feedback: picks and stales stuck as Open", "detail": "No agent closes them, so the Open tab grew forever with no way to mark them done."},
+    {"title": "Live site healthy", "detail": "/api/health answered: us-east-2, database 220 ms."}
+  ],
+  "changes": [
+    {"title": "Picks and stales show for two days as 'Noted', never as open notes", "detail": "Feedback page and the video page's notes; smoke test added.", "branch": "agent/dashboard/2026-12-09"}
+  ],
+  "nextCheck": "2026-12-13",
+  "links": [{"label": "Report", "url": "improvement/dashboard/2026-12-09.md"}]
+}
