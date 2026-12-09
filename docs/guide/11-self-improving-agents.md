@@ -56,7 +56,9 @@ owner's own experiment, judged by the same rules as any other.
 
 - **Voice**: Kokoro (open source, Apache-2.0), running offline inside the renderer
   (`renderer/engine/voice.py`); `scripts/setup-voice.sh` installs the model (~340 MB, checksummed,
-  never committed). Six voices rotate by seed: Indian-English *alpha* and American *heart, bella,
+  never committed). Since 2026-12-09 (owner) the Hindi channels speak with Indic Parler-TTS instead (speaker
+  Rohit, `renderer/engine/parler.py`, Apache-2.0; word timings from the vakyansh aligner, `align.py`, MIT;
+  installed by `scripts/setup-parler.sh`). Six voices rotate by seed: Indian-English *alpha* and American *heart, bella,
   michael, fenrir, puck* (picked by ear), each at a base speed of 1.05–1.18.
 - **Script**: the writer adds `voice` (one line per scene) with the same `{placeholders}` as the
   screen; code fills them in as words ("ten thousand rupees", "ninety nine point nine lakh rupees"),

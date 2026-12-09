@@ -377,7 +377,7 @@ def check(agent: str, base: str, head: str, now: datetime | None = None, channel
         if path.lower().endswith(MEDIA_EXT) and status != "D":
             reasons.append(f"{path}: audio/video files are not allowed (all audio is synthesized in code)")
         if path.lower().endswith(MODEL_EXT) and status != "D":
-            reasons.append(f"{path}: model weights are never committed (scripts/setup-voice.sh installs them)")
+            reasons.append(f"{path}: model weights are never committed (scripts/setup-voice.sh and scripts/setup-parler.sh install them)")
     code_lines = 0
     for line in git("diff", "--numstat", "--no-renames", f"{base}...{head}").splitlines():
         added, removed, path = line.split("\t", 2)

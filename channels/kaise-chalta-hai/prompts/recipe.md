@@ -46,7 +46,8 @@ clearest way in; lift a small part onto a stand when it needs a close look.
 
 ## Voice and words
 - Hindi, conversational ("दबाओ", "देखो"), short sentences; English technical words where Indians use them
-  (पिस्टन, वाल्व, गियर). Speed 1.15x, soft start.
+  (पिस्टन, वाल्व, गियर). Narrator: Indic Parler-TTS, speaker Rohit (owner, 2026-12-09; `channel.json` `voices`);
+  the old Kokoro speed and soft start don't apply to it.
 - **Titles in Hindi** (owner, 2026-12-09; every Hindi breakout of the scan titles in Hindi, ours in English stalled):
   Devanagari or Roman Hindi, the stakes as a short question, under ~70 characters, one English keyword where Indians
   use it, then "(3D)": "बंद कमरे में अंगीठी: सोते-सोते परिवार क्यों नहीं उठता? (3D)", "Sholay mein 3 baar trigger

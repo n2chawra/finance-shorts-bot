@@ -21,7 +21,7 @@ START=$(date -u +%FT%TZ); echo "START=$START"   # note this: it goes into the ac
 DAY=$(TZ=Asia/Kolkata date +%F)
 for p in python python3 /usr/bin/python3; do $p -c "from PIL import Image; import numpy, scipy, jsonschema" 2>/dev/null && PY=$p && break; done; echo "PY=$PY"
 ffmpeg -version | head -1
-bash scripts/setup-cloud.sh $PY     # voice, Remotion packages, headless Chrome, ffmpeg
+CHANNEL=<channel> bash scripts/setup-cloud.sh $PY     # voice (Parler too on a Hindi channel), Remotion packages, headless Chrome, ffmpeg
 ```
 Use `$PY` wherever this page says `python`. If packages are missing:
 `python3 -m pip install -q pillow numpy scipy jsonschema` (add `--break-system-packages` if pip
