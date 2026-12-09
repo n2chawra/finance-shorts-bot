@@ -8,6 +8,7 @@ import { PrismaClient } from "@prisma/client";
 import { youtubeClientConfigured } from "./lib/uploads.ts";
 import { activeChannels, tokenOf } from "./lib/channel-auth.ts";
 import { snapshotUploadsWhere } from "./lib/snapshot-scope.ts";
+import { updateLaunchCurves } from "./lib/launch.ts";
 import { accessToken, videoInfo } from "./lib/youtube.ts";
 
 const KEEP_MS = 7 * 86_400_000;
@@ -42,6 +43,12 @@ async function main(): Promise<void> {
     await prisma.liveSnapshot.createMany({ data, skipDuplicates: true });
     const { count } = await prisma.liveSnapshot.deleteMany({ where: { hour: { lt: new Date(Date.now() - KEEP_MS) } } });
     console.log(`snapshot ${hour.toISOString()}: ${data.length} videos, ${count} old rows removed`);
+    // each recent long video's first 72 hours, kept on its Upload after these rows are gone (lib/launch.ts)
+    try {
+      console.log(`launch curves: ${await updateLaunchCurves(prisma)} updated`);
+    } catch (e) {
+      console.log(`::warning::launch curves skipped: ${e instanceof Error ? e.message : e}`);
+    }
   } finally {
     await prisma.$disconnect();
   }
