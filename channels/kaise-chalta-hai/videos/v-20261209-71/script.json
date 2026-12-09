@@ -1,0 +1,884 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 38417,
+ "story": "how_it_works",
+ "shape": "the-cold-round",
+ "currency": "INR",
+ "style": {
+  "palette": "mint",
+  "genre": "acoustic",
+  "key": "A",
+  "bpm": 100,
+  "look": {
+   "stage": "kitchen",
+   "header": "neon",
+   "holder": "receipt",
+   "entrance": "stamp"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "question",
+ "cta": "Snow or desert: which train should we open up next?",
+ "feed_id": "2026-12-05-kashmir-vande-bharat-cold",
+ "facts": [
+  {
+   "label": "Degrees Celsius below zero in which the Kashmir Vande Bharat runs smoothly",
+   "value": 20,
+   "unit": "count",
+   "as_of": "2025-06-04",
+   "source": "PIB",
+   "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/jun/doc202564562401.pdf",
+   "latest": true
+  },
+  {
+   "label": "Height of the Chenab rail bridge above the riverbed, metres",
+   "value": 359,
+   "unit": "count",
+   "as_of": "2025-06-04",
+   "source": "PIB",
+   "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/jun/doc202564562401.pdf",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.2,
+  "words": "Why no *ice*?",
+  "tag": "Vande Bharat",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "Jc_E_eyLqzA",
+    "views": 3287014,
+    "what": "the train in deep snow, big, with a short question over it"
+   }
+  ],
+  "pattern": "the reference sells the train in snow; ours shows the Vande Bharat's nose big in the falling snow of a Kashmir valley with three words over it"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "कश्मीर की बर्फ़ में, ये वंदे भारत जमती क्यों नहीं?",
+   "events": {
+    "कश्मीर": {
+     "word": "कश्मीर"
+    },
+    "बर्फ़": {
+     "word": "बर्फ़"
+    },
+    "वंदे": {
+     "word": "वंदे"
+    },
+    "जमती": {
+     "word": "जमती"
+    },
+    "नहीं": {
+     "word": "नहीं"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "a snow-covered Kashmir valley on a clear winter morning: white mountains, snowy deodar trees, the electrified line running through the snow, snow falling",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "बर्फ़",
+      "size": "medium"
+     },
+     {
+      "at": "जमती",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "कश्मीर",
+      "what": "the white-and-blue Vande Bharat already rushes toward the camera along the snowy line, snow falling across the valley"
+     },
+     {
+      "at": "बर्फ़",
+      "what": "the camera drops low by the rails as the nose throws a spray of powder snow off the track"
+     },
+     {
+      "at": "वंदे",
+      "what": "the camera swings in beside the nose as it races past a lineside signal post caked white with ice"
+     },
+     {
+      "at": "जमती",
+      "what": "close on the clear windscreen and the driver inside while frost and icicles cover the signal post beside it"
+     },
+     {
+      "at": "नहीं",
+      "what": "the train keeps running on, snow streaming off its roof"
+     }
+    ],
+    "things": [
+     "white-and-blue Vande Bharat",
+     "snowy Kashmir valley",
+     "snowy deodar trees",
+     "ice-caked signal post",
+     "falling snow",
+     "overhead wires"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "rush",
+     "at": "कश्मीर"
+    }
+   ]
+  },
+  {
+   "id": "frost",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "माइनस {fact1} डिग्री पर, सबसे पहले ड्राइवर का शीशा जमता है।",
+   "events": {
+    "माइनस": {
+     "word": "माइनस"
+    },
+    "डिग्री": {
+     "word": "डिग्री"
+    },
+    "सबसे": {
+     "word": "सबसे"
+    },
+    "ड्राइवर": {
+     "word": "ड्राइवर"
+    },
+    "शीशा": {
+     "word": "शीशा"
+    },
+    "जमता": {
+     "word": "जमता"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Frost",
+    "place": "inside the Vande Bharat's driver's cab, running through the snowy valley, the windscreen ahead",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "डिग्री",
+      "size": "close"
+     },
+     {
+      "at": "शीशा",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "माइनस",
+      "what": "cut inside the cab behind the driver, the snowy track rushing at the windscreen"
+     },
+     {
+      "at": "डिग्री",
+      "what": "close on the desk screen as the outside temperature lights up"
+     },
+     {
+      "at": "सबसे",
+      "what": "the camera lifts back to the windscreen; white frost starts creeping in from its edges"
+     },
+     {
+      "at": "ड्राइवर",
+      "what": "the driver leans forward to see as the frost spreads"
+     },
+     {
+      "at": "शीशा",
+      "what": "the frost grows across the whole glass in feathery crystals"
+     },
+     {
+      "at": "जमता",
+      "what": "the view of the track is gone: the windscreen is white"
+     }
+    ],
+    "things": [
+     "driver's cab",
+     "driver",
+     "desk screen with the outside temperature",
+     "windscreen",
+     "frost spreading over the glass"
+    ],
+    "fig": {
+     "cold": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "डिग्री"
+    },
+    {
+     "kind": "creak",
+     "at": "जमता"
+    }
+   ]
+  },
+  {
+   "id": "heat",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "इसलिए शीशे के अंदर ही, हीटिंग एलिमेंट लगे हैं।",
+   "events": {
+    "इसलिए": {
+     "word": "इसलिए"
+    },
+    "शीशे": {
+     "word": "शीशे"
+    },
+    "अंदर": {
+     "word": "अंदर"
+    },
+    "हीटिंग": {
+     "word": "हीटिंग"
+    },
+    "लगे": {
+     "word": "लगे"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Heat",
+    "place": "the same cab, at the frosted windscreen, the glass seen in section at its edge",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "अंदर",
+      "size": "close"
+     },
+     {
+      "at": "लगे",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "इसलिए",
+      "what": "the driver pushes the heater lever on the desk and current runs up the windscreen pillar"
+     },
+     {
+      "at": "शीशे",
+      "what": "the camera pushes in to the frosted glass"
+     },
+     {
+      "at": "अंदर",
+      "what": "thin heating lines appear inside the glass itself"
+     },
+     {
+      "at": "हीटिंग",
+      "what": "the lines glow orange and the frost melts back from each one"
+     },
+     {
+      "at": "लगे",
+      "what": "the camera eases back: the glass is clear again and the snowy track rushes at it"
+     }
+    ],
+    "things": [
+     "frosted windscreen",
+     "heating elements inside the glass",
+     "current up the pillar",
+     "driver's switch",
+     "snowy track ahead"
+    ],
+    "shows": "current runs from the driver's switch up the pillar into the windscreen, the heating lines inside the glass glow orange, and the frost melts back from each line until the glass is clear",
+    "fig": {
+     "cold": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "clink",
+     "at": "इसलिए"
+    }
+   ]
+  },
+  {
+   "id": "water",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "और टंकी का पानी? जम गया, तो बर्फ़ फैलकर पाइप फाड़ देगी।",
+   "events": {
+    "टंकी": {
+     "word": "टंकी"
+    },
+    "पानी": {
+     "word": "पानी"
+    },
+    "बर्फ़": {
+     "word": "बर्फ़"
+    },
+    "फैलकर": {
+     "word": "फैलकर"
+    },
+    "फाड़": {
+     "word": "फाड़"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Water",
+    "place": "under the floor of a Vande Bharat coach standing in a snowy yard, the water tank and its pipe cut open",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "बर्फ़",
+      "size": "close"
+     },
+     {
+      "at": "फाड़",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "टंकी",
+      "what": "cut under the coach: the water tank slung below the floor turns see-through, full of water"
+     },
+     {
+      "at": "पानी",
+      "what": "the water inside slows as ice crystals start on the tank's walls"
+     },
+     {
+      "at": "बर्फ़",
+      "what": "the ice grows inward until the tank is solid white"
+     },
+     {
+      "at": "फैलकर",
+      "what": "ice pushes along the pipe and the pipe swells and glows red where it is squeezed"
+     },
+     {
+      "at": "फाड़",
+      "what": "the pipe splits with a crack and water sprays out of the split"
+     }
+    ],
+    "things": [
+     "coach underframe",
+     "water tank cut open",
+     "pipe to the washroom",
+     "ice growing",
+     "split pipe spraying water"
+    ],
+    "shows": "the water in the tank and pipe freezes from the walls inward, the ice pushes along the pipe, the pipe swells red and splits, spraying water",
+    "studied": "problem-highlighting-animation"
+   },
+   "sfx": [
+    {
+     "kind": "glass",
+     "at": "बर्फ़"
+    },
+    {
+     "kind": "pop",
+     "at": "फाड़"
+    }
+   ]
+  },
+  {
+   "id": "pads",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "तो टंकी के नीचे हीटिंग पैड, और पाइपों पर गरम तार लिपटे हैं।",
+   "events": {
+    "टंकी": {
+     "word": "टंकी"
+    },
+    "नीचे": {
+     "word": "नीचे"
+    },
+    "पैड": {
+     "word": "पैड"
+    },
+    "पाइपों": {
+     "word": "पाइपों"
+    },
+    "लिपटे": {
+     "word": "लिपटे"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Pads",
+    "place": "the same tank and pipe under the coach floor, now kept warm",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "पैड",
+      "size": "close"
+     },
+     {
+      "at": "लिपटे",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "टंकी",
+      "what": "the split pipe is whole again and the camera slides along the tank"
+     },
+     {
+      "at": "नीचे",
+      "what": "a flat heating pad slides in under the tank"
+     },
+     {
+      "at": "पैड",
+      "what": "the pad glows orange and the ice in the tank melts back to water from the bottom up"
+     },
+     {
+      "at": "पाइपों",
+      "what": "a heating wire winds itself round the pipe, turn after turn"
+     },
+     {
+      "at": "लिपटे",
+      "what": "the wire glows and water starts flowing through the pipe again"
+     }
+    ],
+    "things": [
+     "water tank",
+     "heating pad under it",
+     "heating wire wound round the pipe",
+     "ice melting",
+     "water flowing"
+    ],
+    "shows": "the pad under the tank glows and melts the ice back to water from the bottom up; a heating wire winds round the pipe, glows, and the water flows through the pipe again"
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "पैड"
+    },
+    {
+     "kind": "squelch",
+     "at": "लिपटे"
+    }
+   ]
+  },
+  {
+   "id": "brake",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "और ब्रेक? वो हवा से चलते हैं, नमी जमी तो अटक जाएँगे।",
+   "events": {
+    "ब्रेक": {
+     "word": "ब्रेक"
+    },
+    "हवा": {
+     "word": "हवा"
+    },
+    "नमी": {
+     "word": "नमी"
+    },
+    "जमी": {
+     "word": "जमी"
+    },
+    "अटक": {
+     "word": "अटक"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Brake",
+    "place": "low at rail level beside a Vande Bharat bogie in the snow, its brake pipe, brake cylinder and wheel disc cut open",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "नमी",
+      "size": "close"
+     },
+     {
+      "at": "अटक",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ब्रेक",
+      "what": "cut to the bogie: the brake cylinder pushes the pad onto the wheel's disc and lets it go"
+     },
+     {
+      "at": "हवा",
+      "what": "air rushes through the see-through brake pipe into the cylinder"
+     },
+     {
+      "at": "नमी",
+      "what": "close on the pipe: tiny water drops ride along in the air"
+     },
+     {
+      "at": "जमी",
+      "what": "the drops freeze into ice that plugs the pipe, glowing red"
+     },
+     {
+      "at": "अटक",
+      "what": "the cylinder can't push: the pads stay off the disc and the wheel keeps turning"
+     }
+    ],
+    "things": [
+     "bogie",
+     "brake pipe cut open",
+     "air flow",
+     "water drops in the air",
+     "ice plug",
+     "brake cylinder and pad",
+     "wheel disc"
+    ],
+    "shows": "air flows down the pipe into the brake cylinder and pushes the pad onto the disc; drops of water in the air freeze into an ice plug that blocks the pipe and the pad sticks",
+    "studied": "problem-highlighting-animation"
+   },
+   "sfx": [
+    {
+     "kind": "rush",
+     "at": "हवा"
+    },
+    {
+     "kind": "glass",
+     "at": "जमी"
+    }
+   ]
+  },
+  {
+   "id": "dryer",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "इसलिए गरम एयर ड्रायर, हवा की नमी पहले ही सुखा देता है।",
+   "events": {
+    "इसलिए": {
+     "word": "इसलिए"
+    },
+    "गरम": {
+     "word": "गरम"
+    },
+    "एयर": {
+     "word": "एयर"
+    },
+    "नमी": {
+     "word": "नमी"
+    },
+    "सुखा": {
+     "word": "सुखा"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Dryer",
+    "place": "the same bogie's air line, at the air dryer between the compressor and the brake pipe",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "एयर",
+      "size": "close"
+     },
+     {
+      "at": "सुखा",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "इसलिए",
+      "what": "the camera slides back along the pipe to a tall canister in the air line and the ice plug melts away"
+     },
+     {
+      "at": "गरम",
+      "what": "the canister's heater glows warm"
+     },
+     {
+      "at": "एयर",
+      "what": "the canister turns see-through: wet air with drops flows in at its bottom"
+     },
+     {
+      "at": "नमी",
+      "what": "the drops are caught and drip out of a drain at its foot"
+     },
+     {
+      "at": "सुखा",
+      "what": "only dry air flows on to the brake, and the pad grips the disc again"
+     }
+    ],
+    "things": [
+     "air dryer canister",
+     "heater",
+     "wet air going in",
+     "drops dripping out of the drain",
+     "dry air to the brake",
+     "brake pad gripping the disc"
+    ],
+    "shows": "wet air enters the heated dryer, the water drops are caught and drip out of its drain, dry air flows on down the pipe and the brake pad clamps the disc"
+   },
+   "sfx": [
+    {
+     "kind": "squelch",
+     "at": "नमी"
+    },
+    {
+     "kind": "clink",
+     "at": "सुखा"
+    }
+   ]
+  },
+  {
+   "id": "plough",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "और पटरी की बर्फ़, एक अलग स्नो-क्लियरिंग ट्रेन हटाती है।",
+   "events": {
+    "पटरी": {
+     "word": "पटरी"
+    },
+    "बर्फ़": {
+     "word": "बर्फ़"
+    },
+    "अलग": {
+     "word": "अलग"
+    },
+    "हटाती": {
+     "word": "हटाती"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Plough",
+    "place": "the snowed-over line ahead of the Vande Bharat in the valley, a yellow snow-clearing machine at work",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "अलग",
+      "size": "medium"
+     },
+     {
+      "at": "हटाती",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पटरी",
+      "what": "cut ahead up the line: the rails are buried under deep snow"
+     },
+     {
+      "at": "बर्फ़",
+      "what": "more snow falls on the buried track"
+     },
+     {
+      "at": "अलग",
+      "what": "a yellow snow-clearing machine comes up the line, its V-shaped plough in front"
+     },
+     {
+      "at": "हटाती",
+      "what": "the plough bites in and throws the snow off both sides in two white sprays, bare rails behind it"
+     }
+    ],
+    "things": [
+     "snow-buried track",
+     "yellow snow-clearing machine",
+     "V-plough",
+     "snow sprays",
+     "bare rails behind"
+    ],
+    "shows": "the yellow machine's V-plough cuts into the snow on the rails and throws it off both sides, leaving the rails bare behind it"
+   },
+   "sfx": [
+    {
+     "kind": "rush",
+     "at": "हटाती"
+    }
+   ]
+  },
+  {
+   "id": "bridge",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "तब ये चिनाब पुल पार करती है, जो नदी तल से {fact2} मीटर ऊपर है।",
+   "events": {
+    "चिनाब": {
+     "word": "चिनाब"
+    },
+    "पुल": {
+     "word": "पुल"
+    },
+    "नदी": {
+     "word": "नदी"
+    },
+    "मीटर": {
+     "word": "मीटर"
+    },
+    "ऊपर": {
+     "word": "ऊपर"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Bridge",
+    "place": "the Chenab rail bridge: a great steel arch across a deep snowy gorge, the river far below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "नदी",
+      "size": "wide"
+     },
+     {
+      "at": "ऊपर",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "चिनाब",
+      "what": "cut to the Vande Bharat running out onto the deck of the Chenab bridge"
+     },
+     {
+      "at": "पुल",
+      "what": "the camera swings out beside the giant steel arch under the train"
+     },
+     {
+      "at": "नदी",
+      "what": "the camera drops down the gorge to the river far below"
+     },
+     {
+      "at": "मीटर",
+      "what": "a height line runs up from the riverbed to the deck"
+     },
+     {
+      "at": "ऊपर",
+      "what": "the board on the height line lights with the figure as the train crosses high above"
+     }
+    ],
+    "things": [
+     "Chenab bridge's steel arch",
+     "deep snowy gorge",
+     "Chenab river far below",
+     "Vande Bharat on the deck",
+     "height line and board"
+    ],
+    "fig": {
+     "height": "{fact2}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "चिनाब"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "हर हिस्से की अपनी गर्मी है। तो अब समझे, कि",
+   "events": {
+    "हर": {
+     "word": "हर"
+    },
+    "हिस्से": {
+     "word": "हिस्से"
+    },
+    "गर्मी": {
+     "word": "गर्मी"
+    },
+    "समझे": {
+     "word": "समझे"
+    },
+    "कि": {
+     "word": "कि"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": "back in the snowy valley at the first frame's view",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "गर्मी",
+      "size": "medium"
+     },
+     {
+      "at": "कि",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "हर",
+      "what": "the Vande Bharat comes off the bridge into the snowy valley"
+     },
+     {
+      "at": "हिस्से",
+      "what": "its skin turns see-through for a moment and the windscreen, tank and brake heaters glow warm inside"
+     },
+     {
+      "at": "गर्मी",
+      "what": "the glow fades and the train is white and blue again"
+     },
+     {
+      "at": "समझे",
+      "what": "the camera pulls back as it runs through the falling snow"
+     },
+     {
+      "at": "कि",
+      "what": "it settles on the first frame's view: the train rushing at the camera down the snowy valley"
+     }
+    ],
+    "things": [
+     "Vande Bharat glowing warm inside",
+     "snowy valley",
+     "falling snow",
+     "overhead wires"
+    ]
+   }
+  }
+ ],
+ "narrator": "hm_omega"
+}

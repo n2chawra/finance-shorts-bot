@@ -1,0 +1,132 @@
+{
+  "template": "short_story",
+  "renderer": "remotion",
+  "seed": 38417,
+  "duration_sec": 37,
+  "tempo": 1.2,
+  "style": {
+    "palette": "mint",
+    "genre": "acoustic",
+    "key": "A",
+    "bpm": 100,
+    "look": {
+      "stage": "kitchen",
+      "header": "neon",
+      "holder": "receipt",
+      "entrance": "stamp"
+    }
+  },
+  "voice": {
+    "name": "hm_omega",
+    "base_speed": 1.44,
+    "cast": {
+      "narrator": "hm_omega",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "कश्मीर की बर्फ़ में, ये वंदे भारत जमती क्यों नहीं?",
+        "start": 0.4,
+        "seconds": 3.2,
+        "window": 3.97,
+        "fill": 0.806
+      },
+      {
+        "scene": "frost",
+        "text": "माइनस 20 डिग्री पर, सबसे पहले ड्राइवर का शीशा जमता है।",
+        "start": 4.27,
+        "seconds": 2.9,
+        "window": 3.57,
+        "fill": 0.812
+      },
+      {
+        "scene": "heat",
+        "text": "इसलिए शीशे के अंदर ही, हीटिंग एलिमेंट लगे हैं।",
+        "start": 7.83,
+        "seconds": 2.37,
+        "window": 3.03,
+        "fill": 0.782
+      },
+      {
+        "scene": "water",
+        "text": "और टंकी का पानी? जम गया, तो बर्फ़ फैलकर पाइप फाड़ देगी।",
+        "start": 10.87,
+        "seconds": 2.99,
+        "window": 3.67,
+        "fill": 0.815
+      },
+      {
+        "scene": "pads",
+        "text": "तो टंकी के नीचे हीटिंग पैड, और पाइपों पर गरम तार लिपटे हैं।",
+        "start": 14.53,
+        "seconds": 3.07,
+        "window": 3.73,
+        "fill": 0.823
+      },
+      {
+        "scene": "brake",
+        "text": "और ब्रेक? वो हवा से चलते हैं, नमी जमी तो अटक जाएँगे।",
+        "start": 18.27,
+        "seconds": 2.97,
+        "window": 3.63,
+        "fill": 0.818
+      },
+      {
+        "scene": "dryer",
+        "text": "इसलिए गरम एयर ड्रायर, हवा की नमी पहले ही सुखा देता है।",
+        "start": 21.9,
+        "seconds": 3.03,
+        "window": 3.7,
+        "fill": 0.819
+      },
+      {
+        "scene": "plough",
+        "text": "और पटरी की बर्फ़, एक अलग स्नो-क्लियरिंग ट्रेन हटाती है।",
+        "start": 25.6,
+        "seconds": 2.67,
+        "window": 3.33,
+        "fill": 0.802
+      },
+      {
+        "scene": "bridge",
+        "text": "तब ये चिनाब पुल पार करती है, जो नदी तल से 359 मीटर ऊपर है।",
+        "start": 28.93,
+        "seconds": 3.95,
+        "window": 4.6,
+        "fill": 0.859
+      },
+      {
+        "scene": "loop",
+        "text": "हर हिस्से की अपनी गर्मी है। तो अब समझे, कि",
+        "start": 33.53,
+        "seconds": 2.26,
+        "window": 2.93,
+        "fill": 0.771
+      }
+    ]
+  },
+  "layout_problems": [],
+  "experiments": {
+    "kch-question-first": "off"
+  },
+  "chapters": [
+    {
+      "title": "Intro",
+      "start": 0.0
+    }
+  ],
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.5,
+    "lufs": -14.0,
+    "music_under_voice_db": 224.8,
+    "sfx_under_voice_db": 17.7
+  },
+  "craft_problems": [
+    "note: 6 hard changes between beats (at most 4 on a one-set channel): give beats on the same set `transition: \"match\"` and keep the camera flowing"
+  ]
+}
