@@ -21,6 +21,7 @@ from pathlib import Path
 import numpy as np
 from scipy.signal import resample_poly
 
+from . import parler
 from .audio import SR
 from .hindi_numbers import spoken_hindi
 
@@ -306,7 +307,12 @@ def speak_timed(text: str, voice: str, speed: float, lang: str = "en-us", soft: 
     exposes durations; scripts/setup-voice.sh installs it). The model is deterministic, so each
     line is cached by (model, voice, speed, text): rebuilding a timeline after a picture-only
     change re-speaks nothing. `lang` is the channel's language (generator/pack.py), not the voice's: channel
-    #1's Indian voice speaks English. The cache key only grows a language for a non-English channel."""
+    #1's Indian voice speaks English. The cache key only grows a language for a non-English channel.
+
+    A voice named "parler:<Speaker>" (the Hindi channels, owner 2026-12-09) is spoken by Indic
+    Parler-TTS (renderer/engine/parler.py) and timed by the aligner instead; `speed` doesn't apply."""
+    if parler.is_parler(voice):
+        return _speak_parler_cached(text, voice, speed, soft)
     lang_key = "" if lang == "en-us" else f"|{lang}" + ("|runs2" if lang.split("-")[0] == "hi" else "")   # Hindi: spoken in runs
     # `soft` (channel.json voice.softStart): a gentle start instead of the hard 20 ms one; only that channel's key grows
     key = hashlib.sha256(f"{MODEL}|{voice}|{speed:.4f}{lang_key}{'|soft' if soft else ''}|{text}".encode()).hexdigest()[:24]
@@ -386,3 +392,34 @@ def _speak_timed(text: str, voice: str, speed: float, lang: str = "en-us", soft:
     phon = [(t.phoneme, max(0.0, t.start - shift), max(0.0, t.end - shift)) for t in timings]
     y = resample_poly(x, SR, sr) if sr != SR else x
     return Timed(text, voice, speed, y, phon, words_from_phonemes(text, phon, lang))
+
+
+def _speak_parler_cached(text: str, voice: str, speed: float, soft: bool) -> Timed:
+    """Parler lines are cached like Kokoro's (by speaker, text and parler.VERSION), with their aligned
+    words, because a line costs minutes of CPU: a picture-only rebuild re-speaks nothing."""
+    speaker = parler.speaker_of(voice)
+    key = hashlib.sha256(f"parler|{parler.VERSION}|{speaker}{'|soft' if soft else ''}|{text}".encode()).hexdigest()[:24]
+    cached = parler.parler_dir()/"lines"/f"{key}.npz"
+    if cached.is_file():
+        z = np.load(cached)
+        phon = [(p, float(a), float(e)) for p, a, e in json.loads(str(z["phonemes"]))]
+        words = [(w, float(a), float(e)) for w, a, e in json.loads(str(z["words"]))]
+        return Timed(text, voice, speed, z["samples"].astype(np.float64), phon, words)
+    from .align import align
+    samples, sr = parler.speak(text, speaker)
+    x = np.asarray(samples, dtype=np.float64)
+    loud = np.flatnonzero(np.abs(x) > 0.01)
+    lead = max(0, loud[0] - int((0.14 if soft else 0.02)*sr)) if loud.size else 0
+    tail = loud[-1] + int(0.05*sr) if loud.size else len(x)
+    x = x[lead:tail]
+    if soft and len(x) > int(0.03*sr):
+        k = int(0.025*sr)
+        x[:k] *= np.linspace(0, 1, k)
+    words, phon = align(x.astype(np.float32), sr, text)
+    y = resample_poly(x, SR, sr) if sr != SR else x
+    t = Timed(text, voice, speed, y, phon, words)
+    cached.parent.mkdir(parents=True, exist_ok=True)
+    tmp = cached.with_suffix(".tmp.npz")
+    np.savez(tmp, samples=y.astype(np.float32), phonemes=json.dumps(phon), words=json.dumps(words, ensure_ascii=False))
+    tmp.replace(cached)
+    return t

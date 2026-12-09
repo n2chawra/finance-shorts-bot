@@ -8,12 +8,35 @@
 # remotion/scripts/browser.ts finds; REMOTION_BROWSER_EXECUTABLE overrides it.
 #
 #   bash scripts/setup-cloud.sh [python]     # python defaults to python3
+#   CHANNEL=<slug> bash scripts/setup-cloud.sh [python]   # installs Parler (scripts/setup-parler.sh) only if <slug> uses it
 set -euo pipefail
 
 PY="${1:-python3}"
 cd "$(dirname "$0")/.."
 
 bash scripts/setup-voice.sh "$PY"
+
+# the Hindi channels' narrator (owner, 2026-12-09): Indic Parler-TTS + its aligner (~5 GB, scripts/setup-parler.sh),
+# only when it's needed: $CHANNEL's narrator is "parler:…", or with no $CHANNEL, any live channel's is
+if "$PY" - "${CHANNEL:-}" <<'EOF'
+import json, sys
+from pathlib import Path
+
+def parler(slug: str) -> bool:
+    try:
+        v = json.loads(Path("channels", slug, "channel.json").read_text(encoding="utf-8")).get("voices") or {}
+    except (OSError, ValueError):
+        return False
+    return any(str(n).startswith("parler:") for n in [v.get("shortsNarrator"), *(v.get("longNarrators") or [])])
+
+if sys.argv[1]:
+    sys.exit(0 if parler(sys.argv[1]) else 1)
+channels = json.loads(Path("config/channels.json").read_text(encoding="utf-8")).get("channels", {})
+sys.exit(0 if any(c.get("status") != "deleting" and parler(s) for s, c in channels.items()) else 1)
+EOF
+then
+  bash scripts/setup-parler.sh "$PY"
+fi
 
 command -v node >/dev/null || { echo "setup-cloud: node is missing (Remotion needs Node 18+)" >&2; exit 1; }
 (cd remotion && npm ci --no-audit --no-fund --loglevel=error)
@@ -38,4 +61,4 @@ fi
 "$PY" -c "import PIL" 2>/dev/null || "$PY" -m pip install -q pillow || "$PY" -m pip install -q --break-system-packages pillow
 # investigation-report pages (the disasters channel, generator/media/reports.py): a PDF page rendered to PNG
 "$PY" -c "import pypdfium2" 2>/dev/null || "$PY" -m pip install -q pypdfium2 || "$PY" -m pip install -q --break-system-packages pypdfium2
-echo "setup-cloud: ready (voice, remotion packages, chrome, ffmpeg, media cache)"
+echo "setup-cloud: ready (voice, Parler where a Hindi channel needs it, remotion packages, chrome, ffmpeg, media cache)"

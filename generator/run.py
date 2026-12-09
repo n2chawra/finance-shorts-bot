@@ -386,7 +386,7 @@ def shorts_narrators(voices: dict, root: Path = ROOT) -> list[str]:
         pool = (json.loads(f.read_text(encoding="utf-8")).get("shortsNarrators") if f.exists() else None) or []
     lang = str(pack.load(root=root).get("language") or "").split("-")[0]
     return [v for v in pool if isinstance(v, str) and pack.voice_ok(v)
-            and pack.KOKORO_LANG[v[0]].split("-")[0] == lang]
+            and pack.voice_lang(v).split("-")[0] == lang]
 
 
 def _voiced_narrator(d: Path) -> str | None:

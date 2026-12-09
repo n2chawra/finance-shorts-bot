@@ -886,13 +886,13 @@
       "id": "wrk-q03",
       "kind": "quality",
       "title": "Two activity reports on one day overwrite each other",
-      "detail": "agents-sync keys activity rows by day-agent from the content, not the file name; a second run's report (2026-11-03-2-dashboard.json) never shows.",
+      "detail": "agents-sync keys activity rows by day-agent from the content, not the file name; a second run's report (2026-11-03-2-dashboard.json) never shows. Closed 2026-12-10: already fixed on 2026-11-23, rows are keyed by file name (agents-sync importActivity), so a -2 report gets its own row.",
       "files": [
         "workers/lib/agents-sync.ts"
       ],
       "severity": "low",
       "found": "2026-11-13",
-      "status": "open"
+      "status": "done"
     },
     {
       "id": "dui-q04",
@@ -951,13 +951,13 @@
       "id": "dd-q05",
       "kind": "quality",
       "title": "Templates' average views pick the live counter by a different rule than totals()",
-      "detail": "store.db.ts listTemplates uses `liveViews ?? sum(stats)` when a video has stats or liveAt, while every other page uses totals(), which uses the live counter only when both liveAt and liveViews are set. The two agree today (live-stats writes both together); replacing the inline rule with totals(stats, upload).views keeps one definition of a video's views.",
+      "detail": "store.db.ts listTemplates uses `liveViews ?? sum(stats)` when a video has stats or liveAt, while every other page uses totals(), which uses the live counter only when both liveAt and liveViews are set. The two agree today (live-stats writes both together); replacing the inline rule with totals(stats, upload).views keeps one definition of a video's views. Fixed 2026-12-10 on agent/auditor/2026-12-10-2: lifetimeViews/averageViews in totals.ts (shared live-counter test with totals()), tests in workers/tests/dashboard-lifetime-views.test.ts.",
       "files": [
         "apps/dashboard/src/lib/store.db.ts"
       ],
       "severity": "low",
       "found": "2026-11-16",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "wrk-012",
@@ -1269,6 +1269,19 @@
       ],
       "severity": "low",
       "found": "2026-12-09",
+      "status": "open"
+    },
+    {
+      "id": "dd-q06",
+      "kind": "quality",
+      "title": "Two launch-curve builders with different rules",
+      "detail": "workers/lib/launch.ts launchCurve (stored on Upload.launch) counts the publish hour's own snapshot at hour 0 and drops nothing; the dashboard's fallback long-calc.ts launchFromSnapshots drops every snapshot stamped at or before publishAt, so the 14:00 reading of a 14:07 upload is ignored there. They agree once the stored curve exists (72 h), but the first 3 days of a long video's curve can differ slightly between the live fallback and the stored one. Make the dashboard import one rule (a pure file both sides can read). New code from 9 Dec: not before 12 Dec (3-day rule).",
+      "files": [
+        "workers/lib/launch.ts",
+        "apps/dashboard/src/lib/long-calc.ts"
+      ],
+      "severity": "low",
+      "found": "2026-12-10",
       "status": "open"
     }
   ]

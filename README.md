@@ -22,7 +22,8 @@ Run Python through `C:\venvs\finance-shorts-bot\Scripts\python.exe`, or activate
 ## Render a video
 
 Videos are drawn by Remotion (`remotion/`) from a storyboard script; Python computes the numbers,
-speaks the lines (Kokoro, `scripts/setup-voice.sh`) and mixes the sound. Examples in `examples/`:
+speaks the lines (Kokoro, `scripts/setup-voice.sh`; on the Hindi channels Indic Parler-TTS, speaker Rohit,
+`scripts/setup-parler.sh`, owner 2026-12-09) and mixes the sound. Examples in `examples/`:
 `short_story` (a Short), `news_story` (a news Short), `long_story` (a long video). The writer's
 contract is `renderer/templates/<template>/README.md`.
 
