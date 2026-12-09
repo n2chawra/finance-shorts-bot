@@ -3,7 +3,38 @@
 Each lesson is a mistake that cost viewers, written by the reviewer (agents/reviewer.md) from where viewers
 left. The writer follows them and QA enforces them. A new channel starts with channel #1's general ones.
 
-## 16. A counter lands on its word, never at the end of the beat (reviewer, 2026-12-05)
+## 0. The second beat moves from its first word, on the whole thing (reviewer, 2026-11-25; raised 2026-11-28, 2026-12-02, 2026-12-05, 2026-12-09)
+Seen in 16 of 16 measured Shorts: the 3–8 s beat is the channel's biggest drop every time.
+**Since 5 Dec** (7 Shorts made 3–6 Dec, every format `promo_*`): questions and setup clauses are mostly gone, but the drop
+splits cleanly by what beat 2 *does* in its first second:
+- A condition, not an event, lost the most: v-20261205-41 (Edmund Fitzgerald), −31.0% at 5.4 s on "Waves up to 35 feet
+  high were breaking right over its deck" over the ship riding intact, no sea over the deck in the 5 s still;
+  v-20261204-42 (Imperial Sugar; stayed 36.5%, 17 points under the 53.6% median), −30.6% at 5.0 s on "Fine sugar dust lay
+  thick on the beams and floors" over clean grey shelving with two figures, no dust visible; v-20261205-42 (Ocean Ranger),
+  −22.8% at 5.3 s on "That February night, waves up to 18 m were hitting it" (a setup clause; planned 5 minutes before the
+  5 Dec lesson merged) over the rig's legs standing still.
+- **Repeated after it was written:** v-20261206-41 (Aloha, made 6 Dec), −25.6% at 5.2 s: the line names the failure, but
+  number-first ("18 feet of its upper skin tore away") so the peel waits for "tore" (~5.4 s, `cue(t, e("tore"))` in
+  `Sky.tsx`); the 5 s still is the jet cruising with its roof on.
+- A spec or backstory lost less: v-20261203-41 (Dreamworld), −14.5% at 5.4 s, "That same pump had already failed 2 times
+  that day" over a parked pump; v-20261203-42 (Big Dig), −13.6% at 4.7 s, "Its ceiling was made of concrete panels" over
+  a bare ceiling, the 4,600 box not up in the 5 s still.
+- The failure already happening at the cut lost least: v-20261204-41 (Atlantic Southeast), −11.9% at 5.25 s: "It hit
+  nothing. But at 18,100 feet, the engine shook…" over the engine shaking on the wing from the beat's first frame (and
+  earlier v-20261201-41, Air Midwest, −10.2%: "its nose pitched up and wouldn't come down" over the plane climbing wrong).
+Earlier (Nov 21–Dec 2, 9 Shorts): questions in beat 2 (Colgan −19.5%, Texas City −14.2%, Titan −21.1%), backstory
+(Tacoma −31.3%), a cutaway with the vehicle gone (Mississippi tanker −15.5%, Kobe Bryant −16.6%), a setup clause or the
+toll (Edenville −25.4%, Schoharie −16.8%, Herald −17.5%), a named event not on screen (Grayrigg −25%).
+Fix: beat 2 is the failure (or its first sign) *happening* on the hook's own subject, and the picture is already moving
+on the beat's first frame: the sea comes over the deck, the dust lifts, the skin peels, the engine shakes. The line puts
+the subject and the action verb first ("The roof tore open: 18 feet of skin, gone."; "A sea broke over its deck: 35-foot
+waves."), never a figure, a time ("That February night,"), a condition ("dust lay thick", "waves were hitting it"), a spec
+("Its ceiling was made of…"), backstory, the toll or a question. The director starts the beat's main moment at the beat's
+first word (never cued to a verb at the end of the line), keeps the subject big and whole in its place (no pull-out to a
+speck, no diagram or cutaway before 10 s), and lands any figure on its word (lesson 16). One or two short statements, at
+most about 6 s, no "?" and no "So what/why/how…" opener; no beat before the loop ends on a question.
+
+## 16. A counter lands on its word, never at the end of the beat (reviewer, 2026-12-05; seen again 2026-12-09)
 Seen in:
 - v-20261202-43 (Edenville Dam; stayed 44.5%, 10 points under the 54.6% median): the `record` beat (8.5–12.0 s) says
   "Its old record was only 2.5" at about 9.4 s, but the OLD RECORD plate still reads 0.4 in the 10 s still, because its
@@ -11,63 +42,20 @@ Seen in:
   −7.5% at 9.45 s. In `lake` the 5.5 plate wasn't up in the 5 s still either (−25.4% at 5.25 s).
 - v-20261201-41 (Air Midwest): the REAL WEIGHT · LB box is blank in the 10 s still while the voice says "It really
   weighed about"; 17,700 lands around 12.5 s, where viewers left (−13% at 12.5 s).
+- v-20261203-42 (Big Dig, made 3 Dec, before this lesson): −14.5% at 28.1 s on "About 26 tons came down"; the FELL · TONS
+  box still reads 25 in the 30 s still.
 - Earlier: Lac-Mégantic (dial read 3 while the voice said 65), Kobe Bryant (`toll` counter at 0 while the voice said
   "two minutes").
 Fix (director): a counting figure finishes counting on the frame its word is spoken (end the count at `w("<word>")`,
 never at `m.end`), and its box is on screen, with a label fully typed, before that word starts. A figure the line
 doesn't say yet isn't counted yet.
 
-## 0. The second beat stays on the whole thing, in plain words (reviewer, 2026-11-25; raised 2026-11-28, 2026-12-02, 2026-12-05)
-Seen in 9 of 9 measured Shorts: the 3–8 s beat is the channel's biggest drop every time (outside the old promo ending).
-**Since 2 Dec** (made 29 Nov–2 Dec): the questions are gone from beat 2, but the drop is not, and two broke the rest:
-- v-20261202-43 (Edenville Dam; stayed 44.5%, 10 points under median), −25.4% at 5.25 s, the channel's biggest at that
-  point: the hook names the sand, then beat 2 (`lake`, 3.6–8.5 s) leaves the dam for a bare lake gauge on the upstream
-  face, opens on a setup ("In a May storm,") and the 5.5 plate isn't up in the 5 s still. The sand returns at 12 s.
-- v-20261130-42 (Schoharie Creek; 1,344 views, 56.3%), −16.8% at 5.5 s: `slab` (4.0–11.0 s, 7 s) opens on the toll
-  ("10 people died.") then describes the footing ("That pier sat on a concrete slab… ringed with heavy stones").
-- v-20261129-43 (Herald of Free Enterprise), −17.5% at 5.4 s on "None of them did." over the glowing open bow door.
-- v-20261201-42 (Grayrigg) followed every clause and still lost −25% at 5.4 s: the cut at 4 s went from the head-on
-  train to a side close of two intact coaches with the 95 board; the derailment it names ("all 9 of its coaches left
-  the rails") isn't on screen until later (another −7.3% at 9 s).
-- v-20261201-41 (Air Midwest) lost least, −10.2% at 5.5 s: beat 2 shows the failure starting on the hook's own plane
-  ("But seconds after takeoff, its nose pitched up and wouldn't come down"), the plane big and climbing wrong.
-**Repeated after it was written** (made 26–29 Nov, all ending or opening beat 2 with a question):
-- v-20261126-41 (Colgan Air, stall warning; stayed 44.1%, the channel's lowest of 100+ views), −19.5% at 5.5 s:
-  the `wing` beat (4.1–11.8 s) pulled out to a small airliner in the cloud with a half-typed "COL" label, restated
-  the hook ("Near Buffalo, that shaking was the stall warning. It fires before a wing stalls.") and ended on
-  "So what should a pilot do?" (another −8.8% at 10.6 s on those words).
-- v-20261127-41 (BP Texas City; the best, 63.3%), −14.2% at 5.3 s: the `inside` beat said "158 feet" but the 5 s
-  still shows the tower with no figure yet (the 158/170 boxes are up by 10 s); it ended on "Where does it go?"
-  (−6.9% at 9.1 s).
-- v-20261128-41 (Colgan Air, stick pusher), −16% at 7.8 s: the `how` beat (3.8–14.6 s, 10.8 s long) opened on
-  "So why didn't it save the plane?" over a half-typed "WHY DIDN" label, then explained how a stick pusher works.
-- v-20261129-41 (Mars Climate Orbiter; only 29 views, support), −58% at 5.8 s in `heights`; and −16.7% at 16.8 s
-  on "So how did it sink so low?".
-Earlier:
-- v-20261122-41 (Mississippi tanker), −15.5% at 5.3 s: the `rudder` beat cut from the tanker to a glowing orange
-  slab with no hull or river in frame, over "Its rudder had stuck to starboard" (a sailor's word).
-- v-20261125-41 (Titan), −21.1% at 7.0 s: the `deep` beat (4.4–10.8 s) left the lit 3D sub for a flat green sonar
-  column where Titan is a dot, then stalled on "So what happened?".
-- v-20261123-41 (Kobe Bryant's helicopter), −16.6% at 5.2 s: the `climb` beat (3.7–10.8 s) pulled out of the cloud
-  to a speck of a helicopter over sunny desert hills; the 1,500 and 2,400 figures only came at 7.4 s. Its `toll`
-  counter still read 0 while the voice said "two minutes" (30 s).
-- v-20261124-41 (Tacoma Narrows; only 39 views, so support), −31.3% at 5.5 s: the `gertie` beat was backstory
-  ("It was four months old, and its builders called it Galloping Gertie") on a calm deck with a calendar sign.
-- v-20261121-42 (Lac-Mégantic), −11.3% at 5.4 s: the dial read 3 while the voice said 65.
-Fix: the 3–8 s beat keeps the subject from frame 1 big and whole in its place (push in on it; never a pull-out to a
-speck, a flat diagram or a cutaway with the vehicle gone; diagrams come after 10 s), moves the story forward with the
-next hard fact in everyday words (never a question like "So what happened?", never backstory such as its age or
-nickname, never a sailor's or pilot's term), and lands any figure on screen on the word that says it (a counter
-reaches its value by that word, never after).
-The beat is one or two short statements, at most about 6 s, with no "?" anywhere in it and no "So what/why/how…"
-opener; it never restates the hook or explains how a system works (that comes after 10 s, if at all). No beat
-before the loop ends on a question. Every label in the beat is fully typed by 4.5 s, and the figure box is on screen
-on its word. Never open beat 2 on a setup clause ("In a May storm,", "None of them did.") or the toll; the toll belongs to the
-payoff. The best beat 2 shows the failure starting, on the hook's own subject, as the words say it: Air Midwest
-(v-20261201-41, −10.2%): "But seconds after takeoff, its nose pitched up and wouldn't come down" over the plane climbing
-wrong. When the line says something happened (coaches left the rails), it happens on screen on those words.
-
-## 7. The failure moment is the hero shot (2026-11-21; raised 2026-12-05)
+## 7. The failure moment is the hero shot (2026-11-21; raised 2026-12-05, 2026-12-09)
+Seen in (raised 2026-12-09): v-20261203-41 (Dreamworld), −21.0% at 1.8 s on "and 4 riders killed" over a calm raft
+drifting on a sunny river: an all-clear frame under a toll. v-20261205-42 (Ocean Ranger), −15.3% at 1.4 s: the rig
+standing level in the storm, nothing failing. **Repeated after it was raised:** v-20261206-41 (Aloha, made 6 Dec), −11.3%
+at 1.4 s: the jet cruising whole, the seam only faintly tinted. Atlantic Southeast (v-20261204-41) opened on the red
+failing blade and had no drop before 5 s; Big Dig and Edmund Fitzgerald, no measured drop before 4.7 s.
 Seen in (raised 2026-12-05): v-20261201-41 (Air Midwest), −17.6% at 1.5 s: frame 1 is the plane parked fine on the
 runway under a green "LOAD SHEET: UNDER LIMIT ✓" plate, over "On paper, Air Midwest's plane was under its limit": an
 all-clear, nothing wrong in the picture. v-20261130-42 (Schoharie Creek), −12.3% at 1.4 s: "One pier… stood on a hole"
