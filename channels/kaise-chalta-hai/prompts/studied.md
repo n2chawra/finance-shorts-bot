@@ -10,6 +10,9 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 
 ## Rules (most-seen first)
 
+- **R-force-diagram-overlay** (3d, seen in 1 study): when when describing invisible forces or flow: Overlay pulsing directional 3D arrows to visualize physical forces or water pressure.. Our kit: LiftArrow
+- **R-synced-3d-assembly** (3d, seen in 1 study): when when the line describes structural construction steps: Animate 3D parts sliding/falling into place exact to spoken verb audio cues.. Our kit: AssemblyFlyIn, ExplodedStack3D, moments on a spoken word
+- **R-technical-term-pin** (text, seen in 1 study): when when the line defines a technical term: Display checked label badge with pointer line at key technical term spoken moment.. Build first: A text piece in remotion/src/three/ that does "Callout Label Pin": Display checked label badge with pointer line at key technical term spoken moment.
 - **R-counter-example-morph** (3d, seen in 1 study): when When addressing common misconceptions: Morph primary model into alternative geometry and apply force simulation.. Our kit: MisconceptionMorph
 - **R-cross-section-highlight** (3d, seen in 1 study): when When explaining specific mechanical parts: Isolate model segment, colorize with bright solid shader while darkening surroundings.. Our kit: SegmentSpotlight
 - **R-particle-stress-visualization** (3d, seen in 1 study): when When discussing contact forces: Spawn small red sphere particles at contact point moving downwards.. Our kit: ContactStress
@@ -18,6 +21,11 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 - **R-problem-highlighting-animation** (3d, seen in 1 study): when when explaining why old technology failed: Highlight friction or fluid leaks in bright colors before introducing solutions.. Our kit: FaultHighlight
 
 ## Owner asked / Gemini answered
+
+### Behati Nadi Ke Beech Bridge Ka Pillar Kaise Banta Hai? (owner asked: See how fluidly things are animated while things said to match. Like a story. Animation.)
+- 3D elements animate instantly upon narrator mention, creating synchronized storytelling.
+- Key engineering terminology appears visually as labeled pop-up pin tags exact to speech.
+- Problem-solution beats use visual indicators like red arrows and cross-sections before resolution animations.
 
 ### Why Are Railway Tracks I-Shaped Instead of Square? 🤔 (3D Animation In Hindi) #shorts (owner asked: Animation style, pace, script , story telling, colors , zooms , direction)
 - 3D CAD aesthetic with realistic material textures and blueprint floor.
