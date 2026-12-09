@@ -1069,6 +1069,8 @@ test("agents page shows each channel's own research, reviewer, scout and studio 
 test("long videos page opens every tab and range from the link, without console errors", async ({ page }) => {
   const errors = watchConsole(page);
   await signIn(page);
+  // the sample's suggested videos carry YouTube thumbnails; serve a sample picture so the test never needs the network
+  await page.route("https://i.ytimg.com/**", (route) => route.fulfill({ path: "public/sample/myth_vs_fact/preview.png" }));
   await page.goto("/long");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Long videos/, { timeout: 30_000 });
   await expect(page.getByRole("tab", { name: "Overview" })).toHaveAttribute("aria-selected", "true");

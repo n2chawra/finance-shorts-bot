@@ -62,7 +62,7 @@ function Headlines({ d }: { d: Long }) {
   const imp = daily.map((x) => x.impressions).filter((v): v is number => v !== null);
   const ctr = daily.map((x) => x.ctr).filter((v): v is number => v !== null);
   return (
-    <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 md:grid-cols-3 2xl:grid-cols-6">
+    <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 2xl:grid-cols-6">
       <HeroStat label="Views" icon={Eye} value={t.views} fmt={fmtCompact} prev={p?.views} spark={daily.map((x) => x.views)}
         sub={p ? `${fmtCompact(p.views)} the period before` : `${RANGE_WORDS[d.range]}, long videos only`} />
       <HeroStat label="Watch hours" icon={Clock} value={t.watchHours} fmt={(x) => x.toFixed(x < 100 ? 1 : 0)} prev={p?.watchHours} accent="var(--c7)"
@@ -130,7 +130,7 @@ function OverTime({ d, className = "" }: { d: Long; className?: string }) {
           {metric === "impressions" || metric === "ctr" ? REACH_WAIT : "Daily totals arrive with the stats job every 3 hours, about 2 days behind YouTube."}
         </Waiting>
       ) : (
-        <OverTimeChart labels={d.daily.map((x) => fmtDayKey(x.day))} values={values} prev={prev} dots={dots} fmt={m.fmt} full={m.full} color={m.color}
+        <OverTimeChart labels={d.daily.map((x) => fmtDayKey(x.day))} values={values} prev={prev} dots={dots} fmt={m.fmt} full={m.full} color={m.color} height={290}
           ariaLabel={`Daily ${m.label.toLowerCase()} of long videos over ${RANGE_WORDS[d.range]}, with ${d.publishDays.length} publish days marked`} />
       )}
       {!empty && (

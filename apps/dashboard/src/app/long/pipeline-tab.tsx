@@ -77,11 +77,9 @@ function SlotsCard({ d, open }: { d: Long; open: number }) {
         )}
         <div className="grid gap-3 sm:grid-cols-3">
           <div className="rounded-[10px] bg-surface-2 px-3 py-2.5">
-            <div className="flex items-baseline justify-between text-[12px] text-muted">
-              <span>Long backlog</span>
-              <span className="tabular-nums"><b className="text-[15px] text-ink">{p.backlog}</b> / {p.backlogCap}</span>
-            </div>
-            <div className="mt-2"><Meter value={p.backlog} max={p.backlogCap} label={`Long backlog ${p.backlog} of ${p.backlogCap}`} tone={full ? "good" : p.backlog === 0 && open ? "warning" : "brand"} /></div>
+            <div className="text-[12px] text-muted">Long backlog</div>
+            <div className="mt-1 text-[15px] font-semibold tabular-nums">{p.backlog} <span className="text-[12px] font-medium text-muted">of {p.backlogCap} ready</span></div>
+            <div className="mt-1.5"><Meter value={p.backlog} max={p.backlogCap} label={`Long backlog ${p.backlog} of ${p.backlogCap}`} tone={full ? "good" : p.backlog === 0 && open ? "warning" : "brand"} /></div>
             <div className="mt-1.5 text-[11.5px] text-muted">{full ? "Full: Studio makes no more until one goes out" : `${p.backlogCap - p.backlog} more fit before Studio stops`}</div>
           </div>
           <div className="rounded-[10px] bg-surface-2 px-3 py-2.5">

@@ -46,9 +46,9 @@ export function AudienceTab({ d }: { d: Long }) {
         {a.country.length ? (
           <>
             <WorldMap slices={a.country} />
-            <div className="mt-4 grid gap-x-6 gap-y-1.5 md:grid-cols-2">
-              <RankList slices={a.country.slice(0, 6)} kind="country" />
-              {a.country.length > 6 && <RankList slices={a.country.slice(6, 12)} kind="country" />}
+            {/* one list (bars on one scale), flowing down two columns from md up */}
+            <div className="mt-4 md:[&>ul]:grid md:[&>ul]:grid-flow-col md:[&>ul]:grid-rows-6 md:[&>ul]:gap-x-6">
+              <RankList slices={a.country} kind="country" max={12} />
             </div>
           </>
         ) : <Waiting icon={Globe2} title="No country data yet">The nightly deep stats job reads countries once long videos have views, 2-3 days behind YouTube.</Waiting>}
@@ -60,7 +60,7 @@ export function AudienceTab({ d }: { d: Long }) {
         </Card>
       </div>
       <Card title="Operating systems" icon={MonitorSmartphone} description="Views by operating system">
-        {a.os.length ? <div className="grid gap-x-6 gap-y-1.5 md:grid-cols-2"><RankList slices={a.os.slice(0, 4)} /><RankList slices={a.os.slice(4, 8)} /></div>
+        {a.os.length ? <div className="md:[&>ul]:grid md:[&>ul]:grid-flow-col md:[&>ul]:grid-rows-4 md:[&>ul]:gap-x-6"><RankList slices={a.os} max={8} /></div>
           : <Waiting icon={MonitorSmartphone} title="No operating systems yet">Filled by the nightly deep stats job.</Waiting>}
       </Card>
     </>

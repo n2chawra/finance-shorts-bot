@@ -110,9 +110,14 @@ export function OverTimeChart({ labels, values, prev, dots, fmt, full, color, he
           {prev.some((v) => v !== null) && (
             <path d={pathOf(prev, x, y)} fill="none" stroke="var(--ring-strong)" strokeWidth={1.6} strokeDasharray="5 5" strokeLinejoin="round" />
           )}
-          {area && <motion.path key={`a${n}${color}`} d={area} fill={`url(#${gradId})`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.3 }} />}
-          <motion.path key={`l${n}${color}`} d={line} fill="none" stroke={color} strokeWidth={2.2} strokeLinejoin="round" strokeLinecap="round"
-            initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.9, ease: EASE }} />
+          {/* drawn left to right through a growing clip (a pathLength dash trick renders patchily in some Chromium captures) */}
+          <clipPath id={`${gradId}c`}>
+            <motion.rect key={`c${n}${color}`} x={0} y={0} width={w} height={height} style={{ originX: 0 }} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.9, ease: EASE }} />
+          </clipPath>
+          <g clipPath={`url(#${gradId}c)`}>
+            {area && <path d={area} fill={`url(#${gradId})`} />}
+            <path d={line} fill="none" stroke={color} strokeWidth={2.2} strokeLinejoin="round" strokeLinecap="round" />
+          </g>
           {[...dots.keys()].map((i) => values[i] !== null && values[i] !== undefined && (
             <circle key={`d${i}`} cx={x(i)} cy={y(values[i]!)} r={hover === i ? 6 : 4.5} fill="var(--surface)" stroke="var(--c2)" strokeWidth={2.4} pointerEvents="none" />
           ))}
@@ -183,6 +188,7 @@ export function YppRings({ hours, goalHours, subs, goalSubs, size = 136 }: { hou
 /** Cumulative views by hour since publish (solid, with a "now" dot) against the typical long launch (dashed). */
 export function LaunchCurve({ launch, typical, height = 150 }: { launch: number[]; typical: number[]; height?: number }) {
   const [ref, w] = useWidth();
+  const clipId = `lc${useId().replace(/:/g, "")}`;
   const pad = { top: 12, right: 12, bottom: 22, left: 40 };
   const hours = Math.max(72, launch.length - 1, typical.length - 1);
   const ticks = niceTicks(Math.max(1, ...launch, ...typical));
@@ -208,9 +214,11 @@ export function LaunchCurve({ launch, typical, height = 150 }: { launch: number[
             <text key={hr} x={x(hr)} y={height - 5} textAnchor={hr === 0 ? "start" : hr === 72 ? "end" : "middle"} fontSize={10.5} fill="var(--muted)">{hr} h</text>
           ))}
           {typical.length > 1 && <path d={path(typical)} fill="none" stroke="var(--ring-strong)" strokeWidth={1.8} strokeDasharray="5 4" />}
+          <clipPath id={`${clipId}`}>
+            <motion.rect x={0} y={0} width={w} height={height} style={{ originX: 0 }} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.9, ease: EASE }} />
+          </clipPath>
           {launch.length > 1 && (
-            <motion.path d={path(launch)} fill="none" stroke="var(--c1)" strokeWidth={2.4} strokeLinejoin="round" strokeLinecap="round"
-              initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.9, ease: EASE }} />
+            <path d={path(launch)} clipPath={`url(#${clipId})`} fill="none" stroke="var(--c1)" strokeWidth={2.4} strokeLinejoin="round" strokeLinecap="round" />
           )}
           {last >= 0 && (
             <g>

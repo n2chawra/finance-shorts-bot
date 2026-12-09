@@ -8,7 +8,7 @@ import { motion } from "motion/react";
 import { RankList } from "@/components/studio-charts";
 import { Waiting } from "@/components/studio-parts";
 import { Card } from "@/components/ui";
-import { fmtCompact, fmtNum } from "@/lib/format";
+import { fmtCompact, fmtDayKey, fmtNum } from "@/lib/format";
 import { viewedPct } from "@/lib/labels";
 import type { Long } from "@/lib/long-schema";
 import type { Slice } from "@/lib/studio-schema";
@@ -37,7 +37,7 @@ export function ReachTab({ d }: { d: Long }) {
       )}
       {hasReach && (
         <Card title="Impressions and click-through over time" icon={TrendingUp}
-          description={`How often YouTube showed the long videos' thumbnails, and how often that turned into a view${d.refreshed.reachThrough ? ` · reach report through ${d.refreshed.reachThrough}` : ""}`}>
+          description={`How often YouTube showed the long videos' thumbnails, and how often that turned into a view${d.refreshed.reachThrough ? ` · reach report through ${fmtDayKey(d.refreshed.reachThrough)}` : ""}`}>
           <ReachOverTime days={r.daily} />
         </Card>
       )}
@@ -169,7 +169,7 @@ function ThumbsCard({ d }: { d: Long }) {
   return (
     <Card title="Thumbnails by click-through" icon={ImageIcon} description={`Best to worst${med !== null ? ` · green beats our long median of ${(med * 100).toFixed(1)}%` : ""}`}>
       {th.length ? (
-        <ol className="no-scrollbar -mx-1 flex snap-x gap-3 overflow-x-auto px-1 pb-1">
+        <ol className="no-scrollbar scroll-fade-x -mx-1 flex snap-x gap-3 overflow-x-auto px-1 pb-1">
           {th.map((t, i) => {
             const good = med !== null && t.ctr >= med;
             return (

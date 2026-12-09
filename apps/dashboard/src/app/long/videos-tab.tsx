@@ -101,17 +101,17 @@ export function VideosTab({ d }: { d: Long }) {
 
 // ---------------- table ----------------
 
-const VIDEO_W = 300;
+const VIDEO_W_MIN = 190;
 
 function Table({ rows, cols, sort, setSort, open }: {
   rows: LongRow[]; cols: Col[]; sort: { key: string; dir: 1 | -1 }; setSort: React.Dispatch<React.SetStateAction<{ key: string; dir: 1 | -1 }>>; open: (id: string) => void;
 }) {
-  const minW = VIDEO_W + 96 + 84 + cols.reduce((s, c) => s + c.w, 0);
-  const th = "whitespace-nowrap border-b border-line bg-surface-2 px-2 py-2.5 text-right font-semibold";
+  const minW = VIDEO_W_MIN + 96 + 84 + cols.reduce((s, c) => s + c.w, 0);
+  const th = "whitespace-nowrap border-b border-line bg-surface-2 px-2 py-2.5 font-semibold";
   const head = (key: string, label: string, hint?: string, extra = "") => {
     const on = sort.key === key;
     return (
-      <th key={key} scope="col" title={hint} aria-sort={on ? (sort.dir < 0 ? "descending" : "ascending") : "none"} className={`${th} ${extra}`}>
+      <th key={key} scope="col" title={hint} aria-sort={on ? (sort.dir < 0 ? "descending" : "ascending") : "none"} className={`${th} text-right ${extra}`}>
         <button type="button" onClick={() => setSort((s) => ({ key, dir: s.key === key ? (-s.dir as 1 | -1) : -1 }))}
           className={`inline-flex items-center gap-1 rounded font-semibold hover:text-brand-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${on ? "text-brand-text" : ""}`}>
           {label}{on ? (sort.dir < 0 ? <ArrowDown aria-hidden className="size-3" /> : <ArrowUp aria-hidden className="size-3" />) : <ChevronsUpDown aria-hidden className="size-3 opacity-40" />}
@@ -134,19 +134,19 @@ function Table({ rows, cols, sort, setSort, open }: {
               <th scope="col" className={`${th} sticky left-0 z-10 pl-5 text-left`}>Video</th>
               {head(SORT_PUBLISHED, "Published")}
               {cols.map((c) => head(c.key, c.label, c.hint))}
-              <th scope="col" className={`${th} pr-5`}>Verdict</th>
+              <th scope="col" className={`${th} pr-5 text-right`}>Verdict</th>
             </tr>
           </thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r.videoId} className="group/row cursor-pointer" onClick={(e) => { if (!(e.target as HTMLElement).closest("a")) open(r.videoId); }}>
-                <td className="sticky left-0 z-[5] border-b border-line bg-surface px-2 py-2 pl-5 group-last/row:border-0 group-hover/row:bg-surface-2" style={{ width: VIDEO_W }}>
-                  <Link href={`/videos/${r.videoId}`} className="flex min-w-[240px] items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
+                <td className="sticky left-0 z-[5] border-b border-line bg-surface px-2 py-2 pl-5 group-last/row:border-0 group-hover/row:bg-surface-2 w-[190px] sm:w-[300px]">
+                  <Link href={`/videos/${r.videoId}`} className="flex min-w-[170px] items-center gap-2.5 rounded-md sm:min-w-[240px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
                     <span className="relative shrink-0">
-                      <img src={r.thumbnailUrl} alt="" loading="lazy" className="aspect-video w-20 rounded-lg border border-ring bg-surface-3 object-cover" />
+                      <img src={r.thumbnailUrl} alt="" loading="lazy" className="aspect-video w-12 rounded-lg sm:w-20 border border-ring bg-surface-3 object-cover" />
                     </span>
                     <span className="min-w-0">
-                      <span className="line-clamp-2 font-semibold leading-snug text-ink hover:underline">{r.title}</span>
+                      <span className="line-clamp-2 text-[12.5px] font-semibold leading-snug text-ink hover:underline sm:text-[13px]">{r.title}</span>
                       <span className="text-[11.5px] text-muted">{storyLabel(r.story)}</span>
                     </span>
                   </Link>
@@ -184,7 +184,9 @@ function Grid({ rows, d }: { rows: LongRow[]; d: Long }) {
       {rows.map((r) => {
         const curve = curves.get(r.videoId);
         const v = r.views7 ?? r.views;
-        const ratio = mid ? v / mid : null;
+        // a video under 7 days old has no fair comparison yet: its bar stays neutral and unlabelled
+        const ratio = mid && r.views7 !== null ? v / mid : null;
+        const fill = mid ? Math.min(100, (v / mid / 2) * 100) : 0;
         return (
           <li key={r.videoId} className="min-w-0">
             <Link href={`/videos/${r.videoId}`} className="panel-sm hover-raise flex h-full flex-col gap-2.5 bg-surface p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
@@ -211,7 +213,7 @@ function Grid({ rows, d }: { rows: LongRow[]; d: Long }) {
                 </span>
                 <span className="relative mt-1.5 block h-1.5 rounded-full bg-surface-3" aria-hidden>
                   <span className={`absolute inset-y-0 left-0 rounded-full ${ratio === null ? "bg-series" : ratio > 1 + NEAR ? "bg-good" : ratio < 1 - NEAR ? "bg-critical" : "bg-series"}`}
-                    style={{ width: `${Math.min(100, ratio === null ? 0 : (ratio / 2) * 100)}%` }} />
+                    style={{ width: `${fill}%` }} />
                   {mid !== null && <span className="absolute -top-1 left-1/2 h-3.5 w-0.5 rounded-full bg-ink" />}
                 </span>
               </span>

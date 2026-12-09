@@ -111,9 +111,13 @@ export function CompareCurves({ series, unit, height = 260 }: { series: CompareS
             <text key={t} x={x(t)} y={height - 6} fontSize={10.5} fill="var(--muted)" className="tabular-nums"
               textAnchor={i === 0 ? "start" : i === xTicks.length - 1 && x(t) > w - pad.r - 20 ? "end" : "middle"}>{xLabel(t)}</text>
           ))}
-          {series.map((s, i) => (
-            <motion.path key={`${s.key}${unit}`} d={path(s)} fill="none" stroke={s.color} strokeWidth={s.dashed ? 2 : 2.4} strokeLinejoin="round" strokeLinecap="round"
-              strokeDasharray={s.dashed ? "5 4" : undefined} opacity={pin && pin !== s.key && !s.dashed ? 0.35 : 1}
+          {series.map((s, i) => s.dashed ? (
+            // a dashed line can't also draw itself in (motion's pathLength takes over the dash array)
+            <motion.path key={`${s.key}${unit}`} d={path(s)} fill="none" stroke="var(--ink2)" strokeWidth={2} strokeDasharray="5 4" strokeOpacity={0.7}
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }} />
+          ) : (
+            <motion.path key={`${s.key}${unit}`} d={path(s)} fill="none" stroke={s.color} strokeWidth={2.4} strokeLinejoin="round" strokeLinecap="round"
+              opacity={pin && pin !== s.key ? 0.35 : 1}
               initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.9, delay: i * 0.06, ease: EASE }} />
           ))}
           {hover !== null && (
@@ -222,7 +226,6 @@ export function ShownVsClicked({ dots, ctrMedian, impMedian, height = 300 }: { d
             <line x1={pad.l} x2={w - pad.r} y1={y(0)} y2={y(0)} stroke="var(--axis)" />
             <line x1={mx} x2={mx} y1={pad.t} y2={y(0)} stroke="var(--ring-strong)" strokeDasharray="4 4" />
             <line x1={pad.l} x2={w - pad.r} y1={my} y2={my} stroke="var(--ring-strong)" strokeDasharray="4 4" />
-            <text x={w - pad.r - 2} y={my - 5} fontSize={10.5} textAnchor="end" fontWeight={600} fill="var(--ink2)" stroke="var(--surface)" strokeWidth={3} paintOrder="stroke">median CTR {(ctrMedian * 100).toFixed(1)}%</text>
             {[...dots].sort((a, b) => b.views - a.views).map((d, i) => (
               <a key={d.videoId} href={`/videos/${d.videoId}`} aria-label={`${d.title}: ${fmtNum(d.impressions)} impressions, ${(d.ctr * 100).toFixed(1)}% click-through, ${fmtNum(d.views)} views`}
                 onPointerEnter={() => setHover(d.videoId)} onPointerLeave={() => setHover(null)} onFocus={() => setHover(d.videoId)} onBlur={() => setHover(null)}
@@ -258,7 +261,7 @@ export function ShownVsClicked({ dots, ctrMedian, impMedian, height = 300 }: { d
         )}
       </div>
       <div className="mt-1 flex flex-wrap justify-between gap-2 text-[11px] text-muted">
-        <span>Impressions → (log scale; split at the median, {fmtCompact(impMedian)})</span>
+        <span>Impressions → (log scale) · split at the medians: {fmtCompact(impMedian)} impressions, {(ctrMedian * 100).toFixed(1)}% CTR</span>
         <span>Dot size: views · Tab to a dot, Enter opens it</span>
       </div>
     </div>

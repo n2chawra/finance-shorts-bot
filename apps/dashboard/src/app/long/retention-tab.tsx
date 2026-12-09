@@ -55,13 +55,13 @@ function CompareCard({ d }: { d: Long }) {
         <Waiting icon={Activity} title="No retention curves yet">YouTube draws a long video&apos;s curve once enough people have watched it; the daily stats job reads it a day or two after it goes out.</Waiting>
       ) : (
         <>
-          <div className="mb-3 flex flex-wrap gap-1.5" role="group" aria-label={`Videos to compare, up to ${MAX_PICK}`}>
+          <div className="no-scrollbar scroll-fade-x -mx-1 mb-3 flex gap-1.5 overflow-x-auto px-1 py-0.5 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0" role="group" aria-label={`Videos to compare, up to ${MAX_PICK}`}>
             {d.curves.map((c) => {
               const on = picked.includes(c.videoId);
               const full = !on && picked.length >= MAX_PICK;
               return (
                 <button key={c.videoId} type="button" aria-pressed={on} disabled={full} onClick={() => toggle(c.videoId)} title={full ? `Up to ${MAX_PICK}: unpick one first` : c.title}
-                  className={`inline-flex max-w-[240px] items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring-strong disabled:opacity-40 ${
+                  className={`inline-flex max-w-[240px] shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring-strong disabled:opacity-40 ${
                     on ? "border-ring-strong bg-surface-3 text-ink" : "border-ring bg-surface text-ink2 hover:border-ring-strong"}`}>
                   <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ background: on ? color(c.videoId) : "var(--ring-strong)" }} />
                   <span className="truncate">{c.title}</span>
