@@ -153,9 +153,9 @@ Three a week, 4-6 min, only the families where most videos passed 10K from small
 
 ## M13 — Long videos tab (owner, 2026-12-09; `docs/plans/long-videos-tab.md`)
 A dashboard page for long videos only: reach, watch time, retention by chapter, monetization progress, the stop rule.
-- [ ] Step 1: `/long` route, nav, `/api/long`, Overview on existing data, Videos tab
-- [ ] Step 2: Retention, Reach and Audience tabs
-- [ ] Step 3: new data (chapter starts, launch curves, Lifetime range), monetization rings, stop-rule card, Pipeline tab
+- [x] Step 1: `/long` route, nav, `/api/long`, Overview on existing data, Videos tab
+- [x] Step 2: Retention, Reach and Audience tabs
+- [x] Step 3: new data (chapter starts, launch curves, Lifetime range), monetization rings, stop-rule card, Pipeline tab
 
 ## Later (not scheduled)
 - Edit title/description of a queued video before upload

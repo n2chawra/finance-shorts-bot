@@ -255,7 +255,7 @@ function Spotlight({ d, className = "" }: { d: Long; className?: string }) {
           {l.ai && (
             <p className="rounded-[10px] bg-violet-soft px-3 py-2.5 text-[12.5px] leading-relaxed text-ink2">
               <span className="mr-1 inline-flex items-center gap-1 font-semibold text-violet-text"><Sparkles aria-hidden className="size-3.5" />Auditor:</span>{l.ai.headline}
-              {l.ai.next && <span className="text-muted"> Next time: {l.ai.next}</span>}
+              {l.ai.next && <span className="text-muted">{/[.!?]\s*$/.test(l.ai.headline) ? " " : ". "}Next time: {l.ai.next}</span>}
             </p>
           )}
         </div>
