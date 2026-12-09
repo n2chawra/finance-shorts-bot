@@ -1,0 +1,41 @@
+{
+  "agent": "studio",
+  "day": "2026-12-09",
+  "startedAt": "2026-12-09T05:13:59Z",
+  "finishedAt": "2026-12-09T08:19:37Z",
+  "summary": "Made and shipped the channel's first long video, L-20261209-11 'How Mexico Got Its Borders (and Lost Half Its Map)' (4:41, map history, 48 directed beats), for the Thu 04:37 IST slot.",
+  "decision": "acted",
+  "why": "state --format long said video (0 of 3 for week 2026-W50, backlog 0). The first due format, long_elimination, was skipped: its feed topic has no per-country data tables, which every deletion must be computed from. Of the map-history topics I took Mexico over Poland because all its dates are 1821-1853. Poland's pre-1800 years were then spoken as 'about one thousand eight hundred'; that was fixed on main during the run.",
+  "findings": [
+    {
+      "title": "Fact review failed once, then passed",
+      "detail": "Round 1: the strip between the Nueces and the Rio Grande was drawn as Texas's land, the recap dated the strip's loss to 1845, and the Córdoba line overstated Spain's recognition. All three were fixed: the strip is hatched in both sides' colours and labelled with each side's claim, the loss is dated by the 1848 treaty, and the line now says independence was 'sealed in the Treaty of Córdoba'. Round 2 passed; the sources were archives.gov, history.state.gov and Britannica (the 55% share and every year checked)."
+    },
+    {
+      "title": "QA passed the stills on the first review",
+      "detail": "Minor notes left: the Tucson label overlaps the 'southern Arizona' tag at 3:53, the capital beat opens bare at 0:24, and the mean audio level is -16 dB."
+    },
+    {
+      "title": "The stills took five rounds of the automatic checks before QA",
+      "detail": "The checks flagged empty frames (big flat era fills) and gaps of 3 s or more with nothing new. Fixed with real terrain (ranges and rivers), sea marks, a paper texture and more changes on the spoken words. The paper texture makes the full render slow, about 2 hours for 4:41."
+    }
+  ],
+  "changes": [
+    {
+      "title": "L-20261209-11 shipped to main, mp4 on media/L-20261209-11",
+      "detail": "Thumbnails: A 'Half gone' (8, picked), B 'It was all Mexico' (6), C 'Where did Texas end?' (6)."
+    },
+    {
+      "title": "Backlog: elimination needs per-country tables",
+      "detail": "Added geo-long-elimination-tables to longform/backlog.json for Scout and research.",
+      "branch": "agent/studio/2026-12-09/geography-maps-geopolitical-mysteries"
+    }
+  ],
+  "nextCheck": "2026-12-16",
+  "links": [
+    {
+      "label": "Video folder",
+      "url": "channels/geography-maps-geopolitical-mysteries/videos/L-20261209-11/"
+    }
+  ]
+}

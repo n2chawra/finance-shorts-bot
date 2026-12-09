@@ -54,6 +54,17 @@
       "priority": "normal",
       "found": "2026-12-08",
       "status": "open"
+    },
+    {
+      "id": "geo-long-elimination-tables",
+      "kind": "craft",
+      "title": "Elimination topics need per-country sourced tables before Studio can make them",
+      "detail": "2026-12-09: the first due long format (long_elimination, topic 2026-12-08-five-real-map-rules) was skipped because the feed topic has only 5 headline facts and no per-country `tables` (population, area, coastline, neighbours, highest point for every country, each with source and URL). Every deletion must be computed by code from such a table (recipe 'Real data only'). Scout/research: add `tables` to the topic in longform/topics.json; then Studio can make it. Studio made the map-history topic (Mexico) instead.",
+      "where": "script",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-09",
+      "status": "open"
     }
   ]
 }
