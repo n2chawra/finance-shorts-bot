@@ -1,0 +1,21 @@
+{
+  "agent": "reviewer",
+  "day": "2026-12-09",
+  "startedAt": "2026-12-09T16:37:49Z",
+  "finishedAt": "2026-12-09T16:39:27Z",
+  "summary": "Kaise Chalta Hai: watched the 3 new Shorts with retention (bullet-train gantry, Vande Bharat, sugarcane harvester); raised two lessons and moved the old-way challenger to the top.",
+  "decision": "acted",
+  "why": "Bullet-train gantry lost 24.5% at 7.0 s on a parked '970 t' line (lesson #1); sugarcane lost 20.9% at 5.25 s with the question arriving at ~7 s (lesson #2); Vande Bharat lost 30.2% at 4.88 s on its old-way line. Every Short so far loses 14-30% in beat 2, but the recipe sets the old way there, so that goes to the weekly loop, not a lesson.",
+  "findings": [
+    {"title": "Beat 2 loses 14-30% on every Short", "detail": "7 of 7 videos with drop data lose their biggest share at 4-8 s; none shows the inside before ~12 s."},
+    {"title": "Old-way beat: biggest single drop on the channel", "detail": "v-20261204-71 -30.2% at 4.88 s on the locomotive line (180 views)."},
+    {"title": "Sugarcane harvester is the channel's best held", "detail": "v-20261205-71 stayed 66.5%: machine's own moment in frame 0, short old way, inside held from 14 s."}
+  ],
+  "changes": [
+    {"title": "Lesson #1 raised with v-20261203-71", "detail": "A figure on the machine still needs the machine doing something on that word.", "branch": "agent/reviewer/2026-12-09/kaise-chalta-hai"},
+    {"title": "Lesson #2 raised with v-20261205-71", "detail": "The question belongs in line 1; line 2 never ends on कैसे?/क्यों?.", "branch": "agent/reviewer/2026-12-09/kaise-chalta-hai"},
+    {"title": "Challenger kch-old-way-short moved to the top with new evidence", "detail": "channels/kaise-chalta-hai/cycle/backlog.json", "branch": "agent/reviewer/2026-12-09/kaise-chalta-hai"}
+  ],
+  "nextCheck": "2026-12-12",
+  "links": [{"label": "Report", "url": "channels/kaise-chalta-hai/review/2026-12-09.md"}]
+}

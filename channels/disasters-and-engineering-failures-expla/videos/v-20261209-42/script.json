@@ -1,0 +1,734 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 51907,
+ "story": "promo_why_it_failed",
+ "shape": "the-numbers-it-believed",
+ "currency": "USD",
+ "style": {
+  "recipe": "storm-weather",
+  "palette": "sky",
+  "genre": "undertow",
+  "key": "A",
+  "bpm": 58
+ },
+ "arms": {
+  "length": "30-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "myth",
+ "cta": "The typed figures, or no one checking them: which should have stopped it? Comment",
+ "feed_id": "2026-12-09-golden-ray-ballast-entry",
+ "facts": [
+  {
+   "label": "Turn to starboard the ship made, degrees",
+   "value": 68,
+   "unit": "count",
+   "as_of": "2026-12-09",
+   "source": "NTSB",
+   "url": "https://www.ntsb.gov/news/press-releases/Pages/NR20210914b.aspx",
+   "fixed": true
+  },
+  {
+   "label": "Heel to port the ship reached, degrees",
+   "value": 60,
+   "unit": "count",
+   "as_of": "2026-12-09",
+   "source": "NTSB",
+   "url": "https://www.ntsb.gov/news/press-releases/Pages/NR20210914b.aspx",
+   "fixed": true
+  },
+  {
+   "label": "Vehicles aboard, more than",
+   "value": 4100,
+   "unit": "count",
+   "as_of": "2026-12-09",
+   "source": "NTSB",
+   "url": "https://www.ntsb.gov/news/press-releases/Pages/NR20210914b.aspx",
+   "fixed": true
+  },
+  {
+   "label": "Hours four engineering crew were trapped, nearly",
+   "value": 40,
+   "unit": "count",
+   "as_of": "2026-12-09",
+   "source": "NTSB",
+   "url": "https://www.ntsb.gov/news/press-releases/Pages/NR20210914b.aspx",
+   "fixed": true
+  },
+  {
+   "label": "Damages",
+   "value": 200,
+   "unit": "money_million",
+   "currency": "USD",
+   "as_of": "2026-12-09",
+   "source": "NTSB",
+   "url": "https://www.ntsb.gov/news/press-releases/Pages/NR20210914b.aspx",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "narrator": "bm_lewis",
+ "studied_skip": "the channel has no study rules yet",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "roll",
+  "sec": 3.6,
+  "words": "*One* turn",
+  "tag": "Golden Ray",
+  "angle": "myth",
+  "pattern": "the niche's covers show the ship lying on its side in the sound; ours shows it mid-roll with its red bottom rising",
+  "references": [
+   {
+    "id": "kGIZmyLlb7I",
+    "views": 1766205,
+    "what": "the car carrier on its side"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "The Golden Ray's computer said the ship was stable.",
+   "events": {
+    "Golden": {
+     "word": "Golden"
+    },
+    "computer": {
+     "word": "computer"
+    },
+    "stable": {
+     "word": "stable"
+    }
+   },
+   "params": {
+    "component": "Sound",
+    "mode": "hook",
+    "place": "the car carrier already leaning in its turn down a grey sound, its red bottom showing, the stability program's screen beside it reading STABLE",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "computer",
+      "size": "medium"
+     },
+     {
+      "at": "stable",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Golden",
+      "what": "the tall white car carrier leans in the sound with GOLDEN RAY, the date caption and the reconstruction tag on screen from the first frame"
+     },
+     {
+      "at": "computer",
+      "what": "push in past the stability screen beside the leaning ship"
+     },
+     {
+      "at": "stable",
+      "what": "a green STABLE tick stamps on the screen"
+     }
+    ],
+    "things": [
+     "car carrier",
+     "grey sound",
+     "channel buoys",
+     "stability screen",
+     "green tick"
+    ]
+   }
+  },
+  {
+   "id": "roll",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "Then it made one turn, and heeled over to {fact2} degrees.",
+   "events": {
+    "Then": {
+     "word": "Then"
+    },
+    "turn": {
+     "word": "turn"
+    },
+    "heeled": {
+     "word": "heeled"
+    },
+    "degrees": {
+     "word": "degrees"
+    }
+   },
+   "params": {
+    "component": "Sound",
+    "mode": "roll",
+    "place": "close beside the hull in the sound as the ship turns and leans onto its left side",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "heeled",
+      "size": "close"
+     },
+     {
+      "at": "degrees",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Then",
+      "what": "the bow swings to the right"
+     },
+     {
+      "at": "turn",
+      "what": "a wake curls round the stern"
+     },
+     {
+      "at": "heeled",
+      "what": "the whole hull leans over to the left, the heel readout climbing"
+     },
+     {
+      "at": "degrees",
+      "what": "the ship lies over, its red bottom showing, the heel plate lands"
+     }
+    ],
+    "things": [
+     "car carrier",
+     "wake",
+     "heel readout",
+     "red bottom"
+    ],
+    "fig": {
+     "heel": "{fact2}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "groan",
+     "at": "heeled"
+    }
+   ]
+  },
+  {
+   "id": "cars",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Inside were more than {fact3} new cars, deck above deck.",
+   "events": {
+    "Inside": {
+     "word": "Inside"
+    },
+    "cars": {
+     "word": "cars"
+    },
+    "deck": {
+     "word": "deck"
+    }
+   },
+   "params": {
+    "component": "Hull",
+    "mode": "cars",
+    "place": "the ship upright again, its side cut away: ten car decks stacked inside the tall white hull",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "cars",
+      "size": "medium"
+     },
+     {
+      "at": "deck",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Inside",
+      "what": "the side of the hull fades away"
+     },
+     {
+      "at": "cars",
+      "what": "rows of cars appear on every deck, the cargo plate counts to the figure"
+     },
+     {
+      "at": "deck",
+      "what": "the decks light one above the other as the camera rises up the hull"
+     }
+    ],
+    "things": [
+     "car carrier cutaway",
+     "car decks",
+     "cars",
+     "cargo plate"
+    ],
+    "fig": {
+     "cars": "{fact3}"
+    }
+   }
+  },
+  {
+   "id": "low",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "How does a ship that tall stay upright? Heavy water sits in tanks at the bottom.",
+   "events": {
+    "ship": {
+     "word": "ship"
+    },
+    "tall": {
+     "word": "tall"
+    },
+    "upright": {
+     "word": "upright"
+    },
+    "water": {
+     "word": "water"
+    },
+    "tanks": {
+     "word": "tanks"
+    },
+    "bottom": {
+     "word": "bottom"
+    }
+   },
+   "params": {
+    "component": "Section",
+    "mode": "low",
+    "place": "a flat cross-section of the hull on the storm-weather sheet: car decks above, ballast tanks in the double bottom, the waterline",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "water",
+      "size": "close"
+     },
+     {
+      "at": "bottom",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ship",
+      "what": "the hull's cross-section draws on, car decks stacked inside"
+     },
+     {
+      "at": "upright",
+      "what": "the section rocks and settles back upright"
+     },
+     {
+      "at": "water",
+      "what": "blue water pours into the bottom tanks"
+     },
+     {
+      "at": "tanks",
+      "what": "BALLAST labels the tanks"
+     },
+     {
+      "at": "bottom",
+      "what": "a weight marker drops low in the hull, LOW WEIGHT types on"
+     }
+    ],
+    "things": [
+     "hull cross-section",
+     "car decks",
+     "ballast tanks",
+     "waterline",
+     "weight marker"
+    ],
+    "shows": "water flows into the tanks at the bottom of the hull, the weight marker drops low, and the rocking section settles upright"
+   }
+  },
+  {
+   "id": "typed",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Why did it roll? The chief officer had typed the ballast figures into the stability program wrong.",
+   "events": {
+    "roll": {
+     "word": "roll"
+    },
+    "chief": {
+     "word": "chief"
+    },
+    "typed": {
+     "word": "typed"
+    },
+    "ballast": {
+     "word": "ballast"
+    },
+    "program": {
+     "word": "program"
+    },
+    "wrong": {
+     "word": "wrong"
+    }
+   },
+   "params": {
+    "component": "Screen",
+    "mode": "typed",
+    "place": "the ship's office: the stability program on a monitor, the ballast table filling in, the harbour through the window",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "typed",
+      "size": "close"
+     },
+     {
+      "at": "wrong",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "roll",
+      "what": "the monitor glows in the office, the harbour beyond the window"
+     },
+     {
+      "at": "chief",
+      "what": "a hand on the keyboard, CHIEF OFFICER types on"
+     },
+     {
+      "at": "typed",
+      "what": "the ballast table fills in row by row"
+     },
+     {
+      "at": "ballast",
+      "what": "the tank rows light"
+     },
+     {
+      "at": "program",
+      "what": "the program's ship drawing appears beside the table"
+     },
+     {
+      "at": "wrong",
+      "what": "the ballast cells flash red, ENTERED WRONG stamps on"
+     }
+    ],
+    "things": [
+     "office monitor",
+     "stability program",
+     "ballast table",
+     "keyboard",
+     "window",
+     "stamp"
+    ]
+   }
+  },
+  {
+   "id": "turn",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "So the program said the ship was fine. Really, it was too unstable for a hard turn.",
+   "events": {
+    "program": {
+     "word": "program"
+    },
+    "fine": {
+     "word": "fine"
+    },
+    "Really": {
+     "word": "Really"
+    },
+    "unstable": {
+     "word": "unstable"
+    },
+    "hard": {
+     "word": "hard"
+    }
+   },
+   "params": {
+    "component": "Section",
+    "mode": "turn",
+    "place": "the same cross-section split in two: what the program believed on the left, the real hull on the right",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "Really",
+      "size": "close"
+     },
+     {
+      "at": "hard",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "program",
+      "what": "the section splits into two, PROGRAM over the left"
+     },
+     {
+      "at": "fine",
+      "what": "the left hull's tanks full, a green tick"
+     },
+     {
+      "at": "Really",
+      "what": "REAL types over the right hull"
+     },
+     {
+      "at": "unstable",
+      "what": "the right hull's weight marker rises, its tanks short, red"
+     },
+     {
+      "at": "hard",
+      "what": "both hulls tip; the left rights itself, the right keeps leaning"
+     }
+    ],
+    "things": [
+     "two hull sections",
+     "ballast tanks",
+     "weight markers",
+     "tick",
+     "red tanks"
+    ],
+    "shows": "the program's hull and the real hull tip together; the program's settles back, the real one with its weight higher keeps leaning"
+   }
+  },
+  {
+   "id": "fail",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Then came a {fact1} degree turn to the right, and the ship never came back up.",
+   "events": {
+    "Then": {
+     "word": "Then"
+    },
+    "turn": {
+     "word": "turn"
+    },
+    "right": {
+     "word": "right"
+    },
+    "ship": {
+     "word": "ship"
+    },
+    "never": {
+     "word": "never"
+    },
+    "back": {
+     "word": "back"
+    }
+   },
+   "params": {
+    "component": "Sound",
+    "mode": "fail",
+    "place": "the sound from above, the ship's track curving right, then the hull rolling onto its side in the water",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "turn",
+      "size": "medium"
+     },
+     {
+      "at": "never",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Then",
+      "what": "silence, the ship seen from above on the sound"
+     },
+     {
+      "at": "turn",
+      "what": "its wake draws a hard curve, the turn plate lands"
+     },
+     {
+      "at": "right",
+      "what": "the bow swings right"
+     },
+     {
+      "at": "ship",
+      "what": "the hull leans to the left"
+     },
+     {
+      "at": "never",
+      "what": "a sub-boom, the hull rolls onto its side, water rushes over the deck edge"
+     },
+     {
+      "at": "back",
+      "what": "far wide: the ship lying on its side in the sound"
+     }
+    ],
+    "things": [
+     "car carrier",
+     "curving wake",
+     "turn plate",
+     "sound",
+     "capsized hull"
+    ],
+    "fig": {
+     "turn": "{fact1}"
+    },
+    "shows": "the ship's wake curves hard to the right, the hull leans the other way and keeps rolling until it lies on its side"
+   },
+   "sfx": [
+    {
+     "kind": "subboom",
+     "at": "never"
+    },
+    {
+     "kind": "rush",
+     "at": "back"
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "Four engineers were trapped inside for nearly {fact4} hours. All four got out alive.",
+   "events": {
+    "engineers": {
+     "word": "engineers"
+    },
+    "trapped": {
+     "word": "trapped"
+    },
+    "inside": {
+     "word": "inside"
+    },
+    "got": {
+     "word": "got"
+    },
+    "alive": {
+     "word": "alive"
+    }
+   },
+   "params": {
+    "component": "Rescue",
+    "mode": "payoff",
+    "place": "the capsized hull's bottom above the water at night, rescuers in hi-vis on it cutting a hole with lamps and a torch, a rescue boat alongside",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "trapped",
+      "size": "close"
+     },
+     {
+      "at": "alive",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "engineers",
+      "what": "rescuers in hi-vis small on the far side of the red hull bottom under work lamps"
+     },
+     {
+      "at": "trapped",
+      "what": "the hours plate lands, a tapping mark glows on the plating"
+     },
+     {
+      "at": "inside",
+      "what": "the torch cuts a ring into the hull, sparks"
+     },
+     {
+      "at": "got",
+      "what": "the cut ring closes and the plate drops away, light shines out"
+     },
+     {
+      "at": "alive",
+      "what": "ALL FOUR RESCUED types on"
+     }
+    ],
+    "things": [
+     "capsized hull bottom",
+     "rescuers in hi-vis",
+     "cutting torch",
+     "sparks",
+     "rescue boat",
+     "hours plate"
+    ],
+    "fig": {
+     "hours": "{fact4}"
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "All because of numbers the computer believed.",
+   "events": {
+    "numbers": {
+     "word": "numbers"
+    },
+    "computer": {
+     "word": "computer"
+    },
+    "believed": {
+     "word": "believed"
+    }
+   },
+   "params": {
+    "component": "Sound",
+    "mode": "loop",
+    "place": "the ship upright again, leaving port down the sound, the stability screen in the corner",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "believed",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "numbers",
+      "what": "the ballast figures scroll on the screen"
+     },
+     {
+      "at": "computer",
+      "what": "the screen's STABLE tick glows"
+     },
+     {
+      "at": "believed",
+      "what": "pull back to the hook's first framing of the ship leaving port"
+     }
+    ],
+    "things": [
+     "car carrier",
+     "stability screen",
+     "sound"
+    ]
+   }
+  }
+ ]
+}
