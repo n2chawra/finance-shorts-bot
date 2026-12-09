@@ -17,3 +17,4 @@
 2026-12-06 waited: doc-document-first has 5 of 8 a side at day 12 of 14. Re-check 2026-12-07.
 2026-12-07 acted: adopted long-thumb-one-device-rotation (render fails a long thumbnail that reuses a crack, grid paper, crash arrow or VS badge from the last two), because 4 of 5 long thumbnails carried the same crack. doc-document-first waits (6/8 a side, day 13 of 14). Re-check 2026-12-08.
 2026-12-08 acted: abandoned doc-document-first (cycle 1; stayed 44.6% on vs 39.6% off, +5.0 pts, p 0.89, but only 6 Shorts off) because the evaluator said abandon after the extension; no new challenger because the channel is paused (doc-beat2-cut-rate starts the night it is active). Re-check when un-paused.
+2026-12-09 waited: channel paused, no challenger running (doc-beat2-cut-rate starts the night it is active). Re-check when un-paused.

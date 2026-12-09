@@ -1,0 +1,40 @@
+{
+  "agent": "improver",
+  "day": "2026-12-09",
+  "startedAt": "2026-12-09T15:45:42Z",
+  "finishedAt": "2026-12-09T15:58:34Z",
+  "summary": "Answered your note on the Mexico long video: it changed something real only every 3.7 spoken words, so a long video now fails to render above 3 words per real change and the director must show what each clause teaches. Built six study rules as kit pieces (Geography, How Tech, Kaise Chalta Hai). No weekly-loop verdict was due.",
+  "decision": "acted",
+  "why": "Owner notes come first (policy). The evaluator says wait for every running test; categories are pending (the 14-format mix started today); no adopt items were open.",
+  "findings": [
+    {
+      "title": "Why the Mexico long video felt under-animated",
+      "detail": "L-20261209-11 (Geography) passed every gate: 99% of clauses had a moment, the longest gap was 3.0 s. But it had 212 real moments for 779 spoken words: one every 3.7 words, mostly pins and labels on the same map. The channel's Shorts run ~2 words per moment; How Tech's L-20261208-21 (your 'one picture for 3-5 sentences') ran 5.2; Craze & Crash's best long, L-20261207-31, 2.2. Recent Disaster Desk longs run 4-5."
+    },
+    {
+      "title": "Weekly loop (nothing matured)",
+      "detail": "Geography geo-figures-as-quantity-2 0 of 8 a side (day 0 of 7); How Tech tech-title-how-it-works 5 of 8 (day 10 of 14); Disaster Desk dd-wide-to-medium 2 of 8 (day 6 of 7) and dd-long-title-3d 0 of 4 long; Naksha Bharat im-claim-hook-2 0 of 8 (day 0); Kaise Chalta Hai in a topic sweep until 27 Dec; Craze & Crash paused."
+    },
+    {
+      "title": "Impact, week of 30 Nov (median 48 h views | % viewed | stayed to watch)",
+      "detail": "Geography 1026 | 62.3% | 55.2% (n 13); How Tech 1145 | 79.9% | 55.7% (13); Craze & Crash 130.5 | 68.3% | 40.3% (12); Disaster Desk 220 | 62.1% | 49.2% (13); Naksha Bharat 209 | 57.1% | 49.5% (11); Kaise Chalta Hai 296 | 49.5% | 52.3% (5)."
+    },
+    {
+      "title": "Main's Python and Remotion tests pass",
+      "detail": "883 Python tests and 4,203 Remotion tests passed on main before tonight's changes (the 'main's tests fail' health note on How Tech is stale or about another suite)."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Long videos: a real moment every 3 spoken words",
+      "detail": "renderer/craft.py pace_problems (LONG_WORDS_PER_MOMENT 3.0; fillers don't count), director rule 16 'As many pictures as words', checklist line, test. Fixes your note on L-20261209-11 at its source; Studio does the directing.",
+      "branch": "agent/improver/2026-12-09"
+    },
+    {
+      "title": "Study rules built",
+      "detail": "Geography: CountPop (animated-country-counter), Lift documented for geographic-comparison-overlay; How Tech: AccentCallout, glidePan, DuctFlow (Studied2.tsx); Kaise Chalta Hai: TermPin (daylight). Checked in stills (StudyPiecesSheet). Skipped Geography's real-world-context-shift (doesn't fit flat political maps). built.json still can't be written: the guard blocks it (owner notification).",
+      "branch": "agent/improver/2026-12-09"
+    }
+  ],
+  "nextCheck": "2026-12-10"
+}
