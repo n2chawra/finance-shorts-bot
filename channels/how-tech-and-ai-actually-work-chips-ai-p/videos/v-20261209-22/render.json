@@ -1,0 +1,132 @@
+{
+  "template": "short_story",
+  "renderer": "remotion",
+  "seed": 61942,
+  "duration_sec": 49,
+  "tempo": 1.2,
+  "style": {
+    "palette": "ember",
+    "genre": "datahall",
+    "key": "E",
+    "bpm": 64,
+    "look": {
+      "stage": "street",
+      "header": "strip",
+      "holder": "receipt",
+      "entrance": "stamp"
+    }
+  },
+  "voice": {
+    "name": "am_michael",
+    "base_speed": 1.0,
+    "cast": {
+      "narrator": "am_michael",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "New US cars hide a charge in the wheel.",
+        "start": 0.4,
+        "seconds": 3.02,
+        "window": 3.5,
+        "fill": 0.863
+      },
+      {
+        "scene": "sensor",
+        "text": "What sets it off? A crash sensor, the moment the car stops far too fast.",
+        "start": 3.8,
+        "seconds": 5.26,
+        "window": 5.67,
+        "fill": 0.928
+      },
+      {
+        "scene": "burn",
+        "text": "It fires the charge, which burns a propellant into a rush of gas.",
+        "start": 9.47,
+        "seconds": 4.42,
+        "window": 4.97,
+        "fill": 0.889
+      },
+      {
+        "scene": "seam",
+        "text": "The gas splits the cover along a hidden seam, and the folded bag bursts out.",
+        "start": 14.43,
+        "seconds": 4.91,
+        "window": 5.33,
+        "fill": 0.921
+      },
+      {
+        "scene": "blink",
+        "text": "The whole bag is full faster than you blink.",
+        "start": 19.77,
+        "seconds": 2.56,
+        "window": 3.0,
+        "fill": 0.853
+      },
+      {
+        "scene": "holes",
+        "text": "But a full, tight bag would push back hard. So why doesn't it hurt?",
+        "start": 22.77,
+        "seconds": 4.28,
+        "window": 4.67,
+        "fill": 0.916
+      },
+      {
+        "scene": "soft",
+        "text": "Its back has holes. As your head sinks in, gas rushes out, so the bag is already going soft.",
+        "start": 27.43,
+        "seconds": 6.48,
+        "window": 7.0,
+        "fill": 0.926
+      },
+      {
+        "scene": "payoff",
+        "text": "Required in new US cars since 1999, front airbags had saved 70,059 lives by twenty nineteen.",
+        "start": 34.43,
+        "seconds": 8.74,
+        "window": 9.33,
+        "fill": 0.937
+      },
+      {
+        "scene": "loop",
+        "text": "So next time you grip the wheel, remember what's waiting inside.",
+        "start": 43.77,
+        "seconds": 4.1,
+        "window": 4.53,
+        "fill": 0.905
+      }
+    ]
+  },
+  "layout_problems": [],
+  "experiments": {
+    "tech-title-how-it-works": "off"
+  },
+  "chapters": [
+    {
+      "title": "Intro",
+      "start": 0.0
+    }
+  ],
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.1,
+    "lufs": -14.2,
+    "music_under_voice_db": 26.7,
+    "sfx_under_voice_db": 21.7
+  },
+  "craft_problems": [
+    "note: only 2 shot sizes (close, medium); a short video needs at least 3 of wide, medium, close, extreme",
+    "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+    "note: beat 'payoff' holds one shot size for 9.3 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats"
+  ],
+  "liveliness": {
+    "median": 8.43,
+    "still_share": 0.0,
+    "longest_still_sec": 0.0
+  },
+  "liveliness_problems": []
+}

@@ -1,0 +1,559 @@
+{
+  "id": "v-20261209-22",
+  "createdAt": "2026-12-09T19:22:38.337163+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "What happens inside a car's steering wheel in the instant an airbag fires: the sensor, the charge, the gas, the seam, and the vent holes that make it go soft",
+    "category": "cars",
+    "reach": "global",
+    "feed_id": "2026-12-09-airbag-30ms",
+    "facets": {
+      "visible": "motion",
+      "users": "many",
+      "scale": "vehicle",
+      "odd": true,
+      "era": "now",
+      "anglo": true
+    },
+    "oddity": "A bag bursting out of a steering wheel that is already deflating",
+    "angle_vs_crowd": "The copies show a bag popping out; ours opens the wheel's hub and follows the charge, the gas and the seam, then the vent holes that let the bag go soft as the head arrives."
+  },
+  "title": "How a Steering Wheel Fires an Airbag",
+  "description": "Every new US car's steering wheel hides an airbag and a small charge. What sets it off?\nThe wheel's hub cut open in 3D: the crash sensor, the charge, the gas, the seam in the cover and the vent holes that make the bag go soft.\nSources: IIHS (Dec 2026).\nAnimations are simplified illustrations, not exact to scale.",
+  "hashtags": [
+    "#Shorts",
+    "#Airbag",
+    "#CarSafety",
+    "#HowItWorks",
+    "#Cars"
+  ],
+  "hookStyle": "shock_number",
+  "cta": "Belt or bag: which one is doing more of the work?",
+  "seed": 61942,
+  "style": {
+    "palette": "ember",
+    "genre": "datahall",
+    "key": "E",
+    "bpm": 64,
+    "look": {
+      "stage": "street",
+      "header": "strip",
+      "holder": "receipt",
+      "entrance": "stamp"
+    },
+    "voice": "am_michael",
+    "arms": {
+      "length": "45-60",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "28"
+    }
+  },
+  "voice": {
+    "name": "am_michael",
+    "base_speed": 1.0,
+    "cast": {
+      "narrator": "am_michael",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "New US cars hide a charge in the wheel.",
+        "start": 0.4,
+        "seconds": 3.02,
+        "window": 3.5,
+        "fill": 0.863
+      },
+      {
+        "scene": "sensor",
+        "text": "What sets it off? A crash sensor, the moment the car stops far too fast.",
+        "start": 3.8,
+        "seconds": 5.26,
+        "window": 5.67,
+        "fill": 0.928
+      },
+      {
+        "scene": "burn",
+        "text": "It fires the charge, which burns a propellant into a rush of gas.",
+        "start": 9.47,
+        "seconds": 4.42,
+        "window": 4.97,
+        "fill": 0.889
+      },
+      {
+        "scene": "seam",
+        "text": "The gas splits the cover along a hidden seam, and the folded bag bursts out.",
+        "start": 14.43,
+        "seconds": 4.91,
+        "window": 5.33,
+        "fill": 0.921
+      },
+      {
+        "scene": "blink",
+        "text": "The whole bag is full faster than you blink.",
+        "start": 19.77,
+        "seconds": 2.56,
+        "window": 3.0,
+        "fill": 0.853
+      },
+      {
+        "scene": "holes",
+        "text": "But a full, tight bag would push back hard. So why doesn't it hurt?",
+        "start": 22.77,
+        "seconds": 4.28,
+        "window": 4.67,
+        "fill": 0.916
+      },
+      {
+        "scene": "soft",
+        "text": "Its back has holes. As your head sinks in, gas rushes out, so the bag is already going soft.",
+        "start": 27.43,
+        "seconds": 6.48,
+        "window": 7.0,
+        "fill": 0.926
+      },
+      {
+        "scene": "payoff",
+        "text": "Required in new US cars since 1999, front airbags had saved 70,059 lives by twenty nineteen.",
+        "start": 34.43,
+        "seconds": 8.74,
+        "window": 9.33,
+        "fill": 0.937
+      },
+      {
+        "scene": "loop",
+        "text": "So next time you grip the wheel, remember what's waiting inside.",
+        "start": 43.77,
+        "seconds": 4.1,
+        "window": 4.53,
+        "fill": 0.905
+      }
+    ]
+  },
+  "durationSec": 49,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.1,
+    "lufs": -14.2,
+    "music_under_voice_db": 26.7,
+    "sfx_under_voice_db": 21.7
+  },
+  "experiments": {
+    "tech-title-how-it-works": "off"
+  },
+  "heard": {
+    "hookVoice": "am_michael",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-check of changed lines: payoff 'Required in new US cars since 1999, front airbags had saved 70,059 lives by twenty nineteen' (spoken 'about seventy thousand ... by twenty nineteen') matches IIHS/NHTSA (70,059 through 2019; required since MY1999) and fixes the earlier dating note; new hook 'Every new US car's steering wheel hides a small charge.' makes the same claim as before (pyrotechnic igniter in the driver airbag, required since MY1999) and is accurate. Script file still had the old hook at check time; the new wording is approved."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 4: the invented bar chart is gone. The payoff's dash screen now shows only scan lines sweeping down while the sourced counter climbs (35 s, 40 s), with no data shape. The round-2 sensor and holes fixes and the round-3 rain and street lights still hold; layout_problems empty, 49 s.",
+        "[minor] 40 s: a scan line passes just under the '41,001 lives saved' label; it stays readable",
+        "[minor] still from round 2: small crash sensor at 5-8 s, thin red mark at 25 s, only 2 shot sizes, payoff 9.3 s at one size, audio mean -16.1 dB",
+        "fingerprint: 5467700cafb41e17.4d80070e472a99fd"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-09T17:37:36.165528+00:00",
+      "finishedAt": "2026-12-09T17:37:36.165528+00:00",
+      "notes": [
+        "story 'machine_works' was told in the last 1 videos",
+        "style.bpm must be 60–66 for datahall",
+        "music genre 'datahall' was used by the previous video"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-09T17:39:56.972412+00:00",
+      "finishedAt": "2026-12-09T17:39:56.972412+00:00",
+      "notes": [
+        "beat 'payoff'.say contains a typed number; use a placeholder: 'Required in new US cars since {fact3}, front airbags saved {fact1} lives through 2019.'",
+        "note: 1 questions in about 45 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-09T17:40:09.700315+00:00",
+      "finishedAt": "2026-12-09T17:40:09.700315+00:00",
+      "notes": [
+        "the source line 'Data: IIHS (NHTSA estimate) · IIHS · Dec 2026' is too wide for the frame (1125 of 930 px at 44 px): shorten each facts[].source to the publisher (e.g. 'IIHS'), one name per publisher"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-09T17:40:13.947589+00:00",
+      "finishedAt": "2026-12-09T17:40:13.947589+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-09T17:40:53.904614+00:00",
+      "finishedAt": "2026-12-09T17:40:53.904614+00:00",
+      "notes": [
+        "All 4 facts confirmed on iihs.org/topics/airbags (fetched 2026-12-09): 70,059 lives through 2019 and 4,330 in 2019 (NHTSA estimates), driver+passenger airbags required since the 1999 model year in all cars/light trucks/vans, belt+airbag cuts frontal-crash death risk 61%; topic verify items met (no inflation-time figure, 'a propellant' unnamed). Mechanism checked: sensor->igniter->propellant gas and <1/20 s inflation (NHTSA Ridella 'Inflators 101', nhtsa.gov/airbags), tear seam (Hyundai owner's manual), vent holes deflating the bag as the head arrives (Popular Science). 'Faster than you blink' holds (25-50 ms vs ~100+ ms blink). Disclaimer ends the description. Note: 70,059 is a through-2019 total; the payoff's source line should read 'Data: IIHS (NHTSA) · 2019' so 'have saved' isn't read as today's count."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-09T17:42:42.023433+00:00",
+      "finishedAt": "2026-12-09T17:42:42.023433+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-09T17:43:49.616787+00:00",
+      "finishedAt": "2026-12-09T17:43:49.616787+00:00",
+      "notes": [
+        "Re-check of changed lines: payoff 'Required in new US cars since 1999, front airbags had saved 70,059 lives by twenty nineteen' (spoken 'about seventy thousand ... by twenty nineteen') matches IIHS/NHTSA (70,059 through 2019; required since MY1999) and fixes the earlier dating note; new hook 'Every new US car's steering wheel hides a small charge.' makes the same claim as before (pyrotechnic igniter in the driver airbag, required since MY1999) and is accurate. Script file still had the old hook at check time; the new wording is approved."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-09T17:43:55.587944+00:00",
+      "finishedAt": "2026-12-09T17:43:55.587944+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-09T17:45:00.681876+00:00",
+      "finishedAt": "2026-12-09T17:45:00.681876+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-09T17:46:02.260467+00:00",
+      "finishedAt": "2026-12-09T17:49:55.709854+00:00",
+      "notes": [
+        "fingerprint: 32c792069d5e1e10.018267749f825824",
+        "2.4 s with nothing new on screen in beat 'payoff' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "8 of 11 stills are mostly empty background (at 0 s, 5 s, 10 s, 20 s, 25 s, 30 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: the turn starts at 46% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-09T17:52:45.824222+00:00",
+      "finishedAt": "2026-12-09T17:56:19.558618+00:00",
+      "notes": [
+        "fingerprint: fd3ea10568fa78b3.704891d487a82a67",
+        "2.0 s with nothing new on screen in beat 'payoff' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "7 of 11 stills are mostly empty background (at 0 s, 5 s, 15 s, 20 s, 40 s, 45 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: the turn starts at 46% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-09T17:58:55.751496+00:00",
+      "finishedAt": "2026-12-09T18:02:24.414837+00:00",
+      "notes": [
+        "fingerprint: c22e6cc04f759cbb.6b0ed93dc54fc92e",
+        "2.0 s with nothing new on screen in beat 'payoff' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "2 of 11 stills are mostly empty background (at 5 s, 40 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: the turn starts at 46% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-09T18:02:57.953891+00:00",
+      "finishedAt": "2026-12-09T18:02:57.953891+00:00",
+      "notes": [
+        "the description's first two lines must name the subject 'airbag' (\"Elon Musk's record pay deal...\"): YouTube reads it to know who the video is about, even when the title keeps the name back"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-09T18:03:53.753618+00:00",
+      "finishedAt": "2026-12-09T18:03:53.753618+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-09T18:03:54.711493+00:00",
+      "finishedAt": "2026-12-09T18:03:54.711493+00:00",
+      "notes": [
+        "beat 'payoff': moment at None is not one of this beat's events (name the word in `events` first)"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-09T18:03:59.748436+00:00",
+      "finishedAt": "2026-12-09T18:03:59.748436+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-09T18:05:02.237427+00:00",
+      "finishedAt": "2026-12-09T18:08:51.214108+00:00",
+      "notes": [
+        "fingerprint: db7a98a831bc83a3.db0927c23b41f9c4",
+        "1.9 s with nothing new on screen in beat 'payoff' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "2 of 11 stills are mostly empty background (at 5 s, 40 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: the turn starts at 46% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-09T18:11:26.364889+00:00",
+      "finishedAt": "2026-12-09T18:15:11.957739+00:00",
+      "notes": [
+        "fingerprint: eb1b5968ddb848f6.2d8d88c8d0cd95f6",
+        "49 s, ember/datahall (preview only)",
+        "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: beat 'payoff' holds one shot size for 9.3 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: the turn starts at 46% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-09T18:16:24.819962+00:00",
+      "finishedAt": "2026-12-09T18:20:03.296605+00:00",
+      "notes": [
+        "fingerprint: eb1b5968ddb848f6.e4b044e52cf8758c",
+        "49 s, ember/datahall (preview only)",
+        "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: beat 'payoff' holds one shot size for 9.3 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: the turn starts at 46% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-09T18:20:44.750866+00:00",
+      "finishedAt": "2026-12-09T18:20:44.750866+00:00",
+      "notes": [
+        "[script] Repeats lesson #1 (line 2 keeps the hook's shot): beat 'sensor' (3.4-8 s, 'What sets it off? A crash sensor...') cuts from the hook's driver's-seat wheel to a new place, a test track with a red toy car on a grey wall (5.0 s still); the crash sensor it names is not on screen as the line starts and appears only as a small label at ~6-7 s. Keep the hook's wheel/cabin camera (or push straight in) and show the sensor large and acting as it is named, e.g. the car's nose/dash cut-open from the same shot.",
+        "[script] Rule S (same picture over several sentences): beats 'blink' (~19-23 s) and 'holes' (~23-29 s, two sentences) play over the same side shot of the head beside the full bag (20.0 s and 25.0 s stills nearly identical; motion.png rows 'blink' 10/50% and 'holes' 10/50% alike); the only change in 'holes' is a thin red mark. The tight bag bouncing the head back must be drawn as the event (head rebounding hard off a rigid bag) in a different shot size or angle, not the blink shot again; the same side shot also returns in 'soft' at 50% (30 s).",
+        "[minor] thumbnail: the opened hub reads as dark slabs around a white card; hard to tell it is a steering wheel at small size",
+        "[minor] craft notes: 21 s without a close shot; payoff holds one shot size 9.3 s; audio mean -16.1 dB vs -18 target"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-09T18:22:30.733504+00:00",
+      "finishedAt": "2026-12-09T18:22:30.733504+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-09T18:23:37.186819+00:00",
+      "finishedAt": "2026-12-09T18:27:15.839057+00:00",
+      "notes": [
+        "fingerprint: af291c80d5f36e04.b5d85e376e10b955",
+        "49 s, ember/datahall (preview only)",
+        "note: only 2 shot sizes (close, medium); a short video needs at least 3 of wide, medium, close, extreme",
+        "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: beat 'payoff' holds one shot size for 9.3 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: the turn starts at 46% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-09T18:27:30.965407+00:00",
+      "finishedAt": "2026-12-09T18:31:06.556301+00:00",
+      "notes": [
+        "fingerprint: af291c80d5f36e04.f3fff06fbf325e61",
+        "49 s, ember/datahall (preview only)",
+        "note: only 2 shot sizes (close, medium); a short video needs at least 3 of wide, medium, close, extreme",
+        "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: beat 'payoff' holds one shot size for 9.3 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: the turn starts at 46% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-09T18:31:24.329140+00:00",
+      "finishedAt": "2026-12-09T18:31:24.329140+00:00",
+      "notes": [
+        "Round 2: both big problems fixed. 'sensor' opens on the hook's close hub shot, then shows the crash sensor glowing and labelled on the dash in the same cabin. 'holes' is now an over-the-shoulder shot where the bag throws the head back and a red mark lands (25 s), so it no longer matches 'blink'. The rest still reads: hub, igniter, seam, burst, vents, the IIHS counter, and a loop back to the wheel.",
+        "[minor] 5-8 s: the crash sensor is a small glowing block low on the dash; it could be larger as it is named",
+        "[minor] 25 s: the red 'too hard' mark is a thin stroke that is easy to miss",
+        "[minor] code notes: only 2 shot sizes (close, medium), 21 s without a close shot, payoff holds one size for 9.3 s; audio mean -16.1 dB",
+        "[minor] thumbnail: the opened hub reads as dark slabs; hard to tell it is a steering wheel at small size",
+        "fingerprint: af291c80d5f36e04.f3fff06fbf325e61"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-09T18:31:29.111839+00:00",
+      "finishedAt": "2026-12-09T18:48:09.915897+00:00",
+      "notes": [
+        "motion median 2.61 is under 3.0 for a short video in the shot system: more camera moves, money in motion, set changes (the showcase scored 9.3)",
+        "note: only 2 shot sizes (close, medium); a short video needs at least 3 of wide, medium, close, extreme",
+        "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: beat 'payoff' holds one shot size for 9.3 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: the turn starts at 46% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-09T18:49:46.308667+00:00",
+      "finishedAt": "2026-12-09T18:49:46.309681+00:00",
+      "notes": [
+        "full render refused: the script, plan or beat code changed after QA passed the stills; render the stills (`python -m generator.run render v-20261209-22 --preview`), have QA pass them, then the full render"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-09T18:49:53.509554+00:00",
+      "finishedAt": "2026-12-09T18:53:24.187034+00:00",
+      "notes": [
+        "fingerprint: af291c80d5f36e04.e5bee18015d078f7",
+        "49 s, ember/datahall (preview only)",
+        "note: only 2 shot sizes (close, medium); a short video needs at least 3 of wide, medium, close, extreme",
+        "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: beat 'payoff' holds one shot size for 9.3 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: the turn starts at 46% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-09T18:55:45.270406+00:00",
+      "finishedAt": "2026-12-09T18:59:12.361122+00:00",
+      "notes": [
+        "fingerprint: c1a8cb573aa5a672.cf0289c510cdccdf",
+        "49 s, ember/datahall (preview only)",
+        "note: only 2 shot sizes (close, medium); a short video needs at least 3 of wide, medium, close, extreme",
+        "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: beat 'payoff' holds one shot size for 9.3 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: the turn starts at 46% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-09T18:59:39.018307+00:00",
+      "finishedAt": "2026-12-09T18:59:39.018307+00:00",
+      "notes": [
+        "[scene] payoff (35-44 s, 40.0 s still): the new 'running total, one bar a year' chart on the dash screen (remotion/src/videos/v-20261209-22/Payoff.tsx) draws 21 bars, 1999-2019, from an invented curve (0.04 + 0.5*((i+1)/21)^1.3). No per-year series is sourced, so this is a made-up data shape on a true-stories channel. It also misreads the sourced fact: NHTSA counts lives saved from before 1999, so the total did not start near zero at the model-year badge. Remove the bars or replace them with motion that implies no data, for example the screen's glow or scan lines pulsing as the counter climbs. Bars would only be acceptable if computed from a sourced per-year series in the script's facts.",
+        "[minor] rain and passing street lights in the cabin read well and add life; the 'sensor' and 'holes' fixes from round 2 still hold",
+        "[minor] still from round 2: small crash sensor at 5-8 s, thin red mark at 25 s, only 2 shot sizes, payoff 9.3 s at one size, audio mean -16.1 dB"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-09T19:01:47.167231+00:00",
+      "finishedAt": "2026-12-09T19:05:29.193433+00:00",
+      "notes": [
+        "fingerprint: 5467700cafb41e17.4d80070e472a99fd",
+        "49 s, ember/datahall (preview only)",
+        "note: only 2 shot sizes (close, medium); a short video needs at least 3 of wide, medium, close, extreme",
+        "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: beat 'payoff' holds one shot size for 9.3 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: the turn starts at 46% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-09T19:05:40.098291+00:00",
+      "finishedAt": "2026-12-09T19:05:40.098291+00:00",
+      "notes": [
+        "Round 4: the invented bar chart is gone. The payoff's dash screen now shows only scan lines sweeping down while the sourced counter climbs (35 s, 40 s), with no data shape. The round-2 sensor and holes fixes and the round-3 rain and street lights still hold; layout_problems empty, 49 s.",
+        "[minor] 40 s: a scan line passes just under the '41,001 lives saved' label; it stays readable",
+        "[minor] still from round 2: small crash sensor at 5-8 s, thin red mark at 25 s, only 2 shot sizes, payoff 9.3 s at one size, audio mean -16.1 dB",
+        "fingerprint: 5467700cafb41e17.4d80070e472a99fd"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-09T19:05:47.405117+00:00",
+      "finishedAt": "2026-12-09T19:22:30.437346+00:00",
+      "notes": [
+        "49 s, ember/datahall, peak -1.0 dB, mean -16.1 dB",
+        "note: only 2 shot sizes (close, medium); a short video needs at least 3 of wide, medium, close, extreme",
+        "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: beat 'payoff' holds one shot size for 9.3 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: the turn starts at 46% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-09T19:22:38.337507+00:00",
+      "finishedAt": "2026-12-09T19:22:38.337507+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261209-22",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261209-22"
+  }
+}

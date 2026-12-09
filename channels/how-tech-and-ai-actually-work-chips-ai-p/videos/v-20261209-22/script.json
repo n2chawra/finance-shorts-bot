@@ -1,0 +1,837 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 61942,
+ "story": "machine_works",
+ "shape": "follow-the-flow",
+ "currency": "USD",
+ "style": {
+  "palette": "ember",
+  "genre": "datahall",
+  "key": "E",
+  "bpm": 64,
+  "look": {
+   "stage": "street",
+   "header": "strip",
+   "holder": "receipt",
+   "entrance": "stamp"
+  }
+ },
+ "arms": {
+  "length": "45-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "shock_number",
+ "cta": "Belt or bag: which one is doing more of the work?",
+ "feed_id": "2026-12-09-airbag-30ms",
+ "facts": [
+  {
+   "label": "Lives saved by frontal airbags in the US through 2019, NHTSA estimate",
+   "value": 70059,
+   "unit": "count",
+   "as_of": "2019-12-31",
+   "source": "IIHS",
+   "url": "https://www.iihs.org/topics/airbags"
+  },
+  {
+   "label": "Lives saved by frontal airbags in the US in 2019 alone, NHTSA estimate",
+   "value": 4330,
+   "unit": "count",
+   "as_of": "2019-12-31",
+   "source": "IIHS",
+   "url": "https://www.iihs.org/topics/airbags"
+  },
+  {
+   "label": "Model year since which front airbags are required in all new US passenger vehicles",
+   "value": 1999,
+   "unit": "year",
+   "as_of": "2026-12-09",
+   "source": "IIHS",
+   "url": "https://www.iihs.org/topics/airbags"
+  },
+  {
+   "label": "Cut in risk of death in frontal crashes from an airbag plus lap and shoulder belt",
+   "value": 61,
+   "unit": "percent",
+   "as_of": "2026-12-09",
+   "source": "IIHS",
+   "url": "https://www.iihs.org/topics/airbags",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "seam",
+  "sec": 3.4,
+  "words": "Hidden *charge*",
+  "tag": "Airbag",
+  "angle": "question",
+  "references": [
+   {
+    "id": "KwF1WdK9GOo",
+    "views": 206945,
+    "what": "an airbag bursting out of a steering wheel in a 3D cut-away"
+   }
+  ],
+  "pattern": "the bag bursting out of the wheel's split cover; ours shows our wheel with its cover flaps swinging open and the bag swelling on our dark stage"
+ },
+ "studied_skip": "no measured rule with a kit piece fits an airbag module; the story uses the wheel's own parts",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "New US cars hide a charge in the wheel.",
+   "events": {
+    "us": {
+     "word": "US"
+    },
+    "hide": {
+     "word": "hide"
+    },
+    "charge": {
+     "word": "charge"
+    },
+    "wheel": {
+     "word": "wheel"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": [
+     "a driver's seat in the dark, a steering wheel in front of the driver, its hub turned to glass"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "wheel"
+     },
+     {
+      "at": "charge",
+      "size": "close",
+      "on": "hub"
+     }
+    ],
+    "moments": [
+     {
+      "at": "us",
+      "what": "the driver's hands settle on the rim as the street lights stream past the side window"
+     },
+     {
+      "at": "hide",
+      "what": "the hub's cover turns to glass, the folded bag inside, its pleats lifting a little"
+     },
+     {
+      "at": "charge",
+      "what": "the round inflator at the core flashes, labelled"
+     },
+     {
+      "at": "wheel",
+      "what": "the wheel's label writes on"
+     }
+    ],
+    "things": [
+     "steering wheel",
+     "glass hub cover",
+     "folded bag",
+     "round inflator",
+     "driver"
+    ],
+    "fig": {},
+    "ref": "IIHS airbags page: a crash sensor triggers the airbag; front airbags inflate in a fraction of a second and are required in all new US passenger vehicles since the 1999 model year; NHTSA estimates of lives saved. Driver module layout (hub cover with tear seam, folded cushion, inflator with initiator and propellant, vent holes in the cushion) after NHTSA's airbag description",
+    "shows": "The steering wheel's hub turns to glass, showing a folded bag over a round can whose core flashes."
+   }
+  },
+  {
+   "id": "sensor",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "cut",
+   "say": "What sets it off? A crash sensor, the moment the car stops far too fast.",
+   "events": {
+    "sets": {
+     "word": "sets"
+    },
+    "crash": {
+     "word": "crash"
+    },
+    "sensor": {
+     "word": "sensor"
+    },
+    "moment": {
+     "word": "moment"
+    },
+    "stops": {
+     "word": "stops"
+    },
+    "fast": {
+     "word": "fast"
+    }
+   },
+   "params": {
+    "component": "Sensor",
+    "place": [
+     "the same driver's seat as the hook, the dash cut open to show the crash sensor under it, the street lights streaming past the window"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "hub"
+     },
+     {
+      "at": "crash",
+      "size": "close",
+      "on": "sensor"
+     },
+     {
+      "at": "stops",
+      "size": "medium",
+      "on": "sensor"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sets",
+      "what": "the street lights stream past the side window as the car drives"
+     },
+     {
+      "at": "crash",
+      "what": "the camera drops from the hub to the dash below"
+     },
+     {
+      "at": "sensor",
+      "what": "the crash sensor under the dash lights up big, labelled"
+     },
+     {
+      "at": "moment",
+      "what": "the car hits: the street lights stop dead and the sensor flares"
+     },
+     {
+      "at": "stops",
+      "what": "the cabin jolts and the driver lurches forward"
+     },
+     {
+      "at": "fast",
+      "what": "a signal runs up the wire from the sensor to the wheel"
+     }
+    ],
+    "things": [
+     "crash sensor under the dash",
+     "wire to the wheel",
+     "steering wheel",
+     "driver",
+     "street lights in the side window"
+    ],
+    "fig": {},
+    "ref": "IIHS airbags page: a crash sensor triggers the airbag; front airbags inflate in a fraction of a second and are required in all new US passenger vehicles since the 1999 model year; NHTSA estimates of lives saved. Driver module layout (hub cover with tear seam, folded cushion, inflator with initiator and propellant, vent holes in the cushion) after NHTSA's airbag description",
+    "shows": "The street lights stop dead as the car hits, the sensor under the dash flares, and a signal runs up its wire into the wheel."
+   }
+  },
+  {
+   "id": "burn",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "It fires the charge, which burns a propellant into a rush of gas.",
+   "events": {
+    "fires": {
+     "word": "fires"
+    },
+    "charge": {
+     "word": "charge"
+    },
+    "burns": {
+     "word": "burns"
+    },
+    "propellant": {
+     "word": "propellant"
+    },
+    "rush": {
+     "word": "rush"
+    },
+    "gas": {
+     "word": "gas"
+    }
+   },
+   "params": {
+    "component": "Burn",
+    "place": [
+     "inside the wheel's hub, the inflator cut open"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "hubside"
+     },
+     {
+      "at": "rush",
+      "size": "close",
+      "on": "hub",
+      "move": "move"
+     }
+    ],
+    "moments": [
+     {
+      "at": "fires",
+      "what": "the signal arrives down the column into the hub"
+     },
+     {
+      "at": "charge",
+      "what": "the igniter at the core flashes white"
+     },
+     {
+      "at": "burns",
+      "what": "the flash spreads through the can"
+     },
+     {
+      "at": "propellant",
+      "what": "the can's label writes on"
+     },
+     {
+      "at": "rush",
+      "what": "gas spills out of the can"
+     },
+     {
+      "at": "gas",
+      "what": "the gas fills the hub under the folded bag"
+     }
+    ],
+    "things": [
+     "inflator can",
+     "igniter",
+     "gas",
+     "folded bag",
+     "glass hub cover"
+    ],
+    "fig": {},
+    "ref": "IIHS airbags page: a crash sensor triggers the airbag; front airbags inflate in a fraction of a second and are required in all new US passenger vehicles since the 1999 model year; NHTSA estimates of lives saved. Driver module layout (hub cover with tear seam, folded cushion, inflator with initiator and propellant, vent holes in the cushion) after NHTSA's airbag description",
+    "shows": "The signal reaches the hub, the igniter flashes, and gas pours out of the round can under the folded bag."
+   }
+  },
+  {
+   "id": "seam",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The gas splits the cover along a hidden seam, and the folded bag bursts out.",
+   "events": {
+    "splits": {
+     "word": "splits"
+    },
+    "cover": {
+     "word": "cover"
+    },
+    "hidden": {
+     "word": "hidden"
+    },
+    "seam": {
+     "word": "seam"
+    },
+    "folded": {
+     "word": "folded"
+    },
+    "bursts": {
+     "word": "bursts"
+    }
+   },
+   "params": {
+    "component": "Seam",
+    "place": [
+     "the steering wheel from the driver's side, the cover about to tear"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "hub"
+     },
+     {
+      "at": "bursts",
+      "size": "medium",
+      "on": "wheel"
+     }
+    ],
+    "moments": [
+     {
+      "at": "splits",
+      "what": "the cover bulges as the gas pushes"
+     },
+     {
+      "at": "cover",
+      "what": "the cover's label writes on"
+     },
+     {
+      "at": "hidden",
+      "what": "a line across the cover lights up"
+     },
+     {
+      "at": "seam",
+      "what": "the cover tears along the line"
+     },
+     {
+      "at": "folded",
+      "what": "the two flaps swing open, up and down"
+     },
+     {
+      "at": "bursts",
+      "what": "the bag shoots out and swells toward the driver"
+     }
+    ],
+    "things": [
+     "hub cover",
+     "tear seam",
+     "two flaps",
+     "bag bursting out",
+     "driver"
+    ],
+    "fig": {},
+    "ref": "IIHS airbags page: a crash sensor triggers the airbag; front airbags inflate in a fraction of a second and are required in all new US passenger vehicles since the 1999 model year; NHTSA estimates of lives saved. Driver module layout (hub cover with tear seam, folded cushion, inflator with initiator and propellant, vent holes in the cushion) after NHTSA's airbag description",
+    "shows": "Gas pushes the cover until it tears along a lit seam, the flaps swing open and the bag bursts out toward the driver."
+   }
+  },
+  {
+   "id": "blink",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The whole bag is full faster than you blink.",
+   "events": {
+    "whole": {
+     "word": "whole"
+    },
+    "bag": {
+     "word": "bag"
+    },
+    "full": {
+     "word": "full"
+    },
+    "faster": {
+     "word": "faster"
+    },
+    "blink": {
+     "word": "blink"
+    }
+   },
+   "params": {
+    "component": "Blink",
+    "place": [
+     "the driver's seat: the full bag between the wheel and the driver"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "cabin"
+     },
+     {
+      "at": "blink",
+      "size": "close",
+      "on": "face"
+     }
+    ],
+    "moments": [
+     {
+      "at": "whole",
+      "what": "the bag swells to full size"
+     },
+     {
+      "at": "bag",
+      "what": "its fabric settles round"
+     },
+     {
+      "at": "full",
+      "what": "the driver is thrown forward toward it"
+     },
+     {
+      "at": "faster",
+      "what": "the driver's eyes start to close"
+     },
+     {
+      "at": "blink",
+      "what": "the eyes shut as the head moves in"
+     }
+    ],
+    "things": [
+     "full airbag",
+     "steering wheel",
+     "driver",
+     "driver's face"
+    ],
+    "fig": {},
+    "ref": "IIHS airbags page: a crash sensor triggers the airbag; front airbags inflate in a fraction of a second and are required in all new US passenger vehicles since the 1999 model year; NHTSA estimates of lives saved. Driver module layout (hub cover with tear seam, folded cushion, inflator with initiator and propellant, vent holes in the cushion) after NHTSA's airbag description",
+    "shows": "The bag swells to full size while the driver lurches forward and only starts to blink."
+   }
+  },
+  {
+   "id": "holes",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "cut",
+   "say": "But a full, tight bag would push back hard. So why doesn't it hurt?",
+   "events": {
+    "tight": {
+     "word": "tight"
+    },
+    "push": {
+     "word": "push"
+    },
+    "hard": {
+     "word": "hard"
+    },
+    "why": {
+     "word": "why"
+    },
+    "hurt": {
+     "word": "hurt"
+    }
+   },
+   "params": {
+    "component": "Holes",
+    "place": [
+     "over the driver's shoulder, the tight bag in front of the face"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "shoulder"
+     },
+     {
+      "at": "push",
+      "size": "close",
+      "on": "shoulder"
+     },
+     {
+      "at": "why",
+      "size": "medium",
+      "on": "bagback"
+     }
+    ],
+    "moments": [
+     {
+      "at": "tight",
+      "what": "the bag puffs up tight"
+     },
+     {
+      "at": "push",
+      "what": "the tight bag squashes and throws the head back hard"
+     },
+     {
+      "at": "hard",
+      "what": "a red cross lands on the tight bag"
+     },
+     {
+      "at": "why",
+      "what": "the camera swings round toward the bag's back"
+     },
+     {
+      "at": "hurt",
+      "what": "the head comes forward again"
+     }
+    ],
+    "things": [
+     "full airbag",
+     "vent holes",
+     "steering wheel",
+     "driver"
+    ],
+    "fig": {},
+    "ref": "IIHS airbags page: a crash sensor triggers the airbag; front airbags inflate in a fraction of a second and are required in all new US passenger vehicles since the 1999 model year; NHTSA estimates of lives saved. Driver module layout (hub cover with tear seam, folded cushion, inflator with initiator and propellant, vent holes in the cushion) after NHTSA's airbag description",
+    "shows": "The tight bag bounces the head back and gets a red cross, then the camera swings round behind the bag."
+   }
+  },
+  {
+   "id": "soft",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Its back has holes. As your head sinks in, gas rushes out, so the bag is already going soft.",
+   "events": {
+    "holes": {
+     "word": "holes"
+    },
+    "head": {
+     "word": "head"
+    },
+    "sinks": {
+     "word": "sinks"
+    },
+    "rushes": {
+     "word": "rushes"
+    },
+    "bag": {
+     "word": "bag"
+    },
+    "already": {
+     "word": "already"
+    },
+    "soft": {
+     "word": "soft"
+    }
+   },
+   "params": {
+    "component": "Soft",
+    "place": [
+     "behind the bag and beside it, the driver's head pressing in"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "vent"
+     },
+     {
+      "at": "head",
+      "size": "medium",
+      "on": "shoulder"
+     }
+    ],
+    "moments": [
+     {
+      "at": "holes",
+      "what": "two holes on the bag's back light up, labelled"
+     },
+     {
+      "at": "head",
+      "what": "the driver's head moves into the bag"
+     },
+     {
+      "at": "sinks",
+      "what": "the bag dents where the head presses"
+     },
+     {
+      "at": "rushes",
+      "what": "gas puffs out of the two holes"
+     },
+     {
+      "at": "bag",
+      "what": "the bag sags as it empties"
+     },
+     {
+      "at": "already",
+      "what": "the head slows and stops"
+     },
+     {
+      "at": "soft",
+      "what": "the bag hangs soft and wrinkled"
+     }
+    ],
+    "things": [
+     "airbag",
+     "driver's head",
+     "vent holes",
+     "puffs of gas"
+    ],
+    "fig": {},
+    "ref": "IIHS airbags page: a crash sensor triggers the airbag; front airbags inflate in a fraction of a second and are required in all new US passenger vehicles since the 1999 model year; NHTSA estimates of lives saved. Driver module layout (hub cover with tear seam, folded cushion, inflator with initiator and propellant, vent holes in the cushion) after NHTSA's airbag description",
+    "shows": "The head presses into the bag, gas puffs out of its two holes and the bag sags soft under the head."
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "Required in new US cars since {fact3}, front airbags had saved {fact1} lives by twenty nineteen.",
+   "events": {
+    "required": {
+     "word": "required"
+    },
+    "cars": {
+     "word": "cars"
+    },
+    "front": {
+     "word": "front"
+    },
+    "saved": {
+     "word": "saved"
+    },
+    "lives": {
+     "word": "lives"
+    },
+    "airbags": {
+     "word": "airbags"
+    },
+    "nineteen": {
+     "word": "nineteen",
+     "nth": 2
+    },
+    "since": {
+     "word": "since"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": [
+     "the car's dashboard at night, its screen showing the count beside the empty, sagging bag"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "dash"
+     },
+     {
+      "sec": 3.3,
+      "size": "medium",
+      "on": "dash",
+      "move": "orbit"
+     },
+     {
+      "at": "saved",
+      "size": "medium",
+      "on": "screen"
+     },
+     {
+      "sec": 6.35,
+      "size": "medium",
+      "on": "screen",
+      "move": "orbit"
+     },
+     {
+      "at": "nineteen",
+      "size": "medium",
+      "on": "dash"
+     }
+    ],
+    "moments": [
+     {
+      "at": "required",
+      "what": "the dash screen wakes up, glowing blue"
+     },
+     {
+      "at": "cars",
+      "what": "a model-year badge drops onto the screen as scan lines start sweeping down it"
+     },
+     {
+      "at": "since",
+      "what": "the badge stamps down onto the screen with the year"
+     },
+     {
+      "at": "front",
+      "what": "the sagging bag hangs from the wheel"
+     },
+     {
+      "at": "airbags",
+      "what": "the spent bag sags lower on the wheel"
+     },
+     {
+      "at": "saved",
+      "what": "the screen's counter starts climbing"
+     },
+     {
+      "at": "lives",
+      "what": "the counter lands on the figure, labelled lives saved"
+     },
+     {
+      "at": "nineteen",
+      "what": "the camera pulls back to the spent bag beside the screen"
+     }
+    ],
+    "things": [
+     "dashboard",
+     "model-year badge",
+     "dash screen counter",
+     "sagging airbag",
+     "scan lines on the dash screen"
+    ],
+    "fig": {
+     "year": "{fact3}",
+     "lives": "{fact1}"
+    },
+    "ref": "IIHS airbags page: a crash sensor triggers the airbag; front airbags inflate in a fraction of a second and are required in all new US passenger vehicles since the 1999 model year; NHTSA estimates of lives saved. Driver module layout (hub cover with tear seam, folded cushion, inflator with initiator and propellant, vent holes in the cushion) after NHTSA's airbag description",
+    "shows": "A badge shows the model year, then the dash screen counts up to the lives saved beside the spent bag."
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "So next time you grip the wheel, remember what's waiting inside.",
+   "events": {
+    "next": {
+     "word": "next"
+    },
+    "grip": {
+     "word": "grip"
+    },
+    "wheel": {
+     "word": "wheel"
+    },
+    "remember": {
+     "word": "remember"
+    },
+    "waiting": {
+     "word": "waiting"
+    },
+    "inside": {
+     "word": "inside"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": [
+     "the driver's seat in the dark again, a new wheel in front of the driver"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "wheel"
+     },
+     {
+      "at": "remember",
+      "size": "medium",
+      "on": "wheel",
+      "move": "orbit"
+     }
+    ],
+    "moments": [
+     {
+      "at": "next",
+      "what": "a new wheel, cover shut"
+     },
+     {
+      "at": "grip",
+      "what": "the hands close on the rim"
+     },
+     {
+      "at": "wheel",
+      "what": "the wheel's label writes on"
+     },
+     {
+      "at": "remember",
+      "what": "the camera turns toward the hub"
+     },
+     {
+      "at": "waiting",
+      "what": "the cover turns to glass"
+     },
+     {
+      "at": "inside",
+      "what": "the folded bag and the round can show inside"
+     }
+    ],
+    "things": [
+     "steering wheel",
+     "driver's hands",
+     "glass hub cover",
+     "folded bag",
+     "inflator"
+    ],
+    "fig": {},
+    "ref": "IIHS airbags page: a crash sensor triggers the airbag; front airbags inflate in a fraction of a second and are required in all new US passenger vehicles since the 1999 model year; NHTSA estimates of lives saved. Driver module layout (hub cover with tear seam, folded cushion, inflator with initiator and propellant, vent holes in the cushion) after NHTSA's airbag description",
+    "shows": "The hands grip a new wheel and its cover turns to glass, the folded bag and the can waiting inside."
+   }
+  }
+ ],
+ "narrator": "am_michael"
+}
