@@ -1,0 +1,988 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 72614,
+ "story": "what_if_world",
+ "shape": "flag-twins",
+ "currency": "USD",
+ "style": {
+  "palette": "paper",
+  "genre": "atlas",
+  "key": "G",
+  "bpm": 88,
+  "look": {
+   "stage": "desert",
+   "header": "ribbon",
+   "holder": "sign",
+   "entrance": "stamp"
+  }
+ },
+ "arms": {
+  "length": "45-65",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "Chad and Romania or Indonesia and Monaco: which merge is stranger? Comment",
+ "feed_id": "2026-12-08-same-flag-merge",
+ "facts": [
+  {
+   "label": "Chad's surface area, square km",
+   "value": 1284000,
+   "unit": "km2",
+   "as_of": "2025-07-01",
+   "source": "UN Statistics Division",
+   "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Romania's surface area, square km",
+   "value": 238398,
+   "unit": "km2",
+   "as_of": "2025-07-01",
+   "source": "UN Statistics Division",
+   "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Monaco's surface area, square km",
+   "value": 2,
+   "unit": "km2",
+   "as_of": "2025-07-01",
+   "source": "UN Statistics Division",
+   "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "chad",
+   "kind": "share",
+   "total": 1284000,
+   "parts": 1,
+   "facts": {
+    "total": 1
+   }
+  },
+  {
+   "name": "rom",
+   "kind": "share",
+   "total": 238398,
+   "parts": 1,
+   "facts": {
+    "total": 2
+   }
+  },
+  {
+   "name": "cr",
+   "kind": "compare",
+   "a": "chad.total",
+   "b": "rom.total"
+  }
+ ],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "size",
+  "sec": 3.0,
+  "words": "Same flag, *one* country",
+  "figure": "{cr_ratio}",
+  "tag": "Chad vs Romania",
+  "angle": "claim",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "iqvknq8qHKE",
+    "views": 1500000,
+    "what": "the plan's demand Short: two lookalike flags over a world map with the merged countries highlighted"
+   }
+  ],
+  "pattern": "two near-identical flags and the countries joined; ours shows Romania laid inside Chad at true scale"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Chad and Romania: what if lookalike flags merged?",
+   "events": {
+    "chad": {
+     "word": "Chad"
+    },
+    "romania": {
+     "word": "Romania"
+    },
+    "what": {
+     "word": "what"
+    },
+    "lookalike": {
+     "word": "lookalike"
+    },
+    "flag": {
+     "word": "flags"
+    },
+    "merge": {
+     "word": "merged"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "on the map from the Black Sea down to the Sahara: Chad and Romania in their near-identical flags, Romania sliding toward Chad",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "merge",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "chad",
+      "what": "Chad traces round in its flag"
+     },
+     {
+      "at": "romania",
+      "what": "Romania traces round in its flag"
+     },
+     {
+      "at": "what",
+      "what": "the two flags on their poles hop"
+     },
+     {
+      "at": "lookalike",
+      "what": "a dashed line joins the two flags"
+     },
+     {
+      "at": "flag",
+      "what": "both countries' flags flash"
+     },
+     {
+      "at": "merge",
+      "what": "Romania lifts off Europe and slides south toward Chad"
+     }
+    ],
+    "things": [
+     "Chad in its flag",
+     "Romania in its flag",
+     "two flags on poles",
+     "a chain between them"
+    ],
+    "moment": "none: the merge is a rule on the map; countries are joined or laid over each other with Lift, no land event",
+    "studied": "textured-country-fill"
+   }
+  },
+  {
+   "id": "stripes",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "Their flags run blue, yellow and red in the same order; only Chad's blue is darker.",
+   "events": {
+    "flags": {
+     "word": "flags"
+    },
+    "blue": {
+     "word": "blue"
+    },
+    "yellow": {
+     "word": "yellow"
+    },
+    "red": {
+     "word": "red"
+    },
+    "same": {
+     "word": "same"
+    },
+    "order": {
+     "word": "order"
+    },
+    "darker": {
+     "word": "darker"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Stripes",
+    "place": "Chad's and Romania's flags hung big over the Sahara, stripe matched to stripe",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "order",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "flags",
+      "what": "the two flags hang one above the other and swing"
+     },
+     {
+      "at": "blue",
+      "what": "the blue stripes light and a tick lands"
+     },
+     {
+      "at": "yellow",
+      "what": "the yellow stripes light and a tick lands"
+     },
+     {
+      "at": "red",
+      "what": "the red stripes light and a tick lands"
+     },
+     {
+      "at": "same",
+      "what": "a ruler line runs across both flags"
+     },
+     {
+      "at": "order",
+      "what": "an almost-equal sign stamps between them"
+     },
+     {
+      "at": "darker",
+      "what": "Chad's blue stripe deepens and a ring circles it"
+     }
+    ],
+    "things": [
+     "Chad's flag",
+     "Romania's flag",
+     "ticks",
+     "an almost-equal stamp",
+     "a ring on Chad's blue"
+    ],
+    "moment": "none: the flags are compared, no land event"
+   }
+  },
+  {
+   "id": "size",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Lay Romania over Chad, and Chad is {cr_ratio} bigger.",
+   "events": {
+    "lay": {
+     "word": "Lay"
+    },
+    "romania": {
+     "word": "Romania"
+    },
+    "over": {
+     "word": "over"
+    },
+    "chad": {
+     "word": "Chad",
+     "nth": 2
+    },
+    "bigger": {
+     "word": "bigger"
+    },
+    "and": {
+     "word": "and"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Size",
+    "place": "on the map over Chad, Romania lifted from Europe and laid inside Chad at true scale",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bigger",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "lay",
+      "what": "Romania lifts off Europe"
+     },
+     {
+      "at": "romania",
+      "what": "Romania slides south across the sea"
+     },
+     {
+      "at": "over",
+      "what": "Romania lands inside Chad at true scale"
+     },
+     {
+      "at": "and",
+      "what": "more Romanias drop into Chad one by one as the sign's figure rolls up"
+     },
+     {
+      "at": "chad",
+      "what": "Chad's border traces bright around them"
+     },
+     {
+      "at": "bigger",
+      "what": "the figure on the sign lands on the size gap and punches"
+     }
+    ],
+    "things": [
+     "Romania lifted at true scale",
+     "Chad",
+     "a sign with the size gap"
+    ],
+    "fig": {
+     "ratio": "{cr_ratio}"
+    },
+    "moment": "none: the merge is a rule on the map; countries are joined or laid over each other with Lift, no land event",
+    "studied": "geographic-comparison-overlay"
+   }
+  },
+  {
+   "id": "reach",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "One country, two pieces, with the Balkans, the Mediterranean and Libya between them.",
+   "events": {
+    "one": {
+     "word": "One"
+    },
+    "two": {
+     "word": "two"
+    },
+    "pieces": {
+     "word": "pieces"
+    },
+    "balkans": {
+     "word": "Balkans"
+    },
+    "mediterranean": {
+     "word": "Mediterranean"
+    },
+    "libya": {
+     "word": "Libya"
+    },
+    "between": {
+     "word": "between"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Reach",
+    "place": "the map from Romania down to Chad, both pieces lit in one colour, a dashed link over the Balkans, the Mediterranean and Libya",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "mediterranean",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "one",
+      "what": "Chad and Romania fill with one shared colour"
+     },
+     {
+      "at": "two",
+      "what": "a pin pops on each piece"
+     },
+     {
+      "at": "pieces",
+      "what": "both pieces lift slightly"
+     },
+     {
+      "at": "balkans",
+      "what": "the dashed link starts south over the Balkans and their name writes on"
+     },
+     {
+      "at": "mediterranean",
+      "what": "the link crosses the sea and MEDITERRANEAN writes on"
+     },
+     {
+      "at": "libya",
+      "what": "the link crosses Libya, which fills in its flag, and its name writes on"
+     },
+     {
+      "at": "between",
+      "what": "a small truck rides the link down to Chad"
+     }
+    ],
+    "things": [
+     "Chad and Romania in one colour",
+     "pins",
+     "dashed link",
+     "truck",
+     "Balkans, Mediterranean and Libya labels"
+    ],
+    "moment": "none: the merge is a rule on the map; countries are joined or laid over each other with Lift, no land event"
+   }
+  },
+  {
+   "id": "ireland",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Next, Ireland and Ivory Coast: the same three colours, just flipped.",
+   "events": {
+    "next": {
+     "word": "Next"
+    },
+    "ireland": {
+     "word": "Ireland"
+    },
+    "ivory": {
+     "word": "Ivory"
+    },
+    "colours": {
+     "word": "colours"
+    },
+    "just": {
+     "word": "just"
+    },
+    "flipped": {
+     "word": "flipped"
+    },
+    "coast": {
+     "word": "Coast"
+    }
+   },
+   "transition": "whip",
+   "params": {
+    "component": "Ireland",
+    "place": "the Atlantic from Ireland down to West Africa, Ireland and Ivory Coast in their flags",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "flipped",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "next",
+      "what": "the camera whips west over the Atlantic"
+     },
+     {
+      "at": "ireland",
+      "what": "Ireland traces in its flag"
+     },
+     {
+      "at": "ivory",
+      "what": "Ivory Coast traces in its flag"
+     },
+     {
+      "at": "coast",
+      "what": "Ivory Coast's border closes and its name writes on"
+     },
+     {
+      "at": "colours",
+      "what": "both flags rise on poles"
+     },
+     {
+      "at": "just",
+      "what": "Ivory Coast's flag starts to turn"
+     },
+     {
+      "at": "flipped",
+      "what": "the flag flips over and matches Ireland's"
+     }
+    ],
+    "things": [
+     "Ireland in its flag",
+     "Ivory Coast in its flag",
+     "two flags on poles, one flipping"
+    ],
+    "moment": "none: the merge is a rule on the map; countries are joined or laid over each other with Lift, no land event"
+   }
+  },
+  {
+   "id": "oz",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Across the world, Australia and New Zealand fly lookalike blue flags with stars, with a whole sea between them.",
+   "events": {
+    "across": {
+     "word": "Across"
+    },
+    "australia": {
+     "word": "Australia"
+    },
+    "zealand": {
+     "word": "Zealand"
+    },
+    "share": {
+     "word": "lookalike"
+    },
+    "blue": {
+     "word": "blue"
+    },
+    "stars": {
+     "word": "stars"
+    },
+    "sea": {
+     "word": "sea"
+    }
+   },
+   "transition": "whip",
+   "params": {
+    "component": "Oz",
+    "place": "Australia and New Zealand in their flags, the Tasman Sea between them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "sea",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "across",
+      "what": "the camera whips east across the Indian Ocean"
+     },
+     {
+      "at": "australia",
+      "what": "Australia traces in its flag"
+     },
+     {
+      "at": "zealand",
+      "what": "New Zealand traces in its flag"
+     },
+     {
+      "at": "share",
+      "what": "a chain links the two"
+     },
+     {
+      "at": "blue",
+      "what": "both flags wave on poles"
+     },
+     {
+      "at": "stars",
+      "what": "the stars on both flags twinkle"
+     },
+     {
+      "at": "sea",
+      "what": "the camera pulls back over the Tasman Sea"
+     }
+    ],
+    "things": [
+     "Australia in its flag",
+     "New Zealand in its flag",
+     "chain",
+     "two flags on poles"
+    ],
+    "moment": "none: the merge is a rule on the map; countries are joined or laid over each other with Lift, no land event"
+   }
+  },
+  {
+   "id": "poland",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "And Poland? Its flag is almost Indonesia's, turned upside down.",
+   "events": {
+    "poland": {
+     "word": "Poland"
+    },
+    "flag": {
+     "word": "flag"
+    },
+    "indonesias": {
+     "word": "Indonesia's"
+    },
+    "upside": {
+     "word": "upside"
+    },
+    "down": {
+     "word": "down"
+    }
+   },
+   "transition": "whip",
+   "params": {
+    "component": "Poland",
+    "place": "Poland on the map of Europe in its flag, its flag on a pole turning over",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "upside",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "poland",
+      "what": "Poland traces in its flag"
+     },
+     {
+      "at": "flag",
+      "what": "Poland's flag waves on a pole"
+     },
+     {
+      "at": "indonesias",
+      "what": "Indonesia's flag drops in beside it"
+     },
+     {
+      "at": "upside",
+      "what": "Poland's flag turns upside down"
+     },
+     {
+      "at": "down",
+      "what": "it matches Indonesia's and a tick lands"
+     }
+    ],
+    "things": [
+     "Poland in its flag",
+     "Poland's flag on a pole",
+     "Indonesia's flag"
+    ],
+    "moment": "none: the merge is a rule on the map; countries are joined or laid over each other with Lift, no land event"
+   }
+  },
+  {
+   "id": "monaco",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "But the strangest pair is Indonesia and Monaco: red over white, almost exactly.",
+   "events": {
+    "strangest": {
+     "word": "strangest"
+    },
+    "pair": {
+     "word": "pair"
+    },
+    "indonesia": {
+     "word": "Indonesia"
+    },
+    "monaco": {
+     "word": "Monaco"
+    },
+    "red": {
+     "word": "red"
+    },
+    "white": {
+     "word": "white"
+    },
+    "almost": {
+     "word": "almost"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Monaco",
+    "place": "Indonesia's islands across the sea in its flag, Monaco a pin on the French Riviera, the two flags side by side",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "monaco",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "strangest",
+      "what": "a question mark pops over the map"
+     },
+     {
+      "at": "pair",
+      "what": "the two flag poles hop"
+     },
+     {
+      "at": "indonesia",
+      "what": "Indonesia's islands fill with red and white"
+     },
+     {
+      "at": "monaco",
+      "what": "the camera dives to the Riviera and Monaco's pin drops"
+     },
+     {
+      "at": "red",
+      "what": "the red halves of both flags light"
+     },
+     {
+      "at": "white",
+      "what": "the white halves light"
+     },
+     {
+      "at": "almost",
+      "what": "a small not-quite-equal sign stamps between them"
+     }
+    ],
+    "things": [
+     "Indonesia in its flag",
+     "Monaco pin",
+     "two flags",
+     "not-quite-equal stamp"
+    ],
+    "moment": "none: the merge is a rule on the map; countries are joined or laid over each other with Lift, no land event"
+   }
+  },
+  {
+   "id": "islands",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Thousands of islands on one side, and just one tiny city on the other.",
+   "events": {
+    "thousands": {
+     "word": "Thousands"
+    },
+    "islands": {
+     "word": "islands"
+    },
+    "one": {
+     "word": "one",
+     "nth": 1
+    },
+    "side": {
+     "word": "side"
+    },
+    "tiny": {
+     "word": "tiny"
+    },
+    "city": {
+     "word": "city"
+    },
+    "other": {
+     "word": "other"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Islands",
+    "place": "Indonesia's archipelago filling the frame, island after island lighting, then a magnifier on Monaco set beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "tiny",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "thousands",
+      "what": "islands light one after another across Indonesia"
+     },
+     {
+      "at": "islands",
+      "what": "the archipelago's labels pop: Sumatra, Java, Borneo"
+     },
+     {
+      "at": "one",
+      "what": "a big bracket spans Indonesia"
+     },
+     {
+      "at": "side",
+      "what": "the bracket stamps"
+     },
+     {
+      "at": "tiny",
+      "what": "a magnifier swings in on a speck"
+     },
+     {
+      "at": "city",
+      "what": "the speck under the glass is Monaco's pin"
+     },
+     {
+      "at": "other",
+      "what": "Monaco's tiny flag waves under the glass"
+     }
+    ],
+    "things": [
+     "Indonesia's islands",
+     "labels",
+     "bracket",
+     "magnifier",
+     "Monaco pin"
+    ],
+    "moment": "none: the merge is a rule on the map; countries are joined or laid over each other with Lift, no land event"
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "Monaco would bring just {fact3} of land, smaller than many big city airports.",
+   "events": {
+    "monaco": {
+     "word": "Monaco"
+    },
+    "bring": {
+     "word": "bring"
+    },
+    "just": {
+     "word": "just"
+    },
+    "land": {
+     "word": "land"
+    },
+    "smaller": {
+     "word": "smaller"
+    },
+    "airports": {
+     "word": "airports"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Payoff",
+    "place": "Monaco close on the French Riviera, its whole outline drawn, a sign with its area",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "smaller",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "monaco",
+      "what": "Monaco's outline traces on the coast"
+     },
+     {
+      "at": "bring",
+      "what": "Monaco lifts off the coast"
+     },
+     {
+      "at": "just",
+      "what": "the area sign punches"
+     },
+     {
+      "at": "land",
+      "what": "the sign punches"
+     },
+     {
+      "at": "smaller",
+      "what": "an airport drops in beside it: runways, taxiways and a terminal, its fence bigger than Monaco"
+     },
+     {
+      "at": "airports",
+      "what": "a small plane rolls along the airport's runway"
+     }
+    ],
+    "things": [
+     "Monaco outline",
+     "area sign",
+     "an airport with runways and terminal",
+     "plane"
+    ],
+    "fig": {
+     "monaco": "{fact3}"
+    },
+    "moment": "none: the merge is a rule on the map; countries are joined or laid over each other with Lift, no land event"
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "Chad and Romania or Indonesia and Monaco: which merge is stranger? Lookalike flags, one country.",
+   "events": {
+    "chad": {
+     "word": "Chad"
+    },
+    "romania": {
+     "word": "Romania"
+    },
+    "indonesia": {
+     "word": "Indonesia"
+    },
+    "stranger": {
+     "word": "stranger"
+    },
+    "same": {
+     "word": "Lookalike"
+    },
+    "country": {
+     "word": "country"
+    },
+    "monaco": {
+     "word": "Monaco"
+    },
+    "merge": {
+     "word": "merge"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Loop",
+    "place": "the world map with every pair linked, the camera gliding back to Chad and Romania",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "same",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "chad",
+      "what": "Chad's pair link lights"
+     },
+     {
+      "at": "romania",
+      "what": "Romania's flag waves"
+     },
+     {
+      "at": "indonesia",
+      "what": "Indonesia and Monaco's link lights"
+     },
+     {
+      "at": "monaco",
+      "what": "Monaco's pin drops at the end of the Indonesia link"
+     },
+     {
+      "at": "merge",
+      "what": "both links flash white"
+     },
+     {
+      "at": "stranger",
+      "what": "a comment bubble pops"
+     },
+     {
+      "at": "same",
+      "what": "the camera glides back to Chad and Romania"
+     },
+     {
+      "at": "country",
+      "what": "Romania slides toward Chad as in the first frame"
+     }
+    ],
+    "things": [
+     "pair links",
+     "comment bubble",
+     "Chad and Romania in their flags"
+    ],
+    "moment": "none: the merge is a rule on the map; countries are joined or laid over each other with Lift, no land event"
+   }
+  }
+ ],
+ "narrator": "bm_fable"
+}
