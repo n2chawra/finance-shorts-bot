@@ -1,0 +1,816 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 52817,
+ "story": "gadget_inside",
+ "shape": "before-after",
+ "currency": "USD",
+ "style": {
+  "palette": "night",
+  "genre": "circuit",
+  "key": "A",
+  "bpm": 72,
+  "look": {
+   "stage": "night",
+   "header": "ribbon",
+   "holder": "phone",
+   "entrance": "pop"
+  }
+ },
+ "arms": {
+  "length": "45-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "secret",
+ "cta": "Colour or brightness: which would you rather have at night?",
+ "feed_id": "2026-12-09-cctv-ir-filter-flip",
+ "facts": [
+  {
+   "label": "Wavelength of the infrared light most camera illuminators use, nanometres",
+   "value": 850,
+   "unit": "count",
+   "as_of": "2026-07-31",
+   "source": "Axis Communications",
+   "url": "https://whitepapers.axis.com/en-us/ir-in-surveillance",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "leds",
+  "sec": 1.6,
+  "words": "Night *eye*",
+  "tag": "Security camera",
+  "angle": "secret",
+  "references": [
+   {
+    "id": "kPgjUZ--dFQ",
+    "views": 4953779,
+    "what": "a CCTV camera at night with its infrared lights glowing red and the dark scene turning bright"
+   }
+  ],
+  "pattern": "the camera's lens ring glowing red in the dark with its beam over a night scene; ours shows our cut-open camera on its wall with the infrared cone over the yard on our dark stage"
+ },
+ "studied_skip": "no measured rule with a kit piece fits a sliding filter and an infrared floodlight; the story uses this camera's own parts",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "At dusk, a CCTV camera drops its filter.",
+   "events": {
+    "dusk": {
+     "word": "dusk"
+    },
+    "cctv": {
+     "word": "CCTV"
+    },
+    "drops": {
+     "word": "drops"
+    },
+    "filter": {
+     "word": "filter"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": [
+     "a brick house wall at sunset, a white bullet security camera on its bracket, its shell cut open"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "cam"
+     },
+     {
+      "at": "filter",
+      "size": "close",
+      "on": "inside"
+     }
+    ],
+    "moments": [
+     {
+      "at": "dusk",
+      "what": "the warm sunset light on the wall drains to evening blue"
+     },
+     {
+      "at": "cctv",
+      "what": "the camera's shell turns see-through, showing the lens, the filter and the sensor"
+     },
+     {
+      "at": "drops",
+      "what": "the filter slides down off the sensor"
+     },
+     {
+      "at": "filter",
+      "what": "the filter's label writes on as the camera pushes in, the sensor chip lights up and the ring of lights starts to glow faint red"
+     }
+    ],
+    "things": [
+     "brick wall",
+     "white bullet security camera",
+     "wall bracket",
+     "lens",
+     "sliding filter",
+     "sensor chip",
+     "ring of infrared lights",
+     "fence at sunset"
+    ],
+    "fig": {},
+    "ref": "Axis Communications white paper 'IR in surveillance': an IR-cut filter in front of the sensor blocks infrared by day for natural colours; as light fades the camera mechanically removes it; IR illuminators at 850 nm (a faint red glow); colour is lost in night mode",
+    "shows": "A camera on a wall at sunset turns see-through and its little filter slides off the sensor chip as the sky darkens."
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "day",
+   "role": "promise",
+   "say": "Why? By day, that filter blocks infrared, light we can't see, so colours look right.",
+   "events": {
+    "day": {
+     "word": "day"
+    },
+    "blocks": {
+     "word": "blocks"
+    },
+    "infrared": {
+     "word": "infrared"
+    },
+    "light": {
+     "word": "light"
+    },
+    "colours": {
+     "word": "colours"
+    },
+    "right": {
+     "word": "right"
+    },
+    "why": {
+     "word": "Why"
+    }
+   },
+   "params": {
+    "component": "Day",
+    "place": [
+     "inside the camera in daylight, between the lens and the sensor"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "inside"
+     },
+     {
+      "at": "colours",
+      "size": "close",
+      "on": "sensor",
+      "move": "move"
+     }
+    ],
+    "moments": [
+     {
+      "at": "why",
+      "what": "the camera pushes into the cut-open body, the filter off to the side"
+     },
+     {
+      "at": "day",
+      "what": "the filter slides back over the sensor and the light turns to daylight"
+     },
+     {
+      "at": "blocks",
+      "what": "red, green and blue rays pass the lens and go through the filter"
+     },
+     {
+      "at": "infrared",
+      "what": "a dark red infrared ray hits the filter and bounces off it"
+     },
+     {
+      "at": "light",
+      "what": "the infrared ray's label writes on: invisible to us"
+     },
+     {
+      "at": "colours",
+      "what": "the rays land on the sensor and the chip glows"
+     },
+     {
+      "at": "right",
+      "what": "the sensor's label 'true colour' writes on"
+     }
+    ],
+    "things": [
+     "lens",
+     "filter in front of the sensor",
+     "colour light rays",
+     "infrared ray bouncing off",
+     "sensor with colour pixels"
+    ],
+    "fig": {},
+    "ref": "Axis Communications white paper 'IR in surveillance': an IR-cut filter in front of the sensor blocks infrared by day for natural colours; as light fades the camera mechanically removes it; IR illuminators at 850 nm (a faint red glow); colour is lost in night mode",
+    "shows": "Coloured rays pass the lens and the filter onto the sensor's colour pixels, while a dark red infrared ray bounces off the filter."
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "dusk",
+   "role": "build",
+   "say": "At sunset the light runs out, and the yard on your phone goes black. So how does it see?",
+   "events": {
+    "sunset": {
+     "word": "sunset"
+    },
+    "runs": {
+     "word": "runs"
+    },
+    "yard": {
+     "word": "yard"
+    },
+    "phone": {
+     "word": "phone"
+    },
+    "black": {
+     "word": "black"
+    },
+    "see": {
+     "word": "see"
+    }
+   },
+   "params": {
+    "component": "Dusk",
+    "place": [
+     "the back yard at dusk, a fence, grass and a garden path, the camera on the wall above it, a phone showing its feed"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "yard"
+     },
+     {
+      "at": "phone",
+      "size": "medium",
+      "on": "yard"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sunset",
+      "what": "the last of the sun slides behind the fence and the yard's colours drain to blue"
+     },
+     {
+      "at": "runs",
+      "what": "the rays reaching the camera thin out to a few"
+     },
+     {
+      "at": "yard",
+      "what": "a phone rises in with the camera's live picture of the yard"
+     },
+     {
+      "at": "phone",
+      "what": "the picture on the phone darkens"
+     },
+     {
+      "at": "black",
+      "what": "the phone's picture goes black, only noise left"
+     },
+     {
+      "at": "see",
+      "what": "a question mark pops up over the camera's lens"
+     }
+    ],
+    "things": [
+     "back yard",
+     "fence",
+     "garden path",
+     "security camera on the wall",
+     "phone with the live feed"
+    ],
+    "fig": {},
+    "ref": "Axis Communications white paper 'IR in surveillance': an IR-cut filter in front of the sensor blocks infrared by day for natural colours; as light fades the camera mechanically removes it; IR illuminators at 850 nm (a faint red glow); colour is lost in night mode",
+    "shows": "The yard darkens as the sun goes, and the camera's live picture on the phone fades to black."
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "click",
+   "role": "build",
+   "say": "First, the camera slides the filter out of the way. That's the click.",
+   "events": {
+    "camera": {
+     "word": "camera"
+    },
+    "slides": {
+     "word": "slides"
+    },
+    "filter": {
+     "word": "filter"
+    },
+    "way": {
+     "word": "way"
+    },
+    "click": {
+     "word": "click"
+    },
+    "first": {
+     "word": "First"
+    }
+   },
+   "params": {
+    "component": "Click",
+    "place": [
+     "inside the camera at night: the filter carriage on its rail in front of the sensor"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "inside"
+     },
+     {
+      "at": "click",
+      "size": "extreme",
+      "on": "sensor",
+      "move": "move"
+     }
+    ],
+    "moments": [
+     {
+      "at": "camera",
+      "what": "the shell turns see-through again, the filter in front of the sensor"
+     },
+     {
+      "at": "slides",
+      "what": "the carriage slides along its rail, carrying the filter sideways"
+     },
+     {
+      "at": "filter",
+      "what": "clear glass slides in where the filter was"
+     },
+     {
+      "at": "way",
+      "what": "the filter stops at the end of its rail"
+     },
+     {
+      "at": "click",
+      "what": "the carriage snaps home with a jolt, a click ring pulses out"
+     }
+    ],
+    "things": [
+     "filter carriage",
+     "rail",
+     "clear glass window",
+     "sensor",
+     "click ring"
+    ],
+    "fig": {},
+    "ref": "Axis Communications white paper 'IR in surveillance': an IR-cut filter in front of the sensor blocks infrared by day for natural colours; as light fades the camera mechanically removes it; IR illuminators at 850 nm (a faint red glow); colour is lost in night mode",
+    "shows": "The carriage slides along its rail, swapping the filter for clear glass in front of the sensor, and snaps to a stop."
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "leds",
+   "role": "build",
+   "say": "Then the lights around the lens switch on and flood the yard with infrared.",
+   "events": {
+    "lights": {
+     "word": "lights"
+    },
+    "lens": {
+     "word": "lens"
+    },
+    "switch": {
+     "word": "switch"
+    },
+    "flood": {
+     "word": "flood"
+    },
+    "yard": {
+     "word": "yard"
+    },
+    "infrared": {
+     "word": "infrared"
+    }
+   },
+   "params": {
+    "component": "Leds",
+    "place": [
+     "the front of the camera at night, the ring of lights round the lens, the beam over the yard"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "ring"
+     },
+     {
+      "at": "flood",
+      "size": "medium",
+      "on": "beam"
+     }
+    ],
+    "moments": [
+     {
+      "at": "lights",
+      "what": "the ring of small lights round the lens gets its label"
+     },
+     {
+      "at": "lens",
+      "what": "the lens in the middle of the ring gets its label"
+     },
+     {
+      "at": "switch",
+      "what": "the lights switch on one after another round the ring, glowing faint red"
+     },
+     {
+      "at": "flood",
+      "what": "a cone of infrared light pours out of the camera over the yard"
+     },
+     {
+      "at": "yard",
+      "what": "the beam reaches the grass and the fence"
+     },
+     {
+      "at": "infrared",
+      "what": "the beam's label writes on"
+     }
+    ],
+    "things": [
+     "ring of infrared lights",
+     "lens",
+     "cone of infrared light",
+     "dark yard"
+    ],
+    "fig": {},
+    "ref": "Axis Communications white paper 'IR in surveillance': an IR-cut filter in front of the sensor blocks infrared by day for natural colours; as light fades the camera mechanically removes it; IR illuminators at 850 nm (a faint red glow); colour is lost in night mode",
+    "shows": "The small lights round the lens switch on in turn and a cone of infrared light pours across the dark yard."
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "sees",
+   "role": "turn",
+   "say": "To you, the yard is still dark. To the sensor, it's lit up.",
+   "events": {
+    "you": {
+     "word": "you"
+    },
+    "dark": {
+     "word": "dark"
+    },
+    "sensor": {
+     "word": "sensor"
+    },
+    "lit": {
+     "word": "lit"
+    },
+    "up": {
+     "word": "up"
+    }
+   },
+   "params": {
+    "component": "Sees",
+    "place": [
+     "the dark yard at night with a cat crossing the path, the phone held up showing the camera's view"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "cat"
+     },
+     {
+      "at": "sensor",
+      "size": "medium",
+      "on": "yard",
+      "move": "move"
+     }
+    ],
+    "moments": [
+     {
+      "at": "you",
+      "what": "the yard as our eyes see it: near black, a cat walking the path"
+     },
+     {
+      "at": "dark",
+      "what": "the cat's eyes catch a glint and it keeps walking"
+     },
+     {
+      "at": "sensor",
+      "what": "the phone rises showing the camera's view"
+     },
+     {
+      "at": "lit",
+      "what": "the phone's picture lights up, the yard bright"
+     },
+     {
+      "at": "up",
+      "what": "the cat walks across the phone's picture"
+     }
+    ],
+    "things": [
+     "dark yard",
+     "cat on the path",
+     "phone with the camera's view",
+     "infrared beam"
+    ],
+    "fig": {},
+    "ref": "Axis Communications white paper 'IR in surveillance': an IR-cut filter in front of the sensor blocks infrared by day for natural colours; as light fades the camera mechanically removes it; IR illuminators at 850 nm (a faint red glow); colour is lost in night mode",
+    "shows": "Our view of the yard stays black while the phone shows the same yard bright, with the cat walking across it."
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "grey",
+   "role": "build",
+   "say": "But without the filter, the camera can't tell colours apart, so the picture turns black and white.",
+   "events": {
+    "without": {
+     "word": "without"
+    },
+    "tell": {
+     "word": "tell"
+    },
+    "colours": {
+     "word": "colours"
+    },
+    "picture": {
+     "word": "picture"
+    },
+    "black": {
+     "word": "black"
+    },
+    "white": {
+     "word": "white"
+    },
+    "camera": {
+     "word": "camera"
+    }
+   },
+   "params": {
+    "component": "Grey",
+    "place": [
+     "on the sensor's surface: the grid of red, green and blue pixels under the infrared"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "pixels"
+     },
+     {
+      "at": "picture",
+      "size": "medium",
+      "on": "pixels",
+      "move": "move"
+     }
+    ],
+    "moments": [
+     {
+      "at": "without",
+      "what": "infrared rays rain onto the sensor's pixel grid"
+     },
+     {
+      "at": "camera",
+      "what": "a second wave of infrared rays lands on the far pixels"
+     },
+     {
+      "at": "tell",
+      "what": "red, green and blue pixels all light up the same"
+     },
+     {
+      "at": "colours",
+      "what": "the pixels' colours fade to the same grey"
+     },
+     {
+      "at": "picture",
+      "what": "the phone rises beside the grid with the camera's picture"
+     },
+     {
+      "at": "black",
+      "what": "its picture is the yard and the cat in black and white"
+     },
+     {
+      "at": "white",
+      "what": "a night-mode badge pops on under the picture"
+     }
+    ],
+    "things": [
+     "sensor pixel grid",
+     "red green and blue pixels",
+     "infrared rays",
+     "black and white picture tile"
+    ],
+    "fig": {},
+    "ref": "Axis Communications white paper 'IR in surveillance': an IR-cut filter in front of the sensor blocks infrared by day for natural colours; as light fades the camera mechanically removes it; IR illuminators at 850 nm (a faint red glow); colour is lost in night mode",
+    "shows": "Infrared rays fall on the red, green and blue pixels, they all light the same grey, and a black and white picture lifts off."
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "Those lights shine at {fact1} nanometres, just past the reddest red we can see. A floodlight you only notice as a faint red glow.",
+   "events": {
+    "lights": {
+     "word": "lights"
+    },
+    "shine": {
+     "word": "shine"
+    },
+    "past": {
+     "word": "past"
+    },
+    "reddest": {
+     "word": "reddest"
+    },
+    "floodlight": {
+     "word": "floodlight"
+    },
+    "notice": {
+     "word": "notice"
+    },
+    "glow": {
+     "word": "glow"
+    },
+    "see": {
+     "word": "see"
+    },
+    "nanometres": {
+     "word": "nanometres"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": [
+     "the camera's light ring up close at night, a rainbow strip of visible light ending beside it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "ring"
+     },
+     {
+      "at": "nanometres",
+      "size": "medium",
+      "on": "ring"
+     },
+     {
+      "at": "past",
+      "size": "medium",
+      "on": "spectrum"
+     },
+     {
+      "at": "floodlight",
+      "size": "wide",
+      "on": "beam"
+     }
+    ],
+    "moments": [
+     {
+      "at": "lights",
+      "what": "one light of the ring pushes forward, glowing"
+     },
+     {
+      "at": "shine",
+      "what": "the figure counts up on the light's tag"
+     },
+     {
+      "at": "nanometres",
+      "what": "the camera pulls back to the whole lit ring with the figure beside it"
+     },
+     {
+      "at": "past",
+      "what": "a rainbow strip draws on beside the camera, violet to red"
+     },
+     {
+      "at": "reddest",
+      "what": "a marker slides past the strip's red end into the dark"
+     },
+     {
+      "at": "see",
+      "what": "the marker stops in the dark past the red end and the word infrared writes on there"
+     },
+     {
+      "at": "floodlight",
+      "what": "the beam over the yard lights up for a moment as the sensor sees it"
+     },
+     {
+      "at": "notice",
+      "what": "the beam fades back to invisible"
+     },
+     {
+      "at": "glow",
+      "what": "only the faint red dots of the ring are left"
+     }
+    ],
+    "things": [
+     "one infrared light with its tag",
+     "rainbow strip of visible light",
+     "marker past the red end",
+     "infrared beam over the yard"
+    ],
+    "fig": {
+     "nm": "{fact1}"
+    },
+    "ref": "Axis Communications white paper 'IR in surveillance': an IR-cut filter in front of the sensor blocks infrared by day for natural colours; as light fades the camera mechanically removes it; IR illuminators at 850 nm (a faint red glow); colour is lost in night mode",
+    "shows": "The light's tag counts to its wavelength, a marker runs past the red end of the rainbow strip, and the floodlight over the yard flashes visible then fades to a faint red glow."
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "say": "At dawn, the filter clicks back, and the colours return, until the sun goes down again.",
+   "events": {
+    "dawn": {
+     "word": "dawn"
+    },
+    "clicks": {
+     "word": "clicks"
+    },
+    "colours": {
+     "word": "colours"
+    },
+    "return": {
+     "word": "return"
+    },
+    "sun": {
+     "word": "sun"
+    },
+    "down": {
+     "word": "down"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": [
+     "the brick wall at dawn, the camera on its bracket, the sky going from blue to orange"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "cam"
+     },
+     {
+      "at": "sun",
+      "size": "medium",
+      "on": "cam",
+      "move": "orbit"
+     }
+    ],
+    "moments": [
+     {
+      "at": "dawn",
+      "what": "the sky brightens behind the fence"
+     },
+     {
+      "at": "clicks",
+      "what": "the filter slides back over the sensor with a snap"
+     },
+     {
+      "at": "colours",
+      "what": "the lights round the lens go out"
+     },
+     {
+      "at": "return",
+      "what": "the yard's colours come back"
+     },
+     {
+      "at": "sun",
+      "what": "the sky runs on through the day toward sunset"
+     },
+     {
+      "at": "down",
+      "what": "the sun sinks behind the fence as in the first frame"
+     }
+    ],
+    "things": [
+     "brick wall",
+     "security camera",
+     "filter",
+     "ring of lights",
+     "sky from dawn to sunset"
+    ],
+    "fig": {},
+    "ref": "Axis Communications white paper 'IR in surveillance': an IR-cut filter in front of the sensor blocks infrared by day for natural colours; as light fades the camera mechanically removes it; IR illuminators at 850 nm (a faint red glow); colour is lost in night mode",
+    "shows": "At dawn the filter slides back over the sensor, the lights go out, and the sky runs back round to the sunset of the first frame."
+   },
+   "scene": "directed",
+   "transition": "cut"
+  }
+ ],
+ "narrator": "am_michael"
+}

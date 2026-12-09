@@ -1,0 +1,332 @@
+{
+  "id": "v-20261209-21",
+  "createdAt": "2026-12-09T18:02:41.910534+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "The click a security camera makes at dusk: the IR-cut filter swinging off its sensor so invisible infrared light can light the yard",
+    "category": "gadgets",
+    "reach": "global",
+    "feed_id": "2026-12-09-cctv-ir-filter-flip",
+    "facets": {
+      "visible": "motion",
+      "users": "many",
+      "scale": "handheld",
+      "odd": true,
+      "era": "now",
+      "anglo": false
+    },
+    "oddity": "A camera that flips a filter out of its eye to see in the dark"
+  },
+  "title": "The Filter a Security Camera Pulls Off Its Own Eye at Night",
+  "description": "Why does a security camera click when the sun goes down?\nInside the camera in 3D: the IR-cut filter that swings off the sensor at dusk, the ring of infrared lights and why the night picture turns black and white.\nSources: Axis Communications.\nAnimations are simplified illustrations, not exact to scale.",
+  "hashtags": [
+    "#Shorts",
+    "#SecurityCamera",
+    "#CCTV",
+    "#HowItWorks",
+    "#Infrared"
+  ],
+  "hookStyle": "secret",
+  "cta": "Colour or brightness: which would you rather have at night?",
+  "seed": 52817,
+  "style": {
+    "palette": "night",
+    "genre": "circuit",
+    "key": "A",
+    "bpm": 72,
+    "look": {
+      "stage": "night",
+      "header": "ribbon",
+      "holder": "phone",
+      "entrance": "pop"
+    },
+    "voice": "am_michael",
+    "arms": {
+      "length": "45-60",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "28"
+    }
+  },
+  "voice": {
+    "name": "am_michael",
+    "base_speed": 1.0,
+    "cast": {
+      "narrator": "am_michael",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "At dusk, a CCTV camera drops its filter.",
+        "start": 0.4,
+        "seconds": 3.53,
+        "window": 4.27,
+        "fill": 0.827
+      },
+      {
+        "scene": "day",
+        "text": "Why? By day, that filter blocks infrared, light we can't see, so colours look right.",
+        "start": 4.57,
+        "seconds": 5.53,
+        "window": 5.93,
+        "fill": 0.933
+      },
+      {
+        "scene": "dusk",
+        "text": "At sunset the light runs out, and the yard on your phone goes black. So how does it see?",
+        "start": 10.5,
+        "seconds": 5.62,
+        "window": 6.07,
+        "fill": 0.926
+      },
+      {
+        "scene": "click",
+        "text": "First, the camera slides the filter out of the way. That's the click.",
+        "start": 16.57,
+        "seconds": 4.26,
+        "window": 4.73,
+        "fill": 0.901
+      },
+      {
+        "scene": "leds",
+        "text": "Then the lights around the lens switch on and flood the yard with infrared.",
+        "start": 21.3,
+        "seconds": 4.6,
+        "window": 5.07,
+        "fill": 0.907
+      },
+      {
+        "scene": "sees",
+        "text": "To you, the yard is still dark. To the sensor, it's lit up.",
+        "start": 26.37,
+        "seconds": 3.98,
+        "window": 4.47,
+        "fill": 0.89
+      },
+      {
+        "scene": "grey",
+        "text": "But without the filter, the camera can't tell colours apart, so the picture turns black and white.",
+        "start": 30.83,
+        "seconds": 6.12,
+        "window": 6.5,
+        "fill": 0.942
+      },
+      {
+        "scene": "payoff",
+        "text": "Those lights shine at 850 nanometres, just past the reddest red we can see. A floodlight you only notice as a faint red glow.",
+        "start": 37.33,
+        "seconds": 9.62,
+        "window": 10.2,
+        "fill": 0.943
+      },
+      {
+        "scene": "loop",
+        "text": "At dawn, the filter clicks back, and the colours return, until the sun goes down again.",
+        "start": 47.53,
+        "seconds": 5.35,
+        "window": 5.9,
+        "fill": 0.907
+      }
+    ]
+  },
+  "durationSec": 54,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.8,
+    "lufs": -14.9,
+    "music_under_voice_db": 25.6,
+    "sfx_under_voice_db": 21.3
+  },
+  "experiments": {
+    "tech-title-how-it-works": "on"
+  },
+  "heard": {
+    "hookVoice": "am_michael",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "1 figures computed from inputs; 1 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "fact1 850 nm confirmed on the Axis white paper page (July 2026: illuminators 'normally use IR light with a wavelength of 850 nm', 'faint red glow'); IR-cut filter blocks IR by day, mechanically removed at night, grayscale night video all on the page; topic verify items met, no brand claims, disclaimer in description. Notes: payoff fig needs 'Data: Axis Communications · Jul 2026' and an 'illustration' tag from the director; 940 nm (no glow) illuminators also exist, fine as 'most'."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Cut-open CCTV camera on a brick wall at dusk names the subject in frame 1; line 2 pushes straight inside to the filter and sensor; filter slide, LED ring, IR cone, dark-vs-lit phone, grey pixels and the 850 nm spectrum marker each act on their words; sourced 850 nm with Data line; loop returns to the dusk wall; 54 s, layout clean, audio -1/-16.8 dB, disclaimer in description.",
+        "[minor] 0:08-0:10 day beat: the infrared ray bouncing off the filter is a thin dark-red line, easy to miss on a phone; draw it thicker/brighter.",
+        "[minor] 0:20 click beat reuses the day beat's inside-the-camera framing (different action, same composition); a lower or side angle on the rail would vary it.",
+        "[minor] thumbnail (1.6 s): LED ring unlit and no lens visible in the dark front disc, so it reads as a dark slab; a frame with the ring glowing red and the cone (~0:25) would sell the promise better.",
+        "[minor] 0:30 the sees beat's phone feed is already black and white before the grey beat explains why; fine factually, but a slightly grey-tinted colour feed there would make the grey beat's change land.",
+        "fingerprint: 014045ce62c5b306.05a10362be1ad4d4"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-09T17:09:57.118377+00:00",
+      "finishedAt": "2026-12-09T17:09:57.118377+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-09T17:11:59.048835+00:00",
+      "finishedAt": "2026-12-09T17:11:59.048835+00:00",
+      "notes": [
+        "1 figures computed from inputs; 1 cross-checked against closed-form formulas.",
+        "beat 'sees' lists it's bright, cat, all: show each on its word (an event and a moment for all): a listed word is a picture, not just a caption",
+        "the hook's first sentence names no famous person or company and no figure (got 'Every night, a security camera pulls a filter off its own sensor.'): the subject, or the price the viewer pays, is said first, as in \"Costco sells you a hot dog for {price}. So how does it make any money?\"",
+        "note: 1 questions in about 53 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-09T17:12:15.788066+00:00",
+      "finishedAt": "2026-12-09T17:12:15.788066+00:00",
+      "notes": [
+        "1 figures computed from inputs; 1 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-09T17:12:47.064764+00:00",
+      "finishedAt": "2026-12-09T17:12:47.064764+00:00",
+      "notes": [
+        "fact1 850 nm confirmed on the Axis white paper page (July 2026: illuminators 'normally use IR light with a wavelength of 850 nm', 'faint red glow'); IR-cut filter blocks IR by day, mechanically removed at night, grayscale night video all on the page; topic verify items met, no brand claims, disclaimer in description. Notes: payoff fig needs 'Data: Axis Communications · Jul 2026' and an 'illustration' tag from the director; 940 nm (no glow) illuminators also exist, fine as 'most'."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-09T17:18:01.466859+00:00",
+      "finishedAt": "2026-12-09T17:18:01.466859+00:00",
+      "notes": [
+        "1 figures computed from inputs; 1 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-09T17:19:15.720029+00:00",
+      "finishedAt": "2026-12-09T17:19:15.720029+00:00",
+      "notes": [
+        "1 figures computed from inputs; 1 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-09T17:21:25.988285+00:00",
+      "finishedAt": "2026-12-09T17:25:30.069404+00:00",
+      "notes": [
+        "fingerprint: 5348bd2b330c4662.63c5bb0a67777bf5",
+        "text 'ILLUSTRATION' at 3.2 s is 26 px, below the 44 px minimum",
+        "2 of 12 stills are mostly empty background (at 15 s, 30 s): fill the frame (a set, the cast big, money as a thing)",
+        "the hook runs 4.6 s; keep it to 4 s or less",
+        "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: the turn starts at 49% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-09T17:27:22.832649+00:00",
+      "finishedAt": "2026-12-09T17:27:22.832649+00:00",
+      "notes": [
+        "1 figures computed from inputs; 1 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-09T17:28:18.074594+00:00",
+      "finishedAt": "2026-12-09T17:31:47.932021+00:00",
+      "notes": [
+        "fingerprint: d330c060b08a2dee.b90db5161f313b30",
+        "3 of 12 stills are mostly empty background (at 15 s, 25 s, 40 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: the turn starts at 49% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-09T17:33:05.631912+00:00",
+      "finishedAt": "2026-12-09T17:36:41.385481+00:00",
+      "notes": [
+        "fingerprint: 014045ce62c5b306.05a10362be1ad4d4",
+        "54 s, night/circuit (preview only)",
+        "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: the turn starts at 49% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-09T17:37:16.049993+00:00",
+      "finishedAt": "2026-12-09T17:37:16.049993+00:00",
+      "notes": [
+        "Cut-open CCTV camera on a brick wall at dusk names the subject in frame 1; line 2 pushes straight inside to the filter and sensor; filter slide, LED ring, IR cone, dark-vs-lit phone, grey pixels and the 850 nm spectrum marker each act on their words; sourced 850 nm with Data line; loop returns to the dusk wall; 54 s, layout clean, audio -1/-16.8 dB, disclaimer in description.",
+        "[minor] 0:08-0:10 day beat: the infrared ray bouncing off the filter is a thin dark-red line, easy to miss on a phone; draw it thicker/brighter.",
+        "[minor] 0:20 click beat reuses the day beat's inside-the-camera framing (different action, same composition); a lower or side angle on the rail would vary it.",
+        "[minor] thumbnail (1.6 s): LED ring unlit and no lens visible in the dark front disc, so it reads as a dark slab; a frame with the ring glowing red and the cone (~0:25) would sell the promise better.",
+        "[minor] 0:30 the sees beat's phone feed is already black and white before the grey beat explains why; fine factually, but a slightly grey-tinted colour feed there would make the grey beat's change land.",
+        "fingerprint: 014045ce62c5b306.05a10362be1ad4d4"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-09T17:37:41.776380+00:00",
+      "finishedAt": "2026-12-09T17:57:31.091312+00:00",
+      "notes": [
+        "54 s, night/circuit, peak -1.0 dB, mean -16.8 dB",
+        "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: the turn starts at 49% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-09T18:02:41.910722+00:00",
+      "finishedAt": "2026-12-09T18:02:41.910722+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261209-21",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261209-21"
+  }
+}
