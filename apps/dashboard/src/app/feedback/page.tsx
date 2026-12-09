@@ -10,7 +10,7 @@ import { useToast } from "@/components/toast";
 import { Badge, Button, Card, Empty, ErrorNote, IconTile, Loading, PageHeader, SelectField, Stagger, fieldClass } from "@/components/ui";
 import { fmtDateTime, fmtRelative, titleCase } from "@/lib/format";
 import { useAddFeedback, useFeedback, usePatchFeedback } from "@/lib/queries";
-import { feedbackToShow } from "@/lib/recent";
+import { feedbackToShow, isTaste } from "@/lib/recent";
 import { onTabListKeyDown, tabIndexFor } from "@/lib/tab-keys";
 import { FEEDBACK_AREAS, type Feedback } from "@/lib/schemas";
 
@@ -56,7 +56,8 @@ function NoteCard({ f }: { f: Feedback }) {
   const patch = usePatchFeedback();
   const toast = useToast();
   const answered = f.status === "addressed";
-  const canClose = f.kind === "wrong" || f.kind === "improve" || f.kind === "general";
+  const taste = isTaste(f);
+  const canClose = !taste;
   return (
     <li className="panel bg-surface">
       <div className="flex items-start gap-3.5 p-5">
@@ -67,7 +68,7 @@ function NoteCard({ f }: { f: Feedback }) {
             {f.area && <Badge>{titleCase(f.area)}</Badge>}
             <span className="text-[12.5px] text-muted" title={fmtDateTime(f.createdAt)}>{fmtRelative(f.createdAt)}</span>
             <span className="ml-auto">
-              {answered ? <Badge tone="good" icon={CheckCircle2}>Answered</Badge> : f.response ? <Badge tone="info" dot>In progress</Badge> : <Badge tone="warning" dot>Open</Badge>}
+              {taste ? <Badge>Noted</Badge> : answered ? <Badge tone="good" icon={CheckCircle2}>Answered</Badge> : f.response ? <Badge tone="info" dot>In progress</Badge> : <Badge tone="warning" dot>Open</Badge>}
             </span>
           </div>
           <div className="mt-1.5 text-[12.5px] text-muted">
@@ -76,9 +77,10 @@ function NoteCard({ f }: { f: Feedback }) {
           <p className="mt-3 whitespace-pre-wrap text-[14.5px] leading-relaxed text-ink">{f.text}</p>
         </div>
       </div>
-      {(f.response || canClose) && (
+      {(f.response || canClose || taste) && (
         <div className="flex flex-wrap items-start gap-x-3.5 gap-y-3 rounded-b-[14px] border-t border-line bg-surface-2 px-5 py-4 sm:flex-nowrap">
           {f.response ? <FeedbackThread response={f.response} at={f.addressedAt} />
+            : taste ? <p className="flex-1 text-[13px] text-muted">Your taste, not a task: the editor and the next video runs read it, and nobody needs to reply.</p>
             : <p className="flex-1 text-[13px] text-muted">No reply yet: the agent whose job this is answers after its next run.</p>}
           {canClose && (
             <Button size="sm" tone="ghost" icon={answered ? RotateCcw : CheckCircle2} disabled={patch.isPending}
@@ -95,10 +97,11 @@ function NoteCard({ f }: { f: Feedback }) {
 export default function FeedbackPage() {
   const list = useFeedback();
   const [filter, setFilter] = useState<Filter>("open");
-  // latest updates only (owner, 2026-11-12): answered notes from the last two days, every open note
+  // latest updates only (owner, 2026-11-12): answered notes, picks and stales from the last two days, every open note.
+  // Picks and stales are never "open": no agent answers them, so they would sit there for good.
   const recent = feedbackToShow(list.data ?? []);
-  const open = recent.filter((f) => f.status === "open");
-  const answered = recent.filter((f) => f.status === "addressed");
+  const open = recent.filter((f) => f.status === "open" && !isTaste(f));
+  const answered = recent.filter((f) => f.status === "addressed" && !isTaste(f));
   const shown = filter === "open" ? open : filter === "answered" ? answered : recent;
   const tabs: { value: Filter; label: string; n: number; icon: typeof CircleDot }[] = [
     { value: "open", label: "Open", n: open.length, icon: CircleDot },
@@ -122,7 +125,7 @@ export default function FeedbackPage() {
               </button>
             ))}
           </div>
-          <span className="text-[12.5px] text-muted">Last 2 days</span>
+          <span className="text-[12.5px] text-muted">{filter === "open" ? "Every open note" : "Last 2 days"}</span>
         </div>
 
         {list.isLoading ? <Loading rows={2} /> : list.error ? <ErrorNote error={list.error} /> : shown.length === 0 ? (

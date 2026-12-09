@@ -15,8 +15,14 @@ export function isRecent(when: string | null | undefined, now = Date.now()): boo
   return Number.isFinite(t) && now - t <= RECENT_DAYS * DAY_MS;
 }
 
+/** Picks and stales are the owner's taste, not tasks: no agent answers or closes them (agents/policy.md),
+ * so their status stays "open" for good. They are never an open note. */
+export function isTaste(f: { kind?: string }): boolean {
+  return f.kind === "choice" || f.kind === "stale";
+}
+
 /** The Feedback page's list: every open note, however old (an unanswered note must never vanish, and
- * Reopen clears addressedAt), plus answered notes from the last RECENT_DAYS days. */
-export function feedbackToShow<T extends { status: string; createdAt: string; addressedAt?: string | null }>(list: T[], now = Date.now()): T[] {
-  return list.filter((f) => f.status !== "addressed" || isRecent(f.addressedAt ?? f.createdAt, now));
+ * Reopen clears addressedAt), plus answered notes, picks and stales from the last RECENT_DAYS days. */
+export function feedbackToShow<T extends { kind?: string; status: string; createdAt: string; addressedAt?: string | null }>(list: T[], now = Date.now()): T[] {
+  return list.filter((f) => isTaste(f) ? isRecent(f.createdAt, now) : f.status !== "addressed" || isRecent(f.addressedAt ?? f.createdAt, now));
 }
