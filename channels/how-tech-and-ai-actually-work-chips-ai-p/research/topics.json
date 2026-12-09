@@ -651,71 +651,6 @@
    }
   },
   {
-   "id": "2026-11-18-zoom-into-gpu",
-   "format": "short",
-   "title": "Zoom Into a Graphics Chip Until You See the Switches",
-   "category": "chips",
-   "kind": "evergreen",
-   "priority": "normal",
-   "stories": [
-    "zoom_inside"
-   ],
-   "currency": "USD",
-   "reach": "global",
-   "demand": {
-    "title": "What Happens Inside an AI Chip When You Ask a Question",
-    "views": 1024094,
-    "url": "https://youtube.com/watch?v=oBKrR3i6jWM",
-    "channel": "Silicon Up Close",
-    "channelSubs": 12700,
-    "outlier": 80.6
-   },
-   "hook": "This chip is smaller than your palm. Inside it is a city of seventy-six billion switches.",
-   "templates": [
-    "any"
-   ],
-   "angle": "One continuous zoom: the card, the die, the blocks of cores, one core, one transistor. Cut from the GPU long video.",
-   "why_now": "First topics for the channel, from the setup research (advice.md: zoom Short, cut from that week's long video).",
-   "facts": [
-    {
-     "label": "NVIDIA GeForce RTX 4090: CUDA cores (its small maths units)",
-     "value": 16384,
-     "unit": "count",
-     "as_of": "2026-11-18",
-     "source": "NVIDIA (RTX 4090 specs)",
-     "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/",
-     "fixed": true
-    },
-    {
-     "label": "Transistors in NVIDIA's Ada Lovelace GPUs, up to",
-     "value": 76,
-     "unit": "count_billion",
-     "as_of": "2022-09-20",
-     "source": "NVIDIA GeForce News",
-     "url": "https://www.nvidia.com/en-us/geforce/news/rtx-40-series-graphics-cards-announcements/",
-     "fixed": true
-    },
-    {
-     "label": "Transistors in the generation before (Ampere), for comparison",
-     "value": 28,
-     "unit": "count_billion",
-     "as_of": "2022-09-20",
-     "source": "NVIDIA GeForce News",
-     "url": "https://www.nvidia.com/en-us/geforce/news/rtx-40-series-graphics-cards-announcements/",
-     "fixed": true
-    }
-   ],
-   "facets": {
-    "visible": "signal",
-    "users": "many",
-    "scale": "handheld",
-    "odd": false,
-    "era": "now",
-    "anglo": true
-   },
-   "oddity": "A graphics card opening up into a city of billions of tiny switches"
-  },
-  {
    "id": "2026-11-18-zoom-face-id-dots",
    "format": "short",
    "title": "The 30,000 Dots Your Phone Fires at Your Face",
@@ -779,80 +714,6 @@
     "anglo": true
    },
    "oddity": "A phone spraying thousands of dots across the face looking at it"
-  },
-  {
-   "id": "2026-11-18-zoom-euv-tin-drop",
-   "format": "short",
-   "title": "The Chip Machine That Blasts Molten Tin 50,000 Times a Second",
-   "category": "chips",
-   "kind": "evergreen",
-   "priority": "normal",
-   "stories": [
-    "zoom_inside"
-   ],
-   "currency": "USD",
-   "reach": "global",
-   "demand": {
-    "title": "Semiconductor Chip कैसे बनती है? रेत से 2nm Chip तक की पूरी कहानी",
-    "views": 2201309,
-    "url": "https://youtube.com/watch?v=lvcAvPjZwxo",
-    "channel": "PROCESS BHARAT",
-    "channelSubs": 234000,
-    "outlier": 9.4
-   },
-   "hook": "This drop of molten tin is about to be hit by a laser. Twice.",
-   "templates": [
-    "any"
-   ],
-   "angle": "Zoom into the EUV light source: a 25-micron droplet, flattened by one pulse, vaporised by the next into plasma that gives off 13.5 nm light. Cut from the EUV long video.",
-   "why_now": "First topics for the channel, from the setup research (advice.md: zoom Short, cut from that week's long video).",
-   "facts": [
-    {
-     "label": "Wavelength of EUV light, in nanometres",
-     "value": 13.5,
-     "unit": "count",
-     "as_of": "2026-11-18",
-     "source": "ASML",
-     "url": "https://www.asml.com/en/technology/lithography-principles/light-and-lasers",
-     "fixed": true
-    },
-    {
-     "label": "Times every second a tin droplet is hit and turned into light-making plasma",
-     "value": 50000,
-     "unit": "count",
-     "as_of": "2026-11-18",
-     "source": "ASML",
-     "url": "https://www.asml.com/en/technology/lithography-principles/light-and-lasers",
-     "fixed": true
-    },
-    {
-     "label": "Diameter of each molten tin droplet, in microns (about)",
-     "value": 25,
-     "unit": "count",
-     "as_of": "2026-11-18",
-     "source": "ASML",
-     "url": "https://www.asml.com/en/technology/lithography-principles/light-and-lasers",
-     "fixed": true
-    },
-    {
-     "label": "Speed the droplets leave the generator, in metres per second",
-     "value": 70,
-     "unit": "count",
-     "as_of": "2026-11-18",
-     "source": "ASML",
-     "url": "https://www.asml.com/en/technology/lithography-principles/light-and-lasers",
-     "fixed": true
-    }
-   ],
-   "facets": {
-    "visible": "signal",
-    "users": "few",
-    "scale": "room",
-    "odd": true,
-    "era": "now",
-    "anglo": false
-   },
-   "oddity": "A machine firing drops of molten tin and blasting each one with a laser"
   },
   {
    "id": "2026-11-18-ev-battery-cell",
@@ -2501,232 +2362,6 @@
     "anglo": true
    },
    "oddity": "A vacuum handle cut open, a thumb-sized motor spinning 125,000 times a minute"
-  },
-  {
-   "id": "2026-11-30-kilby-first-microchip",
-   "format": "short",
-   "kind": "evergreen",
-   "priority": "normal",
-   "currency": "USD",
-   "reach": "global",
-   "templates": [
-    "any"
-   ],
-   "found": "2026-11-30",
-   "expires": "2027-02-28",
-   "status": "new",
-   "title": "The first microchip was one sliver of germanium, wired by hand with gold",
-   "category": "chips",
-   "stories": [
-    "invention_story"
-   ],
-   "subject": [
-    "Kilby"
-   ],
-   "demand": {
-    "title": "दुनिया की पहली Electronic Computer Chip कैसे बनी? इसके पीछे की कहानी हैरान कर देगी!",
-    "views": 204561,
-    "url": "https://youtube.com/shorts/IUZ_CRp_c5s",
-    "channel": "Facts Motivational Hindi",
-    "channelSubs": 1850,
-    "outlier": 110.6
-   },
-   "hook": "The first microchip was one sliver of germanium, wired together by hand with gold.",
-   "angle": "Frame 0: the sliver on a glass slide, gold wires arcing off it, a signal already wobbling on an oscilloscope beside it. Fix by fix, all shown working: the problem first (circuits built from thousands of separate parts, each soldered by hand, too many wires to ever get smaller); TI's answer at the time, little modules stacked together, which Kilby thought a dead end; so in the summer of 1958, while the company was away on holiday, he etched a transistor, a capacitor and resistors into one piece of germanium and joined them with fine gold flying wires. 12 September 1958: it oscillates (the trace on the scope), recorded on page 20 of his notebook. Then the turn: hand-made wires could never be mass-produced, the reason later chips print the wires on the chip itself. Payoff by code: 42 years from that test to his Nobel Prize, and one Rubin chip now holds 336 billion transistors where his held one. Loop back to the sliver. Say it is a 3D recreation, not to scale.",
-   "why_now": "Breakout in the 27 Nov market scan: a 144 s Hindi Short on the first chip, 204,561 views on 1,850 subscribers (110.6x) in a week. invention_story is a core format and the fix-by-fix shape (queued challenger tech-fix-by-fix) suits it. Open lane: a search for Kilby Shorts found only two 9-11 s clips; no Kilby topic has been told by us. Chips is the channel's own category.",
-   "facts": [
-    {
-     "label": "Year Kilby's first working integrated circuit was tested at Texas Instruments",
-     "value": 1958,
-     "unit": "year",
-     "as_of": "1958-09-12",
-     "source": "Computer History Museum",
-     "url": "https://www.computerhistory.org/revolution/digital-logic/12/276",
-     "fixed": true
-    },
-    {
-     "label": "Page of Kilby's engineering notebook that records the first demonstration",
-     "value": 20,
-     "unit": "count",
-     "as_of": "1958-09-12",
-     "source": "Computer History Museum",
-     "url": "https://www.computerhistory.org/revolution/digital-logic/12/276",
-     "fixed": true
-    },
-    {
-     "label": "Year TI introduced Kilby's Type 502 Binary Flip-Flop",
-     "value": 1959,
-     "unit": "year",
-     "as_of": "1959-03-01",
-     "source": "Computer History Museum",
-     "url": "https://www.computerhistory.org/revolution/digital-logic/12/276",
-     "fixed": true
-    },
-    {
-     "label": "Year Kilby's integrated circuit patent was granted",
-     "value": 1964,
-     "unit": "year",
-     "as_of": "1964-01-01",
-     "source": "Linda Hall Library",
-     "url": "https://www.lindahall.org/about/news/scientist-of-the-day/jack-kilby",
-     "fixed": true
-    },
-    {
-     "label": "Year Kilby shared the Nobel Prize in Physics for the invention",
-     "value": 2000,
-     "unit": "year",
-     "as_of": "2000-10-10",
-     "source": "Linda Hall Library",
-     "url": "https://www.lindahall.org/about/news/scientist-of-the-day/jack-kilby",
-     "fixed": true
-    },
-    {
-     "label": "Transistors in NVIDIA's Rubin GPU",
-     "value": 336,
-     "unit": "count_billion",
-     "as_of": "2026-01-05",
-     "source": "SiliconANGLE (NVIDIA CES 2026)",
-     "url": "https://siliconangle.com/2026/01/05/nvidia-debuts-rubin-chip-336b-transistors-50-petaflops-ai-performance/",
-     "latest": true,
-     "checked": "2026-11-25"
-    }
-   ],
-   "verify": [
-    "CHM: 'Kilby's first working circuit, tested on September 12, 1958, was etched on germanium'; 'Kilby etched separate transistor, capacitor, and resistor elements on a single germanium slice, then connected them with fine gold \"flying\" wires'; notebook page 20, dated September 12, 1958; 'TI introduced Kilby's Type 502 Binary Flip-Flop in 1959'; he 'spent TI's company-wide summer vacation in 1958 looking for an alternative' to the modules he thought a dead end",
-    "Linda Hall Library: idea and first sketch July 1958; 'By September, Kilby had a working oscillator built of a single germanium wafer'; patent applied for early 1959, granted 1964; 'Kilby shared the Nobel Prize in Physics in 2000'",
-    "Say 'shared' the Nobel Prize (with Alferov and Kroemer); no claim that Kilby alone invented the chip: Robert Noyce's silicon chip followed months later and is the design chips use today. Saying so is the honest turn, not a dispute",
-    "No exact size of the sliver on screen (sources differ); call it 'smaller than a paperclip' only if a source says so, otherwise 'a sliver'",
-    "The 42 years (2000 - 1958) is computed by code; Rubin's 336 billion is the sourced figure as published",
-    "Photo of Kilby or the chip only from Wikimedia Commons with a free licence; a real person never speaks"
-   ],
-   "sources": [
-    "https://www.computerhistory.org/revolution/digital-logic/12/276",
-    "https://www.lindahall.org/about/news/scientist-of-the-day/jack-kilby",
-    "https://www.ti.com/about-ti/newsroom/company-blog/from-idea-to-invention-the-origin-story-of-the-tiny-chip-that-changed-the-world.html",
-    "https://siliconangle.com/2026/01/05/nvidia-debuts-rubin-chip-336b-transistors-50-petaflops-ai-performance/",
-    "https://youtube.com/shorts/IUZ_CRp_c5s"
-   ],
-   "facets": {
-    "visible": "signal",
-    "users": "few",
-    "scale": "handheld",
-    "odd": true,
-    "era": "past",
-    "anglo": true
-   },
-   "oddity": "The first microchip: a sliver of germanium with gold wires bent off it by hand"
-  },
-  {
-   "id": "2026-11-30-bottle-return-machine",
-   "format": "short",
-   "kind": "evergreen",
-   "priority": "normal",
-   "currency": "USD",
-   "reach": "global",
-   "templates": [
-    "any"
-   ],
-   "found": "2026-11-30",
-   "expires": "2027-02-28",
-   "status": "new",
-   "title": "How a bottle-return machine knows your bottle before it leaves your hand",
-   "category": "recycling",
-   "stories": [
-    "invention_story"
-   ],
-   "subject": [
-    "reverse vending",
-    "TOMRA"
-   ],
-   "demand": {
-    "title": "What happens inside a BCRS machine?",
-    "views": 29030,
-    "url": "https://youtube.com/shorts/pQ7xWWP9UGA",
-    "channel": "WhySingapore",
-    "channelSubs": 530,
-    "outlier": 29
-   },
-   "hook": "This machine has read your empty bottle before it even leaves your hand.",
-   "angle": "Frame 0: a bottle sliding into the slot, a ring of cameras lighting around it, the barcode found without the bottle turning. Then fix by fix, each version shown working: a Norwegian grocer, Aage Fremstad, tired of counting empties by hand in 1971; the Planke brothers' hand-made prototype with photocells, a conveyor and foam rollers, installed in his shop on 2 January 1972 (almost 2,000 bottles a day in its first two weeks); 1977, a machine that could teach itself new bottle shapes; 1982, Sweden adds cans to its deposit and TOMRA has six months to make a machine that takes them; 2013, cameras on all sides in a ring, so the bottle never has to be rotated to find its barcode; then the bottle is sorted, the plastic crushed, the refillables sent back. Payoff by code: 41 years from photocells to a ring of cameras. Loop back to the bottle in the slot. A 3D recreation, not to scale; no brand logo unless a free Commons file.",
-   "why_now": "Breakout in the 27 Nov market scan: 'What happens inside a BCRS machine?' (WhySingapore, 530 subscribers) at 29,030 views in under three days. Open lane: a search for reverse-vending Shorts returned no YouTube explainers, only TOMRA's pages and patents. A fix-by-fix invention on a machine people use every week in deposit countries; category recycling is new to the channel.",
-   "facts": [
-    {
-     "label": "Year the first TOMRA prototype was installed in a Norwegian grocer's shop",
-     "value": 1972,
-     "unit": "year",
-     "as_of": "1972-01-02",
-     "source": "TOMRA",
-     "url": "https://www.tomra.com/reverse-vending/media-center/feature-articles/50-years-reverse-vending-innovation",
-     "fixed": true
-    },
-    {
-     "label": "Bottles a day through the first machine in its first two weeks, almost",
-     "value": 2000,
-     "unit": "count",
-     "as_of": "1972-01-16",
-     "source": "TOMRA",
-     "url": "https://www.tomra.com/reverse-vending/media-center/feature-articles/50-years-reverse-vending-innovation",
-     "fixed": true
-    },
-    {
-     "label": "Year deposit return in Norway dates back to",
-     "value": 1902,
-     "unit": "year",
-     "as_of": "1902-01-01",
-     "source": "TOMRA",
-     "url": "https://www.tomra.com/reverse-vending/media-center/feature-articles/50-years-reverse-vending-innovation",
-     "fixed": true
-    },
-    {
-     "label": "Months TOMRA had to build a machine for cans before Sweden's trial",
-     "value": 6,
-     "unit": "count",
-     "as_of": "1982-01-01",
-     "source": "TOMRA",
-     "url": "https://www.tomra.com/reverse-vending/media-center/feature-articles/50-years-reverse-vending-innovation",
-     "fixed": true
-    },
-    {
-     "label": "Year TOMRA launched its 360-degree camera recognition (TOMRA Flow)",
-     "value": 2013,
-     "unit": "year",
-     "as_of": "2013-01-01",
-     "source": "TOMRA",
-     "url": "https://www.tomra.com/reverse-vending/media-center/feature-articles/50-years-reverse-vending-innovation",
-     "fixed": true
-    },
-    {
-     "label": "Containers the TOMRA R1 takes poured in at once, over",
-     "value": 100,
-     "unit": "count",
-     "as_of": "2019-01-01",
-     "source": "TOMRA",
-     "url": "https://www.tomra.com/reverse-vending/media-center/feature-articles/50-years-reverse-vending-innovation",
-     "fixed": true
-    }
-   ],
-   "verify": [
-    "TOMRA (50 years of reverse vending): grocer Aage Fremstad 1971; prototype 'installed in Aage Fremstad's store on January 2nd, 1972'; 'almost 2,000 bottles per day passing through the machine over the next two weeks'; 1977 first self-programmable machine; 'TOMRA had just six months to create a machine that could handle cans' (Sweden, 1982); 2013 TOMRA Flow, 'the world's first 360-degree recognition system for RVMs', 'Cameras on all sides, in a ring formation, means containers do not need to be rotated'; R1 (2019) 'allows over 100 containers to be poured into the machine at once'; deposit return in Norway 'dating back as far as 1902'",
-    "TOMRA's guide: machines 'scan the containers' barcodes, materials or shapes', sort them, compact non-refillables; refillables go back to the producer. Show only these steps",
-    "Say 'almost 2,000' and 'over 100' as the source does; 41 years (2013 - 1972) is computed by code",
-    "The 1972 photocells/conveyor/foam rollers detail is from TOMRA's page: confirm it there before drawing them, else show a simple light-beam sensor labelled 'illustration'",
-    "No claim about the WhySingapore machine's maker or Singapore's scheme figures; the story is TOMRA's machine",
-    "Never a product review; no TOMRA logo unless a free Wikimedia Commons file"
-   ],
-   "sources": [
-    "https://www.tomra.com/reverse-vending/media-center/feature-articles/50-years-reverse-vending-innovation",
-    "https://www.tomra.com/reverse-vending/media-center/feature-articles/reverse-vending-machine-guide",
-    "https://youtube.com/shorts/pQ7xWWP9UGA"
-   ],
-   "facets": {
-    "visible": "signal",
-    "users": "many",
-    "scale": "room",
-    "odd": false,
-    "era": "now",
-    "anglo": false
-   },
-   "oddity": "A machine reading a bottle before the hand has let go of it"
   },
   {
    "id": "2026-12-01-container-ship-26-high",
@@ -4924,7 +4559,7 @@
    ],
    "found": "2026-12-09",
    "expires": "2027-03-09",
-   "status": "new",
+   "status": "rejected",
    "priority": "normal",
    "id": "2026-12-09-cochran-dishwasher",
    "category": "appliances",
@@ -5021,7 +4656,8 @@
     "era": "past",
     "anglo": true
    },
-   "oddity": "Plates locked in a turning wire wheel, sprayed from below, in an 1893 hall"
+   "oddity": "Plates locked in a turning wire wheel, sprayed from below, in an 1893 hall",
+   "reason": "invention_story has mix 0 since 9 Dec, so it can't be made; the dishwasher's demand is retold as gadget_inside (2026-12-10-dishwasher-spray-arm)"
   },
   {
    "format": "short",
@@ -6071,6 +5707,305 @@
     "anglo": false
    },
    "oddity": "A camera that flips a filter out of its eye to see in the dark"
+  },
+  {
+   "format": "short",
+   "kind": "evergreen",
+   "currency": "USD",
+   "reach": "global",
+   "templates": [
+    "any"
+   ],
+   "found": "2026-12-10",
+   "expires": "2027-03-10",
+   "status": "new",
+   "id": "2026-12-10-dishwasher-spray-arm",
+   "priority": "high",
+   "category": "appliances",
+   "stories": [
+    "gadget_inside"
+   ],
+   "subject": [
+    "dishwasher",
+    "spray arm"
+   ],
+   "title": "What happens inside a dishwasher: the spray arm that no motor turns, spun by its own jets of water",
+   "demand": {
+    "title": "Life Inside A Dishwasher! (with a GoPro camera)",
+    "views": 5676714,
+    "url": "https://www.youtube.com/watch?v=t3gwqcfB728",
+    "channel": "EpicVidz",
+    "channelSubs": 4920,
+    "outlier": 1153.8
+   },
+   "hook": "No motor turns this dishwasher's spray arm. The water does.",
+   "angle": "Frame 0: a dishwasher door cut away, the lower spray arm already spinning with nothing touching it. The pump pushes hot water up the hub; the arm's nozzles point slightly sideways, so each jet pushes the arm the other way and it spins (the same push as a garden sprinkler); the top arm does the same; the water drains, is pumped round again. Figures on things: '140°' on the booster heater's dial, '$50' on a year's electricity bill stuck to the door, '8,400 gallons' on a stack of water jugs beside a sink, '230 hours' on a kitchen clock. Payoff that moves: the cut-open nozzle showing the angled jet kicking the arm round. End on the arm spinning into frame 0: loop. 3D recreation.",
+   "angle_vs_crowd": "This week's dishwasher Shorts (Arabic 539K and 2.98M, Italian 139K and 88K) put a camera inside the tub; ours cuts the arm open and shows the angled jets spinning it, which none of them explain.",
+   "why_now": "gadget_inside is 3 Shorts behind its mix and has only 2 open topics; dishwasher Shorts are breaking out this week in four languages (market scan 8 Dec).",
+   "facts": [
+    {
+     "label": "Yearly cost to run a standard ENERGY STAR certified dishwasher, dollars",
+     "value": 50,
+     "unit": "money",
+     "currency": "USD",
+     "as_of": "2023-07-19",
+     "source": "ENERGY STAR",
+     "url": "https://www.energystar.gov/products/dishwashers",
+     "latest": true,
+     "checked": "2026-12-10"
+    },
+    {
+     "label": "Water saved each year against washing by hand, gallons",
+     "value": 8400,
+     "unit": "count",
+     "as_of": "2023-07-19",
+     "source": "ENERGY STAR",
+     "url": "https://www.energystar.gov/products/dishwashers",
+     "latest": true,
+     "checked": "2026-12-10"
+    },
+    {
+     "label": "Personal time saved over a year, hours",
+     "value": 230,
+     "unit": "count",
+     "as_of": "2023-07-19",
+     "source": "ENERGY STAR",
+     "url": "https://www.energystar.gov/products/dishwashers",
+     "latest": true,
+     "checked": "2026-12-10"
+    },
+    {
+     "label": "Water temperature a booster heater reaches, degrees Fahrenheit",
+     "value": 140,
+     "unit": "count",
+     "as_of": "2023-07-19",
+     "source": "ENERGY STAR",
+     "url": "https://www.energystar.gov/products/dishwashers",
+     "latest": true,
+     "checked": "2026-12-10"
+    }
+   ],
+   "verify": [
+    "ENERGY STAR page read on 10 Dec: 'costs about $50 per year to run', 'saves 8,400 gallons of water each year', 'over 230 hours of personal time', 'boost water temperatures to 140 degrees'; current specification effective 19 July 2023.",
+    "The spray arm is turned by the reaction of its angled water jets, not by a motor (standard mechanism; confirm on a manufacturer's or reputable explainer page)."
+   ],
+   "sources": [
+    "https://www.energystar.gov/products/dishwashers",
+    "https://www.youtube.com/watch?v=t3gwqcfB728",
+    "https://youtube.com/shorts/BZ2-ZFBrcTI",
+    "https://youtube.com/shorts/SQq1OEN8BlI"
+   ],
+   "facets": {
+    "visible": "motion",
+    "users": "everyone",
+    "scale": "room",
+    "odd": true,
+    "era": "now",
+    "anglo": false
+   },
+   "oddity": "An arm spinning fast with nothing attached to drive it"
+  },
+  {
+   "format": "short",
+   "kind": "evergreen",
+   "currency": "USD",
+   "reach": "global",
+   "templates": [
+    "any"
+   ],
+   "found": "2026-12-10",
+   "expires": "2027-03-10",
+   "status": "new",
+   "id": "2026-12-10-dualsense-trigger-motor",
+   "priority": "high",
+   "category": "gaming",
+   "stories": [
+    "gadget_inside"
+   ],
+   "subject": [
+    "DualSense",
+    "adaptive trigger"
+   ],
+   "title": "How a PS5 controller's trigger pushes back: a tiny motor and a worm gear inside the DualSense",
+   "demand": {
+    "title": "PS5 Adaptive trigger for different GUNS in Call of Duty BO: Cold War!",
+    "views": 5251646,
+    "url": "https://www.youtube.com/watch?v=Bzr7a1gnzgw",
+    "channel": "Riyard Ramnath",
+    "channelSubs": 16500,
+    "outlier": 318.3
+   },
+   "hook": "Pull this trigger, and a motor inside pulls back.",
+   "angle": "Frame 0: a finger squeezing a DualSense's R2 and the trigger stopping halfway, shell going see-through. Inside, a small motor spins a worm gear that drives a lever arm up against the trigger, so the game sets how hard it is to pull: loose for a pistol, stiff for a bowstring, a click for a jammed gun. Figures on things: '100 million' on a stack of PS5 boxes, '1,560 mAh' on the DualSense battery beside '1,000 mAh' on the DualShock 4's; code computes the 56% bigger battery. Payoff that moves: the lever arm rising and the trigger meeting it. End on the finger squeezing again into frame 0: loop. 3D recreation.",
+   "angle_vs_crowd": "The big videos only show games using the triggers (5.25M on Riyard Ramnath, PlayStation's own 3.07M); none shows the motor and gear inside doing it.",
+   "why_now": "Sony's PS5 passed 100 million shipped on 10 Nov 2026; gadget_inside is behind its mix.",
+   "facts": [
+    {
+     "label": "PS5 consoles shipped worldwide, more than, millions",
+     "value": 100,
+     "unit": "count_million",
+     "as_of": "2026-11-10",
+     "source": "Sony Interactive Entertainment business data",
+     "url": "https://sonyinteractive.com/en/our-company/business-data-sales/"
+    },
+    {
+     "label": "DualSense battery capacity, mAh",
+     "value": 1560,
+     "unit": "count",
+     "as_of": "2020-11-01",
+     "source": "TechRadar (DualSense teardown)",
+     "url": "https://www.techradar.com/news/ps5-controller-teardown-reveals-improved-battery-and-haptics-but-the-same-analog-sticks",
+     "fixed": true
+    },
+    {
+     "label": "DualShock 4 battery capacity, mAh",
+     "value": 1000,
+     "unit": "count",
+     "as_of": "2020-11-01",
+     "source": "TechRadar (DualSense teardown)",
+     "url": "https://www.techradar.com/news/ps5-controller-teardown-reveals-improved-battery-and-haptics-but-the-same-analog-sticks",
+     "fixed": true
+    }
+   ],
+   "verify": [
+    "All three figures were read in web search result text on 10 Dec (the TechRadar page body didn't load; Sony's data page URL came from search). The fact reviewer confirms each on its page; if the Sony page shows a different total or date, use what it shows.",
+    "Sony's 'more than 100 million' is units shipped to stores (sell-in), not consoles bought: say 'shipped'.",
+    "Mechanism (motor, worm gear, lever arm) from Maximum PC's and Laptop Mag's teardowns in search text: confirm on iFixit https://www.ifixit.com/Device/DualSense_Controller_v2 or a teardown page.",
+    "As_of of the teardown is approximate (published around the November 2020 launch); the capacities are fixed hardware."
+   ],
+   "sources": [
+    "https://sonyinteractive.com/en/our-company/business-data-sales/",
+    "https://www.techradar.com/news/ps5-controller-teardown-reveals-improved-battery-and-haptics-but-the-same-analog-sticks",
+    "https://www.playstation.com/en-us/accessories/dualsense-wireless-controller/",
+    "https://www.youtube.com/watch?v=Bzr7a1gnzgw",
+    "https://www.youtube.com/watch?v=7gJLVQy-bvM"
+   ],
+   "facets": {
+    "visible": "motion",
+    "users": "many",
+    "scale": "handheld",
+    "odd": true,
+    "era": "now",
+    "anglo": false
+   },
+   "oddity": "A trigger that stops dead halfway with no wall in front of it"
+  },
+  {
+   "format": "short",
+   "kind": "evergreen",
+   "currency": "USD",
+   "reach": "global",
+   "templates": [
+    "any"
+   ],
+   "found": "2026-12-10",
+   "expires": "2027-03-10",
+   "status": "new",
+   "id": "2026-12-10-f1-2026-moving-wings",
+   "priority": "normal",
+   "category": "cars",
+   "stories": [
+    "machine_works"
+   ],
+   "subject": [
+    "Formula 1",
+    "active aero"
+   ],
+   "title": "How a 2026 Formula 1 car flattens both its wings on the straights, now that DRS is gone",
+   "demand": {
+    "title": "How the DRS (Drag Reduction System) works in Formula 1",
+    "views": 349261,
+    "url": "https://www.youtube.com/watch?v=8RCMjdf6m9c",
+    "channel": "F1Education",
+    "channelSubs": 12300,
+    "outlier": 28.4
+   },
+   "hook": "On every straight, this Formula 1 car flattens both its wings.",
+   "angle": "Frame 0: a 2026 F1 car at speed, front and rear wing flaps already swinging flat. Corner mode: flaps steep, air pressed down, the car grips; straight mode: both front and rear flaps flatten, less drag, more top speed; back to corner mode before braking. Old DRS opened only the rear flap, only near another car. Figures on things: '768 kg' on the weighbridge, '3,400 mm' on a tape along the wheelbase, '1,900 mm' across the nose, '-30%' and '-55%' on the wind tunnel's screen; code computes the 30 kg and 200 mm cuts. Payoff that moves: both wings flattening together. End on the flaps rising for the corner into frame 0: loop. 3D recreation, no team livery.",
+   "angle_vs_crowd": "The big explainers are about DRS (F1Education 349K, Caterham 196K), which 2026 cars no longer have; ours shows the moving front wing that replaced it. Crowd this week not counted tonight (search budget spent): saturation.json counts it on its next run.",
+   "why_now": "The first season of the 2026 rules has just ended; machine_works is the most-behind format (5 short of its mix).",
+   "facts": [
+    {
+     "label": "Minimum weight of a 2026 car, kg",
+     "value": 768,
+     "unit": "count",
+     "as_of": "2024-06-06",
+     "source": "Formula 1 (FIA 2026 regulations)",
+     "url": "https://www.formula1.com/en/latest/article/fia-unveils-formula-1-regulations-for-2026-and-beyond-featuring-more-agile.75qJiYOHXgeJqsVQtDr2UB",
+     "latest": true,
+     "checked": "2026-12-10"
+    },
+    {
+     "label": "Weight cut against the 2022 cars, kg",
+     "value": 30,
+     "unit": "count",
+     "as_of": "2024-06-06",
+     "source": "Formula 1 (FIA 2026 regulations)",
+     "url": "https://www.formula1.com/en/latest/article/fia-unveils-formula-1-regulations-for-2026-and-beyond-featuring-more-agile.75qJiYOHXgeJqsVQtDr2UB",
+     "latest": true,
+     "checked": "2026-12-10"
+    },
+    {
+     "label": "Maximum wheelbase, mm",
+     "value": 3400,
+     "unit": "count",
+     "as_of": "2024-06-06",
+     "source": "Formula 1 (FIA 2026 regulations)",
+     "url": "https://www.formula1.com/en/latest/article/fia-unveils-formula-1-regulations-for-2026-and-beyond-featuring-more-agile.75qJiYOHXgeJqsVQtDr2UB",
+     "latest": true,
+     "checked": "2026-12-10"
+    },
+    {
+     "label": "Width, mm",
+     "value": 1900,
+     "unit": "count",
+     "as_of": "2024-06-06",
+     "source": "Formula 1 (FIA 2026 regulations)",
+     "url": "https://www.formula1.com/en/latest/article/fia-unveils-formula-1-regulations-for-2026-and-beyond-featuring-more-agile.75qJiYOHXgeJqsVQtDr2UB",
+     "latest": true,
+     "checked": "2026-12-10"
+    },
+    {
+     "label": "Downforce reduction",
+     "value": 30,
+     "unit": "percent",
+     "as_of": "2024-06-06",
+     "source": "Formula 1 (FIA 2026 regulations)",
+     "url": "https://www.formula1.com/en/latest/article/fia-unveils-formula-1-regulations-for-2026-and-beyond-featuring-more-agile.75qJiYOHXgeJqsVQtDr2UB",
+     "latest": true,
+     "checked": "2026-12-10"
+    },
+    {
+     "label": "Drag reduction",
+     "value": 55,
+     "unit": "percent",
+     "as_of": "2024-06-06",
+     "source": "Formula 1 (FIA 2026 regulations)",
+     "url": "https://www.formula1.com/en/latest/article/fia-unveils-formula-1-regulations-for-2026-and-beyond-featuring-more-agile.75qJiYOHXgeJqsVQtDr2UB",
+     "latest": true,
+     "checked": "2026-12-10"
+    }
+   ],
+   "verify": [
+    "formula1.com, 6 June 2024, read on 10 Dec: 'a minimum weight of 768kg, down 30kg', wheelbase 'reduced by 200mm to 3400mm', width 'cut by 100mm to 1900mm', 'downforce has been reduced by 30% and drag by 55%', movable front and rear wings, DRS dropped.",
+    "These are the rules as announced in June 2024; check formula1.com's X-mode/Z-mode explainer (https://www.formula1.com/en/latest/article/explained-2026-aerodynamic-regulations-fia-x-mode-z-mode-.26c1CtOzCmN3GfLMywrgb2) and later FIA amendments before scripting, and use any changed figure.",
+    "No team livery or logo: a generic 2026-shape car."
+   ],
+   "sources": [
+    "https://www.formula1.com/en/latest/article/fia-unveils-formula-1-regulations-for-2026-and-beyond-featuring-more-agile.75qJiYOHXgeJqsVQtDr2UB",
+    "https://www.formula1.com/en/latest/article/explained-2026-aerodynamic-regulations-fia-x-mode-z-mode-.26c1CtOzCmN3GfLMywrgb2",
+    "https://www.youtube.com/watch?v=8RCMjdf6m9c",
+    "https://www.youtube.com/watch?v=Ct-aUmMD7R4"
+   ],
+   "facets": {
+    "visible": "motion",
+    "users": "few",
+    "scale": "vehicle",
+    "odd": true,
+    "era": "now",
+    "anglo": true
+   },
+   "oddity": "A race car's front wing flap folding flat at full speed"
   }
  ]
 }
