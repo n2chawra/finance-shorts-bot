@@ -2,12 +2,25 @@
  "note": "The weekly loop's first challengers, from the research (18 Nov 2026): what the research was unsure of, ranked, alternating first-second and look tests.",
  "candidates": [
   {
+   "id": "tech-length-35",
+   "kind": "first-second",
+   "test": "30-40 s Shorts against the 45-60 s champion",
+   "why": "the scan's 20-35 s band hits 21% vs 11-12% at 35-70 s; the references run 58-97 s Added 7 Dec (research): this month's in-lane breakouts are 10-11 s 'what happens inside X when you Y' Shorts: kick start 184K on 257 subscribers and 983K on 100K, clutch 250K on 1.56K, 2-stroke 28.6K on 43 (market.json, 4 Dec scan; YouTube search 7 Dec). Owner, 2026-12-09: moved to the top of the first-second list (niche Shorts under 35 s: 16-34K median views against 7K at 50-70 s, research/scan.json; ours run 55-60 s).",
+   "from": "research 2026-11-18",
+   "area": "length",
+   "metric": "stayed",
+   "priority": "high",
+   "status": "queued",
+   "on": "Length (weekly loop, tech-length-35, on): write the Short to 30-40 s: one machine, one place, 4-6 beats, the payoff by 25 s. Everything else as the recipe says.",
+   "off": "Length (weekly loop, tech-length-35, off): the champion length (the channel's length setting, 45-60 s). Everything else as the recipe says."
+  },
+  {
    "id": "tech-topic-everyone-used",
    "kind": "first-second",
    "area": "topic",
    "metric": "stayed",
    "priority": "high",
-   "status": "queued",
+   "status": "parked",
    "from": "owner, 2026-12-05 (analysis of the channel's 20 Shorts)",
    "test": "Shorts on a thing nearly everyone has used (facets.users \"everyone\": an elevator, a car key, a toilet flush, an outlet, a zipper, a lock, a fridge) against Shorts on a big machine (facets.users \"many\" or \"few\", scale \"vehicle\" or \"megastructure\": a train, a ship, a plane, a tunnel boring machine). Both sides pass the visible-motion rule and show their oddity in frame 0. 8 Shorts a side, judged on stayed to watch.",
    "on": "Topic (weekly loop, tech-topic-everyone-used, on): pick a topic nearly everyone has used and touched (facets.users \"everyone\", scale \"handheld\" or \"room\": an elevator, a car key, a toilet flush, an outlet, a zipper, a lock, a fridge). The part that does the job moves on screen and frame 0 shows the topic's oddity. Everything else as the recipe says.",
@@ -23,7 +36,8 @@
      "few"
     ]
    },
-   "why": "Owner, 2026-12-05: run this as the next cycle, ahead of the look alternation. Our machine and vehicle Shorts land at 1-1.7K views (Paris Metro rubber tyres 1,712, maglev 1,459, container ship stacks 1,430, Crossrail TBM 1,444); the one everyday thing, the elevator brake, got 1,140 with the best like rate (4%). The niche's biggest Shorts are everyday objects (outlets 77M, starter motors 280M), so the recipe now gives them 1 in 5 Shorts as a mass-reach bet; this test says whether they should get more. The `check` (plan facets.users per side) is not yet read by generator/experiments.py adherence_problems."
+   "why": "Owner, 2026-12-05: run this as the next cycle, ahead of the look alternation. Our machine and vehicle Shorts land at 1-1.7K views (Paris Metro rubber tyres 1,712, maglev 1,459, container ship stacks 1,430, Crossrail TBM 1,444); the one everyday thing, the elevator brake, got 1,140 with the best like rate (4%). The niche's biggest Shorts are everyday objects (outlets 77M, starter motors 280M), so the recipe now gives them 1 in 5 Shorts as a mass-reach bet; this test says whether they should get more. The `check` (plan facets.users per side) is not yet read by generator/experiments.py adherence_problems.",
+   "parked": "owner, 2026-12-09: the Shorts mix is now fixed by quotas per format (research/formats.json mix: machine_works 5, gadget_inside 3, ai_robots 3, tech_icons 3 per 14), so a topic test between everyday things and big machines would fight the quotas; formats are judged by improvement/categories.py instead."
   },
   {
    "id": "tech-hook-shows-the-odd-thing",
@@ -67,13 +81,6 @@
    "kind": "look",
    "test": "a 3D character skit Short against the champion zoom/invention Short",
    "why": "AI skits median 1.14M, but all 81 from one channel (Professor Of AI); needs the 3D character",
-   "from": "research 2026-11-18"
-  },
-  {
-   "id": "tech-length-35",
-   "kind": "first-second",
-   "test": "30-40 s Shorts against the 45-60 s champion",
-   "why": "the scan's 20-35 s band hits 21% vs 11-12% at 35-70 s; the references run 58-97 s Added 7 Dec (research): this month's in-lane breakouts are 10-11 s 'what happens inside X when you Y' Shorts: kick start 184K on 257 subscribers and 983K on 100K, clutch 250K on 1.56K, 2-stroke 28.6K on 43 (market.json, 4 Dec scan; YouTube search 7 Dec).",
    "from": "research 2026-11-18"
   },
   {
