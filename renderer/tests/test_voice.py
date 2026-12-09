@@ -53,3 +53,16 @@ def test_nordic_and_swiss_money_is_read_with_its_name() -> None:
     assert spoken("SEK 1", "SEK") == "one Swedish krona"
     assert spoken("CHF 12,500", "CHF") == "twelve thousand five hundred Swiss francs"
     assert spoken("NOK 2 million", "NOK") == "two million Norwegian kroner"
+
+
+def test_years_are_said_as_years_not_rounded():
+    # bug 2026-12-09: short_words turned "1772" into "about one thousand eight hundred"
+    from renderer.engine.voice import say_numbers, spoken
+    assert say_numbers("in 1945 the border moved", indian=False) == "in nineteen forty five the border moved"
+    assert say_numbers("by 1772, Poland lost", indian=False) == "by seventeen seventy two, Poland lost"
+    assert say_numbers("since 2007", indian=False) == "since two thousand seven"
+    assert spoken("1772", "USD") == "seventeen seventy two"
+    assert spoken("1066", "USD") == "ten sixty six"
+    # quantities carry a comma and are still said short
+    assert say_numbers("5,614 km", indian=False) == "about five thousand six hundred km"
+    assert say_numbers("12,500, then 3", indian=False) == "twelve thousand five hundred, then three"

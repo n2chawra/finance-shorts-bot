@@ -51,7 +51,7 @@ def spoken(display: str, currency: str = "INR", lang: str = "en-us") -> str:
     if lang.split("-")[0] == "hi":
         return spoken_hindi(display)
     s = display.strip()
-    if re.fullmatch(r"(1[89]|20)\d\d", s):      # a year fact: "2018" → "twenty eighteen"
+    if re.fullmatch(r"(1\d|20)\d\d", s):      # a year fact: "2018" → "twenty eighteen", "1772" → "seventeen seventy two"
         return year_words(int(s))
     if s[:1] in "-−" and len(s) > 1:   # '-$19,470' (a value that fell) → 'minus nineteen thousand … dollars'
         rest = spoken(s[1:], currency)
@@ -59,12 +59,12 @@ def spoken(display: str, currency: str = "INR", lang: str = "en-us") -> str:
     # a distance, area, height or depth ('4,300 km', '150 ft'), or a time ('90 s', '5 min'; the dive channel, 2026-11-21)
     m = re.fullmatch(r"([\d.,]+)\s*(km²|km|m³/s|tonnes/s|t/s|m|ft|s|min|tonnes)", s)
     if m:
-        num = _trim(m.group(1).replace(",", ""))
+        num = _trim(m.group(1))   # keeps its commas: a bare 4-digit number in say_numbers is a year
         words = {"km²": ("square kilometre", "square kilometres"), "km": ("kilometre", "kilometres"), "m": ("metre", "metres"),
                  "ft": ("foot", "feet"), "s": ("second", "seconds"), "min": ("minute", "minutes"),
                  "tonnes": ("tonne", "tonnes"), "t/s": ("tonne a second", "tonnes a second"), "tonnes/s": ("tonne a second", "tonnes a second"),
                  "m³/s": ("cubic metre a second", "cubic metres a second")}[m.group(2)]
-        return say_numbers(f"{num} {words[0] if num == '1' else words[1]}", indian=False)
+        return say_numbers(f"{num} {words[0] if num.replace(',', '') == '1' else words[1]}", indian=False)
     western = _western(s)
     if western is not None:
         return say_numbers(western, indian=False)
@@ -164,11 +164,15 @@ def say_numbers(text: str, indian: bool = True) -> str:
     The international way says a big whole number short (`short_words`); the Indian way (lakh, crore) is unchanged."""
     def word(m: re.Match) -> str:
         whole, _, frac = m.group(0).replace(",", "").partition(".")
+        # a bare 4-digit number from 1000 to 2099 (no comma) is a year: "in 1945" → "in nineteen forty five", never
+        # "about one thousand nine hundred" (bug 2026-12-09: short_words rounded years). Quantities carry a comma.
+        if not indian and not frac and re.fullmatch(r"(1\d|20)\d\d", m.group(0)):
+            return year_words(int(whole))
         if not indian and not frac:
             return short_words(int(whole))
         out = number_words(int(whole), indian)
         return out + (" point " + " ".join(_ONES[int(d)] for d in frac) if frac else "")
-    return re.sub(r"\d[\d,]*(?:\.\d+)?", word, text)
+    return re.sub(r"\d(?:\d|,(?=\d))*(?:\.\d+)?", word, text)   # "1772," ends before its comma
 
 
 # "nearly {x}" with x said as "about 5,600" would say "nearly about": the line's own word wins
