@@ -403,6 +403,19 @@ const FLAGS: Record<string, Draw> = {
       <ellipse cx={x + w / 2} cy={y + hh / 2} rx={hh * 0.04} ry={hh * 0.2} fill={W} />
     </g>
   )),
+  // DR Congo ("Dem. Rep. Congo" in Natural Earth): sky blue, a yellow-edged red band from bottom-left to top-right, a
+  // yellow star in the top-left (simplified; added for v-20261209-62)
+  "Dem. Rep. Congo": ({ x, y, w, h: hh }) => {
+    const d = hh * 0.22;
+    return (
+      <g>
+        <rect x={x} y={y} width={w} height={hh} fill="#007fff" />
+        <polygon points={`${x},${y + hh - d * 1.3} ${x + w - d * 1.3},${y} ${x + w},${y} ${x + w},${y + d * 1.3} ${x + d * 1.3},${y + hh} ${x},${y + hh}`} fill="#f7d618" />
+        <polygon points={`${x},${y + hh - d * 0.8} ${x + w - d * 0.8},${y} ${x + w},${y} ${x + w},${y + d * 0.8} ${x + d * 0.8},${y + hh} ${x},${y + hh}`} fill="#ce1021" />
+        {star(x + w * 0.17, y + hh * 0.25, hh * 0.15, "#f7d618")}
+      </g>
+    );
+  },
   // Tanzania: green over blue split by a yellow-edged black band from bottom-left to top-right
   Tanzania: ({ x, y, w, h: hh }) => (
     <g>
