@@ -1,0 +1,277 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-09T05:17:10.607176+00:00",
+    "finishedAt": "2026-12-09T05:17:10.607176+00:00",
+    "notes": [
+      "style.palette must be one of ember, forest, mint, night, ocean, paper, plum, sky",
+      "style.bpm must be 72–80 for explorer"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-09T05:17:13.516213+00:00",
+    "finishedAt": "2026-12-09T05:17:13.516213+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-09T05:25:12.720639+00:00",
+    "finishedAt": "2026-12-09T05:25:12.720639+00:00",
+    "notes": [
+      "beat 'hook'.params.things[0] contains a typed number; use a placeholder: \"mexico's 1821 outline\"",
+      "beat 'c1-states' lists Today's California, Nevada, Utah, Arizona, New Mexico, Texas: show each on its word (an event and a moment for New Mexico): a listed word is a picture, not just a caption",
+      "note: 4 questions in about 218 s of speech; at least 7 (one every 30 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-09T05:26:04.780391+00:00",
+    "finishedAt": "2026-12-09T05:26:04.780391+00:00",
+    "notes": [
+      "beat 'hook'.params.layers[0].fill contains a typed number; use a placeholder: '#2f8a55'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-09T05:26:14.302025+00:00",
+    "finishedAt": "2026-12-09T05:26:14.302025+00:00",
+    "notes": [
+      "beat 'hook'.params.layers[1].add[0] contains a typed number; use a placeholder: 'n1821'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-09T05:26:17.382865+00:00",
+    "finishedAt": "2026-12-09T05:26:17.382865+00:00",
+    "notes": [
+      "beat 'hook'.params.layers[2].stops[0].fig contains a typed number; use a placeholder: 'y1'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-09T05:26:21.341165+00:00",
+    "finishedAt": "2026-12-09T05:26:21.341165+00:00",
+    "notes": [
+      "beat 'c1-states'.params.things[1] contains a typed number; use a placeholder: 'green 1821 mexico'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-09T05:26:29.751473+00:00",
+    "finishedAt": "2026-12-09T05:26:29.751473+00:00",
+    "notes": [
+      "description mentions '4', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}, {fact6}…) or drop it",
+      "the source line 'Data: Britannica (Treaty of Córdoba) · Office of the Historian (Texas annexation) · US National Archives (Treaty of Guadalupe Hidalgo) · Office of the Historian (Gadsden Purchase) · May 1853' is too wide for the frame (3202 of 1784 px at 30 px): shorten each facts[].source to the publisher (e.g. 'Britannica'), one name per publisher"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-09T05:26:37.858976+00:00",
+    "finishedAt": "2026-12-09T05:26:37.858976+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-09T05:26:39.017979+00:00",
+    "finishedAt": "2026-12-09T05:26:39.017979+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-09T05:28:38.501585+00:00",
+    "finishedAt": "2026-12-09T05:28:38.501585+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-09T05:43:51.263745+00:00",
+    "finishedAt": "2026-12-09T05:48:43.586339+00:00",
+    "notes": [
+      "render.ts stills failed:\nYou might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.\nUsing the lower amount of memory for calculation.\nDetected differing memory amounts:\nMemory reported by CGroup: 8796093018539.86 MB\nMemory reported by /proc/meminfo MemAvailable: 13907.50 MB\nYou might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.\nUsing the lower amount of memory for calculation.\n[Tab 0, node_modules/its-fine/dist/index.js:64] TypeError: Cannot read properties of undefined (reading 'length')\n    at ringFeature (http://localhost:3003/bundle.js:15062:23)\n    at http://localhost:3003/bundle.js:97771:93\n    at Claim (http://localhost:3003/bundle.js:96863:13)\n    at Nh (http://localhost:3003/bundle.js:209424:137)\n    at Vk (http://localhost:3003/bundle.js:209553:337)\n    at Uk (http://localhost:3003/bundle.js:209543:389)\n    at Tk (http://localhost:3003/bundle.js:209543:320)\n    at Ik (http://localhost:3003/bundle.js:209543:180)\n    at Nk (http://localhost:3003/bundle.js:209534:88)\n    at Gk (http://localhost:3003/bundle.js:209531:429)\n\n💡 Get help for this issue at https://remotion.dev/docs/target-closed\nfile:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:1777\n      callback.reject(rewriteError(new ProtocolError, `Protocol error (${callback.method}): Target closed. https://www.remotion.dev/docs/target-closed`));\n                                   ^\n\nProtocolError: Protocol error (Target.closeTarget): Target closed. https://www.remotion.dev/docs/target-closed\n    at #onClose (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:1777:36)\n    at WebSocket.<anonymous> (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:3882:22)\n    at callListener (/home/user/finance-shorts-bot/remotion/node_modules/ws/lib/event-target.js:290:14)\n    at WebSocket.onClose (/home/user/finance-shorts-bot/remotion/node_modules/ws/lib/event-target.js:220:9)\n    at WebSocket.emit (node:events:519:28)\n    at WebSocket.emitClose (/home/user/finance-shorts-bot/remotion/node_modules/ws/lib/websocket.js:279:10)\n    at Receiver.receiverOnFinish (/home/user/finance-shorts-bot/remotion/node_modules/ws/lib/websocket.js:1228:20)\n    at Receiver.emit (node:events:519:28)\n    at finish (node:internal/streams/writable:955:10)\n    at node:internal/streams/writable:936:13 {\n  code: undefined,\n  originalMessage: ''\n}\n\nNode.js v22.23.5"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-09T05:50:59.848354+00:00",
+    "finishedAt": "2026-12-09T05:50:59.848354+00:00",
+    "notes": [
+      "Neutrality (disputed strip drawn as one side's): in c2-1836, c2-republic, c2-alone, c2-1845, tease1, tease2, c3-rio and c3-nueces the Texas realm layer has cut: [] so the Nueces-Rio Grande strip is painted as Texas (orange, then US blue after 1845), unlabelled, before c3-strip hatches it; in c3-rio/c3-nueces the voice gives Mexico's Nueces claim while the map still shows the strip as Texas. Profile: a disputed area is never drawn as one side's or left unlabelled. Fix: draw Texas with cut: ['strip'] from c2-1836 on and show the strip in Mexico's colour until 1836, then as the two-colour claim hatch (with the CLAIMED BY TEXAS AND THE US / CLAIMED BY MEXICO pills once the dispute is voiced in tease2/c3-rio/c3-nueces) until c4-texas.",
+      "Neutrality c6-order: the year slider puts {fact3} (1845, US annexation) on the 'then the land between the rivers' step, dating the strip's loss to the annexation, which is the US/Texas position; Mexico held it was Mexican until the 1848 treaty (history.state.gov texas-annexation). Fix: no year on the strip's step, or move it with the 1848 piece (e.g. 'Texas went first; then, with the 1848 treaty, the land between the rivers and the huge piece; and last, the railway strip'), keeping the strip hatched/labelled as claimed by both.",
+      "c1-cordoba: 'the Treaty of Córdoba recognised Mexico's independence from Spain' misleads: it was signed by Spain's envoy Juan O'Donojú and Iturbide, but the Spanish government rejected it in 1822 and Spain recognised Mexico only in 1836 (Santa María-Calatrava Treaty). Reword, e.g. 'It starts in 1821, when Mexico won its independence from Spain, sealed in the Treaty of Córdoba.'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-09T05:52:52.379528+00:00",
+    "finishedAt": "2026-12-09T05:52:52.379528+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-09T05:53:22.430137+00:00",
+    "finishedAt": "2026-12-09T05:53:22.430137+00:00",
+    "notes": [
+      "Re-review after rewrite: all six facts confirmed (archives.gov: 2 Feb 1848, 55% ceded, states, Rio Grande, residents' rights; history.state.gov: 1836, 1845, Rio Grande vs Nueces claims, Gadsden 1853-54 for a railroad and Santa Anna needing money; Britannica via search: 1821). Disputed Nueces-Rio Grande strip now cut from Texas from 1836, drawn as the two-colour claim hatch with CLAIMED BY pills when the dispute is spoken (tease2, c3-rio, c3-nueces, c3-strip) until it turns US at the treaty in c4-texas; c6-order dates the strip with the 1848 treaty; c1-cordoba reworded; both names of the war given; no toll, no side, disclaimer present. Notes: promise slider still puts 1845 on the rivers step (fine as when the dispute began); hatch unlabelled in c2-republic..c2-1845 before the dispute is voiced; description chapters to be filled after render."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-09T05:52:53.511519+00:00",
+    "finishedAt": "2026-12-09T06:02:03.186278+00:00",
+    "notes": [
+      "fingerprint: 4f58759a2c62731c.7965927310dd86cb",
+      "text 'TEXAS' at 136.8 s runs outside the frame",
+      "text 'TEXAS' at 154.5 s reaches 1116 px, inside the bottom 36 px",
+      "3.4 s with nothing new on screen in beat 'payoff' (at most 3.0 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "41 of 56 stills are mostly empty background (at 0 s, 5 s, 10 s, 15 s, 20 s, 25 s): fill the frame (a set, the cast big, money as a thing)",
+      "thumbnail.png is flat at phone size (contrast 44.5, at least 45.0): bolder colours, darker outlines",
+      "thumbnails: thumbnail A: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+      "thumbnails: thumbnail B: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+      "thumbnails: thumbnail C: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+      "note: four shots in a row open close (from 'c5-bought'): vary the shot size",
+      "note: 20 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-09T06:04:34.791783+00:00",
+    "finishedAt": "2026-12-09T06:14:10.950158+00:00",
+    "notes": [
+      "fingerprint: 4d01ce93ad3aadc8.d9d1e52922ed22d9",
+      "3.0 s with nothing new on screen in beat 'c1-line' (at most 3.0 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "29 of 56 stills are mostly empty background (at 10 s, 20 s, 25 s, 45 s, 50 s, 55 s): fill the frame (a set, the cast big, money as a thing)",
+      "thumbnail-c.png is flat at phone size (contrast 43.4, at least 45.0): bolder colours, darker outlines",
+      "thumbnails: thumbnail A: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+      "thumbnails: thumbnail B: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+      "thumbnails: thumbnail C: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+      "note: four shots in a row open close (from 'c5-bought'): vary the shot size",
+      "note: 20 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-09T06:16:32.558262+00:00",
+    "finishedAt": "2026-12-09T06:27:14.168021+00:00",
+    "notes": [
+      "fingerprint: 80d73ccd1a75d83a.e118fa65ee457356",
+      "3.0 s with nothing new on screen in beat 'c5-why' (at most 3.0 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "11 of 56 stills are mostly empty background (at 25 s, 50 s, 55 s, 80 s, 85 s, 90 s): fill the frame (a set, the cast big, money as a thing)",
+      "thumbnails: thumbnail A: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+      "thumbnails: thumbnail B: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+      "thumbnails: thumbnail C: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+      "note: four shots in a row open close (from 'c5-bought'): vary the shot size",
+      "note: 20 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-09T06:30:52.424956+00:00",
+    "finishedAt": "2026-12-09T06:41:16.250399+00:00",
+    "notes": [
+      "fingerprint: ae45622359257787.68b094110219eabd",
+      "3.0 s with nothing new on screen in beat 'c5-why' (at most 3.0 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "thumbnails: thumbnail A: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+      "thumbnails: thumbnail B: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+      "thumbnails: thumbnail C: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+      "note: four shots in a row open close (from 'c5-bought'): vary the shot size",
+      "note: 20 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-09T06:41:28.209190+00:00",
+    "finishedAt": "2026-12-09T06:41:28.209190+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-09T06:41:29.226571+00:00",
+    "finishedAt": "2026-12-09T06:51:42.021514+00:00",
+    "notes": [
+      "fingerprint: 83d12431745258c5.68b094110219eabd",
+      "281 s, paper/explorer (preview only)",
+      "note: four shots in a row open close (from 'c5-bought'): vary the shot size",
+      "note: 20 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-09T06:52:47.253796+00:00",
+    "finishedAt": "2026-12-09T06:52:47.253796+00:00",
+    "notes": [
+      "Directed map history on the flat kit: every beat a moving map with the change drawn as it happens (Texas lifts off, the two-river strip hatched with both claims labelled, 1848 cession turns colour, Gadsden strip); war told only with route markers; 281 s inside 240-360; layout_problems empty; disclaimer in description; thumbnail A (HALF GONE) reads small, matches the title and is my pick, agreeing with Studio's thumbnail_pick a.",
+      "[minor] 3:53-3:58 c5-where: the TUCSON pin label sits on the faint SOUTHERN ARIZONA region label, which reads as SOUTHERN A..ZONA; move the pin off the word or the label up.",
+      "[minor] 0:24-0:29 c1-capital: opens on a bare green map; Mexico City and the jungle/desert marks only arrive mid-beat, so the first half of the line plays over nothing named.",
+      "[minor] 2:36-2:42 recap: Texas greyed with a pulsing ring stands in for the recap; the strip and the first map are only implied.",
+      "[minor] 0:15 and 4:15: year counter caught mid-roll (18 3/4 2), fine in motion.",
+      "[minor] description CHAPTERS lists only 0:00 Intro; a long video should list its chapters (Independence, Texas, Two rivers, The treaty, The railway strip, Today).",
+      "[minor] audio mean -16.2 dB, about 2 dB hotter than the -18 target.",
+      "[minor] craft notes: four close shots in a row from c5-bought and 20 s without a close shot; vary shot size there.",
+      "fingerprint: 83d12431745258c5.68b094110219eabd"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-09T06:53:01.129773+00:00",
+    "finishedAt": "2026-12-09T08:18:01.340494+00:00",
+    "notes": [
+      "281 s, paper/explorer, peak -1.0 dB, mean -16.2 dB",
+      "note: four shots in a row open close (from 'c5-bought'): vary the shot size",
+      "note: 20 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-09T08:18:13.486872+00:00",
+    "finishedAt": "2026-12-09T08:18:13.486872+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-09T08:18:19.534001+00:00",
+    "finishedAt": "2026-12-09T08:18:19.534001+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
