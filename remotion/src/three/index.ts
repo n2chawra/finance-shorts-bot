@@ -46,3 +46,4 @@ export * from "./MaxGear";
 export * from "./Studied";
 export * from "./TruckBox";
 export * from "./KickStart";
+export * from "./Studied2";
