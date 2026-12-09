@@ -16,7 +16,7 @@ import { EditorNoteSchema, SettingsSchema, mostLoved } from "./schemas";
 import { picksToClear } from "./queue-order";
 import { runEndMs } from "./run-span";
 import { feedIndex, originOf, snapshotOf } from "./origin";
-import { fillFromLive, meanViewPct, totals, windowCount, windowStart, type DayRow } from "./totals";
+import { averageViews, fillFromLive, meanViewPct, totals, windowCount, windowStart, type DayRow } from "./totals";
 import { manualState, relinked } from "./youtube-link";
 import { missReason, type HandUpload } from "./hand-uploads";
 import type { Analytics, Feedback, FeedbackCreate, ManualUpload, Overview, Run, Settings, Template, Video, VideoAction, VideoDetail, VideoEdit } from "./schemas";
@@ -467,13 +467,11 @@ export async function listTemplates(): Promise<Template[]> {
   ]);
   return templates.map((t) => {
     const mine = videos.filter((v) => v.templateId === t.id);
-    const withViews = mine.filter((v) => v.upload?.stats.length || v.upload?.liveAt)
-      .map((v) => v.upload!.liveViews ?? v.upload!.stats.reduce((a, s) => a + s.views, 0));
     const sample = mine.filter((v) => v.status !== "failed").sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())[0];
     return {
       id: t.id, name: t.name, description: t.description, version: t.version, weight: t.weight, enabled: t.enabled,
       lastUsedAt: t.lastUsedAt?.toISOString() ?? null, videoCount: mine.length, publishedCount: mine.filter((v) => v.status === "published").length,
-      avgViews: withViews.length ? Math.round(withViews.reduce((a, b) => a + b, 0) / withViews.length) : null,
+      avgViews: averageViews(mine.map((v) => v.upload)),
       sampleThumbnailUrl: sample ? `/api/media/${sample.id}/thumbnail` : "", sampleVideoUrl: sample ? `/api/media/${sample.id}/video` : "",
     };
   });

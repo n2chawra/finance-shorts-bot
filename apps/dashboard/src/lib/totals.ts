@@ -16,7 +16,7 @@ export type Totals = { views: number; likes: number; comments: number; subsGaine
  * weighted by each day's views, as in the agents' metrics (workers/lib/agents-sync.ts).
  */
 export function totals(stats: StatRow[], live?: LiveRow | null): Totals | null {
-  const hasLive = live?.liveAt != null && live.liveViews != null;
+  const hasLive = hasLiveCounters(live);
   if (!stats.length && !hasLive) return null;
   const sum = (k: "views" | "likes" | "comments" | "subsGained") => stats.reduce((a, s) => a + s[k], 0);
   const best = (k: "views" | "likes" | "comments", l: number | null | undefined) => (hasLive ? l ?? 0 : sum(k));
@@ -26,6 +26,26 @@ export function totals(stats: StatRow[], live?: LiveRow | null): Totals | null {
     subsGained: sum("subsGained"), avgViewPct: viewed > 0 ? Math.round(stats.reduce((a, s) => a + s.avgViewPct * s.views, 0) / viewed * 10) / 10 : 0,
     liveAt: hasLive ? live!.liveAt!.toISOString() : null,
   };
+}
+
+/** Whether a video has YouTube's live counters (live-stats writes liveViews and liveAt together). */
+function hasLiveCounters(live: Pick<LiveRow, "liveViews" | "liveAt"> | null | undefined): boolean {
+  return live?.liveAt != null && live.liveViews != null;
+}
+
+/** A video's lifetime views by the rule in totals(), from views-only rows: null with neither rows nor counters. */
+export function lifetimeViews(stats: { views: number }[], live?: Pick<LiveRow, "liveViews" | "liveAt"> | null): number | null {
+  if (hasLiveCounters(live)) return live!.liveViews!;
+  return stats.length ? stats.reduce((a, s) => a + s.views, 0) : null;
+}
+
+/** The mean of lifetimeViews over a group of videos (the Templates page), leaving out videos with no views yet. */
+export function averageViews(uploads: ({ stats: { views: number }[] } & Pick<LiveRow, "liveViews" | "liveAt"> | null | undefined)[]): number | null {
+  const views = uploads.flatMap((u) => {
+    const n = u ? lifetimeViews(u.stats, u) : null;
+    return n === null ? [] : [n];
+  });
+  return views.length ? Math.round(views.reduce((a, b) => a + b, 0) / views.length) : null;
 }
 
 /**
