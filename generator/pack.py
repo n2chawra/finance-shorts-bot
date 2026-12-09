@@ -127,7 +127,16 @@ def voice_speed(fmt: str, slug: str | None = None, root: Path = ROOT) -> float |
 
 
 def voice_ok(name: str) -> bool:
+    """A Kokoro voice (am_michael, hf_alpha …) or an owner-approved Parler speaker ("parler:Rohit", Hindi only)."""
+    if name.startswith("parler:"):
+        from renderer.engine.parler import SPEAKERS
+        return name.split(":", 1)[1] in SPEAKERS
     return len(name) > 3 and name[0] in KOKORO_LANG and name[1] in "fm" and name[2] == "_"
+
+
+def voice_lang(name: str) -> str:
+    """The language a voice speaks: Kokoro's from its first letter; Parler's Indic speakers speak Hindi here."""
+    return "hi" if name.startswith("parler:") else KOKORO_LANG[name[0]]
 
 
 def pack_problems(p: dict) -> list[str]:
@@ -143,14 +152,15 @@ def pack_problems(p: dict) -> list[str]:
         out.append("voices.shortsNarrators is a list of Kokoro voices the Shorts rotate through")
     for v in [voices.get("shortsNarrator"), *(voices.get("longNarrators") or []), *(voices.get("shortsNarrators") or [])]:
         if not v or not voice_ok(str(v)):
-            out.append(f"voice {v!r} is not a Kokoro voice (like am_michael, bf_emma, hf_alpha)")
+            out.append(f"voice {v!r} is not a Kokoro voice (like am_michael, bf_emma, hf_alpha) or a Parler speaker (parler:Rohit)")
     lang = str(p.get("language") or "")
     narrator = str(voices.get("shortsNarrator") or "")
-    if narrator and voice_ok(narrator) and KOKORO_LANG[narrator[0]].split("-")[0] != lang.split("-")[0]:
-        out.append(f"the Shorts narrator {narrator!r} speaks {KOKORO_LANG[narrator[0]]}, the channel is {lang!r}")
-    for v in voices.get("shortsNarrators") or []:
-        if voice_ok(str(v)) and KOKORO_LANG[str(v)[0]].split("-")[0] != lang.split("-")[0]:
-            out.append(f"the Shorts narrator {v!r} speaks {KOKORO_LANG[str(v)[0]]}, the channel is {lang!r}")
+    for v in [narrator, *(voices.get("shortsNarrators") or [])]:
+        if v and voice_ok(str(v)) and voice_lang(str(v)).split("-")[0] != lang.split("-")[0]:
+            out.append(f"the Shorts narrator {v!r} speaks {voice_lang(str(v))}, the channel is {lang!r}")
+    for v in voices.get("longNarrators") or []:   # Kokoro's Indian voices may speak English (channel #1); Parler's only Hindi
+        if str(v).startswith("parler:") and lang.split("-")[0] != "hi":
+            out.append(f"the narrator {v!r} speaks hi, the channel is {lang!r}")
     if p.get("currency") not in (p.get("currencies") or []):
         out.append("currency must be one of currencies")
     snd = p.get("sound")

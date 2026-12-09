@@ -92,8 +92,11 @@ next run. Two earlier channels were removed this way on 2026-11-23.
   its places, sizes and moments. A channel drawn on a kit adds the pieces a topic needs during the video
   run, additively (`generator/prompts/routine.md`), so a missing piece never fails a video. The older
   shot, build and board scenes stay only so old videos re-render.
-- **Voiceover only from the offline voice engine** (`renderer/engine/voice.py`, Kokoro, Apache-2.0;
-  installed by `scripts/setup-voice.sh`, never committed). Each channel names its narrators in
+- **Voiceover only from the offline voice engines** in `renderer/engine/` (owner, 2026-12-09): Kokoro
+  (`voice.py`, Apache-2.0, `scripts/setup-voice.sh`) for every channel and every cast voice, and Indic
+  Parler-TTS (`parler.py`, AI4Bharat, Apache-2.0, speaker Rohit, `scripts/setup-parler.sh`) for the Hindi
+  channels (`india-maps`, `kaise-chalta-hai`; narrator `"parler:Rohit"`), its word timings from the
+  vakyansh wav2vec2 Hindi aligner (`align.py`, MIT). Model files are never committed. Each channel names its narrators in
   `channel.json` (one Shorts narrator; long videos may rotate). Numbers are spoken as words and only
   from code placeholders. No recorded, cloned or online voices. Every video is voiced, with captions of
   every word from the voice timings (`remotion/src/fx/captions.tsx`).
@@ -232,7 +235,7 @@ are shared.
 
 **One engine: Remotion.** Python owns every number, the timing and the sound; Remotion only draws. A
 script is a **storyboard**: beats, each with a scene, a spoken line, named events the picture reacts
-to, and the camera. `renderer/timeline/build.py` computes the `maths`, speaks each beat with Kokoro
+to, and the camera. `renderer/timeline/build.py` computes the `maths`, speaks each beat with Kokoro (Parler on the Hindi channels)
 (word and phoneme timings), mixes music + SFX + voice and writes `timeline.json`; `remotion/` draws it
 (`renderer/remotion.py` renders, muxes and gates).
 
@@ -264,7 +267,7 @@ nothing moving; a channel may tighten the gap in `channel.json` → `motion.maxG
 apps/dashboard/          Next.js 15, App Router, TypeScript strict, Prisma, TanStack Query, Radix UI, Motion
 workers/                 Node/TS scripts run by GitHub Actions: ingest, publish, stats, watchdog, study, delete-channel
 renderer/                Python 3.12: numbers, timing and sound for the videos
-  engine/                audio + music synth, Kokoro voice, money formatting, maths, style
+  engine/                audio + music synth, Kokoro and Parler voices + aligner, money formatting, maths, style
   models/maths.py        named calculations
   timeline/build.py      storyboard script → timeline.json + audio.wav; check_script validates
   templates/<name>/      README.md: the writer's contract (short_story, long_story)

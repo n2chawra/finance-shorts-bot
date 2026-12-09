@@ -161,3 +161,13 @@ def test_kaise_chalta_hai_short_pace_note():
     slug = "kaise-chalta-hai"
     assert pack.voice_speed("short", slug) == 1.44
     assert pack.voice_speed("long", slug) == pack.MIN_SPEED["long"]
+
+
+def test_parler_rohit_is_a_voice_for_hindi_channels_only():
+    """Owner 2026-12-09: the Hindi channels speak with Indic Parler-TTS's Rohit."""
+    hindi = {**pack.DEFAULTS, "language": "hi", "voices": {"shortsNarrator": "parler:Rohit", "longNarrators": ["parler:Rohit"]}}
+    assert pack.pack_problems(hindi) == []
+    english = {**pack.DEFAULTS, "voices": {"shortsNarrator": "parler:Rohit", "longNarrators": ["parler:Rohit"]}}
+    problems = pack.pack_problems(english)
+    assert any("'parler:Rohit' speaks hi" in p for p in problems)
+    assert not pack.voice_ok("parler:Nobody")

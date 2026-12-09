@@ -77,8 +77,8 @@ pillars, no school or GK lists. The weekly loop still changes this recipe one te
 
 ## Length and pace
 
-- **25–50 seconds** (every-state fills and debates up to 50; the others 25–40). Narration at 1.5× (channel.json
-  `voiceSpeed`).
+- **25–50 seconds** (every-state fills and debates up to 50; the others 25–40). Narration by Indic Parler-TTS, speaker
+  Rohit (owner, 2026-12-09; `channel.json` `voices`); `voiceSpeed` does not apply to it.
 - Every-state: a new state every 1–2 seconds on its own spoken label, in a route across the map (north to south,
   or a loop); one surprising state gets a longer beat. The others: a new map change every 2–3 seconds.
 - The payoff is the most surprising fact, near the end; then the map pulls back and the last line loops to frame 0

@@ -17,7 +17,7 @@ shared agents (auditor, improver, dashboard, monthly) are exempt (`agents/policy
 Keep the run lean: it uses a Claude Pro plan's quota. Read only the files this page names, do not
 run the test suite, do not explore the codebase, and do not improve things you were not asked to.
 
-**Channel paths (multi-channel layout, 2026-11-17).** Each channel's own files live in `channels/<channel>/`, where `<channel>` is the channel this run is for: the `CHANNEL` your prompt names. Pass `--channel <channel>` to every `python -m generator.run` command. Shared code, `config/settings.json` and `improvement/activity/` stay where they are. Every channel has `channels/<channel>/channel.json` (its language, voices, currency, numbers mode, disclaimer, true or fiction stories, look; `python -m generator.pack show <channel>`) and `channels/<channel>/prompts/recipe.md`, its champion recipe: where CLAUDE.md describes a recipe, topics or look, each channel follows its own recipe.md and pack; the hard rules (true facts or declared fiction, figures from code, uniqueness, voice only from Kokoro) bind every channel.
+**Channel paths (multi-channel layout, 2026-11-17).** Each channel's own files live in `channels/<channel>/`, where `<channel>` is the channel this run is for: the `CHANNEL` your prompt names. Pass `--channel <channel>` to every `python -m generator.run` command. Shared code, `config/settings.json` and `improvement/activity/` stay where they are. Every channel has `channels/<channel>/channel.json` (its language, voices, currency, numbers mode, disclaimer, true or fiction stories, look; `python -m generator.pack show <channel>`) and `channels/<channel>/prompts/recipe.md`, its champion recipe: where CLAUDE.md describes a recipe, topics or look, each channel follows its own recipe.md and pack; the hard rules (true facts or declared fiction, figures from code, uniqueness, voice only from the offline engines: Kokoro, and Indic Parler-TTS on the Hindi channels, owner 2026-12-09) bind every channel.
 
 **The spare run with many channels** (09:07, shared). When the prompt says "spare run" and names no channel: for every channel in `config/channels.json` with `status: "active"`, run `python -m generator.run state --channel <channel>`; skip any whose answer has a `stop` field (never disable the spare run for it); take the one in `mode: "video"` with the smallest `backlog` (ties: the first in the file) and do one run for it. If none is in `mode: "video"`, report "nothing to make up" and stop. One channel a spare run.
 
@@ -36,8 +36,11 @@ can have several Pythons and only one has the packages.
 - If no interpreter has the packages (`PY` is empty), run
   `python3 -m pip install -q pillow numpy scipy jsonschema` (add `--break-system-packages` if pip
   refuses), then use `python3`.
-- Run `bash scripts/setup-cloud.sh $PY` once now: the offline voice, the Remotion packages and a
-  headless Chrome (quick when cached). If it fails, stop and report its last line: videos cannot
+- Run `CHANNEL=<channel> bash scripts/setup-cloud.sh $PY` once now (the spare run: without `CHANNEL=`): the
+  offline voice, the Remotion packages and a headless Chrome (quick when cached). A channel whose narrator is
+  `parler:…` (the Hindi channels, owner 2026-12-09) also gets Indic Parler-TTS and its aligner
+  (`scripts/setup-parler.sh`, ~5 GB the first time); its voice takes ~15 min of CPU per Short, so start each
+  Short's stills render in the background early and keep working while it speaks. If it fails, stop and report its last line: videos cannot
   be voiced or drawn without it.
 - If `ffmpeg` is missing, try once:
   `apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg`.
