@@ -1,0 +1,20 @@
+{
+  "agent": "auditor",
+  "day": "2026-12-10",
+  "startedAt": "2026-12-09T15:32:49Z",
+  "finishedAt": "2026-12-09T15:40:05Z",
+  "summary": "All checks green and the data audit clean except one How Tech video where YouTube removed 12 views after our last live read. Wrote 10 video analyses, handed one Geography note to Studio, and made one small refactor so the Templates page counts views the same way as every other page.",
+  "decision": "acted",
+  "why": "Data audit at 15:10 UTC: 0 errors, 1 warning (v-20261208-22: dashboard 352 = YouTube's live counter at 14:09, YouTube 340 at 15:10; no Analytics rows yet, so not a code bug). Review of the new long-video code (launch curves, chapters, Long tab data) found no bug. Backlog item dd-q05 was a second copy of the views rule.",
+  "findings": [
+    {"title": "How Tech v-20261208-22: dashboard 12 views ahead of YouTube", "detail": "The dashboard shows YouTube's own live counter from 14:09 UTC; YouTube dropped to 340 by 15:10 (invalid views removed). Corrects itself at the next live refresh."},
+    {"title": "dd-q06 (low): two launch-curve rules", "detail": "The stored 72-hour curve and the dashboard's live fallback count the publish-hour snapshot differently. Logged; new code, so not touched before 12 Dec."},
+    {"title": "Disaster Desk's second line still loses a quarter of viewers", "detail": "Aloha Airlines Short: 999 views (median 252) but −26 points at 5.2 s on the second line."}
+  ],
+  "changes": [
+    {"title": "Templates page reads a video's views by the totals() rule (dd-q05)", "detail": "lifetimeViews/averageViews in apps/dashboard/src/lib/totals.ts, used by listTemplates; tests compare it with the old rule and with totals().", "branch": "agent/auditor/2026-12-10-2"},
+    {"title": "10 video analyses on the Analytics page", "detail": "Geography 2, How Tech 3, Craze & Crash 1, Disaster Desk 1, Naksha Bharat 2, Kaise Chalta Hai 1.", "branch": "agent/auditor/2026-12-10"}
+  ],
+  "nextCheck": "2026-12-11",
+  "links": [{"label": "Report", "url": "improvement/auditor/2026-12-10.md"}]
+}
