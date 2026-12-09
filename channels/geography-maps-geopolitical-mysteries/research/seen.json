@@ -1,7 +1,7 @@
 {
   "claudeCode": {
-    "latest": "2.1.339",
-    "checked": "2026-12-09",
+    "latest": "2.1.340",
+    "checked": "2026-12-10",
     "notes": [
       "2.1.325: scheduled tasks ask before running a skill that declares allowed-tools or hooks unless Skill(name) is in permissions.allow",
       "2.1.328: auto mode on more cloud platforms; mcp_tool hooks can block on a failed call. Nothing for the pipeline.",
@@ -21,7 +21,8 @@
       "2.1.336: Admin Console hooks/status line for enterprise orgs, BASH_DEFAULT_BACKGROUND_TIMEOUT_MS, a subagent retry-watchdog limit, fixes. Nothing for the pipeline.",
       "2.1.337: 'Run in background' for skills in cloud/Remote Control sessions, /plugin install <git address>, mod UI additions, fixes. Nothing for the pipeline.",
       "2026-12-07: still 2.1.337, no new release. Nothing for the pipeline.",
-      "2.1.339: Haiku 5.5 on Bedrock/Vertex/Foundry, a prompt before continuing under another account, fixes (scheduled task timing among them). Nothing for the pipeline on the Pro plan."
+      "2.1.339: Haiku 5.5 on Bedrock/Vertex/Foundry, a prompt before continuing under another account, fixes (scheduled task timing among them). Nothing for the pipeline on the Pro plan.",
+      "2.1.340: admin effort lock, gateway audit fields, many desktop/cloud fixes (Esc no longer stops background agents in cloud sessions). Nothing for the pipeline."
     ]
   },
   "sources": {
@@ -52,7 +53,7 @@
     "youtube-watch-bot-wall-2026-12-07": "YouTube watch and shorts pages answer 'Sign in to confirm you're not a bot' to curl; search result pages still read. Seen 2026-12-07",
     "gsi-curl-blocked": "gsi.go.jp refuses curl; WebFetch saves the PDF and pdftotext reads it. Seen 2026-12-07",
     "monaco-britannica-blocked": "gouv.mc timed out and britannica.com answered 403 to WebFetch; the Indonesia/Monaco same-flag topic waits for sourced figures. Seen 2026-12-07",
-    "wikimedia-pageviews": "Wikimedia pageviews API returned no JSON again (2026-12-07); topics carry fame without fame_views; 1 of 4 answered (Brazil 287,738/month); the rest returned non-JSON even 6 s apart (2026-12-09)",
+    "wikimedia-pageviews": "wikimedia.org pageviews API answered 429 from the routine on 2026-12-10; fame set by hand",
     "un-dyb-2025": {
       "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
       "seen": "2026-12-08",
@@ -62,7 +63,9 @@
       "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
       "checked": "2026-12-09",
       "note": "Surface areas used to re-source 27 feed facts that still cited the retired CIA Factbook; footnote numbers are glued to some figures (Argentina 2 796 42770, Indonesia 1 892 41098, Singapore 736125): read the 3-digit groups"
-    }
+    },
+    "worldatlas-seven-summits": "worldatlas.com/articles/the-seven-summits.html readable by WebFetch; prints old Everest 8,848 and Denali 6,194, seen 2026-12-10",
+    "international-boundary-commission": "internationalboundarycommission.org answered 503 to WebFetch, 2026-12-10"
   },
   "references": [
     "oTTBp0g4eXw",
@@ -112,7 +115,14 @@
     "https://youtube.com/shorts/W5mzuskOy8U",
     "https://youtube.com/shorts/VDwibVnEVxY",
     "https://youtube.com/shorts/QtJ66ixpjck",
-    "https://youtube.com/shorts/tFhUMBMxWbU"
+    "https://youtube.com/shorts/tFhUMBMxWbU",
+    "https://youtube.com/shorts/IznK8trxnnI",
+    "https://youtube.com/shorts/HJ2G9kud1VE",
+    "https://youtube.com/shorts/I1Z1r1ZbV5A",
+    "https://youtube.com/shorts/Wkrstvu-J00",
+    "https://youtube.com/shorts/6ZLx4y6wYEQ",
+    "https://www.youtube.com/watch?v=qMkYlIA7mgw",
+    "https://youtube.com/shorts/hTzs5vGDa18"
   ],
   "teardowns": {
     "2026-11-22": [

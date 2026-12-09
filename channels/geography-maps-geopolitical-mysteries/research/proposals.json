@@ -123,6 +123,26 @@
       "resolution": "generator/editor.py alternate_first: when the top two ready Shorts tell different formats, which opens the day alternates by IST day; editor.md keeps that pair.",
       "resolvedAt": "2026-12-04",
       "commit": "012764b"
+    },
+    {
+      "id": "geo-sources-not-wikipedia",
+      "date": "2026-12-10",
+      "area": "pipeline",
+      "title": "28 of 42 Shorts' descriptions name Wikipedia as their source; the profile allows only official and reputable sources",
+      "change": "Make the fact check fail a sourced fact whose url is on wikipedia.org (or whose source is 'Wikipedia') on a channel whose profile lists its sources (this one): generator/topics.py source_line_problems or the number check, with a test. The planner then re-sources the figure from the profile's list (UN DYB, national statistics offices, USGS, Britannica, the government's own page) before the script is written. A note, not a fail, for topics already used.",
+      "evidence": [
+        "channels/geography-maps-geopolitical-mysteries/videos/*/manifest.json: 28 of 42 'Sources:' lines name Wikipedia, 6 of them only Wikipedia (v-20261208-11 Chile: length, width and area all from en.wikipedia.org/wiki/Geography_of_Chile)",
+        "profile.md 'Where facts come from': national statistics offices, the World Bank, the UN, Britannica, peer-reviewed or official sources",
+        "CLAUDE.md: a sourced fact is 'published by an official or reputable source'"
+      ],
+      "expectedEffect": "No Short ships with an encyclopedia that anyone can edit as its only source; fewer fact-review disputes; descriptions that read as credible.",
+      "confidence": "high",
+      "effort": "S",
+      "risk": "Some historical facts (a treaty's year) have no official page reachable from routines (Britannica answers 403); allow a reputable outlet or a government page found by web search instead.",
+      "metric": "qa_failures",
+      "status": "new",
+      "route": "adopt",
+      "priority": "normal"
     }
   ]
 }
