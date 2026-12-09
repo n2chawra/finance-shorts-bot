@@ -1,5 +1,5 @@
 {
-  "note": "Formats from the reference channel's ~40 latest Shorts (2026-11-29, research/families.json); no full scan (owner: fast launch).",
+  "note": "Formats from the multi-channel scan of 2026-12-09 (research/families.json, 8 channels, ~259 Shorts); the first four ids come from the 2026-11-29 one-channel stand-in and keep their ids. New core formats added for the owner's topic overhaul (2026-12-09): stakes (life, money, power), India's systems, famous names.",
   "seen": [],
   "formats": [
     {
@@ -22,7 +22,7 @@
           "checked": "2026-12-04"
         }
       ],
-      "_why": "why-questions: median ~316K on 6 videos, two over 1M (families.json)"
+      "_why": "why-shaped: n=15 on 5 channels, median ~120K, 27% over 1M (3D Eye's bridges bend 30M and empty beams 10M; Engineer Explain's rubber tyres 5.5M) (families.json, 2026-12-09)"
     },
     {
       "id": "how_it_works",
@@ -86,9 +86,17 @@
           "channelSubs": 7450,
           "found": "2026-12-06",
           "note": "1 month old, about 400x subscribers; the channel's 'where does the giant go' series: 2.3M drill, 1.9M digger, 812K skyscraper"
+        },
+        {
+          "title": "What Makes an Airplane Fly | 3D Animation",
+          "views": 3700000,
+          "url": "https://youtube.com/shorts/Vz7ejvMGBXk",
+          "channel": "3D Eye",
+          "channelSubs": 202000,
+          "checked": "2026-12-09"
         }
       ],
-      "_why": "how-it-works: median ~117K on 11 videos, 3 over 1M (families.json)"
+      "_why": "how-it-works-everyday: n=32 on 5 channels, median ~39K, 6% over 1M; works when the thing has stakes or a famous name (airplane fly 3.7M), not for a neutral object (pen, lock, toaster ~1K). Kept core for machines with stakes; plain everyday objects are test (families.json, 2026-12-09)"
     },
     {
       "id": "invention_story",
@@ -117,7 +125,7 @@
           "found": "2026-12-04"
         }
       ],
-      "_why": "invention and evolution: median ~140K on 14 videos, 4 over 1M (families.json)"
+      "_why": "invention-evolution: n=20 on 2 channels, median ~146K, 25% over 1M (families.json, 2026-12-09)"
     },
     {
       "id": "magic_trick",
@@ -130,7 +138,7 @@
       "hook": "not made (tier avoid)",
       "beats": "not made (tier avoid)",
       "examples": [],
-      "_why": "median ~65K on 4 videos, the reference's weakest family"
+      "_why": "magic-trick: n=5, median ~41K, none over 1M, one channel (families.json, 2026-12-09)"
     },
     {
       "id": "weapons",
@@ -138,12 +146,246 @@
       "markets": [
         "india"
       ],
-      "name": "Weapons and military machines",
+      "name": "Making, modifying or using weapons",
       "tier": "avoid",
       "hook": "not made (tier avoid)",
       "beats": "not made (tier avoid)",
       "examples": [],
-      "_why": "policy risk (profile.md) and 2 of 3 under 41K"
+      "_why": "Making, modifying or using a weapon stays avoid (profile.md). How a defence system works inside is now its own core format, defence_inside (owner, 2026-12-09); the 2026-11-29 stand-in saw only 3 weapon Shorts, the scan shows 49 with 12% over 1M"
+    },
+    {
+      "id": "danger_mechanism",
+      "format": "short",
+      "markets": [
+        "india"
+      ],
+      "name": "What goes wrong, and the mechanism that keeps you alive",
+      "tier": "core",
+      "emotion": "fear of a danger you could meet, then relief at the hidden thing that stops it",
+      "hook": "The danger about to happen at frame 0 and the question: 'कुकर फटता क्यों है, और कौन सा हिस्सा उसे रोकता है?'",
+      "beats": "the danger frozen a second before -> what builds up inside (pressure, cold, gas), shown rising -> the moment it fails -> the safety part that stops it, cut open and moving -> the safe version, loop",
+      "examples": [
+        {
+          "title": "Cooker Blast | Cooker safety valve importance",
+          "views": 1514206,
+          "url": "https://youtube.com/shorts/ueBnmd1Dhuw",
+          "channel": "GAME OF ELECTRONICS",
+          "channelSubs": 286000,
+          "checked": "2026-12-09"
+        },
+        {
+          "title": "Shaadi mein hawa mein chali goli kahan girti hai? #3danimation",
+          "views": 1400000,
+          "url": "https://youtube.com/shorts/dJGpC8oW5SU",
+          "channel": "Alloy3D",
+          "channelSubs": 6800,
+          "checked": "2026-12-09"
+        },
+        {
+          "title": "Siachen: -60 degree mein jawan zinda kaise rehta hai? #3danimation #howitworks",
+          "views": 296000,
+          "url": "https://youtube.com/shorts/M_tlshcQGac",
+          "channel": "Alloy3D",
+          "channelSubs": 6800,
+          "checked": "2026-12-09"
+        }
+      ],
+      "_why": "danger-survival: n=18 on 4 channels, median ~30K pooled but 1.4M and 2.4M on a 6.8K-subscriber channel; 11% over 1M (families.json, 2026-12-09). Never shows how to cause the danger"
+    },
+    {
+      "id": "body_machine",
+      "format": "short",
+      "markets": [
+        "india"
+      ],
+      "name": "The medical thing that goes into your body, opened up",
+      "tier": "core",
+      "emotion": "the wince of a needle or a test, then 'oh, that's what it does in there'",
+      "hook": "The thing touching skin at frame 0: 'इंजेक्शन की सुई के अंदर दवा जाती कैसे है?'",
+      "beats": "the thing at the arm or mouth -> cut into the body: what it meets -> the part inside the device moving -> what happens in the body, shown -> back to the arm, loop",
+      "examples": [
+        {
+          "title": "इंजेक्शन की सुई के अंदर दवा जाती कैसे है? | Syringe Needle Making process [3D Animation]",
+          "views": 11000000,
+          "url": "https://youtube.com/shorts/jZLM8G-N5Xk",
+          "channel": "The Untold Idea",
+          "channelSubs": 9880,
+          "checked": "2026-12-09"
+        },
+        {
+          "title": "How BP Machine Works? | 3D Animation",
+          "views": 272000,
+          "url": "https://youtube.com/shorts/RvM2mho2gQQ",
+          "channel": "3D Eye",
+          "channelSubs": 202000,
+          "checked": "2026-12-09"
+        },
+        {
+          "title": "IV Cannula नस में कैसे लगाई जाती है? | 3D Animation",
+          "views": 165000,
+          "url": "https://youtube.com/shorts/55-UZBPifP8",
+          "channel": "The Untold Idea",
+          "channelSubs": 9880,
+          "checked": "2026-12-09"
+        }
+      ],
+      "_why": "body-medical: n=9 on 4 channels, median ~19K pooled, 22% over 1M (syringe 11M on a 9.9K channel) (families.json, 2026-12-09). No medical advice or claims (profile.md)"
+    },
+    {
+      "id": "india_system",
+      "format": "short",
+      "markets": [
+        "india"
+      ],
+      "name": "How an Indian system you deal with works behind the screen",
+      "tier": "core",
+      "emotion": "the power of a system that watches, pays or protects you, finally seen from inside",
+      "hook": "The everyday moment at frame 0 (a phone stolen, a toll barrier, two trains on one track) and the question: 'चोरी हुआ फ़ोन पुलिस कैसे ढूँढती है?'",
+      "beats": "the moment people know -> the hidden part (tag, server, radio, database) lit up -> the signal travelling, step by step on each word -> the system acting (blocks, pays, brakes) -> the moment again, now understood, loop",
+      "examples": [
+        {
+          "title": "How India Tracks Stolen Phones Using IMEI | 3D Animation",
+          "views": 3988878,
+          "url": "https://youtube.com/shorts/FrRpgXxf3lQ",
+          "channel": "3D Eye",
+          "channelSubs": 202000,
+          "checked": "2026-12-09"
+        },
+        {
+          "title": "India's Train Accidents Are Now 0% Possible? | What is KAVACH System?",
+          "views": 6530590,
+          "url": "https://youtube.com/shorts/x543PY1vEWQ",
+          "channel": "sleek facts",
+          "channelSubs": 36000,
+          "checked": "2026-12-09"
+        },
+        {
+          "title": "How Average Speed Cameras Catch Over Speeding | 3D Animation",
+          "views": 1000000,
+          "url": "https://youtube.com/shorts/OgalRoZxo-4",
+          "channel": "3D Eye",
+          "channelSubs": 202000,
+          "checked": "2026-12-09"
+        }
+      ],
+      "_why": "india-systems: n=20 on 4 channels, median ~1.05M, 55% over 1M, the scan's best family (3D Eye: police ranks 24M, IMEI 3.9M, speed cameras 1M) (families.json, 2026-12-09). Ours shows the machinery (tags, radio, databases), not politics or office ranks"
+    },
+    {
+      "id": "famous_inside",
+      "format": "short",
+      "markets": [
+        "india"
+      ],
+      "name": "A famous Indian name, how it was built or how it is made",
+      "tier": "core",
+      "emotion": "pride and curiosity about a name everyone in India knows",
+      "hook": "The famous place or thing at frame 0, looking impossible: 'समुद्र के बीच बनी दरगाह डूबती क्यों नहीं?'",
+      "beats": "the famous view -> the impossible part (sea, river, scale) -> how it was done, built up piece by piece -> the hidden trick that keeps it working today -> the famous view again, loop",
+      "examples": [
+        {
+          "title": "How Was Haji Ali Dargah Built in the Middle of the Sea?",
+          "views": 1263481,
+          "url": "https://youtube.com/shorts/W7Ijg9nG6R0",
+          "channel": "Mr Decode",
+          "channelSubs": 116000,
+          "checked": "2026-12-09"
+        },
+        {
+          "title": "How Was the Howrah Bridge Built Without Nut-Bolts? | An Engineering Wonder of Kolkata",
+          "views": 3200000,
+          "url": "https://youtube.com/shorts/jnRu-1li3-E",
+          "channel": "Mr Decode",
+          "channelSubs": 116000,
+          "checked": "2026-12-09"
+        },
+        {
+          "title": "देखिये Factory में Amul दूध कैसे बनता है? How Amul Milk is Made Hindi",
+          "views": 1869793,
+          "url": "https://youtube.com/shorts/5tB9hebqpxo",
+          "channel": "M2 Facts {MasterMind}",
+          "channelSubs": 149000,
+          "checked": "2026-12-09"
+        }
+      ],
+      "_why": "famous-names-factories: n=34 on 3 channels, median ~20K pooled, 9% over 1M; the hits are all famous Indian names (Howrah 3.2M, Haji Ali 1.2M, Kosi 811K, Parle-G 640K, Janjira 383K) while anonymous factories and foreign bridges sit at 3-50K (families.json, 2026-12-09). A factory story explains the process, never advertises the brand"
+    },
+    {
+      "id": "film_vs_real",
+      "format": "short",
+      "markets": [
+        "india"
+      ],
+      "name": "What the film showed vs what really happens",
+      "tier": "core",
+      "emotion": "the fun of catching a famous film scene out",
+      "hook": "The famous scene's moment at frame 0 (no film footage, our own rebuild) and: 'फ़िल्म में तीन बार ट्रिगर दबा, गोली क्यों नहीं चली?'",
+      "beats": "the scene as people remember it -> freeze: the claim -> the real mechanism, cut open -> what really would happen -> the scene replayed the real way, loop",
+      "examples": [
+        {
+          "title": "Sholay mein 3 baar trigger daba, goli kyun nahi chali? #3danimation #howitworks",
+          "views": 4000000,
+          "url": "https://youtube.com/shorts/lxgxvFgoZAo",
+          "channel": "Alloy3D",
+          "channelSubs": 6800,
+          "checked": "2026-12-09"
+        },
+        {
+          "title": "Sniper ki goli pehle aati hai, awaaz baad mein! Kyun? #3danimation #howitworks",
+          "views": 1900000,
+          "url": "https://youtube.com/shorts/KAWnmw-QJPE",
+          "channel": "Alloy3D",
+          "channelSubs": 6800,
+          "checked": "2026-12-09"
+        },
+        {
+          "title": "Shotgun lagne par aadmi sach mein udta hai? #3danimation #howitworks",
+          "views": 498000,
+          "url": "https://youtube.com/shorts/qfQt-7jTd08",
+          "channel": "Alloy3D",
+          "channelSubs": 6800,
+          "checked": "2026-12-09"
+        }
+      ],
+      "_why": "film-myth: n=6 on 2 channels, median ~900K, 50% over 1M (families.json, 2026-12-09). Never uses film footage or stills; we rebuild the moment ourselves"
+    },
+    {
+      "id": "defence_inside",
+      "format": "short",
+      "markets": [
+        "india"
+      ],
+      "name": "How a defence machine works inside",
+      "tier": "core",
+      "emotion": "awe at the hidden mechanism of the machines that guard the country",
+      "hook": "The machine at work at frame 0 and the odd detail: 'पुलिस की पिस्टल पर रस्सी क्यों बंधी होती है?'",
+      "beats": "the machine in its real place -> the odd detail or question -> cut open: the mechanism moving, each part on its word -> why it is built this way -> back to the place, loop",
+      "examples": [
+        {
+          "title": "PM ke commando ki ajeeb bandook: 50 goliyaan kahan hain? #3danimation #howitworks",
+          "views": 1600000,
+          "url": "https://youtube.com/shorts/snJ9ZVTYtx4",
+          "channel": "Alloy3D",
+          "channelSubs": 6800,
+          "checked": "2026-12-09"
+        },
+        {
+          "title": "Police ki pistol par rassi kyun bandhi hoti hai? #shorts #3danimation",
+          "views": 1200000,
+          "url": "https://youtube.com/shorts/h4AEBU91BTY",
+          "channel": "Alloy3D",
+          "channelSubs": 6800,
+          "checked": "2026-12-09"
+        },
+        {
+          "title": "How submarines launch missiles | 3D Animation",
+          "views": 4100000,
+          "url": "https://youtube.com/shorts/45oosogiYFs",
+          "channel": "3D Eye",
+          "channelSubs": 202000,
+          "checked": "2026-12-09"
+        }
+      ],
+      "_why": "defence-inside: n=49 on 6 channels, median ~30K pooled, 12% over 1M (Alloy3D 1.2-1.6M on 6.8K subscribers; 3D Eye 1.4-4.1M) (families.json, 2026-12-09). Owner approved 2026-12-09: how it works inside only, never making, modifying or using a weapon, never gore"
     }
   ]
 }
