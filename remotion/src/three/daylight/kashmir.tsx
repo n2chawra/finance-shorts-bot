@@ -483,10 +483,10 @@ export const BrakeRig: React.FC<{ t: number; roll: number; clamp: number; air: n
   const D = BRAKE.discR;
   const steel = mat("discsteel", std("#9da3a8", 0.3, 0.9));
   const iron = mat("brakeiron", std("#353a40", 0.55, 0.6));
-  const pipeGlass = glassMat("#bfe0f5", 0.42);
+  const pipeGlass = glassMat("#4f7896", 0.55);
   const cy = 0.34; // the brake cylinder sits at cy + 0.06 above the axle, level with the pipe
   const cz = 0.16;
-  const pin = 0.05 * (1 - clamp01(clamp));
+  const pin = 0.09 * (1 - clamp01(clamp));
   // the air path: compressor -> dryer -> along under the floor -> down to the cylinder
   const py = BRAKE.pipeY;
   const pz = 0.32;
@@ -506,7 +506,7 @@ export const BrakeRig: React.FC<{ t: number; roll: number; clamp: number; air: n
       <group position={[-0.12, cy - 0.12, cz]} rotation-z={0.35}>
         <RoundedBox args={[0.26, 0.2, 0.22]} radius={0.03} material={glowMat("#c0392b", "#ff2d1a", pl * 0.6, 0.5, 0.3)} position={[0, 0.05, 0]} />
         {[-1, 1].map((s) => (
-          <mesh key={s} position={[0, -0.02, s * (0.045 + pin)]} material={mat("pad", std("#2a2622", 0.8, 0.2))}><boxGeometry args={[0.2, 0.12, 0.03]} /></mesh>
+          <mesh key={s} position={[0, -0.02, s * (0.045 + pin)]} material={mat("pad", std("#e08a2c", 0.7, 0.2))}><boxGeometry args={[0.2, 0.14, 0.04]} /></mesh>
         ))}
       </group>
       {/* the brake cylinder feeding it */}
@@ -551,15 +551,22 @@ export const BrakeRig: React.FC<{ t: number; roll: number; clamp: number; air: n
         })}
       </group>
       {/* air and water in the pipe */}
-      <Beads pts={dryOnly > 0.5 ? path.slice(1) : path} t={t} k={air * (pl > 0.6 ? 0.25 : 1)} n={26} speed={0.016} r={0.026} color="#ffffff" seed="air" />
-      <Beads pts={path.slice(0, 3)} t={t} k={wet * (1 - clamp01(dryOnly))} n={9} speed={0.014} r={0.045} color="#1e8bff" seed="drop" />
+      {/* air runs the whole line, or only up to the plug once it blocks the pipe */}
+      <Beads pts={pl > 0.5 ? [path[0]!, path[1]!, [plugX - 0.2, py, pz]] : dryOnly > 0.5 ? path.slice(1) : path} t={t} k={air} n={26} speed={0.016} r={0.026} color="#ffffff" seed="air" />
+      {/* water drops: blue, turning to white ice as the plug forms, piling up at it */}
+      <Beads pts={pl > 0.05 ? [path[0]!, path[1]!, [plugX - 0.15, py, pz]] : path.slice(0, 3)} t={t} k={wet * (1 - clamp01(dryOnly))} n={9} speed={0.014} r={0.045} color={pl > 0.3 ? "#ffffff" : "#1e8bff"} seed="drop" />
       {/* the ice plug in the pipe */}
       {pl > 0.01 && (
         <group position={[plugX, py, pz]}>
-          <mesh rotation-z={Math.PI / 2} scale={[1, 0.3 + 0.7 * pl, 1]} material={mat("iceplug", () => new THREE.MeshStandardMaterial({ color: "#f2fbff", roughness: 0.2, emissive: "#9fd4ff", emissiveIntensity: 0.4 }))}>
-            <cylinderGeometry args={[0.066 * pl, 0.066 * pl, 0.3, 14]} />
+          {/* ice crystals gather into a solid white plug that fills the pipe */}
+          {Array.from({ length: 10 }, (_, i) => {
+            const a = (i / 10) * TAU, rr = 0.05 * (1 - pl);
+            return <mesh key={i} position={[(random(`ip${i}`) - 0.5) * 0.4, Math.cos(a) * rr, Math.sin(a) * rr]} scale={0.03 + 0.02 * pl} material={basic("#ffffff")}><octahedronGeometry args={[1, 0]} /></mesh>;
+          })}
+          <mesh rotation-z={Math.PI / 2} scale={[1, 0.3 + 0.7 * pl, 1]} material={mat("iceplug", () => new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.3, emissive: "#d8f0ff", emissiveIntensity: 0.6 }))}>
+            <cylinderGeometry args={[0.072 * pl, 0.072 * pl, 0.5, 14]} />
           </mesh>
-          <mesh scale={0.1 + 0.06 * pl} material={basic("#ff3b1f", 0.3 * pl)}><sphereGeometry args={[1, 16, 12]} /></mesh>
+          <mesh rotation-y={Math.PI / 2} material={basic("#ff3b1f", 0.9 * clamp01(pl * 2 - 1))}><torusGeometry args={[0.11, 0.012, 8, 32]} /></mesh>
         </group>
       )}
     </group>
@@ -585,11 +592,11 @@ export const SnowCover: React.FC<{ x0: number; x1: number; z?: number; d?: numbe
 export const SnowPlough: React.FC<{ head: number; z?: number; roll: number; t: number }> = ({ head, z = VBX.vbZ, roll, t }) => {
   const body = mat("ploughbody", () => new THREE.MeshStandardMaterial({ map: paintedIron(YELLOW, "plough"), roughness: 0.45, metalness: 0.3 }));
   const dark = mat("ploughdark", std("#2c2f33", 0.6, 0.5));
-  const blade = mat("ploughblade", std("#c9ccd0", 0.35, 0.8));
+  const blade = mat("ploughblade", std("#d2452b", 0.45, 0.5));
   const plough = useMemo(() => {
     const sh = new THREE.Shape();
     sh.moveTo(0, 0); sh.lineTo(-2.2, 1.9); sh.lineTo(-2.2, -1.9); sh.lineTo(0, 0);
-    const g = new THREE.ExtrudeGeometry(sh, { depth: 1.3, bevelEnabled: false });
+    const g = new THREE.ExtrudeGeometry(sh, { depth: 1.7, bevelEnabled: false });
     g.rotateX(-Math.PI / 2);
     return g;
   }, []);
