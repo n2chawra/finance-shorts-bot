@@ -13,6 +13,9 @@ import * as db from "./store.db";
 import * as sample from "./store.sample";
 import * as studioDb from "./studio.db";
 import * as studioSample from "./studio.sample";
+import * as longDb from "./long.db";
+import * as longSample from "./long.sample";
+import type { Long, LongRange } from "./long-schema";
 import * as impactDb from "./impact.db";
 import * as impactSample from "./impact.sample";
 import type { Impact } from "./impact";
@@ -39,6 +42,7 @@ export const listTemplates = async (): Promise<Template[]> => (useDb ? db.listTe
 export const patchTemplate = async (id: string, patch: { enabled?: boolean; weight?: number }): Promise<Template | null> => (useDb ? db.patchTemplate(id, patch) : sample.patchTemplate(id, patch));
 export const listRuns = async (): Promise<Run[]> => (useDb ? db.listRuns() : sample.listRuns());
 export const getAnalytics = async (): Promise<Analytics> => (useDb ? db.getAnalytics() : sample.getAnalytics());
+export const getLong = async (range: LongRange): Promise<Long> => (useDb ? longDb.getLong(range) : longSample.getLong(range));
 export const getStudio = async (range: Range, format: Fmt): Promise<Studio> => (useDb ? studioDb.getStudio(range, format) : studioSample.getStudio(range, format));
 export const getVideoStudio = async (id: string): Promise<VideoStudio | null> => (useDb ? studioDb.getVideoStudio(id) : studioSample.getVideoStudio(id));
 export const reorderQueue = async (ids: string[]): Promise<Video[] | null> => (useDb ? db.reorderQueue(ids) : sample.reorderQueue(ids));
