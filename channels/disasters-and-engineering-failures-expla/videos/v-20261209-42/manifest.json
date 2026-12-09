@@ -1,0 +1,368 @@
+{
+  "id": "v-20261209-42",
+  "createdAt": "2026-12-09T16:40:51.992650+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "Golden Ray, September 2019: the chief officer's ballast figures were entered wrong into the stability program, so the car carrier sailed with too little righting arm; on a 68-degree turn out of St. Simons Sound it heeled to 60 degrees and capsized with more than 4,100 vehicles; four engineers were trapped for nearly 40 hours",
+    "category": "ship",
+    "reach": "global",
+    "feed_id": "2026-12-09-golden-ray-ballast-entry",
+    "angle_vs_crowd": "the copies show the ship lying in the sound and the salvage; ours goes inside the hull to the ballast deep below the car decks and the numbers typed into the stability program, and shows why one turn was enough"
+  },
+  "title": "Golden Ray: Why Did a Car Carrier Tip Over on One Turn?",
+  "description": "One routine turn out of port, and the car carrier Golden Ray rolled onto its side. Why?\nWe rebuild the September 2019 capsize in 3D from the NTSB's findings: the ballast deep in the hull, the figures typed into the stability program, and the turn it couldn't recover from.\nSources: NTSB.\nBased on official investigation reports and published sources. 3D scenes are reconstructions, not actual footage.",
+  "hashtags": [
+    "#Shorts",
+    "#GoldenRay",
+    "#Ship",
+    "#Engineering",
+    "#NTSB"
+  ],
+  "hookStyle": "myth",
+  "cta": "The typed figures, or no one checking them: which should have stopped it? Comment",
+  "seed": 51907,
+  "style": {
+    "palette": "sky",
+    "genre": "undertow",
+    "key": "A",
+    "bpm": 58,
+    "voice": "bm_lewis",
+    "arms": {
+      "length": "30-50",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "bm_lewis",
+    "base_speed": 1.0,
+    "cast": {
+      "narrator": "bm_lewis",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "The Golden Ray's computer said the ship was stable.",
+        "start": 0.4,
+        "seconds": 3.37,
+        "window": 4.17,
+        "fill": 0.808
+      },
+      {
+        "scene": "roll",
+        "text": "Then it made one turn, and heeled over to 60 degrees.",
+        "start": 4.47,
+        "seconds": 3.53,
+        "window": 4.2,
+        "fill": 0.84
+      },
+      {
+        "scene": "cars",
+        "text": "Inside were more than 4,100 new cars, deck above deck.",
+        "start": 8.67,
+        "seconds": 4.48,
+        "window": 5.13,
+        "fill": 0.873
+      },
+      {
+        "scene": "low",
+        "text": "How does a ship that tall stay upright? Heavy water sits in tanks at the bottom.",
+        "start": 13.8,
+        "seconds": 4.95,
+        "window": 5.6,
+        "fill": 0.884
+      },
+      {
+        "scene": "typed",
+        "text": "Why did it roll? The chief officer had typed the ballast figures into the stability program wrong.",
+        "start": 19.4,
+        "seconds": 5.91,
+        "window": 6.57,
+        "fill": 0.9
+      },
+      {
+        "scene": "turn",
+        "text": "So the program said the ship was fine. Really, it was too unstable for a hard turn.",
+        "start": 25.97,
+        "seconds": 5.35,
+        "window": 6.03,
+        "fill": 0.887
+      },
+      {
+        "scene": "fail",
+        "text": "Then came a 68 degree turn to the right, and the ship never came back up.",
+        "start": 32.0,
+        "seconds": 4.73,
+        "window": 5.3,
+        "fill": 0.892
+      },
+      {
+        "scene": "payoff",
+        "text": "Four engineers were trapped inside for nearly 40 hours. All four got out alive.",
+        "start": 37.3,
+        "seconds": 5.11,
+        "window": 5.7,
+        "fill": 0.896
+      },
+      {
+        "scene": "loop",
+        "text": "All because of numbers the computer believed.",
+        "start": 43.0,
+        "seconds": 2.9,
+        "window": 3.57,
+        "fill": 0.812
+      }
+    ]
+  },
+  "durationSec": 47,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -18.4,
+    "lufs": -16.2,
+    "music_under_voice_db": 22.2,
+    "sfx_under_voice_db": 10.0
+  },
+  "experiments": {
+    "dd-wide-to-medium": "off"
+  },
+  "heard": {
+    "hookVoice": "bm_lewis",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-review after QA picture edits: facts, figures and every spoken line unchanged; all 5 facts (68 deg starboard turn, 60 deg port heel, >4,100 vehicles, nearly 40 h trapped, $200M) confirmed on NTSB press release NR20210914b; new hook picture (ship leaning in its turn beside a STABLE screen) and payoff rescuers under work lamps are consistent with the NTSB account; description ends with disclaimer. Notes: loop line omits the contributing lack of verification procedures (CTA raises it); storm-weather look must not imply weather caused it."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 2: all three big problems are fixed. The fail beat shows the ship from above from frame 0. The hook opens on the leaning hull with GOLDEN RAY and the STABLE screen on frame 0. In the payoff the rescuers are small under work lamps and the close shot is on the cut. Layout and craft checks are empty, audio is -1.0/-18.4 dB, length is 47 s.",
+        "[minor] 25 s 'typed': the ENTERED WRONG stamp now sits faint behind the CHIEF OFFICER / STABILITY PROGRAM chips and the porthole; give it its own clear spot, at full strength.",
+        "[minor] 40 s 'payoff': one gold rescuer pokes up behind the ENGINEERS TRAPPED plate in the close shot; drop it below the plate or out of frame.",
+        "[minor] thumbnail: the later roll frame is a tight crop of the deck and red bottom; one more step back would show the whole tipping ship.",
+        "fingerprint: 23dda2d3f55782b3.fdded42adb6c42bb"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-09T15:24:18.988931+00:00",
+      "finishedAt": "2026-12-09T15:24:18.988931+00:00",
+      "notes": [
+        "story 'promo_why_it_failed' was told in the last 1 videos",
+        "palette 'sky' was used by the previous video",
+        "music genre 'undertow' was used by the previous video",
+        "description opens with 'why did the', already used by v-20261129-43",
+        "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-09T15:25:45.469490+00:00",
+      "finishedAt": "2026-12-09T15:25:45.469490+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 50 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-09T15:25:59.199939+00:00",
+      "finishedAt": "2026-12-09T15:25:59.199939+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-09T15:26:03.446642+00:00",
+      "finishedAt": "2026-12-09T15:26:03.446642+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-09T15:26:47.588258+00:00",
+      "finishedAt": "2026-12-09T15:26:47.588258+00:00",
+      "notes": [
+        "All 5 facts (68 deg turn to starboard, 60 deg heel to port, >4,100 vehicles, nearly 40 h trapped, $200M damages) confirmed verbatim on the NTSB press release NR20210914b (14 Sep 2021); probable cause matches (chief officer's ballast entry error); ballast short vs program confirmed by NTSB/FreightWaves (1,492 t); no deaths, chief officer by role only; disclaimer ends description. Notes: GM figures not used (sources disagree); loop line omits the contributing lack of verification procedures but the CTA raises it; keep storm-weather look from implying weather caused it (calm conditions)."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-09T15:31:37.983492+00:00",
+      "finishedAt": "2026-12-09T15:37:35.761965+00:00",
+      "notes": [
+        "fingerprint: f41613029a7fdf34.033d7cff533720f3",
+        "text 'TANK' at 23.7 s is 36.6 px, below the 44 px minimum",
+        "text 'G' at 29.9 s is 26.2 px, below the 44 px minimum",
+        "3 of 11 stills are mostly empty background (at 0 s, 5 s, 15 s): fill the frame (a set, the cast big, money as a thing)"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-09T15:39:44.827554+00:00",
+      "finishedAt": "2026-12-09T15:45:11.674726+00:00",
+      "notes": [
+        "fingerprint: f41613029a7fdf34.4ab27eb2c6af4018",
+        "2 of 11 stills are mostly empty background (at 15 s, 35 s): fill the frame (a set, the cast big, money as a thing)"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-09T15:45:28.329939+00:00",
+      "finishedAt": "2026-12-09T15:50:46.234427+00:00",
+      "notes": [
+        "fingerprint: f41613029a7fdf34.e79adcbd01674acf",
+        "2 of 11 stills are mostly empty background (at 15 s, 35 s): fill the frame (a set, the cast big, money as a thing)"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-09T15:51:03.412457+00:00",
+      "finishedAt": "2026-12-09T15:56:28.993238+00:00",
+      "notes": [
+        "fingerprint: f41613029a7fdf34.bd8001180142cf58",
+        "47 s, sky/undertow (preview only)"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-09T15:58:15.880168+00:00",
+      "finishedAt": "2026-12-09T16:03:34.784701+00:00",
+      "notes": [
+        "fingerprint: f41613029a7fdf34.8d491cec59a3db3d",
+        "47 s, sky/undertow (preview only)"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-09T16:04:21.573437+00:00",
+      "finishedAt": "2026-12-09T16:04:21.573437+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-09T16:05:17.896286+00:00",
+      "finishedAt": "2026-12-09T16:05:17.896286+00:00",
+      "notes": [
+        "[script] 32.0-33.7 s, beat 'fail' (Sound.tsx, mode fail): the climax opens on a blank grey frame (motion.png row 7 at 10%): the TOPW camera pose (y=12) sits above the CloudDeck (y=9, cover 0.75), so 'Then came a 68' plays over cloud with no ship until the camera drops to TOPM around frame 40-52. Put TOPW under the cloud deck (or hide the CloudDeck in mode fail) so the ship is seen from above from frame 0 of the beat.",
+        "[script] 0.0-4.2 s, beat 'hook': repeats lesson 7 (the failure moment is the hero shot): frame 1 is the car carrier sailing upright with nothing wrong, then a green STABLE check plate, the same all-clear opening as Air Midwest (-17.6% at 1.5 s). Keep the line, but open on the hull already starting to lean in the turn (red bottom showing) with the STABLE check screen beside it, and put GOLDEN RAY on the first frame (the chip only types in at 'Golden').",
+        "[script] 37.3-43.0 s, beat 'payoff' (Rescue.tsx): the rescuers are featureless gold pawns (Rescuers kit, ball heads with no eyes, nose or mouth), and the 50% still is a close-up of one (rule 14, director.md rule 14). Use figures with faces and hi-vis as the place asks, or frame them small, backlit by the work lamps, so no blank head is seen up close.",
+        "[minor] 9.9-11.4 s 'cars': the VEHICLES ABOARD counter reads 3,536 while 'four thousand one hundred' is spoken and reaches 4,100 about 0.15 s after; end the count at w('four')+number length (lesson 16).",
+        "[minor] 25 s 'typed': the ENTERED WRONG stamp sits behind the red ballast bars over the CHECK row, hard to read; lift it above the table.",
+        "[minor] 43 s 'payoff': the ALL FOUR RESCUED tag is still typing ('ALL FOUR RES') on 'alive'.",
+        "[minor] beats 'low' and 'typed' open on questions ('How does a ship that tall stay upright?', 'Why did it roll?'); lesson 0 cites a -16.7% drop on such a question at 16.8 s; prefer statements.",
+        "[minor] thumbnail: the plan asks for the ship mid-roll with its red bottom rising; the frame shows an upright hull with a sliver of red; take a later 'roll' frame."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-09T16:05:58.739431+00:00",
+      "finishedAt": "2026-12-09T16:05:58.739431+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-09T16:07:23.080948+00:00",
+      "finishedAt": "2026-12-09T16:07:23.080948+00:00",
+      "notes": [
+        "Re-review after QA picture edits: facts, figures and every spoken line unchanged; all 5 facts (68 deg starboard turn, 60 deg port heel, >4,100 vehicles, nearly 40 h trapped, $200M) confirmed on NTSB press release NR20210914b; new hook picture (ship leaning in its turn beside a STABLE screen) and payoff rescuers under work lamps are consistent with the NTSB account; description ends with disclaimer. Notes: loop line omits the contributing lack of verification procedures (CTA raises it); storm-weather look must not imply weather caused it."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-09T16:07:14.936418+00:00",
+      "finishedAt": "2026-12-09T16:12:10.784093+00:00",
+      "notes": [
+        "fingerprint: 23dda2d3f55782b3.fdded42adb6c42bb",
+        "47 s, sky/undertow (preview only)"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-09T16:12:33.066274+00:00",
+      "finishedAt": "2026-12-09T16:12:33.066274+00:00",
+      "notes": [
+        "Round 2: all three big problems are fixed. The fail beat shows the ship from above from frame 0. The hook opens on the leaning hull with GOLDEN RAY and the STABLE screen on frame 0. In the payoff the rescuers are small under work lamps and the close shot is on the cut. Layout and craft checks are empty, audio is -1.0/-18.4 dB, length is 47 s.",
+        "[minor] 25 s 'typed': the ENTERED WRONG stamp now sits faint behind the CHIEF OFFICER / STABILITY PROGRAM chips and the porthole; give it its own clear spot, at full strength.",
+        "[minor] 40 s 'payoff': one gold rescuer pokes up behind the ENGINEERS TRAPPED plate in the close shot; drop it below the plate or out of frame.",
+        "[minor] thumbnail: the later roll frame is a tight crop of the deck and red bottom; one more step back would show the whole tipping ship.",
+        "fingerprint: 23dda2d3f55782b3.fdded42adb6c42bb"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-09T16:12:46.523354+00:00",
+      "finishedAt": "2026-12-09T16:40:44.904724+00:00",
+      "notes": [
+        "47 s, sky/undertow, peak -1.0 dB, mean -18.4 dB",
+        "warning: integrated loudness -16.2 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-09T16:40:51.992931+00:00",
+      "finishedAt": "2026-12-09T16:40:51.992931+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261209-42",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261209-42"
+  }
+}
