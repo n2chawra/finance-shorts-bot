@@ -247,6 +247,15 @@ every video look the same: one skyline, floating cards, a header of text. Never 
      explained (rule 5). No drifting orbit as decoration, no shot repeated from earlier in the video.
    - Sound-off test for the whole video: run through `params.shows` beat by beat; if two beats in a row
      would read the same, redirect the second.
+   - **As many pictures as words** (owner, 2026-12-09, on the Mexico long video L-20261209-11: "Animation was very
+     less than the words spoken ... I have to hear to understand what was being taught"). It met the 3 s gap with
+     one real change every 3.7 spoken words; the channel's Shorts change every ~2. A long video needs a real moment
+     at least every 3 spoken words (`renderer/craft.py` `LONG_WORDS_PER_MOMENT`; the render fails otherwise), and
+     each one **shows what its clause teaches**: the thing named acts it out (settlers' wagons roll in, troops march
+     the route, money changes hands over the strip, the border slides south), drawn big enough to read in that shot.
+     A pin, a label writing on or a stamp marks a thing; it doesn't explain it, so give every clause that teaches
+     something an action of its own. On a map video, cut in close to the place the line names (the treaty table,
+     the river crossing) at street height, not only a closer framing of the same map.
 
 ## Studied rules
 

@@ -228,6 +228,11 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    `chamberParticles`), `ProblemSolutionMorph` (the simple version fails on its word, shaking and glowing red with the
    problem's tag, then morphs into the fixed design with the fix's label; `problemFixState`). Poses in `studiedGeo.ts`;
    stills in the `Studied3DDemo` composition. The micro-macro zoom rule is `ScaleZoom`.
+8j2. **Study pieces** (2026-12-09, How Tech studies of the Yamaha engine and the Xbox Series X): `Studied2.tsx`:
+   `AccentCallout` (the named part's mesh fades to an emissive blue or yellow over 0.3 s on its word, a pointer line and
+   a name label from params; `accentK`), `glidePan` (Camera3D keys: camera and look glide linearly along y by `dy` over
+   1.5 s, along a long assembly), `DuctFlow` (point particles travel a duct path, cold to hot colour, from the word that
+   says air or coolant moves; `ductPoints`). Pure helpers in `studied2Geo.ts`.
 8k. **Truck gearbox** — `TruckBox.tsx` (2026-12-08, for v-20261208-22): `TruckGearbox` (an Eaton Fuller-style 18-speed
    range-and-splitter box cut open, main shaft along x: input gear, five front-section gears over a countershaft each with a
    `SlideCollar`, then the rear section in its own case with the splitter pair and the range pair and their collars; `engaged`

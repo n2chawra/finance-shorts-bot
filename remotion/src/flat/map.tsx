@@ -543,6 +543,9 @@ export const MapRoute: React.FC<{ via: [number, number][]; k?: number; color?: s
  * One country's own shape laid over another place at the true scale of the map (an equal-area
  * projection centred on the country, drawn at the map's scale): the Chile-over-India comparison.
  * `k` slides it from its home (0) to `to` (1).
+ * Shape overlay comparison: when comparing an area's size to a familiar country or city, slide the secondary
+ * vector polygon over the base one with a transparent overlay (`fill` with alpha, or `flag` + `flagK`), so
+ * both outlines read at once (study rule geographic-comparison-overlay).
  */
 export const Lift: React.FC<{ name: string; to: [number, number]; k?: number; fill?: string; rot?: number; label?: string; flag?: string; flagK?: number; sx?: number }> = ({ name, to, k = 1, fill = "#e8453c", rot = 0, label, flag, flagK = 1, sx = 1 }) => {
   const { proj } = useMap();

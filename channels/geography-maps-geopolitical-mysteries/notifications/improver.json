@@ -4,7 +4,7 @@
    "key": "guard-blocks-study-built",
    "severity": "warning",
    "title": "The guard blocks study/built.json, which agents/improver.md now asks the improver to write",
-   "detail": "scripts/guard.py allows improvement/study/built.json for the improver, but FORBID lists improvement/study/* and is checked first, so any built.json change blocks the whole branch. 16 pieces now wait for it: Geography MapWhip, TexturedTerritory; How Tech DataPlaque, StringTie, ProcessSim, ExplodedView, AssemblyFlyIn, HeapCollapse, RestockBox, and ScaleZoom (already in the kit, given a doc comment on 5 Dec for sub-nanometer-zoom-through); Kaise Chalta Hai MisconceptionMorph, SegmentSpotlight, ContactStress, CutawayReveal, EvolutionTimeline, FaultHighlight. The 4 Dec branch that built them was blocked by a merge conflict and landed only with the 5 Dec improver branch. The Study remap can match them through their doc comments, but it isn't certain to. Agents may not edit scripts/.",
+   "detail": "scripts/guard.py allows improvement/study/built.json for the improver, but FORBID lists improvement/study/* and is checked first, so any built.json change blocks the whole branch. 22 pieces now wait for it (6 more built on 9 Dec: Geography CountPop and Lift's size-overlay comment; How Tech AccentCallout, glidePan, DuctFlow; Kaise Chalta Hai TermPin): Geography MapWhip, TexturedTerritory; How Tech DataPlaque, StringTie, ProcessSim, ExplodedView, AssemblyFlyIn, HeapCollapse, RestockBox, and ScaleZoom (already in the kit, given a doc comment on 5 Dec for sub-nanometer-zoom-through); Kaise Chalta Hai MisconceptionMorph, SegmentSpotlight, ContactStress, CutawayReveal, EvolutionTimeline, FaultHighlight. The 4 Dec branch that built them was blocked by a merge conflict and landed only with the 5 Dec improver branch. The Study remap can match them through their doc comments, but it isn't certain to. Agents may not edit scripts/.",
    "fix": "1. In scripts/guard.py, exempt improvement/study/built.json from FORBID (e.g. add it to UNLOCK['improver'] and keep it out of LOCKED). 2. The next improver run writes each channel's study/built.json for the pieces above."
   },
   {
@@ -13,6 +13,13 @@
    "title": "Geography cycle 2 (claim-first hook) abandoned: no clear difference; cycle 3 tests figures drawn on the map",
    "detail": "Tested: a first line that states a claim about the map and keeps the answer for the payoff, against the title's 'Why...?' question. After 14 days: stayed to watch 57.6% with it (10 Shorts) vs 56.3% without (11), +1.3 points at 72% confidence, so it is dropped and the question stays the champion. Starting now (cycle 3, a look test judged on held after the hook): your 2 Dec note, every figure after the hook drawn as the thing it counts (pins dropping, dots spreading, pieces cracking apart) while its number rolls up, against the number popping onto a sign. Stayed to watch: 54.7% in the week of 30 Nov vs 58.6% the week of 23 Nov.",
    "fix": "No action needed; this is the weekly digest."
+  },
+  {
+   "key": "long-pace-gate",
+   "severity": "info",
+   "title": "Long videos now need a real on-screen change every 3 spoken words",
+   "detail": "From your note on the Mexico long video: it met the 3-second gap but changed something real only every 3.7 words (your Geography Shorts: every ~2; your best long, Craze & Crash L-20261207-31: 2.2). The render now fails a long video above 3 words per real change (renderer/craft.py LONG_WORDS_PER_MOMENT). Recent Disaster Desk longs ran 4-5 and How Tech 3.1-5.2, so Studio's next long videos on those channels will need more direction; expect a QA round or two more while it adjusts.",
+   "fix": "No action needed. If a channel's long videos start failing to ship, tell the improver to relax the number for that channel."
   }
  ]
 }

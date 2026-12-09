@@ -19,6 +19,7 @@ Shots (the timeline):
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 from generator.channels import cpath
@@ -396,6 +397,42 @@ def filler_problems(tl: dict) -> list[str]:
     return []
 
 
+# ---------------- as many pictures as words (owner, 2026-12-09, Geography, L-20261209-11) ----------------
+# "Animation was very less than the words spoken ... I have to hear to understand what was being taught."
+# Measured on every directed video: the channel's Shorts change something real every ~2 spoken words (1.3-1.5
+# moments a second); the Mexico long video every 3.7 words, and the How Tech long the owner called "one picture
+# for 3-5 sentences" (L-20261208-21) every 5.2. A long video's best (Craze & Crash, L-20261207-31) every 2.2.
+# Both met the 3 s gap: a gap alone lets a beat hold one change over a whole clause. A long video needs a real
+# (non-filler) moment at least every LONG_WORDS_PER_MOMENT spoken words.
+LONG_WORDS_PER_MOMENT = 3.0
+WORDS_MIN = 60            # judged only on a video with this many spoken words in its directed beats
+
+
+def words_per_moment(tl: dict) -> tuple[int, int]:
+    """(spoken words, real moments) over a video's directed and doc beats."""
+    words = moments = 0
+    for b in tl.get("beats") or []:
+        if b.get("scene") not in ("directed", "doc") or not b.get("voice"):
+            continue
+        words += len(b["voice"].get("words") or b["voice"].get("captions") or [])
+        moments += sum(1 for m in (b.get("params") or {}).get("moments") or [] if isinstance(m, dict) and not is_filler(m))
+    return words, moments
+
+
+def pace_problems(tl: dict) -> list[str]:
+    """A long video whose pictures fall behind its words (owner, 2026-12-09)."""
+    if tl.get("format") != "long":
+        return []
+    words, moments = words_per_moment(tl)
+    if words < WORDS_MIN or words <= LONG_WORDS_PER_MOMENT * moments:
+        return []
+    need = math.ceil(words / LONG_WORDS_PER_MOMENT)
+    return [f"the pictures fall behind the words: {words} spoken words over {moments} real moments ({words / max(moments, 1):.1f} words each, "
+            f"at most {LONG_WORDS_PER_MOMENT}; about {need - moments} more). Show what each clause teaches as it is said: the thing "
+            f"the line names acts it out (troops march the route, money changes hands, the line moves on the map), not a pin or "
+            f"label on a still picture (owner: 'I have to hear to understand what is being taught')"]
+
+
 def picture_problems(tl: dict) -> list[str]:
     """Visual gaps and build actions that don't show what is being said."""
     fps, out = tl["fps"], []
@@ -412,7 +449,7 @@ def picture_problems(tl: dict) -> list[str]:
     if worst[0] > gap_max:
         out.append(f"{worst[0]:.1f} s with nothing new on screen in beat {worst[1]!r} (at most {gap_max} s): "
                    f"add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)")
-    out += filler_problems(tl)
+    out += filler_problems(tl) + pace_problems(tl)
     for b in tl["beats"]:
         if b["scene"] not in ("build", "board") or not b.get("voice"):
             continue

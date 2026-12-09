@@ -219,3 +219,20 @@ def test_a_long_video_needs_a_real_change_at_least_every_three_seconds() -> None
     two = directed(0, "close", "vault", 0, frames=frames, moments=[{"at": "w", "what": "the door opens"}, {"at": "x", "what": "the lamp swings"}])
     two["events"] = {"w": frames // 3, "x": 2 * frames // 3}
     assert craft.picture_problems({**tl_of([two], frames / 30), "format": "long"}) == []
+
+
+def test_a_long_videos_pictures_keep_up_with_its_words() -> None:
+    # owner, 2026-12-09 (Geography, L-20261209-11): "animation was very less than the words spoken"; it met the 3 s gap
+    # with one real change every 3.7 words, where the channel's Shorts change every ~2
+    def spoken(i: int, n_words: int, moments: list[dict]) -> dict:
+        b = directed(i, "medium", f"place{i}", i * 4, moments=moments)
+        b["voice"] = {"start": 0, "words": [{"w": "word", "s": k * 0.3, "e": k * 0.3 + 0.25} for k in range(n_words)]}
+        return b
+    two = [{"at": "w", "what": "troops march to the river"}, {"at": "x", "what": "the line moves south"}]
+    slow = {**tl_of([spoken(i, 12, two) for i in range(8)], 32), "format": "long"}        # 96 words, 16 moments: 6 each
+    assert any("fall behind the words" in p for p in craft.pace_problems(slow))
+    four = two + [{"at": "w", "what": "a flag comes down"}, {"at": "x", "what": "money changes hands"}]
+    assert craft.pace_problems({**slow, "beats": [spoken(i, 12, four) for i in range(8)]}) == []   # 3 words each
+    glints = two + [{"at": "w", "do": "accent", "what": "x"}, {"at": "x", "do": "glint", "what": "y"}]
+    assert craft.pace_problems({**slow, "beats": [spoken(i, 12, glints) for i in range(8)]})       # fillers don't count
+    assert craft.pace_problems({**slow, "format": "short"}) == []                                   # Shorts keep their own gap

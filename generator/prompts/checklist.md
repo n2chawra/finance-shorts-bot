@@ -98,6 +98,8 @@ fix any beat near a limit as well.
   change and never counts for the gap; over a fifth of a video's moments as fillers fails. In a long video a real
   change at least every 3 s, a new picture every sentence, no more than ~25 s on one component, and every model of a
   real thing follows its published layout (`params.ref`; `generator/prompts/director.md` rule 16).
+- **Pictures keep up with the words** (owner, 2026-12-09): a long video needs a real moment at least every 3 spoken
+  words (the render fails otherwise), each showing what its clause teaches (the named thing acts), not a pin or label.
 - **The figure lives on a thing** in the place (slate, counter, billboard, tag, screen, hull), at least
   44 px after the camera's zoom in a Short (30 in a long video); fine print is `<Txt deco>`.
 - **No figure typed into code**: read `p.beat.params.fig.<name>` (the code check fails "$11B" in a file).
