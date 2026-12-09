@@ -15,3 +15,4 @@ export * from "./Skin";
 export * from "./Coaster";
 export * from "./Shuttle";
 export * from "./DeckTruss";
+export * from "./Jackscrew";
