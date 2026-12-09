@@ -278,21 +278,45 @@ export function launchArray(v: unknown): number[] | null {
 
 // ---------------- pipeline slots ----------------
 
-/** The long upload slots in the next `days` days from `now`: each upload weekday (IST, "Tue") at each time ("19:07" IST). */
-export function longSlots(now: Date, uploadDays: string[], times: string[], days = 14): Date[] {
+/** The long upload slots in the next `days` days after `now`: each upload weekday (IST, 0 = Sunday, as settings'
+ *  longUploadDays) at each IST time ("19:07", settings' longUploadTimes), oldest first. */
+export function longSlots(now: Date, uploadDays: number[], times: string[], days = 14): Date[] {
   const IST_MS = 330 * 60_000;
-  const wd = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", weekday: "short" });
   const today = new Date(now.getTime() + IST_MS).toISOString().slice(0, 10);
   const out: Date[] = [];
   for (let i = 0; i <= days; i++) {
     const day = addDays(today, i);
-    if (!uploadDays.includes(wd.format(new Date(Date.parse(`${day}T12:00:00Z`))))) continue;
-    for (const t of times) {
-      if (!/^\d{1,2}:\d{2}$/.test(t)) continue;
-      const [hh, mm] = t.split(":").map(Number) as [number, number];
-      const at = new Date(Date.parse(`${day}T00:00:00Z`) + (hh * 60 + mm) * 60_000 - IST_MS);
+    if (!uploadDays.includes(new Date(`${day}T00:00:00Z`).getUTCDay())) continue;
+    for (const t of new Set(times)) {
+      const m = /^(\d{1,2}):(\d{2})$/.exec(t);
+      if (!m) continue;
+      const at = new Date(Date.parse(`${day}T00:00:00Z`) + (Number(m[1]) * 60 + Number(m[2])) * 60_000 - IST_MS);
       if (at.getTime() > now.getTime() && at.getTime() <= now.getTime() + days * DAY_MS) out.push(at);
     }
   }
   return out.sort((a, b) => a.getTime() - b.getTime());
+}
+
+export const WEEKDAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+/** Each slot with the video that fills it: a scheduled upload within 3 hours of the slot (the nearest slot takes it),
+ *  then the ready (queued) videos in queue order into the slots still open. */
+export function fillSlots(slots: Date[], scheduled: { videoId: string; title: string; at: Date }[], ready: { videoId: string; title: string }[]) {
+  const out = slots.map((at) => ({ at: at.toISOString(), videoId: null as string | null, title: null as string | null, state: "open" as "scheduled" | "ready" | "open" }));
+  for (const s of scheduled) {
+    let best = -1;
+    slots.forEach((at, i) => {
+      const d = Math.abs(at.getTime() - s.at.getTime());
+      if (d <= 3 * HOUR_MS && out[i]!.state === "open" && (best < 0 || d < Math.abs(slots[best]!.getTime() - s.at.getTime()))) best = i;
+    });
+    if (best >= 0) out[best] = { at: out[best]!.at, videoId: s.videoId, title: s.title, state: "scheduled" };
+  }
+  const queue = [...ready];
+  for (const o of out) {
+    if (o.state !== "open") continue;
+    const v = queue.shift();
+    if (!v) break;
+    Object.assign(o, { videoId: v.videoId, title: v.title, state: "ready" });
+  }
+  return out;
 }

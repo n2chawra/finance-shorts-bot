@@ -6,16 +6,16 @@ import { useMemo, useState } from "react";
 import { LineChart } from "@/components/charts";
 import { Waiting } from "@/components/studio-parts";
 import { Card, fieldClass, Segmented } from "@/components/ui";
-import { fmtCompact, fmtDayKey, titleCase } from "@/lib/format";
+import { fmtCompact, fmtDayKey } from "@/lib/format";
 import type { Long } from "@/lib/long-schema";
 
+import { storyLabel as formatName } from "./long-fmt";
 import { CompareCurves, type CompareSeries, median, mmss, SERIES } from "./long-charts";
 
 /** A long video should keep 70% of starters at 30 s (the Analytics page's long hook target). */
 const HOOK_TARGET = 0.7;
 const MAX_PICK = 4;
 const pct = (x: number | null, d = 0) => (x === null ? "—" : `${(x * 100).toFixed(d)}%`);
-export const formatName = (story: string | null) => (story ? titleCase(story.replace(/^long_/, "")) : "No format");
 
 export function RetentionTab({ d }: { d: Long }) {
   return (
@@ -170,7 +170,7 @@ function HoldTrend({ d }: { d: Long }) {
   const end = d.holdTrend.filter((h) => h.endHold !== null);
   const hookMed = median(hook.map((h) => h.hookHold! * 100));
   const endMed = median(end.map((h) => h.endHold! * 100));
-  const detail = (rows: typeof hook) => (i: number) => <div className="mt-1 max-w-56 truncate text-muted">{rows[i]?.title}</div>;
+  const detail = (rows: typeof hook) => function Detail(i: number) { return <div className="mt-1 max-w-56 truncate text-muted">{rows[i]?.title}</div>; };
   const wait = <Waiting icon={Timer} title="Needs a curve from YouTube">Each long video adds a point once its retention curve arrives, a day or two after it goes out.</Waiting>;
   return (
     <div className="grid gap-4 lg:grid-cols-2">

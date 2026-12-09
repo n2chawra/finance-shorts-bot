@@ -220,7 +220,7 @@ export function sampleLong(range: LongRange, at: Date): Long {
     vs.map((v) => ({ videoId: v.id, title: v.title, createdAt: v.createdAt.toISOString(), publishAt: v.publishAt.toISOString(), views: content.find((c) => c.videoId === v.id)!.views, views7: content.find((c) => c.videoId === v.id)!.views7 })));
 
   // pipeline
-  const slotsAt = longSlots(now, ["Tue", "Thu", "Sat"], ["19:37"], 14);
+  const slotsAt = longSlots(now, [2, 4, 6], ["19:37"], 14);
   const titles = ["Why Russia Sold Alaska for Almost Nothing", "Every Island Nation Eliminated Until One Is Left", "How the Map of Africa Looked Every 50 Years"];
   const pipeline: Long["pipeline"] = {
     slots: slotsAt.map((d, i) => ({

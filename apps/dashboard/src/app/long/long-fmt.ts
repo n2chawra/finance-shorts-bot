@@ -27,3 +27,7 @@ export function medianOf(xs: (number | null | undefined)[]): number | null {
   const n = v.length;
   return n % 2 ? v[(n - 1) / 2]! : (v[n / 2 - 1]! + v[n / 2]!) / 2;
 }
+
+const DAY_YEAR = new Intl.DateTimeFormat("en-IN", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" });
+/** "26 Feb 2027" from a YYYY-MM-DD day (or an ISO time, read as its UTC day). */
+export const dayYear = (day: string) => DAY_YEAR.format(new Date(/^\d{4}-\d{2}-\d{2}$/.test(day) ? `${day}T00:00:00Z` : day));

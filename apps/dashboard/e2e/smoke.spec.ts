@@ -7,7 +7,7 @@ const PAGES: [string, RegExp][] = [
   ["/", /Overview/], ["/queue", /Queue/], ["/calendar", /Calendar/], ["/videos", /Videos/], ["/videos/v030", /.+/],
   ["/analytics", /Analytics/], ["/study", /Study/], ["/growth", /Growth loop/], ["/agents", /Agents/], ["/notifications", /Notifications/],
   ["/feedback", /Feedback/], ["/settings", /Settings/], ["/channels", /Channels/], ["/scorecard", /Scorecard/],
-  ["/portfolio", /All channels/],
+  ["/portfolio", /All channels/], ["/long", /Long videos/],
 ];
 
 const IGNORED = [/Download the React DevTools/, /ToggleGroup is changing from uncontrolled/];
@@ -1064,4 +1064,25 @@ test("agents page shows each channel's own research, reviewer, scout and studio 
       await expect(card).not.toContainText(/not for this channel/i);
     }
   }
+});
+
+test("long videos page opens every tab and range from the link, without console errors", async ({ page }) => {
+  const errors = watchConsole(page);
+  await signIn(page);
+  await page.goto("/long");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Long videos/, { timeout: 30_000 });
+  await expect(page.getByRole("tab", { name: "Overview" })).toHaveAttribute("aria-selected", "true");
+  for (const name of ["Videos", "Retention", "Reach", "Audience", "Pipeline", "Overview"]) {
+    await page.getByRole("tab", { name }).click();
+    await expect(page.getByRole("tab", { name })).toHaveAttribute("aria-selected", "true");
+    if (name !== "Overview") await expect(page).toHaveURL(new RegExp(`tab=${name.toLowerCase()}`));
+    await page.waitForTimeout(300);
+  }
+  await page.getByRole("radio", { name: "Lifetime" }).click();
+  await expect(page).toHaveURL(/range=all/);
+  // a link straight to a tab and range lands on it
+  await page.goto("/long?tab=videos&range=90");
+  await expect(page.getByRole("tab", { name: "Videos" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("radio", { name: "90 d" })).toHaveAttribute("aria-checked", "true");
+  expect(errors, "console errors on /long").toEqual([]);
 });

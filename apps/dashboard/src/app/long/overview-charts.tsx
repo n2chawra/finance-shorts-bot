@@ -272,16 +272,18 @@ export function StopBars({ bars, min, renderLabel }: { bars: StopBar[]; min: num
   return (
     <ul className="space-y-3">
       {bars.map((b, i) => (
-        <li key={b.key} className="grid grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)_auto] items-center gap-2.5 text-[12.5px]">
-          <span className="min-w-0 truncate text-ink2" title={b.label}>{renderLabel ? renderLabel(b) : b.label}</span>
-          <span className="relative h-2 rounded-full bg-surface-3">
+        <li key={b.key} className="text-[12.5px]">
+          <div className="flex items-baseline justify-between gap-3">
+            <span className="min-w-0 truncate text-ink2" title={b.label}>{renderLabel ? renderLabel(b) : b.label}</span>
+            <span className="shrink-0 font-semibold tabular-nums">{b.text}</span>
+          </div>
+          <span className="relative mt-1.5 block h-2 rounded-full bg-surface-3">
             {b.value !== null && b.value > 0 && (
               <motion.span className="absolute inset-y-0 left-0 rounded-full" style={{ background: STOP_TONE[b.tone] }}
                 initial={{ width: 0 }} animate={{ width: `${Math.max(2, (b.value / scale) * 100)}%` }} transition={{ duration: 0.8, delay: i * 0.06, ease: EASE }} />
             )}
             <span aria-hidden className="absolute -top-1 h-4 w-0.5 rounded-full bg-ink" style={{ left: `${at}%` }} />
           </span>
-          <span className="min-w-[4.5rem] text-right font-semibold tabular-nums">{b.text}</span>
         </li>
       ))}
     </ul>

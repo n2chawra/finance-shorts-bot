@@ -9,10 +9,10 @@ import { useMemo, useState } from "react";
 
 import { HeroStat, VerdictBadge, Waiting } from "@/components/studio-parts";
 import { Badge, Card, Segmented, Why } from "@/components/ui";
-import { fmtCompact, fmtDate, fmtDayKey, fmtNum } from "@/lib/format";
+import { fmtCompact, fmtDayKey, fmtNum } from "@/lib/format";
 import type { Long, LongDay, LongRow } from "@/lib/long-schema";
 
-import { clock, hours, pct, signed, storyLabel } from "./long-fmt";
+import { clock, dayYear, hours, pct, signed, storyLabel } from "./long-fmt";
 import { FunnelBars, type FunnelStep, LaunchCurve, OverTimeChart, type PublishDot, StopBars, type StopBar, YppRings } from "./overview-charts";
 
 type Jump = (tab: string) => void;
@@ -74,7 +74,7 @@ function Headlines({ d }: { d: Long }) {
         sub={t.ctr === null ? "Waiting for the reach report" : d.medians.ctr !== null ? `long median ${pct(d.medians.ctr, 1)}` : "views ÷ impressions"} />
       <HeroStat label="Avg view duration" icon={Timer} value={t.avgViewSec} fmt={clock} delta={rel(t.avgViewSec, p?.avgViewSec)} accent="var(--c4)"
         spark={daily.map((x) => x.avgViewSec)} sub={`${t.avgViewPct.toFixed(0)}% of the video on average`} />
-      <HeroStat label="Subscribers" icon={UserPlus} value={t.subsGained - t.subsLost} fmt={signed} prev={p ? p.subsGained - p.subsLost : undefined} accent="var(--c3)"
+      <HeroStat label="Subscribers" icon={UserPlus} value={t.subsGained - t.subsLost} fmt={signed} delta={p && p.subsGained - p.subsLost > 0 ? rel(t.subsGained - t.subsLost, p.subsGained - p.subsLost) : undefined} accent="var(--c3)"
         spark={daily.map((x) => x.subsGained - x.subsLost)} sub={`${fmtNum(t.subsGained)} gained · ${fmtNum(t.subsLost)} lost`} />
     </div>
   );
@@ -121,7 +121,7 @@ function OverTime({ d, className = "" }: { d: Long; className?: string }) {
     return out;
   }, [d.daily, d.publishDays]);
   const empty = values.every((v) => v === null);
-  const desc = `Daily ${m.label.toLowerCase()}${prev.length ? " · dashed is the period before" : ""} · ringed dots are long-video publish days, hover or use ←/→ for the video`;
+  const desc = "Hover a day, or focus the chart and use ←/→, to see the long videos out that day";
   return (
     <Card className={className} title="Over time" icon={TrendingUp} accent="sky" description={desc}
       action={<Segmented label="Over time metric" value={metric} onChange={setMetric} options={Object.entries(METRICS).map(([k, v]) => ({ value: k as Metric, label: v.label }))} />}>
@@ -148,7 +148,7 @@ function OverTime({ d, className = "" }: { d: Long; className?: string }) {
 
 function Ypp({ d }: { d: Long }) {
   const y = d.ypp;
-  const eta = (at: string | null, done: boolean) => (done ? "reached" : at ? `≈ ${fmtDate(at)} ${new Date(at).getFullYear()}` : "not at this pace");
+  const eta = (at: string | null, done: boolean) => (done ? "reached" : at ? `≈ ${dayYear(at)}` : "not at this pace");
   return (
     <Card title="Road to monetization" icon={CircleDollarSign} accent="mint"
       description="YouTube Partner Program: 4,000 public watch hours in 365 days and 1,000 subscribers. Shorts-feed hours don't count."
@@ -158,28 +158,28 @@ function Ypp({ d }: { d: Long }) {
       ) : (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center gap-5">
-            <YppRings hours={y.watchHours} goalHours={y.goalHours} subs={y.subscribers} goalSubs={y.goalSubs} />
-            <dl className="min-w-0 flex-1 space-y-2.5 text-[13px]">
-              <div className="flex items-center gap-2">
-                <span aria-hidden className="size-2.5 shrink-0 rounded-[3px] bg-[var(--c1)]" />
-                <dt className="text-ink2">Watch hours</dt>
-                <dd className="ml-auto font-semibold tabular-nums">{fmtNum(y.watchHours)} <span className="font-normal text-muted">/ {fmtNum(y.goalHours)}</span></dd>
+            <YppRings hours={y.watchHours} goalHours={y.goalHours} subs={y.subscribers} goalSubs={y.goalSubs} size={124} />
+            <dl className="min-w-[130px] flex-1 space-y-3">
+              <div>
+                <dt className="flex items-center gap-1.5 text-[12px] text-muted"><span aria-hidden className="size-2.5 rounded-[3px] bg-[var(--c1)]" />Watch hours</dt>
+                <dd className="mt-0.5 text-[17px] font-semibold tabular-nums tracking-tight">{fmtNum(y.watchHours)} <span className="text-[13px] font-normal text-muted">/ {fmtNum(y.goalHours)}</span></dd>
               </div>
-              <div className="flex items-center gap-2">
-                <span aria-hidden className="size-2.5 shrink-0 rounded-[3px] bg-[var(--c3)]" />
-                <dt className="text-ink2">Subscribers</dt>
-                <dd className="ml-auto font-semibold tabular-nums">{y.subscribers === null ? <span className="font-normal text-muted">waiting</span> : <>{fmtNum(y.subscribers)} <span className="font-normal text-muted">/ {fmtNum(y.goalSubs)}</span></>}</dd>
-              </div>
-              <div className="border-t border-line pt-2 text-[12.5px] text-ink2">
-                At the last 28 days&apos; pace ({hours(y.hoursPerDay)} a day{y.subsPerDay !== null ? `, ${signed(y.subsPerDay)} subs a day` : ""}):
-                <div className="mt-1 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5">
-                  <span className="text-muted">Hours</span><b className="font-semibold text-ink">{eta(y.etaHours, y.watchHours >= y.goalHours)}</b>
-                  <span className="text-muted">Subscribers</span><b className="font-semibold text-ink">{y.subscribers === null ? "—" : eta(y.etaSubs, y.subscribers >= y.goalSubs)}</b>
-                </div>
+              <div>
+                <dt className="flex items-center gap-1.5 text-[12px] text-muted"><span aria-hidden className="size-2.5 rounded-[3px] bg-[var(--c3)]" />Subscribers</dt>
+                <dd className="mt-0.5 text-[17px] font-semibold tabular-nums tracking-tight">
+                  {y.subscribers === null ? <span className="text-[13px] font-normal text-muted">waiting for the live counter</span> : <>{fmtNum(y.subscribers)} <span className="text-[13px] font-normal text-muted">/ {fmtNum(y.goalSubs)}</span></>}
+                </dd>
               </div>
             </dl>
           </div>
-          <p className="border-t border-line pt-3 text-[12px] text-muted">
+          <div className="rounded-[10px] bg-surface-2 px-3 py-2.5 text-[12.5px] text-ink2">
+            <p>At the last 28 days&apos; pace <span className="text-muted">({hours(y.hoursPerDay)} a day{y.subsPerDay !== null ? `, ${signed(y.subsPerDay)} subs a day` : ""})</span></p>
+            <dl className="mt-1.5 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5">
+              <dt className="text-muted">Hours</dt><dd className="font-semibold text-ink">{eta(y.etaHours, y.watchHours >= y.goalHours)}</dd>
+              <dt className="text-muted">Subscribers</dt><dd className="font-semibold text-ink">{y.subscribers === null ? "—" : eta(y.etaSubs, y.subscribers >= y.goalSubs)}</dd>
+            </dl>
+          </div>
+          <p className="text-[12px] text-muted">
             From long videos <b className="font-semibold text-ink2 tabular-nums">{fmtNum(y.longHours)} h</b> · from Shorts outside the feed <b className="font-semibold text-ink2 tabular-nums">{fmtNum(y.otherHours)} h</b>.
             {" "}YouTube&apos;s own figure is in Studio → Earn.
           </p>
@@ -270,14 +270,13 @@ function FunnelCard({ d }: { d: Long }) {
   const f = d.funnel;
   const rate = (now: number | null, before: number | null, words = "") => (now === null || !before ? null : `${(now / before * 100).toFixed(now / before < 0.1 ? 1 : 0)}%${words}`);
   const clicks = f.viewsFromImpressions;
-  const base = clicks ?? f.views;
   const steps: FunnelStep[] = [
     { label: "Impressions", value: f.impressions, waiting: "Waiting for the reach report", color: "var(--c1)" },
     clicks !== null
       ? { label: "Views from impressions", value: clicks, rate: rate(clicks, f.impressions), color: "var(--c1)" }
       : { label: "Views", value: f.views, color: "var(--c1)" },
-    { label: "Still watching at 30 s", value: f.held30, rate: rate(f.held30, base), waiting: "after the retention report", color: "var(--c7)" },
-    { label: "Reached the end", value: f.reachedEnd, rate: rate(f.reachedEnd, f.held30 ?? base), waiting: "after the retention report", color: "var(--c6)" },
+    { label: "Still watching at 30 s", value: f.held30, rate: rate(f.held30, f.views, " of views"), waiting: "after the retention report", color: "var(--c7)" },
+    { label: "Reached the end", value: f.reachedEnd, rate: rate(f.reachedEnd, f.held30 ?? f.views), waiting: "after the retention report", color: "var(--c6)" },
     { label: "Subscribed", value: f.subscribed, rate: rate(f.subscribed, f.views, " of views"), color: "var(--c3)" },
   ];
   return (
