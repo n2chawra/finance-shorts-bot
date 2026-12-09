@@ -154,8 +154,8 @@ export const SnowValley: React.FC<{ x0?: number; x1?: number; cx?: number; trees
 };
 
 /** falling snow in a box around `c`: flakes fall and drift with the frame `t` (round, soft) */
-export const Snowfall: React.FC<{ c: V3; t: number; n?: number; box?: V3; size?: number; speed?: number; seed?: string }> = ({
-  c, t, n = 900, box = [60, 30, 40], size = 0.045, speed = 0.06, seed = "flake",
+export const Snowfall: React.FC<{ c: V3; t: number; n?: number; box?: V3; size?: number; speed?: number; seed?: string; cam?: V3; clear?: number }> = ({
+  c, t, n = 900, box = [60, 30, 40], size = 0.028, speed = 0.06, seed = "flake", cam, clear = 2.5,
 }) => {
   const ref = useRef<THREE.InstancedMesh>(null);
   const base = useMemo(() => Array.from({ length: n }, (_, i) => [random(`${seed}x${i}`), random(`${seed}y${i}`), random(`${seed}z${i}`), random(`${seed}s${i}`)] as const), [n, seed]);
@@ -171,7 +171,9 @@ export const Snowfall: React.FC<{ c: V3; t: number; n?: number; box?: V3; size?:
       const wx = wrap(bx * box[0] + Math.sin(t * 0.03 + i) * 0.6 - (c[0] - box[0] / 2), box[0]);
       const wz = wrap(bz * box[2] - (c[2] - box[2] / 2), box[2]);
       o.position.set(c[0] - box[0] / 2 + wx, c[1] + box[1] / 2 - fall, c[2] - box[2] / 2 + wz);
-      o.scale.setScalar(size * (0.6 + bs * 0.9));
+      // no flake right in front of the lens
+      const near = cam ? Math.hypot(o.position.x - cam[0], o.position.y - cam[1], o.position.z - cam[2]) < clear : false;
+      o.scale.setScalar(near ? 0 : size * (0.6 + bs * 0.9));
       o.updateMatrix();
       im.setMatrixAt(i, o.matrix);
     });
@@ -262,7 +264,7 @@ void main(){
   cover *= smoothstep(clearR-0.004, clearR+0.012, d + (n-0.5)*0.012);
   float cr = fbm(uv*vec2(46.0, 70.0));
   float fern = smoothstep(0.45, 0.75, fbm(uv*vec2(18.0, 26.0) + cr));
-  float a = cover*(0.72 + 0.26*fern);
+  float a = cover*(0.86 + 0.14*fern);
   vec3 col = mix(vec3(0.80, 0.88, 0.96), vec3(1.0), 0.45 + 0.55*fern);
   float wire = (1.0 - smoothstep(0.0012, 0.0035, d)) * wires;
   vec3 wcol = mix(vec3(0.30, 0.26, 0.22), vec3(1.0, 0.48, 0.12)*2.4, heat);
@@ -289,6 +291,17 @@ export const FrostGlass: React.FC<{ w: number; h: number; frost: number; melt: n
 /** where the Vande Bharat's windscreen is, from the nose tip: put FrostGlass inside this group */
 export const ScreenFrame: React.FC<{ head: number; z?: number; children: React.ReactNode }> = ({ head, z = VBX.vbZ, children }) => (
   <group position={[head - VBX.noseLen + 3.4, 3.86, z]} rotation-z={-0.4}>{children}</group>
+);
+/** the windscreen as the driver sees it from the cab (the nose hidden): a pane leaning forward over the desk;
+ * put FrostGlass (w = SCREEN_W, h = SCREEN_H) inside it */
+export const CAB_PANE = { dx: 3.25 - VBX.noseLen, y: 3.3, tilt: Math.PI / 2 - 0.5 };
+export const CabPane: React.FC<{ head: number; z?: number; children: React.ReactNode }> = ({ head, z = VBX.vbZ, children }) => (
+  <group position={[head + CAB_PANE.dx, CAB_PANE.y, z]} rotation-z={CAB_PANE.tilt}>
+    {children}
+    {/* its frame */}
+    {[-1, 1].map((s) => <mesh key={s} position={[0, -0.01, s * (SCREEN_H / 2 + 0.04)]} material={mat("paneframe", std("#2b2f34", 0.6, 0.3))}><boxGeometry args={[SCREEN_W + 0.1, 0.06, 0.09]} /></mesh>)}
+    {[-1, 1].map((s) => <mesh key={s} position={[s * (SCREEN_W / 2 + 0.04), -0.01, 0]} material={mat("paneframe", std("#2b2f34", 0.6, 0.3))}><boxGeometry args={[0.09, 0.06, SCREEN_H + 0.16]} /></mesh>)}
+  </group>
 );
 export const SCREEN_W = 1.9;
 export const SCREEN_H = VBX.width - 0.5;
@@ -333,7 +346,7 @@ export const TANK = { len: 2.6, r: 0.34, pipeR: 0.075, pipeLen: 2.8, pipeY: -0.1
 const HalfTube: React.FC<{ len: number; r: number; mat: THREE.Material; edge?: boolean }> = ({ len, r, mat: m, edge = true }) => (
   <group>
     <mesh rotation-z={Math.PI / 2} material={m} receiveShadow>
-      <cylinderGeometry args={[r, r, len, 32, 1, true, Math.PI, Math.PI]} />
+      <cylinderGeometry args={[r, r, len, 32, 1, true, Math.PI / 2, Math.PI]} />
     </mesh>
     {edge && [-1, 1].map((s) => (
       <mesh key={s} position={[0, s * r, 0]} material={mat("cutedge", std("#c0392b", 0.5, 0.2))}><boxGeometry args={[len, 0.025, 0.03]} /></mesh>
@@ -342,9 +355,13 @@ const HalfTube: React.FC<{ len: number; r: number; mat: THREE.Material; edge?: b
 );
 /** a half rod (the far half of a solid along x): its flat face toward +z */
 const HalfRod: React.FC<{ len: number; r: number; mat: THREE.Material; z?: number }> = ({ len, r, mat: m, z = 0 }) => (
-  <mesh rotation-z={Math.PI / 2} position={[0, 0, z]} material={m}>
-    <cylinderGeometry args={[r, r, len, 32, 1, false, Math.PI, Math.PI]} />
-  </mesh>
+  <group>
+    <mesh rotation-z={Math.PI / 2} position={[0, 0, z - 0.004]} material={m}>
+      <cylinderGeometry args={[r, r, len, 32, 1, true, Math.PI / 2, Math.PI]} />
+    </mesh>
+    {/* the cut face toward the camera */}
+    <mesh position={[0, 0, z]} material={m}><planeGeometry args={[len, 2 * r]} /></mesh>
+  </group>
 );
 
 let helixGeo: THREE.TubeGeometry | null = null;
@@ -404,7 +421,7 @@ export const TankRig: React.FC<{ t: number; freeze: number; pipeFreeze?: number;
       {/* the tank, its far half and its two end caps */}
       <HalfTube len={L} r={R} mat={steel} />
       {[-1, 1].map((s) => (
-        <mesh key={s} position={[s * L / 2, 0, 0]} rotation-y={s * Math.PI / 2} material={steel}><circleGeometry args={[R, 32, 0, Math.PI]} /></mesh>
+        <mesh key={s} position={[s * L / 2, 0, 0]} rotation-y={s * Math.PI / 2} material={steel}><circleGeometry args={[R, 32, s > 0 ? -Math.PI / 2 : Math.PI / 2, Math.PI]} /></mesh>
       ))}
       {/* ice from the walls inward, the water in the middle; flat faces toward the camera */}
       {fz > 0.01 && <HalfRod len={L - 0.04} r={R - 0.012} mat={iceM} />}
@@ -451,7 +468,7 @@ export const TankRig: React.FC<{ t: number; freeze: number; pipeFreeze?: number;
 
 // ---- the brake and its air ---------------------------------------------------------------------------------
 
-export const BRAKE = { discR: 0.3, dryerX: -2.4, compX: -3.8, pipeY: 0.75 };
+export const BRAKE = { discR: 0.3, dryerX: -2.4, compX: -3.8, pipeY: 0.4 };
 
 /**
  * A wheel-disc brake and its air line, built at a wheel's centre on its outer face (+z): the disc on the wheel
@@ -466,14 +483,14 @@ export const BrakeRig: React.FC<{ t: number; roll: number; clamp: number; air: n
   const D = BRAKE.discR;
   const steel = mat("discsteel", std("#9da3a8", 0.3, 0.9));
   const iron = mat("brakeiron", std("#353a40", 0.55, 0.6));
-  const pipeGlass = glassMat("#cfe3f2", 0.28);
-  const cy = 0.42; // caliper height above the axle
+  const pipeGlass = glassMat("#bfe0f5", 0.42);
+  const cy = 0.34; // the brake cylinder sits at cy + 0.06 above the axle, level with the pipe
   const cz = 0.16;
   const pin = 0.05 * (1 - clamp01(clamp));
   // the air path: compressor -> dryer -> along under the floor -> down to the cylinder
   const py = BRAKE.pipeY;
   const pz = 0.32;
-  const path: V3[] = [[BRAKE.compX + 0.45, py, pz], [BRAKE.dryerX, py, pz], [-0.5, py, pz], [-0.35, cy + 0.12, pz], [-0.2, cy + 0.05, cz + 0.05]];
+  const path: V3[] = [[BRAKE.compX + 0.45, py, pz], [BRAKE.dryerX, py, pz], [-0.55, py, pz], [-0.4, cy + 0.06, cz + 0.05]];
   const plugX = -1.1;
   const pl = clamp01(plug);
   return (
@@ -508,7 +525,7 @@ export const BrakeRig: React.FC<{ t: number; roll: number; clamp: number; air: n
         const qn = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
         return (
           <mesh key={i} position={mid} quaternion={qn} material={pipeGlass} userData={{ noClip: true }}>
-            <cylinderGeometry args={[0.045, 0.045, len, 14, 1, true]} />
+            <cylinderGeometry args={[0.07, 0.07, len, 16, 1, true]} />
           </mesh>
         );
       })}
@@ -534,13 +551,13 @@ export const BrakeRig: React.FC<{ t: number; roll: number; clamp: number; air: n
         })}
       </group>
       {/* air and water in the pipe */}
-      <Beads pts={dryOnly > 0.5 ? path.slice(1) : path} t={t} k={air * (pl > 0.6 ? 0.25 : 1)} n={26} speed={0.016} r={0.016} color="#e6f4ff" seed="air" />
-      <Beads pts={path.slice(0, 3)} t={t} k={wet * (1 - clamp01(dryOnly))} n={9} speed={0.014} r={0.032} color="#2e9bff" seed="drop" />
+      <Beads pts={dryOnly > 0.5 ? path.slice(1) : path} t={t} k={air * (pl > 0.6 ? 0.25 : 1)} n={26} speed={0.016} r={0.026} color="#ffffff" seed="air" />
+      <Beads pts={path.slice(0, 3)} t={t} k={wet * (1 - clamp01(dryOnly))} n={9} speed={0.014} r={0.045} color="#1e8bff" seed="drop" />
       {/* the ice plug in the pipe */}
       {pl > 0.01 && (
         <group position={[plugX, py, pz]}>
           <mesh rotation-z={Math.PI / 2} scale={[1, 0.3 + 0.7 * pl, 1]} material={mat("iceplug", () => new THREE.MeshStandardMaterial({ color: "#f2fbff", roughness: 0.2, emissive: "#9fd4ff", emissiveIntensity: 0.4 }))}>
-            <cylinderGeometry args={[0.04 * pl, 0.04 * pl, 0.22, 14]} />
+            <cylinderGeometry args={[0.066 * pl, 0.066 * pl, 0.3, 14]} />
           </mesh>
           <mesh scale={0.1 + 0.06 * pl} material={basic("#ff3b1f", 0.3 * pl)}><sphereGeometry args={[1, 16, 12]} /></mesh>
         </group>
@@ -557,7 +574,7 @@ const YELLOW = "#f2b705";
 export const SnowCover: React.FC<{ x0: number; x1: number; z?: number; d?: number }> = ({ x0, x1, z = VBX.vbZ, d = 0.55 }) => {
   if (x1 - x0 < 0.05) return null;
   return (
-    <mesh position={[(x0 + x1) / 2, d / 2 - 0.05, z]} material={SNOW()} receiveShadow castShadow>
+    <mesh position={[(x0 + x1) / 2, d / 2 - 0.05, z]} material={mat("snowcover", () => new THREE.MeshStandardMaterial({ map: snowTex(), color: "#dfe7f1", roughness: 0.95 }))} receiveShadow castShadow>
       <boxGeometry args={[x1 - x0, d, 4.2]} />
     </mesh>
   );
@@ -645,7 +662,7 @@ export const ArchBridge: React.FC<{ t: number; line?: number; lineX?: number }> 
   }, []);
   const walls = useMemo(() => {
     // the gorge as a lathe-free strip: a ribbon of quads across z, its profile from gorgeY
-    const nx = 120, nz = 24, W = 900, Z = 700;
+    const nx = 180, nz = 48, W = 2200, Z = 2400;
     const g = new THREE.PlaneGeometry(W, Z, nx, nz);
     const pos = g.attributes.position!;
     for (let i = 0; i < pos.count; i++) {
@@ -662,11 +679,7 @@ export const ArchBridge: React.FC<{ t: number; line?: number; lineX?: number }> 
   return (
     <group>
       <mesh geometry={walls} material={SNOW()} receiveShadow />
-      {/* rock showing on the steep walls */}
-      {[-1, 1].map((s) => (
-        <mesh key={s} position={[s * 140, 110, 0]} rotation-z={s * -0.95} material={ROCK()} receiveShadow><boxGeometry args={[230, 6, 600]} /></mesh>
-      ))}
-      <mesh rotation-x={-Math.PI / 2} position={[0, 1.5, 0]} material={river}><planeGeometry args={[82, 700]} /></mesh>
+      <mesh rotation-x={-Math.PI / 2} position={[0, 1.5, 0]} material={river}><planeGeometry args={[82, 2400]} /></mesh>
       {Array.from({ length: 10 }, (_, i) => (
         <mesh key={i} rotation-x={-Math.PI / 2} position={[-30 + (i % 5) * 15, 1.7, ((i * 70 + t * 1.6) % 700) - 350]} material={basic("#d8f0f0", 0.5)}><planeGeometry args={[1.2, 24]} /></mesh>
       ))}
