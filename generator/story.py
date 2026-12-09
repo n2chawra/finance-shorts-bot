@@ -416,7 +416,7 @@ DATED_PAYOFF = re.compile(r"\b(released|launched|introduced|invented|patented|un
 
 
 # the how-it-works and invention formats (formats.json ids); history and map channels may end on a year
-HOW_STORIES = re.compile(r"invent|works|inside|gadget|machine|^how_|zoom_", re.I)
+HOW_STORIES = re.compile(r"invent|works|inside|gadget|machine|^how_|zoom_|^ai_|robot|icon", re.I)
 
 
 def dated_payoff_problems(script: dict) -> list[str]:

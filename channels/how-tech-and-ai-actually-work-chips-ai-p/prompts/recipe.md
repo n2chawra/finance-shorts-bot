@@ -10,20 +10,32 @@ sourced `facts` entry; one narrator; captions of every word. Sources: `research/
 - **One thing, all the way down.** Every video follows one real thing (a chip, a phone, a cable, a model)
   or one everyday action (tap to pay, ask an AI, send a message) down to the mechanism, never skipping a
   causal step. If a step can't be shown accurately, the video doesn't promise it.
-- **Topic kinds (Shorts)** (owner, 2026-12-05; our 20 Shorts: things that visibly move land at 1–1.7K
-  views, invisible ones at 20–300). This mix is the **starting point, not a rule**: the topic score learns
-  every day from our own Shorts' views (and, as a smaller tiebreaker, likes per view) by facet and category (`state`'s `topic_feed.topic_fit`), so whatever
-  works best gets more Shorts and whatever stops working gets fewer, machines included:
-  - **3 in 5: machine and vehicle oddities**, our best group (Paris Metro on rubber tyres, maglev, container
-    ship stacks, a tunnel boring machine, a starter motor, an elevator brake).
-  - **1 in 5: an everyday object nearly everyone has used** (elevator, car key, toilet flush, outlet,
-    zipper, lock, fridge): the mass-reach bet; the niche's biggest Shorts are outlets (77M) and starter
-    motors (280M).
-  - **About 1 in 5: chips and AI**, best with a payoff you can see moving.
-  - No zoom-inside quota and no Shorts cut from the week's long video (all three got 18–153 views). AI
-    skits are a weekly-loop test.
-- **Prefer a visible payoff** (owner, 2026-12-05; never a hard rule): the thing the Short explains moves on
-  screen (wheels, a hull, a brake, a fan, a piston). So far an invisible signal alone (electricity, data,
+- **Topic kinds (Shorts)** (owner, 2026-12-09; replaces the 2026-12-05 "machines 3 in 5" mix). The mix is
+  set per 14 Shorts by each format's `mix` in `research/formats.json` (counted from 2026-12-10, `mixSince`)
+  and enforced through `state.formats_due`: the planner takes the most-behind format. Within a format the
+  topic score (`state`'s `topic_feed.topic_fit`) still picks the topic.
+  - **5 in 14: `machine_works`**, famous named machines and vehicles first (Paris Metro on rubber tyres,
+    maglev, container ship stacks, a tunnel boring machine, a starter motor).
+  - **3 in 14: `gadget_inside`**, phones, gadgets and consoles with a part that visibly moves (a camera
+    stabiliser, a haptic motor, a fan) and everyday objects nearly everyone has used (elevator, car key,
+    toilet flush, zipper, lock).
+  - **3 in 14: `ai_robots`**, AI you can watch move: humanoid robot hands, Waymo's lidar, a robot vacuum
+    mapping a room, warehouse robots, data-centre robot arms.
+  - **3 in 14: `tech_icons`**, famous tech hardware, a brand plus a moving part: NVIDIA, SpaceX's booster
+    catch and Starship, ASML, Apple, Tesla, Sony.
+  - `invention_story`, `zoom_inside` and `ai_skit` get no Shorts (mix 0). No Shorts cut from the week's long
+    video.
+  - `earlyStop`: a format whose first 3 Shorts since 2026-12-10 all stay under 700 views at 48 h pauses.
+  - **Why** (our Shorts, 22 Nov–7 Dec): machines median 1,208 views (13 of 15 over 1K), everything else
+    median 220 (4 of 9 over 1K), but the non-machine Shorts with a brand and a physical part did as well
+    (NVIDIA's first chip 1,502, the brick phone 1,417, Tesla's battery can 1,250, Dyson 1,227, DLSS 1,021);
+    the flops were pure signals (internet cable twice, iPhone IR dots, QR code, a power station). Nothing
+    passed 1,750, and machines are the niche's most crowded lane (630 videos from 24 channels in 30 days,
+    `research/families.json`), while AI-how-it-works is a gap (hit rate 0.34, rising). All-machine Shorts
+    also built a gearhead audience that skips our chips/AI long videos (4–161 views).
+- **Prefer a visible payoff** (owner, 2026-12-05, kept 2026-12-09 in every format; never a hard rule): the
+  thing the Short explains moves on screen (wheels, a hull, a brake, a fan, a piston, a robot hand closing,
+  a lidar sweeping, a booster's chopsticks closing). So far an invisible signal alone (electricity, data,
   light in a fibre, radio, codes, IR dots) has done far worse, so `facets.visible` "signal" ranks lower in the
   topic score for as long as our own Shorts say so. Every Short's plan carries its facets (check-plan) so
   the score keeps learning.

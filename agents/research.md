@@ -122,10 +122,12 @@ millions in the channel's niche (`profile.md`). News is not a source of ideas on
    part ranks a dead pile low (nothing is blocked). Give every
    new topic a `subject`: the 1-3 words that name its story in any title (`["Colgan", "3407"]`, `["Tamagotchi"]`), so
    the count matches the right videos.
-2d. **A channel whose formats carry `mix`** (owner, 2026-12-08; the geography channel): feed every format in
-   `formats.json` that is not `retired`, guided by `state.formats_due` (the most-behind formats first). Keep at
-   least 3 unused topics for every non-trial format and 1-2 per trial format, each with the format's `story`
-   id and a `demand` reference in that same format. Topics for a `group: "war"` format follow the channel
+2d. **A channel whose formats carry `mix`** (owner, 2026-12-08: the geography channel; 2026-12-09: How Tech
+   Works too): fill the feed by `state.formats_due`'s deficits. Each night add topics for the most-behind
+   formats first, then the rest of every format in `formats.json` with a `mix` above 0 that is not `retired`
+   or paused by `earlyStop`; a format with `mix` 0 gets no new Shorts topics. Keep at least 3 unused topics for
+   every non-trial format and 1-2 per trial format, each with `"stories": ["<format id>"]` naming its format
+   and a `demand` reference in that same format. Topics for a `group: "war"` format follow the channel
    profile's war rules (through the map only; no live war, no winner, no side, no tolls, no nuclear doom, no
    religious or ethnic conflict maps): set `"conflict": true`, and a disputed place lists `"claims"`
    `[{"party", "claim", "source"}]` for every side, each with its URL; military figures only from SIPRI, the IISS
@@ -234,7 +236,7 @@ removes it:
   vocabulary (no key: the geography one above). With `"tech"`, every new feed topic carries
   `"facets": {"visible": "motion|signal", "users": "everyone|many|few", "scale": "handheld|room|vehicle|megastructure",
   "odd": true|false, "era": "past|now", "anglo": true|false}` (`generator/facets.py`) and an `"oddity"`: one
-  line on what looks wrong in frame 0. Mostly add what `topic_fit` says is winning, but keep about 1 in 5 Shorts
+  line on what looks wrong in frame 0. Within each format's quota (2d), mostly add what `topic_fit` says is winning, but keep about 1 in 5 Shorts
   topics on a losing or untried value (a different subject, scale or a `"signal"` payoff with a strong angle)
   so the score keeps learning: what works changes, and only a Short we make can show it. With `topics.demand` `"gate"`, judge a topic by our own
   results by subject (`topic_feed.topic_fit` in `state`); a reference video's views are only a yes/no
