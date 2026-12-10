@@ -12,3 +12,4 @@
 2026-12-08 waited: kch-question-first 2 of 8 Shorts a side with data (day 8 of 14), because the data isn't in; research adopt kch-recipe-speed-text is outside the improver's lane (recipe.md, channel.json), raised to the owner. Re-check 2026-12-12.
 2026-12-09 owner: stopped kch-question-first; topic overhaul (lanes as facets, Hindi titles, stakes at frame 0, infra at most 1 in 5) and a topic sweep until 2026-12-27, two Shorts a lane; no new challenger until it ends. Re-check 2026-12-28.
 2026-12-09 acted: built study rule technical-term-pin (TermPin, three/daylight/termpin.tsx). waited: topic sweep until 2026-12-27, no challenger starts. Re-check 2026-12-28.
+2026-12-10 acted: owner note on v-20261210-71 (the hook never said dialysis) fixed at source: Devanagari hooks set hook_names and must say it (generator/story.py hook_names_problems, README, checklist, hook judge; b75bc2b). waited: topic sweep until 2026-12-27, no challenger starts. Re-check 2026-12-28.

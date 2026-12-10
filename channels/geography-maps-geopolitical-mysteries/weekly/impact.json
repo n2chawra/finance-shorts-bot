@@ -1,6 +1,6 @@
 {
  "note": "Written by python -m generator.impact (improver, nightly). weeks: Shorts by IST publish week; stayedToWatch = engaged views / views (did not swipe away); changes: Shorts 14 days before vs after each landed change (sameWeek = other changes within 3 days, so effects mix).",
- "updatedAt": "2026-12-09T15:57:59+00:00",
+ "updatedAt": "2026-12-10T15:56:15+00:00",
  "weeks": [
   {
    "week": "2026-11-16",
@@ -31,8 +31,8 @@
      "title": "Greenland belongs to Denmark. Why?",
      "day": "2026-11-19",
      "views48h": 1198,
-     "avgViewPct": 74.1,
-     "stayedToWatch": 0.608
+     "avgViewPct": 74,
+     "stayedToWatch": 0.607
     },
     {
      "id": "v-20261121-03",
@@ -80,8 +80,8 @@
    "week": "2026-11-23",
    "n": 14,
    "medianViews48h": 1064.0,
-   "avgViewPct": 66.0,
-   "stayedToWatch": 0.586,
+   "avgViewPct": 66.1,
+   "stayedToWatch": 0.585,
    "avgViewSec": 41.4,
    "videos": [
     {
@@ -129,8 +129,8 @@
      "title": "Russia once ended at the Urals. Then what?",
      "day": "2026-11-23",
      "views48h": 1079,
-     "avgViewPct": 65.4,
-     "stayedToWatch": 0.608
+     "avgViewPct": 65.3,
+     "stayedToWatch": 0.607
     },
     {
      "id": "v-20261129-13",
@@ -145,26 +145,26 @@
      "title": "What if Africa split in two?",
      "day": "2026-11-25",
      "views48h": 1062,
-     "avgViewPct": 54.2,
-     "stayedToWatch": 0.641
+     "avgViewPct": 55.2,
+     "stayedToWatch": 0.638
     }
    ]
   },
   {
    "week": "2026-11-30",
-   "n": 13,
-   "medianViews48h": 1026,
-   "avgViewPct": 62.3,
-   "stayedToWatch": 0.552,
-   "avgViewSec": 39.7,
+   "n": 14,
+   "medianViews48h": 1054.0,
+   "avgViewPct": 61.6,
+   "stayedToWatch": 0.556,
+   "avgViewSec": 39.2,
    "videos": [
     {
      "id": "v-20261205-12",
      "title": "Erase two borders: would Russia lose its crown?",
      "day": "2026-12-05",
-     "views48h": 1494,
-     "avgViewPct": 64.4,
-     "stayedToWatch": 0.614
+     "views48h": 1489,
+     "avgViewPct": 63.9,
+     "stayedToWatch": 0.616
     },
     {
      "id": "v-20261202-12",
@@ -178,17 +178,17 @@
      "id": "v-20261204-12",
      "title": "In one model, Pangaea returns and New York hits Africa",
      "day": "2026-12-04",
-     "views48h": 1185,
+     "views48h": 1182,
      "avgViewPct": 65,
-     "stayedToWatch": 0.503
+     "stayedToWatch": 0.504
     },
     {
      "id": "v-20261203-13",
      "title": "What if every country, from India to Tuvalu, had the same number of people?",
      "day": "2026-12-03",
      "views48h": 1125,
-     "avgViewPct": 61.4,
-     "stayedToWatch": 0.562
+     "avgViewPct": 61.5,
+     "stayedToWatch": 0.563
     },
     {
      "id": "v-20261203-11",
@@ -199,33 +199,75 @@
      "stayedToWatch": 0.547
     },
     {
+     "id": "v-20261206-12",
+     "title": "If Earth stopped spinning, would your country survive?",
+     "day": "2026-12-06",
+     "views48h": 1091,
+     "avgViewPct": 53,
+     "stayedToWatch": 0.607
+    },
+    {
      "id": "v-20261203-14",
      "title": "What if Russia's borders followed its forest instead?",
      "day": "2026-12-04",
      "views48h": 1087,
      "avgViewPct": 80.3,
-     "stayedToWatch": 0.628
+     "stayedToWatch": 0.629
     },
     {
      "id": "v-20261205-11",
      "title": "Egypt is almost all desert, yet it's packed with people",
      "day": "2026-12-06",
-     "views48h": 1026,
-     "avgViewPct": 55.7,
-     "stayedToWatch": 0.577
-    },
+     "views48h": 1021,
+     "avgViewPct": 55.6,
+     "stayedToWatch": 0.58
+    }
+   ]
+  },
+  {
+   "week": "2026-12-07",
+   "n": 1,
+   "medianViews48h": 974,
+   "avgViewPct": 61.7,
+   "stayedToWatch": 0.485,
+   "avgViewSec": 38.3,
+   "videos": [
     {
-     "id": "v-20261204-11",
-     "title": "Your map makes Greenland as big as Africa. It's a trick",
-     "day": "2026-12-05",
-     "views48h": 1018,
-     "avgViewPct": 65.2,
-     "stayedToWatch": 0.51
+     "id": "v-20261206-11",
+     "title": "Russia once owned Alaska. Why did it sell?",
+     "day": "2026-12-07",
+     "views48h": 974,
+     "avgViewPct": 61.7,
+     "stayedToWatch": 0.485
     }
    ]
   }
  ],
  "changes": [
+  {
+   "id": "geo-sources-not-wikipedia",
+   "area": "pipeline",
+   "status": "adopted",
+   "day": "2026-12-10",
+   "description": "check-plan refuses a feed topic whose sourced facts come from Wikipedia on a channel whose profile.md doesn't allow it (geography; India Maps and Kaise Chalta Hai allow it with the cited source checked).",
+   "before": {
+    "n": 23,
+    "medianViews48h": 1066,
+    "avgViewPct": 61.8,
+    "stayedToWatch": 0.565,
+    "avgViewSec": 39.2
+   },
+   "after": {
+    "n": 0,
+    "medianViews48h": null,
+    "avgViewPct": null,
+    "stayedToWatch": null,
+    "avgViewSec": null
+   },
+   "afterVideos": [],
+   "viewsRatio": null,
+   "sameWeek": 0
+  },
   {
    "id": "geo-format-hour-confound",
    "area": "pipeline",
@@ -240,28 +282,36 @@
     "avgViewSec": 39.8
    },
    "after": {
-    "n": 5,
+    "n": 7,
     "medianViews48h": 1087,
-    "avgViewPct": 66.1,
-    "stayedToWatch": 0.566,
-    "avgViewSec": 43.5
+    "avgViewPct": 63.5,
+    "stayedToWatch": 0.562,
+    "avgViewSec": 41.1
    },
    "afterVideos": [
     {
      "id": "v-20261205-12",
      "title": "Erase two borders: would Russia lose its crown?",
      "day": "2026-12-05",
-     "views48h": 1494,
-     "avgViewPct": 64.4,
-     "stayedToWatch": 0.614
+     "views48h": 1489,
+     "avgViewPct": 63.9,
+     "stayedToWatch": 0.616
     },
     {
      "id": "v-20261204-12",
      "title": "In one model, Pangaea returns and New York hits Africa",
      "day": "2026-12-04",
-     "views48h": 1185,
+     "views48h": 1182,
      "avgViewPct": 65,
-     "stayedToWatch": 0.503
+     "stayedToWatch": 0.504
+    },
+    {
+     "id": "v-20261206-12",
+     "title": "If Earth stopped spinning, would your country survive?",
+     "day": "2026-12-06",
+     "views48h": 1091,
+     "avgViewPct": 53,
+     "stayedToWatch": 0.607
     },
     {
      "id": "v-20261203-14",
@@ -269,15 +319,15 @@
      "day": "2026-12-04",
      "views48h": 1087,
      "avgViewPct": 80.3,
-     "stayedToWatch": 0.628
+     "stayedToWatch": 0.629
     },
     {
      "id": "v-20261205-11",
      "title": "Egypt is almost all desert, yet it's packed with people",
      "day": "2026-12-06",
-     "views48h": 1026,
-     "avgViewPct": 55.7,
-     "stayedToWatch": 0.577
+     "views48h": 1021,
+     "avgViewPct": 55.6,
+     "stayedToWatch": 0.58
     },
     {
      "id": "v-20261204-11",
@@ -286,6 +336,14 @@
      "views48h": 1018,
      "avgViewPct": 65.2,
      "stayedToWatch": 0.51
+    },
+    {
+     "id": "v-20261206-11",
+     "title": "Russia once owned Alaska. Why did it sell?",
+     "day": "2026-12-07",
+     "views48h": 974,
+     "avgViewPct": 61.7,
+     "stayedToWatch": 0.485
     }
    ],
    "viewsRatio": 1.03,
@@ -300,25 +358,25 @@
    "before": {
     "n": 25,
     "medianViews48h": 1051,
-    "avgViewPct": 64.1,
+    "avgViewPct": 64.2,
     "stayedToWatch": 0.573,
     "avgViewSec": 40.3
    },
    "after": {
-    "n": 11,
+    "n": 13,
     "medianViews48h": 1087,
-    "avgViewPct": 61.8,
-    "stayedToWatch": 0.565,
-    "avgViewSec": 39.6
+    "avgViewPct": 61.1,
+    "stayedToWatch": 0.562,
+    "avgViewSec": 38.9
    },
    "afterVideos": [
     {
      "id": "v-20261205-12",
      "title": "Erase two borders: would Russia lose its crown?",
      "day": "2026-12-05",
-     "views48h": 1494,
-     "avgViewPct": 64.4,
-     "stayedToWatch": 0.614
+     "views48h": 1489,
+     "avgViewPct": 63.9,
+     "stayedToWatch": 0.616
     },
     {
      "id": "v-20261202-12",
@@ -332,17 +390,17 @@
      "id": "v-20261204-12",
      "title": "In one model, Pangaea returns and New York hits Africa",
      "day": "2026-12-04",
-     "views48h": 1185,
+     "views48h": 1182,
      "avgViewPct": 65,
-     "stayedToWatch": 0.503
+     "stayedToWatch": 0.504
     },
     {
      "id": "v-20261203-13",
      "title": "What if every country, from India to Tuvalu, had the same number of people?",
      "day": "2026-12-03",
      "views48h": 1125,
-     "avgViewPct": 61.4,
-     "stayedToWatch": 0.562
+     "avgViewPct": 61.5,
+     "stayedToWatch": 0.563
     },
     {
      "id": "v-20261203-11",
@@ -353,28 +411,28 @@
      "stayedToWatch": 0.547
     },
     {
+     "id": "v-20261206-12",
+     "title": "If Earth stopped spinning, would your country survive?",
+     "day": "2026-12-06",
+     "views48h": 1091,
+     "avgViewPct": 53,
+     "stayedToWatch": 0.607
+    },
+    {
      "id": "v-20261203-14",
      "title": "What if Russia's borders followed its forest instead?",
      "day": "2026-12-04",
      "views48h": 1087,
      "avgViewPct": 80.3,
-     "stayedToWatch": 0.628
+     "stayedToWatch": 0.629
     },
     {
      "id": "v-20261205-11",
      "title": "Egypt is almost all desert, yet it's packed with people",
      "day": "2026-12-06",
-     "views48h": 1026,
-     "avgViewPct": 55.7,
-     "stayedToWatch": 0.577
-    },
-    {
-     "id": "v-20261204-11",
-     "title": "Your map makes Greenland as big as Africa. It's a trick",
-     "day": "2026-12-05",
-     "views48h": 1018,
-     "avgViewPct": 65.2,
-     "stayedToWatch": 0.51
+     "views48h": 1021,
+     "avgViewPct": 55.6,
+     "stayedToWatch": 0.58
     }
    ],
    "viewsRatio": 1.03,
@@ -394,11 +452,11 @@
     "avgViewSec": 41.1
    },
    "after": {
-    "n": 23,
+    "n": 25,
     "medianViews48h": 1066,
-    "avgViewPct": 62.2,
-    "stayedToWatch": 0.567,
-    "avgViewSec": 39.4
+    "avgViewPct": 61.8,
+    "stayedToWatch": 0.565,
+    "avgViewSec": 39.1
    },
    "afterVideos": [
     {
@@ -413,9 +471,9 @@
      "id": "v-20261205-12",
      "title": "Erase two borders: would Russia lose its crown?",
      "day": "2026-12-05",
-     "views48h": 1494,
-     "avgViewPct": 64.4,
-     "stayedToWatch": 0.614
+     "views48h": 1489,
+     "avgViewPct": 63.9,
+     "stayedToWatch": 0.616
     },
     {
      "id": "v-20261202-12",
@@ -437,9 +495,9 @@
      "id": "v-20261204-12",
      "title": "In one model, Pangaea returns and New York hits Africa",
      "day": "2026-12-04",
-     "views48h": 1185,
+     "views48h": 1182,
      "avgViewPct": 65,
-     "stayedToWatch": 0.503
+     "stayedToWatch": 0.504
     },
     {
      "id": "v-20261126-12",
@@ -462,8 +520,8 @@
      "title": "What if every country, from India to Tuvalu, had the same number of people?",
      "day": "2026-12-03",
      "views48h": 1125,
-     "avgViewPct": 61.4,
-     "stayedToWatch": 0.562
+     "avgViewPct": 61.5,
+     "stayedToWatch": 0.563
     }
    ],
    "viewsRatio": 1.03,
@@ -483,11 +541,11 @@
     "avgViewSec": 38.4
    },
    "after": {
-    "n": 27,
-    "medianViews48h": 1062,
-    "avgViewPct": 64.2,
-    "stayedToWatch": 0.569,
-    "avgViewSec": 40.6
+    "n": 28,
+    "medianViews48h": 1064.0,
+    "avgViewPct": 63.8,
+    "stayedToWatch": 0.571,
+    "avgViewSec": 40.3
    },
    "afterVideos": [
     {
@@ -502,9 +560,9 @@
      "id": "v-20261205-12",
      "title": "Erase two borders: would Russia lose its crown?",
      "day": "2026-12-05",
-     "views48h": 1494,
-     "avgViewPct": 64.4,
-     "stayedToWatch": 0.614
+     "views48h": 1489,
+     "avgViewPct": 63.9,
+     "stayedToWatch": 0.616
     },
     {
      "id": "v-20261202-12",
@@ -526,9 +584,9 @@
      "id": "v-20261204-12",
      "title": "In one model, Pangaea returns and New York hits Africa",
      "day": "2026-12-04",
-     "views48h": 1185,
+     "views48h": 1182,
      "avgViewPct": 65,
-     "stayedToWatch": 0.503
+     "stayedToWatch": 0.504
     },
     {
      "id": "v-20261126-12",
@@ -551,8 +609,8 @@
      "title": "What if every country, from India to Tuvalu, had the same number of people?",
      "day": "2026-12-03",
      "views48h": 1125,
-     "avgViewPct": 61.4,
-     "stayedToWatch": 0.562
+     "avgViewPct": 61.5,
+     "stayedToWatch": 0.563
     }
    ],
    "viewsRatio": 1.02,
@@ -574,7 +632,7 @@
    "after": {
     "n": 28,
     "medianViews48h": 1045.5,
-    "avgViewPct": 63.1,
+    "avgViewPct": 63.2,
     "stayedToWatch": 0.57,
     "avgViewSec": 39.7
    },
@@ -616,8 +674,8 @@
      "title": "Greenland belongs to Denmark. Why?",
      "day": "2026-11-19",
      "views48h": 1198,
-     "avgViewPct": 74.1,
-     "stayedToWatch": 0.608
+     "avgViewPct": 74,
+     "stayedToWatch": 0.607
     },
     {
      "id": "v-20261127-12",
@@ -663,7 +721,7 @@
    "after": {
     "n": 28,
     "medianViews48h": 1045.5,
-    "avgViewPct": 63.1,
+    "avgViewPct": 63.2,
     "stayedToWatch": 0.57,
     "avgViewSec": 39.7
    },
@@ -705,8 +763,8 @@
      "title": "Greenland belongs to Denmark. Why?",
      "day": "2026-11-19",
      "views48h": 1198,
-     "avgViewPct": 74.1,
-     "stayedToWatch": 0.608
+     "avgViewPct": 74,
+     "stayedToWatch": 0.607
     },
     {
      "id": "v-20261127-12",

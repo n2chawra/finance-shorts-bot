@@ -1,0 +1,64 @@
+{
+  "agent": "improver",
+  "day": "2026-12-10",
+  "startedAt": "2026-12-10T15:45:43Z",
+  "finishedAt": "2026-12-10T15:56:47Z",
+  "summary": "Fixed the owner's Kaise Chalta Hai note at its source (a Hindi hook must say what it explains), built India Maps' six study-rule pieces in the flat kit, adopted geography's no-Wikipedia-sources fix, and extended Disaster Desk's wide-to-medium test.",
+  "decision": "acted",
+  "why": "The owner's note comes first; study rules with kit.lack are built every run; geo-sources-not-wikipedia is a high-confidence adopt; dd-wide-to-medium got the evaluator's EXTEND at day 7. Every other experiment is still short of 8 Shorts a side, and Kaise Chalta Hai is in its topic sweep until 27 Dec.",
+  "findings": [
+    {
+      "title": "How Tech: tech-title-how-it-works waits",
+      "detail": "6 of 8 Shorts a side with two days of data, day 11 of 14 (on 9, off 6). Latest week: median 1,330 views at 48 h, stayed to watch 62.8%."
+    },
+    {
+      "title": "Disaster Desk: dd-wide-to-medium extended",
+      "detail": "No clear difference in stayed to watch at day 7 (on 3, off 2): extended once to 14 days. dd-long-title-3d: 0 of 4 long videos a side. Latest week: 995 views, stayed 49.5%."
+    },
+    {
+      "title": "Geography: geo-figures-as-quantity-2 day 1 of 7",
+      "detail": "0 of 8 a side yet. Latest week: 974 views at 48 h, stayed 48.5%. Categories: all 14 formats pending (0 of 6 Shorts at 7+ days); no early stops."
+    },
+    {
+      "title": "India Maps: im-claim-hook-2 day 1 of 7",
+      "detail": "0 of 8 a side. Latest week: 987 views, stayed 54.5%."
+    },
+    {
+      "title": "Kaise Chalta Hai: topic sweep until 2026-12-27",
+      "detail": "No challenger starts during the sweep. Week of 30 Nov: median 296 views, stayed 52.3%."
+    },
+    {
+      "title": "Craze & Crash paused",
+      "detail": "No challenger running; doc-beat2-cut-rate starts the night it is active."
+    },
+    {
+      "title": "Python and Remotion tests pass on main",
+      "detail": "893 Python tests and 4,203 Remotion tests pass with tonight's changes; typecheck clean."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Kaise Chalta Hai: the spoken hook names its subject",
+      "detail": "Owner note on v-20261210-71. A Devanagari hook sets hook_names (the words that name the thing) and must say them; generator/story.py hook_names_problems, short_story README, checklist, hook judge. Commit b75bc2b.",
+      "branch": "agent/improver/2026-12-10"
+    },
+    {
+      "title": "India Maps: six study-rule pieces built",
+      "detail": "remotion/src/flat/studied.tsx: DateFlyIn (kinetic-date-fly-in), IconPop (word-triggered-icon-pop), Magnifier (magnifying-glass-callout), ShareBadge (percentage-stat-badge), ActionObject (symbolic-metaphor-icon), RegionFill (territory-fill-anim); stateShape export in india.tsx; stills checked on StudyPiecesSheet2. built.json still can't be written (guard). Geography's real-world-context-shift skipped: a breadboard-to-bedroom pan doesn't fit flat political maps. Commit aba4d9d.",
+      "branch": "agent/improver/2026-12-10"
+    },
+    {
+      "title": "Geography: Wikipedia-sourced feed facts refused at check-plan",
+      "detail": "Adopted geo-sources-not-wikipedia: on a channel whose profile.md doesn't name Wikipedia, check-plan refuses a feed topic with a Wikipedia fact (30 of 82 open geography topics); India Maps and Kaise Chalta Hai allow it with the cited source checked. Commit f2d4839.",
+      "branch": "agent/improver/2026-12-10",
+      "experiment": "geo-sources-not-wikipedia"
+    },
+    {
+      "title": "Disaster Desk: dd-wide-to-medium extended to 14 days",
+      "detail": "extended: true, maxDays 14.",
+      "branch": "agent/improver/2026-12-10",
+      "experiment": "dd-wide-to-medium"
+    }
+  ],
+  "nextCheck": "2026-12-12"
+}
