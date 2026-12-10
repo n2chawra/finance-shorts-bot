@@ -1,0 +1,524 @@
+{
+  "id": "v-20261210-12",
+  "createdAt": "2026-12-10T01:19:23.372353+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "The highest mountain on every continent, and Australia's is a walk",
+    "category": "continents",
+    "reach": "global",
+    "feed_id": "2026-12-10-highest-peak-every-continent",
+    "map_answer": "each continent's highest peak pinned on its spot on the map, continent by continent, then all seven stood up side by side as one skyline: Kosciuszko's low hump next to Everest",
+    "facets": {
+      "places": [
+        "Mount Everest",
+        "Denali",
+        "Aconcagua",
+        "Kilimanjaro",
+        "Mount Kosciuszko"
+      ],
+      "region": "world",
+      "scale": "world",
+      "fame": "famous",
+      "change": "overlay",
+      "stakes": "world",
+      "era": "now",
+      "anglo": true
+    }
+  },
+  "title": "Every continent's highest peak, side by side",
+  "description": "Which continent's highest peak is the smallest? One of them you could walk up.\nEvery continent's top summit on the map, from Mount Kosciuszko to Mount Everest, side by side.\nSources: Nepal and China joint announcement, US Geological Survey, WorldAtlas.\nMaps simplified. Borders as recognised by the country each video is about.",
+  "hashtags": [
+    "#Shorts",
+    "#Everest",
+    "#Mountains",
+    "#Geography",
+    "#Maps"
+  ],
+  "hookStyle": "challenge",
+  "cta": "Everest or Kosciuszko: which summit would you actually climb? Comment",
+  "seed": 70744,
+  "style": {
+    "palette": "ocean",
+    "genre": "atlas",
+    "key": "A",
+    "bpm": 84,
+    "look": {
+      "stage": "flat",
+      "header": "chalk",
+      "holder": "phone",
+      "entrance": "drop"
+    },
+    "voice": "bf_alice",
+    "arms": {
+      "length": "25-40",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "bf_alice",
+    "base_speed": 1.3,
+    "cast": {
+      "narrator": "bf_alice",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "Everest, and every continent's top. One's a walk.",
+        "start": 0.4,
+        "seconds": 3.4,
+        "window": 4.1,
+        "fill": 0.829
+      },
+      {
+        "scene": "vinson",
+        "text": "Antarctica's Vinson: 4,892 m, out of the ice.",
+        "start": 4.4,
+        "seconds": 3.81,
+        "window": 4.47,
+        "fill": 0.852
+      },
+      {
+        "scene": "elbrus",
+        "text": "Europe's, counting the Caucasus: Elbrus, 5,642 m.",
+        "start": 8.87,
+        "seconds": 4.02,
+        "window": 4.63,
+        "fill": 0.868
+      },
+      {
+        "scene": "kili",
+        "text": "Africa's Kilimanjaro, 5,895 m, stands alone.",
+        "start": 13.5,
+        "seconds": 4.09,
+        "window": 4.67,
+        "fill": 0.876
+      },
+      {
+        "scene": "denali",
+        "text": "North America's: Denali, in Alaska. Who beats it?",
+        "start": 18.17,
+        "seconds": 2.79,
+        "window": 3.37,
+        "fill": 0.828
+      },
+      {
+        "scene": "aconcagua",
+        "text": "South America's Aconcagua, 6,961 m: tallest outside Asia.",
+        "start": 21.53,
+        "seconds": 4.42,
+        "window": 5.03,
+        "fill": 0.879
+      },
+      {
+        "scene": "everest",
+        "text": "Everest, on Nepal and China's border: 8,848.86 m, highest on Earth.",
+        "start": 26.57,
+        "seconds": 5.97,
+        "window": 6.6,
+        "fill": 0.905
+      },
+      {
+        "scene": "kosci",
+        "text": "And the walk? Mainland Australia's Kosciuszko: a path to the top.",
+        "start": 33.17,
+        "seconds": 3.5,
+        "window": 4.1,
+        "fill": 0.854
+      },
+      {
+        "scene": "loop",
+        "text": "Everest or Kosciuszko: which would you climb?",
+        "start": 37.27,
+        "seconds": 2.27,
+        "window": 2.83,
+        "fill": 0.802
+      }
+    ]
+  },
+  "durationSec": 40,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -17.5,
+    "lufs": -15.6,
+    "music_under_voice_db": 26.2,
+    "sfx_under_voice_db": 22.9
+  },
+  "experiments": {
+    "geo-figures-as-quantity-2": "on"
+  },
+  "heard": {
+    "hookVoice": "bf_alice",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'kosci' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-check of the 46 s trim: figures runs, no warnings; no claim added. Caveats kept (Elbrus 'counting the Caucasus', 'Mainland Australia's Kosciuszko'), Denali unnumbered, Vinson 'rising from ice' no longer implies 4,892 m above the ice, 'One's a walk' true (walking path to the summit). Heights unchanged and confirmed earlier (Al Jazeera/Nepal-China 2020, USGS 2015, WorldAtlas); spoken forms read correctly."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 2: the hook and loop skylines now name EVEREST (full height from frame 0) and KOSCIUSZKO (with the ? in the hook), so frame 0 names the subject and the closing comparison reads with the sound off. The other beats are unchanged: each sits on its own map, the peak rises, its height sign lands, and the loop returns to the skyline.",
+        "[minor] 37.3-38.5 Loop: the KOSCIUSZKO tag's first letter is clipped at the left edge until the camera pulls back; still readable.",
+        "[minor] 0:30 Everest sign '8848.86 m' without the comma, unlike the other signs and the caption.",
+        "[minor] 0:26-33 the line says 'on Nepal and China's border' but only China is flagged.",
+        "[minor] 0:05/0:10 height signs mid count-up just before their word; 0:25 Aconcagua has duplicate stacked peaks; 0:35 Australia flag partly off the top-left; Russia is plain red at 0:10; Vinson's ice is a pale ellipse.",
+        "[minor] Skyline.tsx types the Kosciuszko (0.25) and Denali (0.7) height shares instead of computing them from facts.",
+        "fingerprint: 7a321b97dd85ecb7.2f81b37a9e4b3ab6"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-10T00:09:27.020825+00:00",
+      "finishedAt": "2026-12-10T00:09:27.020825+00:00",
+      "notes": [
+        "style.genre must be one of explorer, atlas",
+        "the description's first two lines must name the subject 'Mount Everest' (\"Elon Musk's record pay deal...\"): YouTube reads it to know who the video is about, even when the title keeps the name back"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-10T00:09:31.087355+00:00",
+      "finishedAt": "2026-12-10T00:09:31.087355+00:00",
+      "notes": [
+        "music genre 'atlas' was used by the previous video"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-10T00:09:35.212992+00:00",
+      "finishedAt": "2026-12-10T00:09:35.212992+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-10T00:11:00.825930+00:00",
+      "finishedAt": "2026-12-10T00:11:00.825930+00:00",
+      "notes": [
+        "beat 'vinson'.events.antarcticas: no word 'Antarcticas' in this beat's spoken line",
+        "the hook's first sentence names no famous person or company and no figure (got \"Every continent's highest peak, side by side.\"): the subject, or the price the viewer pays, is said first, as in \"Costco sells you a hot dog for {price}. So how does it make any money?\"",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'kosci' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-10T00:11:08.968515+00:00",
+      "finishedAt": "2026-12-10T00:11:08.968515+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'kosci' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-10T00:11:18.972033+00:00",
+      "finishedAt": "2026-12-10T00:11:18.972033+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: the payoff 'kosci' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-10T00:11:57.856919+00:00",
+      "finishedAt": "2026-12-10T00:11:57.856919+00:00",
+      "notes": [
+        "Topic verify item not met: 'Say on screen which list is used (Bass list: Kosciuszko for Australia, not Puncak Jaya)'. Hook says 'Every continent's highest peak' and beat kosci presents Kosciuszko as the continent's, with no caveat; on the Australian continent (Australia-New Guinea) / Oceania the highest is Puncak Jaya 4,884 m (WorldAtlas page gives both lists). Elbrus gets its 'Count the Caucasus as Europe' caveat; Kosciuszko needs the same, e.g. 'Count only mainland Australia (the Bass list), and it's Kosciuszko' in voice and a 'Bass list' / 'mainland Australia' label on screen.",
+        "Hook 'One barely counts as a mountain' and kosci 'the one that barely counts?' are false: Kosciuszko is 2,228 m (WorldAtlas), clearly a mountain. Reword to what is true and sourced, e.g. 'One you can walk up' / 'the smallest by far', and if its height or the Everest-vs-Kosciuszko ratio is shown, add Kosciuszko 2,228 m as a fact (topic verify item 1).",
+        "Beat vinson 'Mount Vinson rises 4,892 m, straight out of a sheet of ice' reads as 4,892 m above the ice; 4,892 m is height above sea level and the surrounding ice sheet is itself ~2,000 m+ high. Say 'stands 4,892 m high, its summit above a sheet of ice' or similar."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-10T00:12:07.258893+00:00",
+      "finishedAt": "2026-12-10T00:12:07.258893+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "the picture shows figures the voice never says (loop {fact2}): say each one where it appears, with what it means (\"he gets {x} now, and {y} waits ten years\"), or take it off the picture; viewers can't follow numbers nobody explains",
+        "note: the payoff 'kosci' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-10T00:12:26.191776+00:00",
+      "finishedAt": "2026-12-10T00:12:26.191776+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: the payoff 'kosci' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-10T00:12:45.628891+00:00",
+      "finishedAt": "2026-12-10T00:12:45.628891+00:00",
+      "notes": [
+        "Re-review: hook, vinson and kosci fixes accepted (MAINLAND AUSTRALIA caveat in voice and on screen, no false 'barely a mountain', Vinson 'stands ... high'). One problem left, from the new denali line: Denali is said and shown as {fact2} '20,310 ft' while every other peak is in metres, and the loop skyline labels it 'de': {fact2} in feet beside Aconcagua 6,961 m, so it reads as the taller peak. The topic's verify list says 'Denali is published in feet (20,310 ft); a metres figure is computed from it'. Add a maths step converting fact2 to metres (about 6,190 m, naming facts.fact2) and use that in the denali beat and the loop fig."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-10T00:14:45.940178+00:00",
+      "finishedAt": "2026-12-10T00:14:45.940178+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: the payoff 'kosci' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-10T00:14:55.022179+00:00",
+      "finishedAt": "2026-12-10T00:14:55.022179+00:00",
+      "notes": [
+        "Facts confirmed on source pages: Everest 8,848.86 m (Al Jazeera, Nepal-China 8 Dec 2020), Denali 20,310 ft (USGS 2 Sep 2015; now not shown, drawn unlabelled at ~0.70 of Everest, correct), Aconcagua 6,961, Kilimanjaro 5,895, Elbrus 5,642, Vinson 4,892 m (WorldAtlas). Mainland Australia caveat for Kosciuszko in voice and on screen, Caucasus caveat for Elbrus, no unit mixing, disclaimer present. Note: fact2 is now unused in the script."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-10T00:17:09.002411+00:00",
+      "finishedAt": "2026-12-10T00:17:09.002411+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "warning: beat 'everest' runs 6.3 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "note: the payoff 'kosci' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-10T00:26:26.334138+00:00",
+      "finishedAt": "2026-12-10T00:26:26.334138+00:00",
+      "notes": [
+        "Re-check of trimmed wording: no new claims; Elbrus keeps the Caucasus caveat, Kosciuszko keeps 'Mainland Australia', Aconcagua 'tallest outside Asia' and Everest 'highest on Earth' true, Denali unnumbered; heights unchanged (facts confirmed earlier: Al Jazeera/Nepal-China 2020, USGS 2015, WorldAtlas); countText rolls up from the code figure and ends on it exactly. Note: 'figures' now errors on sec-only moments in elbrus/kili/everest (structural, not factual), so spoken forms were judged from the previous run."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-10T00:26:16.296201+00:00",
+      "finishedAt": "2026-12-10T00:29:37.876812+00:00",
+      "notes": [
+        "fingerprint: 3da70626e080ca48.9199d73a3709c94f",
+        "text 'TALLEST OUTSIDE ASIA' at 28.7 s runs outside the frame",
+        "2.2 s with nothing new on screen in beat 'aconcagua' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "3 of 11 stills are mostly empty background (at 0 s, 45 s, 46 s): fill the frame (a set, the cast big, money as a thing)",
+        "length 46 s is outside 25–40 s: cut about 18 spoken words",
+        "the Short runs 45.8 s but its assigned length (arms.length) is 25-40 s: cut or add a beat",
+        "the hook runs 4.6 s; keep it to 4 s or less",
+        "note: four shots in a row open medium (from 'aconcagua'): vary the shot size",
+        "note: the payoff 'kosci' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "warning: beat 'everest' runs 7.0 s with 3.4 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-10T00:30:43.469293+00:00",
+      "finishedAt": "2026-12-10T00:30:43.469293+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: the payoff 'kosci' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-10T00:37:40.371761+00:00",
+      "finishedAt": "2026-12-10T00:37:40.371761+00:00",
+      "notes": [
+        "Re-check of the 46 s trim: figures runs, no warnings; no claim added. Caveats kept (Elbrus 'counting the Caucasus', 'Mainland Australia's Kosciuszko'), Denali unnumbered, Vinson 'rising from ice' no longer implies 4,892 m above the ice, 'One's a walk' true (walking path to the summit). Heights unchanged and confirmed earlier (Al Jazeera/Nepal-China 2020, USGS 2015, WorldAtlas); spoken forms read correctly."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-10T00:54:43.652292+00:00",
+      "finishedAt": "2026-12-10T00:54:43.652292+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-10T00:54:44.559775+00:00",
+      "finishedAt": "2026-12-10T00:54:44.559775+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: the payoff 'kosci' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-10T00:54:45.340364+00:00",
+      "finishedAt": "2026-12-10T00:56:54.558473+00:00",
+      "notes": [
+        "fingerprint: d92b2fba01c7eb76.8d2f8c9d488c3d74",
+        "text 'TALLEST OUTSIDE ASIA' at 26.4 s runs outside the frame",
+        "1.9 s with nothing new on screen in beat 'vinson' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "2 of 10 stills are mostly empty background (at 0 s, 42 s): fill the frame (a set, the cast big, money as a thing)",
+        "length 42 s is outside 25–40 s: cut about 6 spoken words",
+        "the Short runs 42.4 s but its assigned length (arms.length) is 25-40 s: cut or add a beat",
+        "note: the payoff 'kosci' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-10T00:57:24.326270+00:00",
+      "finishedAt": "2026-12-10T00:57:24.326270+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'kosci' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-10T00:58:24.688989+00:00",
+      "finishedAt": "2026-12-10T01:00:42.336035+00:00",
+      "notes": [
+        "fingerprint: 65a7ad9c5b918656.1a21f575e6cedbb8",
+        "40 s, ocean/atlas (preview only)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'kosci' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-10T01:01:44.828881+00:00",
+      "finishedAt": "2026-12-10T01:01:44.828881+00:00",
+      "notes": [
+        "[script] 0:00-4.4 hook (Skyline) and 37.3-40.4 loop (Loop): the seven peaks carry no names and no heights, so frame 0 names nothing (lessons 1/4, check 6: a row of unlabelled objects) and the payoff 'Kosciuszko next to Everest' can't be read on mute - you can't tell which peak is which. Fix in remotion/src/videos/v-20261210-12/Skyline.tsx + Loop.tsx: a name tag (and the params.fig height where there is one) on each peak, at least EVEREST on the tall end and KOSCIUSZKO with its ? on the green hump big from frame 0.",
+        "[minor] 0:30 Everest sign reads '8848.86 m' without grouping while the others show '5,895 m' and the caption '8,848.86 m'.",
+        "[minor] 0:26-33 the line says 'on Nepal and China's border' but only China is flagged; Nepal is plain land.",
+        "[minor] 0:05 and 0:10 height signs mid count-up (3,191 / 2,501) before their word; full value does land on the word.",
+        "[minor] 0:25 Aconcagua: duplicate small peaks stacked above and below the main one look like overlap; 0:35 Australia flag partly off the top-left; Russia filled red not in its flag at 0:10; Vinson's ice is a pale ellipse over sea.",
+        "[minor] Skyline.tsx types Kosciuszko (0.25) and Denali (0.7) height shares instead of computing them from facts (not shown as numbers, but should come from params.fig)."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-10T01:04:13.333554+00:00",
+      "finishedAt": "2026-12-10T01:06:21.151893+00:00",
+      "notes": [
+        "fingerprint: 909b6e302edd7e6d.bfc31e3bb1f65ef2",
+        "40 s, ocean/atlas (preview only)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'kosci' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-10T01:07:28.801059+00:00",
+      "finishedAt": "2026-12-10T01:09:39.913311+00:00",
+      "notes": [
+        "fingerprint: 7a321b97dd85ecb7.2f81b37a9e4b3ab6",
+        "40 s, ocean/atlas (preview only)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'kosci' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-10T01:09:53.961586+00:00",
+      "finishedAt": "2026-12-10T01:09:53.961586+00:00",
+      "notes": [
+        "Round 2: the hook and loop skylines now name EVEREST (full height from frame 0) and KOSCIUSZKO (with the ? in the hook), so frame 0 names the subject and the closing comparison reads with the sound off. The other beats are unchanged: each sits on its own map, the peak rises, its height sign lands, and the loop returns to the skyline.",
+        "[minor] 37.3-38.5 Loop: the KOSCIUSZKO tag's first letter is clipped at the left edge until the camera pulls back; still readable.",
+        "[minor] 0:30 Everest sign '8848.86 m' without the comma, unlike the other signs and the caption.",
+        "[minor] 0:26-33 the line says 'on Nepal and China's border' but only China is flagged.",
+        "[minor] 0:05/0:10 height signs mid count-up just before their word; 0:25 Aconcagua has duplicate stacked peaks; 0:35 Australia flag partly off the top-left; Russia is plain red at 0:10; Vinson's ice is a pale ellipse.",
+        "[minor] Skyline.tsx types the Kosciuszko (0.25) and Denali (0.7) height shares instead of computing them from facts.",
+        "fingerprint: 7a321b97dd85ecb7.2f81b37a9e4b3ab6"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-10T01:10:02.767688+00:00",
+      "finishedAt": "2026-12-10T01:10:02.767688+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'kosci' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-10T01:10:03.588061+00:00",
+      "finishedAt": "2026-12-10T01:19:08.402629+00:00",
+      "notes": [
+        "40 s, ocean/atlas, peak -1.0 dB, mean -17.5 dB",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'kosci' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-10T01:19:23.372625+00:00",
+      "finishedAt": "2026-12-10T01:19:23.372625+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261210-12",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261210-12"
+  }
+}

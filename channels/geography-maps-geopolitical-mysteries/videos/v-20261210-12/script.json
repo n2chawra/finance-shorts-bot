@@ -1,0 +1,818 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 70744,
+ "story": "every_continent",
+ "shape": "continent-tour",
+ "currency": "USD",
+ "style": {
+  "palette": "ocean",
+  "genre": "atlas",
+  "key": "A",
+  "bpm": 84,
+  "look": {
+   "stage": "flat",
+   "header": "chalk",
+   "holder": "phone",
+   "entrance": "drop"
+  }
+ },
+ "arms": {
+  "length": "25-40",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "challenge",
+ "cta": "Everest or Kosciuszko: which summit would you actually climb? Comment",
+ "feed_id": "2026-12-10-highest-peak-every-continent",
+ "facts": [
+  {
+   "label": "Mount Everest's height, metres",
+   "value": 8848.86,
+   "unit": "m",
+   "as_of": "2020-12-08",
+   "source": "Nepal and China joint announcement",
+   "url": "https://www.aljazeera.com/news/2020/12/8/mt-everest-nepal-china-announce-revised-height-at-8848-metres",
+   "fixed": true
+  },
+  {
+   "label": "Denali's height, feet",
+   "value": 20310,
+   "unit": "ft",
+   "as_of": "2015-09-02",
+   "source": "US Geological Survey",
+   "url": "https://www.usgs.gov/news/national-news-release/new-elevation-nations-highest-peak",
+   "fixed": true
+  },
+  {
+   "label": "Aconcagua's height, metres",
+   "value": 6961,
+   "unit": "m",
+   "as_of": "2021-02-15",
+   "source": "WorldAtlas",
+   "url": "https://www.worldatlas.com/articles/the-seven-summits.html",
+   "fixed": true
+  },
+  {
+   "label": "Kilimanjaro's height, metres",
+   "value": 5895,
+   "unit": "m",
+   "as_of": "2021-02-15",
+   "source": "WorldAtlas",
+   "url": "https://www.worldatlas.com/articles/the-seven-summits.html",
+   "fixed": true
+  },
+  {
+   "label": "Mount Elbrus's height, metres",
+   "value": 5642,
+   "unit": "m",
+   "as_of": "2021-02-15",
+   "source": "WorldAtlas",
+   "url": "https://www.worldatlas.com/articles/the-seven-summits.html",
+   "fixed": true
+  },
+  {
+   "label": "Mount Vinson's height, metres",
+   "value": 4892,
+   "unit": "m",
+   "as_of": "2021-02-15",
+   "source": "WorldAtlas",
+   "url": "https://www.worldatlas.com/articles/the-seven-summits.html",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "studied_skip": "no studied rule fits: no country is the subject of a line (peaks are), no count is listed and every cut is a cut between continents told as separate beats",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.6,
+  "words": "Highest peak *everywhere*",
+  "figure": "{fact1}",
+  "tag": "Everest",
+  "angle": "claim",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "Wkrstvu-J00",
+    "views": 1400000,
+    "what": "the plan's demand Short: the seven summits as peaks side by side with their heights"
+   }
+  ],
+  "pattern": "the summits side by side as one skyline; ours puts the seven on a world map with a question mark over the smallest"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Everest, and every continent's top. One's a walk.",
+   "events": {
+    "everest": {
+     "word": "Everest"
+    },
+    "every": {
+     "word": "every"
+    },
+    "continents": {
+     "word": "continent's"
+    },
+    "top": {
+     "word": "top"
+    },
+    "ones": {
+     "word": "One's"
+    },
+    "walk": {
+     "word": "walk"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Skyline",
+    "place": "on the world map: seven peaks standing side by side on one ground strip across the map, one tiny hump at the end",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "ones",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "everest",
+      "what": "Everest, already standing at the tall end with its name tag, glints"
+     },
+     {
+      "at": "every",
+      "what": "the other six peaks rise one after another along the strip"
+     },
+     {
+      "at": "top",
+      "what": "the row settles, smallest to tallest"
+     },
+     {
+      "at": "ones",
+      "what": "the camera pushes in on the tiny hump at the short end"
+     },
+     {
+      "at": "walk",
+      "what": "a big question mark drops over the hump and the hump wobbles"
+     }
+    ],
+    "things": [
+     "seven peaks in a row",
+     "a ground strip",
+     "the world map behind",
+     "tiny hump",
+     "question mark",
+     "EVEREST name tag",
+     "KOSCIUSZKO name tag"
+    ],
+    "moment": "none: a mountain is shown where it stands; the land doesn't change",
+    "fig": {
+     "ev": "{fact1}",
+     "ac": "{fact3}",
+     "ki": "{fact4}",
+     "el": "{fact5}",
+     "vi": "{fact6}"
+    }
+   }
+  },
+  {
+   "id": "vinson",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "Antarctica's Vinson: {fact6}, out of the ice.",
+   "events": {
+    "antarcticas": {
+     "word": "Antarctica's"
+    },
+    "vinson": {
+     "word": "Vinson"
+    },
+    "snowk": {
+     "sec": 1.8
+    },
+    "crack": {
+     "sec": 2.9
+    },
+    "out": {
+     "word": "out"
+    },
+    "ice": {
+     "word": "ice"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Vinson",
+    "place": "on the map of Antarctica: Mount Vinson rising out of the white ice sheet, a sign with its height beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "crack",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "antarcticas",
+      "what": "Antarctica's ice sheet spreads white on the map"
+     },
+     {
+      "at": "vinson",
+      "what": "Mount Vinson grows to full height out of the ice as its sign's number rolls up"
+     },
+     {
+      "at": "snowk",
+      "what": "a climber steps onto the slope"
+     },
+     {
+      "at": "crack",
+      "what": "the camera pushes in as the ice swells round the mountain's foot"
+     },
+     {
+      "at": "out",
+      "what": "the climber climbs higher up the ridge"
+     },
+     {
+      "at": "ice",
+      "what": "snow streams off the summit in the wind"
+     }
+    ],
+    "things": [
+     "Antarctica",
+     "Mount Vinson",
+     "height sign",
+     "a climber",
+     "the ice sheet"
+    ],
+    "fig": {
+     "height": "{fact6}"
+    },
+    "moment": "none: a mountain is shown where it stands; the land doesn't change"
+   }
+  },
+  {
+   "id": "elbrus",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Europe's, counting the Caucasus: Elbrus, {fact5}.",
+   "events": {
+    "europes": {
+     "word": "Europe's"
+    },
+    "counting": {
+     "word": "counting"
+    },
+    "caucasus": {
+     "word": "Caucasus"
+    },
+    "elbrus": {
+     "word": "Elbrus"
+    },
+    "climb": {
+     "sec": 3.0
+    },
+    "snow": {
+     "sec": 4.2
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Elbrus",
+    "place": "on the map of the Caucasus between the Black Sea and the Caspian: Russia in its flag, Mount Elbrus with its twin summits",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "caucasus",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "europes",
+      "what": "Russia traces round in its flag"
+     },
+     {
+      "at": "counting",
+      "what": "a dashed line draws along the Caucasus ridge and small peaks rise on it"
+     },
+     {
+      "at": "caucasus",
+      "what": "a EUROPE tag drops on the north side of the line"
+     },
+     {
+      "at": "elbrus",
+      "what": "twin-summited Elbrus grows to full height as its sign's number rolls up"
+     },
+     {
+      "at": "climb",
+      "what": "a climber appears on Elbrus's slope and starts up"
+     },
+     {
+      "at": "snow",
+      "what": "snow starts streaming off the twin summits in the wind"
+     }
+    ],
+    "things": [
+     "the Caucasus ridge",
+     "dashed continent line",
+     "Europe tag",
+     "Russia in its flag",
+     "Mount Elbrus",
+     "height sign",
+     "a climber"
+    ],
+    "fig": {
+     "height": "{fact5}"
+    },
+    "moment": "none: a mountain is shown where it stands; the land doesn't change"
+   }
+  },
+  {
+   "id": "kili",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Africa's Kilimanjaro, {fact4}, stands alone.",
+   "events": {
+    "africas": {
+     "word": "Africa's"
+    },
+    "kilimanjaro": {
+     "word": "Kilimanjaro"
+    },
+    "cloud": {
+     "sec": 2.2
+    },
+    "stands": {
+     "word": "stands"
+    },
+    "alone": {
+     "word": "alone"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Kili",
+    "place": "on the map of East Africa: Tanzania in its flag, Kilimanjaro standing alone with savanna grass and acacia trees around it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "alone",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "africas",
+      "what": "Tanzania traces round in its flag"
+     },
+     {
+      "at": "kilimanjaro",
+      "what": "Kilimanjaro grows to full height as its sign's number rolls up"
+     },
+     {
+      "at": "cloud",
+      "what": "a ring of cloud rolls in round its middle slopes"
+     },
+     {
+      "at": "stands",
+      "what": "a climber starts up the slope"
+     },
+     {
+      "at": "alone",
+      "what": "the camera pushes in on the lone peak as savanna grass and acacia trees sprout round it"
+     }
+    ],
+    "things": [
+     "Tanzania in its flag",
+     "Kilimanjaro",
+     "height sign",
+     "a climber",
+     "savanna grass",
+     "acacia trees",
+     "a ring of cloud"
+    ],
+    "fig": {
+     "height": "{fact4}"
+    },
+    "moment": "none: a mountain is shown where it stands; the land doesn't change"
+   }
+  },
+  {
+   "id": "denali",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "North America's: Denali, in Alaska. Who beats it?",
+   "events": {
+    "north": {
+     "word": "North"
+    },
+    "americas": {
+     "word": "America's"
+    },
+    "denali": {
+     "word": "Denali"
+    },
+    "alaska": {
+     "word": "Alaska"
+    },
+    "who": {
+     "word": "Who"
+    },
+    "beats": {
+     "word": "beats"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Denali",
+    "place": "on the map of Alaska: the US's Alaska in its flag, Denali rising above the Alaska Range",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "denali",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "north",
+      "what": "North America lights up on the map"
+     },
+     {
+      "at": "americas",
+      "what": "the camera swings over to Alaska"
+     },
+     {
+      "at": "denali",
+      "what": "Denali rises with the Alaska Range around it"
+     },
+     {
+      "at": "alaska",
+      "what": "Alaska traces round in the US flag and a climber starts up"
+     },
+     {
+      "at": "who",
+      "what": "a gold ring circles the summit"
+     },
+     {
+      "at": "beats",
+      "what": "a question mark pops over Denali's summit"
+     }
+    ],
+    "things": [
+     "North America",
+     "Alaska in the US flag",
+     "Denali",
+     "the Alaska Range",
+     "a climber",
+     "question mark"
+    ],
+    "moment": "none: a mountain is shown where it stands; the land doesn't change"
+   }
+  },
+  {
+   "id": "aconcagua",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "South America's Aconcagua, {fact3}: tallest outside Asia.",
+   "events": {
+    "south": {
+     "word": "South"
+    },
+    "aconcagua": {
+     "word": "Aconcagua"
+    },
+    "ridge": {
+     "sec": 2.2
+    },
+    "tallest": {
+     "word": "tallest"
+    },
+    "asia": {
+     "word": "Asia"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Aconcagua",
+    "place": "on the map of the Andes: Argentina in its flag, Aconcagua towering over the Andes ridge, Chile's coast beyond",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "tallest",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "south",
+      "what": "Argentina traces round in its flag"
+     },
+     {
+      "at": "aconcagua",
+      "what": "Aconcagua grows to full height over the Andes as its sign's number rolls up"
+     },
+     {
+      "at": "ridge",
+      "what": "the other Andes peaks rise lower around it"
+     },
+     {
+      "at": "tallest",
+      "what": "the camera pushes in and a TALLEST OUTSIDE ASIA stamp slams on"
+     },
+     {
+      "at": "asia",
+      "what": "an arrow swings across the map toward Asia"
+     }
+    ],
+    "things": [
+     "Argentina in its flag",
+     "Aconcagua",
+     "the Andes",
+     "height sign",
+     "stamp",
+     "arrow toward Asia"
+    ],
+    "fig": {
+     "height": "{fact3}"
+    },
+    "moment": "none: a mountain is shown where it stands; the land doesn't change"
+   }
+  },
+  {
+   "id": "everest",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "Everest, on Nepal and China's border: {fact1}, highest on Earth.",
+   "events": {
+    "everest": {
+     "word": "Everest"
+    },
+    "nepal": {
+     "word": "Nepal"
+    },
+    "china": {
+     "word": "China's"
+    },
+    "border": {
+     "word": "border"
+    },
+    "plume": {
+     "sec": 3.4
+    },
+    "climbk": {
+     "sec": 4.4
+    },
+    "highest": {
+     "word": "highest"
+    },
+    "earth": {
+     "word": "Earth"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Everest",
+    "place": "on the map of the Himalaya: Nepal and China in their flags, Mount Everest on the border between them, a summit flag",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "highest",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "everest",
+      "what": "Mount Everest starts rising on the border"
+     },
+     {
+      "at": "nepal",
+      "what": "Nepal traces round in its flag"
+     },
+     {
+      "at": "china",
+      "what": "China traces round in its flag"
+     },
+     {
+      "at": "border",
+      "what": "Everest grows to full height as its sign's number rolls up"
+     },
+     {
+      "at": "plume",
+      "what": "a long plume of snow starts streaming off the summit"
+     },
+     {
+      "at": "climbk",
+      "what": "a climber appears at the foot of the slope and starts up"
+     },
+     {
+      "at": "highest",
+      "what": "the camera pushes in as the climber nears the top"
+     },
+     {
+      "at": "earth",
+      "what": "the climber plants a flag and a gold ring circles the summit"
+     }
+    ],
+    "things": [
+     "Nepal in its flag",
+     "China in its flag",
+     "Mount Everest",
+     "height sign",
+     "climber with a flag",
+     "gold ring"
+    ],
+    "fig": {
+     "height": "{fact1}"
+    },
+    "moment": "none: a mountain is shown where it stands; the land doesn't change"
+   }
+  },
+  {
+   "id": "kosci",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "And the walk? Mainland Australia's Kosciuszko: a path to the top.",
+   "events": {
+    "walk": {
+     "word": "walk"
+    },
+    "mainland": {
+     "word": "Mainland"
+    },
+    "australias": {
+     "word": "Australia's"
+    },
+    "kosciuszko": {
+     "word": "Kosciuszko"
+    },
+    "path": {
+     "word": "path"
+    },
+    "top": {
+     "word": "top"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Kosci",
+    "place": "on the map of south-east Australia: Australia in its flag, Mount Kosciuszko as a gentle green hump with a footpath winding to its top",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "kosciuszko",
+      "size": "close"
+     },
+     {
+      "at": "top",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "walk",
+      "what": "the question mark from the hook drops onto south-east Australia"
+     },
+     {
+      "at": "mainland",
+      "what": "a MAINLAND AUSTRALIA tag drops on the land"
+     },
+     {
+      "at": "australias",
+      "what": "Australia traces round in its flag"
+     },
+     {
+      "at": "kosciuszko",
+      "what": "a gentle green hump rises and its name pins on"
+     },
+     {
+      "at": "path",
+      "what": "a footpath draws itself up the hump and a hiker strolls up it"
+     },
+     {
+      "at": "top",
+      "what": "the hiker reaches the top and waves"
+     }
+    ],
+    "things": [
+     "Australia in its flag",
+     "mainland tag",
+     "Mount Kosciuszko",
+     "the footpath",
+     "a hiker",
+     "question mark"
+    ],
+    "moment": "none: a mountain is shown where it stands; the land doesn't change"
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "Everest or Kosciuszko: which would you climb?",
+   "events": {
+    "everest": {
+     "word": "Everest"
+    },
+    "kosciuszko": {
+     "word": "Kosciuszko"
+    },
+    "which": {
+     "word": "which"
+    },
+    "climb": {
+     "word": "climb"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": "on the world map: the skyline of seven peaks again, Everest at one end and Kosciuszko at the other, a hiker between them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "which",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "everest",
+      "what": "Everest lights up at the tall end of the skyline"
+     },
+     {
+      "at": "kosciuszko",
+      "what": "Kosciuszko lights up at the short end"
+     },
+     {
+      "at": "which",
+      "what": "the camera pulls back over the whole skyline"
+     },
+     {
+      "at": "climb",
+      "what": "a hiker looks from one to the other and steps toward Kosciuszko"
+     }
+    ],
+    "things": [
+     "the seven peaks",
+     "Everest",
+     "Kosciuszko",
+     "a hiker",
+     "EVEREST name tag",
+     "KOSCIUSZKO name tag"
+    ],
+    "moment": "none: a mountain is shown where it stands; the land doesn't change",
+    "fig": {
+     "ev": "{fact1}",
+     "ac": "{fact3}",
+     "ki": "{fact4}",
+     "el": "{fact5}",
+     "vi": "{fact6}"
+    }
+   }
+  }
+ ],
+ "narrator": "bf_alice"
+}
