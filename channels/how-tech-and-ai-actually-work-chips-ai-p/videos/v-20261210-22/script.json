@@ -1,0 +1,895 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 38215,
+ "story": "machine_works",
+ "shape": "nose-to-tail",
+ "currency": "USD",
+ "style": {
+  "palette": "sky",
+  "genre": "datahall",
+  "key": "F",
+  "bpm": 66,
+  "look": {
+   "stage": "studio",
+   "header": "chalk",
+   "holder": "box",
+   "entrance": "pop"
+  }
+ },
+ "arms": {
+  "length": "45-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "myth",
+ "cta": "Window seat near the loo, or far from it?",
+ "feed_id": "2026-12-04-plane-toilet-vacuum",
+ "facts": [
+  {
+   "label": "Year Boeing first installed vacuum toilets",
+   "value": 1982,
+   "unit": "year",
+   "as_of": "2012-10-25",
+   "source": "Gizmodo",
+   "url": "https://gizmodo.com/what-happens-when-you-flush-a-toilet-on-an-airplane-5953877",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.0,
+  "words": "Flushed by the *sky*",
+  "tag": "Airliner toilet",
+  "angle": "secret",
+  "references": [
+   {
+    "id": "eyc_NLnyEgQ",
+    "views": 379161,
+    "what": "an airplane toilet bowl seen close with the question how it works"
+   }
+  ],
+  "pattern": "the steel bowl big and the mystery of where it goes; ours shows our steel bowl in the cut-open lavatory with its flush button lit"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "A Boeing jet's toilet flushes with almost no water.",
+   "events": {
+    "boeing": {
+     "word": "Boeing"
+    },
+    "jets": {
+     "word": "jet's"
+    },
+    "toilet": {
+     "word": "toilet"
+    },
+    "flushes": {
+     "word": "flushes"
+    },
+    "almost": {
+     "word": "almost"
+    },
+    "water": {
+     "word": "water"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": [
+     "an airliner sliced open along its side, the camera in the lavatory at the steel toilet"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "lav"
+     },
+     {
+      "at": "almost",
+      "size": "close",
+      "on": "bowl"
+     }
+    ],
+    "moments": [
+     {
+      "at": "boeing",
+      "what": "the cabin's lights come up along the cut-open airliner"
+     },
+     {
+      "at": "jets",
+      "what": "the lavatory light flicks on"
+     },
+     {
+      "at": "toilet",
+      "what": "the steel toilet's lid lifts"
+     },
+     {
+      "at": "flushes",
+      "what": "the flush button presses in and lights"
+     },
+     {
+      "at": "almost",
+      "what": "a thin ring of rinse water runs round the bowl"
+     },
+     {
+      "at": "water",
+      "what": "the bowl empties in a blink, the valve at its bottom snapping"
+     }
+    ],
+    "things": [
+     "cut-open airliner",
+     "lavatory",
+     "steel vacuum toilet",
+     "flush button",
+     "rinse ring"
+    ],
+    "fig": {},
+    "ref": "Gizmodo, 'What happens when you flush a toilet on an airplane' (2012): James Kemper's 1975 vacuum toilet, first installed by Boeing in 1982; the flush opens a valve and the waste is sucked along a pipe to a holding tank by the pressure difference with the outside air at altitude, a vacuum generator on the ground; a little rinse water; emptied by ground crew",
+    "shows": "The flush button is pressed and the steel bowl empties in a blink with only a thin ring of rinse water."
+   }
+  },
+  {
+   "id": "valve",
+   "role": "promise",
+   "say": "So what pulls it away? The button opens a valve at the bottom of the bowl, and everything is yanked straight down.",
+   "events": {
+    "what": {
+     "word": "what"
+    },
+    "pulls": {
+     "word": "pulls"
+    },
+    "away": {
+     "word": "away"
+    },
+    "button": {
+     "word": "button"
+    },
+    "opens": {
+     "word": "opens"
+    },
+    "valve": {
+     "word": "valve"
+    },
+    "bottom": {
+     "word": "bottom"
+    },
+    "bowl": {
+     "word": "bowl"
+    },
+    "everything": {
+     "word": "everything"
+    },
+    "yanked": {
+     "word": "yanked"
+    },
+    "down": {
+     "word": "down"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut",
+   "params": {
+    "component": "Valve",
+    "place": [
+     "inside the bowl, cut in half, the valve disc at the bottom of the outlet"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "bowl"
+     },
+     {
+      "at": "what",
+      "size": "close",
+      "on": "valve"
+     },
+     {
+      "at": "yanked",
+      "size": "medium",
+      "on": "bowl"
+     }
+    ],
+    "moments": [
+     {
+      "at": "what",
+      "what": "the bowl turns see-through and the camera pushes down to its outlet"
+     },
+     {
+      "at": "pulls",
+      "what": "the waste in the bowl trembles"
+     },
+     {
+      "at": "away",
+      "what": "the valve disc at the outlet lights"
+     },
+     {
+      "at": "button",
+      "what": "the flush button lights"
+     },
+     {
+      "at": "opens",
+      "what": "the valve disc swings open"
+     },
+     {
+      "at": "valve",
+      "what": "the valve's label writes on"
+     },
+     {
+      "at": "bottom",
+      "what": "the open outlet glows"
+     },
+     {
+      "at": "bowl",
+      "what": "the rinse water rings the bowl"
+     },
+     {
+      "at": "everything",
+      "what": "the waste starts to slide toward the outlet"
+     },
+     {
+      "at": "yanked",
+      "what": "the waste is pulled down the outlet in a blink"
+     },
+     {
+      "at": "down",
+      "what": "the valve snaps shut"
+     }
+    ],
+    "things": [
+     "see-through steel bowl",
+     "valve disc",
+     "outlet",
+     "flush button",
+     "waste"
+    ],
+    "fig": {},
+    "ref": "Gizmodo, 'What happens when you flush a toilet on an airplane' (2012): James Kemper's 1975 vacuum toilet, first installed by Boeing in 1982; the flush opens a valve and the waste is sucked along a pipe to a holding tank by the pressure difference with the outside air at altitude, a vacuum generator on the ground; a little rinse water; emptied by ground crew",
+    "shows": "The button lights, the valve disc at the bottom of the bowl swings open and the contents are pulled straight down the outlet."
+   }
+  },
+  {
+   "id": "pipe",
+   "role": "build",
+   "say": "Down into a pipe under the cabin floor, racing back past the rows of seats toward the tail.",
+   "events": {
+    "pipe": {
+     "word": "pipe"
+    },
+    "floor": {
+     "word": "floor"
+    },
+    "racing": {
+     "word": "racing"
+    },
+    "rows": {
+     "word": "rows"
+    },
+    "seats": {
+     "word": "seats"
+    },
+    "tail": {
+     "word": "tail"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut",
+   "params": {
+    "component": "Pipe",
+    "place": [
+     "the airliner cut open from nose to tail, the pipe running under the cabin floor"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "plane"
+     },
+     {
+      "at": "racing",
+      "size": "wide",
+      "on": "plane"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pipe",
+      "what": "the pipe under the floor lights up"
+     },
+     {
+      "at": "floor",
+      "what": "the cabin floor turns see-through"
+     },
+     {
+      "at": "racing",
+      "what": "the slug shoots along the pipe toward the tail"
+     },
+     {
+      "at": "rows",
+      "what": "it passes under the first rows of seats"
+     },
+     {
+      "at": "seats",
+      "what": "it passes under the last rows"
+     },
+     {
+      "at": "tail",
+      "what": "it reaches the rear of the plane"
+     }
+    ],
+    "things": [
+     "cut-open airliner",
+     "pipe under the cabin floor",
+     "rows of seats",
+     "waste slug"
+    ],
+    "fig": {},
+    "ref": "Gizmodo, 'What happens when you flush a toilet on an airplane' (2012): James Kemper's 1975 vacuum toilet, first installed by Boeing in 1982; the flush opens a valve and the waste is sucked along a pipe to a holding tank by the pressure difference with the outside air at altitude, a vacuum generator on the ground; a little rinse water; emptied by ground crew",
+    "shows": "A slug of waste shoots along the lit pipe under the see-through floor, from the lavatory past the seats to the tail.",
+    "studied": "internal-cutaway-reveal"
+   }
+  },
+  {
+   "id": "tank",
+   "role": "build",
+   "say": "There it lands in a holding tank near the tail, which ground crews empty after landing.",
+   "events": {
+    "lands": {
+     "word": "lands"
+    },
+    "holding": {
+     "word": "holding"
+    },
+    "tank": {
+     "word": "tank"
+    },
+    "tail": {
+     "word": "tail"
+    },
+    "crews": {
+     "word": "crews"
+    },
+    "empty": {
+     "word": "empty"
+    },
+    "landing": {
+     "word": "landing"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut",
+   "params": {
+    "component": "Tank",
+    "place": [
+     "the rear hold under the floor, the steel holding tank on its straps"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "tank"
+     },
+     {
+      "at": "crews",
+      "size": "medium",
+      "on": "tank"
+     }
+    ],
+    "moments": [
+     {
+      "at": "lands",
+      "what": "the slug drops into the tank with a splash"
+     },
+     {
+      "at": "holding",
+      "what": "the tank's shell turns see-through"
+     },
+     {
+      "at": "tank",
+      "what": "the level inside rises a notch"
+     },
+     {
+      "at": "tail",
+      "what": "the tank's label writes on"
+     },
+     {
+      "at": "crews",
+      "what": "a service hose reaches up to the tank's drain"
+     },
+     {
+      "at": "empty",
+      "what": "the level inside drops"
+     },
+     {
+      "at": "landing",
+      "what": "the hose pulls away"
+     }
+    ],
+    "things": [
+     "holding tank",
+     "straps",
+     "pipe inlet",
+     "level inside",
+     "service hose"
+    ],
+    "fig": {},
+    "ref": "Gizmodo, 'What happens when you flush a toilet on an airplane' (2012): James Kemper's 1975 vacuum toilet, first installed by Boeing in 1982; the flush opens a valve and the waste is sucked along a pipe to a holding tank by the pressure difference with the outside air at altitude, a vacuum generator on the ground; a little rinse water; emptied by ground crew",
+    "shows": "The slug drops into the steel tank and its level rises; then a service hose drains it."
+   }
+  },
+  {
+   "id": "water",
+   "role": "build",
+   "say": "Why not just use water? It's heavy to carry. In {fact1}, Boeing first fitted this vacuum toilet.",
+   "events": {
+    "why": {
+     "word": "why"
+    },
+    "just": {
+     "word": "just"
+    },
+    "water": {
+     "word": "water"
+    },
+    "heavy": {
+     "word": "heavy"
+    },
+    "carry": {
+     "word": "carry"
+    },
+    "in": {
+     "word": "In"
+    },
+    "boeing": {
+     "word": "Boeing"
+    },
+    "fitted": {
+     "word": "fitted"
+    },
+    "vacuum": {
+     "word": "vacuum"
+    },
+    "toilet": {
+     "word": "toilet"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut",
+   "params": {
+    "component": "Water",
+    "place": [
+     "the airliner side-on over the clouds, a big tank of water hanging under it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "sky"
+     },
+     {
+      "at": "in",
+      "size": "medium",
+      "on": "tag"
+     }
+    ],
+    "moments": [
+     {
+      "at": "why",
+      "what": "a big blue water tank swings in under the airliner"
+     },
+     {
+      "at": "just",
+      "what": "the tank fills with water"
+     },
+     {
+      "at": "water",
+      "what": "water sloshes inside the tank"
+     },
+     {
+      "at": "heavy",
+      "what": "the airliner's tail sags under the weight"
+     },
+     {
+      "at": "carry",
+      "what": "the water tank drops away and the plane levels"
+     },
+     {
+      "at": "in",
+      "what": "a delivery tag swings down from the lavatory, its year counting up"
+     },
+     {
+      "at": "boeing",
+      "what": "the Boeing label writes on the tag"
+     },
+     {
+      "at": "fitted",
+      "what": "the camera settles on the tag"
+     },
+     {
+      "at": "vacuum",
+      "what": "the tag's vacuum toilet label writes on"
+     },
+     {
+      "at": "toilet",
+      "what": "the lavatory lights up through the airliner's skin"
+     }
+    ],
+    "things": [
+     "airliner side-on",
+     "water tank",
+     "clouds",
+     "delivery tag"
+    ],
+    "fig": {
+     "year": "{fact1}"
+    },
+    "ref": "Gizmodo, 'What happens when you flush a toilet on an airplane' (2012): James Kemper's 1975 vacuum toilet, first installed by Boeing in 1982; the flush opens a valve and the waste is sucked along a pipe to a holding tank by the pressure difference with the outside air at altitude, a vacuum generator on the ground; a little rinse water; emptied by ground crew",
+    "shows": "A heavy water tank hangs under the plane and drags its tail down, then drops away; a delivery tag with the year swings in."
+   }
+  },
+  {
+   "id": "ask",
+   "role": "build",
+   "say": "So what does the pulling, high above the clouds?",
+   "events": {
+    "what": {
+     "word": "what"
+    },
+    "pulling": {
+     "word": "pulling"
+    },
+    "high": {
+     "word": "high"
+    },
+    "above": {
+     "word": "above"
+    },
+    "clouds": {
+     "word": "clouds"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut",
+   "params": {
+    "component": "Ask",
+    "place": [
+     "the airliner cruising over a sea of clouds, seen from outside"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "rear"
+     },
+     {
+      "at": "high",
+      "size": "medium",
+      "on": "tailout"
+     }
+    ],
+    "moments": [
+     {
+      "at": "what",
+      "what": "the airliner slides across the frame over the clouds"
+     },
+     {
+      "at": "pulling",
+      "what": "the tank inside shows through the skin"
+     },
+     {
+      "at": "high",
+      "what": "the camera rises to the tail"
+     },
+     {
+      "at": "above",
+      "what": "clouds stream past below"
+     },
+     {
+      "at": "clouds",
+      "what": "a small vent near the belly comes into view"
+     }
+    ],
+    "things": [
+     "airliner in flight",
+     "sea of clouds",
+     "tank glimpsed through the skin",
+     "vent"
+    ],
+    "fig": {},
+    "ref": "Gizmodo, 'What happens when you flush a toilet on an airplane' (2012): James Kemper's 1975 vacuum toilet, first installed by Boeing in 1982; the flush opens a valve and the waste is sucked along a pipe to a holding tank by the pressure difference with the outside air at altitude, a vacuum generator on the ground; a little rinse water; emptied by ground crew",
+    "shows": "The airliner cruises over the clouds and the camera rises to the tail, where the tank shows through the skin by a small vent."
+   }
+  },
+  {
+   "id": "thin",
+   "role": "turn",
+   "say": "The tank is open to the thin air outside. The cabin's thicker air shoves everything down the pipe toward it.",
+   "events": {
+    "tank": {
+     "word": "tank"
+    },
+    "open": {
+     "word": "open"
+    },
+    "thin": {
+     "word": "thin"
+    },
+    "outside": {
+     "word": "outside"
+    },
+    "cabins": {
+     "word": "cabin's"
+    },
+    "thicker": {
+     "word": "thicker"
+    },
+    "shoves": {
+     "word": "shoves"
+    },
+    "pipe": {
+     "word": "pipe"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut",
+   "params": {
+    "component": "Thin",
+    "place": [
+     "the rear of the airliner cut open, the tank, its vent line out through the skin, the pipe up to the cabin"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "tank"
+     },
+     {
+      "at": "cabins",
+      "size": "medium",
+      "on": "pipe"
+     },
+     {
+      "at": "pipe",
+      "size": "close",
+      "on": "tank"
+     }
+    ],
+    "moments": [
+     {
+      "at": "tank",
+      "what": "the tank's shell turns see-through"
+     },
+     {
+      "at": "open",
+      "what": "the vent line from the tank to the skin lights"
+     },
+     {
+      "at": "thin",
+      "what": "sparse air dots stream away outside the vent"
+     },
+     {
+      "at": "outside",
+      "what": "the outside air thins to a few dots"
+     },
+     {
+      "at": "cabins",
+      "what": "the cabin above fills with dense air dots"
+     },
+     {
+      "at": "thicker",
+      "what": "the dense dots press down on the bowl"
+     },
+     {
+      "at": "shoves",
+      "what": "the dots push a slug down the pipe"
+     },
+     {
+      "at": "pipe",
+      "what": "the slug races down the pipe into the tank"
+     }
+    ],
+    "things": [
+     "holding tank",
+     "vent line through the skin",
+     "thin outside air",
+     "dense cabin air",
+     "pipe",
+     "waste slug"
+    ],
+    "fig": {},
+    "ref": "Gizmodo, 'What happens when you flush a toilet on an airplane' (2012): James Kemper's 1975 vacuum toilet, first installed by Boeing in 1982; the flush opens a valve and the waste is sucked along a pipe to a holding tank by the pressure difference with the outside air at altitude, a vacuum generator on the ground; a little rinse water; emptied by ground crew",
+    "shows": "Dense air dots in the cabin push a slug down the pipe into the tank, while the tank's vent spills into the thin, sparse air outside."
+   }
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "So up high, the sky itself flushes the toilet. Lower down, a vacuum blower does the job.",
+   "events": {
+    "sky": {
+     "word": "sky"
+    },
+    "flushes": {
+     "word": "flushes"
+    },
+    "toilet": {
+     "word": "toilet"
+    },
+    "lower": {
+     "word": "lower"
+    },
+    "blower": {
+     "word": "blower"
+    },
+    "job": {
+     "word": "job"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut",
+   "params": {
+    "component": "Payoff",
+    "place": [
+     "the airliner above the clouds, then parked on the apron at night with a lavatory service truck"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "above"
+     },
+     {
+      "at": "lower",
+      "size": "medium",
+      "on": "apron"
+     },
+     {
+      "at": "blower",
+      "size": "medium",
+      "on": "blower"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sky",
+      "what": "the clouds and the airliner glow in a bright sky"
+     },
+     {
+      "at": "flushes",
+      "what": "a pulse of air runs from the cabin into the tank"
+     },
+     {
+      "at": "toilet",
+      "what": "the vent breathes out into the sky"
+     },
+     {
+      "at": "lower",
+      "what": "cut: the airliner on the apron at the gate, lights on"
+     },
+     {
+      "at": "blower",
+      "what": "the blower by the tank spins up"
+     },
+     {
+      "at": "job",
+      "what": "the slug runs down the pipe again, pulled by the blower"
+     }
+    ],
+    "things": [
+     "airliner over clouds",
+     "vent",
+     "parked airliner",
+     "vacuum blower",
+     "pipe"
+    ],
+    "fig": {},
+    "ref": "Gizmodo, 'What happens when you flush a toilet on an airplane' (2012): James Kemper's 1975 vacuum toilet, first installed by Boeing in 1982; the flush opens a valve and the waste is sucked along a pipe to a holding tank by the pressure difference with the outside air at altitude, a vacuum generator on the ground; a little rinse water; emptied by ground crew",
+    "shows": "Up high air pours from the cabin through the pipe and out the vent; on the ground a blower beside the tank spins up and pulls the slug instead."
+   }
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "say": "Then the next passenger presses the button, and a Boeing jet's toilet flushes again.",
+   "events": {
+    "next": {
+     "word": "next"
+    },
+    "passenger": {
+     "word": "passenger"
+    },
+    "presses": {
+     "word": "presses"
+    },
+    "button": {
+     "word": "button"
+    },
+    "boeing": {
+     "word": "Boeing"
+    },
+    "toilet": {
+     "word": "toilet"
+    },
+    "flushes": {
+     "word": "flushes"
+    },
+    "again": {
+     "word": "again"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": [
+     "back in the lavatory of the cut-open airliner, at the steel toilet"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "lav"
+     },
+     {
+      "at": "button",
+      "size": "medium",
+      "on": "lavnear"
+     }
+    ],
+    "moments": [
+     {
+      "at": "next",
+      "what": "the lavatory light comes on"
+     },
+     {
+      "at": "passenger",
+      "what": "the toilet's lid lifts"
+     },
+     {
+      "at": "presses",
+      "what": "the flush button presses in"
+     },
+     {
+      "at": "button",
+      "what": "the button lights"
+     },
+     {
+      "at": "boeing",
+      "what": "the cabin lights brighten along the plane"
+     },
+     {
+      "at": "toilet",
+      "what": "the bowl's outlet glows"
+     },
+     {
+      "at": "flushes",
+      "what": "the rinse ring starts to run"
+     },
+     {
+      "at": "again",
+      "what": "the valve snaps open and the bowl empties"
+     }
+    ],
+    "things": [
+     "lavatory",
+     "steel toilet",
+     "flush button",
+     "rinse ring"
+    ],
+    "fig": {},
+    "ref": "Gizmodo, 'What happens when you flush a toilet on an airplane' (2012): James Kemper's 1975 vacuum toilet, first installed by Boeing in 1982; the flush opens a valve and the waste is sucked along a pipe to a holding tank by the pressure difference with the outside air at altitude, a vacuum generator on the ground; a little rinse water; emptied by ground crew",
+    "shows": "A finger presses the flush button, the valve snaps open and the bowl empties down the outlet as in the first frame."
+   }
+  }
+ ],
+ "narrator": "am_michael"
+}

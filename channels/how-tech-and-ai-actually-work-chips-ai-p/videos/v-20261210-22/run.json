@@ -1,0 +1,315 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-10T16:54:28.023585+00:00",
+    "finishedAt": "2026-12-10T16:54:28.023585+00:00",
+    "notes": [
+      "story 'machine_works' was told in the last 1 videos",
+      "music genre 'datahall' was used by the previous video",
+      "add a hashtag for the subject 'airliner vacuum toilet' (\"#airlinervacuumtoilet\")"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-10T17:05:59.487817+00:00",
+    "finishedAt": "2026-12-10T17:05:59.487817+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "the hook's first sentence names no famous person or company and no figure (got \"An airliner's toilet flushes with almost no water.\"): the subject, or the price the viewer pays, is said first, as in \"Costco sells you a hot dog for {price}. So how does it make any money?\"",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-10T17:06:07.706193+00:00",
+    "finishedAt": "2026-12-10T17:06:07.706193+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-10T17:06:59.723576+00:00",
+    "finishedAt": "2026-12-10T17:06:59.723576+00:00",
+    "notes": [
+      "Beat 'tank' (and the tank's on-screen figure fig.gallons={fact3}): 'a holding tank that can take about 200 gallons' cannot be tied to an aircraft type, and the topic's verify list says to say only 'a holding tank' in that case. Gizmodo (opened) shows '200-gallon holding tank' with no aircraft named. Search found 200 gal only as the 1970s Kemper patent's design figure for one 747 tank. Today's jets use several smaller tanks (KLM: three ~400 L tanks on a 777, four on a 747), and a 737's tank is far smaller. The video says 'a Boeing jet' and shows one tank, so the figure misleads. Fix: drop fact3 and say 'a holding tank near the tail', or name a type with a sourced capacity."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-10T17:08:26.956048+00:00",
+    "finishedAt": "2026-12-10T17:08:26.956048+00:00",
+    "notes": [
+      "1 figures computed from inputs; 1 cross-checked against closed-form formulas.",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-10T17:08:39.057100+00:00",
+    "finishedAt": "2026-12-10T17:08:39.057100+00:00",
+    "notes": [
+      "Re-check after fix: the only fact is 1982 (Boeing first installs vacuum toilets), shown on the Gizmodo page. The 200 gal and 1975 facts and the tank's figure are gone. Gizmodo also confirms ground crews empty the tank and a fraction of a gallon per flush. Virgin Atlantic places 747 tanks at the back. US patents 3995328 and 4063315 confirm suction from the cabin-to-outside pressure difference at altitude and a blower lower down. Description ends with the disclaimer. No advice, hype or framing issues."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-10T17:15:00.642119+00:00",
+    "finishedAt": "2026-12-10T17:15:00.642119+00:00",
+    "notes": [
+      "1 figures computed from inputs; 1 cross-checked against closed-form formulas.",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-10T17:20:49.427565+00:00",
+    "finishedAt": "2026-12-10T17:20:49.427565+00:00",
+    "notes": [
+      "1 figures computed from inputs; 1 cross-checked against closed-form formulas.",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-10T17:23:01.823251+00:00",
+    "finishedAt": "2026-12-10T17:23:01.823251+00:00",
+    "notes": [
+      "1 figures computed from inputs; 1 cross-checked against closed-form formulas.",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-10T17:25:26.161920+00:00",
+    "finishedAt": "2026-12-10T17:25:26.161920+00:00",
+    "notes": [
+      "1 figures computed from inputs; 1 cross-checked against closed-form formulas.",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-10T17:27:39.455594+00:00",
+    "finishedAt": "2026-12-10T17:27:39.455594+00:00",
+    "notes": [
+      "Re-check after beat 'water' was reworded ('In 1982, Boeing first fitted this vacuum toilet'): same claim, and the Gizmodo page shows it. fact1 is still the only fact. The other lines are unchanged from the previous pass (tank near the tail and emptied by ground crews; suction from the pressure difference with the outside air and a blower lower down, per Gizmodo, Virgin Atlantic and US patents 3995328 and 4063315). Disclaimer present."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-10T17:27:32.850065+00:00",
+    "finishedAt": "2026-12-10T17:38:27.829395+00:00",
+    "notes": [
+      "fingerprint: 06eebc652ff858b9.5e5bda93781ac345",
+      "1.9 s with nothing new on screen in beat 'loop' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "6 of 13 stills are mostly empty background (at 0 s, 5 s, 20 s, 50 s, 55 s, 56 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: beat 'valve' holds one shot size for 6.4 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: beat 'thin' holds one shot size for 6.3 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-10T17:38:58.961429+00:00",
+    "finishedAt": "2026-12-10T17:38:58.961429+00:00",
+    "notes": [
+      "1 figures computed from inputs; 1 cross-checked against closed-form formulas.",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-10T17:42:31.736277+00:00",
+    "finishedAt": "2026-12-10T17:52:02.033598+00:00",
+    "notes": [
+      "fingerprint: e963299d3e3f3045.71c4cc1849d96077",
+      "1.9 s with nothing new on screen in beat 'loop' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "2 of 13 stills are mostly empty background (at 20 s, 50 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: beat 'valve' holds one shot size for 6.4 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: beat 'thin' holds one shot size for 6.3 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-10T17:52:32.220837+00:00",
+    "finishedAt": "2026-12-10T17:52:32.220837+00:00",
+    "notes": [
+      "1 figures computed from inputs; 1 cross-checked against closed-form formulas.",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-10T17:54:47.978494+00:00",
+    "finishedAt": "2026-12-10T18:04:21.795258+00:00",
+    "notes": [
+      "fingerprint: 4610aca0c70be6e6.2da21cf52e4e64b9",
+      "56 s, sky/datahall (preview only)",
+      "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: beat 'valve' holds one shot size for 6.4 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: beat 'thin' holds one shot size for 6.3 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-10T18:05:41.161236+00:00",
+    "finishedAt": "2026-12-10T18:15:02.230300+00:00",
+    "notes": [
+      "fingerprint: 4610aca0c70be6e6.e5409810ad414c10",
+      "56 s, sky/datahall (preview only)",
+      "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: beat 'valve' holds one shot size for 6.4 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: beat 'thin' holds one shot size for 6.3 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-10T18:16:05.834507+00:00",
+    "finishedAt": "2026-12-10T18:16:05.834507+00:00",
+    "notes": [
+      "[script] 0:27-0:30 (water beat): the sourced year 1982 is shown on the delivery tag with no 'Data: Gizmodo · Oct 2012' line anywhere in the frames (hard rule for a sourced fact; v-20261208-21 draws it in its props). Add the source line on screen while the figure shows.",
+      "[script] 0:24, 0:31-0:33, 0:43-0:46 (water, ask, payoff): the same shot comes back for three different lines: a flat white cabin strip with blue slabs floating on clouds, same framing. It never reads as an airliner (no fuselage, nose, wings or tail), so 'heavy to carry', 'high above the clouds' and 'the sky itself flushes' all play over one picture (rule S). Build the real airliner side-on over the clouds once, and give each line its own event: the water tank dragging the tail down, the camera rising to the tail vent, the air pouring out of the vent.",
+      "[script] 0:13-0:18 (pipe): the 'rows of seats' are bare blue slabs and the waste slug racing along the pipe is not visible in any still (only a faint line under the floor); in the first 20 s a named thing drawn as a blank slab (rule 14) and the line's event is stood in for. Draw seats and make the slug big and lit as it travels to the tail.",
+      "[script] 0:18-0:23 (tank): the frame is mostly white wash with two hoops; the tank barely reads, its level never visibly rises and the hoop straps float off the tank instead of wrapping it (wrong model). Emptier than our best (v-20261208-21, v-20261127-21). Show the tank under the floor, filling, then the service hose draining it.",
+      "[script] thumbnail: the tank-and-hoops frame with 'FLUSHED BY THE SKY' shows neither a plane nor a toilet; the plan's pattern asks for the cut-open plane with the pipe lit from bowl to tank. Pick a frame where the airliner and bowl read.",
+      "[minor] 0:48-0:52 payoff 'Lower down, a vacuum blower does the job': the parked-on-the-apron/service-truck place in params is not shown, only a fan beside the tank.",
+      "[minor] craft notes: 21 s without a close shot; valve and thin beats hold one shot size just over 6 s.",
+      "[minor] hook, valve and loop beats are good: the lavatory reads on frame one, line 2 pushes into the cut bowl with the valve moving, and the last beat returns to the first frame."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-10T18:26:20.369690+00:00",
+    "finishedAt": "2026-12-10T18:26:20.369690+00:00",
+    "notes": [
+      "1 figures computed from inputs; 1 cross-checked against closed-form formulas.",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-10T18:28:30.653035+00:00",
+    "finishedAt": "2026-12-10T18:37:28.494839+00:00",
+    "notes": [
+      "fingerprint: fedf276b9645cf39.47412bc69c23f6c8",
+      "2 of 13 stills are mostly empty background (at 20 s, 50 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: four shots in a row open medium (from 'water'): vary the shot size",
+      "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: beat 'valve' holds one shot size for 6.4 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: beat 'water' holds one shot size for 7.6 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: beat 'thin' holds one shot size for 6.3 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: beat 'payoff' holds one shot size for 7.0 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-10T18:38:36.179490+00:00",
+    "finishedAt": "2026-12-10T18:47:34.836917+00:00",
+    "notes": [
+      "fingerprint: fedf276b9645cf39.4a242d244c2ff453",
+      "2 of 13 stills are mostly empty background (at 20 s, 45 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: four shots in a row open medium (from 'water'): vary the shot size",
+      "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: beat 'valve' holds one shot size for 6.4 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: beat 'water' holds one shot size for 7.6 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: beat 'thin' holds one shot size for 6.3 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: beat 'payoff' holds one shot size for 7.0 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-10T18:48:52.055862+00:00",
+    "finishedAt": "2026-12-10T18:57:39.690802+00:00",
+    "notes": [
+      "fingerprint: fedf276b9645cf39.3f2e08e025567696",
+      "56 s, sky/datahall (preview only)",
+      "note: four shots in a row open medium (from 'water'): vary the shot size",
+      "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: beat 'valve' holds one shot size for 6.4 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: beat 'water' holds one shot size for 7.6 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: beat 'thin' holds one shot size for 6.3 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: beat 'payoff' holds one shot size for 7.0 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-10T18:58:08.960159+00:00",
+    "finishedAt": "2026-12-10T18:58:08.960159+00:00",
+    "notes": [
+      "Round 2: all five big problems fixed. Data: Gizmodo · Oct 2012 is on screen with the 1982 tag; a real airliner (fuselage, windows, wings, engines, tail) is shown in three different shots for water, ask and payoff; real seats, with the amber slug reaching the tail; the glass tank fills visibly; the thumbnail is the hook's bowl and flush button.",
+      "[minor] 0:24-0:26 water: the hanging water tank is small and the tail sag is mild; the weight reads mostly from the words.",
+      "[minor] 0:20-0:23 tank and 0:38-0:42 thin: the hoop straps still float around the tank instead of wrapping it, and the tank's far end is soft and washed out.",
+      "[minor] thumbnail: the lid hovers above the bowl rather than reading as hinged.",
+      "[minor] craft notes: four medium openings in a row from water, 21 s without a close shot, and valve, water, thin and payoff each hold one size for 6-7.6 s.",
+      "[minor] 0:48-0:52 payoff 'Lower down': the apron/service-truck ground place is not shown, only a blower beside the tank.",
+      "fingerprint: fedf276b9645cf39.3f2e08e025567696"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-10T19:44:10.128712+00:00",
+    "finishedAt": "2026-12-10T19:44:10.128712+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-10T19:02:07.723683+00:00",
+    "finishedAt": "2026-12-10T20:41:47.560920+00:00",
+    "notes": [
+      "56 s, sky/datahall, peak -1.0 dB, mean -16.3 dB",
+      "note: four shots in a row open medium (from 'water'): vary the shot size",
+      "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: beat 'valve' holds one shot size for 6.4 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: beat 'water' holds one shot size for 7.6 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: beat 'thin' holds one shot size for 6.3 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: beat 'payoff' holds one shot size for 7.0 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-10T20:42:02.902679+00:00",
+    "finishedAt": "2026-12-10T20:42:02.902679+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
