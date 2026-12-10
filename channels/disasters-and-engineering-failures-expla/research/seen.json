@@ -1,7 +1,7 @@
 {
   "claudeCode": {
-    "latest": "2.1.340",
-    "checked": "2026-12-10",
+    "latest": "2.1.341",
+    "checked": "2026-12-11",
     "notes": [
       "2.1.330: WebFetch no longer freezes or returns empty on some pages; built-in chart mod; Enterprise sign-in. Nothing to change in the pipeline (read by tonight's geography research run, not fetched again to keep the run lean).",
       "2026-11-23: still 2.1.330 (30-day scheduled tasks, subagent and WebFetch fixes); nothing for the pipeline.",
@@ -21,7 +21,8 @@
       "2026-12-07: still 2.1.337 (raw CHANGELOG.md read); nothing for the pipeline.",
       "2026-12-08: still 2.1.337 (raw CHANGELOG.md read); nothing for the pipeline.",
       "2026-12-09: 2.1.338-2.1.339: Haiku 5.5 on cloud providers, a fix for recurring scheduled tasks skipping a run after a resume or restart (our routines may have missed runs before), a fix for a first message after a pause being counted twice toward usage. Nothing to change in the pipeline.",
-      "2.1.340: admin effort lock, Vertex sign-in, gateway audit; fixes incl. Esc in a cloud session stopping background agents and messages missing from resumed sessions. Nothing to change in the pipeline."
+      "2.1.340: admin effort lock, Vertex sign-in, gateway audit; fixes incl. Esc in a cloud session stopping background agents and messages missing from resumed sessions. Nothing to change in the pipeline.",
+      "2026-12-11: 2.1.341 fixes scheduled tasks sometimes running in several sessions at once and background sessions repeating their first prompt after a restart (fewer duplicate routine runs); customHeadersHelper for gateways. Nothing to change; nothing for the owner."
     ]
   },
   "sources": {
@@ -70,7 +71,9 @@
     "IPA2wDbo--4",
     "r8OSHlGfoL8",
     "rhk8BJIMkLM",
-    "qHWrcECKH-E"
+    "qHWrcECKH-E",
+    "PuNymhcTtSQ",
+    "sQv3j65YgFg"
   ],
   "teardowns": {
     "2026-11-22": [
@@ -94,7 +97,8 @@
     "lambiance-plaza-1987": "2026-12-03: 1 Short this month, Structural 3D 30,354 on 830 (6 days old). NIST NBSIR 87-3640 abstract gives the jack-support cause and 3 slabs; needs the toll and storeys from the report PDF",
     "kegworth": "2026-12-03: 3 Shorts this month; every reference is below its channel's subscribers",
     "philadelphia-energy-solutions": "2026-12-03: 8 Shorts this month by my count; USCSB 2.26M on 432K; recheck",
-    "hartford-civic-center": "2026-12-07: low demand (biggest 441K on a news channel; 6 copies this month at 1-38 views): skip"
+    "hartford-civic-center": "2026-12-07: low demand (biggest 441K on a news channel; 6 copies this month at 1-38 views): skip",
+    "ula-vulcan-2026-11": "2026-12-11: ULA Vulcan failure ~3 weeks ago (Scott Manley 642K); outside the 14-day lane and long videos paused; a Short once an official finding names a cause"
   },
   "crowded": {
     "apollo-13-oxygen-tank": "2026-11-24: 20+ Shorts on the tank and its 28 V switch, none above 3.6K views: crowded, skip",
@@ -123,6 +127,10 @@
     "sunshine-skyway": "2026-12-10: 8+ copies this week at 0-57 views (one 1.3K): dead pile, held back",
     "hartford-civic-center": "2026-12-10: 7 long copies this week at 0-25 views; held back",
     "kemper-arena": "2026-12-10: copies 0-639 views and one 6.8K in 19 h; demand references are from big channels below their subs; held back",
-    "mv-derbyshire": "2026-12-10: copies 9.2K, 876, 762, 642 this week (above our median): demand, added"
+    "mv-derbyshire": "2026-12-10: copies 9.2K, 876, 762, 642 this week (above our median): demand, added",
+    "spacex-crs-7": "2026-12-11: copies this month 1,394 / 958 / 1,239 (Short), above our median: demand, added",
+    "chatsworth": "2026-12-11: no Shorts copies; long copies this month 1-143 views and one 9,956; added with the red-signal angle",
+    "amtrak-188": "2026-12-11: 5 long copies this week at 1-832 views, all on the 106-in-50 curve and the 1943 Frankford wreck: held back",
+    "smiler-alton-towers": "2026-12-11: fresh demand (Mentour's Black Box 253K in 2 weeks, Ben Frost Short 23.8K) but UK; rule 2 (US or Canada first): held back"
   }
 }
