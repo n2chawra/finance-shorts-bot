@@ -58,10 +58,10 @@ test("a channel's prompt names it and keeps it to its folder", () => {
   assert.match(promptFor(p.slots.find((s) => s.routine === "auditor")!), /for every channel/);
 });
 
-test("reviewers: three a night before the 23:00 auditor, then the next days", () => {
+test("reviewers: once a week, three a night before the 23:00 auditor, then the next days", () => {
   const p = planRoutines([0, 1, 2, 3, 4].map((i) => ch(i, { uploadTimes: [`${String(6 + i * 2).padStart(2, "0")}:07`] })));
   assert.deepEqual(p.slots.filter((s) => s.routine === "reviewer").map((s) => `${s.ist} ${s.days}`),
-    ["21:07 Tue,Fri", "21:37 Tue,Fri", "22:07 Tue,Fri", "21:07 Wed,Sat", "21:37 Wed,Sat"]);
+    ["21:07 Tue", "21:37 Tue", "22:07 Tue", "21:07 Wed", "21:37 Wed"]);
 });
 
 test("a fifth channel says which shared routines move", () => {

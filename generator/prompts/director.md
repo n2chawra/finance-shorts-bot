@@ -257,6 +257,18 @@ every video look the same: one skyline, floating cards, a header of text. Never 
      something an action of its own. On a map video, cut in close to the place the line names (the treaty table,
      the river crossing) at street height, not only a closer framing of the same map.
 
+17. **The second beat** (owner, 2026-12-10; the reviewer's top lesson on every channel). In a Short, beat 2
+   (about 4-8 s) is where every channel loses the most viewers: 16 of 16 measured Disaster Desk Shorts, every
+   geography Short with drop points. Across 148 Shorts, those whose beat 2 changed nothing until a later word
+   lost 21.1% there, the rest 17.7% (Disaster Desk 25% against 17%). So in a Short:
+   - **Its first change lands on its first or second spoken word**: a moment, a camera key, a layer or an
+     overlay `at` one of them (never a filler). Aloha v-20261206-41 kept the roof whole through "18 feet of its
+     upper" and only split it on "upper": -25.6% there. `lint` and the render fail a Short made from 11 Dec on
+     whose beat 2 starts later (`renderer/craft.py` `second_beat_problems`). If the line opens on a word nothing
+     can act on ("In", "Back"), rewrite its opening with the writer so the thing comes first.
+   - **It stays on the hook's thing** and shows the next fact on it, bigger, not a cut-away to backstory, an
+     archive page or a country-wide count; its place or things share a word with the hook's (a note from lint).
+
 ## Studied rules
 
 Read `channels/<channel>/study/rules.json` (techniques the Study page took from studied videos) and

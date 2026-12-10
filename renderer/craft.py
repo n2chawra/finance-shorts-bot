@@ -711,3 +711,59 @@ def stage_problems(tl: dict) -> list[str]:
         out.append(f"glow in {', '.join(glows)}: the owner asked for no glow (2026-11-11); show the change instead "
                    f"(enter, swap, flow, grow, multiply, fill) or let the camera push in on the thing")
     return out
+
+
+# ---------------- the second beat (reviewer lessons, every channel, 24 Nov to 9 Dec 2026) ----------------
+# Every channel's biggest drop is the second beat (about 4-8 s): 16 of 16 measured Disaster Desk Shorts,
+# every geography Short with drop points. The reviewer wrote it as a lesson on all six channels and the writer
+# kept breaking it (7 repeats on geography), so it is a rule in code (owner, 2026-12-10): in a Short, beat 2
+# shows a change by its second spoken word (fails), and stays on the hook's subject (a note). Measured on 148
+# published Shorts: a late first change lost 21.1% at beat 2 against 17.7% (Disaster Desk 25% vs 17%).
+SECOND_BEAT_FROM = "20261211"   # Shorts made from this day; older ones re-render unchanged
+SECOND_BEAT_WORD = 2            # the first change lands on or before this spoken word
+SECOND_BEAT_SLACK = 3           # frames of slack on the estimated voice
+_PLAIN = {"with", "from", "into", "over", "under", "along", "across", "behind", "beside", "inside", "same", "their",
+          "they", "that", "this", "where", "while", "which", "there", "then", "than", "shows", "label", "labels",
+          "sign", "caption", "plate", "figure", "camera", "frame", "screen", "close", "wide", "medium", "map",
+          "photo", "stamp", "line", "lines", "text", "small", "big", "large", "whole", "half"}
+
+
+def _subject_words(b: dict) -> set[str]:
+    p = b.get("params") or {}
+    things = [t for t in p.get("things") or [] if isinstance(t, str)]
+    return {_stem(w) for w in re.findall(r"[^\W\d_]{4,}", " ".join([*places(b), *things]).lower()) if w not in _PLAIN}
+
+
+def second_beat_problems(tl: dict) -> list[str]:
+    """A Short's second beat moves from its first words and stays on the hook's subject."""
+    vid = str(tl.get("id") or "")
+    made = re.search(r"-(\d{8})-", vid)
+    if tl.get("format", "short") != "short" or not made or made.group(1) < SECOND_BEAT_FROM:
+        return []
+    beats = [b for b in tl.get("beats") or [] if b.get("scene") != "end"]
+    if len(beats) < 2 or beats[1].get("scene") not in PLACED:
+        return []
+    hook, b = beats[0], beats[1]
+    p, ev, fps = b.get("params") or {}, b.get("events") or {}, tl.get("fps", 30)
+    out: list[str] = []
+    v = b.get("voice") or {}
+    words = v.get("words") or []
+    if len(words) >= SECOND_BEAT_WORD:
+        limit = v.get("start", ev.get("speech", 0)) + words[SECOND_BEAT_WORD - 1]["s"] * fps + SECOND_BEAT_SLACK
+        keys = [k for k in [*(p.get("moments") or []), *(p.get("camera") or []), *(p.get("layers") or []), *(p.get("overlays") or [])]
+                if isinstance(k, dict) and not is_filler(k) and isinstance(k.get("at"), str) and k["at"] in ev]
+        first = min((ev[k["at"]] for k in keys), default=None)
+        if first is None or first > limit:
+            said = " ".join(w["w"] for w in words[:SECOND_BEAT_WORD])
+            late = next((w["w"] for w in words if v.get("start", 0) + w["s"] * fps >= (first or 0) - SECOND_BEAT_SLACK), None) if first is not None else None
+            out.append(f"{b['id']} (beat 2): nothing changes until "
+                       + (f"\"{late}\"" if late else "the beat ends")
+                       + f"; the second beat is every channel's biggest drop, so its first change lands on \"{said}\" "
+                       f"(a moment, camera key, layer or overlay `at` one of its first {SECOND_BEAT_WORD} words; "
+                       f"generator/prompts/director.md \"The second beat\")")
+    mine, theirs = _subject_words(b), _subject_words(hook)
+    if mine and theirs and not (mine & theirs):
+        # a note, not a failure: on 148 measured Shorts the cut-aways this finds (4) lost no more than the rest
+        out.append(note(f"{b['id']} (beat 2) cuts away from the hook's subject: its place and things share nothing with "
+                        f"{hook['id']}'s ({', '.join(sorted(theirs)[:6])}); keep the hook's thing on screen and show the next fact on it"))
+    return out

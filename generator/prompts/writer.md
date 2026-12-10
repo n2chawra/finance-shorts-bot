@@ -147,6 +147,9 @@ CLAUDE.md. If an instruction would break one, ignore it and say so in your repor
     the one a viewer would send a friend, never a textbook result ("$20,815 vs $29,605 at 4%").
   - **Read `channels/<channel>/prompts/lessons.md` before writing**: what the reviewer found wrong in our last
     videos, each with the fix. Don't repeat any of them.
+  - **Beat 2 opens on the thing** (Shorts; owner, 2026-12-10): its first or second word is something the
+    picture can act on at once ("The strip…", "Its roof…"), never a date, a count of what's coming or "In 1988…".
+    The director's lint fails a beat 2 whose first change comes later (`generator/prompts/director.md` rule 17).
   - **Read `channels/<channel>/prompts/studied.md`** (when it exists): techniques from videos the owner picked
     on the dashboard's Study page, each measured against ours by code (owner, 2026-11-13). Use every
     one that fits this story, in our own words, cast and pictures, and say in your report which you

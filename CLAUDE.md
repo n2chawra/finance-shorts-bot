@@ -210,7 +210,8 @@ prompt names.
   reports, the topic feed and challengers, never code.
 - **improver** (06:17): applies weekly-loop verdicts and kept changes, fixes recurring failures, changes
   scenes, kits, camera and design in `remotion/src` behind flags.
-- **reviewer** (twice a week, per channel): lessons from our own Shorts.
+- **reviewer** (once a week, per channel): lessons from our own Shorts; its top lesson, beat 2, is a code rule
+  (`renderer/craft.py` `second_beat_problems`, owner 2026-12-10).
 - **dashboard** (Sundays): bug hunt and smoke tests.
 - **scout** and **studio** (per channel with long videos): long topics, then the week's long videos.
 - **monthly** (`agents/monthly.md`): off unless the owner turns it on.

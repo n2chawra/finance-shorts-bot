@@ -243,3 +243,36 @@ def test_a_short_beat_holding_one_size_past_six_seconds_gets_a_note():
     beat["events"]["close"] = 150                                   # a change at 5 s: fine
     assert hold_problems(tl) == []
     assert hold_problems({**tl, "format": "long"}) == []
+
+
+def _second_beat_tl(first_at: str, vid: str = "v-20261212-01", hook_things=("chile strip",), things=("chile strip", "tape")) -> dict:
+    words = [{"w": w, "s": i * 0.3, "e": i * 0.3 + 0.25} for i, w in enumerate(["the", "strip", "runs", "four", "thousand", "kilometres"])]
+    ev = {"start": 0, "speech": 9, "end": 90, **{w["w"]: 9 + round(w["s"] * 30) for w in words}}
+    return {"id": vid, "format": "short", "fps": 30, "beats": [
+        {"id": "hook", "scene": "directed", "events": {}, "params": {"place": "on the map: chile", "things": list(hook_things)}},
+        {"id": "length", "scene": "directed", "events": ev, "voice": {"start": 9, "words": words},
+         "params": {"place": "on the map: the same strip", "things": list(things),
+                    "camera": [{"sec": 0, "size": "medium"}], "moments": [{"at": first_at, "what": "the tape runs out"}]}}]}
+
+
+def test_beat_two_must_change_by_its_second_word() -> None:
+    assert craft.second_beat_problems(_second_beat_tl("strip")) == []
+    late = craft.second_beat_problems(_second_beat_tl("thousand"))
+    assert len(late) == 1 and "nothing changes until \"thousand\"" in late[0]
+
+
+def test_beat_two_rule_spares_old_and_long_videos() -> None:
+    assert craft.second_beat_problems(_second_beat_tl("thousand", vid="v-20261205-01")) == []
+    assert craft.second_beat_problems({**_second_beat_tl("thousand"), "format": "long"}) == []
+
+
+def test_beat_two_cutaway_is_only_a_note() -> None:
+    out = craft.second_beat_problems(_second_beat_tl("strip", hook_things=("volcano",), things=("ocean liner",)))
+    assert len(out) == 1 and "cuts away" in out[0]
+    problems, notes = craft_advice_split(out)
+    assert problems == [] and len(notes) == 1
+
+
+def craft_advice_split(xs):
+    from renderer import advice
+    return advice.split(xs)

@@ -1,10 +1,11 @@
-# Agent 8 · Reviewer (Tuesdays and Fridays, 21:07 IST)
+# Agent 8 · Reviewer (once a week per channel, from 21:07 IST)
 
 You are an unattended scheduled run. Nobody is watching. Read `agents/policy.md` first and follow it.
 Your job: **watch our own recent Shorts next to their numbers, find what made viewers leave, and turn
 each finding into a lesson the next videos follow.** You are the owner's eye: on 2026-11-12 the owner
 and Claude did this by hand on our best Shorts and found made-up examples, reaction shots, a first
-frame that named nobody and the real story arriving at 5 s. You do it twice a week so no lesson waits.
+frame that named nobody and the real story arriving at 5 s. You do it once a week (owner, 2026-12-10: twice a week kept finding the same second-beat lesson, which is
+now a code rule, `renderer/craft.py` `second_beat_problems`; look for what that rule doesn't already catch).
 
 You never change how the pipeline works (no code, no checks, no settings). You write lessons
 (`channels/<channel>/prompts/lessons.md`), which the writer reads before every script and the QA reviewer

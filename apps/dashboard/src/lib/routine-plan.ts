@@ -82,12 +82,13 @@ export function planRoutines(channels: PlanChannel[]): RoutinePlan {
     slots.push(slot("studio", c.id, toMin("08:05") + 45 * j, "Mon,Wed", "C"));
     slots.push(slot("scout", c.id, toMin("09:37") + 30 * j, "Mon,Thu", "C"));
   });
-  // three reviewers fit 21:07–23:00 before the auditor; the next three take Wed/Sat, then Thu/Sun
-  const REVIEW_DAYS = ["Tue,Fri", "Wed,Sat", "Thu,Sun"];
+  // once a week per channel (owner, 2026-12-10: twice a week kept re-finding the same beat-2 lesson, now a
+  // code rule); three reviewers fit 21:07–23:00 before the auditor, so channels fill Tue, Wed, Thu, Fri, Sat, Sun
+  const REVIEW_DAYS = ["Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   channels.filter((c) => c.shortsPerDay > 0).forEach((c, k) => {
     const at = toMin("21:07") + 30 * (k % 3);
     const days = REVIEW_DAYS[Math.floor(k / 3)];
-    if (!days) { problems.push(`${c.name}: no reviewer slot left (nine channels review in window D)`); return; }
+    if (!days) { problems.push(`${c.name}: no reviewer slot left (eighteen channels review in window D)`); return; }
     slots.push(slot("reviewer", c.id, at, days, "D"));
   });
   slots.push(slot("monthly", null, toMin("12:07"), "1st", "C"));

@@ -43,7 +43,7 @@ Be honest with yourself about these before choosing a niche far from personal fi
    - `YT_API_KEY` (Netlify): a Data API key restricted to YouTube Data API v3, for the live counters.
 5. The routines at claude.ai → Code → Routines, copied from the first channel's with the new
    repository: video main and spare runs, trend run, auditor, research, improver, dashboard,
-   reviewer (Tue and Fri), Scout, Studio and monthly review.
+   reviewer (once a week), Scout, Studio and monthly review.
 6. Check the workflows run on the new repo: ingest (it applies the database migrations), publish,
    stats, stats-deep, market, watchdog, data-audit, agent-merge and study. GitHub's own schedule
    drops runs on busy days (12 Nov 2026: no Publish run for 9 hours), so Publish also runs after

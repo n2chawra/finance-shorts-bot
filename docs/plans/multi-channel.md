@@ -350,7 +350,7 @@ uploads. Both were visible in public data beforehand. The setup measures them:
 - **A stop rule, per channel:** three cycles in a row under 45% stayed to watch, the next challenger is
   a format change; six, one owner notification: change the niche or stop the channel. Until the owner
   answers, the channel drops to 1 Short a day so it doesn't use the plan another channel needs.
-- **A reviewer per channel, twice a week** (`agents/reviewer.md`): watches the channel's recent Shorts
+- **A reviewer per channel, once a week** (twice until 2026-12-10) (`agents/reviewer.md`): watches the channel's recent Shorts
   frame by frame next to where viewers left and writes each mistake that cost viewers into the
   channel's own `lessons.md`, which its writer follows and its QA enforces. A new channel starts with
   channel #1's general lessons (the first frame names the subject; the story is true; no reaction
