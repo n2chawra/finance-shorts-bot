@@ -51,3 +51,5 @@ export * from "./KickStart";
 export * from "./Studied2";
 export * from "./SecurityCam";
 export * from "./Airbag";
+export * from "./DualSense";
+export * from "./PlaneToilet";

@@ -267,6 +267,22 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    vent holes on its back with `ventLit` and gas puffs `vent`), `CrashCar` (side-on, nose toward +x: `x`, `crush`, `ghost`, the
    crash sensor `sensorLit` and the wire to the wheel `wire`), `CrashBarrier`, `TestTrack`, `BAG` (shared layout). Illustrations,
    not to scale.
+8o. **DualSense** — `DualSense.tsx` (2026-12-10, for v-20261210-21): `DualSensePad` (a PS5-style controller, face toward +z: white
+   wings and grips, black centre, touchpad with its light bar `bar`, sticks, D-pad, face buttons, bumpers; `ghost`/`ghostL` x-ray the
+   right/left grip to show the trigger unit inside; `rPull`/`rBlock`, `lPull`/`lBlock` drive each trigger, `rFinger`/`lFinger` a
+   finger on it, `*ArmLit`, `*MotorLit`, `*Contact` glow parts), `TriggerUnit` (the adaptive-trigger unit side-on in x-y, pivot at the
+   origin, finger side +x: the trigger paddle and its tail, a DC motor whose shaft carries a worm gear, the toothed wheel the worm
+   turns 22 times slower, the arm on the wheel that swings into the tail's path; `pull`, `block`, `buzz`, `inside`, `shell`),
+   `triggerAngle`, `armAngle`, `tailAt`, `dsPoint` (points for labels), `Finger3D`, `GameScreen`, `ConsoleBox`, `BoxStack`, `DS`.
+   Layout from the DualSense teardowns (motor -> worm gear -> gear -> arm against the trigger). Illustrations, not to scale.
+8p. **Airliner vacuum toilet** — `PlaneToilet.tsx` (2026-12-10, for v-20261210-22): `VacuumToilet` (steel bowl on a shroud, seat
+   and lid `lid`, the valve disc at the outlet `valve`, the rinse ring `rinse`, the contents `waste`, `ghost`), `FlushPanel`,
+   `VacuumPipe` (a tube along `PIPE` from the bowl under the cabin floor to the tank; `slug`, `flow`, `lit`; `pipeAt(u)`),
+   `HoldingTank` (`fill`), `VentLine`, `AirlinerCut` (the airliner cut open along its side, nose toward -x: far half, glass near
+   half `ghost`, nose and tail cones, fin, cabin floor `floorGhost`, windows, seat rows, lavatory walls), `VentFlow` (air leaving the
+   vent), `AirDots` (air as dots, denser = thicker), `CloudSea`, `VacuumBlower` (`spin`), `DeliveryTag`, `ServiceTruck`, `LAV`.
+   Layout from Gizmodo and Kemper's 1975 patent (valve at the bowl's bottom, a pipe to a holding tank pulled by the cabin-to-outside
+   pressure difference at altitude, a blower lower down). Illustrations, not to scale.
 9. **The cast** — `Character3D` "Byte" (poses `idle | point | pointLeft | shrug | surprised | wave |
    think`, faces, seeded blinks, `talk` ranges).
 
