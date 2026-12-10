@@ -1,0 +1,21 @@
+{
+  "agent": "research",
+  "day": "2026-12-11",
+  "startedAt": "2026-12-10T18:42:53Z",
+  "finishedAt": "2026-12-10T18:48:39Z",
+  "summary": "Friday demand pass for the geography channel: added 4 topics (continent with the most countries, Antarctica's seven claims, Napoleon keeping Louisiana, Lesotho inside South Africa), restored 2 war_contested topics the prune had cut, and proposed a fix so the prune stops emptying whole formats.",
+  "decision": "acted",
+  "why": "prune-feed's 30-topic cap dropped every open war_contested topic while formats_due still asks for one; every_continent, war_alt_history and why_shaped were under the 3-topic minimum. This month's breakouts favour whole-continent questions, matching our topic_fit (scale=continent, region=africa winning).",
+  "findings": [
+    {"title": "The feed's 30-topic cap empties formats", "detail": "Hans Island, Gibraltar and the South China Sea (all of war_contested) were cut as 'below the best 30'. 14 formats x 3 topics is more than 30, and the test and war formats always score lowest. Proposal geo-prune-keeps-format-minimum (adopt, high).", "link": "channels/geography-maps-geopolitical-mysteries/research/2026-12-11.md"},
+    {"title": "Which continent has the most countries: 1.3M and 302K this month", "detail": "Edward-19 1.3M on 146K subs (8.9x); Vector_Fox 302K in 2 days on 97K. Added as an every_continent topic with counts computed from the map.", "link": "https://youtube.com/shorts/W8L8W-8euCs"},
+    {"title": "Antarctica's claims: 188K in one day on 17.1K subs", "detail": "Copies this week 700-4.1K, at or above ours. Added as war_contested with all seven claims labelled.", "link": "https://youtube.com/shorts/13gm01yJigo"},
+    {"title": "Crowded piles skipped", "detail": "Hans Island (8+ copies this week, under 1.2K), Rome never fell, Africa's straight borders, Baarle.", "link": "channels/geography-maps-geopolitical-mysteries/research/2026-12-11.md"}
+  ],
+  "changes": [
+    {"title": "4 topics added, 2 restored, 1 rejected", "detail": "continent-most-countries, who-owns-antarctica, napoleon-keeps-louisiana, lesotho-inside-south-africa; Gibraltar and South China Sea restored; Russia time zones rejected (told 9 Dec)", "branch": "agent/research/2026-12-11/geography-maps-geopolitical-mysteries"},
+    {"title": "Proposal geo-prune-keeps-format-minimum (adopt)", "detail": "prune keeps each mixed format's best 3 open topics beyond the 30 cap", "branch": "agent/research/2026-12-11/geography-maps-geopolitical-mysteries"}
+  ],
+  "nextCheck": "2026-12-12",
+  "links": [{"label": "Report", "url": "channels/geography-maps-geopolitical-mysteries/research/2026-12-11.md"}]
+}
