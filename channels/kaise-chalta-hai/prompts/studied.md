@@ -10,7 +10,7 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 
 ## Rules (most-seen first)
 
-- **R-force-diagram-overlay** (3d, seen in 1 study): when when describing invisible forces or flow: Overlay pulsing directional 3D arrows to visualize physical forces or water pressure.. Our kit: LiftArrow
+- **R-force-diagram-overlay** (3d, seen in 1 study): when when describing invisible forces or flow: Overlay pulsing directional 3D arrows to visualize physical forces or water pressure.. Our kit: FlowArrow, LiftArrow
 - **R-synced-3d-assembly** (3d, seen in 1 study): when when the line describes structural construction steps: Animate 3D parts sliding/falling into place exact to spoken verb audio cues.. Our kit: AssemblyFlyIn, ExplodedStack3D, moments on a spoken word
 - **R-technical-term-pin** (text, seen in 1 study): when when the line defines a technical term: Display checked label badge with pointer line at key technical term spoken moment.. Our kit: TermPin, moments on a spoken word
 - **R-counter-example-morph** (3d, seen in 1 study): when When addressing common misconceptions: Morph primary model into alternative geometry and apply force simulation.. Our kit: MisconceptionMorph
