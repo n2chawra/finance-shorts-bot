@@ -1,0 +1,20 @@
+{
+  "agent": "dashboard",
+  "day": "2026-12-10",
+  "startedAt": "2026-12-10T16:31:54Z",
+  "finishedAt": "2026-12-10T16:45:40Z",
+  "summary": "Bug hunt on every page (all checks pass), a first code review of the Long videos page, and three changes: one bug fix and two backlog ideas.",
+  "decision": "acted",
+  "why": "The Long videos header raised a false red alarm when no long Analytics day existed; Analytics' empty cards couldn't tell 'stats stopped' from 'no viewers'; small phone buttons were under the 44 px touch target.",
+  "findings": [
+    {"title": "Long videos: misleading 'No YouTube Analytics in 28 days'", "detail": "Shown in red even for a first long video still inside YouTube's 2-3 day lag."},
+    {"title": "Live site up, slow database answer", "detail": "/api/health: us-east-2, database 3.2 s (220 ms yesterday); likely a cold start."}
+  ],
+  "changes": [
+    {"title": "Long videos header names the missing Analytics correctly", "detail": "Neutral for 4 days after the newest long video, red after.", "branch": "agent/dashboard/2026-12-10"},
+    {"title": "Analytics Reach and Audience say when deep stats stopped", "detail": "Amber note with a link to Notifications after 48 h without a deep stats run; smoke test.", "branch": "agent/dashboard/2026-12-10"},
+    {"title": "44 px touch targets on phone buttons", "detail": "All channels 'Open' and Study 'Study again'; smoke test.", "branch": "agent/dashboard/2026-12-10"}
+  ],
+  "nextCheck": "2026-12-13",
+  "links": [{"label": "Report", "url": "improvement/dashboard/2026-12-10.md"}]
+}

@@ -1182,10 +1182,17 @@
       "id": "phone-touch-targets",
       "kind": "idea",
       "title": "Phone: small buttons (All channels 'Open', Study 'Study again') under the 44 px touch target",
-      "detail": "Several inline buttons are about 28 px tall on a phone; Apple and Google ask for 44-48. Raise the hit area (padding, not visual size) on the pages the owner uses from the phone.",
+      "detail": "Several inline buttons are about 28 px tall on a phone; Apple and Google ask for 44-48. Raise the hit area (padding, not visual size) on the pages the owner uses from the phone. Done: a hit-44 utility (globals.css) gives a 44 px ::after hit area on touch screens and phone width without changing the look; on All channels' Open buttons and Study's 'Study again' (now the full-width 'tap' size on a phone). Smoke test measures it.",
       "page": "portfolio",
       "found": "2026-12-07",
-      "status": "open"
+      "status": "done",
+      "done": "2026-12-10",
+      "lastTouched": {
+        "apps/dashboard/src/app/portfolio/page.tsx": "2026-12-10",
+        "apps/dashboard/src/app/study/page.tsx": "2026-12-10",
+        "apps/dashboard/src/app/globals.css": "2026-12-10",
+        "apps/dashboard/e2e/smoke.spec.ts": "2026-12-10"
+      }
     },
     {
       "id": "feedback-taste-stuck-open",
@@ -1207,19 +1214,39 @@
       "id": "overview-stats-freshness",
       "kind": "idea",
       "title": "Overview/Analytics: say how old the YouTube numbers are, amber when stale",
-      "detail": "When YouTube sign-in breaks, stats stop but the cards keep showing the last numbers as if current. Palantir's and Qualtrics' freshness widgets show 'last updated' (relative within a day, a date after) and when the next update is due; a small 'Stats from 9 h ago' chip that turns amber past two missed stats runs (stats.yml every 3 h) would tell the owner the numbers are frozen without opening Notifications.",
+      "detail": "When YouTube sign-in breaks, stats stop but the cards keep showing the last numbers as if current. Palantir's and Qualtrics' freshness widgets show 'last updated' (relative within a day, a date after) and when the next update is due; a small 'Stats from 9 h ago' chip that turns amber past two missed stats runs (stats.yml every 3 h) would tell the owner the numbers are frozen without opening Notifications. Found already shipped on 2026-12-10: Overview, Analytics and Long videos colour the 'YouTube Analytics through <day>' line (lib/stats-age.ts).",
       "page": "overview",
       "found": "2026-12-09",
-      "status": "open"
+      "status": "done",
+      "done": "2026-12-10"
     },
     {
       "id": "analytics-empty-says-why",
       "kind": "idea",
       "title": "Analytics: an empty chart says why (stats not synced vs nothing in range)",
-      "detail": "NN/g on empty states: an inaccurate status message is worse than none. Today an empty Analytics card reads the same whether stats.yml hasn't synced (e.g. sign-in broken) or the range really has no videos. Naming the cause, with a link to the sign-in notification when that's it, turns a blank card into the fix.",
+      "detail": "NN/g on empty states: an inaccurate status message is worse than none. Today an empty Analytics card reads the same whether stats.yml hasn't synced (e.g. sign-in broken) or the range really has no videos. Naming the cause, with a link to the sign-in notification when that's it, turns a blank card into the fix. Done (the source/audience half): when the deep stats job hasn't run for 48 h (or never), the Reach and Audience tabs open with an amber note naming it and linking Notifications, so their empty cards don't read as 'no viewers'. Smoke test serves a 3-day-old run.",
       "page": "analytics",
       "found": "2026-12-09",
-      "status": "open"
+      "status": "done",
+      "done": "2026-12-10",
+      "lastTouched": {
+        "apps/dashboard/src/app/analytics/page.tsx": "2026-12-10",
+        "apps/dashboard/src/lib/stats-age.ts": "2026-12-10",
+        "apps/dashboard/e2e/smoke.spec.ts": "2026-12-10"
+      }
+    },
+    {
+      "id": "long-freshness-28-days",
+      "kind": "bug",
+      "title": "Long videos: header said 'No YouTube Analytics in 28 days' in red when no long Analytics day existed at all",
+      "detail": "The page reads every stored day, not 28, and a first long video has no Analytics day for 2-3 days anyway. Now: 'No YouTube Analytics for the long videos yet', neutral for 4 days after the newest long video, red after.",
+      "page": "long",
+      "found": "2026-12-10",
+      "status": "done",
+      "done": "2026-12-10",
+      "lastTouched": {
+        "apps/dashboard/src/app/long/page.tsx": "2026-12-10"
+      }
     }
   ]
 }
