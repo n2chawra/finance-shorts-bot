@@ -1,0 +1,46 @@
+{
+  "agent": "auditor",
+  "day": "2026-12-11",
+  "startedAt": "2026-12-10T15:32:54Z",
+  "finishedAt": "2026-12-10T15:37:36Z",
+  "summary": "All checks green. Fixed one generator bug: the format mix and the early-stop rule left out Shorts made before 05:30 IST on their start day (a UTC vs IST date), so geography's first category-plan Short wasn't counted. The data audit was 24 h old (GitHub starts it ~13 h late now), so the dashboard-vs-YouTube check was skipped and the owner asked to add a second schedule. Wrote 8 video analyses.",
+  "decision": "acted",
+  "why": "data-audit.json generatedAt 2026-12-09T15:10Z, older than 6 h: duty 1 skipped, owner notification data-audit-late. Review of generator and renderer (oldest areas) found gen-014 in generator/formats.py _since.",
+  "findings": [
+    {
+      "title": "Data audit starts later every day (all channels)",
+      "detail": "Cron 02:23 UTC; started 10:37, 11:48, 13:28, 15:07 UTC on 6-9 Dec and not by 15:37 UTC on 10 Dec. Notification on Geography."
+    },
+    {
+      "title": "Geography: mixSince compared UTC dates with IST (gen-014)",
+      "detail": "v-20261209-11 (your_country, 05:19 IST on 9 Dec) fell out of the mix and early-stop counts."
+    },
+    {
+      "title": "Disaster Desk: beat 2 still the biggest drop",
+      "detail": "Eschede Short −23 points at 6.4 s on the second line; the beat-2 code rule applies from 11 Dec."
+    },
+    {
+      "title": "How Tech still red on a stale alert (wrk-012)",
+      "detail": "Main is green tonight; the 'main's tests fail' notice needs resolving by the owner."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Format mix and early stop count IST days (gen-014)",
+      "detail": "generator/formats.py _since uses history.ist_day; generator/tests/test_mix.py test_mix_since_is_an_ist_date fails on the old code. Also applies to longStop.since.",
+      "branch": "agent/auditor/2026-12-11"
+    },
+    {
+      "title": "8 video analyses on the Analytics page",
+      "detail": "Geography 1, How Tech 2, Craze & Crash 1, Disaster Desk 3, Naksha Bharat 1.",
+      "branch": "agent/auditor/2026-12-11"
+    }
+  ],
+  "nextCheck": "2026-12-12",
+  "links": [
+    {
+      "label": "Report",
+      "url": "improvement/auditor/2026-12-11.md"
+    }
+  ]
+}
