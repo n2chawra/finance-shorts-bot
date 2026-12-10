@@ -254,3 +254,13 @@ def test_a_format_whose_first_three_shorts_flop_pauses(root: Path) -> None:
     put_cfg(root, [f if f["id"] != "shape_play" else {**f, "earlyStopOverride": True} for f in MIXED],
             mixSince="2026-12-09", earlyStop={"first": 3, "minViews48h": 700})
     assert formats.early_stops(es, root) == {}
+
+
+def test_mix_since_is_an_ist_date(root: Path) -> None:
+    """A Short made at 05:19 IST on mixSince's day has a UTC created_at of the day before (auditor 2026-12-11: geography's
+    v-20261209-11 fell out of the mix and the early stop)."""
+    put_cfg(root, MIXED, mixSince="2026-12-09")
+    early = {**dated("why_shaped", "2026-12-08", 10), "created_at": "2026-12-08T23:49:53.725983+00:00"}
+    assert {r["id"]: r for r in formats.due([early], root)}["why_shaped"]["count"] == 1
+    late = {**dated("why_shaped", "2026-12-08", 11), "created_at": "2026-12-08T18:00:00+00:00"}   # 23:30 IST on 8 Dec
+    assert {r["id"]: r for r in formats.due([late], root)}["why_shaped"]["count"] == 0

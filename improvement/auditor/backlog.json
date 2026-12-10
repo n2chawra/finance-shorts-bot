@@ -1283,6 +1283,20 @@
       "severity": "low",
       "found": "2026-12-10",
       "status": "open"
+    },
+    {
+      "id": "gen-014",
+      "kind": "bug",
+      "title": "mixSince and longStop.since compared a UTC date with the owner's IST date",
+      "detail": "generator/formats.py _since took created_at[:10], a UTC date, and compared it with mixSince / longStop.since, which the owner writes as IST dates. Every video run starts at 04:07 IST (22:37 UTC the day before), so the first Shorts of the mixSince day fell out of the mix count and the early-stop count: geography's v-20261209-11 (your_country, created 2026-12-08T23:49Z = 05:19 IST on 9 Dec) was not counted. Fixed: _since uses history.ist_day; test_mix_since_is_an_ist_date fails on the old code.",
+      "files": [
+        "generator/formats.py",
+        "generator/tests/test_mix.py"
+      ],
+      "severity": "medium",
+      "found": "2026-12-11",
+      "status": "fixed",
+      "fixed": "2026-12-11"
     }
   ]
 }

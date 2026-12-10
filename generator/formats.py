@@ -17,6 +17,7 @@ from pathlib import Path
 
 from .settings import ROOT
 from .channels import cpath, rel
+from .history import ist_day
 
 FILE = Path("improvement") / "research" / "formats.json"
 MIN_VIEWS = 100_000      # a reference video below this doesn't show demand
@@ -118,7 +119,16 @@ def _settings(root: Path = ROOT) -> dict:
 
 
 def _since(e: dict, since: str | None) -> bool:
-    return not since or str(e.get("created_at") or "")[:10] >= since
+    """Whether a history entry was made on or after `since`, an IST date like every date the owner writes (a Short made
+    at 05:19 IST on 9 Dec has a UTC `created_at` of 8 Dec 23:49 and its id says 20261209)."""
+    if not since:
+        return True
+    made = str(e.get("created_at") or "")
+    try:
+        day = ist_day(made)
+    except ValueError:
+        day = made[:10]
+    return day >= since
 
 
 def _window(entries: list[dict], since: str | None = None) -> list[dict]:
