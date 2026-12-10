@@ -38,6 +38,9 @@ const DATA = data as unknown as { outline: Shape; states: Shape[]; neighbours: S
 // rebuilding data/india.json from Natural Earth (scripts/build_india_map.py) never brings the old name back.
 for (const st of DATA.states) if (st.properties.name === "Kerala") (st.properties as { hi: string }).hi = "केरलम";
 
+/** India's official outline as GeoJSON (for pieces that place things inside it: `people.tsx`). */
+export const indiaOutline = (): Feature<Geometry> => DATA.outline;
+
 /** Every state and UT by its English name ("Uttar Pradesh", "Ladakh", "Dadra and Nagar Haveli and Daman and Diu"). */
 export const INDIA_STATES: readonly string[] = DATA.states.map((s) => s.properties.name);
 /** A state's new official name, for code that names it in English (owner research, 2026-11-25: Kerala is
