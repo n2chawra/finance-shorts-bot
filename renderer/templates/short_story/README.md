@@ -202,6 +202,10 @@ Every shape keeps one spine (`generator/story.py` checks it):
      thinks before giving them anything) / "Basketball made him rich. Watch this." (no name, a tease)
    `generator/story.py` `hook_problems` fails a "You think …?" hook, one whose first sentence has no
    name and no figure, and one that ends on a stock tag ("Watch this.", "Here's why.").
+   A hook in Devanagari (no capital letters to read names by) sets the script's top-level
+   `"hook_names"` to the words of the hook that name the subject, and says them: "डायलिसिस मशीन में
+   खून बाहर जाता है, फिर साफ़ होकर कैसे लौटता है?" with `"hook_names": "डायलिसिस मशीन"`, never only "खून
+   बाहर जाकर, साफ़ होकर कैसे लौटता है?" (owner, 2026-12-10: the title named dialysis, the spoken hook didn't).
 2. **Promise** by 6 s (`role: promise`): the question the fact raises ("So where did the billion
    come from?"). Never a count of what is coming ("three clues…").
 3. **A figure on screen** by 9 s.

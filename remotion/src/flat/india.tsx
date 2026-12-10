@@ -50,6 +50,9 @@ const keyOf = (name: string): string => STATE_ALIASES[name.toLowerCase()] ?? nam
 /** The name a state goes by today, in English ("Kerala" -> "Keralam"). */
 export const stateNow = (name: string): string => Object.entries(STATE_ALIASES).find(([, k]) => k === name)?.[0].replace(/^./, (c) => c.toUpperCase()) ?? name;
 /** A state's or UT's name in Devanagari (Natural Earth's `name_hi`; Kerala as केरलम, its name since 2026). */
+/** A state's (or union territory's) shape by its English name, for drawing over `IndiaMap` with the map's own path
+ * (`useMap().path(stateShape("Kerala"))`), as `RegionFill` does. */
+export const stateShape = (name: string): Feature<Geometry> | undefined => byName(name) as Feature<Geometry> | undefined;
 export const stateHi = (name: string): string => DATA.states.find((s) => s.properties.name === keyOf(name))?.properties.hi ?? name;
 /** A colour for each state from `palette`, never the same as a state it touches (greedy, biggest
  * neighbourhoods first; deterministic). `offset` rotates the palette so videos don't all look alike. */

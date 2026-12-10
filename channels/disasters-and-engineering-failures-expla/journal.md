@@ -19,3 +19,4 @@
 2026-12-07 acted: adopted 2026-12-05-tag-over-board-title (HonestyTag corner topRight), because the tag printed over six case-board titles on L-20261205-41. dd-wide-to-medium waits (1/8 a side, day 4 of 7); dd-long-title-3d 0/4. Re-check 2026-12-10.
 2026-12-08 waited: dd-wide-to-medium 1 of 8 Shorts a side with data (day 5 of 7); dd-long-title-3d 0 of 4 long videos per arm, because the data isn't in. Re-check 2026-12-10.
 2026-12-09 waited: dd-wide-to-medium 2 of 8 a side at day 6 of 7 (expect an extension), dd-long-title-3d 0 of 4 long; note: long videos now need a real moment every 3 spoken words (recent longs ran 4-5). Re-check 2026-12-10.
+2026-12-10 acted: extended dd-wide-to-medium to 14 days (extended: true) because the evaluator found no clear difference at day 7 (on 3, off 2). dd-long-title-3d waits (0 of 4 long a side). Re-check 2026-12-14.

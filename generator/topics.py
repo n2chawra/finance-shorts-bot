@@ -669,6 +669,8 @@ def check_plan(plan: dict, entries: list[dict], today: str, blocked: list[str], 
         elif not promo_of and (why := blocked_reason(topic, today, fmt, root)) is not None:
             # (a promo's facts were checked when its long video was made, days ago)
             out.append(f"feed topic {feed_id!r} can't be used: {why}")
+        elif not promo_of and (wiki := wikipedia_problems(topic, root)):
+            out += [f"feed topic {feed_id!r} can't be used: {w}" for w in wiki]
         elif not promo_of and not is_urgent(topic, today):
             # a crowded story is allowed, told from its own angle (owner, 2026-12-03)
             from . import saturation
@@ -680,6 +682,33 @@ def check_plan(plan: dict, entries: list[dict], today: str, blocked: list[str], 
         out += check_trend(trend, today)
     out += [p for p in visible_problems(plan, root, fmt) if p not in out and not (INVISIBLE in p and any(INVISIBLE in o for o in out))]
     return out
+
+
+WIKIPEDIA = re.compile(r"wikipedia\.org|^\s*wikipedia\b", re.I)
+
+
+def wikipedia_allowed(root: Path = ROOT) -> bool:
+    """A channel's profile says where its facts come from; only one that names Wikipedia (with its cited source
+    checked, India Maps and Kaise Chalta Hai) may use it."""
+    try:
+        return "wikipedia" in cpath(root, "channel/profile.md").read_text(encoding="utf-8").lower()
+    except OSError:
+        return True
+
+
+def wikipedia_problems(topic: dict, root: Path = ROOT) -> list[str]:
+    """A sourced fact from Wikipedia, on a channel whose profile doesn't allow it (geography research 2026-12-10,
+    geo-sources-not-wikipedia: 28 of 42 Shorts' descriptions named Wikipedia, 6 only Wikipedia; the profile lists
+    statistics offices, the UN, the World Bank, Britannica and official sources)."""
+    if wikipedia_allowed(root):
+        return []
+    bad = [f for f in topic.get("facts") or [] if WIKIPEDIA.search(str(f.get("url") or "")) or WIKIPEDIA.search(str(f.get("source") or ""))]
+    if not bad:
+        return []
+    labels = ", ".join(repr(str(f.get("label") or f.get("value"))) for f in bad[:3])
+    return [f"{len(bad)} of its facts come from Wikipedia ({labels}); this channel's profile.md sources facts from "
+            f"official and reputable publishers (statistics offices, the UN, the World Bank, Britannica, a government's "
+            f"own page): pick another topic, and research re-sources this one"]
 
 
 def visible_problems(plan: dict, root: Path = ROOT, fmt: str = "short") -> list[str]:
