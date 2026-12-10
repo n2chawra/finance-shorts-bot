@@ -155,8 +155,8 @@ export const VacuumPipe: React.FC<Group & { path?: V3[]; r?: number; slug?: numb
     <group {...g}>
       <mesh geometry={geo} material={m} castShadow />
       {slug >= 0 && slug <= 1 && (
-        <mesh position={pipeAt(slug, path)} material={mat("clay", LAV.waste)}>
-          <sphereGeometry args={[r * 1.05, 12, 10]} />
+        <mesh position={pipeAt(slug, path)} material={glow(TECH.amber, 0.9)}>
+          <sphereGeometry args={[r * 1.7, 14, 10]} />
         </mesh>
       )}
       {flow > 0.02 && Array.from({ length: 8 }, (_, i) => {
@@ -174,7 +174,7 @@ export const VacuumPipe: React.FC<Group & { path?: V3[]; r?: number; slug?: numb
 /** The holding tank (a capsule tank along x with straps, a level `fill` 0..1 seen through `ghost`). */
 export const HoldingTank: React.FC<Group & { fill?: number; ghost?: number; lit?: number }> = ({ fill = 0.3, ghost = 0.6, lit = 0, ...g }) => {
   const l = qz(lit, 5);
-  const shell = ghost > 0.05 ? xray(l > 0 ? TECH.amber : "#b8c6d8", 0.5) : mat("brushed", "#aab2bc");
+  const shell = ghost > 0.05 ? mat("glass", l > 0 ? "#ffd59a" : "#cfe0f0", { transparent: true, opacity: 0.4 }) : mat("brushed", "#aab2bc");
   const fl = c01(fill);
   return (
     <group {...g}>
@@ -202,16 +202,16 @@ export const AirlinerCut: React.FC<Group & { ghost?: number; lights?: number; fl
   const skin = mat("glossy", LAV.skin);
   const gh = qz(ghost, 6);
   const near = gh > 0.05 ? xray("#bcd4ff", 0.18 + 0.3 * (1 - gh)) : skin;
-  const inner = React.useMemo(() => new THREE.MeshStandardMaterial({ color: "#d7dde6", side: THREE.BackSide, roughness: 0.6 }), []);
+  const inner = React.useMemo(() => new THREE.MeshStandardMaterial({ color: "#4a5361", side: THREE.BackSide, roughness: 0.7 }), []);
   return (
     <group {...g}>
       {/* the far half of the fuselage, open toward the camera */}
       <mesh position={[0, R * 0.55, 0]} rotation-z={Math.PI / 2} material={inner}>
         <cylinderGeometry args={[R, R, L, 40, 1, true, Math.PI, Math.PI]} />
       </mesh>
-      <mesh position={[0, R * 0.55, 0]} rotation-z={Math.PI / 2} material={near}>
+      {gh < 0.99 && <mesh position={[0, R * 0.55, 0]} rotation-z={Math.PI / 2} material={near}>
         <cylinderGeometry args={[R + 0.02, R + 0.02, L, 40, 1, true, 0, Math.PI]} />
-      </mesh>
+      </mesh>}
       {/* nose and tail cones */}
       <mesh position={[-L / 2 - 1.2, R * 0.55, 0]} rotation-z={Math.PI / 2} material={near}>
         <coneGeometry args={[R, 2.4, 40, 1, true]} />
@@ -233,13 +233,16 @@ export const AirlinerCut: React.FC<Group & { ghost?: number; lights?: number; fl
           <BevelGeometry args={[0.28, 0.4, 0.02]} />
         </mesh>
       ))}
-      {/* seats: rows of backs along the floor */}
+      {/* seats: rows of seats (cushion, back, headrest) along the floor */}
       {Array.from({ length: 6 }, (_, i) => (
         <group key={i} position={[-1.6 + i * 0.85, 0, 0]}>
           {[-0.75, 0, 0.75].map((z) => (
-            <mesh key={z} position={[0, 0.5, z]} material={mat("glossy", "#2a4f8f")}>
-              <BevelGeometry args={[0.18, 0.95, 0.5]} />
-            </mesh>
+            <group key={z} position={[0, 0, z]}>
+              <mesh position={[0.05, 0.3, 0]} material={mat("glossy", "#2a4f8f")}><BevelGeometry args={[0.42, 0.12, 0.5]} /></mesh>
+              <mesh position={[0.24, 0.68, 0]} rotation-z={-0.12} material={mat("glossy", "#2a4f8f")}><BevelGeometry args={[0.1, 0.75, 0.5]} /></mesh>
+              <mesh position={[0.29, 1.08, 0]} rotation-z={-0.12} material={mat("glossy", "#e9edf2")}><BevelGeometry args={[0.11, 0.16, 0.36]} /></mesh>
+              <mesh position={[0.05, 0.12, 0]} material={mat("brushed", "#7d8590")}><BevelGeometry args={[0.06, 0.24, 0.06]} /></mesh>
+            </group>
           ))}
         </group>
       ))}
@@ -391,3 +394,54 @@ export const DeliveryTag: React.FC<Group & { swing?: number }> = ({ swing = 0, .
     </group>
   </group>
 );
+
+/** The airliner seen from outside, solid (nose toward -x, same layout as AirlinerCut): a white fuselage with a row of
+ * windows and a blue cheatline, nose and tail cones, the fin and tailplanes, swept wings with two engines. `see` 0..1
+ * turns the skin to glass so the parts inside (drawn by the caller) show through. */
+export const AirlinerBody: React.FC<Group & { see?: number }> = ({ see = 0, ...g }) => {
+  const L = LAV.len, R = LAV.r, cy = R * 0.55;
+  const sv = qz(see, 5);
+  const skin = sv > 0.05 ? xray("#cfe3ff", 0.3 + 0.4 * (1 - sv)) : mat("glossy", LAV.skin);
+  const wing = mat("glossy", "#d9dee6");
+  return (
+    <group {...g}>
+      <mesh position={[0, cy, 0]} rotation-z={Math.PI / 2} material={skin}>
+        <cylinderGeometry args={[R, R, L, 48]} />
+      </mesh>
+      <mesh position={[-L / 2 - 1.2, cy, 0]} rotation-z={Math.PI / 2} material={skin}>
+        <sphereGeometry args={[R, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2]} />
+      </mesh>
+      <mesh position={[L / 2 + 1.6, cy + 0.4, 0]} rotation-z={-Math.PI / 2 + 0.12} material={skin}>
+        <coneGeometry args={[R, 3.2, 40]} />
+      </mesh>
+      {sv < 0.5 && Array.from({ length: 26 }, (_, i) => (
+        <mesh key={i} position={[-L / 2 + 0.4 + i * 0.6, cy + 0.45, R * 0.985]} material={mat("glossy", "#1d2430")}>
+          <BevelGeometry args={[0.2, 0.28, 0.04]} />
+        </mesh>
+      ))}
+      {sv < 0.5 && (
+        <mesh position={[0, cy - 0.15, 0]} rotation-z={Math.PI / 2} material={mat("glossy", "#2a5bd7")}>
+          <cylinderGeometry args={[R + 0.01, R + 0.01, L, 48, 1, true, Math.PI * 0.25, Math.PI * 0.12]} />
+        </mesh>
+      )}
+      {/* fin and tailplanes */}
+      <mesh position={[L / 2 + 1.4, cy + R + 1.2, 0]} rotation-z={-0.5} material={mat("glossy", "#2a5bd7")}>
+        <BevelGeometry args={[1.6, 2.6, 0.14]} />
+      </mesh>
+      <mesh position={[L / 2 + 1.6, cy + 0.4, 0]} material={wing}>
+        <BevelGeometry args={[1.2, 0.1, 5.0]} />
+      </mesh>
+      {/* wings and engines */}
+      {[-1, 1].map((s2) => (
+        <group key={s2}>
+          <mesh position={[0.6, cy - R * 0.55, s2 * 4.2]} rotation-y={s2 * 0.45} material={wing} castShadow>
+            <BevelGeometry args={[2.0, 0.16, 7.0]} />
+          </mesh>
+          <mesh position={[-0.6, cy - R * 0.55 - 0.45, s2 * 3.0]} rotation-z={Math.PI / 2} material={mat("brushed", "#c3c8d0")}>
+            <cylinderGeometry args={[0.45, 0.4, 1.6, 28]} />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  );
+};
