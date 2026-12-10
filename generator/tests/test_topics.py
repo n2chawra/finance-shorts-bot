@@ -371,3 +371,20 @@ def test_long_plan_reads_the_long_feed_first(root: Path) -> None:
     # a long plan on a topic only the Shorts feed has still finds it
     feed(root, topic("short-only"))
     assert topics.source_topic({**long_plan, "topic": {"feed_id": "short-only"}}, root)["id"] == "short-only"
+
+
+def test_a_wikipedia_fact_is_refused_where_the_profile_does_not_allow_it(root: Path) -> None:
+    """geo-sources-not-wikipedia (2026-12-10): a channel whose profile doesn't name Wikipedia picks another topic."""
+    wiki = {**FACT, "source": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Geography_of_Chile"}
+    feed(root, topic("wk", facts=[wiki]), topic("ok"))
+    profile = topics.cpath(root, "channel/profile.md")
+    profile.parent.mkdir(parents=True, exist_ok=True)
+    profile.write_text("**Where facts come from.** National statistics offices, the UN, Britannica.", encoding="utf-8")
+    plan = make_plan()
+    plan["topic"]["feed_id"] = "wk"
+    assert any("come from Wikipedia" in p for p in topics.check_plan(plan, [], TODAY, [], TEMPLATES, root))
+    plan["topic"]["feed_id"] = "ok"
+    assert not any("Wikipedia" in p for p in topics.check_plan(plan, [], TODAY, [], TEMPLATES, root))
+    profile.write_text("Wikipedia only with its cited source checked.", encoding="utf-8")
+    plan["topic"]["feed_id"] = "wk"
+    assert not any("Wikipedia" in p for p in topics.check_plan(plan, [], TODAY, [], TEMPLATES, root))
