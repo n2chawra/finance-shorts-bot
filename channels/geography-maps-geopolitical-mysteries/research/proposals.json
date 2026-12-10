@@ -143,6 +143,26 @@
       "status": "adopted",
       "route": "adopt",
       "priority": "normal"
+    },
+    {
+      "id": "geo-prune-keeps-format-minimum",
+      "date": "2026-12-11",
+      "area": "pipeline",
+      "title": "prune-feed's 30-topic cap empties whole formats on a channel with a format mix",
+      "change": "In generator/topics.py prune(), before cutting open topics below MAX_OPEN, keep the best 3 open topics of every format with mix > 0 that is not retired or paused by earlyStop (the best 1 for group 'trial'), reading research/formats.json for the channel; only the rest compete for the remaining places, and the cap may be exceeded by the protected ones. Add a test: a feed of 35 open topics where the 4 lowest-scoring are one format's only topics keeps 3 of them.",
+      "evidence": [
+        "2026-12-11 prune-feed dropped all three open war_contested topics (Hans Island 7.2, Gibraltar 7.16, South China Sea 6.96) and Singapore: a format with mix 1 was left with no topic while formats_due still asks for it",
+        "14 formats x 3 topics (agents/research.md 2d) is 39+ topics, over MAX_OPEN 30, so the cap and the per-format minimum cannot both hold",
+        "test-tier and war formats score 0 on 'tier' and sit at 6.7-7.2, so they are always the ones cut; tonight's restored and new topics for them score 6.7-7.96 and will be cut again tomorrow"
+      ],
+      "expectedEffect": "Every format in the mix always has topics, so the planner can follow formats_due instead of falling back to the core formats; the category verdicts get their 6 Shorts.",
+      "confidence": "high",
+      "effort": "S",
+      "risk": "The feed grows to ~40 open topics; prune still removes expired, stale and rejected ones.",
+      "metric": "qa_failures",
+      "status": "new",
+      "route": "adopt",
+      "priority": "high"
     }
   ]
 }

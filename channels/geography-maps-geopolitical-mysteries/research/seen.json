@@ -1,7 +1,7 @@
 {
   "claudeCode": {
-    "latest": "2.1.340",
-    "checked": "2026-12-10",
+    "latest": "2.1.341",
+    "checked": "2026-12-11",
     "notes": [
       "2.1.325: scheduled tasks ask before running a skill that declares allowed-tools or hooks unless Skill(name) is in permissions.allow",
       "2.1.328: auto mode on more cloud platforms; mcp_tool hooks can block on a failed call. Nothing for the pipeline.",
@@ -22,7 +22,8 @@
       "2.1.337: 'Run in background' for skills in cloud/Remote Control sessions, /plugin install <git address>, mod UI additions, fixes. Nothing for the pipeline.",
       "2026-12-07: still 2.1.337, no new release. Nothing for the pipeline.",
       "2.1.339: Haiku 5.5 on Bedrock/Vertex/Foundry, a prompt before continuing under another account, fixes (scheduled task timing among them). Nothing for the pipeline on the Pro plan.",
-      "2.1.340: admin effort lock, gateway audit fields, many desktop/cloud fixes (Esc no longer stops background agents in cloud sessions). Nothing for the pipeline."
+      "2.1.340: admin effort lock, gateway audit fields, many desktop/cloud fixes (Esc no longer stops background agents in cloud sessions). Nothing for the pipeline.",
+      "2.1.341: fixes scheduled tasks sometimes running in several sessions at once (could explain any doubled routine run), customHeadersHelper for gateways. Nothing to change."
     ]
   },
   "sources": {
