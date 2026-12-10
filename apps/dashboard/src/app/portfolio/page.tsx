@@ -78,7 +78,7 @@ function ChannelCard({ c, color }: { c: PortfolioChannel; color: string }) {
           </div>
         </div>
         <button type="button" onClick={open} aria-label={`Open ${brandName(c)}`}
-          className="flex shrink-0 items-center gap-1 rounded-md px-1.5 py-1 text-[12.5px] font-medium text-ink2 transition-colors hover:bg-surface-3 hover:text-ink">Open<ArrowRight aria-hidden className="size-3.5" /></button>
+          className="hit-44 flex shrink-0 items-center gap-1 rounded-md px-1.5 py-1 text-[12.5px] font-medium text-ink2 transition-colors hover:bg-surface-3 hover:text-ink">Open<ArrowRight aria-hidden className="size-3.5" /></button>
       </div>
       <p className="mt-3 text-[12.5px] leading-snug text-ink2">{c.verdict.why}</p>
       {health && c.health?.reason && <p className="mt-1 text-[12px] leading-snug text-muted">Health: {c.health.reason}</p>}
@@ -284,7 +284,7 @@ function TodayStrip({ today, channels }: { today: Today[]; channels: PortfolioCh
               <div className="flex shrink-0 items-center gap-3">
                 <span data-testid="today-views" className="text-right text-[12px] leading-tight text-muted"><span className="block text-[14px] font-semibold tabular-nums text-ink">{t.views24h === null ? "—" : fmtCompact(t.views24h)}</span>views 24 h</span>
                 <button type="button" onClick={() => { switchTo(c.id); router.push("/"); }} aria-label={`Switch to ${b.name}`}
-                  className="flex items-center gap-1 rounded-md px-1.5 py-1 text-[12.5px] font-medium text-ink2 transition-colors hover:bg-surface-3 hover:text-ink">Open<ArrowRight aria-hidden className="size-3.5" /></button>
+                  className="hit-44 flex items-center gap-1 rounded-md px-1.5 py-1 text-[12.5px] font-medium text-ink2 transition-colors hover:bg-surface-3 hover:text-ink">Open<ArrowRight aria-hidden className="size-3.5" /></button>
               </div>
             </li>
           );

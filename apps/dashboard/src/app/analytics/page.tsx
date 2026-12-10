@@ -2,7 +2,7 @@
 "use client";
 
 import {
-  Activity, BarChart3, Clock, Compass, ExternalLink, Eye, Globe2, Heart, LayoutGrid, Lightbulb, MonitorSmartphone, MousePointerClick, Radio, Search, Share2,
+  Activity, AlertTriangle, BarChart3, Clock, Compass, ExternalLink, Eye, Globe2, Heart, LayoutGrid, Lightbulb, MonitorSmartphone, MousePointerClick, Radio, Search, Share2,
   Sparkles, Timer, TrendingUp, Trophy, Users, UserPlus, Wand2,
 } from "lucide-react";
 import Link from "next/link";
@@ -18,7 +18,7 @@ import { label, viewedPct } from "@/lib/labels";
 import { useStudio } from "@/lib/queries";
 import { useYtTitles } from "@/lib/yt-titles";
 import { METRIC as SCORE, median } from "@/lib/scorecard-logic";
-import { STATS_AGE_CLASS, statsAge } from "@/lib/stats-age";
+import { STATS_AGE_CLASS, deepStale, statsAge } from "@/lib/stats-age";
 import type { Fmt, Range, Studio } from "@/lib/studio-schema";
 
 const TABS = [
@@ -242,11 +242,28 @@ function RealtimeTab({ d }: { d: Studio }) {
 
 // ---------------- reach ----------------
 
+/** Over the Reach and Audience tabs when the deep stats job has stopped: their empty cards then mean "not synced",
+ *  not "nothing happened" (an empty state that names the wrong cause is worse than none). */
+function DeepStaleNote({ d }: { d: Studio }) {
+  if (!deepStale(d.refreshed.deep)) return null;
+  return (
+    <div role="note" data-testid="deep-stale" className="flex items-start gap-2.5 rounded-xl border border-warning/40 bg-warning-soft px-4 py-3 text-[13px] leading-relaxed text-warning-text">
+      <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0" />
+      <p>
+        {d.refreshed.deep ? `Sources and audience last synced ${fmtRelative(d.refreshed.deep)}` : "Sources and audience have never synced"}: the daily deep stats job
+        isn&apos;t running, so an empty card below may be missing data rather than no viewers. Check{" "}
+        <Link href="/notifications" className="font-semibold underline">Notifications</Link> for a YouTube sign-in problem.
+      </p>
+    </div>
+  );
+}
+
 function Reach({ d }: { d: Studio }) {
   const t = d.totals;
   const b = d.breakdowns;
   return (
     <>
+      <DeepStaleNote d={d} />
       <div className="grid gap-4 lg:grid-cols-[1.2fr_1fr]">
         <Card title="Traffic sources" icon={Compass} description="How viewers found the videos"><Donut slices={b.traffic} /></Card>
         <Card title="From impression to subscriber" icon={MousePointerClick} description="Each step's rate against the one before">
@@ -354,6 +371,7 @@ function Audience({ d }: { d: Studio }) {
   const sub = b.subscribed;
   return (
     <>
+      <DeepStaleNote d={d} />
       <Card title="Where viewers are" icon={Globe2} description="Views by country; deeper blue means more views">
         <WorldMap slices={b.country} />
         <div className="mt-4 grid gap-x-6 md:grid-cols-2">

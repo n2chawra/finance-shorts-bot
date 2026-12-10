@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { useToast } from "@/components/toast";
-import { Badge, Button, Card, Empty, ErrorNote, Loading, PageHeader, SelectField, Stagger, type Tone, fieldClass } from "@/components/ui";
+import { Badge, Button, Card, Empty, ErrorNote, Loading, PageHeader, SelectField, Stagger, type Tone, buttonClass, fieldClass } from "@/components/ui";
 import { fmtDayKey, fmtRelative } from "@/lib/format";
 import { useAddStudy, useRetryStudy, useStudies, useVideos } from "@/lib/queries";
 import type { Study } from "@/lib/study";
@@ -189,10 +189,12 @@ function RetryButton({ id, label = "Retry" }: { id: string; label?: string }) {
   const retry = useRetryStudy();
   const toast = useToast();
   return (
-    <Button size="sm" icon={RotateCcw} disabled={retry.isPending}
+    // "tap" + hit-44: a full-width button with a 44 px touch target on a phone (it was a 32 px "sm" one)
+    <button type="button" className={`${buttonClass("default", false, "tap")} hit-44`} disabled={retry.isPending}
       onClick={() => retry.mutate(id, { onSuccess: () => toast("Back in the queue: Gemini watches it again in a few minutes"), onError: (err) => toast(err.message, "error") })}>
+      <RotateCcw aria-hidden className="size-4" />
       {retry.isPending ? "Queuing…" : label}
-    </Button>
+    </button>
   );
 }
 
