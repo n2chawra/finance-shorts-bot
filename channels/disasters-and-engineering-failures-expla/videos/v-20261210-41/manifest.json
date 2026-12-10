@@ -1,0 +1,414 @@
+{
+  "id": "v-20261210-41",
+  "createdAt": "2026-12-10T16:50:10.541737+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "Lake Peigneur, November 1980: an oil rig drilling in a shallow Louisiana lake punched into the salt mine under it, the fresh water dissolved the hole wider and a whirlpool drained the whole lake into the mine, pulling down the rig and barges while the miners below fled",
+    "category": "plant",
+    "reach": "global",
+    "feed_id": "2026-12-10-lake-peigneur-drill-drains-lake"
+  },
+  "title": "Lake Peigneur: How One Drill Hole Drained a Whole Lake",
+  "description": "Where did a whole Louisiana lake go when one oil drill touched what lay beneath it?\nWe rebuild the November 1980 Lake Peigneur disaster in 3D: the rig on the lake, the salt mine under it, and the whirlpool that took the water, the rig and the barges.\nSources: UPI archive, 64 Parishes.\nBased on official investigation reports and published sources. 3D scenes are reconstructions, not actual footage.",
+  "hashtags": [
+    "#Shorts",
+    "#LakePeigneur",
+    "#Louisiana",
+    "#Engineering",
+    "#Disaster"
+  ],
+  "hookStyle": "question",
+  "cta": "The rig's position or the mine maps: which would you check first? Comment",
+  "seed": 38419,
+  "style": {
+    "palette": "ocean",
+    "genre": "brace",
+    "key": "D",
+    "bpm": 70,
+    "voice": "bm_lewis",
+    "arms": {
+      "length": "30-50",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "bm_lewis",
+    "base_speed": 1.0,
+    "cast": {
+      "narrator": "bm_lewis",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "How did one oil drill make Lake Peigneur vanish?",
+        "start": 0.4,
+        "seconds": 3.06,
+        "window": 3.83,
+        "fill": 0.799
+      },
+      {
+        "scene": "spin",
+        "text": "The water began to circle the rig. Then the rig tilted, and its 7 workers abandoned it.",
+        "start": 4.13,
+        "seconds": 5.93,
+        "window": 6.57,
+        "fill": 0.903
+      },
+      {
+        "scene": "under",
+        "text": "What was under the lake? A salt mine, dug deep into a giant plug of solid salt.",
+        "start": 10.7,
+        "seconds": 5.28,
+        "window": 5.93,
+        "fill": 0.89
+      },
+      {
+        "scene": "drill",
+        "text": "The drill bit punched right through the mine's roof.",
+        "start": 16.63,
+        "seconds": 2.67,
+        "window": 3.3,
+        "fill": 0.809
+      },
+      {
+        "scene": "dissolve",
+        "text": "Why did that matter? Fresh water dissolves salt, so the hole kept growing wider.",
+        "start": 19.93,
+        "seconds": 5.0,
+        "window": 5.67,
+        "fill": 0.882
+      },
+      {
+        "scene": "miners",
+        "text": "Down below, 50 miners fled as the lake poured into the tunnels.",
+        "start": 25.6,
+        "seconds": 4.29,
+        "window": 4.97,
+        "fill": 0.863
+      },
+      {
+        "scene": "fail",
+        "text": "The whirlpool swallowed the rig, then 10 barges, then the whole lake.",
+        "start": 30.57,
+        "seconds": 4.35,
+        "window": 5.0,
+        "fill": 0.87
+      },
+      {
+        "scene": "payoff",
+        "text": "Then the canal ran backwards into the hole, a 150 foot waterfall. And no one died.",
+        "start": 35.57,
+        "seconds": 6.12,
+        "window": 6.77,
+        "fill": 0.904
+      },
+      {
+        "scene": "loop",
+        "text": "All from one drill, in one quiet lake.",
+        "start": 42.33,
+        "seconds": 2.6,
+        "window": 3.23,
+        "fill": 0.805
+      }
+    ]
+  },
+  "durationSec": 46,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -18.2,
+    "lufs": -16.0,
+    "music_under_voice_db": 22.5,
+    "sfx_under_voice_db": 10.6
+  },
+  "experiments": {
+    "dd-wide-to-medium": "on"
+  },
+  "heard": {
+    "hookVoice": "bm_lewis",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-check after lint and fix: the payoff now lands NO ONE KILLED on the mine's lift headframe on the Jefferson Island shore with its cage up and empty and no onlookers, which matches the sources (all miners escaped, no one injured: UPI 21 Nov 1980, Wikipedia). The hook without 'in Louisiana', with caption NOV 1980 · LOUISIANA, is accurate (64 Parishes). All 5 facts were confirmed earlier on UPI and 64 Parishes. Lake plate labelled SQ MI and 64 Parishes added to Sources at ship, per the coordinator."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 2: the three big problems are fixed. The 150 ft waterfall now pours down the crater wall, large and clear; the lake shrinks back from mud banks on 'whole lake' with the barges circling in; the BARGES and WATERFALL plates read 10 and 150 on their spoken figures. Layout and craft clean, 46 s, audio on target",
+        "[minor] 36-37 s: the canal at the start of the payoff still reads as a pale strip; the reversal is clearer once the falls start",
+        "[minor] 39-40 s: the top of the waterfall runs just behind the WATERFALL · FEET plate",
+        "[minor] under beat 13-14 s: the first frames are a near-empty grid before the cut-away builds",
+        "fingerprint: 017cfe7bd898bedd.e5e2d1983daaa985"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-10T14:49:46.947238+00:00",
+      "finishedAt": "2026-12-10T14:49:46.947238+00:00",
+      "notes": [
+        "description opens with 'how can one', already used by v-20261204-41",
+        "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-10T14:49:49.988112+00:00",
+      "finishedAt": "2026-12-10T14:49:49.988112+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-10T14:51:03.524184+00:00",
+      "finishedAt": "2026-12-10T14:51:03.524184+00:00",
+      "notes": [
+        "description mentions '64', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}…) or drop it",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-10T14:51:09.023303+00:00",
+      "finishedAt": "2026-12-10T14:51:09.023303+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-10T14:51:09.994002+00:00",
+      "finishedAt": "2026-12-10T14:51:09.994002+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-10T14:52:04.267509+00:00",
+      "finishedAt": "2026-12-10T14:52:04.267509+00:00",
+      "notes": [
+        "All 5 facts confirmed on their source pages: UPI 21 Nov 1980 (7 rig workers abandoned, 50 fled the mine, 10 barges in the crater, 1-square-mile lake, no one injured) and 64 Parishes (150-ft waterfall, Delcambre Canal reversed, 20 Nov 1980); rig tilt and drill piercing the mine confirmed on Wikipedia; verify list met (no blame assigned, no depth or settlement figures, barges only as day-one count). Notes: Wikipedia gives 55 miners and a 164-ft fall (sourced values kept); description says 'Sources: UPI.' and should add 64 Parishes; the lake plate should read square miles, not a bare 1."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-10T14:58:19.039670+00:00",
+      "finishedAt": "2026-12-10T14:58:19.039670+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-10T15:00:39.015966+00:00",
+      "finishedAt": "2026-12-10T15:00:39.015966+00:00",
+      "notes": [
+        "payoff beat ('died' moment, place, things): the new picture of the rig crew and miners standing safe on the shore looking down at the falls is not in any source (UPI 21 Nov 1980, 64 Parishes, Wikipedia say only that the 7 rig workers abandoned the rig, the miners escaped and no one was injured; none says they watched the waterfall). On a true-stories channel the picture may show only what the sources say, and a group looking on is the reaction shot lessons.md #3 forbids. Fix: drop the onlookers and land NO ONE KILLED on the waterfall and the empty crater (or on the empty lift cage at the surface / the empty crew boat), then re-check.",
+        "hook change checked and fine: 'How did one oil drill make Lake Peigneur vanish?' is accurate, and the caption NOV 1980 · LOUISIANA matches 64 Parishes (20 Nov 1980, Iberia Parish, Louisiana). Earlier notes still stand: description should add 64 Parishes to its sources; the lake plate should read 1 sq mi."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-10T14:58:19.908165+00:00",
+      "finishedAt": "2026-12-10T15:04:30.588098+00:00",
+      "notes": [
+        "fingerprint: f6292efaf3b57946.ae4a26ab990ec36c",
+        "the effects sit only 9.8 dB under the voice (at least 10): lower their gains or use fewer",
+        "3 of 11 stills are mostly empty background (at 10 s, 35 s, 40 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: the turn starts at 43% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-10T15:05:34.406064+00:00",
+      "finishedAt": "2026-12-10T15:05:34.406064+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-10T15:06:55.292554+00:00",
+      "finishedAt": "2026-12-10T15:06:55.292554+00:00",
+      "notes": [
+        "Re-check after lint and fix: the payoff now lands NO ONE KILLED on the mine's lift headframe on the Jefferson Island shore with its cage up and empty and no onlookers, which matches the sources (all miners escaped, no one injured: UPI 21 Nov 1980, Wikipedia). The hook without 'in Louisiana', with caption NOV 1980 · LOUISIANA, is accurate (64 Parishes). All 5 facts were confirmed earlier on UPI and 64 Parishes. Lake plate labelled SQ MI and 64 Parishes added to Sources at ship, per the coordinator."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-10T15:06:49.003552+00:00",
+      "finishedAt": "2026-12-10T15:12:42.104225+00:00",
+      "notes": [
+        "fingerprint: 5e2e51ed7f7a841e.492f8b717fb1f6ea",
+        "46 s, ocean/brace (preview only)",
+        "note: the turn starts at 43% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-10T15:14:06.952843+00:00",
+      "finishedAt": "2026-12-10T15:19:53.529525+00:00",
+      "notes": [
+        "fingerprint: 5e2e51ed7f7a841e.1fd7d0c7b94fa624",
+        "46 s, ocean/brace (preview only)",
+        "note: the turn starts at 43% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-10T15:20:55.731121+00:00",
+      "finishedAt": "2026-12-10T15:20:55.731121+00:00",
+      "notes": [
+        "[script] payoff 36-42 s (Falls.tsx): the payoff event is not drawn. 'The canal ran backwards into the hole, a 150 foot waterfall' plays over a frame that is ~80% flat brown crater wall and sand with grey spray balls; the canal at 10% is dry, the waterfall is a short pale band at the top edge half hidden behind the CANAL/WATERFALL plates, and the reversal is only the label 'CANAL · RUNNING BACKWARDS'. Show the canal water turning and pouring over the lip as a tall falling sheet down the crater wall, big and clear of the plates (move the plates lower or the falls to the right), with the crater starting to fill",
+        "[script] fail 33-36 s (Lake.tsx mode fail): 'then the whole lake' plays over a full green lake with tighter rings; the lake never drops. Draw the water level falling to a muddy crater (shore and lake bed appearing) and the barges at the bottom edge sliding into the funnel, not sitting under the captions",
+        "[script] lesson 16 repeated: counters finish one or two words after their figure is spoken. At ~35 s the BARGES plate reads 7 while the caption says '10'; at ~39 s WATERFALL · FEET reads 46 while it says '150'; the RIG CREW count ends on 'workers', after '7'. End each count at w('10') / w('150') / w('7') (the figure's own word), not at e('barges') / e('waterfall') / e('workers')",
+        "[minor] under beat 13-14 s: the first frames are a near-empty grid before the cut-away builds; start with the ground layers already drawn",
+        "[minor] 15 s: 'SALT MINE' label still typing ('SALT MI') mid-line; readable by beat end"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-10T15:22:32.702019+00:00",
+      "finishedAt": "2026-12-10T15:22:32.702019+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-10T15:24:53.428693+00:00",
+      "finishedAt": "2026-12-10T15:31:01.390656+00:00",
+      "notes": [
+        "fingerprint: 0cab15569d405dce.5de7e1d02c8a7c3b",
+        "46 s, ocean/brace (preview only)",
+        "note: the turn starts at 43% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-10T15:32:42.059413+00:00",
+      "finishedAt": "2026-12-10T15:38:43.621984+00:00",
+      "notes": [
+        "fingerprint: 0cab15569d405dce.4c940df802da20a0",
+        "46 s, ocean/brace (preview only)",
+        "note: the turn starts at 43% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-10T15:40:45.347010+00:00",
+      "finishedAt": "2026-12-10T15:46:51.793252+00:00",
+      "notes": [
+        "fingerprint: 0cab15569d405dce.79a2478c93776437",
+        "46 s, ocean/brace (preview only)",
+        "note: the turn starts at 43% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-10T15:47:08.230561+00:00",
+      "finishedAt": "2026-12-10T15:47:08.230561+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-10T15:48:34.926165+00:00",
+      "finishedAt": "2026-12-10T15:55:24.535168+00:00",
+      "notes": [
+        "fingerprint: 017cfe7bd898bedd.e5e2d1983daaa985",
+        "46 s, ocean/brace (preview only)",
+        "note: the turn starts at 43% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-10T15:55:41.152908+00:00",
+      "finishedAt": "2026-12-10T15:55:41.152908+00:00",
+      "notes": [
+        "Round 2: the three big problems are fixed. The 150 ft waterfall now pours down the crater wall, large and clear; the lake shrinks back from mud banks on 'whole lake' with the barges circling in; the BARGES and WATERFALL plates read 10 and 150 on their spoken figures. Layout and craft clean, 46 s, audio on target",
+        "[minor] 36-37 s: the canal at the start of the payoff still reads as a pale strip; the reversal is clearer once the falls start",
+        "[minor] 39-40 s: the top of the waterfall runs just behind the WATERFALL · FEET plate",
+        "[minor] under beat 13-14 s: the first frames are a near-empty grid before the cut-away builds",
+        "fingerprint: 017cfe7bd898bedd.e5e2d1983daaa985"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-10T15:55:49.524247+00:00",
+      "finishedAt": "2026-12-10T16:49:05.843384+00:00",
+      "notes": [
+        "46 s, ocean/brace, peak -1.0 dB, mean -18.2 dB",
+        "note: the turn starts at 43% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-10T16:50:10.542222+00:00",
+      "finishedAt": "2026-12-10T16:50:10.542222+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261210-41",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261210-41"
+  }
+}
