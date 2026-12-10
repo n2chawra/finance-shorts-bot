@@ -1,0 +1,887 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 49018,
+ "story": "why_shaped",
+ "shape": "true-history",
+ "currency": "USD",
+ "style": {
+  "palette": "forest",
+  "genre": "explorer",
+  "key": "E",
+  "bpm": 78,
+  "look": {
+   "stage": "street",
+   "header": "strip",
+   "holder": "sign",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "45-65",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "myth",
+ "cta": "Ruler line or river line: which border would you rather live on? Comment",
+ "feed_id": "2026-12-10-us-canada-straight-border",
+ "facts": [
+  {
+   "label": "Length of the Canada–United States boundary, km",
+   "value": 8891,
+   "unit": "km",
+   "as_of": "2025-01-01",
+   "source": "International Boundary Commission",
+   "url": "https://internationalboundarycommission.org/en/the-boundary-and-you/interesting-facts.php",
+   "fixed": true
+  },
+  {
+   "label": "Year of the Convention that set the 49th parallel to the Rockies",
+   "value": 1818,
+   "unit": "year",
+   "as_of": "1818-10-20",
+   "source": "Natural Resources Canada",
+   "url": "https://natural-resources.canada.ca/earth-sciences/geography/international-boundaries/10943",
+   "fixed": true
+  },
+  {
+   "label": "Year of the Oregon Treaty",
+   "value": 1846,
+   "unit": "year",
+   "as_of": "1846-06-15",
+   "source": "Natural Resources Canada",
+   "url": "https://natural-resources.canada.ca/earth-sciences/geography/international-boundaries/10943",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.4,
+  "words": "Why so *straight*?",
+  "figure": "{fact1}",
+  "tag": "US–Canada border",
+  "angle": "claim",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "qMkYlIA7mgw",
+    "views": 37644273,
+    "what": "the plan's demand video: the US–Canada border on a map with its odd straight line and enclaves"
+   }
+  ],
+  "pattern": "the border itself on the map as the subject; ours shows the straight line glowing with a ruler on it between the two flags"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "The US and Canada's border runs straight as a ruler. Why?",
+   "events": {
+    "us": {
+     "word": "US"
+    },
+    "canada": {
+     "word": "Canada's"
+    },
+    "border": {
+     "word": "border"
+    },
+    "straight": {
+     "word": "straight"
+    },
+    "ruler": {
+     "word": "ruler"
+    },
+    "why": {
+     "word": "Why"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "on the map: the prairie border between the US and Canada, both countries in their flags, a glowing straight line along it with a giant wooden ruler lying on it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "ruler",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "us",
+      "what": "the US traces round and fills with its flag"
+     },
+     {
+      "at": "canada",
+      "what": "Canada traces round and fills with its flag"
+     },
+     {
+      "at": "border",
+      "what": "the straight border glows gold and draws itself west"
+     },
+     {
+      "at": "straight",
+      "what": "a giant ruler slides down onto the line"
+     },
+     {
+      "at": "ruler",
+      "what": "the camera pulls back as the line runs on to the Pacific"
+     },
+     {
+      "at": "why",
+      "what": "a big question mark drops onto the line"
+     }
+    ],
+    "things": [
+     "the US in its flag",
+     "Canada in its flag",
+     "the glowing straight border",
+     "a giant wooden ruler",
+     "question mark"
+    ],
+    "studied": "textured-country-fill",
+    "moment": "none: the hook asks the question; nothing happens to the land yet"
+   }
+  },
+  {
+   "id": "parallel",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "No river, no mountain: it's one line of latitude, the forty-ninth parallel.",
+   "events": {
+    "river": {
+     "word": "river"
+    },
+    "mountain": {
+     "word": "mountain"
+    },
+    "line": {
+     "word": "line"
+    },
+    "latitude": {
+     "word": "latitude"
+    },
+    "parallel": {
+     "word": "parallel"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Parallel",
+    "place": "on the map, closer on the prairie: the border line with the Red River and a mountain beside it, the map's lines of latitude drawn across",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "latitude",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "river",
+      "what": "a winding river draws across the border and a NO stamp slams on it"
+     },
+     {
+      "at": "mountain",
+      "what": "a mountain peak pops up beside the line and a NO stamp slams on it"
+     },
+     {
+      "at": "line",
+      "what": "lines of latitude draw across the whole map"
+     },
+     {
+      "at": "latitude",
+      "what": "the camera pushes in and one latitude line glows gold over the border"
+     },
+     {
+      "at": "parallel",
+      "what": "a sign drops on the line naming it the parallel"
+     }
+    ],
+    "things": [
+     "the straight border",
+     "a winding river",
+     "a mountain peak",
+     "no stamps",
+     "lines of latitude",
+     "a parallel sign"
+    ],
+    "moment": "none: the line is named; the land doesn't change"
+   }
+  },
+  {
+   "id": "length",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "This whole border is {fact1} long, but this stretch is its longest straight piece.",
+   "events": {
+    "whole": {
+     "word": "whole"
+    },
+    "border": {
+     "word": "border"
+    },
+    "is": {
+     "word": "is"
+    },
+    "long": {
+     "word": "long"
+    },
+    "stretch": {
+     "word": "stretch"
+    },
+    "longest": {
+     "word": "longest"
+    },
+    "piece": {
+     "word": "piece"
+    },
+    "reach": {
+     "sec": 2.1
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Length",
+    "place": "on the map: all of North America, the whole US–Canada border traced including Alaska's, a signpost on the prairie carrying the length",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "stretch",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "whole",
+      "what": "a bright line runs the whole border from the Atlantic past the Great Lakes"
+     },
+     {
+      "at": "border",
+      "what": "the line races on along the prairie to the Pacific"
+     },
+     {
+      "at": "is",
+      "what": "a sign drops beside the map with the border's length and pulses"
+     },
+     {
+      "what": "the racing line reaches the Pacific and the whole border flashes white",
+      "at": "reach"
+     },
+     {
+      "at": "long",
+      "what": "Alaska's border draws on in the north-west, down the panhandle"
+     },
+     {
+      "at": "stretch",
+      "what": "the camera moves in and the prairie stretch lights gold"
+     },
+     {
+      "at": "longest",
+      "what": "the ruler slides along the gold stretch end to end"
+     },
+     {
+      "at": "piece",
+      "what": "the rest of the border dims to a thin line"
+     }
+    ],
+    "things": [
+     "the whole border line",
+     "Alaska's border",
+     "a length sign",
+     "the gold straight stretch",
+     "the ruler"
+    ],
+    "fig": {
+     "length": "{fact1}"
+    },
+    "moment": "none: the border is measured, nothing moves on the land"
+   }
+  },
+  {
+   "id": "treaty",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "In {fact2}, Britain and the US split the prairie west of Lake of the Woods along it.",
+   "events": {
+    "britain": {
+     "word": "Britain"
+    },
+    "us": {
+     "word": "US"
+    },
+    "split": {
+     "word": "split"
+    },
+    "prairie": {
+     "word": "prairie"
+    },
+    "lake": {
+     "word": "Lake"
+    },
+    "along": {
+     "word": "along"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Treaty",
+    "place": "on the map at Lake of the Woods: two envoys standing on the prairie, one with Britain's flag and one with the US flag, a quill drawing the line west",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "lake",
+      "size": "close"
+     },
+     {
+      "at": "along",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "britain",
+      "what": "a British envoy pops up north of the line holding Britain's flag"
+     },
+     {
+      "at": "us",
+      "what": "an American envoy pops up south of it holding the US flag"
+     },
+     {
+      "at": "split",
+      "what": "a giant quill starts inking the line west across the prairie"
+     },
+     {
+      "at": "prairie",
+      "what": "prairie grass tufts sprout on both sides and a PRAIRIE label writes on"
+     },
+     {
+      "at": "lake",
+      "what": "a pin drops on Lake of the Woods and the camera pushes in"
+     },
+     {
+      "at": "along",
+      "what": "the quill runs on west and a sign with the year swings in"
+     }
+    ],
+    "things": [
+     "British envoy with flag",
+     "American envoy with flag",
+     "a giant quill",
+     "prairie grass",
+     "Lake of the Woods pin",
+     "year sign"
+    ],
+    "fig": {
+     "year": "{fact2}"
+    },
+    "moment": "none: a line is drawn; the land itself doesn't change"
+   }
+  },
+  {
+   "id": "stars",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Why a line of latitude? Surveyors fix it from the stars, anywhere, with no river needed.",
+   "events": {
+    "why": {
+     "word": "Why"
+    },
+    "surveyors": {
+     "word": "Surveyors"
+    },
+    "fix": {
+     "word": "fix"
+    },
+    "stars": {
+     "word": "stars"
+    },
+    "anywhere": {
+     "word": "anywhere"
+    },
+    "river": {
+     "word": "river"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Stars",
+    "place": "the prairie at night on the map, a surveyor standing on the line with a telescope on a tripod, the sky full of stars over the map",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "surveyors",
+      "size": "close"
+     },
+     {
+      "at": "anywhere",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "why",
+      "what": "the map darkens to night and stars come out"
+     },
+     {
+      "at": "surveyors",
+      "what": "a surveyor walks onto the line with a telescope"
+     },
+     {
+      "at": "fix",
+      "what": "the telescope tilts up to the North Star"
+     },
+     {
+      "at": "stars",
+      "what": "a dotted sight line runs from the star down to the line and the star flares"
+     },
+     {
+      "at": "anywhere",
+      "what": "boundary markers pop up one after another along the line to the west"
+     },
+     {
+      "at": "river",
+      "what": "a river squiggle draws in and is crossed out"
+     }
+    ],
+    "things": [
+     "night sky with stars",
+     "a surveyor",
+     "a telescope on a tripod",
+     "the North Star",
+     "boundary markers",
+     "a crossed-out river"
+    ],
+    "moment": "none: the line is found from the sky; the land doesn't change"
+   }
+  },
+  {
+   "id": "rockies",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "But the line stopped at the Rocky Mountains. Past them, both sides wanted the Oregon Country.",
+   "events": {
+    "stopped": {
+     "word": "stopped"
+    },
+    "rocky": {
+     "word": "Rocky"
+    },
+    "mountains": {
+     "word": "Mountains"
+    },
+    "past": {
+     "word": "Past"
+    },
+    "both": {
+     "word": "both"
+    },
+    "oregon": {
+     "word": "Oregon"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Rockies",
+    "place": "on the map at the Rocky Mountains: the line's end against the peaks, and the Oregon Country beyond them to the Pacific",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "past",
+      "size": "wide"
+     },
+     {
+      "at": "oregon",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "stopped",
+      "what": "the line's glowing head halts and a STOP stamp slams on it"
+     },
+     {
+      "at": "rocky",
+      "what": "a row of peaks rises along the Rockies"
+     },
+     {
+      "at": "mountains",
+      "what": "snow caps the peaks and the ROCKY MOUNTAINS label writes on"
+     },
+     {
+      "at": "past",
+      "what": "the camera pulls back west over the mountains to the coast"
+     },
+     {
+      "at": "both",
+      "what": "a British flag and a US flag plant themselves in the land beyond"
+     },
+     {
+      "at": "oregon",
+      "what": "the Oregon Country fills with a hatched pattern and its label"
+     }
+    ],
+    "things": [
+     "the line's end",
+     "the Rocky Mountains",
+     "stop stamp",
+     "Britain's flag",
+     "the US flag",
+     "the hatched Oregon Country"
+    ],
+    "studied": "textured-country-fill",
+    "moment": "none: the line stops; the land is only shaded as a region both wanted"
+   }
+  },
+  {
+   "id": "oregon",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "In {fact3}, the Oregon Treaty ran the same line straight on to the Pacific.",
+   "events": {
+    "oregon": {
+     "word": "Oregon"
+    },
+    "treaty": {
+     "word": "Treaty"
+    },
+    "same": {
+     "word": "same"
+    },
+    "straight": {
+     "word": "straight"
+    },
+    "pacific": {
+     "word": "Pacific"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "OregonTreaty",
+    "place": "on the map from the Rockies to the Pacific coast: a treaty scroll on the land and the quill drawing the line on west",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "same",
+      "size": "medium"
+     },
+     {
+      "at": "pacific",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "oregon",
+      "what": "a treaty scroll unrolls on the Oregon Country"
+     },
+     {
+      "at": "treaty",
+      "what": "a sign with the year swings in beside the scroll and pulses"
+     },
+     {
+      "at": "same",
+      "what": "the line's head lights up again at the Rockies"
+     },
+     {
+      "at": "straight",
+      "what": "the quill rides the line west over the mountains"
+     },
+     {
+      "at": "pacific",
+      "what": "the line reaches the coast and a ripple rings out on the sea"
+     }
+    ],
+    "things": [
+     "treaty scroll",
+     "year sign",
+     "the quill",
+     "the line crossing the Rockies",
+     "the Pacific coast"
+    ],
+    "fig": {
+     "year": "{fact3}"
+    },
+    "moment": "none: a line is drawn on; the land doesn't change"
+   }
+  },
+  {
+   "id": "island",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "Then it hit the sea and bent, so Vancouver Island stayed whole for Britain.",
+   "events": {
+    "hit": {
+     "word": "hit"
+    },
+    "sea": {
+     "word": "sea"
+    },
+    "bent": {
+     "word": "bent"
+    },
+    "vancouver": {
+     "word": "Vancouver"
+    },
+    "island": {
+     "word": "Island"
+    },
+    "britain": {
+     "word": "Britain"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Island",
+    "place": "on the map at the Strait of Georgia: the line meeting the sea, Vancouver Island just west of it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "vancouver",
+      "size": "close"
+     },
+     {
+      "at": "britain",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "hit",
+      "what": "the line's head reaches the water and splashes"
+     },
+     {
+      "at": "sea",
+      "what": "ripples ring out on the strait"
+     },
+     {
+      "at": "bent",
+      "what": "the line swings south down the middle of the strait, round the island's tip"
+     },
+     {
+      "at": "vancouver",
+      "what": "Vancouver Island traces round in gold"
+     },
+     {
+      "at": "island",
+      "what": "the island's VANCOUVER ISLAND label writes on and it lifts"
+     },
+     {
+      "at": "britain",
+      "what": "a British flag plants on the island"
+     }
+    ],
+    "things": [
+     "the line's head",
+     "the strait",
+     "the bent line",
+     "Vancouver Island",
+     "British flag"
+    ],
+    "moment": "none: the line bends round the island; the land doesn't change"
+   }
+  },
+  {
+   "id": "roberts",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "And it sliced off a tip of land: Point Roberts, part of the US you can only drive to through Canada.",
+   "events": {
+    "sliced": {
+     "word": "sliced"
+    },
+    "tip": {
+     "word": "tip"
+    },
+    "point": {
+     "word": "Point"
+    },
+    "roberts": {
+     "word": "Roberts"
+    },
+    "drive": {
+     "word": "drive"
+    },
+    "canada": {
+     "word": "Canada"
+    },
+    "us": {
+     "word": "US"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Roberts",
+    "place": "on the map at Point Roberts: the peninsula south of Vancouver with its tip hanging below the line, a road north through Canada and back into the US",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "point",
+      "size": "close"
+     },
+     {
+      "at": "drive",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sliced",
+      "what": "the line slashes across the peninsula with a spark"
+     },
+     {
+      "at": "tip",
+      "what": "the tip below the line lifts and fills with the US flag"
+     },
+     {
+      "at": "point",
+      "what": "a pin drops on the tip"
+     },
+     {
+      "at": "roberts",
+      "what": "the POINT ROBERTS label writes on"
+     },
+     {
+      "at": "us",
+      "what": "all the land below the line flashes in US colours"
+     },
+     {
+      "at": "drive",
+      "what": "a car pulls out of Point Roberts heading north into Canada"
+     },
+     {
+      "at": "canada",
+      "what": "the car's road runs round through Canada and back across the line into the US"
+     }
+    ],
+    "things": [
+     "the peninsula",
+     "the cut line",
+     "Point Roberts in the US flag",
+     "a pin",
+     "a car",
+     "the road through Canada"
+    ],
+    "moment": "none: the line cuts the land off; no land moves"
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "Ruler line or river line: which would you rather live on? Look again at that map.",
+   "events": {
+    "ruler": {
+     "word": "Ruler"
+    },
+    "river": {
+     "word": "river"
+    },
+    "which": {
+     "word": "which"
+    },
+    "live": {
+     "word": "live"
+    },
+    "look": {
+     "word": "Look"
+    },
+    "map": {
+     "word": "map"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": "on the map: North America again, the straight border with the ruler, the Rio Grande's winding border in the south",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "look",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ruler",
+      "what": "the ruler slides back onto the straight border"
+     },
+     {
+      "at": "river",
+      "what": "the Rio Grande's winding border lights up in the south"
+     },
+     {
+      "at": "which",
+      "what": "a sign with both choices swings in"
+     },
+     {
+      "at": "live",
+      "what": "a little house pops up on each line"
+     },
+     {
+      "at": "look",
+      "what": "the camera glides back to the hook's framing on the prairie"
+     },
+     {
+      "at": "map",
+      "what": "the straight border glows gold again"
+     }
+    ],
+    "things": [
+     "the straight border",
+     "the ruler",
+     "the Rio Grande border",
+     "choice sign",
+     "two little houses"
+    ],
+    "moment": "none: a choice is asked; the land doesn't change"
+   }
+  }
+ ],
+ "narrator": "bf_alice"
+}
