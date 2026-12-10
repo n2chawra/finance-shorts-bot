@@ -1,0 +1,804 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 51873,
+ "story": "body_machine",
+ "shape": "the-blood-ride",
+ "currency": "INR",
+ "style": {
+  "palette": "sky",
+  "genre": "acoustic",
+  "key": "D",
+  "bpm": 94,
+  "look": {
+   "stage": "studio",
+   "header": "strip",
+   "holder": "phone",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "shock_number",
+ "cta": "Next: which hospital machine should we open up? Comment",
+ "feed_id": "2026-12-09-dialysis-machine",
+ "facts": [
+  {
+   "label": "Length of a dialysis-centre session, hours",
+   "value": 4,
+   "unit": "count",
+   "as_of": "2026-12-09",
+   "source": "NIDDK",
+   "url": "https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/hemodialysis",
+   "fixed": true
+  },
+  {
+   "label": "Usual dialysis-centre sessions a week",
+   "value": 3,
+   "unit": "count",
+   "as_of": "2026-12-09",
+   "source": "NIDDK",
+   "url": "https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/hemodialysis",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.5,
+  "words": "Khoon *saaf* kaise?",
+  "tag": "Dialysis",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "TQA_4VvBIcM",
+    "views": 889303,
+    "what": "a dialysis patient with blood running through the tubes and a short question"
+   }
+  ],
+  "pattern": "the reference shows the blood leaving the body; ours shows the chair, the machine and both tubes, dark out and bright back, with three words over it"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "खून बाहर जाकर, साफ़ होकर कैसे लौटता है?",
+   "events": {
+    "खून": {
+     "word": "खून"
+    },
+    "बाहर": {
+     "word": "बाहर"
+    },
+    "साफ़": {
+     "word": "साफ़"
+    },
+    "कैसे": {
+     "word": "कैसे"
+    },
+    "लौटता": {
+     "word": "लौटता"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "a hospital dialysis ward by a big window on a bright morning: a patient reclines in a blue dialysis chair, a white dialysis machine beside him",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "बाहर",
+      "size": "medium"
+     },
+     {
+      "at": "लौटता",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "खून",
+      "what": "dark red already runs out of the patient's forearm along a clear tube toward the machine"
+     },
+     {
+      "at": "बाहर",
+      "what": "the camera glides in beside the chair, following the dark red stream along the tube into the machine"
+     },
+     {
+      "at": "साफ़",
+      "what": "the machine's roller pump turns and bright red comes out of the filter on its side"
+     },
+     {
+      "at": "कैसे",
+      "what": "the camera comes down beside the chair to the forearm, both tubes flowing"
+     },
+     {
+      "at": "लौटता",
+      "what": "close on the forearm: the bright red stream runs back in along the second tube while the dark red stream leaves by the first"
+     }
+    ],
+    "things": [
+     "patient in a blue dialysis chair",
+     "white dialysis machine",
+     "two clear tubes on the forearm",
+     "dark red stream out",
+     "bright red stream back",
+     "ward window"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "खून"
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "किडनी खून छानती है। वो रुक जाए, तो ये मशीन छानती है।",
+   "events": {
+    "किडनी": {
+     "word": "किडनी"
+    },
+    "छानती": {
+     "word": "छानती"
+    },
+    "रुक": {
+     "word": "रुक"
+    },
+    "मशीन": {
+     "word": "मशीन"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Why",
+    "place": "the same chair, the patient's body seen through like an X-ray, the machine beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "रुक",
+      "size": "medium"
+     },
+     {
+      "at": "मशीन",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "किडनी",
+      "what": "the patient's body turns see-through and two kidneys glow at the small of the back"
+     },
+     {
+      "at": "छानती",
+      "what": "red beads run through the kidneys and come out clean"
+     },
+     {
+      "at": "रुक",
+      "what": "the kidneys go dull grey and the beads stall in them, yellow waste specks piling up in the red stream"
+     },
+     {
+      "at": "मशीन",
+      "what": "the camera swings across to the machine: its screen lights and its pump starts turning, red stream running out along the tube"
+     }
+    ],
+    "things": [
+     "see-through patient",
+     "two kidneys",
+     "red beads",
+     "yellow waste specks",
+     "dialysis machine"
+    ],
+    "shows": "red beads run through the two kidneys and leave clean; then the kidneys go grey, waste specks pile up, and the red stream runs out along the tube into the machine instead",
+    "ref": "NIDDK, Hemodialysis: blood goes through a filter called a dialyzer outside the body; the dialyzer is packed with very thin hollow fibres; blood is pumped through the fibres while dialysis solution flows the opposite way outside them; wastes and extra fluid pass through the fibre walls into the solution; cleaned blood returns to the body"
+   },
+   "sfx": [
+    {
+     "kind": "pop",
+     "at": "रुक"
+    }
+   ]
+  },
+  {
+   "id": "pump",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "एक पंप, खून को हाथ से खींचकर इस फ़िल्टर तक लाता है।",
+   "events": {
+    "पंप": {
+     "word": "पंप"
+    },
+    "खून": {
+     "word": "खून"
+    },
+    "खींचकर": {
+     "word": "खींचकर"
+    },
+    "फ़िल्टर": {
+     "word": "फ़िल्टर"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Pump",
+    "place": "the front of the dialysis machine, at its round roller pump",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "पंप",
+      "size": "close"
+     },
+     {
+      "at": "फ़िल्टर",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पंप",
+      "what": "the camera pushes in to the round pump; its two rollers start turning"
+     },
+     {
+      "at": "खून",
+      "what": "each roller squeezes the tube and pushes a red slug ahead of it"
+     },
+     {
+      "at": "खींचकर",
+      "what": "the red stream is pulled from the arm line into the pump, bead by bead"
+     },
+     {
+      "at": "फ़िल्टर",
+      "what": "the camera follows the red stream up the line into the tall filter clipped on the machine's side"
+     }
+    ],
+    "things": [
+     "roller pump",
+     "two rollers squeezing a tube",
+     "red slugs",
+     "arm line",
+     "the filter"
+    ],
+    "shows": "two rollers turn inside the round pump, each squeezing the tube and pushing a slug of red stream along it from the arm toward the filter",
+    "ref": "NIDDK, Hemodialysis: blood goes through a filter called a dialyzer outside the body; the dialyzer is packed with very thin hollow fibres; blood is pumped through the fibres while dialysis solution flows the opposite way outside them; wastes and extra fluid pass through the fibre walls into the solution; cleaned blood returns to the body"
+   },
+   "sfx": [
+    {
+     "kind": "clatter",
+     "at": "पंप"
+    }
+   ]
+  },
+  {
+   "id": "filter",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "इस नली के अंदर, बाल जैसे पतले हज़ारों धागे भरे हैं।",
+   "events": {
+    "नली": {
+     "word": "नली"
+    },
+    "अंदर": {
+     "word": "अंदर"
+    },
+    "बाल": {
+     "word": "बाल"
+    },
+    "धागे": {
+     "word": "धागे"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Filter",
+    "place": "the dialyzer on the side of the machine, its casing turning to glass",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "अंदर",
+      "size": "close"
+     },
+     {
+      "at": "धागे",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "नली",
+      "what": "the tall filter tube on the machine's side, red stream entering at its top"
+     },
+     {
+      "at": "अंदर",
+      "what": "its plastic casing turns see-through and its inside shows"
+     },
+     {
+      "at": "बाल",
+      "what": "a packed bundle of hair-thin white threads runs top to bottom"
+     },
+     {
+      "at": "धागे",
+      "what": "a pin marks the filter as the DIALYZER while the threads fill red from the top down"
+     }
+    ],
+    "things": [
+     "dialyzer tube",
+     "see-through casing",
+     "bundle of hair-thin hollow threads",
+     "red stream filling the threads",
+     "term pin"
+    ],
+    "ref": "NIDDK, Hemodialysis: blood goes through a filter called a dialyzer outside the body; the dialyzer is packed with very thin hollow fibres; blood is pumped through the fibres while dialysis solution flows the opposite way outside them; wastes and extra fluid pass through the fibre walls into the solution; cleaned blood returns to the body",
+    "studied": "technical-term-pin"
+   },
+   "sfx": [
+    {
+     "kind": "glass",
+     "at": "अंदर"
+    }
+   ]
+  },
+  {
+   "id": "fibre",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "हर धागा अंदर से खोखला है, और खून इनके अंदर बहता है।",
+   "events": {
+    "हर": {
+     "word": "हर"
+    },
+    "खोखला": {
+     "word": "खोखला"
+    },
+    "खून": {
+     "word": "खून"
+    },
+    "बहता": {
+     "word": "बहता"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Fibre",
+    "place": "inside the dialyzer, magnified: a few hollow threads big across the frame, one sliced open lengthwise",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "खोखला",
+      "size": "medium"
+     },
+     {
+      "at": "बहता",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "हर",
+      "what": "the view dives into the bundle: a few threads big across the frame"
+     },
+     {
+      "at": "खोखला",
+      "what": "the nearest thread splits open lengthwise: it is a hollow tube"
+     },
+     {
+      "at": "खून",
+      "what": "red cells pour into it"
+     },
+     {
+      "at": "बहता",
+      "what": "the cells stream along inside the thread from left to right"
+     }
+    ],
+    "things": [
+     "hollow threads magnified",
+     "one thread sliced open",
+     "red cells streaming"
+    ],
+    "shows": "the nearest thread opens lengthwise and red cells stream through its hollow inside from left to right",
+    "ref": "NIDDK, Hemodialysis: blood goes through a filter called a dialyzer outside the body; the dialyzer is packed with very thin hollow fibres; blood is pumped through the fibres while dialysis solution flows the opposite way outside them; wastes and extra fluid pass through the fibre walls into the solution; cleaned blood returns to the body"
+   },
+   "sfx": [
+    {
+     "kind": "rush",
+     "at": "खून"
+    }
+   ]
+  },
+  {
+   "id": "fluid",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "धागों के बाहर, एक साफ़ घोल उल्टी दिशा में बहता है।",
+   "events": {
+    "धागों": {
+     "word": "धागों"
+    },
+    "बाहर": {
+     "word": "बाहर"
+    },
+    "घोल": {
+     "word": "घोल"
+    },
+    "उल्टी": {
+     "word": "उल्टी"
+    },
+    "बहता": {
+     "word": "बहता"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Fluid",
+    "place": "the same magnified threads, now with the space around them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "घोल",
+      "size": "medium"
+     },
+     {
+      "at": "उल्टी",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "धागों",
+      "what": "the camera eases back past the open thread to the space around the threads"
+     },
+     {
+      "at": "बाहर",
+      "what": "the empty space outside the threads"
+     },
+     {
+      "at": "घोल",
+      "what": "clear pale-blue liquid floods in around the threads"
+     },
+     {
+      "at": "उल्टी",
+      "what": "arrows show it: red stream runs left to right inside, the liquid right to left outside"
+     },
+     {
+      "at": "बहता",
+      "what": "the blue liquid streams leftward past the threads, the red cells still running right inside"
+     }
+    ],
+    "things": [
+     "magnified threads",
+     "clear pale-blue cleaning liquid",
+     "red stream inside",
+     "flow arrows both ways"
+    ],
+    "shows": "pale-blue cleaning liquid floods the space around the threads and runs right to left while the red stream inside runs left to right",
+    "ref": "NIDDK, Hemodialysis: blood goes through a filter called a dialyzer outside the body; the dialyzer is packed with very thin hollow fibres; blood is pumped through the fibres while dialysis solution flows the opposite way outside them; wastes and extra fluid pass through the fibre walls into the solution; cleaned blood returns to the body",
+    "studied": "force-diagram-overlay"
+   },
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "घोल"
+    }
+   ]
+  },
+  {
+   "id": "pores",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "दीवार के बारीक छेदों से, गंदगी घोल में निकल जाती है।",
+   "events": {
+    "दीवार": {
+     "word": "दीवार"
+    },
+    "बारीक": {
+     "word": "बारीक"
+    },
+    "गंदगी": {
+     "word": "गंदगी"
+    },
+    "निकल": {
+     "word": "निकल"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Pores",
+    "place": "close on the wall of one open thread, red cells inside, the liquid outside",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "बारीक",
+      "size": "extreme"
+     },
+     {
+      "at": "निकल",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "दीवार",
+      "what": "the camera goes in to the thread's wall"
+     },
+     {
+      "at": "बारीक",
+      "what": "tiny holes show all over the wall"
+     },
+     {
+      "at": "गंदगी",
+      "what": "small yellow waste specks in the red stream drift to the wall"
+     },
+     {
+      "at": "निकल",
+      "what": "the specks slip out through the holes into the liquid and are carried away, while the big red cells stay inside"
+     }
+    ],
+    "things": [
+     "thread wall with tiny holes",
+     "yellow waste specks",
+     "red cells too big to pass",
+     "pale-blue liquid carrying the waste away"
+    ],
+    "shows": "yellow waste specks in the red stream slip out through the tiny holes in the thread wall into the liquid and are carried off, while the red cells, too big for the holes, flow on inside",
+    "ref": "NIDDK, Hemodialysis: blood goes through a filter called a dialyzer outside the body; the dialyzer is packed with very thin hollow fibres; blood is pumped through the fibres while dialysis solution flows the opposite way outside them; wastes and extra fluid pass through the fibre walls into the solution; cleaned blood returns to the body"
+   },
+   "sfx": [
+    {
+     "kind": "squelch",
+     "at": "निकल"
+    }
+   ]
+  },
+  {
+   "id": "back",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "गंदा घोल नाली में जाता है, और साफ़ खून वापस हाथ में।",
+   "events": {
+    "गंदा": {
+     "word": "गंदा"
+    },
+    "नाली": {
+     "word": "नाली"
+    },
+    "साफ़": {
+     "word": "साफ़"
+    },
+    "वापस": {
+     "word": "वापस"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Back",
+    "place": "back in the ward, at the machine and the chair",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "नाली",
+      "size": "medium"
+     },
+     {
+      "at": "वापस",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "गंदा",
+      "what": "cut back to the ward: yellowish used liquid leaves the bottom of the filter along a thin line"
+     },
+     {
+      "at": "नाली",
+      "what": "it runs down into the drain at the back of the machine"
+     },
+     {
+      "at": "साफ़",
+      "what": "bright red leaves the filter's bottom along the return tube"
+     },
+     {
+      "at": "वापस",
+      "what": "close on the forearm as the bright red stream runs back in"
+     }
+    ],
+    "things": [
+     "filter",
+     "used liquid line to the drain",
+     "bright red stream in the return tube",
+     "patient's forearm"
+    ],
+    "shows": "the used yellowish liquid runs out of the filter down into the drain while the bright cleaned red stream runs along the return tube back into the forearm",
+    "ref": "NIDDK, Hemodialysis: blood goes through a filter called a dialyzer outside the body; the dialyzer is packed with very thin hollow fibres; blood is pumped through the fibres while dialysis solution flows the opposite way outside them; wastes and extra fluid pass through the fibre walls into the solution; cleaned blood returns to the body"
+   },
+   "sfx": [
+    {
+     "kind": "rush",
+     "at": "नाली"
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "पर ये मशीन, किडनी का पूरा काम नहीं कर पाती।",
+   "events": {
+    "मशीन": {
+     "word": "मशीन"
+    },
+    "किडनी": {
+     "word": "किडनी"
+    },
+    "पूरा": {
+     "word": "पूरा"
+    },
+    "नहीं": {
+     "word": "नहीं"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Turn",
+    "place": "the same chair, the patient see-through again beside the working machine",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "किडनी",
+      "size": "medium"
+     },
+     {
+      "at": "नहीं",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "मशीन",
+      "what": "the machine keeps pumping, red stream running out and back"
+     },
+     {
+      "at": "किडनी",
+      "what": "the patient's body turns see-through and the two grey kidneys show"
+     },
+     {
+      "at": "पूरा",
+      "what": "a gauge on the machine's screen fills toward full"
+     },
+     {
+      "at": "नहीं",
+      "what": "it stops part of the way and a few waste specks still drift in the red stream"
+     }
+    ],
+    "things": [
+     "working dialysis machine",
+     "grey kidneys",
+     "screen gauge stopping short of full",
+     "waste specks still in the red stream"
+    ],
+    "shows": "the machine's screen gauge rises toward full but stops part of the way, and waste specks still drift in the patient's red stream",
+    "ref": "NIDDK, Hemodialysis: blood goes through a filter called a dialyzer outside the body; the dialyzer is packed with very thin hollow fibres; blood is pumped through the fibres while dialysis solution flows the opposite way outside them; wastes and extra fluid pass through the fibre walls into the solution; cleaned blood returns to the body"
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "इसलिए हफ़्ते में {fact2} बार, {fact1} घंटे तक, बार-बार",
+   "events": {
+    "इसलिए": {
+     "word": "इसलिए"
+    },
+    "हफ़्ते": {
+     "word": "हफ़्ते"
+    },
+    "बार": {
+     "word": "बार"
+    },
+    "घंटे": {
+     "word": "घंटे"
+    },
+    "बार-बार": {
+     "word": "बार-बार"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Payoff",
+    "place": "the ward: the wall calendar and clock behind the chair, then back to the first frame's view",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "घंटे",
+      "size": "medium"
+     },
+     {
+      "at": "बार-बार",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "इसलिए",
+      "what": "the camera turns to the wall behind the chair"
+     },
+     {
+      "at": "हफ़्ते",
+      "what": "the week's calendar on the wall: three days get ticked"
+     },
+     {
+      "at": "बार",
+      "what": "the board beside it lights with the visits a week"
+     },
+     {
+      "at": "घंटे",
+      "what": "the clock's hands sweep round as the session board lights with the hours"
+     },
+     {
+      "at": "बार-बार",
+      "what": "the camera pulls back to the first view: the patient in the chair, red stream out and back"
+     }
+    ],
+    "things": [
+     "wall calendar with three days ticked",
+     "wall clock sweeping",
+     "session board",
+     "patient in the chair"
+    ],
+    "fig": {
+     "times": "{fact2}",
+     "hours": "{fact1}"
+    }
+   }
+  }
+ ],
+ "narrator": "parler:Rohit"
+}
