@@ -1,0 +1,679 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 61847,
+ "story": "what_if_swap",
+ "shape": "what-if",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "ember",
+  "genre": "monsoon",
+  "key": "E",
+  "bpm": 96,
+  "look": {
+   "stage": "night",
+   "header": "sticky",
+   "holder": "sign",
+   "entrance": "drop"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "New York ya Texas: aap kahan basoge? Comment",
+ "feed_id": "2026-12-08-india-on-americas-land",
+ "facts": [
+  {
+   "label": "India's population, 2025",
+   "value": 1463865525,
+   "unit": "count",
+   "as_of": "2025-12-31",
+   "source": "World Bank",
+   "url": "https://api.worldbank.org/v2/country/IND/indicator/SP.POP.TOTL?format=json&date=2025",
+   "fixed": true
+  },
+  {
+   "label": "India's surface area, km2",
+   "value": 3287263,
+   "unit": "km2",
+   "as_of": "2024-12-31",
+   "source": "World Bank",
+   "url": "https://api.worldbank.org/v2/country/IND/indicator/AG.SRF.TOTL.K2?format=json&date=2024",
+   "fixed": true
+  },
+  {
+   "label": "United States population, 2025",
+   "value": 341784857,
+   "unit": "count",
+   "as_of": "2025-12-31",
+   "source": "World Bank",
+   "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=US",
+   "fixed": true
+  },
+  {
+   "label": "United States surface area, km2",
+   "value": 9831510,
+   "unit": "km2",
+   "as_of": "2024-12-31",
+   "source": "World Bank",
+   "url": "https://api.worldbank.org/v2/country/USA/indicator/AG.SRF.TOTL.K2?format=json&date=2024",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "land",
+   "kind": "rate",
+   "part": 3287263,
+   "whole": 9831510,
+   "facts": {
+    "part": 2,
+    "whole": 4
+   }
+  },
+  {
+   "name": "ind",
+   "kind": "share",
+   "total": 1463865525,
+   "parts": 3287263,
+   "facts": {
+    "total": 1,
+    "parts": 2
+   }
+  },
+  {
+   "name": "usa",
+   "kind": "share",
+   "total": 341784857,
+   "parts": 9831510,
+   "facts": {
+    "total": 3,
+    "parts": 4
+   }
+  },
+  {
+   "name": "inus",
+   "kind": "share",
+   "total": 1463865525,
+   "parts": 9831510,
+   "facts": {
+    "total": 1,
+    "parts": 4
+   }
+  },
+  {
+   "name": "now",
+   "kind": "compare",
+   "a": "ind.per_part",
+   "b": "usa.per_part"
+  },
+  {
+   "name": "crowd",
+   "kind": "compare",
+   "a": "inus.per_part",
+   "b": "usa.per_part"
+  }
+ ],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.0,
+  "words": "Saare Indians *America* mein?",
+  "figure": "",
+  "tag": "America",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame of India's official outline packed with people dots hovering over a lit, nearly empty USA"
+ },
+ "narrator": "parler:Rohit",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "अगर सारे भारतीय अमेरिका में रहें, तो भीड़ कितनी?",
+   "events": {
+    "sare": {
+     "word": "सारे"
+    },
+    "bharatiya": {
+     "word": "भारतीय"
+    },
+    "america": {
+     "word": "अमेरिका"
+    },
+    "to": {
+     "word": "तो"
+    },
+    "bheed": {
+     "word": "भीड़"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "North America at night on the world map: the USA lit with its flag, India's official outline already lifted off and hovering over the Midwest packed with people dots, a 'काल्पनिक' tag on the map",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "bheed",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sare",
+      "what": "India's people dots pack in tighter, popping in across the outline"
+     },
+     {
+      "at": "bharatiya",
+      "what": "India rises higher off the map with its shadow"
+     },
+     {
+      "at": "america",
+      "what": "the USA traces bright round its border, its flag inside"
+     },
+     {
+      "at": "to",
+      "what": "India glides down toward the middle of the USA"
+     },
+     {
+      "at": "bheed",
+      "what": "a question badge pops on India's crowd"
+     }
+    ],
+    "things": [
+     "india outline with people dots",
+     "usa with flag",
+     "hypothetical tag",
+     "question badge"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "land",
+   "role": "promise",
+   "transition": "match",
+   "say": "भारत उठाकर अमेरिका पर रखिए तो वो बस {land_pct} ज़मीन ढकता है।",
+   "events": {
+    "bharat": {
+     "word": "भारत"
+    },
+    "uthakar": {
+     "word": "उठाकर"
+    },
+    "america": {
+     "word": "अमेरिका"
+    },
+    "rakhiye": {
+     "word": "रखिए"
+    },
+    "dhakta": {
+     "word": "ढकता"
+    },
+    "bas": {
+     "word": "बस"
+    }
+   },
+   "params": {
+    "component": "Land",
+    "place": "the lower 48 states close up: India's official outline set down on the USA at true scale, the rest of America left bare around it, a cover sign on India",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "dhakta",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bharat",
+      "what": "India's dots fade and India's saffron outline lifts"
+     },
+     {
+      "at": "uthakar",
+      "what": "India rises with a bigger shadow"
+     },
+     {
+      "at": "america",
+      "what": "the USA's bare land flashes round India"
+     },
+     {
+      "at": "rakhiye",
+      "what": "India lands on the USA with a bump"
+     },
+     {
+      "at": "bas",
+      "what": "the cover sign drops in over India and its share counts up"
+     },
+     {
+      "at": "dhakta",
+      "what": "the cover sign punches as India's outline flashes"
+     }
+    ],
+    "things": [
+     "india on the usa",
+     "usa map",
+     "cover sign"
+    ],
+    "fig": {
+     "pct": "{land_pct}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "rakhiye"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "now",
+   "role": "build",
+   "transition": "cut",
+   "say": "और आज भारत की ज़मीन पर, अमेरिका से पूरे {now_ratio} ज़्यादा घनी भीड़ है।",
+   "events": {
+    "aaj": {
+     "word": "आज"
+    },
+    "zameen": {
+     "word": "ज़मीन"
+    },
+    "america": {
+     "word": "अमेरिका"
+    },
+    "se": {
+     "word": "से"
+    },
+    "zyada": {
+     "word": "ज़्यादा"
+    },
+    "ghani": {
+     "word": "घनी"
+    },
+    "poore": {
+     "word": "पूरे"
+    }
+   },
+   "params": {
+    "component": "Now",
+    "place": "two equal square plots of land cut out side by side on a paper table, India's plot with its flag packed with people, America's plot with its flag nearly empty, a ratio sign above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "sec": 3.7,
+      "size": "medium"
+     },
+     {
+      "at": "ghani",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aaj",
+      "what": "India's plot fills with packed people dots"
+     },
+     {
+      "at": "zameen",
+      "what": "both plots' borders draw round"
+     },
+     {
+      "at": "america",
+      "what": "America's flag drops and a few dots scatter on its plot"
+     },
+     {
+      "at": "se",
+      "what": "America's nearly empty plot flashes its border"
+     },
+     {
+      "at": "poore",
+      "what": "the ratio sign drops in and its figure counts up"
+     },
+     {
+      "at": "zyada",
+      "what": "more dots squeeze into India's plot"
+     },
+     {
+      "at": "ghani",
+      "what": "India's plot dots jostle shoulder to shoulder"
+     }
+    ],
+    "things": [
+     "india plot",
+     "america plot",
+     "people dots",
+     "ratio sign"
+    ],
+    "fig": {
+     "ratio": "{now_ratio}"
+    }
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "pour",
+   "role": "build",
+   "transition": "cut",
+   "say": "अब सारे भारतीय उड़कर पूरे अमेरिका में फैल जाते हैं।",
+   "events": {
+    "bharatiya": {
+     "word": "भारतीय"
+    },
+    "udkar": {
+     "word": "उड़कर"
+    },
+    "poore": {
+     "word": "पूरे"
+    },
+    "phail": {
+     "word": "फैल"
+    }
+   },
+   "params": {
+    "component": "Pour",
+    "place": "the whole USA from Alaska to Florida on the world map, India hovering over it while its people fly out and spread across every state",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "poore",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bharatiya",
+      "what": "India's people dots pop in on the hovering outline"
+     },
+     {
+      "at": "udkar",
+      "what": "the dots fly out of India in arcs"
+     },
+     {
+      "at": "poore",
+      "what": "the camera pulls back as dots land from Alaska to Florida"
+     },
+     {
+      "at": "phail",
+      "what": "India's outline fades to a ghost, the USA covered in dots"
+     }
+    ],
+    "things": [
+     "india outline",
+     "people dots",
+     "usa with flag"
+    ],
+    "fig": {},
+    "moment": "none: people moving, not a change of land or sea"
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "udkar"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "turn",
+   "role": "turn",
+   "transition": "cut",
+   "say": "इतनी ज़मीन पाकर क्या भारतीय अब अमेरिकियों जितनी खुली जगह में रहेंगे?",
+   "events": {
+    "itni": {
+     "word": "इतनी"
+    },
+    "paakar": {
+     "word": "पाकर"
+    },
+    "americiyon": {
+     "word": "अमेरिकियों"
+    },
+    "khuli": {
+     "word": "खुली"
+    }
+   },
+   "params": {
+    "component": "Turn",
+    "place": "two maps of the USA stacked in two panels: on top America covered in saffron Indian dots, below today's America where its own sparse blue dots appear, a question badge between",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "khuli",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "itni",
+      "what": "the top USA traces bright with its Indian dots"
+     },
+     {
+      "at": "paakar",
+      "what": "a 'भारतीय' tag drops on the top map"
+     },
+     {
+      "at": "americiyon",
+      "what": "the lower USA fills with its sparse blue American dots and gets an 'अमेरिकी' tag"
+     },
+     {
+      "at": "khuli",
+      "what": "a question badge pops between the two maps"
+     }
+    ],
+    "things": [
+     "usa with indian dots",
+     "usa with american dots",
+     "tags",
+     "question badge"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "transition": "match",
+   "say": "नहीं। पूरे अमेरिका में फैलकर भी भीड़ आज के अमेरिका से {crowd_ratio} ज़्यादा होगी।",
+   "events": {
+    "nahin": {
+     "word": "नहीं।"
+    },
+    "poore": {
+     "word": "पूरे"
+    },
+    "phailkar": {
+     "word": "फैलकर"
+    },
+    "bheed": {
+     "word": "भीड़"
+    },
+    "aaj": {
+     "word": "आज"
+    },
+    "hogi": {
+     "word": "होगी।"
+    },
+    "america2": {
+     "word": "अमेरिका",
+     "nth": 2
+    },
+    "se": {
+     "word": "से"
+    },
+    "zyada": {
+     "word": "ज़्यादा"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": "the same two stacked USA maps, a big crowd sign slammed between them, the top map's dots packed bright beside the empty lower map",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "sec": 5.4,
+      "size": "medium"
+     },
+     {
+      "at": "bheed",
+      "size": "medium"
+     },
+     {
+      "at": "aaj",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "nahin",
+      "what": "the question badge bursts off the maps"
+     },
+     {
+      "at": "poore",
+      "what": "the top map's people jostle shoulder to shoulder"
+     },
+     {
+      "at": "phailkar",
+      "what": "the top USA traces bright again"
+     },
+     {
+      "at": "bheed",
+      "what": "the top map's people squeeze together, its border flashing"
+     },
+     {
+      "at": "aaj",
+      "what": "the lower map's few dots pulse, the camera pushes onto the sign"
+     },
+     {
+      "at": "america2",
+      "what": "the lower USA traces bright blue round its border"
+     },
+     {
+      "at": "se",
+      "what": "the crowd sign slams down between the maps and its figure counts up"
+     },
+     {
+      "at": "zyada",
+      "what": "the crowd sign punches bigger"
+     },
+     {
+      "at": "hogi",
+      "what": "an 'आज' tag drops onto the lower map"
+     }
+    ],
+    "things": [
+     "crowd sign",
+     "usa with indian dots",
+     "usa with american dots"
+    ],
+    "fig": {
+     "ratio": "{crowd_ratio}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "bheed"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "cut",
+   "say": "न्यूयॉर्क या टेक्सास, आप कहाँ बसेंगे? कमेंट कीजिए।",
+   "events": {
+    "newyork": {
+     "word": "न्यूयॉर्क"
+    },
+    "ya": {
+     "word": "या"
+    },
+    "kahan": {
+     "word": "कहाँ"
+    },
+    "comment": {
+     "word": "कमेंट"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "the USA on the world map at night with pins on New York and Texas, then India's crowd gathering back into India's outline hovering over the Midwest as in the first frame",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "comment",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "newyork",
+      "what": "a pin drops on New York with its name"
+     },
+     {
+      "at": "ya",
+      "what": "a pin drops on Texas with its name"
+     },
+     {
+      "at": "kahan",
+      "what": "both pins bounce, a pick badge between them"
+     },
+     {
+      "at": "comment",
+      "what": "the pins fade and the dots fly back into India's outline hovering over the USA"
+     }
+    ],
+    "things": [
+     "new york pin",
+     "texas pin",
+     "india outline with dots",
+     "usa with flag"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ]
+}
