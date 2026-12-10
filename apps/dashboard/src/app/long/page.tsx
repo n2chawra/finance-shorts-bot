@@ -88,10 +88,13 @@ function LongPage() {
 
 function Freshness({ d }: { d: Long }) {
   const age = statsAge(d.refreshed.through);
+  // No Analytics day at all (statsAge's "in 28 days" is the Shorts pages' window, not this page's): normal for a first
+  // long video in its first 4 days (YouTube lags 2-3 days), a stopped stats job after that.
+  const tone = d.refreshed.through ? age.tone : d.latest && d.latest.ageHours < 96 ? "fine" : "critical";
   return (
     <span>
-      <span data-testid="stats-age" data-tone={age.tone} className={STATS_AGE_CLASS[age.tone]}>
-        {d.refreshed.through ? `YouTube Analytics through ${fmtDayKey(d.refreshed.through)}` : age.label}
+      <span data-testid="stats-age" data-tone={tone} className={STATS_AGE_CLASS[tone]}>
+        {d.refreshed.through ? `YouTube Analytics through ${fmtDayKey(d.refreshed.through)}` : "No YouTube Analytics for the long videos yet"}
       </span>
       {" · "}{d.refreshed.reachThrough ? `reach report through ${fmtDayKey(d.refreshed.reachThrough)}` : "reach report not in yet"}
       {d.refreshed.daily && <> · daily numbers {fmtRelative(d.refreshed.daily)}</>}
