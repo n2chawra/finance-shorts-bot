@@ -1,0 +1,693 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 40719,
+ "story": "india_and_world",
+ "shape": "the-leftover",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "ocean",
+  "genre": "tanpura",
+  "key": "C",
+  "bpm": 104,
+  "look": {
+   "stage": "field",
+   "header": "ribbon",
+   "holder": "box",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "challenge",
+ "cta": "Mexico ya Costa Rica: ghoomne kahan jaoge? Comment",
+ "feed_id": "2026-12-08-mexico-central-america-in-india",
+ "facts": [
+  {
+   "label": "India's surface area, km2",
+   "value": 3287263,
+   "unit": "count",
+   "as_of": "2024-12-31",
+   "source": "World Bank",
+   "url": "https://api.worldbank.org/v2/country/IND/indicator/AG.SRF.TOTL.K2?format=json&date=2024",
+   "fixed": true
+  },
+  {
+   "label": "Mexico's surface area, km2",
+   "value": 1957193.9,
+   "unit": "count",
+   "as_of": "2024-12-31",
+   "source": "World Bank",
+   "url": "https://api.worldbank.org/v2/country/MEX/indicator/AG.SRF.TOTL.K2?format=json&date=2024",
+   "fixed": true
+  },
+  {
+   "label": "Central America's total area, km2",
+   "value": 523780,
+   "unit": "count",
+   "as_of": "2026-12-08",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Central_America",
+   "fixed": true
+  },
+  {
+   "label": "Number of countries in Central America",
+   "value": 7,
+   "unit": "count",
+   "as_of": "2026-12-08",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Central_America",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "mx",
+   "kind": "rate",
+   "part": 1957193.9,
+   "whole": 3287263,
+   "facts": {
+    "part": 2,
+    "whole": 1
+   }
+  },
+  {
+   "name": "ca",
+   "kind": "rate",
+   "part": 523780,
+   "whole": 3287263,
+   "facts": {
+    "part": 3,
+    "whole": 1
+   }
+  },
+  {
+   "name": "mxc",
+   "kind": "compare",
+   "a": "mx.whole",
+   "b": "mx.part"
+  },
+  {
+   "name": "left",
+   "kind": "compare",
+   "a": "mxc.diff",
+   "b": "ca.part"
+  },
+  {
+   "name": "rest",
+   "kind": "compare",
+   "a": "left.diff",
+   "b": "ca.part"
+  }
+ ],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.0,
+  "words": "Mexico *India* mein samayega?",
+  "figure": "",
+  "tag": "Mexico",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame of Mexico and seven small flagged countries hovering over India's official map"
+ },
+ "narrator": "parler:Rohit",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "मेक्सिको और सेंट्रल अमेरिका, भारत में समा जाएँगे?",
+   "events": {
+    "mexico": {
+     "word": "मेक्सिको"
+    },
+    "aur": {
+     "word": "और"
+    },
+    "central": {
+     "word": "सेंट्रल"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "sama": {
+     "word": "समा"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "India's official map from above, Mexico's own shape with its flag hovering over it at true scale, the seven Central American countries with their flags floating in a line over the Bay of Bengal",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "sama",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "mexico",
+      "what": "Mexico's flag ripples and it rises higher over India"
+     },
+     {
+      "at": "aur",
+      "what": "the seven small countries pop up one after another in their line"
+     },
+     {
+      "at": "central",
+      "what": "a 'सेंट्रल अमेरिका' tag drops over the line of seven"
+     },
+     {
+      "at": "bharat",
+      "what": "India's border traces bright"
+     },
+     {
+      "at": "sama",
+      "what": "Mexico starts gliding down toward India"
+     }
+    ],
+    "things": [
+     "india official map",
+     "mexico with flag",
+     "seven central american countries with flags",
+     "tag"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "sama"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "mexico",
+   "role": "promise",
+   "transition": "match",
+   "say": "मेक्सिको उतरा और भारत का {mx_pct} ढक गया।",
+   "events": {
+    "mexico": {
+     "word": "मेक्सिको"
+    },
+    "utra": {
+     "word": "उतरा"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "dhak": {
+     "word": "ढक"
+    }
+   },
+   "params": {
+    "component": "Mexico",
+    "place": "close over north and central India: Mexico laid across the Indian plains at true scale, India's gold land showing round it, a share sign",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "dhak",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "mexico",
+      "what": "Mexico drops lower, its shadow growing on India"
+     },
+     {
+      "at": "utra",
+      "what": "Mexico lands on India with a bump and dust"
+     },
+     {
+      "at": "bharat",
+      "what": "India's uncovered land glows gold round Mexico"
+     },
+     {
+      "at": "dhak",
+      "what": "the share sign stamps on Mexico"
+     }
+    ],
+    "things": [
+     "mexico with flag",
+     "india gold land",
+     "share sign"
+    ],
+    "fig": {
+     "pct": "{mx_pct}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "utra"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "ratio",
+   "role": "build",
+   "transition": "match",
+   "say": "यानी पूरा भारत, मेक्सिको से {mxc_ratio} बड़ा है।",
+   "events": {
+    "yani": {
+     "word": "यानी"
+    },
+    "poora": {
+     "word": "पूरा"
+    },
+    "mexico": {
+     "word": "मेक्सिको"
+    },
+    "bada": {
+     "word": "बड़ा"
+    }
+   },
+   "params": {
+    "component": "Ratio",
+    "place": "India's whole official map with Mexico slid off it onto the Arabian Sea beside it at true scale, the two side by side, a ratio sign over India",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "poora",
+      "size": "wide"
+     },
+     {
+      "sec": 2.5,
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "yani",
+      "what": "Mexico lifts off India"
+     },
+     {
+      "at": "poora",
+      "what": "India's whole border traces bright as the camera pulls back"
+     },
+     {
+      "at": "mexico",
+      "what": "Mexico slides out onto the Arabian Sea beside India"
+     },
+     {
+      "at": "bada",
+      "what": "the ratio sign stamps over India"
+     }
+    ],
+    "things": [
+     "india official map",
+     "mexico with flag",
+     "ratio sign"
+    ],
+    "fig": {
+     "ratio": "{mxc_ratio}"
+    }
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "seven",
+   "role": "build",
+   "transition": "match",
+   "say": "अब ग्वाटेमाला से पनामा तक, सेंट्रल अमेरिका के सारे {fact4} देश आते हैं।",
+   "events": {
+    "ab": {
+     "word": "अब"
+    },
+    "guatemala": {
+     "word": "ग्वाटेमाला"
+    },
+    "panama": {
+     "word": "पनामा"
+    },
+    "sare": {
+     "word": "सारे"
+    },
+    "desh": {
+     "word": "देश"
+    }
+   },
+   "params": {
+    "component": "Seven",
+    "place": "India's east, north-east and west close up around Mexico, the seven Central American countries dropping one by one with their flags into India's uncovered land, a count board",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "panama",
+      "size": "close"
+     },
+     {
+      "sec": 2.3,
+      "size": "close"
+     },
+     {
+      "at": "desh",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ab",
+      "what": "the line of seven slides in over the Bay of Bengal"
+     },
+     {
+      "at": "guatemala",
+      "what": "Guatemala drops into Chhattisgarh with its flag"
+     },
+     {
+      "at": "panama",
+      "what": "Panama drops into the north-east with its flag"
+     },
+     {
+      "at": "sare",
+      "what": "Nicaragua, El Salvador, Costa Rica and Belize drop in quick succession"
+     },
+     {
+      "at": "desh",
+      "what": "the count board stamps with the number of countries"
+     }
+    ],
+    "things": [
+     "guatemala",
+     "panama",
+     "five more countries with flags",
+     "count board"
+    ],
+    "fig": {
+     "count": "{fact4}"
+    }
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "share",
+   "role": "build",
+   "transition": "match",
+   "say": "ये सब मिलकर भारत का बस {ca_pct} और ढकते हैं।",
+   "events": {
+    "ye": {
+     "word": "ये"
+    },
+    "milkar": {
+     "word": "मिलकर"
+    },
+    "bas": {
+     "word": "बस"
+    },
+    "dhakte": {
+     "word": "ढकते"
+    }
+   },
+   "params": {
+    "component": "Share",
+    "place": "the whole of India's official map with Mexico and the seven countries on it, a second share sign beside the first",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "milkar",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ye",
+      "what": "the seven countries flash together"
+     },
+     {
+      "at": "milkar",
+      "what": "the camera pulls back to all of India, the seven outlined as one group"
+     },
+     {
+      "at": "bas",
+      "what": "a small share sign drops on the seven"
+     },
+     {
+      "at": "dhakte",
+      "what": "the seven settle with a bounce, India's gold gaps glowing between them"
+     }
+    ],
+    "things": [
+     "seven countries as a group",
+     "mexico",
+     "india",
+     "share sign"
+    ],
+    "fig": {
+     "pct": "{ca_pct}"
+    }
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "left",
+   "role": "turn",
+   "transition": "match",
+   "say": "दोनों रख दिए, फिर भी भारत पूरा भरा नहीं। आखिर कितनी ज़मीन बची?",
+   "events": {
+    "donon": {
+     "word": "दोनों"
+    },
+    "phir": {
+     "word": "फिर"
+    },
+    "bhara": {
+     "word": "भरा"
+    },
+    "kitna": {
+     "word": "कितनी"
+    }
+   },
+   "params": {
+    "component": "Left",
+    "place": "India's official map with the foreign shapes dimmed, every uncovered piece of India lit bright gold: Kashmir and Ladakh, Rajasthan and Gujarat, the coasts, the north-east",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "kitna",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "donon",
+      "what": "Mexico and the seven dim to ghosts"
+     },
+     {
+      "at": "phir",
+      "what": "India's leftover land lights gold piece by piece"
+     },
+     {
+      "at": "bhara",
+      "what": "a not-full stamp slams on India"
+     },
+     {
+      "at": "kitna",
+      "what": "a question badge pops over the gold land"
+     }
+    ],
+    "things": [
+     "india leftover land",
+     "ghost shapes",
+     "stamp",
+     "question badge"
+    ],
+    "fig": {},
+    "moment": "none: a measure of land left, not a change of land or sea"
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "bhara"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "transition": "match",
+   "say": "जो ज़मीन बची, वो पूरे सेंट्रल अमेरिका से भी {rest_ratio} बड़ी है।",
+   "events": {
+    "jo": {
+     "word": "जो"
+    },
+    "poore": {
+     "word": "पूरे"
+    },
+    "central": {
+     "word": "सेंट्रल"
+    },
+    "badi": {
+     "word": "बड़ी"
+    },
+    "america": {
+     "word": "अमेरिका"
+    },
+    "bhi": {
+     "word": "भी"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": "the gold leftover land of India beside the seven Central American countries lifted off as one small cluster, a big ratio sign between them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "sec": 4.5,
+      "size": "close"
+     },
+     {
+      "at": "central",
+      "size": "close"
+     },
+     {
+      "at": "badi",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "jo",
+      "what": "the gold leftover land pulses"
+     },
+     {
+      "at": "poore",
+      "what": "the seven countries lift off India and gather as one cluster beside it"
+     },
+     {
+      "at": "central",
+      "what": "the cluster's outline traces"
+     },
+     {
+      "at": "america",
+      "what": "the cluster settles over the Bay of Bengal as one block"
+     },
+     {
+      "at": "bhi",
+      "what": "the ratio sign drops in and its figure counts up"
+     },
+     {
+      "at": "badi",
+      "what": "the ratio sign punches and the gold land flashes"
+     }
+    ],
+    "things": [
+     "gold leftover land",
+     "central america cluster",
+     "ratio sign"
+    ],
+    "fig": {
+     "ratio": "{rest_ratio}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "badi"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "match",
+   "say": "घूमने कहाँ जाएँगे, मेक्सिको या कोस्टा रिका? कमेंट कीजिए।",
+   "events": {
+    "ghoomne": {
+     "word": "घूमने"
+    },
+    "mexico": {
+     "word": "मेक्सिको"
+    },
+    "costa": {
+     "word": "कोस्टा"
+    },
+    "comment": {
+     "word": "कमेंट"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "India's official map with Mexico and Costa Rica lifted with their flags and pick cards, then all the shapes rising back to hover over India as in the first frame",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "comment",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ghoomne",
+      "what": "the camera drifts over India"
+     },
+     {
+      "at": "mexico",
+      "what": "Mexico lifts with its flag and a pick card"
+     },
+     {
+      "at": "costa",
+      "what": "Costa Rica lifts with its flag and a pick card"
+     },
+     {
+      "at": "comment",
+      "what": "the cards fade and every shape rises back to hover over India as in the first frame"
+     }
+    ],
+    "things": [
+     "mexico pick card",
+     "costa rica pick card",
+     "india official map"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ]
+}

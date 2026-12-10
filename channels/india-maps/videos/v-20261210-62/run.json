@@ -1,0 +1,178 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-10T01:53:29.214787+00:00",
+    "finishedAt": "2026-12-10T01:53:29.214787+00:00",
+    "notes": [
+      "music genre 'tanpura' was used by the previous video",
+      "hook style 'challenge' was used by the previous video",
+      "shape 'the-fill-up' is not in the library: one of levels, reveal, versus, countdown, before-after, timeline, what-if, question-chain, ladder, true-history, pick-one, hidden-payer, the-advert, the-exit, the-war-chest, small-paycheck, the-receipt, the-zoom-in, the-ledger, the-cycle, domino, the-drift, the-meltdown, the-relay, the-high-ground, the-drain, fill-the-map, the-ring, the-far-tip, the-crossing, the-sweep, the-true-size, the-stack-up, the-full-and-empty, the-three-pairs, the-bottleneck, or a new one {id, name, beats, why}"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-10T01:54:07.189265+00:00",
+    "finishedAt": "2026-12-10T01:54:07.189265+00:00",
+    "notes": [
+      "music genre 'tanpura' was used by the previous video",
+      "hook style 'challenge' was used by the previous video"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-10T01:56:19.480246+00:00",
+    "finishedAt": "2026-12-10T01:56:19.480246+00:00",
+    "notes": [
+      "thumbnail.words: four words at most, it is read at a glance",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-10T01:56:24.561852+00:00",
+    "finishedAt": "2026-12-10T01:56:24.561852+00:00",
+    "notes": [
+      "20 figures computed from inputs; 20 cross-checked against closed-form formulas.",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-10T01:57:02.245566+00:00",
+    "finishedAt": "2026-12-10T01:57:02.245566+00:00",
+    "notes": [
+      "payoff beat: 'जो ज़मीन बची, वो पूरे सेंट्रल अमेरिका से भी {left_ratio} बड़ी है' says 2.5x, but left_ratio is (India - Mexico) / Central America = 1,330,069 / 523,780 = 2.54. The land left after BOTH Mexico and Central America (the 'left' beat sets this up: 'दोनों रख दिए... कितना बचा?') is 806,289 km2 = 1.54x Central America (left_pct 154%). The claim is false; fix the maths (e.g. a compare of left_diff vs ca.part, giving about 1.5x) or reword. All four sourced facts confirmed: India 3,287,263 and Mexico 1,957,193.9 km2 on the World Bank API pages (2024); Central America 523,780 km2 and seven countries on Wikipedia's Central America infobox/lead (cross-check: WB sum of the seven 522,177 km2, shares unchanged at 60% and 16%)."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-10T01:57:25.581108+00:00",
+    "finishedAt": "2026-12-10T01:57:25.581108+00:00",
+    "notes": [
+      "25 figures computed from inputs; 25 cross-checked against closed-form formulas.",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-10T01:57:39.079483+00:00",
+    "finishedAt": "2026-12-10T01:57:39.079483+00:00",
+    "notes": [
+      "Re-review after fix: payoff now uses rest_ratio = (India - Mexico - Central America) / Central America = 806,289 / 523,780 = 1.54 -> 1.5x, true in voice and sign; India 3,287,263 and Mexico 1,957,193.9 km2 confirmed on World Bank API (2024), Central America 523,780 km2 and 7 countries on Wikipedia (cross-checked with WB sum 522,177); 60% and 16% shares correct; disclaimer present, no advice. Note: description cites Wikipedia for Central America; World Bank (sum of the seven) would be cleaner."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-10T01:59:48.209463+00:00",
+    "finishedAt": "2026-12-10T01:59:48.209463+00:00",
+    "notes": [
+      "25 figures computed from inputs; 25 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-10T02:01:26.394984+00:00",
+    "finishedAt": "2026-12-10T02:01:26.394984+00:00",
+    "notes": [
+      "Re-review of changed lines: new 'ratio' beat India / Mexico = 3,287,263 / 1,957,193.9 = 1.68 -> 1.7x (true, voice and sign); turn rewording makes no new claim; payoff rest_ratio 1.5x still true; facts as confirmed before (World Bank API 2024 for India and Mexico, Wikipedia for Central America 523,780 km2 and 7 countries, cross-checked with WB sum). Note: the ratio beat lifts Mexico off India, so the next beats should show it back on the map for the 'both laid down' leftover to read right."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-10T02:04:56.042502+00:00",
+    "finishedAt": "2026-12-10T02:53:47.973380+00:00",
+    "notes": [
+      "fingerprint: 0a9c80c43599ebc2.189c0b738d94bba3",
+      "3.2 s with nothing new on screen in beat 'payoff' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "the hook runs 5.0 s; keep it to 4 s or less",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "warning: beat 'payoff' runs 6.4 s with 3.2 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-10T02:58:47.385979+00:00",
+    "finishedAt": "2026-12-10T02:58:47.385979+00:00",
+    "notes": [
+      "Re-review of hook 'मेक्सिको और सेंट्रल अमेरिका, भारत में समा जाएँगे?': still a question, true (Mexico + Central America = 2,480,974 km2 < India 3,287,263 km2), matches the title; no other words changed; figures as passed before (60%, 1.7x, 7, 16%, 1.5x). Note: 'figures' currently errors on the payoff beat (a moment keyed by sec 4.5 instead of a named event), a director/build fix, not a fact issue."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-10T03:01:38.746736+00:00",
+    "finishedAt": "2026-12-10T03:09:11.317280+00:00",
+    "notes": [
+      "fingerprint: 1f10330825a7bfb5.871cbd4971d8dde8",
+      "2.0 s with nothing new on screen in beat 'ratio' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-10T03:11:10.483397+00:00",
+    "finishedAt": "2026-12-10T03:13:47.485968+00:00",
+    "notes": [
+      "fingerprint: 29890ff14b2c0ac9.ff01f02b300a011d",
+      "39 s, ocean/tanpura (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-10T03:14:17.567854+00:00",
+    "finishedAt": "2026-12-10T03:14:17.567854+00:00",
+    "notes": [
+      "Directed throughout on India's official map: Mexico with its flag lands and covers 60%, slides off to show 1.7x, seven flagged Central American countries drop in on their words, 16% sign, 'भरा नहीं' leftover, 1.5x payoff, loop back to hovering shapes; hook names subject without answer, beat 2 gives first fact (lesson 1 ok), 39 s, layout/craft empty, audio peak -1.0 dB, on par with v-20261205-61",
+      "[minor] 0:22-0:27 left beat: the leftover land reads olive under the dimmed shapes rather than the bright gold the params ask for; the leftover could pop more",
+      "[minor] 0:27-0:33 payoff: the lifted Central America cluster is small and low-contrast at the right edge beside the leftover; a bigger cluster would sell the 1.5x better",
+      "[minor] 0:00 the hook frame already shows Mexico overlapping India rather than clearly hovering above it",
+      "fingerprint: 29890ff14b2c0ac9.ff01f02b300a011d"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-10T03:14:28.710012+00:00",
+    "finishedAt": "2026-12-10T03:14:28.710012+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-10T03:14:29.831016+00:00",
+    "finishedAt": "2026-12-10T03:21:15.711782+00:00",
+    "notes": [
+      "39 s, ocean/tanpura, peak -1.0 dB, mean -16.5 dB",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-10T03:21:21.159218+00:00",
+    "finishedAt": "2026-12-10T03:21:21.159218+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
