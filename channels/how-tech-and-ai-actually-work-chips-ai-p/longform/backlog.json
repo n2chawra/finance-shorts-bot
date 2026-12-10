@@ -335,6 +335,28 @@
       "priority": "normal",
       "found": "2026-12-07",
       "status": "open"
+    },
+    {
+      "id": "tech-long-growth-ladder",
+      "kind": "craft",
+      "title": "No picture on the 3D kit shows a number changing over years: add a growth ladder",
+      "detail": "Our long videos show every figure as a plate that counts up (FigLabel3D, LowerThird, Bracket3D in remotion/src/three/Figures.tsx) and compare two figures with a share plate (k_pct, s_pct, x_ratio in L-20261204/06/08). Nothing draws a series: the keyboard, sea-cable and NVIDIA scripts each had a then-and-now pair told as two plates. Build `GrowthLadder3D` in remotion/src/three/: one object per sourced point (year + value from params.fig), standing on a floor timeline the camera dollies along; heights on a log scale when the computed ratio is over 100, with a painted 'each step = x10' sign and one rung per tenfold step (step count computed by maths), linear otherwise; height is the only dimension that scales (never width or volume, which overstates a change by its square or cube); each point lands on the spoken word of its year. First user: the WiFi topic (2 Mbit/s in 1997 to 23,059 Mbit/s for Wi-Fi 7, about 4 tenfold steps). Worked when a long video's series beat is built from params with no typed number and its hold at that beat (once tech-long-chapter-hold-export lands) is not below the chapter's average. Sources: https://flourish.studio/blog/log-linear-scales/, https://data.europa.eu/apps/data-visualisation-guide/logarithmic-scales.",
+      "where": "scene",
+      "route": "template",
+      "priority": "high",
+      "found": "2026-12-10",
+      "status": "open"
+    },
+    {
+      "id": "tech-long-series-as-steps",
+      "kind": "craft",
+      "title": "Tell a big growth as tenfold steps, never as one bar or one 'x11,529' plate",
+      "detail": "When a script compares a then-figure and a now-figure over 100x apart, the line names the number of tenfold steps (computed by maths from the two sourced facts) and the picture climbs them one by one (the ladder above when it exists; until then a row of plates, one per step). A single giant ratio is unreadable to the ear and a linear bar makes the old value invisible. Say on screen when a scale is logarithmic. Studio applies it in long_story scripts; the director keeps any size comparison scaled on one dimension only. Worked when QA notes no 'invisible small value' and the number check finds the step count computed, not typed. Sources: https://flourish.studio/blog/log-linear-scales/.",
+      "where": "script",
+      "route": "adopt",
+      "priority": "normal",
+      "found": "2026-12-10",
+      "status": "open"
     }
   ]
 }

@@ -1472,6 +1472,272 @@
       "found": "2026-11-30",
       "expires": "2027-11-30",
       "status": "new"
+    },
+    {
+      "id": "2026-12-10-wifi-through-the-wall",
+      "format": "long",
+      "title": "How Does WiFi Get Through Your Wall?",
+      "stories": [
+        "how_network_works"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "demand": {
+        "title": "How WiFi Actually Works (3D Animation)",
+        "views": 580860,
+        "url": "https://www.youtube.com/watch?v=Lv8aTcYV_MI",
+        "channel": "Exploded Works"
+      },
+      "category": "internet",
+      "kind": "evergreen",
+      "priority": "normal",
+      "templates": [
+        "long_story"
+      ],
+      "subject": [
+        "WiFi",
+        "Wi-Fi"
+      ],
+      "search": "how does wifi actually work",
+      "hook": "Your router is in the next room. Between it and your phone there's a wall, and nothing touches either of them. Yet a photo crosses that gap in a blink. What actually goes through the wall?",
+      "angle": "Follow one photo from the router to the phone in the next room: the wave the antenna makes, why the 12-centimetre wave gets through the wall better than the 6-centimetre one, every device on the network waiting its turn so the radio doesn't collide, and the echo problem CSIRO's 1992 patent solved by splitting the signal across many narrow channels. No buying advice, no router ranking.",
+      "angle_vs_crowd": "The breakout copy (Exploded Works, 580K in its first week of December) proves viewers want it now; ours stays on one photo crossing one wall and shows the two wavelengths hitting the same brick, which the generic explainers skip.",
+      "why_now": "Market data 8 Dec: 'How WiFi Actually Works (3D Animation)' is at 580K and gaining about 3,600 views an hour, the fastest in-lane long video this week. The feed has no open topic in the internet family, one of the channel's three long families.",
+      "outline": [
+        "hook (show first: a phone on a sofa, the router glowing through a see-through wall -> one photo leaving as a ripple): what actually goes through the wall?",
+        "ch1 the antenna: electrons shaken back and forth billions of times a second throw off a wave; the 2.4 GHz wave is about 120 mm from crest to crest (the picture the video hangs on: one wave front crossing the wall)",
+        "ch2 the wall: bricks, plaster, water in a person; the 5 GHz wave, about 60 mm, fades faster, which is why the far bedroom gets the slow band; indoor range about 20 m",
+        "recap and tease: the wave gets through; but every phone in the house is shouting on the same air",
+        "ch3 taking turns: each device listens before it talks and backs off a random moment if the air is busy",
+        "ch4 the echo: the wave bounces off every wall and arrives several times; the 1992 CSIRO patent and splitting one stream into many narrow channels so the echoes stop smearing",
+        "recap and tease: one clean signal; now how fast can it go",
+        "ch5 strongest last: 2 Mbit/s in the first 802.11 of 1997 against 23,059 Mbit/s for Wi-Fi 7, drawn as a ladder of tenfold steps, not one bar",
+        "loop: the photo lands on the phone, back to the sofa"
+      ],
+      "maths": "wavelength = speed of light / frequency for 2.4 and 5 GHz (check against the sourced 120 and 60 mm); Wi-Fi 7's top rate over the 1997 rate as a multiple and as a count of tenfold steps; years from the CSIRO patent to today",
+      "verify": [
+        "first 802.11 version released 1997, up to 2 Mbit/s (Wikipedia, Wi-Fi)",
+        "Wi-Fi Alliance formed 1999 (Wikipedia, Wi-Fi)",
+        "CSIRO lodged a Wi-Fi patent in 1992 (Wikipedia, Wi-Fi)",
+        "2.4 GHz about 120 mm and 5 GHz about 60 mm (Wikipedia, Wi-Fi)",
+        "access point range about 20 m indoors (Wikipedia, Wi-Fi)",
+        "Wi-Fi 7 top rate 23,059 Mbit/s in the generations table (Wikipedia, Wi-Fi)",
+        "devices listen before transmitting (CSMA/CA) and OFDM splits the signal across subcarriers: confirm on the IEEE 802.11 / OFDM pages before telling"
+      ],
+      "facts": [
+        {
+          "label": "Year CSIRO lodged its Wi-Fi patent",
+          "value": 1992,
+          "unit": "year",
+          "as_of": "1992-01-01",
+          "source": "Wikipedia (Wi-Fi)",
+          "url": "https://en.wikipedia.org/wiki/Wi-Fi",
+          "fixed": true
+        },
+        {
+          "label": "Year the first version of 802.11 was released",
+          "value": 1997,
+          "unit": "year",
+          "as_of": "1997-01-01",
+          "source": "Wikipedia (Wi-Fi)",
+          "url": "https://en.wikipedia.org/wiki/Wi-Fi",
+          "fixed": true
+        },
+        {
+          "label": "Top link speed of the first 802.11, in Mbit/s",
+          "value": 2,
+          "unit": "count",
+          "as_of": "1997-01-01",
+          "source": "Wikipedia (Wi-Fi)",
+          "url": "https://en.wikipedia.org/wiki/Wi-Fi",
+          "fixed": true
+        },
+        {
+          "label": "Year the Wi-Fi Alliance formed",
+          "value": 1999,
+          "unit": "year",
+          "as_of": "1999-01-01",
+          "source": "Wikipedia (Wi-Fi)",
+          "url": "https://en.wikipedia.org/wiki/Wi-Fi",
+          "fixed": true
+        },
+        {
+          "label": "Wavelength of the 2.4 GHz band, in millimetres",
+          "value": 120,
+          "unit": "count",
+          "as_of": "2026-12-10",
+          "source": "Wikipedia (Wi-Fi)",
+          "url": "https://en.wikipedia.org/wiki/Wi-Fi",
+          "fixed": true
+        },
+        {
+          "label": "Wavelength of the 5 GHz band, in millimetres",
+          "value": 60,
+          "unit": "count",
+          "as_of": "2026-12-10",
+          "source": "Wikipedia (Wi-Fi)",
+          "url": "https://en.wikipedia.org/wiki/Wi-Fi",
+          "fixed": true
+        },
+        {
+          "label": "Typical indoor range of an access point, in metres",
+          "value": 20,
+          "unit": "count",
+          "as_of": "2026-12-10",
+          "source": "Wikipedia (Wi-Fi)",
+          "url": "https://en.wikipedia.org/wiki/Wi-Fi",
+          "latest": true,
+          "checked": "2026-12-10"
+        },
+        {
+          "label": "Top data rate of Wi-Fi 7, in Mbit/s",
+          "value": 23059,
+          "unit": "count",
+          "as_of": "2026-12-10",
+          "source": "Wikipedia (Wi-Fi)",
+          "url": "https://en.wikipedia.org/wiki/Wi-Fi",
+          "latest": true,
+          "checked": "2026-12-10"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Wi-Fi",
+        "https://www.youtube.com/watch?v=Lv8aTcYV_MI"
+      ],
+      "found": "2026-12-10",
+      "expires": "2027-12-10",
+      "status": "new"
+    },
+    {
+      "id": "2026-12-10-ai-noise-to-picture",
+      "format": "long",
+      "title": "How Does an AI Turn Static Into a Picture?",
+      "stories": [
+        "how_ai_works"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "demand": {
+        "title": "But how do AI images and videos actually work? | Guest video by Welch Labs",
+        "views": 1800000,
+        "url": "https://www.youtube.com/watch?v=iv-5mZ_9CPY",
+        "channel": "3Blue1Brown"
+      },
+      "category": "ai",
+      "kind": "evergreen",
+      "priority": "normal",
+      "templates": [
+        "long_story"
+      ],
+      "subject": [
+        "diffusion",
+        "AI image"
+      ],
+      "search": "how do ai image generators work",
+      "hook": "Every AI picture starts as pure static, like an old TV with no signal. Fifty small steps later there's a cat in a spacesuit. Nothing was copied from a database. So where did the cat come from?",
+      "angle": "Follow one picture from static to image on real hardware: training by adding noise to millions of photos and learning to take it back out, the text prompt turned into numbers that steer each step, the small hidden 'sketch' space the work happens in, and what one training run cost (256 A100 GPUs, 150,000 GPU-hours, $600,000 for Stable Diffusion). Breaks the common belief that it stitches stored images. No hype, no predictions, no art-copyright argument.",
+      "why_now": "3Blue1Brown and Welch Labs' diffusion video is at 1.8M, Computerphile's at about 1.1M; image generators are on every phone, and the 'it searches a database' myth is widespread. Our feed's only open AI topic (energy) scores lowest.",
+      "outline": [
+        "hook (show first: a phone screen of TV static -> it settles, step by step, into a cat in a spacesuit): where did the cat come from?",
+        "ch1 the myth: no folder of pictures inside; the model is a file of numbers (860 million in Stable Diffusion's denoiser)",
+        "ch2 training backwards: take a real photo, add noise in steps until it's static, and teach the network to guess the noise at each step (the picture the video hangs on: one photo dissolving and re-forming)",
+        "recap and tease: it can clean noise; but how does it know to make a cat?",
+        "ch3 the words: the prompt becomes numbers (a 123-million-parameter text encoder) that nudge every cleaning step toward 'cat' and 'spacesuit'",
+        "ch4 the hidden sketch: the work happens on a small compressed grid, not the full 512 x 512 picture, then is blown back up",
+        "recap and tease: we have the recipe; what did it cost to learn it?",
+        "ch5 strongest last: 5 billion image-text pairs, 256 A100 GPUs, 150,000 GPU-hours, $600,000, all for a file you can download",
+        "loop: the static on the phone again, about to become something else"
+      ],
+      "maths": "GPU-hours per GPU (150,000 / 256) as days of non-stop running; cost per GPU-hour ($600,000 / 150,000); pixels in a 512 x 512 image",
+      "verify": [
+        "Stable Diffusion released 22 Aug 2022 by Runway, CompVis and Stability AI (Wikipedia)",
+        "860M U-Net and 123M text-encoder parameters (Wikipedia)",
+        "trained on 512x512 images; LAION-5B, 5 billion image-text pairs (Wikipedia)",
+        "256 A100 GPUs on AWS, 150,000 GPU-hours, $600,000 (Wikipedia)",
+        "the latent is smaller than the image: confirm the factor (8) on the Latent Diffusion paper before stating a number",
+        "diffusion = learning to remove noise, run from pure noise (3Blue1Brown/Welch Labs; Computerphile)"
+      ],
+      "facts": [
+        {
+          "label": "Year Stable Diffusion was released",
+          "value": 2022,
+          "unit": "year",
+          "as_of": "2022-08-22",
+          "source": "Wikipedia (Stable Diffusion)",
+          "url": "https://en.wikipedia.org/wiki/Stable_Diffusion",
+          "fixed": true
+        },
+        {
+          "label": "Parameters in Stable Diffusion's U-Net, in millions",
+          "value": 860,
+          "unit": "count_million",
+          "as_of": "2022-08-22",
+          "source": "Wikipedia (Stable Diffusion)",
+          "url": "https://en.wikipedia.org/wiki/Stable_Diffusion",
+          "fixed": true
+        },
+        {
+          "label": "Parameters in its text encoder, in millions",
+          "value": 123,
+          "unit": "count_million",
+          "as_of": "2022-08-22",
+          "source": "Wikipedia (Stable Diffusion)",
+          "url": "https://en.wikipedia.org/wiki/Stable_Diffusion",
+          "fixed": true
+        },
+        {
+          "label": "Image-text pairs in LAION-5B, in billions",
+          "value": 5,
+          "unit": "count_billion",
+          "as_of": "2022-08-22",
+          "source": "Wikipedia (Stable Diffusion)",
+          "url": "https://en.wikipedia.org/wiki/Stable_Diffusion",
+          "fixed": true
+        },
+        {
+          "label": "Nvidia A100 GPUs used to train it",
+          "value": 256,
+          "unit": "count",
+          "as_of": "2022-08-22",
+          "source": "Wikipedia (Stable Diffusion)",
+          "url": "https://en.wikipedia.org/wiki/Stable_Diffusion",
+          "fixed": true
+        },
+        {
+          "label": "GPU-hours of training",
+          "value": 150000,
+          "unit": "count",
+          "as_of": "2022-08-22",
+          "source": "Wikipedia (Stable Diffusion)",
+          "url": "https://en.wikipedia.org/wiki/Stable_Diffusion",
+          "fixed": true
+        },
+        {
+          "label": "Cost of the training run",
+          "value": 600000,
+          "unit": "money",
+          "as_of": "2022-08-22",
+          "source": "Wikipedia (Stable Diffusion)",
+          "url": "https://en.wikipedia.org/wiki/Stable_Diffusion",
+          "fixed": true
+        },
+        {
+          "label": "Training image size, in pixels per side",
+          "value": 512,
+          "unit": "count",
+          "as_of": "2022-08-22",
+          "source": "Wikipedia (Stable Diffusion)",
+          "url": "https://en.wikipedia.org/wiki/Stable_Diffusion",
+          "fixed": true
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Stable_Diffusion",
+        "https://www.youtube.com/watch?v=iv-5mZ_9CPY"
+      ],
+      "found": "2026-12-10",
+      "expires": "2027-12-10",
+      "status": "new"
     }
   ]
 }
