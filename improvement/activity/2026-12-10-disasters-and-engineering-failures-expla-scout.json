@@ -1,0 +1,39 @@
+{
+  "agent": "scout",
+  "day": "2026-12-10",
+  "startedAt": "2026-12-10T05:38:14Z",
+  "finishedAt": "2026-12-10T05:43:52Z",
+  "summary": "Disaster Desk long-form scout, focus retention shape: added the Vasa warship (1628) as a long topic with 12 museum-sourced facts, and routed one script experiment that cuts the slow setting chapter after the hook.",
+  "decision": "acted",
+  "why": "The feed was healthy (16 open topics, week W50's 3 long videos made), so tonight added one well-sourced, uncrowded maritime topic rather than padding. Titan, our only long video with a retention curve, lost viewers at 75 s inside a 9-beat setting chapter that every recent long script repeats.",
+  "findings": [
+    {
+      "title": "The sag after the hook is the setting chapter",
+      "detail": "Silver Bridge, West, Schoharie and Titan spend 8-9 beats (60-70 s) on setting before anything goes wrong; Titan dropped 0.40 to 0.33 at 75 s there and ended at 0.20. Fault Lines' Learjet (1.94M) puts the setting on one card instead. One curve, 15 viewers: a test, not a rule."
+    },
+    {
+      "title": "Vasa is open",
+      "detail": "No same-story video this month; the museum's inquest gives the whole cause chain, including the stopped 30-man heel test.",
+      "link": "https://www.vasamuseet.se/en/explore/history-of-the-ship-vasa/the-inquest"
+    }
+  ],
+  "changes": [
+    {
+      "title": "Long topic: The Vasa Disaster: The Warship That Sank 20 Minutes In",
+      "detail": "2026-12-10-vasa-warship, maritime_industrial, 12 facts, 10-line outline, score 6.95 (second in the feed).",
+      "branch": "agent/scout/2026-12-10/disasters-and-engineering-failures-expla"
+    },
+    {
+      "title": "Backlog experiment: setting chapter in 3 beats",
+      "detail": "2026-12-10-setting-chapter-three-beats, route experiment, for the improver.",
+      "branch": "agent/scout/2026-12-10/disasters-and-engineering-failures-expla"
+    }
+  ],
+  "nextCheck": "2026-12-14",
+  "links": [
+    {
+      "label": "Report",
+      "url": "channels/disasters-and-engineering-failures-expla/longform/2026-12-10.md"
+    }
+  ]
+}
