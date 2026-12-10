@@ -1,0 +1,453 @@
+{
+  "id": "v-20261210-42",
+  "createdAt": "2026-12-10T19:20:54.452555+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "Hard Rock Hotel New Orleans, October 2019: the upper floors of the unfinished hotel on Canal Street collapsed onto the floors below; OSHA found the structural engineer had failed to adequately design, review or approve the steel bolt connections; three workers were killed and 18 seriously injured",
+    "category": "building",
+    "reach": "global",
+    "feed_id": "2026-12-10-hard-rock-new-orleans-bolt-connections"
+  },
+  "title": "Why Did New Orleans' Hard Rock Hotel Fall Before It Opened?",
+  "description": "An unfinished hotel on Canal Street in New Orleans fell down before it ever opened. What failed?\nWe rebuild the October 2019 Hard Rock Hotel collapse in 3D from OSHA's findings: the steel connections that held the upper floors, and the checks they never adequately got.\nSources: OSHA.\nBased on official investigation reports and published sources. 3D scenes are reconstructions, not actual footage.",
+  "hashtags": [
+    "#Shorts",
+    "#HardRockHotel",
+    "#NewOrleans",
+    "#Engineering",
+    "#OSHA"
+  ],
+  "hookStyle": "myth",
+  "cta": "The design, the review or the approval: where should it have been caught? Comment",
+  "seed": 61227,
+  "style": {
+    "palette": "ember",
+    "genre": "undertow",
+    "key": "E",
+    "bpm": 56,
+    "voice": "bm_lewis",
+    "arms": {
+      "length": "30-50",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "bm_lewis",
+    "base_speed": 1.0,
+    "cast": {
+      "narrator": "bm_lewis",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "The Hard Rock Hotel fell before it ever opened.",
+        "start": 0.4,
+        "seconds": 3.36,
+        "window": 4.13,
+        "fill": 0.814
+      },
+      {
+        "scene": "fall",
+        "text": "Its upper decks sagged, then dropped onto the floors below.",
+        "start": 4.43,
+        "seconds": 3.58,
+        "window": 4.23,
+        "fill": 0.846
+      },
+      {
+        "scene": "bolts",
+        "text": "What held those floors up? Steel beams, bolted to the columns at every joint.",
+        "start": 8.67,
+        "seconds": 5.2,
+        "window": 5.83,
+        "fill": 0.892
+      },
+      {
+        "scene": "rule",
+        "text": "Each of those joints had to be designed, checked and approved by the structural engineer.",
+        "start": 14.5,
+        "seconds": 5.3,
+        "window": 5.97,
+        "fill": 0.888
+      },
+      {
+        "scene": "found",
+        "text": "Were they? OSHA found the engineer failed to adequately design, review or approve them.",
+        "start": 20.47,
+        "seconds": 5.49,
+        "window": 6.13,
+        "fill": 0.896
+      },
+      {
+        "scene": "give",
+        "text": "OSHA's report blamed those connections for the collapse.",
+        "start": 26.6,
+        "seconds": 3.33,
+        "window": 4.0,
+        "fill": 0.833
+      },
+      {
+        "scene": "collapse",
+        "text": "Floor after floor came down toward Canal Street, with crews still at work.",
+        "start": 30.6,
+        "seconds": 4.54,
+        "window": 5.2,
+        "fill": 0.873
+      },
+      {
+        "scene": "payoff",
+        "text": "3 workers were killed and 18 seriously hurt. OSHA cited 11 companies.",
+        "start": 35.8,
+        "seconds": 5.65,
+        "window": 6.33,
+        "fill": 0.893
+      },
+      {
+        "scene": "loop",
+        "text": "OSHA tied it to joints never adequately designed, reviewed or approved.",
+        "start": 42.13,
+        "seconds": 5.1,
+        "window": 5.77,
+        "fill": 0.884
+      }
+    ]
+  },
+  "durationSec": 48,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -19.2,
+    "lufs": -17.0,
+    "music_under_voice_db": 21.3,
+    "sfx_under_voice_db": 10.7
+  },
+  "experiments": {
+    "dd-wide-to-medium": "off"
+  },
+  "heard": {
+    "hookVoice": "bm_lewis",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-review: give ('OSHA's report blamed those connections for the collapse', per EHS Today on OSHA's 125-page report) and loop (OSHA's own wording) now attribute the cause; 3 killed, 18 seriously injured, 11 cited, $315,536 confirmed on osha.gov 20200403; 12 Oct 2019 and 18 stories via ENR/Construction Dive; disclaimer present. Note: the hook says the hotel fell, but the collapse was partial; beat 2 says it was the upper floors right away."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 4: both Sheet problems are fixed. The sheet, the APPROVE box and OSHA's card stay inside the frame at 15, 20 and 25 s and across the rule/found rows of motion.png, and the card sits clearly below the 'OSHA · APRIL 2020' label. The ticks turn into three red crosses on their words; COMPANIES CITED still reaches 11; the Tower and Joint orbits stay whole and readable.",
+        "[minor] the found beat's motion is now mostly the light bar and the ticks turning into crosses (the hold at 1.0 is calm), which is fine for an insert",
+        "[minor] the loop's last frame (48.2 s) is orbited a little away from the hook's framing; it still runs back to the tower",
+        "[minor] craft note: four shots in a row open medium (from 'fall'); vary the shot size",
+        "fingerprint: f5c59f2937667209.f51a741bc1b05912"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-10T16:08:25.386423+00:00",
+      "finishedAt": "2026-12-10T16:08:25.386423+00:00",
+      "notes": [
+        "story 'promo_why_it_failed' was told in the last 1 videos",
+        "music genre 'undertow' was used by the previous video",
+        "hook style 'myth' was used by the previous video",
+        "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-10T16:08:36.596963+00:00",
+      "finishedAt": "2026-12-10T16:08:36.596963+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 1 questions in about 41 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-10T16:08:40.658164+00:00",
+      "finishedAt": "2026-12-10T16:08:40.658164+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-10T16:10:15.639973+00:00",
+      "finishedAt": "2026-12-10T16:10:15.639973+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-10T16:11:36.267443+00:00",
+      "finishedAt": "2026-12-10T16:11:36.267443+00:00",
+      "notes": [
+        "loop beat: 'All from joints that were never adequately approved.' states the bolt connections as the sole cause. OSHA's findings (release 3 Apr 2020; EHS Today/ENR on the 125-page report) blame flawed steel connections but also cite under-designed 16th-floor floor beams and Hub Steel for failing to maintain structural stability, and Heaslip contests all fault. Profile rule: blame only in the report's words. Attribute it, e.g. 'OSHA tied it to joints never adequately designed, reviewed or approved.'",
+        "give beat: 'Under the weight above them, those connections gave way.' states the failure mechanism as fact; OSHA's report blamed flawed connections, so attribute it or keep it in the report's terms (e.g. 'OSHA's report blamed those connections.'). Everything else confirmed: 3 killed, 18 seriously injured, 11 companies cited, $315,536 proposed, and the Heaslip finding wording on osha.gov/news/newsreleases/dallas/20200403 (opened); 12 Oct 2019 and 18 stories confirmed by ENR and Construction Dive; disclaimer present."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-10T16:11:50.331231+00:00",
+      "finishedAt": "2026-12-10T16:11:50.331231+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-10T16:13:28.906710+00:00",
+      "finishedAt": "2026-12-10T16:13:28.906710+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-10T16:14:57.641271+00:00",
+      "finishedAt": "2026-12-10T16:14:57.641271+00:00",
+      "notes": [
+        "Re-review: give ('OSHA's report blamed those connections for the collapse', per EHS Today on OSHA's 125-page report) and loop (OSHA's own wording) now attribute the cause; 3 killed, 18 seriously injured, 11 cited, $315,536 confirmed on osha.gov 20200403; 12 Oct 2019 and 18 stories via ENR/Construction Dive; disclaimer present. Note: the hook says the hotel fell, but the collapse was partial; beat 2 says it was the upper floors right away."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-10T16:24:48.890700+00:00",
+      "finishedAt": "2026-12-10T16:33:24.824881+00:00",
+      "notes": [
+        "fingerprint: d00e22a827b7a662.e5d03096b926d2b2",
+        "text 'CONNECTION DETAIL' at 18.4 s is 42 px, below the 44 px minimum",
+        "text 'OCT 2019 · CANAL ST, NEW ORLEANS' at 2.9 s is 42 px, below the 44 px minimum",
+        "text '▌' at 2.9 s is 42 px, below the 44 px minimum",
+        "text 'LOAD FROM THE FLOORS ABOVE' at 29.1 s is 42 px, below the 44 px minimum",
+        "the effects sit only 8.9 dB under the voice (at least 10): lower their gains or use fewer",
+        "the cover looks like v-20261207-41's: pick another frame (`thumbnail.at`) or layout, so the channel page doesn't show the same picture twice",
+        "note: four shots in a row open medium (from 'fall'): vary the shot size",
+        "note: 22 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: beat 'payoff' holds one shot size for 6.3 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: the first figure appears at 35.5 s; one by 9 s",
+        "note: the turn starts at 42% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-10T16:34:03.046414+00:00",
+      "finishedAt": "2026-12-10T16:34:03.046414+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-10T16:35:32.649858+00:00",
+      "finishedAt": "2026-12-10T16:42:38.555372+00:00",
+      "notes": [
+        "fingerprint: f5c59f2937667209.fbb0166eb141f021",
+        "48 s, ember/undertow (preview only)",
+        "note: four shots in a row open medium (from 'fall'): vary the shot size",
+        "note: the first figure appears at 35.5 s; one by 9 s",
+        "note: the turn starts at 42% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-10T16:43:06.323181+00:00",
+      "finishedAt": "2026-12-10T16:49:59.121133+00:00",
+      "notes": [
+        "fingerprint: f5c59f2937667209.dc5f28db150cdd2b",
+        "48 s, ember/undertow (preview only)",
+        "note: four shots in a row open medium (from 'fall'): vary the shot size",
+        "note: the first figure appears at 35.5 s; one by 9 s",
+        "note: the turn starts at 42% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-10T16:50:37.681520+00:00",
+      "finishedAt": "2026-12-10T16:50:37.681520+00:00",
+      "notes": [
+        "[script] 0:36-0:42 payoff beat: the COMPANIES CITED plate reads 0 in every still (40.0 s, and 10/50/90% in motion.png) while the voice and caption say 'OSHA cited 11 companies' - a broken figure and a repeat of lesson 16. Cause: Tower.tsx line 67 ends the count at e(\"cited\") but params.moments has no 'cited' moment, so e() returns 1e9 and the count never runs. Fix: add an 'at: cited' moment (or count to e(\"companies\")) so 11 lands on its word.",
+        "[minor] 0:15-0:25 two beats on the blueprint sheet (~12 s of diagram mid-video); it changes (ticks to red crosses) and reads, but lesson 6 prefers reconstruction with the diagram as an insert",
+        "[minor] craft note: four shots in a row open medium (from 'fall'); vary the shot size"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-10T16:50:38.961721+00:00",
+      "finishedAt": "2026-12-10T16:50:38.961721+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-10T16:52:05.574953+00:00",
+      "finishedAt": "2026-12-10T16:58:31.603890+00:00",
+      "notes": [
+        "fingerprint: f5c59f2937667209.8a804746e8484688",
+        "48 s, ember/undertow (preview only)",
+        "note: four shots in a row open medium (from 'fall'): vary the shot size",
+        "note: the first figure appears at 35.5 s; one by 9 s",
+        "note: the turn starts at 42% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-10T16:58:48.985052+00:00",
+      "finishedAt": "2026-12-10T16:58:48.985052+00:00",
+      "notes": [
+        "Round 2: the COMPANIES CITED plate now counts to 11, finishing on 'cited' just before '11' is spoken (11 at 90% of the payoff in motion.png); 3 and 18 also land on their words. Directed 3D reconstruction throughout: the tower opens with amber beams, the floors sag in beat 2, the joint heats red and the beam drops, the floors pancake, the toll at night, the loop runs back to the hook.",
+        "[minor] 0:40.0 the still catches the cited count mid-run (10) while the caption is on 'cited 11'; it reaches 11 within frames",
+        "[minor] 0:15-0:25 two beats on the blueprint sheet (~12 s of diagram mid-video); it changes and reads, but lesson 6 prefers reconstruction with the diagram as an insert",
+        "[minor] craft note: four shots in a row open medium (from 'fall'); vary the shot size",
+        "fingerprint: f5c59f2937667209.8a804746e8484688"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-10T16:59:01.826323+00:00",
+      "finishedAt": "2026-12-10T18:02:23.630988+00:00",
+      "notes": [
+        "motion median 2.04 is under 3.0 for a short video in the shot system: more camera moves, money in motion, set changes (the showcase scored 9.3)",
+        "note: four shots in a row open medium (from 'fall'): vary the shot size",
+        "note: the first figure appears at 35.5 s; one by 9 s",
+        "note: the turn starts at 42% of the video; between 50% and 85%",
+        "warning: integrated loudness -17.0 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-10T18:04:05.332529+00:00",
+      "finishedAt": "2026-12-10T18:04:05.333758+00:00",
+      "notes": [
+        "full render refused: the script, plan or beat code changed after QA passed the stills; render the stills (`python -m generator.run render v-20261210-42 --preview`), have QA pass them, then the full render"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-10T18:04:10.231286+00:00",
+      "finishedAt": "2026-12-10T18:10:02.887319+00:00",
+      "notes": [
+        "fingerprint: f5c59f2937667209.fde8d33f94d9beda",
+        "48 s, ember/undertow (preview only)",
+        "note: four shots in a row open medium (from 'fall'): vary the shot size",
+        "note: the first figure appears at 35.5 s; one by 9 s",
+        "note: the turn starts at 42% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-10T18:10:40.316612+00:00",
+      "finishedAt": "2026-12-10T18:10:40.316612+00:00",
+      "notes": [
+        "[scene] 0:20-0:26 Sheet beats (rule and found), a regression from the new drift: the zoom (1 + 0.2*zin + 0.0016*t, plus the cx sway, Sheet.tsx line 48) now pushes the sheet off the right edge. At 20.0 s the APPROVE box is cut at the right edge; at 25.0 s and at 90% of 'found' in motion.png, OSHA's finding card and the APPROVE box run off the frame. The three verdict boxes are the beat's whole story. Fix: keep the sheet inside the frame (drop the growing 0.0016*t term or cap the total zoom near the old 1.2, and centre the sway on the sheet).",
+        "[scene] 0:25 found beat: the fixed html chip 'OSHA · APRIL 2020' (top 300) now sits on top of the card's 'OSHA FOUND:' line, because the zoomed SVG moves the card up under it: text over text. Fix: keep the card below the chip at every zoom (or move the chip with the card).",
+        "Round 1's figure fix still holds: COMPANIES CITED reaches 11 on its word. The Tower and Joint orbits look good: the tower, joint and street frames stay whole and readable.",
+        "[minor] the loop's last frame (48.2 s) is now orbited away from the hook's framing; it still runs back to the tower",
+        "[minor] craft note: four shots in a row open medium (from 'fall'); vary the shot size"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-10T18:12:10.613329+00:00",
+      "finishedAt": "2026-12-10T18:18:34.196863+00:00",
+      "notes": [
+        "fingerprint: f5c59f2937667209.f51a741bc1b05912",
+        "48 s, ember/undertow (preview only)",
+        "note: four shots in a row open medium (from 'fall'): vary the shot size",
+        "note: the first figure appears at 35.5 s; one by 9 s",
+        "note: the turn starts at 42% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-10T18:18:45.235748+00:00",
+      "finishedAt": "2026-12-10T18:18:45.235748+00:00",
+      "notes": [
+        "Round 4: both Sheet problems are fixed. The sheet, the APPROVE box and OSHA's card stay inside the frame at 15, 20 and 25 s and across the rule/found rows of motion.png, and the card sits clearly below the 'OSHA · APRIL 2020' label. The ticks turn into three red crosses on their words; COMPANIES CITED still reaches 11; the Tower and Joint orbits stay whole and readable.",
+        "[minor] the found beat's motion is now mostly the light bar and the ticks turning into crosses (the hold at 1.0 is calm), which is fine for an insert",
+        "[minor] the loop's last frame (48.2 s) is orbited a little away from the hook's framing; it still runs back to the tower",
+        "[minor] craft note: four shots in a row open medium (from 'fall'); vary the shot size",
+        "fingerprint: f5c59f2937667209.f51a741bc1b05912"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-10T18:18:53.743648+00:00",
+      "finishedAt": "2026-12-10T19:20:41.028276+00:00",
+      "notes": [
+        "48 s, ember/undertow, peak -1.0 dB, mean -19.2 dB",
+        "note: four shots in a row open medium (from 'fall'): vary the shot size",
+        "note: the first figure appears at 35.5 s; one by 9 s",
+        "note: the turn starts at 42% of the video; between 50% and 85%",
+        "warning: integrated loudness -17.0 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-10T19:20:54.452904+00:00",
+      "finishedAt": "2026-12-10T19:20:54.452904+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261210-42",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261210-42"
+  }
+}

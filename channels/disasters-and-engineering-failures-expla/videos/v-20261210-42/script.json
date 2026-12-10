@@ -1,0 +1,728 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 61227,
+ "story": "promo_why_it_failed",
+ "shape": "the-unchecked-joint",
+ "currency": "USD",
+ "style": {
+  "recipe": "blueprint",
+  "palette": "ember",
+  "genre": "undertow",
+  "key": "E",
+  "bpm": 56
+ },
+ "arms": {
+  "length": "30-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "myth",
+ "cta": "The design, the review or the approval: where should it have been caught? Comment",
+ "feed_id": "2026-12-10-hard-rock-new-orleans-bolt-connections",
+ "facts": [
+  {
+   "label": "Workers killed",
+   "value": 3,
+   "unit": "count",
+   "as_of": "2026-12-10",
+   "source": "OSHA",
+   "url": "https://www.osha.gov/news/newsreleases/dallas/20200403",
+   "fixed": true
+  },
+  {
+   "label": "Workers seriously injured",
+   "value": 18,
+   "unit": "count",
+   "as_of": "2026-12-10",
+   "source": "OSHA",
+   "url": "https://www.osha.gov/news/newsreleases/dallas/20200403",
+   "fixed": true
+  },
+  {
+   "label": "Companies cited",
+   "value": 11,
+   "unit": "count",
+   "as_of": "2026-12-10",
+   "source": "OSHA",
+   "url": "https://www.osha.gov/news/newsreleases/dallas/20200403",
+   "fixed": true
+  },
+  {
+   "label": "Proposed penalties",
+   "value": 315536,
+   "unit": "money",
+   "currency": "USD",
+   "as_of": "2026-12-10",
+   "source": "OSHA",
+   "url": "https://www.osha.gov/news/newsreleases/dallas/20200403",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "narrator": "bm_lewis",
+ "studied_skip": "the channel has no study rules yet",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "fall",
+  "sec": 3.0,
+  "words": "*Never* opened",
+  "tag": "Hard Rock Hotel",
+  "angle": "myth",
+  "pattern": "the niche's covers show the street video of the half-fallen tower; ours shows the upper floors mid-fall in 3D with the failing joint's floor in red",
+  "references": [
+   {
+    "id": "D_LxF8IjH3s",
+    "views": 8311249,
+    "what": "the tower's top floors falling, filmed from the street"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "The Hard Rock Hotel fell before it ever opened.",
+   "events": {
+    "Hard": {
+     "word": "Hard"
+    },
+    "Hotel": {
+     "word": "Hotel"
+    },
+    "fell": {
+     "word": "fell"
+    },
+    "opened": {
+     "word": "opened"
+    }
+   },
+   "params": {
+    "component": "Tower",
+    "mode": "hook",
+    "place": "the unfinished eighteen-storey steel tower on Canal Street with a tower crane beside it, its upper floors' beams already glowing amber, a crew on a deck",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "Hotel",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Hard",
+      "what": "the tower stands over Canal Street with HARD ROCK HOTEL and the date caption from the first frame"
+     },
+     {
+      "at": "Hotel",
+      "what": "push in to the upper floors, their beams amber"
+     },
+     {
+      "at": "fell",
+      "what": "the top decks begin to sag, dust lifting"
+     },
+     {
+      "at": "opened",
+      "what": "UNDER CONSTRUCTION types on"
+     }
+    ],
+    "things": [
+     "steel tower",
+     "tower crane",
+     "Canal Street",
+     "parked cars",
+     "construction crew",
+     "amber beams"
+    ]
+   }
+  },
+  {
+   "id": "fall",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "Its upper decks sagged, then dropped onto the floors below.",
+   "events": {
+    "upper": {
+     "word": "upper"
+    },
+    "decks": {
+     "word": "decks"
+    },
+    "sagged": {
+     "word": "sagged"
+    },
+    "dropped": {
+     "word": "dropped"
+    },
+    "below": {
+     "word": "below"
+    }
+   },
+   "params": {
+    "component": "Tower",
+    "mode": "fall",
+    "place": "close on the tower's upper floors as they sag and drop onto the floors below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "sagged",
+      "size": "close"
+     },
+     {
+      "at": "below",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "upper",
+      "what": "the upper decks sag at their middle from the first words"
+     },
+     {
+      "at": "sagged",
+      "what": "the failing floor's beams bend and the decks above start to drop"
+     },
+     {
+      "at": "dropped",
+      "what": "the upper floors fall onto the floors below"
+     },
+     {
+      "at": "below",
+      "what": "the pile settles on the lower floors, dust lifting"
+     }
+    ],
+    "things": [
+     "upper floors",
+     "sagging decks",
+     "steel beams",
+     "dust"
+    ],
+    "shows": "the upper floors sag at their middle, then drop and stack onto the floors below"
+   }
+  },
+  {
+   "id": "bolts",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "What held those floors up? Steel beams, bolted to the columns at every joint.",
+   "events": {
+    "held": {
+     "word": "held"
+    },
+    "floors": {
+     "word": "floors"
+    },
+    "Steel": {
+     "word": "Steel"
+    },
+    "beams": {
+     "word": "beams"
+    },
+    "bolted": {
+     "word": "bolted"
+    },
+    "columns": {
+     "word": "columns"
+    },
+    "joint": {
+     "word": "joint"
+    }
+   },
+   "params": {
+    "component": "Joint",
+    "mode": "bolts",
+    "place": "one steel connection of the upper floors close up: a column, a beam framing into it on a plate, a row of bolts, the deck on top",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "joint",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "held",
+      "what": "load arrows press down on the beam and its deck"
+     },
+     {
+      "at": "Steel",
+      "what": "STEEL BEAM → COLUMN types on"
+     },
+     {
+      "at": "beams",
+      "what": "the beam's flanges catch the light"
+     },
+     {
+      "at": "bolted",
+      "what": "the bolts light, BOLTED CONNECTION types on"
+     },
+     {
+      "at": "joint",
+      "what": "push in on the plate and its bolts"
+     }
+    ],
+    "things": [
+     "steel column",
+     "steel beam",
+     "shear plate",
+     "bolts",
+     "concrete deck",
+     "load arrows"
+    ],
+    "shows": "arrows press the deck's weight down onto the beam, which hangs on the column through a plate and its bolts"
+   }
+  },
+  {
+   "id": "rule",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Each of those joints had to be designed, checked and approved by the structural engineer.",
+   "events": {
+    "joints": {
+     "word": "joints"
+    },
+    "designed": {
+     "word": "designed"
+    },
+    "checked": {
+     "word": "checked"
+    },
+    "approved": {
+     "word": "approved"
+    },
+    "engineer": {
+     "word": "engineer"
+    }
+   },
+   "params": {
+    "component": "Sheet",
+    "mode": "rule",
+    "place": "the structural drawings on a blueprint table: the connection detail drawn on the sheet, a title block with DESIGN, REVIEW and APPROVE boxes",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "designed",
+      "size": "close"
+     },
+     {
+      "at": "engineer",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "joints",
+      "what": "the connection detail draws on the sheet"
+     },
+     {
+      "at": "designed",
+      "what": "DESIGN ticks green"
+     },
+     {
+      "at": "checked",
+      "what": "REVIEW ticks green"
+     },
+     {
+      "at": "approved",
+      "what": "APPROVE ticks green"
+     },
+     {
+      "at": "engineer",
+      "what": "STRUCTURAL ENGINEER types on the signature line"
+     }
+    ],
+    "things": [
+     "blueprint sheet",
+     "connection detail",
+     "title block",
+     "three boxes",
+     "signature line"
+    ]
+   }
+  },
+  {
+   "id": "found",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "Were they? OSHA found the engineer failed to adequately design, review or approve them.",
+   "events": {
+    "OSHA": {
+     "word": "OSHA"
+    },
+    "found": {
+     "word": "found"
+    },
+    "failed": {
+     "word": "failed"
+    },
+    "adequately": {
+     "word": "adequately"
+    },
+    "design": {
+     "word": "design"
+    },
+    "review": {
+     "word": "review"
+    },
+    "approve": {
+     "word": "approve"
+    }
+   },
+   "params": {
+    "component": "Sheet",
+    "mode": "found",
+    "place": "the same sheet, OSHA's finding sliding over it, the three ticks turning into red crosses",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "failed",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "OSHA",
+      "what": "OSHA's finding slides down over the sheet, OSHA · APRIL 2020 types on"
+     },
+     {
+      "at": "found",
+      "what": "OSHA FOUND heads the page"
+     },
+     {
+      "at": "failed",
+      "what": "FAILED TO ADEQUATELY types on in red, the detail turns red"
+     },
+     {
+      "at": "design",
+      "what": "the DESIGN tick becomes a red cross"
+     },
+     {
+      "at": "review",
+      "what": "the REVIEW tick becomes a red cross"
+     },
+     {
+      "at": "approve",
+      "what": "the APPROVE tick becomes a red cross"
+     }
+    ],
+    "things": [
+     "blueprint sheet",
+     "OSHA finding",
+     "red crosses",
+     "connection detail"
+    ]
+   }
+  },
+  {
+   "id": "give",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "OSHA's report blamed those connections for the collapse.",
+   "events": {
+    "report": {
+     "word": "report"
+    },
+    "blamed": {
+     "word": "blamed"
+    },
+    "connections": {
+     "word": "connections"
+    },
+    "collapse": {
+     "word": "collapse"
+    }
+   },
+   "params": {
+    "component": "Joint",
+    "mode": "give",
+    "place": "the same steel connection close up, an illustration of what OSHA's report blamed: the plate and bolts heating from grey to red until the beam end drops away",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "connections",
+      "size": "medium"
+     },
+     {
+      "at": "collapse",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "report",
+      "what": "LOAD FROM THE FLOORS ABOVE types on, the load arrows press"
+     },
+     {
+      "at": "blamed",
+      "what": "the plate and bolts walk grey to amber to red"
+     },
+     {
+      "at": "connections",
+      "what": "silence, then the bolts snap out and the beam end drops"
+     },
+     {
+      "at": "collapse",
+      "what": "the beam and its deck swing down out of the joint, OSHA: THE CONNECTIONS stamps on"
+     }
+    ],
+    "things": [
+     "steel column",
+     "steel beam",
+     "shear plate",
+     "bolts",
+     "deck",
+     "load arrows"
+    ],
+    "shows": "the weight presses on the beam, the plate and bolts heat to red, the bolts snap and the beam drops away from the column"
+   },
+   "sfx": [
+    {
+     "kind": "subboom",
+     "at": "connections"
+    }
+   ]
+  },
+  {
+   "id": "collapse",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Floor after floor came down toward Canal Street, with crews still at work.",
+   "events": {
+    "Floor": {
+     "word": "Floor"
+    },
+    "came": {
+     "word": "came"
+    },
+    "Canal": {
+     "word": "Canal"
+    },
+    "Street": {
+     "word": "Street"
+    },
+    "crews": {
+     "word": "crews"
+    },
+    "work": {
+     "word": "work"
+    }
+   },
+   "params": {
+    "component": "Tower",
+    "mode": "collapse",
+    "place": "the whole tower from across Canal Street as its upper floors pancake down onto the floors below, the crew on a lower deck hurrying off, dust rolling over the street",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "came",
+      "size": "medium"
+     },
+     {
+      "at": "Street",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Floor",
+      "what": "sub-boom, the upper floors drop one onto the next"
+     },
+     {
+      "at": "came",
+      "what": "the pile crushes down through more floors"
+     },
+     {
+      "at": "Canal",
+      "what": "debris spills onto the sidewalk"
+     },
+     {
+      "at": "Street",
+      "what": "dust rolls out over Canal Street"
+     },
+     {
+      "at": "crews",
+      "what": "the crew on a lower deck turn and hurry away from the falling floors"
+     },
+     {
+      "at": "work",
+      "what": "the deck empties as the dust covers it"
+     }
+    ],
+    "things": [
+     "steel tower",
+     "falling floors",
+     "debris",
+     "dust cloud",
+     "Canal Street",
+     "construction crew"
+    ],
+    "shows": "the upper floors fall onto the ones below, the pile drives down through more floors and dust rolls over the street"
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "{fact1} workers were killed and {fact2} seriously hurt. OSHA cited {fact3} companies.",
+   "events": {
+    "workers": {
+     "word": "workers"
+    },
+    "killed": {
+     "word": "killed"
+    },
+    "and": {
+     "word": "and"
+    },
+    "seriously": {
+     "word": "seriously"
+    },
+    "OSHA": {
+     "word": "OSHA"
+    },
+    "cited": {
+     "word": "cited"
+    },
+    "companies": {
+     "word": "companies"
+    }
+   },
+   "params": {
+    "component": "Tower",
+    "mode": "payoff",
+    "place": "Canal Street at street level in front of the wreck after the collapse: rescuers in hi-vis with lamps, emergency lights flashing on the trucks, the toll plates",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "OSHA",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "workers",
+      "what": "rescuers in hi-vis with head lamps walk in before the wreck, the killed plate up"
+     },
+     {
+      "at": "killed",
+      "what": "emergency lights flash on the trucks"
+     },
+     {
+      "at": "seriously",
+      "what": "the hurt plate counts to its figure"
+     },
+     {
+      "at": "OSHA",
+      "what": "the cited plate lands"
+     },
+     {
+      "at": "companies",
+      "what": "the cited plate punches"
+     }
+    ],
+    "things": [
+     "wrecked tower",
+     "rescuers in hi-vis",
+     "emergency trucks",
+     "flashing lights",
+     "toll plates"
+    ],
+    "fig": {
+     "killed": "{fact1}",
+     "hurt": "{fact2}",
+     "cited": "{fact3}"
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "OSHA tied it to joints never adequately designed, reviewed or approved.",
+   "events": {
+    "OSHA": {
+     "word": "OSHA"
+    },
+    "joints": {
+     "word": "joints"
+    },
+    "never": {
+     "word": "never"
+    },
+    "approved": {
+     "word": "approved"
+    }
+   },
+   "params": {
+    "component": "Tower",
+    "mode": "loop",
+    "place": "the tower standing again by day on Canal Street, its upper floors' beams amber",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "approved",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "joints",
+      "what": "the upper floors' beams glow amber"
+     },
+     {
+      "at": "never",
+      "what": "the crane's light blinks over the top floor"
+     },
+     {
+      "at": "approved",
+      "what": "pull back to the hook's first framing of the tower"
+     }
+    ],
+    "things": [
+     "steel tower",
+     "tower crane",
+     "Canal Street",
+     "amber beams"
+    ]
+   }
+  }
+ ]
+}
