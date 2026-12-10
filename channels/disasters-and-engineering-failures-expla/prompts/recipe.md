@@ -8,13 +8,33 @@ length, the flat cast). The hard rules do not change:
 - no real person's words in the voice.
 
 Sources: `research/advice.md`, `research/report.md`, `research/style.json`, `research/sound.md`, `research/comments.md`
-and `style-study/2026-11-20-references.md` (the build spec). Long videos every 48 hours; Shorts are standalone stories from the topic feed, 2 a day (owner, 29 Nov: promo-only
-Shorts dropped).
+and `style-study/2026-11-20-references.md` (the build spec). Shorts are standalone stories from the topic feed, 2 a day (owner, 29 Nov: promo-only
+Shorts dropped). **Long videos are paused** (owner, 2026-12-10: 8 long videos had 72 views in total, a 1.2–2.4%
+click rate, and the channel used 41% of the routine budget while its Shorts queue ran empty); the long-video sections
+below stay for when they come back. Review on 31 Dec 2026.
 
 The references are a starting point, not a template (owner, 20 Nov): keep what works and beat them on the picture and
 the sound.
 
 ## The story
+
+### Short topics: the four rules (owner, 2026-12-10)
+
+From the first 26 Shorts: the 7 that reached 950–1,350 views were all US or Canada stories with one failure you can
+see (a tanker that can't stop, a tower overfilling, a bridge pier on a hole, a jet's roof tearing off, a window sinking
+a rig, a propeller blade breaking). The flops broke one of these rules: Mars Climate Orbiter (a unit mix-up nobody can
+see, 47 views, 34% stayed), Tacoma Narrows (seen everywhere, 48), the six non-North-American stories (none past 430
+views; 87% of our viewers are American), and slow sinkings without one moment (El Faro 83, Herald 121, Edmund
+Fitzgerald 216). Research and the planner follow these for every Short:
+
+1. **One picture.** The failure is one thing visibly breaking, burning, falling, flooding or sinking at one moment,
+   and that moment can be the first frame. A cause that lives in software, paperwork, units or metal grain is told only
+   when the thing it broke is big and visible (it is then the hero shot, not the cause).
+2. **US or Canada first:** about 4 Shorts in 5. A story from elsewhere only when it is globally famous and visual.
+3. **Not overdone.** Skip what every disaster channel has told (Tacoma Narrows, Titanic, Challenger, Hindenburg,
+   Chernobyl) unless we have a moment nobody shows.
+4. **Small cause, huge result,** sayable in plain words with no trade terms ("one missing bolt", "a window", "the
+   glue"), never "scour", "points", "eyebar" or "ballast".
 
 - **One failure, one cause chain, one change.** Every video names the rule, standard or design fix that came out of it,
   and when. "Rules are written in blood" is the most-liked kind of comment.
@@ -83,9 +103,17 @@ promo of a long video, and has no `promo_of`. It may tell a story a long video t
 reuses a long video's script.
 
 - **One story, one moment:** the moment of failure, the one cause, or the safety system that should have stopped it.
-- **The end:** the story's most surprising fact (the payoff), then a loop into the first frame. Never a teaser for
-  something not in the Short.
-- **The title** names the event as people search it.
+- **The second beat (about 4–9 s) shows the failure starting** on the hook's own subject: the nose pitching up, the
+  water coming in, the car leaving the rail (owner, 2026-12-10, from the weekly loop's `dd-beat2-failure-starts`,
+  taken straight into the recipe). 21 of 22 Shorts with drop data lost 10–44% here, mostly on a figure, a toll or a setup
+  line; Air Midwest, the one that showed the failure starting, lost the least (10%). Its number, if any, comes
+  later, on a gauge or sign in the place, landing on its word.
+- **The end:** the story's most surprising fact (the payoff) in one short line, then a loop into the first frame.
+  Never a teaser for something not in the Short, never "Full story on our channel" (−16.6 points in 4 Shorts) and
+  never a question to the viewer ("which mattered more?": end hold 0.16–0.23, against 0.41 for a 1.4 s "And yet,").
+- **The title** names the event as people search it and says the small cause and the huge result in plain words, for
+  someone who has never heard of it (owner: "curiosity: oh man, this happened, why?"): "A Missing Bolt Threw a
+  Coaster Car Off Its Track", not "West Edmonton Mall's Coaster: What Threw the Car?".
 
 - **Frame 1:** the vehicle or structure a second before it fails, in 3D, with the caption and the tag. Named by 2 s, a
   figure by 3 s.
@@ -105,6 +133,10 @@ reuses a long video's script.
   (`<DisasterLookProvider value={style.recipe}>`, `useDisasterLook`, `Texture`) and the flat/doc pieces (ForceDiagram,
   CauseChain, Elevation, the Instrument set, Callout, HonestyTag, ReportPage, CauseBoard), and `remotion/src/three/disaster/`
   for the 3D pieces in the same look (`LOOKS[recipe].three`). The plan sets `style.recipe`; check-plan refuses a recent one.
+- **People and vehicles give the stakes** (owner, 2026-11-22 and 2026-12-10): at the moment of failure the structure
+  carries what it carried that day, as the kit's small figures, cars, a bus, a crew at a rail, so the viewer sees who
+  was there. Never gore, bodies or injuries: the figures are small and the cut comes before harm.
+- **The honesty tag is small and quiet:** in a corner, on realistic 3D shots, not a banner across every frame.
 - **Constant identity across looks:** mono labels typing on the spoken word, the honesty tags, and red only for the failure.
 - **Our upgrades over the references:**
   - type-accurate 3D;
@@ -118,6 +150,7 @@ reuses a long video's script.
 ## Titles and thumbnails
 
 - **Titles:** a claim or question that names the vehicle or structure and the mystery ("The Bridge That Was Built to
-  Fail", "Could Any Pilot Have Saved It?"). No death toll, no "horror", no clickbait about victims.
+  Fail", "Could Any Pilot Have Saved It?"), in plain words with the small cause and the huge result (Shorts: see
+  above). No trade terms, no death toll, no "horror", no clickbait about victims.
 - **Thumbnails:** the vehicle or structure at its moment of failure in our 3D, with the failing part in red, at most 3
   words, and no faces of victims.

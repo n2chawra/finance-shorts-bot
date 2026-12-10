@@ -129,7 +129,8 @@ girder bridge buckling, a ferry listing with bow doors open in rain, a dam filli
 `channels/disasters-and-engineering-failures-expla/samples/3d-kit/`.
 - **HonestyTag** (`HonestyTag.tsx`): the channel's wording (`HONESTY_TAGS`, from channel.json
   `look.honestyTags`: "3D reconstruction · not actual footage" …), Courier Prime, top left; pass it in
-  the stage's `overlay`.
+  the stage's `overlay`. Quiet fine print: drawn at 65% of `size`, see-through plate, `data-probe="skip"`;
+  a reconstruction tag fades after `hold` s (default 2.5) unless `until` is given.
 
 Weak so far: the ocean is faceted (flat-shaded), labels don't follow a sag, the Label3D leader can
 overshoot its box, cap shading assumes closed meshes.

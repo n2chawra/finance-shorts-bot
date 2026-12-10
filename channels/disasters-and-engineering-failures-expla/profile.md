@@ -13,6 +13,11 @@ dropped), each one moment of a failure (the moment of failure, the one cause, th
 stopped it). A recent major crash takes the next slot through the fast lane, labelled preliminary, with a follow-up when
 the preliminary report lands.
 
+**Which stories make Shorts** (owner, 2026-12-10, from the first 26 Shorts; full rules in `prompts/recipe.md` "Short
+topics"): one failure you can see at one moment; US or Canada about 4 in 5 (87% of viewers are American); nothing
+every disaster channel has already told; a small cause and a huge result in plain words. Long videos are paused until
+the 31 Dec review.
+
 **What it never covers:** gore, bodies, injuries or victims' close-ups; "horror" framing; blame beyond what the official
 report says; speculation about an open investigation; natural-disaster explainers (0.66× in the scan); fiction or
 invented examples; weapons how-tos; living people's private details. Real people's words (cockpit recordings, radio,

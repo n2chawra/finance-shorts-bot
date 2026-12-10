@@ -4,6 +4,10 @@ Each lesson is a mistake that cost viewers, written by the reviewer (agents/revi
 left. The writer follows them and QA enforces them. A new channel starts with channel #1's general ones.
 
 ## 0. The second beat moves from its first word, on the whole thing (reviewer, 2026-11-25; raised 2026-11-28, 2026-12-02, 2026-12-05, 2026-12-09)
+**Owner, 2026-12-10: the fix is now the recipe's rule** (`recipe.md`, Short, "The second beat"): beat 2 shows the
+failure starting on the hook's own subject, and any number comes later on a gauge or sign. Where this lesson's older
+fix differs, the recipe wins.
+
 Seen in 16 of 16 measured Shorts: the 3–8 s beat is the channel's biggest drop every time.
 **Since 5 Dec** (7 Shorts made 3–6 Dec, every format `promo_*`): questions and setup clauses are mostly gone, but the drop
 splits cleanly by what beat 2 *does* in its first second:

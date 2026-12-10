@@ -48,7 +48,7 @@ HTML over the frame:
 
 | piece | props |
 |---|---|
-| `HonestyTag` | `tag`: reconstruction / reported / principle / paused / speed (channel.json `honestyTags`) or own text; top-left mono, fine print; `corner="topRight"` on a long video whose board or screen writes its title top left (never shift it right over the title, L-20261205-41) |
+| `HonestyTag` | `tag`: reconstruction / reported / principle / paused / speed (channel.json `honestyTags`) or own text; top-left mono, quiet fine print (20 px Short / 16 px long, see-through plate, `data-probe="skip"` like a credit line); a reconstruction tag shows for the beat's first `hold` s (default 2.5) then fades, other tags stay all beat (`hold={0}` keeps a reconstruction tag up); `corner="topRight"` on a long video whose board or screen writes its title top left (never shift it right over the title, L-20261205-41) |
 | `ReportPage` | doc `DocumentProp` props (`lines`/`hi`/`phrase` or `src`/`box`, `focusAt`, `hiAt`, `underAt`) + `agency`, `report`, `page`, `date` (ISO), `kind`, `chips` (false: no page and date chips, for Shorts), `credit` (false: no source credit at the page foot) |
 | `CauseBoard` | `title`, `causes` [{label, detail, at, verdict cause/factor/ruled out}]: each stamped on its word |
 

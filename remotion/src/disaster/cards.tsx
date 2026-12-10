@@ -20,22 +20,32 @@ export const HONESTY = {
 } as const;
 export type HonestyKey = keyof typeof HONESTY;
 
-/** The honesty tag in mono, a preset key or the channel's own text; fine print (probe skips it), typed on in a corner. `corner="topRight"` (long videos) keeps it off a
- * board's or screen's title written top left, next to the channel badge (L-20261205-41: the tag printed over the first
- * letters of every case-board title); the default stays top left. */
-export const HonestyTag: React.FC<LookProp & { t: number; tag: HonestyKey | string; at?: number; sub?: string; corner?: "topLeft" | "topRight" }> = ({ look, t, tag, at, sub, corner = "topLeft" }) => {
+/** A tag that says the picture is a reconstruction (preset or own text): shown at the start of the shot, then fades. */
+export const isReconstructionTag = (s: string) => s === "reconstruction" || /not actual footage/i.test(s);
+
+/** The honesty tag in mono, a preset key or the channel's own text; fine print (data-probe="skip": legal line, like a
+ * credit, not text to read), typed on in a corner, quiet (owner 2026-12-10: small, see-through plate, softened ink).
+ * A reconstruction tag shows for the first `hold` seconds of the beat (default 2.5) and fades; every other tag
+ * (reported, principle, paused, speed) stays the whole beat. `hold={0}` keeps a reconstruction tag up all beat.
+ * `corner="topRight"` (long videos) keeps it off a board's or screen's title written top left, next to the channel
+ * badge (L-20261205-41: the tag printed over the first letters of every case-board title); the default stays top left,
+ * under the badge on a Short. */
+export const HonestyTag: React.FC<LookProp & { t: number; tag: HonestyKey | string; at?: number; sub?: string; corner?: "topLeft" | "topRight"; hold?: number }> = ({ look, t, tag, at, sub, corner = "topLeft", hold = 2.5 }) => {
   const L = useDisasterLook(look);
-  const { width: w, height: h } = useVideoConfig();
+  const { width: w, height: h, fps } = useVideoConfig();
   const v = h > w, u = Math.min(w, h) / 1080;
   const text = (tag in HONESTY ? HONESTY[tag as HonestyKey] : tag).toUpperCase();
-  const k = ease(t, at, 8);
+  const fade = hold > 0 && isReconstructionTag(tag) ? 1 - ease(t, Math.max(at ?? 0, 0) + hold * fps, 12) : 1;
+  const k = ease(t, at, 8) * fade;
   if (k <= 0) return null;
-  const size = (v ? 30 : 24) * u;
+  const size = (v ? 20 : 16) * u;   // was 30 (Short) / 24 (long): ~65%
   return (
-    <div data-probe="skip" style={{ position: "absolute", ...(corner === "topRight" && !v ? { right: 56 * u } : { left: (v ? 48 : 56) * u }), top: (v ? 210 : 48) * u, opacity: k, fontFamily: L.fonts.mono, color: L.ink,
-      fontSize: size, letterSpacing: size * 0.12, background: L.panel, padding: `${size * 0.3}px ${size * 0.55}px`, borderLeft: `${4 * u}px solid ${L.label}`, borderRadius: 4 * u }}>
-      {typed(text, t, at, 2.2)}
-      {sub ? <div style={{ fontSize: size * 0.8, opacity: 0.7, marginTop: size * 0.2 }}>{sub}</div> : null}
+    <div data-probe="skip" style={{ position: "absolute", ...(corner === "topRight" && !v ? { right: 56 * u } : { left: (v ? 48 : 56) * u }), top: (v ? 200 : 48) * u, opacity: k * 0.85, fontFamily: L.fonts.mono, color: L.ink,
+      fontSize: size, letterSpacing: size * 0.1, padding: `${size * 0.25}px ${size * 0.5}px`, borderLeft: `${3 * u}px solid ${L.label}`, borderRadius: 3 * u }}>
+      {/* the plate: the look's panel colour at about half its weight, so the scene shows through */}
+      <div style={{ position: "absolute", inset: 0, background: L.panel, opacity: 0.55, borderRadius: 3 * u }} />
+      <div style={{ position: "relative", opacity: 0.78 }}>{typed(text, t, at, 2.2)}</div>
+      {sub ? <div style={{ position: "relative", fontSize: size * 0.85, opacity: 0.6, marginTop: size * 0.2 }}>{sub}</div> : null}
     </div>
   );
 };
