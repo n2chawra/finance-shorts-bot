@@ -43,7 +43,7 @@ const BASE: Record<Role, string> = {
 export const DISASTER_LOOKS: Record<DLookName, DLook> = {
   nightGrid: {
     name: "nightGrid", clay: false, accent: "#ff9a3c", sky: "#0d1b2a", water: "#123a5c", label: "#ff9a3c", colors: BASE,
-    stage: { backdrop: { top: "#13263a", bottom: "#05090f", glow: "rgba(80,170,255,0.10)" }, floor: "reflect", bloom: 0.9, vignette: 0.55, rim: "#59c8ff", fog: { color: "#08111c", near: 14, far: 70 } },
+    stage: { backdrop: { top: "#13263a", bottom: "#05090f", glow: "rgba(80,170,255,0.10)" }, floor: "reflect", bloom: 0.9, vignette: 0.55, rim: "#59c8ff", fog: { color: "#08111c", near: 14, far: 70 }, grade: "night" },
   },
   blueprint: {
     name: "blueprint", clay: false, accent: "#ffd84a", sky: "#123a8a", water: "#5d8fe0", label: "#ffd84a",
@@ -57,11 +57,11 @@ export const DISASTER_LOOKS: Record<DLookName, DLook> = {
   chalk: {
     name: "chalk", clay: false, accent: "#ffd400", sky: "#26292c", water: "#3d5966", label: "#ffd400",
     colors: { ...BASE, body: "#a9adb1", trim: "#ffd400", concrete: "#9fa2a3", steel: "#6d747a", ground: "#2e3133", dark: "#17191b" },
-    stage: { backdrop: { top: "#33373b", bottom: "#141617", glow: "rgba(255,255,255,0.05)" }, floor: true, bloom: 0.5, vignette: 0.6, rim: "#fff6c8" },
+    stage: { backdrop: { top: "#33373b", bottom: "#141617", glow: "rgba(255,255,255,0.05)" }, floor: true, bloom: 0.5, vignette: 0.6, rim: "#fff6c8", grade: "doc" },
   },
   storm: {
     name: "storm", clay: false, accent: "#ff8a2a", sky: "#3a434d", water: "#22333f", label: "#ff8a2a", colors: BASE,
-    stage: { backdrop: { top: "#4a545e", bottom: "#161b20", glow: "rgba(255,150,60,0.08)" }, floor: false, bloom: 0.7, vignette: 0.6, rim: "#ffb070", light: 0.8, fog: { color: "#2b333b", near: 10, far: 55 } },
+    stage: { backdrop: { top: "#4a545e", bottom: "#161b20", glow: "rgba(255,150,60,0.08)" }, floor: false, bloom: 0.7, vignette: 0.6, rim: "#ffb070", light: 0.8, fog: { color: "#2b333b", near: 10, far: 55 }, grade: "doc" },
   },
   crossSection: {
     name: "crossSection", clay: true, accent: "#e0362c", sky: "#f4f5f7", water: "#8fc6ec", label: "#e0362c", colors: BASE,

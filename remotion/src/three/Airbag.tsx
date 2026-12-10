@@ -11,6 +11,7 @@ import * as THREE from "three";
 import { TECH, type V3 } from "./core";
 import { glow, mat, xray } from "./Proc";
 import { punch } from "./Turbofan";
+import { BevelGeometry } from "./Bevel";
 
 type Group = React.JSX.IntrinsicElements["group"];
 const c01 = (x: number) => Math.min(1, Math.max(0, x));
@@ -57,7 +58,7 @@ export const SteeringWheel: React.FC<Group & { ghost?: number; open?: number; sp
         </mesh>
         {[Math.PI / 2 + Math.PI, Math.PI * 0.15, Math.PI * 0.85].map((a, i) => (
           <mesh key={i} position={[Math.cos(a) * 0.68, Math.sin(a) * 0.68, -0.02]} rotation={[0, 0, a]} material={mat("blackPlastic", "#2a2c33")}>
-            <boxGeometry args={[0.62, 0.16, 0.08]} />
+            <BevelGeometry args={[0.62, 0.16, 0.08]} />
           </mesh>
         ))}
         {/* the hub's back shell */}
@@ -84,23 +85,23 @@ export const SteeringWheel: React.FC<Group & { ghost?: number; open?: number; sp
         {/* the folded bag: pleats on top of the inflator */}
         {folded > 0.02 && [0, 1, 2, 3].map((i) => (
           <mesh key={i} position={[0, 0, 0.0 + i * 0.03]} scale={[1, 1, qz(folded)]} material={mat("clay", i % 2 ? "#d9d5cc" : BAG.fabric)}>
-            <boxGeometry args={[0.5 - i * 0.04, 0.34 - i * 0.03, 0.025]} />
+            <BevelGeometry args={[0.5 - i * 0.04, 0.34 - i * 0.03, 0.025]} />
           </mesh>
         ))}
         {/* the cover: two flaps hinged at the top and bottom, the seam across the middle */}
         <group position={[0, BAG.hubR * 0.92, 0.1]} rotation={[-o, 0, 0]}>
           <mesh position={[0, -BAG.hubR * 0.46, 0]} material={cover}>
-            <boxGeometry args={[BAG.hubR * 1.75, BAG.hubR * 0.9, 0.04]} />
+            <BevelGeometry args={[BAG.hubR * 1.75, BAG.hubR * 0.9, 0.04]} />
           </mesh>
         </group>
         <group position={[0, -BAG.hubR * 0.92, 0.1]} rotation={[o, 0, 0]}>
           <mesh position={[0, BAG.hubR * 0.46, 0]} material={cover}>
-            <boxGeometry args={[BAG.hubR * 1.75, BAG.hubR * 0.9, 0.04]} />
+            <BevelGeometry args={[BAG.hubR * 1.75, BAG.hubR * 0.9, 0.04]} />
           </mesh>
         </group>
         {seamLit > 0.05 && open < 0.05 && (
           <mesh position={[0, 0, 0.125]} material={glow(TECH.amber, 0.5 + 0.5 * qz(seamLit))}>
-            <boxGeometry args={[BAG.hubR * 1.7, 0.02, 0.01]} />
+            <BevelGeometry args={[BAG.hubR * 1.7, 0.02, 0.01]} />
           </mesh>
         )}
       </group>
@@ -148,11 +149,11 @@ export const AirbagBag: React.FC<{ fill?: number; soft?: number; press?: number;
 export const CrashBarrier: React.FC<{ at?: number }> = ({ at = 2.6 }) => (
   <group>
     <mesh position={[at + 0.5, 0.75, 0]} material={mat("clay", "#9a9890")} castShadow receiveShadow>
-      <boxGeometry args={[1, 1.5, 3]} />
+      <BevelGeometry args={[1, 1.5, 3]} />
     </mesh>
     {[-0.9, 0, 0.9].map((z) => (
       <mesh key={z} position={[at - 0.005, 0.75, z]} material={mat("clay", "#f2c230")}>
-        <boxGeometry args={[0.01, 1.3, 0.35]} />
+        <BevelGeometry args={[0.01, 1.3, 0.35]} />
       </mesh>
     ))}
   </group>
@@ -181,13 +182,13 @@ export const CrashCar: React.FC<{ x?: number; crush?: number; ghost?: number; se
     <group scale={[1, pk, 1]}>
       {/* body: the long lower hull (its front shortened by the crush) and the cabin */}
       <mesh position={[nose - (L - cr) / 2 - cr * 0, 0.62, 0]} scale={[1, 1, 1]} material={paint} castShadow={gh < 0.5}>
-        <boxGeometry args={[L - cr, 0.7, 1.7]} />
+        <BevelGeometry args={[L - cr, 0.7, 1.7]} />
       </mesh>
       <mesh position={[nose - 2.4, 1.25, 0]} material={paint}>
-        <boxGeometry args={[1.9, 0.6, 1.55]} />
+        <BevelGeometry args={[1.9, 0.6, 1.55]} />
       </mesh>
       <mesh position={[nose - 1.55, 1.25, 0]} rotation={[0, 0, 0.6]} material={mat("glass", "#9fd6ff", { opacity: 0.4 })}>
-        <boxGeometry args={[0.5, 0.05, 1.45]} />
+        <BevelGeometry args={[0.5, 0.05, 1.45]} />
       </mesh>
       {gh > 0.05 && (
         <mesh position={[nose - (L - cr) / 2, 0.85, 0]} material={xray(TECH.cyan, 0.6 * gh)} userData={{ noClip: true }}>
@@ -196,7 +197,7 @@ export const CrashCar: React.FC<{ x?: number; crush?: number; ghost?: number; se
       )}
       {cr > 0.02 && (
         <mesh position={[nose - 0.05, 0.62, 0]} rotation={[0, 0, 0.25]} material={mat("clay", "#7d2a20")}>
-          <boxGeometry args={[0.12, 0.6, 1.6]} />
+          <BevelGeometry args={[0.12, 0.6, 1.6]} />
         </mesh>
       )}
       {[nose - 0.9 - cr * 0.6, nose - 3.3].map((wx, i) => [-0.85, 0.85].map((z) => (
@@ -206,7 +207,7 @@ export const CrashCar: React.FC<{ x?: number; crush?: number; ghost?: number; se
       )))}
       {/* the crash sensor and the wire to the wheel */}
       <mesh position={sensorP} material={sensorLit > 0.05 ? glow(TECH.amber, 0.5 + 0.5 * qz(sensorLit)) : mat("pcb")}>
-        <boxGeometry args={[0.16, 0.12, 0.2]} />
+        <BevelGeometry args={[0.16, 0.12, 0.2]} />
       </mesh>
       {wk > 0.01 && (
         <mesh material={glow(TECH.amber, 0.9)}>

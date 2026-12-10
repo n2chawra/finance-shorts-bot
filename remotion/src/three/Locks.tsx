@@ -9,6 +9,7 @@ import { rnd } from "./core";
 import type { V3 } from "./core";
 import { glow, mat } from "./Proc";
 import { Dots3D } from "./Face3D";
+import { BevelGeometry } from "./Bevel";
 
 export const LOCK = { L: 9, W: 1.6, H: 1.0, depth: 0.9, wall: 0.5, top: 0.35 };
 const q = (x: number, s = 0.02) => Math.round(x / s) * s;
@@ -22,7 +23,7 @@ export const WaterBox: React.FC<{ x0: number; x1: number; z0: number; z1: number
   const h = Math.max(0.01, level - bottom);
   return (
     <group>
-      <mesh position={[(x0 + x1) / 2, bottom + h / 2, (z0 + z1) / 2]} material={waterMat()}><boxGeometry args={[x1 - x0, h, z1 - z0]} /></mesh>
+      <mesh position={[(x0 + x1) / 2, bottom + h / 2, (z0 + z1) / 2]} material={waterMat()}><BevelGeometry args={[x1 - x0, h, z1 - z0]} /></mesh>
       <mesh position={[(x0 + x1) / 2, level + 0.002, (z0 + z1) / 2]} rotation-x={-Math.PI / 2} material={surfMat()}><planeGeometry args={[x1 - x0, z1 - z0]} /></mesh>
       {Array.from({ length: glints }, (_, i) => {
         const x = x0 + ((rnd(seed, i) * (x1 - x0) + f * 0.01) % (x1 - x0));
@@ -46,9 +47,9 @@ export const MiterGate: React.FC<{ x: number; bottom: number; top: number; open?
     <group position={[x, bottom, 0]}>
       {[-1, 1].map((s) => (
         <group key={s} position={[0, 0, s * half]} rotation-y={s * dir * a}>
-          <mesh position={[0, h / 2, -s * half * 0.53]} material={mat("brushed", "#5a636f")}><boxGeometry args={[0.12, h, half * 1.06]} /></mesh>
+          <mesh position={[0, h / 2, -s * half * 0.53]} material={mat("brushed", "#5a636f")}><BevelGeometry args={[0.12, h, half * 1.06]} /></mesh>
           {Array.from({ length: 4 }, (_, k) => (
-            <mesh key={k} position={[0.065, h * (0.15 + k * 0.23), -s * half * 0.53]} material={mat("brushed", "#3e4651")}><boxGeometry args={[0.02, 0.05, half * 1.0]} /></mesh>
+            <mesh key={k} position={[0.065, h * (0.15 + k * 0.23), -s * half * 0.53]} material={mat("brushed", "#3e4651")}><BevelGeometry args={[0.02, 0.05, half * 1.0]} /></mesh>
           ))}
         </group>
       ))}
@@ -118,8 +119,8 @@ export const LockFlight: React.FC<LockFlightProps> = ({ n = 3, levels, gates = [
         <group key={`g${i}`}>
           {(open < 0.05 ? [-1, 1] : [-1]).map((s) => (
             <group key={s}>
-              <mesh position={[(i + 0.5) * L, (i + 1) * H / 2 + top / 2 - depth / 2 - 0.05, s * 5.3]} material={mat("clay", "#5a7a43")}><boxGeometry args={[L, (i + 1) * H + top + depth, 8]} /></mesh>
-              <mesh position={[(i + 0.5) * L, (i + 1) * H + top - 0.04, s * (W / 2 + wall + 0.35)]} material={mat("clay", "#8c8a80")}><boxGeometry args={[L, 0.02, 0.7]} /></mesh>
+              <mesh position={[(i + 0.5) * L, (i + 1) * H / 2 + top / 2 - depth / 2 - 0.05, s * 5.3]} material={mat("clay", "#5a7a43")}><BevelGeometry args={[L, (i + 1) * H + top + depth, 8]} /></mesh>
+              <mesh position={[(i + 0.5) * L, (i + 1) * H + top - 0.04, s * (W / 2 + wall + 0.35)]} material={mat("clay", "#8c8a80")}><BevelGeometry args={[L, 0.02, 0.7]} /></mesh>
               {trees && Array.from({ length: 16 }, (_, k) => {
                 const tx = i * L + 0.3 + rnd(`tr${i}${s}`, k) * (L - 0.6);
                 const tz = s * (W / 2 + wall + 1.2 + rnd(`tr${i}${s}`, k + 40) * 6.5);
@@ -143,22 +144,22 @@ export const LockFlight: React.FC<LockFlightProps> = ({ n = 3, levels, gates = [
           <group key={i}>
             {/* floor slab */}
             {open < 0.5 ? (
-              <mesh position={[(x0 + x1) / 2, floor - 0.25, 0]} material={concrete()}><boxGeometry args={[L, 0.5, W + 2 * wall]} /></mesh>
+              <mesh position={[(x0 + x1) / 2, floor - 0.25, 0]} material={concrete()}><BevelGeometry args={[L, 0.5, W + 2 * wall]} /></mesh>
             ) : (
               <group>
-                <mesh position={[(x0 + x1) / 2, floor - 0.05, 0]} material={concrete()}><boxGeometry args={[L, 0.1, W + 2 * wall]} /></mesh>
-                <mesh position={[(x0 + x1) / 2, floor - 0.95, -wall / 2]} material={concrete()}><boxGeometry args={[L, 0.3, W + wall]} /></mesh>
+                <mesh position={[(x0 + x1) / 2, floor - 0.05, 0]} material={concrete()}><BevelGeometry args={[L, 0.1, W + 2 * wall]} /></mesh>
+                <mesh position={[(x0 + x1) / 2, floor - 0.95, -wall / 2]} material={concrete()}><BevelGeometry args={[L, 0.3, W + wall]} /></mesh>
               </group>
             )}
             {/* far wall with the culvert in its foot */}
-            <mesh position={[(x0 + x1) / 2, (floor + wallTop) / 2 + 0.25, z0 - wall / 2]} material={concrete()}><boxGeometry args={[L, wallTop - floor - 0.5, wall]} /></mesh>
-            <mesh position={[(x0 + x1) / 2, open < 0.5 ? floor - 0.25 : floor - 0.45, open < 0.5 ? z0 - wall / 2 : -0.35]} material={cv > 0.05 ? glow("#38b6ff", q(0.25 + 0.5 * cv, 0.1)) : mat("glossy", "#1a2230")}><boxGeometry args={[L + 0.02, open < 0.5 ? 0.34 : 0.6, open < 0.5 ? wall * 0.7 : W * 0.45]} /></mesh>
+            <mesh position={[(x0 + x1) / 2, (floor + wallTop) / 2 + 0.25, z0 - wall / 2]} material={concrete()}><BevelGeometry args={[L, wallTop - floor - 0.5, wall]} /></mesh>
+            <mesh position={[(x0 + x1) / 2, open < 0.5 ? floor - 0.25 : floor - 0.45, open < 0.5 ? z0 - wall / 2 : -0.35]} material={cv > 0.05 ? glow("#38b6ff", q(0.25 + 0.5 * cv, 0.1)) : mat("glossy", "#1a2230")}><BevelGeometry args={[L + 0.02, open < 0.5 ? 0.34 : 0.6, open < 0.5 ? wall * 0.7 : W * 0.45]} /></mesh>
             {/* near wall (cut away with `open`) */}
             {open < 0.98 && (
-              <mesh position={[(x0 + x1) / 2, (floor + wallTop) / 2, z1 + wall / 2]} material={concrete()} scale={[1, 1 - open, 1]}><boxGeometry args={[L, wallTop - floor, wall]} /></mesh>
+              <mesh position={[(x0 + x1) / 2, (floor + wallTop) / 2, z1 + wall / 2]} material={concrete()} scale={[1, 1 - open, 1]}><BevelGeometry args={[L, wallTop - floor, wall]} /></mesh>
             )}
             {open >= 0.98 && (
-              <mesh position={[(x0 + x1) / 2, floor + 0.15, z1 + wall / 2]} material={concrete()}><boxGeometry args={[L, 0.3, wall]} /></mesh>
+              <mesh position={[(x0 + x1) / 2, floor + 0.15, z1 + wall / 2]} material={concrete()}><BevelGeometry args={[L, 0.3, wall]} /></mesh>
             )}
             {/* floor ports */}
             {Array.from({ length: 6 }, (_, k) => (
@@ -166,7 +167,7 @@ export const LockFlight: React.FC<LockFlightProps> = ({ n = 3, levels, gates = [
             ))}
             {/* wall-top kerb with mule rails */}
             {[z0 - wall / 2, z1 + wall / 2].map((z) => (
-              <mesh key={z} position={[(x0 + x1) / 2, wallTop + 0.03, z]} material={mat("brushed", "#7c838d")}><boxGeometry args={[L, 0.04, 0.06]} /></mesh>
+              <mesh key={z} position={[(x0 + x1) / 2, wallTop + 0.03, z]} material={mat("brushed", "#7c838d")}><BevelGeometry args={[L, 0.04, 0.06]} /></mesh>
             ))}
             <WaterBox x0={x0 + 0.06} x1={x1 - 0.06} z0={z0} z1={z1} bottom={floor} level={lev} f={f} seed={`ch${i}`} glints={6} />
             {(flow[i] ?? 0) > 0.02 && <Dots3D points={culvertDots(f, i, 220, flow[i] ?? 0, `cv${i}`, open >= 0.5)} color="#e6fbff" size={0.17} bright={1.8} />}
@@ -190,13 +191,13 @@ export const SaveBasins: React.FC<{ x0: number; x1: number; z: number; base: num
       const b = base + k * step;
       return (
         <group key={k}>
-          <mesh position={[(x0 + x1) / 2, b - 0.15, zc]} material={concrete()}><boxGeometry args={[x1 - x0, 0.3, 1.7]} /></mesh>
+          <mesh position={[(x0 + x1) / 2, b - 0.15, zc]} material={concrete()}><BevelGeometry args={[x1 - x0, 0.3, 1.7]} /></mesh>
           {[-0.88, 0.88].map((dz) => (
-            <mesh key={dz} position={[(x0 + x1) / 2, b + 0.25, zc + dz]} material={concrete()}><boxGeometry args={[x1 - x0, 0.5, 0.1]} /></mesh>
+            <mesh key={dz} position={[(x0 + x1) / 2, b + 0.25, zc + dz]} material={concrete()}><BevelGeometry args={[x1 - x0, 0.5, 0.1]} /></mesh>
           ))}
           <WaterBox x0={x0 + 0.05} x1={x1 - 0.05} z0={zc - 0.83} z1={zc + 0.83} bottom={b} level={b + 0.02 + 0.45 * Math.min(1, Math.max(0, lv))} f={f} seed={`sb${k}`} glints={5} />
           <mesh position={[(x0 + x1) / 2, b - 0.05, (z + zc) / 2 + 0.4]} material={(flow[k] ?? 0) > 0.05 ? glow("#38b6ff", q(0.3 + 0.6 * (flow[k] ?? 0), 0.1)) : mat("clay", "#8f8a80")}>
-            <boxGeometry args={[0.35, 0.18, Math.abs(z - zc) + 0.2]} />
+            <BevelGeometry args={[0.35, 0.18, Math.abs(z - zc) + 0.2]} />
           </mesh>
           {(flow[k] ?? 0) > 0.05 && (
             <Dots3D points={Array.from({ length: 40 }, (_, j) => {

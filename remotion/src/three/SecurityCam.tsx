@@ -9,6 +9,7 @@ import * as THREE from "three";
 import { TECH, type V3 } from "./core";
 import { glow, mat, xray } from "./Proc";
 import { punch } from "./Turbofan";
+import { BevelGeometry } from "./Bevel";
 
 type Group = React.JSX.IntrinsicElements["group"];
 const c01 = (x: number) => Math.min(1, Math.max(0, x));
@@ -76,10 +77,10 @@ export const BrickWall: React.FC<{ warm?: number }> = ({ warm = 0 }) => {
   return (
     <group>
       <mesh position={[0, SCAM.wallTop / 2, SCAM.wallZ - 0.1]} material={m} receiveShadow>
-        <boxGeometry args={[16, SCAM.wallTop, 0.2]} />
+        <BevelGeometry args={[16, SCAM.wallTop, 0.2]} />
       </mesh>
       <mesh position={[0, SCAM.wallTop + 0.08, SCAM.wallZ + 0.05]} material={mat("blackPlastic", "#2b2f3a")}>
-        <boxGeometry args={[16.4, 0.16, 0.5]} />
+        <BevelGeometry args={[16.4, 0.16, 0.5]} />
       </mesh>
     </group>
   );
@@ -110,10 +111,10 @@ export const SecurityCamera: React.FC<{
     <group>
       {/* the wall bracket */}
       <mesh position={[0, SCAM.at[1] + 0.38, (SCAM.wallZ + SCAM.at[2]) / 2 - 0.15]} material={mat("white", "#d9dce2")} castShadow>
-        <boxGeometry args={[0.16, 0.12, Math.abs(SCAM.at[2] - SCAM.wallZ) + 0.2]} />
+        <BevelGeometry args={[0.16, 0.12, Math.abs(SCAM.at[2] - SCAM.wallZ) + 0.2]} />
       </mesh>
       <mesh position={[0, SCAM.at[1] + 0.38, SCAM.wallZ + 0.02]} material={mat("white", "#d9dce2")}>
-        <boxGeometry args={[0.42, 0.42, 0.06]} />
+        <BevelGeometry args={[0.42, 0.42, 0.06]} />
       </mesh>
       <group position={SCAM.at} rotation={[SCAM.tilt, 0, 0]} scale={pk}>
         {/* the shell: a tube with a sun visor */}
@@ -153,28 +154,28 @@ export const SecurityCamera: React.FC<{
         ))}
         {/* the filter carriage on its upright rail: IR-cut glass (cyan) with clear glass above it; it slides down */}
         <mesh position={[-0.17, 0, SCAM.filterZ]} material={mat("brushed")}>
-          <boxGeometry args={[0.025, 0.66, 0.04]} />
+          <BevelGeometry args={[0.025, 0.66, 0.04]} />
         </mesh>
         <group position={[0, sx, SCAM.filterZ]}>
           <mesh position={[0, SCAM.slide / 2, 0]} material={mat("blackPlastic", "#2a2e38")}>
-            <boxGeometry args={[0.29, SCAM.slide * 2 + 0.06, 0.03]} />
+            <BevelGeometry args={[0.29, SCAM.slide * 2 + 0.06, 0.03]} />
           </mesh>
           <mesh position={[0, 0, 0.02]} material={filterLit > 0.05 ? glow(SCAM.irCut, 0.35 + 0.4 * qz(filterLit)) : mat("glass", SCAM.irCut, { opacity: 0.75, metalness: 0.3, iridescence: 0.8 })}>
-            <boxGeometry args={[0.22, 0.22, 0.012]} />
+            <BevelGeometry args={[0.22, 0.22, 0.012]} />
           </mesh>
           <mesh position={[0, SCAM.slide, 0.02]} material={mat("glass", "#ffffff", { opacity: 0.22 })}>
-            <boxGeometry args={[0.22, 0.22, 0.012]} />
+            <BevelGeometry args={[0.22, 0.22, 0.012]} />
           </mesh>
         </group>
         {/* the sensor chip on its board */}
         <mesh position={[0, 0, SCAM.sensorZ - 0.06]} material={mat("pcb")}>
-          <boxGeometry args={[0.5, 0.5, 0.03]} />
+          <BevelGeometry args={[0.5, 0.5, 0.03]} />
         </mesh>
         <mesh position={[0, 0, SCAM.sensorZ - 0.03]} material={mat("ceramic")}>
-          <boxGeometry args={[0.24, 0.24, 0.03]} />
+          <BevelGeometry args={[0.24, 0.24, 0.03]} />
         </mesh>
         <mesh position={[0, 0, SCAM.sensorZ - 0.01]} material={sensorLit > 0.05 ? glow(TECH.violet, 0.3 + 0.6 * qz(sensorLit)) : mat("silicon")}>
-          <boxGeometry args={[0.16, 0.12, 0.012]} />
+          <BevelGeometry args={[0.16, 0.12, 0.012]} />
         </mesh>
         {/* the cable out of the back */}
         <mesh position={[0, -0.05, SCAM.back - 0.25]} rotation={[Math.PI / 2, 0, 0]} material={mat("rubber")}>
@@ -218,11 +219,11 @@ export const BackYard: React.FC<{ sun?: number; light?: number }> = ({ sun = 0, 
       </mesh>
       {Array.from({ length: 34 }, (_, i) => (
         <mesh key={i} position={[-8.25 + i * 0.5, 0.8, SCAM.fenceZ]} material={wood} castShadow>
-          <boxGeometry args={[0.44, 1.6 + ((i * 7) % 3) * 0.03, 0.06]} />
+          <BevelGeometry args={[0.44, 1.6 + ((i * 7) % 3) * 0.03, 0.06]} />
         </mesh>
       ))}
       <mesh position={[0, 1.2, SCAM.fenceZ - 0.06]} material={wood}>
-        <boxGeometry args={[17, 0.1, 0.05]} />
+        <BevelGeometry args={[17, 0.1, 0.05]} />
       </mesh>
       {sun > 0.01 && (
         <mesh position={[-2.5, sy, SCAM.fenceZ + 4]} material={glow("#ffb04a", 0.95)}>
@@ -277,13 +278,13 @@ export const PixelGrid: React.FC<Group & { n?: number; lit?: number; grey?: numb
     const c = new THREE.Color(cols[k]).lerp(new THREE.Color("#7d828c"), gr).getStyle();
     cells.push(
       <mesh key={`${i}-${j}`} position={[(i - (n - 1) / 2) * s, 0.05, (j - (n - 1) / 2) * s]} material={l > 0.05 ? glow(c, 0.2 + 0.35 * l) : mat("glossy", c)}>
-        <boxGeometry args={[s * 0.86, 0.06, s * 0.86]} />
+        <BevelGeometry args={[s * 0.86, 0.06, s * 0.86]} />
       </mesh>,
     );
   }
   return (
     <group {...g} scale={pk}>
-      <mesh material={mat("ceramic")}><boxGeometry args={[n * s + 0.3, 0.06, n * s + 0.3]} /></mesh>
+      <mesh material={mat("ceramic")}><BevelGeometry args={[n * s + 0.3, 0.06, n * s + 0.3]} /></mesh>
       {cells}
     </group>
   );

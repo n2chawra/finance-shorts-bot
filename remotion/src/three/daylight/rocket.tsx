@@ -11,6 +11,7 @@ import { random } from "remotion";
 import * as THREE from "three";
 import { concreteMap, dirtMap } from "./materials";
 import type { V3 } from "./stage";
+import { BevelGeometry } from "../Bevel";
 
 const TAU = Math.PI * 2;
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
@@ -275,10 +276,10 @@ export const Satellite: React.FC<{ payload?: string; tag?: number }> = ({ payloa
   return (
     <group>
       <mesh position={[0, 0.4, 0]}><cylinderGeometry args={[1.2, 1.6, 0.8, 32]} /><meshStandardMaterial color="#8d9196" roughness={0.4} metalness={0.8} /></mesh>
-      <mesh position={[0, 2.6, 0]} material={foil} castShadow><boxGeometry args={[2.6, 3.6, 2.2]} /></mesh>
+      <mesh position={[0, 2.6, 0]} material={foil} castShadow><BevelGeometry args={[2.6, 3.6, 2.2]} /></mesh>
       <mesh position={[0, 4.7, 0]} rotation-x={-0.4}><sphereGeometry args={[0.9, 24, 12, 0, TAU, 0, 0.9]} /><meshStandardMaterial color="#e9e9e4" roughness={0.5} side={THREE.DoubleSide} /></mesh>
       {[1, -1].map((s) => (
-        <mesh key={s} position={[s * 1.36, 2.6, 0]}><boxGeometry args={[0.08, 3.2, 1.8]} /><meshStandardMaterial color="#1d2d5a" roughness={0.3} metalness={0.6} /></mesh>
+        <mesh key={s} position={[s * 1.36, 2.6, 0]}><BevelGeometry args={[0.08, 3.2, 1.8]} /><meshStandardMaterial color="#1d2d5a" roughness={0.3} metalness={0.6} /></mesh>
       ))}
       {k > 0.01 && (
         <group position={[0, 2.6, 1.13]} scale={[k, k, 1]}>
@@ -430,18 +431,18 @@ const Lattice: React.FC<{ at: V3; w: number; h: number; col?: string }> = ({ at,
   return (
     <group position={at}>
       {[[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([a, b], i) => (
-        <mesh key={i} position={[(a! * w) / 2, h / 2, (b! * w) / 2]} material={mat} castShadow><boxGeometry args={[0.35, h, 0.35]} /></mesh>
+        <mesh key={i} position={[(a! * w) / 2, h / 2, (b! * w) / 2]} material={mat} castShadow><BevelGeometry args={[0.35, h, 0.35]} /></mesh>
       ))}
       {Array.from({ length: n }, (_, i) => (
         <group key={i} position={[0, (i + 0.5) * (h / n), 0]}>
           {[0, 1, 2, 3].map((q) => (
             <mesh key={q} rotation-y={(q * Math.PI) / 2} material={mat} castShadow>
               <group position={[0, 0, w / 2]}>
-                <mesh rotation-z={Math.atan2(h / n, w)} material={mat}><boxGeometry args={[Math.hypot(w, h / n), 0.18, 0.18]} /></mesh>
+                <mesh rotation-z={Math.atan2(h / n, w)} material={mat}><BevelGeometry args={[Math.hypot(w, h / n), 0.18, 0.18]} /></mesh>
               </group>
             </mesh>
           ))}
-          <mesh position={[0, h / n / 2, 0]} material={mat}><boxGeometry args={[w, 0.2, 0.2]} /></mesh>
+          <mesh position={[0, h / n / 2, 0]} material={mat}><BevelGeometry args={[w, 0.2, 0.2]} /></mesh>
         </group>
       ))}
     </group>
@@ -480,9 +481,9 @@ export const PadBoard: React.FC<{ at: V3; text: string; k: number; shake?: numbe
   return (
     <group position={[at[0] + shake * 0.05, at[1], at[2]]} rotation-y={yaw} rotation-z={shake * 0.01} scale={[1, sm(k), 1]}>
       {[-3.6, 3.6].map((x) => (
-        <mesh key={x} position={[x, -2.5, -0.2]} castShadow><boxGeometry args={[0.3, 5, 0.3]} /><meshStandardMaterial color="#8d9196" metalness={0.6} roughness={0.4} /></mesh>
+        <mesh key={x} position={[x, -2.5, -0.2]} castShadow><BevelGeometry args={[0.3, 5, 0.3]} /><meshStandardMaterial color="#8d9196" metalness={0.6} roughness={0.4} /></mesh>
       ))}
-      <mesh position={[0, 2.2, -0.1]} castShadow><boxGeometry args={[8.6, 5.6, 0.2]} /><meshStandardMaterial color="#16365f" /></mesh>
+      <mesh position={[0, 2.2, -0.1]} castShadow><BevelGeometry args={[8.6, 5.6, 0.2]} /><meshStandardMaterial color="#16365f" /></mesh>
       <mesh position={[0, 2.2, 0.01]}><planeGeometry args={[8.4, 5.25]} /><meshStandardMaterial map={tex} roughness={0.7} /></mesh>
     </group>
   );
@@ -500,21 +501,21 @@ export const LaunchPad: React.FC = () => {
       <mesh rotation-x={-Math.PI / 2} material={sand} receiveShadow><planeGeometry args={[900, 900]} /></mesh>
       <mesh position={[0, 0.05, -330]} rotation-x={-Math.PI / 2} material={sea}><planeGeometry args={[1200, 420]} /></mesh>
       {/* the deck and the trench */}
-      <mesh position={[0, PAD_Y / 2, 0]} material={conc} castShadow receiveShadow><boxGeometry args={[34, PAD_Y, 26]} /></mesh>
-      <mesh position={[0, PAD_Y - 0.4, 0]}><boxGeometry args={[12, 1, 6]} /><meshStandardMaterial color="#2a2522" roughness={1} /></mesh>
-      <mesh position={[0, 1.6, 22]} material={conc} receiveShadow><boxGeometry args={[14, 3.2, 20]} /></mesh>
-      <mesh position={[0, 1.6, 31.5]}><boxGeometry args={[10, 3, 0.6]} /><meshStandardMaterial color="#1f1b19" roughness={1} /></mesh>
+      <mesh position={[0, PAD_Y / 2, 0]} material={conc} castShadow receiveShadow><BevelGeometry args={[34, PAD_Y, 26]} /></mesh>
+      <mesh position={[0, PAD_Y - 0.4, 0]}><BevelGeometry args={[12, 1, 6]} /><meshStandardMaterial color="#2a2522" roughness={1} /></mesh>
+      <mesh position={[0, 1.6, 22]} material={conc} receiveShadow><BevelGeometry args={[14, 3.2, 20]} /></mesh>
+      <mesh position={[0, 1.6, 31.5]}><BevelGeometry args={[10, 3, 0.6]} /><meshStandardMaterial color="#1f1b19" roughness={1} /></mesh>
       {/* the umbilical tower beside the rocket */}
       <Lattice at={[-13, PAD_Y, -2]} w={5} h={52} />
       {[14, 24, 34, 44].map((y) => (
-        <mesh key={y} position={[-8.5, PAD_Y + y, -2]} castShadow><boxGeometry args={[5, 0.5, 1.2]} /><meshStandardMaterial color="#c0392b" roughness={0.6} /></mesh>
+        <mesh key={y} position={[-8.5, PAD_Y + y, -2]} castShadow><BevelGeometry args={[5, 0.5, 1.2]} /><meshStandardMaterial color="#c0392b" roughness={0.6} /></mesh>
       ))}
       {/* four lightning masts */}
       {[[-40, -40], [40, -40], [-40, 36], [40, 36]].map(([x, z], i) => (
         <group key={i} position={[x!, 0, z!]}>
           <Lattice at={[0, 0, 0]} w={1.6} h={72} col="#d9d9d4" />
           <mesh position={[0, 75, 0]}><cylinderGeometry args={[0.08, 0.15, 6, 6]} /><meshStandardMaterial color="#8a8a86" metalness={0.7} /></mesh>
-          {[18, 36, 54].map((y) => <mesh key={y} position={[0, y, 0]}><boxGeometry args={[1.9, 1, 1.9]} /><meshStandardMaterial color="#e74c3c" /></mesh>)}
+          {[18, 36, 54].map((y) => <mesh key={y} position={[0, y, 0]}><BevelGeometry args={[1.9, 1, 1.9]} /><meshStandardMaterial color="#e74c3c" /></mesh>)}
         </group>
       ))}
       {/* casuarina groves on the sand */}

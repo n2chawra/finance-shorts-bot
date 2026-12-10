@@ -12,6 +12,8 @@ import * as THREE from "three";
 import { dirtMap, leafMap, paintedIron } from "./materials";
 import { Tree } from "./models";
 import type { V3 } from "./stage";
+import { finish } from "../materials";
+import { BevelGeometry } from "../Bevel";
 
 export type { V3 };
 const TAU = Math.PI * 2;
@@ -84,19 +86,19 @@ const getGear = () => (gearGeo ??= new THREE.ExtrudeGeometry(gearShape(), { dept
 // ---- materials -------------------------------------------------------------------------------------
 
 const useMats = () => useMemo(() => {
-  const steel = new THREE.MeshStandardMaterial({ color: "#9a9ea2", roughness: 0.35, metalness: 0.9 });
-  const railSide = new THREE.MeshStandardMaterial({ color: "#5b4636", roughness: 0.8, metalness: 0.5 });
-  const rack = new THREE.MeshStandardMaterial({ color: "#7d8084", roughness: 0.4, metalness: 0.85 });
-  const sleeper = new THREE.MeshStandardMaterial({ color: "#4a3c30", roughness: 0.9 });
+  const steel = finish(new THREE.MeshStandardMaterial({ color: "#9a9ea2", roughness: 0.35, metalness: 0.9 }));
+  const railSide = finish(new THREE.MeshStandardMaterial({ color: "#5b4636", roughness: 0.8, metalness: 0.5 }));
+  const rack = finish(new THREE.MeshStandardMaterial({ color: "#7d8084", roughness: 0.4, metalness: 0.85 }));
+  const sleeper = finish(new THREE.MeshStandardMaterial({ color: "#4a3c30", roughness: 0.9 }));
   const ballast = new THREE.MeshStandardMaterial({ map: dirtMap([3, 30]), color: "#9c968c", roughness: 1 });
-  const black = new THREE.MeshStandardMaterial({ map: paintedIron("#202224", "nmr"), roughness: 0.5, metalness: 0.4 });
-  const red = new THREE.MeshStandardMaterial({ color: "#a3261d", roughness: 0.55, metalness: 0.2 });
-  const brass = new THREE.MeshStandardMaterial({ color: "#c09443", roughness: 0.3, metalness: 0.9 });
-  const blue = new THREE.MeshStandardMaterial({ map: paintedIron("#2b5d9c", "coach"), roughness: 0.5, metalness: 0.15 });
-  const cream = new THREE.MeshStandardMaterial({ color: "#eee2c0", roughness: 0.6 });
-  const roof = new THREE.MeshStandardMaterial({ color: "#6f7275", roughness: 0.7, metalness: 0.3 });
+  const black = finish(new THREE.MeshStandardMaterial({ map: paintedIron("#202224", "nmr"), roughness: 0.5, metalness: 0.4 }));
+  const red = finish(new THREE.MeshStandardMaterial({ color: "#a3261d", roughness: 0.55, metalness: 0.2 }));
+  const brass = finish(new THREE.MeshStandardMaterial({ color: "#c09443", roughness: 0.3, metalness: 0.9 }));
+  const blue = finish(new THREE.MeshStandardMaterial({ map: paintedIron("#2b5d9c", "coach"), roughness: 0.5, metalness: 0.15 }));
+  const cream = finish(new THREE.MeshStandardMaterial({ color: "#eee2c0", roughness: 0.6 }));
+  const roof = finish(new THREE.MeshStandardMaterial({ color: "#6f7275", roughness: 0.7, metalness: 0.3 }));
   const glass = new THREE.MeshStandardMaterial({ color: "#1d2630", roughness: 0.15, metalness: 0.6 });
-  const gear = new THREE.MeshStandardMaterial({ color: "#b0b4b8", roughness: 0.3, metalness: 0.95 });
+  const gear = finish(new THREE.MeshStandardMaterial({ color: "#b0b4b8", roughness: 0.3, metalness: 0.95 }));
   const hot = new THREE.MeshStandardMaterial({ color: "#d9a441", roughness: 0.3, metalness: 0.9, emissive: "#6b3c08", emissiveIntensity: 0.6 });
   return { steel, railSide, rack, sleeper, ballast, black, red, brass, blue, cream, roof, glass, gear, hot };
 }, []);
@@ -223,14 +225,14 @@ export const Track: React.FC<{ x0?: number; x1?: number; rack?: number }> = ({ x
   const len = x1 - x0, mid = (x0 + x1) / 2;
   return (
     <group>
-      <mesh position={[mid, -0.08, 0]} material={M.ballast} receiveShadow><boxGeometry args={[len, 0.2, 2.6]} /></mesh>
+      <mesh position={[mid, -0.08, 0]} material={M.ballast} receiveShadow><BevelGeometry args={[len, 0.2, 2.6]} /></mesh>
       <instancedMesh ref={ref} args={[undefined, undefined, n]} material={M.sleeper} castShadow receiveShadow>
         <boxGeometry args={[0.22, 0.12, 1.8]} />
       </instancedMesh>
       {[-0.5, 0.5].map((z) => (
         <group key={z}>
-          <mesh position={[mid, 0.12, z]} material={M.railSide} castShadow receiveShadow><boxGeometry args={[len, 0.08, 0.07]} /></mesh>
-          <mesh position={[mid, 0.15, z]} material={M.steel} receiveShadow><boxGeometry args={[len, 0.025, 0.07]} /></mesh>
+          <mesh position={[mid, 0.12, z]} material={M.railSide} castShadow receiveShadow><BevelGeometry args={[len, 0.08, 0.07]} /></mesh>
+          <mesh position={[mid, 0.15, z]} material={M.steel} receiveShadow><BevelGeometry args={[len, 0.025, 0.07]} /></mesh>
         </group>
       ))}
       {rack > 0.01 && (
@@ -242,7 +244,7 @@ export const Track: React.FC<{ x0?: number; x1?: number; rack?: number }> = ({ x
             </group>
           ))}
           {/* the chairs that hold the rack bars on the sleepers */}
-          <mesh position={[mid, 0.11, 0]} material={M.railSide}><boxGeometry args={[len, 0.06, 0.16]} /></mesh>
+          <mesh position={[mid, 0.11, 0]} material={M.railSide}><BevelGeometry args={[len, 0.06, 0.16]} /></mesh>
         </group>
       )}
     </group>
@@ -260,7 +262,7 @@ const Wheel: React.FC<{ x: number; z: number; rot: number; M: ReturnType<typeof 
     <mesh material={M.steel} castShadow><torusGeometry args={[r * 0.93, r * 0.08, 8, 36]} /></mesh>
     {Array.from({ length: 8 }, (_, i) => (
       <mesh key={i} rotation-z={(i / 8) * TAU} position={[0, 0, z > 0 ? 0.05 : -0.05]} material={M.black}>
-        <boxGeometry args={[r * 1.6, 0.05, 0.03]} />
+        <BevelGeometry args={[r * 1.6, 0.05, 0.03]} />
       </mesh>
     ))}
     <mesh rotation-x={Math.PI / 2} position={[0, 0, z > 0 ? 0.06 : -0.06]} material={M.black}><cylinderGeometry args={[0.09, 0.09, 0.05, 16]} /></mesh>
@@ -292,9 +294,9 @@ export const RackDrive: React.FC<{ s: number; hot?: number }> = ({ s, hot = 0 })
   const ang = Math.atan2(PIN_Y - pin[1], head - pin[0]);
   return (
     <group position={[0, 0, z]}>
-      <mesh position={[ax, PIN_Y, 0]} rotation-z={rot} material={M.steel}><boxGeometry args={[cr * 2.4, 0.08, 0.04]} /></mesh>
+      <mesh position={[ax, PIN_Y, 0]} rotation-z={rot} material={M.steel}><BevelGeometry args={[cr * 2.4, 0.08, 0.04]} /></mesh>
       <mesh position={[(pin[0] + head) / 2, (pin[1] + PIN_Y) / 2, 0.03]} rotation-z={ang} material={hot > 0.5 ? M.hot : M.steel} castShadow>
-        <boxGeometry args={[L, 0.05, 0.04]} />
+        <BevelGeometry args={[L, 0.05, 0.04]} />
       </mesh>
       <mesh position={[head + 0.35, PIN_Y, 0.03]} rotation-z={Math.PI / 2} material={M.steel}><cylinderGeometry args={[0.025, 0.025, 0.7, 10]} /></mesh>
       <mesh position={[s + 1.75, PIN_Y, 0.03]} rotation-z={Math.PI / 2} material={M.black} castShadow><cylinderGeometry args={[0.16, 0.16, 0.7, 20]} /></mesh>
@@ -325,7 +327,7 @@ export const Sparks: React.FC<{ x: number; z: number; f: number; k: number }> = 
       const sp = 0.6 + random(`sp${i}`) * 0.8;
       return (
         <mesh key={i} position={[-t * sp, t * (0.25 + random(`sh${i}`) * 0.3) - t * t * 0.3, (random(`sz${i}`) - 0.5) * 0.25 * t]}>
-          <boxGeometry args={[0.05 * (1 - t) * k + 0.005, 0.012, 0.012]} />
+          <BevelGeometry args={[0.05 * (1 - t) * k + 0.005, 0.012, 0.012]} />
           <meshBasicMaterial color="#ffb347" toneMapped={false} />
         </mesh>
       );
@@ -345,13 +347,13 @@ export const Engine: React.FC<{ s: number; f: number; spin?: number; glass?: num
   return (
     <group>
       {/* frames: the near one turns to glass */}
-      <mesh position={[s, 0.78, -0.36]} material={M.black} castShadow><boxGeometry args={[6.4, 0.42, 0.06]} /></mesh>
-      <mesh position={[s, 0.78, 0.36]} material={near} castShadow={glass < 0.5}><boxGeometry args={[6.4, 0.42, 0.06]} /></mesh>
-      <mesh position={[s, 1.06, 0]} material={M.black} castShadow><boxGeometry args={[7.0, 0.12, 1.9]} /></mesh>
+      <mesh position={[s, 0.78, -0.36]} material={M.black} castShadow><BevelGeometry args={[6.4, 0.42, 0.06]} /></mesh>
+      <mesh position={[s, 0.78, 0.36]} material={near} castShadow={glass < 0.5}><BevelGeometry args={[6.4, 0.42, 0.06]} /></mesh>
+      <mesh position={[s, 1.06, 0]} material={M.black} castShadow><BevelGeometry args={[7.0, 0.12, 1.9]} /></mesh>
       {/* buffer beams and buffers */}
       {[-1, 1].map((e) => (
         <group key={e} position={[s + e * 3.5, 0.95, 0]}>
-          <mesh material={M.red} castShadow><boxGeometry args={[0.16, 0.42, 2.0]} /></mesh>
+          <mesh material={M.red} castShadow><BevelGeometry args={[0.16, 0.42, 2.0]} /></mesh>
           {[-0.62, 0.62].map((z) => (
             <mesh key={z} position={[e * 0.2, 0, z]} rotation-z={Math.PI / 2} material={M.steel} castShadow><cylinderGeometry args={[0.13, 0.13, 0.3, 16]} /></mesh>
           ))}
@@ -370,11 +372,11 @@ export const Engine: React.FC<{ s: number; f: number; spin?: number; glass?: num
       <mesh position={[s + 3.32, 2.5, 0]} material={M.cream}><cylinderGeometry args={[0.13, 0.13, 0.12, 14]} /></mesh>
       {/* cab */}
       <RoundedBox args={[2.0, 2.1, 2.0]} radius={0.05} position={[s - 2.35, 2.15, 0]} material={M.black} castShadow />
-      <mesh position={[s - 2.35, 3.28, 0]} material={M.roof} castShadow><boxGeometry args={[2.3, 0.1, 2.25]} /></mesh>
+      <mesh position={[s - 2.35, 3.28, 0]} material={M.roof} castShadow><BevelGeometry args={[2.3, 0.1, 2.25]} /></mesh>
       {[-1.01, 1.01].map((z) => (
-        <mesh key={z} position={[s - 2.35, 2.6, z]} material={M.glass}><boxGeometry args={[0.9, 0.7, 0.02]} /></mesh>
+        <mesh key={z} position={[s - 2.35, 2.6, z]} material={M.glass}><BevelGeometry args={[0.9, 0.7, 0.02]} /></mesh>
       ))}
-      <mesh position={[s - 2.35, 1.6, 1.01]} material={M.red}><boxGeometry args={[1.4, 0.2, 0.02]} /></mesh>
+      <mesh position={[s - 2.35, 1.6, 1.01]} material={M.red}><BevelGeometry args={[1.4, 0.2, 0.02]} /></mesh>
       {/* wheels, coupling rods */}
       {AXLES.map((ax) => [-0.55, 0.55].map((z) => <Wheel key={`${ax}${z}`} x={s + ax} z={z} rot={rot} M={M} ghost={z > 0 && glass > 0.6} />))}
       {glass > 0.6 && AXLES.map((ax) => (
@@ -382,7 +384,7 @@ export const Engine: React.FC<{ s: number; f: number; spin?: number; glass?: num
       ))}
       {AXLES.map((ax) => <mesh key={`a${ax}`} position={[s + ax, RAIL_TOP + WHEEL_R, 0]} rotation-x={Math.PI / 2} material={M.steel}><cylinderGeometry args={[0.06, 0.06, 1.1, 12]} /></mesh>)}
       {[-0.66, 0.66].filter((z) => z < 0 || glass <= 0.6).map((z) => (
-        <mesh key={z} position={[(cranks[0]![0] + cranks[3]![0]) / 2, cranks[0]![1], z]} material={M.steel} castShadow><boxGeometry args={[3.95, 0.07, 0.04]} /></mesh>
+        <mesh key={z} position={[(cranks[0]![0] + cranks[3]![0]) / 2, cranks[0]![1], z]} material={M.steel} castShadow><BevelGeometry args={[3.95, 0.07, 0.04]} /></mesh>
       ))}
       <Pinion s={s} hot={hot} />
       <RackDrive s={s} hot={hot} />
@@ -402,22 +404,22 @@ export const Coach: React.FC<{ x: number }> = ({ x }) => {
   const rot = -x / 0.3;
   return (
     <group>
-      <mesh position={[x, 0.86, 0]} material={M.black} castShadow><boxGeometry args={[COACH_LEN - 0.2, 0.2, 1.9]} /></mesh>
+      <mesh position={[x, 0.86, 0]} material={M.black} castShadow><BevelGeometry args={[COACH_LEN - 0.2, 0.2, 1.9]} /></mesh>
       <RoundedBox args={[COACH_LEN, 1.25, 2.1]} radius={0.05} position={[x, 1.58, 0]} material={M.blue} castShadow receiveShadow />
       <RoundedBox args={[COACH_LEN, 0.85, 2.08]} radius={0.04} position={[x, 2.62, 0]} material={M.cream} castShadow />
-      <mesh position={[x, 3.1, 0]} material={M.roof} castShadow><boxGeometry args={[COACH_LEN + 0.1, 0.1, 2.24]} /></mesh>
-      <mesh position={[x, 3.2, 0]} material={M.roof} castShadow><boxGeometry args={[COACH_LEN, 0.1, 1.6]} /></mesh>
+      <mesh position={[x, 3.1, 0]} material={M.roof} castShadow><BevelGeometry args={[COACH_LEN + 0.1, 0.1, 2.24]} /></mesh>
+      <mesh position={[x, 3.2, 0]} material={M.roof} castShadow><BevelGeometry args={[COACH_LEN, 0.1, 1.6]} /></mesh>
       {[-1.055, 1.055].map((z) => Array.from({ length: 7 }, (_, i) => (
-        <mesh key={`${z}${i}`} position={[x - 3.2 + i * 1.07, 2.62, z]} material={M.glass}><boxGeometry args={[0.66, 0.55, 0.02]} /></mesh>
+        <mesh key={`${z}${i}`} position={[x - 3.2 + i * 1.07, 2.62, z]} material={M.glass}><BevelGeometry args={[0.66, 0.55, 0.02]} /></mesh>
       )))}
       {[-1, 1].map((e) => (
         <group key={e}>
-          <mesh position={[x + e * 3.95, 2.62, 0]} material={M.glass}><boxGeometry args={[0.02, 0.5, 0.9]} /></mesh>
+          <mesh position={[x + e * 3.95, 2.62, 0]} material={M.glass}><BevelGeometry args={[0.02, 0.5, 0.9]} /></mesh>
           {[-0.62, 0.62].map((z) => (
             <mesh key={z} position={[x + e * 4.1, 0.95, z]} rotation-z={Math.PI / 2} material={M.steel} castShadow><cylinderGeometry args={[0.13, 0.13, 0.25, 16]} /></mesh>
           ))}
           {/* bogie */}
-          <mesh position={[x + e * 2.6, 0.55, 0]} material={M.black} castShadow><boxGeometry args={[1.6, 0.22, 1.3]} /></mesh>
+          <mesh position={[x + e * 2.6, 0.55, 0]} material={M.black} castShadow><BevelGeometry args={[1.6, 0.22, 1.3]} /></mesh>
           {[-0.5, 0.5].map((dx) => [-0.55, 0.55].map((z) => <Wheel key={`${dx}${z}`} x={x + e * 2.6 + dx} z={z} rot={rot} M={M} r={0.3} />))}
         </group>
       ))}
@@ -462,9 +464,9 @@ export const GradientPost: React.FC<{ at: V3; text: string; k: number }> = ({ at
   const tex = postTexture(text);
   return (
     <group position={at}>
-      <mesh position={[0, 1.2, 0]} castShadow><boxGeometry args={[0.16, 2.4, 0.16]} /><meshStandardMaterial color="#efece4" roughness={0.7} /></mesh>
+      <mesh position={[0, 1.2, 0]} castShadow><BevelGeometry args={[0.16, 2.4, 0.16]} /><meshStandardMaterial color="#efece4" roughness={0.7} /></mesh>
       <group position={[0, 2.55, 0.1]} rotation-z={TH}>
-        <mesh castShadow><boxGeometry args={[2.3, 0.6, 0.06]} /><meshStandardMaterial color="#f4f1ea" roughness={0.6} /></mesh>
+        <mesh castShadow><BevelGeometry args={[2.3, 0.6, 0.06]} /><meshStandardMaterial color="#f4f1ea" roughness={0.6} /></mesh>
         <mesh position={[-1.1 + 1.1 * k, 0, 0.032]} scale={[Math.max(0.001, k), 1, 1]}>
           <planeGeometry args={[2.2, 0.55]} />
           <meshBasicMaterial map={tex} toneMapped={false} />
@@ -517,13 +519,13 @@ export const LevelLine: React.FC<{ from: V3; len: number; k: number }> = ({ from
   <group position={from}>
     {k > 0.01 && (
       <mesh position={[(len * k) / 2, 0, 0]}>
-        <boxGeometry args={[len * k, 0.05, 0.05]} />
+        <BevelGeometry args={[len * k, 0.05, 0.05]} />
         <meshBasicMaterial color="#ffffff" toneMapped={false} />
       </mesh>
     )}
     {k > 0.01 && Array.from({ length: Math.floor(len * k / 0.8) }, (_, i) => (
       <mesh key={i} position={[0.8 * (i + 1), -0.12, 0]}>
-        <boxGeometry args={[0.03, 0.2, 0.03]} />
+        <BevelGeometry args={[0.03, 0.2, 0.03]} />
         <meshBasicMaterial color="#ffffff" toneMapped={false} />
       </mesh>
     ))}

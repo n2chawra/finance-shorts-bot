@@ -14,6 +14,8 @@ import * as THREE from "three";
 import { concreteMap, dirtMap, leafMap, paintedIron } from "./materials";
 import { Person, Tree } from "./models";
 import type { V3 } from "./stage";
+import { finish } from "../materials";
+import { BevelGeometry } from "../Bevel";
 
 const TAU = Math.PI * 2;
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
@@ -75,7 +77,7 @@ function mat(key: string, make: () => THREE.MeshStandardMaterial, see = 0): THRE
   matCache.set(k, m);
   return m;
 }
-const std = (color: string, rough = 0.5, metal = 0.1) => () => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
+const std = (color: string, rough = 0.5, metal = 0.1) => () => finish(new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal }));
 /** a glowing material: `k` 0..1 brightness of `color` over a base */
 function glowMat(base: string, color: string, k: number, rough = 0.4, metal = 0.6): THREE.Material {
   const s = q(k, 8);
@@ -126,14 +128,14 @@ export const Rails: React.FC<{ z: number; x0?: number; x1?: number }> = ({ z, x0
   const len = x1 - x0, mid = (x0 + x1) / 2;
   return (
     <group>
-      <mesh position={[mid, -0.05, z]} material={ballast} receiveShadow><boxGeometry args={[len, 0.2, 3.6]} /></mesh>
+      <mesh position={[mid, -0.05, z]} material={ballast} receiveShadow><BevelGeometry args={[len, 0.2, 3.6]} /></mesh>
       <instancedMesh ref={ref} args={[undefined, undefined, n]} material={mat("sleeper", std("#8d8a84", 0.9))} receiveShadow>
         <boxGeometry args={[0.25, 0.14, 2.75]} />
       </instancedMesh>
       {[-VBX.gauge / 2, VBX.gauge / 2].map((dz) => (
         <group key={dz}>
-          <mesh position={[mid, 0.15, z + dz]} material={mat("railside", std("#5a4637", 0.8, 0.5))} receiveShadow><boxGeometry args={[len, 0.09, 0.08]} /></mesh>
-          <mesh position={[mid, 0.19, z + dz]} material={mat("railtop", std("#b9bcc0", 0.3, 0.9))} receiveShadow><boxGeometry args={[len, 0.025, 0.075]} /></mesh>
+          <mesh position={[mid, 0.15, z + dz]} material={mat("railside", std("#5a4637", 0.8, 0.5))} receiveShadow><BevelGeometry args={[len, 0.09, 0.08]} /></mesh>
+          <mesh position={[mid, 0.19, z + dz]} material={mat("railtop", std("#b9bcc0", 0.3, 0.9))} receiveShadow><BevelGeometry args={[len, 0.025, 0.075]} /></mesh>
         </group>
       ))}
     </group>
@@ -157,9 +159,9 @@ export const Catenary: React.FC<{ x0?: number; x1?: number; every?: number }> = 
               const tz = s < 0 ? VBX.vbZ : VBX.oldZ;
               return (
                 <group key={s}>
-                  <mesh position={[x, 3.6, z]} material={pole} castShadow><boxGeometry args={[0.3, 7.2, 0.3]} /></mesh>
-                  <mesh position={[x, 6.55, (z + tz) / 2]} material={pole} castShadow><boxGeometry args={[0.09, 0.09, Math.abs(z - tz) + 0.3]} /></mesh>
-                  <mesh position={[x, 6.1, (z + tz) / 2]} rotation-x={s * 0.2} material={pole}><boxGeometry args={[0.06, 0.06, Math.abs(z - tz)]} /></mesh>
+                  <mesh position={[x, 3.6, z]} material={pole} castShadow><BevelGeometry args={[0.3, 7.2, 0.3]} /></mesh>
+                  <mesh position={[x, 6.55, (z + tz) / 2]} material={pole} castShadow><BevelGeometry args={[0.09, 0.09, Math.abs(z - tz) + 0.3]} /></mesh>
+                  <mesh position={[x, 6.1, (z + tz) / 2]} rotation-x={s * 0.2} material={pole}><BevelGeometry args={[0.06, 0.06, Math.abs(z - tz)]} /></mesh>
                 </group>
               );
             })}
@@ -168,8 +170,8 @@ export const Catenary: React.FC<{ x0?: number; x1?: number; every?: number }> = 
       })}
       {[VBX.vbZ, VBX.oldZ].map((z) => (
         <group key={z}>
-          <mesh position={[mid, VBX.wire, z]} material={wire}><boxGeometry args={[len, 0.03, 0.03]} /></mesh>
-          <mesh position={[mid, 6.55, z]} material={wire}><boxGeometry args={[len, 0.025, 0.025]} /></mesh>
+          <mesh position={[mid, VBX.wire, z]} material={wire}><BevelGeometry args={[len, 0.03, 0.03]} /></mesh>
+          <mesh position={[mid, 6.55, z]} material={wire}><BevelGeometry args={[len, 0.025, 0.025]} /></mesh>
         </group>
       ))}
     </group>
@@ -186,7 +188,7 @@ const Wheel: React.FC<{ x: number; z: number; rot: number; r?: number; hot?: num
     <group position={[x, VBX.railTop + r, z]} rotation-z={rot}>
       <mesh rotation-x={Math.PI / 2} material={disc} castShadow><cylinderGeometry args={[r, r, 0.14, 32]} /></mesh>
       <mesh rotation-x={Math.PI / 2} position={[0, 0, -out * 0.05]} material={mat("flange", std("#3d3f42", 0.5, 0.8), ghost)}><cylinderGeometry args={[r * 1.07, r * 1.07, 0.03, 32]} /></mesh>
-      <mesh position={[r * 0.55, 0, out * 0.075]} material={mat("wmark", std("#e6e2d6", 0.6), ghost)}><boxGeometry args={[r * 0.6, 0.06, 0.01]} /></mesh>
+      <mesh position={[r * 0.55, 0, out * 0.075]} material={mat("wmark", std("#e6e2d6", 0.6), ghost)}><BevelGeometry args={[r * 0.6, 0.06, 0.01]} /></mesh>
       <mesh rotation-x={Math.PI / 2} position={[0, 0, out * 0.08]} material={mat("hub", std(DARK, 0.4, 0.6), ghost)}><cylinderGeometry args={[0.13, 0.13, 0.05, 16]} /></mesh>
     </group>
   );
@@ -267,14 +269,14 @@ export const Bogie: React.FC<{ x: number; z: number; roll: number; motor?: boole
                       <mesh rotation-x={Math.PI / 2} material={glowMat("#6b6f75", glowC, lit * 0.3, 0.4, 0.8)}><cylinderGeometry args={[0.17, 0.17, 0.8, 20]} /></mesh>
                       {Array.from({ length: 8 }, (_, i) => (
                         <mesh key={i} position={[Math.cos((i / 8) * TAU) * 0.19, Math.sin((i / 8) * TAU) * 0.19, 0]} material={glowMat("#b87333", glowC, lit * 0.6, 0.35, 0.9)}>
-                          <boxGeometry args={[0.05, 0.05, 0.82]} />
+                          <BevelGeometry args={[0.05, 0.05, 0.82]} />
                         </mesh>
                       ))}
                     </group>
                   )}
                   <mesh rotation-x={Math.PI / 2} position={[0, 0, 0.55]} material={mat("shaft", std(STEEL, 0.3, 0.9), ghost)}><cylinderGeometry args={[0.05, 0.05, 0.25, 12]} /></mesh>
                   {/* the cable that feeds it */}
-                  <mesh position={[0, 0.42, -0.2]} material={lit > 0.05 ? glowMat("#222", glowC, lit, 0.5, 0.1) : mat("cable", std("#222", 0.6), ghost)}><boxGeometry args={[0.06, 0.28, 0.06]} /></mesh>
+                  <mesh position={[0, 0.42, -0.2]} material={lit > 0.05 ? glowMat("#222", glowC, lit, 0.5, 0.1) : mat("cable", std("#222", 0.6), ghost)}><BevelGeometry args={[0.06, 0.28, 0.06]} /></mesh>
                 </group>
               </group>
             )}
@@ -284,13 +286,13 @@ export const Bogie: React.FC<{ x: number; z: number; roll: number; motor?: boole
       {/* side frames and springs */}
       {[-1, 1].map((s) => (
         <group key={s}>
-          <mesh position={[x, AXLE_Y + 0.12, z + s * 1.02]} material={frame} castShadow><boxGeometry args={[2 * VBX.axleAt + 1.2, 0.3, 0.16]} /></mesh>
+          <mesh position={[x, AXLE_Y + 0.12, z + s * 1.02]} material={frame} castShadow><BevelGeometry args={[2 * VBX.axleAt + 1.2, 0.3, 0.16]} /></mesh>
           {[-VBX.axleAt, VBX.axleAt].map((dx) => (
             <mesh key={dx} position={[x + dx, AXLE_Y + 0.38, z + s * 1.02]} material={spring}><cylinderGeometry args={[0.13, 0.13, 0.26, 12]} /></mesh>
           ))}
         </group>
       ))}
-      <mesh position={[x, AXLE_Y + 0.3, z]} material={frame}><boxGeometry args={[0.5, 0.22, 2.1]} /></mesh>
+      <mesh position={[x, AXLE_Y + 0.3, z]} material={frame}><BevelGeometry args={[0.5, 0.22, 2.1]} /></mesh>
     </group>
   );
 };
@@ -315,10 +317,10 @@ export const Pantograph: React.FC<{ x: number; roofY: number; z: number; up?: nu
   };
   return (
     <group>
-      <mesh position={[x - 0.3, roofY + 0.12, z]} material={mat("pbase", std(DARK, 0.5, 0.4))}><boxGeometry args={[1.6, 0.16, 1.2]} /></mesh>
+      <mesh position={[x - 0.3, roofY + 0.12, z]} material={mat("pbase", std(DARK, 0.5, 0.4))}><BevelGeometry args={[1.6, 0.16, 1.2]} /></mesh>
       {arm([x + 0.4, roofY + 0.2], knee, 0.05, "a")}
       {arm(knee, [x + 0.1, top - 0.08], 0.04, "b")}
-      <mesh position={[x + 0.1, top - 0.04, z]} material={mat("phead", std("#3e4247", 0.4, 0.7))}><boxGeometry args={[0.24, 0.07, 1.9]} /></mesh>
+      <mesh position={[x + 0.1, top - 0.04, z]} material={mat("phead", std("#3e4247", 0.4, 0.7))}><BevelGeometry args={[0.24, 0.07, 1.9]} /></mesh>
       {spark > 0.05 && (
         <mesh position={[x + 0.1, VBX.wire - 0.02, z + 0.1]} scale={0.12 + spark * 0.22} material={basic("#cfe8ff")}><sphereGeometry args={[1, 12, 10]} /></mesh>
       )}
@@ -396,15 +398,15 @@ const VBBody: React.FC<{ x: number; z: number; len: number; see?: number; doors?
       <RoundedBox args={[len, hi - lo, w]} radius={0.22} smoothness={3} position={[x, (lo + hi) / 2, z]} material={white} castShadow receiveShadow />
       {[-1, 1].map((s) => (
         <group key={s}>
-          <mesh position={[x, 2.35, z + s * (w / 2 + 0.005)]} material={glass}><boxGeometry args={[len - 2.2, 0.75, 0.02]} /></mesh>
-          <mesh position={[x, 1.6, z + s * (w / 2 + 0.006)]} material={blue}><boxGeometry args={[len - 0.4, 0.32, 0.02]} /></mesh>
+          <mesh position={[x, 2.35, z + s * (w / 2 + 0.005)]} material={glass}><BevelGeometry args={[len - 2.2, 0.75, 0.02]} /></mesh>
+          <mesh position={[x, 1.6, z + s * (w / 2 + 0.006)]} material={blue}><BevelGeometry args={[len - 0.4, 0.32, 0.02]} /></mesh>
           {doors && [-1, 1].map((e) => (
-            <mesh key={e} position={[x + e * (len / 2 - 1.3), 2.3, z + s * (w / 2 + 0.008)]} material={mat("vbdoor", std("#d9dcdc", 0.4, 0.2), see)}><boxGeometry args={[1.1, 2.0, 0.02]} /></mesh>
+            <mesh key={e} position={[x + e * (len / 2 - 1.3), 2.3, z + s * (w / 2 + 0.008)]} material={mat("vbdoor", std("#d9dcdc", 0.4, 0.2), see)}><BevelGeometry args={[1.1, 2.0, 0.02]} /></mesh>
           ))}
         </group>
       ))}
-      <mesh position={[x, hi + 0.04, z]} material={roof}><boxGeometry args={[len - 0.6, 0.1, w - 0.6]} /></mesh>
-      <mesh position={[x, lo - 0.18, z]} material={skirt} castShadow><boxGeometry args={[len - 6, 0.36, w - 0.2]} /></mesh>
+      <mesh position={[x, hi + 0.04, z]} material={roof}><BevelGeometry args={[len - 0.6, 0.1, w - 0.6]} /></mesh>
+      <mesh position={[x, lo - 0.18, z]} material={skirt} castShadow><BevelGeometry args={[len - 6, 0.36, w - 0.2]} /></mesh>
     </group>
   );
 };
@@ -414,9 +416,9 @@ const VBFloor: React.FC<{ x: number; z: number; len: number; k: number }> = ({ x
   if (k <= 0.02) return null;
   return (
     <group>
-      <mesh position={[x, VBX.bodyLo + 0.18, z]} material={mat("vbfloor", std("#7c8187", 0.6, 0.3))} receiveShadow><boxGeometry args={[len - 0.4, 0.06, VBX.width - 0.3]} /></mesh>
+      <mesh position={[x, VBX.bodyLo + 0.18, z]} material={mat("vbfloor", std("#7c8187", 0.6, 0.3))} receiveShadow><BevelGeometry args={[len - 0.4, 0.06, VBX.width - 0.3]} /></mesh>
       {Array.from({ length: 6 }, (_, i) => (
-        <mesh key={i} position={[x - len / 2 + 2 + i * ((len - 4) / 5), 2.0, z]} material={mat("seatrow", std("#2f4f7f", 0.8))}><boxGeometry args={[0.6, 0.9, VBX.width - 0.6]} /></mesh>
+        <mesh key={i} position={[x - len / 2 + 2 + i * ((len - 4) / 5), 2.0, z]} material={mat("seatrow", std("#2f4f7f", 0.8))}><BevelGeometry args={[0.6, 0.9, VBX.width - 0.6]} /></mesh>
       ))}
     </group>
   );
@@ -475,7 +477,7 @@ export const VandeBharat: React.FC<VBProps> = ({ head, z = VBX.vbZ, n = 8, roll 
               <Bogie key={e} x={cx + e * VBX.bogieAt} z={z} roll={roll} motor={motor} power={pw} regen={rg} open={e === 1 ? op : 0} />
             ))}
             {/* the gangway to the next coach */}
-            {i < n - 1 && <mesh position={[cx - L / 2 - VBX.gapLen / 2, 2.6, z]} material={mat("gangway", std("#3d4044", 0.8))}><boxGeometry args={[VBX.gapLen + 0.2, 2.6, 2.4]} /></mesh>}
+            {i < n - 1 && <mesh position={[cx - L / 2 - VBX.gapLen / 2, 2.6, z]} material={mat("gangway", std("#3d4044", 0.8))}><BevelGeometry args={[VBX.gapLen + 0.2, 2.6, 2.4]} /></mesh>}
             {pantoCoaches(n).includes(i) && (
               <Pantograph x={cx} roofY={VBX.bodyHi} z={z} spark={i === pantoCoaches(n)[0] ? spark : 0} glow={Math.max(pw, rg)} glowColor={rg > pw ? ORANGE_I : BLUE_I} />
             )}
@@ -487,17 +489,17 @@ export const VandeBharat: React.FC<VBProps> = ({ head, z = VBX.vbZ, n = 8, roll 
         <group position={[head - VBX.noseLen, 0, z]}>
           <mesh geometry={getNose()} material={nose} castShadow receiveShadow />
           <group position={[SCREEN.x, SCREEN.y, 0]} rotation-z={SCREEN.ang}>
-            <mesh position={[0, 0.07, 0]} material={mat("vbglass", std(GLASS, 0.1, 0.7), see)}><boxGeometry args={[SCREEN.len, 0.05, VBX.width - 0.5]} /></mesh>
+            <mesh position={[0, 0.07, 0]} material={mat("vbglass", std(GLASS, 0.1, 0.7), see)}><BevelGeometry args={[SCREEN.len, 0.05, VBX.width - 0.5]} /></mesh>
           </group>
           {/* the blue sweep down the nose's sides and the headlights */}
           {[-1, 1].map((s) => (
             <group key={s}>
-              <mesh position={[2.2, 1.6, s * (VBX.width / 2 + 0.01)]} material={mat("vbblue", std(BLUE, 0.4, 0.2), see)}><boxGeometry args={[4.2, 0.32, 0.02]} /></mesh>
-              <mesh position={[2.9, 2.35, s * (VBX.width / 2 + 0.01)]} rotation-z={-0.35} material={mat("vbglass", std(GLASS, 0.1, 0.7), see)}><boxGeometry args={[1.6, 0.55, 0.02]} /></mesh>
+              <mesh position={[2.2, 1.6, s * (VBX.width / 2 + 0.01)]} material={mat("vbblue", std(BLUE, 0.4, 0.2), see)}><BevelGeometry args={[4.2, 0.32, 0.02]} /></mesh>
+              <mesh position={[2.9, 2.35, s * (VBX.width / 2 + 0.01)]} rotation-z={-0.35} material={mat("vbglass", std(GLASS, 0.1, 0.7), see)}><BevelGeometry args={[1.6, 0.55, 0.02]} /></mesh>
               <mesh position={[VBX.noseLen - 0.12, VBX.bodyLo + 0.42, s * 0.85]} rotation-z={Math.PI / 2} material={basic("#fff7e0")}><cylinderGeometry args={[0.11, 0.11, 0.06, 16]} /></mesh>
             </group>
           ))}
-          <mesh position={[VBX.noseLen - 0.05, VBX.bodyLo + 0.2, 0]} material={mat("vbblue", std(BLUE, 0.4, 0.2), see)}><boxGeometry args={[0.1, 0.25, 1.4]} /></mesh>
+          <mesh position={[VBX.noseLen - 0.05, VBX.bodyLo + 0.2, 0]} material={mat("vbblue", std(BLUE, 0.4, 0.2), see)}><BevelGeometry args={[0.1, 0.25, 1.4]} /></mesh>
         </group>
       )}
       {/* tracers: down from the pantograph, along the floor to every motor coach (or back up when braking) */}
@@ -536,25 +538,25 @@ export const Locomotive: React.FC<{ head: number; z?: number; roll?: number; see
       {[-1, 1].map((e) => (
         <group key={e}>
           {/* cab ends: a slanted windscreen and a cream band */}
-          <mesh position={[cx + e * (LOCO.len / 2 - 0.45), 3.55, z]} rotation-z={-e * 0.25} material={glass}><boxGeometry args={[0.1, 0.8, 2.5]} /></mesh>
-          <mesh position={[cx + e * (LOCO.len / 2 - 0.55), 2.35, z]} material={red} castShadow><boxGeometry args={[1.0, 2.0, 3.0]} /></mesh>
-          <mesh position={[cx + e * (LOCO.len / 2 - 0.05), 1.75, z]} material={cream}><boxGeometry args={[0.04, 0.3, 2.8]} /></mesh>
+          <mesh position={[cx + e * (LOCO.len / 2 - 0.45), 3.55, z]} rotation-z={-e * 0.25} material={glass}><BevelGeometry args={[0.1, 0.8, 2.5]} /></mesh>
+          <mesh position={[cx + e * (LOCO.len / 2 - 0.55), 2.35, z]} material={red} castShadow><BevelGeometry args={[1.0, 2.0, 3.0]} /></mesh>
+          <mesh position={[cx + e * (LOCO.len / 2 - 0.05), 1.75, z]} material={cream}><BevelGeometry args={[0.04, 0.3, 2.8]} /></mesh>
           {[-1, 1].map((s) => <mesh key={s} position={[cx + e * (LOCO.len / 2 - 0.02), 2.3, z + s * 0.9]} rotation-z={Math.PI / 2} material={basic("#fff3d0")}><cylinderGeometry args={[0.1, 0.1, 0.05, 14]} /></mesh>)}
         </group>
       ))}
       {[-1, 1].map((s) => (
         <group key={s}>
-          <mesh position={[cx, 1.8, z + s * 1.56]} material={cream}><boxGeometry args={[LOCO.len - 1.4, 0.22, 0.02]} /></mesh>
+          <mesh position={[cx, 1.8, z + s * 1.56]} material={cream}><BevelGeometry args={[LOCO.len - 1.4, 0.22, 0.02]} /></mesh>
           {Array.from({ length: 5 }, (_, i) => (
-            <mesh key={i} position={[cx - 6 + i * 3, 3.4, z + s * 1.56]} material={mat("louvre", std("#7a1a14", 0.7), see)}><boxGeometry args={[1.8, 0.6, 0.02]} /></mesh>
+            <mesh key={i} position={[cx - 6 + i * 3, 3.4, z + s * 1.56]} material={mat("louvre", std("#7a1a14", 0.7), see)}><BevelGeometry args={[1.8, 0.6, 0.02]} /></mesh>
           ))}
         </group>
       ))}
-      <mesh position={[cx, lo - 0.15, z]} material={mat("locoframe", std(DARK, 0.6, 0.4))} castShadow><boxGeometry args={[LOCO.len - 0.4, 0.3, 3.0]} /></mesh>
+      <mesh position={[cx, lo - 0.15, z]} material={mat("locoframe", std(DARK, 0.6, 0.4))} castShadow><BevelGeometry args={[LOCO.len - 0.4, 0.3, 3.0]} /></mesh>
       {/* inside, seen when it goes see-through: a motor over each axle */}
       {[-1, 1].map((e) => (
         <group key={e}>
-          <mesh position={[cx + e * LOCO.bogie, 0.95, z]} material={mat("locobogie", std("#2e3033", 0.6, 0.4))} castShadow><boxGeometry args={[5.4, 0.35, 2.4]} /></mesh>
+          <mesh position={[cx + e * LOCO.bogie, 0.95, z]} material={mat("locobogie", std("#2e3033", 0.6, 0.4))} castShadow><BevelGeometry args={[5.4, 0.35, 2.4]} /></mesh>
           {LOCO.axles.map((dx) => {
             const ax = cx + e * LOCO.bogie + dx;
             return (
@@ -573,7 +575,7 @@ export const Locomotive: React.FC<{ head: number; z?: number; roll?: number; see
         </group>
       ))}
       {/* the coupler at the back */}
-      <mesh position={[head - LOCO.len - LOCO.gap / 2, 1.1, z]} material={mat("coupler", std("#3a3a3a", 0.5, 0.7))} castShadow><boxGeometry args={[LOCO.gap + 0.4, 0.22, 0.3]} /></mesh>
+      <mesh position={[head - LOCO.len - LOCO.gap / 2, 1.1, z]} material={mat("coupler", std("#3a3a3a", 0.5, 0.7))} castShadow><BevelGeometry args={[LOCO.gap + 0.4, 0.22, 0.3]} /></mesh>
       <Pantograph x={cx - 5} roofY={hi} z={z} spark={spark} glow={power} />
       {power > 0.02 && (
         <Current pts={[[cx - 4.9, VBX.wire, z], [cx - 4.9, hi, z], [cx - 4.5, 1.2, z + 0.3], [cx + 6.5, 1.2, z + 0.3]]} t={t} k={power} n={18} speed={0.012} r={0.1} />
@@ -590,23 +592,23 @@ export const OldCoach: React.FC<{ x: number; z?: number; roll?: number; taut?: n
   return (
     <group>
       <RoundedBox args={[L, hi - lo, 3.15]} radius={0.1} position={[x, (lo + hi) / 2, z]} material={body} castShadow receiveShadow />
-      <mesh position={[x, hi + 0.12, z]} material={mat("oldroof", std("#5c5d5e", 0.7, 0.3))} castShadow><boxGeometry args={[L - 0.2, 0.25, 2.9]} /></mesh>
+      <mesh position={[x, hi + 0.12, z]} material={mat("oldroof", std("#5c5d5e", 0.7, 0.3))} castShadow><BevelGeometry args={[L - 0.2, 0.25, 2.9]} /></mesh>
       {[-1, 1].map((s) => (
         <group key={s}>
           {Array.from({ length: 11 }, (_, i) => (
-            <mesh key={i} position={[x - L / 2 + 1.6 + i * ((L - 3.2) / 10), 2.75, z + s * 1.58]} material={mat("oldwin", std("#20262b", 0.3, 0.5))}><boxGeometry args={[1.0, 0.8, 0.02]} /></mesh>
+            <mesh key={i} position={[x - L / 2 + 1.6 + i * ((L - 3.2) / 10), 2.75, z + s * 1.58]} material={mat("oldwin", std("#20262b", 0.3, 0.5))}><BevelGeometry args={[1.0, 0.8, 0.02]} /></mesh>
           ))}
-          <mesh position={[x, 1.95, z + s * 1.58]} material={mat("oldband", std("#e0c58a", 0.6))}><boxGeometry args={[L - 0.3, 0.12, 0.02]} /></mesh>
+          <mesh position={[x, 1.95, z + s * 1.58]} material={mat("oldband", std("#e0c58a", 0.6))}><BevelGeometry args={[L - 0.3, 0.12, 0.02]} /></mesh>
         </group>
       ))}
       {[-1, 1].map((e) => (
         <group key={e}>
-          <mesh position={[x + e * (L / 2 - 3.2), 0.95, z]} material={mat("oldbogie", std("#2e3033", 0.6, 0.4))}><boxGeometry args={[3.2, 0.3, 2.3]} /></mesh>
+          <mesh position={[x + e * (L / 2 - 3.2), 0.95, z]} material={mat("oldbogie", std("#2e3033", 0.6, 0.4))}><BevelGeometry args={[3.2, 0.3, 2.3]} /></mesh>
           {[-1.1, 1.1].map((dx) => [-1, 1].map((s) => <Wheel key={`${dx}${s}`} x={x + e * (L / 2 - 3.2) + dx} z={z + (s * VBX.gauge) / 2} rot={rot} />))}
         </group>
       ))}
       <mesh position={[x + L / 2 + LOCO.gap / 2, 1.1, z]} material={taut > 0.5 ? glowMat("#3a3a3a", "#ffd36b", (taut - 0.5) * 1.2, 0.5, 0.7) : mat("coupler", std("#3a3a3a", 0.5, 0.7))}>
-        <boxGeometry args={[LOCO.gap + 0.4, 0.22, 0.3]} />
+        <BevelGeometry args={[LOCO.gap + 0.4, 0.22, 0.3]} />
       </mesh>
     </group>
   );
@@ -664,7 +666,7 @@ export const Countryside: React.FC = () => {
       })}
       {blocks.map((b, i) => (
         <mesh key={i} position={[b.x, b.h / 2, b.z]} castShadow receiveShadow material={mat(`blk${b.c}`, () => new THREE.MeshStandardMaterial({ map: concreteMap([2, 3], b.c), roughness: 0.9 }))}>
-          <boxGeometry args={[b.w, b.h, 12]} />
+          <BevelGeometry args={[b.w, b.h, 12]} />
         </mesh>
       ))}
     </group>
@@ -687,8 +689,8 @@ export const CoachBoard: React.FC<{ at: V3; label: string; text: string; k: numb
   const h = w * (560 / 1024);
   return (
     <group position={at} rotation-y={yaw}>
-      {[-w * 0.35, w * 0.35].map((x) => <mesh key={x} position={[x, h / 2 + 0.8, 0]} material={mat("hanger", std("#555", 0.5, 0.7))}><boxGeometry args={[0.06, 1.6, 0.06]} /></mesh>)}
-      <mesh position={[0, 0, -0.08]} material={mat("boardbox", std("#2a2d31", 0.5, 0.5))} castShadow><boxGeometry args={[w + 0.25, h + 0.25, 0.14]} /></mesh>
+      {[-w * 0.35, w * 0.35].map((x) => <mesh key={x} position={[x, h / 2 + 0.8, 0]} material={mat("hanger", std("#555", 0.5, 0.7))}><BevelGeometry args={[0.06, 1.6, 0.06]} /></mesh>)}
+      <mesh position={[0, 0, -0.08]} material={mat("boardbox", std("#2a2d31", 0.5, 0.5))} castShadow><BevelGeometry args={[w + 0.25, h + 0.25, 0.14]} /></mesh>
       <mesh><planeGeometry args={[w, h]} /><meshBasicMaterial map={tex} toneMapped={false} color={new THREE.Color().setScalar(0.25 + 0.75 * clamp01(k))} /></mesh>
     </group>
   );
@@ -708,16 +710,16 @@ export const Station: React.FC<{ x0?: number; x1?: number; people?: boolean; t?:
   })), [x0, len, edge]);
   return (
     <group>
-      <mesh position={[mid, top / 2 - 0.1, edge - depth / 2]} material={concrete} castShadow receiveShadow><boxGeometry args={[len, top + 0.2, depth]} /></mesh>
-      <mesh position={[mid, top + 0.005, edge - 0.45]} material={mat("yellowline", std("#e8c21c", 0.6))}><boxGeometry args={[len, 0.02, 0.18]} /></mesh>
+      <mesh position={[mid, top / 2 - 0.1, edge - depth / 2]} material={concrete} castShadow receiveShadow><BevelGeometry args={[len, top + 0.2, depth]} /></mesh>
+      <mesh position={[mid, top + 0.005, edge - 0.45]} material={mat("yellowline", std("#e8c21c", 0.6))}><BevelGeometry args={[len, 0.02, 0.18]} /></mesh>
       {/* canopy */}
       {Array.from({ length: Math.floor(len / 12) }, (_, i) => (
-        <mesh key={i} position={[x0 + 6 + i * 12, top + 2.6, edge - 4.6]} material={mat("column", std("#3f6f8f", 0.5, 0.5))} castShadow><boxGeometry args={[0.3, 5.2, 0.3]} /></mesh>
+        <mesh key={i} position={[x0 + 6 + i * 12, top + 2.6, edge - 4.6]} material={mat("column", std("#3f6f8f", 0.5, 0.5))} castShadow><BevelGeometry args={[0.3, 5.2, 0.3]} /></mesh>
       ))}
-      <mesh position={[mid, top + 5.3, edge - 4.2]} rotation-x={-0.08} material={mat("canopy", std("#b04a2a", 0.6, 0.3))} castShadow receiveShadow><boxGeometry args={[len, 0.15, 8.4]} /></mesh>
-      <mesh position={[mid, top + 3.2, edge - depth - 3]} material={wall} castShadow receiveShadow><boxGeometry args={[len, 6.4, 6]} /></mesh>
+      <mesh position={[mid, top + 5.3, edge - 4.2]} rotation-x={-0.08} material={mat("canopy", std("#b04a2a", 0.6, 0.3))} castShadow receiveShadow><BevelGeometry args={[len, 0.15, 8.4]} /></mesh>
+      <mesh position={[mid, top + 3.2, edge - depth - 3]} material={wall} castShadow receiveShadow><BevelGeometry args={[len, 6.4, 6]} /></mesh>
       {Array.from({ length: Math.floor(len / 6) }, (_, i) => (
-        <mesh key={i} position={[x0 + 3 + i * 6, top + 3.4, edge - depth + 0.02]} material={mat("arch", std("#6d5843", 0.7))}><boxGeometry args={[2.2, 3.0, 0.06]} /></mesh>
+        <mesh key={i} position={[x0 + 3 + i * 6, top + 3.4, edge - depth + 0.02]} material={mat("arch", std("#6d5843", 0.7))}><BevelGeometry args={[2.2, 3.0, 0.06]} /></mesh>
       ))}
       {people && crowd.map((c, i) => {
         const sway = Math.sin(t * 0.05 + i) * 0.04;
@@ -732,9 +734,9 @@ export const Station: React.FC<{ x0?: number; x1?: number; people?: boolean; t?:
 /** a lineside board beside the track (a plain yellow plate with a black chevron) */
 export const LinesideBoard: React.FC<{ x: number; z: number }> = ({ x, z }) => (
   <group position={[x, 0, z]}>
-    <mesh position={[0, 1.4, 0]} material={mat("lpost", std("#ddd", 0.6))} castShadow><boxGeometry args={[0.1, 2.8, 0.1]} /></mesh>
-    <mesh position={[0, 2.9, 0.06]} material={mat("lplate", std("#f1c40f", 0.5))} castShadow><boxGeometry args={[0.9, 0.9, 0.04]} /></mesh>
-    <mesh position={[0, 2.9, 0.09]} rotation-z={Math.PI / 4} material={mat("lchev", std("#111", 0.5))}><boxGeometry args={[0.5, 0.12, 0.02]} /></mesh>
+    <mesh position={[0, 1.4, 0]} material={mat("lpost", std("#ddd", 0.6))} castShadow><BevelGeometry args={[0.1, 2.8, 0.1]} /></mesh>
+    <mesh position={[0, 2.9, 0.06]} material={mat("lplate", std("#f1c40f", 0.5))} castShadow><BevelGeometry args={[0.9, 0.9, 0.04]} /></mesh>
+    <mesh position={[0, 2.9, 0.09]} rotation-z={Math.PI / 4} material={mat("lchev", std("#111", 0.5))}><BevelGeometry args={[0.5, 0.12, 0.02]} /></mesh>
   </group>
 );
 
@@ -791,35 +793,35 @@ export const Cab: React.FC<{ head: number; z?: number; speed: number; lever: num
   return (
     <group>
       {/* floor, back wall, side walls */}
-      <mesh position={[x0 + 1.5, VBX.bodyLo + 0.3, z]} material={mat("cabfloor", std("#55595e", 0.8))}><boxGeometry args={[4.5, 0.1, VBX.width - 0.2]} /></mesh>
+      <mesh position={[x0 + 1.5, VBX.bodyLo + 0.3, z]} material={mat("cabfloor", std("#55595e", 0.8))}><BevelGeometry args={[4.5, 0.1, VBX.width - 0.2]} /></mesh>
       {[-1, 1].map((s) => (
-        <mesh key={s} position={[x0 + 1.2, 2.6, z + s * (VBX.width / 2 - 0.05)]} material={frame}><boxGeometry args={[4.2, 3, 0.08]} /></mesh>
+        <mesh key={s} position={[x0 + 1.2, 2.6, z + s * (VBX.width / 2 - 0.05)]} material={frame}><BevelGeometry args={[4.2, 3, 0.08]} /></mesh>
       ))}
-      <mesh position={[x0 + 1.7, 4.1, z]} material={basic("#c9ced3")}><boxGeometry args={[3.6, 0.1, VBX.width - 0.1]} /></mesh>
+      <mesh position={[x0 + 1.7, 4.1, z]} material={basic("#c9ced3")}><BevelGeometry args={[3.6, 0.1, VBX.width - 0.1]} /></mesh>
       {/* windscreen pillars and lower frame */}
       {[-1, 1].map((s) => (
-        <mesh key={s} position={[x0 + 3.2, 3.2, z + s * 1.35]} rotation-z={SCREEN.ang} material={frame}><boxGeometry args={[2.0, 0.12, 0.14]} /></mesh>
+        <mesh key={s} position={[x0 + 3.2, 3.2, z + s * 1.35]} rotation-z={SCREEN.ang} material={frame}><BevelGeometry args={[2.0, 0.12, 0.14]} /></mesh>
       ))}
-      <mesh position={[x0 + 3.9, 2.55, z]} material={frame}><boxGeometry args={[0.2, 0.25, VBX.width - 0.3]} /></mesh>
+      <mesh position={[x0 + 3.9, 2.55, z]} material={frame}><BevelGeometry args={[0.2, 0.25, VBX.width - 0.3]} /></mesh>
       {/* the desk */}
-      <mesh position={[x0 + 2.6, deskTop - 0.4, z]} material={desk}><boxGeometry args={[1.6, 0.8, VBX.width - 0.4]} /></mesh>
-      <mesh position={[x0 + 2.2, deskTop + 0.02, z]} rotation-z={-0.35} material={desk}><boxGeometry args={[1.2, 0.08, VBX.width - 0.5]} /></mesh>
+      <mesh position={[x0 + 2.6, deskTop - 0.4, z]} material={desk}><BevelGeometry args={[1.6, 0.8, VBX.width - 0.4]} /></mesh>
+      <mesh position={[x0 + 2.2, deskTop + 0.02, z]} rotation-z={-0.35} material={desk}><BevelGeometry args={[1.2, 0.08, VBX.width - 0.5]} /></mesh>
       {/* the dial and its needle */}
       <group position={[x0 + 2.05, deskTop + 0.33, z - 0.75]} rotation-y={-Math.PI / 2}>
         <group rotation-x={-0.35}>
           <mesh><circleGeometry args={[0.32, 40]} /><meshBasicMaterial map={dialTex()} toneMapped={false} /></mesh>
-          <mesh position={[Math.cos(needle) * 0.12, -Math.sin(needle) * 0.12, 0.01]} rotation-z={-needle} material={basic("#ff5a3a")}><boxGeometry args={[0.26, 0.022, 0.005]} /></mesh>
+          <mesh position={[Math.cos(needle) * 0.12, -Math.sin(needle) * 0.12, 0.01]} rotation-z={-needle} material={basic("#ff5a3a")}><BevelGeometry args={[0.26, 0.022, 0.005]} /></mesh>
         </group>
       </group>
       {/* the desk screen with the figure */}
       <group position={[x0 + 2.05, deskTop + 0.38, z + CAB_SCREEN_Z]} rotation-y={-Math.PI / 2}>
         <group rotation-x={-0.35}>
-          <mesh position={[0, 0, -0.03]} renderOrder={9} material={mat("scrbox", std("#15181c", 0.5, 0.4))}><boxGeometry args={[0.86, 0.52, 0.04]} /></mesh>
+          <mesh position={[0, 0, -0.03]} renderOrder={9} material={mat("scrbox", std("#15181c", 0.5, 0.4))}><BevelGeometry args={[0.86, 0.52, 0.04]} /></mesh>
           <mesh renderOrder={10}><planeGeometry args={[0.8, 0.47]} /><meshBasicMaterial map={tex} toneMapped={false} depthTest={false} color={new THREE.Color().setScalar(0.2 + 0.8 * clamp01(screen))} /></mesh>
         </group>
       </group>
       {/* the power lever */}
-      <mesh position={[(lx + knob[0]) / 2, (deskTop + knob[1]) / 2, lz]} rotation-z={-(-0.5 + lever)} material={mat("lever", std("#b0b4b8", 0.3, 0.9))}><boxGeometry args={[0.04, 0.34, 0.04]} /></mesh>
+      <mesh position={[(lx + knob[0]) / 2, (deskTop + knob[1]) / 2, lz]} rotation-z={-(-0.5 + lever)} material={mat("lever", std("#b0b4b8", 0.3, 0.9))}><BevelGeometry args={[0.04, 0.34, 0.04]} /></mesh>
       <mesh position={knob} material={mat("knob", std("#c0392b", 0.4, 0.2))}><sphereGeometry args={[0.06, 14, 10]} /></mesh>
       {/* the driver, seated (crouched) at the desk, right hand on the lever */}
       <Person feet={[x0 + 0.9, VBX.bodyLo + 0.35, z - 0.6]} yaw={0} crouch={1} lean={lean} hands={[[x0 + 1.75, deskTop + 0.12, z - 1.0], knob]} shirt="#f4f4f0" />

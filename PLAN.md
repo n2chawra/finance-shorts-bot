@@ -504,3 +504,8 @@ A dashboard page for long videos only: reach, watch time, retention by chapter, 
   channel on the Channels page → `delete-channel.yml` purges rows, release videos and the folder; their
   routines disable themselves). The default channel is now `geography-maps-geopolitical-mysteries`;
   CLAUDE.md is the platform's brief, each channel's strategy lives in `channels/<slug>/`.
+- 2026-12-10: 3D look upgrade, owner-applied to every 3D video (no weekly-loop test): ambient occlusion,
+  soft PCSS and contact shadows, a richer code-made studio light, AgX colour with a per-channel grade
+  (`remotion/src/three/grade.ts`), lens fringe and seeded grain, depth of field on by default, surface wear on
+  every kit material (`materials.ts`) and bevelled boxes (`Bevel.tsx`). Stills render about 2.5-3x slower on
+  software WebGL; watch the first cloud runs' render times (How Tech Works, Disaster Desk, Kaise Chalta Hai).

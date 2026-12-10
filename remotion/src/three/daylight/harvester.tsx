@@ -15,6 +15,8 @@ import * as THREE from "three";
 import { dirtMap, leafMap, paintedIron } from "./materials";
 import { Person, Tree } from "./models";
 import type { V3 } from "./stage";
+import { finish } from "../materials";
+import { BevelGeometry } from "../Bevel";
 
 const fr = (x: number) => x - Math.floor(x);
 const TAU = Math.PI * 2;
@@ -87,7 +89,7 @@ function mat(key: string, make: () => THREE.MeshStandardMaterial, see = 0): THRE
   matCache.set(k, m);
   return m;
 }
-const std = (color: string, rough = 0.5, metal = 0.1) => () => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
+const std = (color: string, rough = 0.5, metal = 0.1) => () => finish(new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal }));
 
 /** a cane stalk's skin: yellow-green with darker nodes every few centimetres and a purple blush */
 const caneTex = () => canvasTex("cane-skin", 64, 512, (g) => {
@@ -219,7 +221,7 @@ export const CaneFarm: React.FC<{ cutAt: number; x0?: number; x1?: number; edge?
       <StalkSet list={row} count={standing} sway={t * 0.05} />
       {near.length > 0 && <StalkSet list={near} sway={t * 0.05} />}
       {/* the cane beyond the modelled rows: a leafy block at crown height so the field runs to the trees */}
-      <mesh position={[(x0 + x1) / 2, 1.6, farEnd - 40]} castShadow receiveShadow material={canopy}><boxGeometry args={[x1 - x0 + 200, 3.2, 80]} /></mesh>
+      <mesh position={[(x0 + x1) / 2, 1.6, farEnd - 40]} castShadow receiveShadow material={canopy}><BevelGeometry args={[x1 - x0 + 200, 3.2, 80]} /></mesh>
       {Array.from({ length: 26 }, (_, i) => (
         <Tree key={i} at={[x0 - 60 + i * ((x1 - x0 + 120) / 25), 0, farEnd - 86 - random(`ct${i}`) * 30]} s={1.8 + random(`cs${i}`) * 1.4} seed={`cane${i}`} />
       ))}
@@ -230,7 +232,7 @@ export const CaneFarm: React.FC<{ cutAt: number; x0?: number; x1?: number; edge?
       ))}
       {[[-40, 70], [60, 90]].map(([x, z], i) => (
         <group key={`hut${i}`} position={[x!, 0, z!]}>
-          <mesh position={[0, 1.4, 0]} castShadow receiveShadow material={hut}><boxGeometry args={[6, 2.8, 4]} /></mesh>
+          <mesh position={[0, 1.4, 0]} castShadow receiveShadow material={hut}><BevelGeometry args={[6, 2.8, 4]} /></mesh>
           <mesh position={[0, 3.3, 0]} rotation-y={Math.PI / 4} castShadow material={roof}><coneGeometry args={[4.6, 1.8, 4]} /></mesh>
         </group>
       ))}
@@ -251,7 +253,7 @@ export const CaneStalk: React.FC<{ at: V3; tilt?: number; len?: number; bare?: b
         <mesh position={[0, len / 2, 0]} castShadow material={skin}><cylinderGeometry args={[0.035, 0.042, len, 8]} /></mesh>
         {!bare && <mesh position={[0, len - 0.1, 0]} castShadow material={crown}><coneGeometry args={[0.75, 0.7, 7, 1, true]} /></mesh>}
         {!bare && [0.45, 0.75].map((y, i) => (
-          <mesh key={i} position={[0.15 * (i ? -1 : 1), len * y, 0]} rotation-z={(i ? 1 : -1) * 0.9} castShadow material={crown}><boxGeometry args={[0.7, 0.01, 0.06]} /></mesh>
+          <mesh key={i} position={[0.15 * (i ? -1 : 1), len * y, 0]} rotation-z={(i ? 1 : -1) * 0.9} castShadow material={crown}><BevelGeometry args={[0.7, 0.01, 0.06]} /></mesh>
         ))}
       </group>
     </group>
@@ -297,7 +299,7 @@ const Disc: React.FC<{ at: V3; spin: number; m: { steel: THREE.Material; blade: 
       const a = (i / 5) * TAU;
       return (
         <mesh key={i} position={[Math.cos(a) * (HV.cutterR + 0.06), 0, Math.sin(a) * (HV.cutterR + 0.06)]} rotation-y={-a} castShadow material={m.blade}>
-          <boxGeometry args={[0.16, 0.012, 0.07]} />
+          <BevelGeometry args={[0.16, 0.012, 0.07]} />
         </mesh>
       );
     })}
@@ -312,7 +314,7 @@ const Roller: React.FC<{ at: V3; r: number; len: number; rot: number; m: THREE.M
       const a = (i / blades) * TAU;
       return (
         <mesh key={i} position={[Math.cos(a) * r, Math.sin(a) * r, 0]} rotation-z={a} castShadow material={rib}>
-          <boxGeometry args={[0.07, 0.025, len * 0.98]} />
+          <BevelGeometry args={[0.07, 0.025, len * 0.98]} />
         </mesh>
       );
     })}
@@ -430,24 +432,24 @@ export const Harvester: React.FC<{
           ))}
           {Array.from({ length: 12 }, (_, i) => {
             const u = (fr(i / 12 + run * 0.006)) * 3.4 - 1.7;
-            return <mesh key={`g${i}`} position={[u, 0.82, 0]} material={dark}><boxGeometry args={[0.08, 0.05, 0.52]} /></mesh>;
+            return <mesh key={`g${i}`} position={[u, 0.82, 0]} material={dark}><BevelGeometry args={[0.08, 0.05, 0.52]} /></mesh>;
           })}
         </group>
       ))}
       {/* the body shell */}
       <RoundedBox args={[bx1 - bx0, by1 - by0, HV.half * 2]} radius={0.12} position={[(bx0 + bx1) / 2, (by0 + by1) / 2, 0]} castShadow receiveShadow material={red} />
-      <mesh position={[(bx0 + bx1) / 2, by0 + 0.35, HV.half + 0.005]} material={see > 0.3 ? red : yellow}><boxGeometry args={[bx1 - bx0 - 0.3, 0.12, 0.01]} /></mesh>
+      <mesh position={[(bx0 + bx1) / 2, by0 + 0.35, HV.half + 0.005]} material={see > 0.3 ? red : yellow}><BevelGeometry args={[bx1 - bx0 - 0.3, 0.12, 0.01]} /></mesh>
       {/* the throat housing in front, sloping down to the cutters */}
-      <mesh position={[2.45, 0.95, 0]} rotation-z={-0.35} castShadow material={red}><boxGeometry args={[1.3, 0.9, 1.15]} /></mesh>
+      <mesh position={[2.45, 0.95, 0]} rotation-z={-0.35} castShadow material={red}><BevelGeometry args={[1.3, 0.9, 1.15]} /></mesh>
       {/* the cab: glass on a red frame, a seat and wheel inside */}
       <group position={[1.35, by1, -0.35]}>
         <RoundedBox args={[1.5, 0.12, 1.4]} radius={0.04} position={[0, 0.06, 0]} castShadow material={redSolid} />
         <RoundedBox args={[1.5, 0.1, 1.45]} radius={0.04} position={[0, 1.42, 0]} castShadow material={redSolid} />
-        <mesh position={[0, 0.75, 0]} material={glass}><boxGeometry args={[1.42, 1.3, 1.36]} /></mesh>
+        <mesh position={[0, 0.75, 0]} material={glass}><BevelGeometry args={[1.42, 1.3, 1.36]} /></mesh>
         {[[-0.72, -0.7], [0.72, -0.7], [-0.72, 0.7], [0.72, 0.7]].map(([a, b], i) => (
-          <mesh key={i} position={[a!, 0.75, b!]} castShadow material={dark}><boxGeometry args={[0.06, 1.3, 0.06]} /></mesh>
+          <mesh key={i} position={[a!, 0.75, b!]} castShadow material={dark}><BevelGeometry args={[0.06, 1.3, 0.06]} /></mesh>
         ))}
-        <mesh position={[-0.2, 0.45, 0]} material={dark}><boxGeometry args={[0.45, 0.5, 0.5]} /></mesh>
+        <mesh position={[-0.2, 0.45, 0]} material={dark}><BevelGeometry args={[0.45, 0.5, 0.5]} /></mesh>
         <mesh position={[0.35, 0.75, 0]} rotation-z={0.6} material={dark}><torusGeometry args={[0.16, 0.02, 8, 20]} /></mesh>
       </group>
       {/* exhaust */}
@@ -475,7 +477,7 @@ export const Harvester: React.FC<{
         <Roller key={s} at={[HV.chopX, throatY(HV.chopX) + 0.2 + s * 0.27, 0]} r={0.2} len={1.0} rot={-s * run * 0.5} m={roller} rib={blade} blades={2} />
       ))}
       {/* the cleaning chamber floor and the primary extractor: a hood with a fan, its outlet turned back */}
-      <mesh position={[(HV.chamberX[0] + HV.chamberX[1]) / 2, 0.52, 0]} material={dark}><boxGeometry args={[HV.chamberX[1] - HV.chamberX[0], 0.05, 1.5]} /></mesh>
+      <mesh position={[(HV.chamberX[0] + HV.chamberX[1]) / 2, 0.52, 0]} material={dark}><BevelGeometry args={[HV.chamberX[1] - HV.chamberX[0], 0.05, 1.5]} /></mesh>
       <group position={[HV.hoodX, HV.hoodY, 0]}>
         <mesh position={[0, HV.hoodH / 2, 0]} castShadow material={red}><cylinderGeometry args={[0.62, 0.7, HV.hoodH, 28, 1, true]} /></mesh>
         <mesh position={[-0.35, HV.hoodH + 0.15, 0]} rotation-z={0.9} castShadow material={redSolid}><cylinderGeometry args={[0.42, 0.55, 0.8, 24, 1, true]} /></mesh>
@@ -483,7 +485,7 @@ export const Harvester: React.FC<{
           <mesh material={dark}><cylinderGeometry args={[0.1, 0.1, 0.16, 12]} /></mesh>
           {Array.from({ length: 4 }, (_, i) => (
             <mesh key={i} rotation-y={(i / 4) * TAU} position={[0, 0, 0]}>
-              <mesh position={[0.3, 0, 0]} rotation-x={0.45} material={steel}><boxGeometry args={[0.5, 0.02, 0.18]} /></mesh>
+              <mesh position={[0.3, 0, 0]} rotation-x={0.45} material={steel}><BevelGeometry args={[0.5, 0.02, 0.18]} /></mesh>
             </mesh>
           ))}
         </group>
@@ -491,12 +493,12 @@ export const Harvester: React.FC<{
       <Inside t={t} feed={feed} mix={mix} lift={lift} stalk={stalkIn} />
       {/* the elevator arm: a trough with slats, a secondary hood at its top */}
       <group position={B} quaternion={eQuat}>
-        <mesh position={[eLen / 2, 0, 0]} castShadow material={elevShell}><boxGeometry args={[eLen, 0.1, 0.85]} /></mesh>
+        <mesh position={[eLen / 2, 0, 0]} castShadow material={elevShell}><BevelGeometry args={[eLen, 0.1, 0.85]} /></mesh>
         {[-1, 1].map((s) => (
-          <mesh key={s} position={[eLen / 2, 0.22, s * 0.44]} castShadow material={elevShell}><boxGeometry args={[eLen, 0.45, 0.04]} /></mesh>
+          <mesh key={s} position={[eLen / 2, 0.22, s * 0.44]} castShadow material={elevShell}><BevelGeometry args={[eLen, 0.45, 0.04]} /></mesh>
         ))}
         {Array.from({ length: Math.floor(eLen / 0.5) }, (_, i) => (
-          <mesh key={i} position={[i * 0.5 + slat, 0.12, 0]} material={yellow}><boxGeometry args={[0.04, 0.16, 0.8]} /></mesh>
+          <mesh key={i} position={[i * 0.5 + slat, 0.12, 0]} material={yellow}><BevelGeometry args={[0.04, 0.16, 0.8]} /></mesh>
         ))}
         <mesh position={[eLen - 0.2, 0.55, 0]} rotation-z={-0.5} castShadow material={redSolid}><cylinderGeometry args={[0.3, 0.34, 0.6, 18, 1, true]} /></mesh>
       </group>
@@ -595,7 +597,7 @@ export const TractorTrolley: React.FC<{ x: number; z: number; fill: number; roll
       <mesh rotation-x={Math.PI / 2} castShadow material={tyre}><cylinderGeometry args={[r, r, w, 24]} /></mesh>
       <mesh rotation-x={Math.PI / 2} material={rim}><cylinderGeometry args={[r * 0.55, r * 0.55, w + 0.02, 16]} /></mesh>
       {Array.from({ length: 10 }, (_, i) => (
-        <mesh key={i} rotation-z={(i / 10) * TAU} position={[0, 0, 0]}><mesh position={[r, 0, 0]} material={tyre}><boxGeometry args={[0.08, 0.1, w + 0.04]} /></mesh></mesh>
+        <mesh key={i} rotation-z={(i / 10) * TAU} position={[0, 0, 0]}><mesh position={[r, 0, 0]} material={tyre}><BevelGeometry args={[0.08, 0.1, w + 0.04]} /></mesh></mesh>
       ))}
     </group>
   );
@@ -607,22 +609,22 @@ export const TractorTrolley: React.FC<{ x: number; z: number; fill: number; roll
       {[-1, 1].map((s) => wheel([2.3, 0.45, s * 0.75], 0.45, 0.25, `f${s}`))}
       <RoundedBox args={[2.2, 0.75, 0.8]} radius={0.12} position={[1.55, 1.15, 0]} castShadow material={green} />
       <RoundedBox args={[0.9, 0.5, 1.1]} radius={0.08} position={[0.1, 1.25, 0]} castShadow material={green} />
-      {[-1, 1].map((s) => <mesh key={s} position={[0, 1.45, s * 0.85]} castShadow material={green}><boxGeometry args={[1.2, 0.08, 0.5]} /></mesh>)}
-      <mesh position={[-0.1, 1.75, 0]} material={dark}><boxGeometry args={[0.4, 0.5, 0.45]} /></mesh>
+      {[-1, 1].map((s) => <mesh key={s} position={[0, 1.45, s * 0.85]} castShadow material={green}><BevelGeometry args={[1.2, 0.08, 0.5]} /></mesh>)}
+      <mesh position={[-0.1, 1.75, 0]} material={dark}><BevelGeometry args={[0.4, 0.5, 0.45]} /></mesh>
       {[-0.55, 0.55].map((s, i) => <mesh key={i} position={[-0.45, 2.2, s]} material={dark}><cylinderGeometry args={[0.03, 0.03, 1.4, 6]} /></mesh>)}
       {[-0.55, 0.55].map((s, i) => <mesh key={`p${i}`} position={[0.45, 2.2, s]} material={dark}><cylinderGeometry args={[0.03, 0.03, 1.4, 6]} /></mesh>)}
-      <mesh position={[0, 2.92, 0]} castShadow material={green}><boxGeometry args={[1.3, 0.06, 1.35]} /></mesh>
+      <mesh position={[0, 2.92, 0]} castShadow material={green}><BevelGeometry args={[1.3, 0.06, 1.35]} /></mesh>
       <mesh position={[2.1, 1.85, 0.25]} material={dark}><cylinderGeometry args={[0.04, 0.05, 0.9, 8]} /></mesh>
       {/* hitch and trolley */}
-      <mesh position={[-1.1, 0.7, 0]} material={dark}><boxGeometry args={[1.4, 0.1, 0.1]} /></mesh>
+      <mesh position={[-1.1, 0.7, 0]} material={dark}><BevelGeometry args={[1.4, 0.1, 0.1]} /></mesh>
       <group position={[-4.1, Math.abs(jolt(t, hit, 0.08)), 0]} rotation-z={-tip * 0.6 + jolt(t, hit, 0.02)}>
         {[-1, 1].map((s) => wheel([0, 0.55, s * 1.0], 0.55, 0.3, `t${s}`))}
-        <mesh position={[0, 0.98, 0]} castShadow receiveShadow material={box}><boxGeometry args={[4.2, 0.12, 2.2]} /></mesh>
-        {[-1, 1].map((s) => <mesh key={s} position={[0, 1.65, s * 1.08]} castShadow receiveShadow material={box}><boxGeometry args={[4.2, 1.3, 0.06]} /></mesh>)}
-        {[-1, 1].map((s) => <mesh key={`e${s}`} position={[s * 2.08, 1.65, 0]} castShadow material={box}><boxGeometry args={[0.06, 1.3, 2.2]} /></mesh>)}
+        <mesh position={[0, 0.98, 0]} castShadow receiveShadow material={box}><BevelGeometry args={[4.2, 0.12, 2.2]} /></mesh>
+        {[-1, 1].map((s) => <mesh key={s} position={[0, 1.65, s * 1.08]} castShadow receiveShadow material={box}><BevelGeometry args={[4.2, 1.3, 0.06]} /></mesh>)}
+        {[-1, 1].map((s) => <mesh key={`e${s}`} position={[s * 2.08, 1.65, 0]} castShadow material={box}><BevelGeometry args={[0.06, 1.3, 2.2]} /></mesh>)}
         {fill > 0.02 && (
           <mesh position={[0, ly - 0.02, 0]} scale={[1, 1, 1]} receiveShadow material={load}>
-            <boxGeometry args={[4.1, 0.04, 2.1]} />
+            <BevelGeometry args={[4.1, 0.04, 2.1]} />
           </mesh>
         )}
         {fill > 0.8 && <mesh position={[0, ly, 0]} scale={[2.0, 0.45 * (fill - 0.8) * 5, 1.0]} castShadow material={load}><sphereGeometry args={[1, 24, 12, 0, TAU, 0, Math.PI / 2]} /></mesh>}
@@ -647,8 +649,8 @@ export const Cutter: React.FC<{ feet: V3; yaw?: number; swing: number; shirt?: s
     <group>
       <Person feet={feet} yaw={yaw} shirt={shirt} lean={0.35 + swing * 0.15 + jolt(t, hit, 0.08)} crouch={0.5} hands={[local(0.45, 0.85, -0.25), hand]} />
       <group position={hand} rotation-y={yaw} rotation-z={-a - 0.8}>
-        <mesh position={[0, -0.06, 0]} material={grip}><boxGeometry args={[0.04, 0.14, 0.04]} /></mesh>
-        <mesh position={[0, 0.2, 0]} castShadow material={blade}><boxGeometry args={[0.07, 0.42, 0.012]} /></mesh>
+        <mesh position={[0, -0.06, 0]} material={grip}><BevelGeometry args={[0.04, 0.14, 0.04]} /></mesh>
+        <mesh position={[0, 0.2, 0]} castShadow material={blade}><BevelGeometry args={[0.07, 0.42, 0.012]} /></mesh>
       </group>
       <mesh position={local(0.06, 1.62, 0)} castShadow material={cloth}><sphereGeometry args={[0.135, 16, 10, 0, TAU, 0, Math.PI / 2]} /></mesh>
     </group>
@@ -696,7 +698,7 @@ export const SugarMill: React.FC<{ t: number; heap?: number }> = ({ t, heap = 1 
       {/* sheds */}
       {[[0, -30, 40, 14, 24], [38, -36, 26, 10, 18], [-36, -34, 22, 9, 16]].map(([x, z, w, h, d], i) => (
         <group key={i} position={[x!, 0, z!]}>
-          <mesh position={[0, h! / 2, 0]} castShadow receiveShadow material={wall}><boxGeometry args={[w!, h!, d!]} /></mesh>
+          <mesh position={[0, h! / 2, 0]} castShadow receiveShadow material={wall}><BevelGeometry args={[w!, h!, d!]} /></mesh>
           <mesh position={[0, h! + 1.6, 0]} rotation-x={Math.PI / 2} rotation-z={Math.PI / 2} castShadow material={roofM}>
             <cylinderGeometry args={[d! / 2 + 0.5, d! / 2 + 0.5, w! + 0.6, 3, 1, false, 0, TAU]} />
           </mesh>
@@ -713,16 +715,16 @@ export const SugarMill: React.FC<{ t: number; heap?: number }> = ({ t, heap = 1 
       ))}
       {/* gate arch */}
       <group position={[14, 0, 4.5]}>
-        {[-5, 5].map((x) => <mesh key={x} position={[x, 3.2, 0]} castShadow material={wall}><boxGeometry args={[1, 6.4, 1]} /></mesh>)}
-        <mesh position={[0, 6.9, 0]} castShadow material={wall}><boxGeometry args={[11.6, 1.2, 1.1]} /></mesh>
+        {[-5, 5].map((x) => <mesh key={x} position={[x, 3.2, 0]} castShadow material={wall}><BevelGeometry args={[1, 6.4, 1]} /></mesh>)}
+        <mesh position={[0, 6.9, 0]} castShadow material={wall}><BevelGeometry args={[11.6, 1.2, 1.1]} /></mesh>
         <mesh position={[0, 6.9, 0.56]}><planeGeometry args={[9, 1.0]} /><meshStandardMaterial map={name} roughness={0.6} /></mesh>
       </group>
       {/* fence along the road */}
       {Array.from({ length: 40 }, (_, i) => (
-        <mesh key={`f${i}`} position={[-90 + i * 2.6, 1.0, 4.6]} material={fence}><boxGeometry args={[0.08, 2, 0.08]} /></mesh>
+        <mesh key={`f${i}`} position={[-90 + i * 2.6, 1.0, 4.6]} material={fence}><BevelGeometry args={[0.08, 2, 0.08]} /></mesh>
       ))}
-      <mesh position={[-38, 1.9, 4.6]} material={fence}><boxGeometry args={[104, 0.06, 0.06]} /></mesh>
-      <mesh position={[-38, 1.0, 4.6]} material={fence}><boxGeometry args={[104, 0.06, 0.06]} /></mesh>
+      <mesh position={[-38, 1.9, 4.6]} material={fence}><BevelGeometry args={[104, 0.06, 0.06]} /></mesh>
+      <mesh position={[-38, 1.0, 4.6]} material={fence}><BevelGeometry args={[104, 0.06, 0.06]} /></mesh>
       {/* the heap of cane in the yard */}
       <mesh position={[24, 0, -10]} scale={[13, 4.5 * heap + 0.5, 7]} castShadow receiveShadow material={load}><sphereGeometry args={[1, 32, 16, 0, TAU, 0, Math.PI / 2]} /></mesh>
       <mesh position={[0, 0, -12]} scale={[9, 3.5, 6]} castShadow receiveShadow material={load}><sphereGeometry args={[1, 32, 16, 0, TAU, 0, Math.PI / 2]} /></mesh>
@@ -757,10 +759,10 @@ export const ShareBoard: React.FC<{ at: V3; label: string; text: string; sub: st
   return (
     <group position={at} rotation-y={yaw}>
       {[-w * 0.42, w * 0.42].map((x) => (
-        <mesh key={x} position={[x, -h / 2 - 1.1, -0.12]} castShadow material={post}><boxGeometry args={[0.18, h + 2.2, 0.18]} /></mesh>
+        <mesh key={x} position={[x, -h / 2 - 1.1, -0.12]} castShadow material={post}><BevelGeometry args={[0.18, h + 2.2, 0.18]} /></mesh>
       ))}
       <group scale={[pop, pop, 1]}>
-        <mesh position={[0, 0, -0.06]} castShadow material={post}><boxGeometry args={[w + 0.2, h + 0.2, 0.1]} /></mesh>
+        <mesh position={[0, 0, -0.06]} castShadow material={post}><BevelGeometry args={[w + 0.2, h + 0.2, 0.1]} /></mesh>
         <mesh><planeGeometry args={[w, h]} /><meshStandardMaterial map={tex} roughness={0.6} /></mesh>
       </group>
     </group>

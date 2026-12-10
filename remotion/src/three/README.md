@@ -370,3 +370,26 @@ scale tools, overlays, look morph). Still open:
    `stretchLit` (the stretch section ahead of the wing), `tailLit`, `pistonLit`, `leverLit`, `linkLit`, `legLit` + `legColor`,
    `wellLit` + `wellColor` (the wheel wells), `bellyOnly`, `f` + `hit`), `MainLeg`, `Runway` (`shift` scrolls the centre line and
    edge lights), `DesertRidge`, `mountY`, `bellyY`, `tailPoint`, `tailClear(len, extend, pitch)`, `JET`. Illustrations, not to scale.
+
+## Materials and bevels
+
+Aim for a Blender-render look: no surface is perfectly even and no edge is razor sharp.
+
+- **Materials**: use `mat(preset, colour)` (Proc.tsx) or the presets in `materials.ts`:
+  `brushedAluminium()`, `steel()`, `chrome()`, `copper(hue)`, `paintedMetal(colour)`,
+  `plastic(colour, gloss?)`, `rubber()`, `ceramic()`, `concrete(tint)`, `screen(glow)`, `glass()`.
+  Each carries subtle imperfection maps from `textures.ts` (roughness variation and fingerprints,
+  fine scratches, brushed streaks, a micro surface normal, grime as ambient occlusion) and keeps the
+  colour you pass. `upgrade(colour, { metal, rough })` picks the nearest preset for a plain colour.
+  A material you build yourself gets the same treatment with `finish(new THREE.MeshStandardMaterial({...}))`
+  (optional hint: `"metal" | "brushed" | "chrome" | "paint" | "plastic" | "gloss" | "rubber" | …`).
+  Never a bare `<meshStandardMaterial color=…/>` on a hero part. Glows (emissive ≥ 1) are left alone.
+- **Glass**: `glass()` is cheap alpha glass. `glass(c, { real: true })` uses physical transmission
+  (refraction), which renders the scene a second time every frame: one hero part at most, never on
+  many small parts.
+- **Bevels**: `<Block>` is already rounded. For a plain box use `<BevelBox args={[w, h, d]} … />` or,
+  inside a `<mesh>`, `<BevelGeometry args={[w, h, d]} />` instead of `<boxGeometry>` (radius 3% of the
+  smallest side; thin plates stay plain automatically). For a 2D outline use `bevelExtrude(shape, depth)`
+  or `useBevelExtrude(key, make, depth)`. Keep plain boxes for instanced crowds (sleepers, bricks):
+  a bevelled box has ~16× the vertices.
+- All of it fades with `fadeTree` (materials are cloned per mesh; maps are shared).

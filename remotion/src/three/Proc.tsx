@@ -6,6 +6,7 @@ import type { ThreeElements } from "@react-three/fiber";
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { rnd, TECH, type V3 } from "./core";
+import { finish, type Finish } from "./materials";
 import { dieTexture, pcbTexture } from "./textures";
 
 type Group = ThreeElements["group"];
@@ -42,13 +43,20 @@ const SPECS: Record<Preset, THREE.MeshPhysicalMaterialParameters> = {
   solder: { color: "#d4d8de", roughness: 0.25, metalness: 1 },
 };
 
+/** How each preset wears (materials.ts): subtle roughness variation, scratches, micro surface. */
+const WEAR: Record<Preset, Finish> = {
+  pcb: "gloss", pcbDark: "gloss", copper: "metal", gold: "metal", silicon: "none", siliconLit: "none", aluminium: "metal",
+  blackPlastic: "plastic", ceramic: "ceramic", glass: "glass", screen: "screen", battery: "paint", gate: "none", fin: "none",
+  oxide: "none", rubber: "rubber", white: "plastic", clay: "clay", glossy: "gloss", brushed: "brushed", solder: "metal",
+};
+
 const cache = new Map<string, THREE.Material>();
 /** A preset material, optionally recoloured: `mat("pcb")`, `mat("gold")`, `mat("white", "#ff0")`. */
 export function mat(preset: Preset, color?: string, extra?: THREE.MeshPhysicalMaterialParameters): THREE.Material {
   const key = `${preset}|${color ?? ""}|${extra ? JSON.stringify(extra) : ""}`;
   let m = cache.get(key);
   if (!m) {
-    m = new THREE.MeshPhysicalMaterial({ ...SPECS[preset], ...(color ? { color } : {}), ...extra });
+    m = finish(new THREE.MeshPhysicalMaterial({ ...SPECS[preset], ...(color ? { color } : {}), ...extra }), WEAR[preset]);
     cache.set(key, m);
   }
   return m;

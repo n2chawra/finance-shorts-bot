@@ -9,6 +9,7 @@ import * as THREE from "three";
 import type { ThreeElements } from "@react-three/fiber";
 import { glow, mat } from "./Proc";
 import type { V3 } from "./core";
+import { BevelGeometry } from "./Bevel";
 
 type Group = ThreeElements["group"];
 
@@ -36,7 +37,7 @@ export const ToothRail: React.FC<Group & { side: -1 | 1; y0?: number; height: nu
   return (
     <group {...g}>
       <mesh position={[x + side * 0.07, y0 + height / 2, 0]} material={mat("brushed", ELEV.steel)} castShadow>
-        <boxGeometry args={[0.1, height, 0.22]} />
+        <BevelGeometry args={[0.1, height, 0.22]} />
       </mesh>
       {Array.from({ length: n }, (_, i) => {
         const y = y0 + (i + 1) * ELEV.pitch;
@@ -69,12 +70,12 @@ export const WagonSpring: React.FC<Group & { squeeze: number; lit?: number }> = 
     <group {...g}>
       <mesh geometry={geo} material={lit > 0.02 ? glow("#5fd4ff", Math.min(1, 0.5 + lit)) : mat("brushed", "#c3c9d4")} castShadow />
       {/* a second, shorter leaf under it, as on a cart spring */}
-      <mesh position={[0, rise * 0.5, 0]} material={mat("brushed", "#9aa3b2")}><boxGeometry args={[span * 0.9, 0.04, 0.09]} /></mesh>
+      <mesh position={[0, rise * 0.5, 0]} material={mat("brushed", "#9aa3b2")}><BevelGeometry args={[span * 0.9, 0.04, 0.09]} /></mesh>
       {/* the pawls: hooked iron dogs on the ends */}
       {[-1, 1].map((s) => (
         <group key={s} position={[s * span, 0, 0]}>
-          <mesh position={[s * 0.09, 0, 0]} material={mat("brushed", ELEV.iron)} castShadow><boxGeometry args={[0.2, 0.08, 0.14]} /></mesh>
-          <mesh position={[s * 0.2, -0.03, 0]} rotation-z={s * -0.6} material={mat("brushed", ELEV.iron)}><boxGeometry args={[0.08, 0.12, 0.14]} /></mesh>
+          <mesh position={[s * 0.09, 0, 0]} material={mat("brushed", ELEV.iron)} castShadow><BevelGeometry args={[0.2, 0.08, 0.14]} /></mesh>
+          <mesh position={[s * 0.2, -0.03, 0]} rotation-z={s * -0.6} material={mat("brushed", ELEV.iron)}><BevelGeometry args={[0.08, 0.12, 0.14]} /></mesh>
         </group>
       ))}
       {/* the rope's tie eye at the middle */}
@@ -93,29 +94,29 @@ export const ElevatorCar: React.FC<Group & { squeeze: number; lit?: number; ghos
       {/* deck planks */}
       {Array.from({ length: 6 }, (_, i) => (
         <mesh key={i} position={[0, 0, -d / 2 + (i + 0.5) * (d / 6)]} material={frame} castShadow receiveShadow>
-          <boxGeometry args={[w, 0.08, d / 6 - 0.02]} />
+          <BevelGeometry args={[w, 0.08, d / 6 - 0.02]} />
         </mesh>
       ))}
       {/* posts */}
       {[[-1, -1], [-1, 1], [1, -1], [1, 1]].map(([sx, sz], i) => (
         <mesh key={i} position={[sx! * (w / 2 - 0.05), h / 2, sz! * (d / 2 - 0.05)]} material={frame} castShadow>
-          <boxGeometry args={[0.08, h, 0.08]} />
+          <BevelGeometry args={[0.08, h, 0.08]} />
         </mesh>
       ))}
       {/* side frames toward the rails, with guide shoes */}
       {[-1, 1].map((s) => (
         <group key={s}>
-          <mesh position={[s * (w / 2 - 0.05), h, 0]} material={frame}><boxGeometry args={[0.08, 0.08, d]} /></mesh>
+          <mesh position={[s * (w / 2 - 0.05), h, 0]} material={frame}><BevelGeometry args={[0.08, 0.08, d]} /></mesh>
           {[0.15, h - 0.1].map((y) => (
-            <mesh key={y} position={[s * (w / 2 + 0.07), y, 0]} material={mat("brushed", ELEV.iron)}><boxGeometry args={[0.14, 0.12, 0.3]} /></mesh>
+            <mesh key={y} position={[s * (w / 2 + 0.07), y, 0]} material={mat("brushed", ELEV.iron)}><BevelGeometry args={[0.14, 0.12, 0.3]} /></mesh>
           ))}
         </group>
       ))}
       {/* the crosshead beam the spring rides on */}
-      <mesh position={[0, h + 0.08, 0]} material={mat("clay", "#5a3a22")} castShadow><boxGeometry args={[w + 0.3, 0.14, 0.2]} /></mesh>
+      <mesh position={[0, h + 0.08, 0]} material={mat("clay", "#5a3a22")} castShadow><BevelGeometry args={[w + 0.3, 0.14, 0.2]} /></mesh>
       <WagonSpring squeeze={squeeze} lit={lit} position={[0, h + 0.2, 0]} />
       {/* a crate of goods on the deck */}
-      {crate && <mesh position={[-0.35, 0.3, -0.1]} material={mat("clay", "#a7783f")} castShadow><boxGeometry args={[0.5, 0.45, 0.5]} /></mesh>}
+      {crate && <mesh position={[-0.35, 0.3, -0.1]} material={mat("clay", "#a7783f")} castShadow><BevelGeometry args={[0.5, 0.45, 0.5]} /></mesh>}
     </group>
   );
 };
@@ -168,24 +169,24 @@ export const Shaft: React.FC<Group & { y0?: number; height: number; storey?: num
   const W = ELEV.railX * 2 + 0.9, D = ELEV.d + 0.8;
   return (
     <group {...g}>
-      <mesh position={[0, y0 + height / 2, -D / 2]} material={mat("clay", wall)} receiveShadow><boxGeometry args={[W, height, 0.1]} /></mesh>
+      <mesh position={[0, y0 + height / 2, -D / 2]} material={mat("clay", wall)} receiveShadow><BevelGeometry args={[W, height, 0.1]} /></mesh>
       {brick && Array.from({ length: Math.floor(height / 0.5) }, (_, i) => (
-        <mesh key={`c${i}`} position={[0, y0 + i * 0.5, -D / 2 + 0.055]} material={mat("clay", "#2a1810")}><boxGeometry args={[W, 0.03, 0.01]} /></mesh>
+        <mesh key={`c${i}`} position={[0, y0 + i * 0.5, -D / 2 + 0.055]} material={mat("clay", "#2a1810")}><BevelGeometry args={[W, 0.03, 0.01]} /></mesh>
       ))}
       {[-1, 1].map((s) => [-1, 1].map((z) => (
-        <mesh key={`${s}${z}`} position={[s * W / 2, y0 + height / 2, z * D / 2]} material={mat("brushed", "#4a5262")}><boxGeometry args={[0.12, height, 0.12]} /></mesh>
+        <mesh key={`${s}${z}`} position={[s * W / 2, y0 + height / 2, z * D / 2]} material={mat("brushed", "#4a5262")}><BevelGeometry args={[0.12, height, 0.12]} /></mesh>
       )))}
       {Array.from({ length: floors }, (_, i) => {
         const y = y0 + i * storey;
         return (
           <group key={i}>
-            <mesh position={[0, y, -D / 2 + 0.06]} material={mat("clay", "#2b3446")}><boxGeometry args={[W, 0.18, 0.14]} /></mesh>
-            <mesh position={[0, y + 1.1, -D / 2 + 0.07]} material={glow("#ffd59a", 0.22 * lights)}><boxGeometry args={[1.1, 2, 0.02]} /></mesh>
+            <mesh position={[0, y, -D / 2 + 0.06]} material={mat("clay", "#2b3446")}><BevelGeometry args={[W, 0.18, 0.14]} /></mesh>
+            <mesh position={[0, y + 1.1, -D / 2 + 0.07]} material={glow("#ffd59a", 0.22 * lights)}><BevelGeometry args={[1.1, 2, 0.02]} /></mesh>
           </group>
         );
       })}
       {glass && (
-        <mesh position={[0, y0 + height / 2, D / 2]} material={mat("glass", "#9fdcff", { opacity: 0.08 })}><boxGeometry args={[W, height, 0.02]} /></mesh>
+        <mesh position={[0, y0 + height / 2, D / 2]} material={mat("glass", "#9fdcff", { opacity: 0.08 })}><BevelGeometry args={[W, height, 0.02]} /></mesh>
       )}
     </group>
   );
@@ -196,7 +197,7 @@ export const Axe: React.FC<Group & { swing?: number }> = ({ swing = 0, ...g }) =
   <group {...g}>
     <group rotation-z={swing}>
       <mesh position={[0, -0.45, 0]} material={mat("clay", "#7a5230")}><cylinderGeometry args={[0.025, 0.03, 0.9, 8]} /></mesh>
-      <mesh position={[0.1, 0, 0]} material={mat("brushed", "#b8c0cc")}><boxGeometry args={[0.22, 0.16, 0.04]} /></mesh>
+      <mesh position={[0.1, 0, 0]} material={mat("brushed", "#b8c0cc")}><BevelGeometry args={[0.22, 0.16, 0.04]} /></mesh>
     </group>
   </group>
 );

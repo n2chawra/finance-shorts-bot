@@ -11,6 +11,7 @@ import * as THREE from "three";
 import { TECH, type V3 } from "./core";
 import { glow, mat, xray } from "./Proc";
 import { punch } from "./Turbofan";
+import { BevelGeometry } from "./Bevel";
 
 type Group = React.JSX.IntrinsicElements["group"];
 const qz = (x: number, n = 10) => Math.round(Math.min(1, Math.max(0, x)) * n) / n;
@@ -121,12 +122,12 @@ export const HeadSlice: React.FC<Group & { piston?: number; flash?: number; gap?
     <group {...g}>
       {/* back wall of the cut */}
       <mesh position={[-0.5, -0.3, -0.42]} material={mat("brushed", tone, { metalness: 0.6, roughness: 0.55 })} receiveShadow>
-        <boxGeometry args={[3.4, 3.4, 0.06]} />
+        <BevelGeometry args={[3.4, 3.4, 0.06]} />
       </mesh>
       {/* the head's cut faces round the chamber */}
       {[-1, 1].map((s) => (
         <mesh key={s} position={[s * 0.95, seatY + 0.18, -0.12]} material={mat("brushed", "#59606b")} castShadow>
-          <boxGeometry args={[0.6, 0.36, 0.6]} />
+          <BevelGeometry args={[0.6, 0.36, 0.6]} />
         </mesh>
       ))}
       {/* the seat ring */}
@@ -142,7 +143,7 @@ export const HeadSlice: React.FC<Group & { piston?: number; flash?: number; gap?
       {/* the cylinder walls and the piston */}
       {[-1, 1].map((s) => (
         <mesh key={`w${s}`} position={[s * 0.62, -1.75, -0.12]} material={mat("brushed", "#4a515c")}>
-          <boxGeometry args={[0.12, 1.3, 0.6]} />
+          <BevelGeometry args={[0.12, 1.3, 0.6]} />
         </mesh>
       ))}
       <group position={[0, py, 0]}>
@@ -163,7 +164,7 @@ export const HeadSlice: React.FC<Group & { piston?: number; flash?: number; gap?
 const Beam: React.FC<Group & { len: number; tilt: number; depth: number; m: THREE.Material }> = ({ len, tilt, depth, m, ...g }) => (
   <group {...g} rotation-z={tilt}>
     <mesh material={m} castShadow>
-      <boxGeometry args={[len, 0.1, depth]} />
+      <BevelGeometry args={[len, 0.1, depth]} />
     </mesh>
   </group>
 );
@@ -204,18 +205,18 @@ export const DesmoHead: React.FC<Group & {
               <cylinderGeometry args={[0.06, 0.06, 0.42, 16]} />
             </mesh>
             <mesh position={[-0.32, 0, zC]} material={mC} castShadow>
-              <boxGeometry args={[0.72, 0.1, 0.18]} />
+              <BevelGeometry args={[0.72, 0.1, 0.18]} />
             </mesh>
             <mesh position={[0.2, 0, -0.04]} material={mC} castShadow>
-              <boxGeometry args={[0.42, 0.1, 0.3]} />
+              <BevelGeometry args={[0.42, 0.1, 0.3]} />
             </mesh>
             {[-1, 1].map((s) => (
               <group key={s}>
                 <mesh position={[0.52, 0, s * 0.1]} material={mC}>
-                  <boxGeometry args={[0.24, 0.08, 0.06]} />
+                  <BevelGeometry args={[0.24, 0.08, 0.06]} />
                 </mesh>
                 <mesh position={[0.6, 0.15, s * 0.1]} material={mC}>
-                  <boxGeometry args={[0.07, 0.3, 0.06]} />
+                  <BevelGeometry args={[0.07, 0.3, 0.06]} />
                 </mesh>
               </group>
             ))}
@@ -318,7 +319,7 @@ const Wheel: React.FC<Group & { r: number; tyre: number; spin: number; rim: THRE
       </mesh>
       {Array.from({ length: spokes }, (_, i) => (
         <mesh key={i} rotation-z={(i / spokes) * TAU} position={[0, 0, 0]} material={rim}>
-          <boxGeometry args={[0.05, (r - tyre * 1.9) * 2, 0.04]} />
+          <BevelGeometry args={[0.05, (r - tyre * 1.9) * 2, 0.04]} />
         </mesh>
       ))}
       <mesh rotation-x={Math.PI / 2} material={mat("brushed", "#8c949f")}>
@@ -358,22 +359,22 @@ export const Superbike: React.FC<Group & { spin?: number; lean?: number; see?: n
         <Strut a={[-0.5, 0.85, 0.12]} b={[-1.4, R, 0.12]} r={0.05} m={mat("brushed", "#c9ced6")} />
         {/* engine: crankcase, front cylinder leaning forward, rear cylinder upright, heads */}
         <mesh position={[0, 0.72, 0]} material={mat("brushed", "#5b626d")} castShadow>
-          <boxGeometry args={[0.9, 0.45, 0.42]} />
+          <BevelGeometry args={[0.9, 0.45, 0.42]} />
         </mesh>
         <group position={[0.3, 0.85, 0]} rotation-z={-1.2}>
           <mesh position={[0, 0.35, 0]} material={mat("brushed", "#6f7782")}>
-            <boxGeometry args={[0.34, 0.6, 0.36]} />
+            <BevelGeometry args={[0.34, 0.6, 0.36]} />
           </mesh>
           <mesh position={[0, 0.72, 0]} material={headM}>
-            <boxGeometry args={[0.4, 0.2, 0.42]} />
+            <BevelGeometry args={[0.4, 0.2, 0.42]} />
           </mesh>
         </group>
         <group position={[-0.1, 0.9, 0]} rotation-z={0.15}>
           <mesh position={[0, 0.25, 0]} material={mat("brushed", "#6f7782")}>
-            <boxGeometry args={[0.34, 0.5, 0.36]} />
+            <BevelGeometry args={[0.34, 0.5, 0.36]} />
           </mesh>
           <mesh position={[0, 0.58, 0]} material={headM}>
-            <boxGeometry args={[0.42, 0.2, 0.42]} />
+            <BevelGeometry args={[0.42, 0.2, 0.42]} />
           </mesh>
         </group>
         {/* tank, seat, tail, fairing, screen */}
@@ -381,7 +382,7 @@ export const Superbike: React.FC<Group & { spin?: number; lean?: number; see?: n
           <sphereGeometry args={[0.5, 28, 18]} />
         </mesh>
         <mesh position={[-0.65, 1.66, 0]} material={xr ? body : mat("rubber", "#141418")}>
-          <boxGeometry args={[0.7, 0.1, 0.32]} />
+          <BevelGeometry args={[0.7, 0.1, 0.32]} />
         </mesh>
         <mesh position={[-1.1, 1.66, 0]} rotation-z={0.25} scale={[1, 0.35, 0.4]} material={body}>
           <sphereGeometry args={[0.42, 24, 14]} />
@@ -390,7 +391,7 @@ export const Superbike: React.FC<Group & { spin?: number; lean?: number; see?: n
           <sphereGeometry args={[0.45, 24, 16]} />
         </mesh>
         <mesh position={[0.95, 1.95, 0]} rotation-z={-0.9} material={mat("glass")}>
-          <boxGeometry args={[0.36, 0.04, 0.4]} />
+          <BevelGeometry args={[0.36, 0.04, 0.4]} />
         </mesh>
         {/* forks and bars */}
         <Strut a={[1.4, R, 0.12]} b={[0.98, 1.82, 0.14]} r={0.04} m={mat("gold", "#d9a93a")} />
@@ -427,16 +428,16 @@ export const VintageRacer: React.FC<Group & { spin?: number; plate?: number; eng
           <sphereGeometry args={[0.38, 28, 16]} />
         </mesh>
         <mesh position={[-0.45, 1.35, 0]} material={mat("rubber", "#2a1a12")}>
-          <boxGeometry args={[0.5, 0.08, 0.22]} />
+          <BevelGeometry args={[0.5, 0.08, 0.22]} />
         </mesh>
         <mesh position={[0, 0.7, 0]} material={mat("brushed", "#7a818c")} castShadow>
-          <boxGeometry args={[0.55, 0.32, 0.3]} />
+          <BevelGeometry args={[0.55, 0.32, 0.3]} />
         </mesh>
         <mesh position={[0.02, 1.0, 0]} material={mat("brushed", "#8c939e")}>
           <cylinderGeometry args={[0.15, 0.17, 0.35, 20]} />
         </mesh>
         <mesh position={[0.02, 1.2, 0]} material={eg > 0 ? glow(DESMO.close, Math.max(0.5, eg)) : mat("brushed", "#a8afb9")}>
-          <boxGeometry args={[0.36, 0.14, 0.34]} />
+          <BevelGeometry args={[0.36, 0.14, 0.34]} />
         </mesh>
         <Strut a={[0.05, 0.85, 0.18]} b={[-1.25, 0.95, 0.2]} r={0.05} m={mat("brushed", "#b0b6bf")} />
         {/* the round number plate on the front */}
@@ -464,10 +465,10 @@ export const NightTrack: React.FC<Group & { shift?: number; kerbZ?: number; ligh
         return (
           <group key={i}>
             <mesh position={[x, 0.02, kerbZ]} material={mat("white", i % 2 ? "#e8e8ec" : "#d4202c")}>
-              <boxGeometry args={[seg, 0.04, 0.4]} />
+              <BevelGeometry args={[seg, 0.04, 0.4]} />
             </mesh>
             <mesh position={[x + seg / 2, 0.011, 1.6]} material={mat("white", "#cfd3db")}>
-              <boxGeometry args={[seg * 0.6, 0.01, 0.06]} />
+              <BevelGeometry args={[seg * 0.6, 0.01, 0.06]} />
             </mesh>
           </group>
         );
@@ -478,7 +479,7 @@ export const NightTrack: React.FC<Group & { shift?: number; kerbZ?: number; ligh
             <cylinderGeometry args={[0.06, 0.08, 6, 10]} />
           </mesh>
           <mesh position={[0, 6.1, 0.1]} material={glow("#ffe9c2", qz(0.5 + 0.5 * lights))}>
-            <boxGeometry args={[0.8, 0.3, 0.1]} />
+            <BevelGeometry args={[0.8, 0.3, 0.1]} />
           </mesh>
         </group>
       ))}
@@ -490,7 +491,7 @@ export const NightTrack: React.FC<Group & { shift?: number; kerbZ?: number; ligh
 export const Dyno: React.FC<Group & { spin?: number; lit?: number }> = ({ spin = 0, lit = 0, ...g }) => (
   <group {...g}>
     <mesh position={[0, 0.1, 0]} material={mat("brushed", "#3b4048")} receiveShadow>
-      <boxGeometry args={[4.2, 0.2, 1.6]} />
+      <BevelGeometry args={[4.2, 0.2, 1.6]} />
     </mesh>
     {[-0.18, 0.18].map((x) => (
       <mesh key={x} position={[-1.1 + x, 0.22, 0]} rotation-x={Math.PI / 2} rotation-y={-spin} material={mat("brushed", "#9aa2ad")}>
@@ -498,7 +499,7 @@ export const Dyno: React.FC<Group & { spin?: number; lit?: number }> = ({ spin =
       </mesh>
     ))}
     <mesh position={[0, 0.205, 0.78]} material={lit > 0.05 ? glow(TECH.lime, qz(lit)) : mat("white", "#c9a227")}>
-      <boxGeometry args={[4.2, 0.02, 0.06]} />
+      <BevelGeometry args={[4.2, 0.02, 0.06]} />
     </mesh>
   </group>
 );
@@ -508,13 +509,13 @@ export const PitBoard: React.FC<Group & { drop?: number }> = ({ drop = 1, ...g }
   <group {...g}>
     <group position={[0, (1 - Math.min(1, Math.max(0, drop))) * 3, 0]}>
       <mesh position={[0, 0.9, -0.05]} material={mat("clay", "#5b3d22")}>
-        <boxGeometry args={[0.08, 1.8, 0.08]} />
+        <BevelGeometry args={[0.08, 1.8, 0.08]} />
       </mesh>
       <mesh position={[0, 2.1, 0]} material={mat("clay", "#2b2f2a")} castShadow>
-        <boxGeometry args={[1.7, 1.25, 0.06]} />
+        <BevelGeometry args={[1.7, 1.25, 0.06]} />
       </mesh>
       <mesh position={[0, 2.1, -0.04]} material={mat("clay", "#6b4a2b")}>
-        <boxGeometry args={[1.82, 1.37, 0.04]} />
+        <BevelGeometry args={[1.82, 1.37, 0.04]} />
       </mesh>
     </group>
   </group>
@@ -530,7 +531,7 @@ export const DraftBoard: React.FC<Group & { k?: number; lit?: number }> = ({ k =
     <group {...g}>
       <group rotation-x={-0.35} scale={0.4 + 0.6 * kk}>
         <mesh material={mat("clay", "#6b4a2b")} castShadow>
-          <boxGeometry args={[2.2, 1.6, 0.06]} />
+          <BevelGeometry args={[2.2, 1.6, 0.06]} />
         </mesh>
         <mesh position={[0, 0, 0.035]} material={mat("white", "#1d3550")}>
           <planeGeometry args={[2.0, 1.4]} />

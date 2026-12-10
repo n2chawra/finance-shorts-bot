@@ -7,6 +7,7 @@ import { rnd } from "./core";
 import type { V3 } from "./core";
 import { glow, mat } from "./Proc";
 import { Dots3D } from "./Face3D";
+import { BevelGeometry } from "./Bevel";
 
 /** The shared proportions (fan radius 1). */
 export const FAN = {
@@ -47,7 +48,7 @@ export const BladeRow: React.FC<{ x: number; n: number; r0: number; r1: number; 
     {Array.from({ length: n }, (_, i) => (
       <group key={i} rotation-x={(i / n) * Math.PI * 2}>
         <mesh position={[0, (r0 + r1) / 2, 0]} rotation-y={pitch} material={material}>
-          <boxGeometry args={[0.018, r1 - r0, chord]} />
+          <BevelGeometry args={[0.018, r1 - r0, chord]} />
         </mesh>
       </group>
     ))}
@@ -123,7 +124,7 @@ export const Turbofan: React.FC<TurbofanProps> = ({ spin, open = 0, openCore, bl
           <coneGeometry args={[FAN.hub, 0.5, 32]} />
         </mesh>
         <mesh position={[-0.12, FAN.hub * 0.32, 0]} rotation-z={Math.PI / 2 + 0.5} material={mat("white", "#f4f7ff")}>
-          <boxGeometry args={[0.02, 0.2, 0.02]} />
+          <BevelGeometry args={[0.02, 0.2, 0.02]} />
         </mesh>
       </group>
       {/* the fan: wide swept blades, or a blurred disc when it spins fast */}
@@ -176,7 +177,7 @@ export const Turbofan: React.FC<TurbofanProps> = ({ spin, open = 0, openCore, bl
       {/* the pylon up to the wing */}
       {pylon !== undefined && (
         <mesh position={[1.3, (FAN.nacOut + pylon) / 2, 0]} material={mat("white", "#e3e8ee")}>
-          <boxGeometry args={[2.2, pylon - FAN.nacOut + 0.1, 0.22]} />
+          <BevelGeometry args={[2.2, pylon - FAN.nacOut + 0.1, 0.22]} />
         </mesh>
       )}
     </group>
@@ -247,7 +248,7 @@ export const WideBody: React.FC<{ body?: number; y?: number; r?: number; span?: 
       </mesh>
       {/* window row */}
       {Array.from({ length: 30 }, (_, i) => (
-        <mesh key={i} position={[-6 + i * 0.62, y + r * 0.35, body - r * 0.94]} material={mat("glossy", "#1b2433")}><boxGeometry args={[0.22, 0.3, 0.05]} /></mesh>
+        <mesh key={i} position={[-6 + i * 0.62, y + r * 0.35, body - r * 0.94]} material={mat("glossy", "#1b2433")}><BevelGeometry args={[0.22, 0.3, 0.05]} /></mesh>
       ))}
       {/* wing: swept slab from the body outward along -z */}
       {Array.from({ length: 6 }, (_, i) => {
@@ -257,13 +258,13 @@ export const WideBody: React.FC<{ body?: number; y?: number; r?: number; span?: 
         const xs = 1.2 + span * 0.55 * (s0 + s1) / 2;
         return (
           <mesh key={`w${i}`} position={[xs, y - r * 0.4 + 0.12 * i, zc]} rotation-x={0.02} material={wing}>
-            <boxGeometry args={[chord, 0.16 - 0.015 * i, span / 6 + 0.02]} />
+            <BevelGeometry args={[chord, 0.16 - 0.015 * i, span / 6 + 0.02]} />
           </mesh>
         );
       })}
       {/* folding wingtip (the 777X's) */}
       <group position={[1.2 + span * 0.55, y - r * 0.4 + 0.7, body - r * 0.6 - span]} rotation-x={-fold * 1.4}>
-        <mesh position={[0, 0, -0.8]} material={wing}><boxGeometry args={[1.5, 0.08, 1.6]} /></mesh>
+        <mesh position={[0, 0, -0.8]} material={wing}><BevelGeometry args={[1.5, 0.08, 1.6]} /></mesh>
       </group>
     </group>
   );
@@ -272,9 +273,9 @@ export const WideBody: React.FC<{ body?: number; y?: number; r?: number; span?: 
 /** A plain family car for scale (about 4.5 m long when the fan radius is 1.7 m): body, cabin, wheels; length along x. */
 export const ScaleCar: React.FC<{ color?: string }> = ({ color = "#d8463a" }) => (
   <group>
-    <mesh position={[0, 0.3, 0]} material={mat("glossy", color, { roughness: 0.25, clearcoat: 1 })}><boxGeometry args={[2.65, 0.36, 1.06]} /></mesh>
-    <mesh position={[-0.15, 0.66, 0]} material={mat("glossy", color, { roughness: 0.25, clearcoat: 1 })}><boxGeometry args={[1.4, 0.36, 0.98]} /></mesh>
-    <mesh position={[-0.15, 0.66, 0]} material={mat("glossy", "#1b2433")}><boxGeometry args={[1.3, 0.28, 1.0]} /></mesh>
+    <mesh position={[0, 0.3, 0]} material={mat("glossy", color, { roughness: 0.25, clearcoat: 1 })}><BevelGeometry args={[2.65, 0.36, 1.06]} /></mesh>
+    <mesh position={[-0.15, 0.66, 0]} material={mat("glossy", color, { roughness: 0.25, clearcoat: 1 })}><BevelGeometry args={[1.4, 0.36, 0.98]} /></mesh>
+    <mesh position={[-0.15, 0.66, 0]} material={mat("glossy", "#1b2433")}><BevelGeometry args={[1.3, 0.28, 1.0]} /></mesh>
     {[-0.85, 0.85].map((x) => [-0.5, 0.5].map((z) => (
       <mesh key={`${x}${z}`} position={[x, 0.17, z]} rotation-x={Math.PI / 2} material={mat("rubber")}><cylinderGeometry args={[0.17, 0.17, 0.12, 20]} /></mesh>
     )))}
@@ -288,7 +289,7 @@ export const GroundWorker: React.FC<{ wave?: number }> = ({ wave = 0 }) => (
       <mesh key={z} position={[0, 0.24, z]} material={mat("clay", "#2c3445")}><capsuleGeometry args={[0.055, 0.38, 4, 10]} /></mesh>
     ))}
     <mesh position={[0, 0.66, 0]} material={mat("clay", "#ff9a1f", { emissive: "#ff7a00", emissiveIntensity: 0.25 })}><capsuleGeometry args={[0.13, 0.26, 4, 12]} /></mesh>
-    <mesh position={[0, 0.66, 0]} material={glow("#e8ff6b", 0.9)}><boxGeometry args={[0.27, 0.03, 0.27]} /></mesh>
+    <mesh position={[0, 0.66, 0]} material={glow("#e8ff6b", 0.9)}><BevelGeometry args={[0.27, 0.03, 0.27]} /></mesh>
     <mesh position={[0, 0.69, -0.17]} rotation-x={0.15} material={mat("clay", "#ff9a1f")}><capsuleGeometry args={[0.04, 0.3, 4, 8]} /></mesh>
     <group position={[0, 0.84, 0.17]} rotation-x={-0.2 - 2.2 * wave}>
       <mesh position={[0, -0.16, 0]} material={mat("clay", "#ff9a1f")}><capsuleGeometry args={[0.04, 0.3, 4, 8]} /></mesh>

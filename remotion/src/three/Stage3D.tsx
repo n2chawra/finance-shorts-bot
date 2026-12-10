@@ -1,15 +1,18 @@
 // Stage3D: the lit studio every 3D beat stands in. A gradient backdrop drawn in the scene, key / fill
 // / rim lights, soft shadows, studio reflections made in code (Lightformers, no downloaded HDRI), a
-// shadow-catching, reflective or gridded floor, fog, and the look pass (post.tsx): bloom on emissive
-// parts, real depth of field, motion blur from the camera's speed, ACES tone mapping and a vignette.
-import { Environment, Grid, Lightformer, MeshReflectorMaterial } from "@react-three/drei";
+// shadow-catching, reflective or gridded floor, fog, and the look pass (post.tsx). Made to read like a
+// Blender render: contact-hardening soft shadows (pcss.ts) and contact shadows under every object,
+// softbox reflections, ambient occlusion, AgX tone mapping, a code-made grade, lens fringe and grain.
+import { ContactShadows, Environment, Grid, Lightformer, MeshReflectorMaterial } from "@react-three/drei";
 import { useThree } from "@react-three/fiber";
 import { ThreeCanvas } from "@remotion/three";
 import React, { useLayoutEffect, useMemo } from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
 import { TECH, type V3 } from "./core";
-import { newStageStore, Post, StageStoreProvider } from "./post";
+import type { GradeSpec } from "./grade";
+import { pcssRadius } from "./pcss";
+import { LOOK_DEFAULTS, newStageStore, Post, StageStoreProvider, type Quality, type Shafts } from "./post";
 import { backdropTexture } from "./textures";
 
 export type Backdrop = "dark" | "light" | "void" | { top: string; bottom: string; glow?: string };
@@ -53,7 +56,32 @@ export type Stage3DProps = {
   look?: "default" | "thumb";
   /** the thumb look's warm colour (key and kicker; the rim is `rim`) */
   warm?: string;
+  /** "fast" drops the costliest work: AO at half resolution, no contact shadows, no light shafts */
+  quality?: Quality;
+  /** ambient occlusion strength multiplier (0 = off) */
+  ao?: number;
+  /** contact-hardening soft shadows: penumbra size (0 = three's plain soft filter) */
+  softShadows?: number;
+  /** contact shadows under objects on the floor: opacity (0 = off; only with a floor) */
+  contactShadows?: number;
+  /** studio reflections: environment map size */
+  envResolution?: number;
+  /** tone mapping curve and the exposure into it */
+  toneMap?: "agx" | "aces";
+  exposure?: number;
+  /** colour grade: "studio" | "doc" | "night" | "day" | "none" or values over one (grade.ts) */
+  grade?: GradeSpec;
+  /** lens chromatic aberration at the edges (0 = off) */
+  chroma?: number;
+  /** film grain seeded by the frame (0 = off) */
+  grain?: number;
+  /** light shafts from a small glowing sun (off unless set) */
+  shafts?: Shafts;
 };
+
+/** exposure into the tone curve: AgX is flatter and darker than ACES (three's ACES also scales by 1/0.6),
+ * so it needs more light in to land the same mid-tones; the grade's contrast restores the punch */
+const EXPOSURE = { agx: 1.4, aces: 1.05 } as const;
 
 /** The thumbnail look's settings (Stage3D look="thumb"); explicit props on the stage override them. */
 export const THUMB_LOOK = {
@@ -83,14 +111,27 @@ const SceneSetup: React.FC<{ bg: THREE.Texture; fog?: Stage3DProps["fog"]; bgCol
   return null;
 };
 
+/** keeps the renderer's exposure and curve in step with the props (onCreated runs once) */
+const Exposure: React.FC<{ value: number; mode: "agx" | "aces" }> = ({ value, mode }) => {
+  const gl = useThree((s) => s.gl);
+  useLayoutEffect(() => {
+    gl.toneMapping = mode === "aces" ? THREE.ACESFilmicToneMapping : THREE.AgXToneMapping;
+    gl.toneMappingExposure = value;
+  }, [gl, value, mode]);
+  return null;
+};
+
 export const Stage3D: React.FC<Stage3DProps> = (props) => {
   const thumb = props.look === "thumb";
   const T = thumb ? THUMB_LOOK : null;
   const {
     children, width, height, backdrop = T ? T.backdrop : "dark", camera, light = 1, keyFrom = T ? [-3.2, 4.2, 4.2] : [4, 7, 5],
-    rim = T ? T.rim : TECH.cyan, floor = T ? T.floor : true, shadowBox = 6, post = true, bloom = T ? T.bloom : 0.8, dof = T ? T.dof : 0,
+    rim = T ? T.rim : TECH.cyan, floor = T ? T.floor : true, shadowBox = 6, post = true, bloom = T ? T.bloom : 0.8, dof = T ? T.dof : LOOK_DEFAULTS.dof,
     blur = T ? T.blur : 1, vignette = T ? T.vignette : 0.45, fog, overlay, threshold = T ? T.threshold : 0.85, warm = THUMB_LOOK.warm,
+    quality = "high", ao = LOOK_DEFAULTS.ao, softShadows = 25, contactShadows = 0.55, envResolution = 512, toneMap = "agx",
+    exposure = EXPOSURE[toneMap], grade, chroma = LOOK_DEFAULTS.chroma, grain = LOOK_DEFAULTS.grain, shafts,
   } = props;
+  const fast = quality === "fast";
   const cfg = useVideoConfig();
   const stageFrame = useCurrentFrame();
   const w = width ?? cfg.width;
@@ -99,6 +140,10 @@ export const Stage3D: React.FC<Stage3DProps> = (props) => {
   const fl = floor === false ? null
     : { y: 0, size: 80, opacity: backdrop === "light" ? 0.22 : 0.45, reflect: floor === "reflect", grid: floor === "reflect", color: "#0b0e14",
       ...(typeof floor === "object" ? floor : {}) };
+  const contact = fl && !fast && contactShadows > 0 ? contactShadows : 0;
+  // the contact pass darkens the ground right under each object; the key's shadow map then only has to
+  // carry the cast shadow, so it is lighter (no double darkness where the two overlap)
+  const shadowOpacity = fl ? fl.opacity * (contact > 0 ? 0.72 : 1) : 0;
   const bg = useMemo(() => backdropTexture(bd.top, bd.bottom, bd.glow), [bd.top, bd.bottom, bd.glow]);
   const store = useMemo(() => newStageStore(), []);
   return (
@@ -109,15 +154,16 @@ export const Stage3D: React.FC<Stage3DProps> = (props) => {
         camera={{ position: camera?.position ?? [0, 2, 8], fov: camera?.fov ?? 35, near: 0.05, far: 400 }}
         onCreated={({ gl }) => {
           gl.localClippingEnabled = true;
-          gl.toneMapping = THREE.ACESFilmicToneMapping;
-          gl.toneMappingExposure = 1.05;
+          gl.toneMapping = toneMap === "aces" ? THREE.ACESFilmicToneMapping : THREE.AgXToneMapping;
+          gl.toneMappingExposure = exposure;
         }}
       >
         <StageStoreProvider store={store} frame={stageFrame}>
+          <Exposure value={exposure} mode={toneMap} />
           <SceneSetup bg={bg} fog={fog} bgColor={bd.bottom} />
           <hemisphereLight args={["#cfe0ff", "#1a1f33", (thumb ? 0.12 : 0.55) * light]} />
           <directionalLight position={keyFrom} intensity={(thumb ? 2.1 : 2.4) * light} color={thumb ? "#ffe2bf" : "#ffffff"} castShadow
-            shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.02}
+            shadow-mapSize={[4096, 4096]} shadow-bias={-0.0004} shadow-normalBias={0.02} shadow-radius={pcssRadius(softShadows)}
             shadow-camera-left={-shadowBox} shadow-camera-right={shadowBox}
             shadow-camera-top={shadowBox} shadow-camera-bottom={-shadowBox}
             shadow-camera-near={0.5} shadow-camera-far={60} />
@@ -135,8 +181,13 @@ export const Stage3D: React.FC<Stage3DProps> = (props) => {
               <directionalLight position={[6, 2.5, -4]} intensity={1.1 * light} color="#ffffff" />
             </>
           )}
-          <Environment resolution={128} frames={1}>
+          <Environment resolution={envResolution} frames={1}>
             <Lightformer form="rect" intensity={thumb ? 0.9 : 2.2} position={[0, 6, 2]} rotation-x={Math.PI / 2} scale={[10, 4, 1]} />
+            {/* softboxes: a big overhead box (the long soft highlight on tops), a warm one low-left, a cool
+                strip right (crisp edge lines on metal and glass); dimmer in the thumb look, which keeps its fall-off */}
+            <Lightformer form="rect" intensity={thumb ? 0.6 : 3} color="#ffffff" position={[0, 9, -1.5]} rotation-x={Math.PI / 2} scale={[6, 6, 1]} />
+            <Lightformer form="rect" intensity={thumb ? 0.9 : 1.6} color={thumb ? warm : "#ffd9a8"} position={[-5, 0.6, 4]} rotation-y={Math.PI / 3} scale={[3, 2.2, 1]} />
+            <Lightformer form="rect" intensity={thumb ? 2.2 : 2.4} color={thumb ? rim : "#cfe6ff"} position={[5.5, 2, 2.5]} rotation-y={-Math.PI / 2.6} scale={[0.5, 7, 1]} />
             {/* side panels near-white with a hint of the rim colours, so metals keep their own colour */}
             <Lightformer form="rect" intensity={thumb ? 1.6 : 1.4} color={thumb ? warm : "#e6f6ff"} position={[-6, 1, 0]} rotation-y={Math.PI / 2} scale={[8, 2, 1]} />
             <Lightformer form="rect" intensity={thumb ? 1.6 : 1.1} color={thumb ? rim : "#f1ebff"} position={[6, 1, 0]} rotation-y={-Math.PI / 2} scale={[8, 2, 1]} />
@@ -146,8 +197,13 @@ export const Stage3D: React.FC<Stage3DProps> = (props) => {
           {fl && !fl.reflect && (
             <mesh rotation-x={-Math.PI / 2} position={[0, fl.y, 0]} receiveShadow userData={{ noClip: true, noFade: true }}>
               <planeGeometry args={[fl.size, fl.size]} />
-              <shadowMaterial transparent opacity={fl.opacity} />
+              <shadowMaterial transparent opacity={shadowOpacity} />
             </mesh>
+          )}
+          {contact > 0 && fl && (
+            // a hair above the floor (and the grid): the pass looks up from here, so the floor itself is never in it
+            <ContactShadows position={[0, fl.y + 0.01, 0]} scale={shadowBox * 2.5} resolution={256} blur={2.5} far={3}
+              opacity={fl.reflect ? contact * 0.8 : contact} color="#000000" frames={Infinity} userData={{ noClip: true, noFade: true }} />
           )}
           {fl && fl.reflect && (
             <mesh rotation-x={-Math.PI / 2} position={[0, fl.y, 0]} receiveShadow userData={{ noClip: true, noFade: true }}>
@@ -162,7 +218,8 @@ export const Stage3D: React.FC<Stage3DProps> = (props) => {
               userData={{ noClip: true, noFade: true }} />
           )}
           {children}
-          {post && <Post store={store} bloom={bloom} threshold={threshold} dof={dof} blur={blur} vignette={vignette} />}
+          {post && <Post store={store} bloom={bloom} threshold={threshold} dof={dof} blur={blur} vignette={vignette} quality={quality} ao={ao}
+            toneMap={toneMap} grade={grade} chroma={chroma} grain={grain} shafts={shafts} />}
         </StageStoreProvider>
       </ThreeCanvas>
       {!post && vignette > 0 && (

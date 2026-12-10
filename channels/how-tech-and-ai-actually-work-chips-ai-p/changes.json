@@ -48,6 +48,14 @@
       "to": "research/formats.json mix per 14 Shorts from 2026-12-10: machine_works 5 (famous named machines first), gadget_inside 3 (phones, gadgets, consoles, everyday objects with a part that moves), ai_robots 3 (new: AI you can watch move), tech_icons 3 (new: famous tech hardware, brand + a moving part); invention_story, zoom_inside, ai_skit 0; earlyStop pauses a format whose first 3 Shorts stay under 700 views at 48 h. Visible motion stays the rule. Recipe, profile and research queries follow; 10 sourced topics seeded for the new formats; tech-length-35 moved to the top of the first-second tests, tech-topic-everyone-used parked",
       "why": "owner, 2026-12-09: machines are reliable (median 1,208 views, 13 of 15 over 1K) but capped at 1,750, the most crowded lane (24 channels in 30 days), and off the channel's promise (chips, AI, phones); brand + physical non-machine Shorts did as well (NVIDIA 1,502, brick phone 1,417, Tesla 1,250, Dyson 1,227), only pure-signal topics flopped; long videos on chips and AI get 4-161 views from a gearhead Shorts audience",
       "by": "owner"
+    },
+    {
+      "at": "2026-12-10T08:30:00Z",
+      "what": "3D look: closer to a Blender render",
+      "from": "bloom, depth of field only on request, motion blur, ACES, a small studio light map, hard-edged boxes and flat plastic materials",
+      "to": "ambient occlusion (N8AO), soft PCSS and contact shadows, a richer code-made studio light map (512), AgX colour with a per-channel grade, light lens fringe and seeded grain, depth of field on by default, procedural surface wear on every kit material (remotion/src/three/materials.ts), bevelled boxes (Bevel.tsx); the daylight stage gets the same colour, grade and soft shadows",
+      "why": "owner 2026-12-10: upgrade the Three.js kit as close to Blender as possible, applied to all videos directly (no weekly-loop test)",
+      "by": "owner"
     }
   ]
 }

@@ -1,14 +1,17 @@
 // A daylight stage for the realistic 3D sample (labs only; no channel uses it). A physical sky, a
 // warm sun with soft shadows, image lighting baked from that same sky, ambient occlusion in every
-// corner (N8AO), ACES tone mapping, a light vignette. No neon rims, no bloom, no black void.
+// corner (N8AO), contact-hardening soft shadows (../pcss.ts), AgX tone mapping with a code-made day grade,
+// a faint lens fringe, film grain seeded by the frame, a light vignette. No neon rims, no bloom, no black void.
 import { Environment, Lightformer } from "@react-three/drei";
 import { useThree } from "@react-three/fiber";
-import { DepthOfField, EffectComposer, N8AO, ToneMapping, Vignette, BrightnessContrast, HueSaturation } from "@react-three/postprocessing";
+import { ChromaticAberration, DepthOfField, EffectComposer, N8AO, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { ThreeCanvas } from "@remotion/three";
 import { ToneMappingMode } from "postprocessing";
-import React, { useLayoutEffect } from "react";
+import React, { useLayoutEffect, useMemo } from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
+import { GradeEffect, GrainEffect, resolveGrade, type GradeSpec } from "../grade";
+import { pcssRadius } from "../pcss";
 
 export type V3 = [number, number, number];
 
@@ -53,6 +56,15 @@ const FogSetup: React.FC<{ color: string; near: number; far: number }> = ({ colo
   return null;
 };
 
+/** the exposure into the tone curve (the effect pass reads the renderer's) */
+const DayExposure: React.FC<{ value: number }> = ({ value }) => {
+  const gl = useThree((s) => s.gl);
+  useLayoutEffect(() => {
+    gl.toneMappingExposure = value;
+  }, [gl, value]);
+  return null;
+};
+
 /** aims the sun (and its shadow box) at a point: a light's target has to be in the scene */
 const Sun: React.FC<{ at: V3 }> = ({ at }) => {
   const scene = useThree((s) => s.scene);
@@ -85,10 +97,32 @@ export const DayStage: React.FC<{
   size?: [number, number];
   /** the sun's direction for this video (each video its own light); default low behind-left */
   sun?: V3;
-}> = ({ children, overlay, shadowBox = 6, shadowAt = [0, 0, 0], fog = { near: 25, far: 90 }, under = false, ao = 1, fogColor, focus = null, bokeh = 3, size, sun = SUN }) => {
+  /** "fast": AO at half resolution and fewer samples */
+  quality?: "high" | "fast";
+  /** contact-hardening soft shadows: penumbra size (0 = the old soft filter) */
+  softShadows?: number;
+  /** tone mapping curve and exposure into it */
+  toneMap?: "agx" | "aces";
+  exposure?: number;
+  /** colour grade (grade.ts); default "day" */
+  grade?: GradeSpec;
+  /** lens chromatic aberration at the edges (0 = off) */
+  chroma?: number;
+  /** film grain seeded by the frame (0 = off) */
+  grain?: number;
+}> = ({ children, overlay, shadowBox = 6, shadowAt = [0, 0, 0], fog = { near: 25, far: 90 }, under = false, ao = 1, fogColor, focus = null, bokeh = 3, size, sun = SUN,
+  quality = "high", softShadows = 18, toneMap = "agx", exposure, grade = "day", chroma = 0.0007, grain = 0.03 }) => {
   const cfg = useVideoConfig();
   const [width, height] = size ?? [cfg.width, cfg.height];
-  useCurrentFrame();
+  const frame = useCurrentFrame();
+  const fast = quality === "fast";
+  // AgX is flatter and darker than ACES (three's ACES scales by 1/0.6): more light in, the grade lifts contrast
+  const exp = exposure ?? (toneMap === "aces" ? 1 : 1.35);
+  const gradeFx = useMemo(() => new GradeEffect(), []);
+  const grainFx = useMemo(() => new GrainEffect(), []);
+  gradeFx.set(resolveGrade(grade, "day"));
+  grainFx.set(grain, frame);
+  const caOffset = useMemo(() => new THREE.Vector2(chroma, chroma), [chroma]);
   const sunPos: V3 = [shadowAt[0] + sun[0] * 0.4, shadowAt[1] + sun[1] * 0.4, shadowAt[2] + sun[2] * 0.4];
   return (
     <AbsoluteFill style={{ background: "#9cc3e6" }}>
@@ -99,8 +133,10 @@ export const DayStage: React.FC<{
         onCreated={({ gl }) => {
           gl.localClippingEnabled = true;
           gl.toneMapping = THREE.NoToneMapping;
+          gl.toneMappingExposure = exp;
         }}
       >
+        <DayExposure value={exp} />
         <FogSetup color={fogColor ?? (under ? "#2a2520" : "#d3dde3")} near={fog.near} far={fog.far} />
         {!under && <SkyDome />}
         {under && <color attach="background" args={["#1d1a17"]} />}
@@ -108,13 +144,13 @@ export const DayStage: React.FC<{
         <Sun at={shadowAt} />
         <directionalLight
           name="sun" position={sunPos} intensity={under ? 1.6 : 3.9} color={under ? "#fff3e2" : "#fff1d8"} castShadow
-          shadow-mapSize={[4096, 4096]} shadow-bias={-0.0003} shadow-normalBias={0.025} shadow-radius={4}
+          shadow-mapSize={[4096, 4096]} shadow-bias={-0.0003} shadow-normalBias={0.025} shadow-radius={pcssRadius(softShadows, 4)}
           shadow-camera-left={-shadowBox} shadow-camera-right={shadowBox} shadow-camera-top={shadowBox} shadow-camera-bottom={-shadowBox}
           shadow-camera-near={0.5} shadow-camera-far={120}
         />
         {/* a soft bounce from the sunlit ground */}
         <directionalLight position={[14, 6, 12]} intensity={under ? 0.2 : 0.55} color="#cfdcf0" />
-        <Environment resolution={256} frames={1}>
+        <Environment resolution={512} frames={1}>
           {!under && <SkyDome />}
           <Lightformer form="rect" intensity={under ? 1.2 : 0.45} color="#fff6e8" position={[0, 8, 4]} rotation-x={Math.PI / 2} scale={[14, 6, 1]} />
           <Lightformer form="rect" intensity={0.5} color="#b89870" position={[0, -4, 0]} rotation-x={-Math.PI / 2} scale={[20, 20, 1]} />
@@ -122,12 +158,13 @@ export const DayStage: React.FC<{
         </Environment>
         {children}
         <EffectComposer multisampling={4} frameBufferType={THREE.HalfFloatType}>
-          <N8AO aoRadius={0.6} distanceFalloff={0.8} intensity={2.4 * ao} quality="high" color="#1a120a" />
-          <HueSaturation saturation={0.08} />
-          <BrightnessContrast contrast={0.06} />
+          {ao > 0 ? <N8AO aoRadius={0.6} distanceFalloff={0.8} intensity={2.4 * ao} quality={fast ? "medium" : "high"} halfRes={fast} color="#1a120a" /> : <></>}
           {focus ? <DepthOfField target={focus} focalLength={0.02} bokehScale={bokeh} height={720} /> : <></>}
-          <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+          {chroma > 0 ? <ChromaticAberration offset={caOffset} radialModulation modulationOffset={0.35} /> : <></>}
+          <ToneMapping mode={toneMap === "aces" ? ToneMappingMode.ACES_FILMIC : ToneMappingMode.AGX} />
+          <primitive object={gradeFx} />
           <Vignette offset={0.3} darkness={0.42} />
+          {grain > 0 ? <primitive object={grainFx} /> : <></>}
         </EffectComposer>
       </ThreeCanvas>
       {overlay}

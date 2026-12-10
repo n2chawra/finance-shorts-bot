@@ -8,6 +8,7 @@ import React from "react";
 import { TECH, type V3 } from "./core";
 import { glow, mat, xray } from "./Proc";
 import { punch } from "./Turbofan";
+import { BevelGeometry } from "./Bevel";
 
 type Group = React.JSX.IntrinsicElements["group"];
 const qz = (x: number, n = 10) => Math.round(Math.min(1, Math.max(0, x)) * n) / n;
@@ -55,10 +56,10 @@ export const ToothRing: React.FC<Group & { n?: number; r?: number; angle?: numbe
           <group key={i} rotation-x={(i / n) * Math.PI * 2}>
             {/* the tooth, with a pointed (chamfered) tip */}
             <mesh position={[(dir * len) / 2, r, 0]} material={m} castShadow>
-              <boxGeometry args={[len, 0.08, w * 0.42]} />
+              <BevelGeometry args={[len, 0.08, w * 0.42]} />
             </mesh>
             <mesh position={[dir * (len + 0.025), r, 0]} rotation-y={Math.PI / 4} material={m}>
-              <boxGeometry args={[0.05, 0.078, 0.05]} />
+              <BevelGeometry args={[0.05, 0.078, 0.05]} />
             </mesh>
           </group>
         ))}
@@ -134,7 +135,7 @@ export const SpeedGear: React.FC<Group & { angle?: number; hot?: number; lit?: n
         {Array.from({ length: outer }, (_, i) => (
           <group key={i} rotation-x={(i / outer) * Math.PI * 2}>
             <mesh position={[0, gearR, 0]} rotation-y={0.35} material={mat("brushed", "#bfc6d0")}>
-              <boxGeometry args={[gearW * 1.02, 0.1, ((2 * Math.PI * gearR) / outer) * 0.45]} />
+              <BevelGeometry args={[gearW * 1.02, 0.1, ((2 * Math.PI * gearR) / outer) * 0.45]} />
             </mesh>
           </group>
         ))}
@@ -165,7 +166,7 @@ export const ShiftFork: React.FC<Group & { x: number; lit?: number; railY?: numb
           <cylinderGeometry args={[0.11, 0.11, 0.3, 20]} />
         </mesh>
         <mesh position={[0, (railY + r) / 2 + 0.02, 0]} material={m}>
-          <boxGeometry args={[0.08, railY - r, 0.14]} />
+          <BevelGeometry args={[0.08, railY - r, 0.14]} />
         </mesh>
         {/* the half-ring fork round the top of the sleeve, fingers down each side */}
         <mesh rotation-y={Math.PI / 2} material={m}>
@@ -203,7 +204,7 @@ export const LayGear: React.FC<Group & { angle?: number; r?: number }> = ({ angl
       {Array.from({ length: 22 }, (_, i) => (
         <group key={i} rotation-x={(i / 22) * Math.PI * 2}>
           <mesh position={[0, r, 0]} rotation-y={-0.35} material={mat("brushed", "#a9b1bd")}>
-            <boxGeometry args={[GEARBOX.gearW, 0.1, ((2 * Math.PI * r) / 22) * 0.45]} />
+            <BevelGeometry args={[GEARBOX.gearW, 0.1, ((2 * Math.PI * r) / 22) * 0.45]} />
           </mesh>
         </group>
       ))}
@@ -260,7 +261,7 @@ export const GearboxCut: React.FC<GearboxCutProps> = ({
         {Array.from({ length: 8 }, (_, i) => (
           <group key={i} rotation-x={(i / 8) * Math.PI * 2}>
             <mesh position={[-0.6, GEARBOX.shaftR + 0.01, 0]} material={mat("brushed", "#6d7580")}>
-              <boxGeometry args={[1.4, 0.03, 0.035]} />
+              <BevelGeometry args={[1.4, 0.03, 0.035]} />
             </mesh>
           </group>
         ))}
@@ -309,7 +310,7 @@ export const Tacho3D: React.FC<Group & { needle?: number; color?: string; mark?:
         const t = 2.2 - (4.4 * i) / 10;
         return (
           <mesh key={i} position={[Math.sin(-t) * r * 0.74, Math.cos(t) * r * 0.74, 0.056]} rotation-z={t} material={mat("white", "#d9dde5")}>
-            <boxGeometry args={[0.016, i % 5 === 0 ? 0.1 : 0.06, 0.004]} />
+            <BevelGeometry args={[0.016, i % 5 === 0 ? 0.1 : 0.06, 0.004]} />
           </mesh>
         );
       })}
@@ -320,7 +321,7 @@ export const Tacho3D: React.FC<Group & { needle?: number; color?: string; mark?:
       )}
       <group position={[0, 0, 0.06]} rotation-z={a}>
         <mesh position={[0, r * 0.36, 0]} material={glow(color, 1)}>
-          <boxGeometry args={[0.03, r * 0.72, 0.008]} />
+          <BevelGeometry args={[0.03, r * 0.72, 0.008]} />
         </mesh>
       </group>
       <mesh position={[0, 0, 0.064]} material={mat("brushed", "#9aa3b0")}>
@@ -345,13 +346,13 @@ export const Stopwatch3D: React.FC<Group & { sweep?: number; r?: number; lit?: n
       const t = (i / 60) * Math.PI * 2;
       return (
         <mesh key={i} position={[Math.sin(t) * r * 0.8, Math.cos(t) * r * 0.8, 0.115]} rotation-z={-t} material={mat("blackPlastic")}>
-          <boxGeometry args={[0.012, i % 5 === 0 ? 0.08 : 0.04, 0.003]} />
+          <BevelGeometry args={[0.012, i % 5 === 0 ? 0.08 : 0.04, 0.003]} />
         </mesh>
       );
     })}
     <group position={[0, 0, 0.12]} rotation-z={-sweep * Math.PI * 2}>
       <mesh position={[0, r * 0.36, 0]} material={lit > 0.05 ? glow(GEARBOX.red, 1) : mat("blackPlastic", GEARBOX.red)}>
-        <boxGeometry args={[0.024, r * 0.78, 0.006]} />
+        <BevelGeometry args={[0.024, r * 0.78, 0.006]} />
       </mesh>
     </group>
     <mesh position={[0, 0, 0.125]} material={mat("blackPlastic")}>
@@ -371,14 +372,14 @@ export const Stopwatch3D: React.FC<Group & { sweep?: number; r?: number; lit?: n
 export const ClutchPedal: React.FC<Group & { press?: number }> = ({ press = 0, ...g }) => (
   <group {...g}>
     <mesh position={[0, -0.05, 0]} material={mat("rubber", "#2a2a2f")}>
-      <boxGeometry args={[0.9, 0.06, 0.9]} />
+      <BevelGeometry args={[0.9, 0.06, 0.9]} />
     </mesh>
     <group position={[0, 1.3, -0.25]} rotation-x={0.25 + press * 0.55}>
       <mesh position={[0, -0.6, 0]} material={mat("brushed", GEARBOX.dark)}>
-        <boxGeometry args={[0.07, 1.2, 0.07]} />
+        <BevelGeometry args={[0.07, 1.2, 0.07]} />
       </mesh>
       <mesh position={[0, -1.22, 0.06]} rotation-x={-0.4} material={mat("rubber")} castShadow>
-        <boxGeometry args={[0.4, 0.08, 0.3]} />
+        <BevelGeometry args={[0.4, 0.08, 0.3]} />
       </mesh>
     </group>
   </group>

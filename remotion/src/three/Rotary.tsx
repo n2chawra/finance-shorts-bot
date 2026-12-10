@@ -14,6 +14,7 @@ import { glow, mat, xray } from "./Proc";
 import { punch } from "./Turbofan";
 import { FigLabel3D } from "./Figures";
 import { Strut } from "./Desmo";
+import { BevelGeometry } from "./Bevel";
 
 type Group = React.JSX.IntrinsicElements["group"];
 const TAU = Math.PI * 2;
@@ -128,7 +129,7 @@ export const RotaryCut: React.FC<Group & {
           const l = qz(lit, 5);
           return (
             <mesh key={i} position={[x * 1.18, y * 1.18, 0]} rotation-z={a} material={l > 0 ? glow(col, Math.max(0.5, l)) : mat("brushed", "#555c66")}>
-              <boxGeometry args={[0.42, 0.22, depth * 0.8]} />
+              <BevelGeometry args={[0.42, 0.22, depth * 0.8]} />
             </mesh>
           );
         })}
@@ -163,7 +164,7 @@ export const RotaryCut: React.FC<Group & {
             const lit = mark && k === follow;
             return (
               <mesh key={k} position={[ROTARY.R * Math.cos(a) * 0.985, ROTARY.R * Math.sin(a) * 0.985, 0]} rotation-z={a} material={lit ? glow(TECH.white, 1) : mat("brushed", "#6b727d")}>
-                <boxGeometry args={[0.05, 0.08, depth * 1.02]} />
+                <BevelGeometry args={[0.05, 0.08, depth * 1.02]} />
               </mesh>
             );
           })}
@@ -217,7 +218,7 @@ const Wheel4: React.FC<Group & { spin: number }> = ({ spin, ...g }) => (
     <group rotation-z={-spin}>
       {Array.from({ length: 6 }, (_, i) => (
         <mesh key={i} position={[0, 0, 0.19]} rotation-z={(i / 6) * TAU} material={mat("gold", "#d9b45a")}>
-          <boxGeometry args={[0.06, 0.5, 0.02]} />
+          <BevelGeometry args={[0.06, 0.5, 0.02]} />
         </mesh>
       ))}
     </group>
@@ -241,7 +242,7 @@ export const RaceProto: React.FC<Group & { spin?: number; see?: number; engine?:
         {[1.45, -1.35].flatMap((x) => [0.82, -0.82].map((z) => <Wheel4 key={`${x}${z}`} position={[x, 0.42, z]} spin={spin} />))}
         {/* the tub and the long nose */}
         <mesh position={[0, 0.5, 0]} material={green} castShadow>
-          <boxGeometry args={[3.6, 0.42, 1.7]} />
+          <BevelGeometry args={[3.6, 0.42, 1.7]} />
         </mesh>
         <mesh position={[1.9, 0.42, 0]} scale={[1.2, 0.35, 1]} material={orange} castShadow>
           <sphereGeometry args={[0.85, 28, 16]} />
@@ -261,7 +262,7 @@ export const RaceProto: React.FC<Group & { spin?: number; see?: number; engine?:
         </mesh>
         {eg > 0 && (
           <mesh position={PROTO.engine} material={glow(ROTARY.fire, Math.max(0.3, eg * 0.7))}>
-            <boxGeometry args={[0.8, 0.3, 0.6]} />
+            <BevelGeometry args={[0.8, 0.3, 0.6]} />
           </mesh>
         )}
         {/* the maker's name painted on the side */}
@@ -270,7 +271,7 @@ export const RaceProto: React.FC<Group & { spin?: number; see?: number; engine?:
         <Strut a={[-1.85, 0.7, 0.4]} b={[-2.0, 1.25, 0.4]} r={0.03} m={mat("blackPlastic")} />
         <Strut a={[-1.85, 0.7, -0.4]} b={[-2.0, 1.25, -0.4]} r={0.03} m={mat("blackPlastic")} />
         <mesh position={[-2.0, 1.28, 0]} rotation-z={0.12} material={orange} castShadow>
-          <boxGeometry args={[0.5, 0.05, 1.9]} />
+          <BevelGeometry args={[0.5, 0.05, 1.9]} />
         </mesh>
       </group>
     </group>
@@ -314,7 +315,7 @@ export const FinishLine: React.FC<Group & { w?: number }> = ({ w = 6, ...g }) =>
 export const TimingTower: React.FC<Group & { lit?: number; h?: number }> = ({ lit = 0, h = 3.6, ...g }) => (
   <group {...g}>
     <mesh position={[0, h / 2, -0.2]} material={mat("brushed", "#1f232a")} castShadow>
-      <boxGeometry args={[1.6, h, 0.4]} />
+      <BevelGeometry args={[1.6, h, 0.4]} />
     </mesh>
     <mesh position={[0, h - 1.1, 0.01]} material={lit > 0.05 ? glow("#10233a", 0.95) : mat("glossy")}>
       <planeGeometry args={[1.4, 1.8]} />

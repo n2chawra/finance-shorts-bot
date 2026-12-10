@@ -157,3 +157,185 @@ export function fanTexture(blades = 9): THREE.CanvasTexture {
     g.beginPath(); g.arc(0, 0, 50, 0, Math.PI * 2); g.stroke();
   });
 }
+
+// ---- imperfection maps ----------------------------------------------------------------------------
+// Real surfaces are never perfectly even: a little roughness variation (smudges, fingerprints),
+// fine scratches, brushed streaks, a micro surface and soft grime in the creases. These are data maps
+// (linear, not sRGB), tileable (RepeatWrapping, periodic noise), seeded and cached like the rest.
+// Roughness maps sit mostly between 0.78 and 1.0 (mean ≈ ROUGH_MAP_MEAN) because three multiplies
+// `roughness` by the map: materials.ts divides the base roughness by the mean so the look keeps its
+// overall gloss and only gains variation.
+
+export const ROUGH_MAP_MEAN = 0.9;
+
+/** Periodic value noise in [0,1] over a size×size grid: octaves of `cells` lattice cells across
+ * the tile (integers keep it tileable), smoothstep-interpolated, weighted by `amp`. */
+function noiseField(seed: string, size: number, octaves: { cells: number; amp: number; sx?: number }[]): Float32Array {
+  const out = new Float32Array(size * size);
+  let total = 0;
+  for (const [o, { cells, amp, sx = 1 }] of octaves.entries()) {
+    total += amp;
+    const cx = Math.max(1, Math.round(cells * sx)), cy = Math.max(1, cells);
+    const lat = new Float32Array(cx * cy);
+    for (let i = 0; i < lat.length; i++) lat[i] = rnd(`${seed}~${o}`, i);
+    for (let y = 0; y < size; y++) {
+      const fy = (y / size) * cy, y0 = Math.floor(fy), ty = fy - y0, sy = ty * ty * (3 - 2 * ty);
+      const r0 = (y0 % cy) * cx, r1 = ((y0 + 1) % cy) * cx;
+      for (let x = 0; x < size; x++) {
+        const fx = (x / size) * cx, x0 = Math.floor(fx), tx = fx - x0, s = tx * tx * (3 - 2 * tx);
+        const a = x0 % cx, b = (x0 + 1) % cx;
+        const top = lat[r0 + a]! + (lat[r0 + b]! - lat[r0 + a]!) * s;
+        const bot = lat[r1 + a]! + (lat[r1 + b]! - lat[r1 + a]!) * s;
+        out[y * size + x]! += (top + (bot - top) * sy) * amp;
+      }
+    }
+  }
+  for (let i = 0; i < out.length; i++) out[i] = out[i]! / total;
+  return out;
+}
+
+function putGray(g: CanvasRenderingContext2D, size: number, v: (i: number) => number) {
+  const img = g.createImageData(size, size);
+  for (let i = 0; i < size * size; i++) {
+    const c = Math.max(0, Math.min(255, Math.round(v(i) * 255)));
+    img.data[i * 4] = img.data[i * 4 + 1] = img.data[i * 4 + 2] = c;
+    img.data[i * 4 + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+}
+
+/** A tangent-space normal map from a height field (wrapped differences, so it tiles). */
+function putNormal(g: CanvasRenderingContext2D, size: number, h: Float32Array, strength: number) {
+  const img = g.createImageData(size, size);
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const l = h[y * size + ((x - 1 + size) % size)]!, r = h[y * size + ((x + 1) % size)]!;
+    const u = h[((y - 1 + size) % size) * size + x]!, d = h[((y + 1) % size) * size + x]!;
+    const nx = (l - r) * strength, ny = (d - u) * strength, nz = 1;
+    const len = Math.hypot(nx, ny, nz);
+    const i = (y * size + x) * 4;
+    img.data[i] = Math.round((nx / len * 0.5 + 0.5) * 255);
+    img.data[i + 1] = Math.round((ny / len * 0.5 + 0.5) * 255);
+    img.data[i + 2] = Math.round((nz / len * 0.5 + 0.5) * 255);
+    img.data[i + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+}
+
+function tile(t: THREE.CanvasTexture): THREE.CanvasTexture {
+  if (t.wrapS !== THREE.RepeatWrapping) {
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.needsUpdate = true;
+  }
+  return t;
+}
+
+/** Draw soft fingerprint whorls and wipe smears (darker = glossier, as skin oil is). Wrapped: each
+ * mark is drawn at its 9 tile offsets so it crosses edges seamlessly. */
+function prints(g: CanvasRenderingContext2D, seed: string, size: number, n: number) {
+  g.save();
+  g.lineCap = "round";
+  for (let i = 0; i < n; i++) {
+    const x = rnd(seed, i * 11) * size, y = rnd(seed, i * 11 + 1) * size;
+    const r = size * (0.025 + rnd(seed, i * 11 + 2) * 0.03), rot = rnd(seed, i * 11 + 3) * Math.PI;
+    const smear = rnd(seed, i * 11 + 4) > 0.55;
+    for (const ox of [-size, 0, size]) for (const oy of [-size, 0, size]) {
+      g.save();
+      g.translate(x + ox, y + oy); g.rotate(rot);
+      if (smear) {
+        const grd = g.createLinearGradient(-r * 3, 0, r * 3, 0);
+        grd.addColorStop(0, "rgba(0,0,0,0)"); grd.addColorStop(0.5, "rgba(0,0,0,0.10)"); grd.addColorStop(1, "rgba(0,0,0,0)");
+        g.fillStyle = grd;
+        g.beginPath(); g.ellipse(0, 0, r * 3, r * 0.7, 0, 0, Math.PI * 2); g.fill();
+      } else {
+        g.strokeStyle = "rgba(0,0,0,0.09)";
+        g.lineWidth = Math.max(1, size / 700);
+        for (let k = 1; k < 9; k++) { g.beginPath(); g.ellipse(0, 0, r * k / 8, r * k / 8 * 0.72, 0, 0.2 * k, Math.PI * 2 - 0.15 * k); g.stroke(); }
+      }
+      g.restore();
+    }
+  }
+  g.restore();
+}
+
+/** Fine scratches: `directional` mostly along one axis (machined, wiped), else random. Lighter
+ * = rougher. Wrapped across tile edges. */
+function scratches(g: CanvasRenderingContext2D, seed: string, size: number, n: number, directional: boolean, alpha = 0.22) {
+  g.save();
+  g.lineCap = "round";
+  for (let i = 0; i < n; i++) {
+    const x = rnd(seed, i * 7) * size, y = rnd(seed, i * 7 + 1) * size;
+    const ang = directional ? (rnd(seed, i * 7 + 2) - 0.5) * 0.25 : rnd(seed, i * 7 + 2) * Math.PI;
+    const len = size * (0.03 + Math.pow(rnd(seed, i * 7 + 3), 2) * 0.25);
+    const bend = (rnd(seed, i * 7 + 4) - 0.5) * len * 0.15;
+    g.strokeStyle = `rgba(255,255,255,${alpha * (0.3 + rnd(seed, i * 7 + 5) * 0.7)})`;
+    g.lineWidth = Math.max(0.6, size / 1400) * (0.6 + rnd(seed, i * 7 + 6));
+    for (const ox of [-size, 0, size]) for (const oy of [-size, 0, size]) {
+      const dx = Math.cos(ang) * len / 2, dy = Math.sin(ang) * len / 2;
+      g.beginPath();
+      g.moveTo(x + ox - dx, y + oy - dy);
+      g.quadraticCurveTo(x + ox - dy * 0 + bend, y + oy + bend, x + ox + dx, y + oy + dy);
+      g.stroke();
+    }
+  }
+  g.restore();
+}
+
+/** Roughness variation: low-frequency cloudy noise and a few fingerprints/smears. */
+export function smudgeRoughTexture(seed = "smudge", size = 512): THREE.CanvasTexture {
+  return tile(canvasTexture(`smudgeR|${seed}|${size}`, size, size, (g) => {
+    const n = noiseField(seed, size, [{ cells: 3, amp: 1 }, { cells: 7, amp: 0.5 }, { cells: 17, amp: 0.25 }]);
+    putGray(g, size, (i) => 0.8 + n[i]! * 0.2);
+    prints(g, `${seed}p`, size, 9);
+  }, false));
+}
+
+/** Fine scratches over a near-white base (directional or random). */
+export function scratchRoughTexture(seed = "scratch", directional = false, size = 1024): THREE.CanvasTexture {
+  return tile(canvasTexture(`scratchR|${seed}|${directional}|${size}`, size, size, (g) => {
+    g.fillStyle = "rgb(222,222,222)"; g.fillRect(0, 0, size, size);
+    scratches(g, seed, size, directional ? 260 : 140, directional);
+  }, false));
+}
+
+/** Wear: smudges + fingerprints + fine random scratches in one roughness map (the default for
+ * handled metal and gloss surfaces). */
+export function wearRoughTexture(seed = "wear", size = 1024): THREE.CanvasTexture {
+  return tile(canvasTexture(`wearR|${seed}|${size}`, size, size, (g) => {
+    const n = noiseField(seed, size, [{ cells: 3, amp: 1 }, { cells: 8, amp: 0.45 }, { cells: 21, amp: 0.2 }]);
+    putGray(g, size, (i) => 0.8 + n[i]! * 0.18);
+    prints(g, `${seed}p`, size, 10);
+    scratches(g, `${seed}s`, size, 120, false, 0.16);
+  }, false));
+}
+
+/** Brushed metal streaks along U: roughness (`kind` "rough") or a normal map (`kind` "normal"). */
+export function brushedTexture(kind: "rough" | "normal", seed = "brushed", size = 1024): THREE.CanvasTexture {
+  return tile(canvasTexture(`brushed|${kind}|${seed}|${size}`, size, size, (g) => {
+    // streaks: noise stretched far along x (few cells across, many down), plus per-row jitter
+    const n = noiseField(seed, size, [{ cells: 220, amp: 1, sx: 0.02 }, { cells: 512, amp: 0.6, sx: 0.04 }, { cells: 6, amp: 0.35 }]);
+    if (kind === "rough") putGray(g, size, (i) => 0.78 + n[i]! * 0.22);
+    else putNormal(g, size, n, 1.6);
+    if (kind === "rough") scratches(g, `${seed}s`, size, 60, true, 0.12);
+  }, false));
+}
+
+/** Micro surface: fine noise as a normal map (casting texture, orange peel, moulded plastic). */
+export function microNormalTexture(seed = "micro", size = 512): THREE.CanvasTexture {
+  return tile(canvasTexture(`microN|${seed}|${size}`, size, size, (g) => {
+    const n = noiseField(seed, size, [{ cells: 64, amp: 1 }, { cells: 128, amp: 0.6 }, { cells: 16, amp: 0.3 }]);
+    putNormal(g, size, n, 3);
+  }, false));
+}
+
+/** Dust and grime: white with soft darker blotches; used as an ambient-occlusion map (it only
+ * darkens indirect light, so the hue the scene chose stays). */
+export function grimeTexture(seed = "grime", size = 512): THREE.CanvasTexture {
+  return tile(canvasTexture(`grime|${seed}|${size}`, size, size, (g) => {
+    const n = noiseField(seed, size, [{ cells: 4, amp: 1 }, { cells: 9, amp: 0.6 }, { cells: 40, amp: 0.3 }]);
+    putGray(g, size, (i) => {
+      const v = n[i]!;
+      const blot = Math.max(0, (v - 0.55) / 0.45); // only the top of the noise becomes grime
+      return 1 - blot * 0.55;
+    });
+  }, false));
+}

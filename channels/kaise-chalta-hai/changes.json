@@ -1,0 +1,13 @@
+{
+  "note": "Each default change on this channel, one at a time (multi-channel step 4).",
+  "changes": [
+    {
+      "at": "2026-12-10T08:30:00Z",
+      "what": "3D look: closer to a Blender render",
+      "from": "bloom, depth of field only on request, motion blur, ACES, a small studio light map, hard-edged boxes and flat plastic materials",
+      "to": "ambient occlusion (N8AO), soft PCSS and contact shadows, a richer code-made studio light map (512), AgX colour with a per-channel grade, light lens fringe and seeded grain, depth of field on by default, procedural surface wear on every kit material (remotion/src/three/materials.ts), bevelled boxes (Bevel.tsx); the daylight stage gets the same colour, grade and soft shadows",
+      "why": "owner 2026-12-10: upgrade the Three.js kit as close to Blender as possible, applied to all videos directly (no weekly-loop test)",
+      "by": "owner"
+    }
+  ]
+}

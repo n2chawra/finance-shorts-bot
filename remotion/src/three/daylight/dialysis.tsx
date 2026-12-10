@@ -13,6 +13,8 @@ import React, { useLayoutEffect, useMemo, useRef } from "react";
 import { random } from "remotion";
 import * as THREE from "three";
 import type { V3 } from "./stage";
+import { finish } from "../materials";
+import { BevelGeometry } from "../Bevel";
 
 const TAU = Math.PI * 2;
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
@@ -31,7 +33,7 @@ function mat(key: string, color: string, rough = 0.5, metal = 0.05, see = 0): TH
   const k = `dl${key}|${color}|${s}`;
   const hit = matCache.get(k);
   if (hit) return hit;
-  const m = new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
+  const m = finish(new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal }));
   if (s > 0) { m.transparent = true; m.opacity = 1 - 0.85 * s; m.depthWrite = s < 0.5; }
   matCache.set(k, m);
   return m;
@@ -113,21 +115,21 @@ export const Ward: React.FC = () => {
     <group>
       <mesh rotation-x={-Math.PI / 2} receiveShadow material={floorMat}><planeGeometry args={[24, 24]} /></mesh>
       {/* back wall with a teal dado line */}
-      <mesh position={[2, 2, -1.9]} receiveShadow material={wall}><boxGeometry args={[14, 4, 0.1]} /></mesh>
-      <mesh position={[2, 0.9, -1.84]} material={trim}><boxGeometry args={[14, 0.08, 0.02]} /></mesh>
-      <mesh position={[2, 0.07, -1.84]} material={trim}><boxGeometry args={[14, 0.14, 0.03]} /></mesh>
+      <mesh position={[2, 2, -1.9]} receiveShadow material={wall}><BevelGeometry args={[14, 4, 0.1]} /></mesh>
+      <mesh position={[2, 0.9, -1.84]} material={trim}><BevelGeometry args={[14, 0.08, 0.02]} /></mesh>
+      <mesh position={[2, 0.07, -1.84]} material={trim}><BevelGeometry args={[14, 0.14, 0.03]} /></mesh>
       {/* left wall with the window */}
       <group position={[-3.2, 0, 0]}>
-        <mesh position={[0, 0.45, 0]} receiveShadow material={wall}><boxGeometry args={[0.1, 0.9, 8]} /></mesh>
-        <mesh position={[0, 3.35, 0]} receiveShadow material={wall}><boxGeometry args={[0.1, 1.3, 8]} /></mesh>
-        <mesh position={[0, 1.8, -2.9]} receiveShadow material={wall}><boxGeometry args={[0.1, 1.9, 2.2]} /></mesh>
-        <mesh position={[0, 1.8, 2.9]} receiveShadow material={wall}><boxGeometry args={[0.1, 1.9, 2.2]} /></mesh>
-        <mesh position={[0, 1.8, 0]} material={basic("#f6fbff", 1)}><boxGeometry args={[0.02, 1.9, 3.6]} /></mesh>
-        {[-1.8, 0, 1.8].map((z) => <mesh key={z} position={[0.04, 1.8, z]} material={frame}><boxGeometry args={[0.06, 1.95, 0.06]} /></mesh>)}
-        {[0.85, 2.75].map((y) => <mesh key={y} position={[0.04, y, 0]} material={frame}><boxGeometry args={[0.06, 0.06, 3.7]} /></mesh>)}
+        <mesh position={[0, 0.45, 0]} receiveShadow material={wall}><BevelGeometry args={[0.1, 0.9, 8]} /></mesh>
+        <mesh position={[0, 3.35, 0]} receiveShadow material={wall}><BevelGeometry args={[0.1, 1.3, 8]} /></mesh>
+        <mesh position={[0, 1.8, -2.9]} receiveShadow material={wall}><BevelGeometry args={[0.1, 1.9, 2.2]} /></mesh>
+        <mesh position={[0, 1.8, 2.9]} receiveShadow material={wall}><BevelGeometry args={[0.1, 1.9, 2.2]} /></mesh>
+        <mesh position={[0, 1.8, 0]} material={basic("#f6fbff", 1)}><BevelGeometry args={[0.02, 1.9, 3.6]} /></mesh>
+        {[-1.8, 0, 1.8].map((z) => <mesh key={z} position={[0.04, 1.8, z]} material={frame}><BevelGeometry args={[0.06, 1.95, 0.06]} /></mesh>)}
+        {[0.85, 2.75].map((y) => <mesh key={y} position={[0.04, y, 0]} material={frame}><BevelGeometry args={[0.06, 0.06, 3.7]} /></mesh>)}
       </group>
       {/* ceiling-rail curtain, gathered behind the chair */}
-      <mesh position={[1.9, 2.6, 0]} material={mat("rail", "#c9ccd0", 0.3, 0.7)}><boxGeometry args={[0.03, 0.03, 3.6]} /></mesh>
+      <mesh position={[1.9, 2.6, 0]} material={mat("rail", "#c9ccd0", 0.3, 0.7)}><BevelGeometry args={[0.03, 0.03, 3.6]} /></mesh>
       {Array.from({ length: 6 }, (_, i) => (
         <mesh key={i} position={[1.9 + (i % 2) * 0.04, 1.5, -1.6 + i * 0.09]} castShadow material={mat("curtain", "#8cc7c2", 0.9)}><cylinderGeometry args={[0.05, 0.06, 2.2, 10]} /></mesh>
       ))}
@@ -153,8 +155,8 @@ export const DialysisChair: React.FC = () => {
   const steel = mat("csteel", "#b9bec4", 0.3, 0.7);
   return (
     <group>
-      <mesh position={[0, 0.2, 0]} castShadow material={steel}><boxGeometry args={[0.5, 0.35, 0.45]} /></mesh>
-      <mesh position={[0, 0.02, 0]} receiveShadow material={mat("cbase", "#3b3f44", 0.6, 0.3)}><boxGeometry args={[0.9, 0.04, 0.6]} /></mesh>
+      <mesh position={[0, 0.2, 0]} castShadow material={steel}><BevelGeometry args={[0.5, 0.35, 0.45]} /></mesh>
+      <mesh position={[0, 0.02, 0]} receiveShadow material={mat("cbase", "#3b3f44", 0.6, 0.3)}><BevelGeometry args={[0.9, 0.04, 0.6]} /></mesh>
       <RoundedBox args={[0.6, 0.14, 0.62]} radius={0.05} position={[0.02, 0.5, 0]} castShadow receiveShadow material={vinyl} />
       <group position={[-0.28, 0.55, 0]} rotation-z={0.95}>
         <RoundedBox args={[0.14, 0.8, 0.62]} radius={0.05} position={[-0.04, 0.4, 0]} castShadow receiveShadow material={vinyl} />
@@ -166,7 +168,7 @@ export const DialysisChair: React.FC = () => {
       {[-1, 1].map((s) => (
         <group key={s}>
           <RoundedBox args={[0.62, 0.08, 0.13]} radius={0.03} position={[0.05, 0.7, s * 0.37]} castShadow material={vinyl} />
-          <mesh position={[0.05, 0.6, s * 0.37]} material={steel}><boxGeometry args={[0.04, 0.16, 0.04]} /></mesh>
+          <mesh position={[0.05, 0.6, s * 0.37]} material={steel}><BevelGeometry args={[0.04, 0.16, 0.04]} /></mesh>
         </group>
       ))}
     </group>
@@ -207,12 +209,12 @@ export const Patient: React.FC<{ see?: number; kidney?: number; f?: number }> = 
           <group key={s}>
             <mesh position={[0.088, 0.028, s * 0.04]} scale={[0.6, 0.75, 1]} material={mat("eyew", "#f4f1ea", 0.3, 0, see)}><sphereGeometry args={[0.019, 14, 10]} /></mesh>
             <mesh position={[0.1, 0.028, s * 0.04]} material={mat("iris", "#2a1a12", 0.2, 0, see)}><sphereGeometry args={[0.009, 10, 8]} /></mesh>
-            <mesh position={[0.098, 0.055, s * 0.042]} rotation-x={s * 0.15} material={mat("brow", "#1d1714", 0.7, 0, see)}><boxGeometry args={[0.008, 0.008, 0.034]} /></mesh>
+            <mesh position={[0.098, 0.055, s * 0.042]} rotation-x={s * 0.15} material={mat("brow", "#1d1714", 0.7, 0, see)}><BevelGeometry args={[0.008, 0.008, 0.034]} /></mesh>
             <mesh position={[-0.005, 0.0, s * 0.102]} scale={[0.7, 1, 0.5]} material={skin}><sphereGeometry args={[0.028, 10, 8]} /></mesh>
           </group>
         ))}
-        <mesh position={[0.098, -0.045, 0]} material={mat("lip", "#6e3a2c", 0.5, 0, see)}><boxGeometry args={[0.01, 0.008, 0.04]} /></mesh>
-        <mesh position={[0.106, -0.03, 0]} material={mat("must", "#1d1714", 0.7, 0, see)}><boxGeometry args={[0.012, 0.01, 0.05]} /></mesh>
+        <mesh position={[0.098, -0.045, 0]} material={mat("lip", "#6e3a2c", 0.5, 0, see)}><BevelGeometry args={[0.01, 0.008, 0.04]} /></mesh>
+        <mesh position={[0.106, -0.03, 0]} material={mat("must", "#1d1714", 0.7, 0, see)}><BevelGeometry args={[0.012, 0.01, 0.05]} /></mesh>
       </group>
       {/* legs under a blanket on the leg rest */}
       <Rod a={[hip[0] + 0.05, 0.64, 0.1]} b={[0.42, 0.68, 0.1]} r={0.085} m={blanket} />
@@ -234,7 +236,7 @@ export const Patient: React.FC<{ see?: number; kidney?: number; f?: number }> = 
         );
       })}
       {/* the access site on the near forearm: a white dressing */}
-      <mesh position={[ARM_SITE[0], ARM_SITE[1] + 0.03, ARM_SITE[2]]} material={mat("tape", "#f4f4f0", 0.7)}><boxGeometry args={[0.13, 0.012, 0.06]} /></mesh>
+      <mesh position={[ARM_SITE[0], ARM_SITE[1] + 0.03, ARM_SITE[2]]} material={mat("tape", "#f4f4f0", 0.7)}><BevelGeometry args={[0.13, 0.012, 0.06]} /></mesh>
       {/* the kidneys, seen through the body */}
       {see > 0.05 && KIDNEYS.map((k, i) => (
         <group key={i} position={k} rotation-y={i ? 0.3 : -0.3}>
@@ -265,12 +267,12 @@ export const MachineBody: React.FC<{ screen?: React.ReactNode }> = ({ screen }) 
   return (
     <group position={[0, 0, 0]}>
       <RoundedBox args={[MACH.w, MACH.h - 0.12, MACH.d]} radius={0.04} position={[0, 0.12 + (MACH.h - 0.12) / 2, 0]} castShadow receiveShadow material={white} />
-      <mesh position={[0, 0.06, 0]} material={grey}><boxGeometry args={[MACH.w + 0.06, 0.05, MACH.d + 0.06]} /></mesh>
+      <mesh position={[0, 0.06, 0]} material={grey}><BevelGeometry args={[MACH.w + 0.06, 0.05, MACH.d + 0.06]} /></mesh>
       {[-1, 1].flatMap((a) => [-1, 1].map((b) => (
         <mesh key={`${a}${b}`} position={[a * 0.22, 0.035, b * 0.19]} rotation-x={Math.PI / 2} material={mat("wheel", "#2a2d30", 0.6)}><cylinderGeometry args={[0.035, 0.035, 0.03, 14]} /></mesh>
       )))}
       {/* a teal front panel stripe and buttons */}
-      <mesh position={[0, 0.55, MACH.d / 2 + 0.002]} material={mat("panel", "#4fa39e", 0.5)}><boxGeometry args={[MACH.w - 0.06, 0.05, 0.004]} /></mesh>
+      <mesh position={[0, 0.55, MACH.d / 2 + 0.002]} material={mat("panel", "#4fa39e", 0.5)}><BevelGeometry args={[MACH.w - 0.06, 0.05, 0.004]} /></mesh>
       {[0, 1, 2].map((i) => <mesh key={i} position={[-0.12 + i * 0.06, 1.22, MACH.d / 2 + 0.004]} material={mat(`btn${i}`, ["#e9c24a", "#4fa39e", "#d4574e"][i]!, 0.4)}><cylinderGeometry args={[0.012, 0.012, 0.008, 12]} /></mesh>)}
       {/* screen on an arm above the body, tilted toward the chair */}
       <group position={[0.05, MACH.h + 0.2, 0.08]} rotation-y={0.5} rotation-x={-0.12}>
@@ -318,7 +320,7 @@ export const RollerPump: React.FC<{ rot: number; glowK?: number }> = ({ rot, glo
       {/* the tube round the track (upper half), filled with blood */}
       <mesh position={[0, 0, 0.012]} material={glow("#7a0f18", "#ff2030", glowK * 0.6)}><torusGeometry args={[R - 0.006, 0.008, 10, 40, Math.PI]} /></mesh>
       <group rotation-z={rot} position={[0, 0, 0.016]}>
-        <mesh material={mat("rotor", "#e7ebee", 0.3, 0.6)}><boxGeometry args={[2 * R - 0.02, 0.026, 0.012]} /></mesh>
+        <mesh material={mat("rotor", "#e7ebee", 0.3, 0.6)}><BevelGeometry args={[2 * R - 0.02, 0.026, 0.012]} /></mesh>
         {[-1, 1].map((s) => (
           <mesh key={s} position={[s * (R - 0.02), 0, 0.004]} rotation-x={Math.PI / 2} material={mat("roller", "#f3f5f6", 0.25, 0.4)}><cylinderGeometry args={[0.016, 0.016, 0.022, 18]} /></mesh>
         ))}
@@ -344,7 +346,7 @@ export const Dialyzer: React.FC<{ see?: number; fill?: number; f?: number }> = (
   return (
     <group position={[MACH.dx, cy, MACH.dz]}>
       {/* clip arm into the machine */}
-      <mesh position={[0, 0, -0.05]} material={mat("clip", "#9aa3a9", 0.4, 0.3)}><boxGeometry args={[0.03, 0.05, 0.07]} /></mesh>
+      <mesh position={[0, 0, -0.05]} material={mat("clip", "#9aa3a9", 0.4, 0.3)}><BevelGeometry args={[0.03, 0.05, 0.07]} /></mesh>
       {/* casing: white plastic that turns to glass */}
       <mesh material={see < 0.05 ? mat("dcase", "#f2f4f3", 0.35) : glass("#eaf6fb", 0.9 - 0.75 * see)} castShadow={see < 0.5}><cylinderGeometry args={[r, r, L - 0.04, 32, 1, see > 0.05]} /></mesh>
       {/* the red blood caps (blood in at the top, out at the bottom) */}
@@ -457,7 +459,7 @@ export const WeekCalendar: React.FC<{ at: V3; ticks: number; w?: number }> = ({ 
   const h = w * (560 / 1024);
   return (
     <group position={at}>
-      <mesh position={[0, 0, -0.006]} castShadow material={mat("calb", "#d0d4d6", 0.6)}><boxGeometry args={[w * 1.03, h * 1.04, 0.008]} /></mesh>
+      <mesh position={[0, 0, -0.006]} castShadow material={mat("calb", "#d0d4d6", 0.6)}><BevelGeometry args={[w * 1.03, h * 1.04, 0.008]} /></mesh>
       <mesh><planeGeometry args={[w, h]} /><meshBasicMaterial map={tex} toneMapped={false} color={new THREE.Color().setScalar(0.92)} /></mesh>
     </group>
   );
@@ -504,7 +506,7 @@ export const WallBoard: React.FC<{ at: V3; label: string; text: string; k: numbe
   const h = w * (560 / 1024);
   return (
     <group position={at}>
-      <mesh position={[0, 0, -0.008]} castShadow material={mat("wbb", "#2a2d31", 0.5)}><boxGeometry args={[w * 1.04, h * 1.06, 0.012]} /></mesh>
+      <mesh position={[0, 0, -0.008]} castShadow material={mat("wbb", "#2a2d31", 0.5)}><BevelGeometry args={[w * 1.04, h * 1.06, 0.012]} /></mesh>
       <mesh><planeGeometry args={[w, h]} /><meshBasicMaterial map={tex} toneMapped={false} color={new THREE.Color().setScalar(0.3 + 0.7 * clamp01(k))} /></mesh>
     </group>
   );
@@ -529,7 +531,7 @@ export const FibreBundle: React.FC<{ open: number; liquid?: number; f: number; p
       <group rotation-z={-Math.PI / 2}>
         <mesh material={glass("#fff0d0", 0.3)}><cylinderGeometry args={[FIBRE_R, FIBRE_R, 40, 48, 1, true, Math.PI / 2, Math.PI]} /></mesh>
         
-        {[-1, 1].map((s) => <mesh key={s} position={[s * (FIBRE_R - 0.04), 0, 0.001]} material={mat("fcut", "#c9473a", 0.6)}><boxGeometry args={[0.08, 40, 0.01]} /></mesh>)}
+        {[-1, 1].map((s) => <mesh key={s} position={[s * (FIBRE_R - 0.04), 0, 0.001]} material={mat("fcut", "#c9473a", 0.6)}><BevelGeometry args={[0.08, 40, 0.01]} /></mesh>)}
         {near > 0.02 && (
           <group position={[0, 0, (1 - near) * 1.6]}>
             <mesh material={near > 0.98 ? wallMat : glass("#f1e2c2", 0.9 * near)}><cylinderGeometry args={[FIBRE_R, FIBRE_R, 40, 48, 1, true, -Math.PI / 2, Math.PI]} /></mesh>

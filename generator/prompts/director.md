@@ -214,6 +214,13 @@ every video look the same: one skyline, floating cards, a header of text. Never 
      edge, a back or a blank slab. A close-up on a part keeps what it belongs to in frame (the phone's
      corner and the face beyond the notch), so a viewer always knows where they are. The opening beats get
      the most care, not the least: they decide who stays.
+   - **Real surfaces and edges** (owner, 2026-12-10: "as close to Blender as we can"). The stages already add
+     ambient occlusion, soft and contact shadows, AgX colour, a grade, grain and depth of field; don't turn
+     them off in beat code. A part's material comes from `remotion/src/three/materials.ts` (`brushedAluminium`,
+     `steel`, `chrome`, `copper`, `paintedMetal`, `plastic`, `rubber`, `ceramic`, `concrete`, `glass`,
+     `screen`), from `mat()`, or goes through `finish()`, never a bare flat `meshStandardMaterial` on a hero
+     part. A visible box is `<BevelGeometry>`/`<BevelBox>` (`Bevel.tsx`), never a razor-edged `boxGeometry`.
+     Give each beat a `<Focus at=…/>` on the part the line names, so the depth of field lands there.
 15. **The moment the story turns on is the biggest shot** (owner, 2026-12-01, on Kaise Chalta Hai's
    ballpoint pen Short: "could have shown real writing when ink was going down. Also the kancha game was
    shown so poorly"). The marbles beat was a far view of two small children by a puddle, and the pen was

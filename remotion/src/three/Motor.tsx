@@ -8,6 +8,7 @@
 import React from "react";
 import { glow, mat, xray } from "./Proc";
 import { rnd, TECH, type V3 } from "./core";
+import { BevelGeometry } from "./Bevel";
 
 type Group = React.JSX.IntrinsicElements["group"];
 const qz = (x: number, n = 10) => Math.round(Math.min(1, Math.max(0, x)) * n) / n;
@@ -78,7 +79,7 @@ export const BrushedMotor: React.FC<Group & { spin?: number; coils?: number; cur
           return (
             <mesh key={i} position={[0, Math.cos(a) * r * 0.55, Math.sin(a) * r * 0.55]} rotation-x={-a}
               material={coils > 0.05 ? glow(MOTOR.copper, qz(0.4 + 0.6 * coils)) : mat("copper", MOTOR.copper)}>
-              <boxGeometry args={[length * 0.74, r * 0.14, r * 0.3]} />
+              <BevelGeometry args={[length * 0.74, r * 0.14, r * 0.3]} />
             </mesh>
           );
         })}
@@ -102,10 +103,10 @@ export const BrushedMotor: React.FC<Group & { spin?: number; coils?: number; cur
         return (
           <group key={s}>
             <mesh position={[commX, y0, 0]} material={brushOn}>
-              <boxGeometry args={[0.2, brushH, 0.2]} />
+              <BevelGeometry args={[0.2, brushH, 0.2]} />
             </mesh>
             <mesh position={[commX, s * (commR + 0.3), 0]} material={mat("brushed", MOTOR.brass)}>
-              <boxGeometry args={[0.28, 0.6, 0.06]} />
+              <BevelGeometry args={[0.28, 0.6, 0.06]} />
             </mesh>
             {Array.from({ length: 5 }, (_, i) => (
               <mesh key={i} position={[commX, s * (commR + brushH + 0.04 + i * (0.5 - brushH) / 5), 0]} rotation-x={Math.PI / 2} material={mat("brushed", "#d8dde6")}>
@@ -171,10 +172,10 @@ export const BrushlessMotor: React.FC<Group & {
         return (
           <group key={i} rotation-x={a}>
             <mesh position={[0, r * 0.74, 0]} material={mat("brushed", "#6d7480")}>
-              <boxGeometry args={[length * 0.8, r * 0.36, r * 0.2]} />
+              <BevelGeometry args={[length * 0.8, r * 0.36, r * 0.2]} />
             </mesh>
             <mesh position={[0, r * 0.72, 0]} material={k > 0.05 ? glow(k > 0.6 ? TECH.amber : MOTOR.copper, Math.max(0.45, k)) : mat("copper", MOTOR.copper)}>
-              <boxGeometry args={[length * 0.66, r * 0.26, r * 0.36]} />
+              <BevelGeometry args={[length * 0.66, r * 0.26, r * 0.36]} />
             </mesh>
           </group>
         );
@@ -210,7 +211,7 @@ export const BrushlessMotor: React.FC<Group & {
             <group rotation-x={angle}>
               {Array.from({ length: 11 }, (_, i) => (
                 <mesh key={i} rotation-x={(i / 11) * Math.PI * 2} position={[0, 0, 0]} material={mat("brushed", "#cfd6e3")}>
-                  <boxGeometry args={[0.2, 0.025, r * 0.66]} />
+                  <BevelGeometry args={[0.2, 0.025, r * 0.66]} />
                 </mesh>
               ))}
             </group>
@@ -227,11 +228,11 @@ export const BrushlessMotor: React.FC<Group & {
             <cylinderGeometry args={[r * 0.95, r * 0.95, 0.06, 40]} />
           </mesh>
           <mesh position={[-0.07, 0, 0]} material={chip > 0.05 ? glow(TECH.cyan, qz(0.4 + 0.6 * chip)) : mat("blackPlastic", "#15171d")}>
-            <boxGeometry args={[0.08, 0.36, 0.36]} />
+            <BevelGeometry args={[0.08, 0.36, 0.36]} />
           </mesh>
           {Array.from({ length: 4 }, (_, i) => (
             <mesh key={i} position={[-0.06, (i - 1.5) * 0.14 + 0.02, 0.5]} material={mat("ceramic", "#7a6a55")}>
-              <boxGeometry args={[0.06, 0.08, 0.14]} />
+              <BevelGeometry args={[0.06, 0.08, 0.14]} />
             </mesh>
           ))}
           {Array.from({ length: coils }, (_, i) => {
@@ -298,16 +299,16 @@ export const StickVac: React.FC<Group & { see?: number; glowMotor?: number; wand
       </mesh>
       {/* the grip loop above the housing's back, the trigger, the battery under it */}
       <mesh position={[-0.55, 0.95, 0]} material={mat("glossy", "#3a3f4b")}>
-        <boxGeometry args={[0.95, 0.22, 0.3]} />
+        <BevelGeometry args={[0.95, 0.22, 0.3]} />
       </mesh>
       <mesh position={[-1.0, 0.55, 0]} rotation-z={0.35} material={mat("glossy", "#3a3f4b")}>
-        <boxGeometry args={[0.22, 0.9, 0.3]} />
+        <BevelGeometry args={[0.22, 0.9, 0.3]} />
       </mesh>
       <mesh position={[-0.2, 0.68, 0]} material={mat("glossy", "#e04a8a")}>
-        <boxGeometry args={[0.12, 0.2, 0.14]} />
+        <BevelGeometry args={[0.12, 0.2, 0.14]} />
       </mesh>
       <mesh position={[-0.7, -0.85, 0]} rotation-z={-0.15} material={mat("glossy", "#2b2f39")}>
-        <boxGeometry args={[0.6, 1.0, 0.46]} />
+        <BevelGeometry args={[0.6, 1.0, 0.46]} />
       </mesh>
       {/* the wand down to the floor head */}
       {wand && (
@@ -316,7 +317,7 @@ export const StickVac: React.FC<Group & { see?: number; glowMotor?: number; wand
             <cylinderGeometry args={[0.16, 0.16, 4.6, 24]} />
           </mesh>
           <group position={[4.95, -4.4, 0]}>
-            <mesh material={mat("glossy", "#3a3f4b")}><boxGeometry args={[0.8, 0.34, 1.8]} /></mesh>
+            <mesh material={mat("glossy", "#3a3f4b")}><BevelGeometry args={[0.8, 0.34, 1.8]} /></mesh>
             <mesh position={[0.2, -0.05, 0]} rotation-x={Math.PI / 2} material={mat("clay", "#d64545")}><cylinderGeometry args={[0.14, 0.14, 1.7, 16]} /></mesh>
           </group>
         </group>
@@ -335,16 +336,16 @@ export const MotorLine: React.FC<Group & { shift?: number; gap?: number; x0?: nu
   return (
     <group {...g}>
       <mesh position={[(x0 + x1) / 2, 0.45, 0]} material={mat("rubber", "#202329")} receiveShadow>
-        <boxGeometry args={[x1 - x0, 0.1, 1.0]} />
+        <BevelGeometry args={[x1 - x0, 0.1, 1.0]} />
       </mesh>
       {[0.52, -0.52].map((z) => (
         <mesh key={z} position={[(x0 + x1) / 2, 0.5, z]} material={lit > 0.05 ? glow(TECH.cyan, qz(0.3 + 0.7 * lit)) : mat("brushed", "#7d8693")}>
-          <boxGeometry args={[x1 - x0, 0.06, 0.05]} />
+          <BevelGeometry args={[x1 - x0, 0.06, 0.05]} />
         </mesh>
       ))}
       {Array.from({ length: Math.ceil((x1 - x0) / 1.5) }, (_, i) => (
         <mesh key={`leg${i}`} position={[x0 + 0.5 + i * 1.5, 0.2, 0]} material={mat("brushed", "#4d535e")}>
-          <boxGeometry args={[0.08, 0.4, 0.9]} />
+          <BevelGeometry args={[0.08, 0.4, 0.9]} />
         </mesh>
       ))}
       {Array.from({ length: n }, (_, i) => {
@@ -371,10 +372,10 @@ export const LAB_PAN_Y = 0.62;
 export const LabScale: React.FC<Group & { lit?: number }> = ({ lit = 0, ...g }) => (
   <group {...g}>
     <mesh position={[0, 0.25, 0]} material={mat("glossy", "#e6e9ef")} castShadow receiveShadow>
-      <boxGeometry args={[2.0, 0.5, 1.8]} />
+      <BevelGeometry args={[2.0, 0.5, 1.8]} />
     </mesh>
     <mesh position={[0, 0.27, 0.91]} material={glow("#0f2a33", 1)}>
-      <boxGeometry args={[1.2, 0.3, 0.02]} />
+      <BevelGeometry args={[1.2, 0.3, 0.02]} />
     </mesh>
     <mesh position={[0, 0.56, 0]} material={mat("brushed", "#c9ced6")}>
       <cylinderGeometry args={[0.15, 0.2, 0.12, 20]} />
@@ -398,7 +399,7 @@ export const HairDryer: React.FC<Group & { open?: number; lit?: number }> = ({ o
           <cylinderGeometry args={[0.24, 0.36, 0.35, 32, 1, false, s > 0 ? 0 : Math.PI, Math.PI]} />
         </mesh>
         <mesh position={[-0.25, -0.85, 0]} rotation-z={-0.2} material={mat("glossy", "#d14b8f")}>
-          <boxGeometry args={[0.32, 1.2, 0.17]} />
+          <BevelGeometry args={[0.32, 1.2, 0.17]} />
         </mesh>
       </group>
     ))}
@@ -407,7 +408,7 @@ export const HairDryer: React.FC<Group & { open?: number; lit?: number }> = ({ o
     </mesh>
     {(open > 0.02 || lit > 0.02) && (
       <mesh material={glow(TECH.cyan, qz(Math.max(lit, open)))}>
-        <boxGeometry args={[1.7, 0.02, 0.02]} />
+        <BevelGeometry args={[1.7, 0.02, 0.02]} />
       </mesh>
     )}
   </group>
@@ -425,16 +426,16 @@ export const Toothbrush: React.FC<Group & { open?: number; lit?: number }> = ({ 
       </group>
     ))}
     <mesh position={[0, 1.15, 0.22]} material={mat("glossy", TECH.cyan)}>
-      <boxGeometry args={[0.1, 0.18, 0.06]} />
+      <BevelGeometry args={[0.1, 0.18, 0.06]} />
     </mesh>
     <mesh position={[0, 2.25, 0]} material={mat("glossy", "#eef1f6")}>
       <cylinderGeometry args={[0.06, 0.12, 0.9, 16]} />
     </mesh>
     <mesh position={[0, 2.75, 0.05]} material={mat("glossy", "#eef1f6")}>
-      <boxGeometry args={[0.16, 0.3, 0.12]} />
+      <BevelGeometry args={[0.16, 0.3, 0.12]} />
     </mesh>
     <mesh position={[0, 2.75, 0.15]} material={mat("clay", "#7fd6ff")}>
-      <boxGeometry args={[0.13, 0.26, 0.12]} />
+      <BevelGeometry args={[0.13, 0.26, 0.12]} />
     </mesh>
     {open > 0.1 && (
       <mesh position={[0, 1.1, 0]} rotation-x={Math.PI / 2} material={glow(MOTOR.copper, qz(0.4 + 0.5 * open))}>
@@ -443,7 +444,7 @@ export const Toothbrush: React.FC<Group & { open?: number; lit?: number }> = ({ 
     )}
     {(open > 0.02 || lit > 0.02) && (
       <mesh position={[0, 0.9, 0]} material={glow(TECH.cyan, qz(Math.max(lit, open)))}>
-        <boxGeometry args={[0.02, 1.8, 0.02]} />
+        <BevelGeometry args={[0.02, 1.8, 0.02]} />
       </mesh>
     )}
   </group>

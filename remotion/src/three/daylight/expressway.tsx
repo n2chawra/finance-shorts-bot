@@ -15,6 +15,8 @@ import { random } from "remotion";
 import * as THREE from "three";
 import { Tree } from "./models";
 import type { V3 } from "./stage";
+import { finish } from "../materials";
+import { BevelGeometry } from "../Bevel";
 
 const TAU = Math.PI * 2;
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
@@ -47,7 +49,7 @@ function mat(key: string, color: string, rough = 0.5, metal = 0.05): THREE.Mater
   const k = `ex${key}|${color}`;
   const hit = matCache.get(k);
   if (hit) return hit;
-  const m = new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
+  const m = finish(new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal }));
   matCache.set(k, m);
   return m;
 }
@@ -114,15 +116,15 @@ export const GhatRoad: React.FC<{ x0?: number; x1?: number }> = ({ x0 = -700, x1
         <group key={z}>{dashes.map((x) => <mesh key={x} rotation-x={-Math.PI / 2} position={[x, 0.02, z]} material={basic("#efece0", 0.9)}><planeGeometry args={[4.5, 0.13]} /></mesh>)}</group>
       ))}
       {/* the median: a kerbed strip with oleander bushes */}
-      <mesh position={[cx, 0.12, 0]} receiveShadow material={mat("kerb", "#c9c4b6", 0.8)}><boxGeometry args={[L, 0.24, 1.2]} /></mesh>
+      <mesh position={[cx, 0.12, 0]} receiveShadow material={mat("kerb", "#c9c4b6", 0.8)}><BevelGeometry args={[L, 0.24, 1.2]} /></mesh>
       {Array.from({ length: Math.floor(L / 9) }, (_, i) => (
         <mesh key={i} position={[x0 + i * 9 + 4, 0.55, 0]} castShadow material={mat("bush", i % 3 ? "#4f7d3a" : "#5c8a3f", 0.9)} scale={[1.6, 0.7, 0.55]}><icosahedronGeometry args={[0.8, 1]} /></mesh>
       ))}
       {/* crash barriers on both outer edges */}
       {[11.9, -11.9].map((z) => (
         <group key={z}>
-          <mesh position={[cx, 0.6, z]} castShadow material={mat("barrier", "#bfc4c7", 0.35, 0.7)}><boxGeometry args={[L, 0.32, 0.08]} /></mesh>
-          {Array.from({ length: Math.floor(L / 4) }, (_, i) => <mesh key={i} position={[x0 + i * 4, 0.35, z + Math.sign(z) * 0.08]} material={mat("post", "#8f9597", 0.5, 0.5)}><boxGeometry args={[0.1, 0.7, 0.1]} /></mesh>)}
+          <mesh position={[cx, 0.6, z]} castShadow material={mat("barrier", "#bfc4c7", 0.35, 0.7)}><BevelGeometry args={[L, 0.32, 0.08]} /></mesh>
+          {Array.from({ length: Math.floor(L / 4) }, (_, i) => <mesh key={i} position={[x0 + i * 4, 0.35, z + Math.sign(z) * 0.08]} material={mat("post", "#8f9597", 0.5, 0.5)}><BevelGeometry args={[0.1, 0.7, 0.1]} /></mesh>)}
         </group>
       ))}
     </group>
@@ -150,12 +152,12 @@ export const Ghat: React.FC<{ x0?: number; x1?: number }> = ({ x0 = -700, x1 = 5
   return (
     <group>
       {/* the rock cutting beyond the far carriageway, terraced */}
-      <mesh position={[cx, 6, -16]} rotation-x={-0.25} receiveShadow castShadow material={rock}><boxGeometry args={[L, 12, 6]} /></mesh>
-      <mesh position={[cx, 12.5, -30]} receiveShadow material={grass}><boxGeometry args={[L, 1, 20]} /></mesh>
-      <mesh position={[cx, -0.05, -13.5]} receiveShadow material={mat("shoulder", "#8a8172", 0.9)}><boxGeometry args={[L, 0.1, 3]} /></mesh>
+      <mesh position={[cx, 6, -16]} rotation-x={-0.25} receiveShadow castShadow material={rock}><BevelGeometry args={[L, 12, 6]} /></mesh>
+      <mesh position={[cx, 12.5, -30]} receiveShadow material={grass}><BevelGeometry args={[L, 1, 20]} /></mesh>
+      <mesh position={[cx, -0.05, -13.5]} receiveShadow material={mat("shoulder", "#8a8172", 0.9)}><BevelGeometry args={[L, 0.1, 3]} /></mesh>
       {/* the near side: a verge, then the slope falling into the valley */}
-      <mesh position={[cx, -0.05, 14]} receiveShadow material={grass}><boxGeometry args={[L, 0.1, 4]} /></mesh>
-      <mesh position={[cx, -9, 34]} rotation-x={0.45} receiveShadow material={grass}><boxGeometry args={[L, 1, 44]} /></mesh>
+      <mesh position={[cx, -0.05, 14]} receiveShadow material={grass}><BevelGeometry args={[L, 0.1, 4]} /></mesh>
+      <mesh position={[cx, -9, 34]} rotation-x={0.45} receiveShadow material={grass}><BevelGeometry args={[L, 1, 44]} /></mesh>
       {/* hills across the valley */}
       {Array.from({ length: 9 }, (_, i) => (
         <mesh key={i} position={[x0 + (i + 0.5) * (L / 9), -12, 140 + random(`hz${i}`) * 60]} scale={[90 + random(`hs${i}`) * 50, 45 + random(`hh${i}`) * 35, 50]} material={mat("hill", i % 2 ? "#6c8a5a" : "#77946a", 1)}><sphereGeometry args={[1, 24, 12, 0, TAU, 0, Math.PI / 2]} /></mesh>
@@ -190,29 +192,29 @@ export const Gantry: React.FC<{ x: number; tilt?: number; flash?: number; sensor
     <group position={[x, 0, 0]}>
       {[12.6, -12.6].map((z) => (
         <group key={z}>
-          <mesh position={[0, B / 2, z]} castShadow material={steel}><boxGeometry args={[0.5, B, 0.5]} /></mesh>
-          <mesh position={[0, 0.2, z]} material={mat("footing", "#b8b2a6", 0.8)}><boxGeometry args={[1.2, 0.4, 1.2]} /></mesh>
+          <mesh position={[0, B / 2, z]} castShadow material={steel}><BevelGeometry args={[0.5, B, 0.5]} /></mesh>
+          <mesh position={[0, 0.2, z]} material={mat("footing", "#b8b2a6", 0.8)}><BevelGeometry args={[1.2, 0.4, 1.2]} /></mesh>
         </group>
       ))}
       {/* the truss beam: two chords and diagonals */}
-      {[B, B - 0.9].map((y) => <mesh key={y} position={[0, y, 0]} castShadow material={steel}><boxGeometry args={[0.22, 0.22, 25.6]} /></mesh>)}
+      {[B, B - 0.9].map((y) => <mesh key={y} position={[0, y, 0]} castShadow material={steel}><BevelGeometry args={[0.22, 0.22, 25.6]} /></mesh>)}
       {Array.from({ length: 18 }, (_, i) => {
         const z = -12.6 + (i + 0.5) * (25.2 / 18);
-        return <mesh key={i} position={[0, B - 0.45, z]} rotation-x={i % 2 ? 0.95 : -0.95} material={steel}><boxGeometry args={[0.08, 1.15, 0.08]} /></mesh>;
+        return <mesh key={i} position={[0, B - 0.45, z]} rotation-x={i % 2 ? 0.95 : -0.95} material={steel}><BevelGeometry args={[0.08, 1.15, 0.08]} /></mesh>;
       })}
       {/* walkway grating under the beam */}
-      <mesh position={[0.45, B - 1.0, 0]} material={mat("grate", "#7d8488", 0.5, 0.6)}><boxGeometry args={[0.8, 0.05, 25]} /></mesh>
+      <mesh position={[0.45, B - 1.0, 0]} material={mat("grate", "#7d8488", 0.5, 0.6)}><BevelGeometry args={[0.8, 0.05, 25]} /></mesh>
       {/* the green sign over the far carriageway */}
       {sign > 0 && (
         <group position={[-0.2, B - 0.2, -6]}>
           <mesh rotation-y={-Math.PI / 2} position={[-0.02, 0, 0]}><planeGeometry args={[8, 2.35]} /><meshBasicMaterial map={signTex} toneMapped={false} color={new THREE.Color().setScalar(0.78 + 0.22 * sign)} /></mesh>
-          <mesh material={dark}><boxGeometry args={[0.04, 2.4, 8.05]} /></mesh>
+          <mesh material={dark}><BevelGeometry args={[0.04, 2.4, 8.05]} /></mesh>
         </group>
       )}
       {/* the cameras over our lanes */}
       {EXP.cams.map((z, i) => (
         <group key={z} position={[-0.25, B - 1.25, z]}>
-          <mesh position={[0, 0.35, 0]} material={dark}><boxGeometry args={[0.08, 0.5, 0.08]} /></mesh>
+          <mesh position={[0, 0.35, 0]} material={dark}><BevelGeometry args={[0.08, 0.5, 0.08]} /></mesh>
           <group rotation-z={tilt}>
             <RoundedBox args={[0.6, 0.24, 0.26]} radius={0.04} position={[-0.15, 0, 0]} castShadow material={mat("camhouse", "#e9ecee", 0.35, 0.2)} />
             <mesh position={[-0.47, 0, 0]} rotation-z={Math.PI / 2} material={dark}><cylinderGeometry args={[0.08, 0.08, 0.06, 20]} /></mesh>
@@ -232,10 +234,10 @@ export const Gantry: React.FC<{ x: number; tilt?: number; flash?: number; sensor
       <group position={[EXP.sensor[0], EXP.sensor[1], EXP.sensor[2]]}>
         <RoundedBox args={[0.42, 0.42, 0.55]} radius={0.04} castShadow material={mat("sensor", "#5d666d", 0.4, 0.3)} />
         <mesh position={[-0.22, -0.02, 0]} rotation-y={-Math.PI / 2} material={basic(sensor > 0.1 ? "#7fe9ff" : "#2c3a44", 1)}><planeGeometry args={[0.44, 0.34]} /></mesh>
-        <mesh position={[0, 0.4, 0]} material={dark}><boxGeometry args={[0.08, 0.4, 0.08]} /></mesh>
+        <mesh position={[0, 0.4, 0]} material={dark}><BevelGeometry args={[0.08, 0.4, 0.08]} /></mesh>
       </group>
       {/* the cable tray down the near leg to a cabinet */}
-      <mesh position={[0.3, B / 2, 12.9]} material={dark}><boxGeometry args={[0.08, B, 0.12]} /></mesh>
+      <mesh position={[0.3, B / 2, 12.9]} material={dark}><BevelGeometry args={[0.08, B, 0.12]} /></mesh>
       <RoundedBox args={[0.6, 1.2, 0.5]} radius={0.03} position={[0.9, 0.8, 13.2]} castShadow material={mat("cab", "#c8cdd0", 0.5, 0.3)} />
       {board > 0.01 && <Board at={[1.1, 2.9, 13.05]} label={label} text={text} k={board} />}
     </group>
@@ -259,7 +261,7 @@ export const Board: React.FC<{ at: V3; label: string; text: string; k: number; w
   const h = w * (600 / 1024);
   return (
     <group position={at} rotation-y={yaw}>
-      <mesh position={[0, 0, -0.04]} castShadow material={mat("bbox", "#2a2d31", 0.5, 0.5)}><boxGeometry args={[w * 1.04, h * 1.06, 0.06]} /></mesh>
+      <mesh position={[0, 0, -0.04]} castShadow material={mat("bbox", "#2a2d31", 0.5, 0.5)}><BevelGeometry args={[w * 1.04, h * 1.06, 0.06]} /></mesh>
       <mesh><planeGeometry args={[w, h]} /><meshBasicMaterial map={tex} toneMapped={false} color={new THREE.Color().setScalar(0.25 + 0.75 * clamp01(k))} /></mesh>
     </group>
   );
@@ -304,7 +306,7 @@ export const Car: React.FC<{ x: number; z: number; roll?: number; color?: string
       {cabin && (
         <group position={[-0.25, 1.18, 0]}>
           <RoundedBox args={[2.3, 0.6, 1.62]} radius={0.22} castShadow material={paint} />
-          <mesh position={[0, 0.02, 0]} material={glassMat("#1d2a33", 0.85)} scale={[1.01, 0.82, 1.01]}><boxGeometry args={[2.3, 0.6, 1.62]} /></mesh>
+          <mesh position={[0, 0.02, 0]} material={glassMat("#1d2a33", 0.85)} scale={[1.01, 0.82, 1.01]}><BevelGeometry args={[2.3, 0.6, 1.62]} /></mesh>
         </group>
       )}
       {[[1.35, 0.8], [1.35, -0.8], [-1.4, 0.8], [-1.4, -0.8]].map(([wx, wz], i) => (
@@ -396,19 +398,19 @@ export const Cabin: React.FC<{ x: number; z: number; msg?: number; buzz?: number
     <group position={[x, 0, z]}>
       {/* dashboard across the front */}
       <RoundedBox args={[0.8, 0.28, 1.7]} radius={0.08} position={[0.85, 0.95, 0]} material={dash} />
-      <mesh position={[0.62, 1.08, 0]} rotation-z={0.35} material={trimM}><boxGeometry args={[0.35, 0.03, 1.66]} /></mesh>
+      <mesh position={[0.62, 1.08, 0]} rotation-z={0.35} material={trimM}><BevelGeometry args={[0.35, 0.03, 1.66]} /></mesh>
       {/* the steering wheel in front of the driver (right-hand drive: z > 0 seat) */}
       <group position={[0.38, 1.0, 0.38]} rotation-z={1.15}>
         <mesh material={dash}><torusGeometry args={[0.18, 0.022, 10, 32]} /></mesh>
         <mesh material={dash} rotation-x={Math.PI / 2}><cylinderGeometry args={[0.03, 0.03, 0.36, 8]} /></mesh>
       </group>
       {/* windscreen pillars and roof edge */}
-      {[0.82, -0.82].map((pz) => <mesh key={pz} position={[1.05, 1.42, pz]} rotation-z={0.75} material={trimM}><boxGeometry args={[0.07, 0.75, 0.07]} /></mesh>)}
-      <mesh position={[0.72, 1.7, 0]} material={trimM}><boxGeometry args={[0.12, 0.05, 1.7]} /></mesh>
+      {[0.82, -0.82].map((pz) => <mesh key={pz} position={[1.05, 1.42, pz]} rotation-z={0.75} material={trimM}><BevelGeometry args={[0.07, 0.75, 0.07]} /></mesh>)}
+      <mesh position={[0.72, 1.7, 0]} material={trimM}><BevelGeometry args={[0.12, 0.05, 1.7]} /></mesh>
       <mesh position={[1.1, 1.38, 0]} rotation-z={0.75} material={glassMat("#c9dbe6", 0.08)}><planeGeometry args={[0.9, 1.6]} /></mesh>
       {/* the phone on its mount, at the middle of the dash, screen toward the driver (-x) */}
       <group position={[0.6, 1.17 + shake, 0.02]} rotation-y={-Math.PI / 2 + 0.25} rotation-x={-0.1}>
-        <mesh position={[0, -0.08, -0.03]} material={dash}><boxGeometry args={[0.03, 0.08, 0.03]} /></mesh>
+        <mesh position={[0, -0.08, -0.03]} material={dash}><BevelGeometry args={[0.03, 0.08, 0.03]} /></mesh>
         <RoundedBox args={[0.085, 0.17, 0.01]} radius={0.008} material={mat("phone", "#111214", 0.3, 0.4)} />
         <mesh position={[0, 0, 0.0055]}><planeGeometry args={[0.076, 0.157]} /><meshBasicMaterial map={phoneTex} toneMapped={false} /></mesh>
         {buzz > 0.05 && <mesh position={[0, 0, 0.004]} scale={[1.25, 1.12, 1]} material={basic("#ffe7a0", 0.3 * buzz)}><planeGeometry args={[0.085, 0.17]} /></mesh>}
@@ -445,11 +447,11 @@ export const HomeTable: React.FC<{ msg?: number; buzz?: number; t?: number; titl
   return (
     <group>
       <mesh rotation-x={-Math.PI / 2} receiveShadow material={mat("hfloor", "#b9a58a", 0.7)}><planeGeometry args={[12, 12]} /></mesh>
-      <mesh position={[0, 1.6, -1.4]} receiveShadow material={wall}><boxGeometry args={[8, 3.2, 0.1]} /></mesh>
-      <mesh position={[0.3, 1.7, -1.34]} material={basic("#f6fbff")}><boxGeometry args={[1.6, 1.2, 0.02]} /></mesh>
-      {[-0.5, 0.3, 1.1].map((x) => <mesh key={x} position={[x, 1.7, -1.32]} material={mat("hframe", "#f7f5f0", 0.5)}><boxGeometry args={[0.05, 1.25, 0.04]} /></mesh>)}
+      <mesh position={[0, 1.6, -1.4]} receiveShadow material={wall}><BevelGeometry args={[8, 3.2, 0.1]} /></mesh>
+      <mesh position={[0.3, 1.7, -1.34]} material={basic("#f6fbff")}><BevelGeometry args={[1.6, 1.2, 0.02]} /></mesh>
+      {[-0.5, 0.3, 1.1].map((x) => <mesh key={x} position={[x, 1.7, -1.32]} material={mat("hframe", "#f7f5f0", 0.5)}><BevelGeometry args={[0.05, 1.25, 0.04]} /></mesh>)}
       <RoundedBox args={[1.4, 0.05, 0.85]} radius={0.015} position={[0, 0.725, 0]} castShadow receiveShadow material={wood} />
-      {[[-0.62, -0.36], [0.62, -0.36], [-0.62, 0.36], [0.62, 0.36]].map(([x, z], i) => <mesh key={i} position={[x!, 0.35, z!]} castShadow material={wood}><boxGeometry args={[0.06, 0.7, 0.06]} /></mesh>)}
+      {[[-0.62, -0.36], [0.62, -0.36], [-0.62, 0.36], [0.62, 0.36]].map(([x, z], i) => <mesh key={i} position={[x!, 0.35, z!]} castShadow material={wood}><BevelGeometry args={[0.06, 0.7, 0.06]} /></mesh>)}
       {/* a cup of tea */}
       <group position={[-0.42, 0.75, -0.12]}>
         <mesh position={[0, 0.045, 0]} castShadow material={mat("cup", "#f4f1ea", 0.3)}><cylinderGeometry args={[0.04, 0.032, 0.09, 20]} /></mesh>
@@ -459,7 +461,7 @@ export const HomeTable: React.FC<{ msg?: number; buzz?: number; t?: number; titl
       <group position={[0.18, 0.755, 0.14]} rotation-y={0.6}>
         <RoundedBox args={[0.06, 0.018, 0.035]} radius={0.006} castShadow material={mat("fob", "#1c1d20", 0.4)} />
         <mesh position={[0.05, 0, 0]} rotation-x={Math.PI / 2} material={mat("ring", "#c9ccd0", 0.3, 0.8)}><torusGeometry args={[0.014, 0.003, 6, 16]} /></mesh>
-        <mesh position={[0.085, 0, 0]} material={mat("key", "#c9ccd0", 0.3, 0.8)}><boxGeometry args={[0.05, 0.004, 0.012]} /></mesh>
+        <mesh position={[0.085, 0, 0]} material={mat("key", "#c9ccd0", 0.3, 0.8)}><BevelGeometry args={[0.05, 0.004, 0.012]} /></mesh>
       </group>
       {/* the phone, screen up */}
       <group position={[-0.05 + shake, 0.756, 0.08]} rotation-x={-Math.PI / 2} rotation-z={0.15}>
@@ -484,22 +486,22 @@ export const ControlRoom: React.FC<{ children?: React.ReactNode }> = ({ children
   return (
     <group>
       <mesh rotation-x={-Math.PI / 2} receiveShadow material={floor}><planeGeometry args={[20, 16]} /></mesh>
-      <mesh position={[0, 2.2, -4.2]} receiveShadow material={wall}><boxGeometry args={[14, 4.4, 0.2]} /></mesh>
-      <mesh position={[-6, 2.2, 0]} receiveShadow material={wall}><boxGeometry args={[0.2, 4.4, 10]} /></mesh>
-      <mesh position={[6, 2.2, 0]} receiveShadow material={wall}><boxGeometry args={[0.2, 4.4, 10]} /></mesh>
-      <mesh position={[-5.88, 2.4, 0.5]} material={basic("#eef6fb")}><boxGeometry args={[0.02, 1.4, 6]} /></mesh>
+      <mesh position={[0, 2.2, -4.2]} receiveShadow material={wall}><BevelGeometry args={[14, 4.4, 0.2]} /></mesh>
+      <mesh position={[-6, 2.2, 0]} receiveShadow material={wall}><BevelGeometry args={[0.2, 4.4, 10]} /></mesh>
+      <mesh position={[6, 2.2, 0]} receiveShadow material={wall}><BevelGeometry args={[0.2, 4.4, 10]} /></mesh>
+      <mesh position={[-5.88, 2.4, 0.5]} material={basic("#eef6fb")}><BevelGeometry args={[0.02, 1.4, 6]} /></mesh>
       {/* the screen wall: a frame */}
-      <mesh position={[0, 2.25, -4.05]} material={dark}><boxGeometry args={[8.6, 3.5, 0.1]} /></mesh>
+      <mesh position={[0, 2.25, -4.05]} material={dark}><BevelGeometry args={[8.6, 3.5, 0.1]} /></mesh>
       {/* desks in two rows with monitors */}
       {[[-1.6, 0.2], [1.6, 0.2], [-1.6, 2.4], [1.6, 2.4]].map(([dx, dz], i) => (
         <group key={i} position={[dx!, 0, dz!]}>
           <RoundedBox args={[2.6, 0.06, 0.9]} radius={0.02} position={[0, 0.76, 0]} castShadow receiveShadow material={desk} />
-          <mesh position={[0, 0.38, -0.3]} material={dark}><boxGeometry args={[2.4, 0.74, 0.05]} /></mesh>
+          <mesh position={[0, 0.38, -0.3]} material={dark}><BevelGeometry args={[2.4, 0.74, 0.05]} /></mesh>
           {[-0.6, 0.6].map((mx) => (
             <group key={mx} position={[mx, 1.05, -0.2]}>
-              <mesh castShadow material={dark}><boxGeometry args={[0.62, 0.38, 0.04]} /></mesh>
+              <mesh castShadow material={dark}><BevelGeometry args={[0.62, 0.38, 0.04]} /></mesh>
               <mesh position={[0, 0, 0.021]} material={basic(i % 2 ? "#2f6f9c" : "#2c7a63", 0.95)}><planeGeometry args={[0.58, 0.34]} /></mesh>
-              <mesh position={[0, -0.25, 0]} material={dark}><boxGeometry args={[0.05, 0.14, 0.05]} /></mesh>
+              <mesh position={[0, -0.25, 0]} material={dark}><BevelGeometry args={[0.05, 0.14, 0.05]} /></mesh>
             </group>
           ))}
           <RoundedBox args={[0.5, 0.5, 0.5]} radius={0.06} position={[0, 0.5, 0.7]} castShadow material={mat("chair", "#3a4f6a", 0.7)} />
@@ -513,7 +515,7 @@ export const ControlRoom: React.FC<{ children?: React.ReactNode }> = ({ children
 /** a screen panel facing +z at `at`, `w` wide, showing a canvas drawn by `draw` (cached under `key`) */
 export const Panel: React.FC<{ at: V3; w: number; h: number; tex: THREE.Texture; k?: number }> = ({ at, w, h, tex, k = 1 }) => (
   <group position={at}>
-    <mesh position={[0, 0, -0.02]} material={mat("pframe", "#0e1114", 0.4)}><boxGeometry args={[w + 0.06, h + 0.06, 0.03]} /></mesh>
+    <mesh position={[0, 0, -0.02]} material={mat("pframe", "#0e1114", 0.4)}><BevelGeometry args={[w + 0.06, h + 0.06, 0.03]} /></mesh>
     <mesh><planeGeometry args={[w, h]} /><meshBasicMaterial map={tex} toneMapped={false} color={new THREE.Color().setScalar(0.3 + 0.7 * clamp01(k))} /></mesh>
   </group>
 );
@@ -655,7 +657,7 @@ export const SlipStack: React.FC<{ at: V3; n: number }> = ({ at, n }) => (
   <group position={at}>
     {Array.from({ length: Math.floor(n) }, (_, i) => (
       <mesh key={i} position={[(random(`sx${i}`) - 0.5) * 0.04, 0.006 + i * 0.012, (random(`sz${i}`) - 0.5) * 0.04]} rotation-y={(random(`sr${i}`) - 0.5) * 0.3} castShadow material={mat("slip", i % 4 ? "#fbfaf5" : "#f3d9d9", 0.8)}>
-        <boxGeometry args={[0.21, 0.01, 0.3]} />
+        <BevelGeometry args={[0.21, 0.01, 0.3]} />
       </mesh>
     ))}
   </group>

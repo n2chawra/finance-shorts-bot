@@ -11,6 +11,8 @@ export * from "./ScaleZoom";
 export * from "./Character3D";
 export * from "./post";
 export * from "./textures";
+export * from "./materials";
+export * from "./Bevel";
 export * from "./Director";
 export * from "./Hero";
 export * from "./Place3D";

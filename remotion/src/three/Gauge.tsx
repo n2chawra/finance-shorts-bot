@@ -11,6 +11,7 @@ import type { ThreeElements } from "@react-three/fiber";
 import { glow, mat, xray } from "./Proc";
 import { clamp01, lerp } from "./core";
 import { punch } from "./Turbofan";
+import { BevelGeometry } from "./Bevel";
 
 type Group = ThreeElements["group"];
 
@@ -58,17 +59,17 @@ export const GaugeTrack: React.FC<Group & { half: number; x0: number; x1: number
     <group {...g}>
       {ballast && (
         <mesh position={[x0 + len / 2, -0.26, 0]} material={mat("clay", "#3a3631")} receiveShadow>
-          <boxGeometry args={[len, 0.14, half * 2 + 1.3]} />
+          <BevelGeometry args={[len, 0.14, half * 2 + 1.3]} />
         </mesh>
       )}
       {Array.from({ length: n }, (_, i) => (
         <mesh key={i} position={[x0 + (i + 0.5) * (len / n), -0.17, 0]} material={mat("clay", "#5b4a3a")} receiveShadow castShadow>
-          <boxGeometry args={[0.24, 0.1, half * 2 + 0.6]} />
+          <BevelGeometry args={[0.24, 0.1, half * 2 + 0.6]} />
         </mesh>
       ))}
       {[-1, 1].map((s) => (
         <mesh key={s} position={[x0 + len / 2, -0.07, s * half]} material={railMat} castShadow>
-          <boxGeometry args={[len, 0.14, 0.07]} />
+          <BevelGeometry args={[len, 0.14, 0.07]} />
         </mesh>
       ))}
     </group>
@@ -89,7 +90,7 @@ const Wheel: React.FC<{ z: number; spin: number; lit?: number }> = ({ z, spin, l
       {/* spokes / web marks so the turning reads */}
       {[0, 1, 2].map((i) => (
         <mesh key={i} position={[0, 0, s * 0.07]} rotation-z={(i * Math.PI) / 3} material={mat("rubber", "#3a3f4a")}>
-          <boxGeometry args={[GAUGE.wheelR * 1.5, 0.06, 0.01]} />
+          <BevelGeometry args={[GAUGE.wheelR * 1.5, 0.06, 0.01]} />
         </mesh>
       ))}
     </group>
@@ -135,12 +136,12 @@ export const GaugeBogie: React.FC<GaugeBogieProps> = ({ widen = 0, spin = 0, unl
       <group position={[0, lift, 0]} scale={pk}>
         {/* the fixed transom across the bogie, with a lifting roller at each end */}
         <mesh position={[0, 0.86, 0]} material={frameMat} castShadow>
-          <boxGeometry args={[0.6, 0.2, GAUGE.frameZ * 2]} />
+          <BevelGeometry args={[0.6, 0.2, GAUGE.frameZ * 2]} />
         </mesh>
         {[-1, 1].map((s) => (
           <group key={s} position={[0, 0, s * GAUGE.frameZ]}>
             <mesh position={[0, 0.58, 0]} material={frameMat}>
-              <boxGeometry args={[0.24, 0.5, 0.16]} />
+              <BevelGeometry args={[0.24, 0.5, 0.16]} />
             </mesh>
             <mesh position={[0, GAUGE.skidY + 0.1, 0]} rotation-x={Math.PI / 2} material={carried > 0.05 ? glow(GAUGE.amber, Math.round(Math.min(1, 0.3 + carried * 0.6) * 10) / 10) : mat("rubber", "#3a3f4a")}>
               <cylinderGeometry args={[0.1, 0.1, 0.14, 18]} />
@@ -151,7 +152,7 @@ export const GaugeBogie: React.FC<GaugeBogieProps> = ({ widen = 0, spin = 0, unl
                 <cylinderGeometry args={[0.03, 0.03, 0.2, 14]} />
               </mesh>
               <mesh position={[0, 0.75, s * (GAUGE.frameZ + 0.18 - (GAUGE.narrow - 0.24)) / 2]} material={lockMat}>
-                <boxGeometry args={[0.06, 0.04, GAUGE.frameZ + 0.18 - (GAUGE.narrow - 0.24)]} />
+                <BevelGeometry args={[0.06, 0.04, GAUGE.frameZ + 0.18 - (GAUGE.narrow - 0.24)]} />
               </mesh>
             </group>
             <mesh position={[0, 0.7 + pinUp, s * 0.18]} rotation-x={Math.PI / 2} material={mat("rubber", "#2d3038")}>
@@ -164,20 +165,20 @@ export const GaugeBogie: React.FC<GaugeBogieProps> = ({ widen = 0, spin = 0, unl
           <group key={s} position={[0, 0, s * h]}>
             {/* outer side beam with axle boxes */}
             <mesh position={[0, GAUGE.wheelR + 0.06, s * 0.2]} material={halfMat} castShadow>
-              <boxGeometry args={[GAUGE.wheelbase + 0.8, 0.16, 0.12]} />
+              <BevelGeometry args={[GAUGE.wheelbase + 0.8, 0.16, 0.12]} />
             </mesh>
             {/* inner beam, with the two notches the transom's pin drops into */}
             <mesh position={[0, GAUGE.wheelR + 0.14, -s * 0.24]} material={halfMat} castShadow>
-              <boxGeometry args={[GAUGE.wheelbase + 0.4, 0.12, 0.12]} />
+              <BevelGeometry args={[GAUGE.wheelbase + 0.4, 0.12, 0.12]} />
             </mesh>
             {[0, GAUGE.wide - GAUGE.narrow].map((d) => (
               <mesh key={d} position={[0, GAUGE.wheelR + 0.201, -s * (0.24 + d)]} material={mat("rubber", "#0b0d12")}>
-                <boxGeometry args={[0.08, 0.005, 0.07]} />
+                <BevelGeometry args={[0.08, 0.005, 0.07]} />
               </mesh>
             ))}
             {/* the notch plate reaching inward under the pin */}
             <mesh position={[0, GAUGE.wheelR + 0.19, -s * (0.24 + (GAUGE.wide - GAUGE.narrow) / 2)]} material={halfMat}>
-              <boxGeometry args={[0.16, 0.02, GAUGE.wide - GAUGE.narrow + 0.12]} />
+              <BevelGeometry args={[0.16, 0.02, GAUGE.wide - GAUGE.narrow + 0.12]} />
             </mesh>
             {[-1, 1].map((a) => (
               <group key={a} position={[a * GAUGE.wheelbase / 2, 0, 0]}>
@@ -186,7 +187,7 @@ export const GaugeBogie: React.FC<GaugeBogieProps> = ({ widen = 0, spin = 0, unl
                   <cylinderGeometry args={[0.07, 0.07, 0.6, 16]} />
                 </mesh>
                 <mesh position={[0, GAUGE.wheelR + 0.02, s * 0.2]} material={halfMat}>
-                  <boxGeometry args={[0.26, 0.24, 0.16]} />
+                  <BevelGeometry args={[0.26, 0.24, 0.16]} />
                 </mesh>
               </group>
             ))}
@@ -238,29 +239,29 @@ export const PanoramaCoach: React.FC<CoachProps> = ({ widenFront = 0, widenRear,
       {/* body: underframe, sides, roof */}
       <group position={[0, floor, 0]}>
         <mesh position={[0, 0.12, 0]} material={see ? body : mat("brushed", "#2a2f3a")} castShadow>
-          <boxGeometry args={[L, 0.24, W - 0.1]} />
+          <BevelGeometry args={[L, 0.24, W - 0.1]} />
         </mesh>
         <mesh position={[0, 0.24 + H / 2, 0]} material={body} castShadow>
-          <boxGeometry args={[L, H, W]} />
+          <BevelGeometry args={[L, H, W]} />
         </mesh>
         <mesh position={[0, 0.24 + H + 0.12, 0]} material={see ? body : mat("white", "#d9dde6")}>
-          <boxGeometry args={[L - 0.2, 0.24, W - 0.3]} />
+          <BevelGeometry args={[L - 0.2, 0.24, W - 0.3]} />
         </mesh>
         {/* the gold band and the windows on both sides */}
         {[-1, 1].map((s) => (
           <group key={s} position={[0, 0, s * (W / 2 + 0.006)]}>
             <mesh position={[0, 0.24 + H * 0.32, 0]} material={mat("gold", GAUGE.gold)}>
-              <boxGeometry args={[L, 0.12, 0.01]} />
+              <BevelGeometry args={[L, 0.12, 0.01]} />
             </mesh>
             {!see && Array.from({ length: nWin }, (_, i) => (
               <mesh key={i} position={[-L / 2 + (i + 0.5) * (L / nWin), 0.24 + H * 0.66, 0]} material={win}>
-                <boxGeometry args={[L / nWin - 0.35, H * 0.5, 0.012]} />
+                <BevelGeometry args={[L / nWin - 0.35, H * 0.5, 0.012]} />
               </mesh>
             ))}
             {/* a door near each end */}
             {!see && [-1, 1].map((e) => (
               <mesh key={e} position={[e * (L / 2 - 0.9), 0.24 + H * 0.42, 0.004]} material={mat("glossy", "#0e1838")}>
-                <boxGeometry args={[0.85, H * 0.8, 0.012]} />
+                <BevelGeometry args={[0.85, H * 0.8, 0.012]} />
               </mesh>
             ))}
           </group>
@@ -268,7 +269,7 @@ export const PanoramaCoach: React.FC<CoachProps> = ({ widenFront = 0, widenRear,
         {/* end walls with a gangway */}
         {[-1, 1].map((e) => (
           <mesh key={e} position={[e * (L / 2 + 0.05), 0.24 + H * 0.45, 0]} material={see ? body : mat("rubber", "#1c1f27")}>
-            <boxGeometry args={[0.12, H * 0.85, 1.2]} />
+            <BevelGeometry args={[0.12, H * 0.85, 1.2]} />
           </mesh>
         ))}
       </group>
@@ -307,7 +308,7 @@ export const ChangeRamp: React.FC<ChangeRampProps> = ({ support = 0, unlockRail 
     <group {...g}>
       {/* the pit floor */}
       <mesh position={[0, -0.32, 0]} material={mat("clay", "#2c2e33")} receiveShadow>
-        <boxGeometry args={[GAUGE.rampL + 6, 0.1, 4.2]} />
+        <BevelGeometry args={[GAUGE.rampL + 6, 0.1, 4.2]} />
       </mesh>
       <GaugeTrack half={GAUGE.narrow} x0={-R - 14} x1={-GAUGE.slide - 0.2} ballast={false} />
       <GaugeTrack half={GAUGE.wide} x0={GAUGE.slide + 0.2} x1={R + 14} ballast={false} />
@@ -315,20 +316,20 @@ export const ChangeRamp: React.FC<ChangeRampProps> = ({ support = 0, unlockRail 
         <group key={s}>
           {/* support rail under each side frame's skid, with sloped ends */}
           <mesh position={[0, GAUGE.skidY / 2 - 0.15, s * GAUGE.frameZ]} material={sMat} castShadow>
-            <boxGeometry args={[GAUGE.rampL - 2, GAUGE.skidY + 0.3, 0.24]} />
+            <BevelGeometry args={[GAUGE.rampL - 2, GAUGE.skidY + 0.3, 0.24]} />
           </mesh>
           {[-1, 1].map((e) => (
             <mesh key={e} position={[e * (R - 0.6), GAUGE.skidY / 2 - 0.3, s * GAUGE.frameZ]} rotation-z={-e * 0.32} material={sMat}>
-              <boxGeometry args={[1.6, 0.12, 0.24]} />
+              <BevelGeometry args={[1.6, 0.12, 0.24]} />
             </mesh>
           ))}
           {/* the unlock rail under the latch rollers: low at the ends, raised through the middle */}
           <mesh position={[0, 0.62, s * (GAUGE.frameZ + 0.18)]} material={uMat}>
-            <boxGeometry args={[2 * GAUGE.slide + 1.0, 0.05, 0.08]} />
+            <BevelGeometry args={[2 * GAUGE.slide + 1.0, 0.05, 0.08]} />
           </mesh>
           {/* the guide rail between the wheels, angled from narrow to wide */}
           <mesh position={[0, 0.12, s * ((GAUGE.narrow + GAUGE.wide) / 2 - 0.1)]} rotation-y={-s * ang} material={gMat}>
-            <boxGeometry args={[gLen, 0.12, 0.06]} />
+            <BevelGeometry args={[gLen, 0.12, 0.06]} />
           </mesh>
         </group>
       ))}
@@ -346,17 +347,17 @@ export const Shed: React.FC<Group> = (g) => (
         <group key={i} position={[x, 0, 0]}>
           {[-1, 1].map((s) => (
             <mesh key={s} position={[0, 2.8, s * 3.4]} material={mat("brushed", "#3a404c")} castShadow>
-              <boxGeometry args={[0.2, 6.2, 0.2]} />
+              <BevelGeometry args={[0.2, 6.2, 0.2]} />
             </mesh>
           ))}
           <mesh position={[0, 5.9, 0]} material={mat("brushed", "#3a404c")}>
-            <boxGeometry args={[0.2, 0.25, 7.0]} />
+            <BevelGeometry args={[0.2, 0.25, 7.0]} />
           </mesh>
         </group>
       );
     })}
     <mesh position={[0, 6.1, 0]} material={glow("#ffe2b0", 0.35)}>
-      <boxGeometry args={[GAUGE.rampL + 2, 0.05, 1.2]} />
+      <BevelGeometry args={[GAUGE.rampL + 2, 0.05, 1.2]} />
     </mesh>
   </group>
 );
@@ -367,10 +368,10 @@ export const Platform: React.FC<Group & { len: number; height: number; z: number
   return (
     <group {...g}>
       <mesh position={[0, height / 2 - 0.3, z + s * depth / 2]} material={mat("clay", "#6c6a66")} receiveShadow castShadow>
-        <boxGeometry args={[len, height + 0.6, depth]} />
+        <BevelGeometry args={[len, height + 0.6, depth]} />
       </mesh>
       <mesh position={[0, height + 0.005, z + s * 0.2]} material={lit > 0.03 ? glow("#ffd400", Math.round(Math.min(1, 0.4 + lit * 0.6) * 10) / 10) : mat("clay", "#e3c21b")}>
-        <boxGeometry args={[len, 0.01, 0.12]} />
+        <BevelGeometry args={[len, 0.01, 0.12]} />
       </mesh>
     </group>
   );

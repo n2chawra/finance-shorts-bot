@@ -13,6 +13,7 @@ import type { ThreeElements } from "@react-three/fiber";
 import { glow, mat, xray } from "./Proc";
 import { clamp01 } from "./core";
 import { punch } from "./Turbofan";
+import { BevelGeometry } from "./Bevel";
 
 type Group = ThreeElements["group"];
 
@@ -97,7 +98,7 @@ export const MainLeg: React.FC<MainLegProps> = ({ side, extend = 0, shrink = 0, 
       {/* the shrink link: two short bars from the mount to the piston's head, folding as it pulls */}
       {[0, 1].map((i) => (
         <mesh key={i} position={[0.05, -0.04 - i * 0.05 - (0.02 * clamp01(shrink)), -side * 0.06]} rotation-z={(i ? -1 : 1) * (0.5 + 0.6 * clamp01(shrink))} material={link}>
-          <boxGeometry args={[0.1, 0.022, 0.03]} />
+          <BevelGeometry args={[0.1, 0.022, 0.03]} />
         </mesh>
       ))}
       {/* outer cylinder */}
@@ -110,11 +111,11 @@ export const MainLeg: React.FC<MainLegProps> = ({ side, extend = 0, shrink = 0, 
       </mesh>
       {/* side brace up to the wing */}
       <mesh position={[0.06, -0.14, -side * 0.12]} rotation-x={side * 0.7} material={shell}>
-        <boxGeometry args={[0.025, 0.3, 0.025]} />
+        <BevelGeometry args={[0.025, 0.3, 0.025]} />
       </mesh>
       {/* the lever at the foot, back to the axle */}
       <mesh position={[ax / 2, footY + JET.lever[1] / 2, 0]} rotation-z={lAng} material={lever} castShadow>
-        <boxGeometry args={[lLen + 0.04, 0.04, 0.05]} />
+        <BevelGeometry args={[lLen + 0.04, 0.04, 0.05]} />
       </mesh>
       {/* axle and two wheels */}
       <mesh position={[ax, ay, 0]} rotation-x={Math.PI / 2} material={mat("brushed", "#6c7484")}>
@@ -129,7 +130,7 @@ export const MainLeg: React.FC<MainLegProps> = ({ side, extend = 0, shrink = 0, 
             <cylinderGeometry args={[JET.wheelR * 0.55, JET.wheelR * 0.55, 0.005, 20]} />
           </mesh>
           <mesh position={[0, 0, w * 0.05]} material={mat("rubber", "#555b66")}>
-            <boxGeometry args={[JET.wheelR * 0.9, 0.012, 0.004]} />
+            <BevelGeometry args={[JET.wheelR * 0.9, 0.012, 0.004]} />
           </mesh>
         </group>
       ))}
@@ -196,7 +197,7 @@ export const MaxJet: React.FC<MaxJetProps> = ({ len = JET.long, pitch = 0, exten
             </mesh>
             {!see && [-1, 1].map((s) => (
               <mesh key={s} position={[bx + 0.2, cy + R * 0.28, s * (R * 0.96)]} material={mat("glossy", "#11151d")}>
-                <boxGeometry args={[barrel - 0.8, 0.07, 0.01]} />
+                <BevelGeometry args={[barrel - 0.8, 0.07, 0.01]} />
               </mesh>
             ))}
             {/* the stretch section, lit on its word */}
@@ -210,7 +211,7 @@ export const MaxJet: React.FC<MaxJetProps> = ({ len = JET.long, pitch = 0, exten
               <sphereGeometry args={[1, 32, 20, 0, Math.PI * 2, 0, Math.PI / 2]} />
             </mesh>
             <mesh position={[x1 - noseL * 0.45, cy + R * 0.42, 0]} material={mat("glossy", "#0c1018")}>
-              <boxGeometry args={[0.28, 0.08, R * 1.1]} />
+              <BevelGeometry args={[0.28, 0.08, R * 1.1]} />
             </mesh>
             {/* tail cone: its underside sweeps up toward the fin */}
             <mesh position={[x0 + tailL / 2, cy + R * 0.32, 0]} rotation-z={-Math.PI / 2 - 0.2} scale={[1, 1, 0.9]} material={tailLit > 0.05 ? glow(JET.red, q(0.35 + tailLit * 0.6)) : skin} castShadow>
@@ -220,14 +221,14 @@ export const MaxJet: React.FC<MaxJetProps> = ({ len = JET.long, pitch = 0, exten
             <mesh position={[x0 + 0.2, cy + R * 0.7, -0.03]} geometry={finGeometry()} material={see ? skin : mat("glossy", JET.blue)} castShadow />
             {[-1, 1].map((s) => (
               <mesh key={s} position={[x0 + 0.55, cy + 0.25, s * 0.9]} rotation-y={-s * 0.5} material={skin}>
-                <boxGeometry args={[0.55, 0.04, 1.2]} />
+                <BevelGeometry args={[0.55, 0.04, 1.2]} />
               </mesh>
             ))}
             {/* wings, swept, with an engine under each */}
             {[-1, 1].map((s) => (
               <group key={s}>
                 <mesh position={[0.35 - 0.6, my + 0.08, s * 2.4]} rotation-y={-s * 0.45} material={skin} castShadow>
-                  <boxGeometry args={[0.95, 0.07, 4.2]} />
+                  <BevelGeometry args={[0.95, 0.07, 4.2]} />
                 </mesh>
                 <mesh position={[0.95, my - 0.05, s * 1.25]} rotation-z={Math.PI / 2} material={mat("white", "#dfe4ec")} castShadow>
                   <cylinderGeometry args={[0.24, 0.21, 0.9, 28]} />
@@ -281,16 +282,16 @@ export const Runway: React.FC<Group & { shift?: number; len?: number; lit?: numb
   return (
     <group {...g}>
       <mesh position={[0, -0.02, 0]} material={mat("clay", "#c9a46e")} receiveShadow>
-        <boxGeometry args={[len + 40, 0.02, 60]} />
+        <BevelGeometry args={[len + 40, 0.02, 60]} />
       </mesh>
       <mesh position={[0, -0.005, 0]} material={mat("clay", "#2a2c31")} receiveShadow>
-        <boxGeometry args={[len, 0.02, 3.6]} />
+        <BevelGeometry args={[len, 0.02, 3.6]} />
       </mesh>
       {Array.from({ length: n }, (_, i) => {
         const x = ((((i * dash - shift) % len) + len) % len) - len / 2;
         return (
           <mesh key={i} position={[x, 0.008, 0]} material={mat("white", "#e8e8e8")}>
-            <boxGeometry args={[dash * 0.45, 0.004, 0.08]} />
+            <BevelGeometry args={[dash * 0.45, 0.004, 0.08]} />
           </mesh>
         );
       })}

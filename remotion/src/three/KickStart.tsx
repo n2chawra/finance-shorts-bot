@@ -8,6 +8,7 @@ import React from "react";
 import { TECH, type V3 } from "./core";
 import { glow, mat, xray } from "./Proc";
 import { punch } from "./Turbofan";
+import { BevelGeometry } from "./Bevel";
 
 type Group = React.JSX.IntrinsicElements["group"];
 const qz = (x: number, n = 10) => Math.round(Math.min(1, Math.max(0, x)) * n) / n;
@@ -67,7 +68,7 @@ const FlatGear: React.FC<Group & { r: number; teeth: number; angle?: number; spa
           const a = a0 + ((i + 0.5) / n) * span;
           return (
             <mesh key={i} position={[Math.cos(a) * r, Math.sin(a) * r, 0]} rotation-z={a} material={tm ?? m}>
-              <boxGeometry args={[0.1, ((2 * Math.PI * r) / teeth) * 0.5, depth]} />
+              <BevelGeometry args={[0.1, ((2 * Math.PI * r) / teeth) * 0.5, depth]} />
             </mesh>
           );
         })}
@@ -146,7 +147,7 @@ export const KickEngine: React.FC<KickEngineProps> = ({
             <cylinderGeometry args={[0.6, 0.6, 0.08, 48]} />
           </mesh>
           <mesh position={[0, -0.32, 0.05]} material={mat("brushed", "#6d7580")}>
-            <boxGeometry args={[0.7, 0.3, 0.04]} />
+            <BevelGeometry args={[0.7, 0.3, 0.04]} />
           </mesh>
         </group>
       ))}
@@ -156,7 +157,7 @@ export const KickEngine: React.FC<KickEngineProps> = ({
       {/* con rod */}
       <group position={[pin[0], pin[1], 0.15]} rotation-z={rodAng}>
         <mesh position={[0, rodLen / 2, 0]} material={lit(crankLit, TECH.amber) ?? steel} castShadow>
-          <boxGeometry args={[0.12, rodLen, 0.1]} />
+          <BevelGeometry args={[0.12, rodLen, 0.1]} />
         </mesh>
       </group>
       {/* piston and its crown */}
@@ -182,11 +183,11 @@ export const KickEngine: React.FC<KickEngineProps> = ({
       </mesh>
       {Array.from({ length: 7 }, (_, i) => (
         <mesh key={i} position={[0, K.barrelY0 + 0.2 + i * 0.22, -0.02]} material={mat("brushed", "#4a515c")}>
-          <boxGeometry args={[1.5 - i * 0.03, 0.05, 0.5]} />
+          <BevelGeometry args={[1.5 - i * 0.03, 0.05, 0.5]} />
         </mesh>
       ))}
       <mesh position={[0, K.barrelY1 + 0.15, 0.1]} material={mat("brushed", "#59606b")} castShadow>
-        <boxGeometry args={[1.25, 0.3, 0.7]} />
+        <BevelGeometry args={[1.25, 0.3, 0.7]} />
       </mesh>
       <group position={[0.18, K.barrelY1 + 0.4, 0.15]} rotation-z={-0.35}>
         <mesh material={mat("ceramic")}>
@@ -205,7 +206,7 @@ export const KickEngine: React.FC<KickEngineProps> = ({
       <FlatGear position={[0, 0, 0.62]} r={K.engineR} teeth={18} angle={-crank} m={steel} />
       {chainPts.map(([x, y], i) => (
         <mesh key={i} position={[x, y, 0.62]} material={chainM}>
-          <boxGeometry args={[0.09, 0.05, 0.1]} />
+          <BevelGeometry args={[0.09, 0.05, 0.1]} />
         </mesh>
       ))}
       <FlatGear position={[cx, cy, 0.62]} r={K.clutchR} teeth={40} angle={-clutch} m={mat("brushed", "#8b939f")} tm={steel} />
@@ -222,7 +223,7 @@ export const KickEngine: React.FC<KickEngineProps> = ({
           {Array.from({ length: 10 }, (_, i) => (
             <mesh key={i} position={[Math.cos((i / 10) * Math.PI * 2) * 0.27, Math.sin((i / 10) * Math.PI * 2) * 0.27, 0.07]} rotation-z={(i / 10) * Math.PI * 2 + 0.5}
               material={mat("brushed", "#7c6a45")}>
-              <boxGeometry args={[0.08, 0.06, 0.06]} />
+              <BevelGeometry args={[0.08, 0.06, 0.06]} />
             </mesh>
           ))}
         </group>
@@ -233,13 +234,13 @@ export const KickEngine: React.FC<KickEngineProps> = ({
         <group rotation-z={la - K.leverUp}>
           <group position={[0.1, 0, 0.1]} rotation-z={0.15 + 0.6 * c01(pawl)}>
             <mesh position={[0.08, 0, 0]} material={lit(pawlLit, TECH.lime) ?? mat("brushed", "#d7dce4")}>
-              <boxGeometry args={[0.17, 0.06, 0.05]} />
+              <BevelGeometry args={[0.17, 0.06, 0.05]} />
             </mesh>
           </group>
         </group>
         {/* the trip plate at the lever's rest position */}
         <mesh position={[Math.cos(0.6) * 0.2, Math.sin(0.6) * 0.2, 0.14]} rotation-z={0.6} material={lit(tripLit, TECH.pink) ?? mat("brushed", "#59606b")}>
-          <boxGeometry args={[0.07, 0.2, 0.03]} />
+          <BevelGeometry args={[0.07, 0.2, 0.03]} />
         </mesh>
       </group>
       {/* return spring: a coil round the kick shaft */}
@@ -249,7 +250,7 @@ export const KickEngine: React.FC<KickEngineProps> = ({
       {/* the kick lever: an arm from the shaft and a folding pedal */}
       <group position={[K.kickShaft[0], K.kickShaft[1], 1.25]} rotation-z={la}>
         <mesh position={[K.leverLen / 2, 0, 0]} material={mat("glossy", "#c7ccd6")} castShadow>
-          <boxGeometry args={[K.leverLen, 0.1, 0.08]} />
+          <BevelGeometry args={[K.leverLen, 0.1, 0.08]} />
         </mesh>
         <mesh position={[K.leverLen, 0, -0.5]} rotation-x={Math.PI / 2} material={mat("rubber")}>
           <cylinderGeometry args={[0.06, 0.06, 0.42, 14]} />
@@ -258,7 +259,7 @@ export const KickEngine: React.FC<KickEngineProps> = ({
       {/* crankcase */}
       {shell && (
         <mesh position={[-1.15, -0.25, 0.3]} material={xray("#6fb6ff", 0.4)}>
-          <boxGeometry args={[3.6, 1.9, 1.3]} />
+          <BevelGeometry args={[3.6, 1.9, 1.3]} />
         </mesh>
       )}
     </group>
@@ -271,10 +272,10 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 export const Boot: React.FC<Group & { press?: number }> = ({ press = 0, ...g }) => (
   <group {...g} rotation-z={-0.15 * c01(press)}>
     <mesh position={[-0.12, 0.06, 0]} material={mat("rubber")} castShadow>
-      <boxGeometry args={[0.62, 0.1, 0.26]} />
+      <BevelGeometry args={[0.62, 0.1, 0.26]} />
     </mesh>
     <mesh position={[-0.08, 0.2, 0]} material={mat("clay", "#5a3b26")} castShadow>
-      <boxGeometry args={[0.55, 0.2, 0.24]} />
+      <BevelGeometry args={[0.55, 0.2, 0.24]} />
     </mesh>
     <mesh position={[0.08, 0.62, 0]} material={mat("clay", "#5a3b26")} castShadow>
       <cylinderGeometry args={[0.14, 0.15, 0.7, 18]} />
@@ -297,10 +298,10 @@ export const BikeTop: React.FC<Group & { lit?: number; tank?: string }> = ({ lit
       </mesh>
     </group>
     <mesh position={[-0.5, 3.5, 0.66]} material={lit > 0.05 ? glow("#e8c46a", qz(0.4 + 0.5 * lit)) : mat("gold", "#d4a441")}>
-      <boxGeometry args={[1.8, 0.04, 0.02]} />
+      <BevelGeometry args={[1.8, 0.04, 0.02]} />
     </mesh>
     <mesh position={[-2.6, 3.35, 0.15]} material={mat("rubber")} castShadow>
-      <boxGeometry args={[1.5, 0.22, 0.5]} />
+      <BevelGeometry args={[1.5, 0.22, 0.5]} />
     </mesh>
     {([[[0.9, 3.4], [0.6, 1.0]], [[-2.0, 3.2], [-1.4, 0.75]], [[-0.5, 3.0], [-3.3, 3.2]]] as [[number, number], [number, number]][]).map(([a, b], i) => {
       const len = Math.hypot(b[0] - a[0], b[1] - a[1]);

@@ -9,6 +9,7 @@ import React from "react";
 import { TECH, type V3 } from "./core";
 import { glow, mat, xray } from "./Proc";
 import { punch } from "./Turbofan";
+import { BevelGeometry } from "./Bevel";
 
 type Group = React.JSX.IntrinsicElements["group"];
 const qz = (x: number, n = 10) => Math.round(Math.min(1, Math.max(0, x)) * n) / n;
@@ -65,7 +66,7 @@ export const SpurGear: React.FC<Group & { r: number; w?: number; n?: number; ang
         {Array.from({ length: teeth }, (_, i) => (
           <group key={i} rotation-x={(i / teeth) * Math.PI * 2}>
             <mesh position={[0, r - 0.02, 0]} material={tooth}>
-              <boxGeometry args={[w, 0.12, ((2 * Math.PI * r) / teeth) * 0.48]} />
+              <BevelGeometry args={[w, 0.12, ((2 * Math.PI * r) / teeth) * 0.48]} />
             </mesh>
           </group>
         ))}
@@ -93,7 +94,7 @@ export const SlideCollar: React.FC<Group & { r?: number; angle?: number; lit?: n
           <group key={i} rotation-x={(i / 10) * Math.PI * 2}>
             {[-1, 1].map((s) => (
               <mesh key={s} position={[s * 0.14, r * 0.7, 0]} material={m}>
-                <boxGeometry args={[0.06, 0.07, 0.07]} />
+                <BevelGeometry args={[0.06, 0.07, 0.07]} />
               </mesh>
             ))}
           </group>
@@ -216,15 +217,15 @@ export const GATE_SLOTS: [number, number][] = [
 export const ShiftGate: React.FC<Group & { lit?: number[]; color?: string; dim?: number[]; litColors?: string[] }> = ({ lit = [], color = TECH.amber, dim = [], litColors = [], ...g }) => (
   <group {...g}>
     <mesh material={mat("blackPlastic")} castShadow>
-      <boxGeometry args={[1.1, 0.08, 0.8]} />
+      <BevelGeometry args={[1.1, 0.08, 0.8]} />
     </mesh>
     {/* the cross groove and three columns */}
     <mesh position={[0, 0.045, 0]} material={mat("rubber")}>
-      <boxGeometry args={[0.72, 0.01, 0.07]} />
+      <BevelGeometry args={[0.72, 0.01, 0.07]} />
     </mesh>
     {[-0.32, 0, 0.32].map((x) => (
       <mesh key={x} position={[x, 0.045, 0]} material={mat("rubber")}>
-        <boxGeometry args={[0.07, 0.01, 0.55]} />
+        <BevelGeometry args={[0.07, 0.01, 0.55]} />
       </mesh>
     ))}
     {GATE_SLOTS.map(([x, z], i) => {
@@ -269,7 +270,7 @@ export const TruckStick: React.FC<Group & { tilt?: [number, number]; len?: numbe
         {/* the range lever: a tab on the front (+z) that flips up */}
         <group position={[0, -0.02, 0.16]} rotation-x={-0.55 + 1.1 * Math.min(1, Math.max(0, range))}>
           <mesh position={[0, 0.07, 0.03]} material={rangeLit > 0.05 ? glow(TECH.amber, qz(0.5 + 0.5 * rangeLit)) : mat("glossy", "#b7bcc6")}>
-            <boxGeometry args={[0.09, 0.15, 0.04]} />
+            <BevelGeometry args={[0.09, 0.15, 0.04]} />
           </mesh>
         </group>
         {/* the splitter button on the left side (-x), under the thumb */}
@@ -296,7 +297,7 @@ export const Thumb: React.FC<Group & { press?: number }> = ({ press = 0, ...g })
         <capsuleGeometry args={[0.07, 0.22, 8, 16]} />
       </mesh>
       <mesh position={[0, 0.17, 0.05]} material={mat("glossy", "#f0c7b0")}>
-        <boxGeometry args={[0.09, 0.07, 0.02]} />
+        <BevelGeometry args={[0.09, 0.07, 0.02]} />
       </mesh>
     </group>
   </group>
@@ -309,16 +310,16 @@ export const CabShell: React.FC<Group & { show?: number }> = ({ show = 1, ...g }
   return (
     <group {...g}>
       <mesh position={[0, 1.3, 0]} material={m}>
-        <boxGeometry args={[2.4, 2.6, 2.4]} />
+        <BevelGeometry args={[2.4, 2.6, 2.4]} />
       </mesh>
       <mesh position={[1.25, 1.8, 0]} rotation-z={-0.18} material={glow("#9fd8ff", 0.18 * show)}>
-        <boxGeometry args={[0.04, 1.2, 2.1]} />
+        <BevelGeometry args={[0.04, 1.2, 2.1]} />
       </mesh>
       <mesh position={[2.0, 0.4, 0]} material={m}>
-        <boxGeometry args={[1.6, 0.8, 2.2]} />
+        <BevelGeometry args={[1.6, 0.8, 2.2]} />
       </mesh>
       <mesh position={[1.0, 2.0, 1.4]} material={mat("glossy", "#1b1f27")}>
-        <boxGeometry args={[0.06, 0.4, 0.2]} />
+        <BevelGeometry args={[0.06, 0.4, 0.2]} />
       </mesh>
     </group>
   );
@@ -331,11 +332,11 @@ export const StepBlock: React.FC<Group & { h: number; w?: number; color?: string
   return (
     <group {...g}>
       <mesh position={[0, h / 2, 0]} material={m} castShadow>
-        <boxGeometry args={[w, h, w]} />
+        <BevelGeometry args={[w, h, w]} />
       </mesh>
       {!ghost && (
         <mesh position={[0, h + 0.015, 0]} material={mat("glossy", "#f4f7ff")}>
-          <boxGeometry args={[w * 0.92, 0.03, w * 0.92]} />
+          <BevelGeometry args={[w * 0.92, 0.03, w * 0.92]} />
         </mesh>
       )}
     </group>
