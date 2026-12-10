@@ -1,0 +1,365 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-10T16:13:04.473354+00:00",
+    "finishedAt": "2026-12-10T16:13:04.473354+00:00",
+    "notes": [
+      "description opens with 'why does a', already used by v-20261209-21",
+      "plan.arms must be this channel's own {\"length\": \"45-60\", \"title\": \"figure_or_name\", \"style\": \"shot\", \"category\": \"28\"} (from `improvement.arms assign --video <id> --story gadget_inside`)"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-10T16:13:08.555150+00:00",
+    "finishedAt": "2026-12-10T16:13:08.555150+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-10T16:14:53.859736+00:00",
+    "finishedAt": "2026-12-10T16:14:53.859736+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-10T16:19:08.748665+00:00",
+    "finishedAt": "2026-12-10T16:19:08.748665+00:00",
+    "notes": [
+      "beat 'payoff'.params.things[0] contains a typed number; use a placeholder: 'stack of PS5 boxes'",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: 1 questions in about 56 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-10T16:19:15.758572+00:00",
+    "finishedAt": "2026-12-10T16:19:15.758572+00:00",
+    "notes": [
+      "beat 'payoff'.say contains a typed number; use a placeholder: 'Sony has shipped more than {fact1} PS5s, each with a pad hiding a motor behind both triggers.'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-10T16:19:20.481121+00:00",
+    "finishedAt": "2026-12-10T16:19:20.481121+00:00",
+    "notes": [
+      "thumbnail.tag contains a typed number; use a placeholder: 'PS5 DualSense'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-10T16:19:23.146301+00:00",
+    "finishedAt": "2026-12-10T16:19:23.146301+00:00",
+    "notes": [
+      "description mentions '5', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}…) or drop it",
+      "hashtags mentions '5', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}…) or drop it"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-10T16:19:27.839938+00:00",
+    "finishedAt": "2026-12-10T16:19:27.839938+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-10T16:19:28.714397+00:00",
+    "finishedAt": "2026-12-10T16:19:28.714397+00:00",
+    "notes": [
+      "1 figures computed from inputs; 1 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-10T16:19:33.978718+00:00",
+    "finishedAt": "2026-12-10T16:19:33.978718+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-10T16:19:59.860061+00:00",
+    "finishedAt": "2026-12-10T16:19:59.860061+00:00",
+    "notes": [
+      "fact1 'more than 100M PS5 shipped (sell-in), as of 10 Nov 2026' confirmed on sonyinteractive.com business-data-sales page; script says 'shipped'. Mechanism (DC motor -> worm gear -> geared wheel -> lever arm against trigger, one module per trigger) confirmed by TechRadar/Engadget/Maximum PC/Hackaday teardown coverage; bowstring/brake examples are Sony's. Disclaimer ends description; no advice, no hype. Notes: payoff 'a motor behind both triggers' could read as one motor, 'a motor behind each trigger' is clearer; description 'TechRadar (Nov 2026)' - the teardown is from 2020."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-10T16:21:02.546336+00:00",
+    "finishedAt": "2026-12-10T16:21:02.546336+00:00",
+    "notes": [
+      "beat 'payoff'.events.triggers: no word 'triggers' in this beat's spoken line"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-10T16:21:05.551010+00:00",
+    "finishedAt": "2026-12-10T16:21:05.551010+00:00",
+    "notes": [
+      "1 figures computed from inputs; 1 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-10T16:21:13.809357+00:00",
+    "finishedAt": "2026-12-10T16:21:13.809357+00:00",
+    "notes": [
+      "Re-check after edit: payoff now 'more than {fact1} (one hundred million) of its newest PlayStations, each with a pad hiding a motor behind each trigger' - matches Sony's 'more than 100 million' shipped as of 10 Nov 2026 (sonyinteractive.com business data) and the teardowns (one motor per trigger). Description sources line 'Sony Interactive Entertainment (Nov 2026)' is correct; disclaimer still ends it."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-10T16:23:40.891382+00:00",
+    "finishedAt": "2026-12-10T16:23:40.891382+00:00",
+    "notes": [
+      "1 figures computed from inputs; 1 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-10T16:24:54.118577+00:00",
+    "finishedAt": "2026-12-10T16:24:54.118577+00:00",
+    "notes": [
+      "1 figures computed from inputs; 1 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-10T16:26:04.384061+00:00",
+    "finishedAt": "2026-12-10T16:26:04.384061+00:00",
+    "notes": [
+      "1 figures computed from inputs; 1 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-10T16:27:12.128558+00:00",
+    "finishedAt": "2026-12-10T16:27:12.128558+00:00",
+    "notes": [
+      "1 figures computed from inputs; 1 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-10T16:28:23.073094+00:00",
+    "finishedAt": "2026-12-10T16:28:23.073094+00:00",
+    "notes": [
+      "1 figures computed from inputs; 1 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-10T16:29:36.005877+00:00",
+    "finishedAt": "2026-12-10T16:29:36.005877+00:00",
+    "notes": [
+      "1 figures computed from inputs; 1 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-10T16:30:49.184339+00:00",
+    "finishedAt": "2026-12-10T16:30:49.184339+00:00",
+    "notes": [
+      "1 figures computed from inputs; 1 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-10T16:32:05.753744+00:00",
+    "finishedAt": "2026-12-10T16:32:05.753744+00:00",
+    "notes": [
+      "1 figures computed from inputs; 1 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-10T16:33:13.011039+00:00",
+    "finishedAt": "2026-12-10T16:33:13.011039+00:00",
+    "notes": [
+      "Re-check after lint edit: hook 'can stop your finger halfway' and loop 'when a trigger stops your finger halfway, that's a motor, a gear and an arm' make the same claims as before (motor-driven worm gear and lever arm set resistance and stop points, per teardowns and Sony). New on-screen moments checked: the plus sign on the 100M tag matches Sony's 'more than 100 million'; the arm pushing the trigger back out matches the teardowns (the motor can actively push back). Payoff fact still confirmed on sonyinteractive.com."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-10T16:33:05.259812+00:00",
+    "finishedAt": "2026-12-10T16:42:26.630013+00:00",
+    "notes": [
+      "fingerprint: 7b662c041956f2e0.8f6bc2d57109bbfe",
+      "text 'ILLUSTRATION' at 2.8 s is 26 px, below the 44 px minimum",
+      "9 of 13 stills are mostly empty background (at 0 s, 10 s, 15 s, 20 s, 25 s, 30 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 20 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: beat 'worm' holds one shot size for 8.6 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: beat 'payoff' holds one shot size for 6.1 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: the first figure appears at 42.1 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-10T16:45:21.094873+00:00",
+    "finishedAt": "2026-12-10T16:54:21.063138+00:00",
+    "notes": [
+      "fingerprint: 7b662c041956f2e0.e0cebfaf73992144",
+      "5 of 13 stills are mostly empty background (at 0 s, 10 s, 30 s, 55 s, 56 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 20 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: beat 'worm' holds one shot size for 8.6 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: beat 'payoff' holds one shot size for 6.1 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: the first figure appears at 42.1 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-10T16:54:48.560182+00:00",
+    "finishedAt": "2026-12-10T16:54:48.560182+00:00",
+    "notes": [
+      "1 figures computed from inputs; 1 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-10T16:55:56.587944+00:00",
+    "finishedAt": "2026-12-10T17:04:54.769265+00:00",
+    "notes": [
+      "fingerprint: 07cbfd0dda67b80f.d21162d77b289dd7",
+      "57 s, mint/circuit (preview only)",
+      "note: 20 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: beat 'worm' holds one shot size for 8.6 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: beat 'game' holds one shot size for 9.8 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: beat 'payoff' holds one shot size for 6.1 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: the first figure appears at 42.1 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-10T17:06:06.609059+00:00",
+    "finishedAt": "2026-12-10T17:06:06.609059+00:00",
+    "notes": [
+      "[script] 0.0-4.2s hook (beat 'hook', component Hook): the line's event never happens on screen. The DualSense is seen from the front, so the right trigger is hidden behind the top edge, no finger is ever visible, and the trigger never moves or stops. 'stop your finger halfway' is shown only by an 'R2 trigger' label pointing at the top slab and a 'stopped' label writing on (still reads 'stoppe' at 90%). Fix: frame the hook three-quarters from the front-top or the side so the right trigger and the finger on it fill at least a quarter of the frame, then show the finger squeeze, the trigger travel and jolt to a stop mid-travel on 'stop'/'halfway'",
+      "[script] 4.3-5.5s beat 'arm' (and again at 10% of 'loop', ~51 s): on 'Its arm,' the frame is a blank white slab in extreme close-up (the controller's flank), with no arm, trigger or recognisable part. That breaks lessons.md #1 (line 2 keeps the hook's shot or pushes straight in, and the named part is on screen, at least a quarter of the frame and moving as it is named) and QA rule 14 (a blank slab in the first 20 s). Fix: open the arm beat already on the see-through grip with the amber arm visible, or push straight in from the hook's camera onto the trigger as the shell fades",
+      "[script] rule S, beats 'motor' (10-16 s) and 'game' (26-36 s): the same shot returns for a different line. Gear wheel upper left, dark trigger right, finger from the right, arm lit on the trigger (compare motor 10%/50% with game 10%/50%); only the backdrop colour changes. The pistol case ('out of the way') is not visible in the stills, and the bowstring case is shown as a green backdrop plus a 'bowstring: tighter' label. Fix: give 'game' its own place and framing, e.g. the game screen with the pad in front: on 'pistol' the arm swings fully down and the trigger runs all the way in; on 'bowstring' the arm creeps in and the trigger slows to a stop",
+      "[minor] 36-42s 'both': the left-vs-right contrast is only in the 10% still (small, from behind). At 50% and 90% one grip fills the frame, so 'left like a car's brake while the right stays light' is carried by a 'brake: stiff' label",
+      "[minor] 50 s payoff: the DualSense in front of the boxes is very blocky and hard to recognise; the box stack itself reads well, with the figure on its tag",
+      "[minor] thumbnail (arm beat, 2.4 s): a see-through teal box with a finger, no recognisable controller. Next to 'Trigger fights back', a stranger can't tell what it is. Pick a frame where the DualSense shape reads, with the grip cut open"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-10T17:08:26.097533+00:00",
+    "finishedAt": "2026-12-10T17:08:26.097533+00:00",
+    "notes": [
+      "1 figures computed from inputs; 1 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-10T17:10:54.008579+00:00",
+    "finishedAt": "2026-12-10T17:20:27.612990+00:00",
+    "notes": [
+      "fingerprint: 76bf143aa69be824.d182bfa209f1dc06",
+      "2 of 13 stills are mostly empty background (at 10 s, 30 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: beat 'worm' holds one shot size for 8.6 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: beat 'payoff' holds one shot size for 6.1 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: the first figure appears at 42.1 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-10T17:23:01.707298+00:00",
+    "finishedAt": "2026-12-10T17:32:36.616542+00:00",
+    "notes": [
+      "fingerprint: 76bf143aa69be824.f2b9ee04406e229b",
+      "2 of 13 stills are mostly empty background (at 0 s, 10 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: beat 'worm' holds one shot size for 8.6 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: beat 'payoff' holds one shot size for 6.1 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: the first figure appears at 42.1 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-10T17:32:54.983098+00:00",
+    "finishedAt": "2026-12-10T17:42:54.505504+00:00",
+    "notes": [
+      "fingerprint: 76bf143aa69be824.a803da52b56b886e",
+      "57 s, mint/circuit (preview only)",
+      "note: beat 'worm' holds one shot size for 8.6 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: beat 'payoff' holds one shot size for 6.1 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: the first figure appears at 42.1 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-10T17:43:24.574036+00:00",
+    "finishedAt": "2026-12-10T17:43:24.574036+00:00",
+    "notes": [
+      "Round 2: all three round-1 problems are fixed. The hook looks down on the DualSense with the R2 trigger and finger in frame, and the grip goes see-through on 'halfway'. The arm beat opens on the see-through grip with the arm lit and moving, with no white slab. The game beat has its own place: the pad held up in front of the TV.",
+      "[minor] 0-4 s hook: the finger on R2 is only a small nub at the top-right edge, so the squeeze reads weakly on a phone. Next time, push closer so the finger and trigger fill more of the frame",
+      "[minor] 35 s, game beat at 90%: the close-up on the grip (gear upper left, trigger, finger) is close to the arm beat's 5-8 s framing; it is acceptable because it is a push-in within the TV place",
+      "[minor] 5 s: the arm label is still writing on ('ar') low in the frame, near the caption",
+      "[minor] 36-42 s 'both': the left-vs-right contrast is mostly carried by the 'brake: stiff' label after the first still",
+      "[minor] 50 s payoff: the DualSense in front of the box stack is blocky and hard to recognise",
+      "[minor] thumbnail: it now reads as a DualSense, but the steep top-down angle and tiny finger make 'fights back' hard to see; a lower angle on the trigger would sell it better",
+      "fingerprint: 76bf143aa69be824.a803da52b56b886e"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-10T17:52:10.111443+00:00",
+    "finishedAt": "2026-12-10T19:43:22.013300+00:00",
+    "notes": [
+      "57 s, mint/circuit, peak -1.0 dB, mean -16.8 dB",
+      "note: beat 'worm' holds one shot size for 8.6 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: beat 'payoff' holds one shot size for 6.1 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: the first figure appears at 42.1 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-10T19:43:40.333288+00:00",
+    "finishedAt": "2026-12-10T19:43:40.333288+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

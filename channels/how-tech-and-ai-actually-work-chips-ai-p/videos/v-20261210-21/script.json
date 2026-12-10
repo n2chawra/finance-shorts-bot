@@ -1,0 +1,854 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 61427,
+ "story": "gadget_inside",
+ "shape": "parts-then-proof",
+ "currency": "USD",
+ "style": {
+  "palette": "mint",
+  "genre": "circuit",
+  "key": "D",
+  "bpm": 70,
+  "look": {
+   "stage": "night",
+   "header": "sticky",
+   "holder": "phone",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "45-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "question",
+ "cta": "Bowstring or jammed gun: which trigger feels best?",
+ "feed_id": "2026-12-10-dualsense-trigger-motor",
+ "facts": [
+  {
+   "label": "PS5 consoles shipped worldwide, more than, millions",
+   "value": 100,
+   "unit": "count_million",
+   "as_of": "2026-11-10",
+   "source": "Sony Interactive Entertainment",
+   "url": "https://sonyinteractive.com/en/our-company/business-data-sales/"
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.6,
+  "words": "Trigger *fights* back",
+  "tag": "Sony DualSense",
+  "angle": "secret",
+  "references": [
+   {
+    "id": "Bzr7a1gnzgw",
+    "views": 5251646,
+    "what": "a DualSense held in two hands with the triggers squeezed, game on a screen behind"
+   }
+  ],
+  "pattern": "the controller big in hands with the trigger the focus; ours shows our cut-open grip with the arm lit behind the trigger on the dark stage"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "Sony's DualSense can stop your finger halfway.",
+   "events": {
+    "dualsense": {
+     "word": "DualSense"
+    },
+    "can": {
+     "word": "can"
+    },
+    "stop": {
+     "word": "stop"
+    },
+    "finger": {
+     "word": "finger"
+    },
+    "halfway": {
+     "word": "halfway"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": [
+     "the white DualSense on a dark studio stage before a glowing game screen, seen from its right side, a finger on its right trigger"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "hookside"
+     },
+     {
+      "at": "halfway",
+      "size": "close",
+      "on": "inside"
+     }
+    ],
+    "moments": [
+     {
+      "at": "dualsense",
+      "what": "the controller's light bar flares blue as the camera settles on it"
+     },
+     {
+      "at": "can",
+      "what": "a label writes on at the right trigger"
+     },
+     {
+      "at": "stop",
+      "what": "the finger squeezes the right trigger and it slides in"
+     },
+     {
+      "at": "finger",
+      "what": "the trigger jolts to a stop mid-travel, the controller kicks"
+     },
+     {
+      "at": "halfway",
+      "what": "the camera pushes in on the right grip as its shell goes see-through, the trigger held halfway"
+     }
+    ],
+    "things": [
+     "white DualSense controller",
+     "right trigger",
+     "finger on the trigger",
+     "light bar"
+    ],
+    "fig": {},
+    "ref": "DualSense teardowns (TechRadar, iFixit): in each grip a small DC motor turns a worm gear, the worm turns a gear segment, and an arm on that gear presses against the trigger, so the game sets where and how hard it resists; Sony: adaptive triggers give varying force and tension (an increasingly tight bowstring, a car's brakes)",
+    "shows": "A finger squeezes the DualSense's right trigger and it stops dead halfway with nothing in front of it."
+   }
+  },
+  {
+   "id": "arm",
+   "role": "promise",
+   "say": "Its arm, hidden in the grip, swings up behind the trigger, and your finger hits it.",
+   "events": {
+    "arm": {
+     "word": "arm"
+    },
+    "hidden": {
+     "word": "hidden"
+    },
+    "grip": {
+     "word": "grip"
+    },
+    "swings": {
+     "word": "swings"
+    },
+    "behind": {
+     "word": "behind"
+    },
+    "finger": {
+     "word": "finger"
+    },
+    "hits": {
+     "word": "hits"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut",
+   "params": {
+    "component": "Arm",
+    "place": [
+     "inside the DualSense's right grip, the shell gone see-through"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "inside"
+     },
+     {
+      "at": "swings",
+      "size": "close",
+      "on": "armclose"
+     }
+    ],
+    "moments": [
+     {
+      "at": "arm",
+      "what": "the arm inside the see-through grip lights amber"
+     },
+     {
+      "at": "hidden",
+      "what": "the trigger unit shows whole inside the grip"
+     },
+     {
+      "at": "grip",
+      "what": "the motor and gears inside the grip catch the light"
+     },
+     {
+      "at": "swings",
+      "what": "the arm swings up into the trigger's path"
+     },
+     {
+      "at": "behind",
+      "what": "the arm's tip parks against the trigger's tail"
+     },
+     {
+      "at": "finger",
+      "what": "the finger starts to squeeze the trigger"
+     },
+     {
+      "at": "hits",
+      "what": "the tail meets the arm and stops with a flash"
+     }
+    ],
+    "things": [
+     "see-through grip",
+     "trigger",
+     "the arm on its wheel",
+     "trigger tail"
+    ],
+    "fig": {},
+    "ref": "DualSense teardowns (TechRadar, iFixit): in each grip a small DC motor turns a worm gear, the worm turns a gear segment, and an arm on that gear presses against the trigger, so the game sets where and how hard it resists; Sony: adaptive triggers give varying force and tension (an increasingly tight bowstring, a car's brakes)",
+    "shows": "The grip turns see-through, an arm swings up behind the trigger's tail, and the squeezed trigger stops against it.",
+    "studied": "x-ray-opacity-reveal"
+   }
+  },
+  {
+   "id": "motor",
+   "role": "build",
+   "say": "A tiny motor moves that arm. But a motor that small is weak. So how does it stop a finger?",
+   "events": {
+    "tiny": {
+     "word": "tiny"
+    },
+    "motor": {
+     "word": "motor"
+    },
+    "moves": {
+     "word": "moves"
+    },
+    "arm": {
+     "word": "arm"
+    },
+    "small": {
+     "word": "small"
+    },
+    "weak": {
+     "word": "weak"
+    },
+    "stop": {
+     "word": "stop"
+    },
+    "finger": {
+     "word": "finger"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut",
+   "params": {
+    "component": "Motor",
+    "place": [
+     "the trigger unit side-on on a dark bench, lit from the left"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "unit"
+     },
+     {
+      "at": "weak",
+      "size": "close",
+      "on": "motor"
+     },
+     {
+      "at": "finger",
+      "size": "medium",
+      "on": "unit"
+     }
+    ],
+    "moments": [
+     {
+      "at": "tiny",
+      "what": "the motor can slides into the light at the bottom of the unit"
+     },
+     {
+      "at": "motor",
+      "what": "the motor lights violet and spins"
+     },
+     {
+      "at": "moves",
+      "what": "the arm swings up toward the trigger"
+     },
+     {
+      "at": "arm",
+      "what": "the arm's label writes on"
+     },
+     {
+      "at": "small",
+      "what": "the motor's light dims as it strains"
+     },
+     {
+      "at": "weak",
+      "what": "the camera goes close on the small motor can"
+     },
+     {
+      "at": "stop",
+      "what": "the finger presses the trigger hard"
+     },
+     {
+      "at": "finger",
+      "what": "the trigger meets the arm, a question ring pulses at the contact"
+     }
+    ],
+    "things": [
+     "DC motor",
+     "the arm",
+     "trigger",
+     "finger",
+     "bracket plate"
+    ],
+    "fig": {},
+    "ref": "DualSense teardowns (TechRadar, iFixit): in each grip a small DC motor turns a worm gear, the worm turns a gear segment, and an arm on that gear presses against the trigger, so the game sets where and how hard it resists; Sony: adaptive triggers give varying force and tension (an increasingly tight bowstring, a car's brakes)",
+    "shows": "The small motor spins and swings the arm up toward the trigger while a finger presses the trigger against it."
+   }
+  },
+  {
+   "id": "worm",
+   "role": "build",
+   "say": "Its shaft spins a worm gear, a screw that turns a toothed wheel. Many motor turns make one small swing, so the arm holds firm.",
+   "events": {
+    "shaft": {
+     "word": "shaft"
+    },
+    "worm": {
+     "word": "worm"
+    },
+    "screw": {
+     "word": "screw"
+    },
+    "toothed": {
+     "word": "toothed"
+    },
+    "wheel": {
+     "word": "wheel"
+    },
+    "many": {
+     "word": "many"
+    },
+    "small": {
+     "word": "small"
+    },
+    "swing": {
+     "word": "swing"
+    },
+    "holds": {
+     "word": "holds"
+    },
+    "firm": {
+     "word": "firm"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut",
+   "params": {
+    "component": "Worm",
+    "place": [
+     "close on the worm gear and the toothed wheel above the motor"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "worm"
+     },
+     {
+      "at": "many",
+      "size": "close",
+      "on": "wheel"
+     },
+     {
+      "at": "holds",
+      "size": "medium",
+      "on": "unit"
+     }
+    ],
+    "moments": [
+     {
+      "at": "shaft",
+      "what": "the motor shaft spins"
+     },
+     {
+      "at": "worm",
+      "what": "the worm's thread lights cyan as it turns"
+     },
+     {
+      "at": "screw",
+      "what": "the worm's label writes on"
+     },
+     {
+      "at": "toothed",
+      "what": "the toothed wheel's label writes on"
+     },
+     {
+      "at": "wheel",
+      "what": "the toothed wheel turns a notch"
+     },
+     {
+      "at": "many",
+      "what": "the worm spins round and round, the wheel creeping"
+     },
+     {
+      "at": "small",
+      "what": "a label for one small swing writes on by the arm"
+     },
+     {
+      "at": "swing",
+      "what": "the arm swings a little further"
+     },
+     {
+      "at": "holds",
+      "what": "the finger presses, the trigger meets the arm and stops"
+     },
+     {
+      "at": "firm",
+      "what": "the arm stays put, its tip glowing"
+     }
+    ],
+    "things": [
+     "worm gear on the motor shaft",
+     "toothed wheel",
+     "the arm",
+     "trigger"
+    ],
+    "fig": {},
+    "ref": "DualSense teardowns (TechRadar, iFixit): in each grip a small DC motor turns a worm gear, the worm turns a gear segment, and an arm on that gear presses against the trigger, so the game sets where and how hard it resists; Sony: adaptive triggers give varying force and tension (an increasingly tight bowstring, a car's brakes)",
+    "shows": "The worm spins many turns while the toothed wheel creeps round one notch at a time, swinging the arm, which then holds the trigger."
+   }
+  },
+  {
+   "id": "game",
+   "role": "build",
+   "say": "So who sets where the arm waits, and how hard it pushes? The game. A pistol: out of the way. A bowstring: tighter the further you draw.",
+   "events": {
+    "sets": {
+     "word": "sets"
+    },
+    "game": {
+     "word": "game"
+    },
+    "waits": {
+     "word": "waits"
+    },
+    "hard": {
+     "word": "hard"
+    },
+    "pushes": {
+     "word": "pushes"
+    },
+    "pistol": {
+     "word": "pistol"
+    },
+    "way": {
+     "word": "way"
+    },
+    "bowstring": {
+     "word": "bowstring"
+    },
+    "tighter": {
+     "word": "tighter"
+    },
+    "draw": {
+     "word": "draw"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut",
+   "params": {
+    "component": "Game",
+    "place": [
+     "a living room: the DualSense held up in front of a big TV, seen over the right grip"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "tv"
+     },
+     {
+      "at": "pistol",
+      "size": "close",
+      "on": "tvgrip"
+     },
+     {
+      "at": "bowstring",
+      "size": "close",
+      "on": "tvgrip2"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sets",
+      "what": "the worm spins a few turns and the arm starts to move"
+     },
+     {
+      "at": "waits",
+      "what": "the arm swings to a new place"
+     },
+     {
+      "at": "hard",
+      "what": "the arm pushes the trigger back out a little"
+     },
+     {
+      "at": "pushes",
+      "what": "the motor lights as it pushes"
+     },
+     {
+      "at": "game",
+      "what": "the game screen glows bright behind the unit"
+     },
+     {
+      "at": "pistol",
+      "what": "the screen turns orange, a pistol label pops"
+     },
+     {
+      "at": "way",
+      "what": "the arm swings out of the way and the trigger squeezes all the way in"
+     },
+     {
+      "at": "bowstring",
+      "what": "the screen turns green, a bowstring label pops"
+     },
+     {
+      "at": "tighter",
+      "what": "the arm creeps in, the trigger slows"
+     },
+     {
+      "at": "draw",
+      "what": "the trigger stops deep in its travel"
+     }
+    ],
+    "things": [
+     "big TV",
+     "DualSense with a see-through grip",
+     "the arm",
+     "finger"
+    ],
+    "fig": {},
+    "ref": "DualSense teardowns (TechRadar, iFixit): in each grip a small DC motor turns a worm gear, the worm turns a gear segment, and an arm on that gear presses against the trigger, so the game sets where and how hard it resists; Sony: adaptive triggers give varying force and tension (an increasingly tight bowstring, a car's brakes)",
+    "shows": "For the pistol the arm swings away and the trigger runs all the way in; for the bow it creeps in and the trigger slows to a stop."
+   }
+  },
+  {
+   "id": "both",
+   "role": "turn",
+   "say": "Each trigger has its own, so the left can feel like a car's brake while the right stays light.",
+   "events": {
+    "each": {
+     "word": "each"
+    },
+    "own": {
+     "word": "own"
+    },
+    "left": {
+     "word": "left"
+    },
+    "feel": {
+     "word": "feel"
+    },
+    "brake": {
+     "word": "brake"
+    },
+    "while": {
+     "word": "while"
+    },
+    "right": {
+     "word": "right"
+    },
+    "light": {
+     "word": "light"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut",
+   "params": {
+    "component": "Both",
+    "place": [
+     "the DualSense from above and behind, both triggers facing the camera"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "back"
+     },
+     {
+      "at": "left",
+      "size": "close",
+      "on": "left"
+     },
+     {
+      "at": "right",
+      "size": "close",
+      "on": "right"
+     }
+    ],
+    "moments": [
+     {
+      "at": "each",
+      "what": "both grips turn see-through, a unit in each"
+     },
+     {
+      "at": "own",
+      "what": "both arms light amber"
+     },
+     {
+      "at": "left",
+      "what": "the left trigger squeezes and stops early, stiff"
+     },
+     {
+      "at": "feel",
+      "what": "the left trigger hits its arm and a ring pulses at the contact"
+     },
+     {
+      "at": "brake",
+      "what": "a brake label pops by the left trigger"
+     },
+     {
+      "at": "while",
+      "what": "the right arm swings out of the way"
+     },
+     {
+      "at": "right",
+      "what": "the right trigger squeezes all the way in"
+     },
+     {
+      "at": "light",
+      "what": "a light label pops by the right trigger"
+     }
+    ],
+    "things": [
+     "DualSense from behind",
+     "left trigger unit",
+     "right trigger unit",
+     "two arms"
+    ],
+    "fig": {},
+    "ref": "DualSense teardowns (TechRadar, iFixit): in each grip a small DC motor turns a worm gear, the worm turns a gear segment, and an arm on that gear presses against the trigger, so the game sets where and how hard it resists; Sony: adaptive triggers give varying force and tension (an increasingly tight bowstring, a car's brakes)",
+    "shows": "Seen from behind, the left trigger stops early against its arm while the right one squeezes all the way in."
+   }
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "Sony has shipped more than {fact1} of its newest PlayStations, each with a pad hiding a motor behind each trigger.",
+   "events": {
+    "sony": {
+     "word": "Sony"
+    },
+    "shipped": {
+     "word": "shipped"
+    },
+    "more": {
+     "word": "more"
+    },
+    "than": {
+     "word": "than"
+    },
+    "its": {
+     "word": "its"
+    },
+    "newest": {
+     "word": "newest"
+    },
+    "playstations": {
+     "word": "PlayStations"
+    },
+    "pad": {
+     "word": "pad"
+    },
+    "hiding": {
+     "word": "hiding"
+    },
+    "motor": {
+     "word": "motor"
+    },
+    "trigger": {
+     "word": "trigger"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut",
+   "params": {
+    "component": "Payoff",
+    "place": [
+     "a warehouse floor stacked high with PS5 boxes, a DualSense in front"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "boxes"
+     },
+     {
+      "at": "than",
+      "size": "medium",
+      "on": "boxes"
+     },
+     {
+      "at": "pad",
+      "size": "medium",
+      "on": "padfront"
+     },
+     {
+      "at": "trigger",
+      "size": "close",
+      "on": "padfront"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sony",
+      "what": "the stack of console boxes rises row by row"
+     },
+     {
+      "at": "shipped",
+      "what": "the figure counts up on the stack's tag"
+     },
+     {
+      "at": "more",
+      "what": "a plus sign lands on the tag"
+     },
+     {
+      "at": "than",
+      "what": "the camera moves in on the tag as it counts"
+     },
+     {
+      "at": "its",
+      "what": "a row of boxes slides in at the base"
+     },
+     {
+      "at": "newest",
+      "what": "another layer of boxes drops onto the stack"
+     },
+     {
+      "at": "playstations",
+      "what": "the stack fills to the top"
+     },
+     {
+      "at": "pad",
+      "what": "a DualSense rises in front of the stack"
+     },
+     {
+      "at": "hiding",
+      "what": "its grips turn see-through"
+     },
+     {
+      "at": "motor",
+      "what": "the motors inside light up"
+     },
+     {
+      "at": "trigger",
+      "what": "both triggers squeeze and stop"
+     }
+    ],
+    "things": [
+     "stack of console boxes",
+     "figure tag on the stack",
+     "DualSense",
+     "two motors"
+    ],
+    "fig": {
+     "shipped": "{fact1}"
+    },
+    "ref": "DualSense teardowns (TechRadar, iFixit): in each grip a small DC motor turns a worm gear, the worm turns a gear segment, and an arm on that gear presses against the trigger, so the game sets where and how hard it resists; Sony: adaptive triggers give varying force and tension (an increasingly tight bowstring, a car's brakes)",
+    "shows": "The stack of console boxes rises while its tag counts up, then a DualSense in front shows its two lit motors."
+   }
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "say": "So when a trigger stops your finger halfway, that's a motor, a gear and an arm.",
+   "events": {
+    "trigger": {
+     "word": "trigger"
+    },
+    "stops": {
+     "word": "stops"
+    },
+    "halfway": {
+     "word": "halfway"
+    },
+    "motor": {
+     "word": "motor"
+    },
+    "gear": {
+     "word": "gear"
+    },
+    "arm": {
+     "word": "arm"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": [
+     "back on the dark studio stage, the DualSense three-quarters from the front"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "hookside"
+     },
+     {
+      "at": "motor",
+      "size": "medium",
+      "on": "pad"
+     }
+    ],
+    "moments": [
+     {
+      "at": "trigger",
+      "what": "the finger squeezes the right trigger"
+     },
+     {
+      "at": "stops",
+      "what": "it stops halfway"
+     },
+     {
+      "at": "halfway",
+      "what": "the grip flashes see-through for a moment"
+     },
+     {
+      "at": "motor",
+      "what": "the motor's label writes on"
+     },
+     {
+      "at": "gear",
+      "what": "the gear's label writes on"
+     },
+     {
+      "at": "arm",
+      "what": "the arm's label writes on and the grip closes to white"
+     }
+    ],
+    "things": [
+     "DualSense",
+     "right trigger",
+     "finger",
+     "motor",
+     "gear",
+     "arm"
+    ],
+    "fig": {},
+    "ref": "DualSense teardowns (TechRadar, iFixit): in each grip a small DC motor turns a worm gear, the worm turns a gear segment, and an arm on that gear presses against the trigger, so the game sets where and how hard it resists; Sony: adaptive triggers give varying force and tension (an increasingly tight bowstring, a car's brakes)",
+    "shows": "The finger squeezes, the trigger stops halfway, the grip flashes open on the motor, gear and arm and closes again."
+   }
+  }
+ ],
+ "narrator": "am_michael"
+}
