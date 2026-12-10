@@ -21,7 +21,10 @@
     ],
     "kit": {
       "have": [
-        "ExplodedStack3D"
+        "ExplodedStack3D",
+        "ExplodedView",
+        "AssemblyFlyIn",
+        "PixelGrid"
       ],
       "lack": null
     },
@@ -44,6 +47,8 @@
     "kit": {
       "have": [
         "AccentCallout",
+        "DuctFlow",
+        "SegmentalSpan",
         "transition fade"
       ],
       "lack": null
@@ -65,8 +70,11 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A camera piece in remotion/src/three/ that does \"Linear Smooth Pan\": Translate camera smoothly along Y axis with linear ease over 1.5 seconds."
+      "have": [
+        "ExplodedView",
+        "SecurityCamera"
+      ],
+      "lack": null
     },
     "judged": "1bulrvf"
   },
@@ -85,8 +93,10 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A 3d piece in remotion/src/three/ that does \"X-Ray Material Dissolve\": Animate outer shell opacity from 100% to 15% over 0.5s while starting interior motion."
+      "have": [
+        "MotionField"
+      ],
+      "lack": null
     },
     "judged": "1bulrvf"
   },
@@ -105,8 +115,14 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A 3d piece in remotion/src/three/ that does \"Thermal Flow Particle Stream\": Emit small colored point particles traveling vertically along internal ducts matching narration tempo."
+      "have": [
+        "ContactStress",
+        "DuctFlow",
+        "FlowArrow",
+        "ProcessSim",
+        "LoadFlow"
+      ],
+      "lack": null
     },
     "judged": "1bulrvf"
   },
@@ -126,7 +142,9 @@
     ],
     "kit": {
       "have": [
-        "CutawayReveal"
+        "CutawayReveal",
+        "InternalFluidCutaway",
+        "HeadSlice"
       ],
       "lack": null
     },
@@ -147,8 +165,11 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A pacing piece in remotion/src/three/ that does \"Iterative Problem-Solution Progression\": Show simple state fail, articulate problem, morph model to fix problem, text label appears."
+      "have": [
+        "ProblemSolutionMorph",
+        "MisconceptionMorph"
+      ],
+      "lack": null
     },
     "judged": "1bulrvf"
   },
@@ -190,8 +211,14 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A 3d piece in remotion/src/three/ that does \"Internal Cutaway Animation\": Slice outer metal mesh, insert fluid particle emitters inside chamber cavity sync with vapor steam particles."
+      "have": [
+        "InternalFluidCutaway",
+        "CutawayReveal",
+        "ProcessSim",
+        "ExplodedView",
+        "Steam"
+      ],
+      "lack": null
     },
     "judged": "1bulrvf"
   },
@@ -211,7 +238,7 @@
     ],
     "kit": {
       "have": [
-        "LevelLine"
+        "SecurityCamera"
       ],
       "lack": null
     },
@@ -233,7 +260,8 @@
     ],
     "kit": {
       "have": [
-        "DataPlaque"
+        "DataPlaque",
+        "RackDrive"
       ],
       "lack": null
     },
@@ -277,7 +305,8 @@
     ],
     "kit": {
       "have": [
-        "ProcessSim"
+        "ProcessSim",
+        "IceSignal"
       ],
       "lack": null
     },
@@ -299,7 +328,11 @@
     ],
     "kit": {
       "have": [
-        "ExplodedView"
+        "ExplodedView",
+        "ExplodedStack3D",
+        "AssemblyFlyIn",
+        "CutawayReveal",
+        "FibreBundle"
       ],
       "lack": null
     },
@@ -321,7 +354,11 @@
     ],
     "kit": {
       "have": [
+        "SecurityCamera",
         "ScaleZoom",
+        "PushArrow3D",
+        "CabShell",
+        "LevelLine",
         "camera push",
         "camera zoom punch",
         "transition zoom-through"
@@ -368,7 +405,8 @@
     ],
     "kit": {
       "have": [
-        "HeapCollapse"
+        "HeapCollapse",
+        "WideBody"
       ],
       "lack": null
     },
@@ -390,7 +428,8 @@
     ],
     "kit": {
       "have": [
-        "RestockBox"
+        "RestockBox",
+        "LockFlight"
       ],
       "lack": null
     },
