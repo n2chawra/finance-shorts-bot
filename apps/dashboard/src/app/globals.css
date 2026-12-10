@@ -400,3 +400,11 @@ h1 { letter-spacing: -0.025em; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* A 44 px touch target on phones (touch screens, or phone width) for small inline buttons, without changing how they look (WCAG 2.5.5, Apple HIG). */
+@utility hit-44 {
+  position: relative;
+  @media (pointer: coarse), (max-width: 639px) {
+    &::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+  }
+}

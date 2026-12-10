@@ -1113,3 +1113,46 @@ test("long videos page opens every tab and range from the link, without console 
   await expect(page.getByRole("radio", { name: "90 d" })).toHaveAttribute("aria-checked", "true");
   expect(errors, "console errors on /long").toEqual([]);
 });
+
+test("analytics reach and audience say the deep stats stopped, instead of empty cards that read as no viewers", async ({ page }) => {
+  await signIn(page);
+  // sample data: deep stats 6 h old, so no note
+  await page.goto("/analytics");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Analytics/, { timeout: 30_000 });
+  await page.getByRole("tab", { name: "Reach" }).click();
+  await expect(page.getByRole("tab", { name: "Reach" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByTestId("deep-stale")).toHaveCount(0);
+  // the deep stats job last ran 3 days ago (e.g. YouTube sign-in broke): the tab names the cause
+  await page.route("**/api/analytics/studio**", async (route) => {
+    const res = await route.fetch();
+    const body = await res.json();
+    body.refreshed.deep = new Date(Date.now() - 72 * 3_600_000).toISOString();
+    await route.fulfill({ response: res, json: body });
+  });
+  await page.reload();
+  await page.getByRole("tab", { name: "Audience" }).click();
+  await expect(page.getByTestId("deep-stale")).toContainText("last synced", { timeout: 30_000 });
+  await expect(page.getByTestId("deep-stale").getByRole("link", { name: "Notifications" })).toHaveAttribute("href", "/notifications");
+});
+
+/** The touch target of a button: its own height and width, or its 44 px hit area (::after, the hit-44 utility) if larger. */
+const hitArea = (el: Element) => {
+  const s = getComputedStyle(el, "::after");
+  const r = el as HTMLElement;
+  return Math.min(Math.max(r.offsetWidth, parseFloat(s.width) || 0), Math.max(r.offsetHeight, parseFloat(s.height) || 0));
+};
+
+test("small buttons the owner taps on a phone reach the 44 px touch target", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "touch targets are a phone matter");
+  await signIn(page);
+  await page.goto("/portfolio");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/All channels/, { timeout: 30_000 });
+  const open = page.locator("main").getByRole("button", { name: /^Open / }).first();
+  await expect(open).toBeVisible();
+  expect(await open.evaluate(hitArea), "All channels 'Open' hit area").toBeGreaterThanOrEqual(44);
+  await page.goto("/study");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Study/, { timeout: 30_000 });
+  const again = page.getByRole("button", { name: "Study again" }).first();
+  await expect(again).toBeVisible();
+  expect(await again.evaluate(hitArea), "Study again hit area").toBeGreaterThanOrEqual(44);
+});
