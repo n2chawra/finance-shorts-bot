@@ -229,6 +229,27 @@ const FLAGS: Record<string, Draw> = {
   Kuwait: both(h(["#007a3d", W, "#ce1126"]), ({ x, y, w, h: hh }) => <polygon points={`${x},${y} ${x + w * 0.25},${y + hh / 3} ${x + w * 0.25},${y + hh * 2 / 3} ${x},${y + hh}`} fill={K} />),
   Sudan: both(h(["#d21034", W, K]), ({ x, y, w, h: hh }) => <polygon points={`${x},${y} ${x + w * 0.33},${y + hh / 2} ${x},${y + hh}`} fill="#007229" />),
   Chad: v(["#002664", "#fecb00", "#c60c30"]),
+  // Cameroon, Croatia, Greece, Jordan, Djibouti, Bosnia and Herzegovina (v-20261211-11): simplified, emblems left out
+  Cameroon: both(v(["#007a5e", "#ce1126", "#fcd116"]), ({ x, y, w, h: hh }) => star(x + w / 2, y + hh / 2, hh * 0.2, "#fcd116")),
+  Croatia: both(h(["#ff0000", W, "#171796"]), ({ x, y, w, h: hh }) => {
+    const s = hh * 0.075, x0 = x + w / 2 - s * 2.5, y0 = y + hh * 0.3;
+    return <g>{Array.from({ length: 25 }, (_, i) => <rect key={i} x={x0 + (i % 5) * s} y={y0 + Math.floor(i / 5) * s} width={s + 0.3} height={s + 0.3} fill={(i % 5 + Math.floor(i / 5)) % 2 ? W : "#ff0000"} />)}
+      <rect x={x0} y={y0} width={s * 5} height={s * 5} fill="none" stroke="#171796" strokeWidth={hh * 0.012} /></g>;
+  }),
+  Greece: both(h(["#0d5eaf", W, "#0d5eaf", W, "#0d5eaf", W, "#0d5eaf", W, "#0d5eaf"]), ({ x, y, h: hh }) => {
+    const c = (hh * 5) / 9, t = hh / 9;
+    return <g><rect x={x} y={y} width={c} height={c} fill="#0d5eaf" /><rect x={x} y={y + c / 2 - t / 2} width={c} height={t} fill={W} /><rect x={x + c / 2 - t / 2} y={y} width={t} height={c} fill={W} /></g>;
+  }),
+  Jordan: both(h([K, W, "#007a3d"]), ({ x, y, w, h: hh }) => (
+    <g><polygon points={`${x},${y} ${x + w * 0.5},${y + hh / 2} ${x},${y + hh}`} fill="#ce1126" />{star(x + w * 0.17, y + hh / 2, hh * 0.08, W)}</g>
+  )),
+  Djibouti: both(h(["#6ab2e7", "#12ad2b"]), ({ x, y, w, h: hh }) => (
+    <g><polygon points={`${x},${y} ${x + w * 0.43},${y + hh / 2} ${x},${y + hh}`} fill={W} />{star(x + w * 0.14, y + hh / 2, hh * 0.1, "#d7141a")}</g>
+  )),
+  "Bosnia and Herz.": both(h(["#002395"]), ({ x, y, w, h: hh }) => (
+    <g><polygon points={`${x + w * 0.27},${y} ${x + w * 0.73},${y} ${x + w * 0.73},${y + hh}`} fill="#fecb00" />
+      {Array.from({ length: 7 }, (_, i) => star(x + w * (0.2 + i * 0.075), y + hh * (-0.04 + i * 0.16), hh * 0.055, W, i))}</g>
+  )),
   Mali: v(["#14b53a", "#fcd116", "#ce1126"]),
   Niger: both(h([O, W, G]), ({ x, y, w, h: hh }) => <circle cx={x + w / 2} cy={y + hh / 2} r={hh * 0.12} fill={O} />),
   Nigeria: v([G, W, G]),
