@@ -1,0 +1,827 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 27614,
+ "story": "india_system",
+ "shape": "the-relay-gate",
+ "currency": "INR",
+ "style": {
+  "palette": "ember",
+  "genre": "acoustic",
+  "key": "E",
+  "bpm": 104,
+  "look": {
+   "stage": "street",
+   "header": "chalk",
+   "holder": "sign",
+   "entrance": "drop"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "conflict",
+ "cta": "Toll plaza or speed camera: which one should we open up next?",
+ "feed_id": "2026-12-10-expressway-echallan-camera",
+ "facts": [
+  {
+   "label": "E-challans issued on the Mumbai-Pune Expressway in the first year (19 Jul 2024 to 17 Jul 2025), lakh",
+   "value": 27.76,
+   "unit": "count_lakh",
+   "as_of": "2025-07-17",
+   "source": "PTI via The Free Press Journal",
+   "url": "https://www.freepressjournal.in/pune/e-challans-worth-470-crore-issued-on-mumbai-pune-expressway-in-one-year-for-traffic-violations",
+   "latest": true
+  },
+  {
+   "label": "Value of those e-challans, crore",
+   "value": 470,
+   "unit": "rupees_crore",
+   "currency": "INR",
+   "as_of": "2025-07-17",
+   "source": "PTI via The Free Press Journal",
+   "url": "https://www.freepressjournal.in/pune/e-challans-worth-470-crore-issued-on-mumbai-pune-expressway-in-one-year-for-traffic-violations",
+   "latest": true
+  },
+  {
+   "label": "Camera gantries on the expressway",
+   "value": 40,
+   "unit": "count",
+   "as_of": "2025-07-17",
+   "source": "PTI via The Free Press Journal",
+   "url": "https://www.freepressjournal.in/pune/e-challans-worth-470-crore-issued-on-mumbai-pune-expressway-in-one-year-for-traffic-violations",
+   "latest": true
+  },
+  {
+   "label": "Speed limit for cars on the Khandala ghat section, km/h",
+   "value": 60,
+   "unit": "count",
+   "as_of": "2025-07-17",
+   "source": "PTI via The Free Press Journal",
+   "url": "https://www.freepressjournal.in/pune/e-challans-worth-470-crore-issued-on-mumbai-pune-expressway-in-one-year-for-traffic-violations",
+   "latest": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.6,
+  "words": "Challan *kaise*?",
+  "tag": "Expressway",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "OgalRoZxo-4",
+    "views": 1000000,
+    "what": "a car under a speed camera on a highway with a short question"
+   }
+  ],
+  "pattern": "the reference shows the camera over the road; ours shows the phone lighting with the challan in the car under the gantry, three words over it"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "पुलिसवाला नहीं रोकता, फिर भी चालान कैसे आता है?",
+   "events": {
+    "पुलिसवाला": {
+     "word": "पुलिसवाला"
+    },
+    "रोकता": {
+     "word": "रोकता"
+    },
+    "चालान": {
+     "word": "चालान"
+    },
+    "कैसे": {
+     "word": "कैसे"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": [
+     "the Mumbai-Pune Expressway's ghat section on a hazy afternoon: six lanes curving between green hills, a crash barrier, a steel camera gantry spanning the road",
+     "the car owner's home later: a table by a window, car keys beside a phone"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "रोकता",
+      "size": "medium"
+     },
+     {
+      "at": "चालान",
+      "size": "close"
+     },
+     {
+      "at": "कैसे",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पुलिसवाला",
+      "what": "a white car races down the expressway toward the camera and under the steel gantry; the roadside under it is empty"
+     },
+     {
+      "at": "रोकता",
+      "what": "the camera drops beside the road as the car speeds on past the gantry; nobody stops it"
+     },
+     {
+      "at": "चालान",
+      "what": "cut to the owner's home later: the phone on the table beside the car keys lights and an e-challan message slides onto it"
+     },
+     {
+      "at": "कैसे",
+      "what": "the phone buzzes on the table as the camera holds on it"
+     }
+    ],
+    "things": [
+     "white car",
+     "steel camera gantry",
+     "six-lane ghat road",
+     "empty roadside",
+     "phone on a table at home",
+     "car keys",
+     "e-challan message"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "rush",
+     "at": "पुलिसवाला"
+    },
+    {
+     "kind": "pop",
+     "at": "चालान"
+    }
+   ]
+  },
+  {
+   "id": "gantry",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "मुंबई-पुणे एक्सप्रेसवे पर, {fact3} ऐसे गेट हैं।",
+   "events": {
+    "मुंबई-पुणे": {
+     "word": "मुंबई-पुणे"
+    },
+    "एक्सप्रेसवे": {
+     "word": "एक्सप्रेसवे"
+    },
+    "ऐसे": {
+     "word": "ऐसे"
+    },
+    "गेट": {
+     "word": "गेट"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Gantry",
+    "place": "the Mumbai-Pune Expressway's ghat section on a hazy afternoon: six lanes curving between green hills, a crash barrier, a steel camera gantry spanning the road",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "एक्सप्रेसवे",
+      "size": "wide"
+     },
+     {
+      "at": "गेट",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "मुंबई-पुणे",
+      "what": "the camera rises toward the gantry over the lanes as cars stream under it"
+     },
+     {
+      "at": "एक्सप्रेसवे",
+      "what": "its green expressway sign lights and the camera lifts high: more gantries stand along the ghat"
+     },
+     {
+      "at": "ऐसे",
+      "what": "the board on the nearest gantry's leg lights with the number of gantries"
+     },
+     {
+      "at": "गेट",
+      "what": "the gantry's cameras tilt down to the lanes"
+     }
+    ],
+    "things": [
+     "steel gantry with cameras",
+     "green expressway sign",
+     "more gantries further down the ghat",
+     "board on the gantry leg",
+     "cars streaming under"
+    ],
+    "fig": {
+     "gantries": "{fact3}"
+    },
+    "ref": "PTI via The Free Press Journal, 10 Aug 2025: the expressway's Intelligent Traffic Management System has speed-detection cameras and automatic number plate recognition (ANPR) cameras on 40 gantries; violations it flags are verified by staff at the Command Control Centre and the e-challans are approved by RTO officials, then sent to the owner's registered mobile"
+   },
+   "sfx": [
+    {
+     "kind": "clink",
+     "at": "गेट"
+    }
+   ]
+  },
+  {
+   "id": "speed",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "गेट का सेंसर स्पीड नापता है, घाट पर कार की हद {fact4} है।",
+   "events": {
+    "सेंसर": {
+     "word": "सेंसर"
+    },
+    "स्पीड": {
+     "word": "स्पीड"
+    },
+    "घाट": {
+     "word": "घाट"
+    },
+    "हद": {
+     "word": "हद"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Speed",
+    "place": "on the gantry's beam over the lanes, then down at the roadside by the round speed-limit sign",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "सेंसर",
+      "size": "close"
+     },
+     {
+      "at": "घाट",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "सेंसर",
+      "what": "the camera pushes in to the grey speed sensor box on the beam; its face lights and a fan of pulses sweeps down over the lanes"
+     },
+     {
+      "at": "स्पीड",
+      "what": "each car the pulses touch gets a ring of light, green for the others, red for the white car"
+     },
+     {
+      "at": "घाट",
+      "what": "the camera drops to the roadside of the ghat curve as the white car comes on"
+     },
+     {
+      "at": "हद",
+      "what": "the round speed-limit sign's figure lights as the white car rushes past it with its red ring and a red line from the sensor locks on"
+     }
+    ],
+    "things": [
+     "speed sensor box on the gantry",
+     "pulses sweeping the lanes",
+     "rings of light on each car",
+     "round speed-limit sign",
+     "red lock line to the white car"
+    ],
+    "shows": "pulses sweep down from the sensor box onto the lanes; each car they touch gets a ring, green for the others and red for the white car, and a red line from the sensor locks on to it as it passes the limit sign",
+    "ref": "PTI via The Free Press Journal, 10 Aug 2025: the expressway's Intelligent Traffic Management System has speed-detection cameras and automatic number plate recognition (ANPR) cameras on 40 gantries; violations it flags are verified by staff at the Command Control Centre and the e-challans are approved by RTO officials, then sent to the owner's registered mobile",
+    "fig": {
+     "limit": "{fact4}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "स्पीड"
+    }
+   ]
+  },
+  {
+   "id": "photo",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "तभी कैमरा चमकता है, और गाड़ी की फ़ोटो खिंच जाती है।",
+   "events": {
+    "तभी": {
+     "word": "तभी"
+    },
+    "कैमरा": {
+     "word": "कैमरा"
+    },
+    "चमकता": {
+     "word": "चमकता"
+    },
+    "फ़ोटो": {
+     "word": "फ़ोटो"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Photo",
+    "place": "under the gantry, looking up at its cameras as the car passes",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "कैमरा",
+      "size": "close"
+     },
+     {
+      "at": "फ़ोटो",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "तभी",
+      "what": "the white car comes under the gantry"
+     },
+     {
+      "at": "कैमरा",
+      "what": "the camera pushes in to the number-plate camera on the beam as it tilts to the car"
+     },
+     {
+      "at": "चमकता",
+      "what": "its infrared flash fires over the car"
+     },
+     {
+      "at": "फ़ोटो",
+      "what": "a still frame of the car freezes and flies up the cable into the gantry's box"
+     }
+    ],
+    "things": [
+     "number-plate camera",
+     "flash over the car",
+     "frozen still of the car",
+     "cable into the gantry box"
+    ],
+    "shows": "the camera on the beam tilts to the car, its flash fires, and a frozen still of the car rides up the cable into the gantry's box",
+    "ref": "PTI via The Free Press Journal, 10 Aug 2025: the expressway's Intelligent Traffic Management System has speed-detection cameras and automatic number plate recognition (ANPR) cameras on 40 gantries; violations it flags are verified by staff at the Command Control Centre and the e-challans are approved by RTO officials, then sent to the owner's registered mobile"
+   },
+   "sfx": [
+    {
+     "kind": "pop",
+     "at": "चमकता"
+    }
+   ]
+  },
+  {
+   "id": "read",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "सॉफ़्टवेयर फ़ोटो में प्लेट ढूँढकर, अक्षर-अक्षर पढ़ता है।",
+   "events": {
+    "सॉफ़्टवेयर": {
+     "word": "सॉफ़्टवेयर"
+    },
+    "प्लेट": {
+     "word": "प्लेट"
+    },
+    "ढूँढकर": {
+     "word": "ढूँढकर"
+    },
+    "पढ़ता": {
+     "word": "पढ़ता"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Read",
+    "place": "the expressway's traffic control room: a wall of screens and a desk",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "प्लेट",
+      "size": "close"
+     },
+     {
+      "at": "पढ़ता",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "सॉफ़्टवेयर",
+      "what": "cut to the control room: the car's still lands on the big screen"
+     },
+     {
+      "at": "प्लेट",
+      "what": "a green box hunts over the picture and snaps onto the number plate"
+     },
+     {
+      "at": "ढूँढकर",
+      "what": "the plate is lifted out and enlarged beside the car"
+     },
+     {
+      "at": "पढ़ता",
+      "what": "a box steps across the plate character by character, each turning green as it is read"
+     }
+    ],
+    "things": [
+     "control-room screen wall",
+     "car still",
+     "green box snapping to the plate",
+     "plate enlarged",
+     "characters read one by one"
+    ],
+    "shows": "on the control-room screen a green box searches the car's picture, snaps to the number plate, lifts it out, then steps across it character by character, each turning green",
+    "ref": "PTI via The Free Press Journal, 10 Aug 2025: the expressway's Intelligent Traffic Management System has speed-detection cameras and automatic number plate recognition (ANPR) cameras on 40 gantries; violations it flags are verified by staff at the Command Control Centre and the e-challans are approved by RTO officials, then sent to the owner's registered mobile",
+    "studied": "technical-term-pin"
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "पढ़ता"
+    }
+   ]
+  },
+  {
+   "id": "lookup",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "उस नंबर से, रिकॉर्ड में गाड़ी का मालिक मिलता है।",
+   "events": {
+    "नंबर": {
+     "word": "नंबर"
+    },
+    "रिकॉर्ड": {
+     "word": "रिकॉर्ड"
+    },
+    "गाड़ी": {
+     "word": "गाड़ी"
+    },
+    "मालिक": {
+     "word": "मालिक"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Lookup",
+    "place": "the same control room, at the records screen",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "गाड़ी",
+      "size": "close"
+     },
+     {
+      "at": "मालिक",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "नंबर",
+      "what": "the read plate slides across to a second screen"
+     },
+     {
+      "at": "रिकॉर्ड",
+      "what": "the screen opens the vehicle records: rows of cards scroll fast"
+     },
+     {
+      "at": "गाड़ी",
+      "what": "the rows stop on one card"
+     },
+     {
+      "at": "मालिक",
+      "what": "the owner's card opens with a person's silhouette and a phone icon"
+     }
+    ],
+    "things": [
+     "records screen",
+     "scrolling record cards",
+     "matched card",
+     "owner card with a silhouette and a phone icon"
+    ],
+    "shows": "the read plate slides into the records screen, the record cards scroll and stop on one, and the owner's card opens",
+    "ref": "PTI via The Free Press Journal, 10 Aug 2025: the expressway's Intelligent Traffic Management System has speed-detection cameras and automatic number plate recognition (ANPR) cameras on 40 gantries; violations it flags are verified by staff at the Command Control Centre and the e-challans are approved by RTO officials, then sent to the owner's registered mobile"
+   }
+  },
+  {
+   "id": "check",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "फिर स्टाफ़ केस जाँचता है, और आरटीओ मंज़ूरी देता है।",
+   "events": {
+    "स्टाफ़": {
+     "word": "स्टाफ़"
+    },
+    "जाँचता": {
+     "word": "जाँचता"
+    },
+    "आरटीओ": {
+     "word": "आरटीओ"
+    },
+    "मंज़ूरी": {
+     "word": "मंज़ूरी"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Check",
+    "place": "the same control room, at an operator's desk and the RTO officer's desk",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "जाँचता",
+      "size": "close"
+     },
+     {
+      "at": "आरटीओ",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "स्टाफ़",
+      "what": "the camera moves along the control room to an operator at a desk, who leans in as the car still and the read plate come up on the monitor"
+     },
+     {
+      "at": "जाँचता",
+      "what": "the operator compares the photo with the plate and a green CHECKED stamp lands on the case"
+     },
+     {
+      "at": "आरटीओ",
+      "what": "the case slides across to the RTO officer's screen"
+     },
+     {
+      "at": "मंज़ूरी",
+      "what": "an APPROVED stamp lands on it"
+     }
+    ],
+    "things": [
+     "control-room operator at a desk",
+     "desk monitor with the car still and the plate",
+     "green check on the case",
+     "RTO officer's desk",
+     "APPROVED stamp"
+    ],
+    "shows": "an operator checks the car photo against the read plate and ticks it; the case slides to the RTO officer's screen and an APPROVED stamp lands on it",
+    "ref": "PTI via The Free Press Journal, 10 Aug 2025: the expressway's Intelligent Traffic Management System has speed-detection cameras and automatic number plate recognition (ANPR) cameras on 40 gantries; violations it flags are verified by staff at the Command Control Centre and the e-challans are approved by RTO officials, then sent to the owner's registered mobile"
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "मंज़ूरी"
+    }
+   ]
+  },
+  {
+   "id": "sms",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "तब चालान बनता है, और मैसेज मालिक के फ़ोन पर।",
+   "events": {
+    "चालान": {
+     "word": "चालान"
+    },
+    "बनता": {
+     "word": "बनता"
+    },
+    "मैसेज": {
+     "word": "मैसेज"
+    },
+    "फ़ोन": {
+     "word": "फ़ोन"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Sms",
+    "place": [
+     "the control room's records screen",
+     "the car owner's home, the phone on the table by the window"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "मैसेज",
+      "size": "close"
+     },
+     {
+      "at": "फ़ोन",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "चालान",
+      "what": "the e-challan slip prints out on the control-room screen"
+     },
+     {
+      "at": "बनता",
+      "what": "cut to the owner's home: the phone lies on the table beside the car keys"
+     },
+     {
+      "at": "मैसेज",
+      "what": "the camera pushes in to the phone"
+     },
+     {
+      "at": "फ़ोन",
+      "what": "the e-challan message drops onto its screen and it buzzes on the table"
+     }
+    ],
+    "things": [
+     "e-challan slip on the screen",
+     "table at home",
+     "car keys",
+     "phone",
+     "e-challan message"
+    ],
+    "shows": "the challan slip prints on the control-room screen, then at home the phone on the table lights with the e-challan message and buzzes",
+    "ref": "PTI via The Free Press Journal, 10 Aug 2025: the expressway's Intelligent Traffic Management System has speed-detection cameras and automatic number plate recognition (ANPR) cameras on 40 gantries; violations it flags are verified by staff at the Command Control Centre and the e-challans are approved by RTO officials, then sent to the owner's registered mobile"
+   },
+   "sfx": [
+    {
+     "kind": "pop",
+     "at": "फ़ोन"
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "पहले ही साल, {fact1} चालान कटे।",
+   "events": {
+    "पहले": {
+     "word": "पहले"
+    },
+    "साल": {
+     "word": "साल"
+    },
+    "चालान": {
+     "word": "चालान"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Payoff",
+    "place": "the control room's big wall display",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "साल",
+      "size": "medium"
+     },
+     {
+      "sec": 1.9,
+      "size": "medium"
+     },
+     {
+      "at": "चालान",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पहले",
+      "what": "cut to the control room's big display over the desks"
+     },
+     {
+      "at": "साल",
+      "what": "its first-year panel lights"
+     },
+     {
+      "at": "चालान",
+      "what": "the counter lands on its figure while challan slips stack beside it"
+     }
+    ],
+    "things": [
+     "big wall display",
+     "first-year panel",
+     "challan counter",
+     "stack of challan slips"
+    ],
+    "fig": {
+     "challans": "{fact1}"
+    },
+    "ref": "PTI via The Free Press Journal, 10 Aug 2025: the expressway's Intelligent Traffic Management System has speed-detection cameras and automatic number plate recognition (ANPR) cameras on 40 gantries; violations it flags are verified by staff at the Command Control Centre and the e-challans are approved by RTO officials, then sent to the owner's registered mobile"
+   },
+   "sfx": [
+    {
+     "kind": "clatter",
+     "at": "चालान"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "{fact2} के, बिना गाड़ी रोके,",
+   "events": {
+    "के": {
+     "word": "के"
+    },
+    "बिना": {
+     "word": "बिना"
+    },
+    "गाड़ी": {
+     "word": "गाड़ी"
+    },
+    "रोके": {
+     "word": "रोके"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": [
+     "the control room's big display",
+     "the Mumbai-Pune Expressway's ghat section under the steel gantry"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "बिना",
+      "size": "medium"
+     },
+     {
+      "at": "रोके",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "के",
+      "what": "the rupee total lands on its figure"
+     },
+     {
+      "at": "बिना",
+      "what": "cut back to the expressway: the gantry over the lanes, the roadside empty"
+     },
+     {
+      "at": "गाड़ी",
+      "what": "cars stream under it, nobody stopping them"
+     },
+     {
+      "at": "रोके",
+      "what": "the camera settles on the first view: the white car racing toward the gantry"
+     }
+    ],
+    "things": [
+     "rupee total on the big display",
+     "steel gantry with cameras",
+     "empty roadside",
+     "white car",
+     "ghat road"
+    ],
+    "fig": {
+     "rupees": "{fact2}"
+    }
+   }
+  }
+ ],
+ "narrator": "parler:Rohit"
+}
