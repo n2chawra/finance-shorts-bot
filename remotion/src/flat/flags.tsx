@@ -373,6 +373,15 @@ const FLAGS: Record<string, Draw> = {
     );
   }),
   // Panama (for v-20261124-12): quartered, white with a blue star, red; blue, white with a red star
+  // Central America (for v-20261210-62), simplified like the rest: the emblems as a small disc in the arms' colour
+  Guatemala: both(v(["#4997d0", W, "#4997d0"]), ({ x, y, w, h: hh }) => <circle cx={x + w / 2} cy={y + hh / 2} r={hh * 0.11} fill="#6c9a3e" />),
+  Honduras: both(h(["#0073cf", W, "#0073cf"]), ({ x, y, w, h: hh }) => (
+    <g>{[[-0.12, -0.05], [0.12, -0.05], [0, 0], [-0.12, 0.05], [0.12, 0.05]].map(([dx, dy], i) => <g key={i}>{star(x + w / 2 + w * dx!, y + hh / 2 + hh * dy!, hh * 0.05, "#0073cf")}</g>)}</g>
+  )),
+  "El Salvador": both(h(["#0f47af", W, "#0f47af"]), ({ x, y, w, h: hh }) => <circle cx={x + w / 2} cy={y + hh / 2} r={hh * 0.1} fill="#d9b638" />),
+  Nicaragua: both(h(["#0067c6", W, "#0067c6"]), ({ x, y, w, h: hh }) => <path d={`M ${x + w / 2} ${y + hh * 0.4} L ${x + w / 2 + hh * 0.1} ${y + hh * 0.58} L ${x + w / 2 - hh * 0.1} ${y + hh * 0.58} Z`} fill="#d9b638" />),
+  "Costa Rica": h(["#002b7f", W, "#ce1126", W, "#002b7f"], [1, 1, 2, 1, 1]),
+  Belize: both(h(["#ce1126", "#003f87", "#003f87", "#003f87", "#ce1126"], [0.12, 1, 1, 1, 0.12]), ({ x, y, w, h: hh }) => <circle cx={x + w / 2} cy={y + hh / 2} r={hh * 0.28} fill={W} stroke="#2d6a2d" strokeWidth={hh * 0.04} />),
   Panama: ({ x, y, w, h: hh }) => (
     <g>
       <rect x={x} y={y} width={w} height={hh} fill={W} />
