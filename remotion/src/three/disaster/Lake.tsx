@@ -268,7 +268,7 @@ export const Waterfall: React.FC<{ frame: number; at: V3; height: number; width:
   return (
     <group position={at} rotation-y={rotY}>
       {h > 0.01 ? (
-        <mesh position={[0, -h / 2, 0]} rotation-x={0.12}>
+        <mesh position={[0, -h / 2, 0.25]} rotation-x={-0.12}>
           <planeGeometry args={[width, h, 1, 1]} />
           <meshStandardMaterial map={tex} transparent opacity={0.92} roughness={0.3} side={THREE.DoubleSide} />
         </mesh>
