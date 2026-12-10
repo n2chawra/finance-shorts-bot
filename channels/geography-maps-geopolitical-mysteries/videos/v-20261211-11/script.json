@@ -1,0 +1,571 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 41627,
+ "story": "shape_play",
+ "shape": "the-assembly",
+ "currency": "USD",
+ "style": {
+  "palette": "ember",
+  "genre": "explorer",
+  "key": "E",
+  "bpm": 76,
+  "look": {
+   "stage": "night",
+   "header": "sticky",
+   "holder": "sign",
+   "entrance": "pop"
+  }
+ },
+ "arms": {
+  "length": "15-30",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "secret",
+ "cta": "Chile or Croatia: which letter is the best fit? Comment",
+ "feed_id": "2026-12-08-spell-america-countries",
+ "facts": [
+  {
+   "label": "United States's surface area, square km",
+   "value": 9833517,
+   "unit": "km2",
+   "as_of": "2025-07-01",
+   "source": "UN Statistics Division",
+   "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "studied_skip": "shape play is told on paper cut-outs off the map: no country is first named as a map fill (textured-country-fill), no item count is totalled (counter), no area is compared to a familiar place (overlay) and the only cut between regions is the payoff's fly-home",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.2,
+  "words": "Spell *AMERICA*",
+  "figure": "{fact1}",
+  "tag": "Real countries",
+  "angle": "claim",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "ujkPy0yfOgU",
+    "views": 2683443,
+    "what": "the plan's demand Short: a figure built from real country outlines, each part a country"
+   }
+  ],
+  "pattern": "a picture assembled from real country cut-outs filling the frame; ours spells AMERICA in seven flag-filled cut-outs over a night map"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "AMERICA in country shapes. Only one's American.",
+   "events": {
+    "america": {
+     "word": "AMERICA"
+    },
+    "country": {
+     "word": "country"
+    },
+    "shapes": {
+     "word": "shapes"
+    },
+    "only": {
+     "word": "Only"
+    },
+    "one": {
+     "word": "one's"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Word",
+    "place": "a night sky over a dim world map: the word AMERICA spelled big by seven paper cut-outs of real countries",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "only",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "america",
+      "what": "the seven cut-outs, already standing as A-M-E-R-I-C-A, bounce one after another"
+     },
+     {
+      "at": "country",
+      "what": "the dim letter outline behind each cut-out lights up gold"
+     },
+     {
+      "at": "shapes",
+      "what": "each cut-out fills with its country's flag"
+     },
+     {
+      "at": "only",
+      "what": "the camera pushes in on the word"
+     },
+     {
+      "at": "one",
+      "what": "a big question mark drops over the word and wobbles"
+     }
+    ],
+    "things": [
+     "seven country cut-outs",
+     "letter outlines",
+     "night world map",
+     "question mark"
+    ],
+    "moment": "none: the outlines are lifted off the map and arranged; the land doesn't change",
+    "fig": {}
+   }
+  },
+  {
+   "id": "am",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "Cameroon is the A. Croatia, tipped over, the M.",
+   "events": {
+    "cameroon": {
+     "word": "Cameroon"
+    },
+    "a": {
+     "word": "A"
+    },
+    "croatia": {
+     "word": "Croatia"
+    },
+    "tipped": {
+     "word": "tipped"
+    },
+    "m": {
+     "word": "M"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "LettersAM",
+    "place": "close on the first two letters of the word: Cameroon's cut-out as the A, Croatia's as the M",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "croatia",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "cameroon",
+      "what": "Cameroon's cut-out hops and its name tag CAMEROON pops under it"
+     },
+     {
+      "at": "a",
+      "what": "the A outline behind it lights up gold round the cut-out"
+     },
+     {
+      "at": "croatia",
+      "what": "the camera slides to Croatia, standing level, and its name tag CROATIA pops"
+     },
+     {
+      "at": "tipped",
+      "what": "Croatia's cut-out tips over sideways until its arms point down like an M"
+     },
+     {
+      "at": "m",
+      "what": "the M outline lights up gold round it"
+     }
+    ],
+    "things": [
+     "Cameroon cut-out",
+     "Croatia cut-out",
+     "name tags",
+     "letter outlines A and M"
+    ],
+    "moment": "none: outlines turned off the map; the land doesn't change",
+    "fig": {}
+   }
+  },
+  {
+   "id": "er",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Greece's ragged coast is the E. Jordan kicks out the R.",
+   "events": {
+    "greeces": {
+     "word": "Greece's"
+    },
+    "ragged": {
+     "word": "ragged"
+    },
+    "jordan": {
+     "word": "Jordan"
+    },
+    "kicks": {
+     "word": "kicks"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "LettersER",
+    "place": "close on the E and the R: Greece turned on its side, Jordan turned round",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "ragged",
+      "size": "close"
+     },
+     {
+      "at": "jordan",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "greeces",
+      "what": "Greece's cut-out turns a quarter onto its side and its tag GREECE pops"
+     },
+     {
+      "at": "ragged",
+      "what": "the peninsulas along its coast glow as the E's three arms"
+     },
+     {
+      "at": "jordan",
+      "what": "the camera slides to Jordan; its cut-out spins round to its place and its tag JORDAN pops"
+     },
+     {
+      "at": "kicks",
+      "what": "the R's outline lights and Jordan's leg kicks out with a hop"
+     }
+    ],
+    "things": [
+     "Greece cut-out",
+     "Jordan cut-out",
+     "name tags",
+     "letter outlines E and R"
+    ],
+    "moment": "none: outlines turned off the map; the land doesn't change",
+    "fig": {}
+   }
+  },
+  {
+   "id": "ic",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Chile, long and thin, is the I. Djibouti's bay curls into the C.",
+   "events": {
+    "chile": {
+     "word": "Chile"
+    },
+    "thin": {
+     "word": "thin"
+    },
+    "djiboutis": {
+     "word": "Djibouti's"
+    },
+    "bay": {
+     "word": "bay"
+    },
+    "curls": {
+     "word": "curls"
+    },
+    "long": {
+     "word": "long"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "LettersIC",
+    "place": "close on the second row: Chile's long strip as the I, Djibouti and its bay as the C",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "djiboutis",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "chile",
+      "what": "Chile's cut-out grows to full size (scaled evenly) and its tag CHILE pops"
+     },
+     {
+      "at": "long",
+      "what": "a ruler slides down beside Chile, running its whole length"
+     },
+     {
+      "at": "thin",
+      "what": "the I outline lights gold along it"
+     },
+     {
+      "at": "djiboutis",
+      "what": "the camera slides to Djibouti and its tag DJIBOUTI pops"
+     },
+     {
+      "at": "bay",
+      "what": "its bay, the Gulf of Tadjoura, fills with blue water"
+     },
+     {
+      "at": "curls",
+      "what": "the C outline lights round it"
+     }
+    ],
+    "things": [
+     "Chile cut-out",
+     "Djibouti cut-out",
+     "the bay",
+     "name tags",
+     "letter outlines I and C",
+     "ruler"
+    ],
+    "moment": "none: outlines turned off the map; the land doesn't change",
+    "fig": {}
+   }
+  },
+  {
+   "id": "lasta",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "The last A? Bosnia and Herzegovina, upside down.",
+   "events": {
+    "last": {
+     "word": "last"
+    },
+    "bosnia": {
+     "word": "Bosnia"
+    },
+    "herzegovina": {
+     "word": "Herzegovina"
+    },
+    "down": {
+     "word": "down"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "LastA",
+    "place": "close on the last letter's empty spot, then Bosnia and Herzegovina's cut-out turning into it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bosnia",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "last",
+      "what": "the empty A outline at the end of the word blinks with a question mark in it"
+     },
+     {
+      "at": "bosnia",
+      "what": "Bosnia and Herzegovina's cut-out drops in point-down, its tag BOSNIA pops"
+     },
+     {
+      "at": "herzegovina",
+      "what": "it turns round half a turn"
+     },
+     {
+      "at": "down",
+      "what": "it lands point-up in the A outline, which lights gold"
+     }
+    ],
+    "things": [
+     "Bosnia and Herzegovina cut-out",
+     "empty A outline",
+     "question mark",
+     "name tag"
+    ],
+    "moment": "none: an outline turned off the map; the land doesn't change",
+    "fig": {}
+   }
+  },
+  {
+   "id": "home",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "Send them home: only Chile lands in the Americas.",
+   "events": {
+    "send": {
+     "word": "Send"
+    },
+    "home": {
+     "word": "home"
+    },
+    "chile": {
+     "word": "Chile"
+    },
+    "lands": {
+     "word": "lands"
+    },
+    "americas": {
+     "word": "Americas"
+    }
+   },
+   "transition": "zoom-through",
+   "params": {
+    "component": "Home",
+    "place": "the world map: the seven cut-outs flying back to where they really are",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "chile",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "send",
+      "what": "the seven cut-outs lift off the word"
+     },
+     {
+      "at": "home",
+      "what": "they fly across the world map, each landing on its own country, six in Europe, Africa and Asia"
+     },
+     {
+      "at": "chile",
+      "what": "the camera swings to South America as Chile glows in its flag"
+     },
+     {
+      "at": "lands",
+      "what": "a pin drops on Chile"
+     },
+     {
+      "at": "americas",
+      "what": "an AMERICAS tag stamps beside it"
+     }
+    ],
+    "things": [
+     "world map",
+     "seven cut-outs",
+     "Chile in its flag",
+     "pin",
+     "AMERICAS tag"
+    ],
+    "moment": "none: outlines return to their real places; the land doesn't change",
+    "fig": {}
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "The United States, all {fact1} of it? Not one letter.",
+   "events": {
+    "united": {
+     "word": "United"
+    },
+    "states": {
+     "word": "States"
+    },
+    "all": {
+     "word": "all"
+    },
+    "it": {
+     "word": "it"
+    },
+    "not": {
+     "word": "Not"
+    },
+    "letter": {
+     "word": "letter"
+    },
+    "grid": {
+     "sec": 2.3
+    },
+    "grid2": {
+     "sec": 3.2
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Loop",
+    "place": "the United States on the map, a sign with its area, then the word AMERICA rebuilt over the night sky",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "letter",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "united",
+      "what": "the United States traces round in its flag"
+     },
+     {
+      "at": "states",
+      "what": "the United States lifts off the map with a shadow under it"
+     },
+     {
+      "at": "all",
+      "what": "a sign drops onto it with its area"
+     },
+     {
+      "at": "grid",
+      "what": "a grid of square-kilometre tiles sweeps across the country from west to east"
+     },
+     {
+      "at": "grid2",
+      "what": "a second band of tiles sweeps back from east to west, filling the rest of the country"
+     },
+     {
+      "at": "it",
+      "what": "a measuring tape runs across the country from coast to coast"
+     },
+     {
+      "at": "not",
+      "what": "a red cross stamps over the United States"
+     },
+     {
+      "at": "letter",
+      "what": "the seven cut-outs fly up off their countries into the word AMERICA as the camera pulls out, the first frame again"
+     }
+    ],
+    "things": [
+     "United States in its flag",
+     "area sign",
+     "red cross",
+     "seven cut-outs",
+     "measuring tape",
+     "square grid"
+    ],
+    "moment": "none: the country is only pointed at; the land doesn't change",
+    "fig": {
+     "area": "{fact1}"
+    }
+   }
+  }
+ ],
+ "narrator": "bm_george"
+}
