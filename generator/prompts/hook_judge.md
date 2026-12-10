@@ -12,7 +12,10 @@ a figure that will be shown in full.
 
 For each option, imagine it in the feed with the sound off, then with the sound on, for one second:
 1. **Do you know who or what this is about?** A famous person or business, named or recognisable,
-   or something you yourself buy, pay for or watch.
+   or something you yourself buy, pay for or watch. Judge the `first_line` on its own too: many
+   viewers hear the hook and never read the title, so an option whose spoken line doesn't name the
+   thing (only "how does the blood come back clean?", with "dialysis" in the title alone) loses
+   (owner, 2026-12-10).
 2. **Is there a question you now want answered?** Something you didn't know, about something you
    can picture: a hot dog, a litre of petrol, a ticket, a subscription.
 3. **Would you have to stay to get the answer?** If the title or the first line already gives the

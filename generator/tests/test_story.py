@@ -432,3 +432,18 @@ def test_dated_payoff_passes_a_how_payoff_and_history_channels():
     assert not story.dated_payoff_problems(_dated("invention_story", "A third of it can be torn off: {fact1} still reads.", "percent"))
     assert not story.dated_payoff_problems(_dated("what_if_world", "Rome became the capital only in {fact1}."))
     assert not story.dated_payoff_problems(_dated("state_formation", "It was born in {fact1}."))
+
+
+# ---------------- a Devanagari hook names its subject out loud (owner, 2026-12-10) ----------------
+
+def test_a_devanagari_hook_must_say_its_subject():
+    s = armed("खून बाहर जाकर, साफ़ होकर कैसे लौटता है?")
+    assert "hook_names" in " ".join(story.hook_problems(s))
+    s["hook_names"] = "डायलिसिस मशीन"
+    assert "is not spoken in the hook" in " ".join(story.hook_problems(s))
+    s["beats"][0]["say"] = "डायलिसिस मशीन में खून बाहर जाता है, फिर साफ़ होकर कैसे लौटता है?"
+    assert story.hook_problems(s) == []
+
+
+def test_hook_names_is_not_asked_of_a_latin_hook():
+    assert story.hook_problems(armed("McDonald's earns more from rent than from burgers.")) == []

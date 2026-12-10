@@ -528,6 +528,22 @@ def second_line_problems(script: dict) -> list[str]:
     return out
 
 
+def hook_names_problems(script: dict, line: str) -> list[str]:
+    """A hook in a script with no Latin letters names its subject out loud: `hook_names` holds the words that do
+    (the thing, place, machine or person the Short is about, as spoken: "डायलिसिस मशीन"), and the hook says them."""
+    names = str(script.get("hook_names") or "").strip()
+    example = "\"डायलिसिस मशीन में खून बाहर जाता है, फिर साफ़ होकर कैसे लौटता है?\""
+    if not names:
+        return [f"the hook doesn't say what the Short is about in words this check can read: set `hook_names` to the words "
+                f"of the hook that name the subject (the machine, place or person; got hook {line!r}), as in {example} with "
+                f"\"hook_names\": \"डायलिसिस मशीन\". A viewer who doesn't hear what is being explained swipes "
+                f"(owner, 2026-12-10)"]
+    if names not in line:
+        return [f"`hook_names` ({names!r}) is not spoken in the hook ({line!r}): name the subject in the hook itself, "
+                f"as in {example}; the title alone doesn't tell a viewer listening to the first second (owner, 2026-12-10)"]
+    return []
+
+
 def hook_problems(script: dict, earlier: list[dict] | None = None) -> list[str]:
     """A Short's hook names the person or business, or the price the viewer pays, and opens the question a
     stranger wants answered; the answer waits for the payoff (owner, 2026-11-16: content research; see
@@ -548,9 +564,13 @@ def hook_problems(script: dict, earlier: list[dict] | None = None) -> list[str]:
     opener = (first.split() or [""])[0]
     named = bool(names) or (opener[:1].isupper() and opener.lower().strip(".,!?'’s") not in formats.COMMON_STARTS)
     # a script with no capital letters (Devanagari, the India Maps channel, 2026-11-24) can't be read for names
-    # by case: the fact review and the hook judge check that its hook names the subject
+    # by case, so the writer says which words of the hook name the subject in `hook_names`, and they must be
+    # spoken in it (owner, 2026-12-10, Kaise Chalta Hai v-20261210-71: "Hook does not say we are showing about
+    # dialysis. User can go without watching because we didn't name what we are giving." The title did; the
+    # spoken hook only asked how blood comes back clean)
     if not re.search(r"[A-Za-z]", first):
         named = True
+        out += hook_names_problems(script, line)
     if not (formats.MONEY_IN_TITLE.search(first) or named):
         out.append(f"the hook's first sentence names no famous person or company and no figure (got {first!r}): the subject, "
                    f"or the price the viewer pays, is said first, as in {example}")
