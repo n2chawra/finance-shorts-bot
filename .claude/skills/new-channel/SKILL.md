@@ -252,7 +252,9 @@ shared routines' times. Every routine needs the repository as its source
 (`session_context.sources: [{"git_repository": {"url": "https://github.com/n2chawra/finance-shorts-bot"}}]`)
 and the environment `finance-shorts-bot (Hugging Face)`; without the source the run starts in an empty
 folder and stops (the geography Studio and Scout, created 2026-12-09, missed their first runs this way).
-After creating them, `get` each one and check `session_request.config.sources` names the repo. Then update `workers/lib/schedule.ts` `SCHEDULE` if a shared routine moved,
+After creating them, `get` each one and check `session_request.config.sources` names the repo and
+`persist_session` is false. A routine with `persist_session: true` sends every run into its first
+session, so adding the source later never reaches it: make a new routine instead. Then update `workers/lib/schedule.ts` `SCHEDULE` if a shared routine moved,
 and `setup.json` → `{"stage": "launched"}`, commit and push. Routines of a paused channel keep firing
 and exit in seconds, so pausing never needs rescheduling.
 
