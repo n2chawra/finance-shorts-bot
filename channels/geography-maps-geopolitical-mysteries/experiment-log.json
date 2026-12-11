@@ -139,6 +139,16 @@
    "proposal": "geo-sources-not-wikipedia",
    "description": "check-plan refuses a feed topic whose sourced facts come from Wikipedia on a channel whose profile.md doesn't allow it (geography; India Maps and Kaise Chalta Hai allow it with the cited source checked).",
    "evidence": "28 of 42 geography Shorts' descriptions named Wikipedia, 6 only Wikipedia (research 2026-12-10); 30 of 82 open feed topics carry a Wikipedia fact."
+  },
+  {
+   "id": "geo-prune-keeps-format-minimum",
+   "area": "pipeline",
+   "status": "adopted",
+   "startedAt": "2026-12-11",
+   "proposal": "geo-prune-keeps-format-minimum",
+   "description": "prune-feed keeps each live mixed format's best 3 open topics (trial formats 1) past the 30-topic cap; only the rest compete for the remaining places (generator/topics.py protected_formats).",
+   "evidence": "On 2026-12-11 prune-feed cut all three open war_contested topics (Hans Island, Gibraltar, South China Sea) while formats_due still asked for the format; 11 live formats x 3 = 33 topics, over the cap.",
+   "guard": "qa_failures"
   }
  ]
 }
