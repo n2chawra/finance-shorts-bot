@@ -1,0 +1,360 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-11T06:35:37.694053+00:00",
+    "finishedAt": "2026-12-11T06:35:37.694053+00:00",
+    "notes": [
+      "story 'long_map_history' was told in the last 1 videos",
+      "style.palette must be one of ember, forest, mint, night, ocean, paper, plum, sky",
+      "end CTA opens the same way as the previous video's"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-11T06:35:58.982102+00:00",
+    "finishedAt": "2026-12-11T06:35:58.982102+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-11T06:44:34.950499+00:00",
+    "finishedAt": "2026-12-11T06:44:34.950499+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-11T06:44:35.813507+00:00",
+    "finishedAt": "2026-12-11T06:44:35.813507+00:00",
+    "notes": [
+      "beat 'hook'.params.layers[0].stops[0].fig contains a typed number; use a placeholder: 'y1945'",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")",
+      "note: beat 'promise' opens like a line in one of the last scripts (\"here's every step\"): new words"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-11T06:44:46.341823+00:00",
+    "finishedAt": "2026-12-11T06:44:46.341823+00:00",
+    "notes": [
+      "beat 'hook'.params.layers[1].add[0] contains a typed number; use a placeholder: 'pl1921'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-11T06:44:53.015215+00:00",
+    "finishedAt": "2026-12-11T06:44:53.015215+00:00",
+    "notes": [
+      "the source line 'Data: Britannica (Partitions of Poland) · Britannica (Union of Lublin) · Britannica (Poland: history) · Britannica (Treaty of Riga) · Britannica (Oder-Neisse Line) · May 1990' is too wide for the frame (2871 of 1784 px at 30 px): shorten each facts[].source to the publisher (e.g. 'Britannica'), one name per publisher"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-11T06:44:58.106680+00:00",
+    "finishedAt": "2026-12-11T06:44:58.106680+00:00",
+    "notes": [
+      "21 figures computed from inputs; 21 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-11T06:45:44.396833+00:00",
+    "finishedAt": "2026-12-11T06:45:44.396833+00:00",
+    "notes": [
+      "8 figures computed from inputs; 8 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-11T06:54:18.768114+00:00",
+    "finishedAt": "2026-12-11T06:54:18.768114+00:00",
+    "notes": [
+      "c4-1918: 'In 1918 ... all three empires collapsed in the same year' is false: the Russian Empire fell in March 1917 (Nicholas II abdicated 2/15 March 1917, February Revolution); Germany and Austria-Hungary fell in Oct-Nov 1918. Fix the line (e.g. 'By the end of the First World War in {fact5}, all three empires had collapsed') and its moments (the beat crumbles all three at once on 'collapsed' and 'year'). All 8 sourced years (1569, 1772, 1793, 1795, 1918, 1921, 1945, 1990), the 123-year verify item, the Vilnius claims and the 1939-45 wording checked by web search (britannica.com unreachable) and confirmed."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-11T06:54:47.307900+00:00",
+    "finishedAt": "2026-12-11T06:54:47.307900+00:00",
+    "notes": [
+      "beat 'c5-cities'.params.layers[4].add[0] contains a typed number; use a placeholder: 'lviv1945'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-11T06:54:51.198480+00:00",
+    "finishedAt": "2026-12-11T06:54:51.198480+00:00",
+    "notes": [
+      "8 figures computed from inputs; 8 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-11T06:56:13.595659+00:00",
+    "finishedAt": "2026-12-11T06:56:13.595659+00:00",
+    "notes": [
+      "Re-review after fixes: c4-1918 now 'By the end of the First World War, in 1918, all three empires had collapsed' (true: Russia 1917, Germany and Austria-Hungary 1918); c5-cities plain Soviet fill; c6-cities adds Belarus. All 8 sourced years, the 123 years, Vilnius claims (both labelled) and neutral 1939-45 wording confirmed by web search (britannica.com unreachable). Disclaimer present."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-11T06:56:25.914644+00:00",
+    "finishedAt": "2026-12-11T07:12:43.825023+00:00",
+    "notes": [
+      "fingerprint: ef3507cdf05d4ff8.3b30d5942f4d5000",
+      "text '1945' at 3.4 s runs outside the frame",
+      "text '1' at 18.5 s runs outside the frame",
+      "text '1569' at 51.9 s runs outside the frame",
+      "text 'BALTIC SEA' at 57.1 s runs outside the frame",
+      "text 'BLACK SEA' at 57.1 s reaches 1050 px, inside the bottom 36 px",
+      "text '1772' at 83.0 s runs outside the frame",
+      "text '1795' at 105.1 s runs outside the frame",
+      "text '1793' at 97.9 s runs outside the frame",
+      "text '1918' at 126.1 s runs outside the frame",
+      "text '1921' at 141.6 s runs outside the frame",
+      "text 'PINSK' at 146.8 s runs outside the frame",
+      "text 'GERMANY' at 159.8 s runs outside the frame",
+      "text 'SOVIET UNION' at 159.8 s runs outside the frame",
+      "text '1990' at 207.8 s runs outside the frame",
+      "text 'TATRAS' at 213.2 s reaches 1086 px, inside the bottom 36 px",
+      "length 233 s is outside 240–360 s: add about 21 spoken words",
+      "thumbnail.png is flat at phone size (contrast 44.4, at least 45.0): bolder colours, darker outlines",
+      "thumbnail-c.png is flat at phone size (contrast 43.9, at least 45.0): bolder colours, darker outlines",
+      "note: four shots in a row open medium (from 'c4-riga'): vary the shot size",
+      "note: 29 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-11T07:13:24.226923+00:00",
+    "finishedAt": "2026-12-11T07:13:24.226923+00:00",
+    "notes": [
+      "8 figures computed from inputs; 8 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-11T07:14:47.699625+00:00",
+    "finishedAt": "2026-12-11T07:14:47.699625+00:00",
+    "notes": [
+      "Re-review after 3 line changes: c6-wait (East Germany accepted the line in 1950, West Germany in 1970, final treaty after unification; matches Britannica's Oder-Neisse entry in search results), c2-size ('one of the largest countries in all of Europe at the time', true of the 1569 Commonwealth), c5-q (war in Europe ended May 1945, before Potsdam). Facts, verify list, Vilnius claims and disclaimer unchanged and confirmed."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-11T07:14:39.355489+00:00",
+    "finishedAt": "2026-12-11T07:31:14.142786+00:00",
+    "notes": [
+      "fingerprint: e3ed9bf6c2eaaacb.ccafd56834a04519",
+      "text 'BALTIC SEA' at 57.6 s runs outside the frame",
+      "length 238 s is outside 240–360 s: add about 6 spoken words",
+      "note: 29 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-11T07:31:33.315083+00:00",
+    "finishedAt": "2026-12-11T07:31:33.315083+00:00",
+    "notes": [
+      "8 figures computed from inputs; 8 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-11T07:32:48.366747+00:00",
+    "finishedAt": "2026-12-11T07:32:48.366747+00:00",
+    "notes": [
+      "Re-review of current script: only question lines ask, c1-q, c3-q, c5-q2 changed (wording, no claims). All 8 sourced years, verify list, Vilnius claims, neutral 1939-45 wording, c4-1918/c6-wait fixes and disclaimer confirmed as before (web search; britannica.com unreachable)."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-11T07:32:39.957283+00:00",
+    "finishedAt": "2026-12-11T07:49:05.840451+00:00",
+    "notes": [
+      "fingerprint: b69672da768dd07a.ccafd56834a04519",
+      "length 239 s is outside 240–360 s: add about 3 spoken words",
+      "note: 29 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-11T07:49:26.958378+00:00",
+    "finishedAt": "2026-12-11T07:49:26.958378+00:00",
+    "notes": [
+      "8 figures computed from inputs; 8 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-11T07:50:43.422761+00:00",
+    "finishedAt": "2026-12-11T07:50:43.422761+00:00",
+    "notes": [
+      "Re-review of current script: only hook-gone, c4-q, c5-q wording changed (no claims; diffed against the last passed version, figures identical). All sourced facts, verify list, Vilnius claims, neutral 1939-45 wording and disclaimer confirmed as before."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-11T07:50:33.596271+00:00",
+    "finishedAt": "2026-12-11T08:06:51.886887+00:00",
+    "notes": [
+      "fingerprint: da2f2c3666fe27b0.ccafd56834a04519",
+      "240 s, ocean/atlas (preview only)",
+      "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-11T08:10:18.364750+00:00",
+    "finishedAt": "2026-12-11T08:10:18.364750+00:00",
+    "notes": [
+      "[script] 191.8-195.8 c5-slide (and the hook 0.3-5.1): the line is the whole video's promise, 'the whole country slid west', but in all three motion frames today's Poland sits still in the same place and only a yellow arrow and a grey ghost outline appear. The move itself is only stood in for. Draw the 1921 outline lifting and travelling west onto today's outline across the beat, with the arrow at most an accent. Owner's note on the last long video ('animation was very less than the words') applies here directly.",
+      "[script] 49.2-55.0 c2-lublin: 'Poland and Lithuania signed a union and became one single state'. The beat opens zoomed into a flat red field (the 50.0s still is almost all one colour) and the union is shown only by two small flags at a table. Show the two states side by side and the border between them dissolving into one outline on 'one single state'.",
+      "[script] 195-237 c5-slide, c5-people, c5-q2, c6-wait, c6-1990, c6-today, c6-payoff, c6-cities, c6-loop (also hook-east 5-10 and ask 20-25): the same big Polish flag rectangle sits on Poland in about 11 beats in a row, so the last 40 s read as one picture. At 201-216 (c5-q2, c6-wait, c6-1990) the flag runs off the right edge, and in hook-east and c6-payoff it covers the regions and old outlines the line is about. Drop the flag card from most of these beats and let the borders, cities and outlines named in each line carry the beat.",
+      "[script] 150.4-155.3 c4-vilnius (still 155.0s): the Polish flag is planted on top of the 'CLAIMED BY LITHUANIA' label, which reads 'C... Y LITHUANIA', and the flagpole cuts through 'VILNIUS'. A disputed area has to show both claims readable (rule 15). Move the flag off the label, or move the label clear of the flag.",
+      "[script] 139.4-145.8 c4-east (still 145.0s): the 'CEASEFIRE' sign runs off the bottom edge under the captions, and the caption sits over the marker figure's head. Raise the sign and the marker above the caption band.",
+      "[scene] 240.0-240.5 end card: a yellow line of text is printed over 'surprised you most?' on the end card, so both are unreadable. The end-card component needs the CTA and the second line laid out apart (or the CTA shortened so it doesn't wrap onto that line).",
+      "[minor] 65.8-70 c2-weak, 91-96 c3-const, 101.5-104 c3-q: zoomed into a flat colour field with small props. Mild rather than absent action, but this is the thin side of the owner's 'animation less than the words' note.",
+      "[minor] hook-gone 10.3-15.2: 'Poland vanished completely' while the flag still sits on the map with a GONE stamp. The flag should go.",
+      "[minor] stray boxes: a grey rectangle bottom-left at 180s (c5-cities), a small white square at the top at 175s, a red bar top-left at the start of c5-cities.",
+      "[minor] 205s: the treaty paper icon overlaps the 'EAST GERMANY' tag (still readable).",
+      "[minor] description CHAPTERS lists only '0:00 Intro', while the video has six chapter badges (The first Poland ... Today). List them, or drop the block.",
+      "[minor] thumbnails: B (pick) reads best small and promises a real part of the video; I would click B, which agrees with Studio's scores. In A, a white flag rectangle pokes out from under the hatching and looks like a glitch. In C, a red square shows under 'POLAND' and the stacked hatches muddy at feed size.",
+      "[minor] craft: 21 s without a close shot; mean audio -16.8 dB (target about -18)."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-11T08:11:39.996981+00:00",
+    "finishedAt": "2026-12-11T08:11:39.996981+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-11T08:11:40.960478+00:00",
+    "finishedAt": "2026-12-11T08:11:40.960478+00:00",
+    "notes": [
+      "8 figures computed from inputs; 8 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-11T08:13:09.277173+00:00",
+    "finishedAt": "2026-12-11T08:13:09.277173+00:00",
+    "notes": [
+      "Re-review after QA picture changes: spoken lines and figures identical to last pass; every on-screen label re-read (Vilnius CLAIMED BY POLAND / CLAIMED BY LITHUANIA kept, no loaded words, no tolls, Riga ceasefire, Soviet labels, 1990 confirmed); new CTA 'Tell us which step surprised you most' makes no claim. Sourced facts, verify list and disclaimer as before."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-11T08:12:56.778424+00:00",
+    "finishedAt": "2026-12-11T08:29:36.422694+00:00",
+    "notes": [
+      "fingerprint: 9bb95005477a844b.39e24c644ee3735b",
+      "thumbnail.png is flat at phone size (contrast 42.3, at least 45.0): bolder colours, darker outlines",
+      "thumbnail-c.png is flat at phone size (contrast 44.3, at least 45.0): bolder colours, darker outlines",
+      "note: four shots in a row open wide (from 'c1-q'): vary the shot size",
+      "note: 35 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-11T08:30:59.377543+00:00",
+    "finishedAt": "2026-12-11T08:47:54.183613+00:00",
+    "notes": [
+      "fingerprint: ded97d1f5b97044c.8788f2ce549b0ef8",
+      "thumbnail.png is flat at phone size (contrast 44.7, at least 45.0): bolder colours, darker outlines",
+      "thumbnail-c.png is flat at phone size (contrast 44.6, at least 45.0): bolder colours, darker outlines",
+      "note: four shots in a row open wide (from 'c1-q'): vary the shot size",
+      "note: 35 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-11T08:49:28.414638+00:00",
+    "finishedAt": "2026-12-11T09:06:16.972803+00:00",
+    "notes": [
+      "fingerprint: ded97d1f5b97044c.0fb9be14c1d46eb8",
+      "240 s, ocean/atlas (preview only)",
+      "note: four shots in a row open wide (from 'c1-q'): vary the shot size",
+      "note: 35 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-11T09:07:06.105112+00:00",
+    "finishedAt": "2026-12-11T09:07:06.105112+00:00",
+    "notes": [
+      "Round 2: all six big problems are fixed. The 1921 outline now travels west in the hook and in c5-slide. In c2-lublin the seam between the two states rubs out. The flag card is gone from today's Poland. Both Vilnius claims can be read. CEASEFIRE sits above the captions. The end card no longer overlaps. Thumbnail B (pick) is still the best.",
+      "[minor] 145s c4-east: the pale CEASEFIRE tag has low contrast against the cream map; it can be read but is faint.",
+      "[minor] 195s c5-slide: the gold and grey outlines cross each other a lot, so a heavier fill on the outline that lands would make the move read faster.",
+      "[minor] craft: 35 s without a close shot, and four wide openings in a row from c1-q; mean audio -16.8 dB.",
+      "[minor] the stray small boxes at 175s and 180s are still there (c5-east, c5-cities).",
+      "fingerprint: ded97d1f5b97044c.0fb9be14c1d46eb8"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-11T09:07:15.625273+00:00",
+    "finishedAt": "2026-12-11T10:50:20.481942+00:00",
+    "notes": [
+      "240 s, ocean/atlas, peak -1.0 dB, mean -16.8 dB",
+      "note: four shots in a row open wide (from 'c1-q'): vary the shot size",
+      "note: 35 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-11T10:50:47.114688+00:00",
+    "finishedAt": "2026-12-11T10:50:47.114688+00:00",
+    "notes": [
+      "story 'long_map_history' was told in the last 2 long videos (one of each in turn): tell long_elimination or long_world_rule (state.long_formats_due)"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-11T10:51:15.248635+00:00",
+    "finishedAt": "2026-12-11T10:51:15.248635+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
