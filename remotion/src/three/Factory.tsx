@@ -217,7 +217,7 @@ export const SheetPart: React.FC<Group & { holes?: number; holeColor?: string; w
 /** The weld fixture: a blue table with a steel top plate, two locating pins at FIX.pins (chamfered tips), four
  * pneumatic clamps (`clamp` 0 open, raised → 1 closed on the part), `pins` lights the pins' bases, and a tolerance
  * ring round pin `ringPin` (`ring` 0..1 how far it has closed in, `ringColor`). */
-export const WeldFixture: React.FC<Group & { clamp?: number; pins?: number; ring?: number; ringPin?: number; ringColor?: string; pinRise?: number; showPins?: boolean; showClamps?: boolean; target?: number; tighten?: number; targetColor?: string }> = ({ clamp = 0, pins = 0, ring = 0, ringPin = 1, ringColor = TECH.amber, pinRise = 1, showPins = true, showClamps = true, target = 0, tighten = 1, targetColor = TECH.amber, ...g }) => {
+export const WeldFixture: React.FC<Group & { clamp?: number; pins?: number; ring?: number; ringPin?: number; ringColor?: string; pinRise?: number; showPins?: boolean; showClamps?: boolean; target?: number; tighten?: number; targetColor?: string; targetWidth?: number }> = ({ clamp = 0, pins = 0, ring = 0, ringPin = 1, ringColor = TECH.amber, pinRise = 1, showPins = true, showClamps = true, target = 0, tighten = 1, targetColor = TECH.amber, targetWidth, ...g }) => {
   const frame = paintedMetal(FIX.blue);
   const top = steel("#a7adb5");
   const pinM = steel("#d3d7dd");
@@ -229,7 +229,7 @@ export const WeldFixture: React.FC<Group & { clamp?: number; pins?: number; ring
       <BB args={[1.2, 0.08, 0.72]} position={[0, FIX.top - 0.09, 0]} material={frame} castShadow />
       <BB args={FIX.plate} position={[0, FIX.top - 0.025, 0]} material={top} castShadow receiveShadow />
       <BB args={[1.25, 0.04, 0.1]} position={[0, 0.12, 0]} material={frame} castShadow />
-      {target > 0.02 && <TargetOutline y={FIX.top + 0.004} k={target} tighten={tighten} color={targetColor} />}
+      {target > 0.02 && <TargetOutline y={FIX.top + 0.004} k={target} tighten={tighten} color={targetColor} width={targetWidth} />}
       {showPins && FIX.pins.map((p, i) => (
         <group key={i} position={[p[0], FIX.top, p[2]]}>
           <mesh position={[0, 0.02, 0]} material={frame}><cylinderGeometry args={[0.045, 0.05, 0.04, 20]} /></mesh>
@@ -260,9 +260,9 @@ export const WeldFixture: React.FC<Group & { clamp?: number; pins?: number; ring
 
 /** A glowing rectangle on the fixture plate marking where the part must land: `k` 0..1 draws it on (its four
  * sides in turn), `tighten` 0 wide → 1 hugging the part's footprint (1.0 × 0.5) with a thin margin. */
-export const TargetOutline: React.FC<{ y: number; k: number; tighten: number; color: string }> = ({ y, k, tighten, color }) => {
+export const TargetOutline: React.FC<{ y: number; k: number; tighten: number; color: string; width?: number }> = ({ y, k, tighten, color, width = 0.014 }) => {
   const m = 0.03 + 0.28 * (1 - c01(tighten));
-  const w = 1.0 + 2 * m, d = 0.5 + 2 * m, t = 0.014;
+  const w = 1.0 + 2 * m, d = 0.5 + 2 * m, t = width;
   const sides: [number, number, number, number][] = [[0, -d / 2, w, t], [w / 2, 0, t, d], [0, d / 2, w, t], [-w / 2, 0, t, d]];
   const kk = c01(k) * 4;
   return (
@@ -389,9 +389,9 @@ export const CycleDial: React.FC<Group & { sweep?: number; load?: number; lit?: 
   <group {...g}>
     <BB args={[1.3, 1.3, 0.06]} material={mat("blackPlastic", "#0d1016")} castShadow />
     <mesh position={[0, 0, 0.034]} material={mat("blackPlastic", "#1a1f29")}><ringGeometry args={[0.44, 0.52, 64]} /></mesh>
-    {sweep > 0.005 && <mesh position={[0, 0, 0.036]} rotation-z={Math.PI / 2} material={glow(TECH.cyan, 0.95)}><ringGeometry args={[0.44, 0.52, 64, 1, 0, -2 * Math.PI * c01(sweep)]} /></mesh>}
+    {sweep > 0.005 && <mesh position={[0, 0, 0.036]} material={glow(TECH.cyan, 0.95)}><ringGeometry args={[0.44, 0.52, 64, 1, Math.PI / 2 - 2 * Math.PI * c01(sweep), 2 * Math.PI * c01(sweep)]} /></mesh>}
     <mesh position={[0, 0, 0.034]} material={mat("blackPlastic", "#1a1f29")}><ringGeometry args={[0.34, 0.4, 64]} /></mesh>
-    {load > 0.005 && <mesh position={[0, 0, 0.036]} rotation-z={Math.PI / 2} material={glow(TECH.amber, 0.95)}><ringGeometry args={[0.34, 0.4, 64, 1, 0, -2 * Math.PI * c01(load)]} /></mesh>}
+    {load > 0.005 && <mesh position={[0, 0, 0.036]} material={glow(TECH.amber, 0.95)}><ringGeometry args={[0.34, 0.4, 64, 1, Math.PI / 2 - 2 * Math.PI * c01(load), 2 * Math.PI * c01(load)]} /></mesh>}
     {lit > 0.02 && <mesh position={[0, 0.66, 0.035]} material={glow(TECH.cyan, qz(lit))}><boxGeometry args={[1.26, 0.02, 0.01]} /></mesh>}
   </group>
 );
