@@ -14,7 +14,8 @@
 //     plate, so the glass stays dark and the frame is what glows.
 //   <PilotOut pos={…} n={…} back={…} size={…} out={…} frame={t} />
 //     a pilot pulled out of an opening: his torso slides out along the normal `n` on `out` 0..0.55, then is folded back
-//     along `back` (the airflow) on 0.55..1, arms trailing and fluttering, shirt rippling; small, no injury shown.
+//     along `back` (the airflow) on 0.55..1, arms trailing and fluttering, shirt rippling, his head a sculpted `Bust3D`
+//     face turned out of the opening; small, no injury shown.
 //   WINDSCREEN gives its size. Illustrations, not to scale. Pure functions of their props: no clocks, no randomness.
 import React, { useMemo } from "react";
 import * as THREE from "three";
@@ -22,6 +23,7 @@ import { glass, paintedMetal, steel } from "../materials";
 import { glow } from "../Proc";
 import { BevelGeometry } from "../Bevel";
 import { rampColor } from "./look";
+import { Bust3D } from "../Face3D";
 import type { V3 } from "../core";
 
 const k01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -215,11 +217,21 @@ export const PilotOut: React.FC<{ pos: V3; n: V3; back: V3; size?: number; out?:
     return { c, q: new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), a) };
   });
   const ripple = 1 + 0.06 * Math.sin(frame * 2.3);
+  // the head's own frame: up along the body, the face turned out of the opening (toward the normal)
+  const fwd = N.clone().addScaledVector(dir, -N.dot(dir));
+  if (fwd.lengthSq() < 1e-6) fwd.copy(side);
+  fwd.normalize();
+  const xAxis = new THREE.Vector3().crossVectors(dir, fwd).normalize();
+  const headQ = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(xAxis, dir, fwd));
   return (
     <group>
       <mesh position={mid.toArray()} quaternion={q} scale={[ripple, 1, 1 / ripple]} material={shirtMat} castShadow><capsuleGeometry args={[size * 0.13, len * Math.max(0.05, slideE) * 0.8, 4, 12]} /></mesh>
       <mesh position={mid.clone().addScaledVector(N, size * 0.1).toArray()} quaternion={q} material={tieMat}><boxGeometry args={[size * 0.05, len * 0.7 * slideE, size * 0.02]} /></mesh>
-      {slide > 0.5 && <mesh position={head.toArray()} material={skinMat} castShadow><sphereGeometry args={[size * 0.11, 16, 12]} /></mesh>}
+      {slide > 0.5 && (
+        <group position={head.toArray()} quaternion={headQ} scale={(size * 0.13) / 0.72}>
+          <Bust3D body={false} tone={skinTone} hair="#3b3029" blink="pilot" look={[0, 0.2]} />
+        </group>
+      )}
       {slide > 0.6 && arms.map((a, i) => (
         <mesh key={i} position={a.c.toArray()} quaternion={a.q} material={shirtMat} castShadow><capsuleGeometry args={[size * 0.045, size * 0.4, 4, 8]} /></mesh>
       ))}
