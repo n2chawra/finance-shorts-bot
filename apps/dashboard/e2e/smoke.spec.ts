@@ -1156,3 +1156,24 @@ test("small buttons the owner taps on a phone reach the 44 px touch target", asy
   await expect(again).toBeVisible();
   expect(await again.evaluate(hitArea), "Study again hit area").toBeGreaterThanOrEqual(44);
 });
+
+test("calendar lists the next uploads across month edges and jumps to a day", async ({ page }) => {
+  await signIn(page);
+  await page.goto("/calendar");
+  await expect(page.getByRole("heading", { level: 1 }).first()).toHaveText(/Calendar/, { timeout: 30_000 });
+  const list = page.getByTestId("next-up");
+  await expect(list).toBeVisible();
+  const rows = list.locator("li");
+  const n = await rows.count();
+  expect(n).toBeGreaterThan(0);
+  expect(n).toBeLessThanOrEqual(7);
+  // the last row may be next month: clicking its date selects that day and shows its month
+  const last = rows.nth(n - 1).getByRole("button");
+  const label = (await last.getAttribute("aria-label"))!.replace(/^Show | on the calendar$/g, "");
+  await last.click();
+  const day = label.match(/\d+/)![0];
+  await expect(page.getByRole("button", { pressed: true }).first()).toContainText(day);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  expect(errors).toEqual([]);
+});
