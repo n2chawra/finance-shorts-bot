@@ -29,6 +29,48 @@
     "judged": "1nyv4jq"
   },
   {
+    "id": "mechanical-flaw-demonstration",
+    "name": "Exaggerated Mechanical Simulation",
+    "when": "When describing physical limitations or hazards",
+    "how": "Animate dramatic physics impact showing structural failure with dust SFX and text callout.",
+    "area": "3d",
+    "from": [
+      {
+        "studyId": "cmxissl270001kw09nf6gaqcm",
+        "youtubeId": "c9XDMHPN8KI",
+        "title": "Why Train Cars Don't Just Use Chains",
+        "at": "2026-12-11T09:45:16.801Z"
+      }
+    ],
+    "kit": {
+      "have": [
+        "HeapCollapse"
+      ],
+      "lack": null
+    },
+    "judged": "1nyv4jq"
+  },
+  {
+    "id": "solution-green-highlight",
+    "name": "Green Solution Overlay",
+    "when": "When explaining new mechanical components or fixes",
+    "how": "Apply a semi-transparent bright green shader to 3D components for 1.5 seconds to draw visual focus.",
+    "area": "3d",
+    "from": [
+      {
+        "studyId": "cmxissl270001kw09nf6gaqcm",
+        "youtubeId": "c9XDMHPN8KI",
+        "title": "Why Train Cars Don't Just Use Chains",
+        "at": "2026-12-11T09:45:16.801Z"
+      }
+    ],
+    "kit": {
+      "have": [],
+      "lack": "A 3d piece in remotion/src/three/ that does \"Green Solution Overlay\": Apply a semi-transparent bright green shader to 3D components for 1.5 seconds to draw visual focus."
+    },
+    "judged": "1nyv4jq"
+  },
+  {
     "id": "callout-dimension-pop",
     "name": "3D Measurement Callout Pop",
     "when": "when precise physical dimensions are mentioned",
@@ -393,50 +435,6 @@
         "camera push",
         "camera zoom punch",
         "transition zoom-through"
-      ],
-      "lack": null
-    },
-    "judged": "1nyv4jq"
-  },
-  {
-    "id": "mechanical-assembly-fly-in",
-    "name": "3D Rig Assembly",
-    "when": "when describing component accumulation",
-    "how": "Snap parts into frame rapidly with snappy ease-out curves.",
-    "area": "3d",
-    "from": [
-      {
-        "studyId": "cmx1e8y7r0001l2092p4zrx8g",
-        "youtubeId": "wQS1NCX2Bic",
-        "title": "How the 3080 sold out so fast",
-        "at": "2026-12-04T14:31:45.040Z"
-      }
-    ],
-    "kit": {
-      "have": [
-        "AssemblyFlyIn"
-      ],
-      "lack": null
-    },
-    "judged": "1nyv4jq"
-  },
-  {
-    "id": "physics-heap-collapse",
-    "name": "Rigid Body Collapse",
-    "when": "when demonstrating dramatic structural drop or collapse",
-    "how": "Trigger gravity dynamics letting rigid shapes tumble and settle naturally.",
-    "area": "3d",
-    "from": [
-      {
-        "studyId": "cmx1e8y7r0001l2092p4zrx8g",
-        "youtubeId": "wQS1NCX2Bic",
-        "title": "How the 3080 sold out so fast",
-        "at": "2026-12-04T14:31:45.040Z"
-      }
-    ],
-    "kit": {
-      "have": [
-        "HeapCollapse"
       ],
       "lack": null
     },

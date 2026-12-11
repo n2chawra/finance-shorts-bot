@@ -11,6 +11,8 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 ## Rules (most-seen first)
 
 - **R-exploded-3d-assembly** (3d, seen in 2 studies): when When script names internal hardware components: Animate individual 3D mesh components sliding outwards along primary axial grid over 0.5s synced to voice nouns.. Our kit: ExplodedStack3D, ExplodedView
+- **R-mechanical-flaw-demonstration** (3d, seen in 1 study): when When describing physical limitations or hazards: Animate dramatic physics impact showing structural failure with dust SFX and text callout.. Our kit: HeapCollapse
+- **R-solution-green-highlight** (3d, seen in 1 study): when When explaining new mechanical components or fixes: Apply a semi-transparent bright green shader to 3D components for 1.5 seconds to draw visual focus.. Build first: A 3d piece in remotion/src/three/ that does "Green Solution Overlay": Apply a semi-transparent bright green shader to 3D components for 1.5 seconds to draw visual focus.
 - **R-callout-dimension-pop** (figure, seen in 1 study): when when precise physical dimensions are mentioned: Pop arrow lines and bold text directly onto 3D surfaces.. Build first: A figure piece in remotion/src/three/ that does "3D Measurement Callout Pop": Pop arrow lines and bold text directly onto 3D surfaces.
 - **R-cross-section-pan-zoom** (camera, seen in 1 study): when when transitioning focus from surface to deep underground: Smoothly push camera past soil cross-section cutaway aligned with narration.. Build first: A camera piece in remotion/src/three/ that does "3D Cross Section Depth Zoom": Smoothly push camera past soil cross-section cutaway aligned with narration.
 - **R-problem-solution-escalation** (hook, seen in 1 study): when when scripting sequential upgrades or engineering history: Alternate lines between tactical threat and structural upgrade every 3 seconds.. Build first: A hook piece in remotion/src/three/ that does "Escalating Problem Solution Loop": Alternate lines between tactical threat and structural upgrade every 3 seconds.
@@ -28,10 +30,11 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 - **R-literal-process-simulation** (3d, seen in 1 study): when when narrating functional states like boiling or voltage transmission: Animate particle emitters and surface displacement maps synced precisely to audio timestamps.. Our kit: ProcessSim
 - **R-procedural-exploded-view** (3d, seen in 1 study): when when describing internal hardware components: Animate outer components translating along axes away from origin over 1.5s with linear easing to reveal sub-assemblies.. Our kit: ExplodedView
 - **R-sub-nanometer-zoom-through** (camera, seen in 1 study): when when zooming into silicon scale from full board: Seamless camera push-in through geometric shells while cross-fading level-of-detail models.. Our kit: ScaleZoom, camera push, camera zoom punch, transition zoom-through
-- **R-mechanical-assembly-fly-in** (3d, seen in 1 study): when when describing component accumulation: Snap parts into frame rapidly with snappy ease-out curves.. Our kit: AssemblyFlyIn
-- **R-physics-heap-collapse** (3d, seen in 1 study): when when demonstrating dramatic structural drop or collapse: Trigger gravity dynamics letting rigid shapes tumble and settle naturally.. Our kit: HeapCollapse
 
 ## Owner asked / Gemini answered
+
+### Why Train Cars Don't Just Use Chains (owner asked: Script , animation)
+- Clean 3D mechanical breakdown video showcasing historical evolution of train couplings using green highlight overlays and callouts.
 
 ### How a Normal Basement Becomes the President's Bunker #usa (owner asked: How to animate , script , zooming.)
 - Scripting: Use escalating cycles (Problem -> Vulnerability -> Upgrade -> New Threat).
@@ -41,8 +44,3 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 ### Yamaha Patented An Engine That Makes Zero Power (owner asked: How moving things are animated sp that it looks eye pleasing. Not zig zag camera moves but a nice transitions)
 - Animations look pleasing by using smooth X-ray opacity transitions instead of sudden cuts.
 - Continuous camera gliding combined with color-coded component highlights guides viewer attention cleanly without disorienting movement.
-
-### What's Inside the Xbox Series X? (owner asked: How animation is shown according to the script. Things comes and goes as story proceed. How things comes in very decent manner with eye pleasing animation)
-- 3D parts slide into view precisely as spoken key words arrive.
-- Exploded assembly steps separate along clean axial vectors without visual clutter.
-- Particle effects illustrate air and liquid movement in visually intuitive streams.
