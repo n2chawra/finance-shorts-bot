@@ -226,7 +226,7 @@ export const WallMeter: React.FC<{ label: string; level: number; band?: number; 
       <mesh position={[0, 0.08 + H / 2, 0.006]}><planeGeometry args={[W, H]} /><meshBasicMaterial map={tex} toneMapped={false} color={new THREE.Color().setScalar(0.55 + 0.45 * clamp01(k))} /></mesh>
       {/* the danger band's glow and its label plate (figure from props) */}
       <mesh position={[-0.02, 0.08 + (bandY + H) / 2, 0.012]} material={flat("mband", "#ff2a1a", (0.1 + 0.35 * pulse) * k, true)}><planeGeometry args={[W * 0.5, H - bandY]} /></mesh>
-      <LabelPlate at={[0.36, 0.08 + bandY + 0.02, 0.02]} text={label} color="#c81d12" k={k} />
+      <LabelPlate at={[-0.37, 0.08 + bandY + 0.02, 0.02]} text={label} color="#c81d12" k={k} />
       {/* the needle: a black pointer with a blue bar below it */}
       <mesh position={[-0.02, 0.08 + (H * level) / 2, 0.014]} material={flat("mlevel", "#2f7bff", 0.75 * k)}><planeGeometry args={[W * 0.42, Math.max(0.001, H * level)]} /></mesh>
       <mesh position={[0.16, 0.08 + H * level, 0.02]} rotation-z={Math.PI / 2} castShadow material={mat("needle", "#111", 0.3, 0.4)}><coneGeometry args={[0.035, 0.09, 3]} /></mesh>
@@ -355,10 +355,10 @@ export const Leak: React.FC<{ from: V3; t: number; dir?: V3; fall?: number; wisp
         const dist = 0.05 + age * 0.75;
         const drop = fall * age * age * from[1] * 1.1;
         const p: V3 = [from[0] + d.x * dist + s.j[0]! * age * 0.25, Math.max(0.02, from[1] + d.y * dist * (1 - fall) - drop + s.j[1]! * age * 0.1), from[2] + d.z * dist + s.j[2]! * age * 0.25];
-        const size = 0.05 + age * 0.22;
+        const size = 0.06 + age * 0.26;
         const fade = Math.sin(Math.PI * Math.min(1, age * 1.15));
         const out: React.ReactNode[] = [];
-        if (wisp > 0) out.push(<sprite key="w" position={p} scale={[size, size, 1]}><spriteMaterial map={tex} color="#f2f4f6" transparent opacity={0.22 * wisp * fade} depthWrite={false} toneMapped={false} /></sprite>);
+        if (wisp > 0) out.push(<sprite key="w" position={p} scale={[size, size, 1]}><spriteMaterial map={tex} color="#f2f4f6" transparent opacity={Math.min(0.85, 0.42 * wisp * fade)} depthWrite={false} toneMapped={false} /></sprite>);
         if (xray > 0) out.push(<sprite key="x" position={p} scale={[size * 1.1, size * 1.1, 1]}><spriteMaterial map={tex} color="#3d86ff" transparent opacity={0.5 * xray * fade} depthWrite={false} toneMapped={false} /></sprite>);
         if (specks > 0 && i % 2 === 0) {
           const sp: V3 = [p[0] + (splitTo[0] - p[0]) * split * age, p[1] + (splitTo[1] - p[1]) * split * age, p[2] + (splitTo[2] - p[2]) * split * age];
