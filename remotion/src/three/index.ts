@@ -49,6 +49,7 @@ export * from "./Studied";
 export * from "./TruckBox";
 export * from "./KickStart";
 export * from "./Studied2";
+export * from "./Studied3";
 export * from "./SecurityCam";
 export * from "./Airbag";
 export * from "./DualSense";
