@@ -1,0 +1,304 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-11T14:54:25.550247+00:00",
+    "finishedAt": "2026-12-11T14:54:25.550247+00:00",
+    "notes": [
+      "description opens with 'why did a', already used by v-20261201-42",
+      "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-11T14:54:29.056817+00:00",
+    "finishedAt": "2026-12-11T14:54:29.056817+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-11T14:54:36.605400+00:00",
+    "finishedAt": "2026-12-11T14:54:36.605400+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-11T14:55:01.025928+00:00",
+    "finishedAt": "2026-12-11T14:55:01.025928+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-11T15:01:29.462667+00:00",
+    "finishedAt": "2026-12-11T15:01:29.462667+00:00",
+    "notes": [
+      "description mentions '5390', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}…) or drop it",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: 1 questions in about 44 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+      "note: beat 'loop' opens like a line in one of the last scripts ('all because of'): new words"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-11T15:01:37.987162+00:00",
+    "finishedAt": "2026-12-11T15:01:37.987162+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-11T15:01:38.906560+00:00",
+    "finishedAt": "2026-12-11T15:01:38.906560+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-11T15:07:28.744623+00:00",
+    "finishedAt": "2026-12-11T15:07:28.744623+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "warning: beat 'turn' runs 7.7 s with 4.0 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-11T15:10:54.806816+00:00",
+    "finishedAt": "2026-12-11T15:10:54.806816+00:00",
+    "notes": [
+      "Beat 'night' ('The night before, one shift manager had fitted that windscreen alone') and the description ('the bolts fitted the night before') are wrong on timing: AAIB 1/92 s.1.17.4.1 (report p.30) says the change was done 0300-0500 hrs on the Saturday morning; the flight took off 0720 on Sunday 10 June (s.1.1), about 27 hours later, with no flight the day between and another night shift in between (p.34 'the following night'). Say 'The day before' / 'A day earlier, on a night shift' and fix the description (plan topic title says the same).",
+      "Beat 'hook' ('A British Airways captain was sucked out his window') and beat 'burst' ('the rushing air pulled him through') overstate it: the report says the commander was 'partially sucked out' / 'sucked halfway out of the windscreen aperture' (synopsis p.2, s.1.1 p.3). Say 'sucked halfway out of his window' and 'pulled him halfway through', as the title already does.",
+      "Confirmed on the AAIB 1/92 PDF (scanned, read as page images): 17,300 ft (synopsis, s.1.1); 84 of 90 bolts of smaller than specified diameter (synopsis, s.1.17.4.2 A211-8C one size down, same thread pitch); eight safety recommendations (synopsis, s.4); bolts matched by touch and eye at the uncontrolled International Pier carousel (s.1.17.4.2c, s.2.2.1b); windscreen fitted from the outside, not a plug (s.2.2.2d); one individual, causal factor (i); crew held him by the ankles until after landing, co-pilot landed at Southampton, commander survived with fractures and frostbite (s.1.1). Manager named by role only; no blame beyond the causal factors; disclaimer ends the description. Everything else passes."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-11T15:11:56.765932+00:00",
+    "finishedAt": "2026-12-11T15:11:56.765932+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "warning: beat 'turn' runs 7.7 s with 4.0 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-11T15:11:57.454533+00:00",
+    "finishedAt": "2026-12-11T15:11:57.454533+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-11T15:13:11.495798+00:00",
+    "finishedAt": "2026-12-11T15:13:11.495798+00:00",
+    "notes": [
+      "Beat 'burst' picture still overstates: remotion/src/videos/v-20261211-41/Screen.tsx line 81 stamps 'PULLED THROUGH' on screen while the voice now says 'pulled him halfway through'; AAIB 1/92 says the commander was 'sucked halfway out' (synopsis) / 'partially sucked out' (s.1.1). Change the stamp to e.g. 'HALFWAY OUT' (and params.moments 'pulled' text to match).",
+      "Re-review of the fixes otherwise passes: hook 'sucked halfway out' and burst voice 'pulled him halfway through' match the synopsis; night 'On a night shift the day before' and the description 'fitted on a night shift the day before' match s.1.17.4.1 (change 0300-0500 Saturday, flight 0720 Sunday 10 June). Facts 84/90/17,300/8 unchanged and confirmed earlier on the report; disclaimer ends the description. Note: plan topic.title still says 'the night before' (not published) and Hangar.tsx's code comment says the same (not on screen)."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-11T15:15:12.162482+00:00",
+    "finishedAt": "2026-12-11T15:15:12.162482+00:00",
+    "notes": [
+      "Re-checked against AAIB 1/92 (scanned PDF read as page images): 17,300 ft, 84 of 90 bolts under diameter, 8 recommendations confirmed; voice 'sucked halfway out' / 'pulled him halfway through', burst stamp 'HALFWAY OUT', night 'on a night shift the day before' (change 0300-0500 Sat, flight 0720 Sun 10 June) and description all match the report; carousel/eye match, outside-fitted screen, one individual, crew held him, co-pilot landed, he survived confirmed; manager by role only; disclaimer present. Note: thumbnail words 'Pulled out' could read 'Halfway out' to match the title."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-11T15:12:58.246191+00:00",
+    "finishedAt": "2026-12-11T15:18:44.476341+00:00",
+    "notes": [
+      "fingerprint: f2774019c22fc5db.88b6b7e766972f94",
+      "the effects sit only 9.1 dB under the voice (at least 10): lower their gains or use fewer",
+      "4.4 s with nothing new on screen in beat 'turn' (at most 4.0 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "3 of 11 stills are mostly empty background (at 30 s, 40 s, 49 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "warning: beat 'turn' runs 8.4 s with 4.4 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-11T15:20:40.865704+00:00",
+    "finishedAt": "2026-12-11T15:26:10.154564+00:00",
+    "notes": [
+      "fingerprint: a69ac18b5704407d.338110e97fcc1362",
+      "the effects sit only 9.7 dB under the voice (at least 10): lower their gains or use fewer",
+      "2 of 11 stills are mostly empty background (at 30 s, 49 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-11T15:27:32.159192+00:00",
+    "finishedAt": "2026-12-11T15:33:04.234687+00:00",
+    "notes": [
+      "fingerprint: 5a799ba30bfd84ba.00e0d01ec8b2495f",
+      "text \"CAPTAIN'S SEAT\" at 32.1 s runs outside the frame",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-11T15:33:12.513746+00:00",
+    "finishedAt": "2026-12-11T15:38:45.822786+00:00",
+    "notes": [
+      "fingerprint: 5a799ba30bfd84ba.d7d5998482bb2643",
+      "2 of 11 stills are mostly empty background (at 30 s, 49 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-11T15:39:06.067834+00:00",
+    "finishedAt": "2026-12-11T15:44:22.320486+00:00",
+    "notes": [
+      "fingerprint: 5a799ba30bfd84ba.258972c0a571fc7c",
+      "3 of 11 stills are mostly empty background (at 0 s, 30 s, 49 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-11T15:44:45.438542+00:00",
+    "finishedAt": "2026-12-11T15:50:08.837809+00:00",
+    "notes": [
+      "fingerprint: 5a799ba30bfd84ba.fd719b407b1eb4fb",
+      "49 s, mint/brace (preview only)",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "animator",
+    "status": "ok",
+    "startedAt": "2026-12-11T16:21:39.924187+00:00",
+    "finishedAt": "2026-12-11T16:21:39.924187+00:00",
+    "notes": [
+      "Reworked hook, burst, thin, fail, payoff (and loop via the shared Sky fix); the failure now shown on the captain in beats 1-2; still weak: night, bolts, turn 6, loop 5; kit lacks a bolt-in-thread cutaway and a limbed 3D figure."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-11T16:21:58.384137+00:00",
+    "finishedAt": "2026-12-11T16:27:17.747689+00:00",
+    "notes": [
+      "fingerprint: 15ee1a9ed83b8224.51ab861b015c78c3",
+      "49 s, mint/brace (preview only)",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-11T16:28:45.618300+00:00",
+    "finishedAt": "2026-12-11T16:28:45.618300+00:00",
+    "notes": [
+      "[script] 2-4 s hook and 8-11 s burst (first 20 s, rule 14): the captain is a plain white capsule mannequin with a ball head, no eyes, nose or mouth (Sky hook PilotOut, Screen burst); give him the cast face/uniform he has in the payoff, big enough to read as a person being pulled out",
+      "[script] 0.0 s first frame repeats lesson 7: the whole jet climbing with the captain's pane only faintly outlined, nothing failing; open on the windscreen a second before failure, already amber/bulging on its bolts, the jet secondary",
+      "[script] 44-45 s payoff (Cockpit.tsx TypeText HE SURVIVED at y=480): the HE SURVIVED label and its rule run across the captain's head; and the captain, the person the line is about, is drawn under a fifth of the frame on the nose (rule 12): push in on him and the crew's hands, move the label clear",
+      "[script] 16-17 s night (Hangar.tsx StampHtml ONE MAN at 300,620): the ONE MAN stamp covers the NEW WINDSCREEN label, only 'SCREEN' shows; move the stamp or the label",
+      "[script] 26.5-34 s turn (Section.tsx COCKPIT TypeText at y=1420): the COCKPIT label sits under the captions for the whole beat and reads as garbled double text behind 'So why did thin' / 'the outside'; lift it above the caption zone",
+      "[script] thumbnail (sec 1.2 of burst): a motion-blurred, mid-move window frame with nobody in it under 'HALFWAY OUT'; pick a frame where the glass has gone and the captain is out of the frame (burst ~90%)",
+      "[minor] animator scored hook and burst 7 with the faceless mannequin in them: its scores for this video can't be trusted",
+      "[minor] 17-21 s bolts: the manager is half cut off at the right edge in every still and the carousel never turns (static grid)",
+      "[minor] 22-26 s thin: 'a hair too thin for their threads' is only a label; no bolt in its thread is shown",
+      "[minor] 35-38 s fail: the cabin-pressure cones read as orange leaves; 40-44 s payoff: co-pilot has no controls, the landing is only a runway strip",
+      "[minor] 0 s / 46-49 s: the windscreen is drawn as a square slab on the fuselage side, not the nose's windscreen panes"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-11T16:31:43.597842+00:00",
+    "finishedAt": "2026-12-11T16:37:34.016938+00:00",
+    "notes": [
+      "fingerprint: 1d928d854e42ef51.fc6eacbda2c5be9a",
+      "49 s, mint/brace (preview only)",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-11T16:37:44.550997+00:00",
+    "finishedAt": "2026-12-11T16:43:28.539688+00:00",
+    "notes": [
+      "fingerprint: 1d928d854e42ef51.58a884343c2591ee",
+      "49 s, mint/brace (preview only)",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-11T16:43:59.670540+00:00",
+    "finishedAt": "2026-12-11T16:43:59.670540+00:00",
+    "notes": [
+      "Round 2: the six big problems are fixed or no longer big. The pilot has a face in hook and burst, the windscreen frame is amber from frame 0, HE SURVIVED is clear of the captain, the ONE MAN stamp is clear of NEW WINDSCREEN, the COCKPIT label is gone, and the cover now shows the windscreen bursting. Layout and craft checks are empty, audio -1.0/-19.1 dB, 49 s.",
+      "[minor] 0 s: the opening is still the fuselage with the amber pane outlined; lesson 7 wants the pane itself to fill the frame, already bulging",
+      "[minor] thumbnail: debris bursts out of an empty window under HALFWAY OUT; the captain is not in the cover",
+      "[minor] 16-17 s night: the ONE MAN stamp now sits over the manager's legs",
+      "[minor] 17-21 s bolts: the manager is half cut off at the right edge and the carousel never turns",
+      "[minor] 22-26 s thin: 'a hair too thin' is only a label; no bolt is shown in its thread",
+      "[minor] 35-38 s fail: the pressure cones read as leaves; 40-44 s payoff: the co-pilot has no controls",
+      "[minor] animator scored hook and burst 7 while they held a faceless mannequin; its scores for this video are unreliable",
+      "fingerprint: 1d928d854e42ef51.58a884343c2591ee"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-11T16:44:09.698624+00:00",
+    "finishedAt": "2026-12-11T17:38:44.207474+00:00",
+    "notes": [
+      "49 s, mint/brace, peak -1.0 dB, mean -19.1 dB",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "warning: integrated loudness -17.0 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-11T17:38:59.234221+00:00",
+    "finishedAt": "2026-12-11T17:38:59.234221+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

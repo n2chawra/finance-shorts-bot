@@ -1,0 +1,765 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 53901,
+ "story": "promo_failure_moment",
+ "shape": "the-outside-window",
+ "currency": "USD",
+ "style": {
+  "recipe": "clay-studio",
+  "palette": "mint",
+  "genre": "brace",
+  "key": "G",
+  "bpm": 72
+ },
+ "arms": {
+  "length": "30-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "conflict",
+ "cta": "The thin bolts or the outside-fitted window: which should have been caught first? Comment",
+ "feed_id": "2026-12-06-ba-5390-wrong-bolts",
+ "facts": [
+  {
+   "label": "Bolts that were thinner than specified",
+   "value": 84,
+   "unit": "count",
+   "as_of": "2026-12-06",
+   "source": "AAIB",
+   "url": "https://assets.publishing.service.gov.uk/media/5422faa7e5274a131400078d/1-1992_G-BJRT.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Bolts holding the windscreen",
+   "value": 90,
+   "unit": "count",
+   "as_of": "2026-12-06",
+   "source": "AAIB",
+   "url": "https://assets.publishing.service.gov.uk/media/5422faa7e5274a131400078d/1-1992_G-BJRT.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Altitude when the windscreen blew out, feet",
+   "value": 17300,
+   "unit": "count",
+   "as_of": "2026-12-06",
+   "source": "AAIB",
+   "url": "https://assets.publishing.service.gov.uk/media/5422faa7e5274a131400078d/1-1992_G-BJRT.pdf",
+   "fixed": true
+  },
+  {
+   "label": "AAIB safety recommendations",
+   "value": 8,
+   "unit": "count",
+   "as_of": "2026-12-06",
+   "source": "AAIB",
+   "url": "https://assets.publishing.service.gov.uk/media/5422faa7e5274a131400078d/1-1992_G-BJRT.pdf",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "narrator": "bm_lewis",
+ "studied_skip": "the channel has no study rules yet",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "burst",
+  "sec": 6.2,
+  "words": "Halfway *out*",
+  "tag": "British Airways",
+  "angle": "conflict",
+  "pattern": "the niche's covers show the captain hanging outside the cockpit; ours shows the windscreen blowing off its ring of bolts",
+  "references": [
+   {
+    "id": "7xfaDr0nhoQ",
+    "views": 6220004,
+    "what": "the captain outside the cockpit window"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "A British Airways captain was sucked halfway out.",
+   "events": {
+    "British": {
+     "word": "British"
+    },
+    "captain": {
+     "word": "captain"
+    },
+    "sucked": {
+     "word": "sucked"
+    },
+    "halfway": {
+     "word": "halfway"
+    },
+    "out": {
+     "word": "out"
+    }
+   },
+   "params": {
+    "component": "Sky",
+    "mode": "hook",
+    "place": "the British Airways BAC One-Eleven climbing through morning cloud over southern England, seen from ahead and to the left of its nose",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "out",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "British",
+      "what": "BRITISH AIRWAYS types on, the jet climbing with its left windscreen frame glowing amber"
+     },
+     {
+      "at": "captain",
+      "what": "push to the cockpit, the captain's windscreen frame amber"
+     },
+     {
+      "at": "sucked",
+      "what": "the windscreen pane bursts off and tumbles back along the fuselage"
+     },
+     {
+      "at": "halfway",
+      "what": "the captain is pulled out of the empty frame, papers streaming past him"
+     },
+     {
+      "at": "out",
+      "what": "close on him folded back over the roof, arms trailing, red round the empty frame"
+     }
+    ],
+    "things": [
+     "BAC One-Eleven",
+     "rear engines",
+     "T-tail",
+     "cockpit windscreen",
+     "papers",
+     "cloud deck",
+     "altitude readout"
+    ],
+    "fig": {
+     "alt": "{fact3}"
+    }
+   }
+  },
+  {
+   "id": "burst",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "His windscreen burst outward at {fact3} feet, and the rushing air pulled him halfway through.",
+   "events": {
+    "windscreen": {
+     "word": "windscreen"
+    },
+    "burst": {
+     "word": "burst"
+    },
+    "outward": {
+     "word": "outward"
+    },
+    "rushing": {
+     "word": "rushing"
+    },
+    "pulled": {
+     "word": "pulled"
+    }
+   },
+   "params": {
+    "component": "Screen",
+    "mode": "burst",
+    "place": "close on the captain's windscreen from outside the nose, its ring of bolts round the glass, the dark cockpit behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "burst",
+      "size": "close"
+     },
+     {
+      "at": "halfway",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "windscreen",
+      "what": "the glass bulges out of its frame, the frame glowing amber"
+     },
+     {
+      "at": "burst",
+      "what": "the glass blows off and away, bolts tumbling after it"
+     },
+     {
+      "at": "outward",
+      "what": "the altitude plate lands"
+     },
+     {
+      "at": "rushing",
+      "what": "air streaks pour out of the empty frame"
+     },
+     {
+      "at": "pulled",
+      "what": "the captain is drawn out through the frame and folded back over the nose, HALFWAY OUT stamps on"
+     }
+    ],
+    "things": [
+     "windscreen glass",
+     "bolt ring",
+     "window frame",
+     "nose skin",
+     "cockpit",
+     "altitude plate"
+    ],
+    "fig": {
+     "alt": "{fact3}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "subboom",
+     "at": "burst",
+     "gain": 0.38
+    }
+   ]
+  },
+  {
+   "id": "night",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "How? On a night shift the day before, one manager had fitted that windscreen alone.",
+   "events": {
+    "How": {
+     "word": "How"
+    },
+    "night": {
+     "word": "night"
+    },
+    "manager": {
+     "word": "manager"
+    },
+    "fitted": {
+     "word": "fitted"
+    },
+    "alone": {
+     "word": "alone"
+    }
+   },
+   "params": {
+    "component": "Hangar",
+    "mode": "night",
+    "place": "the maintenance hangar at Birmingham at night, the jet's nose under work lamps, a platform at the cockpit",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "manager",
+      "size": "medium"
+     },
+     {
+      "at": "alone",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "How",
+      "what": "the hangar lamps flicker on over the jet's nose, NIGHT SHIFT types on"
+     },
+     {
+      "at": "night",
+      "what": "the clock on the hangar wall ticks round, the shift the day before"
+     },
+     {
+      "at": "manager",
+      "what": "the shift manager climbs the platform beside the cockpit"
+     },
+     {
+      "at": "fitted",
+      "what": "he lifts the new windscreen into its frame"
+     },
+     {
+      "at": "alone",
+      "what": "pull back: the empty hangar floor, nobody else, ONE MAN stamps on"
+     }
+    ],
+    "things": [
+     "hangar",
+     "jet nose",
+     "work lamps",
+     "platform",
+     "shift manager",
+     "windscreen",
+     "wall clock"
+    ]
+   }
+  },
+  {
+   "id": "bolts",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "He picked the bolts by eye from a parts carousel, matching the old ones.",
+   "events": {
+    "picked": {
+     "word": "picked"
+    },
+    "eye": {
+     "word": "eye"
+    },
+    "carousel": {
+     "word": "carousel"
+    },
+    "matching": {
+     "word": "matching"
+    },
+    "old": {
+     "word": "old"
+    }
+   },
+   "params": {
+    "component": "Carousel",
+    "mode": "bolts",
+    "place": "the stores carousel in the dim hangar store: drawers of bolts turning, the manager's torch on them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "eye",
+      "size": "close"
+     },
+     {
+      "at": "matching",
+      "size": "close"
+     },
+     {
+      "at": "old",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "picked",
+      "what": "the carousel turns and stops, a drawer slides open"
+     },
+     {
+      "at": "eye",
+      "what": "his torch beam sweeps over the drawer of bolts"
+     },
+     {
+      "at": "carousel",
+      "what": "PARTS CAROUSEL types on the cabinet"
+     },
+     {
+      "at": "matching",
+      "what": "an old bolt and a new bolt lift side by side"
+     },
+     {
+      "at": "old",
+      "what": "the two bolts line up: almost the same, OLD and NEW type on"
+     }
+    ],
+    "things": [
+     "parts carousel",
+     "bolt drawers",
+     "torch",
+     "old bolt",
+     "new bolt"
+    ],
+    "shows": "the carousel turns to a drawer, a new bolt is lifted next to an old one and they look the same"
+   }
+  },
+  {
+   "id": "thin",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "{fact1} of the {fact2} were a hair too thin for their threads.",
+   "events": {
+    "of": {
+     "word": "of"
+    },
+    "hair": {
+     "word": "hair"
+    },
+    "thin": {
+     "word": "thin"
+    },
+    "threads": {
+     "word": "threads"
+    }
+   },
+   "params": {
+    "component": "Screen",
+    "mode": "count",
+    "place": "back on the windscreen close up, fitted, the ring of bolts round its edge",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "thin",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "of",
+      "what": "bolt after bolt round the ring lights amber as the counter runs"
+     },
+     {
+      "at": "hair",
+      "what": "the counter plate punches with both figures"
+     },
+     {
+      "at": "thin",
+      "what": "close on one amber bolt, TOO THIN types on"
+     },
+     {
+      "at": "threads",
+      "what": "the bolts' shafts show behind the glass, barely gripping"
+     }
+    ],
+    "things": [
+     "windscreen",
+     "bolt ring",
+     "amber bolts",
+     "counter plate",
+     "bolt shafts"
+    ],
+    "fig": {
+     "thin": "{fact1}",
+     "all": "{fact2}"
+    }
+   }
+  },
+  {
+   "id": "turn",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "So why did thin bolts matter? This window sits on the outside, and cabin pressure pushes it off, against those bolts.",
+   "events": {
+    "outside": {
+     "word": "outside"
+    },
+    "Cabin": {
+     "word": "Cabin"
+    },
+    "pressure": {
+     "word": "pressure"
+    },
+    "pushes": {
+     "word": "pushes"
+    },
+    "bolts": {
+     "word": "bolts",
+     "nth": 2
+    },
+    "thin": {
+     "word": "thin"
+    },
+    "window": {
+     "word": "window"
+    }
+   },
+   "params": {
+    "component": "Section",
+    "mode": "turn",
+    "place": "a cut through the cockpit wall: the frame, the glass laid on its outside face, the bolts through both, cabin inside, sky outside",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "outside",
+      "size": "close"
+     },
+     {
+      "at": "pressure",
+      "size": "medium"
+     },
+     {
+      "at": "bolts",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "thin",
+      "what": "the cut through the wall draws on, its bolts glowing amber"
+     },
+     {
+      "at": "window",
+      "what": "the glass slides onto the frame's outside face"
+     },
+     {
+      "at": "outside",
+      "what": "OUTSIDE types on beside the glass"
+     },
+     {
+      "at": "Cabin",
+      "what": "the cabin side fills with pressure dots"
+     },
+     {
+      "at": "pressure",
+      "what": "pressure arrows grow from the cabin toward the glass"
+     },
+     {
+      "at": "pushes",
+      "what": "the glass is pushed outward, a gap opening at the frame"
+     },
+     {
+      "at": "bolts",
+      "what": "the bolts stretch and glow red, holding everything"
+     }
+    ],
+    "things": [
+     "cockpit wall section",
+     "window frame",
+     "windscreen glass",
+     "bolts",
+     "pressure arrows",
+     "cabin",
+     "sky"
+    ],
+    "shows": "pressure arrows from the cabin push the glass outward off the frame, and only the bolts pull it back"
+   }
+  },
+  {
+   "id": "fail",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "As the jet climbed, that push grew, until the thin threads let go.",
+   "events": {
+    "climbed": {
+     "word": "climbed"
+    },
+    "push": {
+     "word": "push"
+    },
+    "grew": {
+     "word": "grew"
+    },
+    "threads": {
+     "word": "threads"
+    },
+    "let": {
+     "word": "let"
+    }
+   },
+   "params": {
+    "component": "Screen",
+    "mode": "strip",
+    "place": "the windscreen close up again as the jet climbs, cabin pressure behind the glass",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "grew",
+      "size": "close"
+     },
+     {
+      "at": "let",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "climbed",
+      "what": "the altitude readout climbs, the glass starts to bulge"
+     },
+     {
+      "at": "push",
+      "what": "pressure arrows glow behind the glass"
+     },
+     {
+      "at": "grew",
+      "what": "the glass bulges further, the bolts' shafts pulling out"
+     },
+     {
+      "at": "threads",
+      "what": "the threads strip, shafts red"
+     },
+     {
+      "at": "let",
+      "what": "the glass blows off and the bolts fly"
+     }
+    ],
+    "things": [
+     "windscreen",
+     "bolts",
+     "pressure arrows",
+     "altitude readout"
+    ],
+    "fig": {
+     "alt": "{fact3}"
+    },
+    "shows": "cabin pressure pushes the glass outward until the thin bolts pull out of their threads and the glass flies off"
+   },
+   "sfx": [
+    {
+     "kind": "subboom",
+     "at": "let",
+     "gain": 0.38
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "Cabin crew held him by the legs until the co-pilot landed, and he survived.",
+   "events": {
+    "crew": {
+     "word": "crew"
+    },
+    "held": {
+     "word": "held"
+    },
+    "legs": {
+     "word": "legs"
+    },
+    "landed": {
+     "word": "landed"
+    },
+    "survived": {
+     "word": "survived"
+    }
+   },
+   "params": {
+    "component": "Cockpit",
+    "mode": "payoff",
+    "place": "inside the cockpit cut open from the side: the empty window frame, the captain bent out over the nose, crew holding him, the co-pilot flying",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "legs",
+      "size": "close"
+     },
+     {
+      "at": "landed",
+      "size": "wide"
+     },
+     {
+      "at": "survived",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "crew",
+      "what": "a crew member reaches in through the cockpit door"
+     },
+     {
+      "at": "held",
+      "what": "he grips the captain's legs"
+     },
+     {
+      "at": "legs",
+      "what": "close on the hands holding on"
+     },
+     {
+      "at": "landed",
+      "what": "the runway rises in the co-pilot's window, the jet levels onto it"
+     },
+     {
+      "at": "survived",
+      "what": "HE SURVIVED types on the cockpit wall"
+     }
+    ],
+    "things": [
+     "cockpit",
+     "empty window frame",
+     "captain",
+     "cabin crew",
+     "co-pilot",
+     "runway"
+    ]
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "Bolts a hair too thin, picked by eye.",
+   "events": {
+    "Bolts": {
+     "word": "Bolts"
+    },
+    "hair": {
+     "word": "hair"
+    },
+    "eye": {
+     "word": "eye"
+    }
+   },
+   "params": {
+    "component": "Sky",
+    "mode": "loop",
+    "place": "the BAC One-Eleven climbing through cloud again, its windscreen whole",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "Bolts",
+      "size": "close"
+     },
+     {
+      "at": "eye",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Bolts",
+      "what": "the ring of bolts on the captain's windscreen lights amber"
+     },
+     {
+      "at": "hair",
+      "what": "the frame glows hotter"
+     },
+     {
+      "at": "eye",
+      "what": "pull back to the hook's first framing, the jet climbing on"
+     }
+    ],
+    "things": [
+     "BAC One-Eleven",
+     "cockpit windscreen",
+     "amber bolts",
+     "cloud deck"
+    ]
+   }
+  }
+ ]
+}
