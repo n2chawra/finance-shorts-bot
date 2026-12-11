@@ -1033,10 +1033,15 @@
       "id": "calendar-next-up-agenda",
       "kind": "idea",
       "title": "Calendar: a 'Next up' list beside the month that ignores month edges",
-      "detail": "On a month's last days the grid shows nothing planned (everything falls next month) until the owner clicks ahead. A short agenda of the next 7 scheduled/planned uploads and empty slots under the day panel answers 'what goes out next' at a glance. Agenda/list views are the standard 'what is next' surface beside a month grid (saasui.design calendar scheduling patterns; Syncfusion agenda view; NetSuite caps a dashboard agenda at 7).",
+      "detail": "On a month's last days the grid shows nothing planned (everything falls next month) until the owner clicks ahead. A short agenda of the next 7 scheduled/planned uploads and empty slots under the day panel answers 'what goes out next' at a glance. Agenda/list views are the standard 'what is next' surface beside a month grid (saasui.design calendar scheduling patterns; Syncfusion agenda view; NetSuite caps a dashboard agenda at 7). Done: a 'Next up' card beside the day panel lists the next 7 scheduled/planned uploads and open slots in time order, across month edges; each date jumps the calendar to that day. Smoke test.",
       "page": "calendar",
       "found": "2026-11-30",
-      "status": "open"
+      "status": "done",
+      "done": "2026-12-11",
+      "lastTouched": {
+        "apps/dashboard/src/app/calendar/page.tsx": "2026-12-11",
+        "apps/dashboard/e2e/smoke.spec.ts": "2026-12-11"
+      }
     },
     {
       "id": "settings-disclaimer-ignored",
@@ -1247,6 +1252,37 @@
       "lastTouched": {
         "apps/dashboard/src/app/long/page.tsx": "2026-12-10"
       }
+    },
+    {
+      "id": "overview-anim-count-null",
+      "kind": "bug",
+      "title": "Overview: animation average counted Shorts without a numeric score",
+      "detail": "The query (new 11 Dec) filtered on style ? 'animation', so a null or partial animation object counted in 'over N graded Shorts', and a non-numeric score failed the cast and hid the badge. Now filters jsonb_typeof(score) = 'number'. Database-only path; sample data can't exercise it, so no smoke test.",
+      "page": "overview",
+      "found": "2026-12-11",
+      "status": "done",
+      "done": "2026-12-11",
+      "lastTouched": {
+        "apps/dashboard/src/lib/store.db.ts": "2026-12-11"
+      }
+    },
+    {
+      "id": "calendar-phone-next-up-first",
+      "kind": "idea",
+      "title": "Calendar: on a phone, show 'Next up' above the month grid",
+      "detail": "On a phone the grid shows only dots and the Next up list sits two screens down. Social calendars (Mintlify's, Sked's rebuilt calendar) fall back to a list on mobile. Ordering the card first at phone width answers 'what goes out next' without scrolling; desktop unchanged.",
+      "page": "calendar",
+      "found": "2026-12-11",
+      "status": "open"
+    },
+    {
+      "id": "overview-anim-trend-bands",
+      "kind": "idea",
+      "title": "Overview: animation average with a small trend and its 6/8 bands",
+      "detail": "The new 'Anim 7.2 avg' badge is one number. Monitoring guides (AWS operational dashboards; threshold bands on sparklines) say a tile should show its threshold so the reader doesn't compare in their head. A 14-Short sparkline with the red-under-6 and green-from-8 bands shows whether the animator is lifting the scores since 11 Dec.",
+      "page": "overview",
+      "found": "2026-12-11",
+      "status": "open"
     }
   ]
 }

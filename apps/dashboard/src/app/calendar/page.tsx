@@ -98,6 +98,14 @@ export default function CalendarPage() {
   const monthViews = monthDays.reduce((a, k) => a + dayViews(k), 0);
   const monthLikes = monthDays.reduce((a, k) => a + dayLikes(k), 0);
   const monthSubs = monthDays.reduce((a, k) => a + daySubs(k), 0);
+  // the next 7 uploads and empty slots, across month edges: "what goes out next" without clicking ahead
+  const now = Date.now();
+  const nextUp: ({ at: number; entry: Entry } | { at: number; gap: Gap })[] = [
+    ...[...byDay.map.values()].flat().filter((e) => e.kind !== "published" && e.at >= now).map((entry) => ({ at: entry.at, entry })),
+    ...[...byDay.gaps.values()].flat().filter((g) => g.at >= now).map((gap) => ({ at: gap.at, gap })),
+  ].sort((a, b) => a.at - b.at).slice(0, 7);
+  const goTo = (at: number) => { const k = istDay(new Date(at)); setSelected(k); setYm({ y: Number(k.slice(0, 4)), m: Number(k.slice(5, 7)) - 1 }); };
+  const dayLabel = (at: number) => new Intl.DateTimeFormat("en-IN", { weekday: "short", day: "numeric", month: "short", timeZone: "Asia/Kolkata" }).format(new Date(at));
   const monthVideos = monthDays.reduce((a, k) => a + published(k).length, 0);
   const bestDay = monthDays.reduce<string | null>((b, k) => (dayViews(k) > (b ? dayViews(b) : 0) ? k : b), null);
   const weeks = Array.from({ length: cells.length / 7 }, (_, w) => cells.slice(w * 7, w * 7 + 7));
@@ -223,6 +231,31 @@ export default function CalendarPage() {
                 ))}
               </ul>
             ) : !pickedGaps.length && <Empty icon={CalendarDays}>No upload on this day.</Empty>}
+          </Card>
+          <Card title="Next up" description="The next uploads and open slots, whatever the month">
+            {nextUp.length ? (
+              <ol data-testid="next-up" className="flex flex-col gap-1">
+                {nextUp.map((n) => (
+                  <li key={"entry" in n ? n.entry.video.id : `gap-${n.gap.format}-${n.at}`} className="flex min-w-0 items-center gap-2.5 text-[13px]">
+                    <button type="button" onClick={() => goTo(n.at)} className="hit-44 w-[92px] shrink-0 rounded-md px-1 py-1 text-left text-xs tabular-nums text-muted hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand" aria-label={`Show ${dayLabel(n.at)} on the calendar`}>
+                      {dayLabel(n.at)}<span className="block text-ink2">{hhmm(n.at)} IST</span>
+                    </button>
+                    {"entry" in n ? (
+                      <span className="flex min-w-0 flex-1 items-center gap-2">
+                        <span aria-hidden className={`shrink-0 ${n.entry.video.format === "long" ? `h-2.5 ${CHIP_LONG}` : "size-2.5 rounded-full"} ${KIND[n.entry.kind].dot}`} />
+                        <VideoLink id={n.entry.video.id} className="min-w-0 truncate">{n.entry.video.title}</VideoLink>
+                        <span className="sr-only">{KIND[n.entry.kind].label}{n.entry.video.format === "long" ? ", long video" : ""}</span>
+                      </span>
+                    ) : (
+                      <span className="flex min-w-0 flex-1 items-center gap-2 text-warning-text">
+                        <span aria-hidden className={`shrink-0 border border-dashed border-warning ${n.gap.format === "long" ? `h-2.5 ${CHIP_LONG}` : "size-2.5 rounded-full"}`} />
+                        <Link href="/queue" className="min-w-0 truncate underline-offset-2 hover:underline">Nothing ready{n.gap.format === "long" ? " (long video)" : ""}</Link>
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            ) : <Empty icon={CalendarDays}>Nothing scheduled or planned yet.</Empty>}
           </Card>
           <Card title="Legend" description={`${monthCount} day${monthCount === 1 ? "" : "s"} with an upload this month`}>
             <ul className="flex flex-col gap-2.5 text-[13px] text-ink2">

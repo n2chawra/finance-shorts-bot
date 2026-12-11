@@ -1,0 +1,19 @@
+{
+  "agent": "dashboard",
+  "day": "2026-12-11",
+  "startedAt": "2026-12-11T16:31:42Z",
+  "finishedAt": "2026-12-11T16:42:33Z",
+  "summary": "Bug hunt on every page (all checks pass), a first review of today's new animation score on the dashboard, and two changes: a bug fix in the Overview animation average and a 'Next up' list on the Calendar.",
+  "decision": "acted",
+  "why": "The Overview animation average could count Shorts without a score (or vanish on a bad one); the Calendar hid what goes out next on a month's last days until the owner clicked ahead.",
+  "findings": [
+    {"title": "Overview animation average miscounted", "detail": "The query counted Shorts whose animation field was null or partial; a non-numeric score hid the badge."},
+    {"title": "Live site up, slow database answer", "detail": "/api/health: us-east-2, database 3.4 s (3.2 s yesterday); likely a cold start."}
+  ],
+  "changes": [
+    {"title": "Overview animation average counts only scored Shorts", "detail": "Filters on a numeric score instead of the key existing.", "branch": "agent/dashboard/2026-12-11"},
+    {"title": "Calendar 'Next up' list", "detail": "The next 7 uploads and empty slots across month edges; each date jumps to its day. Smoke test.", "branch": "agent/dashboard/2026-12-11"}
+  ],
+  "nextCheck": "2026-12-12",
+  "links": [{"label": "Report", "url": "improvement/dashboard/2026-12-11.md"}]
+}
