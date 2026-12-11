@@ -1,8 +1,9 @@
 {
  "claudeCode": {
-  "latest": "2.1.341",
-  "checked": "2026-12-11",
+  "latest": "2.1.346",
+  "checked": "2026-12-12",
   "notes": [
+   "2.1.342-2.1.346 (new since 2.1.341): 2.1.345 stops subagents in a scheduled task getting the whole task and retries one-time/API-triggered runs on a startup hiccup; 2.1.346 fixes commands with a timeout over 10 minutes being stopped early in cloud sessions (our renders), subagents ending early after starting a Monitor, and cloud sessions re-running an old message after Stop. /fast now draws from usage credits: routines must never turn it on. Nothing to change (2026-12-12).",
    "2.1.341 (new since 2.1.340): customHeadersHelper for gateways; fixes for scheduled tasks running in several sessions at once or not running after a restart, background sessions repeating a prompt, auto-mode denials on Sonnet/Haiku 5.5, compaction with many large images, Hindi/Bengali text cut at the window edge. Nothing to change: the scheduled-task fix helps our routines on its own (2026-12-11).",
    "2.1.340 (new since 2.1.339): lockedEffortLevel managed setting, Google sign-in for Vertex orgs, gateway refusal of machines without org settings, audit fields, crash/hang fixes (Linux containers, unresponsive git), Code Mode and subagent fixes, MCP timeout and localhost HTTP hook fixes. Nothing for the pipeline: enterprise/gateway features, and routines already run (2026-12-10).",
    "2.1.339 (new since 2.1.337): Haiku 5.5 in /model on Bedrock, Vertex and Foundry; Remote Control, /background and /fork in Code Mode; live output for running commands in Remote Control; fixes (CRLF edits, dropped replies, multi-line paste). Nothing for the pipeline: routines run on the Pro plan, not Bedrock/Vertex (2026-12-09).",
