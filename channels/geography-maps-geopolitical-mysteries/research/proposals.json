@@ -164,6 +164,26 @@
       "route": "adopt",
       "priority": "high",
       "adoptedAt": "2026-12-11"
+    },
+    {
+      "id": "geo-first-frame-known-map",
+      "date": "2026-12-12",
+      "area": "hook",
+      "title": "Open on the place where viewers know it, before any transform",
+      "change": "For a Short whose picture turns, flips or moves a place (Chile sideways, a swap, a merge), the first second shows the place on the ordinary world map in its usual spot and the transform starts on the first spoken verb, instead of opening on the already-transformed shape. Test as a first-second challenger on the why_shaped and what_if_world Shorts that transform a place.",
+      "evidence": [
+        "v-20261208-11 'Turn Chile sideways and it nearly spans the United States': 26% stayed to watch, 23.2% average viewed, 134 engaged of 765 views (channel base 56.2% stayed)",
+        "v-20261127-11 'Why does the road from Alaska to Argentina stop in Panama?': 62.2% stayed, 90.9% viewed, opens on the plain map",
+        "Reviewer should confirm on v-20261208-11's frames whether frame 0 showed Chile already rotated"
+      ],
+      "expectedEffect": "Fewer swipes in the first second on transform Shorts; +5 points stayed to watch on that side",
+      "confidence": "low",
+      "effort": "S",
+      "risk": "One bad Short is thin evidence; the drop may come from the title or topic instead",
+      "metric": "avgViewPct",
+      "status": "new",
+      "route": "experiment",
+      "priority": "normal"
     }
   ]
 }
