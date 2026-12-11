@@ -1,0 +1,19 @@
+{
+  "agent": "research",
+  "day": "2026-12-12",
+  "startedAt": "2026-12-11T19:57:58Z",
+  "finishedAt": "2026-12-11T20:01:23Z",
+  "summary": "Disaster Desk, policy night: found our uploads tell YouTube no synthetic media while the profile says the 3D reconstructions are disclosed (owner warning), and confirmed from YouTube that Shorts revenue needs 10M Shorts views in 90 days from 1 Feb 2027. No topics added; prune dropped 3.",
+  "decision": "acted",
+  "why": "workers/lib/youtube.ts sends containsSyntheticMedia: false for every video, against the profile's rule; YouTube's own 10 Aug post corrects our earlier '10M or 20M, new applicants only' note. The feed's 24 open topics (top 9.06) beat tonight's candidates (Genesis demand 63K, no breakout).",
+  "findings": [
+    {"title": "Uploads never disclose synthetic media", "detail": "containsSyntheticMedia is hard-coded false; the profile says realistic 3D uses the disclosure. Owner-only fix in the notifications.", "link": "https://air.io/en/monetization/youtube-monetization-policy-changes-2026-a-complete-dated-timeline"},
+    {"title": "Shorts revenue bar from 1 Feb 2027: 10M qualified Shorts views in 90 days, members too", "detail": "Below it a channel earns on long videos only. Disaster Desk is about 200x below; long videos are its route.", "link": "https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/"},
+    {"title": "The niche's breakouts run 130 s or 31 s", "detail": "Wings and Whys 56K on 255 subs (130 s), Now it Click 55K on 69 (129 s), Abyss Atlas 53K on 238 (31 s); evidence added to dd-short-75s."}
+  ],
+  "changes": [
+    {"title": "Evidence added to challenger dd-short-75s", "detail": "11 Dec scan lengths", "branch": "agent/research/2026-12-12/disasters-and-engineering-failures-expla"}
+  ],
+  "nextCheck": "2026-12-13",
+  "links": [{"label": "Report", "url": "channels/disasters-and-engineering-failures-expla/research/2026-12-12.md"}]
+}
