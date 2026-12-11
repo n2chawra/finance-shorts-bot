@@ -792,3 +792,13 @@ export const Ship: React.FC<ShipProps> = ({
     </group>
   );
 };
+
+/** Where a Jet's windscreen pane sits (2026-12-11, for v-20261211-41): the same numbers the Jet draws its cockpit
+ * glazing from. `side` -1 is the captain's (left, -z), +1 the first officer's. Gives the pane's centre, its
+ * orientation, its outward normal and its width and height, so a beat can blow that pane out (`PaneBlowout`). */
+export function jetCockpitPane(p: Pick<JetProps, "length" | "sweep" | "tail" | "girth" | "engines" | "span">, side: 1 | -1 = -1): { pos: V3; q: THREE.Quaternion; n: V3; w: number; h: number } {
+  const L = p.length ?? 6;
+  const d = jetDims(p);
+  const k = skinAt(d, d.nose - L * 0.052, side * 0.36, d.r * 0.012);
+  return { pos: k.pos, q: paneQuat(k.n), n: [k.n.x, k.n.y, k.n.z], w: d.r * 0.26, h: d.r * 0.2 };
+}

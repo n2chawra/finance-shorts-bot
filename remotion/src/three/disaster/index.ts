@@ -19,3 +19,4 @@ export * from "./Jackscrew";
 export * from "./CarCarrier";
 export * from "./Lake";
 export * from "./Tower";
+export * from "./Windscreen";
