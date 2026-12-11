@@ -433,6 +433,41 @@ def pace_problems(tl: dict) -> list[str]:
             f"label on a still picture (owner: 'I have to hear to understand what is being taught')"]
 
 
+# ---------------- things act, not the same marks again and again (owner, 2026-12-11, Geography, L-20261211-11) ----------------
+# "in our shorts we keep seeing small small things get animation so it feels like we are seeing the story ... in long
+# video its not like that ... just same animation getting repeated again and again." Measured on the moments' words:
+# 54% of that video's real moments (and 53% of the Mexico long, L-20261209-11) were a mark on a still map: a region
+# fills or lights, a pin drops, a label or tag lands, an arrow, a stamp, an outline. The channel's Shorts: median 36%.
+# The How Tech long the owner called AI slop (L-20261208-21): 48%; the longs he didn't flag: 29-39%. A long video's
+# moments are mostly things happening in the place (troops march, a ship sails, a treaty is signed, a wall goes up).
+MARK_WHAT = re.compile(r"\b(lights?( up)?|lit|paints?|fills?|pins?|tags?|labels?|stamps?|arrows?|outlines?|glows?|writes? on|"
+                       r"draws? (itself|on|in)|highlights?|shades?|flashes|pulses|question mark|ticks? up|rolls? up|counts? up)\b", re.I)
+LONG_MARK_SHARE_MAX = 0.45
+MARK_MOMENTS_MIN = 40     # judged only on a video with this many real moments
+
+
+def is_mark(m: dict) -> bool:
+    """A moment that marks a still picture (a fill, a pin, a label, an arrow, a stamp) instead of something acting."""
+    return bool(MARK_WHAT.search(str(m.get("what") or "")))
+
+
+def repeat_problems(tl: dict) -> list[str]:
+    """A long video whose moments are mostly the same marks on a still picture (owner, 2026-12-11)."""
+    if tl.get("format") != "long":
+        return []
+    real = [(b["id"], m) for b in tl.get("beats") or [] if b.get("scene") in ("directed", "doc")
+            for m in (b.get("params") or {}).get("moments") or [] if isinstance(m, dict) and not is_filler(m)]
+    marks = [i for i, m in real if is_mark(m)]
+    if len(real) < MARK_MOMENTS_MIN or len(marks) / len(real) <= LONG_MARK_SHARE_MAX:
+        return []
+    worst = sorted({i for i in marks}, key=lambda i: -marks.count(i))[:5]
+    return [f"{len(marks)} of {len(real)} moments are the same marks on a still picture (a fill or light, a pin, a label or "
+            f"tag, an arrow, a stamp, an outline; most in {', '.join(worst)}): at most {LONG_MARK_SHARE_MAX:.0%}. Direct it like "
+            f"a Short: the things the line names act in the place (troops march the route, a ship sails, a crowd fills a square, "
+            f"a wall goes up, a signer signs), each beat its own place and pieces, never one stage replaying the same animation "
+            f"(owner: 'same animation getting repeated again and again')"]
+
+
 def picture_problems(tl: dict) -> list[str]:
     """Visual gaps and build actions that don't show what is being said."""
     fps, out = tl["fps"], []
@@ -449,7 +484,7 @@ def picture_problems(tl: dict) -> list[str]:
     if worst[0] > gap_max:
         out.append(f"{worst[0]:.1f} s with nothing new on screen in beat {worst[1]!r} (at most {gap_max} s): "
                    f"add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)")
-    out += filler_problems(tl) + pace_problems(tl)
+    out += filler_problems(tl) + pace_problems(tl) + repeat_problems(tl)
     for b in tl["beats"]:
         if b["scene"] not in ("build", "board") or not b.get("voice"):
             continue

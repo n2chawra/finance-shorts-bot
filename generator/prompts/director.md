@@ -263,6 +263,14 @@ every video look the same: one skyline, floating cards, a header of text. Never 
      A pin, a label writing on or a stamp marks a thing; it doesn't explain it, so give every clause that teaches
      something an action of its own. On a map video, cut in close to the place the line names (the treaty table,
      the river crossing) at street height, not only a closer framing of the same map.
+   - **Directed like a Short, not one stage replaying** (owner, 2026-12-11, on L-20261211-11: "in our shorts we keep
+     seeing small small things get animation so it feels like we are seeing the story ... in long video its not like
+     that ... same animation getting repeated again and again"). That video drew all 49 beats with one data-driven
+     map stage behind seven thin wrappers, and 54% of its moments were fills, pins, labels, arrows and stamps; the
+     channel's Shorts are ~36%. Each chapter gets beats coded like a Short's: their own place (a treaty hall, a
+     port, a train platform, a city square at street height) with kit pieces acting in it (characters, vehicles,
+     crowds, buildings going up or falling), and the map comes back between them. At most 45% of a long video's
+     real moments may be marks on a still picture (`renderer/craft.py` `repeat_problems`; the render fails above it).
 
 17. **The second beat** (owner, 2026-12-10; the reviewer's top lesson on every channel). In a Short, beat 2
    (about 4-8 s) is where every channel loses the most viewers: 16 of 16 measured Disaster Desk Shorts, every
