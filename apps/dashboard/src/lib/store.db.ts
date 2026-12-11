@@ -426,7 +426,7 @@ export async function getOverview(): Promise<Overview> {
     prisma.$queryRaw<{ score: number | null; n: bigint }[]>`
       SELECT AVG(score)::float AS score, COUNT(*) AS n FROM (
         SELECT (style->'animation'->>'score')::float AS score FROM "Video"
-        WHERE "channelId" = ${channelId} AND "deletedAt" IS NULL AND format = 'short' AND status <> 'failed' AND style ? 'animation'
+        WHERE "channelId" = ${channelId} AND "deletedAt" IS NULL AND format = 'short' AND status <> 'failed' AND jsonb_typeof(style->'animation'->'score') = 'number'
         ORDER BY "createdAt" DESC LIMIT 14) t`.catch(() => []),
   ]);
   const settings = await settingsP;
