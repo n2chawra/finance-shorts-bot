@@ -205,3 +205,22 @@ def test_state_shows_the_rotation_and_pauses_on_the_stop_rule(tmp_path: Path, mo
     assert st["mode"] == "paused" and "long stop rule" in st["reason"] and st["long_stop"]["notified_now"] is True
     assert (ch / "notifications" / "studio.json").is_file()
     assert run.state(tmp_path, fmt="long")["long_stop"]["notified_now"] is False
+
+
+def test_a_table_format_topic_without_tables_is_blocked_so_the_rotation_steps_aside(root: Path) -> None:
+    """Owner, 2026-12-11: elimination topics sat 'usable' with no per-country tables, the rotation demanded them and
+    Studio made nothing. A `needsTables` format's topic is blocked until research adds its tables."""
+    from generator import topics
+    global FORMATS
+    saved = FORMATS
+    FORMATS = [short("why_shaped")] + [{**long_(i), **({"needsTables": True} if i != "long_map_history" else {})} for i in ROT]
+    try:
+        put(root, longRotation={"formats": ROT})
+        bare = {"id": "a", "stories": ["long_elimination"], "format": "long"}
+        assert "tables" in (topics.missing_tables(bare, "long", root) or "")
+        assert topics.blocked_reason(bare, "2026-12-11", "long", root)
+        assert topics.missing_tables({**bare, "tables": [{"name": "pop", "values": {"India": 1}}]}, "long", root) is None
+        assert topics.missing_tables({**bare, "tables": [{"what": "population", "url": "https://x"}]}, "long", root)
+        assert topics.missing_tables({**bare, "stories": ["long_map_history"]}, "long", root) is None
+    finally:
+        FORMATS = saved

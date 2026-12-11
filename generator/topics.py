@@ -522,9 +522,30 @@ def blocked_reason(topic: dict, today: str, fmt: str, root: Path = ROOT) -> str 
         return "facts may be out of date (research must confirm the latest release): " + "; ".join(old[:3])
     if invisible(topic, fmt, rules(root)):
         return INVISIBLE
+    if (need := missing_tables(topic, fmt, root)):
+        return need
     # A crowded story is never blocked (owner, 2026-12-03, undoing the 28 Nov block): it ranks lower through the
     # score's `crowd` part when its copies do worse than our own videos, and a plan on it names its own angle.
     return None
+
+
+def missing_tables(topic: dict, fmt: str, root: Path = ROOT) -> str | None:
+    """A topic whose format is drawn from per-country tables (formats.json `needsTables`: elimination rounds, a world
+    sized by one value) can't be made until research puts those tables (renderer/timeline/tables.py) on the topic.
+    Owner, 2026-12-11: such topics sat 'usable' with no tables, so the long rotation kept demanding them and Studio
+    made nothing; blocked, they let the rotation step aside (never a gap) until the tables arrive."""
+    if not isinstance(topic, dict):
+        return None
+    tabs = topic.get("tables") or []
+    if tabs and all(isinstance(t, dict) and isinstance(t.get("values"), dict) and t["values"] for t in tabs):
+        return None   # a table that only names its source (no `values`) is a to-do for research, not a table
+    from . import formats as _formats
+    needs = {f["id"] for f in _formats.load(root, fmt, plannable=False) if f.get("needsTables")}
+    hit = [s for s in topic.get("stories") or [] if s in needs]
+    if not hit:
+        return None
+    return (f"needs per-country `tables` with their values ({hit[0]} computes every deletion or size from one sourced value per "
+            f"country); research must add them to the topic first")
 
 
 def fits(topic: dict, templates: list[str]) -> bool:
