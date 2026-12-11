@@ -1,0 +1,11 @@
+{
+  "notifications": [
+    {
+      "key": "unesco-site-blocked",
+      "severity": "info",
+      "title": "whc.unesco.org can't be reached from the routine",
+      "detail": "A 'sized by World Heritage sites' long topic needs UNESCO's official per-country table. The cloud environment's network policy blocks whc.unesco.org, and secondary lists disagree on the totals, so the topic is on hold (longform/backlog.json geo-long-heritage-sized-by). This is optional and nothing is blocked today.",
+      "fix": "1. Optional: in the claude.ai/code environment used by the Scout routines, add whc.unesco.org to the allowed network domains. 2. The next Scout run will source the table and add the topic."
+    }
+  ]
+}
