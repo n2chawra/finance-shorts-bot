@@ -255,7 +255,7 @@ export default function CalendarPage() {
                   </li>
                 ))}
               </ol>
-            ) : <Empty icon={CalendarDays}>{overview.data?.uploadsPaused ? "Uploads are paused, so nothing is planned." : "Nothing scheduled or planned yet."}</Empty>}
+            ) : <Empty icon={CalendarDays}>Nothing scheduled or planned yet.</Empty>}
           </Card>
           <Card title="Legend" description={`${monthCount} day${monthCount === 1 ? "" : "s"} with an upload this month`}>
             <ul className="flex flex-col gap-2.5 text-[13px] text-ink2">
