@@ -292,6 +292,12 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    `WeldRobot` (six-axis orange arm with a spot-weld gun: `yaw`, `reach`, `squeeze`; children ride on the gun tip), `CarShell`
    (an SUV body in white on a skid), `BodyLine` (`shift`), `CycleDial` (`sweep`, `load`), `ShopSign`, `ShopHall` (`lights`,
    `cellLight`, `fence`), `FIX` (cell layout), `HOLE_X`. From Figure AI's "Production at BMW" post. Illustrations, not to scale.
+8r. **Hover** — `Hover.tsx` (2026-12-11, for v-20261211-22): `Hovercraft` (a passenger hovercraft, Griffon 12000TD layout,
+   nose toward +x, water at y = 0: `lift`, `skirt` inflation (bag and fingers), `fan` and `props` spin angles, `see` x-rays the
+   near side, `air` blurs the fans, `rudder`, `fanLit`, `skirtLit`, `propLit`), `hullY`, `HOVER` (layout), `Sea` (moving waves, `t`,
+   `chop`), `Beach` (sand slope past `HOVER.shore`, concrete pad, terminal), `Spray`, `CushionAir` (air dots: intake → duct →
+   under the hull → out under the skirt, `escape`), `TerminalBoard`. Hovertravel and Griffon Hoverwork's descriptions. Illustrations,
+   not to scale.
 9. **The cast** — `Character3D` "Byte" (poses `idle | point | pointLeft | shrug | surprised | wave |
    think`, faces, seeded blinks, `talk` ranges).
 8j3. **Study pieces** (2026-12-11, studies of the bunker-basement and train-chain videos; How Tech, Disaster Desk, Kaise

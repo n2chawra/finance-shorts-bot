@@ -55,3 +55,4 @@ export * from "./Airbag";
 export * from "./DualSense";
 export * from "./PlaneToilet";
 export * from "./Factory";
+export * from "./Hover";
