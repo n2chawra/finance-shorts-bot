@@ -81,8 +81,8 @@ export const K = {
   counterFront: -0.62,
   cyl: [-0.55, 0, -0.9] as V3,
   stove: [-0.55, 0.86, -0.95] as V3,
-  meter: [1.55, 0, -1.24] as V3,
-  switchboard: [1.95, 1.15, -1.24] as V3,
+  meter: [1.95, 0, -1.24] as V3,
+  switchboard: [2.35, 1.15, -1.24] as V3,
   door: 2.7,
 };
 
