@@ -8,6 +8,13 @@
 //     countersunk bolts through its edge into the frame. `lit` lights that many bolts amber, in order round the ring
 //     (the too-thin ones); `bulge` 0..1 pushes the glass out as the bolts' shafts pull out of their threads; `blow`
 //     0..1 throws the glass off and the bolts after it; `push` 0..1 shows cabin-pressure arrows from behind the glass.
+//     `fly` (optional, the glass's offset at blow = 1) sends the glass and its bolts off along the airflow instead of
+//     straight out at a camera in front (default [-0.6, 0.9, 3.2], the old path).
+//   PaneBlowout `ring` (optional): the hot glow is drawn as the pane's frame with its bolt heads instead of a filled
+//     plate, so the glass stays dark and the frame is what glows.
+//   <PilotOut pos={…} n={…} back={…} size={…} out={…} frame={t} />
+//     a pilot pulled out of an opening: his torso slides out along the normal `n` on `out` 0..0.55, then is folded back
+//     along `back` (the airflow) on 0.55..1, arms trailing and fluttering, shirt rippling; small, no injury shown.
 //   WINDSCREEN gives its size. Illustrations, not to scale. Pure functions of their props: no clocks, no randomness.
 import React, { useMemo } from "react";
 import * as THREE from "three";
@@ -46,8 +53,8 @@ export function windscreenBolts(n: number): [number, number][] {
 const skinZ = (x: number) => { const R = WINDSCREEN.curve; return Math.sqrt(R * R - x * x) - R; };
 
 export const WindscreenFrame: React.FC<{
-  lit?: number; bolts?: number; bulge?: number; blow?: number; hot?: number; push?: number; frame?: number; skin?: string;
-}> = ({ lit = 0, bolts = 90, bulge = 0, blow = 0, hot = 0, push = 0, frame = 0, skin = "#eef1f4" }) => {
+  lit?: number; bolts?: number; bulge?: number; blow?: number; hot?: number; push?: number; frame?: number; skin?: string; fly?: V3;
+}> = ({ lit = 0, bolts = 90, bulge = 0, blow = 0, hot = 0, push = 0, frame = 0, skin = "#eef1f4", fly }) => {
   const { W, H, frame: F } = WINDSCREEN;
   const pts = useMemo(() => windscreenBolts(bolts), [bolts]);
   const skinMat = useMemo(() => paintedMetal(skin), [skin]);
@@ -68,7 +75,7 @@ export const WindscreenFrame: React.FC<{
   }, [W, H]);
   const out = k01(bulge) * 0.1;
   const b = k01(blow);
-  const gPos: V3 = [-0.6 * b * b, 0.9 * b, out + 3.2 * b];
+  const gPos: V3 = fly ? [fly[0] * b * b, fly[1] * b, out + fly[2] * b] : [-0.6 * b * b, 0.9 * b, out + 3.2 * b];
   const gRot: V3 = [0.9 * b, 1.4 * b, 0.5 * b];
   const hotCol = hot > 0 ? ramp(0.45 + 0.55 * k01(hot)) : null;
   return (
@@ -118,7 +125,9 @@ export const WindscreenFrame: React.FC<{
       )}
       {/* after the blow: the bolts tumbling away */}
       {b > 0 && b < 1 && pts.filter((_, i) => i % 3 === 0).map(([x, y], i) => (
-        <mesh key={`f${i}`} position={[x * (1 + 1.5 * b), y + b * (0.6 + hash(i, 3)), 0.2 + b * (1.5 + 2 * hash(i, 4))]} rotation-x={b * 9 * hash(i, 5)} rotation-y={b * 7} material={boltMat}>
+        <mesh key={`f${i}`} position={fly
+          ? [x + b * b * fly[0] * (0.8 + 0.6 * hash(i, 4)), y + b * (fly[1] * 0.6 + 0.5 * (hash(i, 3) - 0.3)), 0.2 + b * fly[2] * (0.5 + 0.6 * hash(i, 4))]
+          : [x * (1 + 1.5 * b), y + b * (0.6 + hash(i, 3)), 0.2 + b * (1.5 + 2 * hash(i, 4))]} rotation-x={b * 9 * hash(i, 5)} rotation-y={b * 7} material={boltMat}>
           <cylinderGeometry args={[0.02, 0.02, 0.1, 6]} />
         </mesh>
       ))}
@@ -127,14 +136,22 @@ export const WindscreenFrame: React.FC<{
 };
 
 /** On a whole Jet: the pane's frame glowing, then the pane blown off and papers streaming from the hole. */
-export const PaneBlowout: React.FC<{ pane: { pos: V3; q: THREE.Quaternion; n: V3; w: number; h: number }; blow?: number; hot?: number; frame?: number; papers?: number }> = ({ pane, blow = 0, hot = 0, frame = 0, papers = 14 }) => {
+export const PaneBlowout: React.FC<{ pane: { pos: V3; q: THREE.Quaternion; n: V3; w: number; h: number }; blow?: number; hot?: number; frame?: number; papers?: number; ring?: boolean }> = ({ pane, blow = 0, hot = 0, frame = 0, papers = 14, ring = false }) => {
   const b = k01(blow);
   const [nx, ny, nz] = pane.n;
   const hotCol = ramp(0.45 + 0.55 * k01(hot));
   return (
     <group>
-      {hot > 0 && b <= 0 && (
+      {hot > 0 && b <= 0 && !ring && (
         <mesh position={pane.pos} quaternion={pane.q} material={glow(hotCol, 0.8 * k01(hot))}><boxGeometry args={[pane.w * 1.18, pane.h * 1.22, 0.012]} /></mesh>
+      )}
+      {hot > 0 && b <= 0 && ring && (
+        <group position={pane.pos} quaternion={pane.q}>
+          <mesh material={glow("#0d1722", 0.95)}><boxGeometry args={[pane.w, pane.h, 0.003]} /></mesh>
+          {([[0, pane.h * 0.56, pane.w * 1.16, pane.h * 0.12], [0, -pane.h * 0.56, pane.w * 1.16, pane.h * 0.12], [-pane.w * 0.55, 0, pane.w * 0.1, pane.h], [pane.w * 0.55, 0, pane.w * 0.1, pane.h]] as const).map(([x, y, w, h], i) => (
+            <mesh key={i} position={[x, y, 0.002]} material={glow(hotCol, 0.55 + 0.4 * k01(hot) + 0.05 * Math.sin(frame / 4 + i))}><boxGeometry args={[w, h, 0.004]} /></mesh>
+          ))}
+        </group>
       )}
       {b > 0 && (
         <>
@@ -159,6 +176,53 @@ export const PaneBlowout: React.FC<{ pane: { pos: V3; q: THREE.Quaternion; n: V3
           })}
         </>
       )}
+    </group>
+  );
+};
+
+/** A pilot pulled out of an opening by the rushing air (see the header). Pure function of its props. */
+export const PilotOut: React.FC<{ pos: V3; n: V3; back: V3; size?: number; out?: number; frame?: number; shirt?: string; skinTone?: string }> = ({
+  pos, n, back, size = 0.14, out = 0, frame = 0, shirt = "#f4f6f8", skinTone = "#d9b08c",
+}) => {
+  const o = k01(out);
+  const shirtMat = useMemo(() => paintedMetal(shirt), [shirt]);
+  const skinMat = useMemo(() => paintedMetal(skinTone), [skinTone]);
+  const tieMat = useMemo(() => paintedMetal("#1d2a4f"), []);
+  if (o <= 0) return null;
+  const N = new THREE.Vector3(...n).normalize();
+  const B = new THREE.Vector3(...back).normalize();
+  // slide out along the normal, then fold back along the airflow (eased, with a little overshoot and a shudder)
+  const slide = Math.min(1, o / 0.55);
+  const slideE = 1 - (1 - slide) ** 3;
+  const fold = k01((o - 0.55) / 0.45);
+  const foldE = fold < 1 ? 1 - (1 - fold) ** 3 + Math.sin(fold * Math.PI) * 0.08 : 1;
+  const shudder = Math.sin(frame * 1.7) * 0.04 * o;
+  const dir = N.clone().multiplyScalar(1 - 0.85 * foldE).addScaledVector(B, foldE + shudder).normalize();
+  const len = size * 0.62;
+  const base = new THREE.Vector3(...pos).addScaledVector(N, -size * 0.35 * (1 - slideE));
+  const mid = base.clone().addScaledVector(dir, len * 0.5 * slideE);
+  const shoulders = base.clone().addScaledVector(dir, len * slideE);
+  const head = shoulders.clone().addScaledVector(dir, size * 0.17);
+  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+  const side = new THREE.Vector3().crossVectors(dir, N);
+  if (side.lengthSq() < 1e-6) side.set(0, 0, 1);
+  side.normalize();
+  const arms = [-1, 1].map((s) => {
+    const sh = shoulders.clone().addScaledVector(side, s * size * 0.14);
+    const flap = Math.sin(frame * 0.9 + s * 1.3) * 0.35 + 0.3;
+    const a = B.clone().multiplyScalar(0.9).addScaledVector(side, s * flap).addScaledVector(N, 0.25 * Math.cos(frame * 0.7 + s)).normalize();
+    const c = sh.clone().addScaledVector(a, size * 0.24);
+    return { c, q: new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), a) };
+  });
+  const ripple = 1 + 0.06 * Math.sin(frame * 2.3);
+  return (
+    <group>
+      <mesh position={mid.toArray()} quaternion={q} scale={[ripple, 1, 1 / ripple]} material={shirtMat} castShadow><capsuleGeometry args={[size * 0.13, len * Math.max(0.05, slideE) * 0.8, 4, 12]} /></mesh>
+      <mesh position={mid.clone().addScaledVector(N, size * 0.1).toArray()} quaternion={q} material={tieMat}><boxGeometry args={[size * 0.05, len * 0.7 * slideE, size * 0.02]} /></mesh>
+      {slide > 0.5 && <mesh position={head.toArray()} material={skinMat} castShadow><sphereGeometry args={[size * 0.11, 16, 12]} /></mesh>}
+      {slide > 0.6 && arms.map((a, i) => (
+        <mesh key={i} position={a.c.toArray()} quaternion={a.q} material={shirtMat} castShadow><capsuleGeometry args={[size * 0.045, size * 0.4, 4, 8]} /></mesh>
+      ))}
     </group>
   );
 };
