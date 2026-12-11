@@ -1,0 +1,43 @@
+{
+  "agent": "scout",
+  "day": "2026-12-11",
+  "channel": "geography-maps-geopolitical-mysteries",
+  "startedAt": "2026-12-11T06:25:46Z",
+  "finishedAt": "2026-12-11T06:28:12Z",
+  "summary": "Geography long-video scan, focused on script structure. The feed has 5 usable topics covering every due format, so I added none. I added a demand check to each topic and routed one script fix: in map-history videos the first border change must come within 30 seconds.",
+  "decision": "acted",
+  "why": "The feed has 5 usable topics against the 4 required, and elimination and world rule are due with open topics. The Mexico long video (L-20261209-11) did not change its map until 1:36.",
+  "findings": [
+    {
+      "title": "The 'what if every country / sized by' family holds",
+      "detail": "In the market data of 2026-12-08, all 5 new videos are past 10K, including 70K and 50K from channels of about 100 subscribers."
+    },
+    {
+      "title": "Elimination and map-history families not re-checked",
+      "detail": "Their market searches were added after the 2026-12-08 data was generated. Thursday's market run has not run yet."
+    },
+    {
+      "title": "Mexico long: the map stands still for the first 96 s",
+      "detail": "Chapter 1 spends 55 s on the 1821 outline before anything changes."
+    }
+  ],
+  "changes": [
+    {
+      "title": "backlog: geo-long-first-change-by-30s (adopt, script)",
+      "detail": "Every map-history chapter opens on a change to the outline, with the first redraw by 0:30.",
+      "branch": "agent/scout/2026-12-11/geography-maps-geopolitical-mysteries"
+    },
+    {
+      "title": "topics.json: demand_check on 5 open topics",
+      "detail": "The 2 world-rule topics are confirmed; the other 3 wait for the next market run.",
+      "branch": "agent/scout/2026-12-11/geography-maps-geopolitical-mysteries"
+    }
+  ],
+  "nextCheck": "2026-12-14",
+  "links": [
+    {
+      "label": "Report",
+      "url": "channels/geography-maps-geopolitical-mysteries/longform/2026-12-11.md"
+    }
+  ]
+}

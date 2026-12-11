@@ -65,6 +65,28 @@
       "priority": "high",
       "found": "2026-12-09",
       "status": "open"
+    },
+    {
+      "id": "geo-long-first-change-by-30s",
+      "kind": "craft",
+      "title": "Map history: the map changes for the first time within 30 s, and every chapter opens on a change",
+      "detail": "In our first long video (L-20261209-11, Mexico, 281 s) the hook promises a map losing half its land, but the first border change on screen (Texas lifting off, beat c2-republic) only lands at 1:36. Chapter 1 spends 55 s (c1-cordoba to c1-empty, 9 beats) describing the 1821 map while it stands still: states listed, the Adams-Onís line, Central America. For long_map_history scripts: chapter 1 at most 3 beats (~20 s) of the starting outline, the first redraw by 0:30; every chapter's first beat is a change to the outline on its spoken word (a piece lifting off, a line moving), the why comes after it; spoken lists of places (c1-states, c4-list1/2) become one beat with each place lit on its word. Keep the strongest change last and the recap-and-tease at ~2:00-2:40 as now. How we will know: the Studio script's first outline change starts before 30 s (beat 'from' in timeline.json), and the long's retention at 1:00 (stats drop points) beats L-20261209-11's once both have 7 days.",
+      "where": "script",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-11",
+      "status": "open"
+    },
+    {
+      "id": "geo-long-heritage-sized-by",
+      "kind": "idea",
+      "title": "Topic idea held: every country resized by its UNESCO World Heritage sites",
+      "detail": "A long_world_rule topic on one official table (UNESCO's list after the 48th session, Busan, July 2026: 1,273 sites in 173 countries). Not added: whc.unesco.org is outside this session's network, and secondary lists disagree on the top totals (Italy 61 or 62, China 60 or 61, France 54 or 56), so no per-country table can be sourced tonight. Add it when the official per-country table can be read (or research puts it in a data file with its URL).",
+      "where": "script",
+      "route": "owner",
+      "priority": "normal",
+      "found": "2026-12-11",
+      "status": "open"
     }
   ]
 }
