@@ -262,5 +262,32 @@
       "warning: beat 'up' runs 6.3 s with 3.4 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
       "warning: beat 'turn' runs 9.2 s with 3.2 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
     ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-11T02:30:26.375799+00:00",
+    "finishedAt": "2026-12-11T02:30:26.375799+00:00",
+    "notes": [
+      "[script] 0:39-0:44 payoff beat (Payoff.tsx): Kerala's 1.9% -> 2.4% is a floating black Ticker card in screen space at the top of the frame (x280,y420), over Gujarat/Maharashtra and far from Kerala, a headline card rather than a figure on a thing in the place (Directed shots rule; QA rule D). In the same stills Karnataka is lit the same amber as Kerala and is far bigger, so on mute the payoff figure reads as nobody's or Karnataka's. Fix: put the share on a sign or board planted in Kerala (as the Shares beat does) and rolled there, and dim Karnataka or light Kerala alone.",
+      "[minor] 0:30 the formula board hangs empty for the first part of the turn beat (only the title) before the 42.5% bar fills.",
+      "[minor] 0:44-0:48 loop: the 'आपकी राय?' sign from params.moments never appears; the down-arrow on UP's 17.619% board does land.",
+      "[minor] 0:23-0:28 the two view signposts read only 'एक राय' / 'दूसरी राय' with no words of each view; the first stands on the west coast rather than on the south.",
+      "[minor] 0:04-0:10 beat 2 is 5.6 s, a little over lesson 1's under-5 s; it does give the first fact (UP 17.619%) on the hook's state.",
+      "[minor] Kerala's 2.4% is already shown at 0:20, so the payoff's new figure is only the old 1.9%; and frame 0 / thumbnail light Karnataka the same amber as Kerala under a lone 'केरलम' label."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-11T02:30:45.821668+00:00",
+    "finishedAt": "2026-12-11T02:33:09.039333+00:00",
+    "notes": [
+      "fingerprint: db380a53a4498d74.cfdbda71bdd9cc9c",
+      "49 s, ember/monsoon (preview only)",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "warning: beat 'up' runs 6.3 s with 3.4 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+      "warning: beat 'turn' runs 9.2 s with 3.2 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
   }
 ]

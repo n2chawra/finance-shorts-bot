@@ -30,7 +30,7 @@ const Loop: React.FC<SceneProps> = (p) => {
           <StateTag state="Kerala" k={m.pop(ry, 8)} size={46} dy={-60} />
         </MapView>
       </View>
-      <Sign x={540} y={760} text="आपकी राय?" h={130} size={70} pole={200} color="#f7f0dc" k={m.pop(ap - 2, 8)} hit={ry + 6} out={aj} />
+      <Sign x={540} y={760} text="आपकी राय?" h={130} size={70} pole={200} color="#f7f0dc" k={m.pop(ap - 2, 8)} hit={ry + 6} />
     </Stage>
   );
 };
