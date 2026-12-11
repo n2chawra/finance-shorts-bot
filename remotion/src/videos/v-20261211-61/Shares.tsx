@@ -4,7 +4,7 @@ import React from "react";
 import type { SceneProps } from "../../scenes/kit";
 import { Stage, View, motion } from "../../flat/kit";
 import { Sign } from "../../flat/life";
-import { At, BG, CoinStack, F, LL_, MapView, NORTH_C, SOUTH_C, camera, lit } from "./props";
+import { At, BG, CoinStack, F, LL_, MapView, NORTH_C, SOUTH_C, camera, lit, nudge } from "./props";
 
 type Params = { fig?: { ka?: string; kl?: string } };
 
@@ -12,7 +12,7 @@ const Shares: React.FC<SceneProps> = (p) => {
   const m = motion(p);
   const fig = (p.beat.params as Params).fig ?? {};
   const ka = m.at("karnataka", 2), dk = m.at("aur", 40), kl = m.at("kerala", 50);
-  const frame = camera(m, [[0, F.centre], [ka, F.south], [dk, F.kerala]]);
+  const frame = nudge(camera(m, [[0, F.centre], [ka, F.south], [dk, F.kerala]]), m, [1.5, 2.7, 3.9, 4.8], p.fps);
   return (
     <Stage p={p} bg={BG} vignette={0.35}>
       <View zoom={1.03 + m.wave(70, 0.012)}>
@@ -31,7 +31,7 @@ const Shares: React.FC<SceneProps> = (p) => {
           <At at={LL_.kl}>{(x, y) => (
             <g>
               <CoinStack x={x + 130} y={y + 10} n={3} k={m.lerp([kl, kl + 10], [0, 1])} hit={kl + 10} />
-              <Sign x={x - 40} y={y + 60} text={fig.kl ?? ""} h={120} size={66} pole={170} color="#ffe9c2" k={m.pop(kl, 8)} hit={kl + 12} />
+              <Sign x={x - 170} y={y + 200} text={fig.kl ?? ""} h={120} size={66} pole={170} color="#ffe9c2" k={m.pop(kl, 8)} hit={kl + 12} />
             </g>
           )}</At>
         </MapView>

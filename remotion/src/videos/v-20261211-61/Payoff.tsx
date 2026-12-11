@@ -4,7 +4,7 @@ import React from "react";
 import type { SceneProps } from "../../scenes/kit";
 import { Stage, View, motion } from "../../flat/kit";
 import { Ticker } from "../../flat/life";
-import { At, BG, CoinStack, F, LL_, MapView, SOUTH_C, camera, lit } from "./props";
+import { At, BG, CoinStack, F, LL_, MapView, SOUTH_C, camera, lit, nudge } from "./props";
 
 type Params = { fig?: { kl0?: string; kl1?: string } };
 
@@ -12,7 +12,7 @@ const Payoff: React.FC<SceneProps> = (p) => {
   const m = motion(p);
   const fig = (p.beat.params as Params).fig ?? {};
   const kl = m.at("kerala", 8), hs = m.at("hissa", 24), bk = m.at("badha", 70);
-  const frame = camera(m, [[0, F.south], [kl, F.kerala]]);
+  const frame = nudge(camera(m, [[0, F.south], [kl, F.kerala]]), m, [2.3, 3.3, 4.6, 5.5], p.fps);
   return (
     <Stage p={p} bg={BG} vignette={0.35}>
       <View zoom={1.03 + m.wave(70, 0.012)}>

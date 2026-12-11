@@ -5,7 +5,7 @@ import React from "react";
 import type { SceneProps } from "../../scenes/kit";
 import { Stage, View, motion } from "../../flat/kit";
 import { Stamp } from "../../flat/life";
-import { BG, F, FormulaBoard, MapView, NORTH_C, SOUTH_C, camera, lit } from "./props";
+import { BG, F, FormulaBoard, MapView, NORTH_C, SOUTH_C, camera, lit, nudge } from "./props";
 
 type Params = { fig?: { gdp?: string; income?: string } };
 
@@ -15,7 +15,7 @@ const Turn: React.FC<SceneProps> = (p) => {
   const income = (p.beat.params as Params).fig?.income ?? "";
   const am = m.at("aamdani", 20), fq = m.at("farq", 30), p2 = m.at("par2", 60);
   const pr = m.at("par", 2), ph = m.at("pehli", 16), jd = m.at("juda", 30), gd = m.at("gdp", 44), yg = m.at("yogdan", 62);
-  const frame = camera(m, [[0, F.india], [ph, F.south]]);
+  const frame = nudge(camera(m, [[0, F.india], [ph, F.south]]), m, [3.4, 4.5, 8.2], p.fps);
   const drop = m.lerp([p2, p2 + 12], [0, 60]);
   return (
     <Stage p={p} bg={m.t > p2 ? "#2a1d14" : BG} vignette={0.4}>

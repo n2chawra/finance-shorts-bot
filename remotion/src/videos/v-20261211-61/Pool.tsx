@@ -6,7 +6,7 @@ import type { SceneProps } from "../../scenes/kit";
 import { Block, INK, Stage, Txt, View, motion } from "../../flat/kit";
 import { Alive, Sign } from "../../flat/life";
 import { useAt } from "../../flat/map";
-import { BG, F, FlyCoin, LL_, MapView, NORTH_C, SOUTH_C, camera, lit, type LL } from "./props";
+import { BG, F, FlyCoin, LL_, MapView, NORTH_C, SOUTH_C, camera, lit, nudge, type LL } from "./props";
 
 type Params = { fig?: { pool?: string } };
 
@@ -36,7 +36,7 @@ const Pool: React.FC<SceneProps> = (p) => {
   const m = motion(p);
   const pool = (p.beat.params as Params).fig?.pool ?? "";
   const c = m.at("center", 2), ap = m.at("apne", 12), st = m.at("states", 30), bt = m.at("bant", 42), ty = m.at("tay", 70), fn = m.at("finance", 85);
-  const frame = camera(m, [[0, F.delhi], [bt, F.india], [fn, F.north]]);
+  const frame = nudge(camera(m, [[0, F.delhi], [bt, F.india], [fn, F.north]]), m, [3.5, 5.2, 6.1], p.fps);
   const targets: LL[] = [LL_.up, LL_.bihar, LL_.ka, LL_.kl];
   return (
     <Stage p={p} bg={BG} vignette={0.35}>

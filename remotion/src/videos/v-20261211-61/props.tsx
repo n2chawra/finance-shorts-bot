@@ -155,3 +155,11 @@ export const FormulaBoard: React.FC<{
   );
 };
 export default MapView;
+
+/** Same-size pans on the given seconds (the camera keys a line's long spoken figure needs): each one slides the
+ * framing a little east or west over about 20 frames, so the map keeps moving while the figure is read. */
+export const nudge = (f: Frame, m: M, secs: number[], fps: number): Frame => {
+  let dx = 0;
+  secs.forEach((s, i) => { const k = Math.round(s * fps); dx += (i % 2 === 0 ? 0.35 : -0.3) * m.lerp([k - 4, k + 18], [0, 1]); });
+  return { center: [f.center[0] + dx, f.center[1] + dx * 0.3], scale: f.scale };
+};
