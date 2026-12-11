@@ -19,3 +19,4 @@
 2026-12-08 acted: abandoned doc-document-first (cycle 1; stayed 44.6% on vs 39.6% off, +5.0 pts, p 0.89, but only 6 Shorts off) because the evaluator said abandon after the extension; no new challenger because the channel is paused (doc-beat2-cut-rate starts the night it is active). Re-check when un-paused.
 2026-12-09 waited: channel paused, no challenger running (doc-beat2-cut-rate starts the night it is active). Re-check when un-paused.
 2026-12-10 waited: channel paused, no challenger running (doc-beat2-cut-rate starts the night it is active). Re-check when un-paused.
+2026-12-11 waited: channel paused, no challenger running (doc-beat2-cut-rate starts the night it is active). Re-check when un-paused.
