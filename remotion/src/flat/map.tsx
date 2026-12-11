@@ -63,6 +63,8 @@ export function country(name: string, detail: "110m" | "50m" = "50m"): Country |
 export const REGIONS: Record<string, { of: string; keep: (lon: number, lat: number) => boolean }> = {
   // the mainland, the panhandle and the islands, the Aleutians past the date line included; not Washington's islands
   alaska: { of: "United States of America", keep: (lon, lat) => lat > 51 && (lon < -129 || lon > 170) },
+  // France's piece of South America, beside Brazil (v-20261212-11): its own flag and trace on a close shot
+  "french guiana": { of: "France", keep: (lon, lat) => lon > -56 && lon < -50 && lat > 1 && lat < 7 },
 };
 const regionCache = new Map<string, Country | null>();
 export function region(name: string, detail: "110m" | "50m" = "50m"): Country | undefined {
@@ -79,7 +81,7 @@ export function region(name: string, detail: "110m" | "50m" = "50m"): Country | 
       const lon = ring.reduce((a, p) => a + p[0]!, 0) / ring.length, lat = ring.reduce((a, p) => a + p[1]!, 0) / ring.length;
       return r.keep(lon, lat);
     });
-    const nice = name.charAt(0).toUpperCase() + name.slice(1);
+    const nice = name.replace(/(^|\s)\S/g, (c) => c.toUpperCase());   // "French Guiana", as the colors key is written
     if (kept.length) out = { type: "Feature", id: `region-${name.toLowerCase()}`, properties: { name: nice }, geometry: { type: "MultiPolygon", coordinates: kept } };
   }
   regionCache.set(key, out);
