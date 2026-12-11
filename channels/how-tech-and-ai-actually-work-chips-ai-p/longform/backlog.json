@@ -357,6 +357,17 @@
       "priority": "normal",
       "found": "2026-12-10",
       "status": "open"
+    },
+    {
+      "id": "tech-long-feed-wikipedia-facts",
+      "kind": "bug",
+      "title": "Long feed topics sourced from Wikipedia can no longer be made",
+      "detail": "Since 2026-12-11 check-plan refuses any topic with a Wikipedia fact on this channel (generator/topics.py wikipedia_problems; the profile doesn't list Wikipedia). On 2026-12-11 every usable long topic but one was blocked: rocket-33-engines (all 8 facts), crossrail-under-the-tube (3 of 8), ai-noise-to-picture (all 8); the energy-water topic was blocked as a repeat of the last format. Studio re-sourced rocket-33-engines from SpaceX's Starship page, The Register (Flight 5) and the Smithsonian NASM (F-1) and made L-20261211-21 from it. Scout: re-source crossrail-under-the-tube and ai-noise-to-picture (official or reputable publishers), and source every new long topic that way, or the next Studio run may have nothing usable.",
+      "where": "feed",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-11",
+      "status": "open"
     }
   ]
 }
