@@ -1,0 +1,713 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 28513,
+ "story": "map_experiment",
+ "shape": "the-race",
+ "currency": "USD",
+ "style": {
+  "palette": "forest",
+  "genre": "atlas",
+  "key": "D",
+  "bpm": 88,
+  "look": {
+   "stage": "studio",
+   "header": "ribbon",
+   "holder": "box",
+   "entrance": "drop"
+  }
+ },
+ "arms": {
+  "length": "30-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "Madrid or Santiago: which capital would you have bet on? Comment",
+ "feed_id": "2026-12-08-countries-stand-up",
+ "facts": [
+  {
+   "label": "Italy's surface area, square km",
+   "value": 302068,
+   "unit": "km2",
+   "as_of": "2025-07-01",
+   "source": "UN Statistics Division",
+   "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Chile's surface area, square km",
+   "value": 756102,
+   "unit": "km2",
+   "as_of": "2025-07-01",
+   "source": "UN Statistics Division",
+   "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+   "fixed": true
+  },
+  {
+   "label": "United States's surface area, square km",
+   "value": 9833517,
+   "unit": "km2",
+   "as_of": "2025-07-01",
+   "source": "UN Statistics Division",
+   "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "bal",
+   "kind": "physics",
+   "experiment": "balance",
+   "countries": [
+    "Spain",
+    "France",
+    "Russia",
+    "Chile",
+    "United States of America",
+    "United Kingdom",
+    "India",
+    "Canada",
+    "Australia",
+    "Italy",
+    "Brazil",
+    "Mongolia"
+   ],
+   "pins": {
+    "Spain": [
+     -3.7,
+     40.42
+    ],
+    "France": [
+     2.35,
+     48.86
+    ],
+    "Russia": [
+     37.62,
+     55.75
+    ],
+    "Chile": [
+     -70.67,
+     -33.45
+    ],
+    "United States of America": [
+     -77.04,
+     38.91
+    ],
+    "United Kingdom": [
+     -0.13,
+     51.51
+    ],
+    "India": [
+     77.21,
+     28.61
+    ],
+    "Canada": [
+     -75.7,
+     45.42
+    ],
+    "Australia": [
+     149.13,
+     -35.28
+    ],
+    "Italy": [
+     12.5,
+     41.9
+    ],
+    "Brazil": [
+     -47.88,
+     -15.79
+    ],
+    "Mongolia": [
+     106.91,
+     47.92
+    ]
+   },
+   "pin_height": 0.6
+  }
+ ],
+ "studied_skip": "a map experiment on plates and pins: no country is first named as a map fill, no area compared to a familiar place, no cut between distant map regions, and the one count is the sim's own scoreboard",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "spain",
+  "sec": 3.6,
+  "words": "Only *one* stays up",
+  "figure": "{bal_offset_spain}",
+  "tag": "Madrid",
+  "angle": "claim",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "hTzs5vGDa18",
+    "views": 555809,
+    "what": "the plan's demand Short: country shapes balanced on a point at their capital, tipping"
+   }
+  ],
+  "pattern": "a country plate on a pin tipping, the question big; ours shows the row of fallen plates and Spain standing"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Put Russia on a pin at Moscow and it crashes.",
+   "events": {
+    "russia": {
+     "word": "Russia"
+    },
+    "pin": {
+     "word": "pin"
+    },
+    "moscow": {
+     "word": "Moscow"
+    },
+    "crashes": {
+     "word": "crashes"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "a pin standing on the map of Russia: Russia as a plate in its flag balanced on it under Moscow's star",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "crashes",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "russia",
+      "what": "Russia's plate, already wobbling on its pin, rocks toward the east"
+     },
+     {
+      "at": "pin",
+      "what": "the pin under Moscow glints as the camera follows it"
+     },
+     {
+      "at": "moscow",
+      "what": "Moscow's red star flashes on the plate"
+     },
+     {
+      "at": "crashes",
+      "what": "the plate tips over and its far edge slams onto the floor with dust"
+     },
+     {
+      "at": "crashes",
+      "what": "a gold ring shows its balance point far to the east"
+     }
+    ],
+    "things": [
+     "Russia plate",
+     "pin",
+     "Moscow star",
+     "floor",
+     "gold ring"
+    ],
+    "fig": {},
+    "sim": "@bal.track",
+    "moment": "none: a country cut-out balanced on a pin; the land doesn't change"
+   }
+  },
+  {
+   "id": "russia",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "Russia's balance point sits {bal_offset_russia} from Moscow.",
+   "events": {
+    "russias": {
+     "word": "Russia's"
+    },
+    "balance": {
+     "word": "balance"
+    },
+    "point": {
+     "word": "point"
+    },
+    "moscow": {
+     "word": "Moscow"
+    },
+    "sits": {
+     "word": "sits"
+    },
+    "from": {
+     "word": "from"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "RussiaPoint",
+    "place": "close on the tipped Russia plate: a gold ring on its balance point deep in Siberia, a dashed line back to Moscow",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "sits",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "russias",
+      "what": "the fallen plate lifts back level on its pin"
+     },
+     {
+      "at": "balance",
+      "what": "a sign drops beside it"
+     },
+     {
+      "at": "point",
+      "what": "a gold ring lands on Russia's balance point far to the east, a dashed line back to Moscow's star"
+     },
+     {
+      "at": "sits",
+      "what": "the camera pulls back to show the whole line as the sign's distance rolls up"
+     },
+     {
+      "at": "from",
+      "what": "the gold ring pulses on the balance point at the line's far end"
+     },
+     {
+      "at": "moscow",
+      "what": "Moscow's star flashes and the sign hops"
+     }
+    ],
+    "things": [
+     "Russia plate",
+     "gold ring",
+     "dashed line",
+     "distance sign",
+     "Moscow star"
+    ],
+    "fig": {
+     "off": "{bal_offset_russia}"
+    },
+    "sim": "@bal.track",
+    "moment": "none: a country cut-out balanced on a pin; the land doesn't change"
+   }
+  },
+  {
+   "id": "france",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Does any country stay up? France tips {bal_dir_france}: Paris is {bal_offset_france} off its middle.",
+   "events": {
+    "any": {
+     "word": "any"
+    },
+    "stay": {
+     "word": "stay"
+    },
+    "france": {
+     "word": "France"
+    },
+    "tips": {
+     "word": "tips"
+    },
+    "paris": {
+     "word": "Paris"
+    },
+    "off": {
+     "word": "off"
+    },
+    "middle": {
+     "word": "middle"
+    },
+    "is": {
+     "word": "is"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "France",
+    "place": "France's plate on a pin under Paris, close, the map of Europe dim beneath",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "paris",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "any",
+      "what": "an empty pin waits on the floor with a question mark over it"
+     },
+     {
+      "at": "stay",
+      "what": "the question mark wobbles"
+     },
+     {
+      "at": "france",
+      "what": "France's plate drops onto its pin in its flag"
+     },
+     {
+      "at": "tips",
+      "what": "it tips over and an arrow on the floor points the way it fell"
+     },
+     {
+      "at": "paris",
+      "what": "Paris's star flashes and a sign drops beside the plate"
+     },
+     {
+      "at": "is",
+      "what": "a gold ring lands on France's middle, a dashed line back to Paris, as the sign's distance rolls up"
+     },
+     {
+      "at": "off",
+      "what": "the dashed line glows"
+     },
+     {
+      "at": "middle",
+      "what": "the camera eases in and the sign hops"
+     }
+    ],
+    "things": [
+     "France plate",
+     "pin",
+     "Paris star",
+     "arrow",
+     "gold ring",
+     "distance sign",
+     "question mark"
+    ],
+    "fig": {
+     "dir": "{bal_dir_france}",
+     "off": "{bal_offset_france}"
+    },
+    "sim": "@bal.track",
+    "moment": "none: a country cut-out balanced on a pin; the land doesn't change"
+   }
+  },
+  {
+   "id": "usa",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "The United States falls {bal_dir_united_states_of_america}. Washington is {bal_offset_united_states_of_america} off.",
+   "events": {
+    "united": {
+     "word": "United"
+    },
+    "states": {
+     "word": "States"
+    },
+    "falls": {
+     "word": "falls"
+    },
+    "washington": {
+     "word": "Washington"
+    },
+    "off": {
+     "word": "off"
+    },
+    "is": {
+     "word": "is"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Usa",
+    "place": "the United States' plate on a pin under Washington, on the east edge of the country",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "washington",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "united",
+      "what": "the United States' plate drops onto its pin under Washington"
+     },
+     {
+      "at": "states",
+      "what": "it wobbles as the far west side starts to sag"
+     },
+     {
+      "at": "falls",
+      "what": "it tips over and an arrow on the floor points where it fell"
+     },
+     {
+      "at": "washington",
+      "what": "Washington's star flashes and a sign drops beside the plate"
+     },
+     {
+      "at": "is",
+      "what": "a gold ring lands far inland on the balance point, a dashed line back to Washington, as the sign's distance rolls up"
+     },
+     {
+      "at": "off",
+      "what": "the sign hops"
+     }
+    ],
+    "things": [
+     "United States plate",
+     "pin",
+     "Washington star",
+     "arrow",
+     "gold ring",
+     "distance sign"
+    ],
+    "fig": {
+     "dir": "{bal_dir_united_states_of_america}",
+     "off": "{bal_offset_united_states_of_america}"
+    },
+    "sim": "@bal.track",
+    "moment": "none: a country cut-out balanced on a pin; the land doesn't change"
+   }
+  },
+  {
+   "id": "chile",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "Chile gets close: Santiago is only {bal_offset_chile} off. Can it hold? It tips.",
+   "events": {
+    "chile": {
+     "word": "Chile"
+    },
+    "close": {
+     "word": "close"
+    },
+    "santiago": {
+     "word": "Santiago"
+    },
+    "only": {
+     "word": "only"
+    },
+    "hold": {
+     "word": "hold"
+    },
+    "tips": {
+     "word": "tips"
+    },
+    "off": {
+     "word": "off"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Chile",
+    "place": "Chile's long thin plate on a pin under Santiago, close",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "santiago",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "chile",
+      "what": "Chile's long plate drops onto its pin"
+     },
+     {
+      "at": "close",
+      "what": "it balances, barely wobbling"
+     },
+     {
+      "at": "santiago",
+      "what": "Santiago's star flashes and a sign drops beside the plate, its distance rolling up"
+     },
+     {
+      "at": "only",
+      "what": "the sign hops"
+     },
+     {
+      "at": "off",
+      "what": "a gold ring lands just beside Santiago on the balance point, a short dashed line between them"
+     },
+     {
+      "at": "hold",
+      "what": "the plate starts to lean"
+     },
+     {
+      "at": "tips",
+      "what": "it tips over and an arrow points the way"
+     }
+    ],
+    "things": [
+     "Chile plate",
+     "pin",
+     "Santiago star",
+     "gold ring",
+     "distance sign",
+     "arrow"
+    ],
+    "fig": {
+     "off": "{bal_offset_chile}"
+    },
+    "sim": "@bal.track",
+    "moment": "none: a country cut-out balanced on a pin; the land doesn't change"
+   }
+  },
+  {
+   "id": "spain",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "Out of {bal_count}, only {bal_balanced} stays up: Spain. Madrid sits {bal_offset_spain} from its middle.",
+   "events": {
+    "out": {
+     "word": "Out"
+    },
+    "only": {
+     "word": "only"
+    },
+    "stays": {
+     "word": "stays"
+    },
+    "spain": {
+     "word": "Spain"
+    },
+    "madrid": {
+     "word": "Madrid"
+    },
+    "middle": {
+     "word": "middle"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Spain",
+    "place": "the row of all the plates on their pins, the fallen ones on the floor, then close on Spain standing level under Madrid",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "spain",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "out",
+      "what": "a scoreboard shows the count of countries tested as the fallen plates lie in a row"
+     },
+     {
+      "at": "only",
+      "what": "one plate in the row is still standing"
+     },
+     {
+      "at": "stays",
+      "what": "the standing plate glows"
+     },
+     {
+      "at": "spain",
+      "what": "the camera pushes in: it is Spain, level on its pin, in its flag"
+     },
+     {
+      "at": "madrid",
+      "what": "Madrid's star flashes and a sign drops, its distance rolling up"
+     },
+     {
+      "at": "middle",
+      "what": "the gold ring lands right beside Madrid's star"
+     }
+    ],
+    "things": [
+     "row of plates",
+     "scoreboard",
+     "Spain plate",
+     "Madrid star",
+     "gold ring",
+     "distance sign"
+    ],
+    "fig": {
+     "count": "{bal_count}",
+     "n": "{bal_balanced}",
+     "off": "{bal_offset_spain}"
+    },
+    "sim": "@bal.track",
+    "moment": "none: a country cut-out balanced on a pin; the land doesn't change"
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "Now set Russia back on Moscow's pin.",
+   "events": {
+    "now": {
+     "word": "Now"
+    },
+    "russia": {
+     "word": "Russia"
+    },
+    "back": {
+     "word": "back"
+    },
+    "moscow": {
+     "word": "Moscow's"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Loop",
+    "place": "the floor: Russia's fallen plate lifted back onto its pin under Moscow's star",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "russia",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "now",
+      "what": "Spain slides off the frame and the floor clears"
+     },
+     {
+      "at": "russia",
+      "what": "Russia's plate rises back up"
+     },
+     {
+      "at": "back",
+      "what": "it swings back over its pin"
+     },
+     {
+      "at": "moscow",
+      "what": "it settles on the pin under Moscow, wobbling, the first frame again"
+     }
+    ],
+    "things": [
+     "Russia plate",
+     "pin",
+     "Moscow star",
+     "floor"
+    ],
+    "fig": {},
+    "sim": "@bal.track",
+    "moment": "none: a country cut-out balanced on a pin; the land doesn't change"
+   }
+  }
+ ],
+ "narrator": "bf_emma"
+}

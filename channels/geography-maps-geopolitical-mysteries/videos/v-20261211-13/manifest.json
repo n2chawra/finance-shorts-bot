@@ -1,0 +1,439 @@
+{
+  "id": "v-20261211-13",
+  "createdAt": "2026-12-11T00:25:00.625227+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "Can countries balance on a pin at their capital?",
+    "category": "map experiment",
+    "reach": "global",
+    "feed_id": "2026-12-08-countries-stand-up",
+    "map_answer": "where each capital sits inside its country's outline against the country's balance point (centre of mass), computed from the Natural Earth outlines: the plate tips toward the side of the map the capital is far from, and Madrid sits almost on Spain's middle",
+    "facets": {
+      "places": [
+        "Spain",
+        "Russia",
+        "France",
+        "United States",
+        "Chile"
+      ],
+      "region": "world",
+      "scale": "world",
+      "fame": "famous",
+      "change": "rule",
+      "stakes": "world",
+      "era": "now",
+      "anglo": true
+    }
+  },
+  "title": "Which country balances on its capital?",
+  "description": "Put 12 countries on a pin at their capitals: which one stays up?\nA map experiment simulated in code from real Natural Earth outlines: from Spain to Russia, each country's balance point against its capital.\nSources: UN Statistics Division.\nMaps simplified. Borders as recognised by the country each video is about.",
+  "hashtags": [
+    "#Shorts",
+    "#Geography",
+    "#Maps",
+    "#Countries",
+    "#Spain"
+  ],
+  "hookStyle": "question",
+  "cta": "Madrid or Santiago: which capital would you have bet on? Comment",
+  "seed": 28513,
+  "style": {
+    "palette": "forest",
+    "genre": "atlas",
+    "key": "D",
+    "bpm": 88,
+    "look": {
+      "stage": "studio",
+      "header": "ribbon",
+      "holder": "box",
+      "entrance": "drop"
+    },
+    "voice": "bf_emma",
+    "arms": {
+      "length": "30-45",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "bf_emma",
+    "base_speed": 1.3,
+    "cast": {
+      "narrator": "bf_emma",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "Put Russia on a pin at Moscow and it crashes.",
+        "start": 0.4,
+        "seconds": 2.3,
+        "window": 3.1,
+        "fill": 0.742
+      },
+      {
+        "scene": "russia",
+        "text": "Russia's balance point sits 3,162 km from Moscow.",
+        "start": 3.4,
+        "seconds": 3.5,
+        "window": 4.17,
+        "fill": 0.839
+      },
+      {
+        "scene": "france",
+        "text": "Does any country stay up? France tips south: Paris is 254 km off its middle.",
+        "start": 7.57,
+        "seconds": 4.86,
+        "window": 5.53,
+        "fill": 0.879
+      },
+      {
+        "scene": "usa",
+        "text": "The United States falls west. Washington is 1,872 km off.",
+        "start": 13.1,
+        "seconds": 4.29,
+        "window": 4.97,
+        "fill": 0.863
+      },
+      {
+        "scene": "chile",
+        "text": "Chile gets close: Santiago is only 105 km off. Can it hold? It tips.",
+        "start": 18.07,
+        "seconds": 4.89,
+        "window": 5.57,
+        "fill": 0.878
+      },
+      {
+        "scene": "spain",
+        "text": "Out of 12, only 1 stays up: Spain. Madrid sits 12 km from its middle.",
+        "start": 23.63,
+        "seconds": 4.25,
+        "window": 4.93,
+        "fill": 0.862
+      },
+      {
+        "scene": "loop",
+        "text": "Now set Russia back on Moscow's pin.",
+        "start": 28.57,
+        "seconds": 1.79,
+        "window": 2.43,
+        "fill": 0.737
+      }
+    ]
+  },
+  "durationSec": 31,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.1,
+    "lufs": -14.0,
+    "music_under_voice_db": 28.2,
+    "sfx_under_voice_db": 21.7
+  },
+  "experiments": {
+    "geo-figures-as-quantity-2": "off"
+  },
+  "heard": {
+    "hookVoice": "bf_emma",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "91 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: beat 'usa' opens like a line in one of the last scripts ('the united states'): new words"
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-review after rename from v-20261211-12: the hook now ends at 'crashes'; 'Does any country stay up?' moved to the start of beat france; usa/chile moments reworded (ring, line and sign still match the sim's figures); the description now says '12 countries', which fixes the earlier overclaim. Figures, maths (12 countries, Spain the only one balanced at 12 km) and facts are unchanged: US 9,833,517 (Census Bureau, CIA Factbook archive), Chile 756,102 (CIA Factbook 2023 archive), Italy 302,068 (ISTAT). Disclaimer ends the description. Note: 'The characters are not advisers' still reads oddly."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 2: both big problems fixed. Pins now show under each capital's star. Russia visibly tips east onto the floor on 'crashes', and the US (west), France (south) and Chile each tilt clearly within their beat. The row of 12 over the world map has the fallen plates tilted, Spain level, and the scoreboard at 1/12 on 'only'. 31 s, layout/craft clean, disclaimer in description, loop returns to frame 0.",
+        "[minor] usa 50% frame: the distance sign still reads '0 km' while the caption says 1,872 km. Land the full value on its word (lesson 2).",
+        "[minor] spain wide shot at 10%: the scoreboard reads '0 / 4' while the line says 'Out of 12'. Show the count of 12 on 'Out'.",
+        "[minor] the plate's tipped shadow and the impact ring read faintly at phone size; a dust puff on landing would sell the fall more.",
+        "[minor] audio mean -16.1 dB, about 2 dB louder than the -18 target.",
+        "fingerprint: 9e6038bff3d395dd.f923c20c162f2c3b"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-10T23:40:31.150061+00:00",
+      "finishedAt": "2026-12-10T23:40:31.150061+00:00",
+      "notes": [
+        "music genre 'atlas' was used by the previous video",
+        "hook style 'challenge' was used by the previous video",
+        "the description's first two lines must name the subject 'Spain' (\"Elon Musk's record pay deal...\"): YouTube reads it to know who the video is about, even when the title keeps the name back"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-10T23:40:39.302056+00:00",
+      "finishedAt": "2026-12-10T23:40:39.302056+00:00",
+      "notes": [
+        "music genre 'atlas' was used by the previous video"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-10T23:41:39.245200+00:00",
+      "finishedAt": "2026-12-10T23:41:39.245200+00:00",
+      "notes": [
+        "91 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+        "the picture shows figures the voice never says (chile {bal_dir_chile}): say each one where it appears, with what it means (\"he gets {x} now, and {y} waits ten years\"), or take it off the picture; viewers can't follow numbers nobody explains",
+        "no `turn` beat: every video has a promise early, a turn about two thirds in, and a payoff that answers the hook",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-10T23:41:47.668853+00:00",
+      "finishedAt": "2026-12-10T23:41:47.668853+00:00",
+      "notes": [
+        "91 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-10T23:43:30.806540+00:00",
+      "finishedAt": "2026-12-10T23:43:30.806540+00:00",
+      "notes": [
+        "Map experiment, no conflict/advice/military content; balance results come only from the sim (verify item met; reran it on 12 more central-capital countries, all tip, so Spain-only holds). The UNSD PDF timed out, so I confirmed the 3 unused area facts by search: US 9,833,517 km2 (Census Bureau, CIA Factbook 2022/23 archive), Chile 756,102 km2 (CIA Factbook 2023 archive), Italy 302,068 km2 (ISTAT 2020). Disclaimer ends the description. Notes: description says 'every country' but 12 are tested (better: '12 countries'); 'The characters are not advisers' reads oddly on a geography Short."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-10T23:43:45.461365+00:00",
+      "finishedAt": "2026-12-10T23:43:45.461365+00:00",
+      "notes": [
+        "91 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-10T23:45:24.465643+00:00",
+      "finishedAt": "2026-12-10T23:45:24.465643+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-10T23:45:29.435500+00:00",
+      "finishedAt": "2026-12-10T23:45:29.435500+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-10T23:49:17.959431+00:00",
+      "finishedAt": "2026-12-10T23:49:17.959431+00:00",
+      "notes": [
+        "91 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: beat 'usa' opens like a line in one of the last scripts ('the united states'): new words"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-10T23:49:18.896972+00:00",
+      "finishedAt": "2026-12-10T23:51:35.374382+00:00",
+      "notes": [
+        "fingerprint: c06d341819ec0589.e8f3f68f3940010b",
+        "1.9 s with nothing new on screen in beat 'russia' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: beat 'usa' opens like a line in one of the last scripts ('the united states'): new words"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-10T23:52:50.843585+00:00",
+      "finishedAt": "2026-12-10T23:54:53.645636+00:00",
+      "notes": [
+        "fingerprint: 8f886df917d5e409.234324a55ef29d6c",
+        "1.8 s with nothing new on screen in beat 'france' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: beat 'usa' opens like a line in one of the last scripts ('the united states'): new words"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-10T23:56:06.457326+00:00",
+      "finishedAt": "2026-12-10T23:58:05.664871+00:00",
+      "notes": [
+        "fingerprint: e35babc175640f37.fef1d1590d514665",
+        "31 s, forest/atlas (preview only)",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: beat 'usa' opens like a line in one of the last scripts ('the united states'): new words"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-10T23:59:26.134048+00:00",
+      "finishedAt": "2026-12-11T00:01:28.862632+00:00",
+      "notes": [
+        "fingerprint: a9984afa82952e87.67f5446801a0517f",
+        "31 s, forest/atlas (preview only)",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: beat 'usa' opens like a line in one of the last scripts ('the united states'): new words"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-11T00:01:43.680479+00:00",
+      "finishedAt": "2026-12-11T00:01:43.680479+00:00",
+      "notes": [
+        "Re-review after rename from v-20261211-12: the hook now ends at 'crashes'; 'Does any country stay up?' moved to the start of beat france; usa/chile moments reworded (ring, line and sign still match the sim's figures); the description now says '12 countries', which fixes the earlier overclaim. Figures, maths (12 countries, Spain the only one balanced at 12 km) and facts are unchanged: US 9,833,517 (Census Bureau, CIA Factbook archive), Chile 756,102 (CIA Factbook 2023 archive), Italy 302,068 (ISTAT). Disclaimer ends the description. Note: 'The characters are not advisers' still reads oddly."
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-11T00:03:03.321919+00:00",
+      "finishedAt": "2026-12-11T00:03:03.321919+00:00",
+      "notes": [
+        "[script] hook 0.4-3.4 s (motion row 1, stills 0.0s): the line's event 'it crashes' is never seen. Russia's plate covers its own pin (the only post visible is the MOSCOW sign in North Africa), and at 10/50/90% it sits level on the map; the sim's 11.7 deg tilt, seen from above, reads as nothing moving. All a viewer gets for the crash is a dashed line to a gold ring, which stands in for the event. The format's promise (a plate on a pin that tips over, as in the 556K demand Short) is missing from the first frame and from the hook. Fix in the beat code: frame the plate side-on or low (lower elev) with the pin visible under Moscow's star, give a tall enough pin (or exaggerate the drop) so the far edge visibly swings down and hits the floor with dust and an impact ring on 'crashes'.",
+        "[script] usa 13.1-18.1 s 'falls west', chile 18.1-23.6 s 'It tips', spain 23.6-25.5 s 'the fallen ones': same problem. The US plate (14 deg) and Chile (7 deg) show no visible fall across their three motion frames: only an arrow (WEST) or nothing marks it, and Chile looks the same at 10% and 90%. In the row of 12 (still 25.0s) the 'fallen' plates look like the standing ones and Spain doesn't stand out until the glow. Make each fall read on its word (bigger visible drop to the floor, landing dust) and lay the fallen row plates flat on the floor, so Spain, level on its pin, is the one obvious exception.",
+        "[minor] usa 50% frame: the distance sign still reads '0 km' while the caption says 1,872 km. Land the full value on its word (lesson 2's director note).",
+        "[minor] spain 25.0s: the scoreboard reads 0/12 while the line says 'only 1 stays up'. Tick it to 1 on 'only', not 10 frames after 'stays'.",
+        "[minor] chile: the plate lies sideways across Argentina and looks odd. A clean close-up of Chile on its pin over the ocean would read better.",
+        "[minor] audio mean -16.1 dB, about 2 dB louder than the -18 target; description says 'The characters are not advisers' though the video has no characters."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-11T00:03:28.723057+00:00",
+      "finishedAt": "2026-12-11T00:03:28.723057+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-11T00:03:29.711181+00:00",
+      "finishedAt": "2026-12-11T00:03:29.711181+00:00",
+      "notes": [
+        "91 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: beat 'usa' opens like a line in one of the last scripts ('the united states'): new words"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-11T00:04:31.141779+00:00",
+      "finishedAt": "2026-12-11T00:06:21.039237+00:00",
+      "notes": [
+        "fingerprint: 9e6038bff3d395dd.ad1542ce6f2164d4",
+        "2 of 8 stills are mostly empty background (at 20 s, 25 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: beat 'usa' opens like a line in one of the last scripts ('the united states'): new words"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-11T00:07:26.423660+00:00",
+      "finishedAt": "2026-12-11T00:09:20.589268+00:00",
+      "notes": [
+        "fingerprint: 9e6038bff3d395dd.f923c20c162f2c3b",
+        "31 s, forest/atlas (preview only)",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: beat 'usa' opens like a line in one of the last scripts ('the united states'): new words"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-11T00:09:43.448182+00:00",
+      "finishedAt": "2026-12-11T00:09:43.448182+00:00",
+      "notes": [
+        "Round 2: both big problems fixed. Pins now show under each capital's star. Russia visibly tips east onto the floor on 'crashes', and the US (west), France (south) and Chile each tilt clearly within their beat. The row of 12 over the world map has the fallen plates tilted, Spain level, and the scoreboard at 1/12 on 'only'. 31 s, layout/craft clean, disclaimer in description, loop returns to frame 0.",
+        "[minor] usa 50% frame: the distance sign still reads '0 km' while the caption says 1,872 km. Land the full value on its word (lesson 2).",
+        "[minor] spain wide shot at 10%: the scoreboard reads '0 / 4' while the line says 'Out of 12'. Show the count of 12 on 'Out'.",
+        "[minor] the plate's tipped shadow and the impact ring read faintly at phone size; a dust puff on landing would sell the fall more.",
+        "[minor] audio mean -16.1 dB, about 2 dB louder than the -18 target.",
+        "fingerprint: 9e6038bff3d395dd.f923c20c162f2c3b"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-11T00:09:51.132873+00:00",
+      "finishedAt": "2026-12-11T00:12:20.688580+00:00",
+      "notes": [
+        "liveliness: 19% of samples have no visible movement (limit 15%)",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: beat 'usa' opens like a line in one of the last scripts ('the united states'): new words"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-11T00:15:13.948236+00:00",
+      "finishedAt": "2026-12-11T00:18:30.785932+00:00",
+      "notes": [
+        "31 s, forest/atlas, peak -1.0 dB, mean -16.1 dB",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: beat 'usa' opens like a line in one of the last scripts ('the united states'): new words"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-11T00:25:00.625439+00:00",
+      "finishedAt": "2026-12-11T00:25:00.625439+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261211-13",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261211-13"
+  }
+}
