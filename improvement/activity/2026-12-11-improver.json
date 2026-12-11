@@ -1,0 +1,64 @@
+{
+  "agent": "improver",
+  "day": "2026-12-11",
+  "startedAt": "2026-12-11T15:47:27Z",
+  "finishedAt": "2026-12-11T16:04:26Z",
+  "summary": "Fixed the owner's three notes at their source (end card without the old finance cast; long videos fail when over 45% of moments are the same marks on a still map; the animator keeps the 3D hero whole and readable), adopted geography's prune-feed format minimum, and built all nine new 3D study rules.",
+  "decision": "acted",
+  "why": "The owner's notes come first; study rules with kit.lack are built every run; geo-prune-keeps-format-minimum is a high-priority adopt. No experiment has a verdict yet.",
+  "findings": [
+    {
+      "title": "Geography: the Poland long repeated one animation",
+      "detail": "L-20261211-11: 49 beats on one map stage behind 7 wrappers; 133 of 267 moments (50%, 54% by the looser count) were fills, pins, labels, arrows or stamps. Same on the Mexico long (L-20261209-11) and How Tech's 'AI slop' long (L-20261208-21); every other long 29-39%, geography Shorts median ~36%."
+    },
+    {
+      "title": "How Tech: v-20261210-21 predates the animator step",
+      "detail": "Made 10 Dec 19:43 UTC, before the animator (11 Dec). Stills: the grip, arm and trigger cut off at two edges, a white glare on frame one, a tube for a finger."
+    },
+    {
+      "title": "Experiments all wait",
+      "detail": "tech-title-how-it-works 8 of 8 a side, no clear difference, day 12 of 14; dd-wide-to-medium 3 of 8, day 8 of 14; geo-figures-as-quantity-2 and im-claim-hook-2 0 of 8, day 2 of 7; dd-long-title-3d 0 of 4 long. Kaise Chalta Hai in its topic sweep to 27 Dec; Craze & Crash paused."
+    },
+    {
+      "title": "Categories pending everywhere",
+      "detail": "0 of 6 Shorts at 7+ days for every format; no early stops."
+    },
+    {
+      "title": "Impact, latest week (7 Dec)",
+      "detail": "Geography n=3, 313 median views at 48 h, stayed 53.5%; How Tech n=4, 1,170, 60.8%; Disaster Desk n=3, 64, 53.5% (48 h not in yet for most)."
+    },
+    {
+      "title": "Tests pass",
+      "detail": "906 Python tests and 4,212 Remotion tests pass with tonight's changes; typecheck clean. The health line 'main's tests fail' on How Tech didn't reproduce: main's Actions runs are green."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Geography: the end card draws no characters",
+      "detail": "Owner note cmxj3p98q on L-20261211-11. remotion/src/scenes/stage.tsx EndScene no longer draws Rohan, Priya, Sharma or Sikka; a test keeps them out. Commit 06fffcf.",
+      "branch": "agent/improver/2026-12-11"
+    },
+    {
+      "title": "Long videos: not the same marks again and again",
+      "detail": "Owner note cmxj3szun. renderer/craft.py repeat_problems: a long video fails when over 45% of its real moments are marks on a still picture; director.md and checklist rule. Commit f038cb2.",
+      "branch": "agent/improver/2026-12-11"
+    },
+    {
+      "title": "How Tech: the animator keeps the hero whole",
+      "detail": "Owner note cmxikehyc on v-20261210-21. animator.md rule 6 names cropped, blown-out and impossible parts as a 1-4 beat to fix first. Commit 3604fe1.",
+      "branch": "agent/improver/2026-12-11"
+    },
+    {
+      "title": "Geography: prune-feed keeps every live format's topics",
+      "detail": "generator/topics.py protected_formats: the best 3 open topics of each live mixed format (1 for trials) stay past the 30 cap. Commit a2a2b3c.",
+      "branch": "agent/improver/2026-12-11",
+      "experiment": "geo-prune-keeps-format-minimum"
+    },
+    {
+      "title": "Nine study rules built in the 3D kit",
+      "detail": "remotion/src/three/Studied3.tsx: GreenHighlight, DimensionCallout, DropIn, CutawayAssembly, ThreatResponse, depthZoom, threatPan (How Tech 4 rules, Disaster Desk 2, Kaise Chalta Hai 3); stills checked on StudyPiecesSheet3. built.json still can't be written (guard). Commit 898bbd4.",
+      "branch": "agent/improver/2026-12-11"
+    }
+  ],
+  "nextCheck": "2026-12-13"
+}

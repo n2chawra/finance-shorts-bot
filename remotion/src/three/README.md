@@ -285,6 +285,13 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    pressure difference at altitude, a blower lower down). Illustrations, not to scale.
 9. **The cast** — `Character3D` "Byte" (poses `idle | point | pointLeft | shrug | surprised | wave |
    think`, faces, seeded blinks, `talk` ranges).
+8j3. **Study pieces** (2026-12-11, studies of the bunker-basement and train-chain videos; How Tech, Disaster Desk, Kaise
+   Chalta Hai): `Studied3.tsx`: `GreenHighlight` (the video's own parts tint green and glow for 1.5 s from a word),
+   `DimensionCallout` (a dimension line between two points with popping arrowheads and a bold text card from params),
+   `DropIn`, `CutawayAssembly` (a ground block cut open at the front; walls and slabs drop in on their words, `reveal`
+   slices it from ground level down), `ThreatResponse` (a bomb, drone or gas hits the target, then the fix drops in;
+   `escalation()` alternates them every 3 s when no word is given), and the camera helpers `depthZoom` (push past or
+   pull back from a cross-section, parking between words) and `threatPan` (up to the threat, back down to the response).
 
 Rules that keep it clean:
 - Per-frame changes in render or `useLayoutEffect` (R3F draws in `ThreeCanvas`'s effect, after

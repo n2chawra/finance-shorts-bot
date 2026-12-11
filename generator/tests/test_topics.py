@@ -152,6 +152,19 @@ def test_prune_caps_open_topics_by_score():
     assert "t0" not in {t["id"] for t in kept}
 
 
+def test_prune_keeps_each_mixed_formats_best_topics_past_the_cap():
+    # research geo-prune-keeps-format-minimum (2026-12-11): the cap cut all of war_contested's open topics
+    from generator import topics as tp
+    many = [{**_t(f"t{i}", "2026-10-25", 100_000 * (i + 5)), "stories": ["why_shaped"]} for i in range(tp.MAX_OPEN + 1)]
+    war = [{**_t(f"w{i}", "2026-10-25", 10_000 * (i + 1)), "stories": ["war_contested"]} for i in range(4)]
+    kept, gone = tp.prune(many + war, [], "2026-10-26", {"war_contested": 3, "why_shaped": 3})
+    ids = {t["id"] for t in kept}
+    assert {"w3", "w2", "w1"} <= ids and "w0" not in ids          # the format's best 3 stay, its 4th competes and goes
+    assert len(kept) == tp.MAX_OPEN
+    unprotected = {t["id"] for t in tp.prune(many + war, [], "2026-10-26")[0]}
+    assert not unprotected & {"w0", "w1", "w2", "w3"}             # without it the cap empties the format
+
+
 def test_untried_formats_and_our_results_move_the_ranking():
     from generator.topics import score_parts
     t = {"id": "x", "found": "2026-10-26", "priority": "high", "reach": "global", "stories": ["money_scale"], "demand": {"views": 2_000_000}}

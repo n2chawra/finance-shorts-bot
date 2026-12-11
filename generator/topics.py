@@ -394,11 +394,13 @@ def score(topic: dict, today: str, ctx: dict | None = None) -> float:
     return round(sum(score_parts(topic, today, ctx).values()), 2)
 
 
-def prune(topics: list[dict], entries: list[dict], today: str) -> tuple[list[dict], list[str]]:
+def prune(topics: list[dict], entries: list[dict], today: str, keep_per_story: dict[str, int] | None = None) -> tuple[list[dict], list[str]]:
     """The feed without what can't or shouldn't be used any more, and why each one went.
     Kept always: every topic a video used (shipped videos' fact checks look them up). Dropped: an
     unused topic that expired, was rejected or expired by status, is an evergreen idea older than
-    STALE_DAYS, or falls below the best MAX_OPEN open topics by score."""
+    STALE_DAYS, or falls below the best MAX_OPEN open topics by score. `keep_per_story` ({format id: n}, from
+    `protected_formats`) keeps each live mixed format's best n open topics past the cap (research,
+    geo-prune-keeps-format-minimum, 2026-12-11: the cap cut every war_contested topic while the mix still asked for it)."""
     used = used_ids(entries)
     kept, gone = [], []
     for t in topics:
@@ -419,10 +421,31 @@ def prune(topics: list[dict], entries: list[dict], today: str) -> tuple[list[dic
             kept.append(t)
     ctx = context(entries)
     open_ = sorted((t for t in kept if t["id"] not in used), key=lambda t: score(t, today, ctx), reverse=True)
-    for t in open_[MAX_OPEN:]:
+    safe: set[str] = set()
+    for story, n in (keep_per_story or {}).items():
+        safe.update(t["id"] for t in [t for t in open_ if story in (t.get("stories") or [])][:n])
+    rest = [t for t in open_ if t["id"] not in safe]
+    for t in rest[max(0, MAX_OPEN - len(safe)):]:
         kept.remove(t)
         gone.append(f"{t['id']}: score {score(t, today, ctx)} below the best {MAX_OPEN}")
     return kept, gone
+
+
+KEEP_PER_FORMAT = 3       # open topics each live mixed format keeps past MAX_OPEN (agents/research.md 2d: 3 a format)
+KEEP_PER_TRIAL = 1
+
+
+def protected_formats(entries: list[dict], root: Path = ROOT) -> dict[str, int]:
+    """{format id: open topics it keeps past the cap}: every format with a `mix` above 0 that is not retired or paused by
+    the early-stop rule; a `trial` group format keeps one."""
+    from . import formats
+    try:
+        live = formats.load(root, "short")
+        stopped = formats.early_stops(entries, root)
+    except (OSError, ValueError):
+        return {}
+    return {f["id"]: KEEP_PER_TRIAL if f.get("group") == "trial" else KEEP_PER_FORMAT for f in live
+            if formats._mix(f) > 0 and not f.get("retired") and f["id"] not in stopped}
 
 
 def prune_file(entries: list[dict], today: str, root: Path = ROOT, fmt: str = "short") -> list[str]:
@@ -431,7 +454,8 @@ def prune_file(entries: list[dict], today: str, root: Path = ROOT, fmt: str = "s
     if not path.is_file():
         return []
     data = json.loads(path.read_text(encoding="utf-8"))
-    kept, gone = prune([t for t in data.get("topics", []) if isinstance(t, dict) and t.get("id")], entries, today)
+    keep = protected_formats(entries, root) if fmt == "short" else {}
+    kept, gone = prune([t for t in data.get("topics", []) if isinstance(t, dict) and t.get("id")], entries, today, keep)
     if gone:
         data["topics"] = kept
         path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

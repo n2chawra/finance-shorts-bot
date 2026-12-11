@@ -236,3 +236,18 @@ def test_a_long_videos_pictures_keep_up_with_its_words() -> None:
     glints = two + [{"at": "w", "do": "accent", "what": "x"}, {"at": "x", "do": "glint", "what": "y"}]
     assert craft.pace_problems({**slow, "beats": [spoken(i, 12, glints) for i in range(8)]})       # fillers don't count
     assert craft.pace_problems({**slow, "format": "short"}) == []                                   # Shorts keep their own gap
+
+
+def test_a_long_video_is_not_the_same_marks_again_and_again() -> None:
+    # owner, 2026-12-11 (Geography, L-20261211-11): "just same animation getting repeated again and again"; 54% of its
+    # moments were fills, pins, labels and arrows on a still map, where the channel's Shorts are ~36%
+    marks = [{"at": "w", "what": "Poland lights up red"}, {"at": "x", "what": "a Warsaw pin drops"},
+             {"at": "w", "what": "a POLAND label lands"}]
+    acts = [{"at": "w", "what": "troops march west"}, {"at": "x", "what": "a ship sails into Gdańsk"},
+            {"at": "w", "what": "a signer signs the treaty"}]
+    beats = [directed(i, "medium", f"place{i}", i * 4, moments=marks + acts[:1]) for i in range(12)]   # 75% marks
+    long = {**tl_of(beats, 48), "format": "long"}
+    assert any("same marks" in p for p in craft.repeat_problems(long))
+    assert craft.repeat_problems({**long, "beats": [directed(i, "medium", f"place{i}", i * 4, moments=marks[:1] + acts) for i in range(12)]}) == []
+    assert craft.repeat_problems({**long, "format": "short"}) == []                                 # Shorts are judged by the animator
+    assert craft.is_mark({"what": "the Oder draws itself north"}) and not craft.is_mark({"what": "the crowd cheers"})

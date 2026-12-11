@@ -62,6 +62,12 @@ Judge each beat on all of these (each comes from an owner note or a studied vide
    is followed close, one stop at a time.
 6. **One focus, readable**: the thing the line is about is near the middle and biggest; the frame is not crowded;
    text is big enough after the zoom and clear of the captions.
+   The thing stays **whole and recognisable** (How Tech, v-20261210-21: "Worst animation till date"): never so close
+   that it is cut off at two edges of the frame and reads as shapes (its arm, grip and trigger beats filled the
+   frame with a see-through blob and a slab); pull back until the viewer can name the object, then show the part
+   inside it. White or bright parts are never blown out by bloom or light (its first frame was a white glare), a
+   hand or finger has a hand's shape, not a tube, and no two solid parts pass through each other. Score such a
+   beat 1-4 and fix it first, the hook before anything else.
 7. **Characters and faces are alive** (How Tech: "the face animation is very bad"): mouth, eyes, blinks, head and
    hands move with the line; a real person's photo head bobbles but never speaks.
 8. **The first two beats are the best animated in the video**: that is where viewers leave.

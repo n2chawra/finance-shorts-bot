@@ -15,3 +15,4 @@
 2026-12-08 waited: im-claim-hook-2 starts 9 Dec (0 Shorts yet); rejected research adopt im-evaluate-flag-slot-locked (improvement/evaluate.py is owner-only), raised to the owner. Re-check 2026-12-16.
 2026-12-09 waited: im-claim-hook-2 started today (0 of 8 a side). Re-check 2026-12-13.
 2026-12-10 acted: built all six study rules from the Oklahoma Panhandle and Cyprus studies in remotion/src/flat/studied.tsx (DateFlyIn, IconPop, Magnifier, ShareBadge, ActionObject, RegionFill; stills checked on StudyPiecesSheet2; aba4d9d). waited: im-claim-hook-2 0 of 8 a side, day 1 of 7. Re-check 2026-12-14.
+2026-12-11 waited: im-claim-hook-2 0 of 8 a side, day 2 of 7, because the data isn't in. Re-check 2026-12-14.
