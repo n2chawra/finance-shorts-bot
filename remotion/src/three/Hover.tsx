@@ -73,14 +73,18 @@ export const Hovercraft: React.FC<HovercraftProps> = ({ lift = 1, skirt = 1, fan
       {/* the skirt: an inflated bag round the hull's edge, fingers under it down to the water */}
       <group position={[0, y0 - 0.02, 0]}>
         {[-1, 1].map((s) => (
-          <mesh key={`l${s}`} position={[0, -bagH / 2, s * (W / 2 + 0.06)]} rotation-y={Math.PI / 2} scale={[1, bagH / 0.3, 1]} material={skirtM} castShadow>
-            <capsuleGeometry args={[0.15, L - 0.3, 6, 16]} />
-          </mesh>
+          <group key={`l${s}`} position={[0, -bagH / 2, s * (W / 2 + 0.06)]} scale={[1, bagH / 0.3, 1]}>
+            <mesh rotation-z={Math.PI / 2} material={skirtM} castShadow>
+              <capsuleGeometry args={[0.15, L - 0.3, 6, 16]} />
+            </mesh>
+          </group>
         ))}
         {[-1, 1].map((s) => (
-          <mesh key={`e${s}`} position={[s * (L / 2 + 0.06), -bagH / 2, 0]} rotation-x={Math.PI / 2} scale={[1, 1, bagH / 0.3]} material={skirtM} castShadow>
-            <capsuleGeometry args={[0.15, W - 0.2, 6, 16]} />
-          </mesh>
+          <group key={`e${s}`} position={[s * (L / 2 + 0.06), -bagH / 2, 0]} scale={[1, bagH / 0.3, 1]}>
+            <mesh rotation-x={Math.PI / 2} material={skirtM} castShadow>
+              <capsuleGeometry args={[0.15, W - 0.2, 6, 16]} />
+            </mesh>
+          </group>
         ))}
         {Array.from({ length: 28 }, (_, i) => {
           const u = i / 28;
@@ -89,8 +93,8 @@ export const Hovercraft: React.FC<HovercraftProps> = ({ lift = 1, skirt = 1, fan
           if (d < L) { x = -L / 2 + d; z = W / 2 + 0.1; } else if ((d -= L) < W) { x = L / 2 + 0.1; z = W / 2 - d; } else if ((d -= W) < L) { x = L / 2 - d; z = -W / 2 - 0.1; } else { d -= L; x = -L / 2 - 0.1; z = -W / 2 + d; }
           const fh = Math.max(0.03, y0 - bagH - 0.01);
           return (
-            <mesh key={i} position={[x, -bagH - fh / 2 + 0.02, z]} material={skirtM}>
-              <boxGeometry args={[0.16, fh, 0.16]} />
+            <mesh key={i} position={[x, -bagH - fh / 2 + 0.04, z]} material={skirtM}>
+              <cylinderGeometry args={[0.07, 0.04, fh + 0.04, 8]} />
             </mesh>
           );
         })}
