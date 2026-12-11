@@ -1,0 +1,751 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 38215,
+ "story": "body_machine",
+ "shape": "the-colour-race",
+ "currency": "INR",
+ "style": {
+  "palette": "mint",
+  "genre": "acoustic",
+  "key": "D",
+  "bpm": 100,
+  "look": {
+   "stage": "night",
+   "header": "strip",
+   "holder": "receipt",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "secret",
+ "cta": "कैनुला या इंजेक्शन की सुई: अगला किसे खोलें?",
+ "feed_id": "2026-12-11-iv-cannula-colour",
+ "facts": [
+  {
+   "label": "Maximal flow through a blue 22G cannula, ml per minute",
+   "value": 31,
+   "unit": "count",
+   "as_of": "2011-01-01",
+   "source": "Update in Anaesthesia",
+   "url": "https://e-safe-anaesthesia.org/e_library/05/Peripheral_intravenous_cannulae_UPdate_2011.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Maximal flow through a green 18G cannula, ml per minute",
+   "value": 103,
+   "unit": "count",
+   "as_of": "2011-01-01",
+   "source": "Update in Anaesthesia",
+   "url": "https://e-safe-anaesthesia.org/e_library/05/Peripheral_intravenous_cannulae_UPdate_2011.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Maximal flow through a brown/orange 14G cannula, ml per minute",
+   "value": 270,
+   "unit": "count",
+   "as_of": "2011-01-01",
+   "source": "Update in Anaesthesia",
+   "url": "https://e-safe-anaesthesia.org/e_library/05/Peripheral_intravenous_cannulae_UPdate_2011.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Minutes to infuse 1000 ml through a blue 22G cannula",
+   "value": 32,
+   "unit": "count",
+   "as_of": "2011-01-01",
+   "source": "Update in Anaesthesia",
+   "url": "https://e-safe-anaesthesia.org/e_library/05/Peripheral_intravenous_cannulae_UPdate_2011.pdf",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "hook_names": "कैनुला",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.0,
+  "words": "ये *क्या* रह गया?",
+  "tag": "Cannula",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "55-UZBPifP8",
+    "views": 216000,
+    "what": "a cannula on an arm with a question"
+   }
+  ],
+  "pattern": "the reference shows the cannula going in; ours shows the needle held up and the soft tube left behind, three words over it"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "कैनुला की सुई निकली, तो हाथ में क्या रहा?",
+   "events": {
+    "कैनुला": {
+     "word": "कैनुला"
+    },
+    "सुई": {
+     "word": "सुई"
+    },
+    "निकली,": {
+     "word": "निकली,"
+    },
+    "क्या": {
+     "word": "क्या"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "a hospital emergency bay at night: a bed under a warm lamp, a drip stand with a saline bag, a steel trolley with a tray, a model arm resting on a pillow",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "सुई",
+      "size": "medium"
+     },
+     {
+      "at": "निकली,",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "कैनुला",
+      "what": "a gloved hand holds the cannula's coloured wings taped on the model arm, the drip bag swaying above"
+     },
+     {
+      "at": "सुई",
+      "what": "the hand pulls the long steel needle straight back out of the cannula"
+     },
+     {
+      "at": "निकली,",
+      "what": "the needle is out and held up; a thin see-through plastic tube is left sitting in the arm"
+     },
+     {
+      "at": "क्या",
+      "what": "the camera pushes in on the soft tube where the needle was"
+     }
+    ],
+    "things": [
+     "model arm on a pillow",
+     "cannula with coloured wings",
+     "steel needle sliding out",
+     "plastic tube left behind",
+     "gloved hand",
+     "drip bag on a stand"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "squelch",
+     "at": "सुई"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "tube",
+   "role": "promise",
+   "say": "नली नरम प्लास्टिक की है, जो सुई के ऊपर चढ़ी थी।",
+   "events": {
+    "नली": {
+     "word": "नली"
+    },
+    "प्लास्टिक": {
+     "word": "प्लास्टिक"
+    },
+    "सुई": {
+     "word": "सुई"
+    },
+    "चढ़ी": {
+     "word": "चढ़ी"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Tube",
+    "place": "over the bed, the cannula lifted onto the tray under the lamp in a cut-away view",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "सुई",
+      "size": "medium"
+     },
+     {
+      "at": "चढ़ी",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "नली",
+      "what": "the plastic tube lifts out and turns see-through on the tray, bending softly like a straw"
+     },
+     {
+      "at": "प्लास्टिक",
+      "what": "it flexes in a curve and springs straight again"
+     },
+     {
+      "at": "सुई",
+      "what": "the steel needle slides in from the side, its sharp bevel glinting"
+     },
+     {
+      "at": "चढ़ी",
+      "what": "the needle threads all the way into the tube, its tip poking just past the tube's end"
+     }
+    ],
+    "things": [
+     "soft plastic tube",
+     "steel needle with bevel",
+     "coloured hub and wings",
+     "steel tray"
+    ],
+    "shows": "the soft tube bends and springs back, then the steel needle threads into it until its sharp tip pokes just past the tube's end",
+    "ref": "Update in Anaesthesia (WFSA), Harty E., Inserting peripheral intravenous cannulae (2011): a cannula is a plastic catheter over a steel needle; the needle is withdrawn and the catheter stays in the vein; colours by gauge (manufacturers' schemes differ); Table 1 flows: 22G blue 31 ml/min, 18G green 103, 14G brown/orange 270; flow rises with the fourth power of the radius and falls with length, 'short and thick does the trick'"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "out",
+   "role": "build",
+   "say": "सुई बस रास्ता बनाकर निकलती है, ताकि अंदर कुछ नुकीला न रहे।",
+   "events": {
+    "सुई": {
+     "word": "सुई"
+    },
+    "रास्ता": {
+     "word": "रास्ता"
+    },
+    "निकलती": {
+     "word": "निकलती"
+    },
+    "नुकीला": {
+     "word": "नुकीला"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Out",
+    "place": "the cut-away: the needle and tube going into a soft clear gel block standing in for the arm",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "निकलती",
+      "size": "close"
+     },
+     {
+      "at": "नुकीला",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "सुई",
+      "what": "the needle with the tube on it pushes into the clear gel block"
+     },
+     {
+      "at": "रास्ता",
+      "what": "its sharp tip opens a channel and the tube slides in behind it"
+     },
+     {
+      "at": "निकलती",
+      "what": "the needle draws back out through the tube and away"
+     },
+     {
+      "at": "नुकीला",
+      "what": "only the soft tube stays in the channel; the needle's sharp tip glints far away on the tray"
+     }
+    ],
+    "things": [
+     "clear gel block",
+     "needle tip opening a channel",
+     "tube following",
+     "needle drawing back",
+     "soft tube left inside"
+    ],
+    "shows": "the needle's tip opens a channel in the clear block, the tube slides in behind it, then the needle draws back out and only the soft tube stays",
+    "ref": "Update in Anaesthesia (WFSA), Harty E., Inserting peripheral intravenous cannulae (2011): a cannula is a plastic catheter over a steel needle; the needle is withdrawn and the catheter stays in the vein; colours by gauge (manufacturers' schemes differ); Table 1 flows: 22G blue 31 ml/min, 18G green 103, 14G brown/orange 270; flow rises with the fourth power of the radius and falls with length, 'short and thick does the trick'"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "colours",
+   "role": "build",
+   "say": "कैनुला अक्सर अलग रंगों की होती है: नीली, हरी, नारंगी।",
+   "events": {
+    "कैनुला": {
+     "word": "कैनुला"
+    },
+    "नीली": {
+     "word": "नीली"
+    },
+    "हरी": {
+     "word": "हरी"
+    },
+    "नारंगी।": {
+     "word": "नारंगी।"
+    },
+    "रंगों": {
+     "word": "रंगों"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Colours",
+    "place": "the steel trolley's tray under the lamp, cannulas in their packets",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "नीली",
+      "size": "close"
+     },
+     {
+      "at": "नारंगी।",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "कैनुला",
+      "what": "a drawer of the trolley slides open and cannulas tip out onto the tray"
+     },
+     {
+      "at": "रंगों",
+      "what": "the tipped-out cannulas spin round on the tray, flashing their coloured hubs"
+     },
+     {
+      "at": "नीली",
+      "what": "a blue cannula stands up on the tray"
+     },
+     {
+      "at": "हरी",
+      "what": "a green one stands up beside it"
+     },
+     {
+      "at": "नारंगी।",
+      "what": "an orange one stands up last, the three in a row"
+     }
+    ],
+    "things": [
+     "steel trolley drawer",
+     "blue cannula",
+     "green cannula",
+     "orange cannula",
+     "tray"
+    ],
+    "ref": "Update in Anaesthesia (WFSA), Harty E., Inserting peripheral intravenous cannulae (2011): a cannula is a plastic catheter over a steel needle; the needle is withdrawn and the catheter stays in the vein; colours by gauge (manufacturers' schemes differ); Table 1 flows: 22G blue 31 ml/min, 18G green 103, 14G brown/orange 270; flow rises with the fourth power of the radius and falls with length, 'short and thick does the trick'"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "width",
+   "role": "build",
+   "say": "रंग बताता है, अंदर की नली कितनी चौड़ी है।",
+   "events": {
+    "रंग": {
+     "word": "रंग"
+    },
+    "नली": {
+     "word": "नली"
+    },
+    "चौड़ी": {
+     "word": "चौड़ी"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Width",
+    "place": "the same tray, the three cannulas cut through to show their tubes end-on",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "नली",
+      "size": "close"
+     },
+     {
+      "at": "चौड़ी",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "रंग",
+      "what": "the three hubs glow their colours and turn to face the camera"
+     },
+     {
+      "at": "नली",
+      "what": "each tube is sliced and its round opening shows end-on, small, medium, wide"
+     },
+     {
+      "at": "चौड़ी",
+      "what": "rings grow round each opening showing its width, the orange one widest"
+     }
+    ],
+    "things": [
+     "blue hub",
+     "green hub",
+     "orange hub",
+     "tube openings end-on",
+     "width rings"
+    ],
+    "ref": "Update in Anaesthesia (WFSA), Harty E., Inserting peripheral intravenous cannulae (2011): a cannula is a plastic catheter over a steel needle; the needle is withdrawn and the catheter stays in the vein; colours by gauge (manufacturers' schemes differ); Table 1 flows: 22G blue 31 ml/min, 18G green 103, 14G brown/orange 270; flow rises with the fourth power of the radius and falls with length, 'short and thick does the trick'"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "ask",
+   "role": "build",
+   "say": "तो हादसे में, डॉक्टर कौन सी चुनते हैं?",
+   "events": {
+    "हादसे": {
+     "word": "हादसे"
+    },
+    "डॉक्टर": {
+     "word": "डॉक्टर"
+    },
+    "चुनते": {
+     "word": "चुनते"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Ask",
+    "place": "the emergency bay: the trolley pushed fast toward the bed, the warning light over the door turning red",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "डॉक्टर",
+      "size": "medium"
+     },
+     {
+      "at": "चुनते",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "हादसे",
+      "what": "the red emergency light over the door starts turning and the trolley rolls fast toward the bed"
+     },
+     {
+      "at": "डॉक्टर",
+      "what": "a gloved hand reaches over the tray"
+     },
+     {
+      "at": "चुनते",
+      "what": "the hand hovers over the three cannulas, back and forth"
+     }
+    ],
+    "things": [
+     "red emergency light",
+     "rolling trolley",
+     "gloved hand",
+     "three cannulas on the tray",
+     "bed"
+    ]
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "blue",
+   "role": "build",
+   "say": "पतली नीली से, एक मिनट में {fact1} मिलीलीटर जाता है।",
+   "events": {
+    "पतली": {
+     "word": "पतली"
+    },
+    "मिनट": {
+     "word": "मिनट"
+    },
+    "मिलीलीटर": {
+     "word": "मिलीलीटर"
+    },
+    "नीली": {
+     "word": "नीली"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Race",
+    "place": "a race rig on the trolley: three saline bags on a bar, each running through its own cannula into a tall measuring jar",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "नीली",
+      "size": "medium"
+     },
+     {
+      "at": "मिनट",
+      "size": "close"
+     },
+     {
+      "at": "मिलीलीटर",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पतली",
+      "what": "the blue line opens and saline trickles through the thin blue cannula into its jar"
+     },
+     {
+      "at": "नीली",
+      "what": "the camera drops along the thin blue stream as it fully opens into the blue jar"
+     },
+     {
+      "at": "मिनट",
+      "what": "a minute timer on the rig starts sweeping"
+     },
+     {
+      "at": "मिलीलीटर",
+      "what": "the blue jar's tag shows its figure as the level creeps up"
+     }
+    ],
+    "things": [
+     "three saline bags",
+     "blue cannula",
+     "measuring jars",
+     "minute timer",
+     "jar tag"
+    ],
+    "fig": {
+     "blue": "{fact1}"
+    },
+    "shows": "saline runs from the bag through the thin blue cannula into its jar, the level creeping up while the timer sweeps",
+    "ref": "Update in Anaesthesia (WFSA), Harty E., Inserting peripheral intravenous cannulae (2011): a cannula is a plastic catheter over a steel needle; the needle is withdrawn and the catheter stays in the vein; colours by gauge (manufacturers' schemes differ); Table 1 flows: 22G blue 31 ml/min, 18G green 103, 14G brown/orange 270; flow rises with the fourth power of the radius and falls with length, 'short and thick does the trick'"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "race",
+   "role": "build",
+   "say": "हरी से {fact2}, और मोटी नारंगी से {fact3}।",
+   "events": {
+    "हरी": {
+     "word": "हरी"
+    },
+    "मोटी": {
+     "word": "मोटी"
+    },
+    "नारंगी": {
+     "word": "नारंगी"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Rush",
+    "place": "the same race rig, all three lines open",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "मोटी",
+      "size": "wide"
+     },
+     {
+      "at": "नारंगी",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "हरी",
+      "what": "the green line opens, a thicker stream fills its jar faster, its tag shows its figure"
+     },
+     {
+      "at": "मोटी",
+      "what": "the camera pulls back to all three jars as the orange line's clamp starts to open and a first thick spurt falls"
+     },
+     {
+      "at": "नारंगी",
+      "what": "the orange line opens fully and a thick stream gushes into its jar, the level shooting up past the others"
+     },
+     {
+      "sec": 3.1,
+      "what": "the orange jar's tag drops in with its figure as the orange level passes the green one"
+     }
+    ],
+    "things": [
+     "green stream",
+     "orange stream",
+     "three jars filling",
+     "jar tags"
+    ],
+    "fig": {
+     "blue": "{fact1}",
+     "green": "{fact2}",
+     "orange": "{fact3}"
+    },
+    "shows": "three streams run side by side, the green faster than the blue and the orange gushing, each jar's level rising at its own speed",
+    "ref": "Update in Anaesthesia (WFSA), Harty E., Inserting peripheral intravenous cannulae (2011): a cannula is a plastic catheter over a steel needle; the needle is withdrawn and the catheter stays in the vein; colours by gauge (manufacturers' schemes differ); Table 1 flows: 22G blue 31 ml/min, 18G green 103, 14G brown/orange 270; flow rises with the fourth power of the radius and falls with length, 'short and thick does the trick'"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "turn",
+   "role": "turn",
+   "say": "नली ज़रा सी चौड़ी हुई, और बहाव कई गुना।",
+   "events": {
+    "नली": {
+     "word": "नली"
+    },
+    "चौड़ी": {
+     "word": "चौड़ी"
+    },
+    "बहाव": {
+     "word": "बहाव"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Turn",
+    "place": "inside the tubes: the blue and orange tubes cut open lengthwise side by side",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "चौड़ी",
+      "size": "medium"
+     },
+     {
+      "at": "बहाव",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "नली",
+      "what": "the blue and orange tubes split open lengthwise, saline beads flowing inside each"
+     },
+     {
+      "at": "चौड़ी",
+      "what": "a width bar on each shows the orange only a little wider"
+     },
+     {
+      "at": "बहाव",
+      "what": "the beads in the orange tube rush past in a flood while the blue ones crawl"
+     }
+    ],
+    "things": [
+     "blue tube cut open",
+     "orange tube cut open",
+     "width bars",
+     "flowing saline beads"
+    ],
+    "shows": "inside the two cut-open tubes the orange is only a little wider, yet its beads rush through many times faster than the blue's",
+    "ref": "Update in Anaesthesia (WFSA), Harty E., Inserting peripheral intravenous cannulae (2011): a cannula is a plastic catheter over a steel needle; the needle is withdrawn and the catheter stays in the vein; colours by gauge (manufacturers' schemes differ); Table 1 flows: 22G blue 31 ml/min, 18G green 103, 14G brown/orange 270; flow rises with the fourth power of the radius and falls with length, 'short and thick does the trick'",
+    "studied": "cross-section-highlight"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "इसीलिए हादसे में, सबसे मोटी कैनुला पहले लगती है।",
+   "events": {
+    "इसीलिए": {
+     "word": "इसीलिए"
+    },
+    "मोटी": {
+     "word": "मोटी"
+    },
+    "पहले": {
+     "word": "पहले"
+    },
+    "हादसे": {
+     "word": "हादसे"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Payoff",
+    "place": "back at the bed in the night emergency bay, the first view",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "मोटी",
+      "size": "close"
+     },
+     {
+      "at": "पहले",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "इसीलिए",
+      "what": "the gloved hand picks the orange cannula off the tray"
+     },
+     {
+      "at": "हादसे",
+      "what": "the red beacon over the door flashes on as the hand carries the orange cannula toward the arm"
+     },
+     {
+      "at": "मोटी",
+      "what": "it is taped onto the model arm and the drip's drops start falling fast in the chamber"
+     },
+     {
+      "at": "पहले",
+      "what": "the camera pulls back to the first view of the bed and the drip bag"
+     }
+    ],
+    "things": [
+     "orange cannula taped on the arm",
+     "drip chamber dropping fast",
+     "gloved hand",
+     "bed under the lamp"
+    ],
+    "ref": "Update in Anaesthesia (WFSA), Harty E., Inserting peripheral intravenous cannulae (2011): a cannula is a plastic catheter over a steel needle; the needle is withdrawn and the catheter stays in the vein; colours by gauge (manufacturers' schemes differ); Table 1 flows: 22G blue 31 ml/min, 18G green 103, 14G brown/orange 270; flow rises with the fourth power of the radius and falls with length, 'short and thick does the trick'"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ],
+ "narrator": "parler:Rohit"
+}
