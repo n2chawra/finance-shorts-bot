@@ -54,3 +54,4 @@ export * from "./SecurityCam";
 export * from "./Airbag";
 export * from "./DualSense";
 export * from "./PlaneToilet";
+export * from "./Factory";

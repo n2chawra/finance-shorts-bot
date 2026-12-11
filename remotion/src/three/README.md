@@ -284,6 +284,14 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    vent), `AirDots` (air as dots, denser = thicker), `CloudSea`, `VacuumBlower` (`spin`), `DeliveryTag`, `ServiceTruck`, `LAV`.
    Layout from Gizmodo and Kemper's 1975 patent (valve at the bowl's bottom, a pipe to a holding tank pulled by the cabin-to-outside
    pressure difference at altitude, a blower lower down). Illustrations, not to scale.
+8q. **Factory** — `Factory.tsx` (2026-12-11, for v-20261211-21): `Humanoid` (a faceless grey general-purpose humanoid, Figure 02
+   style, facing +z: visor head `look`/`visor`, two-bone IK arms whose `hands` go to targets in its own frame, five-finger hands
+   `grip`, legs that step on `walk`, `crouch`; children ride in its frame), `ik` (the two-bone solver), `SheetPart` (a stamped
+   sheet-metal part, `holes`, `welds`), `WeldFixture` (blue table, steel plate; `showPins`/`pins`/`ring`, `showClamps`/`clamp`,
+   `target` + `tighten` draw the glowing outline of the part's spot), `TargetOutline`, `PartsRack` (`taken`, `rise`, `lit`),
+   `WeldRobot` (six-axis orange arm with a spot-weld gun: `yaw`, `reach`, `squeeze`; children ride on the gun tip), `CarShell`
+   (an SUV body in white on a skid), `BodyLine` (`shift`), `CycleDial` (`sweep`, `load`), `ShopSign`, `ShopHall` (`lights`,
+   `cellLight`, `fence`), `FIX` (cell layout), `HOLE_X`. From Figure AI's "Production at BMW" post. Illustrations, not to scale.
 9. **The cast** — `Character3D` "Byte" (poses `idle | point | pointLeft | shrug | surprised | wave |
    think`, faces, seeded blinks, `talk` ranges).
 8j3. **Study pieces** (2026-12-11, studies of the bunker-basement and train-chain videos; How Tech, Disaster Desk, Kaise
