@@ -2,32 +2,40 @@
   "agent": "studio",
   "day": "2026-12-11",
   "startedAt": "2026-12-11T06:28:41Z",
-  "finishedAt": "2026-12-11T06:30:57Z",
-  "summary": "No long video made. The formats due in the rotation (elimination and world rule) need per-country data tables that none of their four feed topics carry, and this session can't reach the sources to build them.",
-  "decision": "blocked",
-  "why": "state --format long said video (1 of 3 for week 2026-W50, backlog 0, next id L-20261211-11). long_formats_due: long_elimination and long_world_rule are due; long_map_history (Poland) is not, and check-plan refuses it while a due format has an open topic. Every deletion or size in those formats must be computed from a sourced per-country table (recipe 'Real data only'), but topics five-real-map-rules, most-neighbours-deleted, sized-by-airports and sized-by-coastline have only headline facts. Fetching the tables failed: the network refuses api.worldbank.org, www.cia.gov and Hugging Face's file CDN. Typing ~195 values per round from memory would break the sourced-figures rule.",
+  "finishedAt": "2026-12-11T10:52:24Z",
+  "summary": "Made and shipped L-20261211-11 'How Poland's Borders Changed: The Country That Moved West' (4:00, map history, 49 directed beats), after the owner approved unblocking the run.",
+  "decision": "acted",
+  "why": "The first pass stopped: both due long formats (elimination, world rule) lack per-country tables and this environment can't fetch the sources. The owner then said 'fix all things stopping u from making video and make a video'. The rotation fix was blocked by the guard (outside Studio's lane), so the plan used the variety rule's owner_override (story_repeat) for map history, the only long format that can be made.",
   "findings": [
     {
-      "title": "Same blocker as 2026-12-09, now with nothing else to make",
-      "detail": "On 12-09 Studio skipped elimination and made the Mexico map history instead. Now map history isn't due, so the week will stay at 1 of 3 until the tables exist. The channel has no Scout run that could add them."
+      "title": "Fact review failed once, then passed",
+      "detail": "'All three empires collapsed in the same year' was false (Russia's fell in 1917); now 'by the end of the war, in 1918, all three had collapsed'. Facts were confirmed by web search because britannica.com doesn't resolve from this session."
     },
     {
-      "title": "Owner note on long-video animation answered as noted",
-      "detail": "The improver's new gate (more than 3 spoken words per real change fails the render) applies to the next long video; nothing was rendered tonight."
+      "title": "QA failed once, then passed",
+      "detail": "Round 1: the slide west wasn't drawn as motion, the union beat opened on a flat field, a flag rectangle sat on Poland for the last minute, a flag hid a claim label, a stamp ran into the captions, and the end card overlapped. All fixed; round 2 passed."
+    },
+    {
+      "title": "Thumbnails made without a reference sheet",
+      "detail": "YouTube is blocked from this environment, so the three covers follow the channel's own long-video patterns; picked B ('Wiped off the map', 8/10). You can A/B them in Studio: thumbnail.png, thumbnail-b.png, thumbnail-c.png."
     }
   ],
   "changes": [
     {
-      "title": "Backlog item geo-long-elimination-tables updated",
-      "detail": "Now covers world-rule topics too, and says why Studio can't build the tables itself.",
-      "branch": "agent/studio/2026-12-11/geography-maps-geopolitical-mysteries"
+      "title": "Long video L-20261211-11 shipped",
+      "detail": "Manifest on main (03388dd), mp4 on media/L-20261211-11."
+    },
+    {
+      "title": "Rotation fix waiting for the owner",
+      "detail": "agent/studio/2026-12-11-2/geography-maps-geopolitical-mysteries was blocked by the guard; see notifications.",
+      "branch": "agent/studio/2026-12-11-2/geography-maps-geopolitical-mysteries"
     }
   ],
   "nextCheck": "2026-12-12",
   "links": [
     {
-      "label": "Long backlog",
-      "url": "channels/geography-maps-geopolitical-mysteries/longform/backlog.json"
+      "label": "Video folder",
+      "url": "channels/geography-maps-geopolitical-mysteries/videos/L-20261211-11/"
     }
   ]
 }
