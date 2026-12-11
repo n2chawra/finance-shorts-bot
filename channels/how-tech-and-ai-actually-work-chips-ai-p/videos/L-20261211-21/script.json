@@ -1,0 +1,6452 @@
+{
+ "template": "long_story",
+ "format": "long",
+ "seed": 121121,
+ "story": "inside_when_you",
+ "currency": "USD",
+ "style": {
+  "palette": "ember",
+  "genre": "datahall",
+  "key": "A",
+  "bpm": 64
+ },
+ "hook_style": "question",
+ "cta": "Which machine should we cut open next? Tell us below.",
+ "feed_id": "2026-11-19-rocket-33-engines",
+ "title": "Why Does Starship Have {fact1} Engines? Inside Super Heavy",
+ "facts": [
+  {
+   "label": "Raptor engines under one Super Heavy booster",
+   "value": 33,
+   "unit": "count",
+   "as_of": "2026-12-11",
+   "source": "SpaceX (Starship)",
+   "url": "https://www.spacex.com/vehicles/starship/",
+   "fixed": true
+  },
+  {
+   "label": "Super Heavy's propellant capacity, in tonnes",
+   "value": 3650,
+   "unit": "count",
+   "as_of": "2026-12-11",
+   "source": "SpaceX (Starship)",
+   "url": "https://www.spacex.com/vehicles/starship/",
+   "fixed": true
+  },
+  {
+   "label": "Super Heavy's thrust, in tonnes-force",
+   "value": 8240,
+   "unit": "count",
+   "as_of": "2026-12-11",
+   "source": "SpaceX (Starship)",
+   "url": "https://www.spacex.com/vehicles/starship/",
+   "fixed": true
+  },
+  {
+   "label": "Super Heavy's height, in metres",
+   "value": 72,
+   "unit": "count",
+   "as_of": "2026-12-11",
+   "source": "SpaceX (Starship)",
+   "url": "https://www.spacex.com/vehicles/starship/",
+   "fixed": true
+  },
+  {
+   "label": "Engines lit to slow the booster for its first catch",
+   "value": 13,
+   "unit": "count",
+   "as_of": "2024-10-13",
+   "source": "The Register",
+   "url": "https://www.theregister.com/2024/10/13/first_time_success_spacexs_mechazilla/",
+   "fixed": true
+  },
+  {
+   "label": "Engines left burning for the final approach to the tower",
+   "value": 3,
+   "unit": "count",
+   "as_of": "2024-10-13",
+   "source": "The Register",
+   "url": "https://www.theregister.com/2024/10/13/first_time_success_spacexs_mechazilla/",
+   "fixed": true
+  },
+  {
+   "label": "Year a Super Heavy booster was first caught by its launch tower",
+   "value": 2024,
+   "unit": "year",
+   "as_of": "2024-10-13",
+   "source": "The Register",
+   "url": "https://www.theregister.com/2024/10/13/first_time_success_spacexs_mechazilla/"
+  },
+  {
+   "label": "F-1 engines on the Saturn V's first stage",
+   "value": 5,
+   "unit": "count",
+   "as_of": "2026-12-11",
+   "source": "Smithsonian (National Air and Space Museum)",
+   "url": "https://airandspace.si.edu/collection-objects/rocket-engine-liquid-fuel-f-1/nasm_A19760765000",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "steer",
+   "kind": "rate",
+   "part": 13,
+   "whole": 33,
+   "facts": {
+    "part": 5,
+    "whole": 1
+   }
+  },
+  {
+   "name": "last",
+   "kind": "rate",
+   "part": 3,
+   "whole": 33,
+   "facts": {
+    "part": 6,
+    "whole": 1
+   }
+  },
+  {
+   "name": "one",
+   "kind": "rate",
+   "part": 1,
+   "whole": 33,
+   "facts": {
+    "whole": 1
+   }
+  },
+  {
+   "name": "nasa",
+   "kind": "rate",
+   "part": 5,
+   "whole": 33,
+   "facts": {
+    "part": 8,
+    "whole": 1
+   }
+  },
+  {
+   "name": "vs",
+   "kind": "compare",
+   "a": "nasa.whole",
+   "b": "nasa.part"
+  }
+ ],
+ "narrator": "af_heart",
+ "studied_skip": "no studied rule fits a rocket cutaway on the 3D kit",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "Under SpaceX's Super Heavy booster, {fact1} engines light within seconds. So why not build one giant engine instead?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "booster": {
+     "word": "booster"
+    },
+    "engines": {
+     "word": "engines"
+    },
+    "spacexs": {
+     "word": "SpaceX's"
+    },
+    "light": {
+     "word": "light"
+    },
+    "seconds": {
+     "word": "seconds"
+    },
+    "why": {
+     "word": "why"
+    },
+    "giant": {
+     "word": "giant"
+    },
+    "instead": {
+     "word": "instead"
+    }
+   },
+   "params": {
+    "component": "Pad",
+    "place": [
+     "the Starbase launch pad at dusk: the stacked rocket on its launch mount beside the steel catch tower, sand flats and the Gulf behind",
+     "under the booster on its launch mount, looking up at the engine skirt, the flame deflector below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "all"
+     },
+     {
+      "at": "booster",
+      "size": "medium",
+      "on": "base"
+     },
+     {
+      "at": "engines",
+      "size": "close",
+      "on": "under"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "steam",
+      "what": "white vapour vents off the frosted booster and drifts down the mount"
+     },
+     {
+      "at": "spacexs",
+      "do": "lights",
+      "what": "the tower's lights blink on as the pad lights come up"
+     },
+     {
+      "at": "booster",
+      "do": "frost",
+      "what": "frost sparkles along the booster's steel"
+     },
+     {
+      "at": "engines",
+      "do": "ringC",
+      "what": "the centre engines glow under the skirt"
+     },
+     {
+      "at": "light",
+      "do": "ringM",
+      "what": "the ring of engines around them glows"
+     },
+     {
+      "at": "seconds",
+      "do": "ringO",
+      "what": "the big outer ring glows: all 33 lit"
+     },
+     {
+      "at": "why",
+      "do": "dim",
+      "what": "the engines' glow drops back"
+     },
+     {
+      "at": "giant",
+      "do": "ghost",
+      "what": "a single huge engine bell draws itself in outline over the ring"
+     },
+     {
+      "at": "instead",
+      "do": "ghostpulse",
+      "what": "the outline swells over the 33 small bells"
+     }
+    ],
+    "things": [
+     "Super Heavy booster",
+     "launch tower",
+     "the full set of engine bells",
+     "a ghost giant bell"
+    ],
+    "tag": "illustration",
+    "shows": "the rocket on its pad, then the view straight up at its engine ring as all the bells glow ring by ring and a giant bell outline appears over them",
+    "labels": [
+     {
+      "at": "engines",
+      "text": "RAPTOR ENGINES",
+      "on": "under",
+      "fig": "n"
+     }
+    ],
+    "fig": {
+     "n": "{fact1}"
+    },
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms"
+   }
+  },
+  {
+   "id": "hook2",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "They light in quick banks, a few seconds apart, the ground cloud billows out, and the whole stack starts to rise off the mount.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "cloud": {
+     "word": "cloud"
+    },
+    "rise": {
+     "word": "rise"
+    },
+    "quick": {
+     "word": "quick"
+    },
+    "banks": {
+     "word": "banks"
+    },
+    "seconds": {
+     "word": "seconds"
+    },
+    "ground": {
+     "word": "ground"
+    },
+    "billows": {
+     "word": "billows"
+    },
+    "stack": {
+     "word": "stack"
+    }
+   },
+   "params": {
+    "component": "Pad",
+    "place": "under the booster on its launch mount, looking up at the engine skirt, the flame deflector below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "under"
+     },
+     {
+      "at": "cloud",
+      "size": "medium",
+      "on": "base"
+     },
+     {
+      "at": "rise",
+      "size": "wide",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "ringC",
+      "what": "the first bank of engines flares into flame"
+     },
+     {
+      "at": "quick",
+      "do": "ringM",
+      "what": "the next bank catches"
+     },
+     {
+      "at": "banks",
+      "do": "ringO",
+      "what": "the last bank catches"
+     },
+     {
+      "at": "seconds",
+      "do": "flare",
+      "what": "the flames lengthen to full"
+     },
+     {
+      "at": "ground",
+      "do": "cloud",
+      "what": "a white cloud billows out from under the mount"
+     },
+     {
+      "at": "billows",
+      "do": "lights",
+      "what": "the pad lights flash in the cloud"
+     },
+     {
+      "at": "stack",
+      "do": "lift",
+      "what": "the rocket begins to climb off the mount"
+     },
+     {
+      "at": "rise",
+      "do": "climb",
+      "what": "it clears the mount"
+     }
+    ],
+    "things": [
+     "engine flames",
+     "pad cloud",
+     "rising rocket"
+    ],
+    "tag": "illustration",
+    "shows": "the engines ignite in quick banks, the cloud billows out and the rocket lifts off the mount",
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms"
+   }
+  },
+  {
+   "id": "hook3",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "It's the most powerful rocket ever flown, and every bit of that push comes from small engines, packed together in rings under one steel skirt.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "push": {
+     "word": "push"
+    },
+    "rings": {
+     "word": "rings"
+    },
+    "powerful": {
+     "word": "powerful"
+    },
+    "flown": {
+     "word": "flown"
+    },
+    "small": {
+     "word": "small"
+    },
+    "packed": {
+     "word": "packed"
+    },
+    "ever": {
+     "word": "ever"
+    },
+    "bit": {
+     "word": "bit"
+    },
+    "skirt": {
+     "word": "skirt"
+    }
+   },
+   "params": {
+    "component": "Pad",
+    "place": "the Starbase launch pad at dusk: the stacked rocket on its launch mount beside the steel catch tower, sand flats and the Gulf behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "sky"
+     },
+     {
+      "at": "push",
+      "size": "medium",
+      "on": "flames"
+     },
+     {
+      "at": "rings",
+      "size": "close",
+      "on": "under"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "climb",
+      "what": "the rocket climbs on a long column of flame"
+     },
+     {
+      "at": "powerful",
+      "do": "flare",
+      "what": "the flame column brightens"
+     },
+     {
+      "at": "flown",
+      "do": "cloud",
+      "what": "the cloud below spreads wide"
+     },
+     {
+      "at": "push",
+      "do": "arrow",
+      "what": "a white arrow of push rises up the rocket"
+     },
+     {
+      "at": "small",
+      "do": "ringC",
+      "what": "the view drops to the separate small flames under the skirt"
+     },
+     {
+      "at": "packed",
+      "do": "ringM",
+      "what": "each ring of flames stands out on its own"
+     },
+     {
+      "at": "rings",
+      "do": "ringO",
+      "what": "the outer ring of flames traced"
+     },
+     {
+      "at": "ever",
+      "do": "lights",
+      "what": "the pad lights flare below"
+     },
+     {
+      "at": "bit",
+      "do": "flare",
+      "what": "the flames pulse brighter"
+     },
+     {
+      "at": "skirt",
+      "do": "shine",
+      "what": "light runs up the steel skirt"
+     }
+    ],
+    "things": [
+     "climbing rocket",
+     "column of flame",
+     "push arrow",
+     "flame rings"
+    ],
+    "tag": "illustration",
+    "shows": "the rocket climbs on its flame, a push arrow rises up its body, then each ring of small flames is picked out",
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms",
+    "hookRole": "stakes"
+   }
+  },
+  {
+   "id": "route",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "cut",
+   "say": "To see why, we'll follow the propellant: out of the tanks, through the pumps, into the fire, out to the rings, and then all the way home.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "pumps": {
+     "word": "pumps"
+    },
+    "home": {
+     "word": "home"
+    },
+    "propellant": {
+     "word": "propellant"
+    },
+    "tanks": {
+     "word": "tanks"
+    },
+    "fire": {
+     "word": "fire"
+    },
+    "rings": {
+     "word": "rings"
+    },
+    "all": {
+     "word": "all"
+    }
+   },
+   "params": {
+    "component": "Tanks",
+    "place": "the booster cut in half lengthwise in a dark hangar, frost on the steel, the two tanks lit from inside",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "all"
+     },
+     {
+      "at": "pumps",
+      "size": "medium",
+      "on": "bottom"
+     },
+     {
+      "at": "home",
+      "size": "wide",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "cut",
+      "what": "the booster's front skin swings open on the two tanks"
+     },
+     {
+      "at": "propellant",
+      "do": "fill",
+      "what": "both tanks glow, oxygen blue below, methane amber above"
+     },
+     {
+      "at": "tanks",
+      "do": "stop",
+      "what": "a route marker lights at the tanks: TANKS"
+     },
+     {
+      "at": "pumps",
+      "do": "stop",
+      "what": "the next marker lights at the engine's pumps: PUMPS"
+     },
+     {
+      "at": "fire",
+      "do": "stop",
+      "what": "a marker lights at the chamber: FIRE"
+     },
+     {
+      "at": "rings",
+      "do": "stop",
+      "what": "a marker lights at the ring of engines: RINGS"
+     },
+     {
+      "at": "home",
+      "do": "stop",
+      "what": "the last marker lights on a curved path back to the tower: HOME"
+     },
+     {
+      "at": "all",
+      "do": "flow",
+      "what": "beads stream down the path from the tanks to the engines"
+     }
+    ],
+    "things": [
+     "cut-open booster",
+     "two tanks",
+     "route markers",
+     "flowing propellant"
+    ],
+    "tag": "illustration",
+    "shows": "the booster opens, then a route lights step by step: tanks, pumps, fire, rings, home",
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms",
+    "route": [
+     "TANKS",
+     "PUMPS",
+     "FIRE",
+     "RINGS",
+     "HOME"
+    ]
+   }
+  },
+  {
+   "id": "c1a",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "What are we looking at? A stainless steel tube {fact4} metres tall, standing on a launch mount, with the Starship spacecraft stacked on top.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "tube": {
+     "word": "tube"
+    },
+    "starship": {
+     "word": "Starship"
+    },
+    "stainless": {
+     "word": "stainless"
+    },
+    "tall": {
+     "word": "tall"
+    },
+    "mount": {
+     "word": "mount"
+    },
+    "spacecraft": {
+     "word": "spacecraft"
+    },
+    "top": {
+     "word": "top"
+    },
+    "launch": {
+     "word": "launch"
+    },
+    "steel": {
+     "word": "steel"
+    }
+   },
+   "params": {
+    "component": "Pad",
+    "place": "the Starbase launch pad at dusk: the stacked rocket on its launch mount beside the steel catch tower, sand flats and the Gulf behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "all"
+     },
+     {
+      "at": "tube",
+      "size": "medium",
+      "on": "body"
+     },
+     {
+      "at": "starship",
+      "size": "medium",
+      "on": "top"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "drift",
+      "what": "the camera rises up the stack at dusk"
+     },
+     {
+      "at": "stainless",
+      "do": "shine",
+      "what": "a band of light runs up the steel"
+     },
+     {
+      "at": "tube",
+      "do": "height",
+      "what": "a height bar draws up the booster's side"
+     },
+     {
+      "at": "tall",
+      "do": "heightlab",
+      "what": "the height lands on the bar"
+     },
+     {
+      "at": "mount",
+      "do": "mount",
+      "what": "the launch mount's legs light"
+     },
+     {
+      "at": "spacecraft",
+      "do": "ship",
+      "what": "the ship on top lights in outline"
+     },
+     {
+      "at": "top",
+      "do": "shiplift",
+      "what": "the ship lifts a little off the booster and settles back"
+     },
+     {
+      "at": "launch",
+      "do": "lights",
+      "what": "the tower lights blink"
+     },
+     {
+      "at": "steel",
+      "do": "frost",
+      "what": "frost sparkles on the steel"
+     }
+    ],
+    "things": [
+     "stainless booster",
+     "height bar",
+     "launch mount",
+     "Starship on top"
+    ],
+    "tag": "illustration",
+    "shows": "a height bar draws up the booster beside the tower, the mount and the ship on top light in turn",
+    "labels": [
+     {
+      "at": "tall",
+      "text": "METRES TALL",
+      "on": "body",
+      "fig": "h"
+     }
+    ],
+    "fig": {
+     "h": "{fact4}"
+    },
+    "sign": {
+     "text": "THE BOOSTER",
+     "at": "start",
+     "on": "sign"
+    },
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms"
+   }
+  },
+  {
+   "id": "steel",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Why stainless steel? It's cheap, it's easy to weld, and it stays strong both in the deep cold of the propellant and in the heat of falling back through the air.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "weld": {
+     "word": "weld"
+    },
+    "air": {
+     "word": "air"
+    },
+    "stainless": {
+     "word": "stainless"
+    },
+    "cheap": {
+     "word": "cheap"
+    },
+    "strong": {
+     "word": "strong"
+    },
+    "cold": {
+     "word": "cold"
+    },
+    "propellant": {
+     "word": "propellant"
+    },
+    "heat": {
+     "word": "heat"
+    },
+    "falling": {
+     "word": "falling"
+    }
+   },
+   "params": {
+    "component": "Tanks",
+    "place": "the booster cut in half lengthwise in a dark hangar, frost on the steel, the two tanks lit from inside",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "weld",
+      "size": "close",
+      "on": "skin"
+     },
+     {
+      "at": "air",
+      "size": "medium",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "cut",
+      "what": "the booster stands in the hangar, skin closed"
+     },
+     {
+      "at": "stainless",
+      "do": "shine",
+      "what": "a band of light runs up the steel"
+     },
+     {
+      "at": "cheap",
+      "do": "rings",
+      "what": "the steel rings of the tank light one by one"
+     },
+     {
+      "at": "weld",
+      "do": "weld",
+      "what": "the weld seams between the rings glow white"
+     },
+     {
+      "at": "strong",
+      "do": "domeflex",
+      "what": "the domes flex and hold"
+     },
+     {
+      "at": "cold",
+      "do": "frost",
+      "what": "frost creeps over the skin"
+     },
+     {
+      "at": "propellant",
+      "do": "lox",
+      "what": "the tanks fill behind the frost"
+     },
+     {
+      "at": "heat",
+      "do": "heat",
+      "what": "the skin glows orange as if heated"
+     },
+     {
+      "at": "falling",
+      "do": "heatflow",
+      "what": "hot streaks run up the skin"
+     },
+     {
+      "at": "air",
+      "do": "cool",
+      "what": "the glow fades back to steel"
+     }
+    ],
+    "things": [
+     "stainless steel rings",
+     "weld seams",
+     "frost",
+     "heat glow"
+    ],
+    "tag": "illustration",
+    "shows": "light runs up the steel rings, the welds glow, frost creeps over the skin, then it glows hot and cools back",
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms"
+   }
+  },
+  {
+   "id": "c1b",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Almost all of it is tank. Before launch it's filled with {fact2} tonnes of propellant, chilled so cold that frost forms on the outside.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "filled": {
+     "word": "filled"
+    },
+    "frost": {
+     "word": "frost"
+    },
+    "tank": {
+     "word": "tank"
+    },
+    "launch": {
+     "word": "launch"
+    },
+    "tonnes": {
+     "word": "tonnes"
+    },
+    "chilled": {
+     "word": "chilled"
+    },
+    "outside": {
+     "word": "outside"
+    }
+   },
+   "params": {
+    "component": "Tanks",
+    "place": "the booster cut in half lengthwise in a dark hangar, frost on the steel, the two tanks lit from inside",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "filled",
+      "size": "medium",
+      "on": "lox"
+     },
+     {
+      "at": "frost",
+      "size": "close",
+      "on": "skin"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "cut",
+      "what": "the booster stands cut open, its tanks empty"
+     },
+     {
+      "at": "tank",
+      "do": "tankslit",
+      "what": "the two tank walls light from top to bottom"
+     },
+     {
+      "at": "launch",
+      "do": "lox",
+      "what": "liquid oxygen fills the lower tank from the bottom"
+     },
+     {
+      "at": "filled",
+      "do": "meth",
+      "what": "methane fills the upper tank"
+     },
+     {
+      "at": "tonnes",
+      "do": "masslab",
+      "what": "the propellant figure lands on the tank wall"
+     },
+     {
+      "at": "chilled",
+      "do": "cold",
+      "what": "cold mist curls off the liquids"
+     },
+     {
+      "at": "frost",
+      "do": "frost",
+      "what": "frost spreads over the outer steel"
+     },
+     {
+      "at": "outside",
+      "do": "frostlab",
+      "what": "a FROST label lands on the white skin"
+     }
+    ],
+    "things": [
+     "cut-open booster",
+     "liquid oxygen",
+     "liquid methane",
+     "frost on steel"
+    ],
+    "tag": "illustration",
+    "shows": "the empty tanks fill, oxygen below and methane above, the figure lands on the tank and frost creeps over the skin",
+    "labels": [
+     {
+      "at": "tonnes",
+      "text": "TONNES OF PROPELLANT",
+      "on": "lox",
+      "fig": "m"
+     }
+    ],
+    "fig": {
+     "m": "{fact2}"
+    },
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms"
+   }
+  },
+  {
+   "id": "fullweight",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Fill it, and the booster weighs many times what it does empty. Most of its weight on the pad is propellant, and every tonne of it has to be lifted too.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "empty": {
+     "word": "empty"
+    },
+    "lifted": {
+     "word": "lifted"
+    },
+    "fill": {
+     "word": "Fill"
+    },
+    "weighs": {
+     "word": "weighs"
+    },
+    "most": {
+     "word": "Most"
+    },
+    "pad": {
+     "word": "pad"
+    },
+    "propellant": {
+     "word": "propellant"
+    },
+    "tonne": {
+     "word": "tonne"
+    }
+   },
+   "params": {
+    "component": "Tanks",
+    "place": "the booster cut in half lengthwise in a dark hangar, frost on the steel, the two tanks lit from inside",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "lox"
+     },
+     {
+      "at": "empty",
+      "size": "medium",
+      "on": "lox"
+     },
+     {
+      "at": "lifted",
+      "size": "wide",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "cut",
+      "what": "the cut booster stands with its tanks full"
+     },
+     {
+      "at": "fill",
+      "do": "fill",
+      "what": "both tanks glow full"
+     },
+     {
+      "at": "weighs",
+      "do": "pressarrows",
+      "what": "arrows press down on both liquids"
+     },
+     {
+      "at": "empty",
+      "do": "drainshow",
+      "what": "for a moment the tanks show nearly empty"
+     },
+     {
+      "at": "most",
+      "do": "methpulse",
+      "what": "the methane surface ripples"
+     },
+     {
+      "at": "pad",
+      "do": "enginesglow",
+      "what": "the bells under the skirt glow"
+     },
+     {
+      "at": "propellant",
+      "do": "refill",
+      "what": "they fill again"
+     },
+     {
+      "at": "tonne",
+      "do": "domeflex",
+      "what": "the dome flexes under the weight"
+     },
+     {
+      "at": "lifted",
+      "do": "flow",
+      "what": "beads stream down toward the engines"
+     }
+    ],
+    "things": [
+     "full tanks",
+     "weight arrows",
+     "engine bells"
+    ],
+    "tag": "illustration",
+    "shows": "the full tanks drain to nearly empty and fill again while arrows press the liquids down toward the engines",
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms"
+   }
+  },
+  {
+   "id": "c1c",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And that load is the whole problem. What does it take to lift it? Every engine underneath has to push against all of that weight, and its own, before the rocket moves at all.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "lift": {
+     "word": "lift"
+    },
+    "weight": {
+     "word": "weight"
+    },
+    "load": {
+     "word": "load"
+    },
+    "problem": {
+     "word": "problem"
+    },
+    "engine": {
+     "word": "engine"
+    },
+    "underneath": {
+     "word": "underneath"
+    },
+    "push": {
+     "word": "push"
+    },
+    "moves": {
+     "word": "moves"
+    },
+    "against": {
+     "word": "against"
+    },
+    "own": {
+     "word": "own"
+    }
+   },
+   "params": {
+    "component": "Rings",
+    "place": "beneath the booster's aft skirt, all 33 engine bells seen from below in their three rings",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "ring"
+     },
+     {
+      "at": "lift",
+      "size": "wide",
+      "on": "side"
+     },
+     {
+      "at": "weight",
+      "size": "medium",
+      "on": "ring"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "weight",
+      "what": "a heavy down arrow presses on the engine ring"
+     },
+     {
+      "at": "load",
+      "do": "sag",
+      "what": "the skirt sinks a little under the weight"
+     },
+     {
+      "at": "problem",
+      "do": "red",
+      "what": "the down arrow turns red"
+     },
+     {
+      "at": "lift",
+      "do": "c",
+      "what": "the centre engines light"
+     },
+     {
+      "at": "engine",
+      "do": "m",
+      "what": "the middle ring lights"
+     },
+     {
+      "at": "underneath",
+      "do": "o",
+      "what": "the outer ring lights"
+     },
+     {
+      "at": "push",
+      "do": "up",
+      "what": "white push arrows rise from every bell against the red arrow"
+     },
+     {
+      "at": "moves",
+      "do": "balance",
+      "what": "the arrows meet: up and down even, nothing moves yet"
+     },
+     {
+      "at": "against",
+      "do": "dip",
+      "what": "the flames waver as they take the strain"
+     },
+     {
+      "at": "own",
+      "do": "flare",
+      "what": "the flames flare to full"
+     }
+    ],
+    "things": [
+     "engine ring",
+     "weight arrow",
+     "push arrows"
+    ],
+    "tag": "illustration",
+    "shows": "a red weight arrow presses down on the engine ring; the rings light and white push arrows rise against it until they balance",
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms"
+   }
+  },
+  {
+   "id": "c1d",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The ship on top has engines of its own. The booster's job is only the first few minutes: the heaviest part of the climb, through the thickest air, with every tank full.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "ship": {
+     "word": "ship"
+    },
+    "air": {
+     "word": "air"
+    },
+    "boosters": {
+     "word": "booster's"
+    },
+    "minutes": {
+     "word": "minutes"
+    },
+    "heaviest": {
+     "word": "heaviest"
+    },
+    "thickest": {
+     "word": "thickest"
+    },
+    "full": {
+     "word": "full"
+    },
+    "first": {
+     "word": "first"
+    },
+    "climb": {
+     "word": "climb"
+    }
+   },
+   "params": {
+    "component": "Flight",
+    "place": "high over the Gulf of Mexico at the edge of space: the booster and ship climbing on their flames, the curve of the Earth below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "stack"
+     },
+     {
+      "at": "ship",
+      "size": "close",
+      "on": "ship"
+     },
+     {
+      "at": "air",
+      "size": "wide",
+      "on": "stack"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "climb",
+      "what": "the full stack climbs on the booster's flames"
+     },
+     {
+      "at": "ship",
+      "do": "shiplit",
+      "what": "the ship's own engine bells glow at its base"
+     },
+     {
+      "at": "boosters",
+      "do": "boosterlit",
+      "what": "the booster's side lights"
+     },
+     {
+      "at": "minutes",
+      "do": "timer",
+      "what": "a short arc draws along the climb: the booster's part"
+     },
+     {
+      "at": "heaviest",
+      "do": "heavy",
+      "what": "a heavy weight arrow hangs under the stack"
+     },
+     {
+      "at": "thickest",
+      "do": "air",
+      "what": "dense air streaks past the rocket"
+     },
+     {
+      "at": "full",
+      "do": "fulltanks",
+      "what": "the booster's tanks show full through its skin"
+     },
+     {
+      "at": "first",
+      "do": "air",
+      "what": "the air thickens round the nose"
+     },
+     {
+      "at": "climb",
+      "do": "boosterlit",
+      "what": "the booster glows along its length"
+     }
+    ],
+    "things": [
+     "climbing stack",
+     "ship's engines",
+     "weight arrow",
+     "thick air"
+    ],
+    "tag": "illustration",
+    "shows": "the stack climbs through thick air under a heavy weight arrow while the booster's short part of the climb draws on",
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms"
+   }
+  },
+  {
+   "id": "t1",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Why two tanks? Because a rocket carries its own air. The lower tank holds liquid oxygen, and the upper tank holds liquid methane, the fuel.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "oxygen": {
+     "word": "oxygen"
+    },
+    "methane": {
+     "word": "methane"
+    },
+    "two": {
+     "word": "two"
+    },
+    "air": {
+     "word": "air"
+    },
+    "lower": {
+     "word": "lower"
+    },
+    "upper": {
+     "word": "upper"
+    },
+    "fuel": {
+     "word": "fuel"
+    }
+   },
+   "params": {
+    "component": "Tanks",
+    "place": "the booster cut in half lengthwise in a dark hangar, frost on the steel, the two tanks lit from inside",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "all"
+     },
+     {
+      "at": "oxygen",
+      "size": "medium",
+      "on": "lox"
+     },
+     {
+      "at": "methane",
+      "size": "medium",
+      "on": "meth"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "cut",
+      "what": "the cut booster stands in the hangar"
+     },
+     {
+      "at": "two",
+      "do": "split",
+      "what": "the two tanks part a little and light"
+     },
+     {
+      "at": "air",
+      "do": "air",
+      "what": "oxygen bubbles rise in the lower tank"
+     },
+     {
+      "at": "lower",
+      "do": "lox",
+      "what": "the lower tank fills blue"
+     },
+     {
+      "at": "oxygen",
+      "do": "loxlab",
+      "what": "an OXYGEN label lands on it"
+     },
+     {
+      "at": "upper",
+      "do": "meth",
+      "what": "the upper tank fills amber"
+     },
+     {
+      "at": "methane",
+      "do": "methlab",
+      "what": "a METHANE label lands on it"
+     },
+     {
+      "at": "fuel",
+      "do": "join",
+      "what": "the tanks close back together"
+     }
+    ],
+    "things": [
+     "oxygen tank",
+     "methane tank",
+     "tank labels"
+    ],
+    "tag": "illustration",
+    "shows": "the two tanks part, the lower fills blue and is labelled oxygen, the upper fills amber and is labelled methane",
+    "labels": [
+     {
+      "at": "oxygen",
+      "text": "LIQUID OXYGEN",
+      "on": "lox"
+     },
+     {
+      "at": "methane",
+      "text": "LIQUID METHANE",
+      "on": "meth"
+     }
+    ],
+    "sign": {
+     "text": "THE TANKS",
+     "at": "start",
+     "on": "sign"
+    },
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms",
+    "set": "void"
+   }
+  },
+  {
+   "id": "t2",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Between them sits a single curved wall, a shared dome, so the booster needs no empty gap and no extra steel between the two liquids, which saves weight.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "dome": {
+     "word": "dome"
+    },
+    "two": {
+     "word": "two"
+    },
+    "single": {
+     "word": "single"
+    },
+    "curved": {
+     "word": "curved"
+    },
+    "gap": {
+     "word": "gap"
+    },
+    "steel": {
+     "word": "steel"
+    },
+    "needs": {
+     "word": "needs"
+    },
+    "liquids": {
+     "word": "liquids"
+    },
+    "weight": {
+     "word": "weight"
+    }
+   },
+   "params": {
+    "component": "Tanks",
+    "place": "the booster cut in half lengthwise in a dark hangar, frost on the steel, the two tanks lit from inside",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "inside"
+     },
+     {
+      "at": "dome",
+      "size": "close",
+      "on": "dome"
+     },
+     {
+      "at": "two",
+      "size": "medium",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "lox",
+      "what": "both tanks full"
+     },
+     {
+      "at": "single",
+      "do": "dome",
+      "what": "the curved wall between them lights"
+     },
+     {
+      "at": "curved",
+      "do": "domeflex",
+      "what": "the dome bows as the methane presses on it"
+     },
+     {
+      "at": "dome",
+      "do": "domelab",
+      "what": "a SHARED DOME label lands on it"
+     },
+     {
+      "at": "gap",
+      "do": "gap",
+      "what": "a ghost of a separate empty gap appears between two tanks"
+     },
+     {
+      "at": "steel",
+      "do": "ungap",
+      "what": "the ghost gap collapses back into the one dome"
+     },
+     {
+      "at": "two",
+      "do": "split",
+      "what": "the two liquids glow either side of the wall"
+     },
+     {
+      "at": "needs",
+      "do": "gapflash",
+      "what": "a flash where a gap would be"
+     },
+     {
+      "at": "liquids",
+      "do": "split",
+      "what": "both liquids glow either side"
+     },
+     {
+      "at": "weight",
+      "do": "domeflex",
+      "what": "the dome flexes once more"
+     }
+    ],
+    "things": [
+     "shared dome",
+     "both tanks",
+     "ghost gap"
+    ],
+    "tag": "illustration",
+    "shows": "the curved wall between the tanks lights and flexes; a ghost empty gap appears and collapses into the single dome",
+    "labels": [
+     {
+      "at": "dome",
+      "text": "SHARED DOME",
+      "on": "dome"
+     }
+    ],
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms",
+    "set": "void"
+   }
+  },
+  {
+   "id": "t3",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "But the methane sits on top, and the engines are at the bottom. So how does it get down? A long pipe runs straight through the middle of the oxygen tank, all the way to the engines.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "bottom": {
+     "word": "bottom"
+    },
+    "pipe": {
+     "word": "pipe"
+    },
+    "top": {
+     "word": "top"
+    },
+    "engines": {
+     "word": "engines"
+    },
+    "down": {
+     "word": "down"
+    },
+    "straight": {
+     "word": "straight"
+    },
+    "oxygen": {
+     "word": "oxygen"
+    },
+    "sits": {
+     "word": "sits"
+    },
+    "way": {
+     "word": "way"
+    },
+    "engines2": {
+     "word": "engines",
+     "nth": 2
+    }
+   },
+   "params": {
+    "component": "Tanks",
+    "place": "the booster cut in half lengthwise in a dark hangar, frost on the steel, the two tanks lit from inside",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "meth"
+     },
+     {
+      "at": "bottom",
+      "size": "wide",
+      "on": "all"
+     },
+     {
+      "at": "pipe",
+      "size": "close",
+      "on": "pipeclose"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "meth",
+      "what": "the methane tank full above"
+     },
+     {
+      "at": "top",
+      "do": "methpulse",
+      "what": "the methane surface ripples"
+     },
+     {
+      "at": "engines",
+      "do": "enginesglow",
+      "what": "the engine bells at the bottom glow"
+     },
+     {
+      "at": "bottom",
+      "do": "lox",
+      "what": "the full oxygen tank glows between them"
+     },
+     {
+      "at": "down",
+      "do": "pipe",
+      "what": "a pipe lights up straight down the middle of the oxygen tank"
+     },
+     {
+      "at": "pipe",
+      "do": "pipelab",
+      "what": "a DOWNCOMER label lands on the pipe"
+     },
+     {
+      "at": "straight",
+      "do": "flow",
+      "what": "amber methane beads stream down the pipe"
+     },
+     {
+      "at": "oxygen",
+      "do": "flowlox",
+      "what": "blue oxygen beads stream out of the tank bottom beside them"
+     },
+     {
+      "at": "sits",
+      "do": "methpulse",
+      "what": "the methane surface ripples again"
+     },
+     {
+      "at": "way",
+      "do": "flowlox",
+      "what": "oxygen pours out beside the pipe"
+     },
+     {
+      "at": "engines2",
+      "do": "enginesglow",
+      "what": "the bells glow as the methane arrives"
+     }
+    ],
+    "things": [
+     "downcomer pipe",
+     "methane beads",
+     "oxygen tank",
+     "engine bells"
+    ],
+    "tag": "illustration",
+    "shows": "methane on top, engines at the bottom: a pipe lights through the oxygen tank and amber beads run down it to the engines",
+    "labels": [
+     {
+      "at": "pipe",
+      "text": "DOWNCOMER",
+      "on": "pipe"
+     }
+    ],
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms",
+    "set": "void"
+   }
+  },
+  {
+   "id": "t4",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Both liquids stay below their boiling points, and warm gas is fed into the tops of the tanks, so the propellant presses down hard into the engines.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "gas": {
+     "word": "gas"
+    },
+    "engines": {
+     "word": "engines"
+    },
+    "boiling": {
+     "word": "boiling"
+    },
+    "warm": {
+     "word": "warm"
+    },
+    "tops": {
+     "word": "tops"
+    },
+    "propellant": {
+     "word": "propellant"
+    },
+    "presses": {
+     "word": "presses"
+    }
+   },
+   "params": {
+    "component": "Tanks",
+    "place": "the booster cut in half lengthwise in a dark hangar, frost on the steel, the two tanks lit from inside",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "top"
+     },
+     {
+      "at": "gas",
+      "size": "medium",
+      "on": "top"
+     },
+     {
+      "at": "engines",
+      "size": "close",
+      "on": "under"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "cold",
+      "what": "cold mist curls over the liquids"
+     },
+     {
+      "at": "boiling",
+      "do": "boil",
+      "what": "a few bubbles rise and stop: still liquid"
+     },
+     {
+      "at": "warm",
+      "do": "press",
+      "what": "warm gas puffs into the top of each tank"
+     },
+     {
+      "at": "tops",
+      "do": "pressarrows",
+      "what": "pressure arrows push down on both liquid surfaces"
+     },
+     {
+      "at": "propellant",
+      "do": "flow",
+      "what": "the beads down the pipe speed up"
+     },
+     {
+      "at": "presses",
+      "do": "flowlox",
+      "what": "oxygen beads pour out of the bottom"
+     },
+     {
+      "at": "engines",
+      "do": "enginesglow",
+      "what": "the engine inlets glow as the liquid reaches them"
+     }
+    ],
+    "things": [
+     "warm gas",
+     "pressure arrows",
+     "liquid surfaces",
+     "engine inlets"
+    ],
+    "tag": "illustration",
+    "shows": "warm gas enters the tops of both tanks, arrows press the liquids down and the beads speed into the engines",
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms",
+    "set": "void"
+   }
+  },
+  {
+   "id": "tease1",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "Pouring it out is the easy part. Forcing it into a fire fast enough is the hard part, and for that, every engine carries its own pumps.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "fire": {
+     "word": "fire"
+    },
+    "pumps": {
+     "word": "pumps"
+    },
+    "pouring": {
+     "word": "Pouring"
+    },
+    "easy": {
+     "word": "easy"
+    },
+    "forcing": {
+     "word": "Forcing"
+    },
+    "fast": {
+     "word": "fast"
+    },
+    "hard": {
+     "word": "hard"
+    },
+    "engine": {
+     "word": "engine"
+    }
+   },
+   "params": {
+    "component": "Tanks",
+    "place": "the booster cut in half lengthwise in a dark hangar, frost on the steel, the two tanks lit from inside",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "all"
+     },
+     {
+      "at": "fire",
+      "size": "medium",
+      "on": "bottom"
+     },
+     {
+      "at": "pumps",
+      "size": "close",
+      "on": "bottom"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "flow",
+      "what": "methane beads run down the pipe"
+     },
+     {
+      "at": "pouring",
+      "do": "flowlox",
+      "what": "oxygen pours out of the tank bottom"
+     },
+     {
+      "at": "easy",
+      "do": "methpulse",
+      "what": "the methane surface ripples as it drains"
+     },
+     {
+      "at": "forcing",
+      "do": "pressarrows",
+      "what": "arrows press both liquids down"
+     },
+     {
+      "at": "fire",
+      "do": "enginesglow",
+      "what": "the bells under the skirt glow"
+     },
+     {
+      "at": "fast",
+      "do": "domeflex",
+      "what": "the dome flexes under the load"
+     },
+     {
+      "at": "hard",
+      "do": "gapflash",
+      "what": "a flash at the bottom of the tank"
+     },
+     {
+      "at": "engine",
+      "do": "pumpmark",
+      "what": "a ring marks the top of each engine"
+     },
+     {
+      "at": "pumps",
+      "do": "pumpspin",
+      "what": "the rings spin like pump wheels"
+     }
+    ],
+    "things": [
+     "tank bottom",
+     "engine tops",
+     "pump rings"
+    ],
+    "tag": "illustration",
+    "shows": "propellant pours down the pipe and out of the tank bottom into the engines, where a spinning ring marks each engine's pumps",
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms",
+    "set": "void"
+   }
+  },
+  {
+   "id": "r1",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "This is a Raptor, cut open. Methane comes in on one side, oxygen on the other, and each meets a turbopump: a spinning wheel that flings the liquid onward, hard and fast.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "turbopump": {
+     "word": "turbopump"
+    },
+    "onward": {
+     "word": "onward"
+    },
+    "raptor": {
+     "word": "Raptor"
+    },
+    "methane": {
+     "word": "Methane"
+    },
+    "oxygen": {
+     "word": "oxygen"
+    },
+    "meets": {
+     "word": "meets"
+    },
+    "flings": {
+     "word": "flings"
+    },
+    "cut": {
+     "word": "cut"
+    },
+    "hard": {
+     "word": "hard"
+    },
+    "fast": {
+     "word": "fast"
+    }
+   },
+   "params": {
+    "component": "Raptor",
+    "place": "one Raptor engine on a test stand at night, cut open down the middle, lit from the side",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "turbopump",
+      "size": "close",
+      "on": "pumpO"
+     },
+     {
+      "at": "onward",
+      "size": "medium",
+      "on": "pumps"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "cut",
+      "what": "the Raptor stands cut open"
+     },
+     {
+      "at": "raptor",
+      "do": "label",
+      "what": "a RAPTOR label lands on its head"
+     },
+     {
+      "at": "methane",
+      "do": "fuelIn",
+      "what": "amber methane runs down the left line"
+     },
+     {
+      "at": "oxygen",
+      "do": "oxIn",
+      "what": "blue oxygen runs down the right line"
+     },
+     {
+      "at": "meets",
+      "do": "spinO",
+      "what": "the oxygen pump's wheel spins up"
+     },
+     {
+      "at": "turbopump",
+      "do": "spinF",
+      "what": "the methane pump's wheel spins up"
+     },
+     {
+      "at": "flings",
+      "do": "oxOut",
+      "what": "oxygen is thrown out of its pump toward the head"
+     },
+     {
+      "at": "onward",
+      "do": "fuelOut",
+      "what": "methane is thrown out of its pump toward the head"
+     },
+     {
+      "at": "cut",
+      "do": "swing",
+      "what": "a light swings across the cut engine"
+     },
+     {
+      "at": "hard",
+      "do": "spinOfast",
+      "what": "the oxygen pump races"
+     },
+     {
+      "at": "fast",
+      "do": "spinFfast",
+      "what": "the methane pump races"
+     }
+    ],
+    "things": [
+     "Raptor engine",
+     "two turbopumps",
+     "methane and oxygen flows"
+    ],
+    "tag": "illustration",
+    "shows": "methane and oxygen enter from either side, each pump's wheel spins up and flings its liquid on toward the head",
+    "labels": [
+     {
+      "at": "raptor",
+      "text": "RAPTOR",
+      "on": "head"
+     },
+     {
+      "at": "turbopump",
+      "text": "TURBOPUMP",
+      "on": "pumpO"
+     }
+    ],
+    "sign": {
+     "text": "THE PUMPS",
+     "at": "start",
+     "on": "sign"
+    },
+    "ref": "the full-flow staged combustion cycle as SpaceX describes Raptor: a fuel-rich and an oxygen-rich preburner, each driving its own turbopump, both hot streams into the main chamber, methane cooling the walls"
+   }
+  },
+  {
+   "id": "r2",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "What spins the wheels? A small fire. A little methane and oxygen burn in a preburner, mostly fuel, and that hot gas drives the methane pump's turbine.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "preburner": {
+     "word": "preburner"
+    },
+    "turbine": {
+     "word": "turbine"
+    },
+    "spins": {
+     "word": "spins"
+    },
+    "fire": {
+     "word": "fire"
+    },
+    "methane": {
+     "word": "methane"
+    },
+    "hot": {
+     "word": "hot"
+    },
+    "drives": {
+     "word": "drives"
+    },
+    "wheels": {
+     "word": "wheels"
+    },
+    "mostly": {
+     "word": "mostly"
+    }
+   },
+   "params": {
+    "component": "Raptor",
+    "place": "one Raptor engine on a test stand at night, cut open down the middle, lit from the side",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "pumps"
+     },
+     {
+      "at": "preburner",
+      "size": "close",
+      "on": "preF"
+     },
+     {
+      "at": "turbine",
+      "size": "extreme",
+      "on": "pumpF"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "spinF",
+      "what": "the pumps turn slowly"
+     },
+     {
+      "at": "spins",
+      "do": "spinpulse",
+      "what": "the left wheel turns a quarter and slows"
+     },
+     {
+      "at": "fire",
+      "do": "preF",
+      "what": "a flame lights in the left preburner"
+     },
+     {
+      "at": "methane",
+      "do": "toPre",
+      "what": "a little methane and oxygen bleed up into it"
+     },
+     {
+      "at": "preburner",
+      "do": "prelab",
+      "what": "a FUEL-RICH PREBURNER label lands"
+     },
+     {
+      "at": "hot",
+      "do": "hotF",
+      "what": "hot gas pours down from it"
+     },
+     {
+      "at": "drives",
+      "do": "turbF",
+      "what": "the turbine wheel glows as the gas hits it"
+     },
+     {
+      "at": "turbine",
+      "do": "spinFfast",
+      "what": "the methane pump races"
+     },
+     {
+      "at": "wheels",
+      "do": "spinpulse",
+      "what": "the wheels kick round"
+     },
+     {
+      "at": "mostly",
+      "do": "preF",
+      "what": "the preburner's flame steadies"
+     }
+    ],
+    "things": [
+     "fuel-rich preburner",
+     "turbine",
+     "methane pump"
+    ],
+    "tag": "illustration",
+    "shows": "a flame lights in the left preburner, its hot gas pours onto the turbine and the methane pump races",
+    "labels": [
+     {
+      "at": "preburner",
+      "text": "FUEL-RICH PREBURNER",
+      "on": "preF"
+     }
+    ],
+    "ref": "the full-flow staged combustion cycle as SpaceX describes Raptor: a fuel-rich and an oxygen-rich preburner, each driving its own turbopump, both hot streams into the main chamber, methane cooling the walls"
+   }
+  },
+  {
+   "id": "r3",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "On the other side, the opposite mix: mostly oxygen with a little methane, burning in a second preburner that drives the oxygen pump.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "second": {
+     "word": "second"
+    },
+    "pump": {
+     "word": "pump"
+    },
+    "other": {
+     "word": "other"
+    },
+    "opposite": {
+     "word": "opposite"
+    },
+    "oxygen": {
+     "word": "oxygen"
+    },
+    "drives": {
+     "word": "drives"
+    },
+    "mix": {
+     "word": "mix"
+    },
+    "little": {
+     "word": "little"
+    }
+   },
+   "params": {
+    "component": "Raptor",
+    "place": "one Raptor engine on a test stand at night, cut open down the middle, lit from the side",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "preO"
+     },
+     {
+      "at": "second",
+      "size": "medium",
+      "on": "pumps"
+     },
+     {
+      "at": "pump",
+      "size": "close",
+      "on": "pumpO"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "spinFfast",
+      "what": "the methane side runs on the left"
+     },
+     {
+      "at": "other",
+      "do": "swing",
+      "what": "the light swings to the right-hand side"
+     },
+     {
+      "at": "opposite",
+      "do": "toPre",
+      "what": "oxygen with a little methane bleeds up"
+     },
+     {
+      "at": "oxygen",
+      "do": "preO",
+      "what": "a pale flame lights in the right preburner"
+     },
+     {
+      "at": "second",
+      "do": "prelabO",
+      "what": "an OXYGEN-RICH PREBURNER label lands"
+     },
+     {
+      "at": "drives",
+      "do": "hotO",
+      "what": "its hot gas pours onto the right turbine"
+     },
+     {
+      "at": "pump",
+      "do": "spinOfast",
+      "what": "the oxygen pump races"
+     },
+     {
+      "at": "mix",
+      "do": "toPre",
+      "what": "a thin stream bleeds up"
+     },
+     {
+      "at": "little",
+      "do": "oxOut",
+      "what": "oxygen is flung toward the head"
+     }
+    ],
+    "things": [
+     "oxygen-rich preburner",
+     "turbine",
+     "oxygen pump"
+    ],
+    "tag": "illustration",
+    "shows": "a pale flame lights in the right preburner and its hot gas spins the oxygen pump",
+    "labels": [
+     {
+      "at": "second",
+      "text": "OXYGEN-RICH PREBURNER",
+      "on": "preO"
+     }
+    ],
+    "ref": "the full-flow staged combustion cycle as SpaceX describes Raptor: a fuel-rich and an oxygen-rich preburner, each driving its own turbopump, both hot streams into the main chamber, methane cooling the walls"
+   }
+  },
+  {
+   "id": "pumpfast",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Why spin them so hard? The liquid has to go in at a higher pressure than the fire inside the chamber; any lower, and the fire would push straight back up the pipes.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "pressure": {
+     "word": "pressure"
+    },
+    "pipes": {
+     "word": "pipes"
+    },
+    "spin": {
+     "word": "spin"
+    },
+    "liquid": {
+     "word": "liquid"
+    },
+    "higher": {
+     "word": "higher"
+    },
+    "fire": {
+     "word": "fire"
+    },
+    "lower": {
+     "word": "lower"
+    },
+    "push": {
+     "word": "push"
+    },
+    "back": {
+     "word": "back"
+    }
+   },
+   "params": {
+    "component": "Raptor",
+    "place": "one Raptor engine on a test stand at night, cut open down the middle, lit from the side",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "pumps"
+     },
+     {
+      "at": "pressure",
+      "size": "close",
+      "on": "chamber"
+     },
+     {
+      "at": "pipes",
+      "size": "medium",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "spinFfast",
+      "what": "both pumps racing"
+     },
+     {
+      "at": "spin",
+      "do": "spinOfast",
+      "what": "the oxygen pump races too"
+     },
+     {
+      "at": "liquid",
+      "do": "fuelOut",
+      "what": "beads pour out of the pumps"
+     },
+     {
+      "at": "higher",
+      "do": "pressup",
+      "what": "pressure gauges on both lines climb"
+     },
+     {
+      "at": "pressure",
+      "do": "burn",
+      "what": "the chamber fire glows"
+     },
+     {
+      "at": "fire",
+      "do": "burnfull",
+      "what": "the fire flares"
+     },
+     {
+      "at": "lower",
+      "do": "spindown",
+      "what": "the pumps slow for a moment"
+     },
+     {
+      "at": "push",
+      "do": "backflow",
+      "what": "red fire pushes back up into the lines"
+     },
+     {
+      "at": "back",
+      "do": "spinFfast",
+      "what": "the pumps race again and the red is shoved back down"
+     },
+     {
+      "at": "pipes",
+      "do": "oxOut",
+      "what": "oxygen pours in again"
+     }
+    ],
+    "things": [
+     "racing pumps",
+     "pressure gauges",
+     "chamber fire",
+     "backflow"
+    ],
+    "tag": "illustration",
+    "shows": "the pumps race and push the liquid in harder than the fire pushes out; when they slow, red fire pushes back up the pipes until they race again",
+    "ref": "the full-flow staged combustion cycle as SpaceX describes Raptor: a fuel-rich and an oxygen-rich preburner, each driving its own turbopump, both hot streams into the main chamber, methane cooling the walls"
+   }
+  },
+  {
+   "id": "r4",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And nothing is thrown away. All of that hot gas, rich in fuel on one side and rich in oxygen on the other, pours on into the main chamber.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "hot": {
+     "word": "hot"
+    },
+    "chamber": {
+     "word": "chamber"
+    },
+    "nothing": {
+     "word": "nothing"
+    },
+    "away": {
+     "word": "away"
+    },
+    "fuel": {
+     "word": "fuel"
+    },
+    "oxygen": {
+     "word": "oxygen"
+    },
+    "pours": {
+     "word": "pours"
+    },
+    "main": {
+     "word": "main"
+    },
+    "thrown": {
+     "word": "thrown"
+    },
+    "rich": {
+     "word": "rich"
+    }
+   },
+   "params": {
+    "component": "Raptor",
+    "place": "one Raptor engine on a test stand at night, cut open down the middle, lit from the side",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "pumps"
+     },
+     {
+      "at": "hot",
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "chamber",
+      "size": "close",
+      "on": "chamber"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "hotF",
+      "what": "both turbines turning in their hot gas"
+     },
+     {
+      "at": "nothing",
+      "do": "nodump",
+      "what": "a ghost dump pipe on the side appears crossed out"
+     },
+     {
+      "at": "away",
+      "do": "undump",
+      "what": "it fades"
+     },
+     {
+      "at": "fuel",
+      "do": "hotFpath",
+      "what": "the left hot stream lights along its duct to the head"
+     },
+     {
+      "at": "oxygen",
+      "do": "hotOpath",
+      "what": "the right hot stream lights along its duct"
+     },
+     {
+      "at": "pours",
+      "do": "meet",
+      "what": "both streams pour into the head"
+     },
+     {
+      "at": "main",
+      "do": "burnhint",
+      "what": "the main chamber starts to glow"
+     },
+     {
+      "at": "chamber",
+      "do": "chamberlab",
+      "what": "a MAIN CHAMBER label lands"
+     },
+     {
+      "at": "thrown",
+      "do": "nodump",
+      "what": "the dump pipe stays crossed out"
+     },
+     {
+      "at": "rich",
+      "do": "hotOpath",
+      "what": "the oxygen-rich stream brightens"
+     }
+    ],
+    "things": [
+     "hot gas ducts",
+     "main chamber",
+     "turbines"
+    ],
+    "tag": "illustration",
+    "shows": "a side dump is crossed out; both hot streams light along their ducts and pour into the main chamber",
+    "labels": [
+     {
+      "at": "chamber",
+      "text": "MAIN CHAMBER",
+      "on": "chamber"
+     }
+    ],
+    "ref": "the full-flow staged combustion cycle as SpaceX describes Raptor: a fuel-rich and an oxygen-rich preburner, each driving its own turbopump, both hot streams into the main chamber, methane cooling the walls"
+   }
+  },
+  {
+   "id": "r5",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Engineers call it full-flow staged combustion. It's so hard to get right that Raptor was the first engine of its kind to fly.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "combustion": {
+     "word": "combustion"
+    },
+    "fly": {
+     "word": "fly"
+    },
+    "engineers": {
+     "word": "Engineers"
+    },
+    "fullflow": {
+     "word": "full-flow"
+    },
+    "hard": {
+     "word": "hard"
+    },
+    "right": {
+     "word": "right"
+    },
+    "first": {
+     "word": "first"
+    }
+   },
+   "params": {
+    "component": "Giant",
+    "place": "a night test field: one giant engine on its stand beside a cluster of small engines, a parts line behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "test"
+     },
+     {
+      "at": "combustion",
+      "size": "medium",
+      "on": "test"
+     },
+     {
+      "at": "fly",
+      "size": "medium",
+      "on": "test"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "stand",
+      "what": "a single Raptor hangs in its test stand under floodlights"
+     },
+     {
+      "at": "engineers",
+      "do": "crew",
+      "what": "the stand's lights come on one by one"
+     },
+     {
+      "at": "fullflow",
+      "do": "sfire",
+      "what": "the engine fires on the stand"
+     },
+     {
+      "at": "combustion",
+      "do": "cycle",
+      "what": "a ring of the cycle's two loops glows over it"
+     },
+     {
+      "at": "hard",
+      "do": "stutter",
+      "what": "the flame stutters"
+     },
+     {
+      "at": "right",
+      "do": "steady",
+      "what": "the flame steadies"
+     },
+     {
+      "at": "first",
+      "do": "first",
+      "what": "a FIRST TO FLY tag lands on the stand"
+     },
+     {
+      "at": "fly",
+      "do": "plume",
+      "what": "the plume stretches long into the night"
+     }
+    ],
+    "things": [
+     "Raptor on a test stand",
+     "floodlights",
+     "flame plume"
+    ],
+    "tag": "illustration",
+    "shows": "a single Raptor fires on its test stand, its flame stutters, then streams into a long steady plume",
+    "labels": [
+     {
+      "at": "combustion",
+      "text": "FULL-FLOW STAGED COMBUSTION",
+      "on": "test"
+     },
+     {
+      "at": "first",
+      "text": "FIRST TO FLY",
+      "on": "stand"
+     }
+    ],
+    "ref": "the full-flow staged combustion cycle as SpaceX describes Raptor: a fuel-rich and an oxygen-rich preburner, each driving its own turbopump, both hot streams into the main chamber, methane cooling the walls",
+    "mode": "test"
+   }
+  },
+  {
+   "id": "r6",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "What does all that trouble buy? None of the propellant is dumped overboard, every tonne of it adds to the push, and the turbines run in gas that is cooler and gentler on them.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "overboard": {
+     "word": "overboard"
+    },
+    "turbines": {
+     "word": "turbines"
+    },
+    "buy": {
+     "word": "buy"
+    },
+    "dumped": {
+     "word": "dumped"
+    },
+    "tonne": {
+     "word": "tonne"
+    },
+    "push": {
+     "word": "push"
+    },
+    "cooler": {
+     "word": "cooler"
+    },
+    "gentler": {
+     "word": "gentler"
+    }
+   },
+   "params": {
+    "component": "Raptor",
+    "place": "one Raptor engine on a test stand at night, cut open down the middle, lit from the side",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "all"
+     },
+     {
+      "at": "overboard",
+      "size": "medium",
+      "on": "pumps"
+     },
+     {
+      "at": "turbines",
+      "size": "close",
+      "on": "pumpF"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "hotF",
+      "what": "both hot streams running into the head"
+     },
+     {
+      "at": "buy",
+      "do": "hotO",
+      "what": "the right stream brightens"
+     },
+     {
+      "at": "dumped",
+      "do": "nodump",
+      "what": "a ghost dump pipe off the side is crossed out"
+     },
+     {
+      "at": "overboard",
+      "do": "undump",
+      "what": "it fades"
+     },
+     {
+      "at": "tonne",
+      "do": "meet",
+      "what": "every bead pours into the chamber"
+     },
+     {
+      "at": "push",
+      "do": "push",
+      "what": "the push arrow rises over the engine"
+     },
+     {
+      "at": "turbines",
+      "do": "turbF",
+      "what": "the turbine wheels glow a soft amber"
+     },
+     {
+      "at": "cooler",
+      "do": "turbcool",
+      "what": "their glow cools from orange to a dull red"
+     },
+     {
+      "at": "gentler",
+      "do": "spinFfast",
+      "what": "the pumps spin on smoothly"
+     }
+    ],
+    "things": [
+     "ghost dump pipe",
+     "turbines",
+     "push arrow"
+    ],
+    "tag": "illustration",
+    "shows": "a ghost dump pipe is crossed out, every bead pours into the chamber, the push arrow rises and the turbine wheels cool",
+    "ref": "the full-flow staged combustion cycle as SpaceX describes Raptor: a fuel-rich and an oxygen-rich preburner, each driving its own turbopump, both hot streams into the main chamber, methane cooling the walls"
+   }
+  },
+  {
+   "id": "tease2",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "Now both hot streams are inside the chamber. What happens when they meet?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "meet": {
+     "word": "meet"
+    },
+    "both": {
+     "word": "both"
+    },
+    "streams": {
+     "word": "streams"
+    },
+    "inside": {
+     "word": "inside"
+    },
+    "what": {
+     "word": "What"
+    }
+   },
+   "params": {
+    "component": "Raptor",
+    "place": "one Raptor engine on a test stand at night, cut open down the middle, lit from the side",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "chamber"
+     },
+     {
+      "at": "meet",
+      "size": "close",
+      "on": "chamber"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "hotF",
+      "what": "both streams flowing into the head"
+     },
+     {
+      "at": "both",
+      "do": "hotO",
+      "what": "the right stream brightens"
+     },
+     {
+      "at": "streams",
+      "do": "hotOpath",
+      "what": "both ducts lit"
+     },
+     {
+      "at": "inside",
+      "do": "meet",
+      "what": "the two streams swirl at the top of the chamber"
+     },
+     {
+      "at": "meet",
+      "do": "spark",
+      "what": "a white spark flashes in the head"
+     },
+     {
+      "at": "what",
+      "do": "spinpulse",
+      "what": "the pumps kick"
+     }
+    ],
+    "things": [
+     "two hot streams",
+     "chamber",
+     "spark"
+    ],
+    "tag": "illustration",
+    "shows": "the two streams swirl at the top of the chamber and a spark flashes",
+    "ref": "the full-flow staged combustion cycle as SpaceX describes Raptor: a fuel-rich and an oxygen-rich preburner, each driving its own turbopump, both hot streams into the main chamber, methane cooling the walls"
+   }
+  },
+  {
+   "id": "f1",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "They burn completely, at enormous pressure, and the hot gas has only one way out: down through a narrow throat, then into the wide bell of the nozzle.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "throat": {
+     "word": "throat"
+    },
+    "nozzle": {
+     "word": "nozzle"
+    },
+    "completely": {
+     "word": "completely"
+    },
+    "pressure": {
+     "word": "pressure"
+    },
+    "way": {
+     "word": "way"
+    },
+    "down": {
+     "word": "down"
+    },
+    "bell": {
+     "word": "bell"
+    },
+    "hot": {
+     "word": "hot"
+    },
+    "wide": {
+     "word": "wide"
+    }
+   },
+   "params": {
+    "component": "Raptor",
+    "place": "the same Raptor seen low beside its bell, the chamber and throat cut open, exhaust roaring below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "chamber"
+     },
+     {
+      "at": "throat",
+      "size": "extreme",
+      "on": "throat"
+     },
+     {
+      "at": "nozzle",
+      "size": "medium",
+      "on": "bell"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "burn",
+      "what": "the chamber fills with white fire"
+     },
+     {
+      "at": "completely",
+      "do": "burnfull",
+      "what": "the fire brightens to full"
+     },
+     {
+      "at": "pressure",
+      "do": "squeeze",
+      "what": "the chamber walls flex outward"
+     },
+     {
+      "at": "way",
+      "do": "throat",
+      "what": "the narrow throat lights in a ring"
+     },
+     {
+      "at": "down",
+      "do": "jetcore",
+      "what": "a white core pushes down through the throat"
+     },
+     {
+      "at": "throat",
+      "do": "throatlab",
+      "what": "a THROAT label lands"
+     },
+     {
+      "at": "bell",
+      "do": "jet",
+      "what": "the exhaust spreads to fill the bell"
+     },
+     {
+      "at": "nozzle",
+      "do": "belllab",
+      "what": "a NOZZLE label lands on the bell"
+     },
+     {
+      "at": "hot",
+      "do": "burnfull",
+      "what": "the fire flares"
+     },
+     {
+      "at": "wide",
+      "do": "widen",
+      "what": "the exhaust fans wide in the bell"
+     }
+    ],
+    "things": [
+     "main chamber",
+     "throat",
+     "nozzle bell",
+     "exhaust"
+    ],
+    "tag": "illustration",
+    "shows": "the chamber fills with fire, the throat lights and the exhaust pushes down through it and spreads into the bell",
+    "labels": [
+     {
+      "at": "throat",
+      "text": "THROAT",
+      "on": "throat"
+     },
+     {
+      "at": "nozzle",
+      "text": "NOZZLE",
+      "on": "bell"
+     }
+    ],
+    "sign": {
+     "text": "THE FIRE",
+     "at": "start",
+     "on": "sign"
+    },
+    "ref": "the full-flow staged combustion cycle as SpaceX describes Raptor: a fuel-rich and an oxygen-rich preburner, each driving its own turbopump, both hot streams into the main chamber, methane cooling the walls"
+   }
+  },
+  {
+   "id": "f2",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And the push itself? The bell lets the gas expand and speed up as it leaves. Throwing that gas down pushes the engine up, and the engine pushes the rocket.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "expand": {
+     "word": "expand"
+    },
+    "rocket": {
+     "word": "rocket"
+    },
+    "push": {
+     "word": "push"
+    },
+    "bell": {
+     "word": "bell"
+    },
+    "speed": {
+     "word": "speed"
+    },
+    "down": {
+     "word": "down"
+    },
+    "up": {
+     "word": "up"
+    },
+    "lets": {
+     "word": "lets"
+    },
+    "leaves": {
+     "word": "leaves"
+    },
+    "engine": {
+     "word": "engine"
+    }
+   },
+   "params": {
+    "component": "Raptor",
+    "place": "the same Raptor seen low beside its bell, the chamber and throat cut open, exhaust roaring below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "bell"
+     },
+     {
+      "at": "expand",
+      "size": "medium",
+      "on": "bell"
+     },
+     {
+      "at": "rocket",
+      "size": "wide",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "jet",
+      "what": "exhaust streams out of the bell"
+     },
+     {
+      "at": "push",
+      "do": "pushhint",
+      "what": "the engine frame glows"
+     },
+     {
+      "at": "bell",
+      "do": "bell",
+      "what": "the bell's wall lights"
+     },
+     {
+      "at": "expand",
+      "do": "widen",
+      "what": "the exhaust widens down the bell"
+     },
+     {
+      "at": "speed",
+      "do": "fast",
+      "what": "the exhaust stretches longer"
+     },
+     {
+      "at": "down",
+      "do": "downarrow",
+      "what": "an arrow points down with the gas"
+     },
+     {
+      "at": "up",
+      "do": "push",
+      "what": "a white arrow pushes up the engine's axis"
+     },
+     {
+      "at": "rocket",
+      "do": "mount",
+      "what": "the engine's thrust frame lights where it bolts to the rocket"
+     },
+     {
+      "at": "lets",
+      "do": "widen",
+      "what": "the gas spreads in the bell"
+     },
+     {
+      "at": "leaves",
+      "do": "fast",
+      "what": "the jet stretches long"
+     },
+     {
+      "at": "engine",
+      "do": "push",
+      "what": "the push arrow climbs"
+     }
+    ],
+    "things": [
+     "nozzle bell",
+     "exhaust",
+     "push arrow"
+    ],
+    "tag": "illustration",
+    "shows": "the exhaust widens and lengthens down the bell, a down arrow follows it and a push arrow rises up the engine",
+    "ref": "the full-flow staged combustion cycle as SpaceX describes Raptor: a fuel-rich and an oxygen-rich preburner, each driving its own turbopump, both hot streams into the main chamber, methane cooling the walls"
+   }
+  },
+  {
+   "id": "f3",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Those walls would melt, so cold methane is first sent through thin channels in the chamber and nozzle, cooling them before it's burned.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "channels": {
+     "word": "channels"
+    },
+    "burned": {
+     "word": "burned"
+    },
+    "walls": {
+     "word": "walls"
+    },
+    "melt": {
+     "word": "melt"
+    },
+    "cold": {
+     "word": "cold"
+    },
+    "cooling": {
+     "word": "cooling"
+    },
+    "thin": {
+     "word": "thin"
+    },
+    "nozzle": {
+     "word": "nozzle"
+    }
+   },
+   "params": {
+    "component": "Raptor",
+    "place": "the same Raptor seen low beside its bell, the chamber and throat cut open, exhaust roaring below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "bell"
+     },
+     {
+      "at": "channels",
+      "size": "close",
+      "on": "wall"
+     },
+     {
+      "at": "burned",
+      "size": "medium",
+      "on": "chamber"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "jet",
+      "what": "the engine firing"
+     },
+     {
+      "at": "walls",
+      "do": "hotwall",
+      "what": "the bell wall glows red hot"
+     },
+     {
+      "at": "melt",
+      "do": "drip",
+      "what": "the red wall starts to sag"
+     },
+     {
+      "at": "cold",
+      "do": "cool",
+      "what": "amber methane beads run up thin channels in the wall"
+     },
+     {
+      "at": "channels",
+      "do": "chanlab",
+      "what": "a COOLING CHANNELS label lands"
+     },
+     {
+      "at": "cooling",
+      "do": "coolwall",
+      "what": "the red fades out of the wall"
+     },
+     {
+      "at": "burned",
+      "do": "burnfull",
+      "what": "the methane joins the fire in the chamber"
+     },
+     {
+      "at": "thin",
+      "do": "cool",
+      "what": "more beads stream up the channels"
+     },
+     {
+      "at": "nozzle",
+      "do": "coolwall",
+      "what": "the wall cools from red to steel"
+     }
+    ],
+    "things": [
+     "cooling channels",
+     "nozzle wall",
+     "methane beads"
+    ],
+    "tag": "illustration",
+    "shows": "the bell wall glows red and sags, then methane beads stream up channels in the wall and the red fades",
+    "labels": [
+     {
+      "at": "channels",
+      "text": "COOLING CHANNELS",
+      "on": "wall"
+     }
+    ],
+    "ref": "the full-flow staged combustion cycle as SpaceX describes Raptor: a fuel-rich and an oxygen-rich preburner, each driving its own turbopump, both hot streams into the main chamber, methane cooling the walls"
+   }
+  },
+  {
+   "id": "f4",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And because a spark lights it, a Raptor can shut down and light again, more than once. Keep that in mind; it matters on the way home.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "spark": {
+     "word": "spark"
+    },
+    "home": {
+     "word": "home"
+    },
+    "lights": {
+     "word": "lights"
+    },
+    "shut": {
+     "word": "shut"
+    },
+    "again": {
+     "word": "again"
+    },
+    "once": {
+     "word": "once"
+    },
+    "mind": {
+     "word": "mind"
+    },
+    "light": {
+     "word": "light"
+    },
+    "keep": {
+     "word": "Keep"
+    }
+   },
+   "params": {
+    "component": "Rings",
+    "place": "beneath the booster's aft skirt, all 33 engine bells seen from below in their three rings",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "ring"
+     },
+     {
+      "at": "spark",
+      "size": "close",
+      "on": "dead"
+     },
+     {
+      "at": "home",
+      "size": "medium",
+      "on": "ring"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "allfire",
+      "what": "every bell burning under the skirt"
+     },
+     {
+      "at": "spark",
+      "do": "spark",
+      "what": "a spark flashes in one outer bell"
+     },
+     {
+      "at": "lights",
+      "do": "flare",
+      "what": "the flames flare"
+     },
+     {
+      "at": "shut",
+      "do": "out",
+      "what": "that one engine's flame goes out"
+     },
+     {
+      "at": "again",
+      "do": "relight",
+      "what": "a spark, and it lights again"
+     },
+     {
+      "at": "once",
+      "do": "out",
+      "what": "it goes out again"
+     },
+     {
+      "at": "mind",
+      "do": "relight",
+      "what": "and relights"
+     },
+     {
+      "at": "home",
+      "do": "landInner",
+      "what": "only the inner engines keep burning, as on the way home"
+     },
+     {
+      "at": "light",
+      "do": "spark",
+      "what": "another spark"
+     },
+     {
+      "at": "keep",
+      "do": "spark",
+      "what": "a spark flashes"
+     }
+    ],
+    "things": [
+     "engine bells",
+     "one relighting engine",
+     "spark"
+    ],
+    "tag": "illustration",
+    "shows": "one engine's flame goes out and lights again twice on its spark while the others keep burning",
+    "labels": [
+     {
+      "at": "again",
+      "text": "RELIGHTS",
+      "on": "dead"
+     }
+    ],
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms"
+   }
+  },
+  {
+   "id": "recap",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "Count what we have seen: two tanks, two pumps, two preburners, one chamber and one nozzle. That's a single engine. Now multiply it.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "single": {
+     "word": "single"
+    },
+    "multiply": {
+     "word": "multiply"
+    },
+    "tanks": {
+     "word": "tanks"
+    },
+    "pumps": {
+     "word": "pumps"
+    },
+    "preburners": {
+     "word": "preburners"
+    },
+    "chamber": {
+     "word": "chamber"
+    },
+    "nozzle": {
+     "word": "nozzle"
+    },
+    "one": {
+     "word": "one"
+    },
+    "engine": {
+     "word": "engine"
+    }
+   },
+   "params": {
+    "component": "Rings",
+    "place": "beneath the booster's aft skirt, all 33 engine bells seen from below in their three rings",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "one"
+     },
+     {
+      "at": "single",
+      "size": "close",
+      "on": "one"
+     },
+     {
+      "at": "multiply",
+      "size": "medium",
+      "on": "ring"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "one",
+      "what": "one engine bell alone under the skirt"
+     },
+     {
+      "at": "tanks",
+      "do": "pip",
+      "what": "a pip lights beside it: tanks"
+     },
+     {
+      "at": "pumps",
+      "do": "pip",
+      "what": "a second pip: pumps"
+     },
+     {
+      "at": "preburners",
+      "do": "pip",
+      "what": "a third pip: preburners"
+     },
+     {
+      "at": "chamber",
+      "do": "pip",
+      "what": "a fourth pip: chamber"
+     },
+     {
+      "at": "nozzle",
+      "do": "pip",
+      "what": "a fifth pip: nozzle"
+     },
+     {
+      "at": "single",
+      "do": "lone",
+      "what": "the single bell glows"
+     },
+     {
+      "at": "multiply",
+      "do": "fill",
+      "what": "the other bells pop in ring by ring"
+     },
+     {
+      "at": "one",
+      "do": "pip",
+      "what": "a pip lights for the chamber"
+     },
+     {
+      "at": "engine",
+      "do": "lone",
+      "what": "the single bell rings in cyan"
+     }
+    ],
+    "things": [
+     "single engine bell",
+     "recap pips",
+     "engine ring"
+    ],
+    "tag": "illustration",
+    "shows": "one bell alone with five pips lighting beside it, then the other bells slide in around it ring by ring",
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms"
+   }
+  },
+  {
+   "id": "g1",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Look up from under the booster: {fact1} engines, set in three rings. A small cluster in the centre, a ring of engines around it, and a big outer ring around them both.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "booster": {
+     "word": "booster"
+    },
+    "outer": {
+     "word": "outer"
+    },
+    "look": {
+     "word": "Look"
+    },
+    "engines": {
+     "word": "engines"
+    },
+    "three": {
+     "word": "three"
+    },
+    "cluster": {
+     "word": "cluster"
+    },
+    "around": {
+     "word": "around"
+    },
+    "set": {
+     "word": "set"
+    },
+    "both": {
+     "word": "both"
+    }
+   },
+   "params": {
+    "component": "Rings",
+    "place": "beneath the booster's aft skirt, all 33 engine bells seen from below in their three rings",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "side"
+     },
+     {
+      "at": "booster",
+      "size": "medium",
+      "on": "ring"
+     },
+     {
+      "at": "outer",
+      "size": "medium",
+      "on": "ring"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "all",
+      "what": "all the bells hang under the skirt"
+     },
+     {
+      "at": "look",
+      "do": "tiltup",
+      "what": "the view tilts up under the booster"
+     },
+     {
+      "at": "engines",
+      "do": "count",
+      "what": "the engine count lands on the skirt"
+     },
+     {
+      "at": "three",
+      "do": "rings",
+      "what": "three circles draw round the rings"
+     },
+     {
+      "at": "cluster",
+      "do": "c",
+      "what": "the centre cluster lights"
+     },
+     {
+      "at": "around",
+      "do": "m",
+      "what": "the ring around it lights"
+     },
+     {
+      "at": "outer",
+      "do": "o",
+      "what": "the big outer ring lights"
+     },
+     {
+      "at": "set",
+      "do": "rings",
+      "what": "circles draw round the rings"
+     },
+     {
+      "at": "both",
+      "do": "flare",
+      "what": "all three rings flare"
+     }
+    ],
+    "things": [
+     "the full set of engine bells",
+     "ring outlines",
+     "engine count"
+    ],
+    "tag": "illustration",
+    "shows": "seen from below, the count lands on the skirt and the centre, middle and outer rings fill with light in turn",
+    "labels": [
+     {
+      "at": "engines",
+      "text": "ENGINES",
+      "on": "ring",
+      "fig": "n"
+     }
+    ],
+    "fig": {
+     "n": "{fact1}"
+    },
+    "sign": {
+     "text": "THE RINGS",
+     "at": "start",
+     "on": "sign"
+    },
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms"
+   }
+  },
+  {
+   "id": "g2",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "How does it steer? The inner engines sit on swivels. Tilt them a little, and the push turns sideways, which turns the whole booster.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "swivels": {
+     "word": "swivels"
+    },
+    "booster": {
+     "word": "booster"
+    },
+    "steer": {
+     "word": "steer"
+    },
+    "inner": {
+     "word": "inner"
+    },
+    "tilt": {
+     "word": "Tilt"
+    },
+    "sideways": {
+     "word": "sideways"
+    },
+    "turns": {
+     "word": "turns"
+    },
+    "sit": {
+     "word": "sit"
+    },
+    "little": {
+     "word": "little"
+    },
+    "whole": {
+     "word": "whole"
+    }
+   },
+   "params": {
+    "component": "Flight",
+    "place": "high over the Gulf of Mexico at the edge of space: the booster and ship climbing on their flames, the curve of the Earth below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "stack"
+     },
+     {
+      "at": "swivels",
+      "size": "close",
+      "on": "base"
+     },
+     {
+      "at": "booster",
+      "size": "wide",
+      "on": "stack"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "climb",
+      "what": "the stack climbs on its flames"
+     },
+     {
+      "at": "steer",
+      "do": "wobble",
+      "what": "the rocket drifts off its line"
+     },
+     {
+      "at": "inner",
+      "do": "inner",
+      "what": "the inner engines' bells ring in cyan"
+     },
+     {
+      "at": "swivels",
+      "do": "gimbal",
+      "what": "the inner bells swivel together"
+     },
+     {
+      "at": "tilt",
+      "do": "flametilt",
+      "what": "their flames angle off to one side"
+     },
+     {
+      "at": "sideways",
+      "do": "sidearrow",
+      "what": "a sideways arrow appears at the base"
+     },
+     {
+      "at": "turns",
+      "do": "turn",
+      "what": "the whole booster turns back onto its line"
+     },
+     {
+      "at": "sit",
+      "do": "gimbal",
+      "what": "the bells rock on their mounts"
+     },
+     {
+      "at": "little",
+      "do": "flametilt",
+      "what": "the flames lean"
+     },
+     {
+      "at": "whole",
+      "do": "turn",
+      "what": "the rocket swings back"
+     }
+    ],
+    "things": [
+     "climbing stack",
+     "inner engines",
+     "side push arrow"
+    ],
+    "tag": "illustration",
+    "shows": "the inner engines swivel, their flames angle off and the whole climbing rocket turns back onto its path",
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms"
+   }
+  },
+  {
+   "id": "g3",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And the outer ring? Those engines are bolted straight. They don't steer at all; they're there for the heaviest moment of the flight, lifting off with full tanks.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "straight": {
+     "word": "straight"
+    },
+    "tanks": {
+     "word": "tanks"
+    },
+    "outer": {
+     "word": "outer"
+    },
+    "bolted": {
+     "word": "bolted"
+    },
+    "steer": {
+     "word": "steer"
+    },
+    "heaviest": {
+     "word": "heaviest"
+    },
+    "lifting": {
+     "word": "lifting"
+    },
+    "flight": {
+     "word": "flight"
+    },
+    "full": {
+     "word": "full"
+    }
+   },
+   "params": {
+    "component": "Rings",
+    "place": "beneath the booster's aft skirt, all 33 engine bells seen from below in their three rings",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "ring"
+     },
+     {
+      "at": "straight",
+      "size": "close",
+      "on": "outer"
+     },
+     {
+      "at": "tanks",
+      "size": "wide",
+      "on": "side"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "all",
+      "what": "the full ring of bells"
+     },
+     {
+      "at": "outer",
+      "do": "fixed",
+      "what": "the outer ring outlines in amber"
+     },
+     {
+      "at": "bolted",
+      "do": "bolts",
+      "what": "bolt heads flash round each outer bell"
+     },
+     {
+      "at": "steer",
+      "do": "gimbal",
+      "what": "the inner bells swivel while the outer ring holds still"
+     },
+     {
+      "at": "heaviest",
+      "do": "weight",
+      "what": "a heavy weight arrow presses down"
+     },
+     {
+      "at": "lifting",
+      "do": "o",
+      "what": "the outer ring lights full"
+     },
+     {
+      "at": "tanks",
+      "do": "up",
+      "what": "push arrows rise from every bell"
+     },
+     {
+      "at": "flight",
+      "do": "bolts",
+      "what": "bolt heads flash again"
+     },
+     {
+      "at": "full",
+      "do": "flare",
+      "what": "the flames flare"
+     }
+    ],
+    "things": [
+     "outer ring",
+     "inner swivelling bells",
+     "weight arrow"
+    ],
+    "tag": "illustration",
+    "shows": "the outer ring outlines in amber and stays fixed while the inner bells swivel; then it lights against a heavy weight arrow",
+    "labels": [
+     {
+      "at": "bolted",
+      "text": "FIXED",
+      "on": "outer"
+     }
+    ],
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms"
+   }
+  },
+  {
+   "id": "g4",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Together they make {fact3} tonnes of thrust, more than any rocket before it, enough to lift the full stack off the pad.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "thrust": {
+     "word": "thrust"
+    },
+    "pad": {
+     "word": "pad"
+    },
+    "together": {
+     "word": "Together"
+    },
+    "rocket": {
+     "word": "rocket"
+    },
+    "before": {
+     "word": "before"
+    },
+    "lift": {
+     "word": "lift"
+    },
+    "full": {
+     "word": "full"
+    }
+   },
+   "params": {
+    "component": "Pad",
+    "place": "the Starbase launch pad at dusk: the stacked rocket on its launch mount beside the steel catch tower, sand flats and the Gulf behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "base"
+     },
+     {
+      "at": "thrust",
+      "size": "wide",
+      "on": "all"
+     },
+     {
+      "at": "pad",
+      "size": "wide",
+      "on": "sky"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "ringC",
+      "what": "the centre engines burning"
+     },
+     {
+      "at": "together",
+      "do": "ringO",
+      "what": "every ring lights at once"
+     },
+     {
+      "at": "thrust",
+      "do": "thrustlab",
+      "what": "the thrust figure lands on the mount's side"
+     },
+     {
+      "at": "rocket",
+      "do": "cloud",
+      "what": "the cloud rolls out across the flats"
+     },
+     {
+      "at": "before",
+      "do": "arrow",
+      "what": "a push arrow rises up the stack"
+     },
+     {
+      "at": "lift",
+      "do": "lift",
+      "what": "the rocket rises off the mount"
+     },
+     {
+      "at": "pad",
+      "do": "climb",
+      "what": "it climbs past the tower"
+     },
+     {
+      "at": "together",
+      "do": "flare",
+      "what": "the flames flare"
+     },
+     {
+      "at": "full",
+      "do": "arrow",
+      "what": "the push arrow reaches the ship"
+     }
+    ],
+    "things": [
+     "lit engine rings",
+     "thrust figure",
+     "launch cloud",
+     "rising rocket"
+    ],
+    "tag": "illustration",
+    "shows": "all the rings light, the thrust figure lands on the mount and the rocket rises off the pad past the tower",
+    "labels": [
+     {
+      "at": "thrust",
+      "text": "TONNES OF THRUST",
+      "on": "base",
+      "fig": "t"
+     }
+    ],
+    "fig": {
+     "t": "{fact3}"
+    },
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms"
+   }
+  },
+  {
+   "id": "tease3",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "But NASA's Moon rocket didn't need dozens of engines. So why does this one?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "rocket": {
+     "word": "rocket"
+    },
+    "one": {
+     "word": "one"
+    },
+    "nasas": {
+     "word": "NASA's"
+    },
+    "moon": {
+     "word": "Moon"
+    },
+    "dozens": {
+     "word": "dozens"
+    },
+    "why": {
+     "word": "why"
+    },
+    "didnt": {
+     "word": "didn't"
+    },
+    "need": {
+     "word": "need"
+    }
+   },
+   "params": {
+    "component": "Giant",
+    "place": "a night test field: one giant engine on its stand beside a cluster of small engines, a parts line behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "both"
+     },
+     {
+      "at": "rocket",
+      "size": "medium",
+      "on": "saturn"
+     },
+     {
+      "at": "one",
+      "size": "medium",
+      "on": "cluster"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "cluster",
+      "what": "the cluster of small engines stands on the field"
+     },
+     {
+      "at": "nasas",
+      "do": "saturn",
+      "what": "five huge engine bells rise beside it"
+     },
+     {
+      "at": "moon",
+      "do": "saturnfire",
+      "what": "the five big bells fire"
+     },
+     {
+      "at": "dozens",
+      "do": "clusterfire",
+      "what": "the many small bells fire"
+     },
+     {
+      "at": "why",
+      "do": "dim",
+      "what": "both flames drop"
+     },
+     {
+      "at": "didnt",
+      "do": "saturnfire",
+      "what": "the big bells roar"
+     },
+     {
+      "at": "need",
+      "do": "clusterfire",
+      "what": "the small bells fire"
+     }
+    ],
+    "things": [
+     "five giant bells",
+     "small-engine cluster"
+    ],
+    "tag": "illustration",
+    "shows": "five huge bells rise and fire beside the cluster of small ones, then both flames drop",
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms"
+   }
+  },
+  {
+   "id": "w1",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "NASA's Saturn V lifted off on {fact8} giant engines, the F-one. Super Heavy uses {vs_ratio} as many, and each one is far smaller.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "super": {
+     "word": "Super"
+    },
+    "smaller": {
+     "word": "smaller"
+    },
+    "saturn": {
+     "word": "Saturn"
+    },
+    "giant": {
+     "word": "giant"
+    },
+    "uses": {
+     "word": "uses"
+    },
+    "each": {
+     "word": "each"
+    },
+    "lifted": {
+     "word": "lifted"
+    },
+    "far": {
+     "word": "far"
+    }
+   },
+   "params": {
+    "component": "Giant",
+    "place": "a night test field: one giant engine on its stand beside a cluster of small engines, a parts line behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "saturn"
+     },
+     {
+      "at": "super",
+      "size": "medium",
+      "on": "cluster"
+     },
+     {
+      "at": "smaller",
+      "size": "medium",
+      "on": "both"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "saturn",
+      "what": "the five F-one bells stand on the field"
+     },
+     {
+      "at": "saturn",
+      "do": "saturnlab",
+      "what": "the F-one count lands on a sign by them"
+     },
+     {
+      "at": "giant",
+      "do": "saturnfire",
+      "what": "the five bells fire"
+     },
+     {
+      "at": "super",
+      "do": "cluster",
+      "what": "the small cluster lights beside them"
+     },
+     {
+      "at": "uses",
+      "do": "ratiolab",
+      "what": "the ratio lands on the cluster's sign"
+     },
+     {
+      "at": "each",
+      "do": "pickone",
+      "what": "one small bell slides out beside one F-one"
+     },
+     {
+      "at": "smaller",
+      "do": "sizeup",
+      "what": "the two bells stand side by side, the small one far smaller"
+     },
+     {
+      "at": "lifted",
+      "do": "saturnfire",
+      "what": "the five big bells roar"
+     },
+     {
+      "at": "far",
+      "do": "sizeup",
+      "what": "the two bells stand outlined side by side"
+     }
+    ],
+    "things": [
+     "five giant bells",
+     "small-engine cluster",
+     "one small bell beside one giant"
+    ],
+    "tag": "illustration",
+    "shows": "five F-one bells fire, the cluster lights, then one small bell slides out next to one F-one to show how much smaller it is",
+    "labels": [
+     {
+      "at": "saturn",
+      "text": "GIANT ENGINES",
+      "on": "saturn",
+      "fig": "sat"
+     },
+     {
+      "at": "uses",
+      "text": "AS MANY",
+      "on": "cluster",
+      "fig": "r"
+     }
+    ],
+    "fig": {
+     "sat": "{fact8}",
+     "r": "{vs_ratio}"
+    },
+    "sign": {
+     "text": "WHY SO MANY",
+     "at": "start",
+     "on": "sign"
+    },
+    "ref": "Saturn V's first stage: five F-one engines in a cross (four outer, one centre), as the Smithsonian's F-one describes"
+   }
+  },
+  {
+   "id": "w2",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Why not scale one engine up instead? The bigger the chamber, the harder it is to keep the flame steady. The F-one's early flames shook hard enough to wreck engines on the test stand.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "chamber": {
+     "word": "chamber"
+    },
+    "stand": {
+     "word": "stand"
+    },
+    "scale": {
+     "word": "scale"
+    },
+    "bigger": {
+     "word": "bigger"
+    },
+    "harder": {
+     "word": "harder"
+    },
+    "steady": {
+     "word": "steady"
+    },
+    "early": {
+     "word": "early"
+    },
+    "wreck": {
+     "word": "wreck"
+    },
+    "flame": {
+     "word": "flame"
+    },
+    "shook": {
+     "word": "shook"
+    }
+   },
+   "params": {
+    "component": "Giant",
+    "place": "a night test field: one giant engine on its stand beside a cluster of small engines, a parts line behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "giant"
+     },
+     {
+      "at": "chamber",
+      "size": "medium",
+      "on": "giant"
+     },
+     {
+      "at": "stand",
+      "size": "wide",
+      "on": "giant"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "giant",
+      "what": "one giant bell on its stand"
+     },
+     {
+      "at": "scale",
+      "do": "grow",
+      "what": "a small bell grows into the giant one"
+     },
+     {
+      "at": "bigger",
+      "do": "gfire",
+      "what": "the giant fires"
+     },
+     {
+      "at": "harder",
+      "do": "shake",
+      "what": "its flame starts to wobble"
+     },
+     {
+      "at": "steady",
+      "do": "pulse",
+      "what": "the flame pulses in and out"
+     },
+     {
+      "at": "early",
+      "do": "shakehard",
+      "what": "the stand shakes hard"
+     },
+     {
+      "at": "wreck",
+      "do": "crack",
+      "what": "the chamber glows red and cracks"
+     },
+     {
+      "at": "stand",
+      "do": "gout",
+      "what": "the giant's fire goes out in smoke"
+     },
+     {
+      "at": "flame",
+      "do": "pulse",
+      "what": "the flame surges"
+     },
+     {
+      "at": "shook",
+      "do": "shakehard",
+      "what": "the stand shakes hard"
+     }
+    ],
+    "things": [
+     "giant engine",
+     "unsteady flame",
+     "test stand"
+    ],
+    "tag": "illustration",
+    "shows": "a small bell grows into a giant one, fires, its flame wobbles and pulses until the chamber glows red and cracks",
+    "ref": "the F-one's combustion instability problem in its development tests (Smithsonian, NASA history)"
+   }
+  },
+  {
+   "id": "w3",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Why small, then? A small engine is easier to tame, and once one design works, the factory can build it over and over, test every one, and swap it like a part.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "build": {
+     "word": "build"
+    },
+    "part": {
+     "word": "part"
+    },
+    "small2": {
+     "word": "small",
+     "nth": 2
+    },
+    "tame": {
+     "word": "tame"
+    },
+    "design": {
+     "word": "design"
+    },
+    "over2": {
+     "word": "over",
+     "nth": 2
+    },
+    "every": {
+     "word": "every"
+    },
+    "swap": {
+     "word": "swap"
+    },
+    "easier": {
+     "word": "easier"
+    },
+    "factory": {
+     "word": "factory"
+    }
+   },
+   "params": {
+    "component": "Giant",
+    "place": "a night test field: one giant engine on its stand beside a cluster of small engines, a parts line behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "stand"
+     },
+     {
+      "at": "build",
+      "size": "wide",
+      "on": "line"
+     },
+     {
+      "at": "part",
+      "size": "medium",
+      "on": "line"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "small",
+      "what": "one small bell on the stand"
+     },
+     {
+      "at": "small2",
+      "do": "sfire",
+      "what": "it fires with a steady flame"
+     },
+     {
+      "at": "tame",
+      "do": "steady",
+      "what": "the flame holds perfectly still"
+     },
+     {
+      "at": "design",
+      "do": "line",
+      "what": "a row of identical engines rolls out along the line"
+     },
+     {
+      "at": "over2",
+      "do": "more",
+      "what": "more of them roll in"
+     },
+     {
+      "at": "every",
+      "do": "testflash",
+      "what": "each one flashes as it passes the test stand"
+     },
+     {
+      "at": "swap",
+      "do": "swap",
+      "what": "one engine lifts out of the row and another drops into its place"
+     },
+     {
+      "at": "easier",
+      "do": "steady",
+      "what": "the small flame holds still"
+     },
+     {
+      "at": "factory",
+      "do": "line",
+      "what": "the line rolls on"
+     }
+    ],
+    "things": [
+     "small engine",
+     "row of identical engines",
+     "test stand"
+    ],
+    "tag": "illustration",
+    "shows": "a small engine fires steady, then a row of identical engines rolls out, each flashing on test, one swapped for another",
+    "ref": "the full-flow staged combustion cycle as SpaceX describes Raptor: a fuel-rich and an oxygen-rich preburner, each driving its own turbopump, both hot streams into the main chamber, methane cooling the walls"
+   }
+  },
+  {
+   "id": "versions",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And every new version of Raptor has been simpler than the one before, with fewer pipes and parts on its outside, while making more push.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "simpler": {
+     "word": "simpler"
+    },
+    "push": {
+     "word": "push"
+    },
+    "version": {
+     "word": "version"
+    },
+    "fewer": {
+     "word": "fewer"
+    },
+    "pipes": {
+     "word": "pipes"
+    },
+    "outside": {
+     "word": "outside"
+    }
+   },
+   "params": {
+    "component": "Giant",
+    "place": "a night test field: one giant engine on its stand beside a cluster of small engines, a parts line behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "line"
+     },
+     {
+      "at": "simpler",
+      "size": "medium",
+      "on": "line"
+     },
+     {
+      "at": "push",
+      "size": "close",
+      "on": "stand"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "line",
+      "what": "the line of engines rolls along"
+     },
+     {
+      "at": "version",
+      "do": "more",
+      "what": "more engines roll in"
+     },
+     {
+      "at": "simpler",
+      "do": "swap",
+      "what": "a cleaner engine drops into the line"
+     },
+     {
+      "at": "fewer",
+      "do": "testflash",
+      "what": "each flashes as it passes"
+     },
+     {
+      "at": "pipes",
+      "do": "small",
+      "what": "one engine stands on the stand"
+     },
+     {
+      "at": "outside",
+      "do": "sfire",
+      "what": "it fires"
+     },
+     {
+      "at": "push",
+      "do": "plume",
+      "what": "its plume stretches long"
+     }
+    ],
+    "things": [
+     "line of engines",
+     "cleaner new engine",
+     "test stand"
+    ],
+    "tag": "illustration",
+    "shows": "a cleaner engine drops into the line, rolls past, and one fires on the stand with a long plume",
+    "ref": "the full-flow staged combustion cycle as SpaceX describes Raptor: a fuel-rich and an oxygen-rich preburner, each driving its own turbopump, both hot streams into the main chamber, methane cooling the walls"
+   }
+  },
+  {
+   "id": "w4",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "They also forgive failure. If one engine quits, the booster loses only {one_pct} of its push, and the engines left running can make up for it.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "quits": {
+     "word": "quits"
+    },
+    "it": {
+     "word": "it"
+    },
+    "forgive": {
+     "word": "forgive"
+    },
+    "failure": {
+     "word": "failure"
+    },
+    "loses": {
+     "word": "loses"
+    },
+    "push": {
+     "word": "push"
+    },
+    "left": {
+     "word": "left"
+    },
+    "also": {
+     "word": "also"
+    },
+    "one": {
+     "word": "one"
+    },
+    "running": {
+     "word": "running"
+    }
+   },
+   "params": {
+    "component": "Rings",
+    "place": "beneath the booster's aft skirt, all 33 engine bells seen from below in their three rings",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "ring"
+     },
+     {
+      "at": "quits",
+      "size": "close",
+      "on": "dead"
+     },
+     {
+      "at": "it",
+      "size": "medium",
+      "on": "ring"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "allfire",
+      "what": "all the bells burning"
+     },
+     {
+      "at": "forgive",
+      "do": "inner",
+      "what": "the inner ring outlines"
+     },
+     {
+      "at": "failure",
+      "do": "redflash",
+      "what": "one outer bell flashes red"
+     },
+     {
+      "at": "quits",
+      "do": "out",
+      "what": "its flame goes out"
+     },
+     {
+      "at": "loses",
+      "do": "pctlab",
+      "what": "the share of push lost lands beside it"
+     },
+     {
+      "at": "push",
+      "do": "dip",
+      "what": "the flames dip for a moment"
+     },
+     {
+      "at": "left",
+      "do": "carry",
+      "what": "the other flames lengthen to cover the gap"
+     },
+     {
+      "at": "also",
+      "do": "allfire",
+      "what": "every bell burning"
+     },
+     {
+      "at": "one",
+      "do": "redflash",
+      "what": "a red flash on one bell"
+     },
+     {
+      "at": "running",
+      "do": "carry",
+      "what": "the others burn longer"
+     }
+    ],
+    "things": [
+     "engine ring",
+     "dead engine",
+     "lost share figure"
+    ],
+    "tag": "illustration",
+    "shows": "one bell flashes red and goes out, the small share lost lands beside it and the others' flames lengthen to cover it",
+    "labels": [
+     {
+      "at": "loses",
+      "text": "OF THE PUSH",
+      "on": "dead",
+      "fig": "p"
+     }
+    ],
+    "fig": {
+     "p": "{one_pct}"
+    },
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms"
+   }
+  },
+  {
+   "id": "w5",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "But the biggest reason only shows up on the way home. An empty booster is light, and one giant engine can't turn down gently enough to set it down softly.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "empty": {
+     "word": "empty"
+    },
+    "giant": {
+     "word": "giant"
+    },
+    "gently": {
+     "word": "gently"
+    },
+    "reason": {
+     "word": "reason"
+    },
+    "home": {
+     "word": "home"
+    },
+    "light": {
+     "word": "light"
+    },
+    "down": {
+     "word": "down"
+    },
+    "way": {
+     "word": "way"
+    },
+    "softly": {
+     "word": "softly"
+    }
+   },
+   "params": {
+    "component": "Flight",
+    "place": "the booster falling back over the coast at dusk toward its tower, grid fins out",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "booster"
+     },
+     {
+      "at": "empty",
+      "size": "medium",
+      "on": "booster"
+     },
+     {
+      "at": "giant",
+      "size": "close",
+      "on": "giant"
+     },
+     {
+      "at": "gently",
+      "size": "medium",
+      "on": "giant"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "fall",
+      "what": "the booster falls back toward the coast"
+     },
+     {
+      "at": "reason",
+      "do": "fins",
+      "what": "its grid fins open"
+     },
+     {
+      "at": "home",
+      "do": "tower",
+      "what": "the tower appears far below"
+     },
+     {
+      "at": "empty",
+      "do": "empty",
+      "what": "the cut-away tanks show almost empty"
+     },
+     {
+      "at": "light",
+      "do": "lightarrow",
+      "what": "a thin weight arrow, far smaller than before"
+     },
+     {
+      "at": "giant",
+      "do": "ghost",
+      "what": "a giant bell outline appears under it"
+     },
+     {
+      "at": "gently",
+      "do": "ghostfire",
+      "what": "the giant flame blasts too hard"
+     },
+     {
+      "at": "down",
+      "do": "bounce",
+      "what": "the booster jolts upward: too much push"
+     },
+     {
+      "at": "way",
+      "do": "fall",
+      "what": "the booster keeps falling"
+     },
+     {
+      "at": "softly",
+      "do": "bounce",
+      "what": "it is thrown back up"
+     }
+    ],
+    "things": [
+     "falling booster",
+     "almost-empty tanks",
+     "ghost giant bell"
+    ],
+    "tag": "illustration",
+    "shows": "the empty booster falls home; a ghost giant engine fires under it far too hard and throws it back up",
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms"
+   }
+  },
+  {
+   "id": "turn",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "cut",
+   "say": "There's a price, though. {fact1} engines means {fact1} sets of pumps, valves and pipes, and on Starship's first flight, several engines failed.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "pipes": {
+     "word": "pipes"
+    },
+    "failed": {
+     "word": "failed"
+    },
+    "price": {
+     "word": "price"
+    },
+    "engines": {
+     "word": "engines"
+    },
+    "pumps": {
+     "word": "pumps"
+    },
+    "valves": {
+     "word": "valves"
+    },
+    "first": {
+     "word": "first"
+    },
+    "several": {
+     "word": "several"
+    },
+    "sets": {
+     "word": "sets"
+    },
+    "flight": {
+     "word": "flight"
+    }
+   },
+   "params": {
+    "component": "Rings",
+    "place": "beneath the booster's aft skirt, all 33 engine bells seen from below in their three rings",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "ring"
+     },
+     {
+      "at": "pipes",
+      "size": "close",
+      "on": "outer"
+     },
+     {
+      "at": "failed",
+      "size": "medium",
+      "on": "ring"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "all",
+      "what": "the ring of bells"
+     },
+     {
+      "at": "price",
+      "do": "red",
+      "what": "the skirt's edge glows red"
+     },
+     {
+      "at": "engines",
+      "do": "count",
+      "what": "the engine count lands on the skirt"
+     },
+     {
+      "at": "pumps",
+      "do": "plumbing",
+      "what": "a tangle of feed lines and valves lights above the bells"
+     },
+     {
+      "at": "valves",
+      "do": "valves",
+      "what": "valves blink along the lines"
+     },
+     {
+      "at": "pipes",
+      "do": "pipesglow",
+      "what": "every pipe glows"
+     },
+     {
+      "at": "first",
+      "do": "allfire",
+      "what": "all the bells fire"
+     },
+     {
+      "at": "several",
+      "do": "outmany",
+      "what": "several outer flames go dark, one after another"
+     },
+     {
+      "at": "price",
+      "do": "redflash",
+      "what": "a red flash on one bell"
+     },
+     {
+      "at": "sets",
+      "do": "plumbing",
+      "what": "the feed lines light"
+     },
+     {
+      "at": "flight",
+      "do": "allfire",
+      "what": "every bell burns"
+     }
+    ],
+    "things": [
+     "engine ring",
+     "plumbing tangle",
+     "dead engines"
+    ],
+    "tag": "illustration",
+    "shows": "a tangle of feed lines and valves lights above the bells, then several flames drop out one after another",
+    "labels": [
+     {
+      "at": "engines",
+      "text": "ENGINES",
+      "on": "ring",
+      "fig": "n"
+     }
+    ],
+    "fig": {
+     "n": "{fact1}"
+    },
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms"
+   }
+  },
+  {
+   "id": "tease4",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "Can a booster this big get home in one piece, and stop right beside its tower?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "home": {
+     "word": "home"
+    },
+    "tower": {
+     "word": "tower"
+    },
+    "big": {
+     "word": "big"
+    },
+    "piece": {
+     "word": "piece"
+    },
+    "get": {
+     "word": "get"
+    },
+    "stop": {
+     "word": "stop"
+    }
+   },
+   "params": {
+    "component": "Flight",
+    "place": "the booster falling back over the coast at dusk toward its tower, grid fins out",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "booster"
+     },
+     {
+      "at": "home",
+      "size": "wide",
+      "on": "sea"
+     },
+     {
+      "at": "tower",
+      "size": "medium",
+      "on": "tower"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "fall",
+      "what": "the booster falling high over the sea"
+     },
+     {
+      "at": "big",
+      "do": "fins",
+      "what": "its grid fins bite"
+     },
+     {
+      "at": "home",
+      "do": "coast",
+      "what": "the coast slides into view below"
+     },
+     {
+      "at": "piece",
+      "do": "spin",
+      "what": "the booster rolls gently on its fins"
+     },
+     {
+      "at": "tower",
+      "do": "tower",
+      "what": "the tower lights up on the shore"
+     },
+     {
+      "at": "get",
+      "do": "air",
+      "what": "air streams past"
+     },
+     {
+      "at": "stop",
+      "do": "fintilt",
+      "what": "the fins tilt"
+     }
+    ],
+    "things": [
+     "falling booster",
+     "coast",
+     "tower"
+    ],
+    "tag": "illustration",
+    "shows": "the booster falls over the sea with its fins out, the coast and the lit tower come into view",
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms"
+   }
+  },
+  {
+   "id": "h1",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "A few minutes after launch, the booster shuts down most of its engines and lets Starship go. Then it flips around and relights to head back.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "starship": {
+     "word": "Starship"
+    },
+    "back": {
+     "word": "back"
+    },
+    "shuts": {
+     "word": "shuts"
+    },
+    "engines": {
+     "word": "engines"
+    },
+    "go": {
+     "word": "go"
+    },
+    "flips": {
+     "word": "flips"
+    },
+    "relights": {
+     "word": "relights"
+    },
+    "minutes": {
+     "word": "minutes"
+    },
+    "lets": {
+     "word": "lets"
+    }
+   },
+   "params": {
+    "component": "Flight",
+    "place": "high over the Gulf of Mexico at the edge of space: the booster and ship climbing on their flames, the curve of the Earth below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "stack"
+     },
+     {
+      "at": "starship",
+      "size": "medium",
+      "on": "ship"
+     },
+     {
+      "at": "back",
+      "size": "wide",
+      "on": "booster"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "climb",
+      "what": "the stack climbing high over the Gulf"
+     },
+     {
+      "at": "shuts",
+      "do": "mostoff",
+      "what": "most of the booster's flames go out"
+     },
+     {
+      "at": "engines",
+      "do": "vent",
+      "what": "the ring between booster and ship glows"
+     },
+     {
+      "at": "starship",
+      "do": "sep",
+      "what": "the ship lights its own engines and pulls away"
+     },
+     {
+      "at": "go",
+      "do": "shipaway",
+      "what": "the ship climbs off out of frame"
+     },
+     {
+      "at": "flips",
+      "do": "flip",
+      "what": "the booster flips end over end"
+     },
+     {
+      "at": "relights",
+      "do": "boost",
+      "what": "its inner engines relight"
+     },
+     {
+      "at": "back",
+      "do": "head",
+      "what": "it heads back toward the coast"
+     },
+     {
+      "at": "minutes",
+      "do": "climb",
+      "what": "the stack climbs on"
+     },
+     {
+      "at": "lets",
+      "do": "vent",
+      "what": "the ring between them glows"
+     }
+    ],
+    "things": [
+     "booster",
+     "Starship",
+     "separation",
+     "relight"
+    ],
+    "tag": "illustration",
+    "shows": "most of the booster's flames go out, the ship lights and pulls away, the booster flips and relights to fly back",
+    "sign": {
+     "text": "COMING HOME",
+     "at": "start",
+     "on": "sign"
+    },
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms"
+   }
+  },
+  {
+   "id": "arc",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "That burn bends its path into a long arc back toward the coast, while Starship carries on alone toward space, its own engines still burning.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "arc": {
+     "word": "arc"
+    },
+    "starship": {
+     "word": "Starship"
+    },
+    "burn": {
+     "word": "burn"
+    },
+    "bends": {
+     "word": "bends"
+    },
+    "coast": {
+     "word": "coast"
+    },
+    "alone": {
+     "word": "alone"
+    },
+    "space": {
+     "word": "space"
+    },
+    "burning": {
+     "word": "burning"
+    }
+   },
+   "params": {
+    "component": "Flight",
+    "place": "high over the Gulf of Mexico at the edge of space: the booster and ship climbing on their flames, the curve of the Earth below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "stack"
+     },
+     {
+      "at": "arc",
+      "size": "wide",
+      "on": "booster"
+     },
+     {
+      "at": "starship",
+      "size": "medium",
+      "on": "ship"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "flip",
+      "what": "the booster turned around"
+     },
+     {
+      "at": "burn",
+      "do": "boost",
+      "what": "the inner engines burning"
+     },
+     {
+      "at": "bends",
+      "do": "head",
+      "what": "the booster swings off toward the coast"
+     },
+     {
+      "at": "arc",
+      "do": "timer",
+      "what": "an arc of dots draws its path home"
+     },
+     {
+      "at": "coast",
+      "do": "air",
+      "what": "air streaks past"
+     },
+     {
+      "at": "starship",
+      "do": "sep",
+      "what": "the ship's engines burning above"
+     },
+     {
+      "at": "alone",
+      "do": "shipaway",
+      "what": "the ship climbs away out of frame"
+     },
+     {
+      "at": "space",
+      "do": "vent",
+      "what": "the booster's top ring glows"
+     },
+     {
+      "at": "burning",
+      "do": "flare",
+      "what": "the flames flare"
+     }
+    ],
+    "things": [
+     "booster turning back",
+     "arc path",
+     "ship climbing away"
+    ],
+    "tag": "illustration",
+    "shows": "the booster's relit engines swing it off on an arc back toward the coast while the ship climbs away on its own flames",
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms",
+    "mode": "climb"
+   }
+  },
+  {
+   "id": "h2",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "How does it find the tower? Grid fins near its top bite into the air and steer it, tilting a little at a time, as it falls back toward the launch site.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "fins": {
+     "word": "fins"
+    },
+    "site": {
+     "word": "site"
+    },
+    "tower": {
+     "word": "tower"
+    },
+    "grid": {
+     "word": "Grid"
+    },
+    "bite": {
+     "word": "bite"
+    },
+    "air": {
+     "word": "air"
+    },
+    "steer": {
+     "word": "steer"
+    },
+    "find": {
+     "word": "find"
+    },
+    "tilting": {
+     "word": "tilting"
+    },
+    "falls": {
+     "word": "falls"
+    }
+   },
+   "params": {
+    "component": "Flight",
+    "place": "the booster falling back over the coast at dusk toward its tower, grid fins out",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "booster"
+     },
+     {
+      "at": "fins",
+      "size": "close",
+      "on": "fins"
+     },
+     {
+      "at": "site",
+      "size": "wide",
+      "on": "sea"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "fall",
+      "what": "the booster falling"
+     },
+     {
+      "at": "tower",
+      "do": "tower",
+      "what": "the tower lights far below"
+     },
+     {
+      "at": "grid",
+      "do": "fins",
+      "what": "four grid fins swing out near the top"
+     },
+     {
+      "at": "bite",
+      "do": "finlab",
+      "what": "a GRID FINS label lands"
+     },
+     {
+      "at": "air",
+      "do": "air",
+      "what": "streaks of air rush past the fins"
+     },
+     {
+      "at": "steer",
+      "do": "fintilt",
+      "what": "the fins tilt and the booster leans"
+     },
+     {
+      "at": "site",
+      "do": "coast",
+      "what": "the coast and pad slide under it"
+     },
+     {
+      "at": "find",
+      "do": "coast",
+      "what": "the coast slides closer"
+     },
+     {
+      "at": "tilting",
+      "do": "fintilt",
+      "what": "the fins tilt a little"
+     },
+     {
+      "at": "falls",
+      "do": "fall",
+      "what": "the booster falls on"
+     }
+    ],
+    "things": [
+     "grid fins",
+     "falling booster",
+     "coast and tower"
+    ],
+    "tag": "illustration",
+    "shows": "four grid fins swing out, air rushes past, the fins tilt and steer the falling booster toward its pad",
+    "labels": [
+     {
+      "at": "bite",
+      "text": "GRID FINS",
+      "on": "fins"
+     }
+    ],
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms"
+   }
+  },
+  {
+   "id": "airbrake",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Coming down, the air does most of the braking. The engines only have to take off the last of the speed, close to the ground.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "braking": {
+     "word": "braking"
+    },
+    "ground": {
+     "word": "ground"
+    },
+    "coming": {
+     "word": "Coming"
+    },
+    "air": {
+     "word": "air"
+    },
+    "engines": {
+     "word": "engines"
+    },
+    "last": {
+     "word": "last"
+    }
+   },
+   "params": {
+    "component": "Flight",
+    "place": "the booster falling back over the coast at dusk toward its tower, grid fins out",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "booster"
+     },
+     {
+      "at": "braking",
+      "size": "medium",
+      "on": "booster"
+     },
+     {
+      "at": "ground",
+      "size": "wide",
+      "on": "sea"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "fall",
+      "what": "the booster falls engines-first"
+     },
+     {
+      "at": "coming",
+      "do": "fins",
+      "what": "its grid fins open"
+     },
+     {
+      "at": "air",
+      "do": "air",
+      "what": "air streams past"
+     },
+     {
+      "at": "braking",
+      "do": "fintilt",
+      "what": "the fins bite and it leans"
+     },
+     {
+      "at": "engines",
+      "do": "tower",
+      "what": "the tower lights far below"
+     },
+     {
+      "at": "last",
+      "do": "coast",
+      "what": "the coast rises toward it"
+     },
+     {
+      "at": "ground",
+      "do": "spin",
+      "what": "it rolls gently on its fins"
+     }
+    ],
+    "things": [
+     "falling booster",
+     "grid fins",
+     "air streaks",
+     "coast"
+    ],
+    "tag": "illustration",
+    "shows": "the booster falls engines-first, the air streams past its fins and slows it as the coast rises",
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms"
+   }
+  },
+  {
+   "id": "h3",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Close to the ground, {fact5} engines light to slow it down. Then only {fact6} keep burning, just {last_pct} of the full set.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "slow": {
+     "word": "slow"
+    },
+    "set": {
+     "word": "set"
+    },
+    "ground": {
+     "word": "ground"
+    },
+    "engines": {
+     "word": "engines"
+    },
+    "only": {
+     "word": "only"
+    },
+    "burning": {
+     "word": "burning"
+    },
+    "close": {
+     "word": "Close"
+    },
+    "keep": {
+     "word": "keep"
+    }
+   },
+   "params": {
+    "component": "Pad",
+    "place": "the Starbase launch pad at dusk: the stacked rocket on its launch mount beside the steel catch tower, sand flats and the Gulf behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "tower"
+     },
+     {
+      "at": "slow",
+      "size": "medium",
+      "on": "low"
+     },
+     {
+      "at": "set",
+      "size": "close",
+      "on": "low"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "descend",
+      "what": "the booster drops toward the tower, engines dark"
+     },
+     {
+      "at": "ground",
+      "do": "armsready",
+      "what": "the tower's arms swing open"
+     },
+     {
+      "at": "engines",
+      "do": "landInner",
+      "what": "the inner engines light"
+     },
+     {
+      "at": "slow",
+      "do": "brake",
+      "what": "the booster slows hard"
+     },
+     {
+      "at": "only",
+      "do": "landCentre",
+      "what": "all but the centre engines go out"
+     },
+     {
+      "at": "burning",
+      "do": "hover",
+      "what": "it sinks slowly on the centre flames"
+     },
+     {
+      "at": "set",
+      "do": "lastlab",
+      "what": "the share still burning lands beside the bells"
+     },
+     {
+      "at": "close",
+      "do": "armsready",
+      "what": "the arms open wide"
+     },
+     {
+      "at": "keep",
+      "do": "hover",
+      "what": "the booster sinks gently"
+     }
+    ],
+    "things": [
+     "descending booster",
+     "catch arms",
+     "landing flames"
+    ],
+    "tag": "illustration",
+    "shows": "the falling booster lights its inner engines, slows hard, then sinks on only the centre ones toward the open arms",
+    "labels": [
+     {
+      "at": "engines",
+      "text": "ENGINES",
+      "on": "catch",
+      "fig": "a"
+     },
+     {
+      "at": "only",
+      "text": "STILL BURNING",
+      "on": "catchB",
+      "fig": "b"
+     },
+     {
+      "at": "set",
+      "text": "OF THE ENGINES",
+      "on": "low",
+      "fig": "c"
+     }
+    ],
+    "fig": {
+     "a": "{fact5}",
+     "b": "{fact6}",
+     "c": "{last_pct}"
+    },
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms",
+    "mode": "catch"
+   }
+  },
+  {
+   "id": "h4",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "That's why many small engines matter. A few of them can turn down low enough to hold a nearly empty booster almost still in the air, right beside the tower.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "few": {
+     "word": "few"
+    },
+    "air": {
+     "word": "air"
+    },
+    "why": {
+     "word": "why"
+    },
+    "small": {
+     "word": "small"
+    },
+    "down": {
+     "word": "down"
+    },
+    "hold": {
+     "word": "hold"
+    },
+    "still": {
+     "word": "still"
+    },
+    "matter": {
+     "word": "matter"
+    },
+    "tower": {
+     "word": "tower"
+    }
+   },
+   "params": {
+    "component": "Rings",
+    "place": "beneath the booster's aft skirt, all 33 engine bells seen from below in their three rings",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "ring"
+     },
+     {
+      "at": "few",
+      "size": "close",
+      "on": "centre"
+     },
+     {
+      "at": "air",
+      "size": "medium",
+      "on": "ring"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "landInner",
+      "what": "the inner engines burning"
+     },
+     {
+      "at": "why",
+      "do": "dimouter",
+      "what": "the outer ring sits dark"
+     },
+     {
+      "at": "small",
+      "do": "landCentre",
+      "what": "only the centre engines keep burning"
+     },
+     {
+      "at": "few",
+      "do": "centremark",
+      "what": "the centre engines ring in cyan"
+     },
+     {
+      "at": "down",
+      "do": "throttle",
+      "what": "their flames shrink to a low steady burn"
+     },
+     {
+      "at": "hold",
+      "do": "hover",
+      "what": "the skirt hangs steady over them"
+     },
+     {
+      "at": "still",
+      "do": "steadymark",
+      "what": "a steady level line holds flat"
+     },
+     {
+      "at": "matter",
+      "do": "centremark",
+      "what": "the centre engines ring"
+     },
+     {
+      "at": "tower",
+      "do": "steadymark",
+      "what": "the level line holds"
+     }
+    ],
+    "things": [
+     "centre engines",
+     "low flames",
+     "level line"
+    ],
+    "tag": "illustration",
+    "shows": "only the centre engines burn, their flames shrink low and the skirt holds level over them",
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms"
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "Then the tower reaches out. In {fact7}, its two giant arms closed around a falling booster and caught it, the first rocket booster ever caught by its launch tower.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "arms": {
+     "word": "arms"
+    },
+    "tower": {
+     "word": "tower"
+    },
+    "reaches": {
+     "word": "reaches"
+    },
+    "closed": {
+     "word": "closed"
+    },
+    "caught": {
+     "word": "caught"
+    },
+    "in": {
+     "word": "In"
+    },
+    "first": {
+     "word": "first"
+    },
+    "then": {
+     "word": "Then"
+    },
+    "falling": {
+     "word": "falling"
+    },
+    "booster2": {
+     "word": "booster",
+     "nth": 2
+    },
+    "launch": {
+     "word": "launch"
+    }
+   },
+   "params": {
+    "component": "Pad",
+    "place": "the Starbase launch pad at dusk: the stacked rocket on its launch mount beside the steel catch tower, sand flats and the Gulf behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "tower"
+     },
+     {
+      "at": "arms",
+      "size": "medium",
+      "on": "catch"
+     },
+     {
+      "at": "tower",
+      "size": "wide",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "hover",
+      "what": "the booster sinking beside the tower on its centre flames"
+     },
+     {
+      "at": "reaches",
+      "do": "armsclose",
+      "what": "the two arms swing in"
+     },
+     {
+      "at": "arms",
+      "do": "armslit",
+      "what": "the arms light along their length"
+     },
+     {
+      "at": "closed",
+      "do": "catch",
+      "what": "they close under the booster's top"
+     },
+     {
+      "at": "caught",
+      "do": "off",
+      "what": "the last flames go out and the booster hangs in the arms"
+     },
+     {
+      "at": "in",
+      "do": "yearlab",
+      "what": "the year lands on the tower"
+     },
+     {
+      "at": "first",
+      "do": "scan",
+      "what": "a light runs down the caught booster"
+     },
+     {
+      "at": "tower",
+      "do": "lights",
+      "what": "the tower's lights flash on down its height"
+     },
+     {
+      "at": "then",
+      "do": "lights",
+      "what": "the tower lights flash"
+     },
+     {
+      "at": "falling",
+      "do": "hover",
+      "what": "the booster sinks the last metres"
+     },
+     {
+      "at": "booster2",
+      "do": "steam",
+      "what": "vapour vents off the caught booster"
+     },
+     {
+      "at": "launch",
+      "do": "lights",
+      "what": "the tower lights flash again"
+     }
+    ],
+    "things": [
+     "catch tower",
+     "two arms",
+     "caught booster"
+    ],
+    "tag": "illustration",
+    "shows": "the arms swing in, close under the booster's top, its flames go out and it hangs caught in the tower",
+    "labels": [
+     {
+      "at": "in",
+      "text": "FIRST CATCH",
+      "on": "tower",
+      "fig": "y"
+     }
+    ],
+    "fig": {
+     "y": "{fact7}"
+    },
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms",
+    "mode": "catch"
+   }
+  },
+  {
+   "id": "reuse",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Caught, it can be checked, refuelled and flown again. SpaceX has since flown a caught booster a second time, with most of its engines flown before.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "refuelled": {
+     "word": "refuelled"
+    },
+    "time": {
+     "word": "time"
+    },
+    "checked": {
+     "word": "checked"
+    },
+    "flown": {
+     "word": "flown"
+    },
+    "spacex": {
+     "word": "SpaceX"
+    },
+    "second": {
+     "word": "second"
+    },
+    "engines": {
+     "word": "engines"
+    },
+    "caught": {
+     "word": "Caught"
+    },
+    "again": {
+     "word": "again"
+    },
+    "before": {
+     "word": "before"
+    }
+   },
+   "params": {
+    "component": "Pad",
+    "place": "the Starbase launch pad at dusk: the stacked rocket on its launch mount beside the steel catch tower, sand flats and the Gulf behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "catch"
+     },
+     {
+      "at": "refuelled",
+      "size": "medium",
+      "on": "base"
+     },
+     {
+      "at": "time",
+      "size": "wide",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "hang",
+      "what": "the booster hangs in the tower's arms"
+     },
+     {
+      "at": "checked",
+      "do": "scan",
+      "what": "a light scans down the booster's body"
+     },
+     {
+      "at": "refuelled",
+      "do": "lower",
+      "what": "the arms lower it back onto the mount"
+     },
+     {
+      "at": "flown",
+      "do": "frost",
+      "what": "frost spreads over it as it is refilled"
+     },
+     {
+      "at": "spacex",
+      "do": "ship",
+      "what": "the ship is stacked back on top"
+     },
+     {
+      "at": "second",
+      "do": "ringO",
+      "what": "its engines glow ready under the skirt"
+     },
+     {
+      "at": "engines",
+      "do": "steam",
+      "what": "vapour vents off the full tanks"
+     },
+     {
+      "at": "caught",
+      "do": "hang",
+      "what": "it hangs still in the arms"
+     },
+     {
+      "at": "again",
+      "do": "lights",
+      "what": "the tower lights blink"
+     },
+     {
+      "at": "before",
+      "do": "ringO",
+      "what": "the engines glow ready"
+     }
+    ],
+    "things": [
+     "caught booster",
+     "catch arms",
+     "launch mount"
+    ],
+    "tag": "illustration",
+    "shows": "the caught booster is scanned, lowered onto its mount, refilled and stacked again with the ship on top",
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms",
+    "mode": "catch"
+   }
+  },
+  {
+   "id": "back",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So what's the real answer? It isn't power alone. Many small engines can steer, survive a failure, and set a booster down in ways one giant engine never could.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "steer": {
+     "word": "steer"
+    },
+    "could": {
+     "word": "could"
+    },
+    "power": {
+     "word": "power"
+    },
+    "small": {
+     "word": "small"
+    },
+    "survive": {
+     "word": "survive"
+    },
+    "failure": {
+     "word": "failure"
+    },
+    "set": {
+     "word": "set"
+    },
+    "giant": {
+     "word": "giant"
+    },
+    "real": {
+     "word": "real"
+    },
+    "alone": {
+     "word": "alone"
+    },
+    "never": {
+     "word": "never"
+    }
+   },
+   "params": {
+    "component": "Rings",
+    "place": "beneath the booster's aft skirt, all 33 engine bells seen from below in their three rings",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "ring"
+     },
+     {
+      "at": "steer",
+      "size": "close",
+      "on": "centre"
+     },
+     {
+      "at": "could",
+      "size": "medium",
+      "on": "ring"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "allfire",
+      "what": "every bell burning"
+     },
+     {
+      "at": "power",
+      "do": "flare",
+      "what": "all the flames flare"
+     },
+     {
+      "at": "small",
+      "do": "dimouter",
+      "what": "the outer ring dims"
+     },
+     {
+      "at": "steer",
+      "do": "gimbal",
+      "what": "the inner bells swivel"
+     },
+     {
+      "at": "survive",
+      "do": "out",
+      "what": "one bell goes out"
+     },
+     {
+      "at": "failure",
+      "do": "carry",
+      "what": "the others cover for it"
+     },
+     {
+      "at": "set",
+      "do": "landCentre",
+      "what": "only the centre engines burn low"
+     },
+     {
+      "at": "giant",
+      "do": "ghost",
+      "what": "a giant bell outline appears and fades"
+     },
+     {
+      "at": "real",
+      "do": "allfire",
+      "what": "every bell burns"
+     },
+     {
+      "at": "alone",
+      "do": "flare",
+      "what": "the flames flare"
+     },
+     {
+      "at": "never",
+      "do": "ghost",
+      "what": "the giant outline fades"
+     }
+    ],
+    "things": [
+     "engine ring",
+     "swivelling bells",
+     "ghost giant"
+    ],
+    "tag": "illustration",
+    "shows": "the bells swivel, one goes out and the rest cover, only the centre burns low, a giant bell outline fades",
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms"
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "And on the next flight, back on the pad, under SpaceX's Super Heavy booster, {fact1} engines will light within seconds.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "pad": {
+     "word": "pad"
+    },
+    "light": {
+     "word": "light"
+    },
+    "next": {
+     "word": "next"
+    },
+    "super": {
+     "word": "Super"
+    },
+    "booster": {
+     "word": "booster"
+    },
+    "seconds": {
+     "word": "seconds"
+    },
+    "flight": {
+     "word": "flight"
+    }
+   },
+   "params": {
+    "component": "Pad",
+    "place": [
+     "the Starbase launch pad at dusk: the stacked rocket on its launch mount beside the steel catch tower, sand flats and the Gulf behind",
+     "under the booster on its launch mount, looking up at the engine skirt, the flame deflector below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "all"
+     },
+     {
+      "at": "pad",
+      "size": "medium",
+      "on": "base"
+     },
+     {
+      "at": "light",
+      "size": "close",
+      "on": "under"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "steam",
+      "what": "vapour curls off the frosted booster on the pad"
+     },
+     {
+      "at": "next",
+      "do": "lights",
+      "what": "the tower lights blink on"
+     },
+     {
+      "at": "pad",
+      "do": "frost",
+      "what": "frost sparkles on the steel"
+     },
+     {
+      "at": "super",
+      "do": "ringC",
+      "what": "the centre engines glow"
+     },
+     {
+      "at": "booster",
+      "do": "ringM",
+      "what": "the middle ring glows"
+     },
+     {
+      "at": "light",
+      "do": "ringO",
+      "what": "all 33 glow"
+     },
+     {
+      "at": "seconds",
+      "do": "flare",
+      "what": "they flash bright"
+     },
+     {
+      "at": "flight",
+      "do": "lights",
+      "what": "the tower lights blink"
+     }
+    ],
+    "things": [
+     "Super Heavy on the pad",
+     "the full set of engine bells"
+    ],
+    "tag": "illustration",
+    "shows": "back on the pad, the view drops under the booster as the rings glow, as in the first shot",
+    "labels": [
+     {
+      "at": "light",
+      "text": "RAPTOR ENGINES",
+      "on": "under",
+      "fig": "n"
+     }
+    ],
+    "fig": {
+     "n": "{fact1}"
+    },
+    "ref": "SpaceX's published Super Heavy: 33 Raptors under the aft skirt in three rings (a few in the centre, a ring of ten round them, the big outer ring), liquid oxygen below methane, one shared dome, a downcomer through the oxygen tank, four grid fins, the vented hot-staging ring, the tower's two catch arms"
+   }
+  },
+  {
+   "id": "outro",
+   "scene": "end",
+   "transition": "fade",
+   "params": {
+    "cta": "Which machine should we cut open next?",
+    "follow": "Subscribe for the next teardown",
+    "assumption": "A simplified illustration: engine parts, tank sizes and flame shapes are drawn in outline, not to scale; the ring layout follows SpaceX's published booster."
+   }
+  }
+ ],
+ "thumbnail": {
+  "layout": "custom",
+  "engine": "3d",
+  "component": "ThumbRing",
+  "pattern_id": "P2",
+  "words": "NOT ONE *GIANT?*",
+  "arrow": {
+   "from": [
+    0.4,
+    0.82
+   ],
+   "to": [
+    0.55,
+    0.66
+   ]
+  },
+  "things": [
+   "the booster's ring of engine bells",
+   "one ghost giant bell"
+  ],
+  "pattern": "the booster's underside seen from below at three-quarters, every bell glowing hot, a faint ghost of one giant bell over them",
+  "mark": "Super Heavy's aft skirt with its engines in three rings (a few in the centre, a ring of ten, the outer twenty), as SpaceX lays them out",
+  "references": [
+   {
+    "id": "FX6GYpj-PnA",
+    "views": 2201980,
+    "what": "the booster's underside ring of engine bells close up beside NASA's five big bells, SPACEX and NASA in yellow boxes"
+   },
+   {
+    "id": "okK7oSTe2EQ",
+    "views": 1369997,
+    "what": "the 33-bell ring from below on the left, Saturn V's five F-1s on the right, SpaceX 33 vs NASA 5 across the top"
+   },
+   {
+    "id": "uFZF4wsQFh4",
+    "views": 506579,
+    "what": "the booster's skirt and its engines close from below, one arrow and one big word"
+   }
+  ],
+  "score": 9,
+  "why": "1,2,3,4,5,6,7,8,10 = 9; missed 9 (the skirt's light ring runs close to the bottom-right timestamp corner). In the feed it is the only dark, warm frame among bright photos; the lit ring of bells under one ghost giant poses the title's question"
+ },
+ "thumbnails": [
+  {
+   "layout": "custom",
+   "engine": "3d",
+   "component": "ThumbVs",
+   "pattern_id": "P3",
+   "words": "BIG OR *MANY?*",
+   "arrow": {
+    "from": [
+     0.6,
+     0.85
+    ],
+    "to": [
+     0.84,
+     0.55
+    ]
+   },
+   "things": [
+    "one huge engine bell",
+    "one small engine bell"
+   ],
+   "pattern": "a scale contrast: one huge old-style bell firing beside one small modern bell firing, on a dark field",
+   "mark": "an F-one-sized bell (about three times the Raptor's mouth) next to a Raptor-sized bell, both firing",
+   "references": [
+    {
+     "id": "okK7oSTe2EQ",
+     "views": 1369997,
+     "what": "the 33-bell ring from below on the left, Saturn V's five F-1s on the right, SpaceX 33 vs NASA 5 across the top"
+    },
+    {
+     "id": "W90Rs-H6S3k",
+     "views": 376969,
+     "what": "the engine ring beside a smaller rocket's red bells, a yellow question across the bottom"
+    },
+    {
+     "id": "FX6GYpj-PnA",
+     "views": 2201980,
+     "what": "the booster's underside ring of engine bells close up beside NASA's five big bells, SPACEX and NASA in yellow boxes"
+    }
+   ],
+   "score": 7,
+   "why": "1,2,4,5,6,7,8 = 7; missed 3 (at phone size the two bells read as lampshades more than engines), 9 (the arrow ends near the bottom-right corner) and 10 (close to the hits' SpaceX vs NASA pairing)"
+  },
+  {
+   "layout": "custom",
+   "engine": "3d",
+   "component": "ThumbInside",
+   "pattern_id": "P1",
+   "words": "INSIDE *ONE*",
+   "things": [
+    "one Raptor cut open",
+    "its lit pumps and chamber"
+   ],
+   "pattern": "one engine cut open down the middle, its pumps, preburners and chamber lit, fire in the bell",
+   "mark": "a Raptor's full-flow layout: two turbopumps either side, a preburner over each, the chamber and bell between",
+   "references": [
+    {
+     "id": "6cwue7jMkww",
+     "views": 1511106,
+     "what": "one Raptor engine big on a blue ground, a magnified circle showing its cut-open inside, THIS IS IT"
+    },
+    {
+     "id": "uFZF4wsQFh4",
+     "views": 506579,
+     "what": "the booster's skirt and its engines close from below, one arrow and one big word"
+    },
+    {
+     "id": "FX6GYpj-PnA",
+     "views": 2201980,
+     "what": "the booster's underside ring of engine bells close up beside NASA's five big bells, SPACEX and NASA in yellow boxes"
+    }
+   ],
+   "score": 7,
+   "why": "1,4,5,6,7,8,9 = 7; missed 2 (the engine fills about a third of the frame) and 3 (at phone size the cut engine reads as pipes and a glow, not one engine) and 10 (similar to the 1.5M Raptor cutaway's idea)"
+  }
+ ],
+ "thumbnail_pick": "a"
+}

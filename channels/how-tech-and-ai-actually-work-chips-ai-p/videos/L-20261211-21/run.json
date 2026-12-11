@@ -1,0 +1,297 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-11T03:23:56.552540+00:00",
+    "finishedAt": "2026-12-11T03:23:56.552540+00:00",
+    "notes": [
+      "style.palette must be one of ember, forest, mint, night, ocean, paper, plum, sky",
+      "style.bpm must be 60–66 for datahall",
+      "feed topic '2026-11-19-rocket-33-engines' can't be used: 8 of its facts come from Wikipedia ('Raptor engines under one Super Heavy booster', 'Engines in the middle and centre rings that steer (electric actuators)', \"Booster's total thrust with Raptor 2 (Block 1), in meganewtons\"); this channel's profile.md sources facts from official and reputable publishers (statistics offices, the UN, the World Bank, Britannica, a government's own page): pick another topic, and research re-sources this one"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-11T03:24:25.947412+00:00",
+    "finishedAt": "2026-12-11T03:24:25.947412+00:00",
+    "notes": [
+      "story 'how_ai_works' was told in the last 1 videos",
+      "feed topic '2026-11-18-ai-query-energy-water' is a told story (0 same-story videos in 7 days, 1 in 30 (median 2 views; crowd -0.4)): set topic.angle_vs_crowd to what ours shows that the recent ones don't (a less-told turn, a different payoff fact)"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-11T03:26:01.502608+00:00",
+    "finishedAt": "2026-12-11T03:26:01.502608+00:00",
+    "notes": [
+      "feed topic '2026-11-19-rocket-33-engines' can't be used: facts may be out of date (research must confirm the latest release): Engines lit to slow the booster for its first catch (as of 2024-10-13); Engines left burning for the final approach to the tower (as of 2024-10-13)"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-11T03:26:05.899989+00:00",
+    "finishedAt": "2026-12-11T03:26:05.899989+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-11T03:27:33.891013+00:00",
+    "finishedAt": "2026-12-11T03:27:33.891013+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-11T03:34:06.976448+00:00",
+    "finishedAt": "2026-12-11T03:34:06.976448+00:00",
+    "notes": [
+      "beat 'hook'.params.moments[3].do contains a typed number; use a placeholder: 'ring0'",
+      "`structure.levels` (the level chips) belongs to the levels shape; a None video builds its stakes in `build` beats without chips",
+      "every level needs a beat (params.hud.level 1..6); missing [1, 2, 3, 4, 5, 6]",
+      "note: beat 'f2' opens like a line in one of the last scripts ('where does the'): new words",
+      "note: beat 'recap' opens like a line in one of the last scripts ('so far two'): new words",
+      "note: beat 'tease4' opens like a line in one of the last scripts ('so how does'): new words"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-11T03:34:39.241620+00:00",
+    "finishedAt": "2026-12-11T03:34:39.241620+00:00",
+    "notes": [
+      "beat 'hook'.params.things[2] contains a typed number; use a placeholder: '33 engine bells'",
+      "note: beat 'r6' opens like a line in one of the last scripts ('why go to'): new words"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-11T03:34:44.849678+00:00",
+    "finishedAt": "2026-12-11T03:34:44.849678+00:00",
+    "notes": [
+      "beat 'hook'.params.shows contains a typed number; use a placeholder: 'the rocket on its pad, then the view straight up at its engine ring as the 33 bells glow ring by ring and a giant bell outline appears over them'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-11T03:34:49.076474+00:00",
+    "finishedAt": "2026-12-11T03:34:49.076474+00:00",
+    "notes": [
+      "beat 'c1b'.params.moments[3].do contains a typed number; use a placeholder: 'ch4'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-11T03:34:54.029023+00:00",
+    "finishedAt": "2026-12-11T03:34:54.029023+00:00",
+    "notes": [
+      "beat 'w1'.params.things[0] contains a typed number; use a placeholder: 'five F-1 bells'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-11T03:35:00.401811+00:00",
+    "finishedAt": "2026-12-11T03:35:00.401811+00:00",
+    "notes": [
+      "beat 'w1'.params.shows contains a typed number; use a placeholder: 'five F-1 bells fire, the cluster lights, then one small bell slides out next to one F-1 to show how much smaller it is'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-11T03:35:04.339349+00:00",
+    "finishedAt": "2026-12-11T03:35:04.339349+00:00",
+    "notes": [
+      "25 figures computed from inputs; 25 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-11T03:59:32.341274+00:00",
+    "finishedAt": "2026-12-11T03:59:32.341274+00:00",
+    "notes": [
+      "hook2: 'They light from the centre outward, ring after ring' is not supported: sources (Gizmodo on Flight 1; SpaceX descriptions) say the 33 Raptors are ignited in banks a few seconds before liftoff, with no published centre-outward order. Rewrite as e.g. 'They light in quick banks, a few seconds apart, and the whole stack starts to rise' (drop the ring-by-ring order; the 'tower shakes' line is unsourced too). Also soften hook/loop 'light at once' to 'light within seconds' so hook and hook2 don't contradict each other.",
+      "reuse: 'flown a caught booster a second time, with its engines bolted back on' is inaccurate: the Flight 7 booster (B14) reflew on Flight 9 with 29 of its 33 engines flight-proven (SpaceX via Space.com), not the same full set reinstalled. Say 'with most of its engines flown before' or 'with most of the same engines'."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-11T03:57:12.374800+00:00",
+    "finishedAt": "2026-12-11T04:36:46.737234+00:00",
+    "notes": [
+      "fingerprint: d29c74e229f3b7ba.6668563e489151a3",
+      "3.4 s with nothing new on screen in beat 'payoff' (at most 3.0 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "length 411 s is outside 420–480 s: add about 27 spoken words",
+      "thumbnail.png is empty at phone size (edges 0.126, 0.15-0.5): fill it with the story",
+      "thumbnail-b.png is empty at phone size (edges 0.135, 0.15-0.5): fill it with the story",
+      "thumbnail-c.png is empty at phone size (edges 0.136, 0.15-0.5): fill it with the story",
+      "note: four shots in a row open wide (from 'tease4'): vary the shot size",
+      "note: 37 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'the booster cut in half lengthwise in a dark hangar, frost on the steel, the two tanks lit from inside' in 3 shots in a row: move the story somewhere else"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-11T04:37:32.151033+00:00",
+    "finishedAt": "2026-12-11T04:37:32.151033+00:00",
+    "notes": [
+      "25 figures computed from inputs; 25 cross-checked against closed-form formulas.",
+      "note: beat 'airbrake' opens like a line in one of the last scripts ('on the way'): new words"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-11T04:41:42.989630+00:00",
+    "finishedAt": "2026-12-11T04:41:42.989630+00:00",
+    "notes": [
+      "Re-review of the rewritten script, every line checked. All 8 sourced facts confirmed: SpaceX Starship page (33 Raptors, 3,650 t, 8,240 tf, 72 m; page needs JS, so confirmed by search on SpaceX's own listing, with Spaceflight Now 2026 also giving 72 m), The Register plus NASASpaceflight (13 then 3 engines, first catch 2024) and the Smithsonian F-1 page (5 engines). hook2 and reuse are fixed. The new beats are accurate: fullweight (propellant is most of the mass on the pad), versions (Raptor 1 to 2 to 3 simpler outside and more thrust, per SpaceX), airbrake, steel, pumpfast, arc. Notes: hook2's 'a few seconds apart' reads better as 'over a few seconds'. The description's first line still says 'light at once'. Only one chapter is listed."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-11T04:44:30.858839+00:00",
+    "finishedAt": "2026-12-11T05:24:56.992058+00:00",
+    "notes": [
+      "fingerprint: 58026988f35a80de.43d1c6f690b32ec6",
+      "3.4 s with nothing new on screen in beat 'payoff' (at most 3.0 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "thumbnail.png is empty at phone size (edges 0.141, 0.15-0.5): fill it with the story",
+      "thumbnail-b.png is empty at phone size (edges 0.14, 0.15-0.5): fill it with the story",
+      "thumbnail-c.png is empty at phone size (edges 0.149, 0.15-0.5): fill it with the story",
+      "note: four shots in a row open wide (from 'tease4'): vary the shot size",
+      "note: 30 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'the booster cut in half lengthwise in a dark hangar, frost on the steel, the two tanks lit from inside' in 3 shots in a row: move the story somewhere else"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-11T05:32:04.793790+00:00",
+    "finishedAt": "2026-12-11T06:12:16.959478+00:00",
+    "notes": [
+      "fingerprint: eafc3b9485e52498.2be901f9cbf46d3d",
+      "435 s, ember/datahall (preview only)",
+      "note: four shots in a row open wide (from 'tease4'): vary the shot size",
+      "note: 30 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'the booster cut in half lengthwise in a dark hangar, frost on the steel, the two tanks lit from inside' in 3 shots in a row: move the story somewhere else"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-11T06:14:22.537240+00:00",
+    "finishedAt": "2026-12-11T06:14:22.537240+00:00",
+    "notes": [
+      "[script] AI slop, 25-125 s (beats route, c1a, steel, c1b, fullweight, t1, t2, t3, t4, tease1): eleven beats in one hangar set, the same pale tank tube in front of grey wall panels; stills 40, 50, 60, 65 s and 105, 110, 115, 120 s look alike, fullweight's three motion frames are identical (the drain and refill and the arrows never show) and t3's amber beads down the pipe are not visible. Fix: give fullweight a visible level falling and refilling (or the booster on a scale), t3 a close cutaway on the downcomer pipe with the beads running down it, t4 a close on the tank tops with the gas arrows, and move at least two of these beats to other shot sizes or places (dome close-up from inside, the skirt from below) so no two consecutive beats share a picture",
+      "[script] w5 (~325-335 s): the video's biggest reason ('one giant engine can't turn down gently enough') is stood in for: a falling booster, then glowing rings under the skirt; the ghost giant engine firing too hard and throwing the booster back up (params.shows) is never drawn. Fix: draw the empty booster over the pad with one giant bell firing under it and the booster jumping back up",
+      "[script] h3 (~378-392 s): '13 engines light ... then only 3 keep burning' is told only by a '13 ENGINES' board; no flames are visible under the booster in any frame, and the '3' tag sits on the caption band at ~388 s. Fix: show 13 flames lighting under the skirt, then all but the 3 centre ones going out as the booster slows; put the 3 tag on the board above the captions",
+      "[scene] w4 (~318-325 s) and turn (~340 s): the figure signs '3.0% OF THE PUSH' and '33 ENGINES' are washed out by the flame bloom behind them, unreadable; the one bell going out red is not visible either. Fix: put the signs on a dark backing or over a dark part of the frame (or cut the bloom behind them) and frame the failing bell large",
+      "[script] hook (2-5 s, also first frame): the '33 RAPTOR ENGINES' board top-centre collides with the 'Data: SpaceX (Starship) ...' source line, the 33 is cut by it in the first seconds. Fix: move the board down onto the skirt or the source line into a corner",
+      "[script] payoff (~403-408 s): the '2024 FIRST CATCH' sign bottom-left sits in the caption band and the caption 'ever caught by its' runs over it. Fix: raise the sign onto the tower above the captions",
+      "[script] r1 (~128-137 s): the 'THE PUMPS' label is cut by the stand's post ('THE PUM S') and the Raptor is small in the middle of the frame. Fix: move the label clear of the post and push in so the engine fills the frame",
+      "[minor] c1a ~35 s: the 72 METRES TALL board sits half behind the tower lattice",
+      "[minor] r2/r3 ~150-158 s: the preburner reads as a plain white cylinder; the flame driving the turbine is hard to see",
+      "[minor] g1 ~240-248 s: 'THE RINGS' floats as a headline and the 33 count sits on the ring's glow",
+      "[minor] description and render list a single chapter (0:00); a 7-minute video should give at least three so YouTube shows chapters",
+      "[minor] thumbnails: B (BIG OR MANY?) reads best at feed size and is the one I'd click; A's ring blooms into one glow with a red circle around nothing specific; C's INSIDE ONE doesn't say one what. Studio picked A",
+      "[minor] audio mean -16.6 dB, a little hot against -18"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-11T06:18:29.532625+00:00",
+    "finishedAt": "2026-12-11T06:59:06.316374+00:00",
+    "notes": [
+      "fingerprint: a16496f040edd5ce.b06603c89d0549bc",
+      "thumbnail.png is empty at phone size (edges 0.131, 0.15-0.5): fill it with the story",
+      "note: four shots in a row open wide (from 'tease4'): vary the shot size",
+      "note: 30 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'the booster cut in half lengthwise in a dark hangar, frost on the steel, the two tanks lit from inside' in 3 shots in a row: move the story somewhere else"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-11T07:02:08.091370+00:00",
+    "finishedAt": "2026-12-11T07:02:08.091370+00:00",
+    "notes": [
+      "[scene] w4 (~318-325 s, round-1 note not fixed): the '3.0% OF THE PUSH' sign moved to the top right but still sits on the flame bloom, washed out and unreadable in the 50% and 90% motion frames. Fix: give the sign an opaque dark backing or put it over the dark space left of the ring (or cut the bloom behind it)",
+      "[script] hook (2-5 s) and loop (~430-435 s): the '33 RAPTOR ENGINES' board, moved down off the source line, now sits on the bright flames and is washed out; the hook's figure can't be read in the first seconds. Fix: put the board on the dark skirt or the dark left side of the frame, with an opaque dark backing, clear of both the source line and the flames",
+      "[script] h3 (~383-392 s): the 'STILL BURNING' sign is cut off by the top edge of the frame, and in the 50%/90% frames the booster's base is out of shot, so '13 light, then only 3 keep burning' is told only by signs; no flames under the skirt are seen. Fix: bring the sign fully inside the frame and frame the medium/close shots so the skirt and its 13, then 3, flames are visible",
+      "[minor] steel/c1b/fullweight (~37-68 s) still open on the same tube in front of the grey panels (40 s and 50 s stills alike); the new close shots and the drain in fullweight carry it. t1-t4 on the darker set fixed the rest",
+      "[minor] w5 ~330-335 s: the giant engine's plume under the booster is small and the booster being thrown back up is not clear at 10/50/90%",
+      "[minor] turn ~340 s: 'several engines failed' is a wall of glare; the flames dropping out are not readable",
+      "[minor] payoff: the 2024 sign on the tower is tiny in the wide shot and gone in the medium shots",
+      "[minor] preview.png (06:38) is older than the final script and motion.png (06:58); judged on motion.png for the fixed beats",
+      "[minor] description and render still list a single chapter (0:00)",
+      "[minor] thumbnail A now reads well at feed size (bells distinct, arrow onto the ring); B is still the strongest; C's INSIDE ONE stays vague"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-11T07:07:00.787415+00:00",
+    "finishedAt": "2026-12-11T07:47:21.072792+00:00",
+    "notes": [
+      "fingerprint: 490e18c263168ca8.629c6e3a727578a5",
+      "435 s, ember/datahall (preview only)",
+      "note: four shots in a row open wide (from 'tease4'): vary the shot size",
+      "note: 30 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'the booster cut in half lengthwise in a dark hangar, frost on the steel, the two tanks lit from inside' in 3 shots in a row: move the story somewhere else"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-11T07:47:55.702780+00:00",
+    "finishedAt": "2026-12-11T07:47:55.702780+00:00",
+    "notes": [
+      "Round 3: the three round-2 problems are fixed: the hook/loop 33, w4 3.0%, turn 33, g4 8,240, h3 13/3 and payoff 2024 figures are opaque readouts on the dark left, readable at phone size; h3 frames the skirt with the inner then centre flames; tank chapter, r1 and thumbnail A fixed earlier; length 435 s in 420-480, layout_problems empty, disclaimer in the description",
+      "[minor] steel/c1b/fullweight (~37-68 s) still open on the same tube in front of the grey panels (40 s and 50 s stills alike)",
+      "[minor] w5 ~330-335 s: the giant engine's plume is small and the booster being thrown back up is not clear",
+      "[minor] turn ~340 s: 'several engines failed' is a wall of glare; the flames dropping out don't read",
+      "[minor] c1a ~35 s: the height readout is still counting up and faint in the 35 s still",
+      "[minor] description and render list a single chapter (0:00); give a long video at least three",
+      "[minor] audio mean -16.6 dB, a little hot against -18",
+      "[minor] thumbnails: B (BIG OR MANY?) is the one I'd click; A reads well now; C's INSIDE ONE is vague",
+      "fingerprint: 490e18c263168ca8.629c6e3a727578a5"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-11T07:48:06.878447+00:00",
+    "finishedAt": "2026-12-11T18:15:41.763376+00:00",
+    "notes": [
+      "435 s, ember/datahall, peak -1.0 dB, mean -16.6 dB",
+      "note: four shots in a row open wide (from 'tease4'): vary the shot size",
+      "note: 30 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'the booster cut in half lengthwise in a dark hangar, frost on the steel, the two tanks lit from inside' in 3 shots in a row: move the story somewhere else"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-11T18:16:07.319629+00:00",
+    "finishedAt": "2026-12-11T18:16:07.319629+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
