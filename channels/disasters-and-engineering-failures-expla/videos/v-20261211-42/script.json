@@ -1,0 +1,727 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 19805,
+ "story": "promo_why_it_failed",
+ "shape": "the-blind-squall",
+ "currency": "USD",
+ "style": {
+  "recipe": "night-grid",
+  "palette": "ocean",
+  "genre": "undertow",
+  "key": "D",
+  "bpm": 56
+ },
+ "arms": {
+  "length": "30-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "The pilot who kept going or a bridge with no shield on its piers: which failed first? Comment",
+ "feed_id": "2026-12-10-sunshine-skyway-summit-venture",
+ "facts": [
+  {
+   "label": "Bridge deck that fell, feet, about",
+   "value": 1297,
+   "unit": "count",
+   "as_of": "2026-12-10",
+   "source": "NTSB investigation page",
+   "url": "https://www.ntsb.gov/investigations/Pages/DCA80AM050.aspx",
+   "fixed": true
+  },
+  {
+   "label": "Height it fell, feet, about",
+   "value": 150,
+   "unit": "count",
+   "as_of": "2026-12-10",
+   "source": "NTSB investigation page",
+   "url": "https://www.ntsb.gov/investigations/Pages/DCA80AM050.aspx",
+   "fixed": true
+  },
+  {
+   "label": "People killed",
+   "value": 35,
+   "unit": "count",
+   "as_of": "2026-12-10",
+   "source": "NTSB investigation page",
+   "url": "https://www.ntsb.gov/investigations/Pages/DCA80AM050.aspx",
+   "fixed": true
+  },
+  {
+   "label": "Vehicles that fell into the bay",
+   "value": 8,
+   "unit": "count",
+   "as_of": "2026-12-10",
+   "source": "NTSB investigation page",
+   "url": "https://www.ntsb.gov/investigations/Pages/DCA80AM050.aspx",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "narrator": "bm_lewis",
+ "studied_skip": "the channel has no study rules yet",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "drop",
+  "sec": 2.5,
+  "words": "Deck *gone*",
+  "tag": "Sunshine Skyway",
+  "angle": "question",
+  "pattern": "the niche's covers show the bus at the gap's edge; ours shows the truss spans falling into Tampa Bay",
+  "references": [
+   {
+    "id": "EPaBRegvkuQ",
+    "views": 4714577,
+    "what": "the bridge with its fallen span"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Why did cars keep driving off the Sunshine Skyway?",
+   "events": {
+    "Why": {
+     "word": "Why"
+    },
+    "cars": {
+     "word": "cars"
+    },
+    "driving": {
+     "word": "driving"
+    },
+    "Sunshine": {
+     "word": "Sunshine"
+    }
+   },
+   "params": {
+    "component": "Bay",
+    "mode": "hook",
+    "place": "the Sunshine Skyway's steel truss spans over Tampa Bay at dawn in a squall, a car's headlights on the rain-lashed deck heading for a dark gap",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "driving",
+      "size": "close"
+     },
+     {
+      "at": "Sunshine",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "Why",
+      "what": "a car's headlights crawl along the wet deck through the rain"
+     },
+     {
+      "at": "cars",
+      "what": "its lights reach a dark gap where the span should be, the edge glowing amber"
+     },
+     {
+      "at": "driving",
+      "what": "close on the broken edge of the deck"
+     },
+     {
+      "at": "Sunshine",
+      "what": "pull out wide: the bridge with a hole in it, SUNSHINE SKYWAY types on"
+     }
+    ],
+    "things": [
+     "truss bridge",
+     "deck edge",
+     "car headlights",
+     "rain",
+     "Tampa Bay"
+    ]
+   }
+  },
+  {
+   "id": "drop",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "Its deck was gone. {fact1} feet of it had dropped into Tampa Bay.",
+   "events": {
+    "deck": {
+     "word": "deck"
+    },
+    "gone": {
+     "word": "gone"
+    },
+    "dropped": {
+     "word": "dropped"
+    },
+    "Tampa": {
+     "word": "Tampa"
+    },
+    "feet": {
+     "word": "feet"
+    }
+   },
+   "params": {
+    "component": "Bay",
+    "mode": "drop",
+    "place": "the same spans from the bay, the stretch of deck and truss over the pier breaking away",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "gone",
+      "size": "close"
+     },
+     {
+      "at": "Tampa",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "deck",
+      "what": "the spans over the struck pier tilt and start to fall"
+     },
+     {
+      "at": "gone",
+      "what": "the deck and truss break away, amber to red at the breaks"
+     },
+     {
+      "at": "dropped",
+      "what": "the spans plunge to the water, a wall of spray, LENGTH plate lands"
+     },
+     {
+      "at": "feet",
+      "what": "the spans hit the water, spray climbing the piers"
+     },
+     {
+      "at": "Tampa",
+      "what": "wide: the long gap in the bridge over the bay"
+     }
+    ],
+    "things": [
+     "truss spans",
+     "deck",
+     "pier",
+     "spray",
+     "length plate"
+    ],
+    "fig": {
+     "len": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "subboom",
+     "at": "dropped",
+     "gain": 0.38
+    }
+   ]
+  },
+  {
+   "id": "strike",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "So what took it down? A freighter had struck one of its piers, blind in a squall.",
+   "events": {
+    "what": {
+     "word": "what"
+    },
+    "freighter": {
+     "word": "freighter"
+    },
+    "struck": {
+     "word": "struck"
+    },
+    "piers": {
+     "word": "piers"
+    },
+    "squall": {
+     "word": "squall"
+    }
+   },
+   "params": {
+    "component": "Bay",
+    "mode": "strike",
+    "place": "out of the rain, an empty freighter riding high, its bow driving into a pier under the bridge",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "freighter",
+      "size": "medium"
+     },
+     {
+      "at": "struck",
+      "size": "close"
+     },
+     {
+      "at": "squall",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "what",
+      "what": "the bridge in the rain, a dark shape moving in the squall"
+     },
+     {
+      "at": "freighter",
+      "what": "the freighter's bow pushes out of the rain"
+     },
+     {
+      "at": "struck",
+      "what": "the bow hits the pier, sparks and a shudder, the pier turns red"
+     },
+     {
+      "at": "piers",
+      "what": "the pier leans, cracks running up it"
+     },
+     {
+      "at": "squall",
+      "what": "pull back: the rain sweeping over ship and bridge"
+     }
+    ],
+    "things": [
+     "freighter",
+     "pier",
+     "truss bridge",
+     "rain",
+     "sparks"
+    ],
+    "shows": "the freighter's bow runs into the pier and the pier leans and cracks under the spans"
+   },
+   "sfx": [
+    {
+     "kind": "groan",
+     "at": "struck",
+     "gain": 0.38
+    }
+   ]
+  },
+  {
+   "id": "squall",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "How could he miss a whole bridge? From the wheelhouse, the rain hid it completely.",
+   "events": {
+    "miss": {
+     "word": "miss"
+    },
+    "wheelhouse": {
+     "word": "wheelhouse"
+    },
+    "rain": {
+     "word": "rain"
+    },
+    "hid": {
+     "word": "hid"
+    },
+    "completely": {
+     "word": "completely"
+    }
+   },
+   "params": {
+    "component": "Wheelhouse",
+    "mode": "squall",
+    "place": "the freighter's wheelhouse, the pilot at the window, wipers fighting the rain, the bridge's lights fading out ahead",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "hid",
+      "size": "close"
+     },
+     {
+      "at": "completely",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "miss",
+      "what": "the wheelhouse windows, wipers sweeping, the pilot at the wheel, the bridge lights ahead"
+     },
+     {
+      "at": "wheelhouse",
+      "what": "WHEELHOUSE types on, the pilot leans to the glass"
+     },
+     {
+      "at": "rain",
+      "what": "a sheet of rain hits the glass"
+     },
+     {
+      "at": "hid",
+      "what": "the bridge lights ahead fade into grey"
+     },
+     {
+      "at": "completely",
+      "what": "the windows go grey, nothing outside"
+     }
+    ],
+    "things": [
+     "wheelhouse",
+     "windows",
+     "wipers",
+     "pilot",
+     "bridge lights"
+    ]
+   }
+  },
+  {
+   "id": "radar",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "On radar, the channel vanished too. And the pilot kept going.",
+   "events": {
+    "radar": {
+     "word": "radar"
+    },
+    "channel": {
+     "word": "channel"
+    },
+    "vanished": {
+     "word": "vanished"
+    },
+    "pilot": {
+     "word": "pilot"
+    },
+    "going": {
+     "word": "going"
+    }
+   },
+   "params": {
+    "component": "Radar",
+    "mode": "radar",
+    "place": "the radar scope on the freighter's bridge: the sweep, the channel markers and the bridge's line, rain clutter rising",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "channel",
+      "size": "close"
+     },
+     {
+      "at": "pilot",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "radar",
+      "what": "the sweep turns, the channel buoys and the bridge line glow"
+     },
+     {
+      "at": "channel",
+      "what": "close on the channel, CHANNEL types on"
+     },
+     {
+      "at": "vanished",
+      "what": "rain clutter floods the scope and the buoys go"
+     },
+     {
+      "at": "pilot",
+      "what": "the pilot's hand on the throttle beside the scope"
+     },
+     {
+      "at": "going",
+      "what": "the ship's blip keeps moving toward the bridge line, AHEAD stamps on"
+     }
+    ],
+    "things": [
+     "radar scope",
+     "sweep",
+     "channel buoys",
+     "bridge line",
+     "rain clutter",
+     "throttle"
+    ]
+   }
+  },
+  {
+   "id": "turn",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "And up on the deck, drivers couldn't see the gap either.",
+   "events": {
+    "deck": {
+     "word": "deck"
+    },
+    "drivers": {
+     "word": "drivers"
+    },
+    "see": {
+     "word": "see"
+    },
+    "gap": {
+     "word": "gap"
+    }
+   },
+   "params": {
+    "component": "Bay",
+    "mode": "deck",
+    "place": "on the bridge deck in the rain, headlights coming up the climb toward the top of the span",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "drivers",
+      "size": "close"
+     },
+     {
+      "at": "gap",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "deck",
+      "what": "the deck in the rain, a bus's lights climbing toward the top"
+     },
+     {
+      "at": "drivers",
+      "what": "close on headlights and wipers, a bus and a pickup behind"
+     },
+     {
+      "at": "see",
+      "what": "the rain thickens, the road ahead grey"
+     },
+     {
+      "at": "gap",
+      "what": "the edge of the gap, dark, glowing amber, just ahead of the lights"
+     }
+    ],
+    "things": [
+     "bridge deck",
+     "bus",
+     "pickup",
+     "headlights",
+     "rain",
+     "gap"
+    ]
+   }
+  },
+  {
+   "id": "fall",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "{fact4} vehicles went over the edge, {fact2} feet into the bay.",
+   "events": {
+    "vehicles": {
+     "word": "vehicles"
+    },
+    "over": {
+     "word": "over"
+    },
+    "edge": {
+     "word": "edge"
+    },
+    "feet": {
+     "word": "feet"
+    },
+    "bay": {
+     "word": "bay"
+    }
+   },
+   "params": {
+    "component": "Bay",
+    "mode": "fall",
+    "place": "the side of the gap in the rain: the deck ending at its torn edge over the bay, a car's lights coming up to it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "edge",
+      "size": "medium"
+     },
+     {
+      "at": "bay",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "vehicles",
+      "what": "the counter runs to the figure as a car's lights come up the deck toward the torn edge"
+     },
+     {
+      "at": "over",
+      "what": "the lead car reaches the edge and tips, and the picture dips to dark before it lands"
+     },
+     {
+      "at": "edge",
+      "what": "the torn edge glowing red, a second car's lights behind"
+     },
+     {
+      "at": "feet",
+      "what": "a height rule draws from the deck down to the water, the drop chip lands"
+     },
+     {
+      "at": "bay",
+      "what": "wide on the gap over the bay in the rain"
+     }
+    ],
+    "things": [
+     "torn deck edge",
+     "car headlights",
+     "height rule",
+     "vehicle counter",
+     "bay",
+     "rain"
+    ],
+    "fig": {
+     "n": "{fact4}",
+     "h": "{fact2}"
+    }
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "{fact3} people died, all from one pier hit in the rain.",
+   "events": {
+    "people": {
+     "word": "people"
+    },
+    "died": {
+     "word": "died"
+    },
+    "pier": {
+     "word": "pier"
+    },
+    "rain": {
+     "word": "rain"
+    }
+   },
+   "params": {
+    "component": "Bay",
+    "mode": "after",
+    "place": "the bridge at first light after the squall, the gap in it, rescue boats with crews and lamps on the water below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "pier",
+      "size": "medium"
+     },
+     {
+      "at": "rain",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "people",
+      "what": "rescue boats move under the gap, rescuers with lamps leaning over their sides"
+     },
+     {
+      "at": "died",
+      "what": "the memorial plate with the toll lands on the bridge rail"
+     },
+     {
+      "at": "pier",
+      "what": "close on the broken pier"
+     },
+     {
+      "at": "rain",
+      "what": "the rain eases over the bay"
+     }
+    ],
+    "things": [
+     "bridge gap",
+     "rescue boats",
+     "rescuers with lamps",
+     "broken pier",
+     "memorial plate"
+    ],
+    "fig": {
+     "toll": "{fact3}"
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "And still the cars kept coming.",
+   "events": {
+    "still": {
+     "word": "still"
+    },
+    "cars": {
+     "word": "cars"
+    },
+    "coming": {
+     "word": "coming"
+    }
+   },
+   "params": {
+    "component": "Bay",
+    "mode": "loop",
+    "place": "on the deck in the rain again, headlights heading up toward the gap",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "cars",
+      "size": "medium"
+     },
+     {
+      "at": "coming",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "still",
+      "what": "headlights appear in the rain"
+     },
+     {
+      "at": "cars",
+      "what": "a line of headlights climbs the span"
+     },
+     {
+      "at": "coming",
+      "what": "the lead car's lights head on toward the dark gap, the hook's first framing"
+     }
+    ],
+    "things": [
+     "truss bridge",
+     "car headlights",
+     "rain",
+     "gap"
+    ]
+   }
+  }
+ ]
+}

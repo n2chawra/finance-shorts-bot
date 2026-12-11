@@ -1,0 +1,341 @@
+{
+  "id": "v-20261211-42",
+  "createdAt": "2026-12-11T19:29:31.064350+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "Sunshine Skyway Bridge, May 1980: in a sudden squall that blinded radar and sight, the empty freighter Summit Venture hit a pier, about 1,297 feet of bridge deck fell 150 feet into Tampa Bay, and a Greyhound bus, a pickup and six cars drove off the gap; 35 people died",
+    "category": "bridge",
+    "reach": "global",
+    "feed_id": "2026-12-10-sunshine-skyway-summit-venture"
+  },
+  "title": "Why Cars Drove Off the Sunshine Skyway Bridge",
+  "description": "Why did cars keep driving off Tampa Bay's Sunshine Skyway Bridge in May 1980?\nWe rebuild the Sunshine Skyway collapse in 3D from the NTSB's findings: the squall, the freighter, the radar, and the drivers who couldn't see the gap.\nSources: NTSB investigation page.\nBased on official investigation reports and published sources. 3D scenes are reconstructions, not actual footage.",
+  "hashtags": [
+    "#Shorts",
+    "#SunshineSkyway",
+    "#TampaBay",
+    "#Engineering",
+    "#NTSB"
+  ],
+  "hookStyle": "question",
+  "cta": "The pilot who kept going or a bridge with no shield on its piers: which failed first? Comment",
+  "seed": 19805,
+  "style": {
+    "palette": "ocean",
+    "genre": "undertow",
+    "key": "D",
+    "bpm": 56,
+    "voice": "bm_lewis",
+    "arms": {
+      "length": "30-50",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "bm_lewis",
+    "base_speed": 1.0,
+    "cast": {
+      "narrator": "bm_lewis",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "Why did cars keep driving off the Sunshine Skyway?",
+        "start": 0.4,
+        "seconds": 3.62,
+        "window": 4.4,
+        "fill": 0.823
+      },
+      {
+        "scene": "drop",
+        "text": "Its deck was gone. 1,297 feet of it had dropped into Tampa Bay.",
+        "start": 4.7,
+        "seconds": 5.31,
+        "window": 5.97,
+        "fill": 0.889
+      },
+      {
+        "scene": "strike",
+        "text": "So what took it down? A freighter had struck one of its piers, blind in a squall.",
+        "start": 10.67,
+        "seconds": 4.93,
+        "window": 5.57,
+        "fill": 0.885
+      },
+      {
+        "scene": "squall",
+        "text": "How could he miss a whole bridge? From the wheelhouse, the rain hid it completely.",
+        "start": 16.23,
+        "seconds": 4.64,
+        "window": 5.3,
+        "fill": 0.875
+      },
+      {
+        "scene": "radar",
+        "text": "On radar, the channel vanished too. And the pilot kept going.",
+        "start": 21.53,
+        "seconds": 4.05,
+        "window": 4.73,
+        "fill": 0.856
+      },
+      {
+        "scene": "turn",
+        "text": "And up on the deck, drivers couldn't see the gap either.",
+        "start": 26.27,
+        "seconds": 3.0,
+        "window": 3.67,
+        "fill": 0.817
+      },
+      {
+        "scene": "fall",
+        "text": "8 vehicles went over the edge, 150 feet into the bay.",
+        "start": 29.93,
+        "seconds": 4.11,
+        "window": 4.77,
+        "fill": 0.862
+      },
+      {
+        "scene": "payoff",
+        "text": "35 people died, all from one pier hit in the rain.",
+        "start": 34.7,
+        "seconds": 3.77,
+        "window": 4.4,
+        "fill": 0.857
+      },
+      {
+        "scene": "loop",
+        "text": "And still the cars kept coming.",
+        "start": 39.1,
+        "seconds": 2.03,
+        "window": 2.67,
+        "fill": 0.76
+      }
+    ]
+  },
+  "durationSec": 42,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -18.5,
+    "lufs": -16.3,
+    "music_under_voice_db": 22.1,
+    "sfx_under_voice_db": 14.1
+  },
+  "experiments": {
+    "dd-wide-to-medium": "on"
+  },
+  "heard": {
+    "hookVoice": "bm_lewis",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "All 4 facts (1,297 ft of deck, ~150 ft fall, 8 vehicles = Greyhound bus + pickup + six cars into the bay, 35 dead) confirmed verbatim on the NTSB DCA80AM050 page, as are the 0734 9 May 1980 time and the probable cause (severe weather/heavy rain, pilot's failure to abandon transit when visual and radar references were lost), which supports the squall, radar and 'pilot kept going' lines; topic verify items met, pilot by role only, toll stated once, disclaimer ends the description. Notes: the NTSB says all 8 fell into the bay, though the pickup is widely reported to have landed on the ship's bow; 'all from one pier hit in the rain' simplifies a probable cause that also names the missing NWS warning; confirm the '3D reconstruction · not actual footage' tag in QA."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 2: all three big problems are fixed. Fall is now in the lit 3D Bay: a car runs to the torn edge and tips, there is a dip, then a 150 FT rule draws to the water. NO CHANNEL sits above the scope from its first frame. The turn beat's last framing holds the lead vehicles and the glowing torn edge. Code checks clean: 42 s, no layout problems, peak -1.0 dB, mean -18.5 dB.",
+        "[minor] 0:31.8 fall: the car's tip over the edge is mild and half hidden by the dip to dark; let the vehicle visibly drop past the deck. Strips flag a camera jump at 1.9 s into the beat.",
+        "[minor] 0:29.4-0:29.9 turn: the torn edge on 'gap' is a thin glowing strip at the top-left, not yet a dark void ahead of the lights; the fog closing in on 'see' is subtle.",
+        "[minor] 0:00-0:02 hook: the car is a tiny block inside the truss in the first second.",
+        "[minor] 0:16-0:21 squall: the pilot stands arms out like a doll rather than gripping the wheel.",
+        "[minor] 0:21.5 radar opens on an empty scope for a moment; the throttle hand is a sausage shape; strips flag a camera jump at 'kept'.",
+        "[minor] 0:35-0:39 payoff: one rescue boat in the medium; craft note: 16 s without a close shot.",
+        "fingerprint: 53d365d84890913d.97a45c1cd315efb3"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-11T17:40:45.128787+00:00",
+      "finishedAt": "2026-12-11T17:40:45.128787+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-11T17:41:40.002790+00:00",
+      "finishedAt": "2026-12-11T17:41:40.002790+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-11T17:41:40.830208+00:00",
+      "finishedAt": "2026-12-11T17:41:40.830208+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "warning: beat 'drop' runs 6.4 s with 3.3 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-11T17:41:48.857392+00:00",
+      "finishedAt": "2026-12-11T17:41:48.857392+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-11T17:47:44.335031+00:00",
+      "finishedAt": "2026-12-11T17:47:44.335031+00:00",
+      "notes": [
+        "All 4 facts (1,297 ft of deck, ~150 ft fall, 8 vehicles = Greyhound bus + pickup + six cars into the bay, 35 dead) confirmed verbatim on the NTSB DCA80AM050 page, as are the 0734 9 May 1980 time and the probable cause (severe weather/heavy rain, pilot's failure to abandon transit when visual and radar references were lost), which supports the squall, radar and 'pilot kept going' lines; topic verify items met, pilot by role only, toll stated once, disclaimer ends the description. Notes: the NTSB says all 8 fell into the bay, though the pickup is widely reported to have landed on the ship's bow; 'all from one pier hit in the rain' simplifies a probable cause that also names the missing NWS warning; confirm the '3D reconstruction · not actual footage' tag in QA."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-11T17:47:15.156487+00:00",
+      "finishedAt": "2026-12-11T17:52:53.843218+00:00",
+      "notes": [
+        "fingerprint: 68dc28e2c355eb0f.549149ba0d655901",
+        "42 s, ocean/undertow (preview only)",
+        "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-11T17:53:19.404883+00:00",
+      "finishedAt": "2026-12-11T17:58:32.193372+00:00",
+      "notes": [
+        "fingerprint: 68dc28e2c355eb0f.1891f79e4f78049c",
+        "42 s, ocean/undertow (preview only)",
+        "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "animator",
+      "status": "ok",
+      "startedAt": "2026-12-11T18:19:54.431990+00:00",
+      "finishedAt": "2026-12-11T18:19:54.431990+00:00",
+      "notes": [
+        "Reworked hook, drop, turn, payoff, strike, squall, loop: red pier box replaced by a band and cracks, wide reframed along the bridge so the gap reads, deck beat now shows the vehicles, eased cameras, lower bloom. Fall (5) and radar (6) still basic."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-11T18:21:16.976259+00:00",
+      "finishedAt": "2026-12-11T18:26:55.638713+00:00",
+      "notes": [
+        "fingerprint: 68dc28e2c355eb0f.a557e0a5d5e75b4d",
+        "42 s, ocean/undertow (preview only)",
+        "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-11T18:28:08.811093+00:00",
+      "finishedAt": "2026-12-11T18:28:08.811093+00:00",
+      "notes": [
+        "[script] 0:30-0:35 fall beat ('8 vehicles went over the edge, 150 feet into the bay'): no vehicle is ever seen going over the edge; a flat side-view diagram on a mostly empty dark grid with a tiny headlight smear, while the VEHICLES LOST counter ticks 0->8 and a 150 FT rule draws. The event is stood in for by a counter and a label, repeating lesson 12 (show what happens, not only the count), and the frame is far emptier than our best (v-20261207-41, v-20261127-41). Rebuild it in the lit 3D Bay: the bus/pickup/cars' lights reach the torn edge and tip over, the camera following the drop to the water.",
+        "[script] 0:23.6-0:24.9 radar beat: the red NO CHANNEL label sits on the caption band, under 'the channel vanished' / 'too.' / 'And the pilot kept' (text on text, half hidden); repeats lesson 8. Keep it above the scope from its first frame, as it is by 0:25.",
+        "[script] 0:27.5-0:29.9 turn beat ('drivers couldn't see the gap either'): on 'drivers' the close is the truss and a blown-white deck with the vehicles as tiny blocks, and on 'gap' the gap itself is not on screen; only the GAP AHEAD · UNSEEN label says it. Show the lead vehicle's lights and the dark torn edge just ahead in the same frame as the rain closes in.",
+        "[minor] 0:00-0:02 hook: the car is a tiny block inside the truss and the gap is hard to read in the first frame; the subject is carried by the spoken line and MAY 1980 · TAMPA BAY.",
+        "[minor] 0:16-0:21 squall: the pilot stands arms out like a doll rather than gripping the wheel.",
+        "[minor] 0:21.5 radar opens on an empty scope frame for a moment; the hand on the throttle is a plain sausage shape.",
+        "[minor] 0:35-0:39 payoff: one rescue boat in the medium; LIVES LOST is a HUD card rather than the memorial plate on the rail the moments ask for. craft note: 16 s without a close shot.",
+        "[minor] animator scores are consistent with the stills (fall 5, radar/turn 6); no beat scored 7+ shows a big problem."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-11T18:31:02.561775+00:00",
+      "finishedAt": "2026-12-11T18:37:13.788414+00:00",
+      "notes": [
+        "fingerprint: 53d365d84890913d.97a45c1cd315efb3",
+        "42 s, ocean/undertow (preview only)",
+        "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-11T18:38:58.724487+00:00",
+      "finishedAt": "2026-12-11T18:38:58.724487+00:00",
+      "notes": [
+        "Round 2: all three big problems are fixed. Fall is now in the lit 3D Bay: a car runs to the torn edge and tips, there is a dip, then a 150 FT rule draws to the water. NO CHANNEL sits above the scope from its first frame. The turn beat's last framing holds the lead vehicles and the glowing torn edge. Code checks clean: 42 s, no layout problems, peak -1.0 dB, mean -18.5 dB.",
+        "[minor] 0:31.8 fall: the car's tip over the edge is mild and half hidden by the dip to dark; let the vehicle visibly drop past the deck. Strips flag a camera jump at 1.9 s into the beat.",
+        "[minor] 0:29.4-0:29.9 turn: the torn edge on 'gap' is a thin glowing strip at the top-left, not yet a dark void ahead of the lights; the fog closing in on 'see' is subtle.",
+        "[minor] 0:00-0:02 hook: the car is a tiny block inside the truss in the first second.",
+        "[minor] 0:16-0:21 squall: the pilot stands arms out like a doll rather than gripping the wheel.",
+        "[minor] 0:21.5 radar opens on an empty scope for a moment; the throttle hand is a sausage shape; strips flag a camera jump at 'kept'.",
+        "[minor] 0:35-0:39 payoff: one rescue boat in the medium; craft note: 16 s without a close shot.",
+        "fingerprint: 53d365d84890913d.97a45c1cd315efb3"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-11T18:39:08.147195+00:00",
+      "finishedAt": "2026-12-11T19:29:23.920212+00:00",
+      "notes": [
+        "42 s, ocean/undertow, peak -1.0 dB, mean -18.5 dB",
+        "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "warning: integrated loudness -16.3 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-11T19:29:31.064559+00:00",
+      "finishedAt": "2026-12-11T19:29:31.064559+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261211-42",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261211-42"
+  },
+  "animation": {
+    "score": 6.3,
+    "min": 5,
+    "beats": 9,
+    "reworked": 7
+  }
+}
