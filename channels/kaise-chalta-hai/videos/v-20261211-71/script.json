@@ -1,0 +1,696 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 51873,
+ "story": "danger_mechanism",
+ "shape": "the-planted-warning",
+ "currency": "INR",
+ "style": {
+  "palette": "paper",
+  "genre": "acoustic",
+  "key": "A",
+  "bpm": 96,
+  "look": {
+   "stage": "kitchen",
+   "header": "sticky",
+   "holder": "box",
+   "entrance": "pop"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "question",
+ "cta": "कुकर की सीटी या गैस का रेगुलेटर: अगला किसे खोलें?",
+ "feed_id": "2026-12-09-lpg-smell-added",
+ "facts": [
+  {
+   "label": "Lowest share of LPG in air that can explode, percent",
+   "value": 1.8,
+   "unit": "percent",
+   "as_of": "2026-12-09",
+   "source": "Numaligarh Refinery Ltd",
+   "url": "https://www.nrl.co.in/UPLOAD/TopMenuFile/nrlLPG-Specifications.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Highest share of LPG in air that can explode, percent",
+   "value": 9.5,
+   "unit": "percent",
+   "as_of": "2026-12-09",
+   "source": "Numaligarh Refinery Ltd",
+   "url": "https://www.nrl.co.in/UPLOAD/TopMenuFile/nrlLPG-Specifications.pdf",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "hook_names": "एलपीजी",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.2,
+  "words": "बदबू *किसकी*?",
+  "tag": "LPG",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "DYSuTCMe9-g",
+    "views": 166467,
+    "what": "a gas cylinder with a leak and a question about the smell"
+   }
+  ],
+  "pattern": "the reference shows a cylinder and text; ours shows the yellow smell-specks pouring out of the regulator in a real kitchen with two words over it"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "एलपीजी की ये बदबू, गैस की है ही नहीं। तो किसकी?",
+   "events": {
+    "एलपीजी": {
+     "word": "एलपीजी"
+    },
+    "बदबू": {
+     "word": "बदबू"
+    },
+    "गैस": {
+     "word": "गैस"
+    },
+    "किसकी?": {
+     "word": "किसकी?"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "a small Indian home kitchen in the evening: a granite counter with a two-burner stove, a red LPG cylinder with its regulator and rubber pipe under the counter, steel utensils on a shelf, a window with the last daylight",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "बदबू",
+      "size": "medium"
+     },
+     {
+      "at": "गैस",
+      "size": "close"
+     },
+     {
+      "at": "किसकी?",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "एलपीजी",
+      "what": "the camera glides down past the stove to the red cylinder under the counter; a pale wisp curls out of the regulator"
+     },
+     {
+      "at": "बदबू",
+      "what": "the wisp thickens and a cloud of tiny yellow smell-specks pours out with it, sliding down the cylinder"
+     },
+     {
+      "at": "गैस",
+      "what": "the cloud splits in two: the clear gas drifts one way, the yellow specks the other"
+     },
+     {
+      "at": "किसकी?",
+      "what": "the yellow specks swirl together into a glowing knot in front of the regulator"
+     }
+    ],
+    "things": [
+     "red LPG cylinder",
+     "regulator and rubber pipe",
+     "pale gas wisp",
+     "yellow smell-specks",
+     "two-burner stove",
+     "granite counter"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "rush",
+     "at": "बदबू"
+    },
+    {
+     "kind": "pop",
+     "at": "किसकी?"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "clear",
+   "role": "promise",
+   "say": "गैस खुद बेरंग है, और इसकी अपनी गंध लगभग नहीं।",
+   "events": {
+    "गैस": {
+     "word": "गैस"
+    },
+    "बेरंग": {
+     "word": "बेरंग"
+    },
+    "गंध": {
+     "word": "गंध"
+    },
+    "नहीं।": {
+     "word": "नहीं।"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Clear",
+    "place": "the same kitchen, low beside the cylinder's regulator, in an x-ray view of the air",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "बेरंग",
+      "size": "medium"
+     },
+     {
+      "at": "गंध",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "गैस",
+      "what": "the yellow specks fade out of the leak and the gas leaving the regulator becomes almost invisible: only a faint shimmer"
+     },
+     {
+      "at": "बेरंग",
+      "what": "an x-ray tint washes over the room and the invisible gas shows as a pale blue stream pouring out of the regulator"
+     },
+     {
+      "at": "गंध",
+      "what": "smell-wave rings rise from the blue stream and fade to nothing before they get anywhere"
+     },
+     {
+      "at": "नहीं।",
+      "what": "the x-ray tint drops away and the kitchen looks empty and normal again while the gas keeps leaking"
+     }
+    ],
+    "things": [
+     "regulator",
+     "invisible gas stream",
+     "x-ray tint",
+     "fading smell rings",
+     "red cylinder"
+    ],
+    "shows": "gas pours out of the regulator unseen; in the x-ray tint it is a blue stream, and the smell rings rising off it die away at once",
+    "ref": "Numaligarh Refinery Ltd, LPG specifications (IS 4576): LPG is colourless with only a very faint smell; ethyl mercaptan is added as a stenching agent so it is detected at one-fifth of the lower limit of flammability; LPG vapour is heavier than air and settles at ground level; flammable from 1.8 to 9.5 percent in air"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "sink",
+   "role": "build",
+   "say": "ये हवा से भारी है, तो चुपचाप फ़र्श पर जमा होती है।",
+   "events": {
+    "भारी": {
+     "word": "भारी"
+    },
+    "चुपचाप": {
+     "word": "चुपचाप"
+    },
+    "फ़र्श": {
+     "word": "फ़र्श"
+    },
+    "जमा": {
+     "word": "जमा"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Sink",
+    "place": "the kitchen floor seen in the x-ray tint, from the cylinder to the doorway",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "फ़र्श",
+      "size": "wide"
+     },
+     {
+      "at": "जमा",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "भारी",
+      "what": "the blue gas stream bends downward off the regulator and slides down the cylinder's side like syrup"
+     },
+     {
+      "at": "चुपचाप",
+      "what": "it spills onto the floor tiles and flows out in a thin layer"
+     },
+     {
+      "at": "फ़र्श",
+      "what": "the camera pulls back: the blue layer spreads across the whole floor toward the doorway"
+     },
+     {
+      "at": "जमा",
+      "what": "the layer thickens and rises up the bottom of the cupboards, the air above stays clear"
+     }
+    ],
+    "things": [
+     "blue gas layer",
+     "floor tiles",
+     "cupboard bottoms",
+     "doorway",
+     "red cylinder"
+    ],
+    "shows": "the gas falls off the regulator, runs down the cylinder and pools on the floor, the pool spreading and rising while the air above stays clear",
+    "ref": "Numaligarh Refinery Ltd, LPG specifications (IS 4576): LPG is colourless with only a very faint smell; ethyl mercaptan is added as a stenching agent so it is detected at one-fifth of the lower limit of flammability; LPG vapour is heavier than air and settles at ground level; flammable from 1.8 to 9.5 percent in air"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "danger",
+   "role": "build",
+   "say": "हवा में {fact1} गैस होते ही, बस एक चिंगारी काफ़ी है।",
+   "events": {
+    "हवा": {
+     "word": "हवा"
+    },
+    "में": {
+     "word": "में"
+    },
+    "गैस": {
+     "word": "गैस"
+    },
+    "चिंगारी": {
+     "word": "चिंगारी"
+    },
+    "काफ़ी": {
+     "word": "काफ़ी"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Danger",
+    "place": "the kitchen wall by the floor: a gas meter painted on the wall beside a switchboard, the blue layer rising against it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "गैस",
+      "size": "close"
+     },
+     {
+      "at": "चिंगारी",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "हवा",
+      "what": "the gas meter on the wall lights; its scale's red danger band starts at the figure"
+     },
+     {
+      "at": "में",
+      "what": "the gauge's needle starts climbing up from the bottom of the scale"
+     },
+     {
+      "at": "गैस",
+      "what": "the blue layer rises up the wall and the meter's needle climbs into the red band"
+     },
+     {
+      "at": "चिंगारी",
+      "what": "the switchboard beside the meter flashes red with a warning ring around it"
+     },
+     {
+      "at": "काफ़ी",
+      "what": "the red band pulses and the whole room's x-ray tint turns red"
+     }
+    ],
+    "things": [
+     "gas meter on the wall",
+     "red danger band",
+     "needle",
+     "switchboard",
+     "rising blue gas layer"
+    ],
+    "fig": {
+     "low": "{fact1}"
+    },
+    "studied": "problem-highlighting-animation",
+    "ref": "Numaligarh Refinery Ltd, LPG specifications (IS 4576): LPG is colourless with only a very faint smell; ethyl mercaptan is added as a stenching agent so it is detected at one-fifth of the lower limit of flammability; LPG vapour is heavier than air and settles at ground level; flammable from 1.8 to 9.5 percent in air"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "night",
+   "role": "build",
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "say": "तो बिना रंग, बिना गंध की गैस का, पता कैसे चले?",
+   "events": {
+    "रंग": {
+     "word": "रंग"
+    },
+    "गंध": {
+     "word": "गंध"
+    },
+    "पता": {
+     "word": "पता"
+    },
+    "कैसे": {
+     "word": "कैसे"
+    }
+   },
+   "params": {
+    "component": "Night",
+    "place": "the kitchen at night with the light off, seen low from the doorway toward the cylinder",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "पता",
+      "size": "wide"
+     },
+     {
+      "at": "कैसे",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "रंग",
+      "what": "the red x-ray tint drains away and the blue layer on the floor vanishes from sight"
+     },
+     {
+      "at": "गंध",
+      "what": "the tube light clicks off and the kitchen goes dark blue with night"
+     },
+     {
+      "at": "पता",
+      "what": "the camera drops to the floor by the doorway: in a brief x-ray flicker the gas is seen spread across the floor from the cylinder to the threshold"
+     },
+     {
+      "at": "कैसे",
+      "what": "the flicker ends and the doorway looks empty again while the invisible gas keeps creeping"
+     }
+    ],
+    "things": [
+     "dark kitchen",
+     "tube light switching off",
+     "doorway threshold",
+     "invisible gas edge",
+     "x-ray flicker"
+    ]
+   }
+  },
+  {
+   "id": "refinery",
+   "role": "build",
+   "say": "इसके लिए रिफ़ाइनरी में ही, इसमें एक बदबूदार केमिकल मिलाया जाता है।",
+   "events": {
+    "रिफ़ाइनरी": {
+     "word": "रिफ़ाइनरी"
+    },
+    "बदबूदार": {
+     "word": "बदबूदार"
+    },
+    "केमिकल": {
+     "word": "केमिकल"
+    },
+    "मिलाया": {
+     "word": "मिलाया"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Refinery",
+    "place": "a refinery's LPG section at noon: silver storage spheres, pipe racks, a small dosing tank beside a main pipe",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "बदबूदार",
+      "size": "medium"
+     },
+     {
+      "at": "मिलाया",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "रिफ़ाइनरी",
+      "what": "the camera sweeps past the white storage spheres to the main LPG pipe"
+     },
+     {
+      "at": "बदबूदार",
+      "what": "the small yellow dosing tank beside the pipe lights and its pump starts ticking"
+     },
+     {
+      "at": "केमिकल",
+      "what": "the main pipe turns see-through: clear liquid gas flows inside it"
+     },
+     {
+      "at": "मिलाया",
+      "what": "yellow drops are pushed from the dosing line into the pipe and swirl into the clear liquid gas"
+     }
+    ],
+    "things": [
+     "storage spheres",
+     "pipe rack",
+     "main LPG pipe cut see-through",
+     "yellow dosing tank",
+     "dosing pump",
+     "yellow drops"
+    ],
+    "shows": "the dosing pump pushes yellow drops into the see-through main pipe, where they swirl into the flowing liquid gas",
+    "ref": "Numaligarh Refinery Ltd, LPG specifications (IS 4576): LPG is colourless with only a very faint smell; ethyl mercaptan is added as a stenching agent so it is detected at one-fifth of the lower limit of flammability; LPG vapour is heavier than air and settles at ground level; flammable from 1.8 to 9.5 percent in air"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "term",
+   "role": "build",
+   "say": "नाम है एथिल मरकैप्टन, और ये गैस के साथ सिलेंडर में भरता है।",
+   "events": {
+    "नाम": {
+     "word": "नाम"
+    },
+    "एथिल": {
+     "word": "एथिल"
+    },
+    "गैस": {
+     "word": "गैस"
+    },
+    "सिलेंडर": {
+     "word": "सिलेंडर"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Term",
+    "place": "the refinery's cylinder filling line: red cylinders on a turning carousel, one cut open",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "एथिल",
+      "size": "close"
+     },
+     {
+      "at": "सिलेंडर",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "नाम",
+      "what": "a yellow drop lifts out of the flow and a green check pin pops onto it"
+     },
+     {
+      "at": "एथिल",
+      "what": "the term label writes on beside the drop: Ethyl Mercaptan"
+     },
+     {
+      "at": "गैस",
+      "what": "the carousel turns and the filling head clamps onto a red cylinder"
+     },
+     {
+      "at": "सिलेंडर",
+      "what": "the cylinder turns see-through: liquid gas rises in it, yellow specks spread through the liquid and the vapour above"
+     }
+    ],
+    "things": [
+     "filling carousel",
+     "red cylinders",
+     "filling head",
+     "cut-open cylinder",
+     "liquid gas below and vapour above",
+     "yellow specks",
+     "term pin"
+    ],
+    "shows": "the filling head clamps on, liquid gas rises in the see-through cylinder and the yellow specks spread through the liquid and the vapour above it",
+    "studied": "technical-term-pin",
+    "term": "Ethyl Mercaptan",
+    "ref": "Numaligarh Refinery Ltd, LPG specifications (IS 4576): LPG is colourless with only a very faint smell; ethyl mercaptan is added as a stenching agent so it is detected at one-fifth of the lower limit of flammability; LPG vapour is heavier than air and settles at ground level; flammable from 1.8 to 9.5 percent in air"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "early",
+   "role": "turn",
+   "say": "मात्रा इतनी, कि खतरे की हद के पाँचवें हिस्से पर ही नाक पकड़ ले।",
+   "events": {
+    "मात्रा": {
+     "word": "मात्रा"
+    },
+    "खतरे": {
+     "word": "खतरे"
+    },
+    "पाँचवें": {
+     "word": "पाँचवें"
+    },
+    "नाक": {
+     "word": "नाक"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Early",
+    "place": "back in the evening kitchen by the wall gas meter, the leak just starting",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "खतरे",
+      "size": "close"
+     },
+     {
+      "at": "नाक",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "मात्रा",
+      "what": "a thin blue layer with yellow specks starts to pool at the floor beside the meter"
+     },
+     {
+      "at": "खतरे",
+      "what": "the meter's red danger band lights high up the scale"
+     },
+     {
+      "at": "पाँचवें",
+      "what": "a green smell mark lights far below it, at one-fifth of the way to the red band; the needle reaches it"
+     },
+     {
+      "at": "नाक",
+      "what": "the yellow specks rise off the thin layer in a streak up toward the room while the needle is still far below the red"
+     }
+    ],
+    "things": [
+     "gas meter",
+     "red danger band",
+     "green smell mark",
+     "needle",
+     "thin gas layer",
+     "yellow specks rising"
+    ],
+    "fig": {
+     "low": "{fact1}"
+    },
+    "shows": "the needle reaches the green smell mark low on the scale and the yellow specks already rise into the room, far below the red danger band",
+    "ref": "Numaligarh Refinery Ltd, LPG specifications (IS 4576): LPG is colourless with only a very faint smell; ethyl mercaptan is added as a stenching agent so it is detected at one-fifth of the lower limit of flammability; LPG vapour is heavier than air and settles at ground level; flammable from 1.8 to 9.5 percent in air"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "यानी ये बदबू गैस की नहीं, आपकी हिफ़ाज़त की है।",
+   "events": {
+    "यानी": {
+     "word": "यानी"
+    },
+    "बदबू": {
+     "word": "बदबू"
+    },
+    "हिफ़ाज़त": {
+     "word": "हिफ़ाज़त"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Payoff",
+    "place": "the evening kitchen from the first view: the stove, the counter and the red cylinder",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "बदबू",
+      "size": "medium"
+     },
+     {
+      "at": "हिफ़ाज़त",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "यानी",
+      "what": "the yellow specks gather into a glowing ring around the regulator"
+     },
+     {
+      "at": "बदबू",
+      "what": "the ring spreads into a shield shape around the cylinder"
+     },
+     {
+      "at": "हिफ़ाज़त",
+      "what": "the camera rises back up past the stove to the first view, the pale wisp curling from the regulator again"
+     }
+    ],
+    "things": [
+     "red cylinder",
+     "regulator",
+     "yellow ring",
+     "shield of specks",
+     "stove"
+    ],
+    "ref": "Numaligarh Refinery Ltd, LPG specifications (IS 4576): LPG is colourless with only a very faint smell; ethyl mercaptan is added as a stenching agent so it is detected at one-fifth of the lower limit of flammability; LPG vapour is heavier than air and settles at ground level; flammable from 1.8 to 9.5 percent in air"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ],
+ "narrator": "parler:Rohit"
+}
