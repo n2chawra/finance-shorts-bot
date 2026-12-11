@@ -773,106 +773,112 @@
       "why_now": "Traction: 'The Real Reason Starship Has 33 Engines' is at 2.09M in 32 days (66K a day) and 'How Starlink Actually Works' 4.6M; rockets are a core machine family in our profile, and the owner asked for topics gaining traction (note 2026-11-19).",
       "outline": [
         "hook (show first: the whole rocket on the pad -> tilt under the booster to the ring of 33 engines): 33 engines light under one booster; why not one big one?",
-        "route map: tanks -> pumps -> chamber -> nozzle -> the ring of 33",
-        "ch1 the booster on the pad: 71 m tall, 9 m wide, 3,650 t of propellant",
-        "ch2 the two tanks: 2,860 t of liquid oxygen, 790 t of methane (3.6 to 1 by mass)",
+        "route map: tanks -> pumps -> chamber -> nozzle -> the ring of 33 -> home",
+        "ch1 the booster on the pad: 72 m tall, 3,650 t of propellant",
+        "ch2 the two tanks: liquid oxygen below, methane above, a pipe through the oxygen",
         "ch3 inside one Raptor: both propellants partly burned to drive the pumps (full-flow staged combustion)",
-        "ch4 the chamber and nozzle: 230 tf from one Raptor 2",
+        "ch4 the chamber and nozzle: the push",
         "recap and tease: one engine is strong; why 33?",
-        "ch5 the rings: 13 in the middle steer, the outer 20 shut down early in the burn",
-        "ch6 adding it up: 33 times one engine vs the booster's 73.5 MN (computed)",
-        "ch7 coming home: the catch in 2024, 18 months after the first flight in 2023",
+        "ch5 the rings: 3, 10, 20; the inner engines tilt to steer; 8,240 tf together",
+        "ch6 why not one giant: instability, engine out, throttle",
+        "ch7 coming home: 13 engines, then 3, the catch in 2024",
         "climb back out: liftoff again; loop"
       ],
-      "maths": "33 engines times one engine's thrust (tf to kN) against the booster total; oxygen-to-methane ratio from the two tank masses",
+      "maths": "13 and 3 of 33 engines as shares (rate)",
       "verify": [
-        "33 Raptor engines, 13 inner steering engines",
-        "booster total 73.5 MN (Block 1) and 80.8 MN expected (Block 3)",
-        "tank masses 2,860 t LOX and 790 t methane",
-        "Raptor 2 230 tf sea level",
-        "first flight 20 Apr 2023; B12 catch 13 Oct 2024"
+        "33 Raptors, 3,650 t propellant, 8,240 tf thrust, 72 m on SpaceX's Starship page (JS page: confirm by search for SpaceX's own figures; Engadget gives 18.1 Mlbf)",
+        "Flight 5, 13 Oct 2024: 13 engines for the landing burn, then 3 for the final approach (The Register; Aviation Week/Space.com agree)",
+        "full-flow staged combustion: an oxygen-rich and a fuel-rich preburner each drive their own turbopump",
+        "Saturn V's first stage: five F-1 engines (Smithsonian NASM)"
       ],
       "facts": [
         {
           "label": "Raptor engines under one Super Heavy booster",
           "value": 33,
           "unit": "count",
-          "as_of": "2026-11-19",
-          "source": "Wikipedia (SpaceX Super Heavy)",
-          "url": "https://en.wikipedia.org/wiki/SpaceX_Super_Heavy",
+          "as_of": "2026-12-11",
+          "source": "SpaceX (Starship)",
+          "url": "https://www.spacex.com/vehicles/starship/",
           "fixed": true
         },
         {
-          "label": "Engines in the middle and centre rings that steer (electric actuators)",
+          "label": "Super Heavy's propellant capacity, in tonnes",
+          "value": 3650,
+          "unit": "count",
+          "as_of": "2026-12-11",
+          "source": "SpaceX (Starship)",
+          "url": "https://www.spacex.com/vehicles/starship/",
+          "fixed": true
+        },
+        {
+          "label": "Super Heavy's thrust, in tonnes-force",
+          "value": 8240,
+          "unit": "count",
+          "as_of": "2026-12-11",
+          "source": "SpaceX (Starship)",
+          "url": "https://www.spacex.com/vehicles/starship/",
+          "fixed": true
+        },
+        {
+          "label": "Super Heavy's height, in metres",
+          "value": 72,
+          "unit": "count",
+          "as_of": "2026-12-11",
+          "source": "SpaceX (Starship)",
+          "url": "https://www.spacex.com/vehicles/starship/",
+          "fixed": true
+        },
+        {
+          "label": "Engines lit to slow the booster for its first catch",
           "value": 13,
           "unit": "count",
-          "as_of": "2026-11-19",
-          "source": "Wikipedia (SpaceX Super Heavy)",
-          "url": "https://en.wikipedia.org/wiki/SpaceX_Super_Heavy",
+          "as_of": "2024-10-13",
+          "source": "The Register",
+          "url": "https://www.theregister.com/2024/10/13/first_time_success_spacexs_mechazilla/",
           "fixed": true
         },
         {
-          "label": "Booster's total thrust with Raptor 2 (Block 1), in meganewtons",
-          "value": 73.5,
+          "label": "Engines left burning for the final approach to the tower",
+          "value": 3,
           "unit": "count",
-          "as_of": "2026-11-19",
-          "source": "Wikipedia (SpaceX Super Heavy)",
-          "url": "https://en.wikipedia.org/wiki/SpaceX_Super_Heavy",
+          "as_of": "2024-10-13",
+          "source": "The Register",
+          "url": "https://www.theregister.com/2024/10/13/first_time_success_spacexs_mechazilla/",
           "fixed": true
         },
         {
-          "label": "Liquid oxygen in the booster's tanks, in tonnes",
-          "value": 2860,
-          "unit": "count",
-          "as_of": "2026-11-19",
-          "source": "Wikipedia (SpaceX Super Heavy)",
-          "url": "https://en.wikipedia.org/wiki/SpaceX_Super_Heavy",
-          "fixed": true
-        },
-        {
-          "label": "Liquid methane in the booster's tanks, in tonnes",
-          "value": 790,
-          "unit": "count",
-          "as_of": "2026-11-19",
-          "source": "Wikipedia (SpaceX Super Heavy)",
-          "url": "https://en.wikipedia.org/wiki/SpaceX_Super_Heavy",
-          "fixed": true
-        },
-        {
-          "label": "Raptor 2 sea-level thrust, in tonnes-force",
-          "value": 230,
-          "unit": "count",
-          "as_of": "2026-11-19",
-          "source": "Wikipedia (SpaceX Raptor)",
-          "url": "https://en.wikipedia.org/wiki/SpaceX_Raptor",
-          "fixed": true
-        },
-        {
-          "label": "Year of Super Heavy's first flight",
-          "value": 2023,
-          "unit": "year",
-          "as_of": "2023-04-20",
-          "source": "Wikipedia (SpaceX Super Heavy)",
-          "url": "https://en.wikipedia.org/wiki/SpaceX_Super_Heavy"
-        },
-        {
-          "label": "Year a booster (B12) was first caught at the launch site",
+          "label": "Year a Super Heavy booster was first caught by its launch tower",
           "value": 2024,
           "unit": "year",
           "as_of": "2024-10-13",
-          "source": "Wikipedia (SpaceX Super Heavy)",
-          "url": "https://en.wikipedia.org/wiki/SpaceX_Super_Heavy"
+          "source": "The Register",
+          "url": "https://www.theregister.com/2024/10/13/first_time_success_spacexs_mechazilla/"
+        },
+        {
+          "label": "F-1 engines on the Saturn V's first stage",
+          "value": 5,
+          "unit": "count",
+          "as_of": "2026-12-11",
+          "source": "Smithsonian (National Air and Space Museum)",
+          "url": "https://airandspace.si.edu/collection-objects/rocket-engine-liquid-fuel-f-1/nasm_A19760765000",
+          "fixed": true
         }
       ],
       "sources": [
-        "https://en.wikipedia.org/wiki/SpaceX_Super_Heavy",
-        "https://en.wikipedia.org/wiki/SpaceX_Raptor"
+        "https://www.spacex.com/vehicles/starship/",
+        "https://www.theregister.com/2024/10/13/first_time_success_spacexs_mechazilla/",
+        "https://airandspace.si.edu/collection-objects/rocket-engine-liquid-fuel-f-1/nasm_A19760765000"
       ],
       "found": "2026-11-19",
       "expires": "2027-11-19",
       "status": "new",
       "pin": 2,
-      "demand_check": "YouTube search 2026-11-23: The Space Race 2.1M (1mo), 375K (2mo), Curious Droid 1.3M (2y)"
+      "demand_check": "YouTube search 2026-11-23: The Space Race 2.1M (1mo), 375K (2mo), Curious Droid 1.3M (2y)",
+      "resourced": {
+        "by": "studio",
+        "on": "2026-12-11",
+        "why": "check-plan refuses Wikipedia facts on this channel (generator/topics.py wikipedia_problems, 2026-12-11); the Wikipedia figures were replaced with SpaceX's own page and The Register's flight-5 report; the oxygen/methane split and Raptor 2's 230 tf were dropped (SpaceX doesn't publish them)"
+      }
     },
     {
       "id": "2026-11-19-inside-nvidia-ai-chip",
