@@ -206,9 +206,11 @@ Rendering the video is the slow part, so QA looks at the stills **before** it is
    fix the script and go back to section 3. **`NOTE:` lines (from any check) are advice** (owner
    review, 2026-11-11): act on one only when the fix is a line or two, never rewrite or re-render
    for a note alone, and carry on. A video should be done in about ten steps.
-2. **QA review** (section 6) on those stills. Fix what it names and run the stills again; the
+2. **Animator** (section 5b, Shorts): a fresh subagent reworks the weakest beats' animation, then render the
+   stills again if it changed anything.
+3. **QA review** (section 6) on those stills. Fix what it names and run the stills again; the
    voice is cached, so this is quick.
-3. **The video**, once QA has passed:
+4. **The video**, once QA has passed:
    ```
    nohup python -m generator.run render <id> --channel <channel> > /tmp/render-<id>.log 2>&1 &
    ```
@@ -218,6 +220,18 @@ Rendering the video is the slow part, so QA looks at the stills **before** it is
 
    **The full render refuses to start until QA has passed the stills of exactly this script and beat code** (owner, 2026-11-25; `generator/run.py` `full_render_problems`). After any fix, whether from QA, the fact reviewer or a `FAIL:` line, render the stills again and have QA pass them before the full render. The one exception is a fix to the beat code alone after a full render failed only on the motion gate (`liveliness:` lines): render again straight away. `ship` refuses a video whose script or plan changed after QA passed. A re-render that only changed the sound reuses the picture already drawn, and the
    Remotion bundle is built once per run.
+
+## 5b. Animator (a subagent with fresh context; every Short, owner 2026-12-11)
+
+The director decides what each beat shows; the animator makes it move as well as it can ("we don't compromise on
+animation"). Once the first stills print `ok`, spawn one subagent. Give it only the video id, the channel and the
+instruction to read `generator/prompts/animator.md` and follow it exactly, opening the strip PNGs so it sees them.
+It scores every beat, reworks the weakest (at most 4 a round, 2 rounds), writes `animation.json` and records
+`animator`. QA can't pass a Short without it (`generator/run.py`). Then render the stills again (only if it changed
+code) and go to QA. A fresh animator per video; never skip it to save time. Animation alone never fails a video.
+On a 3D channel the strips are slower: it renders them at 2 frames a second and re-renders only the beats it changed.
+If a QA `[script]` or `[scene]` fix later rewrites a beat's code, the fix keeps the animator's motion (its easing,
+`hit`/`out` and camera landing) and only changes what QA named.
 
 ## 6. QA review (a subagent with fresh context)
 

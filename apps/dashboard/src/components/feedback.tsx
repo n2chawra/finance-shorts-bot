@@ -14,6 +14,7 @@ import { FeedbackThread } from "@/components/feedback-thread";
 import { useToast } from "@/components/toast";
 import { fmtRelative, titleCase } from "@/lib/format";
 import { useAddFeedback, useFeedback, usePatchFeedback } from "@/lib/queries";
+import { animTone, fmtAnim } from "@/lib/animation";
 import { isTaste } from "@/lib/recent";
 import { FEEDBACK_AREAS, type Feedback, type Video } from "@/lib/schemas";
 
@@ -24,6 +25,17 @@ export function EditorBadge({ v }: { v: Pick<Video, "editorRank" | "editorScore"
   const badge = <Badge tone={v.editorRank === 1 ? "brand" : "neutral"} icon={v.editorRank === 1 ? Sparkles : undefined}>
     {v.editorRank === 1 ? "Editor's pick" : `Editor #${v.editorRank}`}{v.editorScore !== null ? ` · ${v.editorScore.toFixed(1)}` : ""}</Badge>;
   return v.editorNote?.why ? <Tip label={v.editorNote.why}>{badge}</Tip> : badge;
+}
+
+/** The animator's mean beat score ("Anim 7.4"), red under 6, green from 8; the lowest beat and reworks on hover. */
+export function AnimBadge({ v }: { v: Pick<Video, "style"> }) {
+  const a = v.style.animation;
+  if (!a) return null;
+  return (
+    <Tip label={`Animation: mean ${fmtAnim(a.score)} over ${a.beats} beats, lowest beat ${a.min}, ${a.reworked} reworked by the animator`}>
+      <span className="inline-flex"><Badge tone={animTone(a.score)}>Anim {fmtAnim(a.score)}</Badge></span>
+    </Tip>
+  );
 }
 
 /** The editor's full note: why, strengths, risks. */

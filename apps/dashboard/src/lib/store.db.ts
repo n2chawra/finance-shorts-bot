@@ -12,7 +12,7 @@ import { currentChannel } from "./channel-scope";
 import { CHANNEL_KEYS } from "./channels";
 import { dispatchPublish } from "./dispatch";
 import { NO_PICK, canMarkStale, skipToEnd, uploadNow } from "./queue-actions";
-import { EditorNoteSchema, SettingsSchema, mostLoved } from "./schemas";
+import { AnimationSchema, EditorNoteSchema, SettingsSchema, mostLoved } from "./schemas";
 import { picksToClear } from "./queue-order";
 import { runEndMs } from "./run-span";
 import { feedIndex, originOf, snapshotOf } from "./origin";
@@ -57,7 +57,7 @@ function toVideo(v: VideoRow, feeds?: Map<string, Record<string, unknown>>): Vid
     id: v.id, templateId: v.templateId, topic: { title: v.topic.title, category: v.topic.category }, status: v.status,
     format: v.format === "long" ? "long" : "short",
     failReason: v.failReason, title: v.title, description: v.description, tags: v.tags, durationSec: v.durationSec,
-    style: { palette: style.palette ?? "—", genre: style.genre ?? "—", key: style.key ?? "—", bpm: style.bpm ?? 0, voice: style.voice ?? null, source: style.source ?? null, thumbs: style.thumbs ?? null, thumbTest: style.thumbTest ?? null, thumbPick: style.thumbPick ?? null },
+    style: { palette: style.palette ?? "—", genre: style.genre ?? "—", key: style.key ?? "—", bpm: style.bpm ?? 0, voice: style.voice ?? null, source: style.source ?? null, thumbs: style.thumbs ?? null, thumbTest: style.thumbTest ?? null, thumbPick: style.thumbPick ?? null, animation: AnimationSchema.safeParse(style.animation).data ?? null },
     thumbnailUrl: `/api/media/${v.id}/thumbnail`, previewUrl: `/api/media/${v.id}/preview`, fileUrl: `/api/media/${v.id}/video`,
     createdAt: v.createdAt.toISOString(), queuePosition: v.queuePosition,
     editorRank: v.editorRank, editorScore: v.editorScore,
@@ -411,7 +411,8 @@ export async function getOverview(): Promise<Overview> {
   const today = istDay(new Date());
   const sinceDay = windowStart(today, 7); // 7 days, today included
   const since = new Date(`${sinceDay}T00:00:00Z`);
-  const [groups, next, failures, recent, stats, uploads7, templates, templateRunsToday, lastRun] = await Promise.all([
+  const channelId = await currentChannel();
+  const [groups, next, failures, recent, stats, uploads7, templates, templateRunsToday, lastRun, anim] = await Promise.all([
     prisma.video.groupBy({ by: ["status"], where: live, _count: true }),
     prisma.video.findFirst({ where: { ...live, status: "scheduled", upload: { isNot: null } }, include: withRelations, orderBy: { upload: { publishAt: "asc" } } }),
     prisma.video.findMany({ where: { ...live, status: "failed" }, orderBy: { createdAt: "desc" }, take: 5 }),
@@ -421,6 +422,12 @@ export async function getOverview(): Promise<Overview> {
     prisma.template.count(),
     prisma.agentRun.count({ where: { agent: "template_builder", startedAt: { gte: new Date(`${today}T00:00:00${IST_OFFSET}`) } } }),
     prisma.agentRun.findFirst({ orderBy: { startedAt: "desc" }, select: { startedAt: true } }),
+    // the animator's mean score over the channel's last 14 graded Shorts: only that one number crosses the wire, not the style column
+    prisma.$queryRaw<{ score: number | null; n: bigint }[]>`
+      SELECT AVG(score)::float AS score, COUNT(*) AS n FROM (
+        SELECT (style->'animation'->>'score')::float AS score FROM "Video"
+        WHERE "channelId" = ${channelId} AND "deletedAt" IS NULL AND format = 'short' AND status <> 'failed' AND style ? 'animation'
+        ORDER BY "createdAt" DESC LIMIT 14) t`.catch(() => []),
   ]);
   const settings = await settingsP;
   const counts = Object.fromEntries(groups.map((g) => [g.status, g._count]));
@@ -454,6 +461,7 @@ export async function getOverview(): Promise<Overview> {
       liveAt: liveAts.at(-1) ?? null,
     },
     recent: recent.slice(0, 4).map((v) => toVideo(v)),
+    animation: anim[0]?.score != null && Number(anim[0].n) > 0 ? { score: Math.round(anim[0].score * 10) / 10, count: Number(anim[0].n) } : null,
   };
 }
 

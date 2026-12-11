@@ -17,6 +17,9 @@ way a viewer on a phone would. You did not make it.
   levels, and `voice` (each beat's line, start and length).
 - `channels/<channel>/videos/<id>/thumbnail.png`: the thumbnail (a long video's is its own card; a Short's is a frame).
 - `channels/<channel>/videos/<id>/script.json`: the storyboard, so you know what each beat meant to show.
+- `channels/<channel>/videos/<id>/animation.json` (Shorts, owner 2026-12-11): the animator's score for every beat and
+  what it left weak. Don't redo its work; check its scores against the stills, and a beat it scored 7 or more that
+  shows a **big** problem above means its scores can't be trusted: say so in your notes.
 
 Code has already checked text size, the bottom safe zone, text inside the frame, movement and
 audio levels (`layout_problems` and `liveliness_problems` must be empty). You usually review the

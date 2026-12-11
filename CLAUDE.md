@@ -163,7 +163,7 @@ next run. Two earlier channels were removed this way on 2026-11-23.
 ```
 Claude Code routines (cloud, per channel: a video run makes the day's Shorts in one session;
                       a spare run makes up any shortfall; Scout + Studio make long videos)
-  └─ planner → writer → number check → fact review → director → render → QA review
+  └─ planner → writer → number check → fact review → director → stills → animator → QA review → render
   └─ commits channels/<slug>/videos/<id>/manifest.json + thumbnail.png
   └─ uploads video.mp4 as a GitHub Release asset (tag: video-<id>)
         │
@@ -321,6 +321,12 @@ Any step can go to `failed` (with reason). `failed` videos are never uploaded.
 5b. **Director (agent)**: every beat becomes a directed shot on the channel's kit, then `lint`.
 6. **Stills (code)**: `python -m generator.run render <id> --preview` → voice + timeline, contact sheet,
    thumbnail, layout and length gates.
+6b. **Animator (separate agent, every Short; owner, 2026-12-11)**: `generator/prompts/animator.md`. Watches every
+   beat as a dense strip (`python -m generator.run strips <id>`: ~4 fps per beat plus code motion flags for camera
+   jumps, zoom count, frozen stretches, crowding and things that pop in and never move), scores each beat 1–10
+   against the owner's animation notes, reworks the weakest (4 a round, 2 rounds; kit pieces too), writes
+   `animation.json` and records `animator`. QA can't pass a Short without it; the score goes in the manifest and
+   on the dashboard. Animation alone never fails a video.
 7. **QA review (separate agent)** on the stills: contact sheet + audio levels + lessons. Rejects overlaps, cut-off or
    tiny text, empty scenes, unreadable contrast, a repeated lesson, length outside the settings. Every fix goes
    back to step 6. **Then the full render** (`render <id>`, mp4 + motion gate): it refuses until QA has passed the

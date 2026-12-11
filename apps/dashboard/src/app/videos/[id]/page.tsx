@@ -8,9 +8,10 @@ import { Tabs } from "radix-ui";
 import { useState } from "react";
 
 import { DataTable, LineChart } from "@/components/charts";
-import { ActionMenu, Card, ConfirmButton, buttonClass, Empty, ErrorNote, Loading, type MenuItem, Num, ResultBadge, Stagger, Stat, StatusBadge, tabClass, tabListClass } from "@/components/ui";
+import { ActionMenu, Badge, Card, ConfirmButton, buttonClass, Empty, ErrorNote, Loading, type MenuItem, Num, ResultBadge, Stagger, Stat, StatusBadge, tabClass, tabListClass } from "@/components/ui";
 import { useToast } from "@/components/toast";
 import { fmtCompact, fmtDateTime, fmtDayKey, fmtDuration, fmtNum, fmtRelative, titleCase, fileSlug } from "@/lib/format";
+import { animTone, fmtAnim } from "@/lib/animation";
 import { postingPlan } from "@/lib/posting-plan";
 import { queueNumber } from "@/lib/queue-order";
 import { useQueue, useSettings, useThumbWinner, useVideo, useVideoAction, useVideos } from "@/lib/queries";
@@ -194,6 +195,14 @@ export default function VideoPage() {
               <Row k="Upload">{v.upload ? `${titleCase(v.upload.state)} · ${v.upload.attempts} attempt${v.upload.attempts === 1 ? "" : "s"}` : "—"}</Row>
               <Row k="YouTube">{v.upload?.youtubeId ? <a className="font-medium text-brand-text hover:underline" href={long ? `https://youtube.com/watch?v=${v.upload.youtubeId}` : `https://youtube.com/shorts/${v.upload.youtubeId}`} target="_blank" rel="noreferrer">Open ↗</a> : <span className="text-muted">No link yet</span>}</Row>
               <Row k="Style">{titleCase(v.style.palette)} · {titleCase(v.style.genre)}, {v.style.key}, {v.style.bpm} BPM</Row>
+              {v.style.animation && (
+                <Row k="Animation">
+                  <span className="block text-right leading-tight">
+                    <span className="inline-flex items-center gap-1.5"><Badge tone={animTone(v.style.animation.score)}>{fmtAnim(v.style.animation.score)} / 10</Badge></span>
+                    <span className="mt-0.5 block text-[11px] font-normal text-muted">Lowest beat {v.style.animation.min} · {v.style.animation.reworked} of {v.style.animation.beats} beats reworked</span>
+                  </span>
+                </Row>
+              )}
               <Row k="Format">{v.format === "long" ? `Long video · ${Math.round(v.durationSec / 60)} min, landscape` : "Short · vertical"}</Row>
               <Row k="Voiceover">{v.style.voice ? `On · ${voiceLabel(v.style.voice)}` : "None"}</Row>
             </dl>

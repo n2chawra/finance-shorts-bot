@@ -419,4 +419,8 @@ export default Vault;
    must show a place, someone doing something, and the figure on a thing. A frame that is mostly text, a
    floating icon, an empty wall or a cut-off figure goes back to Step 2 before QA.
 
+After you, a fresh **animator** (`generator/prompts/animator.md`) watches every beat as a strip, scores it and
+reworks the weakest. Give it something good to start from: get the place, the action and the words right, and keep
+each beat's code readable (one component per beat, named moments).
+
 Reply with each beat's place, its moments and its component.

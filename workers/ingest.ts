@@ -133,7 +133,7 @@ async function ingestOne(prisma: PrismaClient, file: string, repo: string | null
       await tx.agentRun.deleteMany({ where: { videoId: m.id } });
     }
     const data = {
-        id: m.id, channelId, templateId: m.template, topicId: topic.id, status: "queued", format: m.format, script, style: { ...m.style, experiments: m.experiments ?? {}, source: sourceWithTopic(m, feeds) as unknown as Prisma.InputJsonObject, ...(m.thumbnails ? { thumbs: m.thumbnails } : {}), ...(m.promoOf ? { promoOf: m.promoOf } : {}) }, fileUrl,
+        id: m.id, channelId, templateId: m.template, topicId: topic.id, status: "queued", format: m.format, script, style: { ...m.style, experiments: m.experiments ?? {}, source: sourceWithTopic(m, feeds) as unknown as Prisma.InputJsonObject, ...(m.thumbnails ? { thumbs: m.thumbnails } : {}), ...(m.promoOf ? { promoOf: m.promoOf } : {}), ...(m.animation ? { animation: m.animation } : {}) }, fileUrl,
         thumbnailUrl: `${path.relative(ROOT, dir).replace(/\\/g, "/")}/thumbnail.png`, durationSec: m.durationSec, title: m.title, description: m.description,
         tags: m.hashtags.map((h) => h.replace(/^#/, "")), hookStyle: m.hookStyle, cta: m.cta,
         queuePosition, createdAt,
@@ -169,7 +169,8 @@ function manifestFile(id: string): string | null {
 }
 
 /** Videos waiting to be posted that were ingested before their source was recorded get it from
- * their manifest, so the posting plan can say where every one came from; and their thumbnails follow the manifest. */
+ * their manifest, so the posting plan can say where every one came from; and their thumbnails follow the manifest,
+ * and the animator's grades reach a row that lacks them. */
 async function backfillSources(prisma: PrismaClient, feeds: Map<string, FeedTopic>): Promise<void> {
   for (const v of await prisma.video.findMany({ where: { status: { in: ["queued", "scheduled", "published"] }, deletedAt: null }, select: { id: true, style: true, status: true, title: true, description: true } })) {
     const style = (v.style ?? {}) as Record<string, unknown>;
@@ -187,8 +188,10 @@ async function backfillSources(prisma: PrismaClient, feeds: Map<string, FeedTopi
     const withThumbs = v.status === "published" ? style : syncThumbs(style, m.data.thumbnails) ?? style;
     const src = style.source as { feedId?: string | null; topic?: unknown } | undefined;
     const snap = src?.feedId && !src.topic ? sourceWithTopic(m.data, feeds).topic ?? null : null;   // backfill the feed topic while it is still in the feed
-    if (style.source && withThumbs === style && !snap) continue;
-    await prisma.video.update({ where: { id: v.id }, data: { style: { ...withThumbs, source: style.source ? { ...(style.source as object), ...(snap ? { topic: snap } : {}) } : sourceWithTopic(m.data, feeds) } as Prisma.InputJsonValue }, select: { id: true } });
+    // the animator's grades reach a row ingested before ingest kept them (2026-12-11); written once, never cleared
+    const anim = !style.animation && m.data.animation ? { animation: m.data.animation } : {};
+    if (style.source && withThumbs === style && !snap && !anim.animation) continue;
+    await prisma.video.update({ where: { id: v.id }, data: { style: { ...withThumbs, ...anim, source: style.source ? { ...(style.source as object), ...(snap ? { topic: snap } : {}) } : sourceWithTopic(m.data, feeds) } as Prisma.InputJsonValue }, select: { id: true } });
   }
 }
 

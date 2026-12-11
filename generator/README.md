@@ -9,6 +9,7 @@ What a routine run does, split between code and Claude:
 | Write | Claude | `prompts/writer.md`, then `number-check <id>` |
 | Fact review | a fresh subagent | `prompts/fact_reviewer.md`, then `record <id> fact_review …` |
 | Render | code | `render <id>` |
+| Animator (Shorts) | a fresh subagent | `prompts/animator.md`: `strips <id>`, rework, `animation.json`, then `record <id> animator …` |
 | QA review | a fresh subagent | `prompts/qa_reviewer.md`, then `record <id> qa_review …` |
 | Ship | code | `ship <id> --commit --push --media-branch` |
 | Template work | Claude | `prompts/template_builder.md`, then `template-work …` |

@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { CopyButton, MarkUploaded, uploadText } from "@/app/videos/[id]/publish-tools";
-import { EditorBadge, ReasonDialog } from "@/components/feedback";
+import { AnimBadge, EditorBadge, ReasonDialog } from "@/components/feedback";
 import { HandUploads } from "@/components/hand-uploads";
 import { ActionMenu, Badge, Button, Card, ConfirmButton, Empty, ErrorNote, IconTile, Loading, PageHeader, Stagger, Thumb, Toggle, VideoLink, buttonClass } from "@/components/ui";
 import { useToast } from "@/components/toast";
@@ -157,7 +157,7 @@ function Section({ format, items, plan, settings, paused, busy, live = true, sin
                       <div className="min-w-0">
                         <VideoLink id={v.id} className="block truncate text-[13.5px] font-medium">{v.title}</VideoLink>
                         <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-muted">
-                          <EditorBadge v={v} /><Origin v={v} /><span>{titleCase(v.topic.category)}</span>
+                          <EditorBadge v={v} /><AnimBadge v={v} /><Origin v={v} /><span>{titleCase(v.topic.category)}</span>
                         </div>
                         {(v.pickReason || v.editorNote?.why) && <p className="mt-1.5 line-clamp-2 text-[12.5px] text-ink2">{v.pickedAt ? `Your reason: ${v.pickReason ?? "—"}` : v.editorNote?.why}</p>}
                         {slot?.stale && (

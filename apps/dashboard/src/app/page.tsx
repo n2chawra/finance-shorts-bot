@@ -12,6 +12,7 @@ import { ScorecardStrip } from "@/components/scorecard";
 import { Celebrate, useWinBadges, WinBadge } from "@/components/celebrate";
 import { LiveViews } from "@/components/live-views";
 import { useToast } from "@/components/toast";
+import { animTone, fmtAnim } from "@/lib/animation";
 import { fmtCompact, fmtDateTime, fmtDayKey, fmtNum, fmtRelative, istDay } from "@/lib/format";
 import { useAgents, useAnalytics, useGrowth, useNotifications, useOverview, usePatchSettings, useRuns, useScorecard, useSettings } from "@/lib/queries";
 import { KIND_LABEL, KIND_METRIC, shownConfidence } from "@/lib/growth";
@@ -269,7 +270,8 @@ export default function OverviewPage() {
 
       <div className="mt-5 grid gap-5 lg:grid-cols-12">
         <Card title="Daily output" description={`Shorts shipped per day, last 14 days · target ${DAILY_TARGET}`} className="lg:col-span-8"
-          action={<span className="text-right"><span data-testid="output-total" className="block text-[15px] font-semibold tabular-nums">{shipped14} Shorts</span><span className="text-xs text-muted">target met {metDays}/14 days</span></span>}>
+          action={<span className="text-right"><span data-testid="output-total" className="block text-[15px] font-semibold tabular-nums">{shipped14} Shorts</span><span className="text-xs text-muted">target met {metDays}/14 days</span>
+            {data.animation && <span className="mt-1 block" title={`The animator's mean beat score over the last ${data.animation.count} graded Shorts`}><Badge tone={animTone(data.animation.score)}>Anim {fmtAnim(data.animation.score)} avg</Badge></span>}</span>}>
           {runs.isLoading ? <div className="skeleton h-10" /> : (
             <Tracker height={40} items={days.map((d) => ({
               key: d.day, tone: d.tone,

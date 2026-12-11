@@ -8,6 +8,7 @@ records every step in videos/<id>/run.json.
     python -m generator.run figures <id>                  every computed figure and on-screen line (for reviewers)
     python -m generator.run record <id> <agent> --passed|--failed --note "..."
     python -m generator.run render <id> [--preview]       video.mp4, thumbnail.png, preview.png, render.json
+    python -m generator.run strips <id> [--beats b1,b4] [--fps 4]   each beat's frame strip + motion measures (the animator)
     python -m generator.run ship <id> [--commit] [--push] [--media-branch | --release]
     python -m generator.run media <id>                    push the mp4 as branch media/<id> (retry)
     python -m generator.run release <id> [--commit] [--push]   upload a video shipped without --release
@@ -37,7 +38,7 @@ from renderer.engine.formatting import CURRENCIES
 from improvement import arms
 from renderer.timeline.build import CAST_VOICES, NARRATOR_VOICES, check_script, event_gaps, repeated_event_words
 
-from . import credits, editor, experiments, failures, feedback, formats, history, images, looks, numbers, reach, shapes, story, topics, variety
+from . import animation, credits, editor, experiments, failures, feedback, formats, history, images, looks, numbers, reach, shapes, story, topics, variety
 from .numbers import number_check
 from .settings import ROOT, load as load_settings
 from . import channels, crosschannel, pack, planrules, promo, saturation, topicfit
@@ -47,7 +48,10 @@ CHECKERS = ("number_check", "fact_review", "qa_review")
 MIN_VOICE_FILL = 0.55   # a long section left more than ~half silent is a thin script
 TEMPLATES = {"long_story": "long", "short_story": "short"}   # every template, with its format; drawn by Remotion
 TREND_EXTRA_PER_DAY = 1  # extra Shorts a day for a breaking or trending topic, past the daily target
-AGENTS = ("planner", "writer", *CHECKERS, "render", "ship")
+AGENTS = ("planner", "writer", *CHECKERS, "animator", "render", "ship")
+# the animator reworks a Short's weakest beats before QA (generator/prompts/animator.md); Shorts planned before it
+# existed are exempt, so their re-renders still pass QA
+ANIMATOR_SINCE = "2026-12-11"
 PLAN_KEYS = ("template", "topic", "story", "hook_style", "cta", "title", "description", "hashtags", "seed", "style")
 
 
@@ -552,6 +556,12 @@ def record(vid: str, agent: str, passed: bool, notes: list[str], root: Path = RO
     if agent not in AGENTS:
         raise ValueError(f"agent must be one of {', '.join(AGENTS)}")
     _read(_dir(vid, root) / "plan.json")
+    if agent == "animator" and passed and (bad := animator_problems(vid, root)):
+        raise ValueError(f"the animator can't pass {vid}: " + "; ".join(bad))
+    if agent == "qa_review" and passed and needs_animator(vid, root) and not any(
+            s["agent"] == "animator" and s["status"] == "ok" for s in _steps(vid, root)):
+        raise ValueError(f"the animator must pass before QA: see generator/prompts/animator.md "
+                         f"(`python -m generator.run strips {vid}`, animation.json, then `record {vid} animator --passed`)")
     if agent == "qa_review" and passed:
         # QA passes the stills it saw, of this exact script and beat code (owner, 2026-11-25): the full render
         # and ship check the video still matches them
@@ -562,6 +572,109 @@ def record(vid: str, agent: str, passed: bool, notes: list[str], root: Path = RO
             raise ValueError(f"the script or beat code of {vid} changed after its stills: render the stills again, then QA them")
         notes = [*notes, f"{FP_NOTE}{stills}"]
     log_step(vid, agent, passed, notes, root)
+
+
+# ---------------- the animator (2026-12-11) ----------------
+
+def needs_animator(vid: str, root: Path = ROOT) -> bool:
+    """Whether QA waits for the animator: a Short planned since ANIMATOR_SINCE. Long videos, and Shorts made before
+    the animator existed (by the date in their id, or their run log's first step), are exempt."""
+    d = _dir(vid, root)
+    plan = _read(d / "plan.json") if (d / "plan.json").is_file() else _read_script(vid, root)
+    if vid.startswith("L-") or plan_format(plan) != "short":
+        return False
+    since = ANIMATOR_SINCE.replace("-", "")
+    if (m := re.match(r"v-(\d{8})-", vid)) and m.group(1) < since:
+        return False
+    steps = _steps(vid, root)
+    first = steps[0].get("startedAt") if steps else None
+    return not (first and history.ist_day(first) < ANIMATOR_SINCE)
+
+
+def strips_dir(vid: str, root: Path = ROOT) -> Path:
+    return _dir(vid, root) / "strips"
+
+
+def animator_problems(vid: str, root: Path = ROOT) -> list[str]:
+    """Why `record <id> animator --passed` must refuse: no valid animation.json, or no strips to have read."""
+    out = animation.problems(vid, root)
+    s = strips_dir(vid, root)
+    if not (s / "metrics.json").is_file():
+        out.append(f"no strips: run `python -m generator.run strips {vid}` and read them first")
+    else:
+        beats = [str(b.get("id") or f"b{i + 1}") for i, b in enumerate(_read_script(vid, root).get("beats") or [])]
+        if missing := [b for b in beats if not (s / f"{b}.png").is_file()]:
+            out.append(f"no strip for {', '.join(missing)}: run `python -m generator.run strips {vid}`")
+    return out
+
+
+def strips(vid: str, beats: list[str] | None = None, fps: float | None = None, root: Path = ROOT) -> dict:
+    """Each chosen beat's frames, about `fps` a second (2 on a 3D channel, at most strips.MAX_FRAMES), from the
+    timeline `render --preview` built: strips/<beat>.png (a labelled grid) and strips/metrics.json (motion
+    measures, renderer/strips.py). Returns {beat: measures}; prints a line per beat and per flag."""
+    import time
+    from PIL import Image
+    from renderer import strips as st
+    t0 = time.monotonic()
+    d = _dir(vid, root)
+    tl_file = d / "timeline.json"
+    if not tl_file.is_file():
+        raise ValueError(f"{vid} has no timeline.json: run `python -m generator.run render {vid} --preview` first "
+                         f"(it builds the voice and timeline the strips are drawn from)")
+    if (d / "script.json").is_file() and (d / "script.json").stat().st_mtime > tl_file.stat().st_mtime + 1:
+        print(f"warning: script.json changed after the timeline was built: run `render {vid} --preview` again "
+              f"if the lines or params changed (beat code changes need nothing)", file=sys.stderr)
+    tl = _read(tl_file)
+    fps_tl = int(tl["fps"])
+    ids = [str(b["id"]) for b in tl["beats"]]
+    if beats:
+        if unknown := [b for b in beats if b not in ids]:
+            raise ValueError(f"no beat {', '.join(unknown)} in {vid} (beats: {', '.join(ids)})")
+    chosen = [b for b in tl["beats"] if not beats or str(b["id"]) in beats]
+    if fps is None:
+        look = pack.load(root=root).get("look") or {}
+        three = look.get("engine") == "three" or (look.get("kits") or []) == ["three"] or remotion.uses_three(vid)
+        fps = st.STRIP_FPS_3D if three else st.STRIP_FPS
+    if fps <= 0:
+        raise ValueError("--fps must be above 0")
+    per_beat = {str(b["id"]): st.beat_frames(b, fps_tl, fps) for b in chosen}
+    frames = sorted({f for fs in per_beat.values() for f in fs})
+    work = remotion.WORK_ROOT / f"strips-{channels.current()}-{vid}"
+    remotion._use_gl(vid)
+    b = remotion.bundle()
+    print(f"strips: {len(frames)} frames of {len(chosen)} beats at {fps:g}/s", flush=True)
+    t1 = time.monotonic()
+    remotion.frames(tl_file.resolve(), remotion.fresh(work), frames, scale=st.RENDER_SCALE, bundle_dir=b)
+    t2 = time.monotonic()
+    out = strips_dir(vid, root)
+    out.mkdir(parents=True, exist_ok=True)
+    mfile = out / "metrics.json"
+    saved = _read(mfile) if mfile.is_file() else {}
+    result: dict[str, dict] = {}
+    lines: list[str] = []
+    for bt in chosen:
+        bid = str(bt["id"])
+        tiles, greys, times = [], [], []
+        for f in per_beat[bid]:
+            img = Image.open(work / f"f{f:05d}.jpg").convert("RGB")
+            t = (f - bt["from"]) / fps_tl
+            tiles.append((t, st.word_at(bt, t, fps_tl), img))
+            greys.append(st.grey(img))
+            times.append(t)
+        st.strip_sheet(bt, tiles, out / f"{bid}.png")
+        m = st.measure(greys, times)
+        m["flags"] = st.flags(bid, m)
+        result[bid] = m
+        lines += [st.summary(bid, m), *[f"  FLAG {x}" for x in m["flags"]]]
+    order = {b: i for i, b in enumerate(ids)}
+    merged = {**(saved.get("beats") or {}), **result}
+    _write(mfile, {"id": vid, "fps": fps, "fingerprint": fingerprint(vid, root), "at": history.now().isoformat(),
+                   "beats": dict(sorted(merged.items(), key=lambda kv: order.get(kv[0], 1_000)))})
+    if not os.environ.get("STRIPS_KEEP"):   # (kept for calibrating renderer/strips.py)
+        shutil.rmtree(work, ignore_errors=True)
+    print("\n".join(lines))
+    print(f"strips: {out} ({t2 - t1:.0f} s drawing, {time.monotonic() - t0:.0f} s in all)")
+    return result
 
 
 # ---------------- QA before the full render (owner, 2026-11-25) ----------------
@@ -960,6 +1073,8 @@ def ship(vid: str, commit: bool = False, release: bool = False, root: Path = ROO
         manifest["priority"] = urgent   # ingest puts it at the front of the upload queue
     if promo.kin(plan):
         manifest["promoOf"] = plan["promo_of"]   # the publisher sends it once its long video is up (generator/promo.py)
+    if animation.path(vid, root).is_file() and not animation.problems(vid, root):   # the animator's scores (2026-12-11)
+        manifest["animation"] = animation.manifest_entry(animation.load(vid, root))
     if (th := script.get("thumbnail")) and fmt == "long":   # three thumbnails, Studio's scores and pick (owner, 2026-11-11)
         manifest["thumbnails"] = thumbs.manifest_entries(script)
         manifest["thumbnailModel"] = {"pattern": th.get("pattern"), "references": [r.get("id") for r in th.get("references") or [] if isinstance(r, dict)]}
@@ -1196,6 +1311,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("id")
     p.add_argument("--preview", action="store_true")
     p.add_argument("--force", action="store_true", help="full render without a QA pass on these stills (owner only: an old video's re-render)")
+    p = sub.add_parser("strips")            # each beat's frame strip and motion measures, for the animator
+    p.add_argument("id")
+    p.add_argument("--beats", default=None, help="comma-separated beat ids (default: every beat)")
+    p.add_argument("--fps", type=float, default=None, help="frames per second of beat (default 4; 2 on a 3D channel)")
     p = sub.add_parser("ship")
     p.add_argument("id")
     p.add_argument("--commit", action="store_true")
@@ -1256,6 +1375,9 @@ def main(argv: list[str] | None = None) -> int:
         if a.cmd == "record":
             record(a.id, a.agent, a.passed, a.note)
             print(f"recorded {a.agent}: {'passed' if a.passed else 'failed'}")
+            return 0
+        if a.cmd == "strips":
+            strips(a.id, [b.strip() for b in a.beats.split(",") if b.strip()] if a.beats else None, a.fps)
             return 0
         if a.cmd == "ship":
             m = ship(a.id, a.commit, a.release, push=a.push, media_branch=a.media_branch)

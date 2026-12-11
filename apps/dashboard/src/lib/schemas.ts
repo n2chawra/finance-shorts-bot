@@ -7,6 +7,12 @@ export const VIDEO_STATUSES = [
 export const VideoStatusSchema = z.enum(VIDEO_STATUSES);
 export type VideoStatus = z.infer<typeof VideoStatusSchema>;
 
+/** The animator's grades for one video (manifest `animation`, kept by ingest as Video.style.animation). */
+export const AnimationSchema = z.object({
+  score: z.number(), min: z.number(), beats: z.number().int(), reworked: z.number().int(),
+});
+export type Animation = z.infer<typeof AnimationSchema>;
+
 export const StyleSchema = z.object({
   palette: z.string(),
   genre: z.string(),
@@ -26,6 +32,8 @@ export const StyleSchema = z.object({
   thumbTest: z.object({ winner: z.string(), at: z.string() }).nullish(),
   /** a promo Short: the long video it promotes (generator/promo.py); it goes out once that long is up */
   promoOf: z.string().nullish(),
+  /** the animator step's grades (generator, 2026-12-11): mean beat score 1–10, the lowest beat, beats it reworked */
+  animation: AnimationSchema.nullish(),
 });
 
 export const QaCheckSchema = z.object({
@@ -245,6 +253,8 @@ export const OverviewSchema = z.object({
   last7: z.object({ views: z.number(), subsGained: z.number(), uploads: z.number(), likes: z.number(), comments: z.number() }),
   allTime: z.object({ views: z.number(), likes: z.number(), comments: z.number(), liveAt: z.string().nullable() }),
   recent: z.array(VideoSchema),
+  /** the animator's mean score over the channel's last 14 graded Shorts (since 2026-12-11), null before any */
+  animation: z.object({ score: z.number(), count: z.number().int() }).nullish(),
 });
 export type Overview = z.infer<typeof OverviewSchema>;
 

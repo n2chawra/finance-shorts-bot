@@ -19,6 +19,15 @@ const Step = z.object({
   notes: z.array(z.string()),
 });
 
+/** The animator's grades for one video, kept by ingest as Video.style.animation. */
+export const Animation = z.object({
+  score: z.number().min(1).max(10),
+  min: z.number().min(1).max(10),
+  beats: z.number().int().nonnegative(),
+  reworked: z.number().int().nonnegative(),
+});
+export type Animation = z.infer<typeof Animation>;
+
 /** videos/<id>/manifest.json for a video that passed every check (written by `generator.run ship`). */
 export const ShippedManifest = z.object({
   id: z.string().regex(VIDEO_ID),
@@ -52,6 +61,9 @@ export const ShippedManifest = z.object({
   // since 2026-11-11 three for the owner to pick from, each with its pattern, Studio's score and why, and Studio's pick
   thumbnails: z.array(z.object({ file: z.string().regex(/^thumbnail(-[bc])?\.png$/), angle: z.string().nullable(), layout: z.string().nullable().optional(),
     pattern: z.string().nullish(), score: z.number().min(1).max(10).nullish(), why: z.string().nullish(), picked: z.boolean().nullish() })).max(3).optional(),
+  /** The animator step's grades (2026-12-11): mean beat score (1 decimal), the lowest beat, beats graded and beats it
+   * reworked. Older manifests have none; a malformed one is dropped rather than holding the video back. */
+  animation: Animation.optional().catch(undefined),
 });
 
 /** Manifest of a video that was given up on (written by `generator.run fail`). */

@@ -306,6 +306,18 @@ def stills(timeline: Path, out: Path, *, frames: list[int] | None = None, every:
     return sorted(out.glob("f*.jpg"))
 
 
+def frames(timeline: Path, out: Path, frames: list[int], *, scale: float = 1.0, bundle_dir: Path | None = None) -> list[Path]:
+    """Many frames as f<frame>.jpg in one pass (pages kept open and seeking: far quicker than `stills` for dozens of
+    frames), drawn at `scale` of the video's size. The animator's strips (generator/run.py strips)."""
+    args = ["frames", "--timeline", str(timeline), "--out", str(out), "--frames", ",".join(map(str, frames)),
+            "--scale", str(scale), "--concurrency", str(min(CORES, GL_TABS) if os.environ.get("REMOTION_GL") else CORES)]
+    if bundle_dir:
+        args += ["--bundle", str(bundle_dir)]
+    # only errors: a 3D video's tabs print a shader warning per frame (a failed render raises with its tail anyway)
+    _node(args, lambda line: print(line) if "rror" in line and "warning" not in line else None)
+    return sorted(out.glob("f*.jpg"))
+
+
 def video(timeline: Path, out: Path, *, chunk: int = 1200, bundle_dir: Path | None = None,
           concurrency: int = CORES) -> Path:
     """Silent mp4 of the whole timeline, rendered `chunk` frames at a time and joined without

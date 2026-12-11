@@ -3,17 +3,19 @@
  *
  *   tsx scripts/render.ts video  --timeline t.json --out silent.mp4 [--from F --to T] [--bundle dir]
  *   tsx scripts/render.ts stills --timeline t.json --out dir/ (--frames 0,90,300 | --every 5) [--bundle dir] [--probe 1]
+ *   tsx scripts/render.ts frames --timeline t.json --out dir/ --frames 0,8,16 [--scale 0.25] [--bundle dir]
  *   tsx scripts/render.ts thumbnail --timeline t.json --out thumbnail.png [--bundle dir]
  *   tsx scripts/render.ts bundle --out dir/
  *
  * Video is silent: Python mixed the audio and muxes it on afterwards (renderer/remotion.py).
  * --from/--to render one chunk so a long video can be rendered in pieces under a command time cap.
  * Prints "progress <0..1>" lines for a monitor, and "done <path>" at the end. With --probe, stills
- * also print "probe {frame, items}" lines: every visible text box (src/fx/probe.tsx).
+ * also print "probe {frame, items}" lines: every visible text box (src/fx/probe.tsx). `frames` draws many frames
+ * fast in a few long-lived tabs (the animator's dense strips, generator/run.py strips), small with --scale.
  */
 import { bundle } from "@remotion/bundler";
-import { openBrowser, renderMedia, renderStill, selectComposition } from "@remotion/renderer";
-import { mkdirSync, readFileSync } from "node:fs";
+import { openBrowser, renderFrames, renderMedia, renderStill, selectComposition } from "@remotion/renderer";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -65,7 +67,7 @@ async function main(): Promise<void> {
     console.log(`done ${out}`);
     return;
   }
-  if (mode !== "video" && mode !== "stills" && mode !== "thumbnail") throw new Error("mode must be video, stills, thumbnail or bundle");
+  if (mode !== "video" && mode !== "stills" && mode !== "frames" && mode !== "thumbnail") throw new Error("mode must be video, stills, frames, thumbnail or bundle");
   if (!opts.timeline || !opts.out) throw new Error(`${mode} needs --timeline and --out`);
 
   const timeline: unknown = JSON.parse(readFileSync(opts.timeline, "utf8"));
@@ -98,6 +100,27 @@ async function main(): Promise<void> {
       },
     });
     console.log(`done ${path.resolve(opts.out)}`);
+    return;
+  }
+
+  if (mode === "frames") {
+    // many frames in one pass: the pages stay open and seek, instead of a fresh page per still
+    if (!opts.frames) throw new Error("frames needs --frames");
+    const out = path.resolve(opts.out);
+    mkdirSync(out, { recursive: true });
+    const frames = opts.frames.split(",").map(Number);
+    let done = 0;
+    await renderFrames({
+      composition, serveUrl: url, inputProps, frames, outputDir: null, imageFormat: "jpeg", jpegQuality: 85,
+      scale: Number(opts.scale ?? 1), concurrency, browserExecutable, chromiumOptions, ...timeouts,
+      onStart: () => undefined,
+      onFrameUpdate: () => undefined,
+      onFrameBuffer: (buffer, frame) => {
+        writeFileSync(path.join(out, `f${String(frame).padStart(5, "0")}.jpg`), buffer);
+        console.log(`progress ${(++done / frames.length).toFixed(2)}`);
+      },
+    });
+    console.log(`done ${out}`);
     return;
   }
 

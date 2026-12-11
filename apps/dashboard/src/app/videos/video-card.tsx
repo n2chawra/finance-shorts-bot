@@ -8,7 +8,7 @@ import { Dialog, DropdownMenu } from "radix-ui";
 import { useEffect, useRef, useState } from "react";
 
 import { originLine } from "@/components/origin";
-import { ReasonDialog } from "@/components/feedback";
+import { AnimBadge, ReasonDialog } from "@/components/feedback";
 import { useToast } from "@/components/toast";
 import { StatusBadge } from "@/components/ui";
 import { fmtCompact, fmtDateTime, titleCase } from "@/lib/format";
@@ -122,6 +122,7 @@ export function VideoCard({ v, index, best, playing, onPlay }: {
         {originLine(v.origin) && <span className="mt-1 line-clamp-2 text-[12px] text-ink2" title={v.origin?.why ?? undefined}>{originLine(v.origin)}</span>}
         <span className="mt-auto flex flex-wrap items-center gap-x-1.5 gap-y-0.5 pt-3 text-[11.5px] text-muted">
           <span className="font-mono">{v.id}</span><span aria-hidden>·</span><span>{titleCase(v.topic.category)}</span><span aria-hidden>·</span><span>{fmtDateTime(v.upload?.publishAt ?? v.createdAt)}</span>
+          {v.style.animation && <span className="relative z-[1] ml-auto"><AnimBadge v={v} /></span>}
         </span>
       </div>
       <CardMenu v={v} />

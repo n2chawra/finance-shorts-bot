@@ -157,6 +157,14 @@ A dashboard page for long videos only: reach, watch time, retention by chapter, 
 - [x] Step 2: Retention, Reach and Audience tabs
 - [x] Step 3: new data (chapter starts, launch curves, Lifetime range), monetization rings, stop-rule card, Pipeline tab
 
+## M14 — Animator in the video run (owner, 2026-12-11: "we don't compromise on animation")
+A fresh agent after the director's stills, every Short on every channel: sees each beat as a dense strip, scores it,
+reworks the weakest, records `animation.json`; QA can't pass without it.
+- [ ] `strips` command + motion flags (jerk, zooms, still, crowd, dead), `generator/animation.py`, QA gate, manifest field
+- [ ] `generator/prompts/animator.md`, routine step 5b, director and QA hooks
+- [ ] Animation score in ingest and on the dashboard
+- [ ] First week: compare its scores with the owner's notes; tune the checklist
+
 ## Later (not scheduled)
 - Edit title/description of a queued video before upload
 - Thumbnail A/B testing

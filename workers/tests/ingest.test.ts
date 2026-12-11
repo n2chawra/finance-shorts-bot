@@ -53,6 +53,16 @@ test("long-form ids and urgent priorities parse", () => {
   assert.throws(() => Manifest.parse({ ...SHIPPED, id: "x-20261017-01" }));
 });
 
+test("the animator's grades are optional; a malformed one is dropped, not fatal", () => {
+  const anim = { score: 7.4, min: 5, beats: 12, reworked: 4 };
+  const m = Manifest.parse({ ...SHIPPED, animation: anim });
+  assert.deepEqual(m.status === "qa_passed" && m.animation, anim);
+  const old = Manifest.parse(SHIPPED);
+  assert.equal(old.status === "qa_passed" && old.animation, undefined);
+  const bad = Manifest.parse({ ...SHIPPED, animation: { score: "high", beats: 12 } });
+  assert.equal(bad.status === "qa_passed" && bad.animation, undefined);
+});
+
 /** A stand-in for the transaction: only the two aggregates queueSlot asks for. */
 function fakeTx(min: number | null, max: number | null) {
   return { video: { aggregate: async (q: { _min?: unknown }) => (q._min ? { _min: { queuePosition: min } } : { _max: { queuePosition: max } }) } } as never;

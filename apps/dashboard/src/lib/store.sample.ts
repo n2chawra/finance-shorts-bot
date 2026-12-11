@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import { recentAnimation } from "./animation";
 import { istDay } from "./format";
 import { missReason, type HandUpload } from "./hand-uploads";
 import type { Analytics, Feedback, FeedbackCreate, ManualUpload, Overview, Run, Settings, Template, Video, VideoAction, VideoDetail, VideoEdit } from "./schemas";
@@ -222,7 +223,9 @@ function build(): Store {
       style: { palette: PALETTES[Math.floor(r() * PALETTES.length)], genre: GENRES[Math.floor(r() * GENRES.length)], key: KEYS[Math.floor(r() * KEYS.length)], bpm: 80 + Math.floor(r() * 41), voice: id.endsWith("1") ? "af_bella" : id.endsWith("3") ? "hf_alpha" : id.endsWith("7") ? "am_michael" : null,
         // the first in the queue came from a trending feed topic, the third from a news one
         source: queuePosition === 1 ? { feedId: "sample-upi-fee", kind: "trend", feedPriority: "trending", urgent: { level: "trending", until: new Date(now.getTime() + DAY_MS).toISOString().slice(0, 10) } }
-          : queuePosition === 3 ? { feedId: "sample-cpi-sept", kind: "news", feedPriority: "high", urgent: null } : null },
+          : queuePosition === 3 ? { feedId: "sample-cpi-sept", kind: "news", feedPriority: "high", urgent: null } : null,
+        // the animator's grades (since 2026-12-11): the newer half of the samples have them, low, mid and high
+        animation: queuePosition !== null && queuePosition % 2 === 1 && queuePosition !== 5 && queuePosition !== 9 ? { score: [5.4, 7.2, 8.6][queuePosition % 3]!, min: [3, 5, 7][queuePosition % 3]!, beats: 12, reworked: [6, 3, 1][queuePosition % 3]! } : null },
       thumbnailUrl: `${art}/thumbnail.png`, previewUrl: `${art}/preview.png`, fileUrl: `${art}/video.mp4`,
       createdAt: createdAt.toISOString(), queuePosition, upload,
       // the editor ranks the queue (a sample: the third one is its pick)
@@ -359,6 +362,7 @@ export function getOverview(): Overview {
       comments: s.videos.flatMap((v) => v.stats).reduce((a, x) => a + x.comments, 0), liveAt: null,
     },
     recent: s.videos.filter((v) => v.status === "published").sort((a, b) => b.upload!.publishAt.localeCompare(a.upload!.publishAt)).slice(0, 4).map(summary),
+    animation: recentAnimation(s.videos),
   };
 }
 
