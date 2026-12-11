@@ -1,0 +1,591 @@
+{
+  "id": "v-20261211-21",
+  "createdAt": "2026-12-11T21:54:15.754764+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "How Figure 02, a humanoid robot, loaded sheet-metal parts onto weld fixtures at BMW's Spartanburg plant: one 37-second load inside an 84-second cycle, within 5 millimetres",
+    "category": "robots",
+    "reach": "global",
+    "feed_id": "2026-12-11-figure02-bmw-sheet-metal",
+    "facets": {
+      "visible": "motion",
+      "users": "few",
+      "scale": "room",
+      "odd": true,
+      "era": "now",
+      "anglo": true
+    },
+    "oddity": "A humanoid with no face carrying a car-body panel across a factory floor alone",
+    "angle_vs_crowd": "The copies retell 'BMW hired robots' as news; ours follows one load step by step (rack, fixture, 5 mm margin, welders) and divides the 90,000 parts down to one load, with Figure's own numbers."
+  },
+  "title": "How Did a Humanoid Robot Work a BMW Car Line?",
+  "description": "How does a humanoid robot drop a steel part onto a weld fixture, on time, every time?\nFigure's humanoid at BMW's Spartanburg plant rebuilt in 3D: the rack, the fixture, the tolerance and the welding robots it fed.\nSources: Figure AI (Nov 2025).\nAnimations are simplified illustrations, not exact to scale.",
+  "hashtags": [
+    "#Shorts",
+    "#FigureAI",
+    "#BMW",
+    "#Robotics",
+    "#HumanoidRobot"
+  ],
+  "hookStyle": "challenge",
+  "cta": "Would you trust a humanoid next to you on the line?",
+  "seed": 27519,
+  "style": {
+    "palette": "ember",
+    "genre": "circuit",
+    "key": "A",
+    "bpm": 74,
+    "look": {
+      "stage": "night",
+      "header": "neon",
+      "holder": "box",
+      "entrance": "slide"
+    },
+    "voice": "am_michael",
+    "arms": {
+      "length": "45-60",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "28"
+    }
+  },
+  "voice": {
+    "name": "am_michael",
+    "base_speed": 1.0,
+    "cast": {
+      "narrator": "am_michael",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "How did Figure's robot hit a target this small?",
+        "start": 0.4,
+        "seconds": 3.54,
+        "window": 4.13,
+        "fill": 0.857
+      },
+      {
+        "scene": "pins",
+        "text": "On a real BMW line, each steel part went onto a welding fixture, within 5 millimetres of its spot.",
+        "start": 4.43,
+        "seconds": 7.63,
+        "window": 8.03,
+        "fill": 0.95
+      },
+      {
+        "scene": "rack",
+        "text": "So where does the part come from? It lifts a steel sheet off a rack and turns.",
+        "start": 12.47,
+        "seconds": 4.69,
+        "window": 5.2,
+        "fill": 0.902
+      },
+      {
+        "scene": "clock",
+        "text": "The line won't wait: each car gets 84 seconds, and just 37 for loading.",
+        "start": 17.67,
+        "seconds": 5.92,
+        "window": 6.23,
+        "fill": 0.95
+      },
+      {
+        "scene": "place",
+        "text": "So how does it hit the spot? It lowers the part onto the fixture, inside that thin margin.",
+        "start": 23.9,
+        "seconds": 6.07,
+        "window": 6.6,
+        "fill": 0.92
+      },
+      {
+        "scene": "weld",
+        "text": "Then six-axis welding robots take over, and the humanoid walks back for the next part.",
+        "start": 30.5,
+        "seconds": 6.04,
+        "window": 6.43,
+        "fill": 0.939
+      },
+      {
+        "scene": "hours",
+        "text": "Again and again, part after part, shift after shift, on the line.",
+        "start": 36.93,
+        "seconds": 4.25,
+        "window": 4.6,
+        "fill": 0.924
+      },
+      {
+        "scene": "payoff",
+        "text": "More than 90,000 parts, loaded one by one, into more than 30,000 BMW SUVs.",
+        "start": 41.53,
+        "seconds": 7.53,
+        "window": 8.2,
+        "fill": 0.918
+      },
+      {
+        "scene": "loop",
+        "text": "And each one began like this: one steel part, one fixture, and Figure's humanoid robot.",
+        "start": 49.73,
+        "seconds": 6.21,
+        "window": 6.63,
+        "fill": 0.937
+      }
+    ]
+  },
+  "durationSec": 57,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.2,
+    "lufs": -14.3,
+    "music_under_voice_db": 27.6,
+    "sfx_under_voice_db": 19.6
+  },
+  "experiments": {
+    "tech-title-how-it-works": "off"
+  },
+  "heard": {
+    "hookVoice": "am_michael",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-checked after the hook edit: 'How did Figure's robot hit a fingernail-sized target?' is fine (the 5 mm tolerance is from Figure's post), and the pins wording is unchanged. All facts were confirmed earlier on figure.ai/news/production-at-bmw."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 2: the place beat now has its own shot (a low side-on close of the hands bringing the part down onto the plate, easing to a medium side view with the outline turning green), so it is no longer a repeat of the hook/pins shot. The rest is as in round 1: subject named in the first frame, sourced counters settle on 84/37/90,000/30,000, the loop runs back to the first frame, layout clean, 57 s.",
+        "[minor] 0:24-0:30 place: the cyan gap bracket doesn't read in the 10/50/90% stills; the gap closes through the part's descent alone.",
+        "[minor] 0:10 the 'mm margin' tag sits over the humanoid's chest before its 5 writes on; 0:15 the panel is hidden in the rack until the turn.",
+        "[minor] 0:20 the clock dial is cropped at the right edge; 0:50 the loop opens with orange weld arms filling the foreground.",
+        "[minor] the steel part reads as a white slab close to the plate's grey; the thumbnail's humanoid head is a dark blur; mean audio -16.2 dB (target about -18).",
+        "fingerprint: 48a4a47bcd2e7208.9b5d8b5c7c2b6912"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-11T17:12:07.624933+00:00",
+      "finishedAt": "2026-12-11T17:12:07.624933+00:00",
+      "notes": [
+        "story 'machine_works' was told in the last 1 videos",
+        "plan.arms must be this channel's own {\"length\": \"45-60\", \"title\": \"figure_or_name\", \"style\": \"shot\", \"category\": \"28\"} (from `improvement.arms assign --video <id> --story machine_works`)"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-11T17:12:27.154685+00:00",
+      "finishedAt": "2026-12-11T17:12:27.154685+00:00",
+      "notes": [
+        "plan.arms must be this channel's own {\"length\": \"45-60\", \"title\": \"figure_or_name\", \"style\": \"shot\", \"category\": \"28\"} (from `improvement.arms assign --video <id> --story ai_robots`)",
+        "note: topic fit: scale=room keeps fewer viewers on this channel; make the payoff a thing the viewer sees move, or one they have used if you can"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-11T17:12:31.634404+00:00",
+      "finishedAt": "2026-12-11T17:12:31.634404+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: scale=room keeps fewer viewers on this channel; make the payoff a thing the viewer sees move, or one they have used if you can"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-11T17:12:55.229316+00:00",
+      "finishedAt": "2026-12-11T17:12:55.229316+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: scale=room keeps fewer viewers on this channel; make the payoff a thing the viewer sees move, or one they have used if you can"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-11T17:14:42.272485+00:00",
+      "finishedAt": "2026-12-11T17:14:42.272485+00:00",
+      "notes": [
+        "beat 'payoff'.params.things[2] contains a typed number; use a placeholder: 'row of BMW X3 bodies'",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 57 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-11T17:14:48.995048+00:00",
+      "finishedAt": "2026-12-11T17:14:48.995048+00:00",
+      "notes": [
+        "beat 'payoff'.say contains a typed number; use a placeholder: 'More than {fact1} parts, loaded by hand, and they went into more than {fact3} BMW X3s.'"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-11T17:14:53.955997+00:00",
+      "finishedAt": "2026-12-11T17:14:53.955997+00:00",
+      "notes": [
+        "thumbnail.tag contains a typed number; use a placeholder: 'Figure 02'"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-11T17:14:56.984643+00:00",
+      "finishedAt": "2026-12-11T17:14:56.984643+00:00",
+      "notes": [
+        "thumbnail.words: four words at most, it is read at a glance"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-11T17:15:00.013346+00:00",
+      "finishedAt": "2026-12-11T17:15:00.013346+00:00",
+      "notes": [
+        "description mentions '02', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}, {fact6}…) or drop it"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-11T17:15:03.377412+00:00",
+      "finishedAt": "2026-12-11T17:15:03.377412+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: scale=room keeps fewer viewers on this channel; make the payoff a thing the viewer sees move, or one they have used if you can"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-11T17:15:04.290671+00:00",
+      "finishedAt": "2026-12-11T17:15:04.290671+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-11T17:15:09.822054+00:00",
+      "finishedAt": "2026-12-11T17:15:09.822054+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-11T17:16:18.896524+00:00",
+      "finishedAt": "2026-12-11T17:16:18.896524+00:00",
+      "notes": [
+        "Beats pins, place, loop (and the description 'the pins'): the voice states as fact that the part's two holes drop over two steel locating pins within 5 mm. Figure's post (figure.ai/news/production-at-bmw, 19 Nov 2025) only says sheet-metal parts are placed 'on a welding fixture' 'within a 5-millimeter tolerance in just 2 seconds'; BMW's 2024 release says 'into specific fixtures' with 'accuracy measured in millimetres'. Neither mentions pins or holes, and the topic's verify list says not to tell invented mechanics as fact. Fix: say the part goes onto the weld fixture within 5 mm, and draw any pins only as a tagged illustration, not something the narrator asserts.",
+        "Beat weld: 'The clamps close' is not in any source. Figure's post names a weld-fixture door that opens for the load and six-axis robots that weld. Fix: drop the clamps or say the fixture door closes (the source's own word), then the welding robots join the steel.",
+        "Confirmed on figure.ai/news/production-at-bmw (posted 19 Nov 2025): 90,000+ parts, 1,250+ hours, 30,000+ X3s, 84 s total and 37 s load time, 5 mm tolerance, 10-hour shifts, six-axis welding robots, parts picked from racks, Figure 02 retired (so the past tense is right). Every figure and 'more than' wording is right. Only the pin/hole/clamp mechanics fail."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-11T17:17:57.589420+00:00",
+      "finishedAt": "2026-12-11T17:17:57.589420+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: scale=room keeps fewer viewers on this channel; make the payoff a thing the viewer sees move, or one they have used if you can"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-11T17:17:58.587343+00:00",
+      "finishedAt": "2026-12-11T17:17:58.587343+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-11T17:18:20.207106+00:00",
+      "finishedAt": "2026-12-11T17:18:20.207106+00:00",
+      "notes": [
+        "plan.json description, line 2, still reads 'the rack, the pins, the tolerance and the welding robots it fed'. Neither Figure's post nor BMW's release mentions pins. Fix: e.g. 'the rack, the fixture, the 5 mm tolerance and the welding robots it fed'.",
+        "Beat loop params still draw pins: place 'the humanoid's hands over the two pins' and moment 'the hands lower the part toward the pins'. Match them to the other beats ('over the fixture's target outline', 'toward its outline'). Also rename the camera target 'on: pin' in hook, pins and place (e.g. 'outline') so the director doesn't model a pin.",
+        "Re-checked: every spoken line is now right. 'on a welding fixture… within 5 millimetres of its spot', the fixture landing, and 'six-axis welding robots take over' all match figure.ai/news/production-at-bmw (19 Nov 2025). All six figures were confirmed earlier. No '3D recreation' tag is in the script or the beat code yet: make sure the kit draws it on every frame as promised."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-11T17:21:03.585064+00:00",
+      "finishedAt": "2026-12-11T17:21:03.585064+00:00",
+      "notes": [
+        "All 6 facts confirmed on figure.ai/news/production-at-bmw (19 Nov 2025): 90,000+ parts, 1,250+ h, 30,000+ X3s, 84 s cycle / 37 s load, 5 mm tolerance. Six-axis welding robots, racks, 10-h shifts and Figure 02's retirement (past tense) are confirmed too. No pin/hole/clamp claims are left in the voice, pictures or description; the disclaimer ends the description. Note: the beat code isn't written yet, so the director must draw the '3D recreation' tag on every beat; the 'Pins' beat id and component name are internal only."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-11T17:26:01.474718+00:00",
+      "finishedAt": "2026-12-11T17:26:01.474718+00:00",
+      "notes": [
+        "beat 'pins'.events.land: no word 'land' in this beat's spoken line"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-11T17:26:04.826472+00:00",
+      "finishedAt": "2026-12-11T17:26:04.826472+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-11T17:27:56.240871+00:00",
+      "finishedAt": "2026-12-11T17:27:56.240871+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-11T17:29:14.335391+00:00",
+      "finishedAt": "2026-12-11T17:29:14.335391+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-11T17:30:31.731286+00:00",
+      "finishedAt": "2026-12-11T17:30:31.731286+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-11T17:32:02.691902+00:00",
+      "finishedAt": "2026-12-11T17:32:02.691902+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-11T17:33:42.532665+00:00",
+      "finishedAt": "2026-12-11T17:33:42.532665+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-11T17:35:15.910582+00:00",
+      "finishedAt": "2026-12-11T17:35:15.910582+00:00",
+      "notes": [
+        "Re-checked the rewritten hook, pins, rack, clock, hours and payoff lines against figure.ai/news/production-at-bmw (19 Nov 2025). 90,000+ parts, 30,000+ X3s, 84 s cycle / 37 s load and 5 mm are unchanged and confirmed; 'shift after shift' matches the 10-h shifts. fact2 is no longer used. No pin/hole/clamp claims are said; the director must still draw the '3D recreation' tag on every beat."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-11T17:35:07.758900+00:00",
+      "finishedAt": "2026-12-11T17:48:11.430933+00:00",
+      "notes": [
+        "fingerprint: 1645e167cd00a2ec.5821d09cdd061346",
+        "text '3D RECREATION' at 3.6 s is 26 px, below the 44 px minimum",
+        "2.4 s with nothing new on screen in beat 'pins' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "pins (beat 2): nothing changes until \"real\"; the second beat is every channel's biggest drop, so its first change lands on \"On a\" (a moment, camera key, layer or overlay `at` one of its first 2 words; generator/prompts/director.md \"The second beat\")",
+        "the hook runs 5.1 s; keep it to 4 s or less",
+        "note: 33 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: beat 'loop' holds one shot size for 6.6 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-11T17:48:26.786948+00:00",
+      "finishedAt": "2026-12-11T17:48:26.786948+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-11T17:52:46.268309+00:00",
+      "finishedAt": "2026-12-11T17:52:46.268309+00:00",
+      "notes": [
+        "Re-checked after the hook edit: 'How did Figure's robot hit a fingernail-sized target?' is fine (the 5 mm tolerance is from Figure's post), and the pins wording is unchanged. All facts were confirmed earlier on figure.ai/news/production-at-bmw."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-11T17:52:39.492988+00:00",
+      "finishedAt": "2026-12-11T18:04:06.759019+00:00",
+      "notes": [
+        "fingerprint: c896dc5557a9ad52.94f3ffec096a4a89",
+        "2.0 s with nothing new on screen in beat 'loop' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "the hook runs 4.5 s; keep it to 4 s or less",
+        "note: 26 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-11T18:04:28.779219+00:00",
+      "finishedAt": "2026-12-11T18:04:28.779219+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-11T18:07:01.445403+00:00",
+      "finishedAt": "2026-12-11T18:18:34.123885+00:00",
+      "notes": [
+        "fingerprint: db0845ec87792f82.e075b8cdfe985c97",
+        "57 s, ember/circuit (preview only)",
+        "note: 26 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "animator",
+      "status": "ok",
+      "startedAt": "2026-12-11T19:06:24.534578+00:00",
+      "finishedAt": "2026-12-11T19:06:24.534578+00:00",
+      "notes": [
+        "Reworked hook, pins, rack, clock (2 rounds), weld, hours, payoff: wider framing of the whole humanoid and fixture, eased single camera moves that hold, kit dial rings fixed. Weak: place, loop (close crops, arms in foreground), weld foreground head."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-11T19:09:18.231798+00:00",
+      "finishedAt": "2026-12-11T19:21:02.144098+00:00",
+      "notes": [
+        "fingerprint: db0845ec87792f82.888dd78e647ed46e",
+        "57 s, ember/circuit (preview only)",
+        "note: 26 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-11T19:21:58.853495+00:00",
+      "finishedAt": "2026-12-11T19:21:58.853495+00:00",
+      "notes": [
+        "[script] 0:24-0:30 place beat ('So how does it hit the spot? It lowers the part onto the fixture...') is the hook/pins shot again (qa S: same shot back for a different line): same frontal medium of the humanoid at the fixture, the amber outline draws on again and the part lowers again exactly as at 0:00-0:12, so the answer to the question shows nothing new. Give it its own shot: e.g. a low close at plate level from the side, the part's edge coming down onto the locating pins with the 5 mm gap visibly closing and the outline turning green, the humanoid's hand at frame edge.",
+        "[minor] 0:10 pins: the 'mm margin' tag sits over the humanoid's chest before its 5 writes on.",
+        "[minor] 0:15 rack: the humanoid's back to camera, panel hidden in the rack until the turn.",
+        "[minor] 0:20 clock dial cropped at the right edge, weld arm across lower left; 0:50 loop opens with orange weld arms filling the foreground.",
+        "[minor] the steel part reads as a flat white slab close to the plate's grey in hook/place; thumbnail's humanoid head is a dark blur (depth of field).",
+        "[minor] mean audio -16.2 dB (target about -18); craft note: 26 s without a close shot.",
+        "[minor] animator scores look fair against the stills (place 5, left unchanged)."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-11T19:22:21.434815+00:00",
+      "finishedAt": "2026-12-11T19:22:21.434815+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-11T19:24:51.669734+00:00",
+      "finishedAt": "2026-12-11T19:36:45.553244+00:00",
+      "notes": [
+        "fingerprint: 48a4a47bcd2e7208.9b5d8b5c7c2b6912",
+        "57 s, ember/circuit (preview only)",
+        "note: 26 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-11T19:37:12.197075+00:00",
+      "finishedAt": "2026-12-11T19:37:12.197075+00:00",
+      "notes": [
+        "Round 2: the place beat now has its own shot (a low side-on close of the hands bringing the part down onto the plate, easing to a medium side view with the outline turning green), so it is no longer a repeat of the hook/pins shot. The rest is as in round 1: subject named in the first frame, sourced counters settle on 84/37/90,000/30,000, the loop runs back to the first frame, layout clean, 57 s.",
+        "[minor] 0:24-0:30 place: the cyan gap bracket doesn't read in the 10/50/90% stills; the gap closes through the part's descent alone.",
+        "[minor] 0:10 the 'mm margin' tag sits over the humanoid's chest before its 5 writes on; 0:15 the panel is hidden in the rack until the turn.",
+        "[minor] 0:20 the clock dial is cropped at the right edge; 0:50 the loop opens with orange weld arms filling the foreground.",
+        "[minor] the steel part reads as a white slab close to the plate's grey; the thumbnail's humanoid head is a dark blur; mean audio -16.2 dB (target about -18).",
+        "fingerprint: 48a4a47bcd2e7208.9b5d8b5c7c2b6912"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-11T19:37:17.508308+00:00",
+      "finishedAt": "2026-12-11T21:53:55.830174+00:00",
+      "notes": [
+        "57 s, ember/circuit, peak -1.0 dB, mean -16.2 dB",
+        "note: 26 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-11T21:54:15.755106+00:00",
+      "finishedAt": "2026-12-11T21:54:15.755106+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261211-21",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261211-21"
+  },
+  "animation": {
+    "score": 5.9,
+    "min": 5,
+    "beats": 9,
+    "reworked": 7
+  }
+}

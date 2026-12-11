@@ -1,0 +1,870 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 27519,
+  "story": "ai_robots",
+  "shape": "the-zoom-in",
+  "currency": "USD",
+  "style": {
+    "palette": "ember",
+    "genre": "circuit",
+    "key": "A",
+    "bpm": 74,
+    "look": {
+      "stage": "night",
+      "header": "neon",
+      "holder": "box",
+      "entrance": "slide"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "challenge",
+  "cta": "Would you trust a humanoid next to you on the line?",
+  "feed_id": "2026-12-11-figure02-bmw-sheet-metal",
+  "facts": [
+    {
+      "label": "Parts Figure 02 loaded at BMW Spartanburg, more than",
+      "value": 90000,
+      "unit": "count",
+      "as_of": "2025-11-19",
+      "source": "Figure AI",
+      "url": "https://figure.ai/news/production-at-bmw",
+      "latest": true,
+      "checked": "2026-12-11"
+    },
+    {
+      "label": "Hours of runtime at BMW, more than",
+      "value": 1250,
+      "unit": "count",
+      "as_of": "2025-11-19",
+      "source": "Figure AI",
+      "url": "https://figure.ai/news/production-at-bmw",
+      "latest": true,
+      "checked": "2026-12-11"
+    },
+    {
+      "label": "BMW X3 vehicles it contributed to, more than",
+      "value": 30000,
+      "unit": "count",
+      "as_of": "2025-11-19",
+      "source": "Figure AI",
+      "url": "https://figure.ai/news/production-at-bmw",
+      "latest": true,
+      "checked": "2026-12-11"
+    },
+    {
+      "label": "Required total cycle time, seconds",
+      "value": 84,
+      "unit": "count",
+      "as_of": "2025-11-19",
+      "source": "Figure AI",
+      "url": "https://figure.ai/news/production-at-bmw",
+      "latest": true,
+      "checked": "2026-12-11"
+    },
+    {
+      "label": "Required load time within the cycle, seconds",
+      "value": 37,
+      "unit": "count",
+      "as_of": "2025-11-19",
+      "source": "Figure AI",
+      "url": "https://figure.ai/news/production-at-bmw",
+      "latest": true,
+      "checked": "2026-12-11"
+    },
+    {
+      "label": "Placement tolerance, millimetres",
+      "value": 5,
+      "unit": "count",
+      "as_of": "2025-11-19",
+      "source": "Figure AI",
+      "url": "https://figure.ai/news/production-at-bmw",
+      "latest": true,
+      "checked": "2026-12-11"
+    }
+  ],
+  "maths": [],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "place",
+    "sec": 1.0,
+    "words": "Robot on *BMW* line",
+    "tag": "Figure humanoid",
+    "angle": "secret",
+    "references": [
+      {
+        "id": "UYKVv-vEQhY",
+        "views": 7503434,
+        "what": "a humanoid robot on a car factory line holding a part"
+      }
+    ],
+    "pattern": "P6: the hero object and one labelled secret: our humanoid's hands setting the steel part inside its glowing outline"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "say": "How did Figure's robot hit a target this small?",
+      "events": {
+        "figures": {
+          "word": "Figure's"
+        },
+        "robot": {
+          "word": "robot"
+        },
+        "hit": {
+          "word": "hit"
+        },
+        "target": {
+          "word": "target"
+        },
+        "small": {
+          "word": "small"
+        }
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "params": {
+        "component": "Hook",
+        "place": [
+          "a BMW body-shop welding cell, close on the robot's hands lowering a steel part toward a weld fixture's glowing target outline"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "hands"
+          },
+          {
+            "at": "target",
+            "size": "close",
+            "on": "outline"
+          }
+        ],
+        "moments": [
+          {
+            "at": "figures",
+            "what": "the humanoid's dark visor lights as its head tips down to the fixture"
+          },
+          {
+            "at": "robot",
+            "what": "its two hands lower the curved steel part a few centimetres"
+          },
+          {
+            "at": "hit",
+            "what": "the blue cell light comes on over the fixture as a car shell glides past behind"
+          },
+          {
+            "at": "target",
+            "what": "a thin amber outline draws on the fixture plate"
+          },
+          {
+            "at": "small",
+            "what": "the outline tightens in under the hovering part"
+          }
+        ],
+        "things": [
+          "faceless grey humanoid",
+          "curved sheet-metal part",
+          "weld fixture",
+          "target outline",
+          "car shell on the line"
+        ],
+        "fig": {},
+        "ref": "Figure AI, 'Production at BMW' (19 Nov 2025): Figure 02 loaded sheet-metal parts onto weld fixtures at BMW Group Plant Spartanburg; 84 s total cycle with 37 s load time, parts placed within a 5 mm tolerance; 90,000+ parts, 1,250+ hours, 30,000+ X3s; then retired for Figure 03",
+        "shows": "The humanoid's hands lower a curved steel part toward the fixture while a glowing outline of its spot draws on and tightens."
+      }
+    },
+    {
+      "id": "pins",
+      "role": "promise",
+      "say": "On a real BMW line, each steel part went onto a welding fixture, within {fact6} millimetres of its spot.",
+      "events": {
+        "on": {
+          "word": "On"
+        },
+        "bmw": {
+          "word": "BMW"
+        },
+        "line": {
+          "word": "line"
+        },
+        "part": {
+          "word": "part"
+        },
+        "welding": {
+          "word": "welding"
+        },
+        "went": {
+          "word": "went"
+        },
+        "within": {
+          "word": "within"
+        },
+        "millimetres": {
+          "word": "millimetres"
+        },
+        "spot": {
+          "word": "spot"
+        }
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "params": {
+        "component": "Pins",
+        "place": [
+          "the same fixture top, closer: the glowing outline of the part's spot on the plate, the part hovering above it"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "outline"
+          },
+          {
+            "at": "went",
+            "size": "medium",
+            "on": "fixture"
+          }
+        ],
+        "moments": [
+          {
+            "at": "on",
+            "what": "the part tilts level in the robot's hands, light running along its edge"
+          },
+          {
+            "at": "bmw",
+            "what": "a car shell glides past on the line behind"
+          },
+          {
+            "at": "line",
+            "what": "the cell's blue light brightens over the fixture"
+          },
+          {
+            "at": "part",
+            "what": "the part's outline lights amber"
+          },
+          {
+            "at": "welding",
+            "what": "the fixture plate's target outline draws on under it"
+          },
+          {
+            "at": "went",
+            "what": "the part sinks toward the outline"
+          },
+          {
+            "at": "within",
+            "what": "the target outline tightens in round the part's footprint, its tag swinging down"
+          },
+          {
+            "at": "millimetres",
+            "what": "the margin tag settles beside the outline"
+          },
+          {
+            "at": "spot",
+            "what": "the margin glows thin between part and outline"
+          }
+        ],
+        "things": [
+          "steel part",
+          "fixture plate",
+          "target outline",
+          "margin tag",
+          "robot hands"
+        ],
+        "fig": {
+          "tol": "{fact6}"
+        },
+        "ref": "Figure AI, 'Production at BMW' (19 Nov 2025): Figure 02 loaded sheet-metal parts onto weld fixtures at BMW Group Plant Spartanburg; 84 s total cycle with 37 s load time, parts placed within a 5 mm tolerance; 90,000+ parts, 1,250+ hours, 30,000+ X3s; then retired for Figure 03",
+        "shows": "The steel part hovers over the fixture while a glowing outline of its spot tightens in until only a thin margin, with the tolerance on its tag, is left.",
+        "studied": "color-glowing-focus"
+      }
+    },
+    {
+      "id": "rack",
+      "role": "build",
+      "say": "So where does the part come from? It lifts a steel sheet off a rack and turns.",
+      "events": {
+        "where": {
+          "word": "where"
+        },
+        "part": {
+          "word": "part"
+        },
+        "lifts": {
+          "word": "lifts"
+        },
+        "steel": {
+          "word": "steel"
+        },
+        "rack": {
+          "word": "rack"
+        },
+        "turns": {
+          "word": "turns"
+        }
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "params": {
+        "component": "Rack",
+        "place": [
+          "the parts rack beside the cell, slots of curved panels, the humanoid in front of it"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "rack"
+          },
+          {
+            "at": "turns",
+            "size": "wide",
+            "on": "cell"
+          }
+        ],
+        "moments": [
+          {
+            "at": "where",
+            "what": "the humanoid walks up to the rack"
+          },
+          {
+            "at": "part",
+            "what": "the top panel in the rack lights"
+          },
+          {
+            "at": "lifts",
+            "what": "its hands close on the panel's edges and lift it out"
+          },
+          {
+            "at": "steel",
+            "what": "the panel tilts level in its hands"
+          },
+          {
+            "at": "rack",
+            "what": "the next panel slides up in the rack"
+          },
+          {
+            "at": "turns",
+            "what": "the robot turns on its feet toward the fixture"
+          }
+        ],
+        "things": [
+          "parts rack",
+          "curved steel panels",
+          "faceless grey humanoid",
+          "weld fixture behind"
+        ],
+        "fig": {},
+        "ref": "Figure AI, 'Production at BMW' (19 Nov 2025): Figure 02 loaded sheet-metal parts onto weld fixtures at BMW Group Plant Spartanburg; 84 s total cycle with 37 s load time, parts placed within a 5 mm tolerance; 90,000+ parts, 1,250+ hours, 30,000+ X3s; then retired for Figure 03",
+        "shows": "The humanoid walks to the rack, lifts the top steel panel out with both hands and turns with it toward the fixture."
+      }
+    },
+    {
+      "id": "clock",
+      "role": "build",
+      "say": "The line won't wait: each car gets {fact4} seconds, and just {fact5} for loading.",
+      "events": {
+        "line": {
+          "word": "line"
+        },
+        "wait": {
+          "word": "wait"
+        },
+        "car": {
+          "word": "car"
+        },
+        "seconds": {
+          "word": "seconds"
+        },
+        "just": {
+          "word": "just"
+        },
+        "loading": {
+          "word": "loading"
+        }
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "params": {
+        "component": "Clock",
+        "place": [
+          "the cell seen wide, a big cycle clock on the cell's fence"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "cell"
+          },
+          {
+            "at": "car",
+            "size": "medium",
+            "on": "clock"
+          },
+          {
+            "at": "just",
+            "size": "close",
+            "on": "clock"
+          }
+        ],
+        "moments": [
+          {
+            "at": "line",
+            "what": "a car shell moves along the line past the cell"
+          },
+          {
+            "at": "wait",
+            "what": "the cycle clock on the fence lights up"
+          },
+          {
+            "at": "car",
+            "what": "the clock's total time writes on"
+          },
+          {
+            "at": "seconds",
+            "what": "its ring starts to sweep"
+          },
+          {
+            "at": "just",
+            "what": "a second, shorter band fills inside the ring"
+          },
+          {
+            "at": "loading",
+            "what": "the humanoid steps toward the fixture as the load band runs"
+          }
+        ],
+        "things": [
+          "welding cell fence",
+          "cycle clock",
+          "car shell on the line",
+          "faceless grey humanoid",
+          "weld fixture"
+        ],
+        "fig": {
+          "cycle": "{fact4}",
+          "load": "{fact5}"
+        },
+        "ref": "Figure AI, 'Production at BMW' (19 Nov 2025): Figure 02 loaded sheet-metal parts onto weld fixtures at BMW Group Plant Spartanburg; 84 s total cycle with 37 s load time, parts placed within a 5 mm tolerance; 90,000+ parts, 1,250+ hours, 30,000+ X3s; then retired for Figure 03",
+        "shows": "On the clock the full cycle ring sweeps while a shorter load band fills, and the humanoid carries the part to the fixture."
+      }
+    },
+    {
+      "id": "place",
+      "role": "build",
+      "say": "So how does it hit the spot? It lowers the part onto the fixture, inside that thin margin.",
+      "events": {
+        "hit": {
+          "word": "hit"
+        },
+        "lowers": {
+          "word": "lowers"
+        },
+        "onto": {
+          "word": "onto"
+        },
+        "inside": {
+          "word": "inside"
+        },
+        "margin": {
+          "word": "margin"
+        }
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "params": {
+        "component": "Place",
+        "place": [
+          "low at the fixture plate's edge, side-on: the part's edge coming down, the gap to the plate measured by a cyan bracket"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "plate"
+          },
+          {
+            "at": "inside",
+            "size": "medium",
+            "on": "plateside"
+          }
+        ],
+        "moments": [
+          {
+            "at": "hit",
+            "what": "the target outline lights under the hovering part"
+          },
+          {
+            "at": "lowers",
+            "what": "the part's edge comes down, the cyan gap bracket shrinking"
+          },
+          {
+            "at": "onto",
+            "what": "the part settles onto the plate"
+          },
+          {
+            "at": "inside",
+            "what": "the outline turns green round the part"
+          },
+          {
+            "at": "margin",
+            "what": "the margin glows a thin green ring"
+          }
+        ],
+        "things": [
+          "faceless grey humanoid",
+          "steel part",
+          "weld fixture",
+          "target outline"
+        ],
+        "fig": {},
+        "ref": "Figure AI, 'Production at BMW' (19 Nov 2025): Figure 02 loaded sheet-metal parts onto weld fixtures at BMW Group Plant Spartanburg; 84 s total cycle with 37 s load time, parts placed within a 5 mm tolerance; 90,000+ parts, 1,250+ hours, 30,000+ X3s; then retired for Figure 03",
+        "shows": "The humanoid bends its elbows and lowers the part onto the fixture plate, and the target outline round it turns green."
+      }
+    },
+    {
+      "id": "weld",
+      "role": "turn",
+      "say": "Then six-axis welding robots take over, and the humanoid walks back for the next part.",
+      "events": {
+        "sixaxis": {
+          "word": "six-axis"
+        },
+        "welding": {
+          "word": "welding"
+        },
+        "take": {
+          "word": "take"
+        },
+        "over": {
+          "word": "over"
+        },
+        "walks": {
+          "word": "walks"
+        },
+        "next": {
+          "word": "next"
+        }
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "params": {
+        "component": "Weld",
+        "place": [
+          "the welding cell from above the fence, two orange welding robot arms over the fixture"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "weld"
+          },
+          {
+            "at": "walks",
+            "size": "wide",
+            "on": "cell"
+          }
+        ],
+        "moments": [
+          {
+            "at": "sixaxis",
+            "what": "two orange robot arms wake and swing their bases"
+          },
+          {
+            "at": "welding",
+            "what": "the arms reach in over the fixture"
+          },
+          {
+            "at": "take",
+            "what": "their weld guns pinch the steel and sparks fly"
+          },
+          {
+            "at": "over",
+            "what": "a row of weld spots glows on the part"
+          },
+          {
+            "at": "walks",
+            "what": "the humanoid turns and walks back toward the rack"
+          },
+          {
+            "at": "next",
+            "what": "it reaches the rack"
+          }
+        ],
+        "things": [
+          "two orange welding robots",
+          "weld guns",
+          "sparks",
+          "steel part",
+          "faceless grey humanoid"
+        ],
+        "fig": {},
+        "ref": "Figure AI, 'Production at BMW' (19 Nov 2025): Figure 02 loaded sheet-metal parts onto weld fixtures at BMW Group Plant Spartanburg; 84 s total cycle with 37 s load time, parts placed within a 5 mm tolerance; 90,000+ parts, 1,250+ hours, 30,000+ X3s; then retired for Figure 03",
+        "shows": "Two welding robot arms swing in and pinch the part with sparks while the humanoid walks away to the rack."
+      }
+    },
+    {
+      "id": "hours",
+      "role": "build",
+      "say": "Again and again, part after part, shift after shift, on the line.",
+      "events": {
+        "again": {
+          "word": "Again"
+        },
+        "and": {
+          "word": "and"
+        },
+        "part": {
+          "word": "part"
+        },
+        "after": {
+          "word": "after"
+        },
+        "shift": {
+          "word": "shift"
+        },
+        "line": {
+          "word": "line"
+        }
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "params": {
+        "component": "Hours",
+        "place": [
+          "the body shop seen high and wide, the hall's lights cycling from day shift to night shift"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "floor"
+          },
+          {
+            "at": "shift",
+            "size": "medium",
+            "on": "cell"
+          }
+        ],
+        "moments": [
+          {
+            "at": "again",
+            "what": "the humanoid turns from the rack with the next panel"
+          },
+          {
+            "at": "and",
+            "what": "it steps off toward the fixture, the panel level in its hands"
+          },
+          {
+            "at": "part",
+            "what": "the welding robots swing in over the fixture"
+          },
+          {
+            "at": "after",
+            "what": "another car shell glides past"
+          },
+          {
+            "at": "shift",
+            "what": "the hall's lights dim to night and come back up"
+          },
+          {
+            "at": "line",
+            "what": "a car shell glides past behind the cell"
+          }
+        ],
+        "things": [
+          "body shop hall",
+          "faceless grey humanoid",
+          "parts rack",
+          "welding robots",
+          "car shells",
+          "overhead light bars"
+        ],
+        "fig": {},
+        "ref": "Figure AI, 'Production at BMW' (19 Nov 2025): Figure 02 loaded sheet-metal parts onto weld fixtures at BMW Group Plant Spartanburg; 84 s total cycle with 37 s load time, parts placed within a 5 mm tolerance; 90,000+ parts, 1,250+ hours, 30,000+ X3s; then retired for Figure 03",
+        "shows": "Seen from high above, the humanoid carries the next panel to the fixture while welding robots work, car shells pass and the hall's lights cycle through a shift."
+      }
+    },
+    {
+      "id": "payoff",
+      "role": "payoff",
+      "say": "More than {fact1} parts, loaded one by one, into more than {fact3} BMW SUVs.",
+      "events": {
+        "more": {
+          "word": "More"
+        },
+        "parts": {
+          "word": "parts"
+        },
+        "loaded": {
+          "word": "loaded"
+        },
+        "into": {
+          "word": "into"
+        },
+        "bmw": {
+          "word": "BMW"
+        },
+        "suvs": {
+          "word": "SUVs"
+        }
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "params": {
+        "component": "Payoff",
+        "place": [
+          "the end of the line, finished BMW SUV shells rolling out under a parts counter"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "counter"
+          },
+          {
+            "at": "into",
+            "size": "wide",
+            "on": "line"
+          }
+        ],
+        "moments": [
+          {
+            "at": "more",
+            "what": "the parts counter over the line lights"
+          },
+          {
+            "at": "parts",
+            "what": "the parts figure counts up"
+          },
+          {
+            "at": "loaded",
+            "what": "a panel drops onto the stack under the counter"
+          },
+          {
+            "at": "into",
+            "what": "the camera pulls back down the line of car shells"
+          },
+          {
+            "at": "bmw",
+            "what": "the shells roll forward one by one"
+          },
+          {
+            "at": "suvs",
+            "what": "the car count writes on over the line"
+          }
+        ],
+        "things": [
+          "parts counter",
+          "stack of steel parts",
+          "row of BMW SUV shells",
+          "body shop line"
+        ],
+        "fig": {
+          "parts": "{fact1}",
+          "cars": "{fact3}"
+        },
+        "ref": "Figure AI, 'Production at BMW' (19 Nov 2025): Figure 02 loaded sheet-metal parts onto weld fixtures at BMW Group Plant Spartanburg; 84 s total cycle with 37 s load time, parts placed within a 5 mm tolerance; 90,000+ parts, 1,250+ hours, 30,000+ X3s; then retired for Figure 03",
+        "shows": "Over the line a counter climbs to the parts total while a row of SUV shells rolls out and the car count writes on."
+      }
+    },
+    {
+      "id": "loop",
+      "role": "loop",
+      "say": "And each one began like this: one steel part, one fixture, and Figure's humanoid robot.",
+      "events": {
+        "began": {
+          "word": "began"
+        },
+        "part": {
+          "word": "part"
+        },
+        "fixture": {
+          "word": "fixture"
+        },
+        "figures": {
+          "word": "Figure's"
+        },
+        "like": {
+          "word": "like"
+        },
+        "humanoid": {
+          "word": "humanoid"
+        },
+        "robot": {
+          "word": "robot"
+        }
+      },
+      "scene": "directed",
+      "transition": "cut",
+      "params": {
+        "component": "Loop",
+        "place": [
+          "back at the weld fixture, the humanoid's hands over the fixture's glowing target outline"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "fixture"
+          },
+          {
+            "at": "fixture",
+            "size": "close",
+            "on": "outline"
+          },
+          {
+            "at": "humanoid",
+            "size": "medium",
+            "on": "hands"
+          }
+        ],
+        "moments": [
+          {
+            "at": "began",
+            "what": "the humanoid steps up to the fixture with a new part"
+          },
+          {
+            "at": "part",
+            "what": "the part's outline lights"
+          },
+          {
+            "at": "fixture",
+            "what": "the fixture's target outline draws on"
+          },
+          {
+            "at": "figures",
+            "what": "the visor lights as the head tips down"
+          },
+          {
+            "at": "like",
+            "what": "the welding robots fold back up"
+          },
+          {
+            "at": "humanoid",
+            "what": "the hands lower the part toward the outline, as in the first frame"
+          },
+          {
+            "at": "robot",
+            "what": "the part reaches its hover over the plate"
+          }
+        ],
+        "things": [
+          "weld fixture",
+          "target outline",
+          "steel part",
+          "faceless grey humanoid"
+        ],
+        "fig": {},
+        "ref": "Figure AI, 'Production at BMW' (19 Nov 2025): Figure 02 loaded sheet-metal parts onto weld fixtures at BMW Group Plant Spartanburg; 84 s total cycle with 37 s load time, parts placed within a 5 mm tolerance; 90,000+ parts, 1,250+ hours, 30,000+ X3s; then retired for Figure 03",
+        "shows": "The humanoid steps back to the fixture and lowers a new part toward its lit outline, as in the first frame."
+      }
+    }
+  ],
+  "narrator": "am_michael"
+}
