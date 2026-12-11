@@ -1,11 +1,18 @@
 {
   "notifications": [
     {
+      "key": "dd-synthetic-disclosure-off",
+      "severity": "warning",
+      "title": "Uploads tell YouTube our videos contain no synthetic media, but the profile says the 3D reconstructions are disclosed",
+      "detail": "workers/lib/youtube.ts uploadVideo sends status.containsSyntheticMedia: false for every video on every channel. Disaster Desk's profile (rules of its field) says a realistic 3D shot of a real event uses YouTube's altered-or-synthetic disclosure at upload, and earlier research reports assumed it did. Since 27 May 2026 YouTube applies the AI label itself when it detects undisclosed realistic synthetic content, and repeated non-disclosure can lead to removal or suspension from the Partner Program. The on-screen '3D reconstruction · not actual footage' tag stays either way. Upload code is owner-only, so research can't change it.",
+      "fix": "1. Decide whether Disaster Desk's type-accurate 3D reconstructions count as realistic (the profile says yes). 2. If yes, add a per-channel or per-manifest flag (for example channel.json upload.syntheticMedia: true, or true when a video has 3D beats) and pass it as containsSyntheticMedia in workers/lib/youtube.ts uploadVideo. 3. For Shorts already public, tick 'Altered or synthetic content' in YouTube Studio > Details, or leave them; YouTube may label them itself. 4. If no, change the profile's sentence so the agents stop assuming the disclosure."
+    },
+    {
       "key": "dd-ypp-2027",
       "severity": "info",
-      "title": "YouTube raises the Partner Program bar on 1 Feb 2027: long-video watch hours are this channel's route",
-      "detail": "YouTube announced (10 Aug 2026) that channels applying after 31 Jan 2027 need 1,000 subscribers plus 8,000 watch hours in 365 days (now 4,000), or a higher Shorts-views bar (outlets report 10M or 20M in 90 days; YouTube's own page will settle it). Existing partners are unaffected. Disaster Desk's 4 long videos have 0-16 views each and its Shorts 44-1,180, so it cannot reach the current bar before 31 Jan; the 8-10 min long videos are the realistic path (8,000 hours is about 55,000 full views of a 9-minute video). The 1 Oct Shorts 'original content' update targets re-uploads of other creators' videos; our Shorts are scripted and rendered fresh, so they are not affected as far as reported.",
-      "fix": "1. No action needed now. 2. When you review strategy, weigh how the long videos get found (titles, thumbnails, links between Shorts and long videos) over Shorts volume. 3. Check YouTube's YPP help page in January for the final wording."
+      "title": "From 1 Feb 2027 Shorts earn only on channels with 10M qualified Shorts views in 90 days: long videos are this channel's route",
+      "detail": "YouTube's own post (10 Aug 2026) settles what outlets disagreed on: from 1 Feb 2027 Shorts revenue sharing needs 10 million qualified Shorts views over the last 90 days, for members too; below it a channel stays in the Partner Program and keeps earning on long videos, and Shorts revenue resumes once it crosses again. New applicants need 1,000 subscribers plus 8,000 watch hours in 365 days (now 4,000) or a higher Shorts-views bar. Disaster Desk's 31 Shorts have about 12,000 views in total (median 216), so Shorts revenue is far off; long videos (paused until the 31 Dec review) are the realistic path to watch hours.",
+      "fix": "1. No action needed now. 2. At the 31 Dec review, weigh restarting long videos: Shorts build an audience, but under the 2027 terms only long videos earn at this channel's size. 3. Sign the new YPP terms in YouTube Studio before 1 Feb 2027 once the channel is in the program."
     }
   ]
 }

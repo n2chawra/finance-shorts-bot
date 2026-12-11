@@ -1,7 +1,7 @@
 {
   "claudeCode": {
-    "latest": "2.1.341",
-    "checked": "2026-12-11",
+    "latest": "2.1.346",
+    "checked": "2026-12-12",
     "notes": [
       "2.1.330: WebFetch no longer freezes or returns empty on some pages; built-in chart mod; Enterprise sign-in. Nothing to change in the pipeline (read by tonight's geography research run, not fetched again to keep the run lean).",
       "2026-11-23: still 2.1.330 (30-day scheduled tasks, subagent and WebFetch fixes); nothing for the pipeline.",
@@ -22,7 +22,8 @@
       "2026-12-08: still 2.1.337 (raw CHANGELOG.md read); nothing for the pipeline.",
       "2026-12-09: 2.1.338-2.1.339: Haiku 5.5 on cloud providers, a fix for recurring scheduled tasks skipping a run after a resume or restart (our routines may have missed runs before), a fix for a first message after a pause being counted twice toward usage. Nothing to change in the pipeline.",
       "2.1.340: admin effort lock, Vertex sign-in, gateway audit; fixes incl. Esc in a cloud session stopping background agents and messages missing from resumed sessions. Nothing to change in the pipeline.",
-      "2026-12-11: 2.1.341 fixes scheduled tasks sometimes running in several sessions at once and background sessions repeating their first prompt after a restart (fewer duplicate routine runs); customHeadersHelper for gateways. Nothing to change; nothing for the owner."
+      "2026-12-11: 2.1.341 fixes scheduled tasks sometimes running in several sessions at once and background sessions repeating their first prompt after a restart (fewer duplicate routine runs); customHeadersHelper for gateways. Nothing to change; nothing for the owner.",
+      "2026-12-12: 2.1.346 fixes commands with a timeout over 10 minutes being stopped early in cloud sessions (long renders in routines), cloud sessions re-running an old message after Stop, and subagents ending early after starting a Monitor. Nothing to change; nothing for the owner."
     ]
   },
   "sources": {
@@ -131,6 +132,8 @@
     "spacex-crs-7": "2026-12-11: copies this month 1,394 / 958 / 1,239 (Short), above our median: demand, added",
     "chatsworth": "2026-12-11: no Shorts copies; long copies this month 1-143 views and one 9,956; added with the red-signal angle",
     "amtrak-188": "2026-12-11: 5 long copies this week at 1-832 views, all on the 106-in-50 curve and the 1943 Frankford wreck: held back",
-    "smiler-alton-towers": "2026-12-11: fresh demand (Mentour's Black Box 253K in 2 weeks, Ben Frost Short 23.8K) but UK; rule 2 (US or Canada first): held back"
+    "smiler-alton-towers": "2026-12-11: fresh demand (Mentour's Black Box 253K in 2 weeks, Ben Frost Short 23.8K) but UK; rule 2 (US or Canada first): held back",
+    "nasa-genesis-2004": "2026-12-12: biggest videos 63K (10 y) and 45K (15 y), no recent copies or breakout: demand too thin, not added",
+    "britannic-seabed": "2026-12-12: Abyss Atlas Short 52.6K on 238 subs (31 s), but UK, a WWI mine and Titanic-adjacent: rule 2 (US or Canada first), held back"
   }
 }
