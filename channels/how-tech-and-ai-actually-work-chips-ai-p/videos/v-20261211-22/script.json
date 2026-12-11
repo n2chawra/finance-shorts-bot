@@ -1,0 +1,865 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 61473,
+ "story": "machine_works",
+ "shape": "the-liftoff",
+ "currency": "USD",
+ "style": {
+  "palette": "ocean",
+  "genre": "datahall",
+  "key": "E",
+  "bpm": 64,
+  "look": {
+   "stage": "field",
+   "header": "ribbon",
+   "holder": "box",
+   "entrance": "pop"
+  }
+ },
+ "arms": {
+  "length": "45-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "question",
+ "cta": "Hovercraft or ferry: which one would you ride?",
+ "feed_id": "2026-12-09-hovertravel-solent",
+ "facts": [
+  {
+   "label": "Year Hovertravel launched its hovercraft service",
+   "value": 1965,
+   "unit": "year",
+   "as_of": "2026-12-09",
+   "source": "Hovertravel",
+   "url": "https://hovertravel.co.uk/about/"
+  },
+  {
+   "label": "Crossing time between Southsea and Ryde, in minutes (just under)",
+   "value": 10,
+   "unit": "count",
+   "as_of": "2026-12-09",
+   "source": "Hovertravel",
+   "url": "https://hovertravel.co.uk/about/"
+  },
+  {
+   "label": "Passengers who have travelled on the service (over)",
+   "value": 30,
+   "unit": "count_million",
+   "as_of": "2026-12-09",
+   "source": "Hovertravel",
+   "url": "https://hovertravel.co.uk/about/"
+  },
+  {
+   "label": "Hovercraft in the fleet",
+   "value": 2,
+   "unit": "count",
+   "as_of": "2026-12-09",
+   "source": "Hovertravel",
+   "url": "https://hovertravel.co.uk/about/"
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "cushion",
+  "sec": 1.5,
+  "words": "Floating on *air*",
+  "tag": "Hovertravel",
+  "angle": "secret",
+  "references": [
+   {
+    "id": "HnJLT8wFyhY",
+    "views": 11574670,
+    "what": "a giant hovercraft skimming over the sea, spray round its skirt"
+   }
+  ],
+  "pattern": "P1: the machine cut open with its inside lit; ours shows our craft x-rayed with the glowing air cushion under its hull"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "What holds Hovertravel's hovercraft up above the sea?",
+   "events": {
+    "holds": {
+     "word": "holds"
+    },
+    "hovertravels": {
+     "word": "Hovertravel's"
+    },
+    "hovercraft": {
+     "word": "hovercraft"
+    },
+    "up": {
+     "word": "up"
+    },
+    "sea": {
+     "word": "sea"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": [
+     "the Solent at Southsea, the hovercraft skimming low over the waves toward the camera, spray round its skirt"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "hero"
+     },
+     {
+      "at": "up",
+      "size": "close",
+      "on": "low"
+     }
+    ],
+    "moments": [
+     {
+      "at": "holds",
+      "what": "the whole hovercraft skims in at us over the waves, its propellers a blur, nosing up"
+     },
+     {
+      "at": "hovertravels",
+      "what": "spray bursts out round its skirt"
+     },
+     {
+      "at": "hovercraft",
+      "what": "it slides sideways a little on the water"
+     },
+     {
+      "at": "up",
+      "what": "the camera drops toward the waterline; the craft lifts and air spills out under its skirt"
+     },
+     {
+      "at": "sea",
+      "what": "a thin bright line marks the gap between skirt and water"
+     }
+    ],
+    "things": [
+     "passenger hovercraft",
+     "sea",
+     "spray",
+     "rubber skirt",
+     "ducted propellers"
+    ],
+    "fig": {},
+    "ref": "Hovertravel, About (2026): established 1965, Southsea to Ryde in just under 10 minutes, over 30 million passengers, two craft (Island Flyer, Solent Flyer, Griffon Hoverwork 12000TD); hovercraft principle: lift fans blow air under the hull, a flexible skirt holds it in as a cushion, separate propellers push and air rudders steer",
+    "shows": "The hovercraft skims over the waves with spray round its skirt, and close at the waterline a thin gap of air shows under it."
+   }
+  },
+  {
+   "id": "fan",
+   "role": "promise",
+   "say": "Its lift fan pulls air in on the deck and blows it down under the hull.",
+   "events": {
+    "its": {
+     "word": "Its"
+    },
+    "lift": {
+     "word": "lift"
+    },
+    "fan": {
+     "word": "fan"
+    },
+    "air": {
+     "word": "air"
+    },
+    "deck": {
+     "word": "deck"
+    },
+    "down": {
+     "word": "down"
+    },
+    "hull": {
+     "word": "hull"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut",
+   "params": {
+    "component": "Fan",
+    "place": [
+     "the same craft, its near side x-rayed: the lift fan on deck, the duct down into the hull"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "hero"
+     },
+     {
+      "at": "fan",
+      "size": "close",
+      "on": "fanTop"
+     },
+     {
+      "at": "down",
+      "size": "wide",
+      "on": "cutSide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "its",
+      "what": "the near side turns see-through"
+     },
+     {
+      "at": "lift",
+      "what": "the lift fan's grille lights on the deck"
+     },
+     {
+      "at": "fan",
+      "what": "the fan's blades spin up to a blur"
+     },
+     {
+      "at": "air",
+      "what": "air dots stream into the intake"
+     },
+     {
+      "at": "deck",
+      "what": "the dots pour into the fan"
+     },
+     {
+      "at": "down",
+      "what": "they rush down the duct"
+     },
+     {
+      "at": "hull",
+      "what": "they spread out under the hull"
+     }
+    ],
+    "things": [
+     "see-through hovercraft",
+     "lift fan",
+     "duct",
+     "air dots",
+     "hull"
+    ],
+    "fig": {},
+    "ref": "Hovertravel, About (2026): established 1965, Southsea to Ryde in just under 10 minutes, over 30 million passengers, two craft (Island Flyer, Solent Flyer, Griffon Hoverwork 12000TD); hovercraft principle: lift fans blow air under the hull, a flexible skirt holds it in as a cushion, separate propellers push and air rudders steer",
+    "shows": "On the x-rayed craft the deck fan spins up and blue air dots stream in, down its duct and spread under the hull."
+   }
+  },
+  {
+   "id": "skirt",
+   "role": "build",
+   "say": "But air leaks out the sides. So a rubber skirt wraps the hull and traps it.",
+   "events": {
+    "but": {
+     "word": "But"
+    },
+    "leaks": {
+     "word": "leaks"
+    },
+    "sides": {
+     "word": "sides"
+    },
+    "rubber": {
+     "word": "rubber"
+    },
+    "skirt": {
+     "word": "skirt"
+    },
+    "wraps": {
+     "word": "wraps"
+    },
+    "traps": {
+     "word": "traps"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut",
+   "params": {
+    "component": "Skirt",
+    "place": [
+     "low beside the craft at the waterline, the skirt along its side"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "side3q"
+     },
+     {
+      "at": "skirt",
+      "size": "close",
+      "on": "skirtNear"
+     }
+    ],
+    "moments": [
+     {
+      "at": "but",
+      "what": "the skirt goes slack and air dots escape out the sides"
+     },
+     {
+      "at": "leaks",
+      "what": "the craft sinks a little as the air escapes"
+     },
+     {
+      "at": "sides",
+      "what": "spray of escaping air fans out low"
+     },
+     {
+      "at": "rubber",
+      "what": "the rubber bag round the hull lights amber"
+     },
+     {
+      "at": "skirt",
+      "what": "the skirt inflates, swelling round the hull"
+     },
+     {
+      "at": "wraps",
+      "what": "its fingers stretch down to the water"
+     },
+     {
+      "at": "traps",
+      "what": "the air dots stay inside, packed under the hull"
+     }
+    ],
+    "things": [
+     "rubber skirt",
+     "inflated bag",
+     "skirt fingers",
+     "air dots",
+     "hull"
+    ],
+    "fig": {},
+    "ref": "Hovertravel, About (2026): established 1965, Southsea to Ryde in just under 10 minutes, over 30 million passengers, two craft (Island Flyer, Solent Flyer, Griffon Hoverwork 12000TD); hovercraft principle: lift fans blow air under the hull, a flexible skirt holds it in as a cushion, separate propellers push and air rudders steer",
+    "shows": "Air dots leak out the sides until the rubber skirt swells round the hull and its fingers reach the water, trapping the dots inside.",
+    "studied": "x-ray-opacity-reveal"
+   }
+  },
+  {
+   "id": "cushion",
+   "role": "build",
+   "say": "That air pushes up, and the whole craft rises on a cushion.",
+   "events": {
+    "that": {
+     "word": "That"
+    },
+    "pushes": {
+     "word": "pushes"
+    },
+    "whole": {
+     "word": "whole"
+    },
+    "rises": {
+     "word": "rises"
+    },
+    "cushion": {
+     "word": "cushion"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut",
+   "params": {
+    "component": "Cushion",
+    "place": [
+     "the craft side-on, cut away below the waterline, the air cushion under it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "cutSide"
+     },
+     {
+      "at": "pushes",
+      "size": "close",
+      "on": "skirtNear"
+     },
+     {
+      "at": "rises",
+      "size": "wide",
+      "on": "cutSide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "that",
+      "what": "the cushion of dots under the hull glows"
+     },
+     {
+      "at": "pushes",
+      "what": "up-arrows of pressure press on the hull's underside"
+     },
+     {
+      "at": "whole",
+      "what": "the craft shudders"
+     },
+     {
+      "at": "rises",
+      "what": "it rises on the cushion, the gap opening"
+     },
+     {
+      "at": "cushion",
+      "what": "spray rings out from the skirt as it settles high"
+     }
+    ],
+    "things": [
+     "hovercraft side-on",
+     "air cushion",
+     "pressure arrows",
+     "skirt",
+     "sea"
+    ],
+    "fig": {},
+    "ref": "Hovertravel, About (2026): established 1965, Southsea to Ryde in just under 10 minutes, over 30 million passengers, two craft (Island Flyer, Solent Flyer, Griffon Hoverwork 12000TD); hovercraft principle: lift fans blow air under the hull, a flexible skirt holds it in as a cushion, separate propellers push and air rudders steer",
+    "shows": "The trapped air pushes on the hull's underside and the whole craft rises on it, the gap under the skirt opening."
+   }
+  },
+  {
+   "id": "props",
+   "role": "build",
+   "say": "Floating, it can't push off the water. So two big propellers on its back blow it forward.",
+   "events": {
+    "floating": {
+     "word": "Floating"
+    },
+    "push": {
+     "word": "push"
+    },
+    "water": {
+     "word": "water"
+    },
+    "two": {
+     "word": "two"
+    },
+    "propellers": {
+     "word": "propellers"
+    },
+    "blow": {
+     "word": "blow"
+    },
+    "forward": {
+     "word": "forward"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut",
+   "params": {
+    "component": "Thrust",
+    "place": [
+     "behind the stern, the two ducted propellers and their rudders"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "stern3q"
+     },
+     {
+      "at": "propellers",
+      "size": "close",
+      "on": "rudderNear"
+     },
+     {
+      "at": "forward",
+      "size": "medium",
+      "on": "stern3q"
+     }
+    ],
+    "moments": [
+     {
+      "at": "floating",
+      "what": "the craft hangs on its cushion, drifting"
+     },
+     {
+      "at": "push",
+      "what": "a ripple shows under the skirt, nothing gripping the water"
+     },
+     {
+      "at": "water",
+      "what": "the craft drifts slightly sideways"
+     },
+     {
+      "at": "two",
+      "what": "both propeller ducts light"
+     },
+     {
+      "at": "propellers",
+      "what": "the propellers spin up to a blur"
+     },
+     {
+      "at": "blow",
+      "what": "a jet of air streams out behind"
+     },
+     {
+      "at": "forward",
+      "what": "it squats, then surges forward, nose lifting"
+     }
+    ],
+    "things": [
+     "two ducted propellers",
+     "rudders",
+     "stern",
+     "air jet",
+     "sea"
+    ],
+    "fig": {},
+    "ref": "Hovertravel, About (2026): established 1965, Southsea to Ryde in just under 10 minutes, over 30 million passengers, two craft (Island Flyer, Solent Flyer, Griffon Hoverwork 12000TD); hovercraft principle: lift fans blow air under the hull, a flexible skirt holds it in as a cushion, separate propellers push and air rudders steer",
+    "shows": "The two propellers at the stern spin up, a jet of air streams back and the craft surges forward."
+   }
+  },
+  {
+   "id": "steer",
+   "role": "turn",
+   "say": "So how does it steer with no keel in the water? Rudders in that blast of air.",
+   "events": {
+    "steer": {
+     "word": "steer"
+    },
+    "keel": {
+     "word": "keel"
+    },
+    "water": {
+     "word": "water"
+    },
+    "rudders": {
+     "word": "rudders"
+    },
+    "blast": {
+     "word": "blast"
+    },
+    "air": {
+     "word": "air"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut",
+   "params": {
+    "component": "Steer",
+    "place": [
+     "above the craft, the sea below, the rudders behind the propellers"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "sternHigh"
+     },
+     {
+      "at": "rudders",
+      "size": "close",
+      "on": "rudderNear"
+     },
+     {
+      "at": "air",
+      "size": "medium",
+      "on": "sternHigh"
+     }
+    ],
+    "moments": [
+     {
+      "at": "steer",
+      "what": "high behind the stern, the whole craft drifts over the sea"
+     },
+     {
+      "at": "keel",
+      "what": "a red ghost keel shows under the hull, then fades"
+     },
+     {
+      "at": "water",
+      "what": "the sea slides under the craft"
+     },
+     {
+      "at": "rudders",
+      "what": "the rudders behind the ducts light"
+     },
+     {
+      "at": "blast",
+      "what": "the air jet streams back over the rudders; they swing and the craft starts to curve"
+     },
+     {
+      "at": "air",
+      "what": "the camera eases back as the turn finishes, the wake bending behind"
+     }
+    ],
+    "things": [
+     "rudders",
+     "air jet",
+     "hovercraft from above",
+     "wake on the sea"
+    ],
+    "fig": {},
+    "ref": "Hovertravel, About (2026): established 1965, Southsea to Ryde in just under 10 minutes, over 30 million passengers, two craft (Island Flyer, Solent Flyer, Griffon Hoverwork 12000TD); hovercraft principle: lift fans blow air under the hull, a flexible skirt holds it in as a cushion, separate propellers push and air rudders steer",
+    "shows": "From above, the rudders swing in the propellers' blast and the craft curves across the water, leaving a wake."
+   }
+  },
+  {
+   "id": "route",
+   "role": "build",
+   "say": "Since {fact1}, Hovertravel has flown it between Southsea and Ryde in just under {fact2} minutes.",
+   "events": {
+    "since": {
+     "word": "Since"
+    },
+    "hovertravel": {
+     "word": "Hovertravel"
+    },
+    "flown": {
+     "word": "flown"
+    },
+    "southsea": {
+     "word": "Southsea"
+    },
+    "ryde": {
+     "word": "Ryde"
+    },
+    "under": {
+     "word": "under"
+    },
+    "minutes": {
+     "word": "minutes"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut",
+   "params": {
+    "component": "Route",
+    "place": [
+     "Southsea's hovercraft terminal at the water's edge, the Solent and Ryde's shore across it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "board"
+     },
+     {
+      "sec": 1.3,
+      "size": "medium",
+      "on": "board2"
+     },
+     {
+      "at": "flown",
+      "size": "wide",
+      "on": "solent"
+     }
+    ],
+    "moments": [
+     {
+      "at": "since",
+      "what": "the sign on the Southsea terminal lights with the year"
+     },
+     {
+      "at": "hovertravel",
+      "what": "the craft lifts on its pad beside the terminal"
+     },
+     {
+      "at": "flown",
+      "what": "it slides off the beach onto the Solent"
+     },
+     {
+      "at": "southsea",
+      "what": "the Southsea label writes on over the terminal"
+     },
+     {
+      "at": "ryde",
+      "what": "the far shore across the water is labelled Ryde"
+     },
+     {
+      "at": "under",
+      "what": "the crossing time starts counting on the route marker in the sea"
+     },
+     {
+      "at": "minutes",
+      "what": "the crossing time lands on the marker"
+     }
+    ],
+    "things": [
+     "terminal",
+     "sign on the terminal",
+     "route marker in the sea",
+     "hovercraft",
+     "Solent",
+     "Ryde's shore"
+    ],
+    "fig": {
+     "year": "{fact1}",
+     "mins": "{fact2}"
+    },
+    "ref": "Hovertravel, About (2026): established 1965, Southsea to Ryde in just under 10 minutes, over 30 million passengers, two craft (Island Flyer, Solent Flyer, Griffon Hoverwork 12000TD); hovercraft principle: lift fans blow air under the hull, a flexible skirt holds it in as a cushion, separate propellers push and air rudders steer",
+    "shows": "The terminal's board shows the year as the craft lifts off its pad and slides out across the Solent toward Ryde, the crossing time landing on the board."
+   }
+  },
+  {
+   "id": "beach",
+   "role": "payoff",
+   "say": "And at Ryde there's no harbour: it drives straight up the beach, with more than {fact3} passengers carried.",
+   "events": {
+    "ryde": {
+     "word": "Ryde"
+    },
+    "harbour": {
+     "word": "harbour"
+    },
+    "drives": {
+     "word": "drives"
+    },
+    "straight": {
+     "word": "straight"
+    },
+    "beach": {
+     "word": "beach"
+    },
+    "more": {
+     "word": "more"
+    },
+    "passengers": {
+     "word": "passengers"
+    },
+    "carried": {
+     "word": "carried"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut",
+   "params": {
+    "component": "Beach",
+    "place": [
+     "the beach at Ryde, the craft coming up out of the waves onto the sand and the concrete pad"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "beach"
+     },
+     {
+      "at": "beach",
+      "size": "wide",
+      "on": "pad"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ryde",
+      "what": "the craft runs in toward Ryde's beach"
+     },
+     {
+      "at": "harbour",
+      "what": "a ghost harbour wall rises in red at the water's edge and fades"
+     },
+     {
+      "at": "drives",
+      "what": "it leaves the water and climbs the sand"
+     },
+     {
+      "at": "straight",
+      "what": "sand and spray blow out round the skirt"
+     },
+     {
+      "at": "beach",
+      "what": "it settles on the concrete pad"
+     },
+     {
+      "at": "more",
+      "what": "passengers waiting by the terminal step toward the pad"
+     },
+     {
+      "at": "passengers",
+      "what": "the passenger counter on the terminal counts up"
+     },
+     {
+      "at": "carried",
+      "what": "the waiting passengers walk out to the craft"
+     }
+    ],
+    "things": [
+     "hovercraft",
+     "beach",
+     "concrete pad",
+     "terminal",
+     "passenger counter",
+     "waiting passengers"
+    ],
+    "fig": {
+     "pax": "{fact3}"
+    },
+    "ref": "Hovertravel, About (2026): established 1965, Southsea to Ryde in just under 10 minutes, over 30 million passengers, two craft (Island Flyer, Solent Flyer, Griffon Hoverwork 12000TD); hovercraft principle: lift fans blow air under the hull, a flexible skirt holds it in as a cushion, separate propellers push and air rudders steer",
+    "shows": "The hovercraft runs out of the waves and climbs the beach onto the pad as the passenger counter on the terminal counts up."
+   }
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "say": "Then the fan spins up again, and Hovertravel's hovercraft lifts off for the sea.",
+   "events": {
+    "fan": {
+     "word": "fan"
+    },
+    "again": {
+     "word": "again"
+    },
+    "hovertravels": {
+     "word": "Hovertravel's"
+    },
+    "lifts": {
+     "word": "lifts"
+    },
+    "sea": {
+     "word": "sea"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": [
+     "on the pad at Ryde, the craft settled on its skirt, then lifting and turning back out to sea"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "padWide"
+     },
+     {
+      "at": "lifts",
+      "size": "medium",
+      "on": "outbound"
+     }
+    ],
+    "moments": [
+     {
+      "at": "fan",
+      "what": "the lift fan spins up"
+     },
+     {
+      "at": "again",
+      "what": "the skirt swells"
+     },
+     {
+      "at": "hovertravels",
+      "what": "the craft lifts on its cushion"
+     },
+     {
+      "at": "lifts",
+      "what": "sand blows out round the skirt; it swings round and slides down onto the waves"
+     },
+     {
+      "at": "sea",
+      "what": "it skims at us over the sea, 3/4 from the front, as in the first frame"
+     }
+    ],
+    "things": [
+     "hovercraft",
+     "lift fan",
+     "skirt",
+     "beach pad",
+     "sea"
+    ],
+    "fig": {},
+    "ref": "Hovertravel, About (2026): established 1965, Southsea to Ryde in just under 10 minutes, over 30 million passengers, two craft (Island Flyer, Solent Flyer, Griffon Hoverwork 12000TD); hovercraft principle: lift fans blow air under the hull, a flexible skirt holds it in as a cushion, separate propellers push and air rudders steer",
+    "shows": "The fan spins up, the skirt swells, the craft lifts and slides back down the beach onto the waves."
+   }
+  }
+ ],
+ "narrator": "am_michael"
+}
