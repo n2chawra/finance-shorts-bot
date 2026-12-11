@@ -144,9 +144,10 @@ export const Hovercraft: React.FC<HovercraftProps> = ({ lift = 1, skirt = 1, fan
 };
 
 /** The sea: a wide plane whose vertices rise and fall in moving waves (`t` frames, `chop` 0..1). */
-export const Sea: React.FC<Group & { t: number; chop?: number; size?: number; color?: string }> = ({ t, chop = 0.5, size = 60, color = "#1f5b7a", ...g }) => {
+export const Sea: React.FC<Group & { t: number; chop?: number; size?: number; color?: string; gloss?: number }> = ({ t, chop = 0.5, size = 60, color = "#1f5b7a", gloss = 1, ...g }) => {
   const geo = useMemo(() => new THREE.PlaneGeometry(size, size, 120, 120), [size]);
-  const m = useMemo(() => new THREE.MeshPhysicalMaterial({ color, roughness: 0.18, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.15 }), [color]);
+  /** `gloss` 1 = the mirror-like default; lower it so a camera facing the sun gets no blown-out glare. */
+  const m = useMemo(() => new THREE.MeshPhysicalMaterial({ color, roughness: 0.18 + 0.5 * (1 - gloss), metalness: 0.1 * gloss, clearcoat: gloss, clearcoatRoughness: 0.15 + 0.4 * (1 - gloss) }), [color, gloss]);
   useLayoutEffect(() => {
     const pos = geo.attributes.position as THREE.BufferAttribute;
     const a = 0.035 + 0.06 * chop;
