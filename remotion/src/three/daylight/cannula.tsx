@@ -238,6 +238,11 @@ export const Trolley: React.FC<{ at: V3; drawer?: number }> = ({ at, drawer = 0 
     <group position={at}>
       <mesh position={[0, -0.02, 0]} castShadow receiveShadow material={steelM}><BevelGeometry args={[0.6, 0.03, 0.42]} /></mesh>
       <mesh position={[0, 0.0, 0]} receiveShadow material={mat("traytop", "#e5e9ea", 0.35, 0.6)}><BevelGeometry args={[0.5, 0.012, 0.32]} /></mesh>
+      {/* a green sterile drape on the tray, a steel kidney dish, cotton swabs and a tape roll */}
+      <mesh position={[0, 0.0075, 0]} receiveShadow material={mat("drape", "#3f8f7a", 0.9)}><BevelGeometry args={[0.46, 0.003, 0.29]} /></mesh>
+      <mesh position={[-0.17, 0.018, -0.09]} scale={[1.4, 0.35, 0.8]} castShadow material={mat("kidney", "#cfd4d8", 0.2, 0.95)}><sphereGeometry args={[0.045, 24, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} /></mesh>
+      {[0, 1, 2].map((i) => <mesh key={i} position={[0.17 + i * 0.018, 0.016, -0.1]} castShadow material={mat("cotton", "#fbfbf8", 0.95)}><sphereGeometry args={[0.011, 12, 10]} /></mesh>)}
+      <mesh position={[0.18, 0.017, 0.1]} rotation-x={Math.PI / 2} castShadow material={mat("taperoll", "#f2efe6", 0.6)}><torusGeometry args={[0.018, 0.008, 10, 24]} /></mesh>
       {[[-0.27, -0.18], [0.27, -0.18], [-0.27, 0.18], [0.27, 0.18]].map(([x, z], i) => <mesh key={i} position={[x!, -0.46, z!]} castShadow material={steelM}><cylinderGeometry args={[0.012, 0.012, 0.88, 8]} /></mesh>)}
       <mesh position={[0, -0.5, 0]} castShadow receiveShadow material={steelM}><BevelGeometry args={[0.58, 0.02, 0.4]} /></mesh>
       <group position={[0, -0.12, 0.02 + drawer * 0.22]}>
