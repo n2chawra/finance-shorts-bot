@@ -1,7 +1,7 @@
 {
   "claudeCode": {
-    "latest": "2.1.341",
-    "checked": "2026-12-11",
+    "latest": "2.1.345",
+    "checked": "2026-12-12",
     "notes": [
       "2.1.325: scheduled tasks ask before running a skill that declares allowed-tools or hooks unless Skill(name) is in permissions.allow",
       "2.1.328: auto mode on more cloud platforms; mcp_tool hooks can block on a failed call. Nothing for the pipeline.",
@@ -23,7 +23,8 @@
       "2026-12-07: still 2.1.337, no new release. Nothing for the pipeline.",
       "2.1.339: Haiku 5.5 on Bedrock/Vertex/Foundry, a prompt before continuing under another account, fixes (scheduled task timing among them). Nothing for the pipeline on the Pro plan.",
       "2.1.340: admin effort lock, gateway audit fields, many desktop/cloud fixes (Esc no longer stops background agents in cloud sessions). Nothing for the pipeline.",
-      "2.1.341: fixes scheduled tasks sometimes running in several sessions at once (could explain any doubled routine run), customHeadersHelper for gateways. Nothing to change."
+      "2.1.341: fixes scheduled tasks sometimes running in several sessions at once (could explain any doubled routine run), customHeadersHelper for gateways. Nothing to change.",
+      "2.1.345: subagents in scheduled tasks no longer get the whole task; one-time/API-triggered runs retried on startup problems; fast mode now says it draws from usage credits (never turn it on in routines). Nothing to change in code."
     ]
   },
   "sources": {
@@ -138,5 +139,8 @@
       "Iffy Atlas",
       "Meridian Anatomy"
     ]
+  },
+  "youtube": {
+    "2026-12-12": "No confirmed Shorts policy or algorithm change in Nov-Dec 2026. July 2026 rewording of 'inauthentic content' to 'Generic or Repetitive Content' (template-based near-identical videos lose YPP) still the live rule. 1 Feb 2027 YPP bar already in notifications."
   }
 }
