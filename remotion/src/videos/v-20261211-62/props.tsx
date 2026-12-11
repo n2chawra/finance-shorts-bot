@@ -127,7 +127,12 @@ export const FillBeat: React.FC<{
   const m = motion(p);
   const labels = (p.beat.params as { labels?: Record<string, string> }).labels ?? {};
   const fig = (p.beat.params as { fig?: Record<string, string> }).fig ?? {};
-  const frame = camera(m, keys.map(([e, f], i) => [e === 0 ? 0 : m.at(e, 10 + i * 30), f] as [number, Frame]));
+  const base = camera(m, keys.map(([e, f], i) => [e === 0 ? 0 : m.at(e, 10 + i * 30), f] as [number, Frame]));
+  // same-size pans on the camera keys given in seconds (params.camera), so the map moves while a year is read
+  const secs = ((p.beat.params as { camera?: { sec?: number }[] }).camera ?? []).map((c) => c.sec ?? 0).filter((s) => s > 0);
+  let dx = 0;
+  secs.forEach((s, i) => { const k = Math.round(s * p.fps); dx += (i % 2 === 0 ? 0.3 : -0.25) * m.lerp([k - 4, k + 18], [0, 1]); });
+  const frame: Frame = { center: [base.center[0] + dx, base.center[1] + dx * 0.3], scale: base.scale };
   const states: Record<string, StateFx> = { ...painted(before), ...(extra ? extra(m) : {}) };
   for (const it of items) {
     const a = m.at(it.at, it.fallback);

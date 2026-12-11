@@ -16,7 +16,7 @@ const Odisha: React.FC<SceneProps> = (p) => {
     <FillBeat p={p} before={["Madhya Pradesh", "Bihar", "Telangana", "Andhra Pradesh", "Goa", "Tamil Nadu", "Karnataka"]}
       keys={[[0, F.central], ["odisha", F.east]]}
       extra={() => ({ "West Bengal": { fill: COLOUR["West Bengal"]!, lift: 0.15 + 0.35 * m.pulse(dn + 4, 14), trace: m.lerp([yn, yn + 20], [0, 1]) } })}
-      items={[{ state: "Odisha", at: "odisha", tagAt: "tag", figKey: "year", fallback: 20, stamp: "alag", dx: -170, dy: 200 }]}
+      items={[{ state: "Odisha", at: "odisha", tagAt: "tag", figKey: "year", fallback: 20, stamp: "alag", dx: -120, dy: -300 }]}
       children={() => (
         <>
           <At at={PIN["West Bengal"]!}>{(x, y) => <FoodTag x={x} y={y} name={labels["West Bengal"] ?? ""} k={m.pop(yn - 4, 8)} hit={dn} dx={-40} dy={-260} />}</At>
