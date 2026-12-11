@@ -1,23 +1,6 @@
 {
   "merges": [
     {
-      "at": "2026-11-19T04:13:12+00:00",
-      "dayIst": "2026-11-19",
-      "agent": "scout",
-      "branch": "agent/scout/2026-11-19",
-      "result": "merged",
-      "reasons": [],
-      "files": [
-        "channels/paisa-panchayat/longform/2026-11-19.md",
-        "channels/paisa-panchayat/longform/backlog.json",
-        "channels/paisa-panchayat/longform/topics.json",
-        "channels/paisa-panchayat/notifications/scout.json",
-        "improvement/activity/2026-11-19-scout.json"
-      ],
-      "commit": "bf4841e62efadf20867fb1ef0c01ec71fdce8539",
-      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/44456757097"
-    },
-    {
       "at": "2026-11-19T04:43:20+00:00",
       "dayIst": "2026-11-19",
       "agent": "scout",
@@ -6552,6 +6535,47 @@
       ],
       "commit": "7a99625ffdf05d84bbda2aee7c8e1c11d9302113",
       "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/48767788867"
+    },
+    {
+      "at": "2026-12-11T15:41:55+00:00",
+      "dayIst": "2026-12-11",
+      "agent": "auditor",
+      "branch": "agent/auditor/2026-12-12",
+      "result": "blocked",
+      "reasons": [
+        "apps/dashboard/src/app/page.tsx: changes the upload schedule settings (owner only)",
+        "apps/dashboard/src/lib/store.db.ts: changes the upload schedule settings (owner only)",
+        "apps/dashboard/src/lib/store.sample.ts: changes the upload schedule settings (owner only)",
+        "workers/tests/publishing.test.ts: changes the upload schedule settings (owner only)"
+      ],
+      "files": [
+        "apps/dashboard/src/app/page.tsx",
+        "apps/dashboard/src/lib/posting-plan.ts",
+        "apps/dashboard/src/lib/schemas.ts",
+        "apps/dashboard/src/lib/store.db.ts",
+        "apps/dashboard/src/lib/store.sample.ts",
+        "channels/business-documentaries-rise-and-fall-of/analysis/videos.json",
+        "channels/disasters-and-engineering-failures-expla/analysis/videos.json",
+        "channels/geography-maps-geopolitical-mysteries/analysis/videos.json",
+        "channels/geography-maps-geopolitical-mysteries/feedback-acks/auditor.json",
+        "channels/geography-maps-geopolitical-mysteries/notifications/auditor.json",
+        "channels/how-tech-and-ai-actually-work-chips-ai-p/analysis/videos.json",
+        "channels/how-tech-and-ai-actually-work-chips-ai-p/feedback-acks/auditor.json",
+        "channels/india-maps/notifications/auditor.json",
+        "channels/kaise-chalta-hai/notifications/auditor.json",
+        "improvement/activity/2026-12-12-auditor.json",
+        "improvement/auditor/2026-12-12.md",
+        "improvement/auditor/backlog.json",
+        "improvement/auditor/state.json",
+        "renderer/tests/test_end_cast.py",
+        "renderer/timeline/build.py",
+        "workers/lib/stats-order.ts",
+        "workers/stats.ts",
+        "workers/tests/publishing.test.ts",
+        "workers/tests/stats-order.test.ts"
+      ],
+      "commit": "",
+      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/48816315167"
     }
   ]
 }
