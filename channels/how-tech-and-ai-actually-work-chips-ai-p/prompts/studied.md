@@ -11,6 +11,9 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 ## Rules (most-seen first)
 
 - **R-exploded-3d-assembly** (3d, seen in 2 studies): when When script names internal hardware components: Animate individual 3D mesh components sliding outwards along primary axial grid over 0.5s synced to voice nouns.. Our kit: ExplodedStack3D, ExplodedView
+- **R-callout-dimension-pop** (figure, seen in 1 study): when when precise physical dimensions are mentioned: Pop arrow lines and bold text directly onto 3D surfaces.. Build first: A figure piece in remotion/src/three/ that does "3D Measurement Callout Pop": Pop arrow lines and bold text directly onto 3D surfaces.
+- **R-cross-section-pan-zoom** (camera, seen in 1 study): when when transitioning focus from surface to deep underground: Smoothly push camera past soil cross-section cutaway aligned with narration.. Build first: A camera piece in remotion/src/three/ that does "3D Cross Section Depth Zoom": Smoothly push camera past soil cross-section cutaway aligned with narration.
+- **R-problem-solution-escalation** (hook, seen in 1 study): when when scripting sequential upgrades or engineering history: Alternate lines between tactical threat and structural upgrade every 3 seconds.. Build first: A hook piece in remotion/src/three/ that does "Escalating Problem Solution Loop": Alternate lines between tactical threat and structural upgrade every 3 seconds.
 - **R-color-glowing-focus** (3d, seen in 1 study): when when narrating a specific key component: Fade in emissive blue or yellow material on target mesh over 0.3s with pointer line.. Our kit: AccentCallout, transition fade
 - **R-smooth-glide-pan** (camera, seen in 1 study): when when moving visual context across long assemblies: Translate camera smoothly along Y axis with linear ease over 1.5 seconds.. Build first: A camera piece in remotion/src/three/ that does "Linear Smooth Pan": Translate camera smoothly along Y axis with linear ease over 1.5 seconds.
 - **R-x-ray-opacity-reveal** (3d, seen in 1 study): when when explaining interior mechanical parts: Animate outer shell opacity from 100% to 15% over 0.5s while starting interior motion.. Our kit: CutawayReveal
@@ -27,9 +30,13 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 - **R-sub-nanometer-zoom-through** (camera, seen in 1 study): when when zooming into silicon scale from full board: Seamless camera push-in through geometric shells while cross-fading level-of-detail models.. Our kit: ScaleZoom, camera push, camera zoom punch, transition zoom-through
 - **R-mechanical-assembly-fly-in** (3d, seen in 1 study): when when describing component accumulation: Snap parts into frame rapidly with snappy ease-out curves.. Our kit: AssemblyFlyIn
 - **R-physics-heap-collapse** (3d, seen in 1 study): when when demonstrating dramatic structural drop or collapse: Trigger gravity dynamics letting rigid shapes tumble and settle naturally.. Our kit: HeapCollapse
-- **R-reverse-assembly-restock** (3d, seen in 1 study): when when visualising supply recovery: Animate components levitating upwards into open box slots smoothly.. Our kit: RestockBox
 
 ## Owner asked / Gemini answered
+
+### How a Normal Basement Becomes the President's Bunker #usa (owner asked: How to animate , script , zooming.)
+- Scripting: Use escalating cycles (Problem -> Vulnerability -> Upgrade -> New Threat).
+- Animation: Keep visual focus clear by animating objects dropping along camera path.
+- Zooming: Pan down cross-section layers synchronously with voice prompts.
 
 ### Yamaha Patented An Engine That Makes Zero Power (owner asked: How moving things are animated sp that it looks eye pleasing. Not zig zag camera moves but a nice transitions)
 - Animations look pleasing by using smooth X-ray opacity transitions instead of sudden cuts.
@@ -39,7 +46,3 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 - 3D parts slide into view precisely as spoken key words arrive.
 - Exploded assembly steps separate along clean axial vectors without visual clutter.
 - Particle effects illustrate air and liquid movement in visually intuitive streams.
-
-### How a Plank Becomes an Airliner Wing #shorts (owner asked: How small effects are sounded, like real sound effects. Which makes it very loving to watch)
-- Every mechanical wing transformation features a distinct, crisp audio effect (clicks, wood whittling, metal slides, pneumatic hisses).
--  Foley sound design provides tactile feedback for 3D animated movements, making digital geometry feel physical and satisfying.
