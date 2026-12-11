@@ -22,6 +22,7 @@ import { analyticsStartDay, channelDays } from "./lib/analytics.ts";
 import { DAY_METRICS, TokenError, accessToken, dailyStats, report, retentionCurve } from "./lib/youtube.ts";
 import { CHANNEL_ONE, videoFile } from "./lib/channels.ts";
 import { activeChannels, tokenOf, type ChannelToken } from "./lib/channel-auth.ts";
+import { eachLimit, stalestFirst } from "./lib/stats-order.ts";
 
 const DAY_MS = 86_400_000;
 const KEEP_DAYS = 365;       // history fetched and kept per video
@@ -30,6 +31,9 @@ const STALE_DAYS = 30;       // policy limit for unrefreshed API data
 type Run = { channelId: string; key: (k: string) => string; label: string };
 const REFRESHED_KEY = "statsRefreshedAt";
 const FAILING_KEY = "statsFailing";   // what failed last run (lib/stats-failures.ts)
+const PARALLEL = 4;                   // videos read from YouTube Analytics at once (one at a time took ~2.5 min a channel)
+/** Channel #1 kept the plain setting keys (lib/channel-scopes.ts PLAIN_KEY_CHANNEL). */
+const keyOf = (channelId: string) => (k: string) => (channelId === CHANNEL_ONE ? k : `${k}:${channelId}`);
 
 async function deleteIfStale(prisma: PrismaClient, run: Run): Promise<boolean> {
   const row = await prisma.setting.findUnique({ where: { key: run.key(REFRESHED_KEY) } });
@@ -71,9 +75,11 @@ async function main(): Promise<void> {
   const prisma = new PrismaClient();
   const failures: string[] = [];
   try {
-    for (const ch of await activeChannels(prisma, true)) {
-      const first = ch.id === CHANNEL_ONE;   // channel #1 kept the plain keys (lib/channel-scopes.ts PLAIN_KEY_CHANNEL)
-      const run: Run = { channelId: ch.id, key: (k) => (first ? k : `${k}:${ch.id}`), label: first ? "" : `${ch.name}: ` };
+    const channels = await activeChannels(prisma, true);
+    const stamps = await prisma.setting.findMany({ where: { key: { in: channels.map((c) => keyOf(c.id)(REFRESHED_KEY)) } } });
+    const stamp = new Map(stamps.map((r) => [r.key, typeof r.value === "string" ? r.value : null]));
+    for (const ch of stalestFirst(channels, (id) => stamp.get(keyOf(id)(REFRESHED_KEY)))) {
+      const run: Run = { channelId: ch.id, key: keyOf(ch.id), label: ch.id === CHANNEL_ONE ? "" : `${ch.name}: ` };
       const refreshToken = tokenOf(ch);
       if (!refreshToken) { console.log(`::notice::${ch.id} is not connected to YouTube yet.`); continue; }
       console.log(`== ${ch.name} (${ch.id})`);
@@ -122,9 +128,9 @@ async function statsChannel(prisma: PrismaClient, run: Run, refreshToken: Channe
     } catch (e) {
       errors.push(`channel totals: ${e instanceof Error ? e.message : e}`);
     }
-    for (const u of uploads) {
+    await eachLimit(uploads, PARALLEL, async (u) => {
       const start = [analyticsStartDay(u.publishAt), earliest].sort().at(-1)!;
-      if (start > yesterday) continue;
+      if (start > yesterday) return;
       try {
         const days = await dailyStats(token, u.youtubeId!, start, yesterday);
         // replace this video's history in one go: every stored row is fresh after the run
@@ -151,7 +157,7 @@ async function statsChannel(prisma: PrismaClient, run: Run, refreshToken: Channe
       } catch (e) {
         errors.push(`${u.videoId}: ${e instanceof Error ? e.message : e}`);
       }
-    }
+    });
     await prisma.videoStat.deleteMany({ where: { day: { lt: new Date(`${earliest}T00:00:00Z`) }, upload: { video: { channelId } } } });
     // a single passing failure is not worth an email: fail (and notify) only when the same thing failed in the
     // previous run too, or when a large share of the videos failed at once
