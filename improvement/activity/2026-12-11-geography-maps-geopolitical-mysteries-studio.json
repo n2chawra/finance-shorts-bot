@@ -1,0 +1,33 @@
+{
+  "agent": "studio",
+  "day": "2026-12-11",
+  "startedAt": "2026-12-11T06:28:41Z",
+  "finishedAt": "2026-12-11T06:30:57Z",
+  "summary": "No long video made. The formats due in the rotation (elimination and world rule) need per-country data tables that none of their four feed topics carry, and this session can't reach the sources to build them.",
+  "decision": "blocked",
+  "why": "state --format long said video (1 of 3 for week 2026-W50, backlog 0, next id L-20261211-11). long_formats_due: long_elimination and long_world_rule are due; long_map_history (Poland) is not, and check-plan refuses it while a due format has an open topic. Every deletion or size in those formats must be computed from a sourced per-country table (recipe 'Real data only'), but topics five-real-map-rules, most-neighbours-deleted, sized-by-airports and sized-by-coastline have only headline facts. Fetching the tables failed: the network refuses api.worldbank.org, www.cia.gov and Hugging Face's file CDN. Typing ~195 values per round from memory would break the sourced-figures rule.",
+  "findings": [
+    {
+      "title": "Same blocker as 2026-12-09, now with nothing else to make",
+      "detail": "On 12-09 Studio skipped elimination and made the Mexico map history instead. Now map history isn't due, so the week will stay at 1 of 3 until the tables exist. The channel has no Scout run that could add them."
+    },
+    {
+      "title": "Owner note on long-video animation answered as noted",
+      "detail": "The improver's new gate (more than 3 spoken words per real change fails the render) applies to the next long video; nothing was rendered tonight."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Backlog item geo-long-elimination-tables updated",
+      "detail": "Now covers world-rule topics too, and says why Studio can't build the tables itself.",
+      "branch": "agent/studio/2026-12-11/geography-maps-geopolitical-mysteries"
+    }
+  ],
+  "nextCheck": "2026-12-12",
+  "links": [
+    {
+      "label": "Long backlog",
+      "url": "channels/geography-maps-geopolitical-mysteries/longform/backlog.json"
+    }
+  ]
+}

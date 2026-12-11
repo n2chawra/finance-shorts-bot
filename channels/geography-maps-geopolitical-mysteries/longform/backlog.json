@@ -58,8 +58,8 @@
     {
       "id": "geo-long-elimination-tables",
       "kind": "craft",
-      "title": "Elimination topics need per-country sourced tables before Studio can make them",
-      "detail": "2026-12-09: the first due long format (long_elimination, topic 2026-12-08-five-real-map-rules) was skipped because the feed topic has only 5 headline facts and no per-country `tables` (population, area, coastline, neighbours, highest point for every country, each with source and URL). Every deletion must be computed by code from such a table (recipe 'Real data only'). Scout/research: add `tables` to the topic in longform/topics.json; then Studio can make it. Studio made the map-history topic (Mexico) instead.",
+      "title": "Elimination and world-rule topics need per-country sourced tables before Studio can make them",
+      "detail": "2026-12-09: the first due long format (long_elimination, topic 2026-12-08-five-real-map-rules) was skipped because the feed topic has only 5 headline facts and no per-country `tables` (population, area, coastline, neighbours, highest point for every country, each with source and URL). Every deletion must be computed by code from such a table (recipe 'Real data only'). Scout/research: add `tables` to the topic in longform/topics.json; then Studio can make it. Studio made the map-history topic (Mexico) instead. 2026-12-11: blocked again, and now nothing else can be made: the rotation (state long_formats_due) requires long_elimination or long_world_rule, and all four of their feed topics (five-real-map-rules, most-neighbours-deleted, sized-by-airports, sized-by-coastline) carry facts but no `tables`. Studio cannot build the tables itself: this cloud session's network refuses api.worldbank.org, www.cia.gov and the Hugging Face file CDN, and no Scout run exists for this channel to add them. Needs whoever can reach the sources (research or a Scout routine with those hosts allowed) to add `tables` to the topics.",
       "where": "script",
       "route": "adopt",
       "priority": "high",

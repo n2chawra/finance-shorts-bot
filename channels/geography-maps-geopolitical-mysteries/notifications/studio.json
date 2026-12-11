@@ -1,1 +1,11 @@
-{"notifications": []}
+{
+  "notifications": [
+    {
+      "key": "long-videos-blocked-no-tables",
+      "severity": "warning",
+      "title": "Long videos stalled: the due formats have no per-country data tables",
+      "detail": "Week 2026-W50 needs 3 long videos and has 1 (the Mexico one). The rotation now requires an elimination or a world-rule video, and all four of their feed topics lack the per-country tables (population, area, coastline, neighbours, airports) that every deletion or size has to be computed from. Studio can't fetch them: this routine's cloud network refuses api.worldbank.org, www.cia.gov and Hugging Face's file CDN, and the channel has no Scout routine to add them. Until that changes, every geography Studio run will stop here.",
+      "fix": "1. In the cloud environment used by the geography research and Studio routines (claude.ai/code → environment settings → network access), allow api.worldbank.org, www.cia.gov and naturalearthdata.com (or switch it to full network access). 2. Have research (or a Scout routine for this channel: cd workers && npm run routines -- --add geography-maps-geopolitical-mysteries) add `tables` to the four long_elimination / long_world_rule topics in research/topics.json, each copied from its source with its URL. 3. Or, to fill this week now, let long_map_history run again (the Poland topic is ready) by changing the long rotation in research/formats.json."
+    }
+  ]
+}
