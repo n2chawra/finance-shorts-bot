@@ -1,0 +1,50 @@
+{
+ "agent": "research",
+ "channel": "india-maps",
+ "day": "2026-12-12",
+ "startedAt": "2026-12-11T19:57:55Z",
+ "finishedAt": "2026-12-11T20:04:05Z",
+ "summary": "Saturday policy check for Naksha Bharat: no new Shorts policy or algorithm change since July. I added 4 topics from the fresh 11 Dec market scan, including the Ganga Water Treaty, which expires 12 Dec, as a trending debate, and added new evidence to two queued challengers.",
+ "decision": "acted",
+ "why": "The 11 Dec scan shows swap and size Shorts dominating the lane (15 of 30 breakouts are swaps; Inspector Monkey's stack-up has 3.52M views on 8,230 subs). The Ganga treaty expiry is drawing 30K-665K views this week, above our ~500 median. No proposal: the size-length gap is already queued as im-size-short-20.",
+ "findings": [
+  {
+   "title": "No new YouTube Shorts policy change",
+   "detail": "The July 'inauthentic / Generic or Repetitive content' rule still stands; the near-identical swap pile in our lane is what it targets, so our swaps need computed payoffs.",
+   "link": "https://techcrunch.com/2026/07/20/youtube-clarifies-policies-around-ai-slop-and-upsetting-videos/"
+  },
+  {
+   "title": "Ganga Water Treaty expires 12 Dec 2026",
+   "detail": "Renewal needs both governments' consent; no renewal had been agreed in the latest reports. Added as a trending sensitive_debate topic told through the 1996 Farakka formula.",
+   "link": "https://www.isas.nus.edu.sg/papers/the-ganga-waters-treaty-uncertain-prospects-for-renewal/"
+  },
+  {
+   "title": "Size stack-ups at 14-17 s keep breaking out",
+   "detail": "Inspector Monkey: 3.52M (17 s) and 870K (14 s) on 8,230 subs; our size Shorts run 30-35 s. Evidence added to im-size-short-20.",
+   "link": "https://youtube.com/shorts/z02LbFe1yEo"
+  },
+  {
+   "title": "Title language doesn't separate breakouts",
+   "detail": "Median views: English 42.7K (n=15), Devanagari 49.7K (n=9), Roman Hinglish 45.1K (n=6). Counter-evidence added to im-english-title."
+  },
+  {
+   "title": "Claude Code 2.1.346",
+   "detail": "Fixes cloud commands with a timeout over 10 minutes being stopped early, and subagents ending early. Nothing to change.",
+   "link": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+  }
+ ],
+ "changes": [
+  {
+   "title": "4 topics added to the feed",
+   "detail": "ganga-treaty-farakka-expiry (trending), neighbours-vs-one-india, india-south-korea-swap, india-indonesia-swap",
+   "branch": "agent/research/2026-12-12/india-maps"
+  }
+ ],
+ "nextCheck": "2026-12-13",
+ "links": [
+  {
+   "label": "Report",
+   "url": "channels/india-maps/research/2026-12-12.md"
+  }
+ ]
+}
