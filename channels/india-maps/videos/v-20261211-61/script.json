@@ -1,0 +1,882 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 58213,
+ "story": "sensitive_debate",
+ "shape": "the-split-pool",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "ember",
+  "genre": "monsoon",
+  "key": "D",
+  "bpm": 96,
+  "look": {
+   "stage": "night",
+   "header": "strip",
+   "holder": "sign",
+   "entrance": "pop"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "conflict",
+ "cta": "Aapki raay kya hai? Comment mein likho",
+ "feed_id": "2026-12-08-tax-share-per-100-rupees",
+ "facts": [
+  {
+   "label": "States' share of the divisible pool of central taxes, 2026-31, percent",
+   "value": 41,
+   "unit": "percent",
+   "as_of": "2026-02-01",
+   "source": "PRS Legislative Research",
+   "url": "https://prsindia.org/policy/report-summaries/report-of-the-16th-finance-commission-for-2026-31",
+   "fixed": true
+  },
+  {
+   "label": "Uttar Pradesh share of devolution, 16th FC, percent",
+   "value": 17.619,
+   "unit": "percent",
+   "as_of": "2026-02-01",
+   "source": "16th Finance Commission",
+   "url": "https://cajournal.icai.org/article-details/performance-over-privilege-16th-finance-commission",
+   "fixed": true
+  },
+  {
+   "label": "Bihar share of devolution, 16th FC, percent",
+   "value": 9.948,
+   "unit": "percent",
+   "as_of": "2026-02-01",
+   "source": "16th Finance Commission",
+   "url": "https://cajournal.icai.org/article-details/performance-over-privilege-16th-finance-commission",
+   "fixed": true
+  },
+  {
+   "label": "Karnataka share of devolution, 16th FC, percent",
+   "value": 4.131,
+   "unit": "percent",
+   "as_of": "2026-02-01",
+   "source": "16th Finance Commission",
+   "url": "https://cajournal.icai.org/article-details/performance-over-privilege-16th-finance-commission",
+   "fixed": true
+  },
+  {
+   "label": "Kerala share of devolution, 16th FC, percent",
+   "value": 2.382,
+   "unit": "percent",
+   "as_of": "2026-02-01",
+   "source": "16th Finance Commission",
+   "url": "https://csesindia.org/why-kerala-gains-on-paper-but-loses-fiscally-under-16th-finance-commission/",
+   "fixed": true
+  },
+  {
+   "label": "Uttar Pradesh share, 15th FC (2021-26), percent",
+   "value": 17.939,
+   "unit": "percent",
+   "as_of": "2021-02-01",
+   "source": "Rajya Sabha",
+   "url": "https://rsdebate.nic.in/bitstream/123456789/759177/1/PQ_267_18032025_U1996_p305_p306.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Karnataka share, 15th FC (2021-26), percent",
+   "value": 3.647,
+   "unit": "percent",
+   "as_of": "2021-02-01",
+   "source": "16th Finance Commission",
+   "url": "https://cajournal.icai.org/article-details/performance-over-privilege-16th-finance-commission",
+   "fixed": true
+  },
+  {
+   "label": "Kerala share, 15th FC (2021-26), percent",
+   "value": 1.925,
+   "unit": "percent",
+   "as_of": "2021-02-01",
+   "source": "CSES",
+   "url": "https://csesindia.org/why-kerala-gains-on-paper-but-loses-fiscally-under-16th-finance-commission/",
+   "fixed": true
+  },
+  {
+   "label": "Weight of income distance in the 16th FC formula, percent",
+   "value": 42.5,
+   "unit": "percent",
+   "as_of": "2026-02-01",
+   "source": "PRS Legislative Research",
+   "url": "https://prsindia.org/policy/report-summaries/report-of-the-16th-finance-commission-for-2026-31",
+   "fixed": true
+  },
+  {
+   "label": "Weight of population (2011) in the 16th FC formula, percent",
+   "value": 17.5,
+   "unit": "percent",
+   "as_of": "2026-02-01",
+   "source": "PRS Legislative Research",
+   "url": "https://prsindia.org/policy/report-summaries/report-of-the-16th-finance-commission-for-2026-31",
+   "fixed": true
+  },
+  {
+   "label": "Weight of contribution to GDP in the 16th FC formula, percent",
+   "value": 10,
+   "unit": "percent",
+   "as_of": "2026-02-01",
+   "source": "PRS Legislative Research",
+   "url": "https://prsindia.org/policy/report-summaries/report-of-the-16th-finance-commission-for-2026-31",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "ka16",
+   "kind": "rate",
+   "part": 4.131,
+   "whole": 100,
+   "facts": {
+    "part": 4
+   }
+  },
+  {
+   "name": "kl16",
+   "kind": "rate",
+   "part": 2.382,
+   "whole": 100,
+   "facts": {
+    "part": 5
+   }
+  },
+  {
+   "name": "up15",
+   "kind": "rate",
+   "part": 17.939,
+   "whole": 100,
+   "facts": {
+    "part": 6
+   }
+  },
+  {
+   "name": "ka15",
+   "kind": "rate",
+   "part": 3.647,
+   "whole": 100,
+   "facts": {
+    "part": 7
+   }
+  },
+  {
+   "name": "kl15",
+   "kind": "rate",
+   "part": 1.925,
+   "whole": 100,
+   "facts": {
+    "part": 8
+   }
+  }
+ ],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.0,
+  "words": "UP ko *kitna* tax?",
+  "figure": "",
+  "tag": "Tax",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame of India's official map with UP lifted under a pile of rupee coins and Kerala lit in the south under a rule sheet"
+ },
+ "narrator": "parler:Rohit",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "यूपी को सबसे बड़ा हिस्सा मिलता है, पर नियम बदल गया।",
+   "events": {
+    "up": {
+     "word": "यूपी"
+    },
+    "bada": {
+     "word": "बड़ा"
+    },
+    "niyam": {
+     "word": "नियम"
+    },
+    "badal": {
+     "word": "बदल"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "India's official map at night from above, Uttar Pradesh painted blue and lifted under a pile of rupee coins, Karnataka and Kerala lit amber in the south, a paper rule sheet hanging over the map",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "badal",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "up",
+      "what": "Uttar Pradesh lifts off the sheet and its border traces bright"
+     },
+     {
+      "at": "bada",
+      "what": "the coin pile on UP grows taller with a bounce"
+     },
+     {
+      "at": "niyam",
+      "what": "the 'नियम' rule sheet drops in on its strings"
+     },
+     {
+      "at": "badal",
+      "what": "a 'बदला' stamp slams onto the rule sheet and the camera pushes toward UP"
+     }
+    ],
+    "things": [
+     "india official map",
+     "uttar pradesh with coin pile",
+     "karnataka and kerala lit",
+     "rule sheet",
+     "stamp"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "badal"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "up",
+   "role": "promise",
+   "transition": "match",
+   "say": "यूपी को मिलता है, स्टेट्स के टैक्स हिस्से का {fact2}।",
+   "events": {
+    "up": {
+     "word": "यूपी"
+    },
+    "milta": {
+     "word": "मिलता"
+    },
+    "states": {
+     "word": "स्टेट्स"
+    },
+    "hisse": {
+     "word": "हिस्से"
+    },
+    "tax": {
+     "word": "टैक्स"
+    },
+    "ka": {
+     "word": "का"
+    }
+   },
+   "params": {
+    "component": "Up",
+    "place": "close over Uttar Pradesh on India's official map, coins pouring onto the state, a share sign planted in Lucknow",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "hisse",
+      "size": "close"
+     },
+     {
+      "sec": 4.2,
+      "size": "close"
+     },
+     {
+      "sec": 3.0,
+      "size": "close"
+     },
+     {
+      "sec": 5.3,
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "up",
+      "what": "UP's border traces bright again and its name tag pops"
+     },
+     {
+      "at": "milta",
+      "what": "a stream of rupee coins pours down onto UP"
+     },
+     {
+      "at": "states",
+      "what": "the coin stack on UP climbs"
+     },
+     {
+      "at": "hisse",
+      "what": "the share sign drops into UP with UP's share on it"
+     },
+     {
+      "at": "tax",
+      "what": "a second wave of coins pours onto UP's stack"
+     },
+     {
+      "at": "ka",
+      "what": "the coin stack on UP climbs its last rows next to the share sign"
+     }
+    ],
+    "things": [
+     "uttar pradesh",
+     "rupee coins",
+     "share sign"
+    ],
+    "fig": {
+     "share": "{fact2}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "hisse"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "pool",
+   "role": "build",
+   "transition": "match",
+   "say": "टैक्स पूल का {fact1} स्टेट्स में बँटता है, फाइनेंस कमीशन के फ़ॉर्मूले से।",
+   "events": {
+    "center": {
+     "word": "टैक्स"
+    },
+    "apne": {
+     "word": "पूल"
+    },
+    "states": {
+     "word": "स्टेट्स"
+    },
+    "bant": {
+     "word": "बँटता"
+    },
+    "tay": {
+     "word": "कमीशन"
+    },
+    "finance": {
+     "word": "फाइनेंस"
+    }
+   },
+   "params": {
+    "component": "Pool",
+    "place": "New Delhi on India's official map: a treasury chest on Delhi with the states' share of the tax pool on its lid, coins flying from it to the states, a Finance Commission sign beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "bant",
+      "size": "wide"
+     },
+     {
+      "at": "finance",
+      "size": "medium"
+     },
+     {
+      "sec": 3.5,
+      "size": "wide"
+     },
+     {
+      "sec": 5.2,
+      "size": "medium"
+     },
+     {
+      "sec": 6.1,
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "center",
+      "what": "the treasury chest drops onto Delhi"
+     },
+     {
+      "at": "apne",
+      "what": "the chest lid flips open with the pool share on it"
+     },
+     {
+      "at": "states",
+      "what": "coins fly out of the chest in arcs to UP, Bihar, Karnataka and Kerala"
+     },
+     {
+      "at": "bant",
+      "what": "the four states glow as the coins land"
+     },
+     {
+      "at": "finance",
+      "what": "the 'फाइनेंस कमीशन' sign drops beside the chest"
+     },
+     {
+      "at": "tay",
+      "what": "the camera swings back to Delhi and the sign swings"
+     }
+    ],
+    "things": [
+     "treasury chest on delhi",
+     "flying coins",
+     "four states",
+     "finance commission sign"
+    ],
+    "fig": {
+     "pool": "{fact1}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "finance"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "shares",
+   "role": "build",
+   "transition": "match",
+   "say": "कर्नाटक को {ka16_pct}, और केरल को {kl16_pct}।",
+   "events": {
+    "karnataka": {
+     "word": "कर्नाटक"
+    },
+    "aur": {
+     "word": "और"
+    },
+    "kerala": {
+     "word": "केरल"
+    }
+   },
+   "params": {
+    "component": "Shares",
+    "place": "a glide down India's official map to the south, Karnataka and Kerala each getting its share sign and its coin stack",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "kerala",
+      "size": "close"
+     },
+     {
+      "sec": 1.5,
+      "size": "medium"
+     },
+     {
+      "sec": 3.9,
+      "size": "close"
+     },
+     {
+      "sec": 4.8,
+      "size": "close"
+     },
+     {
+      "sec": 2.7,
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "karnataka",
+      "what": "Karnataka lifts amber with its share sign and a small coin stack"
+     },
+     {
+      "at": "aur",
+      "what": "the camera glides further south"
+     },
+     {
+      "at": "kerala",
+      "what": "Kerala lifts amber with its share sign and the smallest stack"
+     }
+    ],
+    "things": [
+     "karnataka",
+     "kerala",
+     "share signs",
+     "coin stacks"
+    ],
+    "fig": {
+     "ka": "{ka16_pct}",
+     "kl": "{kl16_pct}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "pin-high",
+     "at": "kerala"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "views",
+   "role": "build",
+   "transition": "match",
+   "say": "एक राय: ज़्यादा कमाने वाले को कम मिलता है। दूसरी: कम आमदनी वाले को मदद चाहिए।",
+   "events": {
+    "ek": {
+     "word": "एक"
+    },
+    "kamane": {
+     "word": "कमाने"
+    },
+    "wapas": {
+     "word": "मिलता"
+    },
+    "doosri": {
+     "word": "दूसरी"
+    },
+    "aamdani": {
+     "word": "आमदनी"
+    },
+    "madad": {
+     "word": "मदद"
+    }
+   },
+   "params": {
+    "component": "Views",
+    "place": "all of India's official map split into two lit halves of equal weight, a signpost for each view standing on its side of the map, coin arrows between Delhi and each side",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "doosri",
+      "size": "medium"
+     },
+     {
+      "at": "madad",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ek",
+      "what": "the first view's signpost drops onto the south"
+     },
+     {
+      "at": "kamane",
+      "what": "Karnataka and Kerala lift with coins rising from them toward Delhi"
+     },
+     {
+      "at": "wapas",
+      "what": "a thin coin arrow runs back from Delhi to the south"
+     },
+     {
+      "at": "doosri",
+      "what": "the second view's signpost drops onto the north"
+     },
+     {
+      "at": "aamdani",
+      "what": "UP and Bihar lift"
+     },
+     {
+      "at": "madad",
+      "what": "a thick coin arrow flows from Delhi into UP and Bihar"
+     }
+    ],
+    "things": [
+     "two view signposts",
+     "lit north and south",
+     "coin arrows",
+     "delhi"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "turn",
+   "role": "turn",
+   "transition": "match",
+   "say": "सबसे बड़ा वज़न अब भी आमदनी के फ़र्क़ का, {fact9}। पर पहली बार जुड़ा, जीडीपी में योगदान, {fact11}।",
+   "events": {
+    "par": {
+     "word": "वज़न"
+    },
+    "aamdani": {
+     "word": "आमदनी"
+    },
+    "pehli": {
+     "word": "पहली"
+    },
+    "juda": {
+     "word": "जुड़ा"
+    },
+    "gdp": {
+     "word": "जीडीपी"
+    },
+    "yogdan": {
+     "word": "योगदान"
+    },
+    "farq": {
+     "word": "फ़र्क़"
+    },
+    "par2": {
+     "word": "पर"
+    }
+   },
+   "params": {
+    "component": "Turn",
+    "place": "the Finance Commission's formula as a weighing board hung over India's west coast: the income-gap bar fills first, then a brand-new slot opens and a GDP bar slides in with a 'नया' stamp",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "pehli",
+      "size": "close"
+     },
+     {
+      "at": "yogdan",
+      "size": "medium"
+     },
+     {
+      "sec": 3.4,
+      "size": "medium"
+     },
+     {
+      "sec": 4.5,
+      "size": "medium"
+     },
+     {
+      "sec": 8.2,
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "par",
+      "what": "the formula board swings down over the map"
+     },
+     {
+      "at": "aamdani",
+      "what": "the income-gap bar fills to its weight with its label"
+     },
+     {
+      "at": "juda",
+      "what": "the GDP bar slides into the new slot"
+     },
+     {
+      "at": "gdp",
+      "what": "the 'नया' stamp slams on the new bar"
+     },
+     {
+      "at": "yogdan",
+      "what": "the GDP bar fills to its weight"
+     },
+     {
+      "at": "farq",
+      "what": "Bihar and UP glow under the board as the income-gap bar fills"
+     },
+     {
+      "at": "par2",
+      "what": "the light over the board turns warm and the board drops a notch"
+     },
+     {
+      "at": "pehli",
+      "what": "a new slot cracks open on the board"
+     }
+    ],
+    "things": [
+     "formula board",
+     "income gap bar",
+     "new gdp bar",
+     "new stamp"
+    ],
+    "fig": {
+     "income": "{fact9}",
+     "gdp": "{fact11}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "juda"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "transition": "match",
+   "say": "और केरल का हिस्सा? {kl15_pct} से बढ़कर {kl16_pct}।",
+   "events": {
+    "kerala": {
+     "word": "केरल"
+    },
+    "hissa": {
+     "word": "हिस्सा"
+    },
+    "badha": {
+     "word": "बढ़कर"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": "south India close on the official map, Kerala alone lit and rising off the sheet, a share board planted on a post over the sea beside Kerala rolling from its old share to its new one",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "kerala",
+      "size": "close"
+     },
+     {
+      "sec": 2.3,
+      "size": "close"
+     },
+     {
+      "sec": 4.6,
+      "size": "close"
+     },
+     {
+      "sec": 5.5,
+      "size": "close"
+     },
+     {
+      "sec": 3.3,
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "kerala",
+      "what": "Kerala lifts, traces bright and its coin stack climbs"
+     },
+     {
+      "at": "hissa",
+      "what": "Kerala's share board drops in showing its old share"
+     },
+     {
+      "at": "badha",
+      "what": "the board rolls up to Kerala's new share and the stack jumps"
+     }
+    ],
+    "things": [
+     "kerala",
+     "share board",
+     "coin stack"
+    ],
+    "fig": {
+     "kl0": "{kl15_pct}",
+     "kl1": "{kl16_pct}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "kerala"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "match",
+   "say": "यूपी का हिस्सा थोड़ा घटा। आपकी राय क्या है?",
+   "events": {
+    "up": {
+     "word": "यूपी"
+    },
+    "ghata": {
+     "word": "थोड़ा"
+    },
+    "aapki": {
+     "word": "आपकी"
+    },
+    "raay": {
+     "word": "राय"
+    },
+    "aaj": {
+     "word": "क्या"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "back up India's official map to Uttar Pradesh, its coin stack dipping, a question sign planted between north and south, the map pulling back to the opening frame",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "raay",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "up",
+      "what": "the camera sweeps north to UP and UP traces"
+     },
+     {
+      "at": "ghata",
+      "what": "UP's coin stack dips and a down arrow lands on its share board"
+     },
+     {
+      "at": "aapki",
+      "what": "the 'आपकी राय?' sign drops between north and south"
+     },
+     {
+      "at": "raay",
+      "what": "the map pulls back to all of India"
+     },
+     {
+      "at": "aaj",
+      "what": "UP lifts under its coin pile, as in the opening frame"
+     }
+    ],
+    "things": [
+     "uttar pradesh",
+     "down sign",
+     "question sign",
+     "india official map"
+    ],
+    "fig": {
+     "after": "{fact2}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "raay"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ],
+ "hook_names": "यूपी",
+ "studied_skip": "a tax-share debate: no boundary is introduced or changes hands, so neither the border-draw nor the territory-fill rule fits; states trace with the map's own trace"
+}
