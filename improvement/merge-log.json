@@ -1,31 +1,6 @@
 {
   "merges": [
     {
-      "at": "2026-11-19T16:38:14+00:00",
-      "dayIst": "2026-11-19",
-      "agent": "auditor",
-      "branch": "agent/auditor/2026-11-20",
-      "result": "blocked",
-      "reasons": [
-        "tests or build failed"
-      ],
-      "files": [
-        "channels/business-documentaries-rise-and-fall-of/notifications/auditor.json",
-        "channels/geography-maps-geopolitical-mysteries/feedback-acks/auditor.json",
-        "channels/paisa-panchayat/analysis/videos.json",
-        "channels/paisa-panchayat/feedback-acks/auditor.json",
-        "channels/paisa-panchayat/notifications/auditor.json",
-        "improvement/activity/2026-11-20-auditor.json",
-        "improvement/auditor/2026-11-20.md",
-        "improvement/auditor/backlog.json",
-        "improvement/auditor/state.json",
-        "workers/lib/quota.ts",
-        "workers/tests/quota.test.ts"
-      ],
-      "commit": "",
-      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/44568219362"
-    },
-    {
       "at": "2026-11-19T16:55:07+00:00",
       "dayIst": "2026-11-19",
       "agent": "research",
@@ -6604,6 +6579,26 @@
       ],
       "commit": "a717374e1bd18d5173392becf76ef78ebde34bc0",
       "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/48820793573"
+    },
+    {
+      "at": "2026-12-11T16:43:41+00:00",
+      "dayIst": "2026-12-11",
+      "agent": "dashboard",
+      "branch": "agent/dashboard/2026-12-11",
+      "result": "blocked",
+      "reasons": [
+        "apps/dashboard/src/app/calendar/page.tsx: changes the upload schedule settings (owner only)"
+      ],
+      "files": [
+        "apps/dashboard/e2e/smoke.spec.ts",
+        "apps/dashboard/src/app/calendar/page.tsx",
+        "apps/dashboard/src/lib/store.db.ts",
+        "improvement/activity/2026-12-11-dashboard.json",
+        "improvement/dashboard/2026-12-11.md",
+        "improvement/dashboard/backlog.json"
+      ],
+      "commit": "",
+      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/48828034172"
     }
   ]
 }
