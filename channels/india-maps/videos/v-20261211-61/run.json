@@ -1,0 +1,214 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-11T01:40:27.789280+00:00",
+    "finishedAt": "2026-12-11T01:40:27.789280+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-11T01:41:54.433063+00:00",
+    "finishedAt": "2026-12-11T01:41:54.433063+00:00",
+    "notes": [
+      "beat 'pool'.events.commission: no word 'कमीशन' in this beat's spoken line",
+      "the hook doesn't say what the Short is about in words this check can read: set `hook_names` to the words of the hook that name the subject (the machine, place or person; got hook 'यूपी को सबसे बड़ा हिस्सा मिलता है, पर नियम बदल गया।'), as in \"डायलिसिस मशीन में खून बाहर जाता है, फिर साफ़ होकर कैसे लौटता है?\" with \"hook_names\": \"डायलिसिस मशीन\". A viewer who doesn't hear what is being explained swipes (owner, 2026-12-10)",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-11T01:42:02.375115+00:00",
+    "finishedAt": "2026-12-11T01:42:02.375115+00:00",
+    "notes": [
+      "beat 'loop'.events.ghata: no word 'घटा' in this beat's spoken line",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-11T01:42:07.723011+00:00",
+    "finishedAt": "2026-12-11T01:42:07.723011+00:00",
+    "notes": [
+      "thumbnail.words: four words at most, it is read at a glance",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-11T01:42:10.582651+00:00",
+    "finishedAt": "2026-12-11T01:42:10.582651+00:00",
+    "notes": [
+      "the source line 'Data: PRS Legislative Research, Report of the 16th Finance Commission · 16th Finance Commission (via ICAI Journal / Policy Circle) · 16th Finance Commission (via ICAI Journal) · 16th Finance Commission (via CSES / Onmanorama) · Rajya Sabha reply, 18 Mar 2025 (15th FC final shares) · 16th Finance Commission comparison (via ICAI Journal) · CSES · PRS Legislative Research · Feb 2026' is too wide for the frame (9472 of 930 px at 44 px): shorten each facts[].source to the publisher (e.g. 'PRS Legislative Research'), one name per publisher",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-11T01:42:17.496959+00:00",
+    "finishedAt": "2026-12-11T01:42:17.496959+00:00",
+    "notes": [
+      "47 figures computed from inputs; 47 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-11T01:43:05.024699+00:00",
+    "finishedAt": "2026-12-11T01:43:05.024699+00:00",
+    "notes": [
+      "payoff + loop: 'कर्नाटक का हिस्सा 13% बढ़ा, केरल का 24%' and 'यूपी का 2% घटा' are relative changes of a percentage share (kaup_pct/klup_pct/updn_pct). Heard right after 'कर्नाटक को 4.1%' they read as percentage points (UP 18% minus 2 = 16%). In points the moves are similar: Karnataka +0.48, Kerala +0.46, UP -0.32. Relative framing makes the south look like big winners next to a tiny UP dip, which misleads on a sensitive north-south topic. Say the before and after shares instead (Karnataka 3.6% to 4.1%, Kerala 1.9% to 2.4%, UP 17.9% to 17.6%) or the change in points",
+      "pool beat: 'सेंटर अपने टैक्स का 41% स्टेट्स में बाँटता है' overstates. 41% is of the divisible pool (central taxes minus cesses, surcharges and cost of collection), not of all central tax. Say 'बाँटे जाने वाले टैक्स का 41%' / 'टैक्स पूल का 41%', and label the chest sign the same way",
+      "up beat: UP's 16th FC share of 17.619% shows and is spoken as '18%' (up16_pct, and up15_pct is also 18%), while Bihar, Karnataka and Kerala get one decimal. Rounding up a share the video then says dipped hides the change. Show 17.6% with the same precision as the others",
+      "Facts confirmed: PRS 16th FC summary (tabled 1 Feb 2026) shows 41% vertical; weights income distance 42.5, population 17.5, contribution to GDP 10 (new; the 15th FC had none); shares UP 17.62/17.94, Bihar 9.95, Karnataka 4.13/3.65, Kerala 2.38/1.93. ICAI Journal shows the exact 17.619, 9.948, 4.131, 2.382, 17.939, 3.647, 1.925. The CSES page is behind a bot check and the Rajya Sabha PDF redirects, but both values are confirmed on PRS and ICAI. Balance, the views beat said as views, the question title and the disclaimer are fine. Note: Bihar dipped too (10.058 to 9.948); the payoff could say so"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-11T01:43:51.482868+00:00",
+    "finishedAt": "2026-12-11T01:43:51.482868+00:00",
+    "notes": [
+      "29 figures computed from inputs; 29 cross-checked against closed-form formulas.",
+      "the picture shows figures the voice never says (loop {fact6}): say each one where it appears, with what it means (\"he gets {x} now, and {y} waits ten years\"), or take it off the picture; viewers can't follow numbers nobody explains",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-11T01:43:56.450729+00:00",
+    "finishedAt": "2026-12-11T01:43:56.450729+00:00",
+    "notes": [
+      "29 figures computed from inputs; 29 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-11T01:44:10.492104+00:00",
+    "finishedAt": "2026-12-11T01:44:10.492104+00:00",
+    "notes": [
+      "Re-review after fixes: the payoff now gives before and after shares (Karnataka 3.6% to 4.1%, Kerala 1.9% to 2.4%) and the loop says only that UP's share dipped slightly, showing 17.619%. The pool line now says 41% of the tax pool, and UP is shown and spoken as 17.619%. All 11 facts were confirmed earlier on PRS (16th FC summary, 1 Feb 2026) and ICAI Journal. Balance, views, title and disclaimer are fine. Style notes: 'सत्रह दशमलव छह एक नौ प्रतिशत' is a mouthful and has more precision than the other states (one decimal); Bihar's dip (10.058 to 9.948) could be mentioned"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-11T01:54:24.970556+00:00",
+    "finishedAt": "2026-12-11T02:06:03.331153+00:00",
+    "notes": [
+      "fingerprint: eb2fcc8af9909d37.96422e8df31ae2af",
+      "text '%' at 61.1 s runs outside the frame",
+      "3.4 s with nothing new on screen in beat 'formula' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "length 70 s is outside 25–50 s: cut about 58 spoken words",
+      "the Short runs 70.1 s but its assigned length (arms.length) is 25-50 s: cut or add a beat",
+      "note: 20 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: beat 'shares' holds one shot size for 6.4 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: beat 'views' holds one shot size for 7.3 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: beat 'payoff' holds one shot size for 10.2 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "warning: beat 'up' runs 6.3 s with 3.4 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+      "warning: beat 'shares' runs 9.6 s with 3.2 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+      "warning: beat 'formula' runs 9.1 s with 3.4 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+      "warning: beat 'payoff' runs 11.6 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-11T02:06:43.315674+00:00",
+    "finishedAt": "2026-12-11T02:06:43.315674+00:00",
+    "notes": [
+      "beat 'up': moment at None is not one of this beat's events (name the word in `events` first)",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-11T02:06:53.510731+00:00",
+    "finishedAt": "2026-12-11T02:06:53.510731+00:00",
+    "notes": [
+      "29 figures computed from inputs; 29 cross-checked against closed-form formulas.",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-11T02:09:37.374464+00:00",
+    "finishedAt": "2026-12-11T02:09:37.374464+00:00",
+    "notes": [
+      "turn (after the formula beat was cut): the only formula weight now told is the new 'contribution to GDP 10%', and it comes right after the view 'ज़्यादा कमाने वाले स्टेट को कम मिलता है'. That hides the decisive fact: the formula's biggest weight is still income distance, 42.5% (PRS Table 1), which sends more to lower-income states. Without it the cut implies the new formula mainly rewards richer states, which tilts a sensitive pillar-6 debate (profile: rule before result, no side taken). Minimal fix, about 3 s: keep {fact9} in the turn, e.g. 'सबसे बड़ा वज़न अब भी आमदनी के फ़र्क़ का, {fact9}; पर पहली बार जुड़ा, जीडीपी में योगदान, {fact11}।', with the GDP bar beside the income bar on the board",
+      "Rest of the cut is fine: the pool line (41% of the tax pool, by the Finance Commission's formula) and shares (UP 17.619%, Bihar 9.9%, Karnataka 4.1%, Kerala 2.4%) are accurate. The views are said as views. The payoff (Kerala 1.9% to 2.4%) and loop (UP slightly down, 17.619%) tell one gainer and one loser in shares. All facts were confirmed earlier on PRS and ICAI Journal. Note: the population weight (17.5%) can go, but the unused fact10 could then come out of facts"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-11T02:09:38.240122+00:00",
+    "finishedAt": "2026-12-11T02:09:38.240122+00:00",
+    "notes": [
+      "29 figures computed from inputs; 29 cross-checked against closed-form formulas.",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-11T02:11:04.372730+00:00",
+    "finishedAt": "2026-12-11T02:11:04.372730+00:00",
+    "notes": [
+      "29 figures computed from inputs; 29 cross-checked against closed-form formulas.",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-11T02:13:23.107434+00:00",
+    "finishedAt": "2026-12-11T02:13:23.107434+00:00",
+    "notes": [
+      "plan.json description and topic: the description still says the video gives 'UP, Bihar, Karnataka aur Kerala' shares, and topic.facets.places lists Bihar, but the shares cut removed Bihar's 9.9%. Bihar is no longer said or shown anywhere, so the description promises more than the video shows. Fix: drop Bihar from the description (and from facets.places and the topic title), or put Bihar's share back in the shares beat. Also take the now-unused Bihar fact (fact3) out of facts and maths",
+      "Rest of this cut is fine: the turn now gives income distance 42.5% before the new GDP contribution 10%, so the formula is told fairly. The pool line (41% of the tax pool, by the Finance Commission's formula), shares (Karnataka 4.1%, Kerala 2.4%; UP's 17.619% in beat 2), views as views, payoff (Kerala 1.9% to 2.4%) and loop (UP slightly down, 17.619%) are accurate and balanced. Facts were confirmed earlier on PRS and ICAI Journal. Every event word is present. Style note: the loop no longer runs back into the hook line"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-11T02:13:34.307692+00:00",
+    "finishedAt": "2026-12-11T02:13:34.307692+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-11T02:13:35.193459+00:00",
+    "finishedAt": "2026-12-11T02:13:35.193459+00:00",
+    "notes": [
+      "26 figures computed from inputs; 26 cross-checked against closed-form formulas.",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-11T02:13:45.566700+00:00",
+    "finishedAt": "2026-12-11T02:13:45.566700+00:00",
+    "notes": [
+      "Final re-review: the description, topic title and facets.places now name only UP, Karnataka and Kerala, matching the video. All shown figures were confirmed on the PRS 16th FC summary (1 Feb 2026) and ICAI Journal: 41% pool; UP 17.619%; Karnataka 4.1%; Kerala 1.9% to 2.4%; income distance 42.5%; GDP contribution 10% (new). The formula is told fairly, views are said as views, there is no side taken, the title is a question and the disclaimer is present. fact3 (Bihar) is left in facts unused, which is harmless"
+    ]
+  }
+]
