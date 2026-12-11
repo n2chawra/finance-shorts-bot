@@ -1,6 +1,6 @@
 {
  "note": "Written by python -m generator.impact (improver, nightly). weeks: Shorts by IST publish week; stayedToWatch = engaged views / views (did not swipe away); changes: Shorts 14 days before vs after each landed change (sameWeek = other changes within 3 days, so effects mix).",
- "updatedAt": "2026-12-10T15:56:15+00:00",
+ "updatedAt": "2026-12-11T15:54:46+00:00",
  "weeks": [
   {
    "week": "2026-11-16",
@@ -71,8 +71,8 @@
      "title": "Why did Britain hide a power station inside a mountain?",
      "day": "2026-11-20",
      "views48h": 104,
-     "avgViewPct": 80.4,
-     "stayedToWatch": 0.602
+     "avgViewPct": 80,
+     "stayedToWatch": 0.599
     }
    ]
   },
@@ -129,8 +129,8 @@
      "title": "Russia once ended at the Urals. Then what?",
      "day": "2026-11-23",
      "views48h": 1079,
-     "avgViewPct": 65.3,
-     "stayedToWatch": 0.607
+     "avgViewPct": 65.2,
+     "stayedToWatch": 0.606
     },
     {
      "id": "v-20261129-13",
@@ -145,7 +145,7 @@
      "title": "What if Africa split in two?",
      "day": "2026-11-25",
      "views48h": 1062,
-     "avgViewPct": 55.2,
+     "avgViewPct": 55.3,
      "stayedToWatch": 0.638
     }
    ]
@@ -153,18 +153,18 @@
   {
    "week": "2026-11-30",
    "n": 14,
-   "medianViews48h": 1054.0,
-   "avgViewPct": 61.6,
+   "medianViews48h": 1051.0,
+   "avgViewPct": 61.5,
    "stayedToWatch": 0.556,
-   "avgViewSec": 39.2,
+   "avgViewSec": 39.1,
    "videos": [
     {
      "id": "v-20261205-12",
      "title": "Erase two borders: would Russia lose its crown?",
      "day": "2026-12-05",
-     "views48h": 1489,
-     "avgViewPct": 63.9,
-     "stayedToWatch": 0.616
+     "views48h": 1487,
+     "avgViewPct": 63.5,
+     "stayedToWatch": 0.615
     },
     {
      "id": "v-20261202-12",
@@ -179,7 +179,7 @@
      "title": "In one model, Pangaea returns and New York hits Africa",
      "day": "2026-12-04",
      "views48h": 1182,
-     "avgViewPct": 65,
+     "avgViewPct": 64.9,
      "stayedToWatch": 0.504
     },
     {
@@ -199,14 +199,6 @@
      "stayedToWatch": 0.547
     },
     {
-     "id": "v-20261206-12",
-     "title": "If Earth stopped spinning, would your country survive?",
-     "day": "2026-12-06",
-     "views48h": 1091,
-     "avgViewPct": 53,
-     "stayedToWatch": 0.607
-    },
-    {
      "id": "v-20261203-14",
      "title": "What if Russia's borders followed its forest instead?",
      "day": "2026-12-04",
@@ -215,47 +207,71 @@
      "stayedToWatch": 0.629
     },
     {
-     "id": "v-20261205-11",
-     "title": "Egypt is almost all desert, yet it's packed with people",
+     "id": "v-20261206-12",
+     "title": "If Earth stopped spinning, would your country survive?",
      "day": "2026-12-06",
-     "views48h": 1021,
-     "avgViewPct": 55.6,
-     "stayedToWatch": 0.58
+     "views48h": 1084,
+     "avgViewPct": 53,
+     "stayedToWatch": 0.607
+    },
+    {
+     "id": "v-20261204-11",
+     "title": "Your map makes Greenland as big as Africa. It's a trick",
+     "day": "2026-12-05",
+     "views48h": 1018,
+     "avgViewPct": 65.2,
+     "stayedToWatch": 0.51
     }
    ]
   },
   {
    "week": "2026-12-07",
-   "n": 1,
-   "medianViews48h": 974,
-   "avgViewPct": 61.7,
-   "stayedToWatch": 0.485,
-   "avgViewSec": 38.3,
+   "n": 3,
+   "medianViews48h": 313,
+   "avgViewPct": 54.3,
+   "stayedToWatch": 0.535,
+   "avgViewSec": 34.8,
    "videos": [
     {
      "id": "v-20261206-11",
      "title": "Russia once owned Alaska. Why did it sell?",
      "day": "2026-12-07",
-     "views48h": 974,
-     "avgViewPct": 61.7,
-     "stayedToWatch": 0.485
+     "views48h": 968,
+     "avgViewPct": 60.6,
+     "stayedToWatch": 0.489
+    },
+    {
+     "id": "v-20261207-12",
+     "title": "What if Canada joined the European Union?",
+     "day": "2026-12-08",
+     "views48h": 313,
+     "avgViewPct": 49.5,
+     "stayedToWatch": 0.61
+    },
+    {
+     "id": "v-20261207-11",
+     "title": "Why is Point Nemo a spacecraft graveyard?",
+     "day": "2026-12-07",
+     "views48h": 95,
+     "avgViewPct": 52.9,
+     "stayedToWatch": 0.505
     }
    ]
   }
  ],
  "changes": [
   {
-   "id": "geo-sources-not-wikipedia",
+   "id": "geo-prune-keeps-format-minimum",
    "area": "pipeline",
    "status": "adopted",
-   "day": "2026-12-10",
-   "description": "check-plan refuses a feed topic whose sourced facts come from Wikipedia on a channel whose profile.md doesn't allow it (geography; India Maps and Kaise Chalta Hai allow it with the cited source checked).",
+   "day": "2026-12-11",
+   "description": "prune-feed keeps each live mixed format's best 3 open topics (trial formats 1) past the 30-topic cap; only the rest compete for the remaining places (generator/topics.py protected_formats).",
    "before": {
     "n": 23,
-    "medianViews48h": 1066,
-    "avgViewPct": 61.8,
-    "stayedToWatch": 0.565,
-    "avgViewSec": 39.2
+    "medianViews48h": 1018,
+    "avgViewPct": 60.5,
+    "stayedToWatch": 0.562,
+    "avgViewSec": 38.5
    },
    "after": {
     "n": 0,
@@ -266,7 +282,31 @@
    },
    "afterVideos": [],
    "viewsRatio": null,
-   "sameWeek": 0
+   "sameWeek": 1
+  },
+  {
+   "id": "geo-sources-not-wikipedia",
+   "area": "pipeline",
+   "status": "adopted",
+   "day": "2026-12-10",
+   "description": "check-plan refuses a feed topic whose sourced facts come from Wikipedia on a channel whose profile.md doesn't allow it (geography; India Maps and Kaise Chalta Hai allow it with the cited source checked).",
+   "before": {
+    "n": 25,
+    "medianViews48h": 1051,
+    "avgViewPct": 60.9,
+    "stayedToWatch": 0.565,
+    "avgViewSec": 38.7
+   },
+   "after": {
+    "n": 0,
+    "medianViews48h": null,
+    "avgViewPct": null,
+    "stayedToWatch": null,
+    "avgViewSec": null
+   },
+   "afterVideos": [],
+   "viewsRatio": null,
+   "sameWeek": 1
   },
   {
    "id": "geo-format-hour-confound",
@@ -282,36 +322,28 @@
     "avgViewSec": 39.8
    },
    "after": {
-    "n": 7,
-    "medianViews48h": 1087,
-    "avgViewPct": 63.5,
-    "stayedToWatch": 0.562,
-    "avgViewSec": 41.1
+    "n": 9,
+    "medianViews48h": 1018,
+    "avgViewPct": 60.6,
+    "stayedToWatch": 0.561,
+    "avgViewSec": 39.3
    },
    "afterVideos": [
     {
      "id": "v-20261205-12",
      "title": "Erase two borders: would Russia lose its crown?",
      "day": "2026-12-05",
-     "views48h": 1489,
-     "avgViewPct": 63.9,
-     "stayedToWatch": 0.616
+     "views48h": 1487,
+     "avgViewPct": 63.5,
+     "stayedToWatch": 0.615
     },
     {
      "id": "v-20261204-12",
      "title": "In one model, Pangaea returns and New York hits Africa",
      "day": "2026-12-04",
      "views48h": 1182,
-     "avgViewPct": 65,
+     "avgViewPct": 64.9,
      "stayedToWatch": 0.504
-    },
-    {
-     "id": "v-20261206-12",
-     "title": "If Earth stopped spinning, would your country survive?",
-     "day": "2026-12-06",
-     "views48h": 1091,
-     "avgViewPct": 53,
-     "stayedToWatch": 0.607
     },
     {
      "id": "v-20261203-14",
@@ -322,12 +354,12 @@
      "stayedToWatch": 0.629
     },
     {
-     "id": "v-20261205-11",
-     "title": "Egypt is almost all desert, yet it's packed with people",
+     "id": "v-20261206-12",
+     "title": "If Earth stopped spinning, would your country survive?",
      "day": "2026-12-06",
-     "views48h": 1021,
-     "avgViewPct": 55.6,
-     "stayedToWatch": 0.58
+     "views48h": 1084,
+     "avgViewPct": 53,
+     "stayedToWatch": 0.607
     },
     {
      "id": "v-20261204-11",
@@ -338,15 +370,31 @@
      "stayedToWatch": 0.51
     },
     {
+     "id": "v-20261205-11",
+     "title": "Egypt is almost all desert, yet it's packed with people",
+     "day": "2026-12-06",
+     "views48h": 1018,
+     "avgViewPct": 55.7,
+     "stayedToWatch": 0.579
+    },
+    {
      "id": "v-20261206-11",
      "title": "Russia once owned Alaska. Why did it sell?",
      "day": "2026-12-07",
-     "views48h": 974,
-     "avgViewPct": 61.7,
-     "stayedToWatch": 0.485
+     "views48h": 968,
+     "avgViewPct": 60.6,
+     "stayedToWatch": 0.489
+    },
+    {
+     "id": "v-20261207-12",
+     "title": "What if Canada joined the European Union?",
+     "day": "2026-12-08",
+     "views48h": 313,
+     "avgViewPct": 49.5,
+     "stayedToWatch": 0.61
     }
    ],
-   "viewsRatio": 1.03,
+   "viewsRatio": 0.96,
    "sameWeek": 1
   },
   {
@@ -358,25 +406,25 @@
    "before": {
     "n": 25,
     "medianViews48h": 1051,
-    "avgViewPct": 64.2,
-    "stayedToWatch": 0.573,
+    "avgViewPct": 64.1,
+    "stayedToWatch": 0.572,
     "avgViewSec": 40.3
    },
    "after": {
-    "n": 13,
-    "medianViews48h": 1087,
-    "avgViewPct": 61.1,
+    "n": 15,
+    "medianViews48h": 1018,
+    "avgViewPct": 59.6,
     "stayedToWatch": 0.562,
-    "avgViewSec": 38.9
+    "avgViewSec": 38.1
    },
    "afterVideos": [
     {
      "id": "v-20261205-12",
      "title": "Erase two borders: would Russia lose its crown?",
      "day": "2026-12-05",
-     "views48h": 1489,
-     "avgViewPct": 63.9,
-     "stayedToWatch": 0.616
+     "views48h": 1487,
+     "avgViewPct": 63.5,
+     "stayedToWatch": 0.615
     },
     {
      "id": "v-20261202-12",
@@ -391,7 +439,7 @@
      "title": "In one model, Pangaea returns and New York hits Africa",
      "day": "2026-12-04",
      "views48h": 1182,
-     "avgViewPct": 65,
+     "avgViewPct": 64.9,
      "stayedToWatch": 0.504
     },
     {
@@ -411,14 +459,6 @@
      "stayedToWatch": 0.547
     },
     {
-     "id": "v-20261206-12",
-     "title": "If Earth stopped spinning, would your country survive?",
-     "day": "2026-12-06",
-     "views48h": 1091,
-     "avgViewPct": 53,
-     "stayedToWatch": 0.607
-    },
-    {
      "id": "v-20261203-14",
      "title": "What if Russia's borders followed its forest instead?",
      "day": "2026-12-04",
@@ -427,15 +467,23 @@
      "stayedToWatch": 0.629
     },
     {
-     "id": "v-20261205-11",
-     "title": "Egypt is almost all desert, yet it's packed with people",
+     "id": "v-20261206-12",
+     "title": "If Earth stopped spinning, would your country survive?",
      "day": "2026-12-06",
-     "views48h": 1021,
-     "avgViewPct": 55.6,
-     "stayedToWatch": 0.58
+     "views48h": 1084,
+     "avgViewPct": 53,
+     "stayedToWatch": 0.607
+    },
+    {
+     "id": "v-20261204-11",
+     "title": "Your map makes Greenland as big as Africa. It's a trick",
+     "day": "2026-12-05",
+     "views48h": 1018,
+     "avgViewPct": 65.2,
+     "stayedToWatch": 0.51
     }
    ],
-   "viewsRatio": 1.03,
+   "viewsRatio": 0.97,
    "sameWeek": 1
   },
   {
@@ -447,16 +495,16 @@
    "before": {
     "n": 13,
     "medianViews48h": 1030,
-    "avgViewPct": 65.6,
+    "avgViewPct": 65.5,
     "stayedToWatch": 0.576,
     "avgViewSec": 41.1
    },
    "after": {
-    "n": 25,
-    "medianViews48h": 1066,
-    "avgViewPct": 61.8,
+    "n": 27,
+    "medianViews48h": 1062,
+    "avgViewPct": 61.0,
     "stayedToWatch": 0.565,
-    "avgViewSec": 39.1
+    "avgViewSec": 38.7
    },
    "afterVideos": [
     {
@@ -471,9 +519,9 @@
      "id": "v-20261205-12",
      "title": "Erase two borders: would Russia lose its crown?",
      "day": "2026-12-05",
-     "views48h": 1489,
-     "avgViewPct": 63.9,
-     "stayedToWatch": 0.616
+     "views48h": 1487,
+     "avgViewPct": 63.5,
+     "stayedToWatch": 0.615
     },
     {
      "id": "v-20261202-12",
@@ -496,7 +544,7 @@
      "title": "In one model, Pangaea returns and New York hits Africa",
      "day": "2026-12-04",
      "views48h": 1182,
-     "avgViewPct": 65,
+     "avgViewPct": 64.9,
      "stayedToWatch": 0.504
     },
     {
@@ -560,9 +608,9 @@
      "id": "v-20261205-12",
      "title": "Erase two borders: would Russia lose its crown?",
      "day": "2026-12-05",
-     "views48h": 1489,
-     "avgViewPct": 63.9,
-     "stayedToWatch": 0.616
+     "views48h": 1487,
+     "avgViewPct": 63.5,
+     "stayedToWatch": 0.615
     },
     {
      "id": "v-20261202-12",
@@ -585,7 +633,7 @@
      "title": "In one model, Pangaea returns and New York hits Africa",
      "day": "2026-12-04",
      "views48h": 1182,
-     "avgViewPct": 65,
+     "avgViewPct": 64.9,
      "stayedToWatch": 0.504
     },
     {
@@ -632,7 +680,7 @@
    "after": {
     "n": 28,
     "medianViews48h": 1045.5,
-    "avgViewPct": 63.2,
+    "avgViewPct": 63.1,
     "stayedToWatch": 0.57,
     "avgViewSec": 39.7
    },
@@ -721,7 +769,7 @@
    "after": {
     "n": 28,
     "medianViews48h": 1045.5,
-    "avgViewPct": 63.2,
+    "avgViewPct": 63.1,
     "stayedToWatch": 0.57,
     "avgViewSec": 39.7
    },

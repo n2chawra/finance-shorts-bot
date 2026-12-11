@@ -20,6 +20,13 @@
    "title": "Long videos now need a real on-screen change every 3 spoken words",
    "detail": "From your note on the Mexico long video: it met the 3-second gap but changed something real only every 3.7 words (your Geography Shorts: every ~2; your best long, Craze & Crash L-20261207-31: 2.2). The render now fails a long video above 3 words per real change (renderer/craft.py LONG_WORDS_PER_MOMENT). Recent Disaster Desk longs ran 4-5 and How Tech 3.1-5.2, so Studio's next long videos on those channels will need more direction; expect a QA round or two more while it adjusts.",
    "fix": "No action needed. If a channel's long videos start failing to ship, tell the improver to relax the number for that channel."
+  },
+  {
+   "key": "poland-long-queued",
+   "severity": "info",
+   "title": "The Poland long video in the queue still has the old end card and the repeated map animation",
+   "detail": "Both your notes on L-20261211-11 are fixed at the source tonight: the end card no longer draws the finance channel's characters, and a long video whose moments are over 45% the same marks (fills, pins, labels, arrows) now fails to render (this one: 54%). The video itself was rendered before the fixes.",
+   "fix": "1. If you don't want it to go out as it is, open Videos, find L-20261211-11 ('How Poland's Borders Changed') and mark it stale. 2. Otherwise leave it; the next long video is made under the new rules."
   }
  ]
 }

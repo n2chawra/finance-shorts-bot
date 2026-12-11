@@ -72,6 +72,12 @@
       "action": "fixed",
       "commit": "7dd87df",
       "note": "Found why: L-20261208-21 passed the 'something new every 1.8 s' gate with 299 fake moments (a glint 'as \"and\" is said'), while its real changes were up to 5.9 s apart and over 3 s apart in 32 of 57 beats. The gate now ignores those fillers, a long video needs a real change at least every 3 s, and a video whose moments are over a fifth fillers fails. That video (already queued) and L-20261206-21 would both fail now; no Short on any channel is affected. Re-making the queued video is Studio's call."
+    },
+    {
+      "id": "cmxikehyc0001lf09zdzqv76w",
+      "action": "fixed",
+      "note": "Looked at every beat: the camera sat so close that the grip, arm and trigger were cut off at two frame edges and read as shapes, the first frame was a white glare, and the finger was a plain tube. This Short was made the night before the new animator step (a fresh agent that scores every beat's motion and reworks the weakest); its rules now name exactly these faults (the thing stays whole and nameable, nothing blown out, a hand looks like a hand, no parts passing through each other), score such a beat 1-4 and fix it first, the hook before anything else.",
+      "commit": "3604fe1"
     }
   ]
 }
