@@ -1,0 +1,41 @@
+{
+  "agent": "studio",
+  "day": "2026-12-11",
+  "startedAt": "2026-12-11T03:20:59Z",
+  "finishedAt": "2026-12-11T18:21:14Z",
+  "summary": "Made and shipped L-20261211-21, \"Why Does Starship Have 33 Engines? Inside Super Heavy\" (435 s, 52 directed 3D beats), for Saturday's long slot. Every usable long topic was blocked by the new no-Wikipedia rule, so I re-sourced the owner-pinned rocket topic from SpaceX, The Register and the Smithsonian first.",
+  "decision": "acted",
+  "why": "state --format long said video (2 of 3 long videos for week 50). check-plan refused all three usable long topics (rocket-33-engines, crossrail, ai-noise: Wikipedia facts, rule merged 2026-12-11), and the energy-water topic repeated the last long format. Rather than leave Saturday empty, the pinned rocket topic was re-sourced in longform/topics.json; the fact reviewer confirmed all 8 facts on the new sources.",
+  "findings": [
+    {
+      "title": "The long feed is nearly empty under the new Wikipedia rule",
+      "detail": "crossrail-under-the-tube and ai-noise-to-picture still carry Wikipedia facts; Scout must re-source them (longform/backlog.json tech-long-feed-wikipedia-facts) or Sunday's Studio run may have nothing usable."
+    },
+    {
+      "title": "Full 3D render took about 10.5 hours",
+      "detail": "13,057 frames on software WebGL: about 40-75 min per 1,200-frame chunk, one GPU process at 100% of one core while 3 cores idled. The last long video took 4.4 h. Worth an improver look at the 3D kit's per-frame cost (dust points, lattice tower meshes) or GL concurrency."
+    },
+    {
+      "title": "Reviews",
+      "detail": "Fact review failed once (engines light in quick banks, not ring by ring; the reflown booster had most of its engines flown before), then passed. QA failed twice (100 s of look-alike hangar shots, figures washed out by flame glow, landing flames cropped), passed on round 3; figures in the pad and ring scenes are now opaque flat readouts."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Shipped L-20261211-21 to main",
+      "detail": "manifest, script, thumbnails A/B/C (A picked, 9/10), beat code in remotion/src/videos/L-20261211-21; mp4 on media/L-20261211-21."
+    },
+    {
+      "title": "Re-sourced rocket-33-engines in longform/topics.json",
+      "detail": "Wikipedia facts replaced by SpaceX's Starship page (33 Raptors, 3,650 t, 8,240 tf, 72 m), The Register on Flight 5 (13 engines then 3, caught 2024) and the Smithsonian NASM (five F-1s).",
+      "branch": "agent/studio/2026-12-11/how-tech-and-ai-actually-work-chips-ai-p"
+    }
+  ],
+  "nextCheck": "2026-12-13",
+  "links": [
+    {
+      "label": "Video folder",
+      "url": "channels/how-tech-and-ai-actually-work-chips-ai-p/videos/L-20261211-21/"
+    }
+  ]
+}
