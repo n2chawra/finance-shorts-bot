@@ -12,8 +12,8 @@ const South: React.FC<SceneProps> = (p) => {
   return (
   <FillBeat p={p} before={["West Bengal", "Madhya Pradesh", "Bihar", "Telangana", "Andhra Pradesh"]} keys={[[0, F.goa], ["tn", F.south]]}
     items={[
-      { state: "Goa", at: "goa", tagAt: "bebinca", figKey: "bebinca", fallback: 2, stamp: "bebinca", dx: 40, dy: -260 },
-      { state: "Tamil Nadu", at: "tn", tagAt: "palkova", figKey: "palkova", fallback: 60, stamp: "palkova", dx: 60, dy: -260 },
+      { state: "Goa", at: "goa", tagAt: "bebinca", figKey: "bebinca", fallback: 2, stamp: "bebinca", dish: "bebinca", dishAt: "bebinca", ddx: 200, ddy: 120, dx: 40, dy: -260 },
+      { state: "Tamil Nadu", at: "tn", tagAt: "palkova", figKey: "palkova", fallback: 60, stamp: "palkova", dish: "palkova", dishAt: "palkova", ddx: 200, ddy: -40, dx: 60, dy: -260 },
     ]}
     children={() => <MapPin at={[74.0, 15.35]} r={24} k={m.pop(a, 8)} hit={a + 6} />} />
   );

@@ -11,7 +11,7 @@ const Bihar: React.FC<SceneProps> = (p) => {
   const sl = m.at("silao", 14);
   return (
     <FillBeat p={p} before={["West Bengal", "Madhya Pradesh"]} keys={[[0, F.central], ["bihar", F.bihar]]}
-      items={[{ state: "Bihar", at: "bihar", tagAt: "khaja", figKey: "year", fallback: 2, stamp: "silao", dx: -60, dy: -240 }]}
+      items={[{ state: "Bihar", at: "bihar", tagAt: "khaja", figKey: "year", fallback: 2, stamp: "silao", dish: "khaja", dishAt: "khaja", dx: -60, dy: -240 }]}
       children={() => <MapPin at={[85.37, 25.08]} r={26} k={m.pop(sl - 2, 8)} hit={sl + 4} />}
     />
   );

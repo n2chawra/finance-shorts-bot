@@ -110,6 +110,35 @@ export const Register: React.FC<{ x: number; y: number; k: number; hit?: number 
   );
 };
 
+
+/** One dish drawn as a thing (screen pixels, its foot at x, y), landing with `k` and punched on `hit`. Drawn shapes
+ * only (no photo): sev as golden threads in a bowl, khaja as a layered pastry stack, haleem as a brown stew bowl,
+ * laddu as round yellow balls on a plate, bebinca as a layered cake slice, palkova as milk-sweet blocks, peda as
+ * brown discs on a plate. */
+export const Dish: React.FC<{ kind: string; x: number; y: number; k: number; hit?: number; s?: number; t: number }> = ({ kind, x, y, k, hit, s = 1, t }) => {
+  if (k <= 0) return null;
+  const plate = (c = "#f4f1ea") => <ellipse cx={0} cy={-10} rx={110} ry={30} fill={c} stroke={INK} strokeWidth={5} />;
+  const bowl = (c: string) => (
+    <g>
+      <ellipse cx={0} cy={-62} rx={92} ry={22} fill={c} stroke={INK} strokeWidth={4} />
+      <path d="M-96 -62 Q0 46 96 -62 Z" fill="#c7d8e8" stroke={INK} strokeWidth={STROKE} />
+    </g>
+  );
+  let body: React.ReactNode = null;
+  if (kind === "sev") body = (<g>{bowl("#e7b23a")}{Array.from({ length: 9 }, (_, i) => <path key={i} d={`M${-70 + i * 17} -60 q8 -${18 + (i % 3) * 6} 16 0`} fill="none" stroke="#c98a1c" strokeWidth={6} strokeLinecap="round" />)}</g>);
+  else if (kind === "khaja") body = (<g>{plate()}{[0, 1, 2].map((i) => <g key={i}><rect x={-70 + i * 8} y={-50 - i * 34} width={130} height={30} rx={12} fill="#f2c46b" stroke={INK} strokeWidth={4} />{[0, 1, 2, 3].map((j) => <line key={j} x1={-60 + i * 8 + j * 30} y1={-44 - i * 34} x2={-60 + i * 8 + j * 30 + 18} y2={-26 - i * 34} stroke="#d49a3a" strokeWidth={3} />)}</g>)}</g>);
+  else if (kind === "haleem") body = (<g>{bowl("#8a5a2b")}<circle cx={-20} cy={-66} r={8} fill="#5a8a3a" /><circle cx={24} cy={-60} r={7} fill="#e9d6a0" /><path d="M-40 -70 q20 -10 40 0" stroke="#5e3a18" strokeWidth={4} fill="none" /></g>);
+  else if (kind === "laddu") body = (<g>{plate()}{[[-50, -40], [0, -44], [50, -40], [-25, -82], [25, -82]].map(([cx, cy], i) => <g key={i}><circle cx={cx} cy={cy} r={30} fill="#f5b52e" stroke={INK} strokeWidth={4} />{[0, 1, 2].map((j) => <circle key={j} cx={cx! - 10 + j * 10} cy={cy! - 6 + (j % 2) * 10} r={3} fill="#c97f10" />)}</g>)}</g>);
+  else if (kind === "bebinca") body = (<g>{plate()}{Array.from({ length: 6 }, (_, i) => <rect key={i} x={-70} y={-40 - i * 16} width={140} height={16} fill={i % 2 ? "#b8752e" : "#e9b45a"} stroke={INK} strokeWidth={3} />)}</g>);
+  else if (kind === "palkova") body = (<g>{plate()}{[[-50, -36], [10, -36], [-20, -72]].map(([bx, by], i) => <rect key={i} x={bx} y={by} width={56} height={36} rx={8} fill="#f6e7c4" stroke={INK} strokeWidth={4} />)}</g>);
+  else if (kind === "peda") body = (<g>{plate()}{[[-50, -34], [0, -38], [50, -34], [-25, -64], [25, -64]].map(([cx, cy], i) => <g key={i}><ellipse cx={cx} cy={cy} rx={32} ry={16} fill="#a8682e" stroke={INK} strokeWidth={4} /><circle cx={cx} cy={cy! - 2} r={4} fill="#6e3e14" /></g>)}</g>);
+  return (
+    <Alive x={x} y={y} k={k} hit={hit} idle={0.5} shadow={200 * s}>
+      <g transform={`translate(${x} ${y + Math.sin(t / 14) * 2}) scale(${s})`}>{body}</g>
+    </Alive>
+  );
+};
+
 export { Stamp };
 
 /** One fill-up beat: `before` already painted; each of `items` paints on its word, its tag pops on `tagAt`
@@ -117,7 +146,7 @@ export { Stamp };
 export const FillBeat: React.FC<{
   p: SceneProps;
   before: string[];
-  items: { state: string; at: string; tagAt?: string; figKey: string; dx?: number; dy?: number; fallback: number; stamp?: string }[];
+  items: { state: string; at: string; tagAt?: string; figKey: string; dx?: number; dy?: number; fallback: number; stamp?: string; dish?: string; dishAt?: string; ddx?: number; ddy?: number }[];
   keys: [string | 0, Frame][];
   bg?: string;
   children?: (m: M) => React.ReactNode;
@@ -149,8 +178,9 @@ export const FillBeat: React.FC<{
             return (
               <At key={it.state} at={PIN[it.state]!}>{(x, y) => (
                 <g>
+                  {it.dish ? <Dish kind={it.dish} x={x + (it.ddx ?? 190)} y={y + (it.ddy ?? 150)} s={1.35} k={m.pop(m.at(it.dishAt ?? it.at, a) - 2, 8)} hit={m.at(it.dishAt ?? it.at, a) + 8} t={m.t} /> : null}
                   <FoodTag x={x} y={y} name={labels[it.state] ?? ""} year={fig[it.figKey]} k={m.pop(a + 2, 8)} yearK={m.lerp([ta, ta + 8], [0, 1])} hit={ta + 8} dx={it.dx} dy={it.dy} />
-                  {it.stamp !== undefined && m.t >= m.at(it.stamp, ta) - 2 ? <Stamp x={x + 40} y={y + 70} text="जीआई" size={50} k={m.pop(m.at(it.stamp, ta) - 2, 6)} rot={-10} /> : null}
+                  {it.stamp !== undefined && m.t >= m.at(it.stamp, ta) - 2 ? <Stamp x={x - 30} y={y + 110} text="जीआई" size={50} k={m.pop(m.at(it.stamp, ta) - 2, 6)} rot={-10} /> : null}
                 </g>
               )}</At>
             );

@@ -28,7 +28,7 @@ const Dharwad: React.FC<SceneProps> = (p) => {
   return (
     <FillBeat p={p} before={["West Bengal", "Madhya Pradesh", "Bihar", "Telangana", "Andhra Pradesh", "Goa", "Tamil Nadu"]} keys={[[0, F.south], ["karnataka", F.karnataka]]}
       extra={() => ({ Karnataka: { fill: "#8fbf3f", paint: m.lerp([kt, kt + 14], [0, 1]), from: PIN.Karnataka, lift: m.lerp([kt, kt + 12], [0.1, 0.7]), trace: m.lerp([kt, kt + 20], [0, 1]) } })}
-      items={[{ state: "Karnataka", at: "karnataka", tagAt: "dharwad", figKey: "year", fallback: 26, dx: 200, dy: 120 }]}
+      items={[{ state: "Karnataka", at: "karnataka", tagAt: "dharwad", figKey: "year", fallback: 26, dish: "peda", dishAt: "dharwad", ddx: -200, ddy: 160, dx: 200, dy: 120 }]}
       children={() => <At at={[76.2, 13.6]}>{(x, y) => <Rosette x={x} y={y - 60} k={m.pop(pr - 2, 8)} flip={m.lerp([pr, pr + 14], [0, 1])} hit={kt + 4} />}</At>}
       over={() => (sweep > -150 && sweep < 1250 ? <rect data-probe="skip" x={sweep - 120} y={0} width={240} height={1920} fill="#fff6d0" opacity={0.18} /> : null)}
     />

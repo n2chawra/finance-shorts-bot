@@ -21,6 +21,7 @@ const Odisha: React.FC<SceneProps> = (p) => {
         <>
           <At at={PIN["West Bengal"]!}>{(x, y) => <FoodTag x={x} y={y} name={labels["West Bengal"] ?? ""} k={m.pop(yn - 4, 8)} hit={dn} dx={-40} dy={-260} />}</At>
           <At at={[85.4, 20.0]}>{(x, y) => <Bowl x={x + 60} y={y + 30} s={0.8 * Math.min(1, m.pop(od + 2, 8))} hit={dn + 4} t={m.t} />}</At>
+          <At at={[87.6, 22.4]}>{(x, y) => <Bowl x={x} y={y + 60} s={0.8} hit={m.at("par", 2) + 6} t={m.t} />}</At>
         </>
       )}
     />
