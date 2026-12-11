@@ -59,9 +59,9 @@ const clear = () => (clearMat ??= glass("#eef6fb", { opacity: 0.28 }));
 /** the bay's layout (metres) */
 export const ER = {
   bedTop: 0.62,
-  arm: [0.05, 0.7, -0.15] as V3,
+  arm: [0.05, 0.77, -0.15] as V3,
   /** where the cannula sits on the arm (its hub), pointing along -x into the arm */
-  site: [0.18, 0.745, -0.15] as V3,
+  site: [0.18, 0.815, -0.15] as V3,
   tray: [0.95, 0.92, 0.35] as V3,
   drip: [-0.45, 0, -0.75] as V3,
   door: [2.2, 0, -1.6] as V3,
@@ -91,7 +91,7 @@ export const ErBay: React.FC<{ alarm?: number; t?: number; lamp?: number }> = ({
         <mesh position={[0.25, 0.56, 0.02]} castShadow receiveShadow material={mat("sheet", "#cfe2ea", 0.95)}><BevelGeometry args={[1.3, 0.04, 0.94]} /></mesh>
         <mesh position={[-0.7, 0.6, 0]} castShadow material={mat("headrail", "#c9d0d4", 0.35, 0.7)}><boxGeometry args={[0.05, 0.6, 0.95]} /></mesh>
       </group>
-      <mesh position={[0.1, 0.66, -0.15]} castShadow receiveShadow material={mat("pillow", "#f7f7f4", 0.95)} scale={[1, 0.35, 0.8]}><sphereGeometry args={[0.24, 24, 16]} /></mesh>
+      <mesh position={[0.1, 0.66, -0.15]} castShadow receiveShadow material={mat("pillow", "#f7f7f4", 0.95)} scale={[1.1, 0.25, 0.8]}><sphereGeometry args={[0.24, 24, 16]} /></mesh>
       {/* the lamp over the bed */}
       <mesh position={[0.1, 2.25, -0.3]} material={mat("lamp", "#e6e9eb", 0.4, 0.5)}><cylinderGeometry args={[0.18, 0.24, 0.12, 24, 1, true]} /></mesh>
       {lamp > 0 && <pointLight position={[0.1, 2.0, -0.2]} intensity={9 * lamp} distance={6} decay={1.5} color="#ffe6c2" castShadow />}
@@ -119,6 +119,8 @@ export const ModelArm: React.FC<{ at?: V3 }> = ({ at = ER.arm }) => {
   return (
     <group position={at}>
       <mesh position={[-0.12, 0.0, 0]} rotation-z={Math.PI / 2} castShadow receiveShadow material={skin} scale={[1, 1, 0.82]}><capsuleGeometry args={[0.045, 0.32, 8, 20]} /></mesh>
+      {/* the upper arm in a pale-blue gown sleeve, running off the pillow toward the body */}
+      <mesh position={[-0.5, -0.02, -0.06]} rotation-z={Math.PI / 2} rotation-y={0.25} castShadow receiveShadow material={mat("gown", "#9cc3dc", 0.85)}><capsuleGeometry args={[0.06, 0.34, 8, 20]} /></mesh>
       <mesh position={[0.17, 0.0, 0]} castShadow receiveShadow material={skin} scale={[1.15, 0.45, 0.85]}><sphereGeometry args={[0.07, 24, 16]} /></mesh>
       {[-0.03, -0.01, 0.01, 0.03].map((dz, i) => <mesh key={i} position={[0.25, -0.006, dz * 1.2]} rotation-z={Math.PI / 2 - 0.1} castShadow material={skin}><capsuleGeometry args={[0.009, 0.06, 4, 10]} /></mesh>)}
       <mesh position={[0.18, -0.005, 0.06]} rotation-y={-0.6} rotation-z={Math.PI / 2} castShadow material={skin}><capsuleGeometry args={[0.011, 0.04, 4, 10]} /></mesh>
@@ -243,6 +245,13 @@ export const Trolley: React.FC<{ at: V3; drawer?: number }> = ({ at, drawer = 0 
       <mesh position={[-0.17, 0.018, -0.09]} scale={[1.4, 0.35, 0.8]} castShadow material={mat("kidney", "#cfd4d8", 0.2, 0.95)}><sphereGeometry args={[0.045, 24, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} /></mesh>
       {[0, 1, 2].map((i) => <mesh key={i} position={[0.17 + i * 0.018, 0.016, -0.1]} castShadow material={mat("cotton", "#fbfbf8", 0.95)}><sphereGeometry args={[0.011, 12, 10]} /></mesh>)}
       <mesh position={[0.18, 0.017, 0.1]} rotation-x={Math.PI / 2} castShadow material={mat("taperoll", "#f2efe6", 0.6)}><torusGeometry args={[0.018, 0.008, 10, 24]} /></mesh>
+      {/* sealed cannula packets: paper backs with a coloured strip */}
+      {[[-0.16, 0.1, 0.3, CANNULA.green], [-0.2, 0.04, -0.2, CANNULA.pink], [0.1, -0.11, 0.1, CANNULA.orange]].map(([x, z, r, c], i) => (
+        <group key={i} position={[x as number, 0.011, z as number]} rotation-y={r as number}>
+          <mesh receiveShadow castShadow material={mat("packet", "#f4f2ec", 0.7)}><boxGeometry args={[0.13, 0.004, 0.045]} /></mesh>
+          <mesh position={[0.04, 0.0025, 0]} material={mat(`pstrip${i}`, c as string, 0.5)}><boxGeometry args={[0.035, 0.002, 0.045]} /></mesh>
+        </group>
+      ))}
       {[[-0.27, -0.18], [0.27, -0.18], [-0.27, 0.18], [0.27, 0.18]].map(([x, z], i) => <mesh key={i} position={[x!, -0.46, z!]} castShadow material={steelM}><cylinderGeometry args={[0.012, 0.012, 0.88, 8]} /></mesh>)}
       <mesh position={[0, -0.5, 0]} castShadow receiveShadow material={steelM}><BevelGeometry args={[0.58, 0.02, 0.4]} /></mesh>
       <group position={[0, -0.12, 0.02 + drawer * 0.22]}>
@@ -271,13 +280,14 @@ export const RaceRig: React.FC<{ at: V3; t: number; open: [number, number, numbe
     <group position={at}>
       <mesh position={[0, RACE.bar / 2, -0.12]} castShadow material={steelM}><cylinderGeometry args={[0.015, 0.015, RACE.bar, 10]} /></mesh>
       <mesh position={[0, RACE.bar, -0.12]} rotation-z={Math.PI / 2} castShadow material={steelM}><cylinderGeometry args={[0.012, 0.012, 1.1, 10]} /></mesh>
+      <mesh position={[0, 1.2, -0.22]} receiveShadow material={mat("board", "#2e4152", 0.7)}><BevelGeometry args={[1.35, 1.75, 0.03]} /></mesh>
       <mesh position={[0, RACE.jarTop - RACE.jarH - 0.02, 0]} castShadow receiveShadow material={mat("table", "#e7ebec", 0.4, 0.3)}><BevelGeometry args={[1.25, 0.04, 0.4]} /></mesh>
       {[-0.55, 0.55].map((x) => <mesh key={x} position={[x, (RACE.jarTop - RACE.jarH - 0.04) / 2, 0]} material={steelM}><cylinderGeometry args={[0.014, 0.014, RACE.jarTop - RACE.jarH - 0.04, 8]} /></mesh>)}
       {RACE.xs.map((x, i) => {
         const o = open[i]!;
         const flow = RACE.flows[i]!;
         const lvl = clamp01(levels[i]!);
-        const streamR = 0.0025 + 0.006 * flow;
+        const streamR = 0.005 + 0.014 * flow;
         const jarBase = RACE.jarTop - RACE.jarH;
         return (
           <group key={i} position={[x, 0, 0]}>
@@ -290,13 +300,13 @@ export const RaceRig: React.FC<{ at: V3; t: number; open: [number, number, numbe
             {/* the stream from the cannula's tip down into the jar */}
             {o > 0 && (
               <group>
-                <mesh position={[0, (RACE.can - CN.cath * 2.2 + jarBase + lvl * RACE.jarH) / 2, 0]} material={flat("stream", "#cfe8ff", 0.75 * o)}>
+                <mesh position={[0, (RACE.can - CN.cath * 2.2 + jarBase + lvl * RACE.jarH) / 2, 0]} material={flat("stream", "#5fb2ff", 0.9 * o)}>
                   <cylinderGeometry args={[streamR * o, streamR * o * 0.8, Math.max(0.001, RACE.can - CN.cath * 2.2 - jarBase - lvl * RACE.jarH), 10]} />
                 </mesh>
                 {[0, 1, 2, 3, 4, 5].map((k) => {
                   const a = ((t * (0.02 + 0.05 * flow) + k / 6) % 1);
                   const y = RACE.can - CN.cath * 2.2 - a * (RACE.can - CN.cath * 2.2 - jarBase - lvl * RACE.jarH);
-                  return <mesh key={k} position={[0, y, 0]} scale={streamR * 1.6 * o} material={flat("sdrop", "#f2faff", o)}><sphereGeometry args={[1, 8, 6]} /></mesh>;
+                  return <mesh key={k} position={[0, y, 0]} scale={streamR * 1.6 * o} material={flat("sdrop", "#bfe2ff", o)}><sphereGeometry args={[1, 8, 6]} /></mesh>;
                 })}
               </group>
             )}
@@ -304,7 +314,7 @@ export const RaceRig: React.FC<{ at: V3; t: number; open: [number, number, numbe
             <mesh position={[0, jarBase + RACE.jarH / 2, 0]} material={clear()}><cylinderGeometry args={[RACE.jarR, RACE.jarR, RACE.jarH, 28, 1, true]} /></mesh>
             <mesh position={[0, jarBase + 0.002, 0]} material={clear()}><cylinderGeometry args={[RACE.jarR, RACE.jarR, 0.004, 28]} /></mesh>
             {Array.from({ length: 9 }, (_, k) => <mesh key={k} position={[0, jarBase + (k + 1) * RACE.jarH / 10, RACE.jarR + 0.001]} material={flat("tick", "#3a4a5a", 0.7)}><planeGeometry args={[k % 2 ? 0.02 : 0.035, 0.003]} /></mesh>)}
-            {lvl > 0.002 && <mesh position={[0, jarBase + (lvl * RACE.jarH) / 2, 0]} material={flat(`jl${i}`, "#a9d6ff", 0.55)}><cylinderGeometry args={[RACE.jarR * 0.96, RACE.jarR * 0.96, lvl * RACE.jarH, 28]} /></mesh>}
+            {lvl > 0.002 && <mesh position={[0, jarBase + (lvl * RACE.jarH) / 2, 0]} material={flat(`jl${i}`, "#3a8fe8", 0.8)}><cylinderGeometry args={[RACE.jarR * 0.96, RACE.jarR * 0.96, lvl * RACE.jarH, 28]} /></mesh>}
             {/* a coloured band on the jar and its tag */}
             <mesh position={[0, jarBase + RACE.jarH + 0.012, 0]} material={mat(`band${i}`, cols[i]!, 0.4)}><cylinderGeometry args={[RACE.jarR + 0.004, RACE.jarR + 0.004, 0.02, 28, 1, true]} /></mesh>
             <LabelPlate at={[0, jarBase + RACE.jarH + 0.1, 0.02]} text={tags[i]!} color={cols[i]!} k={tagK[i]} w={0.26} />
@@ -340,18 +350,19 @@ export const CutTubes: React.FC<{ at: V3; t: number; r: [number, number]; colors
         return (
           <group key={j} position={[0, 0, z]}>
             {/* the back half of the tube (cut toward the viewer) */}
-            <mesh rotation-z={Math.PI / 2} material={mat(`tube${j}`, "#eef3f6", 0.25, 0, 0.45)}>
+            <mesh rotation-z={Math.PI / 2} material={mat(`tube${j}`, "#f4f7f9", 0.3, 0, 0.15)}>
               <cylinderGeometry args={[R, R, L, 40, 1, true, Math.PI * (0.5 + 0.5 * open), TAU - Math.PI * open]} />
             </mesh>
             {/* the red section edge */}
             <mesh position={[0, 0, 0]} rotation-z={Math.PI / 2} material={flat(`edge${j}`, colors[j]!, 0.9)}>
               <cylinderGeometry args={[R * 1.02, R * 1.02, L, 40, 1, true, Math.PI * (0.5 + 0.5 * open) - 0.05, 0.1]} />
             </mesh>
-            <mesh position={[L / 2 + 0.04, 0, 0]} rotation-y={Math.PI / 2} material={mat(`hubend${j}`, colors[j]!, 0.4)}><ringGeometry args={[R, R * 1.5, 32]} /></mesh>
+            <mesh position={[L / 2 + 0.18, 0, 0]} rotation-z={Math.PI / 2} castShadow material={mat(`hubend${j}`, colors[j]!, 0.4)}><cylinderGeometry args={[R * 1.9, R * 1.5, 0.36, 32]} /></mesh>
+            {[-1, 1].map((sd) => <mesh key={sd} position={[L / 2 + 0.08, 0, sd * R * 2.1]} rotation-x={-Math.PI / 2} material={mat(`wing${j}`, colors[j]!, 0.45)}><boxGeometry args={[0.2, R * 1.6, 0.02]} /></mesh>)}
             {/* the beads */}
             {seeds.slice(0, n[j]).map((s, i) => {
               const x = -L / 2 + ((s.x + t * v[j]!) % 1) * L;
-              return <mesh key={i} position={[x, Math.cos(s.a) * s.rr * R * 0.8, Math.sin(s.a) * s.rr * R * 0.8 * 0.5 - R * 0.2]} scale={0.018} material={flat("bead", "#bfe3ff", 0.95)}><sphereGeometry args={[1, 10, 8]} /></mesh>;
+              return <mesh key={i} position={[x, Math.cos(s.a) * s.rr * R * 0.8, Math.sin(s.a) * s.rr * R * 0.8 * 0.5 - R * 0.2]} scale={0.022} material={flat("bead", "#3a8fe8", 0.95)}><sphereGeometry args={[1, 10, 8]} /></mesh>;
             })}
             {/* the width bar */}
             {bars > 0 && (
