@@ -1,26 +1,6 @@
 {
   "merges": [
     {
-      "at": "2026-11-18T18:50:21+00:00",
-      "dayIst": "2026-11-19",
-      "agent": "research",
-      "branch": "agent/research/2026-11-19/geography-maps-geopolitical-mysteries",
-      "result": "merged",
-      "reasons": [],
-      "files": [
-        "channels/geography-maps-geopolitical-mysteries/cycle/backlog.json",
-        "channels/geography-maps-geopolitical-mysteries/feedback-acks/research.json",
-        "channels/geography-maps-geopolitical-mysteries/notifications/research.json",
-        "channels/geography-maps-geopolitical-mysteries/research/2026-11-19.md",
-        "channels/geography-maps-geopolitical-mysteries/research/proposals.json",
-        "channels/geography-maps-geopolitical-mysteries/research/seen.json",
-        "channels/geography-maps-geopolitical-mysteries/research/topics.json",
-        "improvement/activity/2026-11-19-geography-maps-geopolitical-mysteries-research.json"
-      ],
-      "commit": "4e1206a86ee91debff4a7f73a6395a0b24bb5c3c",
-      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/44373981035"
-    },
-    {
       "at": "2026-11-18T19:15:38+00:00",
       "dayIst": "2026-11-19",
       "agent": "research",
@@ -6558,6 +6538,25 @@
       ],
       "commit": "13d045568804281423d5852444ed7aeb5fb4ba73",
       "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/48728919932"
+    },
+    {
+      "at": "2026-12-11T06:33:47+00:00",
+      "dayIst": "2026-12-11",
+      "agent": "studio",
+      "branch": "agent/studio/2026-12-11-2/geography-maps-geopolitical-mysteries",
+      "result": "blocked",
+      "reasons": [
+        "channels/geography-maps-geopolitical-mysteries/research/formats.json: outside what the studio agent may change",
+        "generator/tests/test_long_formats.py: outside what the studio agent may change",
+        "generator/topics.py: outside what the studio agent may change"
+      ],
+      "files": [
+        "channels/geography-maps-geopolitical-mysteries/research/formats.json",
+        "generator/tests/test_long_formats.py",
+        "generator/topics.py"
+      ],
+      "commit": "",
+      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/48729132138"
     }
   ]
 }
