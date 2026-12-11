@@ -105,7 +105,7 @@ export const Hovercraft: React.FC<HovercraftProps> = ({ lift = 1, skirt = 1, fan
       {/* hull and deck */}
       <group position={[0, y0, 0]}>
         <BB args={[L, 0.22, W]} radius={0.06} position={[0, 0.11, 0]} material={ghost ? xray(TECH.cyan, 0.4) : blue} />
-        <BB args={[L - 0.1, 0.04, W - 0.1]} position={[0, 0.24, 0]} material={paintedMetal("#5b6270")} />
+        <BB args={[L - 0.1, 0.04, W - 0.1]} position={[0, 0.24, 0]} material={ghost ? xray(TECH.cyan, 0.3) : paintedMetal("#5b6270")} />
         {/* the cabin */}
         <group position={[0.35, 0.26, 0]}>
           <BB args={[2.9, 0.62, 1.5]} radius={0.12} position={[0, 0.31, 0]} material={shellM} />
