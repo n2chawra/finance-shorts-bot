@@ -1,26 +1,6 @@
 {
   "merges": [
     {
-      "at": "2026-11-20T04:03:46+00:00",
-      "dayIst": "2026-11-20",
-      "agent": "research",
-      "branch": "agent/research/2026-11-20/business-documentaries-rise-and-fall-of",
-      "result": "merged",
-      "reasons": [],
-      "files": [
-        "channels/business-documentaries-rise-and-fall-of/cycle/backlog.json",
-        "channels/business-documentaries-rise-and-fall-of/feedback-acks/research.json",
-        "channels/business-documentaries-rise-and-fall-of/notifications/research.json",
-        "channels/business-documentaries-rise-and-fall-of/research/2026-11-20.md",
-        "channels/business-documentaries-rise-and-fall-of/research/proposals.json",
-        "channels/business-documentaries-rise-and-fall-of/research/seen.json",
-        "channels/business-documentaries-rise-and-fall-of/research/topics.json",
-        "improvement/activity/2026-11-20-business-documentaries-rise-and-fall-of-research.json"
-      ],
-      "commit": "81392355d97ff00c40688c1d5ecbb8c7a65e1640",
-      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/44671824931"
-    },
-    {
       "at": "2026-11-20T04:07:05+00:00",
       "dayIst": "2026-11-20",
       "agent": "auditor",
@@ -6529,6 +6509,46 @@
       ],
       "commit": "2d29f7e9cad076d28926be506c980033feff42d9",
       "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/48868865734"
+    },
+    {
+      "at": "2026-12-12T15:41:06+00:00",
+      "dayIst": "2026-12-12",
+      "agent": "auditor",
+      "branch": "agent/auditor/2026-12-13",
+      "result": "blocked",
+      "reasons": [
+        "channels/geography-maps-geopolitical-mysteries/notifications/auditor.json: changes the upload schedule settings (owner only)",
+        "improvement/activity/2026-12-13-auditor.json: changes the upload schedule settings (owner only)",
+        "improvement/auditor/2026-12-13.md: changes the upload schedule settings (owner only)",
+        "improvement/auditor/backlog.json: changes the upload schedule settings (owner only)"
+      ],
+      "files": [
+        "apps/dashboard/src/app/categories/page.tsx",
+        "apps/dashboard/src/lib/categories.ts",
+        "channels/business-documentaries-rise-and-fall-of/analysis/videos.json",
+        "channels/disasters-and-engineering-failures-expla/analysis/videos.json",
+        "channels/geography-maps-geopolitical-mysteries/analysis/videos.json",
+        "channels/geography-maps-geopolitical-mysteries/feedback-acks/auditor.json",
+        "channels/geography-maps-geopolitical-mysteries/notifications/auditor.json",
+        "channels/how-tech-and-ai-actually-work-chips-ai-p/analysis/videos.json",
+        "channels/how-tech-and-ai-actually-work-chips-ai-p/feedback-acks/auditor.json",
+        "channels/india-maps/feedback-acks/auditor.json",
+        "channels/india-maps/notifications/auditor.json",
+        "channels/kaise-chalta-hai/feedback-acks/auditor.json",
+        "channels/kaise-chalta-hai/notifications/auditor.json",
+        "improvement/activity/2026-12-13-auditor.json",
+        "improvement/auditor/2026-12-13.md",
+        "improvement/auditor/backlog.json",
+        "improvement/auditor/state.json",
+        "renderer/tests/test_end_cast.py",
+        "renderer/timeline/build.py",
+        "workers/lib/stats-order.ts",
+        "workers/stats.ts",
+        "workers/tests/categories-old.test.ts",
+        "workers/tests/stats-order.test.ts"
+      ],
+      "commit": "",
+      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/48992818869"
     }
   ]
 }
