@@ -1,0 +1,62 @@
+{
+ "agent": "improver",
+ "day": "2026-12-12",
+ "startedAt": "2026-12-12T15:47:23Z",
+ "finishedAt": "2026-12-12T16:03:43Z",
+ "summary": "Fixed the owner's two notes at their source (Kaise Chalta Hai's Parler voice at 1.25x, same pitch; India Maps compares an empire's size by growing India's map, new IndiaGrow), built all seven open study rules, and fixed 3D screen textures that showed a stale picture (a count dropping back).",
+ "decision": "acted",
+ "why": "The owner's notes come first; study rules with kit.lack are built every run; a QA note on v-20261212-71 traced to a kit bug. No experiment has a verdict yet.",
+ "findings": [
+  {
+   "title": "Experiments all wait",
+   "detail": "tech-title-how-it-works 9 vs 10 Shorts, no clear difference, day 13 of 14 (closes tomorrow); dd-wide-to-medium 4 of 8 a side, day 9 of 14; geo-figures-as-quantity-2 and im-claim-hook-2 0 of 8, day 3 of 7; dd-long-title-3d 0 of 4 long. Kaise Chalta Hai in its topic sweep to 27 Dec; Craze & Crash paused."
+  },
+  {
+   "title": "Categories pending everywhere",
+   "detail": "0 of 6 Shorts at 7+ days for every format; no early stops; no geography war Short yet (no ad check due)."
+  },
+  {
+   "title": "Impact, latest week (7 Dec)",
+   "detail": "Geography n=5, 743 median views at 48 h, stayed 50.9%, viewed 45.3%; How Tech n=6, 917, 60.2%, 64.4%; Disaster Desk n=4, 44.5, 53.1%, 79.1%; India Maps n=1, 987; Kaise Chalta Hai (week of 30 Nov) n=5, 296."
+  },
+  {
+   "title": "Kaise Chalta Hai: the Parler voice ignored every speed",
+   "detail": "voiceSpeed is Kokoro's; Parler spoke at its own pace (~190 words a minute inside lines, ~41 s Shorts at ~100 words). At 1.25x: ~240 words a minute, ~33-36 s Shorts, inside the 30-45 s band; the writer's estimate for this channel (235) already matches."
+  },
+  {
+   "title": "3D kit: cached textures drew a different value than their key",
+   "detail": "Daylight screens, boards and dials keyed a canvas texture by a rounded progress (q(k, 8)) but drew the exact k, so in a parallel render the first frame of a bucket fixed the picture for its neighbours: v-20261212-71's count read 31,47,25 after it had finished (k 0.94 rounds to 1). 15 values fixed in imei, powerline, dialysis, expressway."
+  },
+  {
+   "title": "Long backlog: high items are Scout's and Studio's",
+   "detail": "How Tech tech-long-feed-wikipedia-facts asks Scout to re-source topics; Disaster Desk 2026-12-03-long-thumb-3d-hero asks Studio to draw thumbnails in 3D. Not in the improver's lane tonight."
+  },
+  {
+   "title": "Tests pass; health alert stale",
+   "detail": "976 Python and 4,212 Remotion tests pass, typecheck clean. How Tech's 'main's tests fail' health line is the stale database notification the auditor already raised."
+  }
+ ],
+ "changes": [
+  {
+   "title": "Kaise Chalta Hai: Parler narrator at 1.25x",
+   "detail": "Owner note cmxjzg950 on v-20261212-71. generator/pack.py parler_speed (PARLER_PACE; channel.json parlerSpeed wins), renderer/engine/stretch.py (WSOLA, pitch kept), voice.py scales word and phoneme times; India Maps unchanged. Tests in renderer/tests/test_parler_speed.py. Commit cbc35db.",
+   "branch": "agent/improver/2026-12-12"
+  },
+  {
+   "title": "India Maps: India's map grows to show an empire's size",
+   "detail": "Owner note cmxjz4lbk on v-20261212-62. remotion/src/flat/indiagrow.tsx IndiaGrow; india_through_time rules in research/formats.json. Commit 1566be3.",
+   "branch": "agent/improver/2026-12-12"
+  },
+  {
+   "title": "Seven study rules built",
+   "detail": "India Maps: PortraitPop (leader-portrait-pop), MapRoute documented for route-path-animation. Geography: CageDrop (character-cage-drop), FlagFill (flag-map-fill), Breakout (map-breakout-burst), IconGrid (multi-icon-fill), all in flat/studied2.tsx. Kaise Chalta Hai: ForceArrows (force-diagram-overlay) in three/Studied4.tsx. Stills checked on StudyPiecesSheet4. built.json still refused by the guard (protected file), so this list is the record. Commit 36dd15f.",
+   "branch": "agent/improver/2026-12-12"
+  },
+  {
+   "title": "3D kit: textures draw what their cache key names",
+   "detail": "QA note on v-20261212-71 (the count dropped back). Commit 8a09dc0; rule in three/README.md.",
+   "branch": "agent/improver/2026-12-12"
+  }
+ ],
+ "nextCheck": "2026-12-13"
+}
