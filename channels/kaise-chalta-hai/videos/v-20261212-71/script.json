@@ -1,793 +1,793 @@
 {
-  "template": "short_story",
-  "format": "short",
-  "seed": 52817,
-  "story": "india_system",
-  "shape": "the-number-inside",
-  "currency": "INR",
-  "style": {
-    "palette": "sky",
-    "genre": "acoustic",
-    "key": "G",
-    "bpm": 94,
-    "look": {
-      "stage": "street",
-      "header": "neon",
-      "holder": "phone",
-      "entrance": "stamp"
-    }
+ "template": "short_story",
+ "format": "short",
+ "seed": 52817,
+ "story": "india_system",
+ "shape": "the-number-inside",
+ "currency": "INR",
+ "style": {
+  "palette": "sky",
+  "genre": "acoustic",
+  "key": "G",
+  "bpm": 94,
+  "look": {
+   "stage": "street",
+   "header": "neon",
+   "holder": "phone",
+   "entrance": "stamp"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "question",
+ "cta": "IMEI वाली बात पहले पता थी? कमेंट में बताइए",
+ "feed_id": "2026-12-09-imei-stolen-phone",
+ "facts": [
+  {
+   "label": "Blocked handsets traced",
+   "value": 3147254,
+   "unit": "count",
+   "as_of": "2026-04-29",
+   "source": "PIB",
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2256945",
+   "checked": "2026-12-10"
   },
-  "arms": {
-    "length": "35-45",
-    "title": "figure_or_name",
-    "style": "shot",
-    "category": "28"
-  },
-  "hook_style": "question",
-  "cta": "IMEI वाली बात पहले पता थी? कमेंट में बताइए",
-  "feed_id": "2026-12-09-imei-stolen-phone",
-  "facts": [
-    {
-      "label": "Blocked handsets traced",
-      "value": 3147254,
-      "unit": "count",
-      "as_of": "2026-04-29",
-      "source": "PIB",
-      "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2256945",
-      "checked": "2026-12-10"
-    },
-    {
-      "label": "Handsets recovered and returned",
-      "value": 1025928,
-      "unit": "count",
-      "as_of": "2026-04-29",
-      "source": "PIB",
-      "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2256945",
-      "checked": "2026-12-10"
-    }
+  {
+   "label": "Handsets recovered and returned",
+   "value": 1025928,
+   "unit": "count",
+   "as_of": "2026-04-29",
+   "source": "PIB",
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2256945",
+   "checked": "2026-12-10"
+  }
+ ],
+ "maths": [],
+ "hook_names": "फ़ोन",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.4,
+  "words": "SIM फेंकी, फिर *कैसे*?",
+  "tag": "IMEI",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "FrRpgXxf3lQ",
+    "views": 3988878,
+    "what": "a stolen phone and its IMEI number with a question"
+   }
   ],
-  "maths": [],
-  "hook_names": "फ़ोन",
-  "thumbnail": {
-    "layout": "scene",
-    "at": "hook",
-    "sec": 1.4,
-    "words": "SIM फेंकी, फिर *कैसे*?",
-    "tag": "IMEI",
-    "angle": "question",
-    "who": "none",
-    "references": [
-      {
-        "id": "FrRpgXxf3lQ",
-        "views": 3988878,
-        "what": "a stolen phone and its IMEI number with a question"
-      }
+  "pattern": "the reference shows the phone's IMEI on a screen; ours shows the SIM flying into the drain under a street lamp, three words over it"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "चोर ने SIM नाली में फेंकी, फिर भी फ़ोन कैसे पकड़ा गया?",
+   "events": {
+    "चोर": {
+     "word": "चोर"
+    },
+    "SIM": {
+     "word": "SIM"
+    },
+    "फेंकी,": {
+     "word": "फेंकी,"
+    },
+    "फ़ोन": {
+     "word": "फ़ोन"
+    },
+    "पकड़ा": {
+     "word": "पकड़ा"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "a narrow market lane at night after rain: wet cobbles, a shop shutter half down, a street lamp, an open drain along the edge",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "SIM",
+      "size": "close"
+     },
+     {
+      "at": "फ़ोन",
+      "size": "medium"
+     },
+     {
+      "at": "पकड़ा",
+      "size": "close"
+     }
     ],
-    "pattern": "the reference shows the phone's IMEI on a screen; ours shows the SIM flying into the drain under a street lamp, three words over it"
-  },
-  "beats": [
+    "moments": [
+     {
+      "at": "चोर",
+      "what": "the thief's hand pops the stolen phone's SIM tray out under the street lamp"
+     },
+     {
+      "at": "SIM",
+      "what": "the tiny SIM card lifts out of the tray between finger and thumb"
+     },
+     {
+      "at": "फेंकी,",
+      "what": "the SIM flicks through the air and drops into the drain water with a splash"
+     },
+     {
+      "at": "फ़ोन",
+      "what": "the camera pulls back to the phone in the thief's hand, its screen still lit"
+     },
+     {
+      "at": "पकड़ा",
+      "what": "the camera pushes in on the phone as its screen flickers"
+     }
+    ],
+    "things": [
+     "stolen phone with a lit screen",
+     "SIM tray popping out",
+     "SIM card",
+     "the thief's hand",
+     "open drain with water",
+     "street lamp",
+     "shop shutter"
+    ]
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
     {
-      "id": "hook",
-      "role": "hook",
-      "say": "चोर ने SIM नाली में फेंकी, फिर भी फ़ोन कैसे पकड़ा गया?",
-      "events": {
-        "चोर": {
-          "word": "चोर"
-        },
-        "SIM": {
-          "word": "SIM"
-        },
-        "फेंकी,": {
-          "word": "फेंकी,"
-        },
-        "फ़ोन": {
-          "word": "फ़ोन"
-        },
-        "पकड़ा": {
-          "word": "पकड़ा"
-        }
-      },
-      "transition": "cut",
-      "params": {
-        "component": "Hook",
-        "place": "a narrow market lane at night after rain: wet cobbles, a shop shutter half down, a street lamp, an open drain along the edge",
-        "camera": [
-          {
-            "sec": 0,
-            "size": "medium"
-          },
-          {
-            "at": "SIM",
-            "size": "close"
-          },
-          {
-            "at": "फ़ोन",
-            "size": "medium"
-          },
-          {
-            "at": "पकड़ा",
-            "size": "close"
-          }
-        ],
-        "moments": [
-          {
-            "at": "चोर",
-            "what": "the thief's hand pops the stolen phone's SIM tray out under the street lamp"
-          },
-          {
-            "at": "SIM",
-            "what": "the tiny SIM card lifts out of the tray between finger and thumb"
-          },
-          {
-            "at": "फेंकी,",
-            "what": "the SIM flicks through the air and drops into the drain water with a splash"
-          },
-          {
-            "at": "फ़ोन",
-            "what": "the camera pulls back to the phone in the thief's hand, its screen still lit"
-          },
-          {
-            "at": "पकड़ा",
-            "what": "the camera pushes in on the phone as its screen flickers"
-          }
-        ],
-        "things": [
-          "stolen phone with a lit screen",
-          "SIM tray popping out",
-          "SIM card",
-          "the thief's hand",
-          "open drain with water",
-          "street lamp",
-          "shop shutter"
-        ]
-      },
-      "scene": "directed",
-      "speaker": "narrator",
-      "sfx": [
-        {
-          "kind": "clink",
-          "at": "SIM"
-        },
-        {
-          "kind": "squelch",
-          "at": "फेंकी,"
-        }
-      ]
+     "kind": "clink",
+     "at": "SIM"
     },
     {
-      "id": "imei",
-      "role": "promise",
-      "say": "फ़ोन के अंदर उसका अपना नंबर है, IMEI.",
-      "events": {
-        "फ़ोन": {
-          "word": "फ़ोन"
-        },
-        "अंदर": {
-          "word": "अंदर"
-        },
-        "नंबर": {
-          "word": "नंबर"
-        },
-        "IMEI.": {
-          "word": "IMEI."
-        }
-      },
-      "transition": "match",
-      "params": {
-        "component": "Imei",
-        "place": "the same lane, the phone held close under the lamp, its back turning to glass",
-        "camera": [
-          {
-            "sec": 0,
-            "size": "medium"
-          },
-          {
-            "at": "अंदर",
-            "size": "close"
-          },
-          {
-            "at": "IMEI.",
-            "size": "close"
-          }
-        ],
-        "moments": [
-          {
-            "at": "फ़ोन",
-            "what": "the phone turns in the hand and its back goes see-through"
-          },
-          {
-            "at": "अंदर",
-            "what": "the board inside lights up: battery, camera, the empty SIM slot, and the main chip"
-          },
-          {
-            "at": "नंबर",
-            "what": "a line of glowing digits rises off the main chip"
-          },
-          {
-            "at": "IMEI.",
-            "what": "a term pin pops onto the chip and the word IMEI writes on beside it"
-          }
-        ],
-        "things": [
-          "see-through phone",
-          "circuit board",
-          "main chip",
-          "empty SIM slot",
-          "battery",
-          "glowing digit line"
-        ],
-        "shows": "the phone's back turns to glass, the board lights, and a line of digits rises off the chip inside the phone, not off the SIM slot",
-        "ref": "DoT / PIB on Sanchar Saathi and CEIR: a lost or stolen handset's IMEI is blocked on the Central Equipment Identity Register after a complaint; blocked handsets don't work on any Indian network; when any SIM is used in a blocked handset, a traceability alert goes to the citizen and the police station (PIB 30 Apr 2026; DoT release 30 Sep 2025); the IMEI belongs to the handset, not the SIM (GSMA)",
-        "studied": "technical-term-pin"
-      },
-      "scene": "directed",
-      "speaker": "narrator",
-      "sfx": [
-        {
-          "kind": "glass",
-          "at": "फ़ोन"
-        }
-      ]
-    },
-    {
-      "id": "swap",
-      "role": "build",
-      "say": "SIM बदलो, पर ये नंबर फ़ोन के साथ ही रहता है।",
-      "events": {
-        "SIM": {
-          "word": "SIM"
-        },
-        "बदलो,": {
-          "word": "बदलो,"
-        },
-        "नंबर": {
-          "word": "नंबर"
-        },
-        "रहता": {
-          "word": "रहता"
-        }
-      },
-      "transition": "match",
-      "params": {
-        "component": "Swap",
-        "place": "the see-through phone floating in close-up beside two SIM cards",
-        "camera": [
-          {
-            "sec": 0,
-            "size": "close"
-          },
-          {
-            "at": "बदलो,",
-            "size": "medium"
-          },
-          {
-            "at": "रहता",
-            "size": "close"
-          }
-        ],
-        "moments": [
-          {
-            "at": "SIM",
-            "what": "a red SIM slides into the empty slot and the slot glows red"
-          },
-          {
-            "at": "बदलो,",
-            "what": "the red SIM pops out and a green SIM slides in, the slot glowing green"
-          },
-          {
-            "at": "नंबर",
-            "what": "the digit line on the chip stays exactly where it was, pulsing once"
-          },
-          {
-            "at": "रहता",
-            "what": "the camera holds on the chip as the SIMs swap once more and the digits never move"
-          }
-        ],
-        "things": [
-          "see-through phone",
-          "red SIM card",
-          "green SIM card",
-          "SIM slot",
-          "main chip with its digit line"
-        ],
-        "shows": "two different SIMs go in and out of the slot one after the other while the digit line on the chip stays the same",
-        "ref": "DoT / PIB on Sanchar Saathi and CEIR: a lost or stolen handset's IMEI is blocked on the Central Equipment Identity Register after a complaint; blocked handsets don't work on any Indian network; when any SIM is used in a blocked handset, a traceability alert goes to the citizen and the police station (PIB 30 Apr 2026; DoT release 30 Sep 2025)"
-      },
-      "scene": "directed",
-      "speaker": "narrator",
-      "sfx": [
-        {
-          "kind": "clink",
-          "at": "SIM"
-        },
-        {
-          "kind": "clink",
-          "at": "बदलो,"
-        }
-      ]
-    },
-    {
-      "id": "list",
-      "role": "build",
-      "say": "शिकायत होते ही, ये IMEI एक ब्लॉक लिस्ट में चढ़ जाता है।",
-      "events": {
-        "शिकायत": {
-          "word": "शिकायत"
-        },
-        "IMEI": {
-          "word": "IMEI"
-        },
-        "ब्लॉक": {
-          "word": "ब्लॉक"
-        },
-        "लिस्ट": {
-          "word": "लिस्ट"
-        },
-        "चढ़": {
-          "word": "चढ़"
-        }
-      },
-      "transition": "cut",
-      "params": {
-        "component": "List",
-        "place": [
-          "a police station desk in the morning: a complaint form, a stamp, a computer",
-          "a cool server room where one long list scrolls on a screen"
-        ],
-        "camera": [
-          {
-            "sec": 0,
-            "size": "medium"
-          },
-          {
-            "at": "ब्लॉक",
-            "size": "wide"
-          },
-          {
-            "at": "चढ़",
-            "size": "close"
-          }
-        ],
-        "moments": [
-          {
-            "at": "शिकायत",
-            "what": "a stamp slams on the complaint form beside an empty phone box"
-          },
-          {
-            "at": "IMEI",
-            "what": "the phone's digit line flies off the form into the computer screen"
-          },
-          {
-            "at": "ब्लॉक",
-            "what": "cut to the server room: racks blink and a long list scrolls on the big screen"
-          },
-          {
-            "at": "लिस्ट",
-            "what": "the rows of the list slow down"
-          },
-          {
-            "at": "चढ़",
-            "what": "the phone's digit line slots into the list and turns red with a lock"
-          }
-        ],
-        "things": [
-          "complaint form",
-          "rubber stamp",
-          "empty phone box",
-          "desk computer",
-          "server racks",
-          "big screen with the blocked list",
-          "red lock"
-        ],
-        "shows": "the digit line travels from the complaint form into the computer and lands as a new red locked row in the long list on the server screen",
-        "ref": "DoT / PIB on Sanchar Saathi and CEIR: a lost or stolen handset's IMEI is blocked on the Central Equipment Identity Register after a complaint; blocked handsets don't work on any Indian network; when any SIM is used in a blocked handset, a traceability alert goes to the citizen and the police station (PIB 30 Apr 2026; DoT release 30 Sep 2025)"
-      },
-      "scene": "directed",
-      "speaker": "narrator",
-      "sfx": [
-        {
-          "kind": "thud",
-          "at": "शिकायत"
-        },
-        {
-          "kind": "tick",
-          "at": "चढ़"
-        }
-      ]
-    },
-    {
-      "id": "tower",
-      "role": "build",
-      "say": "हर मोबाइल टावर, जुड़ते हर फ़ोन को इस लिस्ट से मिलाता है।",
-      "events": {
-        "टावर,": {
-          "word": "टावर,"
-        },
-        "जुड़ते": {
-          "word": "जुड़ते"
-        },
-        "फ़ोन": {
-          "word": "फ़ोन"
-        },
-        "मिलाता": {
-          "word": "मिलाता"
-        }
-      },
-      "transition": "cut",
-      "params": {
-        "component": "Tower",
-        "place": "a mobile tower on a rooftop over the city at night, its antennas and red light, phones glowing in the windows below",
-        "camera": [
-          {
-            "sec": 0,
-            "size": "wide"
-          },
-          {
-            "at": "जुड़ते",
-            "size": "medium"
-          },
-          {
-            "at": "मिलाता",
-            "size": "close"
-          }
-        ],
-        "moments": [
-          {
-            "at": "टावर,",
-            "what": "the tower's antennas pulse and rings of signal spread over the roofs"
-          },
-          {
-            "at": "जुड़ते",
-            "what": "glowing beads travel up from the phones in the windows to the tower"
-          },
-          {
-            "at": "फ़ोन",
-            "what": "each bead carries a short digit line"
-          },
-          {
-            "at": "मिलाता",
-            "what": "at the tower each bead is held against the list: green, green, green, they pass"
-          }
-        ],
-        "things": [
-          "mobile tower with antennas",
-          "red aviation light",
-          "city roofs at night",
-          "phones in windows",
-          "signal beads with digit lines",
-          "green check rings"
-        ],
-        "shows": "beads from many phones rise to the tower, each is held against the list and passes green",
-        "ref": "DoT / PIB on Sanchar Saathi and CEIR: a lost or stolen handset's IMEI is blocked on the Central Equipment Identity Register after a complaint; blocked handsets don't work on any Indian network; when any SIM is used in a blocked handset, a traceability alert goes to the citizen and the police station (PIB 30 Apr 2026; DoT release 30 Sep 2025)"
-      },
-      "scene": "directed",
-      "speaker": "narrator",
-      "sfx": [
-        {
-          "kind": "swell",
-          "at": "टावर,"
-        }
-      ]
-    },
-    {
-      "id": "refuse",
-      "role": "turn",
-      "say": "चोर नई SIM डालता है, पर ब्लॉक फ़ोन कहीं नहीं चलता।",
-      "events": {
-        "चोर": {
-          "word": "चोर"
-        },
-        "SIM": {
-          "word": "SIM"
-        },
-        "ब्लॉक": {
-          "word": "ब्लॉक"
-        },
-        "नहीं": {
-          "word": "नहीं"
-        }
-      },
-      "transition": "cut",
-      "params": {
-        "component": "Refuse",
-        "place": "the thief's rented room at night: a bare bulb, a mattress, a table with the stolen phone and a new SIM packet, the tower seen through the window",
-        "camera": [
-          {
-            "sec": 0,
-            "size": "medium"
-          },
-          {
-            "at": "SIM",
-            "size": "close"
-          },
-          {
-            "at": "ब्लॉक",
-            "size": "wide"
-          },
-          {
-            "at": "नहीं",
-            "size": "medium"
-          }
-        ],
-        "moments": [
-          {
-            "at": "चोर",
-            "what": "the thief tears open a new SIM packet on the table"
-          },
-          {
-            "at": "SIM",
-            "what": "the new SIM slides into the stolen phone and its screen lights"
-          },
-          {
-            "at": "ब्लॉक",
-            "what": "the phone's bead flies out of the window to the tower and hits the red row"
-          },
-          {
-            "at": "नहीं",
-            "what": "the bead bounces back red and the phone's signal bars drop to a cross"
-          }
-        ],
-        "things": [
-          "stolen phone",
-          "new SIM packet",
-          "thief's hands",
-          "bare bulb",
-          "window with the tower",
-          "red bounced bead",
-          "signal bars with a cross"
-        ],
-        "shows": "the new SIM goes in, the phone's bead reaches the tower, matches the red row and is thrown back, and the phone's bars fall to a cross",
-        "ref": "DoT / PIB on Sanchar Saathi and CEIR: a lost or stolen handset's IMEI is blocked on the Central Equipment Identity Register after a complaint; blocked handsets don't work on any Indian network; when any SIM is used in a blocked handset, a traceability alert goes to the citizen and the police station (PIB 30 Apr 2026; DoT release 30 Sep 2025)"
-      },
-      "scene": "directed",
-      "speaker": "narrator",
-      "sfx": [
-        {
-          "kind": "clink",
-          "at": "SIM"
-        },
-        {
-          "kind": "pop",
-          "at": "नहीं"
-        }
-      ]
-    },
-    {
-      "id": "alert",
-      "role": "build",
-      "say": "उसी पल थाने और मालिक, दोनों के फ़ोन पर अलर्ट आता है।",
-      "events": {
-        "पल": {
-          "word": "पल"
-        },
-        "थाने": {
-          "word": "थाने"
-        },
-        "मालिक,": {
-          "word": "मालिक,"
-        },
-        "अलर्ट": {
-          "word": "अलर्ट"
-        }
-      },
-      "transition": "cut",
-      "params": {
-        "component": "Alert",
-        "place": [
-          "the police station desk again, the duty officer's computer",
-          "the owner's kitchen table in the morning with a cup of tea and a borrowed phone"
-        ],
-        "camera": [
-          {
-            "sec": 0,
-            "size": "medium"
-          },
-          {
-            "at": "मालिक,",
-            "size": "medium"
-          },
-          {
-            "at": "अलर्ट",
-            "size": "close"
-          }
-        ],
-        "moments": [
-          {
-            "at": "पल",
-            "what": "a red line runs from the tower toward the police station"
-          },
-          {
-            "at": "थाने",
-            "what": "the officer's screen flashes an alert card with a map pin"
-          },
-          {
-            "at": "मालिक,",
-            "what": "cut to the owner's table: a phone buzzes beside the tea cup"
-          },
-          {
-            "at": "अलर्ट",
-            "what": "an alert card slides onto the owner's phone screen"
-          }
-        ],
-        "things": [
-          "police desk computer",
-          "alert card with a map pin",
-          "owner's table",
-          "tea cup",
-          "owner's phone buzzing"
-        ],
-        "shows": "the tower's red match sends a line to the station's screen and the owner's phone, and an alert card slides onto each",
-        "ref": "DoT / PIB on Sanchar Saathi and CEIR: a lost or stolen handset's IMEI is blocked on the Central Equipment Identity Register after a complaint; blocked handsets don't work on any Indian network; when any SIM is used in a blocked handset, a traceability alert goes to the citizen and the police station (PIB 30 Apr 2026; DoT release 30 Sep 2025)"
-      },
-      "scene": "directed",
-      "speaker": "narrator",
-      "sfx": [
-        {
-          "kind": "pop",
-          "at": "थाने"
-        },
-        {
-          "kind": "tick",
-          "at": "अलर्ट"
-        }
-      ]
-    },
-    {
-      "id": "payoff",
-      "role": "payoff",
-      "say": "अप्रैल तक {fact1} फ़ोन ढूँढे गए।",
-      "events": {
-        "अप्रैल": {
-          "word": "अप्रैल"
-        },
-        "फ़ोन": {
-          "word": "फ़ोन"
-        },
-        "ढूँढे": {
-          "word": "ढूँढे"
-        }
-      },
-      "transition": "cut",
-      "params": {
-        "component": "Payoff",
-        "place": "the police station's property room: a long counter with trays of recovered phones and a register board on the wall",
-        "camera": [
-          {
-            "sec": 0,
-            "size": "medium"
-          },
-          {
-            "sec": 1.2,
-            "size": "wide"
-          },
-          {
-            "sec": 2.4,
-            "size": "wide"
-          },
-          {
-            "at": "फ़ोन",
-            "size": "wide"
-          },
-          {
-            "at": "ढूँढे",
-            "size": "medium"
-          }
-        ],
-        "moments": [
-          {
-            "at": "अप्रैल",
-            "what": "phones drop one by one into a tray on the counter, each screen lighting, and the register board's count starts to paint"
-          },
-          {
-            "at": "फ़ोन",
-            "what": "a last phone drops into the full tray and the board's count finishes painting"
-          },
-          {
-            "at": "ढूँढे",
-            "what": "the camera settles on the board with the traced count whole"
-          }
-        ],
-        "things": [
-          "counter with trays",
-          "recovered phones",
-          "register board",
-          "tags on phones"
-        ],
-        "fig": {
-          "traced": "{fact1}"
-        },
-        "ref": "DoT / PIB on Sanchar Saathi and CEIR: a lost or stolen handset's IMEI is blocked on the Central Equipment Identity Register after a complaint; blocked handsets don't work on any Indian network; when any SIM is used in a blocked handset, a traceability alert goes to the citizen and the police station (PIB 30 Apr 2026; DoT release 30 Sep 2025)"
-      },
-      "scene": "directed",
-      "speaker": "narrator",
-      "sfx": [
-        {
-          "kind": "clatter",
-          "at": "अप्रैल"
-        }
-      ]
-    },
-    {
-      "id": "loop",
-      "role": "payoff",
-      "say": "{fact2} तो मालिकों तक लौट भी आए।",
-      "events": {
-        "मालिकों": {
-          "word": "मालिकों"
-        },
-        "लौट": {
-          "word": "लौट"
-        },
-        "आए।": {
-          "word": "आए।"
-        }
-      },
-      "transition": "cut",
-      "params": {
-        "component": "Loop",
-        "place": [
-          "the station counter: an owner's phone lifts out of a tray",
-          "the night market lane by the drain, the first frame's view"
-        ],
-        "camera": [
-          {
-            "sec": 0,
-            "size": "medium"
-          },
-          {
-            "sec": 1.2,
-            "size": "medium"
-          },
-          {
-            "at": "मालिकों",
-            "size": "wide"
-          },
-          {
-            "at": "लौट",
-            "size": "medium"
-          },
-          {
-            "at": "आए।",
-            "size": "medium"
-          }
-        ],
-        "moments": [
-          {
-            "at": "मालिकों",
-            "what": "the board's second line paints the returned count"
-          },
-          {
-            "at": "लौट",
-            "what": "cut to the wet lane, the SIM card glinting in the drain water"
-          },
-          {
-            "at": "आए।",
-            "what": "the camera rises to the first frame's view of the thief under the lamp"
-          }
-        ],
-        "things": [
-          "owner's phone lifting from a tray",
-          "register board second line",
-          "drain with the SIM",
-          "street lamp",
-          "wet lane",
-          "thief with the phone"
-        ],
-        "fig": {
-          "traced": "{fact1}",
-          "returned": "{fact2}"
-        },
-        "ref": "DoT / PIB on Sanchar Saathi and CEIR: a lost or stolen handset's IMEI is blocked on the Central Equipment Identity Register after a complaint; blocked handsets don't work on any Indian network; when any SIM is used in a blocked handset, a traceability alert goes to the citizen and the police station (PIB 30 Apr 2026; DoT release 30 Sep 2025)"
-      },
-      "scene": "directed",
-      "speaker": "narrator",
-      "sfx": [
-        {
-          "kind": "squelch",
-          "at": "लौट"
-        }
-      ]
+     "kind": "squelch",
+     "at": "फेंकी,"
     }
-  ],
-  "narrator": "parler:Rohit"
+   ]
+  },
+  {
+   "id": "imei",
+   "role": "promise",
+   "say": "फ़ोन के अंदर उसका अपना नंबर है, IMEI.",
+   "events": {
+    "फ़ोन": {
+     "word": "फ़ोन"
+    },
+    "अंदर": {
+     "word": "अंदर"
+    },
+    "नंबर": {
+     "word": "नंबर"
+    },
+    "IMEI.": {
+     "word": "IMEI."
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Imei",
+    "place": "the same lane, the phone held close under the lamp, its back turning to glass",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "अंदर",
+      "size": "close"
+     },
+     {
+      "at": "IMEI.",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "फ़ोन",
+      "what": "the phone turns in the hand and its back goes see-through"
+     },
+     {
+      "at": "अंदर",
+      "what": "the board inside lights up: battery, camera, the empty SIM slot, and the main chip"
+     },
+     {
+      "at": "नंबर",
+      "what": "a line of glowing digits rises off the main chip"
+     },
+     {
+      "at": "IMEI.",
+      "what": "a term pin pops onto the chip and the word IMEI writes on beside it"
+     }
+    ],
+    "things": [
+     "see-through phone",
+     "circuit board",
+     "main chip",
+     "empty SIM slot",
+     "battery",
+     "glowing digit line"
+    ],
+    "shows": "the phone's back turns to glass, the board lights, and a line of digits rises off the chip inside the phone, not off the SIM slot",
+    "ref": "DoT / PIB on Sanchar Saathi and CEIR: a lost or stolen handset's IMEI is blocked on the Central Equipment Identity Register after a complaint; blocked handsets don't work on any Indian network; when any SIM is used in a blocked handset, a traceability alert goes to the citizen and the police station (PIB 30 Apr 2026; DoT release 30 Sep 2025); the IMEI belongs to the handset, not the SIM (GSMA)",
+    "studied": "technical-term-pin"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "glass",
+     "at": "फ़ोन"
+    }
+   ]
+  },
+  {
+   "id": "swap",
+   "role": "build",
+   "say": "SIM बदलो, पर ये नंबर फ़ोन के साथ ही रहता है।",
+   "events": {
+    "SIM": {
+     "word": "SIM"
+    },
+    "बदलो,": {
+     "word": "बदलो,"
+    },
+    "नंबर": {
+     "word": "नंबर"
+    },
+    "रहता": {
+     "word": "रहता"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Swap",
+    "place": "the see-through phone floating in close-up beside two SIM cards",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "बदलो,",
+      "size": "medium"
+     },
+     {
+      "at": "रहता",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "SIM",
+      "what": "a red SIM slides into the empty slot and the slot glows red"
+     },
+     {
+      "at": "बदलो,",
+      "what": "the red SIM pops out and a green SIM slides in, the slot glowing green"
+     },
+     {
+      "at": "नंबर",
+      "what": "the digit line on the chip stays exactly where it was, pulsing once"
+     },
+     {
+      "at": "रहता",
+      "what": "the camera holds on the chip as the SIMs swap once more and the digits never move"
+     }
+    ],
+    "things": [
+     "see-through phone",
+     "red SIM card",
+     "green SIM card",
+     "SIM slot",
+     "main chip with its digit line"
+    ],
+    "shows": "two different SIMs go in and out of the slot one after the other while the digit line on the chip stays the same",
+    "ref": "DoT / PIB on Sanchar Saathi and CEIR: a lost or stolen handset's IMEI is blocked on the Central Equipment Identity Register after a complaint; blocked handsets don't work on any Indian network; when any SIM is used in a blocked handset, a traceability alert goes to the citizen and the police station (PIB 30 Apr 2026; DoT release 30 Sep 2025)"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "clink",
+     "at": "SIM"
+    },
+    {
+     "kind": "clink",
+     "at": "बदलो,"
+    }
+   ]
+  },
+  {
+   "id": "list",
+   "role": "build",
+   "say": "शिकायत होते ही, ये IMEI एक ब्लॉक लिस्ट में चढ़ जाता है।",
+   "events": {
+    "शिकायत": {
+     "word": "शिकायत"
+    },
+    "IMEI": {
+     "word": "IMEI"
+    },
+    "ब्लॉक": {
+     "word": "ब्लॉक"
+    },
+    "लिस्ट": {
+     "word": "लिस्ट"
+    },
+    "चढ़": {
+     "word": "चढ़"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "List",
+    "place": [
+     "a police station desk in the morning: a complaint form, a stamp, a computer",
+     "a cool server room where one long list scrolls on a screen"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "ब्लॉक",
+      "size": "wide"
+     },
+     {
+      "at": "चढ़",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "शिकायत",
+      "what": "a stamp slams on the complaint form beside an empty phone box"
+     },
+     {
+      "at": "IMEI",
+      "what": "the phone's digit line flies off the form into the computer screen"
+     },
+     {
+      "at": "ब्लॉक",
+      "what": "cut to the server room: racks blink and a long list scrolls on the big screen"
+     },
+     {
+      "at": "लिस्ट",
+      "what": "the rows of the list slow down"
+     },
+     {
+      "at": "चढ़",
+      "what": "the phone's digit line slots into the list and turns red with a lock"
+     }
+    ],
+    "things": [
+     "complaint form",
+     "rubber stamp",
+     "empty phone box",
+     "desk computer",
+     "server racks",
+     "big screen with the blocked list",
+     "red lock"
+    ],
+    "shows": "the digit line travels from the complaint form into the computer and lands as a new red locked row in the long list on the server screen",
+    "ref": "DoT / PIB on Sanchar Saathi and CEIR: a lost or stolen handset's IMEI is blocked on the Central Equipment Identity Register after a complaint; blocked handsets don't work on any Indian network; when any SIM is used in a blocked handset, a traceability alert goes to the citizen and the police station (PIB 30 Apr 2026; DoT release 30 Sep 2025)"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "शिकायत"
+    },
+    {
+     "kind": "tick",
+     "at": "चढ़"
+    }
+   ]
+  },
+  {
+   "id": "tower",
+   "role": "build",
+   "say": "हर मोबाइल टावर, जुड़ते हर फ़ोन को इस लिस्ट से मिलाता है।",
+   "events": {
+    "टावर,": {
+     "word": "टावर,"
+    },
+    "जुड़ते": {
+     "word": "जुड़ते"
+    },
+    "फ़ोन": {
+     "word": "फ़ोन"
+    },
+    "मिलाता": {
+     "word": "मिलाता"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Tower",
+    "place": "a mobile tower on a rooftop over the city at night, its antennas and red light, phones glowing in the windows below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "जुड़ते",
+      "size": "medium"
+     },
+     {
+      "at": "मिलाता",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "टावर,",
+      "what": "the tower's antennas pulse and rings of signal spread over the roofs"
+     },
+     {
+      "at": "जुड़ते",
+      "what": "glowing beads travel up from the phones in the windows to the tower"
+     },
+     {
+      "at": "फ़ोन",
+      "what": "each bead carries a short digit line"
+     },
+     {
+      "at": "मिलाता",
+      "what": "at the tower each bead is held against the list: green, green, green, they pass"
+     }
+    ],
+    "things": [
+     "mobile tower with antennas",
+     "red aviation light",
+     "city roofs at night",
+     "phones in windows",
+     "signal beads with digit lines",
+     "green check rings"
+    ],
+    "shows": "beads from many phones rise to the tower, each is held against the list and passes green",
+    "ref": "DoT / PIB on Sanchar Saathi and CEIR: a lost or stolen handset's IMEI is blocked on the Central Equipment Identity Register after a complaint; blocked handsets don't work on any Indian network; when any SIM is used in a blocked handset, a traceability alert goes to the citizen and the police station (PIB 30 Apr 2026; DoT release 30 Sep 2025)"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "टावर,"
+    }
+   ]
+  },
+  {
+   "id": "refuse",
+   "role": "turn",
+   "say": "चोर नई SIM डालता है, पर ब्लॉक फ़ोन कहीं नहीं चलता।",
+   "events": {
+    "चोर": {
+     "word": "चोर"
+    },
+    "SIM": {
+     "word": "SIM"
+    },
+    "ब्लॉक": {
+     "word": "ब्लॉक"
+    },
+    "नहीं": {
+     "word": "नहीं"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Refuse",
+    "place": "the thief's rented room at night: a bare bulb, a mattress, a table with the stolen phone and a new SIM packet, the tower seen through the window",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "SIM",
+      "size": "close"
+     },
+     {
+      "at": "ब्लॉक",
+      "size": "wide"
+     },
+     {
+      "at": "नहीं",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "चोर",
+      "what": "the thief tears open a new SIM packet on the table"
+     },
+     {
+      "at": "SIM",
+      "what": "the new SIM slides into the stolen phone and its screen lights"
+     },
+     {
+      "at": "ब्लॉक",
+      "what": "the phone's bead flies out of the window to the tower and hits the red row"
+     },
+     {
+      "at": "नहीं",
+      "what": "the bead bounces back red and the phone's signal bars drop to a cross"
+     }
+    ],
+    "things": [
+     "stolen phone",
+     "new SIM packet",
+     "thief's hands",
+     "bare bulb",
+     "window with the tower",
+     "red bounced bead",
+     "signal bars with a cross"
+    ],
+    "shows": "the new SIM goes in, the phone's bead reaches the tower, matches the red row and is thrown back, and the phone's bars fall to a cross",
+    "ref": "DoT / PIB on Sanchar Saathi and CEIR: a lost or stolen handset's IMEI is blocked on the Central Equipment Identity Register after a complaint; blocked handsets don't work on any Indian network; when any SIM is used in a blocked handset, a traceability alert goes to the citizen and the police station (PIB 30 Apr 2026; DoT release 30 Sep 2025)"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "clink",
+     "at": "SIM"
+    },
+    {
+     "kind": "pop",
+     "at": "नहीं"
+    }
+   ]
+  },
+  {
+   "id": "alert",
+   "role": "build",
+   "say": "उसी पल थाने और मालिक, दोनों के फ़ोन पर अलर्ट आता है।",
+   "events": {
+    "पल": {
+     "word": "पल"
+    },
+    "थाने": {
+     "word": "थाने"
+    },
+    "मालिक,": {
+     "word": "मालिक,"
+    },
+    "अलर्ट": {
+     "word": "अलर्ट"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Alert",
+    "place": [
+     "the police station desk again, the duty officer's computer",
+     "the owner's kitchen table in the morning with a cup of tea and a borrowed phone"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "मालिक,",
+      "size": "medium"
+     },
+     {
+      "at": "अलर्ट",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पल",
+      "what": "a red line runs from the tower toward the police station"
+     },
+     {
+      "at": "थाने",
+      "what": "the officer's screen flashes an alert card with a map pin"
+     },
+     {
+      "at": "मालिक,",
+      "what": "cut to the owner's table: a phone buzzes beside the tea cup"
+     },
+     {
+      "at": "अलर्ट",
+      "what": "an alert card slides onto the owner's phone screen"
+     }
+    ],
+    "things": [
+     "police desk computer",
+     "alert card with a map pin",
+     "owner's table",
+     "tea cup",
+     "owner's phone buzzing"
+    ],
+    "shows": "the tower's red match sends a line to the station's screen and the owner's phone, and an alert card slides onto each",
+    "ref": "DoT / PIB on Sanchar Saathi and CEIR: a lost or stolen handset's IMEI is blocked on the Central Equipment Identity Register after a complaint; blocked handsets don't work on any Indian network; when any SIM is used in a blocked handset, a traceability alert goes to the citizen and the police station (PIB 30 Apr 2026; DoT release 30 Sep 2025)"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "pop",
+     "at": "थाने"
+    },
+    {
+     "kind": "tick",
+     "at": "अलर्ट"
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "अप्रैल तक {fact1} फ़ोन मिले।",
+   "events": {
+    "अप्रैल": {
+     "word": "अप्रैल"
+    },
+    "फ़ोन": {
+     "word": "फ़ोन"
+    },
+    "मिले।": {
+     "word": "मिले।"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Payoff",
+    "place": "the police station's property room: a long counter with trays of recovered phones and a register board on the wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "sec": 1.2,
+      "size": "wide"
+     },
+     {
+      "sec": 2.4,
+      "size": "wide"
+     },
+     {
+      "at": "फ़ोन",
+      "size": "wide"
+     },
+     {
+      "at": "मिले।",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "अप्रैल",
+      "what": "phones drop one by one into a tray on the counter, each screen lighting, and the register board's count starts to paint"
+     },
+     {
+      "at": "फ़ोन",
+      "what": "a last phone drops into the full tray and the board's count finishes painting"
+     },
+     {
+      "at": "मिले।",
+      "what": "the camera settles on the board with the traced count whole"
+     }
+    ],
+    "things": [
+     "counter with trays",
+     "recovered phones",
+     "register board",
+     "tags on phones"
+    ],
+    "fig": {
+     "traced": "{fact1}"
+    },
+    "ref": "DoT / PIB on Sanchar Saathi and CEIR: a lost or stolen handset's IMEI is blocked on the Central Equipment Identity Register after a complaint; blocked handsets don't work on any Indian network; when any SIM is used in a blocked handset, a traceability alert goes to the citizen and the police station (PIB 30 Apr 2026; DoT release 30 Sep 2025)"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "clatter",
+     "at": "अप्रैल"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "role": "payoff",
+   "say": "{fact2} तो मालिकों तक लौट भी आए।",
+   "events": {
+    "मालिकों": {
+     "word": "मालिकों"
+    },
+    "लौट": {
+     "word": "लौट"
+    },
+    "आए।": {
+     "word": "आए।"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": [
+     "the station counter: an owner's phone lifts out of a tray",
+     "the night market lane by the drain, the first frame's view"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "sec": 1.2,
+      "size": "medium"
+     },
+     {
+      "at": "मालिकों",
+      "size": "wide"
+     },
+     {
+      "at": "लौट",
+      "size": "medium"
+     },
+     {
+      "at": "आए।",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "मालिकों",
+      "what": "the board's second line paints the returned count"
+     },
+     {
+      "at": "लौट",
+      "what": "cut to the wet lane, the SIM card glinting in the drain water"
+     },
+     {
+      "at": "आए।",
+      "what": "the camera rises to the first frame's view of the thief under the lamp"
+     }
+    ],
+    "things": [
+     "owner's phone lifting from a tray",
+     "register board second line",
+     "drain with the SIM",
+     "street lamp",
+     "wet lane",
+     "thief with the phone"
+    ],
+    "fig": {
+     "traced": "{fact1}",
+     "returned": "{fact2}"
+    },
+    "ref": "DoT / PIB on Sanchar Saathi and CEIR: a lost or stolen handset's IMEI is blocked on the Central Equipment Identity Register after a complaint; blocked handsets don't work on any Indian network; when any SIM is used in a blocked handset, a traceability alert goes to the citizen and the police station (PIB 30 Apr 2026; DoT release 30 Sep 2025)"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "squelch",
+     "at": "लौट"
+    }
+   ]
+  }
+ ],
+ "narrator": "parler:Rohit"
 }

@@ -23,7 +23,7 @@ export const PHONE_AT: V3 = LANE.hand;
 
 /** the thief standing in the lane facing the camera, both hands on a point (the phone) */
 export const Thief: React.FC<{ hold: V3; feet?: V3; yaw?: number; lean?: number }> = ({ hold, feet = [0.02, 0, -0.18], yaw = -Math.PI / 2, lean = 0.12 }) => (
-  <Person feet={feet} yaw={yaw} lean={lean} shirt="#2b2f3a" hands={[[hold[0] - 0.05, hold[1] - 0.04, hold[2] - 0.01], [hold[0] + 0.05, hold[1] - 0.04, hold[2] - 0.01]]} />
+  <Person feet={feet} yaw={yaw} lean={lean} shirt="#2b2f3a" hands={[[hold[0] - 0.075, hold[1] - 0.11, hold[2] - 0.03], [hold[0] + 0.075, hold[1] - 0.11, hold[2] - 0.03]]} />
 );
 
 export const Lane: React.FC<{ f: number; pose: Pose; ripple?: number; focus?: V3 | null; children?: React.ReactNode }> = ({ f, pose, ripple = -1, focus = null, children }) => (
