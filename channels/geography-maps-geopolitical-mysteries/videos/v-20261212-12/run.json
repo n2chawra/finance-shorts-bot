@@ -1,0 +1,374 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-11T23:55:31.097332+00:00",
+    "finishedAt": "2026-12-11T23:55:31.097332+00:00",
+    "notes": [
+      "music genre 'atlas' was used by the previous video",
+      "hook style 'question' was used by the previous video"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-11T23:55:36.262210+00:00",
+    "finishedAt": "2026-12-11T23:55:36.262210+00:00",
+    "notes": [
+      "music genre 'atlas' was used by the previous video"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-11T23:56:02.162742+00:00",
+    "finishedAt": "2026-12-11T23:56:02.162742+00:00",
+    "notes": [
+      "beat 'canada'.events.canada: no word 'Canada' in this beat's spoken line",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'nz' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: beat 'usa' opens like a line in one of the last scripts ('the united states'): new words"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-11T23:56:09.940466+00:00",
+    "finishedAt": "2026-12-11T23:56:09.940466+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: the payoff 'nz' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-12T00:01:09.874456+00:00",
+    "finishedAt": "2026-12-12T00:01:09.874456+00:00",
+    "notes": [
+      "Beat 'canada' (voice + SOUTHERN OCEAN label): 'the rest drops into the Southern Ocean' is wrong. The Southern Ocean runs from Antarctica's coast north to 60 S (CIA World Factbook 2022 archive, National Geographic/NOAA 2021, US BGN). Flipping Natural Earth 50m Canada (lat->-lat, lon+180) lands it at 42-83 S, 39-127 E: about 60% of its true area falls north of 60 S, in the southern Indian Ocean, and it also clips Kerguelen (Fr. S. Antarctic Lands) and Heard Island. About 20-30% (north of ~66-70 N) lands on Antarctica, so 'far north lands on the ice of Antarctica' is right. Fix: e.g. 'and the rest drops into the cold far south of the Indian Ocean' and relabel the sign INDIAN OCEAN (or 'SOUTHERN INDIAN OCEAN').",
+      "Not blocking, worth tightening while fixing: flip computation gives Argentina -> China 71%, Mongolia 11%, Russia 5%; hook/title 'Argentina's opposite side is China' is fair as most of it, but topic verify asks for China-Mongolia to appear (a MONGOLIA tag or 'China and Mongolia' would cover it). Indonesia -> Brazil 27%, Colombia 17%, Venezuela 11%, Ecuador 7%: 'across Brazil and Colombia' acceptable. Checked OK: NZ -> Spain 51%, Portugal 6%; US 0.2% land (Hawaii -> Botswana), 'almost all sea' right; Australia 0% land, mid-Atlantic, true. Facts: NASA NSSDCA page shows 6371.000 / 6378.137 / 6356.752 km; NOAA oceanwater page says 'more than 70 percent'. Thought-experiment said in beat 2; disclaimer ends the description."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-12T00:02:31.960964+00:00",
+    "finishedAt": "2026-12-12T00:02:31.960964+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: the payoff 'nz' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-12T00:03:53.212034+00:00",
+    "finishedAt": "2026-12-12T00:03:53.212034+00:00",
+    "notes": [
+      "beat 'loop'.events.yours: no word 'yours' in this beat's spoken line",
+      "note: the payoff 'nz' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-12T00:03:58.963356+00:00",
+    "finishedAt": "2026-12-12T00:03:58.963356+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: the payoff 'nz' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-12T00:08:22.541418+00:00",
+    "finishedAt": "2026-12-12T00:08:22.541418+00:00",
+    "notes": [
+      "Re-review after fixes. Flip of Natural Earth 50m (lat->-lat, lon+180): canada now right (20-30% north lands on Antarctica, ~60% at 42-60 S, 39-127 E = southern Indian Ocean, INDIAN OCEAN label correct); hook now tags China and Mongolia (71% / 11%); britain lands 50-61 S near 180, no land, 3 deg south of NZ's mapped outline, 'empty sea south of New Zealand' true; india lands 7-36 S, 83-112 W in the Pacific, Easter Island (27.1 S 109.4 W) lies inside the flipped outline so 'close to' holds; ocean beat Mexico (Indian Ocean), Japan (South Atlantic, 0.7% clips Brazil/Paraguay edge) and Egypt (South Pacific) all essentially open sea; loop line fine. Facts unchanged and confirmed: NASA NSSDCA page 6371.000/6378.137/6356.752 km, NOAA oceanwater page 'more than 70 percent'. Notes, not blocking: flipped Egypt covers Tubuai, Rurutu and Raivavae (Austral Islands, not on the 50m map) and flipped India covers Easter Island itself ('right over Easter Island' would be stronger)."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-12T00:07:51.898289+00:00",
+    "finishedAt": "2026-12-12T00:10:22.525133+00:00",
+    "notes": [
+      "fingerprint: 5a974d296d06d4af.c64f4db23fd5d057",
+      "3 of 11 stills are mostly empty background (at 40 s, 45 s, 49 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: four shots in a row open medium (from 'britain'): vary the shot size",
+      "note: 20 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the payoff 'nz' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the first figure appears at 10.4 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video Mot4sYNoAdc is one: {\"id\": \"Mot4sYNoAdc\", \"views\": 420039, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-12T00:12:26.633146+00:00",
+    "finishedAt": "2026-12-12T00:14:27.876019+00:00",
+    "notes": [
+      "fingerprint: 5a974d296d06d4af.c64f4db23fd5d057",
+      "50 s, paper/atlas (preview only)",
+      "note: four shots in a row open medium (from 'britain'): vary the shot size",
+      "note: 20 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the payoff 'nz' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the first figure appears at 10.4 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video Mot4sYNoAdc is one: {\"id\": \"Mot4sYNoAdc\", \"views\": 420039, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-12T00:14:36.025306+00:00",
+    "finishedAt": "2026-12-12T00:16:39.002675+00:00",
+    "notes": [
+      "fingerprint: 5a974d296d06d4af.a5b38682100c182c",
+      "2 of 11 stills are mostly empty background (at 0 s, 49 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: four shots in a row open medium (from 'britain'): vary the shot size",
+      "note: 20 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the payoff 'nz' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the first figure appears at 10.4 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video Mot4sYNoAdc is one: {\"id\": \"Mot4sYNoAdc\", \"views\": 420039, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-12T00:16:42.742557+00:00",
+    "finishedAt": "2026-12-12T00:18:43.141191+00:00",
+    "notes": [
+      "fingerprint: 5a974d296d06d4af.a318869cd59c1375",
+      "2 of 11 stills are mostly empty background (at 0 s, 49 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: four shots in a row open medium (from 'britain'): vary the shot size",
+      "note: 20 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the payoff 'nz' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the first figure appears at 10.4 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video Mot4sYNoAdc is one: {\"id\": \"Mot4sYNoAdc\", \"views\": 420039, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-12T00:18:46.830647+00:00",
+    "finishedAt": "2026-12-12T00:20:31.008632+00:00",
+    "notes": [
+      "fingerprint: 5a974d296d06d4af.c64f4db23fd5d057",
+      "50 s, paper/atlas (preview only)",
+      "note: four shots in a row open medium (from 'britain'): vary the shot size",
+      "note: 20 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the payoff 'nz' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the first figure appears at 10.4 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video Mot4sYNoAdc is one: {\"id\": \"Mot4sYNoAdc\", \"views\": 420039, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-12T00:20:35.618690+00:00",
+    "finishedAt": "2026-12-12T00:20:35.618690+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "animator",
+    "status": "ok",
+    "startedAt": "2026-12-12T00:31:50.246082+00:00",
+    "finishedAt": "2026-12-12T00:31:50.246082+00:00",
+    "notes": [
+      "Reworked hook, usa, ocean, nz, britain, india, canada, loop: flips now fly with an eased hop camera (no jumps in hook, india, ocean, loop), hidden 70% sign shown and counting, loop ends on frame 0's map. Still basic: australia's blur whip, britain/canada one quick move, flipped countries small at world scale; kit lacks an antipode flight camera."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-12T00:33:23.605395+00:00",
+    "finishedAt": "2026-12-12T00:33:23.605395+00:00",
+    "notes": [
+      "Re-check of the ocean beat picture (line unchanged, 'more than 70 percent' confirmed on NOAA's page): flipped Natural Earth 50m Pakistan lands at 24-37 S, 103-119 W in the South Pacific with no land under it, nearest mapped land (Easter Island area) about 0.6 deg off, so open sea holds; Mexico (Indian Ocean) and Japan (South Atlantic, 0.7% edge clip of Brazil/Paraguay) as checked before. All earlier checks on the other beats stand."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-12T00:33:12.170016+00:00",
+    "finishedAt": "2026-12-12T00:35:02.737769+00:00",
+    "notes": [
+      "fingerprint: cd3b3b4f45892fca.77ce325535c36ba4",
+      "50 s, paper/atlas (preview only)",
+      "note: four shots in a row open medium (from 'britain'): vary the shot size",
+      "note: 20 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the payoff 'nz' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the first figure appears at 10.4 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video Mot4sYNoAdc is one: {\"id\": \"Mot4sYNoAdc\", \"views\": 420039, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-12T00:36:13.971223+00:00",
+    "finishedAt": "2026-12-12T00:36:13.971223+00:00",
+    "notes": [
+      "[script] Repeats lesson 3 (second beat keeps the hook's picture and makes it bigger): the hook's payoff, Argentina landing on China, is shown only in the whole-world pull-back (3.3-4.0 s) where Argentina and China are specks (~5% of the frame width), then at 4.3 s beat 'usa' cuts away to the ordinary map with the US sitting in its own home place (5.0 s still) - the same move as v-20261128-12 (Mexico back in its own place, 21.5% lost at 6.5 s). Fix: end the hook close on Argentina lying across China and Mongolia (landing big, both flags/labels readable), and let the second beat stay on that picture and add the surprise (it is one of the few that hit land) before going on to the US.",
+      "[minor] 20.0 s and 38.9 s: Britain and New Zealand open as small flags on a continent-wide map before the push in; 25.0 s India also small; the flipped countries generally read small at world scale (animator noted it too).",
+      "[minor] 45 s loop: US flag sits on top of the flipped Canada and the sea/land pulses are hard to read on a busy whole-world frame.",
+      "[minor] australia 1.5 s: the map whip is a motion-blur jump rather than a flight you can follow.",
+      "[minor] description says 'The characters are not advisers.' though the video has no characters; disclaimer itself is present."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-12T00:36:47.029187+00:00",
+    "finishedAt": "2026-12-12T00:36:47.029187+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'nz' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-12T00:38:04.655272+00:00",
+    "finishedAt": "2026-12-12T00:38:04.655272+00:00",
+    "notes": [
+      "Re-check after QA: new beat 'lands' right, flipped Natural Earth 50m Argentina is 87% on land: China 71%, Mongolia 11% (Russia 5%), and land-on-land flips are rare (US 0.2%, Australia 0%, Canada only its Arctic north on Antarctica), so 'one of the few flips that hits land' holds; 'indonesia' line right, 67% on land: Brazil 27%, Colombia 17% (plus Venezuela, Ecuador). Every other beat, the NASA and NOAA facts and the disclaimer unchanged and confirmed earlier."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-12T00:37:55.128901+00:00",
+    "finishedAt": "2026-12-12T00:40:01.012296+00:00",
+    "notes": [
+      "fingerprint: f9250dbe5513af8e.58f88015d6cdfb92",
+      "3 of 13 stills are mostly empty background (at 45 s, 55 s, 55 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: four shots in a row open medium (from 'britain'): vary the shot size",
+      "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'nz' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the first figure appears at 15.7 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video Mot4sYNoAdc is one: {\"id\": \"Mot4sYNoAdc\", \"views\": 420039, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-12T00:41:25.537375+00:00",
+    "finishedAt": "2026-12-12T00:43:37.602496+00:00",
+    "notes": [
+      "fingerprint: f9250dbe5513af8e.73db5d598e49e401",
+      "2 of 13 stills are mostly empty background (at 55 s, 55 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: four shots in a row open medium (from 'britain'): vary the shot size",
+      "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'nz' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the first figure appears at 15.7 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video Mot4sYNoAdc is one: {\"id\": \"Mot4sYNoAdc\", \"views\": 420039, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-12T00:43:43.424401+00:00",
+    "finishedAt": "2026-12-12T00:45:52.965617+00:00",
+    "notes": [
+      "fingerprint: f9250dbe5513af8e.03070aee1d37fbf3",
+      "2 of 13 stills are mostly empty background (at 55 s, 55 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: four shots in a row open medium (from 'britain'): vary the shot size",
+      "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'nz' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the first figure appears at 15.7 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video Mot4sYNoAdc is one: {\"id\": \"Mot4sYNoAdc\", \"views\": 420039, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-12T00:47:01.613587+00:00",
+    "finishedAt": "2026-12-12T00:49:03.520382+00:00",
+    "notes": [
+      "fingerprint: f9250dbe5513af8e.c8115bc1625c321b",
+      "2 of 13 stills are mostly empty background (at 55 s, 55 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: four shots in a row open medium (from 'britain'): vary the shot size",
+      "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'nz' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the first figure appears at 15.7 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video Mot4sYNoAdc is one: {\"id\": \"Mot4sYNoAdc\", \"views\": 420039, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-12T00:49:13.526850+00:00",
+    "finishedAt": "2026-12-12T00:51:11.845226+00:00",
+    "notes": [
+      "fingerprint: f9250dbe5513af8e.e1e52a162c415547",
+      "55 s, paper/atlas (preview only)",
+      "note: four shots in a row open medium (from 'britain'): vary the shot size",
+      "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'nz' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the first figure appears at 15.7 s; one by 9 s",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video Mot4sYNoAdc is one: {\"id\": \"Mot4sYNoAdc\", \"views\": 420039, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-12T00:51:53.522350+00:00",
+    "finishedAt": "2026-12-12T00:51:53.522350+00:00",
+    "notes": [
+      "Round 2: hook now lands close on flipped Argentina across China and Mongolia (3.7 s, both flags and labels readable) and the new 'lands' beat stays on that picture and pushes in with LAND!; antipodes computed in code, 55 s, layout empty, audio -1.0/-18.5 dB, loop returns to Argentina with spade and tunnel.",
+      "[minor] LAND! stamp appears twice (lands 3.5 s and indonesia 1.0 s): the second could be Brazil's coast glowing instead, every picture once.",
+      "[minor] indonesia 0-0.9 s and nz 0-1.2 s open on a plain wide map (NZ a small flag) before anything moves; nz has 3 zooms (strip flag), keep one push.",
+      "[minor] nz payoff 3.7-4.9 s: SPAIN, PORTUGAL and NEW ZEALAND labels stacked tight round Iberia, readable but crowded; Iberia could fill more of the frame for the payoff.",
+      "[minor] 50 s loop: US flag still sits on the flipped Canada; Britain (25 s) and India (30 s) read small at world scale.",
+      "[minor] description line 'The characters are not advisers.' doesn't fit a video with no characters.",
+      "fingerprint: f9250dbe5513af8e.e1e52a162c415547"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-12T00:52:01.945609+00:00",
+    "finishedAt": "2026-12-12T00:55:55.333084+00:00",
+    "notes": [
+      "55 s, paper/atlas, peak -1.0 dB, mean -18.5 dB",
+      "note: four shots in a row open medium (from 'britain'): vary the shot size",
+      "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'nz' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the first figure appears at 15.7 s; one by 9 s",
+      "warning: integrated loudness -16.9 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video Mot4sYNoAdc is one: {\"id\": \"Mot4sYNoAdc\", \"views\": 420039, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-12T00:55:59.666700+00:00",
+    "finishedAt": "2026-12-12T00:55:59.666700+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

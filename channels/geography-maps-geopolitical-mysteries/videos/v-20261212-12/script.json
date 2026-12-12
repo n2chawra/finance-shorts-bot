@@ -1,0 +1,862 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 61847,
+ "story": "what_if_world",
+ "shape": "what-if",
+ "currency": "USD",
+ "style": {
+  "palette": "paper",
+  "genre": "atlas",
+  "key": "E",
+  "bpm": 90,
+  "look": {
+   "stage": "night",
+   "header": "strip",
+   "holder": "box",
+   "entrance": "pop"
+  }
+ },
+ "arms": {
+  "length": "45-65",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "myth",
+ "cta": "Sea or land: where did your country end up? Comment",
+ "feed_id": "2026-12-07-every-country-opposite-side",
+ "facts": [
+  {
+   "label": "Earth's volumetric mean radius, km",
+   "value": 6371.0,
+   "unit": "km",
+   "as_of": "2024-01-01",
+   "source": "NASA NSSDCA",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+   "fixed": true
+  },
+  {
+   "label": "Earth's equatorial radius, km",
+   "value": 6378.137,
+   "unit": "km",
+   "as_of": "2024-01-01",
+   "source": "NASA NSSDCA",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+   "fixed": true
+  },
+  {
+   "label": "Earth's polar radius, km",
+   "value": 6356.752,
+   "unit": "km",
+   "as_of": "2024-01-01",
+   "source": "NASA NSSDCA",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+   "fixed": true
+  },
+  {
+   "label": "Share of Earth's surface the ocean covers, more than",
+   "value": 70,
+   "unit": "percent",
+   "as_of": "2024-01-01",
+   "source": "NOAA National Ocean Service",
+   "url": "https://oceanservice.noaa.gov/facts/oceanwater.html",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.6,
+  "words": "Where does *yours* land?",
+  "tag": "Argentina",
+  "angle": "question",
+  "who": "narrator"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Dig down from Argentina and you come out in China.",
+   "events": {
+    "dig": {
+     "word": "Dig"
+    },
+    "argentina": {
+     "word": "Argentina"
+    },
+    "come": {
+     "word": "come"
+    },
+    "china": {
+     "word": "China"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "on the map: Argentina in its flag at the bottom left, China and Mongolia at the top right, a dashed tunnel line arcing between them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "china",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "dig",
+      "what": "a shovel bites into Argentina and a dashed tunnel line starts down"
+     },
+     {
+      "at": "argentina",
+      "what": "Argentina traces round in its flag and lifts"
+     },
+     {
+      "at": "come",
+      "what": "Argentina flips through the Earth along the tunnel, folding over the equator"
+     },
+     {
+      "at": "china",
+      "what": "Argentina lands on China, China's border flashing under it"
+     }
+    ],
+    "things": [
+     "Argentina in its flag",
+     "China",
+     "shovel",
+     "dashed tunnel line"
+    ],
+    "studied": "textured-country-fill"
+   }
+  },
+  {
+   "id": "lands",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "Argentina lies right across China and Mongolia, one of the few flips that hits land.",
+   "events": {
+    "argentina": {
+     "word": "Argentina"
+    },
+    "lies": {
+     "word": "lies"
+    },
+    "china": {
+     "word": "China"
+    },
+    "mongolia": {
+     "word": "Mongolia"
+    },
+    "few": {
+     "word": "few"
+    },
+    "land": {
+     "word": "land"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Lands",
+    "place": "on the map: close on China and Mongolia, flipped Argentina lying across them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "few",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "argentina",
+      "what": "flipped Argentina's edge flashes on China"
+     },
+     {
+      "at": "lies",
+      "what": "the ARGENTINA label pops on it"
+     },
+     {
+      "at": "china",
+      "what": "China's border traces round under it"
+     },
+     {
+      "at": "mongolia",
+      "what": "Mongolia's border traces round"
+     },
+     {
+      "at": "few",
+      "what": "the camera eases in and a LAND! stamp drops"
+     },
+     {
+      "at": "land",
+      "what": "the stamp slams"
+     }
+    ],
+    "things": [
+     "flipped Argentina in its flag",
+     "China in its flag",
+     "Mongolia in its flag",
+     "LAND! stamp"
+    ]
+   }
+  },
+  {
+   "id": "usa",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Flip the United States the same way, a thought experiment, and it lands in the Indian Ocean, almost all sea.",
+   "events": {
+    "flip": {
+     "word": "Flip"
+    },
+    "united": {
+     "word": "United"
+    },
+    "thought": {
+     "word": "thought"
+    },
+    "indian": {
+     "word": "Indian"
+    },
+    "sea": {
+     "word": "sea"
+    },
+    "lands": {
+     "word": "lands"
+    },
+    "same": {
+     "word": "same"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Usa",
+    "place": "on the map: the US lifting off North America and landing far out in the Indian Ocean west of Australia",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "indian",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "flip",
+      "what": "the US traces in its flag and lifts off"
+     },
+     {
+      "at": "united",
+      "what": "its dashed home outline appears behind it"
+     },
+     {
+      "at": "same",
+      "what": "the camera starts to ride with the US as it tips over"
+     },
+     {
+      "at": "thought",
+      "what": "a THOUGHT EXPERIMENT sign drops on the map"
+     },
+     {
+      "at": "lands",
+      "what": "the US folds flat over the equator and swings to the far side"
+     },
+     {
+      "at": "indian",
+      "what": "it lands in the Indian Ocean, a splash ring spreading"
+     },
+     {
+      "at": "sea",
+      "what": "waves ripple round it, no land under it"
+     }
+    ],
+    "things": [
+     "the US in its flag",
+     "dashed home outline",
+     "thought experiment sign",
+     "splash rings"
+    ]
+   }
+  },
+  {
+   "id": "ocean",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "More than {fact4} of the planet is ocean, so most countries flip onto water.",
+   "events": {
+    "planet": {
+     "word": "planet"
+    },
+    "ocean": {
+     "word": "ocean"
+    },
+    "most": {
+     "word": "most"
+    },
+    "water": {
+     "word": "water"
+    },
+    "so": {
+     "word": "so"
+    },
+    "countries": {
+     "word": "countries"
+    },
+    "more": {
+     "word": "More"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Ocean",
+    "place": "on the map: the whole world, its oceans filling blue, a row of countries flipping one after another into open sea",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "most",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "more",
+      "what": "the ocean share sign drops onto the Pacific and starts counting up"
+     },
+     {
+      "at": "planet",
+      "what": "the sea on the map darkens and ripples across"
+     },
+     {
+      "at": "ocean",
+      "what": "the sign lands on the full ocean share and punches"
+     },
+     {
+      "at": "so",
+      "what": "the camera eases in on the Atlantic and Pacific"
+     },
+     {
+      "at": "countries",
+      "what": "Mexico, Japan and Pakistan lift off"
+     },
+     {
+      "at": "most",
+      "what": "they flip one after another onto open sea"
+     },
+     {
+      "at": "water",
+      "what": "splash rings ring each one"
+     }
+    ],
+    "things": [
+     "the world map",
+     "ocean share sign",
+     "Mexico, Japan and Pakistan flipping",
+     "splash rings"
+    ],
+    "fig": {
+     "ocean": "{fact4}"
+    }
+   }
+  },
+  {
+   "id": "australia",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Australia lands in the middle of the Atlantic, without touching a single shore.",
+   "events": {
+    "australia": {
+     "word": "Australia"
+    },
+    "middle": {
+     "word": "middle"
+    },
+    "atlantic": {
+     "word": "Atlantic"
+    },
+    "single": {
+     "word": "single"
+    },
+    "shore": {
+     "word": "shore"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Australia",
+    "place": "on the map: the North Atlantic between Africa and the Americas, Australia flipped into the middle of it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "atlantic",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "australia",
+      "what": "Australia traces in its flag and lifts off"
+     },
+     {
+      "at": "middle",
+      "what": "it flips through the Earth and lands mid-Atlantic"
+     },
+     {
+      "at": "atlantic",
+      "what": "an ATLANTIC label writes on under it"
+     },
+     {
+      "at": "single",
+      "what": "rings spread round its coast and stop short of every shore"
+     },
+     {
+      "at": "shore",
+      "what": "the coasts of Africa and the Americas glow, all out of reach"
+     }
+    ],
+    "things": [
+     "Australia in its flag",
+     "the Atlantic",
+     "splash rings",
+     "glowing far coasts"
+    ],
+    "studied": "map-whip-transition"
+   }
+  },
+  {
+   "id": "britain",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Britain splashes down in the empty sea south of New Zealand.",
+   "events": {
+    "britain": {
+     "word": "Britain"
+    },
+    "splashes": {
+     "word": "splashes"
+    },
+    "empty": {
+     "word": "empty"
+    },
+    "south": {
+     "word": "south"
+    },
+    "zealand": {
+     "word": "Zealand"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Britain",
+    "place": "on the map: the far South Pacific below New Zealand, Britain flipped onto open sea",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "south",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "britain",
+      "what": "Britain traces in its flag and lifts"
+     },
+     {
+      "at": "splashes",
+      "what": "it flips through the Earth and lands with a splash ring"
+     },
+     {
+      "at": "empty",
+      "what": "rings spread over empty sea"
+     },
+     {
+      "at": "south",
+      "what": "the camera pushes in, New Zealand above it lighting in its flag"
+     },
+     {
+      "at": "zealand",
+      "what": "a NEW ZEALAND label writes on"
+     }
+    ],
+    "things": [
+     "Britain in its flag",
+     "splash rings",
+     "New Zealand in its flag",
+     "label"
+    ]
+   }
+  },
+  {
+   "id": "india",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "India drops into the open Pacific, close to Easter Island.",
+   "events": {
+    "india": {
+     "word": "India"
+    },
+    "drops": {
+     "word": "drops"
+    },
+    "open": {
+     "word": "open"
+    },
+    "pacific": {
+     "word": "Pacific"
+    },
+    "easter": {
+     "word": "Easter"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "India",
+    "place": "on the map: the south-east Pacific off South America, India flipped onto open sea beside Easter Island",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "easter",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "india",
+      "what": "India traces in its flag"
+     },
+     {
+      "at": "drops",
+      "what": "it flips through the Earth and drops into the sea"
+     },
+     {
+      "at": "open",
+      "what": "rings spread round it"
+     },
+     {
+      "at": "pacific",
+      "what": "a PACIFIC label writes on"
+     },
+     {
+      "at": "easter",
+      "what": "a pin drops on Easter Island and the camera pushes in"
+     }
+    ],
+    "things": [
+     "India in its flag",
+     "splash rings",
+     "Easter Island pin",
+     "label"
+    ]
+   }
+  },
+  {
+   "id": "canada",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "And Canada? Its far north lands on the ice of Antarctica, and the rest drops into the cold far south of the Indian Ocean.",
+   "events": {
+    "canada": {
+     "word": "Canada"
+    },
+    "north": {
+     "word": "north"
+    },
+    "ice": {
+     "word": "ice"
+    },
+    "antarctica": {
+     "word": "Antarctica"
+    },
+    "rest": {
+     "word": "rest"
+    },
+    "cold": {
+     "word": "cold"
+    },
+    "indian": {
+     "word": "Indian"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Canada",
+    "place": "on the map: Canada flipping south over the Pacific onto the edge of Antarctica",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "antarctica",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "canada",
+      "what": "Canada traces in its flag and lifts off"
+     },
+     {
+      "at": "north",
+      "what": "its Arctic islands light up"
+     },
+     {
+      "at": "ice",
+      "what": "Canada flips and swings south"
+     },
+     {
+      "at": "antarctica",
+      "what": "its northern islands land on Antarctica's ice, the ice flashing"
+     },
+     {
+      "at": "rest",
+      "what": "the rest of Canada settles on open sea"
+     },
+     {
+      "at": "cold",
+      "what": "frost creeps over the sea round it"
+     },
+     {
+      "at": "indian",
+      "what": "an INDIAN OCEAN label writes on"
+     }
+    ],
+    "things": [
+     "Canada in its flag",
+     "Antarctica's ice",
+     "label"
+    ]
+   }
+  },
+  {
+   "id": "indonesia",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "Only a few others hit land: Indonesia lands across Brazil and Colombia.",
+   "events": {
+    "land": {
+     "word": "land"
+    },
+    "indonesia": {
+     "word": "Indonesia"
+    },
+    "brazil": {
+     "word": "Brazil"
+    },
+    "colombia": {
+     "word": "Colombia"
+    },
+    "others": {
+     "word": "others"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Indonesia",
+    "place": "on the map: northern South America, Indonesia's islands flipping down onto Brazil and Colombia",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "colombia",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "others",
+      "what": "a LAND! stamp slams on South America"
+     },
+     {
+      "at": "land",
+      "what": "South America's coast glows"
+     },
+     {
+      "at": "indonesia",
+      "what": "Indonesia traces in its flag and flips through the Earth"
+     },
+     {
+      "at": "brazil",
+      "what": "its islands land across Brazil, Brazil's border flashing"
+     },
+     {
+      "at": "colombia",
+      "what": "the western islands land on Colombia, Colombia's border flashing"
+     }
+    ],
+    "things": [
+     "Indonesia in its flag",
+     "Brazil",
+     "Colombia",
+     "stamp"
+    ]
+   }
+  },
+  {
+   "id": "nz",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "And New Zealand lands right on top of Spain, its two islands across Spain and Portugal.",
+   "events": {
+    "new": {
+     "word": "New"
+    },
+    "zealand": {
+     "word": "Zealand"
+    },
+    "spain": {
+     "word": "Spain"
+    },
+    "two": {
+     "word": "two"
+    },
+    "portugal": {
+     "word": "Portugal"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Nz",
+    "place": "on the map: the Iberian peninsula close, New Zealand flipped over it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "spain",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "new",
+      "what": "New Zealand traces in its flag"
+     },
+     {
+      "at": "zealand",
+      "what": "it flips through the Earth, the camera following"
+     },
+     {
+      "at": "spain",
+      "what": "it lands on Spain and the camera pushes in, Spain flashing under it"
+     },
+     {
+      "at": "two",
+      "what": "the North and South Island outlines glow one after another"
+     },
+     {
+      "at": "portugal",
+      "what": "Portugal's border flashes under the tip"
+     }
+    ],
+    "things": [
+     "New Zealand in its flag",
+     "Spain",
+     "Portugal"
+    ]
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "Sea or land: where did your country end up? Comment, then dig down again from Argentina.",
+   "events": {
+    "sea": {
+     "word": "Sea"
+    },
+    "land": {
+     "word": "land"
+    },
+    "comment": {
+     "word": "Comment"
+    },
+    "argentina": {
+     "word": "Argentina"
+    },
+    "country": {
+     "word": "country"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": "on the map: the whole world with the flipped countries ghosted, pulling back to Argentina",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "argentina",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sea",
+      "what": "the countries that landed in the sea pulse"
+     },
+     {
+      "at": "land",
+      "what": "the ones that landed on land pulse"
+     },
+     {
+      "at": "country",
+      "what": "a question mark drops over the map"
+     },
+     {
+      "at": "comment",
+      "what": "the flipped countries fly home"
+     },
+     {
+      "at": "argentina",
+      "what": "the camera pushes in on Argentina in its flag, back to the first frame"
+     }
+    ],
+    "things": [
+     "the world map",
+     "flipped countries",
+     "question mark",
+     "Argentina in its flag"
+    ]
+   }
+  }
+ ],
+ "narrator": "bm_lewis"
+}
