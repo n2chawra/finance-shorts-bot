@@ -310,7 +310,8 @@ def speak_timed(text: str, voice: str, speed: float, lang: str = "en-us", soft: 
     #1's Indian voice speaks English. The cache key only grows a language for a non-English channel.
 
     A voice named "parler:<Speaker>" (the Hindi channels, owner 2026-12-09) is spoken by Indic
-    Parler-TTS (renderer/engine/parler.py) and timed by the aligner instead; `speed` doesn't apply."""
+    Parler-TTS (renderer/engine/parler.py) and timed by the aligner instead; `speed` is then its own speed over
+    Parler's pace (generator/pack.py `parler_speed`, 1 unless a channel asks), applied at the same pitch."""
     if parler.is_parler(voice):
         return _speak_parler_cached(text, voice, speed, soft)
     lang_key = "" if lang == "en-us" else f"|{lang}" + ("|runs2" if lang.split("-")[0] == "hi" else "")   # Hindi: spoken in runs
@@ -395,8 +396,24 @@ def _speak_timed(text: str, voice: str, speed: float, lang: str = "en-us", soft:
 
 
 def _speak_parler_cached(text: str, voice: str, speed: float, soft: bool) -> Timed:
+    """A Parler line at `speed` (1 = Parler's own pace; generator/pack.py `parler_speed`). The line is spoken
+    and cached at its own pace, then sped up at the same pitch (renderer/engine/stretch.py, owner 2026-12-12:
+    "speed of videos to 1.25x" on Kaise Chalta Hai), its word and phoneme times scaled with it."""
+    t = _parler_line(text, voice, soft)
+    if abs(speed - 1.0) < 1e-3:
+        return t
+    from .stretch import stretch
+    y = stretch(t.samples, SR, speed)
+    scale = len(y)/max(1, len(t.samples))
+    phon = [(p, a*scale, e*scale) for p, a, e in t.phonemes]
+    words = [(w, a*scale, e*scale) for w, a, e in t.words]
+    return Timed(text, voice, speed, y, phon, words)
+
+
+def _parler_line(text: str, voice: str, soft: bool) -> Timed:
     """Parler lines are cached like Kokoro's (by speaker, text and parler.VERSION), with their aligned
     words, because a line costs minutes of CPU: a picture-only rebuild re-speaks nothing."""
+    speed = 1.0
     speaker = parler.speaker_of(voice)
     key = hashlib.sha256(f"parler|{parler.VERSION}|{speaker}{'|soft' if soft else ''}|{text}".encode()).hexdigest()[:24]
     cached = parler.parler_dir()/"lines"/f"{key}.npz"
