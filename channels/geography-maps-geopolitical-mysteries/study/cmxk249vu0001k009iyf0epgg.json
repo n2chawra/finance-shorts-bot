@@ -1,0 +1,343 @@
+{
+  "writtenAt": "2026-12-12T06:53:57.830Z",
+  "studyId": "cmxk249vu0001k009iyf0epgg",
+  "youtubeId": "TrKhNDl3A-A",
+  "title": "Portugal Lost Brazil to the King's Own Son",
+  "channel": "Iffy Atlas",
+  "note": "Character used, sound effects , how to animate everything which is said to keep viewers engaging",
+  "theirs": {
+    "artStyle": "mixed",
+    "durationSec": 60.5,
+    "measures": {
+      "durationSec": 60.5,
+      "shots": 16,
+      "secPerShot": 3.78,
+      "cutsFirst3s": 1,
+      "firstFigureSec": 16,
+      "subjectNamedSec": 0,
+      "figureShare": 0.25,
+      "characterShare": 0.76,
+      "textShare": 1,
+      "movingShare": 1,
+      "motion": 2.3,
+      "wordsPerMin": 148,
+      "payoffAt": 0.23,
+      "hookQuestion": false,
+      "loops": true,
+      "captions": "phrase",
+      "artStyle": "mixed",
+      "momentsPerLine": 0.75,
+      "animatedEntranceShare": 0.67,
+      "wordSyncShare": 0.75,
+      "morphShare": 0.07,
+      "momentsPerMin": 11.9
+    },
+    "hook": {
+      "firstFrame": "Close-up 3D map of Europe focusing on Portugal with its national flag visual fill.",
+      "firstLine": "This is Portugal.",
+      "question": false,
+      "subjectNamedAtSec": 0,
+      "figureShownAtSec": 16.25,
+      "figureSpokenAtSec": 16
+    },
+    "techniques": [
+      {
+        "id": "flag-map-fill",
+        "name": "Country outline flag texture reveal",
+        "when": "When naming a country or empire taking over territory",
+        "how": "Mask country vector outline with high-res flag texture. Apply stroke draw-on over 0.2s then pop flag texture fill with subtle drop shadow.",
+        "area": "map",
+        "seenAt": [
+          0.25,
+          2.25,
+          28.75
+        ]
+      },
+      {
+        "id": "character-cage-drop",
+        "name": "Character state change via overlay graphics",
+        "when": "When describing political imprisonment or overthrow",
+        "how": "Animate character asset into frame, then trigger target vector element to drop from top Y-axis with easing bounce at impact.",
+        "area": "character",
+        "seenAt": [
+          38
+        ]
+      },
+      {
+        "id": "map-breakout-burst",
+        "name": "Territory fragment breakout animation",
+        "when": "When describing empire dissolution or country separation",
+        "how": "Separate multi-part vector map into distinct layers. Scale outward 110% with circular radial explosion lines and camera pull-out.",
+        "area": "map",
+        "seenAt": [
+          41.25
+        ]
+      },
+      {
+        "id": "multi-icon-fill",
+        "name": "Comparative icon grid multiplication",
+        "when": "When conveying scale comparison numbers",
+        "how": "Spawn mini vector icons in rapid linear staggered sequence (0.02s delay per icon) until grid matches relative target scale.",
+        "area": "figure",
+        "seenAt": [
+          57.25
+        ]
+      }
+    ],
+    "shots": [
+      {
+        "start": 0,
+        "end": 1.2,
+        "picture": "Map zooms out showing mainland Portugal and Lisbon icon."
+      },
+      {
+        "start": 1.2,
+        "end": 3,
+        "picture": "Camera pans across Atlantic to South America highlighting Portuguese colonial Brazil."
+      },
+      {
+        "start": 3,
+        "end": 4.7,
+        "picture": "Brazil map outline flips to Brazilian flag overlay."
+      },
+      {
+        "start": 4.7,
+        "end": 9,
+        "picture": "Montage introducing 4 major land losses with flag-filled territory cutouts."
+      },
+      {
+        "start": 9,
+        "end": 11.7,
+        "picture": "Map zooms to St. Petersburg; Tsar character pops up looking stressed."
+      },
+      {
+        "start": 11.7,
+        "end": 14,
+        "picture": "Globe rotates to North America showing British Empire character eyeing Alaska."
+      },
+      {
+        "start": 14,
+        "end": 18,
+        "picture": "Uncle Sam character buys Alaska with coin explosion."
+      },
+      {
+        "start": 18,
+        "end": 23,
+        "picture": "Alaska fills with ice, gold, and oil rigs."
+      },
+      {
+        "start": 23,
+        "end": 27.5,
+        "picture": "Spanish general character leads troops into Mexico then joins local rebels."
+      },
+      {
+        "start": 27.5,
+        "end": 32,
+        "picture": "Mexico flag map expands to include historical Texas and California territories."
+      },
+      {
+        "start": 32,
+        "end": 35,
+        "picture": "Globe spins back to USSR territory highlighted in bright red."
+      },
+      {
+        "start": 35,
+        "end": 40.5,
+        "picture": "Gorbachev vacationing on beach gets locked in a jail cage by guards."
+      }
+    ]
+  },
+  "ours": {
+    "videoId": "v-20261211-13",
+    "title": "Which country balances on its capital?",
+    "matched": "latest",
+    "measures": {
+      "durationSec": 31.3,
+      "shots": 7,
+      "secPerShot": 4.47,
+      "wordsPerMin": 184,
+      "momentsPerLine": 6,
+      "animatedEntranceShare": 0.57,
+      "wordSyncShare": 1,
+      "morphShare": 0.04,
+      "momentsPerMin": 80.5
+    },
+    "measuredFrom": "timeline"
+  },
+  "gaps": [
+    {
+      "key": "secPerShot",
+      "label": "seconds per picture",
+      "ours": "4.5 s",
+      "twins": "3.8 s",
+      "direction": "less"
+    },
+    {
+      "key": "firstFigureSec",
+      "label": "seconds until the first money figure",
+      "ours": "never",
+      "twins": "16 s",
+      "direction": "less"
+    },
+    {
+      "key": "subjectNamedSec",
+      "label": "seconds until the subject is named",
+      "ours": "never",
+      "twins": "0 s",
+      "direction": "less"
+    },
+    {
+      "key": "wordsPerMin",
+      "label": "spoken words a minute",
+      "ours": "184",
+      "twins": "148",
+      "direction": "less"
+    },
+    {
+      "key": "durationSec",
+      "label": "length",
+      "ours": "31.3 s",
+      "twins": "60.5 s",
+      "direction": "more"
+    },
+    {
+      "key": "momentsPerLine",
+      "label": "picture changes timed to words, per spoken line",
+      "ours": "6",
+      "twins": "0.8",
+      "direction": "less"
+    },
+    {
+      "key": "wordSyncShare",
+      "label": "spoken lines with a change landing on a word",
+      "ours": "100%",
+      "twins": "75%",
+      "direction": "less"
+    },
+    {
+      "key": "momentsPerMin",
+      "label": "timed picture changes a minute",
+      "ours": "80.5",
+      "twins": "11.9",
+      "direction": "less"
+    }
+  ],
+  "applied": {
+    "writer": [
+      "3D globe rotations combined with fast camera whip zooms maintain high visual pace.",
+      "Expressive 2D cartoon avatar cutouts visually humanize complex geopolitical history.",
+      "Bold, color-coded map overlays clearly outline historical land changes.",
+      "Synchronized impact sound effects highlight key word reveals and stat pop-ups.",
+      "Seconds until the first money figure: theirs 16 s, ours never.",
+      "Seconds until the subject is named: theirs 0 s, ours never."
+    ],
+    "challenger": null
+  },
+  "writer": [
+    "3D globe rotations combined with fast camera whip zooms maintain high visual pace.",
+    "Expressive 2D cartoon avatar cutouts visually humanize complex geopolitical history.",
+    "Bold, color-coded map overlays clearly outline historical land changes.",
+    "Synchronized impact sound effects highlight key word reveals and stat pop-ups.",
+    "Seconds until the first money figure: theirs 16 s, ours never.",
+    "Seconds until the subject is named: theirs 0 s, ours never."
+  ],
+  "answer": [
+    "Cute 2D cartoon avatars (Tsar, Uncle Sam, Gorbachev, Pedro) with exaggerated facial expressions.",
+    "Pop sounds for character entry, cash register/coin chimes for sales, sub-bass swooshes for whip transitions, and metallic clicks for locks.",
+    "Animate territory map fills synchronized directly to country names, with bold center-screen typography popping on key historical figures."
+  ],
+  "rules": [
+    {
+      "id": "flag-map-fill",
+      "name": "Country outline flag texture reveal",
+      "area": "map",
+      "when": "When naming a country or empire taking over territory",
+      "how": "Mask country vector outline with high-res flag texture. Apply stroke draw-on over 0.2s then pop flag texture fill with subtle drop shadow.",
+      "kit": {
+        "have": [
+          "OutlineTrace",
+          "Cutout",
+          "DropOn",
+          "FlagArt",
+          "IndiaOutline"
+        ],
+        "lack": null
+      },
+      "from": [
+        {
+          "studyId": "cmxk249vu0001k009iyf0epgg",
+          "youtubeId": "TrKhNDl3A-A",
+          "title": "Portugal Lost Brazil to the King's Own Son",
+          "at": "2026-12-12T06:53:57.811Z"
+        }
+      ]
+    },
+    {
+      "id": "character-cage-drop",
+      "name": "Character state change via overlay graphics",
+      "area": "character",
+      "when": "When describing political imprisonment or overthrow",
+      "how": "Animate character asset into frame, then trigger target vector element to drop from top Y-axis with easing bounce at impact.",
+      "kit": {
+        "have": [
+          "DropOn"
+        ],
+        "lack": null
+      },
+      "from": [
+        {
+          "studyId": "cmxk249vu0001k009iyf0epgg",
+          "youtubeId": "TrKhNDl3A-A",
+          "title": "Portugal Lost Brazil to the King's Own Son",
+          "at": "2026-12-12T06:53:57.811Z"
+        }
+      ]
+    },
+    {
+      "id": "map-breakout-burst",
+      "name": "Territory fragment breakout animation",
+      "area": "map",
+      "when": "When describing empire dissolution or country separation",
+      "how": "Separate multi-part vector map into distinct layers. Scale outward 110% with circular radial explosion lines and camera pull-out.",
+      "kit": {
+        "have": [
+          "TexturedTerritory",
+          "camera pull",
+          "fx pull"
+        ],
+        "lack": null
+      },
+      "from": [
+        {
+          "studyId": "cmxk249vu0001k009iyf0epgg",
+          "youtubeId": "TrKhNDl3A-A",
+          "title": "Portugal Lost Brazil to the King's Own Son",
+          "at": "2026-12-12T06:53:57.811Z"
+        }
+      ]
+    },
+    {
+      "id": "multi-icon-fill",
+      "name": "Comparative icon grid multiplication",
+      "area": "figure",
+      "when": "When conveying scale comparison numbers",
+      "how": "Spawn mini vector icons in rapid linear staggered sequence (0.02s delay per icon) until grid matches relative target scale.",
+      "kit": {
+        "have": [
+          "Icon",
+          "IconPop"
+        ],
+        "lack": null
+      },
+      "from": [
+        {
+          "studyId": "cmxk249vu0001k009iyf0epgg",
+          "youtubeId": "TrKhNDl3A-A",
+          "title": "Portugal Lost Brazil to the King's Own Son",
+          "at": "2026-12-12T06:53:57.811Z"
+        }
+      ]
+    }
+  ],
+  "build": null
+}

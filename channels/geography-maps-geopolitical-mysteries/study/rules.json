@@ -1,5 +1,87 @@
 [
   {
+    "id": "character-cage-drop",
+    "name": "Character state change via overlay graphics",
+    "when": "When describing political imprisonment or overthrow",
+    "how": "Animate character asset into frame, then trigger target vector element to drop from top Y-axis with easing bounce at impact.",
+    "area": "character",
+    "from": [
+      {
+        "studyId": "cmxk249vu0001k009iyf0epgg",
+        "youtubeId": "TrKhNDl3A-A",
+        "title": "Portugal Lost Brazil to the King's Own Son",
+        "at": "2026-12-12T06:53:57.811Z"
+      }
+    ],
+    "kit": {
+      "have": [],
+      "lack": "A character piece in remotion/src/flat/ that does \"Character state change via overlay graphics\": Animate character asset into frame, then trigger target vector element to drop from top Y-axis with easing bounce at impact."
+    },
+    "judged": "nqzgn"
+  },
+  {
+    "id": "flag-map-fill",
+    "name": "Country outline flag texture reveal",
+    "when": "When naming a country or empire taking over territory",
+    "how": "Mask country vector outline with high-res flag texture. Apply stroke draw-on over 0.2s then pop flag texture fill with subtle drop shadow.",
+    "area": "map",
+    "from": [
+      {
+        "studyId": "cmxk249vu0001k009iyf0epgg",
+        "youtubeId": "TrKhNDl3A-A",
+        "title": "Portugal Lost Brazil to the King's Own Son",
+        "at": "2026-12-12T06:53:57.811Z"
+      }
+    ],
+    "kit": {
+      "have": [
+        "OutlineTrace"
+      ],
+      "lack": null
+    },
+    "judged": "nqzgn"
+  },
+  {
+    "id": "map-breakout-burst",
+    "name": "Territory fragment breakout animation",
+    "when": "When describing empire dissolution or country separation",
+    "how": "Separate multi-part vector map into distinct layers. Scale outward 110% with circular radial explosion lines and camera pull-out.",
+    "area": "map",
+    "from": [
+      {
+        "studyId": "cmxk249vu0001k009iyf0epgg",
+        "youtubeId": "TrKhNDl3A-A",
+        "title": "Portugal Lost Brazil to the King's Own Son",
+        "at": "2026-12-12T06:53:57.811Z"
+      }
+    ],
+    "kit": {
+      "have": [],
+      "lack": "A map piece in remotion/src/flat/ that does \"Territory fragment breakout animation\": Separate multi-part vector map into distinct layers. Scale outward 110% with circular radial explosion lines and camera pull-out."
+    },
+    "judged": "nqzgn"
+  },
+  {
+    "id": "multi-icon-fill",
+    "name": "Comparative icon grid multiplication",
+    "when": "When conveying scale comparison numbers",
+    "how": "Spawn mini vector icons in rapid linear staggered sequence (0.02s delay per icon) until grid matches relative target scale.",
+    "area": "figure",
+    "from": [
+      {
+        "studyId": "cmxk249vu0001k009iyf0epgg",
+        "youtubeId": "TrKhNDl3A-A",
+        "title": "Portugal Lost Brazil to the King's Own Son",
+        "at": "2026-12-12T06:53:57.811Z"
+      }
+    ],
+    "kit": {
+      "have": [],
+      "lack": "A figure piece in remotion/src/flat/ that does \"Comparative icon grid multiplication\": Spawn mini vector icons in rapid linear staggered sequence (0.02s delay per icon) until grid matches relative target scale."
+    },
+    "judged": "nqzgn"
+  },
+  {
     "id": "animated-country-counter",
     "name": "Spoken Count Increment",
     "when": "when narration lists or totals items",
