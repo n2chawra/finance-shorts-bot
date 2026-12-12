@@ -188,8 +188,10 @@ async function backfillSources(prisma: PrismaClient, feeds: Map<string, FeedTopi
     const withThumbs = v.status === "published" ? style : syncThumbs(style, m.data.thumbnails) ?? style;
     const src = style.source as { feedId?: string | null; topic?: unknown } | undefined;
     const snap = src?.feedId && !src.topic ? sourceWithTopic(m.data, feeds).topic ?? null : null;   // backfill the feed topic while it is still in the feed
-    // the animator's grades reach a row ingested before ingest kept them (2026-12-11); written once, never cleared
-    const anim = !style.animation && m.data.animation ? { animation: m.data.animation } : {};
+    // the animator's grades reach a row ingested before ingest kept them (2026-12-11); written once, never cleared.
+    // A stored entry without `top` (before/after, 2026-12-12) is replaced once when the manifest has it.
+    const stored = style.animation as { top?: unknown[] } | undefined;
+    const anim = m.data.animation && (!stored || (!stored.top?.length && m.data.animation.top?.length)) ? { animation: m.data.animation } : {};
     if (style.source && withThumbs === style && !snap && !anim.animation) continue;
     await prisma.video.update({ where: { id: v.id }, data: { style: { ...withThumbs, ...anim, source: style.source ? { ...(style.source as object), ...(snap ? { topic: snap } : {}) } : sourceWithTopic(m.data, feeds) } as Prisma.InputJsonValue }, select: { id: true } });
   }

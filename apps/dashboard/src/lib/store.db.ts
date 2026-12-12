@@ -5,6 +5,7 @@
  */
 import type { Prisma } from "@prisma/client";
 
+import { withAnimUrls } from "./animation";
 import { istDay } from "./format";
 import { liveCounters } from "./live-stats";
 import { prisma, prismaAll } from "./prisma";
@@ -57,7 +58,7 @@ function toVideo(v: VideoRow, feeds?: Map<string, Record<string, unknown>>): Vid
     id: v.id, templateId: v.templateId, topic: { title: v.topic.title, category: v.topic.category }, status: v.status,
     format: v.format === "long" ? "long" : "short",
     failReason: v.failReason, title: v.title, description: v.description, tags: v.tags, durationSec: v.durationSec,
-    style: { palette: style.palette ?? "—", genre: style.genre ?? "—", key: style.key ?? "—", bpm: style.bpm ?? 0, voice: style.voice ?? null, source: style.source ?? null, thumbs: style.thumbs ?? null, thumbTest: style.thumbTest ?? null, thumbPick: style.thumbPick ?? null, animation: AnimationSchema.safeParse(style.animation).data ?? null },
+    style: { palette: style.palette ?? "—", genre: style.genre ?? "—", key: style.key ?? "—", bpm: style.bpm ?? 0, voice: style.voice ?? null, source: style.source ?? null, thumbs: style.thumbs ?? null, thumbTest: style.thumbTest ?? null, thumbPick: style.thumbPick ?? null, animation: withAnimUrls(v.id, AnimationSchema.safeParse(style.animation).data ?? null) },
     thumbnailUrl: `/api/media/${v.id}/thumbnail`, previewUrl: `/api/media/${v.id}/preview`, fileUrl: `/api/media/${v.id}/video`,
     createdAt: v.createdAt.toISOString(), queuePosition: v.queuePosition,
     editorRank: v.editorRank, editorScore: v.editorScore,

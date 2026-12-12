@@ -133,6 +133,20 @@ def strip_sheet(bt: dict, tiles: list[tuple[float, str, Image.Image]], out: Path
     return out
 
 
+def strip_row(tiles: list[tuple[float, str, Image.Image]], out: Path, n: int = 8, height: int = 360) -> Path:
+    """Up to n evenly spaced frames of a beat side by side, `height` px tall, as a small JPEG (the dashboard's
+    animator before/after, generator/animation.py)."""
+    pick = [tiles[round(i * (len(tiles) - 1) / (n - 1))] for i in range(n)] if len(tiles) > n else tiles
+    w0, h0 = pick[0][2].size if pick else (9, 16)
+    tw, gap = round(height * w0 / h0), 4
+    img = Image.new("RGB", (max(1, len(pick)) * (tw + gap) - gap, height), (22, 22, 26))
+    for i, (_t, _w, frame) in enumerate(pick):
+        img.paste(frame.convert("RGB").resize((tw, height), Image.LANCZOS), (i * (tw + gap), 0))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    img.save(out, "JPEG", quality=78, optimize=True)
+    return out
+
+
 # ---------------- measures ----------------
 
 def grey(img: Image.Image, width: int = ANALYSE_W) -> np.ndarray:

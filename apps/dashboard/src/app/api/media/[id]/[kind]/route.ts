@@ -67,8 +67,10 @@ const CHANNEL_DIRS = channelDirs();
 
 export async function GET(req: NextRequest, ctx: { params: Promise<{ id: string; kind: string }> }) {
   const { id, kind } = await ctx.params;
-  if (!/^(v|L)-\d{8}-\d{2,}$/.test(id) || !(kind in FILES)) return NextResponse.json({ error: "Not found" }, { status: 404 });
-  const [name, type] = FILES[kind as keyof typeof FILES];
+  // the animator's before/after strips (2026-12-12): animator-<name> is videos/<id>/animator/<name>.jpg
+  const strip = /^animator-([\w-]{1,60})$/.exec(kind);
+  if (!/^(v|L)-\d{8}-\d{2,}$/.test(id) || (!strip && !(kind in FILES))) return NextResponse.json({ error: "Not found" }, { status: 404 });
+  const [name, type] = strip ? [`animator/${strip[1]}.jpg`, "image/jpeg"] : FILES[kind as keyof typeof FILES];
 
   // a video lives in channels/<slug>/videos/ once its channel has a folder (multi-channel refactor), else videos/
   const own = process.env.DATABASE_URL ? (await prismaAll.video.findUnique({ where: { id }, select: { channelId: true } }).catch(() => null))?.channelId : null;

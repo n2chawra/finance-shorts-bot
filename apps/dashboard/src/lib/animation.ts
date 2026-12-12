@@ -8,6 +8,20 @@ export function animTone(score: number): "critical" | "warning" | "good" {
 /** "7.4": one decimal, as the manifest gives it. */
 export const fmtAnim = (score: number) => score.toFixed(1);
 
+/** A before/after strip's URL: the repo-relative path `…/videos/<id>/animator/<name>.jpg` the manifest gives becomes
+ * `/api/media/<id>/animator-<name>`, served like the thumbnail (local checkout, else the private repo). Anything
+ * else (outside the video's animator/ folder) gives null, so the section shows text only. */
+export function animImgUrl(videoId: string, repoPath: string | null | undefined): string | null {
+  const m = repoPath ? /(?:^|\/)videos\/([^/]+)\/animator\/([\w-]{1,60})\.jpg$/.exec(repoPath) : null;
+  return m && m[1] === videoId ? `/api/media/${videoId}/animator-${m[2]}` : null;
+}
+
+/** The stored animation with its strips' paths turned into URLs (database rows). */
+export function withAnimUrls(videoId: string, a: Animation | null): Animation | null {
+  if (!a?.top) return a;
+  return { ...a, top: a.top.map((t) => ({ ...t, beforeImg: animImgUrl(videoId, t.beforeImg), afterImg: animImgUrl(videoId, t.afterImg) })) };
+}
+
 /** The mean animation score of a channel's last `n` Shorts that have one (newest first by creation), or null. */
 export function recentAnimation(videos: Pick<Video, "format" | "createdAt" | "status" | "style">[], n = 14): { score: number; count: number } | null {
   const graded = videos

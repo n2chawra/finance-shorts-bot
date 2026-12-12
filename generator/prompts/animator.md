@@ -27,7 +27,8 @@ channel's kit when a kit piece itself is what looks basic (`generator/prompts/ro
 python -m generator.run strips <id> --channel <channel>
 ```
 
-It renders every beat at about 4 frames a second (2 on a 3D channel) into `channels/<channel>/videos/<id>/strips/
+The first time a beat's strip is drawn, its one-row strip is kept as the "before" picture
+(`strips/first/<beat>.jpg`); later runs only update `strips/rows/<beat>.jpg`, the "after". It renders every beat at about 4 frames a second (2 on a 3D channel) into `channels/<channel>/videos/<id>/strips/
 <beat>.png`, each frame labelled with its time and the word being spoken, and prints the code's motion flags
 (`strips/metrics.json`): **jerk** (the whole frame jumps: an abrupt camera move), **zooms** (more than 2 size
 changes in a beat), **still** (the longest stretch where nothing moves), **crowd** (a busy, hard-to-read frame)
@@ -74,8 +75,11 @@ Judge each beat on all of these (each comes from an owner note or a studied vide
 
 ## 3. Rework the weakest beats
 
-- Every beat under 7, worst first, at most **4 beats a round**, at most **2 rounds**. Beats 1 and 2 first when
-  either is under 8.
+- **Keep going until the video's mean score is at least 7.5** (owner, 2026-12-12: "keep improving till the rating
+  is at least 7.5"). Each round: every beat under 7 (then the lowest ones, once none is under 7), worst first, at
+  most **4 beats a round**, at most **6 rounds**. Beats 1 and 2 first when either is under 8. `record` refuses a
+  report whose mean is under 7.5 while rounds are left, so you can't stop early; don't inflate a score to stop
+  either (the before/after pictures go on the owner's dashboard next to it).
 - For each: say in one line what is wrong and what you will do, then rewrite its component. Prefer the kit's
   living pieces (`flat/life.tsx` `Alive`, `Stamp`, `Ring`, `FlowArrow`, `Sign`, `Ticker`; `moments.tsx`;
   `nature.tsx`; `water.tsx`; the 3D kit's director moves) over hand-made shapes, and give every one its `hit` and
@@ -98,14 +102,14 @@ Write `channels/<channel>/videos/<id>/animation.json`:
 
 ```json
 {
-  "beats": [{"id": "b1", "score": 8, "problems": [], "changed": "camera now lands on 'border' and holds; flag waves after the trace"},
-            {"id": "b2", "score": 6, "problems": ["water is a flat shape growing"], "changed": ""}],
+  "beats": [{"id": "b1", "before": 5, "score": 8, "problems": [], "changed": "camera now lands on 'border' and holds; flag waves after the trace"},
+            {"id": "b2", "before": 6, "score": 6, "problems": ["water is a flat shape growing"], "changed": ""}],
   "rounds": 2,
   "summary": "Reworked b1, b3, b5; b2 still basic: the kit has no rising-river piece yet."
 }
 ```
 
-Every beat of the script, its score **after** your changes, the problems still left, and what you changed (empty
+Every beat of the script, `before` (its first score, from step 2), its score **after** your changes, the problems still left, and what you changed (empty
 if nothing). Be honest: the scores go on the owner's dashboard, and a 9 the owner calls "very basic" costs trust.
 Then:
 
@@ -113,7 +117,11 @@ Then:
 python -m generator.run record <id> animator --passed --note "<summary>" --channel <channel>
 ```
 
-Animation alone never fails a video (never a gap): after two rounds, record what is still weak and let QA and the
+`record` also copies the three biggest gains' before and after strips into `videos/<id>/animator/` (commit them
+with the video): the dashboard shows them under the video. Write `changed` as one plain line the owner can read
+next to the pictures.
+
+Animation alone never fails a video (never a gap): after six rounds still under 7.5, record what is still weak and let QA and the
 run go on. A kit piece the channel truly lacks goes into `summary` so the improver can build it.
 
 Reply with one line per beat: id, score before → after, what you changed.

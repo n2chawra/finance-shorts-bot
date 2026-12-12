@@ -36,7 +36,40 @@ function voiceLabel(voice: string): string {
   return parts.length ? `${titleCase(name)} (${parts.join(", ")})` : titleCase(name);
 }
 
-const THUMB_KIND: Record<string, string> = { "thumbnail.png": "thumbnail", "thumbnail-b.png": "thumbnail-b", "thumbnail-c.png": "thumbnail-c" };
+/** The animator's biggest improvements (up to 3, by gain): each beat's score before → after, what changed, and its
+ * before and after strips (~4 fps frames side by side) when the manifest has them. Each strip scrolls sideways in its
+ * own box, so the page never does. */
+function AnimatorTop({ top }: { top: NonNullable<NonNullable<VideoDetail["style"]["animation"]>["top"]> }) {
+  return (
+    <Card title="Animator: before → after" icon={Sparkles} accent="sky" description="The beats the animator improved most">
+      <ol className="flex flex-col gap-4">
+        {top.map((t) => (
+          <li key={t.id} className="min-w-0 border-t border-line pt-3 first:border-t-0 first:pt-0">
+            <div className="flex items-center justify-between gap-2 text-[13px]">
+              <span className="font-semibold">Beat {t.id}</span>
+              <span className="inline-flex items-center gap-1.5 tabular-nums">
+                <Badge tone={animTone(t.before)}>{t.before}</Badge><span aria-label="to" className="text-muted">→</span><Badge tone={animTone(t.after)}>{t.after}</Badge>
+              </span>
+            </div>
+            <p className="mt-1 text-[12.5px] leading-snug text-ink2">{t.changed}</p>
+            {([["Before", t.beforeImg], ["After", t.afterImg]] as const).map(([label, src]) => src && (
+              <figure key={label} className="mt-2 min-w-0">
+                <figcaption className="eyebrow mb-1">{label}</figcaption>
+                <div className="overflow-x-auto rounded-lg border border-ring bg-black">
+                  <a href={src} target="_blank" rel="noreferrer" className="block w-max min-w-full">
+                    <img src={src} alt={`Beat ${t.id}, ${label.toLowerCase()} the animator's rework`} loading="lazy" decoding="async" className="block h-28 w-auto max-w-none" />
+                  </a>
+                </div>
+              </figure>
+            ))}
+          </li>
+        ))}
+      </ol>
+    </Card>
+  );
+}
+
+const THUMB_KIND: Record<string, string> ={ "thumbnail.png": "thumbnail", "thumbnail-b.png": "thumbnail-b", "thumbnail-c.png": "thumbnail-c" };
 
 /** A long video's three thumbnails, each rated by Studio (owner, 2026-11-11): the owner picks the cover;
  * without a pick, the one Studio rated best goes up. */
@@ -177,7 +210,7 @@ export default function VideoPage() {
       )}
 
       <div className={`grid gap-6 ${long ? "lg:grid-cols-[500px_1fr]" : "lg:grid-cols-[300px_1fr]"}`}>
-        <div className="flex flex-col gap-5 lg:sticky lg:top-20 lg:self-start">
+        <div className="flex min-w-0 flex-col gap-5 lg:sticky lg:top-20 lg:self-start">
           <video controls preload="none" poster={v.thumbnailUrl} src={v.fileUrl} className={`mx-auto w-full rounded-2xl border border-ring bg-black shadow-lift ${long ? "aspect-video max-w-[500px]" : "aspect-[9/16] max-w-[300px]"}`} />
           <Card title="Publishing" accent="lime">
             <dl>
@@ -199,7 +232,7 @@ export default function VideoPage() {
                 <Row k="Animation">
                   <span className="block text-right leading-tight">
                     <span className="inline-flex items-center gap-1.5"><Badge tone={animTone(v.style.animation.score)}>{fmtAnim(v.style.animation.score)} / 10</Badge></span>
-                    <span className="mt-0.5 block text-[11px] font-normal text-muted">Lowest beat {v.style.animation.min} · {v.style.animation.reworked} of {v.style.animation.beats} beats reworked</span>
+                    <span className="mt-0.5 block text-[11px] font-normal text-muted">Lowest beat {v.style.animation.min} · {v.style.animation.reworked} of {v.style.animation.beats} beats reworked{v.style.animation.rounds ? ` in ${v.style.animation.rounds} round${v.style.animation.rounds === 1 ? "" : "s"}` : ""}</span>
                   </span>
                 </Row>
               )}
@@ -207,6 +240,7 @@ export default function VideoPage() {
               <Row k="Voiceover">{v.style.voice ? `On · ${voiceLabel(v.style.voice)}` : "None"}</Row>
             </dl>
           </Card>
+          {!!v.style.animation?.top?.length && <AnimatorTop top={v.style.animation.top} />}
           <OriginCard origin={v.origin} />
           {(v.style.thumbs?.length ?? 0) > 1 && <ThumbPick v={v} />}
         </div>

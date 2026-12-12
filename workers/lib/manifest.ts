@@ -19,12 +19,30 @@ const Step = z.object({
   notes: z.array(z.string()),
 });
 
+/** A repo-relative path inside the repo (no leading slash, no `..`). */
+const RepoPath = z.string().regex(/^(?!\/)(?!.*\.\.)[\w./-]+\.(jpe?g|png|webp)$/i);
+
+/** One of the animator's biggest improvements on a beat. */
+export const AnimationTop = z.object({
+  id: z.string().min(1),
+  before: z.number().min(0).max(10),
+  after: z.number().min(0).max(10),
+  changed: z.string(),
+  beforeImg: RepoPath.optional().catch(undefined),
+  afterImg: RepoPath.optional().catch(undefined),
+});
+
 /** The animator's grades for one video, kept by ingest as Video.style.animation. */
 export const Animation = z.object({
   score: z.number().min(1).max(10),
   min: z.number().min(1).max(10),
   beats: z.number().int().nonnegative(),
   reworked: z.number().int().nonnegative(),
+  /** Rework rounds the animator ran (2026-12-12). */
+  rounds: z.number().int().nonnegative().optional().catch(undefined),
+  /** Its biggest improvements, by gain (up to 3): the beat, its score before and after, what changed, and
+   * repo-relative strips of the beat before and after (committed JPGs; may be absent). */
+  top: z.array(AnimationTop).max(3).optional().catch(undefined),
 });
 export type Animation = z.infer<typeof Animation>;
 

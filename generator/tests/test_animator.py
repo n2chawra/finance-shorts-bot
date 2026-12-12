@@ -51,7 +51,8 @@ def test_a_valid_report_passes_and_its_manifest_entry_sums_it(root: Path) -> Non
     d = short(root, NEW)
     (d / "animation.json").write_text(json.dumps(report()))
     assert animation.problems(NEW, root) == []
-    assert animation.manifest_entry(report()) == {"score": 6.5, "min": 5, "beats": 2, "reworked": 1}
+    assert animation.manifest_entry(report()) == {"score": 6.5, "min": 5, "beats": 2, "reworked": 1,
+                                                    "rounds": 1}
 
 
 def test_every_beat_must_be_scored_once_with_the_right_types(root: Path) -> None:
@@ -94,6 +95,9 @@ def test_qa_waits_for_the_animator_on_a_new_short(root: Path) -> None:
     with pytest.raises(ValueError, match="no strip for outro"):
         run.record(NEW, "animator", True, [], root)
     with_strips(d)
+    with pytest.raises(ValueError, match="under 7.5"):                   # mean 6.5: keep improving (2026-12-12)
+        run.record(NEW, "animator", True, [], root)
+    (d / "animation.json").write_text(json.dumps(report(rounds=animation.MAX_ROUNDS)))   # out of rounds: it stops
     run.record(NEW, "animator", True, ["2 beats, 1 reworked"], root)
     run.record(NEW, "qa_review", True, ["ok"], root)
 
@@ -121,12 +125,30 @@ def test_ship_records_the_animators_scores(root: Path) -> None:
     assert run.run_number_check(NEW, root) == []
     run.record(NEW, "fact_review", True, ["ok"], root)
     assert run.render(NEW, preview=True, root=root) == []
-    (d / "animation.json").write_text(json.dumps(report()))
+    good = report()
+    good["beats"][1] |= {"before": 4, "score": 7}
+    good["beats"][0] |= {"before": 8, "score": 9}
+    (d / "animation.json").write_text(json.dumps(good))
     with_strips(d)
+    for sub in ("first", "rows"):
+        (d / "strips" / sub).mkdir()
+        (d / "strips" / sub / "outro.jpg").write_bytes(sub.encode())
     run.record(NEW, "animator", True, ["ok"], root)
+    assert (d / "animator" / "outro-before.jpg").read_bytes() == b"first"
+    assert (d / "animator" / "outro-after.jpg").read_bytes() == b"rows"
     run.record(NEW, "qa_review", True, ["ok"], root)
     (d / "video.mp4").write_bytes(b"x")
-    assert run.ship(NEW, root=root)["animation"] == {"score": 6.5, "min": 5, "beats": 2, "reworked": 1}
+    entry = run.ship(NEW, root=root)["animation"]
+    assert {k: entry[k] for k in ("score", "min", "beats", "reworked", "rounds")} == \
+        {"score": 8.0, "min": 7, "beats": 2, "reworked": 1, "rounds": 1}
+    assert [(t["id"], t["before"], t["after"]) for t in entry["top"]] == [("outro", 4, 7)]
+    assert entry["top"][0]["beforeImg"].endswith("animator/outro-before.jpg")
+
+
+def test_top_gains_are_the_biggest_three(root: Path) -> None:
+    beats = [{"id": f"b{i}", "before": 3, "score": 3 + i, "problems": [], "changed": "x"} for i in range(1, 6)]
+    beats.append({"id": "b9", "before": 2, "score": 9, "problems": [], "changed": ""})   # unchanged: never listed
+    assert [b["id"] for b in animation.gains({"beats": beats})] == ["b5", "b4", "b3"]
 
 
 # ---------------- the measures ----------------

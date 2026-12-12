@@ -226,8 +226,8 @@ Rendering the video is the slow part, so QA looks at the stills **before** it is
 The director decides what each beat shows; the animator makes it move as well as it can ("we don't compromise on
 animation"). Once the first stills print `ok`, spawn one subagent. Give it only the video id, the channel and the
 instruction to read `generator/prompts/animator.md` and follow it exactly, opening the strip PNGs so it sees them.
-It scores every beat, reworks the weakest (at most 4 a round, 2 rounds), writes `animation.json` and records
-`animator`. QA can't pass a Short without it (`generator/run.py`). Then render the stills again (only if it changed
+It scores every beat, reworks the weakest (at most 4 a round) until the mean score is at least 7.5 (at most 6
+rounds), writes `animation.json` and records `animator`. QA can't pass a Short without it (`generator/run.py`). Then render the stills again (only if it changed
 code) and go to QA. A fresh animator per video; never skip it to save time. Animation alone never fails a video.
 On a 3D channel the strips are slower: it renders them at 2 frames a second and re-renders only the beats it changed.
 If a QA `[script]` or `[scene]` fix later rewrites a beat's code, the fix keeps the animator's motion (its easing,

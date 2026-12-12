@@ -558,6 +558,8 @@ def record(vid: str, agent: str, passed: bool, notes: list[str], root: Path = RO
     _read(_dir(vid, root) / "plan.json")
     if agent == "animator" and passed and (bad := animator_problems(vid, root)):
         raise ValueError(f"the animator can't pass {vid}: " + "; ".join(bad))
+    if agent == "animator" and passed:
+        animation.save_pictures(vid, root)   # the top gains' before/after rows, for the dashboard (2026-12-12)
     if agent == "qa_review" and passed and needs_animator(vid, root) and not any(
             s["agent"] == "animator" and s["status"] == "ok" for s in _steps(vid, root)):
         raise ValueError(f"the animator must pass before QA: see generator/prompts/animator.md "
@@ -598,6 +600,8 @@ def strips_dir(vid: str, root: Path = ROOT) -> Path:
 def animator_problems(vid: str, root: Path = ROOT) -> list[str]:
     """Why `record <id> animator --passed` must refuse: no valid animation.json, or no strips to have read."""
     out = animation.problems(vid, root)
+    if not out and (more := animation.short_of_target(animation.load(vid, root) or {})):
+        out.append(more)   # keep improving until the mean is at least 7.5 (owner, 2026-12-12)
     s = strips_dir(vid, root)
     if not (s / "metrics.json").is_file():
         out.append(f"no strips: run `python -m generator.run strips {vid}` and read them first")
@@ -662,6 +666,11 @@ def strips(vid: str, beats: list[str] | None = None, fps: float | None = None, r
             greys.append(st.grey(img))
             times.append(t)
         st.strip_sheet(bt, tiles, out / f"{bid}.png")
+        first, rows = animation.strip_rows(vid, root)   # one-row strips: the first look kept, the latest replaced
+        st.strip_row(tiles, rows / f"{bid}.jpg")
+        if not (first / f"{bid}.jpg").is_file():
+            first.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(rows / f"{bid}.jpg", first / f"{bid}.jpg")
         m = st.measure(greys, times)
         m["flags"] = st.flags(bid, m)
         result[bid] = m
@@ -1074,7 +1083,7 @@ def ship(vid: str, commit: bool = False, release: bool = False, root: Path = ROO
     if promo.kin(plan):
         manifest["promoOf"] = plan["promo_of"]   # the publisher sends it once its long video is up (generator/promo.py)
     if animation.path(vid, root).is_file() and not animation.problems(vid, root):   # the animator's scores (2026-12-11)
-        manifest["animation"] = animation.manifest_entry(animation.load(vid, root))
+        manifest["animation"] = animation.manifest_entry(animation.load(vid, root), vid, root)
     if (th := script.get("thumbnail")) and fmt == "long":   # three thumbnails, Studio's scores and pick (owner, 2026-11-11)
         manifest["thumbnails"] = thumbs.manifest_entries(script)
         manifest["thumbnailModel"] = {"pattern": th.get("pattern"), "references": [r.get("id") for r in th.get("references") or [] if isinstance(r, dict)]}
