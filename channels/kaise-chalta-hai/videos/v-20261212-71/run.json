@@ -1,0 +1,361 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-11T23:38:52.606414+00:00",
+    "finishedAt": "2026-12-11T23:38:52.606414+00:00",
+    "notes": [
+      "end CTA opens the same way as the previous video's",
+      "note: topic fit: odd=yes keeps fewer viewers on this channel; anchor it to a famous place or a bigger map change if you can"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-11T23:39:00.207588+00:00",
+    "finishedAt": "2026-12-11T23:39:00.207588+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: odd=yes keeps fewer viewers on this channel; anchor it to a famous place or a bigger map change if you can"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-11T23:40:48.593556+00:00",
+    "finishedAt": "2026-12-11T23:40:48.593556+00:00",
+    "notes": [
+      "the source line 'Data: PIB, Ministry of Communications · Apr 2026' is too wide for the frame (1200 of 930 px at 44 px): shorten each facts[].source to the publisher (e.g. 'PIB'), one name per publisher",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-11T23:40:52.911697+00:00",
+    "finishedAt": "2026-12-11T23:40:52.911697+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-11T23:42:36.604277+00:00",
+    "finishedAt": "2026-12-11T23:42:36.604277+00:00",
+    "notes": [
+      "Out of date: payoff/loop beats say 'अब तक' 31,47,254 traced and 10,25,928 returned (PIB 30 Apr 2026, as on 29.04.2026; values confirmed by PIB's own search result). They are superseded: PIB figures reported 5 Oct 2026 by DD India and AIR newsonair give 60.96 lakh blocked, 37.85 lakh traced, over 14 lakh recovered. Replace fact1/fact2 with the exact values from the newer PIB release (Oct 2026 or later; check sancharsaathi.gov.in) and update the description's 'Sources: PIB ... (Apr 2026)'; the topic's verify list itself requires the newer cumulative release.",
+      "Mechanism otherwise confirmed (no change needed): blocked on CEIR pan-India after complaint, and when any SIM is used an alert goes to the citizen and the police station (Tribune/PTI on DoT release 30 Sep 2025; DoT_India on X). Note: the IMEI check happens in the operator's network (EIR), not literally at each tower; acceptable as a simplification under the disclaimer."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-11T23:45:45.957983+00:00",
+    "finishedAt": "2026-12-11T23:45:45.957983+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-11T23:45:46.727800+00:00",
+    "finishedAt": "2026-12-11T23:45:46.727800+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: odd=yes keeps fewer viewers on this channel; anchor it to a famous place or a bigger map change if you can"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-11T23:46:14.342873+00:00",
+    "finishedAt": "2026-12-11T23:46:14.342873+00:00",
+    "notes": [
+      "Rewrite 1 rechecked (payoff, loop, new ask beat, whole script): fact1 31,47,254 traced and fact2 10,25,928 recovered match the PIB release of 30 Apr 2026 (as on 29.04.2026; PIB page 403, confirmed by PIB's own search result). Both are now dated in the voice ('अप्रैल तक', past tense), so they are not stated as today's totals. Newer totals (DD India/AIR, 5 Oct 2026: 37.85 lakh traced, over 14 lakh recovered) exist only as rounded lakh values, with no exact PIB release found. Mechanism confirmed: CEIR blocks a reported phone pan-India, and any SIM used in it sends an alert to the citizen and the police station (Tribune/PTI on the DoT release of 30 Sep 2025; DoT_India on X). Disclaimer present. Notes: the tower beat is a simplification (the check happens in the operator's EIR), covered by the disclaimer; swap in exact newer PIB figures if a release appears before upload."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-11T23:58:04.169595+00:00",
+    "finishedAt": "2026-12-11T23:59:58.519181+00:00",
+    "notes": [
+      "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 2 has 0 dimension(s)"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-12T00:00:26.013893+00:00",
+    "finishedAt": "2026-12-12T00:00:26.013893+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-12T00:00:41.852299+00:00",
+    "finishedAt": "2026-12-12T00:00:41.852299+00:00",
+    "notes": [
+      "Hook rewrite rechecked: 'चोर ने SIM नाली में फेंकी, फिर भी फ़ोन कैसे पकड़ा गया?' is the same question in one sentence, the story's premise with no factual claim. All other lines unchanged from the passed rewrite 1: fact1 31,47,254 traced and fact2 10,25,928 recovered match PIB 30 Apr 2026 (as on 29.04.2026, confirmed by PIB's own search result) and are dated 'अप्रैल तक' in the voice; the CEIR block and the alert to citizen and police station are confirmed (Tribune/PTI on the DoT release of 30 Sep 2025). Disclaimer present. Notes: the tower beat simplifies the operator's EIR check; newer Oct 2026 totals exist only as rounded lakh values."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-12T00:00:35.185583+00:00",
+    "finishedAt": "2026-12-12T00:16:36.516524+00:00",
+    "notes": [
+      "fingerprint: 337c23673d29cbcd.0ebe69925e2e9b63",
+      "lines over 4.5 s: payoff 5.8 s, loop 6.0 s: split each into two lines, one idea each, each with its own event",
+      "3.6 s with nothing new on screen in beat 'payoff' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "5 of 11 stills are mostly empty background (at 5 s, 25 s, 30 s, 40 s, 45 s): fill the frame (a set, the cast big, money as a thing)",
+      "length 47 s is outside 35–45 s: cut about 6 spoken words",
+      "the Short runs 47.1 s but its assigned length (arms.length) is 35-45 s: cut or add a beat",
+      "note: 6 hard changes between beats (at most 4 on a one-set channel): give beats on the same set `transition: \"match\"` and keep the camera flowing",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")",
+      "note: the first figure appears at 33.1 s; one by 9 s",
+      "warning: beat 'payoff' runs 6.5 s with 3.6 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+      "warning: beat 'loop' runs 6.9 s with 3.0 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-12T00:17:26.264296+00:00",
+    "finishedAt": "2026-12-12T00:17:26.264296+00:00",
+    "notes": [
+      "beat 'payoff': moment at None is not one of this beat's events (name the word in `events` first)",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-12T00:17:33.709582+00:00",
+    "finishedAt": "2026-12-12T00:17:33.709582+00:00",
+    "notes": [
+      "beat 'payoff': moment at None is not one of this beat's events (name the word in `events` first)",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-12T00:17:36.920183+00:00",
+    "finishedAt": "2026-12-12T00:17:36.920183+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-12T00:19:40.835468+00:00",
+    "finishedAt": "2026-12-12T00:19:40.835468+00:00",
+    "notes": [
+      "Shortened script rechecked, 'ask' beat removed. Payoff 'अप्रैल तक 31,47,254 फ़ोन ढूँढे गए' and loop '10,25,928 तो मालिकों तक लौट भी आए' keep the April dating and match the PIB release of 30 Apr 2026 (as on 29.04.2026: of the blocked handsets, 31,47,254 traced and 10,25,928 recovered; confirmed by PIB's own search result); the loop board shows the same two figures. Mechanism lines unchanged and confirmed (CEIR block; alert to citizen and police station, Tribune/PTI on the DoT release of 30 Sep 2025). Disclaimer present. Notes: the tower beat simplifies the operator's EIR check; newer Oct 2026 totals exist only as rounded lakh values."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-12T00:19:28.518454+00:00",
+    "finishedAt": "2026-12-12T00:59:52.506881+00:00",
+    "notes": [
+      "fingerprint: f193b68e6bade755.0a42636ec2bf2822",
+      "lines over 4.5 s: payoff 4.6 s: split each into two lines, one idea each, each with its own event",
+      "2 of 9 stills are mostly empty background (at 15 s, 30 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: four shots in a row open medium (from 'refuse'): vary the shot size",
+      "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 6 hard changes between beats (at most 4 on a one-set channel): give beats on the same set `transition: \"match\"` and keep the camera flowing",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")",
+      "note: the first figure appears at 29.2 s; one by 9 s",
+      "warning: beat 'payoff' runs 5.4 s with 3.8 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-12T01:00:19.641420+00:00",
+    "finishedAt": "2026-12-12T01:00:19.641420+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-12T01:00:34.210417+00:00",
+    "finishedAt": "2026-12-12T01:00:34.210417+00:00",
+    "notes": [
+      "Payoff 'अप्रैल तक 31,47,254 फ़ोन मिले।' misstates the fact. PIB's 31,47,254 is handsets TRACED (located), not recovered; only 10,25,928 were recovered. In everyday Hindi 'फ़ोन मिल गया/मिले' means the phone was got back, so a viewer hears 31 lakh phones recovered, about 3x the true figure, and the loop's 10,25,928 then reads as a contradiction. Use a verb that says traced/located, e.g. 'अप्रैल तक 31,47,254 फ़ोन ट्रेस हुए।' or the earlier 'ढूँढे गए'. Everything else is unchanged and confirmed (PIB 30 Apr 2026, as on 29.04.2026; CEIR block and the alert to citizen and police station)."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-12T01:02:18.516312+00:00",
+    "finishedAt": "2026-12-12T01:02:18.516312+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-12T01:02:25.057413+00:00",
+    "finishedAt": "2026-12-12T01:02:25.057413+00:00",
+    "notes": [
+      "Payoff 'अप्रैल तक 31,47,254 फ़ोन ट्रेस हुए।' now says traced, matching PIB's label; the loop's 10,25,928 recovered follows it. Both match the PIB release of 30 Apr 2026 (as on 29.04.2026; confirmed by PIB's own search result) and are dated April. Hook and mechanism lines unchanged and confirmed (CEIR block across India; alert to citizen and police station, Tribune/PTI on the DoT release of 30 Sep 2025). Disclaimer present. Notes: the tower beat simplifies the operator's EIR check; newer Oct 2026 totals exist only as rounded lakh values."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-12T01:02:19.536512+00:00",
+    "finishedAt": "2026-12-12T01:27:27.069381+00:00",
+    "notes": [
+      "fingerprint: 84daf62d51955404.7f75b4cff4a82927",
+      "2 of 9 stills are mostly empty background (at 15 s, 30 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: four shots in a row open medium (from 'refuse'): vary the shot size",
+      "note: 6 hard changes between beats (at most 4 on a one-set channel): give beats on the same set `transition: \"match\"` and keep the camera flowing",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")",
+      "note: the first figure appears at 29.2 s; one by 9 s",
+      "warning: beat 'payoff' runs 5.0 s with 3.5 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-12T01:27:49.499786+00:00",
+    "finishedAt": "2026-12-12T01:37:50.411417+00:00",
+    "notes": [
+      "fingerprint: 84daf62d51955404.c706e84d7b8f2f82",
+      "40 s, sky/acoustic (preview only)",
+      "note: four shots in a row open medium (from 'refuse'): vary the shot size",
+      "note: 6 hard changes between beats (at most 4 on a one-set channel): give beats on the same set `transition: \"match\"` and keep the camera flowing",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")",
+      "note: the first figure appears at 29.2 s; one by 9 s",
+      "warning: beat 'payoff' runs 5.0 s with 3.5 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "animator",
+    "status": "ok",
+    "startedAt": "2026-12-12T02:06:28.251670+00:00",
+    "finishedAt": "2026-12-12T02:06:28.251670+00:00",
+    "notes": [
+      "Reworked hook, imei, tower, refuse, payoff, loop over 2 rounds; imei 7, others 5-6; SIM/drain splash small, camera-jump flags remain on list/alert/payoff/hook; kit gaps: Person ball hands/no face motion, dark drain water."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-12T02:08:55.855768+00:00",
+    "finishedAt": "2026-12-12T02:18:31.034769+00:00",
+    "notes": [
+      "fingerprint: 88ed802a17cef95d.7fed6d636c8d7c8e",
+      "40 s, sky/acoustic (preview only)",
+      "note: four shots in a row open medium (from 'refuse'): vary the shot size",
+      "note: 6 hard changes between beats (at most 4 on a one-set channel): give beats on the same set `transition: \"match\"` and keep the camera flowing",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")",
+      "note: the first figure appears at 29.2 s; one by 9 s",
+      "warning: beat 'payoff' runs 5.0 s with 3.5 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-12T02:19:49.353613+00:00",
+    "finishedAt": "2026-12-12T02:19:49.353613+00:00",
+    "notes": [
+      "[script] hook 0.0-4.4 s (and the loop's last frame 39.6 s): the line's event, the SIM thrown into the drain, is not drawn: the thief stands still holding the phone, at 1.97 s the camera cuts to his legs and the SIM is a white speck on the cobbles, no drain, no splash; the first frame should show the SIM leaving his hand and landing in the open drain, big enough to read (animator also flagged it)",
+      "[scene] hook 0.0-1.5 s and 39.6 s (first and last frame): the thief's coat/body blob covers his face from the nose down, so the head reads as eyes over a dark slab with no mouth, and his hands are balls (rule 14, first 20 s); bring the head forward of the coat or frame him so the whole face shows (Person in the three kit)",
+      "[script] swap 8.1-11.6 s (motion.png 10% and 90%, strip 0.0/3.0/3.5 s): the IMEI digit line, the thing the line says stays the same, runs off the left edge ('67076419502249'); pull the camera back so the full 15 digits stay inside the frame while the SIMs change",
+      "[script] payoff/loop 29.5-39 s: the sourced figures 31,47,254 and 10,25,928 are shown without the 'Data: PIB · Apr 2026' line (tl.sources is never printed in remotion/src/videos/v-20261212-71/); add SourceLine from ../../flat/kit (it prints once via showsSource) to Payoff.tsx",
+      "[minor] payoff 33.5-34 s: the board's count drops back from 31,47,254 to 31,47,25 for a moment before settling; the reveal should only grow",
+      "[minor] swap: the red and green SIMs are small at the slot; imei end and swap look like the same glass-phone picture",
+      "[minor] payoff 29.5-30.5 s opens on a blank board over empty trays; alert's owner phone sits alone on a bare table",
+      "animator scores look fair (hook 5, swap 5); no 7+ beat hides a big problem"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-12T02:21:42.950187+00:00",
+    "finishedAt": "2026-12-12T02:30:43.878623+00:00",
+    "notes": [
+      "fingerprint: 88ed802a17cef95d.689a0653f1772916",
+      "40 s, sky/acoustic (preview only)",
+      "note: four shots in a row open medium (from 'refuse'): vary the shot size",
+      "note: 6 hard changes between beats (at most 4 on a one-set channel): give beats on the same set `transition: \"match\"` and keep the camera flowing",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")",
+      "note: the first figure appears at 29.2 s; one by 9 s",
+      "warning: beat 'payoff' runs 5.0 s with 3.5 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-12T02:41:22.993707+00:00",
+    "finishedAt": "2026-12-12T02:41:22.993707+00:00",
+    "notes": [
+      "Round 2: the 4 big problems are fixed. The thief's whole face shows in the first and last frame, the SIM is pinched (1.47 s) and flies over the drain (1.97 s), the swap's 15-digit IMEI stays in frame, and 'Data: PIB · Apr 2026' sits on the payoff board. layout_problems empty, 40 s, peak -1 dB",
+      "[minor] hook 2.4-3.4 s: the drain close-up is mostly blurred water and kerb; the splash is a pale smear, readable only as motion",
+      "[minor] hook: the thief's hands are still balls (kit Person)",
+      "[minor] payoff 33.5-34 s: the count drops back from 31,47,254 to 31,47,25 for a moment before settling",
+      "[minor] swap: the red and green SIMs are small at the slot, and the end of imei and the swap look like the same glass-phone picture",
+      "[minor] payoff opens on a blank board over empty trays; alert's owner phone sits alone on a bare table; camera-jump flags remain in payoff (1 s, 4.5 s) and loop (3.8 s)",
+      "fingerprint: 88ed802a17cef95d.689a0653f1772916"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-12T02:41:32.438037+00:00",
+    "finishedAt": "2026-12-12T04:09:56.378845+00:00",
+    "notes": [
+      "40 s, sky/acoustic, peak -1.0 dB, mean -16.6 dB",
+      "note: four shots in a row open medium (from 'refuse'): vary the shot size",
+      "note: 6 hard changes between beats (at most 4 on a one-set channel): give beats on the same set `transition: \"match\"` and keep the camera flowing",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")",
+      "note: the first figure appears at 29.2 s; one by 9 s",
+      "warning: beat 'payoff' runs 5.0 s with 3.5 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-12T04:10:29.342738+00:00",
+    "finishedAt": "2026-12-12T04:10:29.342738+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
