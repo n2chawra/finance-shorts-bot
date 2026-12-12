@@ -1,0 +1,811 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 44129,
+ "story": "size_battle",
+ "shape": "the-stack-up",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "ocean",
+  "genre": "monsoon",
+  "key": "B",
+  "bpm": 92,
+  "look": {
+   "stage": "field",
+   "header": "strip",
+   "holder": "sign",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "challenge",
+ "cta": "Keralam ya Goa: Russia par agla kaun bichhayein? Comment",
+ "feed_id": "2026-12-08-keralas-in-russia",
+ "hook_names": "केरलम",
+ "facts": [
+  {
+   "label": "Keralam's area, km2",
+   "value": 38863,
+   "unit": "km2",
+   "as_of": "2011-03-01",
+   "source": "Census of India",
+   "url": "https://en.wikipedia.org/wiki/States_and_union_territories_of_India",
+   "fixed": true
+  },
+  {
+   "label": "Russia's total area, km2",
+   "value": 17098246,
+   "unit": "km2",
+   "as_of": "2026-11-24",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+   "fixed": true
+  },
+  {
+   "label": "India's surface area, km2",
+   "value": 3287263,
+   "unit": "km2",
+   "as_of": "2024-12-31",
+   "source": "World Bank",
+   "url": "https://api.worldbank.org/v2/country/IND/indicator/AG.SRF.TOTL.K2?format=json&date=2024",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "kr",
+   "kind": "rate",
+   "part": 38863,
+   "whole": 17098246,
+   "facts": {
+    "part": 1,
+    "whole": 2
+   }
+  },
+  {
+   "name": "krc",
+   "kind": "compare",
+   "a": "kr.whole",
+   "b": "kr.part"
+  },
+  {
+   "name": "ki",
+   "kind": "rate",
+   "part": 38863,
+   "whole": 3287263,
+   "facts": {
+    "part": 1,
+    "whole": 3
+   }
+  },
+  {
+   "name": "kic",
+   "kind": "compare",
+   "a": "ki.whole",
+   "b": "ki.part"
+  },
+  {
+   "name": "ir",
+   "kind": "rate",
+   "part": 3287263,
+   "whole": 17098246,
+   "facts": {
+    "part": 3,
+    "whole": 2
+   }
+  },
+  {
+   "name": "irc",
+   "kind": "compare",
+   "a": "ir.whole",
+   "b": "ir.part"
+  }
+ ],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "rows",
+  "sec": 2.5,
+  "words": "Russia mein kitne *Keralam*?",
+  "figure": "",
+  "tag": "Keralam",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame of green Keralam outlines laid in rows across a huge Russia seen from above the North Pole"
+ },
+ "narrator": "parler:Rohit",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "केरलम उठाकर रूस पर बिछाइए, गिनती रुकेगी नहीं।",
+   "events": {
+    "keralam": {
+     "word": "केरलम"
+    },
+    "uthakar": {
+     "word": "उठाकर"
+    },
+    "roos": {
+     "word": "रूस"
+    },
+    "bichhate": {
+     "word": "बिछाइए,"
+    },
+    "ginti": {
+     "word": "गिनती"
+    },
+    "rukegi": {
+     "word": "रुकेगी"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "the top of the world seen from above the North Pole: Russia lit across the top with its flag, India's official map at the bottom with Keralam painted green on its south-west coast",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "bichhate",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "keralam",
+      "what": "Keralam traces bright green round its border on India's map"
+     },
+     {
+      "at": "uthakar",
+      "what": "a copy of Keralam lifts off India with its shadow"
+     },
+     {
+      "at": "roos",
+      "what": "Russia's border traces bright and its flag waves inside"
+     },
+     {
+      "at": "bichhate",
+      "what": "the Keralam copy slides north and lands in the middle of Siberia with a bump"
+     },
+     {
+      "at": "ginti",
+      "what": "a tally board drops onto Russia with a question mark"
+     },
+     {
+      "at": "rukegi",
+      "what": "a second Keralam lifts off India and starts north"
+     }
+    ],
+    "things": [
+     "india official map",
+     "keralam",
+     "russia with flag",
+     "tally board"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "bichhate"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "dot",
+   "role": "promise",
+   "transition": "match",
+   "say": "पहला केरलम, पूरे {fact1}, पर साइबेरिया में बस एक हरा धब्बा।",
+   "events": {
+    "pehla": {
+     "word": "पहला"
+    },
+    "keralam": {
+     "word": "केरलम"
+    },
+    "poore": {
+     "word": "पूरे"
+    },
+    "par": {
+     "word": "पर"
+    },
+    "siberia": {
+     "word": "साइबेरिया"
+    },
+    "bas": {
+     "word": "बस"
+    },
+    "dhabba": {
+     "word": "धब्बा।"
+    }
+   },
+   "params": {
+    "component": "Dot",
+    "place": "central Siberia close up: the first Keralam lying alone on Russia's huge flag-coloured land, a magnifying glass over it and an area tag on a stem",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "sec": 2.3,
+      "size": "medium"
+     },
+     {
+      "sec": 3.4,
+      "size": "medium"
+     },
+     {
+      "at": "siberia",
+      "size": "wide"
+     },
+     {
+      "at": "dhabba",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pehla",
+      "what": "the first Keralam settles and its border flashes green"
+     },
+     {
+      "at": "poore",
+      "what": "an area tag pops on a stem beside Keralam"
+     },
+     {
+      "at": "par",
+      "what": "Keralam's border traces bright round its edge"
+     },
+     {
+      "at": "siberia",
+      "what": "the camera pulls back and Siberia stretches empty all round"
+     },
+     {
+      "at": "bas",
+      "what": "the magnifying glass opens over Keralam"
+     },
+     {
+      "at": "dhabba",
+      "what": "Keralam shrinks to a pulsing green dot in the glass's ring"
+     }
+    ],
+    "things": [
+     "keralam tile",
+     "area tag",
+     "magnifying glass",
+     "russia land"
+    ],
+    "fig": {
+     "area": "{fact1}"
+    },
+    "studied": "magnifying-glass-callout"
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "rows",
+   "role": "build",
+   "transition": "match",
+   "say": "कतार पर कतार बिछाइए, फिर भी रूस का ज़्यादातर हिस्सा ख़ाली।",
+   "events": {
+    "katar": {
+     "word": "कतार"
+    },
+    "katar2": {
+     "word": "कतार",
+     "nth": 2
+    },
+    "bichhaiye": {
+     "word": "बिछाइए"
+    },
+    "phir": {
+     "word": "फिर"
+    },
+    "roos": {
+     "word": "रूस"
+    },
+    "khali": {
+     "word": "ख़ाली।"
+    }
+   },
+   "params": {
+    "component": "Rows",
+    "place": "western Siberia: Keralams dropping in a row beside the first, then row after row marching east, the rest of Russia still bare",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "bichhaiye",
+      "size": "medium"
+     },
+     {
+      "at": "roos",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "katar",
+      "what": "a row of Keralams drops in one after another"
+     },
+     {
+      "at": "katar2",
+      "what": "a second row drops in under the first"
+     },
+     {
+      "at": "bichhaiye",
+      "what": "more rows march east across Siberia"
+     },
+     {
+      "at": "phir",
+      "what": "the camera rises over the rows"
+     },
+     {
+      "at": "roos",
+      "what": "the empty rest of Russia flashes its border from the Urals to the Pacific"
+     },
+     {
+      "at": "khali",
+      "what": "the bare land pulses pale beside the rows"
+     }
+    ],
+    "things": [
+     "keralam rows",
+     "russia land",
+     "empty siberia"
+    ],
+    "fig": {}
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "bichhaiye"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "russia",
+   "role": "build",
+   "transition": "match",
+   "say": "रूस दुनिया का सबसे बड़ा देश है। तो कितने केरलम लगेंगे?",
+   "events": {
+    "roos": {
+     "word": "रूस"
+    },
+    "duniya": {
+     "word": "दुनिया"
+    },
+    "bada": {
+     "word": "बड़ा"
+    },
+    "desh": {
+     "word": "देश"
+    },
+    "kitne": {
+     "word": "कितने"
+    },
+    "lagenge": {
+     "word": "लगेंगे?"
+    }
+   },
+   "params": {
+    "component": "Russia",
+    "place": "the whole of Russia from above the pole, its flag filling it from the Baltic to the Bering Strait, the Keralam rows a thin strip in its west, a question badge over Siberia",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "duniya",
+      "size": "wide"
+     },
+     {
+      "at": "kitne",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "roos",
+      "what": "Russia traces bright round its whole border"
+     },
+     {
+      "at": "duniya",
+      "what": "the camera pulls back to the whole top of the world"
+     },
+     {
+      "at": "bada",
+      "what": "Russia lifts off the map with its shadow"
+     },
+     {
+      "at": "desh",
+      "what": "Russia's flag brightens across it"
+     },
+     {
+      "at": "kitne",
+      "what": "the camera pushes in on Siberia as a question badge pops there"
+     },
+     {
+      "at": "lagenge",
+      "what": "the Keralam rows flash in the west"
+     }
+    ],
+    "things": [
+     "russia with flag",
+     "keralam rows",
+     "question badge"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "india",
+   "role": "build",
+   "transition": "cut",
+   "say": "पहले अपना भारत भरिए: भारत केरलम से {kic_ratio} बड़ा है।",
+   "events": {
+    "pehle": {
+     "word": "पहले"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "bhariye": {
+     "word": "भरिए"
+    },
+    "bharat2": {
+     "word": "भारत",
+     "nth": 2
+    },
+    "keralam": {
+     "word": "केरलम"
+    },
+    "bada": {
+     "word": "बड़ा"
+    }
+   },
+   "params": {
+    "component": "India",
+    "place": "India's official map close up from Kashmir to Kanyakumari, Keralams dropping in to fill it state by state, a ratio sign over the north",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bhariye",
+      "size": "wide"
+     },
+     {
+      "at": "keralam",
+      "size": "close"
+     },
+     {
+      "sec": 3.6,
+      "size": "close"
+     },
+     {
+      "sec": 4.6,
+      "size": "close"
+     },
+     {
+      "at": "bada",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pehle",
+      "what": "the camera drops south to India"
+     },
+     {
+      "at": "bharat",
+      "what": "India's official outline traces bright"
+     },
+     {
+      "at": "bhariye",
+      "what": "Keralams pour into India from the south, filling it"
+     },
+     {
+      "at": "bharat2",
+      "what": "the last Keralams fill the north to Ladakh"
+     },
+     {
+      "at": "keralam",
+      "what": "the camera pushes in on the real Keralam on the coast as it flashes green"
+     },
+     {
+      "at": "bada",
+      "what": "the ratio sign slams down over the north and its figure counts up"
+     }
+    ],
+    "things": [
+     "india official map",
+     "keralam tiles",
+     "ratio sign"
+    ],
+    "fig": {
+     "ratio": "{kic_ratio}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "bada"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "turn",
+   "role": "turn",
+   "transition": "cut",
+   "say": "और रूस? वो पूरे भारत से भी {irc_ratio} बड़ा है।",
+   "events": {
+    "aur": {
+     "word": "और"
+    },
+    "roos": {
+     "word": "रूस?"
+    },
+    "vo": {
+     "word": "वो"
+    },
+    "poore": {
+     "word": "पूरे"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "bhi": {
+     "word": "भी"
+    },
+    "bada": {
+     "word": "बड़ा"
+    }
+   },
+   "params": {
+    "component": "Turn",
+    "place": "Russia from above the pole again: whole Indias, each its official outline, lifting from home and landing across Russia one after another, a ratio sign over the Arctic",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "bharat",
+      "size": "medium"
+     },
+     {
+      "sec": 3.2,
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aur",
+      "what": "India lifts off its place with its shadow"
+     },
+     {
+      "at": "roos",
+      "what": "Russia traces bright round its border"
+     },
+     {
+      "at": "vo",
+      "what": "the first India lands on European Russia"
+     },
+     {
+      "at": "poore",
+      "what": "a second and third India land across Siberia"
+     },
+     {
+      "at": "bharat",
+      "what": "a fourth and fifth India land in the east"
+     },
+     {
+      "at": "bhi",
+      "what": "the five Indias flash gold one after another, west to east"
+     },
+     {
+      "at": "bada",
+      "what": "the ratio sign slams onto the Arctic and its figure counts up"
+     }
+    ],
+    "things": [
+     "india outlines",
+     "russia with flag",
+     "ratio sign"
+    ],
+    "fig": {
+     "ratio": "{irc_ratio}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "vo"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "transition": "match",
+   "say": "यानी रूस, केरलम से पूरे {krc_ratio} बड़ा!",
+   "events": {
+    "yani": {
+     "word": "यानी"
+    },
+    "roos": {
+     "word": "रूस,"
+    },
+    "keralam": {
+     "word": "केरलम"
+    },
+    "poore": {
+     "word": "पूरे"
+    },
+    "bada": {
+     "word": "बड़ा!"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": "all of Russia tiled edge to edge with green Keralams, the Indias breaking up into them, a giant count sign over the pole",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "poore",
+      "size": "wide"
+     },
+     {
+      "at": "bada",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "yani",
+      "what": "the Indias break up into green Keralams"
+     },
+     {
+      "at": "roos",
+      "what": "Keralams sweep east tile by tile across Russia"
+     },
+     {
+      "at": "keralam",
+      "what": "the last Keralams fill the far east to the Bering Strait"
+     },
+     {
+      "at": "poore",
+      "what": "the count sign slams over the pole and counts up"
+     },
+     {
+      "at": "bada",
+      "what": "every Keralam flashes green at once"
+     }
+    ],
+    "things": [
+     "keralam tiles",
+     "russia",
+     "count sign"
+    ],
+    "fig": {
+     "ratio": "{krc_ratio}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "poore"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "cut",
+   "say": "अब आप बताइए, रूस पर अगला कौन, गोवा या फिर से केरलम?",
+   "events": {
+    "ab": {
+     "word": "अब"
+    },
+    "bataiye": {
+     "word": "बताइए,"
+    },
+    "agla": {
+     "word": "अगला"
+    },
+    "goa": {
+     "word": "गोवा"
+    },
+    "ya": {
+     "word": "या"
+    },
+    "keralam": {
+     "word": "केरलम?"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "back to India's official map under a tiled Russia: Goa and Keralam each lit on the west coast with a name tag, a choice between them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "goa",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ab",
+      "what": "the camera swings back down to India"
+     },
+     {
+      "at": "bataiye",
+      "what": "the Keralam tiles on Russia fade to a pale wash"
+     },
+     {
+      "at": "agla",
+      "what": "an arrow points from India up to Russia"
+     },
+     {
+      "at": "goa",
+      "what": "Goa paints in orange and lifts with its name tag"
+     },
+     {
+      "at": "ya",
+      "what": "a 'या' badge pops between Goa and Keralam"
+     },
+     {
+      "at": "keralam",
+      "what": "Keralam paints green and lifts, ready to fly north again"
+     }
+    ],
+    "things": [
+     "india official map",
+     "goa",
+     "keralam",
+     "arrow",
+     "choice badge"
+    ],
+    "fig": {}
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ]
+}

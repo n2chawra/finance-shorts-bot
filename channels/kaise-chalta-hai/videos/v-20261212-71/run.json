@@ -270,5 +270,92 @@
     "notes": [
       "Reworked hook, imei, tower, refuse, payoff, loop over 2 rounds; imei 7, others 5-6; SIM/drain splash small, camera-jump flags remain on list/alert/payoff/hook; kit gaps: Person ball hands/no face motion, dark drain water."
     ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-12T02:08:55.855768+00:00",
+    "finishedAt": "2026-12-12T02:18:31.034769+00:00",
+    "notes": [
+      "fingerprint: 88ed802a17cef95d.7fed6d636c8d7c8e",
+      "40 s, sky/acoustic (preview only)",
+      "note: four shots in a row open medium (from 'refuse'): vary the shot size",
+      "note: 6 hard changes between beats (at most 4 on a one-set channel): give beats on the same set `transition: \"match\"` and keep the camera flowing",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")",
+      "note: the first figure appears at 29.2 s; one by 9 s",
+      "warning: beat 'payoff' runs 5.0 s with 3.5 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-12T02:19:49.353613+00:00",
+    "finishedAt": "2026-12-12T02:19:49.353613+00:00",
+    "notes": [
+      "[script] hook 0.0-4.4 s (and the loop's last frame 39.6 s): the line's event, the SIM thrown into the drain, is not drawn: the thief stands still holding the phone, at 1.97 s the camera cuts to his legs and the SIM is a white speck on the cobbles, no drain, no splash; the first frame should show the SIM leaving his hand and landing in the open drain, big enough to read (animator also flagged it)",
+      "[scene] hook 0.0-1.5 s and 39.6 s (first and last frame): the thief's coat/body blob covers his face from the nose down, so the head reads as eyes over a dark slab with no mouth, and his hands are balls (rule 14, first 20 s); bring the head forward of the coat or frame him so the whole face shows (Person in the three kit)",
+      "[script] swap 8.1-11.6 s (motion.png 10% and 90%, strip 0.0/3.0/3.5 s): the IMEI digit line, the thing the line says stays the same, runs off the left edge ('67076419502249'); pull the camera back so the full 15 digits stay inside the frame while the SIMs change",
+      "[script] payoff/loop 29.5-39 s: the sourced figures 31,47,254 and 10,25,928 are shown without the 'Data: PIB · Apr 2026' line (tl.sources is never printed in remotion/src/videos/v-20261212-71/); add SourceLine from ../../flat/kit (it prints once via showsSource) to Payoff.tsx",
+      "[minor] payoff 33.5-34 s: the board's count drops back from 31,47,254 to 31,47,25 for a moment before settling; the reveal should only grow",
+      "[minor] swap: the red and green SIMs are small at the slot; imei end and swap look like the same glass-phone picture",
+      "[minor] payoff 29.5-30.5 s opens on a blank board over empty trays; alert's owner phone sits alone on a bare table",
+      "animator scores look fair (hook 5, swap 5); no 7+ beat hides a big problem"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-12T02:21:42.950187+00:00",
+    "finishedAt": "2026-12-12T02:30:43.878623+00:00",
+    "notes": [
+      "fingerprint: 88ed802a17cef95d.689a0653f1772916",
+      "40 s, sky/acoustic (preview only)",
+      "note: four shots in a row open medium (from 'refuse'): vary the shot size",
+      "note: 6 hard changes between beats (at most 4 on a one-set channel): give beats on the same set `transition: \"match\"` and keep the camera flowing",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")",
+      "note: the first figure appears at 29.2 s; one by 9 s",
+      "warning: beat 'payoff' runs 5.0 s with 3.5 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-12T02:41:22.993707+00:00",
+    "finishedAt": "2026-12-12T02:41:22.993707+00:00",
+    "notes": [
+      "Round 2: the 4 big problems are fixed. The thief's whole face shows in the first and last frame, the SIM is pinched (1.47 s) and flies over the drain (1.97 s), the swap's 15-digit IMEI stays in frame, and 'Data: PIB · Apr 2026' sits on the payoff board. layout_problems empty, 40 s, peak -1 dB",
+      "[minor] hook 2.4-3.4 s: the drain close-up is mostly blurred water and kerb; the splash is a pale smear, readable only as motion",
+      "[minor] hook: the thief's hands are still balls (kit Person)",
+      "[minor] payoff 33.5-34 s: the count drops back from 31,47,254 to 31,47,25 for a moment before settling",
+      "[minor] swap: the red and green SIMs are small at the slot, and the end of imei and the swap look like the same glass-phone picture",
+      "[minor] payoff opens on a blank board over empty trays; alert's owner phone sits alone on a bare table; camera-jump flags remain in payoff (1 s, 4.5 s) and loop (3.8 s)",
+      "fingerprint: 88ed802a17cef95d.689a0653f1772916"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-12T02:41:32.438037+00:00",
+    "finishedAt": "2026-12-12T04:09:56.378845+00:00",
+    "notes": [
+      "40 s, sky/acoustic, peak -1.0 dB, mean -16.6 dB",
+      "note: four shots in a row open medium (from 'refuse'): vary the shot size",
+      "note: 6 hard changes between beats (at most 4 on a one-set channel): give beats on the same set `transition: \"match\"` and keep the camera flowing",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")",
+      "note: the first figure appears at 29.2 s; one by 9 s",
+      "warning: beat 'payoff' runs 5.0 s with 3.5 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-12T04:10:29.342738+00:00",
+    "finishedAt": "2026-12-12T04:10:29.342738+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
   }
 ]

@@ -144,7 +144,7 @@ export const NightLane: React.FC<{ t?: number; ripple?: number; at?: V3 }> = ({ 
       {/* the drain: stone kerbs and dark water */}
       {[-1, 1].map((sd) => <mesh key={sd} position={[0, -0.02, LANE.drainZ + sd * (LANE.drainW / 2 + 0.04)]} castShadow receiveShadow material={mat("kerb", "#5d6166", 0.7)}><BevelGeometry args={[16, 0.1, 0.08]} /></mesh>)}
       <mesh position={[0, -0.2, LANE.drainZ]} material={mat("drainwall", "#2d3135", 0.9)}><boxGeometry args={[16, 0.3, LANE.drainW + 0.02]} /></mesh>
-      <mesh rotation-x={-Math.PI / 2} position={[0, -0.09 + w, LANE.drainZ]} material={mat("water", "#1d2c35", 0.05, 0.6)}><planeGeometry args={[16, LANE.drainW]} /></mesh>
+      <mesh rotation-x={-Math.PI / 2} position={[0, -0.09 + w, LANE.drainZ]} material={mat("water", "#3d5d70", 0.05, 0.4)}><planeGeometry args={[16, LANE.drainW]} /></mesh>
       {rings.map((r, i) => (
         <mesh key={i} rotation-x={-Math.PI / 2} position={[at[0], at[1] + 0.005, at[2]]} material={basic("#cfe6ff", 0.6 * (1 - r / 50), true)}>
           <ringGeometry args={[0.01 + r * 0.004, 0.016 + r * 0.004, 40]} />

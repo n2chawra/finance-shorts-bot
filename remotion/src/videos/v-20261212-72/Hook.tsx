@@ -1,13 +1,15 @@
 // Hook: "बिजली के तार हमेशा ढीले क्यों लटकते हैं?"
 // A winter morning street: "बिजली": sparrows hop along the curved wires; "तार": the wires sway and the birds bob;
-// "ढीले": the camera follows the curve down to its lowest point; "लटकते": a dotted straight line draws from insulator to
-// insulator above the wire, which never reaches it.
+// "तार": the camera glides round to a three-quarter view along the span (one move, eased, landing on "ढीले");
+// "ढीले": the wires bounce; "लटकते": a dashed straight line draws from insulator to insulator and a yellow arrow
+// measures down from it to the lowest point of the curve.
 import React from "react";
 import type { SceneProps } from "../../scenes/kit";
 import { motion } from "../../flat/kit";
 import { Punch } from "../../three/daylight/howrah";
-import { GhostWire, insulator, Span, Sparrow, wirePoint } from "../../three/daylight/powerline";
-import { camAt, FIRST, k01, MID, Street } from "./props";
+import { insulator, SagGauge, Span, Sparrow, wirePoint } from "../../three/daylight/powerline";
+import { camFlow, FIRST, k01, Street } from "./props";
+import type { CamKey } from "./props";
 
 export const SAG = 0.9;
 
@@ -22,25 +24,26 @@ export const Birds: React.FC<{ f: number; hop: number; sway: number; fly?: numbe
   </group>
 );
 
+/** where the hook lands (the next beat opens on it, a match): three-quarter view along the span, the near pole big on
+ * the right, the whole curve to the far pole in frame */
+export const HOOK_END: CamKey = { at: 0, pos: [6.4, 4.7, 4.2], look: [-0.4, 6.1, -1.2], fov: 50 };
+
 const Hook: React.FC<SceneProps> = (p) => {
   const m = motion(p);
   const f = m.t;
   const power = m.at("बिजली", 2);
   const wire = m.at("तार", 12);
   const loose = m.at("ढीले", 28);
-  const tight = m.at("लटकते", 60);
-  const sway = Math.sin(f * 0.09) * 0.05 * (f > wire ? 1 : 0.3);
-  const low = wirePoint(insulator(0, 2), insulator(1, 2), 0.5, SAG);
-  const pose = camAt(f, [
-    FIRST,
-    { at: loose, pos: [1.6, 5.2, 6.5], look: [low[0], low[1] + 0.2, low[2]], fov: 44 },
-    { at: tight, pos: [0.4, 6.6, 4.2], look: [MID[0], MID[1] + 0.5, MID[2]], fov: 46 },
-  ], 16);
+  const hang = m.at("लटकते", 60);
+  // the wires breathe in the morning breeze: a slow swing, a little more once the line names them
+  const sway = Math.sin(f * 0.11) * 0.04 + Math.sin(f * 0.043 + 1) * 0.03 * k01(f, wire, 20);
+  const a = insulator(0, 2), b = insulator(1, 2);
+  const pose = camFlow(f, [FIRST, { ...HOOK_END, at: wire }], Math.max(30, loose + 14 - wire));
   return (
-    <Street f={f} pose={pose} weather="winter" focus={f > loose ? low : null}>
-      <Punch f={f} hit={wire} at={low} amt={0.04}><Span sag={SAG + sway} /></Punch>
+    <Street f={f} pose={pose} weather="winter">
+      <Punch f={f} hit={loose} at={wirePoint(a, b, 0.5, SAG)} amt={0.05}><Span sag={SAG + sway} /></Punch>
       <Birds f={f} hop={power} sway={sway} />
-      <GhostWire a={insulator(0, 2)} b={insulator(1, 2)} sag={0.001} color="#ffffff" dashed k={k01(f, tight, 14)} r={0.03} />
+      <SagGauge a={a} b={b} sag={SAG + sway} line={k01(f, hang, 14)} drop={k01(f, hang + 12, 12)} />
     </Street>
   );
 };

@@ -30,9 +30,9 @@ const Swap: React.FC<SceneProps> = (p) => {
   const s = f < stay ? s1 : (f < stay + 9 ? { tray: k01(f, stay, 8), sim: GREEN } : { tray: 1 - k01(f, stay + 10, 9), sim: RED });
   const dp = Math.max(0, 1 - Math.abs(f - num - 6) / 8);
   const pose = camAt(f, [
-    { at: 0, pos: [0.05, 1.27, 0.88], look: [BIG_AT[0] + 0.03, BIG_AT[1] + 0.07, BIG_AT[2]], fov: 34 },
+    { at: 0, pos: [0.08, 1.3, 1.2], look: [BIG_AT[0] + 0.03, BIG_AT[1] + 0.06, BIG_AT[2]], fov: 36 },
     { at: change, pos: [0.25, 1.22, 1.15], look: [BIG_AT[0] + 0.05, BIG_AT[1] + 0.06, BIG_AT[2]], fov: 33 },
-    { at: stay, pos: [0.12, 1.3, 0.85], look: [BIG_AT[0] + 0.02, BIG_AT[1] + 0.09, BIG_AT[2]], fov: 34 },
+    { at: stay, pos: [0.12, 1.32, 1.15], look: [BIG_AT[0] + 0.02, BIG_AT[1] + 0.08, BIG_AT[2]], fov: 36 },
   ], 14);
   return (
     <Lane f={f} pose={pose} focus={BIG_AT}>

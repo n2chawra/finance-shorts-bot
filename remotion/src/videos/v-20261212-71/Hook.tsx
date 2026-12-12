@@ -37,21 +37,21 @@ const Hook: React.FC<SceneProps> = (p) => {
   const pose = camAt(f, [
     FIRST,
     { at: sim, pos: [1.05, 1.32, 1.05], look: [0.12, 1.22, 0.25], fov: 38 },
-    { at: thrown + 2, pos: [1.3, 0.95, 1.75], look: [0.3, 0.42, 0.65], fov: 52 },
+    { at: thrown + 2, pos: [0.75, 0.62, 1.45], look: [SPLASH[0], SPLASH[1] + 0.1, SPLASH[2]], fov: 40 },
     { at: how, pos: [0.6, 1.22, 0.8], look: [0.08, 1.14, 0.25], fov: 36 },
   ], 18);
   return (
     <Lane f={f} pose={pose} ripple={f >= landed ? f - landed : -1} focus={f > how ? PHONE_AT : null}>
       <Thief hold={PHONE_AT} right={right} />
       <Punch f={f} hit={how} at={PHONE_AT} amt={0.08}><Phone at={PHONE_AT} s={1.4} rot={[0, -0.15, 0]} tray={f < thrown + 30 ? tray : Math.max(0, 1 - k01(f, thrown + 30, 10))} sim={f < sim ? "#e8e4dc" : null} screen={flicker} /></Punch>
-      {f >= sim && fly < 1 && <SimCard at={simAt} rot={[fly * 9, fly * 6 + 0.6, 0.3]} s={3.6} />}
-      {fly >= 1 && <SimCard at={[SPLASH[0], SPLASH[1] + 0.006, SPLASH[2]]} rot={[-Math.PI / 2, 0, 0.6]} s={3.6} />}
+      {f >= sim && fly < 1 && <SimCard at={simAt} rot={[fly * 9, fly * 6 + 0.6, 0.3]} s={5} />}
+      {fly >= 1 && <SimCard at={[SPLASH[0], SPLASH[1] + 0.006, SPLASH[2]]} rot={[-Math.PI / 2, 0, 0.6]} s={5} />}
       {/* the splash: a few drops thrown up on arcs */}
       {f >= landed && f < landed + 14 && [0, 1, 2, 3, 4].map((i) => {
         const a = (i / 5) * Math.PI * 2 + 0.4;
         const k = (f - landed) / 14;
         const to: V3 = [SPLASH[0] + Math.cos(a) * 0.09, SPLASH[1], SPLASH[2] + Math.sin(a) * 0.06];
-        return <Bead key={i} at={arc(SPLASH, to, k, 0.07 + 0.02 * (i % 2))} r={0.018} color="#d8ecff" k={1 - k} />;
+        return <Bead key={i} at={arc(SPLASH, to, k, 0.07 + 0.02 * (i % 2))} r={0.03} color="#d8ecff" k={1 - k} />;
       })}
     </Lane>
   );

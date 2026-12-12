@@ -1,0 +1,774 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 52713,
+  "story": "india_through_time",
+  "shape": "the-old-edge",
+  "currency": "INR",
+  "language": "hi",
+  "style": {
+    "palette": "paper",
+    "genre": "tanpura",
+    "key": "D",
+    "bpm": 100,
+    "look": {
+      "stage": "desert",
+      "header": "ribbon",
+      "holder": "blackboard",
+      "entrance": "draw"
+    }
+  },
+  "arms": {
+    "length": "25-50",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "27"
+  },
+  "hook_style": "myth",
+  "cta": "Chola ya Maratha: agla kaunsa samrajya? Comment",
+  "feed_id": "2026-12-08-maurya-vs-india-today",
+  "hook_names": "मौर्य",
+  "facts": [
+    {
+      "label": "Maurya empire peak area, high estimate, km2 (about 250 BCE)",
+      "value": 5000000,
+      "unit": "km2",
+      "as_of": "2006-01-01",
+      "source": "Turchin",
+      "url": "https://jwsr.pitt.edu/ojs/jwsr/article/download/369/381",
+      "fixed": true
+    },
+    {
+      "label": "Maurya empire area, Taagepera 1978 estimate, km2 (about 250 BCE)",
+      "value": 3500000,
+      "unit": "km2",
+      "as_of": "1978-06-01",
+      "source": "Taagepera",
+      "url": "https://escholarship.org/uc/item/8vx325vq",
+      "fixed": true
+    },
+    {
+      "label": "India's surface area, km2",
+      "value": 3287263,
+      "unit": "km2",
+      "as_of": "2024-12-31",
+      "source": "World Bank",
+      "url": "https://api.worldbank.org/v2/country/IND/indicator/AG.SRF.TOTL.K2?format=json&date=2024",
+      "fixed": true
+    }
+  ],
+  "maths": [
+    {
+      "name": "lo",
+      "kind": "rate",
+      "part": 3287263,
+      "whole": 3500000,
+      "facts": {
+        "part": 3,
+        "whole": 2
+      }
+    },
+    {
+      "name": "loc",
+      "kind": "compare",
+      "a": "lo.whole",
+      "b": "lo.part"
+    },
+    {
+      "name": "hi",
+      "kind": "rate",
+      "part": 3287263,
+      "whole": 5000000,
+      "facts": {
+        "part": 3,
+        "whole": 1
+      }
+    },
+    {
+      "name": "hic",
+      "kind": "compare",
+      "a": "hi.whole",
+      "b": "hi.part"
+    }
+  ],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "west",
+    "sec": 2.5,
+    "words": "Maurya *kahan tak*?",
+    "figure": "",
+    "tag": "Maurya",
+    "angle": "question",
+    "who": "narrator",
+    "unique": "our own frame of an ochre ancient-empire edge spreading over today's official India map past its western border to Kandahar"
+  },
+  "narrator": "parler:Rohit",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "transition": "cut",
+      "say": "मौर्य साम्राज्य की सरहद आज के भारत के बाहर तक जाती थी।",
+      "events": {
+        "maurya": {
+          "word": "मौर्य"
+        },
+        "sarhad": {
+          "word": "सरहद"
+        },
+        "aaj": {
+          "word": "आज"
+        },
+        "bharat": {
+          "word": "भारत"
+        },
+        "bahar": {
+          "word": "बाहर"
+        },
+        "jaati": {
+          "word": "जाती"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": "today's official India map from above, Bihar lit gold with a glowing pin on Patna, an ochre empire edge already spreading from it and running past India's western border into today's Pakistan and Afghanistan",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "aaj",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "maurya",
+            "what": "Bihar flashes gold and the Patna pin ripples"
+          },
+          {
+            "at": "sarhad",
+            "what": "the ochre empire edge draws on round the empire, dashed"
+          },
+          {
+            "at": "aaj",
+            "what": "the camera pulls back to all of today's India"
+          },
+          {
+            "at": "bharat",
+            "what": "today's India's outline traces bright"
+          },
+          {
+            "at": "bahar",
+            "what": "the ochre edge pushes past India's western border"
+          },
+          {
+            "at": "jaati",
+            "what": "the edge runs on west into Afghanistan and a question badge pops there"
+          }
+        ],
+        "things": [
+          "india official map",
+          "bihar",
+          "patna pin",
+          "empire edge",
+          "question badge"
+        ],
+        "fig": {}
+      },
+      "sfx": [
+        {
+          "kind": "pin",
+          "at": "maurya"
+        }
+      ],
+      "scene": "directed",
+      "speaker": "narrator"
+    },
+    {
+      "id": "capital",
+      "role": "promise",
+      "transition": "match",
+      "say": "राजधानी पाटलिपुत्र, यानी आज का पटना, बिहार में।",
+      "events": {
+        "rajdhani": {
+          "word": "राजधानी"
+        },
+        "pataliputra": {
+          "word": "पाटलिपुत्र,"
+        },
+        "yani": {
+          "word": "यानी"
+        },
+        "patna": {
+          "word": "पटना,"
+        },
+        "bihar": {
+          "word": "बिहार"
+        }
+      },
+      "params": {
+        "component": "Capital",
+        "place": "the Ganga plain close up at Patna: the river winding past, a palisaded city of Pataliputra rising on its bank with a 'मौर्य साम्राज्य' banner, a name board",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "yani",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "rajdhani",
+            "what": "a walled city of wooden palisades rises on the Ganga's bank under a 'मौर्य साम्राज्य' banner"
+          },
+          {
+            "at": "pataliputra",
+            "what": "a 'पाटलिपुत्र' board drops on the city"
+          },
+          {
+            "at": "yani",
+            "what": "the board flips over to 'पटना' as the camera eases back"
+          },
+          {
+            "at": "patna",
+            "what": "the Patna pin ripples on the city"
+          },
+          {
+            "at": "bihar",
+            "what": "Bihar's gold border traces bright round it"
+          }
+        ],
+        "things": [
+          "pataliputra city",
+          "ganga river",
+          "banner",
+          "name board"
+        ],
+        "fig": {}
+      },
+      "sfx": [],
+      "scene": "directed",
+      "speaker": "narrator"
+    },
+    {
+      "id": "grow",
+      "role": "build",
+      "transition": "match",
+      "say": "पूरब में बंगाल तक, दक्षिण में कर्नाटक तक, और पश्चिम में?",
+      "events": {
+        "purab": {
+          "word": "पूरब"
+        },
+        "bangal": {
+          "word": "बंगाल"
+        },
+        "dakshin": {
+          "word": "दक्षिण"
+        },
+        "karnataka": {
+          "word": "कर्नाटक"
+        },
+        "pashchim": {
+          "word": "पश्चिम"
+        },
+        "aur": {
+          "word": "और"
+        }
+      },
+      "params": {
+        "component": "Grow",
+        "place": "today's official India map at the scale of the subcontinent, the ochre empire edge spreading out from Patna direction by direction, a compass rose in the Bay of Bengal",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "pashchim",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "purab",
+            "what": "the ochre edge spreads east from Patna"
+          },
+          {
+            "at": "bangal",
+            "what": "it reaches Bengal and West Bengal traces bright"
+          },
+          {
+            "at": "dakshin",
+            "what": "the edge pours south across the Deccan"
+          },
+          {
+            "at": "karnataka",
+            "what": "it reaches Karnataka and Karnataka traces bright"
+          },
+          {
+            "at": "aur",
+            "what": "the compass needle swings west"
+          },
+          {
+            "at": "pashchim",
+            "what": "the camera swings west to India's western border, a question badge popping there"
+          }
+        ],
+        "things": [
+          "india official map",
+          "empire edge",
+          "compass",
+          "west bengal",
+          "karnataka",
+          "question badge"
+        ],
+        "fig": {},
+        "studied": "territory-fill-anim"
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at": "dakshin"
+        }
+      ],
+      "scene": "directed",
+      "speaker": "narrator"
+    },
+    {
+      "id": "west",
+      "role": "turn",
+      "transition": "cut",
+      "say": "आज के पाकिस्तान के भी पार, पहाड़ों से होकर कंधार तक।",
+      "events": {
+        "aaj": {
+          "word": "आज"
+        },
+        "pakistan": {
+          "word": "पाकिस्तान"
+        },
+        "paar": {
+          "word": "पार,"
+        },
+        "pahadon": {
+          "word": "पहाड़ों"
+        },
+        "kandhar": {
+          "word": "कंधार"
+        }
+      },
+      "params": {
+        "component": "West",
+        "place": "the land west of India: today's Pakistan with its flag, the ochre empire edge rolling over the Indus and the mountains to a pin on Kandahar",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "kandhar",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "aaj",
+            "what": "the ochre edge reaches today's India's western border"
+          },
+          {
+            "at": "pakistan",
+            "what": "Pakistan shows its flag and the edge rolls over the Indus"
+          },
+          {
+            "at": "paar",
+            "what": "the edge rolls past Pakistan's western edge"
+          },
+          {
+            "at": "pahadon",
+            "what": "ridges of mountains rise along the way as the edge climbs over them"
+          },
+          {
+            "at": "kandhar",
+            "what": "a pin drops on Kandahar and the edge stops there"
+          }
+        ],
+        "things": [
+          "empire edge",
+          "pakistan with flag",
+          "mountain ridges",
+          "kandahar pin"
+        ],
+        "fig": {}
+      },
+      "sfx": [
+        {
+          "kind": "thud",
+          "at": "kandhar"
+        }
+      ],
+      "scene": "directed",
+      "speaker": "narrator"
+    },
+    {
+      "id": "estimate",
+      "role": "build",
+      "transition": "match",
+      "say": "पर नाप कितना? इतिहासकारों के अंदाज़े अलग-अलग हैं।",
+      "events": {
+        "par": {
+          "word": "पर"
+        },
+        "naap": {
+          "word": "नाप"
+        },
+        "kitna": {
+          "word": "कितना?"
+        },
+        "itihaskaron": {
+          "word": "इतिहासकारों"
+        },
+        "andaze": {
+          "word": "अंदाज़े"
+        },
+        "alag": {
+          "word": "अलग-अलग"
+        }
+      },
+      "params": {
+        "component": "Estimate",
+        "place": "the whole ochre empire laid over today's official India, a surveyor's measuring tape running round its edge and two blank estimate boards hanging on poles",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "andaze",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "par",
+            "what": "a measuring tape starts running round the empire's edge"
+          },
+          {
+            "at": "naap",
+            "what": "the tape races along the western edge"
+          },
+          {
+            "at": "kitna",
+            "what": "a question badge pops on the empire"
+          },
+          {
+            "at": "itihaskaron",
+            "what": "two estimate boards drop in on poles, each with the empire's outline drawn on it"
+          },
+          {
+            "at": "andaze",
+            "what": "the two boards swing and the outlines on them pulse, one small and one large"
+          },
+          {
+            "at": "alag",
+            "what": "the outlines settle to two different sizes"
+          }
+        ],
+        "things": [
+          "empire edge",
+          "measuring tape",
+          "estimate boards",
+          "question badge"
+        ],
+        "fig": {}
+      },
+      "sfx": [],
+      "scene": "directed",
+      "speaker": "narrator"
+    },
+    {
+      "id": "low",
+      "role": "build",
+      "transition": "match",
+      "say": "छोटा अंदाज़ा, {fact2}, भी आज के भारत से {loc_pct} बड़ा।",
+      "events": {
+        "chhota": {
+          "word": "छोटा"
+        },
+        "andaza": {
+          "word": "अंदाज़ा,"
+        },
+        "bhi": {
+          "word": "भी"
+        },
+        "aaj": {
+          "word": "आज"
+        },
+        "bharat": {
+          "word": "भारत"
+        },
+        "bada": {
+          "word": "बड़ा।"
+        }
+      },
+      "params": {
+        "component": "Low",
+        "place": "in front of the faded map of the empire, two land blocks as bars: today's India in the official outline beside the lower Maurya estimate as an ochre bar just taller, a percentage tag on top",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "sec": 1.7,
+            "size": "medium"
+          },
+          {
+            "sec": 2.6,
+            "size": "medium"
+          },
+          {
+            "at": "bada",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "chhota",
+            "what": "the lower estimate's ochre bar rises"
+          },
+          {
+            "at": "andaza",
+            "what": "its board lights with the figure"
+          },
+          {
+            "sec": 1.7,
+            "what": "the empire's own outline stamps onto the ochre bar"
+          },
+          {
+            "at": "bhi",
+            "what": "the bar stops just above the line"
+          },
+          {
+            "at": "aaj",
+            "what": "today's India's bar rises beside it"
+          },
+          {
+            "at": "bharat",
+            "what": "India's official outline stamps onto its bar"
+          },
+          {
+            "at": "bada",
+            "what": "a percentage tag slams onto the gap between the bar tops"
+          }
+        ],
+        "things": [
+          "ochre bar",
+          "india bar",
+          "percentage tag",
+          "official outline"
+        ],
+        "fig": {
+          "low": "{fact2}",
+          "pct": "{loc_pct}"
+        },
+        "bars": {
+          "low": "@lo.whole",
+          "india": "@lo.part",
+          "high": "@hi.whole"
+        }
+      },
+      "sfx": [],
+      "scene": "directed",
+      "speaker": "narrator"
+    },
+    {
+      "id": "payoff",
+      "role": "payoff",
+      "transition": "match",
+      "say": "और बड़ा अंदाज़ा, {fact1}, यानी आज के भारत का पूरा {hic_ratio}!",
+      "events": {
+        "aur": {
+          "word": "और"
+        },
+        "bada": {
+          "word": "बड़ा"
+        },
+        "andaza": {
+          "word": "अंदाज़ा,"
+        },
+        "yani": {
+          "word": "यानी"
+        },
+        "bharat": {
+          "word": "भारत"
+        },
+        "poora": {
+          "word": "पूरा"
+        },
+        "guna": {
+          "word": -1
+        }
+      },
+      "params": {
+        "component": "Payoff",
+        "place": "in front of the faded old map, the higher Maurya estimate's ochre bar shooting up beside today's India, then a second official India outline stacking half onto the first to match it, a big ratio sign",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "yani",
+            "size": "wide"
+          },
+          {
+            "at": "bharat",
+            "size": "medium"
+          },
+          {
+            "at": "poora",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "aur",
+            "what": "the higher estimate's bar shoots up"
+          },
+          {
+            "at": "bada",
+            "what": "its board slams on with the figure"
+          },
+          {
+            "at": "andaza",
+            "what": "the bar overtakes India's by half again"
+          },
+          {
+            "sec": 2.0,
+            "what": "a second India outline slides in from the right and hovers over India's bar, ready to stack"
+          },
+          {
+            "at": "yani",
+            "what": "a second India outline drops half onto the first"
+          },
+          {
+            "at": "bharat",
+            "what": "the two India outlines glow saffron"
+          },
+          {
+            "at": "poora",
+            "what": "the ratio sign slams over the bars and counts up"
+          },
+          {
+            "at": "guna",
+            "what": "the stacked Indias' top clicks onto the empire's dashed line with a ring"
+          }
+        ],
+        "things": [
+          "ochre bar",
+          "india outlines",
+          "ratio sign"
+        ],
+        "fig": {
+          "high": "{fact1}",
+          "ratio": "{hic_ratio}"
+        },
+        "bars": {
+          "low": "@lo.whole",
+          "india": "@lo.part",
+          "high": "@hi.whole"
+        }
+      },
+      "sfx": [
+        {
+          "kind": "boom",
+          "at": "poora"
+        }
+      ],
+      "scene": "directed",
+      "speaker": "narrator"
+    },
+    {
+      "id": "loop",
+      "role": "loop",
+      "transition": "cut",
+      "say": "अगला कौन, चोल या मराठा? या फिर से बिहार का मौर्य?",
+      "events": {
+        "agla": {
+          "word": "अगला"
+        },
+        "chol": {
+          "word": "चोल"
+        },
+        "maratha": {
+          "word": "मराठा?"
+        },
+        "phir": {
+          "word": "फिर"
+        },
+        "bihar": {
+          "word": "बिहार"
+        },
+        "maurya": {
+          "word": "मौर्य?"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": "back on today's official India map: Tamil Nadu and Maharashtra each lit with a name banner as two choices, then Bihar lit again with the Patna pin",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "bihar",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "agla",
+            "what": "the ochre empire wash fades off the map"
+          },
+          {
+            "at": "chol",
+            "what": "Tamil Nadu paints in red with a 'चोल' banner"
+          },
+          {
+            "at": "maratha",
+            "what": "Maharashtra paints in saffron with a 'मराठा' banner"
+          },
+          {
+            "at": "phir",
+            "what": "the two banners shrink back"
+          },
+          {
+            "at": "bihar",
+            "what": "Bihar paints gold and lifts"
+          },
+          {
+            "at": "maurya",
+            "what": "the Patna pin drops again with a ripple"
+          }
+        ],
+        "things": [
+          "india official map",
+          "tamil nadu",
+          "maharashtra",
+          "banners",
+          "bihar",
+          "patna pin"
+        ],
+        "fig": {}
+      },
+      "sfx": [],
+      "scene": "directed",
+      "speaker": "narrator"
+    }
+  ]
+}

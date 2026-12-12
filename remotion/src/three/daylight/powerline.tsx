@@ -478,4 +478,83 @@ export const CrewTruck: React.FC<{ at: V3; frost?: number; turn?: number }> = ({
   );
 };
 
+// ---- added by the animator for v-20261212-72 (additive) -------------------------------------------------------
+
+/** the sun in the sky at `at` (far away, world space): a hot core and a wide glow; `k` 0..1 brings it in (it swells and
+ * brightens from a pale disc), `blaze` 0..1 adds a slow breathing flare (summer noon) */
+export const SunDisc: React.FC<{ at: V3; k: number; blaze?: number; t?: number; size?: number }> = ({ at, k, blaze = 0, t = 0, size = 6 }) => {
+  const glow = glowTexture();
+  if (k <= 0.01) return null;
+  const e = 1 - Math.pow(1 - clamp01(k), 3);
+  const breathe = 1 + blaze * (0.06 * Math.sin(t * 0.21) + 0.04 * Math.sin(t * 0.53));
+  const s = size * (0.6 + 0.4 * e) * breathe;
+  return (
+    <group position={at}>
+      <sprite scale={[s * 3.2, s * 3.2, 1]} renderOrder={-1}><spriteMaterial map={glow} color="#ffd98a" transparent opacity={0.55 * e * (0.7 + 0.3 * blaze)} depthWrite={false} fog={false} blending={THREE.AdditiveBlending} toneMapped={false} /></sprite>
+      <sprite scale={[s, s, 1]} renderOrder={-1}><spriteMaterial map={glow} color="#fff4d6" transparent opacity={0.95 * e} depthWrite={false} fog={false} blending={THREE.AdditiveBlending} toneMapped={false} /></sprite>
+    </group>
+  );
+};
+
+/** a sag gauge: a dashed straight line from insulator to insulator (`line` 0..1 draws it from a to b) and, at
+ * mid-span, a measuring arrow from that line down to the wire's lowest point (`drop` 0..1 grows it down, its heads
+ * land with a small overshoot); `color` the arrow's, the line stays white */
+export const SagGauge: React.FC<{ a: V3; b: V3; sag: number; line: number; drop: number; color?: string; z?: number }> = ({ a, b, sag, line, drop, color = "#ffcf3a", z = 0.35 }) => {
+  const out: React.ReactNode[] = [];
+  const n = 24;
+  const upto = Math.round(n * clamp01(line));
+  for (let i = 0; i < upto; i += 2) {
+    const u0 = i / n, u1 = Math.min(1, (i + 1) / n);
+    const p0 = wirePoint(a, b, u0, 0), p1 = wirePoint(a, b, u1, 0);
+    const len = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+    out.push(<mesh key={`d${i}`} position={[(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, (p0[2] + p1[2]) / 2 + z]} rotation-z={Math.PI / 2} material={basic("#ffffff", 0.95)}><cylinderGeometry args={[0.03, 0.03, len, 6]} /></mesh>);
+  }
+  if (drop > 0.01) {
+    const top = wirePoint(a, b, 0.5, 0), bot = wirePoint(a, b, 0.5, sag);
+    const d = clamp01(drop);
+    const over = d < 1 ? 1 - Math.pow(1 - d, 3) : 1;
+    const h = Math.max(0.02, (top[1] - bot[1]) * over);
+    const zz = top[2] + z;
+    out.push(
+      <group key="arrow" position={[top[0], top[1], zz]}>
+        <mesh position={[0, -h / 2, 0]} material={basic(color)}><cylinderGeometry args={[0.035, 0.035, h, 8]} /></mesh>
+        <mesh position={[0, -0.09, 0]} material={basic(color)}><coneGeometry args={[0.11, 0.2, 12]} /></mesh>
+        <mesh position={[0, -h + 0.09, 0]} rotation-z={Math.PI} material={basic(color)}><coneGeometry args={[0.11, 0.2, 12]} /></mesh>
+        {d > 0.95 && <mesh position={[0, -h, 0]} rotation-z={Math.PI / 2} material={basic(color)}><cylinderGeometry args={[0.025, 0.025, 0.5, 6]} /></mesh>}
+      </group>,
+    );
+  }
+  return <group>{out}</group>;
+};
+
+/** a night sky inside the day dome: a deep-blue gradient sphere (darker overhead, a faint glow on the horizon) with
+ * stars and a moon; `k` 0..1 fades it in over the day sky (dusk falling) */
+export const NightSky: React.FC<{ k: number; moon?: V3 }> = ({ k, moon = [40, 60, -120] }) => {
+  const tex = useMemo(() => canvasTex("pl-nightsky", 64, 512, (g) => {
+    const gr = g.createLinearGradient(0, 0, 0, 512);
+    gr.addColorStop(0, "#04070f"); gr.addColorStop(0.35, "#0b1630"); gr.addColorStop(0.5, "#1d3050"); gr.addColorStop(0.56, "#3a4a66"); gr.addColorStop(1, "#11161f");
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 512);
+  }), []);
+  const stars = useMemo(() => Array.from({ length: 90 }, (_, j) => {
+    const az = random(`ns-a${j}`) * TAU, el = 0.15 + random(`ns-e${j}`) * 1.2;
+    return { p: [Math.cos(az) * Math.cos(el) * 200, Math.sin(el) * 200, Math.sin(az) * Math.cos(el) * 200] as V3, s: 0.5 + random(`ns-s${j}`) * 0.9 };
+  }), []);
+  const glow = glowTexture();
+  if (k <= 0.01) return null;
+  const o = clamp01(k);
+  return (
+    <group>
+      <mesh scale={250} renderOrder={-2}>
+        <sphereGeometry args={[1, 32, 24]} />
+        <meshBasicMaterial map={tex} side={THREE.BackSide} fog={false} toneMapped={false} transparent opacity={o} depthWrite={false} />
+      </mesh>
+      {stars.map((st, j) => <mesh key={j} position={st.p} renderOrder={-1}><sphereGeometry args={[st.s * 0.35, 6, 6]} /><meshBasicMaterial color="#e8f0ff" fog={false} toneMapped={false} transparent opacity={o * 0.9} /></mesh>)}
+      <group position={moon}>
+        <mesh renderOrder={-1}><sphereGeometry args={[5, 24, 18]} /><meshBasicMaterial color="#f2f0e4" fog={false} toneMapped={false} transparent opacity={o} /></mesh>
+        <sprite scale={[34, 34, 1]} renderOrder={-1}><spriteMaterial map={glow} color="#bcd0ff" transparent opacity={0.35 * o} depthWrite={false} fog={false} blending={THREE.AdditiveBlending} toneMapped={false} /></sprite>
+      </group>
+    </group>
+  );
+};
+
 export default {};

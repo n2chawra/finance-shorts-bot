@@ -5,7 +5,8 @@
 import React from "react";
 import { Punch } from "../../three/daylight/howrah";
 import type { SceneProps } from "../../scenes/kit";
-import { motion } from "../../flat/kit";
+import { AbsoluteFill } from "remotion";
+import { motion, SourceLine } from "../../flat/kit";
 import { PROP, RegisterBoard } from "../../three/daylight/imei";
 import { camAt, k01, Property } from "./props";
 
@@ -26,11 +27,14 @@ const Payoff: React.FC<SceneProps> = (p) => {
     { at: found, pos: [0.1, 1.95, 1.9], look: [PROP.board[0], PROP.board[1] - 0.05, PROP.board[2]], fov: 40 },
   ], 22);
   return (
+    <AbsoluteFill>
     <Property f={f} pose={pose} fill={0.15 + 0.85 * k01(f, april, Math.max(20, ph - april + 6))}>
       <Punch f={f} hit={found} at={PROP.board} amt={0.06}>
         <RegisterBoard at={PROP.board} l1="PHONES TRACED" f1={traced} k1={k01(f, april, Math.max(12, ph - april))} />
       </Punch>
     </Property>
+    <SourceLine p={p} />
+    </AbsoluteFill>
   );
 };
 export default Payoff;

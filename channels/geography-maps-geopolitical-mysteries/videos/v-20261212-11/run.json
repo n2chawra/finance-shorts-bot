@@ -1,0 +1,252 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-11T23:20:32.882157+00:00",
+    "finishedAt": "2026-12-11T23:20:32.882157+00:00",
+    "notes": [
+      "style.look.header 'ribbon' was used by the previous video (v-20261211-13)",
+      "the description's first two lines must name the subject 'France' (\"Elon Musk's record pay deal...\"): YouTube reads it to know who the video is about, even when the title keeps the name back",
+      "note: topic fit: anglo=yes keeps fewer viewers on this channel; anchor it to a famous place or a bigger map change if you can"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-11T23:20:37.704069+00:00",
+    "finishedAt": "2026-12-11T23:20:37.704069+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: anglo=yes keeps fewer viewers on this channel; anchor it to a famous place or a bigger map change if you can"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-11T23:22:41.874357+00:00",
+    "finishedAt": "2026-12-11T23:22:41.874357+00:00",
+    "notes": [
+      "the source line 'Data: CIA World Factbook, China: Land boundaries · CIA World Factbook, Russia: Land boundaries · CIA World Factbook, United States: Land boundaries · Jan 2024' is too wide for the frame (3883 of 930 px at 44 px): shorten each facts[].source to the publisher (e.g. 'CIA World Factbook'), one name per publisher",
+      "table 'nb': its url 'https://en.wikipedia.org/wiki/List_of_countries_and_territories_by_land_borders' is not one the feed topic published (facts, sources or tables): research puts a table's source in the topic feed first, like a sourced fact",
+      "note: the payoff 'france' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: beat 'usa' opens like a line in one of the last scripts ('the united states'): new words"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-11T23:22:57.982925+00:00",
+    "finishedAt": "2026-12-11T23:22:57.982925+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "note: the payoff 'france' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-11T23:24:59.046025+00:00",
+    "finishedAt": "2026-12-11T23:24:59.046025+00:00",
+    "notes": [
+      "facts[0..2] (China 14, Russia 14, US 2) cite the live CIA World Factbook pages (cia.gov/the-world-factbook/countries/...), which show only the retirement notice: cite the archived edition (or Britannica / Guinness World Records 'Most land boundaries', which confirm 14 for China and Russia) and drop 'CIA World Factbook' from the description's Sources unless the archived edition is cited. Values themselves are right (Guinness, Wikipedia list, WorldAtlas agree on 14/14; US borders only Canada and Mexico).",
+      "Beat 'band': 'Congo, Tanzania and India sit in that band too' is wrong for the map as built: the table's 'Congo' is the Republic of the Congo with 5 land neighbours (three-to-five band, Wikipedia: Angola, Cameroon, CAR, DR Congo, Gabon); only 'Dem. Rep. Congo' (9) is in the six-to-nine band. Say 'DR Congo' (or 'the Democratic Republic of the Congo') and point the beat at Dem. Rep. Congo."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-11T23:25:51.752522+00:00",
+    "finishedAt": "2026-12-11T23:25:51.752522+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "note: the payoff 'france' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-11T23:28:27.643110+00:00",
+    "finishedAt": "2026-12-11T23:28:27.643110+00:00",
+    "notes": [
+      "Re-review: facts China 14, Russia 14, US 2 now cite the Wikipedia land-borders list (China 14, Canada and Mexico rows list the US; Russia 14 also by Guinness 'Most land boundaries' and WorldAtlas); description Sources now Wikipedia; band beat says DR Congo and Band.tsx targets Dem. Rep. Congo (9, six-to-nine); hook 'One country in Europe touches Brazil' true via French Guiana; code neighbour lists (Brazil 10, Russia 14, China 14, Germany 9, India 6) match the source. Notes: Band.tsx header comment still says 'Congo'; 'The characters are not advisers' in the description is out of place for this channel."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-11T23:28:11.744492+00:00",
+    "finishedAt": "2026-12-11T23:30:45.918316+00:00",
+    "notes": [
+      "fingerprint: 53ca405846413f8b.e582dbbfa5c39ae8",
+      "text 'Land neighbours' at 3.2 s is 21.2 px, below the 44 px minimum",
+      "text 'none' at 3.2 s is 21.2 px, below the 44 px minimum",
+      "text 'one or two' at 3.2 s is 21.2 px, below the 44 px minimum",
+      "text 'three to five' at 3.2 s is 21.2 px, below the 44 px minimum",
+      "text 'six to nine' at 3.2 s is 21.2 px, below the 44 px minimum",
+      "2.0 s with nothing new on screen in beat 'europe' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "the hook runs 4.6 s; keep it to 4 s or less",
+      "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the payoff 'france' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video jSAB71-x2Bc is one: {\"id\": \"jSAB71-x2Bc\", \"views\": 387694, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-11T23:31:00.689868+00:00",
+    "finishedAt": "2026-12-11T23:31:00.689868+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "note: the payoff 'france' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-11T23:32:09.472374+00:00",
+    "finishedAt": "2026-12-11T23:34:10.606233+00:00",
+    "notes": [
+      "fingerprint: 4b47bda5f6f41b53.3323cc12f557793e",
+      "44 s, ember/explorer (preview only)",
+      "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the payoff 'france' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video jSAB71-x2Bc is one: {\"id\": \"jSAB71-x2Bc\", \"views\": 387694, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-11T23:34:21.567209+00:00",
+    "finishedAt": "2026-12-11T23:36:14.219739+00:00",
+    "notes": [
+      "fingerprint: 4b47bda5f6f41b53.02dd882f95e88164",
+      "44 s, ember/explorer (preview only)",
+      "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the payoff 'france' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video jSAB71-x2Bc is one: {\"id\": \"jSAB71-x2Bc\", \"views\": 387694, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-11T23:38:23.963529+00:00",
+    "finishedAt": "2026-12-11T23:38:23.963529+00:00",
+    "notes": [
+      "Re-check of hook 'One European country touches Brazil. Find yours.': true (France, via French Guiana's border with Brazil, Wikipedia land-borders list) and still matches the title and payoff; earlier pass on facts (China 14, Russia 14, US 2), DR Congo band and beat code stands."
+    ]
+  },
+  {
+    "agent": "animator",
+    "status": "ok",
+    "startedAt": "2026-12-11T23:52:49.444885+00:00",
+    "finishedAt": "2026-12-11T23:52:49.444885+00:00",
+    "notes": [
+      "Reworked hook, brazil, islands, france, europe, band, loop: camera jumps eased, neighbours light up as their pins land, a real magnifier, French Guiana in France's flag (new kit region). Weak: pins sit, Japan small, quick Africa-to-India pan."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-11T23:53:03.337293+00:00",
+    "finishedAt": "2026-12-11T23:54:45.105154+00:00",
+    "notes": [
+      "fingerprint: 4b47bda5f6f41b53.b5b3345d99d55d46",
+      "44 s, ember/explorer (preview only)",
+      "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the payoff 'france' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video jSAB71-x2Bc is one: {\"id\": \"jSAB71-x2Bc\", \"views\": 387694, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-11T23:55:58.182965+00:00",
+    "finishedAt": "2026-12-11T23:55:58.182965+00:00",
+    "notes": [
+      "[script] Hard rule broken: no 'Data: Wikipedia · Jan 2025' line in any still or strip frame. tl.sources is set and the usa beat (0:09, says fact3 '2') is the source beat, but no beat code renders <SourceLine p={p} /> (grep finds none in remotion/src/videos/v-20261212-11). The recipe's choropleth device and the your_country format both require the source on screen. Add SourceLine to Usa.tsx (it shows only on the beat showsSource picks) and re-render the stills.",
+      "[minor] 0:22-0:24 europe: a pin and the sign post cover the middle of the GERMANY / six to nine sign ('G MANY', 'six t nine'); still readable. Same for INDIA's sign at the end of band.",
+      "[minor] 0:11-0:13 usa: Canada lights red, the legend's 'ten or more' colour, while the US has 2; a stranger could read Canada as ten or more. Use the neutral highlight, not red.",
+      "[minor] 0:35-0:36 france: on 'It's France' the European France is a tiny flag under the tick on a world-wide shot; nothing names FRANCE in Europe until the French Guiana close-up.",
+      "[minor] 0:30 top: the 14 CHINA sign sits on China's flag. Animator scores (7-8) match the stills; no big problem in a beat it scored high."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-11T23:57:18.979458+00:00",
+    "finishedAt": "2026-12-11T23:59:16.766716+00:00",
+    "notes": [
+      "fingerprint: 4b47bda5f6f41b53.1154ee835307cc17",
+      "44 s, ember/explorer (preview only)",
+      "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the payoff 'france' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video jSAB71-x2Bc is one: {\"id\": \"jSAB71-x2Bc\", \"views\": 387694, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-12T00:00:01.583242+00:00",
+    "finishedAt": "2026-12-12T00:00:01.583242+00:00",
+    "notes": [
+      "[script] Still no 'Data: Wikipedia · Jan 2025' line: the 0:10 still in the new preview.png and a fresh strips/usa.png (re-run just now, 21 frames) show none. Cause: in Usa.tsx <SourceLine p={p} /> sits inside <Stage>, whose children go into an <svg> (flat/kit.tsx Stage, line 118); SourceLine is an HTML div, so the browser drops it. Move it outside Stage as v-20261203-14/Payoff.tsx does: return (<><Stage ...>...</Stage><SourceLine p={p} /></>). The usa beat is the right one (showsSource picks it: first beat saying fact3 '2'); its top area is clear for the default y=190.",
+      "[minor] Unchanged from round 1, not reasons to fail: Germany/India signs partly covered by a pin and post but readable; Canada lit in the legend's 'ten or more' red; France in Europe tiny on 'It's France'; 14 CHINA sign over China's flag."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-12T00:00:28.500019+00:00",
+    "finishedAt": "2026-12-12T00:02:24.850108+00:00",
+    "notes": [
+      "fingerprint: 4b47bda5f6f41b53.c3cb7315335f2989",
+      "44 s, ember/explorer (preview only)",
+      "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the payoff 'france' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video jSAB71-x2Bc is one: {\"id\": \"jSAB71-x2Bc\", \"views\": 387694, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-12T00:02:46.998594+00:00",
+    "finishedAt": "2026-12-12T00:02:46.998594+00:00",
+    "notes": [
+      "Round 3: 'Data: Wikipedia · Jan 2025' now shows on the usa beat only (0:09-0:14, top of frame, clear of signs and captions); 9 directed map places, hook keeps France back, loops to Brazil, 44 s, layout clean, audio -1.0/-18.9 dB.",
+      "[minor] 0:22-0:24 europe: a pin and the sign post cover the middle of the GERMANY / six to nine sign; readable. Same for INDIA's sign at the end of band.",
+      "[minor] 0:11-0:13 usa: Canada lights in the legend's 'ten or more' red while the line says the US has 2; use a neutral highlight.",
+      "[minor] 0:35-0:36 france: on 'It's France' the European France is a tiny flag on a world shot; FRANCE is only named at the French Guiana close-up.",
+      "[minor] 0:30 top: the 14 CHINA sign sits on China's flag.",
+      "fingerprint: 4b47bda5f6f41b53.c3cb7315335f2989"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-12T00:03:14.429117+00:00",
+    "finishedAt": "2026-12-12T00:09:09.419472+00:00",
+    "notes": [
+      "44 s, ember/explorer, peak -1.0 dB, mean -18.9 dB",
+      "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the payoff 'france' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "warning: integrated loudness -17.2 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video jSAB71-x2Bc is one: {\"id\": \"jSAB71-x2Bc\", \"views\": 387694, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-12T00:10:34.189555+00:00",
+    "finishedAt": "2026-12-12T00:10:34.189555+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

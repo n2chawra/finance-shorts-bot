@@ -315,7 +315,7 @@ export const Person: React.FC<{ feet: V3; yaw?: number; hands: [V3, V3]; lean?: 
       {/* the kurta: a long tapered body to below the hips, lean-aligned */}
       <group position={hip.clone().add(up.clone().multiplyScalar(0.16))} rotation-z={-lean}>
         <mesh castShadow receiveShadow material={m.shirt}><cylinderGeometry args={[0.2, 0.25, 0.78, 28]} /></mesh>
-        <mesh position={[0, 0.39, 0]} castShadow material={m.shirt}><sphereGeometry args={[0.2, 24, 12, 0, TAU, 0, Math.PI / 2]} /></mesh>
+        <mesh position={[0, 0.39, 0]} scale={[1, 0.35, 1]} castShadow material={m.shirt}><sphereGeometry args={[0.2, 24, 12, 0, TAU, 0, Math.PI / 2]} /></mesh>
         <mesh position={[0.2, 0.3, 0]} rotation-z={-0.05} material={m.dark}><boxGeometry args={[0.005, 0.18, 0.012]} /></mesh>
       </group>
       {/* arms: sleeve to the elbow, then forearm and hand */}

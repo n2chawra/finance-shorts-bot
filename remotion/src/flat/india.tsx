@@ -23,11 +23,11 @@
  */
 import React, { useEffect, useId, useMemo, useState } from "react";
 import { continueRender, delayRender, staticFile } from "remotion";
-import { geoAzimuthalEqualArea, geoCentroid, geoEquirectangular, geoPath } from "d3-geo";
+import { geoAzimuthalEqualArea, geoCentroid, geoContains, geoEquirectangular, geoPath } from "d3-geo";
 import type { Feature, Geometry } from "geojson";
 
 import { INK, STROKE, shade } from "./kit";
-import { MapCtx } from "./map";
+import { MapCtx, country } from "./map";
 import { FlagArt } from "./flags";
 import data from "./data/india.json";
 
@@ -574,6 +574,88 @@ export const IndiaLift: React.FC<{ to: [number, number]; k?: number; state?: str
       <path d={d} fill={fill} />
       {lines && !state ? DATA.states.map((s) => <path key={s.properties.name} d={path(s) ?? undefined} fill="none" stroke="#ffffff" strokeWidth={1.5} strokeLinejoin="round" opacity={0.7} />) : null}
       <path d={d} fill="none" stroke={INK} strokeWidth={Math.max(2.5, STROKE * 0.6)} strokeLinejoin="round" />
+    </g>
+  );
+};
+
+
+/** The screen angle (degrees) that turns a shape drawn north-up so its north points at the North Pole on the current
+ * map: on a polar or arctic map north is a different direction at every longitude. 0 when the pole is off the map. */
+export function northRot(proj: (p: [number, number]) => [number, number] | null, at: [number, number]): number {
+  const a = proj(at), n = proj([at[0], Math.min(89.9, at[1] + 0.5)]);
+  if (!a || !n) return 0;
+  return (Math.atan2(n[0] - a[0], -(n[1] - a[1])) * 180) / Math.PI;
+}
+
+const tileCache = new Map<string, [number, number][]>();
+/** Points [lon, lat] inside country `name` (Natural Earth 110m) on a grid of equal-area cells `cell` = [east-west km,
+ * north-south km], rows staggered, sorted west to east: where copies of a state go when it is tiled across a country
+ * (`StateTiles`). Cells the size of the state make the number of points picture the ratio (never shown as a figure:
+ * the figure comes from params.fig). `lon`/`lat` bound the search (a country across the date line: [19, 180]).
+ * (v-20261212-61) */
+export function tilesIn(name: string, cell: [number, number], lon: [number, number], lat: [number, number], ends = 0): [number, number][] {
+  const key = `${name}|${cell.join(",")}|${lon.join(",")}|${lat.join(",")}|${ends}`;
+  const hit = tileCache.get(key);
+  if (hit) return hit;
+  // "India" is always India's official outline, never Natural Earth's
+  const c = name.toLowerCase() === "india" ? DATA.outline : country(name, "110m");
+  const out: [number, number][] = [];
+  if (c) {
+    const dLat = cell[1] / 111.2;
+    let row = 0;
+    for (let y = lat[0] + dLat / 2; y < lat[1]; y += dLat, row++) {
+      const dLon = cell[0] / (111.2 * Math.cos((y * Math.PI) / 180));
+      const e = ends / 111.2;
+      for (let x = lon[0] + (row % 2) * dLon * 0.5; x < lon[1]; x += dLon) {
+        if (geoContains(c, [x, y]) && (!e || (geoContains(c, [x, y + e]) && geoContains(c, [x, y - e])))) out.push([x, y]);
+      }
+    }
+  }
+  out.sort((a, b) => a[0] - b[0]);
+  tileCache.set(key, out);
+  return out;
+}
+
+/** One state's official shape (`state`, e.g. "Kerala") laid again and again at true scale (equal-area, like
+ * `IndiaLift`) at the points `at` [lon, lat] on any map with the map context: a size battle's "how many Keralams fit
+ * in Russia". `k(i)` gives each copy 0 -> 1 (it drops in from `drop` px above, growing); `fill`, `o`; `north` turns
+ * every copy so its north points at the pole on a polar/arctic map (`northRot`); `tilt` turns each copy more (degrees,
+ * clockwise: a leaning state stood upright so copies pack in rows, Keralam 26); `clip` (a country name, "India" = the
+ * official outline) trims the copies at its border so none spills into the sea. The shape's path is computed once, so
+ * hundreds of copies stay cheap. (v-20261212-61) */
+export const StateTiles: React.FC<{ state: string; at: [number, number][]; k?: (i: number) => number; fill?: string | ((i: number) => string); o?: number; north?: boolean; tilt?: number; drop?: number; sw?: number; clip?: string }> = ({
+  state, at, k = () => 1, fill = "#3fae6a", o = 1, north = false, tilt = 0, drop = 60, sw = 1.5, clip,
+}) => {
+  const ctx = React.useContext(MapCtx);
+  const shape = byName(state);
+  const sc = ctx?.proj.scale() ?? 1;
+  const d = useMemo(() => {
+    if (!shape) return undefined;
+    const home = geoCentroid(shape);
+    const own = geoAzimuthalEqualArea().rotate([-home[0], -home[1]]).scale(sc).translate([0, 0]);
+    return geoPath(own)(shape) ?? undefined;
+  }, [shape, sc]);
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  if (!ctx || !d || o <= 0) return null;
+  const proj = ctx.proj as unknown as (p: [number, number]) => [number, number] | null;
+  const within = clip ? (clip.toLowerCase() === "india" ? DATA.outline : country(clip, "110m")) : undefined;
+  const cd = within ? ctx.path(within) ?? undefined : undefined;
+  return (
+    <g opacity={clamp(o)} clipPath={cd ? `url(#tc${uid})` : undefined}>
+      {cd ? <defs><clipPath id={`tc${uid}`}><path d={cd} /></clipPath></defs> : null}
+      {at.map((ll, i) => {
+        const q = clamp(k(i));
+        if (q <= 0) return null;
+        const xy = proj(ll);
+        if (!xy || !isFinite(xy[0])) return null;
+        const rot = (north ? northRot(proj, ll) : 0) + tilt;
+        const f = typeof fill === "function" ? fill(i) : fill;
+        return (
+          <g key={i} transform={`translate(${xy[0]},${xy[1] - (1 - q) * drop}) rotate(${rot}) scale(${0.5 + 0.5 * q})`} opacity={Math.min(1, q * 2)}>
+            <path d={d} fill={f} stroke={INK} strokeWidth={sw} strokeLinejoin="round" />
+          </g>
+        );
+      })}
     </g>
   );
 };

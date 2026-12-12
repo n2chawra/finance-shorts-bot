@@ -1,4 +1,4 @@
-// Pull: "रात की ठंड में तार छोटा होकर खंभों को खींचता है।"
+// Pull: "ठंडी रात में तार छोटा होकर खंभों को खींचता है।"
 // The street on a freezing night with the straight wire: "रात": the street light comes on; "छोटा": red strain arrows
 // appear at the wire; "खंभों": they run into the pole tops; "खींचता": both poles lean in, creaking.
 import React from "react";

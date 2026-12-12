@@ -25,8 +25,8 @@ const Loop: React.FC<SceneProps> = (p) => {
   if (f >= shrink) sag = (HI + LO) / 2 + ((LO - HI) / 2) * Math.cos((f - shrink) * 0.18);
   if (f >= room) sag = sag + (SAG - sag) * k01(f, room + 10, 12);
   const pose = camAt(f, [
-    { at: 0, pos: [0.6, 4.4, 10], look: [MID[0], MID[1] - 0.4, MID[2]], fov: 48 },
-    { at: shrink, pos: [0.5, 5.2, 7.5], look: [MID[0], MID[1] - 0.2, MID[2]], fov: 46 },
+    { at: 0, pos: [0.6, 4.4, 10], look: [MID[0], MID[1] - 2.2, MID[2]], fov: 48 },
+    { at: shrink, pos: [0.5, 5.2, 7.5], look: [MID[0], MID[1] - 1.8, MID[2]], fov: 46 },
     { at: room, pos: FIRST.pos, look: FIRST.look, fov: FIRST.fov },
   ], 18);
   return (
