@@ -2,7 +2,7 @@
 
 import { CalendarDays, ChevronLeft, ChevronRight, Eye, Heart, Trophy, Upload, UserPlus } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 
 import { Badge, Button, Card, Empty, ErrorNote, Loading, PageHeader, Stagger, Stat, StatusBadge, Thumb, Tip, VideoLink } from "@/components/ui";
 import { fmtCompact, fmtDateTime, fmtNum, istDay } from "@/lib/format";
@@ -27,6 +27,8 @@ const KIND: Record<Kind, { dot: string; chip: string; label: string }> = {
 const MAX_CHIPS = 4;   // 3 Shorts and a long video fit; more shows "+N more"
 const CHIP_LONG = "w-3 rounded-[2px]";   // a long video's chip mark: the legend's dash, so it reads as long even when "Long" doesn't fit
 // "Long" only where the chip has room for it beside the time; a narrow cell keeps the time whole and the dash
+// a month figure in a half-width card on a phone: a size that holds "1,234,567" without spilling out
+const PhoneFig = ({ children }: { children: ReactNode }) => <span className="max-sm:text-[22px] [overflow-wrap:anywhere]">{children}</span>;
 const LongTag = () => <span className="ml-auto hidden shrink-0 @min-[100px]:inline rounded-[4px] bg-brand-soft px-1 py-px text-[9.5px] font-semibold uppercase tracking-wide text-brand-text">Long</span>;
 
 export default function CalendarPage() {
@@ -117,29 +119,30 @@ export default function CalendarPage() {
   return (
     <Stagger>
       <PageHeader title="Calendar" sub={live ? `${times.length} Short${times.length === 1 ? "" : "s"} a day at ${describeTimes(times)}${longWhen}` : "This channel is in setup: its uploads start at Launch"}>
-        <div className="flex items-center gap-2">
+        {/* phones: the toolbar takes the full row and the month name the space between the arrows */}
+        <div className="flex w-full items-center gap-2 sm:w-auto">
           <Button iconOnly icon={ChevronLeft} title="Previous month" onClick={() => shift(-1)}>Previous month</Button>
-          <span className="w-40 text-center text-[14px] font-semibold">{monthName}</span>
+          <span className="min-w-0 flex-1 truncate text-center text-[14px] font-semibold sm:w-40 sm:flex-none">{monthName}</span>
           <Button iconOnly icon={ChevronRight} title="Next month" onClick={() => shift(1)}>Next month</Button>
           <Button onClick={() => { setYm({ y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) - 1 }); setSelected(today); }}>Today</Button>
         </div>
       </PageHeader>
 
       <div data-testid="month-views" className="mb-5 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
-        <Stat label={`Views · ${monthName}`} icon={Eye} accent="sky" value={fmtNum(monthViews)} sub={`${fmtNum(monthLikes)} likes · lifetime, videos published this month`} />
-        <Stat label={`Subscribers · ${monthName}`} icon={UserPlus} accent="grape" value={plus(monthSubs)} sub="gained from this month's videos (Analytics, 2–3 days behind)" />
-        <Stat label="Videos published" icon={Upload} accent="mint" value={String(monthVideos)} sub={monthVideos ? `${fmtCompact(monthViews / monthVideos)} views each on average` : "none yet this month"} />
-        <Stat label="Best day" icon={Trophy} accent="sun" value={bestDay ? fmtCompact(dayViews(bestDay)) : "—"}
+        <Stat label={`Views · ${monthName}`} icon={Eye} accent="sky" value={<PhoneFig>{fmtNum(monthViews)}</PhoneFig>} sub={`${fmtNum(monthLikes)} likes · lifetime, videos published this month`} />
+        <Stat label={`Subscribers · ${monthName}`} icon={UserPlus} accent="grape" value={<PhoneFig>{plus(monthSubs)}</PhoneFig>} sub="gained from this month's videos (Analytics, 2–3 days behind)" />
+        <Stat label="Videos published" icon={Upload} accent="mint" value={<PhoneFig>{String(monthVideos)}</PhoneFig>} sub={monthVideos ? `${fmtCompact(monthViews / monthVideos)} views each on average` : "none yet this month"} />
+        <Stat label="Best day" icon={Trophy} accent="sun" value={<PhoneFig>{bestDay ? fmtCompact(dayViews(bestDay)) : "—"}</PhoneFig>}
           sub={bestDay ? new Intl.DateTimeFormat("en-IN", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${bestDay}T00:00:00Z`)) : "no views yet"} />
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <Card flush>
-          <div className="grid grid-cols-[repeat(7,minmax(0,1fr))_64px] border-b border-line bg-surface-2 text-center md:grid-cols-[repeat(7,minmax(0,1fr))_92px]">
-            {WEEKDAYS.map((d) => <div key={d} className="py-2.5 text-[12px] font-medium text-muted">{d}</div>)}
+          <div className="grid grid-cols-[repeat(7,minmax(0,1fr))_56px] border-b border-line bg-surface-2 text-center sm:grid-cols-[repeat(7,minmax(0,1fr))_64px] md:grid-cols-[repeat(7,minmax(0,1fr))_92px]">
+            {WEEKDAYS.map((d) => <div key={d} className="py-2.5 text-[12px] font-medium text-muted"><span className="sm:hidden">{d.slice(0, 2)}</span><span className="max-sm:hidden">{d}</span></div>)}
             <div className="border-l border-line py-2.5 text-[12px] font-semibold text-ink2">Week</div>
           </div>
-          <div className="grid grid-cols-[repeat(7,minmax(0,1fr))_64px] md:grid-cols-[repeat(7,minmax(0,1fr))_92px]">
+          <div className="grid grid-cols-[repeat(7,minmax(0,1fr))_56px] sm:grid-cols-[repeat(7,minmax(0,1fr))_64px] md:grid-cols-[repeat(7,minmax(0,1fr))_92px]">
             {weeks.flatMap((row, w) => [...row.map((d, j) => {
               const i = w * 7 + j;
               const edge = `border-r ${i < cells.length - 7 ? "border-b" : ""} border-line`;
@@ -154,7 +157,7 @@ export default function CalendarPage() {
                 <Tip key={k} label={dayTip(k)}>
                 <button type="button" onClick={() => setSelected(k)} aria-pressed={on}
                   aria-label={`${d} ${monthName}${list.length ? `, ${list.map((e) => `${KIND[e.kind].label}${e.video.format === "long" ? " long video" : ""}: ${e.video.title}`).join("; ")}` : gaps.length ? "" : ", no upload"}${gaps.map((g) => `, nothing ready for the ${hhmm(g.at)} ${g.format === "long" ? "long-video" : "Short"} slot`).join("")}`}
-                  className={`@container/day relative flex min-h-16 flex-col gap-1.5 p-1.5 text-left text-xs transition-colors md:min-h-[116px] md:gap-2 md:p-2 ${edge} ${on ? "bg-brand-soft shadow-[inset_0_0_0_1.5px_var(--color-brand)]" : "hover:bg-surface-2"}`}>
+                  className={`@container/day relative flex min-h-16 min-w-0 flex-col gap-1.5 p-1 text-left sm:p-1.5 text-xs transition-colors md:min-h-[116px] md:gap-2 md:p-2 ${edge} ${on ? "bg-brand-soft shadow-[inset_0_0_0_1.5px_var(--color-brand)]" : "hover:bg-surface-2"}`}>
                   <span className="flex items-center justify-between gap-1">
                     <span className={`grid size-6 place-items-center rounded-full text-[12.5px] tabular-nums ${k === today ? "bg-primary font-semibold text-white" : on ? "font-semibold text-ink" : "font-medium text-ink2"}`}>{d}</span>
                     {published(k).length > 1 && <span className="hidden items-center gap-1 text-[11px] font-semibold tabular-nums text-ink2 md:inline-flex" title="views of the day's videos"><Eye aria-hidden className="size-3 text-muted" />{fmtCompact(views)}</span>}
@@ -196,7 +199,7 @@ export default function CalendarPage() {
               const subs = row.reduce<number>((a, d) => a + (d === null ? 0 : daySubs(key(ym.y, ym.m, d))), 0);
               const n = row.reduce<number>((a, d) => a + (d === null ? 0 : published(key(ym.y, ym.m, d)).length), 0);
               return (
-                <div key={`w${w}`} data-testid="week-views" className={`flex flex-col items-center justify-center gap-0.5 bg-surface-2 px-1 text-center ${w < weeks.length - 1 ? "border-b border-line" : ""}`}>
+                <div key={`w${w}`} data-testid="week-views" className={`flex flex-col items-center justify-center gap-0.5 bg-surface-2 px-0.5 text-center sm:px-1 ${w < weeks.length - 1 ? "border-b border-line" : ""}`}>
                   <span className="text-[13px] font-semibold tabular-nums text-ink md:text-[15px]">{total ? fmtCompact(total) : "—"}</span>
                   {n > 0 && <span data-testid="week-likes" className="flex items-center gap-0.5 text-[11px] font-medium tabular-nums text-ink2 md:text-[12px]"><Heart aria-label="likes" className="size-3 text-critical" />{fmtCompact(likes)}</span>}
                   {n > 0 && <span data-testid="week-subs" title="subscribers gained from this week's videos" className="flex items-center gap-0.5 text-[11px] font-medium tabular-nums text-ink2 md:text-[12px]"><UserPlus aria-label="subscribers" className="size-3 text-info-text" />{plus(subs)}</span>}
@@ -216,10 +219,10 @@ export default function CalendarPage() {
             {picked.length ? (
               <ul className="flex flex-col gap-3">
                 {picked.map((e) => (
-                  <li key={e.video.id} className="flex gap-3 rounded-xl border border-ring bg-surface-2 p-3">
+                  <li key={e.video.id} className="flex min-w-0 gap-3 rounded-xl border border-ring bg-surface-2 p-3">
                     <Thumb src={e.video.thumbnailUrl} alt="" className={e.video.format === "long" ? "w-20 self-start aspect-video" : "w-12"} />
-                    <div className="min-w-0 text-[13px]">
-                      <VideoLink id={e.video.id} className="line-clamp-2 font-medium">{e.video.title}</VideoLink>
+                    <div className="min-w-0 flex-1 text-[13px]">
+                      <VideoLink id={e.video.id} className="line-clamp-2 font-medium [overflow-wrap:anywhere]">{e.video.title}</VideoLink>
                       <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-muted">
                         <StatusBadge status={e.video.status} />
                         {e.video.format === "long" && <Badge tone="brand">Long</Badge>}

@@ -324,7 +324,7 @@ Any step can go to `failed` (with reason). `failed` videos are never uploaded.
 6b. **Animator (separate agent, every Short; owner, 2026-12-11)**: `generator/prompts/animator.md`. Watches every
    beat as a dense strip (`python -m generator.run strips <id>`: ~4 fps per beat plus code motion flags for camera
    jumps, zoom count, frozen stretches, crowding and things that pop in and never move), scores each beat 1–10
-   against the owner's animation notes, reworks the weakest (4 a round, 2 rounds; kit pieces too), writes
+   against the owner's animation notes, reworks the weakest (4 a round; kit pieces too) until the mean score is at least 7.5 (at most 6 rounds; owner 2026-12-12), writes
    `animation.json` and records `animator`. QA can't pass a Short without it; the score goes in the manifest and
    on the dashboard. Animation alone never fails a video.
 7. **QA review (separate agent)** on the stills: contact sheet + audio levels + lessons. Rejects overlaps, cut-off or
