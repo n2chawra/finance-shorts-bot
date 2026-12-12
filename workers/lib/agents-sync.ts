@@ -164,6 +164,8 @@ export const DOCS: Record<string, string> = {
   cycleStatus: "improvement/cycle/status.json",
   cycleRecipe: "improvement/cycle/recipe.json",
   pictures: "improvement/analysis/pictures.json",
+  // each Shorts category's verdict, the mix and what's due next (improvement/categories.py): the Categories page
+  categories: "improvement/analysis/categories.json",
 };
 
 export type Lesson = { n: number; title: string; date: string | null; source: string | null; seen: string; fix: string };

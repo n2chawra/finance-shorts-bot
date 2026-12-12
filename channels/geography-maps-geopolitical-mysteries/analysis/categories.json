@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T15:48:16.662291+00:00",
+  "generatedAt": "2026-12-12T07:14:12.200807+00:00",
   "since": "2026-12-09",
   "minAgeDays": 7,
   "minN": 6,
@@ -10,13 +10,13 @@
     "extend": "otherwise: 6 more Shorts"
   },
   "baseline": {
-    "n": 31,
-    "medianViews": 1077.0,
+    "n": 34,
+    "medianViews": 1085.0,
     "medianStayed": 0.583,
     "medianVsSimilar": 0.58,
-    "sharesPer1k": 0.2,
+    "sharesPer1k": 0.18,
     "breakouts": 0,
-    "views": 30627.0
+    "views": 33962.0
   },
   "formats": {
     "map_experiment": {
@@ -244,5 +244,313 @@
       "why": "0 of 6 Shorts at 7+ days"
     }
   },
-  "warAdsCheck": []
+  "warAdsCheck": [],
+  "mixSince": "2026-12-09",
+  "catalog": [
+    {
+      "id": "map_experiment",
+      "name": "Map experiments: can countries ___? (a physical rule applied to every country, simulated in code)",
+      "mix": 1,
+      "group": null,
+      "tier": "core",
+      "retired": false,
+      "retiredWhy": null,
+      "adsLimited": false,
+      "earlyStopOverride": false
+    },
+    {
+      "id": "your_country",
+      "name": "Every country on one map: find yours",
+      "mix": 2,
+      "group": null,
+      "tier": "core",
+      "retired": false,
+      "retiredWhy": null,
+      "adsLimited": false,
+      "earlyStopOverride": false
+    },
+    {
+      "id": "shape_play",
+      "name": "Shape play: what a country's outline looks like or does",
+      "mix": 2,
+      "group": null,
+      "tier": "core",
+      "retired": false,
+      "retiredWhy": null,
+      "adsLimited": false,
+      "earlyStopOverride": false
+    },
+    {
+      "id": "why_shaped",
+      "name": "Why a place is shaped or placed like that (famous, odd places only)",
+      "mix": 2,
+      "group": null,
+      "tier": "core",
+      "retired": false,
+      "retiredWhy": null,
+      "adsLimited": false,
+      "earlyStopOverride": false
+    },
+    {
+      "id": "what_if_world",
+      "name": "What if: a world that changed (one rule changes the whole world)",
+      "mix": 2,
+      "group": null,
+      "tier": "core",
+      "retired": false,
+      "retiredWhy": null,
+      "adsLimited": false,
+      "earlyStopOverride": false
+    },
+    {
+      "id": "every_continent",
+      "name": "The biggest/most ___ of every continent (superlatives on a map)",
+      "mix": 1,
+      "group": null,
+      "tier": "test",
+      "retired": false,
+      "retiredWhy": null,
+      "adsLimited": false,
+      "earlyStopOverride": false
+    },
+    {
+      "id": "maps_through_time",
+      "name": "How a map changed over time (year slider)",
+      "mix": 1,
+      "group": null,
+      "tier": "test",
+      "retired": false,
+      "retiredWhy": null,
+      "adsLimited": false,
+      "earlyStopOverride": false
+    },
+    {
+      "id": "war_alt_history",
+      "name": "Alternate history: if a war or empire had gone the other way (thought experiment)",
+      "mix": 1,
+      "group": "war",
+      "tier": "test",
+      "retired": false,
+      "retiredWhy": null,
+      "adsLimited": false,
+      "earlyStopOverride": false
+    },
+    {
+      "id": "war_contested",
+      "name": "Why this place is fought over (each side's claim drawn and labelled as a claim)",
+      "mix": 1,
+      "group": "war",
+      "tier": "test",
+      "retired": false,
+      "retiredWhy": null,
+      "adsLimited": false,
+      "earlyStopOverride": false
+    },
+    {
+      "id": "war_map_decides",
+      "name": "If two powers that never fought did: the map decides (terrain, seas, distance; never who wins)",
+      "mix": 0.5,
+      "group": "war",
+      "tier": "test",
+      "retired": false,
+      "retiredWhy": null,
+      "adsLimited": false,
+      "earlyStopOverride": false
+    },
+    {
+      "id": "war_empires",
+      "name": "Empires and conquest on a map (how one grew, why nobody took all of Europe)",
+      "mix": 0.5,
+      "group": "war",
+      "tier": "test",
+      "retired": false,
+      "retiredWhy": null,
+      "adsLimited": false,
+      "earlyStopOverride": false
+    },
+    {
+      "id": "name_mystery",
+      "name": "Why is it called that? (Red Sea, Greenland vs Iceland, same-name countries)",
+      "mix": 0,
+      "group": "trial",
+      "tier": "trial",
+      "retired": false,
+      "retiredWhy": null,
+      "adsLimited": false,
+      "earlyStopOverride": false
+    },
+    {
+      "id": "scale_journey",
+      "name": "Can you walk/drive/sail from A to B? (a journey at true scale)",
+      "mix": 0,
+      "group": "trial",
+      "tier": "trial",
+      "retired": false,
+      "retiredWhy": null,
+      "adsLimited": false,
+      "earlyStopOverride": false
+    },
+    {
+      "id": "flag_lookalikes",
+      "name": "Flags: lookalikes, hidden meanings, flags that changed",
+      "mix": 0,
+      "group": "trial",
+      "tier": "trial",
+      "retired": false,
+      "retiredWhy": null,
+      "adsLimited": false,
+      "earlyStopOverride": false
+    },
+    {
+      "id": "ranking_map",
+      "name": "Rankings and comparisons on a map",
+      "mix": null,
+      "group": null,
+      "tier": "low",
+      "retired": true,
+      "retiredWhy": "Retired 2026-12-08: replaced by every_continent (superlatives per continent, 6.6x median in the 2026-12-08 re-label) and your_country (every country on one map).",
+      "adsLimited": false,
+      "earlyStopOverride": false
+    },
+    {
+      "id": "place_resources",
+      "name": "A place and what makes it rich or poor",
+      "mix": null,
+      "group": null,
+      "tier": "low",
+      "retired": true,
+      "retiredWhy": "Retired 2026-12-08: money and control stories scored worst in the scan ('rich, poor and resources' 0.33x on 43 Shorts) and the format never had a 100K reference.",
+      "adsLimited": false,
+      "earlyStopOverride": false
+    }
+  ],
+  "due": [
+    {
+      "id": "shape_play",
+      "name": "Shape play: what a country's outline looks like or does",
+      "mix": 2,
+      "count": 1,
+      "deficit": 1.0,
+      "blocked": false,
+      "why": ""
+    },
+    {
+      "id": "why_shaped",
+      "name": "Why a place is shaped or placed like that (famous, odd places only)",
+      "mix": 2,
+      "count": 1,
+      "deficit": 1.0,
+      "blocked": false,
+      "why": ""
+    },
+    {
+      "id": "maps_through_time",
+      "name": "How a map changed over time (year slider)",
+      "mix": 1,
+      "count": 0,
+      "deficit": 1.0,
+      "blocked": false,
+      "why": ""
+    },
+    {
+      "id": "war_alt_history",
+      "name": "Alternate history: if a war or empire had gone the other way (thought experiment)",
+      "mix": 1,
+      "count": 0,
+      "deficit": 1.0,
+      "blocked": false,
+      "why": ""
+    },
+    {
+      "id": "war_contested",
+      "name": "Why this place is fought over (each side's claim drawn and labelled as a claim)",
+      "mix": 1,
+      "count": 0,
+      "deficit": 1.0,
+      "blocked": false,
+      "why": ""
+    },
+    {
+      "id": "war_map_decides",
+      "name": "If two powers that never fought did: the map decides (terrain, seas, distance; never who wins)",
+      "mix": 0.5,
+      "count": 0,
+      "deficit": 0.5,
+      "blocked": false,
+      "why": ""
+    },
+    {
+      "id": "war_empires",
+      "name": "Empires and conquest on a map (how one grew, why nobody took all of Europe)",
+      "mix": 0.5,
+      "count": 0,
+      "deficit": 0.5,
+      "blocked": false,
+      "why": ""
+    },
+    {
+      "id": "name_mystery",
+      "name": "Why is it called that? (Red Sea, Greenland vs Iceland, same-name countries)",
+      "mix": 0,
+      "count": 0,
+      "deficit": 0.0,
+      "blocked": false,
+      "why": ""
+    },
+    {
+      "id": "scale_journey",
+      "name": "Can you walk/drive/sail from A to B? (a journey at true scale)",
+      "mix": 0,
+      "count": 0,
+      "deficit": 0.0,
+      "blocked": false,
+      "why": ""
+    },
+    {
+      "id": "flag_lookalikes",
+      "name": "Flags: lookalikes, hidden meanings, flags that changed",
+      "mix": 0,
+      "count": 0,
+      "deficit": 0.0,
+      "blocked": false,
+      "why": ""
+    },
+    {
+      "id": "map_experiment",
+      "name": "Map experiments: can countries ___? (a physical rule applied to every country, simulated in code)",
+      "mix": 1,
+      "count": 1,
+      "deficit": 0.0,
+      "blocked": true,
+      "why": "told 1 of the last 14 Shorts (quota 1)"
+    },
+    {
+      "id": "your_country",
+      "name": "Every country on one map: find yours",
+      "mix": 2,
+      "count": 2,
+      "deficit": 0.0,
+      "blocked": true,
+      "why": "told 2 of the last 14 Shorts (quota 2)"
+    },
+    {
+      "id": "what_if_world",
+      "name": "What if: a world that changed (one rule changes the whole world)",
+      "mix": 2,
+      "count": 2,
+      "deficit": 0.0,
+      "blocked": true,
+      "why": "told 2 of the last 14 Shorts (quota 2)"
+    },
+    {
+      "id": "every_continent",
+      "name": "The biggest/most ___ of every continent (superlatives on a map)",
+      "mix": 1,
+      "count": 1,
+      "deficit": 0.0,
+      "blocked": true,
+      "why": "told 1 of the last 14 Shorts (quota 1)"
+    }
+  ],
+  "earlyStops": {}
 }

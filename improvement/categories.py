@@ -145,7 +145,9 @@ def report(root: Path = ROOT, now: datetime | None = None) -> dict:
     base_rows = [r for r in rows if datetime.fromisoformat(r["publishAt"]) < since]
     new = [r for r in rows if datetime.fromisoformat(r["publishAt"]) >= since]
     base = {k: v for k, v in stats(base_rows).items() if k != "breakoutIds"}
-    fmts = [f for f in (_read(cpath(root, "improvement/research/formats.json"), {}).get("formats") or [])
+    fdoc = _read(cpath(root, "improvement/research/formats.json"), {})
+    fdoc = fdoc if isinstance(fdoc, dict) else {}
+    fmts = [f for f in (fdoc.get("formats") or [])
             if isinstance(f, dict) and f.get("id") and f.get("format", "short") == "short"]
     info = {f["id"]: f for f in fmts}
     ids = [f["id"] for f in fmts if not f.get("retired")] + sorted({r["story"] for r in new if r["story"]} - {f["id"] for f in fmts if not f.get("retired")})
@@ -172,7 +174,28 @@ def report(root: Path = ROOT, now: datetime | None = None) -> dict:
         "formats": out,
         # the owner checks the first war Shorts' ad-suitability icon in YouTube Studio (one notification)
         "warAdsCheck": [v["id"] for v in published[:WAR_CHECK]],
+        # for the dashboard's Categories page (owner, 2026-12-12): every Shorts category, retired ones too, and what
+        # the planner makes next (generator/formats.py: the mix, its quotas, group caps and early stops)
+        "mixSince": fdoc.get("mixSince"),
+        "catalog": [{"id": f["id"], "name": f.get("name"), "mix": f.get("mix"), "group": f.get("group"), "tier": f.get("tier"),
+                     "retired": bool(f.get("retired")), "retiredWhy": f.get("retiredWhy"), "adsLimited": bool(f.get("adsLimited")),
+                     "earlyStopOverride": bool(f.get("earlyStopOverride"))} for f in fmts],
+        **_plan(root, list(hist.values())),
     }
+
+
+def _plan(root: Path, history: list[dict]) -> dict:
+    """What the planner makes next: formats.due (most behind first, blocked last) and the early stops, or nothing on
+    a channel without a mix."""
+    from generator import formats as fm
+    from generator.history import of_format
+    try:
+        if not fm.has_mix(root):
+            return {"due": [], "earlyStops": {}}
+        entries = of_format(history)   # history order, as the planner reads it (generator/run.py state)
+        return {"due": fm.due(entries, root), "earlyStops": fm.early_stops(entries, root)}
+    except Exception as e:  # noqa: BLE001  the verdicts still get written
+        return {"due": [], "earlyStops": {}, "dueError": str(e)}
 
 
 def write(root: Path = ROOT, now: datetime | None = None) -> dict:

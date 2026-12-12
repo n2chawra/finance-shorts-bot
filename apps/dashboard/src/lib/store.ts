@@ -25,6 +25,9 @@ import * as studyDb from "./study.db";
 import * as scoreDb from "./scorecard.db";
 import * as scoreSample from "./scorecard.sample";
 import type { Scorecard } from "./scorecard";
+import * as categoriesDb from "./categories.db";
+import * as categoriesSample from "./categories.sample";
+import type { Categories } from "./categories";
 import * as studySample from "./study.sample";
 import type { Channel, ChannelCreate, ChannelPatch } from "./channels";
 import * as channelsDb from "./channels.db";
@@ -66,6 +69,7 @@ export const decideNotification = async (id: string, decision: "approved" | "dec
 export const getAgents = async (): Promise<Agents> => (useDb ? autoDb.getAgents() : autoSample.getAgents());
 export const getGrowth = async (): Promise<Growth> => (useDb ? autoDb.getGrowth() : autoSample.getGrowth());
 export const getImpact = async (): Promise<Impact> => (useDb ? impactDb.getImpact() : impactSample.getImpact());
+export const getCategories = async (): Promise<Categories> => (useDb ? categoriesDb.getCategories() : categoriesSample.getCategories());
 export const getScorecard = async (): Promise<Scorecard> => (useDb ? scoreDb.getScorecard() : scoreSample.getScorecard());
 
 // the Study page (owner, 2026-11-13): YouTube videos the owner links, watched by Gemini and compared with ours

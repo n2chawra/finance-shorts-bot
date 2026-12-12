@@ -86,3 +86,11 @@ def test_war_shorts_listed_for_the_ads_check_and_the_file_is_written(tmp_path, m
     assert r["warAdsCheck"] == ["v-010", "v-011", "v-012"]
     saved = json.loads((root / "improvement" / "analysis" / "categories.json").read_text())
     assert saved["formats"]["war_contested"]["n"] == 5
+
+
+def test_report_lists_every_category_and_what_is_due(tmp_path):
+    root = make(tmp_path, base() + new("map_experiment", [500] * 2))
+    r = cat.report(root, NOW)
+    assert [c["id"] for c in r["catalog"]] == [f["id"] for f in FORMATS]
+    assert next(c for c in r["catalog"] if c["id"] == "war_empires")["adsLimited"] is True
+    assert {d["id"] for d in r["due"]} <= {f["id"] for f in FORMATS} and r["earlyStops"] == {}

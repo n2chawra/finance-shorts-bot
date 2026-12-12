@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T15:48:16.773264+00:00",
+  "generatedAt": "2026-12-12T07:14:13.094683+00:00",
   "since": "2026-12-09",
   "minAgeDays": 7,
   "minN": 6,
@@ -10,13 +10,13 @@
     "extend": "otherwise: 6 more Shorts"
   },
   "baseline": {
-    "n": 18,
+    "n": 22,
     "medianViews": 1122.0,
     "medianStayed": 0.573,
-    "medianVsSimilar": 0.6,
-    "sharesPer1k": 0.32,
+    "medianVsSimilar": 0.59,
+    "sharesPer1k": 0.27,
     "breakouts": 0,
-    "views": 15672.0
+    "views": 18621.0
   },
   "formats": {
     "machine_works": {
@@ -132,5 +132,151 @@
       "why": "0 of 6 Shorts at 7+ days"
     }
   },
-  "warAdsCheck": []
+  "warAdsCheck": [],
+  "mixSince": "2026-12-10",
+  "catalog": [
+    {
+      "id": "machine_works",
+      "name": "How a famous machine works (named vehicles, engines, aircraft, trains, rockets, power)",
+      "mix": 5,
+      "group": null,
+      "tier": "core",
+      "retired": false,
+      "retiredWhy": null,
+      "adsLimited": false,
+      "earlyStopOverride": false
+    },
+    {
+      "id": "gadget_inside",
+      "name": "How a gadget in your hand works (phones, consoles, earbuds, everyday objects) by the part that moves",
+      "mix": 3,
+      "group": null,
+      "tier": "core",
+      "retired": false,
+      "retiredWhy": null,
+      "adsLimited": false,
+      "earlyStopOverride": false
+    },
+    {
+      "id": "ai_robots",
+      "name": "How AI you can watch works: robots, self-driving cars, AI machines",
+      "mix": 3,
+      "group": null,
+      "tier": "core",
+      "retired": false,
+      "retiredWhy": null,
+      "adsLimited": false,
+      "earlyStopOverride": false
+    },
+    {
+      "id": "tech_icons",
+      "name": "Famous tech hardware: the chip, rocket or brand machine everyone has heard of",
+      "mix": 3,
+      "group": null,
+      "tier": "core",
+      "retired": false,
+      "retiredWhy": null,
+      "adsLimited": false,
+      "earlyStopOverride": false
+    },
+    {
+      "id": "invention_story",
+      "name": "How a thing you use was invented",
+      "mix": 0,
+      "group": null,
+      "tier": "core",
+      "retired": false,
+      "retiredWhy": null,
+      "adsLimited": false,
+      "earlyStopOverride": false
+    },
+    {
+      "id": "zoom_inside",
+      "name": "Zoom inside: one dive through scales or one part taken apart",
+      "mix": 0,
+      "group": null,
+      "tier": "core",
+      "retired": false,
+      "retiredWhy": null,
+      "adsLimited": false,
+      "earlyStopOverride": false
+    },
+    {
+      "id": "ai_skit",
+      "name": "AI skit: a 3D character acts out how an AI or gadget behaves",
+      "mix": 0,
+      "group": null,
+      "tier": "low",
+      "retired": false,
+      "retiredWhy": null,
+      "adsLimited": false,
+      "earlyStopOverride": false
+    }
+  ],
+  "due": [
+    {
+      "id": "tech_icons",
+      "name": "Famous tech hardware: the chip, rocket or brand machine everyone has heard of",
+      "mix": 3,
+      "count": 0,
+      "deficit": 3.0,
+      "blocked": false,
+      "why": ""
+    },
+    {
+      "id": "machine_works",
+      "name": "How a famous machine works (named vehicles, engines, aircraft, trains, rockets, power)",
+      "mix": 5,
+      "count": 3,
+      "deficit": 2.0,
+      "blocked": false,
+      "why": ""
+    },
+    {
+      "id": "gadget_inside",
+      "name": "How a gadget in your hand works (phones, consoles, earbuds, everyday objects) by the part that moves",
+      "mix": 3,
+      "count": 1,
+      "deficit": 2.0,
+      "blocked": false,
+      "why": ""
+    },
+    {
+      "id": "ai_robots",
+      "name": "How AI you can watch works: robots, self-driving cars, AI machines",
+      "mix": 3,
+      "count": 1,
+      "deficit": 2.0,
+      "blocked": false,
+      "why": ""
+    },
+    {
+      "id": "invention_story",
+      "name": "How a thing you use was invented",
+      "mix": 0,
+      "count": 0,
+      "deficit": 0.0,
+      "blocked": true,
+      "why": "no mix share (mix 0)"
+    },
+    {
+      "id": "zoom_inside",
+      "name": "Zoom inside: one dive through scales or one part taken apart",
+      "mix": 0,
+      "count": 0,
+      "deficit": 0.0,
+      "blocked": true,
+      "why": "no mix share (mix 0)"
+    },
+    {
+      "id": "ai_skit",
+      "name": "AI skit: a 3D character acts out how an AI or gadget behaves",
+      "mix": 0,
+      "count": 0,
+      "deficit": 0.0,
+      "blocked": true,
+      "why": "no mix share (mix 0)"
+    }
+  ],
+  "earlyStops": {}
 }

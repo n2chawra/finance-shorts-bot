@@ -1,4 +1,4 @@
-import { BarChart3, LayoutGrid, Gauge, Bell, Bot, CalendarDays, Film, GraduationCap, LayoutDashboard, ListOrdered, type LucideIcon, MessageSquarePlus, MonitorPlay, Repeat, Settings, Tv } from "lucide-react";
+import { BarChart3, Shapes, LayoutGrid, Gauge, Bell, Bot, CalendarDays, Film, GraduationCap, LayoutDashboard, ListOrdered, type LucideIcon, MessageSquarePlus, MonitorPlay, Repeat, Settings, Tv } from "lucide-react";
 
 export type NavItem = { href: string; label: string; icon: LucideIcon; key: string };
 
@@ -23,6 +23,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
     items: [
       { href: "/scorecard", label: "Scorecard", icon: Gauge, key: "w" },
       { href: "/analytics", label: "Analytics", icon: BarChart3, key: "a" },
+      { href: "/categories", label: "Categories", icon: Shapes, key: "k" },
       { href: "/long", label: "Long videos", icon: MonitorPlay, key: "m" },
       { href: "/study", label: "Study", icon: GraduationCap, key: "y" },
     ],

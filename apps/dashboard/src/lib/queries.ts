@@ -13,6 +13,7 @@ import { CHANNEL_COOKIE, ChannelSchema, type ChannelCreate, type ChannelPatch } 
 import { AgentsSchema, AnalyticsSchema, FeedbackSchema, NotificationsSchema, OverviewSchema, RunSchema, SettingsSchema, TemplateSchema, VideoDetailSchema, VideoSchema } from "./schemas";
 import { HandUploadSchema } from "./hand-uploads";
 import { ImpactSchema } from "./impact";
+import { CategoriesSchema } from "./categories";
 import { StudioSchema, VideoStudioSchema, type Fmt, type Range } from "./studio-schema";
 import { LongSchema, type LongRange } from "./long-schema";
 import type { FeedbackCreate, ManualUpload, NotificationAction, Settings, VideoAction, VideoEdit } from "./schemas";
@@ -22,6 +23,8 @@ export const useQueue = () => useQuery({ queryKey: ["queue"], queryFn: () => get
 /** Every channel's videos to upload by hand (their slot was missed, mostly for quota). */
 export const useHandUploads = () => useQuery({ queryKey: ["hand-uploads"], queryFn: () => getJson("/api/hand-uploads", z.array(HandUploadSchema)) });
 export const useTemplates = () => useQuery({ queryKey: ["templates"], queryFn: () => getJson("/api/templates", z.array(TemplateSchema)) });
+/** Each Shorts category: published, the verdict, the mix and what is pushed next (the Categories page). */
+export const useCategories = () => useQuery({ queryKey: ["categories"], queryFn: () => getJson("/api/categories", CategoriesSchema) });
 export const useImpact = () => useQuery({ queryKey: ["impact"], queryFn: () => getJson("/api/impact", ImpactSchema) });
 export const useRuns = () => useQuery({ queryKey: ["runs"], queryFn: () => getJson("/api/runs", z.array(RunSchema)) });
 export const useAnalytics = () => useQuery({ queryKey: ["analytics"], queryFn: () => getJson("/api/analytics", AnalyticsSchema) });
