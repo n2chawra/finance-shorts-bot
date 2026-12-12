@@ -10,7 +10,10 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 
 ## Rules (most-seen first)
 
-- **R-glowing-border-draw** (map, seen in 1 study): when when region boundaries or parallel lines are introduced: Trim path stroke animation from 0% to 100% with outer bloom glow effect.. Our kit: BorderLine, CoastLine
+- **R-country-fill-on-mention** (map, seen in 1 study): when when narrator names a target country: Animate vector territory stroke and apply glowing color fill over 0.3s.. Our kit: TexturedTerritory
+- **R-leader-portrait-pop** (character, seen in 1 study): when when naming key historical figures: Fade in vignette cutouts of historical figures at top corners of the screen.. Build first: A character piece in remotion/src/flat/ that does "Dual portrait overlay": Fade in vignette cutouts of historical figures at top corners of the screen.
+- **R-route-path-animation** (map, seen in 1 study): when when describing troop or message travel: Draw dashed/solid line path across map connecting two points with icon sliding along path.. Build first: A map piece in remotion/src/flat/ that does "Animated trajectory line": Draw dashed/solid line path across map connecting two points with icon sliding along path.
+- **R-glowing-border-draw** (map, seen in 1 study): when when region boundaries or parallel lines are introduced: Trim path stroke animation from 0% to 100% with outer bloom glow effect.. Our kit: BorderLine
 - **R-kinetic-date-fly-in** (text, seen in 1 study): when when a historical year is spoken: Fly oversized typography from top edge into screen center with fast motion blur over 10 frames.. Our kit: DateFlyIn
 - **R-territory-color-fill** (map, seen in 1 study): when when narration mentions ownership or political change: Animate vector path fill color opacity from 0 to 100% while scaling boundary stroke.. Our kit: RegionFill
 - **R-word-triggered-icon-pop** (character, seen in 1 study): when when narration names a key topic noun or obstacle: Scale graphic element from 0% to 105% over 6 frames with overshoot spring motion.. Our kit: IconPop
@@ -20,6 +23,11 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 - **R-territory-fill-anim** (map, seen in 1 study): when when describing political occupation or historic empire reach: Animate vector mask fill opacity from 0 to 80% with colored stroke boundary over 0.4 seconds.. Our kit: RegionFill
 
 ## Owner asked / Gemini answered
+
+### Napoleon & Tipu Sultan's Plan to Take India 🇮🇳 (owner asked: How things are animated while being said, pace, how to keep viewers engaged, hook , script)
+- Animations sync instantly with spoken nouns and dates using visual pop-ins, glowing outlines, and flying line paths.
+- Pacing is rapid with camera cuts or movements every 1.5 to 3 seconds.
+- Engagement is maintained by alternating dynamic 2D/3D map routes with detailed 3D narrative micro-scenes.
 
 ### Oklahoma Panhandle 🇺🇸 Why Does Oklahoma Have It and Not Texas? 🤔 (owner asked: Small things are animated sp great . It feels engaging and wow factor. Everything which is said is animated .)
 - Every key noun or event immediately spawns an animated visual element.

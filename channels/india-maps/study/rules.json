@@ -1,5 +1,67 @@
 [
   {
+    "id": "country-fill-on-mention",
+    "name": "Country territory highlight",
+    "when": "when narrator names a target country",
+    "how": "Animate vector territory stroke and apply glowing color fill over 0.3s.",
+    "area": "map",
+    "from": [
+      {
+        "studyId": "cmxk1pv5f0001jx09xurwhztt",
+        "youtubeId": "1BdqAUnsibA",
+        "title": "Napoleon & Tipu Sultan's Plan to Take India 🇮🇳",
+        "at": "2026-12-12T06:42:51.627Z"
+      }
+    ],
+    "kit": {
+      "have": [
+        "TexturedTerritory"
+      ],
+      "lack": null
+    },
+    "judged": "nqzgn"
+  },
+  {
+    "id": "leader-portrait-pop",
+    "name": "Dual portrait overlay",
+    "when": "when naming key historical figures",
+    "how": "Fade in vignette cutouts of historical figures at top corners of the screen.",
+    "area": "character",
+    "from": [
+      {
+        "studyId": "cmxk1pv5f0001jx09xurwhztt",
+        "youtubeId": "1BdqAUnsibA",
+        "title": "Napoleon & Tipu Sultan's Plan to Take India 🇮🇳",
+        "at": "2026-12-12T06:42:51.627Z"
+      }
+    ],
+    "kit": {
+      "have": [],
+      "lack": "A character piece in remotion/src/flat/ that does \"Dual portrait overlay\": Fade in vignette cutouts of historical figures at top corners of the screen."
+    },
+    "judged": "nqzgn"
+  },
+  {
+    "id": "route-path-animation",
+    "name": "Animated trajectory line",
+    "when": "when describing troop or message travel",
+    "how": "Draw dashed/solid line path across map connecting two points with icon sliding along path.",
+    "area": "map",
+    "from": [
+      {
+        "studyId": "cmxk1pv5f0001jx09xurwhztt",
+        "youtubeId": "1BdqAUnsibA",
+        "title": "Napoleon & Tipu Sultan's Plan to Take India 🇮🇳",
+        "at": "2026-12-12T06:42:51.627Z"
+      }
+    ],
+    "kit": {
+      "have": [],
+      "lack": "A map piece in remotion/src/flat/ that does \"Animated trajectory line\": Draw dashed/solid line path across map connecting two points with icon sliding along path."
+    },
+    "judged": "nqzgn"
+  },
+  {
     "id": "glowing-border-draw",
     "name": "Glowing Border Draw",
     "when": "when region boundaries or parallel lines are introduced",
@@ -15,12 +77,11 @@
     ],
     "kit": {
       "have": [
-        "BorderLine",
-        "CoastLine"
+        "BorderLine"
       ],
       "lack": null
     },
-    "judged": "1ylbfkh"
+    "judged": "nqzgn"
   },
   {
     "id": "kinetic-date-fly-in",
@@ -42,7 +103,7 @@
       ],
       "lack": null
     },
-    "judged": "1ylbfkh"
+    "judged": "nqzgn"
   },
   {
     "id": "territory-color-fill",
@@ -64,7 +125,7 @@
       ],
       "lack": null
     },
-    "judged": "1ylbfkh"
+    "judged": "nqzgn"
   },
   {
     "id": "word-triggered-icon-pop",
@@ -86,7 +147,7 @@
       ],
       "lack": null
     },
-    "judged": "1ylbfkh"
+    "judged": "nqzgn"
   },
   {
     "id": "magnifying-glass-callout",
@@ -111,7 +172,7 @@
       ],
       "lack": null
     },
-    "judged": "1ylbfkh"
+    "judged": "nqzgn"
   },
   {
     "id": "percentage-stat-badge",
@@ -133,7 +194,7 @@
       ],
       "lack": null
     },
-    "judged": "1ylbfkh"
+    "judged": "nqzgn"
   },
   {
     "id": "symbolic-metaphor-icon",
@@ -153,7 +214,7 @@
       "have": [],
       "lack": "A character piece in remotion/src/flat/ that does \"Metaphoric Action Objects\": Drop thematic isolated PNG/3D asset (e.g. knife cutting land at 50.5s or rifle moving along trajectory at 56.5s)."
     },
-    "judged": "1ylbfkh"
+    "judged": "nqzgn"
   },
   {
     "id": "territory-fill-anim",
@@ -175,6 +236,6 @@
       ],
       "lack": null
     },
-    "judged": "1ylbfkh"
+    "judged": "nqzgn"
   }
 ]
