@@ -593,8 +593,8 @@ const tileCache = new Map<string, [number, number][]>();
  * (`StateTiles`). Cells the size of the state make the number of points picture the ratio (never shown as a figure:
  * the figure comes from params.fig). `lon`/`lat` bound the search (a country across the date line: [19, 180]).
  * (v-20261212-61) */
-export function tilesIn(name: string, cell: [number, number], lon: [number, number], lat: [number, number]): [number, number][] {
-  const key = `${name}|${cell.join(",")}|${lon.join(",")}|${lat.join(",")}`;
+export function tilesIn(name: string, cell: [number, number], lon: [number, number], lat: [number, number], ends = 0): [number, number][] {
+  const key = `${name}|${cell.join(",")}|${lon.join(",")}|${lat.join(",")}|${ends}`;
   const hit = tileCache.get(key);
   if (hit) return hit;
   // "India" is always India's official outline, never Natural Earth's
@@ -605,7 +605,10 @@ export function tilesIn(name: string, cell: [number, number], lon: [number, numb
     let row = 0;
     for (let y = lat[0] + dLat / 2; y < lat[1]; y += dLat, row++) {
       const dLon = cell[0] / (111.2 * Math.cos((y * Math.PI) / 180));
-      for (let x = lon[0] + (row % 2) * dLon * 0.5; x < lon[1]; x += dLon) if (geoContains(c, [x, y])) out.push([x, y]);
+      const e = ends / 111.2;
+      for (let x = lon[0] + (row % 2) * dLon * 0.5; x < lon[1]; x += dLon) {
+        if (geoContains(c, [x, y]) && (!e || (geoContains(c, [x, y + e]) && geoContains(c, [x, y - e])))) out.push([x, y]);
+      }
     }
   }
   out.sort((a, b) => a[0] - b[0]);
@@ -616,10 +619,12 @@ export function tilesIn(name: string, cell: [number, number], lon: [number, numb
 /** One state's official shape (`state`, e.g. "Kerala") laid again and again at true scale (equal-area, like
  * `IndiaLift`) at the points `at` [lon, lat] on any map with the map context: a size battle's "how many Keralams fit
  * in Russia". `k(i)` gives each copy 0 -> 1 (it drops in from `drop` px above, growing); `fill`, `o`; `north` turns
- * every copy so its north points at the pole on a polar/arctic map (`northRot`). The shape's path is computed once, so
+ * every copy so its north points at the pole on a polar/arctic map (`northRot`); `tilt` turns each copy more (degrees,
+ * clockwise: a leaning state stood upright so copies pack in rows, Keralam 26); `clip` (a country name, "India" = the
+ * official outline) trims the copies at its border so none spills into the sea. The shape's path is computed once, so
  * hundreds of copies stay cheap. (v-20261212-61) */
-export const StateTiles: React.FC<{ state: string; at: [number, number][]; k?: (i: number) => number; fill?: string | ((i: number) => string); o?: number; north?: boolean; drop?: number; sw?: number }> = ({
-  state, at, k = () => 1, fill = "#3fae6a", o = 1, north = false, drop = 60, sw = 1.5,
+export const StateTiles: React.FC<{ state: string; at: [number, number][]; k?: (i: number) => number; fill?: string | ((i: number) => string); o?: number; north?: boolean; tilt?: number; drop?: number; sw?: number; clip?: string }> = ({
+  state, at, k = () => 1, fill = "#3fae6a", o = 1, north = false, tilt = 0, drop = 60, sw = 1.5, clip,
 }) => {
   const ctx = React.useContext(MapCtx);
   const shape = byName(state);
@@ -630,16 +635,20 @@ export const StateTiles: React.FC<{ state: string; at: [number, number][]; k?: (
     const own = geoAzimuthalEqualArea().rotate([-home[0], -home[1]]).scale(sc).translate([0, 0]);
     return geoPath(own)(shape) ?? undefined;
   }, [shape, sc]);
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   if (!ctx || !d || o <= 0) return null;
   const proj = ctx.proj as unknown as (p: [number, number]) => [number, number] | null;
+  const within = clip ? (clip.toLowerCase() === "india" ? DATA.outline : country(clip, "110m")) : undefined;
+  const cd = within ? ctx.path(within) ?? undefined : undefined;
   return (
-    <g opacity={clamp(o)}>
+    <g opacity={clamp(o)} clipPath={cd ? `url(#tc${uid})` : undefined}>
+      {cd ? <defs><clipPath id={`tc${uid}`}><path d={cd} /></clipPath></defs> : null}
       {at.map((ll, i) => {
         const q = clamp(k(i));
         if (q <= 0) return null;
         const xy = proj(ll);
         if (!xy || !isFinite(xy[0])) return null;
-        const rot = north ? northRot(proj, ll) : 0;
+        const rot = (north ? northRot(proj, ll) : 0) + tilt;
         const f = typeof fill === "function" ? fill(i) : fill;
         return (
           <g key={i} transform={`translate(${xy[0]},${xy[1] - (1 - q) * drop}) rotate(${rot}) scale(${0.5 + 0.5 * q})`} opacity={Math.min(1, q * 2)}>
