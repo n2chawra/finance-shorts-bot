@@ -35,8 +35,8 @@ const List: React.FC<SceneProps> = (p) => {
   }
   const scroll = (f - block) / 30 * (1 - 0.8 * k01(f, list, 12));
   const pose = camAt(f, [
-    { at: block, pos: [0.3, 1.4, 2.6], look: [0, 1.4, -2.2], fov: 44 },
-    { at: up, pos: [0.4, 1.5, 1.1], look: [SERVER.screen[0], SERVER.screen[1] - 0.1, SERVER.screen[2]], fov: 44 },
+    { at: block, pos: [0.9, 1.5, 2.4], look: [-0.3, 1.2, -1.8], fov: 52 },
+    { at: up, pos: [1.0, 1.4, 1.2], look: [SERVER.screen[0] - 0.2, SERVER.screen[1] - 0.2, SERVER.screen[2]], fov: 50 },
   ], 14);
   const land = k01(f, up - 8, 10);
   return (

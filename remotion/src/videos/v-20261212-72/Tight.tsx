@@ -30,7 +30,7 @@ const Tight: React.FC<SceneProps> = (p) => {
   const sag = SAG * (1 - 0.6 * k01(f, wire, 12)) * (1 - k01(f, pull, 6)) + 0.01;
   const mid = wirePoint(insulator(0, 2), insulator(1, 2), 0.5, sag);
   const pose = camAt(f, [
-    { at: 0, pos: [0.4, 6.6, 4.2], look: [MID[0], MID[1] + 0.5, MID[2]], fov: 46 },
+    { at: 0, pos: [0.6, 4.4, 9.5], look: [MID[0], MID[1] - 0.6, MID[2]], fov: 48 },
     { at: heat, pos: [0.8, 3.0, 13], look: [0, 5.0, -1.2], fov: 48 },
     { at: ok, pos: [0.5, 4.6, 9], look: [mid[0], mid[1], mid[2]], fov: 44 },
   ], 16);

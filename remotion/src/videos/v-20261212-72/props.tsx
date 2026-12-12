@@ -7,7 +7,7 @@ import { Cam, camAt, k01 } from "../../three/daylight/rack";
 import type { CamKey } from "../../three/daylight/rack";
 import { DayStage } from "../../three/daylight/stage";
 import type { V3 } from "../../three/daylight/stage";
-import { ConcretePole, SUMMER_SUN, TOWN_FOG, TOWN_FOG_COLOR, TownStreet, WINTER_SUN } from "../../three/daylight/powerline";
+import { ConcretePole, Span, SUMMER_SUN, TOWN_FOG, TOWN_FOG_COLOR, TownStreet, WINTER_SUN } from "../../three/daylight/powerline";
 
 export { Cam, camAt, k01 };
 export type { CamKey };
@@ -45,6 +45,13 @@ export const Cut: React.FC<{ f: number; pose: Pose; cold: number; children?: Rea
   <Freeze frame={f}>
     <DayStage sun={[-12, 3 + 4 * (1 - cold), 8]} fog={{ near: 6, far: 40 }} fogColor={cold > 0.5 ? "#8fa6c4" : "#e8b48a"} shadowBox={2} focus={[0.4, 0, 0]} exposure={1.3}>
       <Cam pose={pose} />
+      {/* the street the wire hangs over, far behind and soft */}
+      <group position={[0, -6.6, -7]}>
+        <TownStreet night={cold > 0.5 ? 0.6 : 0.3} />
+        <ConcretePole side={0} />
+        <ConcretePole side={1} />
+        <Span sag={0.9} />
+      </group>
       {children}
     </DayStage>
   </Freeze>

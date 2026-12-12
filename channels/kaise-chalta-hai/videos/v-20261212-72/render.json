@@ -1,0 +1,133 @@
+{
+  "template": "short_story",
+  "renderer": "remotion",
+  "seed": 71933,
+  "duration_sec": 47,
+  "tempo": 1.2,
+  "style": {
+    "palette": "ember",
+    "genre": "acoustic",
+    "key": "A",
+    "bpm": 104,
+    "look": {
+      "stage": "studio",
+      "header": "chalk",
+      "holder": "box",
+      "entrance": "draw"
+    }
+  },
+  "voice": {
+    "name": "parler:Rohit",
+    "base_speed": 1.44,
+    "cast": {
+      "narrator": "parler:Rohit",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "बिजली के तार हमेशा ढीले क्यों लटकते हैं? कोई कसता क्यों नहीं?",
+        "start": 0.4,
+        "seconds": 4.08,
+        "window": 4.93,
+        "fill": 0.828
+      },
+      {
+        "scene": "tight",
+        "text": "तार सीधा खींच दें, तो गर्मी की दोपहर में सब ठीक दिखता है।",
+        "start": 5.23,
+        "seconds": 3.86,
+        "window": 4.63,
+        "fill": 0.834
+      },
+      {
+        "scene": "inside",
+        "text": "पर तार धातु का है, और ठंड में धातु सिकुड़ती है।",
+        "start": 9.87,
+        "seconds": 3.09,
+        "window": 3.87,
+        "fill": 0.798
+      },
+      {
+        "scene": "pull",
+        "text": "रात ठंडी होती है, तार छोटा होता है, और खंभों को खींचता है।",
+        "start": 13.73,
+        "seconds": 4.64,
+        "window": 5.37,
+        "fill": 0.864
+      },
+      {
+        "scene": "snap",
+        "text": "खिंचाव बढ़ता जाता है, और एक रात तार टूटकर सड़क पर गिरता है।",
+        "start": 19.1,
+        "seconds": 4.0,
+        "window": 4.77,
+        "fill": 0.839
+      },
+      {
+        "scene": "slack",
+        "text": "ढीला तार ठंड में सिकुड़ता है, तो बस झोल कम होता है।",
+        "start": 23.87,
+        "seconds": 3.44,
+        "window": 4.2,
+        "fill": 0.819
+      },
+      {
+        "scene": "turn",
+        "text": "पर ज़्यादा ढीला भी नहीं, गर्मी में ये सिरों तक लटक जाए।",
+        "start": 28.07,
+        "seconds": 3.33,
+        "window": 4.1,
+        "fill": 0.812
+      },
+      {
+        "scene": "ask",
+        "text": "इसलिए लाइन लगाते वक़्त, सबसे ठंडी रात का हिसाब रखा जाता है।",
+        "start": 32.17,
+        "seconds": 3.76,
+        "window": 4.53,
+        "fill": 0.83
+      },
+      {
+        "scene": "payoff",
+        "text": "नियम है, ऐसा तार कम से कम 350 किलो का ज़ोर झेले।",
+        "start": 36.7,
+        "seconds": 3.86,
+        "window": 4.6,
+        "fill": 0.839
+      },
+      {
+        "scene": "loop",
+        "text": "फिर भी इसे ढीला छोड़ते हैं, ताकि ठंड में सिकुड़ने की जगह रहे।",
+        "start": 41.3,
+        "seconds": 4.36,
+        "window": 5.13,
+        "fill": 0.85
+      }
+    ]
+  },
+  "layout_problems": [],
+  "experiments": {},
+  "chapters": [
+    {
+      "title": "Intro",
+      "start": 0.0
+    }
+  ],
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -17.4,
+    "lufs": -13.9,
+    "music_under_voice_db": 221.9,
+    "sfx_under_voice_db": 18.5
+  },
+  "craft_problems": [
+    "note: four shots in a row open medium (from 'turn'): vary the shot size",
+    "note: 6 hard changes between beats (at most 4 on a one-set channel): give beats on the same set `transition: \"match\"` and keep the camera flowing",
+    "2.2 s with nothing new on screen in beat 'snap' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+    "4 of 11 stills are mostly empty background (at 5 s, 10 s, 35 s, 45 s): fill the frame (a set, the cast big, money as a thing)"
+  ]
+}

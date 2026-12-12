@@ -1,6 +1,6 @@
-// Hook: "बिजली के तार हमेशा ढीले क्यों लटकते हैं? कोई कसता क्यों नहीं?"
+// Hook: "बिजली के तार हमेशा ढीले क्यों लटकते हैं?"
 // A winter morning street: "बिजली": sparrows hop along the curved wires; "तार": the wires sway and the birds bob;
-// "ढीले": the camera follows the curve down to its lowest point; "कसता": a dotted straight line draws from insulator to
+// "ढीले": the camera follows the curve down to its lowest point; "लटकते": a dotted straight line draws from insulator to
 // insulator above the wire, which never reaches it.
 import React from "react";
 import type { SceneProps } from "../../scenes/kit";
@@ -28,7 +28,7 @@ const Hook: React.FC<SceneProps> = (p) => {
   const power = m.at("बिजली", 2);
   const wire = m.at("तार", 12);
   const loose = m.at("ढीले", 28);
-  const tight = m.at("कसता", 70);
+  const tight = m.at("लटकते", 60);
   const sway = Math.sin(f * 0.09) * 0.05 * (f > wire ? 1 : 0.3);
   const low = wirePoint(insulator(0, 2), insulator(1, 2), 0.5, SAG);
   const pose = camAt(f, [

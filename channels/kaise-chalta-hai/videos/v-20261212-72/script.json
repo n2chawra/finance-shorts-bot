@@ -1,743 +1,743 @@
 {
-  "template": "short_story",
-  "format": "short",
-  "seed": 71933,
-  "story": "danger_mechanism",
-  "shape": "the-winter-pull",
-  "currency": "INR",
-  "style": {
-    "palette": "ember",
-    "genre": "acoustic",
-    "key": "A",
-    "bpm": 104,
-    "look": {
-      "stage": "studio",
-      "header": "chalk",
-      "holder": "box",
-      "entrance": "draw"
-    }
-  },
-  "arms": {
-    "length": "35-45",
-    "title": "figure_or_name",
-    "style": "shot",
-    "category": "28"
-  },
-  "hook_style": "myth",
-  "cta": "Bijli ka tar ya transformer: agla kaunsa kholein?",
-  "feed_id": "2026-12-12-power-line-left-loose",
-  "facts": [
-    {
-      "label": "Minimum breaking strength of any overhead line conductor, kilograms",
-      "value": 350,
-      "unit": "count",
-      "as_of": "2019-06-28",
-      "source": "Central Electricity Authority",
-      "url": "https://www.cbip.org/cearegulations/July%202019/CEA%20Safety%20Summary,%20July.pdf",
-      "fixed": true
-    }
+ "template": "short_story",
+ "format": "short",
+ "seed": 71933,
+ "story": "danger_mechanism",
+ "shape": "the-winter-pull",
+ "currency": "INR",
+ "style": {
+  "palette": "ember",
+  "genre": "acoustic",
+  "key": "A",
+  "bpm": 104,
+  "look": {
+   "stage": "studio",
+   "header": "chalk",
+   "holder": "box",
+   "entrance": "draw"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "myth",
+ "cta": "Bijli ka tar ya transformer: agla kaunsa kholein?",
+ "feed_id": "2026-12-12-power-line-left-loose",
+ "facts": [
+  {
+   "label": "Minimum breaking strength of any overhead line conductor, kilograms",
+   "value": 350,
+   "unit": "count",
+   "as_of": "2019-06-28",
+   "source": "Central Electricity Authority",
+   "url": "https://www.cbip.org/cearegulations/July%202019/CEA%20Safety%20Summary,%20July.pdf",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "hook_names": "तार",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.5,
+  "words": "तार *ढीले* क्यों?",
+  "tag": "Power line",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "BWk0EWy9GIM",
+    "views": 1426728,
+    "what": "sagging power lines between poles with a question"
+   }
   ],
-  "maths": [],
-  "hook_names": "तार",
-  "thumbnail": {
-    "layout": "scene",
-    "at": "hook",
-    "sec": 1.5,
-    "words": "तार *ढीले* क्यों?",
-    "tag": "Power line",
-    "angle": "question",
-    "who": "none",
-    "references": [
-      {
-        "id": "BWk0EWy9GIM",
-        "views": 1426728,
-        "what": "sagging power lines between poles with a question"
-      }
+  "pattern": "the reference tells a lineman's story; ours shows the curve over a real street with a dotted straight line, three words over it"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "बिजली के तार हमेशा ढीले क्यों लटकते हैं?",
+   "events": {
+    "बिजली": {
+     "word": "बिजली"
+    },
+    "तार": {
+     "word": "तार"
+    },
+    "ढीले": {
+     "word": "ढीले"
+    },
+    "लटकते": {
+     "word": "लटकते"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "a small-town street on a winter morning: two concrete poles with crossarms and white insulators, wires between them, shop fronts and a parked scooter below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "ढीले",
+      "size": "medium"
+     },
+     {
+      "at": "लटकते",
+      "size": "close"
+     }
     ],
-    "pattern": "the reference tells a lineman's story; ours shows the curve over a real street with a dotted straight line, three words over it"
-  },
-  "beats": [
+    "moments": [
+     {
+      "at": "बिजली",
+      "what": "sparrows hop along the wires between the two poles"
+     },
+     {
+      "at": "तार",
+      "what": "the wires sway in their lazy curve and the sparrows bob"
+     },
+     {
+      "at": "ढीले",
+      "what": "the camera follows the curve down to its lowest point"
+     },
+     {
+      "at": "लटकते",
+      "what": "a dotted straight line draws from insulator to insulator, the wire not touching it"
+     }
+    ],
+    "things": [
+     "two concrete poles",
+     "sagging wires",
+     "white insulators",
+     "sparrows on the wire",
+     "shop fronts",
+     "parked scooter",
+     "dotted straight line"
+    ],
+    "ref": "Metal contracts with cold and expands with heat, so a cold night shortens the conductor and raises its tension while heat lengthens it and increases sag (USDA RUS Bulletin 1724E-152); local distribution lines are often all-aluminium stranded conductor, long lines aluminium round a steel core (designs differ)"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
     {
-      "id": "hook",
-      "role": "hook",
-      "say": "बिजली के तार हमेशा ढीले क्यों लटकते हैं? कोई कसता क्यों नहीं?",
-      "events": {
-        "बिजली": {
-          "word": "बिजली"
-        },
-        "तार": {
-          "word": "तार"
-        },
-        "ढीले": {
-          "word": "ढीले"
-        },
-        "कसता": {
-          "word": "कसता"
-        }
-      },
-      "transition": "cut",
-      "params": {
-        "component": "Hook",
-        "place": "a small-town street on a winter morning: two concrete poles with crossarms and white insulators, wires between them, shop fronts and a parked scooter below",
-        "camera": [
-          {
-            "sec": 0,
-            "size": "wide"
-          },
-          {
-            "at": "ढीले",
-            "size": "medium"
-          },
-          {
-            "at": "कसता",
-            "size": "close"
-          }
-        ],
-        "moments": [
-          {
-            "at": "बिजली",
-            "what": "sparrows hop along the wires between the two poles"
-          },
-          {
-            "at": "तार",
-            "what": "the wires sway in their lazy curve and the sparrows bob"
-          },
-          {
-            "at": "ढीले",
-            "what": "the camera follows the curve down to its lowest point"
-          },
-          {
-            "at": "कसता",
-            "what": "a dotted straight line draws from insulator to insulator, the wire not touching it"
-          }
-        ],
-        "things": [
-          "two concrete poles",
-          "sagging wires",
-          "white insulators",
-          "sparrows on the wire",
-          "shop fronts",
-          "parked scooter",
-          "dotted straight line"
-        ],
-        "ref": "Metal contracts with cold and expands with heat, so a cold night shortens the conductor and raises its tension while heat lengthens it and increases sag (USDA RUS Bulletin 1724E-152); local distribution lines are often all-aluminium stranded conductor, long lines aluminium round a steel core (designs differ)"
-      },
-      "scene": "directed",
-      "speaker": "narrator",
-      "sfx": [
-        {
-          "kind": "creak",
-          "at": "तार"
-        }
-      ]
-    },
-    {
-      "id": "tight",
-      "role": "promise",
-      "say": "तार सीधा खींच दें, तो गर्मी की दोपहर में सब ठीक दिखता है।",
-      "events": {
-        "तार": {
-          "word": "तार"
-        },
-        "खींच": {
-          "word": "खींच"
-        },
-        "गर्मी": {
-          "word": "गर्मी"
-        },
-        "ठीक": {
-          "word": "ठीक"
-        }
-      },
-      "transition": "match",
-      "params": {
-        "component": "Tight",
-        "place": "the same street on a hot summer afternoon, the sun high and the air shimmering",
-        "camera": [
-          {
-            "sec": 0,
-            "size": "medium"
-          },
-          {
-            "at": "गर्मी",
-            "size": "wide"
-          },
-          {
-            "at": "ठीक",
-            "size": "medium"
-          }
-        ],
-        "moments": [
-          {
-            "at": "तार",
-            "what": "the wire straightens toward the dotted line"
-          },
-          {
-            "at": "खींच",
-            "what": "it snaps taut, dead straight between the insulators, the sparrows fly off"
-          },
-          {
-            "at": "गर्मी",
-            "what": "the light turns to hot summer noon, heat shimmer rising off the road"
-          },
-          {
-            "at": "ठीक",
-            "what": "a green tick lights over the straight wire"
-          }
-        ],
-        "things": [
-          "straight taut wire",
-          "insulators",
-          "summer sun",
-          "heat shimmer",
-          "green tick"
-        ],
-        "ref": "Metal contracts with cold and expands with heat, so a cold night shortens the conductor and raises its tension while heat lengthens it and increases sag (USDA RUS Bulletin 1724E-152); local distribution lines are often all-aluminium stranded conductor, long lines aluminium round a steel core (designs differ)",
-        "shows": "the slack wire pulls up into a straight line in the summer heat and holds there"
-      },
-      "scene": "directed",
-      "speaker": "narrator"
-    },
-    {
-      "id": "inside",
-      "role": "build",
-      "say": "पर तार धातु का है, और ठंड में धातु सिकुड़ती है।",
-      "events": {
-        "तार": {
-          "word": "तार"
-        },
-        "धातु": {
-          "word": "धातु"
-        },
-        "ठंड": {
-          "word": "ठंड"
-        },
-        "सिकुड़ती": {
-          "word": "सिकुड़ती"
-        }
-      },
-      "transition": "cut",
-      "params": {
-        "component": "Inside",
-        "place": "inside the wire: a cut-away close-up of a local line's conductor: aluminium strands twisted in layers, against the evening sky",
-        "camera": [
-          {
-            "sec": 0,
-            "size": "close"
-          },
-          {
-            "at": "ठंड",
-            "size": "extreme"
-          },
-          {
-            "at": "सिकुड़ती",
-            "size": "close"
-          }
-        ],
-        "moments": [
-          {
-            "at": "तार",
-            "what": "the wire's outer layer of strands peels back to show the inner layers"
-          },
-          {
-            "at": "धातु",
-            "what": "the strands glint as the sky behind turns to evening"
-          },
-          {
-            "at": "ठंड",
-            "what": "frost creeps over the strands, the light turning blue"
-          },
-          {
-            "at": "सिकुड़ती",
-            "what": "the strands draw in together and the cut end pulls back along the wire"
-          }
-        ],
-        "things": [
-          "cut-away conductor",
-          "aluminium strands in layers",
-          "frost",
-          "evening sky"
-        ],
-        "ref": "Metal contracts with cold and expands with heat, so a cold night shortens the conductor and raises its tension while heat lengthens it and increases sag (USDA RUS Bulletin 1724E-152); local distribution lines are often all-aluminium stranded conductor, long lines aluminium round a steel core (designs differ)",
-        "shows": "frost forms on the cut-away strands and the whole bundle draws in and pulls its cut end back: the wire gets shorter",
-        "studied": "internal-cutaway-reveal"
-      },
-      "scene": "directed",
-      "speaker": "narrator"
-    },
-    {
-      "id": "pull",
-      "role": "build",
-      "say": "रात ठंडी होती है, तार छोटा होता है, और खंभों को खींचता है।",
-      "events": {
-        "रात": {
-          "word": "रात"
-        },
-        "छोटा": {
-          "word": "छोटा"
-        },
-        "खंभों": {
-          "word": "खंभों"
-        },
-        "खींचता": {
-          "word": "खींचता"
-        }
-      },
-      "transition": "cut",
-      "params": {
-        "component": "Pull",
-        "place": "the street at a freezing winter night, the straight wire between the poles under a street light, mist on the road",
-        "camera": [
-          {
-            "sec": 0,
-            "size": "wide"
-          },
-          {
-            "at": "छोटा",
-            "size": "medium"
-          },
-          {
-            "at": "खींचता",
-            "size": "medium"
-          }
-        ],
-        "moments": [
-          {
-            "at": "रात",
-            "what": "night falls over the street, the street light comes on, breath-mist hangs"
-          },
-          {
-            "at": "छोटा",
-            "what": "the straight wire shortens, red strain arrows appearing at both insulators"
-          },
-          {
-            "at": "खंभों",
-            "what": "the arrows push along the wire into the pole tops"
-          },
-          {
-            "at": "खींचता",
-            "what": "both poles lean in toward each other, their crossarms creaking"
-          }
-        ],
-        "things": [
-          "straight wire",
-          "two poles leaning in",
-          "red strain arrows",
-          "street light",
-          "night mist"
-        ],
-        "ref": "Metal contracts with cold and expands with heat, so a cold night shortens the conductor and raises its tension while heat lengthens it and increases sag (USDA RUS Bulletin 1724E-152); local distribution lines are often all-aluminium stranded conductor, long lines aluminium round a steel core (designs differ)",
-        "shows": "the shortening wire pulls both pole tops toward each other: red arrows run from the wire into the poles and the poles lean in"
-      },
-      "scene": "directed",
-      "speaker": "narrator"
-    },
-    {
-      "id": "snap",
-      "role": "build",
-      "say": "खिंचाव बढ़ता जाता है, और एक रात तार टूटकर सड़क पर गिरता है।",
-      "events": {
-        "खिंचाव": {
-          "word": "खिंचाव"
-        },
-        "बढ़ता": {
-          "word": "बढ़ता"
-        },
-        "टूटकर": {
-          "word": "टूटकर"
-        },
-        "सड़क": {
-          "word": "सड़क"
-        }
-      },
-      "transition": "match",
-      "params": {
-        "component": "Snap",
-        "place": "the same empty night street, nobody below",
-        "camera": [
-          {
-            "sec": 0,
-            "size": "medium"
-          },
-          {
-            "at": "टूटकर",
-            "size": "close"
-          },
-          {
-            "at": "सड़क",
-            "size": "wide"
-          }
-        ],
-        "moments": [
-          {
-            "at": "खिंचाव",
-            "what": "the strain arrows grow thicker and redder along the wire"
-          },
-          {
-            "at": "बढ़ता",
-            "what": "the wire hums, a strand at the insulator frays"
-          },
-          {
-            "at": "टूटकर",
-            "what": "the wire snaps at the insulator with a blue spark"
-          },
-          {
-            "at": "सड़क",
-            "what": "the live end whips down onto the empty road, sparking on the tarmac"
-          }
-        ],
-        "things": [
-          "taut wire",
-          "fraying strand",
-          "blue spark",
-          "fallen live wire",
-          "empty road"
-        ],
-        "ref": "Metal contracts with cold and expands with heat, so a cold night shortens the conductor and raises its tension while heat lengthens it and increases sag (USDA RUS Bulletin 1724E-152); local distribution lines are often all-aluminium stranded conductor, long lines aluminium round a steel core (designs differ)",
-        "shows": "the red strain on the wire grows until a strand frays and the wire breaks at the insulator, its end falling onto the empty road"
-      },
-      "scene": "directed",
-      "speaker": "narrator",
-      "sfx": [
-        {
-          "kind": "pop",
-          "at": "टूटकर"
-        }
-      ]
-    },
-    {
-      "id": "slack",
-      "role": "build",
-      "say": "ढीला तार ठंड में सिकुड़ता है, तो बस झोल कम होता है।",
-      "events": {
-        "ढीला": {
-          "word": "ढीला"
-        },
-        "सिकुड़ता": {
-          "word": "सिकुड़ता"
-        },
-        "झोल": {
-          "word": "झोल"
-        }
-      },
-      "transition": "cut",
-      "params": {
-        "component": "Slack",
-        "place": "the same winter night street, the wires now hung with their curve, frost on them",
-        "camera": [
-          {
-            "sec": 0,
-            "size": "wide"
-          },
-          {
-            "at": "सिकुड़ता",
-            "size": "medium"
-          },
-          {
-            "at": "झोल",
-            "size": "medium"
-          }
-        ],
-        "moments": [
-          {
-            "at": "ढीला",
-            "what": "the wire hangs back in its curve between the upright poles"
-          },
-          {
-            "at": "सिकुड़ता",
-            "what": "frost forms and the wire shortens"
-          },
-          {
-            "at": "झोल",
-            "what": "the curve rises a little, the poles stay upright, the strain arrows stay short and green"
-          }
-        ],
-        "things": [
-          "sagging wire",
-          "upright poles",
-          "frost",
-          "short green strain arrows"
-        ],
-        "ref": "Metal contracts with cold and expands with heat, so a cold night shortens the conductor and raises its tension while heat lengthens it and increases sag (USDA RUS Bulletin 1724E-152); local distribution lines are often all-aluminium stranded conductor, long lines aluminium round a steel core (designs differ)",
-        "shows": "as the cold shortens the slack wire, only its curve lifts a little; the poles stay upright and the strain stays green"
-      },
-      "scene": "directed",
-      "speaker": "narrator"
-    },
-    {
-      "id": "turn",
-      "role": "turn",
-      "say": "पर ज़्यादा ढीला भी नहीं, गर्मी में ये सिरों तक लटक जाए।",
-      "events": {
-        "ज़्यादा": {
-          "word": "ज़्यादा"
-        },
-        "गर्मी": {
-          "word": "गर्मी"
-        },
-        "सिरों": {
-          "word": "सिरों"
-        }
-      },
-      "transition": "match",
-      "params": {
-        "component": "Turn",
-        "place": "the street on a summer afternoon, a vegetable cart and a man walking below the wires",
-        "camera": [
-          {
-            "sec": 0,
-            "size": "medium"
-          },
-          {
-            "at": "गर्मी",
-            "size": "wide"
-          },
-          {
-            "at": "सिरों",
-            "size": "medium"
-          }
-        ],
-        "moments": [
-          {
-            "at": "ज़्यादा",
-            "what": "the wire droops deeper into a big loop"
-          },
-          {
-            "at": "गर्मी",
-            "what": "the sun blazes and the loop sags further"
-          },
-          {
-            "at": "सिरों",
-            "what": "the loop comes down toward head height over the walking man and turns red; a dashed safe line glows above"
-          }
-        ],
-        "things": [
-          "over-sagging wire",
-          "summer sun",
-          "man walking below",
-          "vegetable cart",
-          "dashed safe line"
-        ],
-        "ref": "Metal contracts with cold and expands with heat, so a cold night shortens the conductor and raises its tension while heat lengthens it and increases sag (USDA RUS Bulletin 1724E-152); local distribution lines are often all-aluminium stranded conductor, long lines aluminium round a steel core (designs differ)",
-        "shows": "in the heat an over-loose wire droops down toward a passer-by's head and turns red"
-      },
-      "scene": "directed",
-      "speaker": "narrator"
-    },
-    {
-      "id": "ask",
-      "role": "build",
-      "say": "इसलिए लाइन लगाते वक़्त, सबसे ठंडी रात का हिसाब रखा जाता है।",
-      "events": {
-        "लाइन": {
-          "word": "लाइन"
-        },
-        "ठंडी": {
-          "word": "ठंडी"
-        },
-        "हिसाब": {
-          "word": "हिसाब"
-        }
-      },
-      "transition": "cut",
-      "params": {
-        "component": "Ask",
-        "place": "a line crew's truck on the street at dawn: a drum of wire on the truck, a frosty windscreen, the poles behind",
-        "camera": [
-          {
-            "sec": 0,
-            "size": "medium"
-          },
-          {
-            "at": "ठंडी",
-            "size": "close"
-          },
-          {
-            "at": "हिसाब",
-            "size": "wide"
-          }
-        ],
-        "moments": [
-          {
-            "at": "लाइन",
-            "what": "the drum on the truck turns and wire pays out toward the pole"
-          },
-          {
-            "at": "ठंडी",
-            "what": "frost spreads across the truck's windscreen and the wire"
-          },
-          {
-            "at": "हिसाब",
-            "what": "the camera rises: the new span settles into a curve, a pale straight ghost of the winter wire drawn just above it"
-          }
-        ],
-        "things": [
-          "line crew truck",
-          "drum of wire",
-          "frosty windscreen",
-          "new span settling",
-          "ghost of the winter wire"
-        ],
-        "ref": "Metal contracts with cold and expands with heat, so a cold night shortens the conductor and raises its tension while heat lengthens it and increases sag (USDA RUS Bulletin 1724E-152); local distribution lines are often all-aluminium stranded conductor, long lines aluminium round a steel core (designs differ)",
-        "shows": "wire pays out from the drum and settles into a curve that leaves room above it for the shorter winter wire"
-      },
-      "scene": "directed",
-      "speaker": "narrator"
-    },
-    {
-      "id": "payoff",
-      "role": "payoff",
-      "say": "नियम है, ऐसा तार कम से कम {fact1} किलो का ज़ोर झेले।",
-      "events": {
-        "नियम": {
-          "word": "नियम"
-        },
-        "तार": {
-          "word": "तार"
-        },
-        "कम": {
-          "word": "कम"
-        },
-        "किलो": {
-          "word": "किलो"
-        },
-        "ज़ोर": {
-          "word": "ज़ोर"
-        },
-        "झेले।": {
-          "word": "झेले।"
-        }
-      },
-      "transition": "cut",
-      "params": {
-        "component": "Payoff",
-        "place": "the line crew's test stand in the supply yard: a length of the same wire between two clamps, a tension dial on a post, the rule book open on a stool",
-        "camera": [
-          {
-            "sec": 0,
-            "size": "medium"
-          },
-          {
-            "at": "तार",
-            "size": "close"
-          },
-          {
-            "at": "झेले।",
-            "size": "medium"
-          }
-        ],
-        "moments": [
-          {
-            "at": "नियम",
-            "what": "the rule book's page turns to the conductor rule and a stamp lands on it"
-          },
-          {
-            "at": "तार",
-            "what": "the clamps pull and the wire on the stand straightens"
-          },
-          {
-            "at": "कम",
-            "what": "the clamps crank and the needle starts to climb"
-          },
-          {
-            "at": "किलो",
-            "what": "the wire on the stand stretches and hums, the needle passing halfway"
-          },
-          {
-            "at": "ज़ोर",
-            "what": "the dial's needle climbs steadily round toward the red break mark"
-          },
-          {
-            "at": "झेले।",
-            "what": "the needle holds just short of the break mark and the minimum strength paints on the dial"
-          }
-        ],
-        "things": [
-          "test stand",
-          "wire between clamps",
-          "tension dial",
-          "red break mark",
-          "rule book",
-          "stamp"
-        ],
-        "ref": "Metal contracts with cold and expands with heat, so a cold night shortens the conductor and raises its tension while heat lengthens it and increases sag (USDA RUS Bulletin 1724E-152); local distribution lines are often all-aluminium stranded conductor, long lines aluminium round a steel core (designs differ)",
-        "fig": {
-          "strength": "{fact1}"
-        },
-        "shows": "the clamps pull the wire tight and the dial's needle climbs toward the break mark, holding there while the minimum strength paints on"
-      },
-      "scene": "directed",
-      "speaker": "narrator"
-    },
-    {
-      "id": "loop",
-      "role": "payoff",
-      "say": "फिर भी इसे ढीला छोड़ते हैं, ताकि ठंड में सिकुड़ने की जगह रहे।",
-      "events": {
-        "ढीला": {
-          "word": "ढीला"
-        },
-        "ठंड": {
-          "word": "ठंड"
-        },
-        "सिकुड़ने": {
-          "word": "सिकुड़ने"
-        },
-        "जगह": {
-          "word": "जगह"
-        }
-      },
-      "transition": "cut",
-      "params": {
-        "component": "Loop",
-        "place": "a small-town street on a winter morning: two concrete poles with crossarms and white insulators, wires between them, shop fronts and a parked scooter below",
-        "camera": [
-          {
-            "sec": 0,
-            "size": "medium"
-          },
-          {
-            "at": "ठंड",
-            "size": "medium"
-          },
-          {
-            "at": "जगह",
-            "size": "wide"
-          }
-        ],
-        "moments": [
-          {
-            "at": "ढीला",
-            "what": "back on the street, the wire swings down to a deep orange summer curve"
-          },
-          {
-            "at": "ठंड",
-            "what": "frost glints and the wire rises to the shallow blue winter curve"
-          },
-          {
-            "at": "सिकुड़ने",
-            "what": "the poles never move as the wire swings between the two curves"
-          },
-          {
-            "at": "जगह",
-            "what": "the band between the curves fills pale green and the camera settles on the first frame's view, sparrows landing"
-          }
-        ],
-        "things": [
-          "two concrete poles",
-          "wire between poles",
-          "summer curve in orange",
-          "winter curve in blue",
-          "pale green band",
-          "sparrows",
-          "shop fronts"
-        ],
-        "ref": "Metal contracts with cold and expands with heat, so a cold night shortens the conductor and raises its tension while heat lengthens it and increases sag (USDA RUS Bulletin 1724E-152); local distribution lines are often all-aluminium stranded conductor, long lines aluminium round a steel core (designs differ)",
-        "shows": "the wire swings between its deep summer curve and its shallow winter curve while the poles stay still; the band between them fills green"
-      },
-      "scene": "directed",
-      "speaker": "narrator"
+     "kind": "creak",
+     "at": "तार"
     }
-  ],
-  "narrator": "parler:Rohit"
+   ]
+  },
+  {
+   "id": "tight",
+   "role": "promise",
+   "say": "तार सीधा खींच दें, तो गर्मी की दोपहर में सब ठीक दिखता है।",
+   "events": {
+    "तार": {
+     "word": "तार"
+    },
+    "खींच": {
+     "word": "खींच"
+    },
+    "गर्मी": {
+     "word": "गर्मी"
+    },
+    "ठीक": {
+     "word": "ठीक"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Tight",
+    "place": "the same street on a hot summer afternoon, the sun high and the air shimmering",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "गर्मी",
+      "size": "wide"
+     },
+     {
+      "at": "ठीक",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "तार",
+      "what": "the wire straightens toward the dotted line"
+     },
+     {
+      "at": "खींच",
+      "what": "it snaps taut, dead straight between the insulators, the sparrows fly off"
+     },
+     {
+      "at": "गर्मी",
+      "what": "the light turns to hot summer noon, heat shimmer rising off the road"
+     },
+     {
+      "at": "ठीक",
+      "what": "a green tick lights over the straight wire"
+     }
+    ],
+    "things": [
+     "straight taut wire",
+     "insulators",
+     "summer sun",
+     "heat shimmer",
+     "green tick"
+    ],
+    "ref": "Metal contracts with cold and expands with heat, so a cold night shortens the conductor and raises its tension while heat lengthens it and increases sag (USDA RUS Bulletin 1724E-152); local distribution lines are often all-aluminium stranded conductor, long lines aluminium round a steel core (designs differ)",
+    "shows": "the slack wire pulls up into a straight line in the summer heat and holds there"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "inside",
+   "role": "build",
+   "say": "पर तार धातु का है, और ठंड में धातु सिकुड़ती है।",
+   "events": {
+    "तार": {
+     "word": "तार"
+    },
+    "धातु": {
+     "word": "धातु"
+    },
+    "ठंड": {
+     "word": "ठंड"
+    },
+    "सिकुड़ती": {
+     "word": "सिकुड़ती"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Inside",
+    "place": "inside the wire: a cut-away close-up of a local line's conductor: aluminium strands twisted in layers, against the evening sky",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "ठंड",
+      "size": "extreme"
+     },
+     {
+      "at": "सिकुड़ती",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "तार",
+      "what": "the wire's outer layer of strands peels back to show the inner layers"
+     },
+     {
+      "at": "धातु",
+      "what": "the strands glint as the sky behind turns to evening"
+     },
+     {
+      "at": "ठंड",
+      "what": "frost creeps over the strands, the light turning blue"
+     },
+     {
+      "at": "सिकुड़ती",
+      "what": "the strands draw in together and the cut end pulls back along the wire"
+     }
+    ],
+    "things": [
+     "cut-away conductor",
+     "aluminium strands in layers",
+     "frost",
+     "evening sky"
+    ],
+    "ref": "Metal contracts with cold and expands with heat, so a cold night shortens the conductor and raises its tension while heat lengthens it and increases sag (USDA RUS Bulletin 1724E-152); local distribution lines are often all-aluminium stranded conductor, long lines aluminium round a steel core (designs differ)",
+    "shows": "frost forms on the cut-away strands and the whole bundle draws in and pulls its cut end back: the wire gets shorter",
+    "studied": "internal-cutaway-reveal"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "pull",
+   "role": "build",
+   "say": "रात की ठंड में तार छोटा होकर खंभों को खींचता है।",
+   "events": {
+    "रात": {
+     "word": "रात"
+    },
+    "छोटा": {
+     "word": "छोटा"
+    },
+    "खंभों": {
+     "word": "खंभों"
+    },
+    "खींचता": {
+     "word": "खींचता"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Pull",
+    "place": "the street at a freezing winter night, the straight wire between the poles under a street light, mist on the road",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "छोटा",
+      "size": "medium"
+     },
+     {
+      "at": "खींचता",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "रात",
+      "what": "night falls over the street, the street light comes on, breath-mist hangs"
+     },
+     {
+      "at": "छोटा",
+      "what": "the straight wire shortens, red strain arrows appearing at both insulators"
+     },
+     {
+      "at": "खंभों",
+      "what": "the arrows push along the wire into the pole tops"
+     },
+     {
+      "at": "खींचता",
+      "what": "both poles lean in toward each other, their crossarms creaking"
+     }
+    ],
+    "things": [
+     "straight wire",
+     "two poles leaning in",
+     "red strain arrows",
+     "street light",
+     "night mist"
+    ],
+    "ref": "Metal contracts with cold and expands with heat, so a cold night shortens the conductor and raises its tension while heat lengthens it and increases sag (USDA RUS Bulletin 1724E-152); local distribution lines are often all-aluminium stranded conductor, long lines aluminium round a steel core (designs differ)",
+    "shows": "the shortening wire pulls both pole tops toward each other: red arrows run from the wire into the poles and the poles lean in"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "snap",
+   "role": "build",
+   "say": "खिंचाव बढ़ता जाता है, और एक रात तार टूटकर सड़क पर गिरता है।",
+   "events": {
+    "खिंचाव": {
+     "word": "खिंचाव"
+    },
+    "बढ़ता": {
+     "word": "बढ़ता"
+    },
+    "टूटकर": {
+     "word": "टूटकर"
+    },
+    "सड़क": {
+     "word": "सड़क"
+    },
+    "रात": {
+     "word": "रात"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Snap",
+    "place": "the same empty night street, nobody below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "टूटकर",
+      "size": "close"
+     },
+     {
+      "at": "सड़क",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "खिंचाव",
+      "what": "the strain arrows grow thicker and redder along the wire"
+     },
+     {
+      "at": "बढ़ता",
+      "what": "the wire hums, a strand at the insulator frays"
+     },
+     {
+      "at": "रात",
+      "what": "the cold deepens: the wire turns frost-white and shudders against the insulators"
+     },
+     {
+      "at": "टूटकर",
+      "what": "the wire snaps at the insulator with a blue spark"
+     },
+     {
+      "at": "सड़क",
+      "what": "the live end whips down onto the empty road, sparking on the tarmac"
+     }
+    ],
+    "things": [
+     "taut wire",
+     "fraying strand",
+     "blue spark",
+     "fallen live wire",
+     "empty road"
+    ],
+    "ref": "Metal contracts with cold and expands with heat, so a cold night shortens the conductor and raises its tension while heat lengthens it and increases sag (USDA RUS Bulletin 1724E-152); local distribution lines are often all-aluminium stranded conductor, long lines aluminium round a steel core (designs differ)",
+    "shows": "the red strain on the wire grows until a strand frays and the wire breaks at the insulator, its end falling onto the empty road"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "pop",
+     "at": "टूटकर"
+    }
+   ]
+  },
+  {
+   "id": "slack",
+   "role": "build",
+   "say": "ढीला तार ठंड में सिकुड़ता है, तो बस झोल कम होता है।",
+   "events": {
+    "ढीला": {
+     "word": "ढीला"
+    },
+    "सिकुड़ता": {
+     "word": "सिकुड़ता"
+    },
+    "झोल": {
+     "word": "झोल"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Slack",
+    "place": "the same winter night street, the wires now hung with their curve, frost on them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "सिकुड़ता",
+      "size": "medium"
+     },
+     {
+      "at": "झोल",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ढीला",
+      "what": "the wire hangs back in its curve between the upright poles"
+     },
+     {
+      "at": "सिकुड़ता",
+      "what": "frost forms and the wire shortens"
+     },
+     {
+      "at": "झोल",
+      "what": "the curve rises a little, the poles stay upright, the strain arrows stay short and green"
+     }
+    ],
+    "things": [
+     "sagging wire",
+     "upright poles",
+     "frost",
+     "short green strain arrows"
+    ],
+    "ref": "Metal contracts with cold and expands with heat, so a cold night shortens the conductor and raises its tension while heat lengthens it and increases sag (USDA RUS Bulletin 1724E-152); local distribution lines are often all-aluminium stranded conductor, long lines aluminium round a steel core (designs differ)",
+    "shows": "as the cold shortens the slack wire, only its curve lifts a little; the poles stay upright and the strain stays green"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "turn",
+   "role": "turn",
+   "say": "पर ज़्यादा ढीला भी नहीं, गर्मी में ये सिरों तक लटक जाए।",
+   "events": {
+    "ज़्यादा": {
+     "word": "ज़्यादा"
+    },
+    "गर्मी": {
+     "word": "गर्मी"
+    },
+    "सिरों": {
+     "word": "सिरों"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Turn",
+    "place": "the street on a summer afternoon, a vegetable cart and a man walking below the wires",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "गर्मी",
+      "size": "wide"
+     },
+     {
+      "at": "सिरों",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ज़्यादा",
+      "what": "the wire droops deeper into a big loop"
+     },
+     {
+      "at": "गर्मी",
+      "what": "the sun blazes and the loop sags further"
+     },
+     {
+      "at": "सिरों",
+      "what": "the loop comes down toward head height over the walking man and turns red; a dashed safe line glows above"
+     }
+    ],
+    "things": [
+     "over-sagging wire",
+     "summer sun",
+     "man walking below",
+     "vegetable cart",
+     "dashed safe line"
+    ],
+    "ref": "Metal contracts with cold and expands with heat, so a cold night shortens the conductor and raises its tension while heat lengthens it and increases sag (USDA RUS Bulletin 1724E-152); local distribution lines are often all-aluminium stranded conductor, long lines aluminium round a steel core (designs differ)",
+    "shows": "in the heat an over-loose wire droops down toward a passer-by's head and turns red"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "ask",
+   "role": "build",
+   "say": "इसलिए लाइन लगाते वक़्त, सबसे ठंडी रात का हिसाब रखा जाता है।",
+   "events": {
+    "लाइन": {
+     "word": "लाइन"
+    },
+    "ठंडी": {
+     "word": "ठंडी"
+    },
+    "हिसाब": {
+     "word": "हिसाब"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Ask",
+    "place": "a line crew's truck on the street at dawn: a drum of wire on the truck, a frosty windscreen, the poles behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "ठंडी",
+      "size": "close"
+     },
+     {
+      "at": "हिसाब",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "लाइन",
+      "what": "the drum on the truck turns and wire pays out toward the pole"
+     },
+     {
+      "at": "ठंडी",
+      "what": "frost spreads across the truck's windscreen and the wire"
+     },
+     {
+      "at": "हिसाब",
+      "what": "the camera rises: the new span settles into a curve, a pale straight ghost of the winter wire drawn just above it"
+     }
+    ],
+    "things": [
+     "line crew truck",
+     "drum of wire",
+     "frosty windscreen",
+     "new span settling",
+     "ghost of the winter wire"
+    ],
+    "ref": "Metal contracts with cold and expands with heat, so a cold night shortens the conductor and raises its tension while heat lengthens it and increases sag (USDA RUS Bulletin 1724E-152); local distribution lines are often all-aluminium stranded conductor, long lines aluminium round a steel core (designs differ)",
+    "shows": "wire pays out from the drum and settles into a curve that leaves room above it for the shorter winter wire"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "नियम है, ऐसा तार कम से कम {fact1} किलो का ज़ोर झेले।",
+   "events": {
+    "नियम": {
+     "word": "नियम"
+    },
+    "तार": {
+     "word": "तार"
+    },
+    "कम": {
+     "word": "कम"
+    },
+    "किलो": {
+     "word": "किलो"
+    },
+    "ज़ोर": {
+     "word": "ज़ोर"
+    },
+    "झेले।": {
+     "word": "झेले।"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Payoff",
+    "place": "the line crew's test stand in the supply yard: a length of the same wire between two clamps, a tension dial on a post, the rule book open on a stool",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "तार",
+      "size": "close"
+     },
+     {
+      "at": "झेले।",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "नियम",
+      "what": "the rule book's page turns to the conductor rule and a stamp lands on it"
+     },
+     {
+      "at": "तार",
+      "what": "the clamps pull and the wire on the stand straightens"
+     },
+     {
+      "at": "कम",
+      "what": "the clamps crank and the needle starts to climb"
+     },
+     {
+      "at": "किलो",
+      "what": "the wire on the stand stretches and hums, the needle passing halfway"
+     },
+     {
+      "at": "ज़ोर",
+      "what": "the dial's needle climbs steadily round toward the red break mark"
+     },
+     {
+      "at": "झेले।",
+      "what": "the needle holds just short of the break mark and the minimum strength paints on the dial"
+     }
+    ],
+    "things": [
+     "test stand",
+     "wire between clamps",
+     "tension dial",
+     "red break mark",
+     "rule book",
+     "stamp"
+    ],
+    "ref": "Metal contracts with cold and expands with heat, so a cold night shortens the conductor and raises its tension while heat lengthens it and increases sag (USDA RUS Bulletin 1724E-152); local distribution lines are often all-aluminium stranded conductor, long lines aluminium round a steel core (designs differ)",
+    "fig": {
+     "strength": "{fact1}"
+    },
+    "shows": "the clamps pull the wire tight and the dial's needle climbs toward the break mark, holding there while the minimum strength paints on"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "payoff",
+   "say": "फिर भी ढीला छोड़ते हैं, ताकि सिकुड़ने की जगह रहे।",
+   "events": {
+    "ढीला": {
+     "word": "ढीला"
+    },
+    "सिकुड़ने": {
+     "word": "सिकुड़ने"
+    },
+    "जगह": {
+     "word": "जगह"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": "a small-town street on a winter morning: two concrete poles with crossarms and white insulators, wires between them, shop fronts and a parked scooter below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "सिकुड़ने",
+      "size": "medium"
+     },
+     {
+      "at": "जगह",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ढीला",
+      "what": "back on the street, the wire swings down to a deep orange summer curve"
+     },
+     {
+      "at": "सिकुड़ने",
+      "what": "the wire rises to the shallow blue winter curve and swings between the two curves, the poles never moving"
+     },
+     {
+      "at": "जगह",
+      "what": "the band between the curves fills pale green and the camera settles on the first frame's view, sparrows landing"
+     }
+    ],
+    "things": [
+     "two concrete poles",
+     "wire between poles",
+     "summer curve in orange",
+     "winter curve in blue",
+     "pale green band",
+     "sparrows",
+     "shop fronts"
+    ],
+    "ref": "Metal contracts with cold and expands with heat, so a cold night shortens the conductor and raises its tension while heat lengthens it and increases sag (USDA RUS Bulletin 1724E-152); local distribution lines are often all-aluminium stranded conductor, long lines aluminium round a steel core (designs differ)",
+    "shows": "the wire swings between its deep summer curve and its shallow winter curve while the poles stay still; the band between them fills green"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ],
+ "narrator": "parler:Rohit"
 }

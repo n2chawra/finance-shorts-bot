@@ -21,7 +21,7 @@ const Ask: React.FC<SceneProps> = (p) => {
   const settle = SAG * k01(f, plan, 18);
   const pose = camAt(f, [
     { at: 0, pos: [5.5, 2.2, 8.5], look: [2.5, 1.8, 1.8], fov: 44 },
-    { at: cold, pos: [6.8, 1.8, 4.2], look: [5.2, 1.6, 1.8], fov: 40 },
+    { at: cold, pos: [8.5, 2.6, 7.5], look: [4.0, 1.9, 1.5], fov: 46 },
     { at: plan, pos: [0.6, 4.0, 13.5], look: [0, 5.2, -1.2], fov: 48 },
   ], 16);
   return (

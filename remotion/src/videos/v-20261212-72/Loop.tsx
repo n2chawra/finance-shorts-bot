@@ -1,4 +1,4 @@
-// Loop: "फिर भी इसे ढीला छोड़ते हैं, ताकि ठंड में सिकुड़ने की जगह रहे।"
+// Loop: "फिर भी ढीला छोड़ते हैं, ताकि सिकुड़ने की जगह रहे।"
 // Back on the street: "ढीला": the wire swings down to its deep orange summer curve; "ठंड": it rises to the shallow blue
 // winter curve; "सिकुड़ने": it swings between them, the poles still; "जगह": the band between fills green and the camera
 // settles on the first frame's view, sparrows landing.
@@ -16,8 +16,8 @@ const Loop: React.FC<SceneProps> = (p) => {
   const m = motion(p);
   const f = m.t;
   const loose = m.at("ढीला", 2);
-  const cold = m.at("ठंड", 24);
-  const shrink = m.at("सिकुड़ने", 36);
+  const shrink = m.at("सिकुड़ने", 30);
+  const cold = shrink - 14;
   const room = m.at("जगह", 56);
   const a = insulator(0, 2), b = insulator(1, 2);
   let sag = SAG + (LO - SAG) * k01(f, loose, 12);
@@ -25,7 +25,8 @@ const Loop: React.FC<SceneProps> = (p) => {
   if (f >= shrink) sag = (HI + LO) / 2 + ((LO - HI) / 2) * Math.cos((f - shrink) * 0.18);
   if (f >= room) sag = sag + (SAG - sag) * k01(f, room + 10, 12);
   const pose = camAt(f, [
-    { at: 0, pos: [0.4, 6.4, 6.0], look: [MID[0], MID[1], MID[2]], fov: 48 },
+    { at: 0, pos: [0.6, 4.4, 10], look: [MID[0], MID[1] - 0.4, MID[2]], fov: 48 },
+    { at: shrink, pos: [0.5, 5.2, 7.5], look: [MID[0], MID[1] - 0.2, MID[2]], fov: 46 },
     { at: room, pos: FIRST.pos, look: FIRST.look, fov: FIRST.fov },
   ], 18);
   return (
