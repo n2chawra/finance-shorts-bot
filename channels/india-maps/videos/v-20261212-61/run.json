@@ -291,5 +291,43 @@
     "notes": [
       "Manifest written; release asset not uploaded (dry run)."
     ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-12T03:10:30.700543+00:00",
+    "finishedAt": "2026-12-12T03:13:09.113875+00:00",
+    "notes": [
+      "fingerprint: 04959ff20bc0f72f.ab9581f4dcd63992",
+      "41 s, ocean/monsoon (preview only)",
+      "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "warning: beat 'dot' runs 7.2 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+      "warning: beat 'india' runs 6.2 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-12T03:15:57.736260+00:00",
+    "finishedAt": "2026-12-12T03:15:57.736260+00:00",
+    "notes": [
+      "Round 3: dot beat (4-11 s) now shows 'Data: Census of India · Wikipedia · World Bank · Nov 2026' on a dark chip near the top, readable and clear of the area tag, the magnifying glass and the captions; the rest is unchanged from round 2 (Keralam clear at frame 0, tiles clipped to India and Russia, signs 84.6x/440x); layout empty, 41 s, audio -1.0/-16.8 dB.",
+      "[minor] the source line gives one month (Nov 2026) for three sources of different dates (Census 2011); fine as a source line, a per-figure date would be more exact.",
+      "[minor] 0:31-0:35 payoff caption still shows '440.0×' while the sign reads 440×.",
+      "[minor] 0:27-0:31 turn: five Indias overlap and spill into Kazakhstan, acceptable by geometry.",
+      "fingerprint: 04959ff20bc0f72f.ab9581f4dcd63992"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-12T03:16:04.694231+00:00",
+    "finishedAt": "2026-12-12T03:23:57.920633+00:00",
+    "notes": [
+      "41 s, ocean/monsoon, peak -1.0 dB, mean -16.8 dB",
+      "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "warning: beat 'dot' runs 7.2 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+      "warning: beat 'india' runs 6.2 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
   }
 ]

@@ -22,6 +22,7 @@ const Dot: React.FC<SceneProps> = (p) => {
   const flash = m.pulse(pe + 3, 12) > 0.3 || m.pulse(pr + 4, 12) > 0.3;
   const tagOut = si + 4;
   return (
+    <>
     <Stage p={p} bg="#2d5b80" vignette={0.3}>
       <View zoom={1.02 + m.wave(80, 0.01)}>
         {/* far out, a magnifying glass is needed to find it at all (studied: magnifying-glass-callout) */}
@@ -57,8 +58,9 @@ const Dot: React.FC<SceneProps> = (p) => {
         </Arctic>
         </Magnifier>
       </View>
-      <SourceLine p={p} />
     </Stage>
+    <SourceLine p={p} y={120} />
+    </>
   );
 };
 
