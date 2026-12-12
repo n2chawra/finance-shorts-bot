@@ -1,0 +1,250 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-12T01:56:00.184250+00:00",
+    "finishedAt": "2026-12-12T01:56:00.184250+00:00",
+    "notes": [
+      "music genre 'tanpura' was used by the previous video",
+      "the description's first two lines must name the subject 'Maurya empire' (\"Elon Musk's record pay deal...\"): YouTube reads it to know who the video is about, even when the title keeps the name back",
+      "note: topic fit: facets.era 'ancient' is not one of past, now, future"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-12T01:56:05.449440+00:00",
+    "finishedAt": "2026-12-12T01:56:05.449440+00:00",
+    "notes": [
+      "music genre 'tanpura' was used by the previous video"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-12T01:56:53.702648+00:00",
+    "finishedAt": "2026-12-12T01:56:53.702648+00:00",
+    "notes": [
+      "thumbnail.words: four words at most, it is read at a glance",
+      "the picture shows figures the voice never says (low {fact2}, low {fact3}): say each one where it appears, with what it means (\"he gets {x} now, and {y} waits ten years\"), or take it off the picture; viewers can't follow numbers nobody explains"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-12T01:57:12.406144+00:00",
+    "finishedAt": "2026-12-12T01:57:12.406144+00:00",
+    "notes": [
+      "the source line 'Data: Turchin, Adams & Hall · Wikipedia · World Bank · Dec 2026' is too wide for the frame (1518 of 930 px at 44 px): shorten each facts[].source to the publisher (e.g. 'Turchin'), one name per publisher"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-12T01:57:18.079055+00:00",
+    "finishedAt": "2026-12-12T01:57:18.079055+00:00",
+    "notes": [
+      "19 figures computed from inputs; 19 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-12T01:58:01.513754+00:00",
+    "finishedAt": "2026-12-12T01:58:01.513754+00:00",
+    "notes": [
+      "19 figures computed from inputs; 19 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-12T02:08:27.614880+00:00",
+    "finishedAt": "2026-12-12T02:08:27.614880+00:00",
+    "notes": [
+      "Fact 2 (low estimate 3,400,000 km2, 261 BCE, beat 'low' and its board/tag '3%'): not confirmed. The url (Wikipedia, List of largest empires) shows 3.4 but cites Taagepera 1979 (Social Science History 3:115-138), which is paywalled and could not be opened; web search finds only Wikipedia mirrors and blogs, no two independent reputable outlets. The topic's verify list says to confirm the cited source or drop the low counter. Taagepera's own open 1978 table (Social Science Research 7(2), https://escholarship.org/uc/item/8vx325vq, Table 2) gives Maurya 3.5 Mm2 at 250 BCE, which would make the 'low' beat 6%, not 3%. Fix: either cite Taagepera 1978 (3,500,000 km2, 250 BCE) as the low fact and let code recompute, or drop the low counter and keep only the 1.5x payoff; update the description's source list to match.",
+      "Confirmed on pass of the rest: high estimate 5.00 Mm2 at -250 (Mauryan, South Asia) in Turchin, Adams & Hall 2006 Table 1 (PDF opened); India 3,287,263 km2 on the World Bank API (2024); Bengal, Karnataka and Kandahar extents are standard (Ashokan edicts); disclaimer present; no conflict-rule issues (dated history, Pakistan named neutrally)."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-12T02:13:35.681048+00:00",
+    "finishedAt": "2026-12-12T02:13:35.681048+00:00",
+    "notes": [
+      "19 figures computed from inputs; 19 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-12T02:13:50.978427+00:00",
+    "finishedAt": "2026-12-12T02:13:50.978427+00:00",
+    "notes": [
+      "Re-check after fix: low fact now Taagepera 1978 (Social Science Research 7(2), escholarship 8vx325vq, Table 2 row 250 BCE: Maurya 3.5 Mm2), confirmed in the opened PDF; low beat speaks 35 lakh km2 and 6% (code). High 5.00 Mm2 at -250 confirmed in Turchin, Adams & Hall 2006 Table 1; India 3,287,263 km2 on World Bank API 2024. Extents (Bengal, Karnataka, Kandahar) standard; description sources updated, disclaimer present; dated history, neutral. Note: both estimates now date to about 250 BCE."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-12T02:30:04.325520+00:00",
+    "finishedAt": "2026-12-12T02:37:37.858474+00:00",
+    "notes": [
+      "fingerprint: b5896366fa821764.d5f5d7beafddfc1c",
+      "2.4 s with nothing new on screen in beat 'payoff' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "4 of 10 stills are mostly empty background (at 20 s, 25 s, 30 s, 35 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 19 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the first figure appears at 23.2 s; one by 9 s",
+      "note: the turn starts at 35% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-12T02:39:12.882161+00:00",
+    "finishedAt": "2026-12-12T02:39:12.882161+00:00",
+    "notes": [
+      "19 figures computed from inputs; 19 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-12T02:39:13.834901+00:00",
+    "finishedAt": "2026-12-12T02:41:05.170012+00:00",
+    "notes": [
+      "fingerprint: 520fd1c356b323c4.9afde7bbb13586ce",
+      "2.2 s with nothing new on screen in beat 'payoff' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "3 of 10 stills are mostly empty background (at 25 s, 30 s, 35 s): fill the frame (a set, the cast big, money as a thing)",
+      "2 of 9 consecutive stills look the same (at 35 s, 41 s): change the set, the shot size or what is on screen",
+      "note: 19 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the first figure appears at 23.2 s; one by 9 s",
+      "note: the turn starts at 35% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-12T02:42:42.827229+00:00",
+    "finishedAt": "2026-12-12T02:42:42.827229+00:00",
+    "notes": [
+      "19 figures computed from inputs; 19 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-12T02:43:23.795064+00:00",
+    "finishedAt": "2026-12-12T02:45:10.825264+00:00",
+    "notes": [
+      "fingerprint: 642cbb2f231a1093.6aeab7e5f8ff932f",
+      "41 s, paper/tanpura (preview only)",
+      "note: 19 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the first figure appears at 23.2 s; one by 9 s",
+      "note: the turn starts at 35% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-12T03:01:11.022798+00:00",
+    "finishedAt": "2026-12-12T03:01:11.022798+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "animator",
+    "status": "ok",
+    "startedAt": "2026-12-12T03:05:08.567328+00:00",
+    "finishedAt": "2026-12-12T03:05:08.567328+00:00",
+    "notes": [
+      "Reworked hook, capital, west, payoff, low, estimate over 2 rounds; all beats now 7 (were 4-7). Empire wash has a living front; capital shrinks into a medallion on Patna instead of a hard cut; payoff camera on words with both bars whole. Still basic: bar beats on a plain stage; kit lacks a map-to-illustration zoom-through."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-12T03:05:21.500117+00:00",
+    "finishedAt": "2026-12-12T03:07:18.739043+00:00",
+    "notes": [
+      "fingerprint: c958248ed8555752.3d2c2c8653f36c03",
+      "41 s, paper/tanpura (preview only)",
+      "note: 19 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the first figure appears at 23.2 s; one by 9 s",
+      "note: the turn starts at 35% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-12T03:08:52.614611+00:00",
+    "finishedAt": "2026-12-12T03:08:52.614611+00:00",
+    "notes": [
+      "[script] 23.5-29.3 s (beat 'low', remotion/src/videos/v-20261212-62/Low.tsx line 56): the sourced figures 35,00,000 km² and 50,00,000 km² are never shown with their 'Data: Turchin · Taagepera · World Bank · Dec 2024' line. <SourceLine p={p} /> is placed inside <Stage>, whose children go into an <svg>, so the HTML div never renders (no source pill in any still or strip frame of the beat). Move it outside </Stage> (wrap in a fragment, as v-20261201-12 Bering.tsx does) at y={120} so it clears the 'छोटा अंदाज़ा' sign at y=330; re-render stills.",
+      "[minor] 23.5-36 s: the low/payoff bar beats sit on a plain stage in front of a faded map (animator noted it); readable, but emptier than the map beats.",
+      "[minor] 25-29 s: the small India outline floats ~120 px above its bar instead of sitting on it.",
+      "[minor] craft note: 19 s without a close or extreme shot; the 5 s cut from the map to the drawn Pataliputra is a plain cut."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-12T03:10:24.993442+00:00",
+    "finishedAt": "2026-12-12T03:13:01.845849+00:00",
+    "notes": [
+      "fingerprint: c958248ed8555752.8981c86d7810547b",
+      "41 s, paper/tanpura (preview only)",
+      "note: 19 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the first figure appears at 23.2 s; one by 9 s",
+      "note: the turn starts at 35% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-12T03:13:20.818017+00:00",
+    "finishedAt": "2026-12-12T03:15:36.130586+00:00",
+    "notes": [
+      "fingerprint: c958248ed8555752.c215355d01a9ecc9",
+      "41 s, paper/tanpura (preview only)",
+      "note: 19 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the first figure appears at 23.2 s; one by 9 s",
+      "note: the turn starts at 35% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-12T03:15:58.939322+00:00",
+    "finishedAt": "2026-12-12T03:15:58.939322+00:00",
+    "notes": [
+      "Round 2: the 'Data: Turchin · Taagepera · World Bank · Dec 2024' line now shows across the whole low beat (23.5-29.3 s), clear of the moved sign; layout_problems empty, 41 s, audio -1.0/-17.5 dB; all else as in round 1.",
+      "[minor] 23.5-36 s: the low/payoff bar beats sit on a plain stage over a faded map; readable but emptier than the map beats.",
+      "[minor] 28-29 s: the small India outline floats above its bar and nearly touches the bottom of the sign.",
+      "[minor] craft note: 19 s without a close or extreme shot; the ~5 s cut from the map to the drawn Pataliputra is a plain cut.",
+      "fingerprint: c958248ed8555752.c215355d01a9ecc9"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-12T03:16:04.799788+00:00",
+    "finishedAt": "2026-12-12T03:24:01.877726+00:00",
+    "notes": [
+      "41 s, paper/tanpura, peak -1.0 dB, mean -17.5 dB",
+      "note: 19 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the first figure appears at 23.2 s; one by 9 s",
+      "note: the turn starts at 35% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-12T03:24:19.263424+00:00",
+    "finishedAt": "2026-12-12T03:24:19.263424+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
