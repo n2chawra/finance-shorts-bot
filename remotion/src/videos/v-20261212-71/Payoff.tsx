@@ -18,15 +18,15 @@ const Payoff: React.FC<SceneProps> = (p) => {
   const april = m.at("अप्रैल", 2);
   const ph = m.at("फ़ोन", 100);
   const found = m.at("ट्रेस", 116);
+  // three sizes in two eased moves: the trays as phones drop in, one pull back that brings the board into frame while
+  // the figure is said, then in on the board on "ट्रेस"
   const pose = camAt(f, [
-    { at: 0, pos: [-0.4, 1.6, 1.7], look: [-0.4, 1.05, 0.2], fov: 46 },
-    { at: 36, pos: [0.3, 1.7, 3.0], look: [0, 1.35, -0.4], fov: 46 },
-    { at: 72, pos: [1.3, 1.9, 3.1], look: [-0.1, 1.35, -0.4], fov: 46 },
-    { at: ph, pos: [1.6, 1.9, 3.4], look: [-0.2, 1.3, -0.3], fov: 46 },
+    { at: 0, pos: [-0.2, 1.45, 1.7], look: [-0.2, 1.15, 0.1], fov: 46 },
+    { at: 24, pos: [0.8, 1.8, 3.2], look: [-0.1, 1.4, -0.4], fov: 46 },
     { at: found, pos: [0.1, 1.95, 1.9], look: [PROP.board[0], PROP.board[1] - 0.05, PROP.board[2]], fov: 40 },
-  ], 14);
+  ], 22);
   return (
-    <Property f={f} pose={pose} fill={0.4 + 0.6 * k01(f, april, Math.max(20, ph - april + 6))}>
+    <Property f={f} pose={pose} fill={0.15 + 0.85 * k01(f, april, Math.max(20, ph - april + 6))}>
       <Punch f={f} hit={found} at={PROP.board} amt={0.06}>
         <RegisterBoard at={PROP.board} l1="PHONES TRACED" f1={traced} k1={k01(f, april, Math.max(12, ph - april))} />
       </Punch>

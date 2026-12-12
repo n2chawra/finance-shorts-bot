@@ -6,8 +6,8 @@ import React from "react";
 import type { SceneProps } from "../../scenes/kit";
 import { motion } from "../../flat/kit";
 import { Punch } from "../../three/daylight/howrah";
-import { LANE, Phone, PROP, RegisterBoard, SimCard } from "../../three/daylight/imei";
-import { camAt, FIRST, k01, Lane, PHONE_AT, Property, Thief } from "./props";
+import { Phone, PROP, RegisterBoard, SimCard } from "../../three/daylight/imei";
+import { camAt, FIRST, k01, Lane, PHONE_AT, Property, SPLASH, Thief } from "./props";
 
 type Params = { fig?: { traced?: string; returned?: string } };
 
@@ -19,11 +19,12 @@ const Loop: React.FC<SceneProps> = (p) => {
   const back = m.at("लौट", 90);
   const came = m.at("आए।", 104);
   if (f < back) {
+    // one slow rise: the owner's phone lifting out of its tray low in frame, the board above it, so the count paints
+    // over the phone going home
     const pose = camAt(f, [
-      { at: 0, pos: [-0.35, 1.35, 1.0], look: [-0.3, 1.0, 0.3], fov: 38 },
-      { at: 36, pos: [-0.2, 1.5, 1.4], look: [-0.3, 1.1, 0.2], fov: 38 },
-      { at: owners, pos: [0.1, 1.9, 2.4], look: [PROP.board[0], PROP.board[1] - 0.2, PROP.board[2]], fov: 44 },
-    ], 14);
+      { at: 0, pos: [-0.1, 1.45, 2.3], look: [-0.25, 1.25, -0.3], fov: 50 },
+      { at: 30, pos: [0.15, 1.6, 2.5], look: [-0.15, 1.45, -0.4], fov: 48 },
+    ], Math.max(30, owners - 30));
     return (
       <Property f={f} pose={pose} fill={1} lift={k01(f, 36, 14)}>
         <Punch f={f} hit={owners} at={PROP.board} amt={0.06}>
@@ -34,12 +35,12 @@ const Loop: React.FC<SceneProps> = (p) => {
   }
   const glint = 0.85 + 0.15 * Math.sin(f * 0.6);
   const pose = camAt(f, [
-    { at: back, pos: [0.95, 0.75, 1.75], look: [LANE.splash[0], LANE.splash[1] + 0.1, LANE.splash[2]], fov: 38 },
+    { at: back, pos: [0.7, 0.8, 1.35], look: [SPLASH[0], SPLASH[1], SPLASH[2]], fov: 40 },
     { at: came, pos: FIRST.pos, look: FIRST.look, fov: FIRST.fov },
-  ], 14);
+  ], 16);
   return (
     <Lane f={f} pose={pose} ripple={Math.max(0, f - back) % 40}>
-      <SimCard at={[LANE.splash[0], LANE.splash[1] + 0.006, LANE.splash[2]]} rot={[-Math.PI / 2, 0, 0.6]} s={2.2 * glint} />
+      <SimCard at={[SPLASH[0], SPLASH[1] + 0.006, SPLASH[2]]} rot={[-Math.PI / 2, 0, 0.6]} s={3 * glint} />
       <Thief hold={PHONE_AT} />
       <Phone at={PHONE_AT} s={1.4} rot={[0, -0.15, 0]} tray={0} sim="#e8e4dc" />
     </Lane>

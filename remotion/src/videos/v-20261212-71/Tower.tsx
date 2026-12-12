@@ -1,12 +1,19 @@
 // Tower: "हर मोबाइल टावर, जुड़ते हर फ़ोन को इस लिस्ट से मिलाता है।"
-// A rooftop mast over the night city: "टावर,": the antennas pulse, rings spread; "जुड़ते": beads rise from the windows
-// to the tower; "फ़ोन": each bead carries a short digit line; "मिलाता": each arrives, is checked, and passes green.
+// A rooftop mast over the night city, the whole mast and the lit windows in one wide shot: "टावर,": the antennas
+// pulse and rings spread; "जुड़ते": a glowing bead with a short trail rises from each lit window to the mast, one after
+// another; "फ़ोन": each bead carries its digit line; arrived beads circle the antennas, waiting; "मिलाता": the camera
+// has eased up to the antennas and the beads are checked one by one: each flashes green with its digits and drops
+// back to its window (connected).
 import React from "react";
 import { Punch } from "../../three/daylight/howrah";
 import type { SceneProps } from "../../scenes/kit";
 import { motion } from "../../flat/kit";
 import { Bead, DigitLine, TOWER, WINDOWS } from "../../three/daylight/imei";
-import { camAt, k01, lerp3, Roof } from "./props";
+import type { V3 } from "../../three/daylight/stage";
+import { arc, camAt, k01, lerp3, Roof } from "./props";
+
+const CYAN = "#7ff3ff";
+const GREEN = "#5cff8a";
 
 const Tower: React.FC<SceneProps> = (p) => {
   const m = motion(p);
@@ -17,32 +24,39 @@ const Tower: React.FC<SceneProps> = (p) => {
   const match = m.at("मिलाता", 56);
   const ant = TOWER.ant;
   const pose = camAt(f, [
-    { at: 0, pos: [7, 3.5, 9], look: [0, 5, -3], fov: 46 },
-    { at: join, pos: [5, 5.5, 5], look: [-1, 5, -6], fov: 44 },
-    { at: match, pos: [2.2, 8.6, 1.4], look: [ant[0], ant[1], ant[2]], fov: 40 },
-  ], 16);
+    { at: 0, pos: [9, 5, 10], look: [-0.5, 4.5, -6], fov: 50 },
+    { at: join, pos: [7.5, 6, 8], look: [-0.5, 5.2, -5], fov: 48 },
+    { at: match - 10, pos: [4.5, 8.6, 4.2], look: [0, 7.9, -2.5], fov: 46 },
+  ], 26);
+  const travel = 24;
   return (
     <Roof f={f} pose={pose} pulse={f >= tw ? (f - tw) % 50 : -1}>
-      <Punch f={f} hit={match} at={ant} amt={0.08}>{WINDOWS.map((w, i) => {
-        const start = join + i * 5;
-        const k = k01(f, start, 26);
-        if (k <= 0) return null;
-        const arrived = k >= 1;
-        const at = lerp3(w, ant, k);
-        const pass = arrived ? Math.max(0, 1 - (f - start - 26) / 18) : 0;
-        const green = f >= match - 4;
+      <Punch f={f} hit={match} at={ant} amt={0.05}>{WINDOWS.map((w, i) => {
+        const start = join + i * 4;
+        if (f < start) return null;
+        const k = k01(f, start, travel);
+        // waiting: a slow orbit round the antennas
+        const a = i * 0.8 + (f - start - travel) * 0.06;
+        const orbit: V3 = [ant[0] + Math.sin(a) * 1.1, ant[1] - 0.3 + 0.15 * Math.sin(a * 1.7), ant[2] + Math.cos(a) * 1.1];
+        const checked = match + i * 2;
+        const ok = f >= checked;
+        const down = k01(f, checked + 6, 18);
+        const flash = ok ? Math.max(0, 1 - (f - checked) / 10) : 0;
+        let at: V3;
+        if (k < 1) at = arc(w, orbit, k, 1.5);
+        else if (!ok || down <= 0) at = orbit;
+        else at = arc(orbit, w, down, 0.6);
+        const trail = k < 1 ? [0.06, 0.12, 0.18].map((d) => arc(w, orbit, Math.max(0, k - d), 1.5)) : [];
+        const color = ok ? GREEN : CYAN;
+        if (down >= 1) return null;
         return (
           <group key={i}>
-            {!arrived && <Bead at={at} r={0.5} color="#7ff3ff" />}
-            {!arrived && f > ph && <DigitLine at={[at[0], at[1] + 0.45, at[2]]} w={1.4} k={0.9} seed={`ph${i}`} />}
-            {arrived && pass > 0 && <Bead at={ant} r={0.9 * pass + 0.3} color={green ? "#5cff8a" : "#7ff3ff"} k={pass} />}
+            {trail.map((t, j) => <Bead key={j} at={t} r={0.45 - j * 0.1} color={CYAN} k={0.5 - j * 0.14} />)}
+            <Bead at={at} r={0.7 + 0.6 * flash} color={color} />
+            {f > ph && <DigitLine at={[at[0], at[1] + 0.6, at[2]]} w={1.6} k={ok ? 1 - down : 0.9} seed={`ph${i}`} color={color} />}
           </group>
         );
       })}</Punch>
-      {f >= match && [0, 1, 2].map((j) => {
-        const r = f - match - j * 10;
-        return r > 0 && r < 30 ? <Bead key={j} at={[ant[0] + (j - 1) * 0.6, ant[1] + 0.8, ant[2] + 0.6]} r={0.35} color="#5cff8a" k={1 - r / 30} /> : null;
-      })}
     </Roof>
   );
 };

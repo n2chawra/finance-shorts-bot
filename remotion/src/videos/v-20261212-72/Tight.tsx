@@ -32,7 +32,7 @@ const Tight: React.FC<SceneProps> = (p) => {
   const pose = camAt(f, [
     { at: 0, pos: [0.6, 4.4, 9.5], look: [MID[0], MID[1] - 0.6, MID[2]], fov: 48 },
     { at: heat, pos: [0.8, 3.0, 13], look: [0, 5.0, -1.2], fov: 48 },
-    { at: ok, pos: [0.5, 4.6, 9], look: [mid[0], mid[1], mid[2]], fov: 44 },
+    { at: ok, pos: [0.5, 3.8, 10.5], look: [mid[0], mid[1] - 1.8, mid[2]], fov: 46 },
   ], 16);
   return (
     <Street f={f} pose={pose} weather={f >= heat ? "summer" : "winter"}>

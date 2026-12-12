@@ -366,7 +366,7 @@ export const TestStand: React.FC<{ k: number; band: number; fig?: string; figK?:
       {/* the dial on its post */}
       <mesh position={[STAND.dial[0], 0.65, STAND.dial[2] - 0.05]} material={steel}><cylinderGeometry args={[0.03, 0.03, 1.3, 8]} /></mesh>
       <group position={STAND.dial}>
-        <mesh position={[0, 0, -0.02]} castShadow material={mat("dialcase", "#30353a", 0.4, 0.6)}><cylinderGeometry args={[0.27, 0.27, 0.05, 40]} /></mesh>
+        <mesh position={[0, 0, -0.03]} rotation-x={Math.PI / 2} castShadow material={mat("dialcase", "#30353a", 0.4, 0.6)}><cylinderGeometry args={[0.27, 0.27, 0.05, 40]} /></mesh>
         <mesh position={[0, 0, 0.006]}><circleGeometry args={[0.25, 48]} /><meshBasicMaterial map={dtex} toneMapped={false} /></mesh>
       </group>
       {/* the drum of conductor */}

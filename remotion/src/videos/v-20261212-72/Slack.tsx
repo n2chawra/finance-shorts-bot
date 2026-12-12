@@ -20,7 +20,7 @@ const Slack: React.FC<SceneProps> = (p) => {
   const mid = wirePoint(insulator(0, 2), insulator(1, 2), 0.5, sag);
   const pose = camAt(f, [
     { at: 0, pos: FIRST.pos, look: FIRST.look, fov: FIRST.fov },
-    { at: shrink, pos: [0.6, 5.4, 8], look: [mid[0], mid[1] + 0.3, mid[2]], fov: 46 },
+    { at: shrink, pos: [0.6, 4.0, 9.5], look: [mid[0], mid[1] - 1.6, mid[2]], fov: 46 },
   ], 16);
   return (
     <Street f={f} pose={pose} weather="night">

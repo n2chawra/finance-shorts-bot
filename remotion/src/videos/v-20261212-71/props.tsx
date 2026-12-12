@@ -16,21 +16,24 @@ export { Cam, camAt, k01 };
 export type { CamKey };
 export type Pose = { pos: V3; look: V3; fov: number };
 
-/** the hook's first view: the thief under the lamp, the phone in his hands, the drain in front */
-export const FIRST: CamKey = { at: 0, pos: [0.45, 1.3, 1.45], look: [0.12, 0.85, 0.4], fov: 40 };
+/** the hook's first view: from the lane's side, the thief whole from the knees up under the lamp, the phone in his
+ * hands, its side (where the SIM tray is) toward us */
+export const FIRST: CamKey = { at: 0, pos: [1.25, 1.35, 1.25], look: [0.1, 1.25, 0.25], fov: 40 };
+/** where the thrown SIM lands in the drain: close to the thief so the throw and the splash share his shot */
+export const SPLASH: V3 = [0.3, LANE.splash[1], LANE.drainZ];
 /** the phone close in the lane */
 export const PHONE_AT: V3 = LANE.hand;
 
 /** the thief standing in the lane facing the camera, both hands on a point (the phone) */
-export const Thief: React.FC<{ hold: V3; feet?: V3; yaw?: number; lean?: number }> = ({ hold, feet = [0.02, 0, -0.18], yaw = -Math.PI / 2, lean = 0.12 }) => (
-  <Person feet={feet} yaw={yaw} lean={lean} shirt="#2b2f3a" hands={[[hold[0] - 0.075, hold[1] - 0.11, hold[2] - 0.03], [hold[0] + 0.075, hold[1] - 0.11, hold[2] - 0.03]]} />
+export const Thief: React.FC<{ hold: V3; feet?: V3; yaw?: number; lean?: number; right?: V3 }> = ({ hold, feet = [0.02, 0, -0.18], yaw = -Math.PI / 2, lean = 0.12, right }) => (
+  <Person feet={feet} yaw={yaw} lean={lean} shirt="#2b2f3a" hands={[[hold[0] - 0.075, hold[1] - 0.11, hold[2] - 0.03], right ?? [hold[0] + 0.075, hold[1] - 0.11, hold[2] - 0.03]]} />
 );
 
-export const Lane: React.FC<{ f: number; pose: Pose; ripple?: number; focus?: V3 | null; children?: React.ReactNode }> = ({ f, pose, ripple = -1, focus = null, children }) => (
+export const Lane: React.FC<{ f: number; pose: Pose; ripple?: number; splash?: V3; focus?: V3 | null; children?: React.ReactNode }> = ({ f, pose, ripple = -1, splash = SPLASH, focus = null, children }) => (
   <Freeze frame={f}>
     <DayStage sun={LANE_SUN} fog={LANE_FOG} fogColor={LANE_FOG_COLOR} shadowBox={3} shadowAt={[0, 0.5, 0]} focus={focus} exposure={1.2} grade="night">
       <Cam pose={pose} />
-      <NightLane t={f} ripple={ripple} />
+      <NightLane t={f} ripple={ripple} at={splash} />
       {children}
     </DayStage>
   </Freeze>
