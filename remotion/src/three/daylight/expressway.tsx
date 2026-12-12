@@ -421,6 +421,7 @@ export const Cabin: React.FC<{ x: number; z: number; msg?: number; buzz?: number
 
 /** the phone's screen: a home screen, and from `msg` 0..1 the e-challan message sliding in */
 export function phoneTexture(msg: number, title: string, body: string): THREE.CanvasTexture {
+  msg = q(msg, 8);   // draw exactly what the cache key names (a parallel render reuses it)
   return canvasTex(`ex-phone-${q(msg, 8)}-${title}-${body}`, 360, 720, (g) => {
     const grd = g.createLinearGradient(0, 0, 0, 720); grd.addColorStop(0, "#1e3a5f"); grd.addColorStop(1, "#3e6a8a");
     g.fillStyle = grd; g.fillRect(0, 0, 360, 720);
