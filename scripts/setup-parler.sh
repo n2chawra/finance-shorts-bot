@@ -13,7 +13,9 @@
 #
 # Python: torch (CPU-only wheel), parler-tts at a pinned commit, then protobuf>=5.26 (sentencepiece's
 # generated code imports google.protobuf.runtime_version; parler-tts pulls an older protobuf. pip then
-# warns that descript-audiotools wants protobuf<5: harmless, the audio tools don't use it).
+# warns that descript-audiotools wants protobuf<5: harmless, the audio tools don't use it). Last, a check
+# that torch and torchaudio import as one matching CPU pair (reinstalled as 2.11.0+cpu if not) and that
+# Parler itself imports; the script fails there rather than leave a run that can't voice a line.
 #
 # Cost: Parler speaks ~18-25x slower than real time on a 4-core CPU (no GPU), so a Hindi video run
 # spends ~15 min of voice per 45 s Short; loading the model takes ~25-50 s and ~3.6 GB of RAM.
@@ -50,7 +52,18 @@ if ! "$PY" -c "import google.protobuf.runtime_version" 2>/dev/null; then
   pipi "protobuf>=5.26"
   stage "protobuf>=5.26 installed"
 fi
-stage "packages ready"
+# torch and torchaudio must be one matching CPU pair (2026-12-12: the image had torch 2.15.0+cpu next to a CUDA
+# torchaudio 2.11.1 pulled in by parler-tts's dependencies; torchaudio then failed with "libcudart.so.13: cannot
+# open shared object file" and no Hindi line could be voiced). The CPU index's newest torchaudio is 2.11, so pin both.
+TORCH_PAIR=("torch==2.11.0+cpu" "torchaudio==2.11.0+cpu")
+if ! "$PY" -c "import torch, torchaudio" 2>/dev/null; then
+  pipi "${TORCH_PAIR[@]}" --index-url https://download.pytorch.org/whl/cpu
+  stage "torch and torchaudio reinstalled as a matching CPU pair"
+fi
+if ! err=$("$PY" -c "import torch, torchaudio; from parler_tts import ParlerTTSForConditionalGeneration" 2>&1); then
+  echo "setup-parler: the voice stack does not import: $(echo "$err" | tail -1)" >&2; exit 1
+fi
+stage "packages ready ($("$PY" -c "import torch, torchaudio; print('torch', torch.__version__, 'torchaudio', torchaudio.__version__)"))"
 
 # --- model files ---
 ok() {   # ok <hash> <path>: the file is there with this hash
