@@ -25,6 +25,7 @@ import { FlagArt, hasFlag } from "./flags";
 import { country, useAt, useMap } from "./map";
 import { textWidth } from "../design/fit";
 import { labelZone } from "./zone";
+import { ShapeFace, faceSpot, type Mood } from "./faces";
 
 type Country = Feature<Geometry, { name: string }>;
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
@@ -68,7 +69,10 @@ export function outFrames(rounds: ElimRound[], fps = 30): Map<string, number> {
 export const Eliminate: React.FC<{
   field: string[]; rounds: ElimRound[]; fill?: string; fills?: Record<string, string>; style?: "crack" | "drop" | "fade";
   sea?: string; ghost?: number; hi?: string[]; hit?: number; detail?: "110m" | "50m"; k?: number;
-}> = ({ field, rounds, fill = "#f2b544", fills = {}, style = "crack", sea = "#8ec5e0", ghost = 0.45, hi = [], hit, detail = "110m", k = 1 }) => {
+  /** faces on the countries in play (all, or these names): calm, then sweating in the second before their round
+   * takes them, shocked as they crack, crying as they fall; the survivors in `hi` proud (faces.tsx) */
+  faces?: boolean | string[]; faceMax?: number;
+}> = ({ field, rounds, fill = "#f2b544", fills = {}, style = "crack", sea = "#8ec5e0", ghost = 0.45, hi = [], hit, detail = "110m", k = 1, faces = false, faceMax = 150 }) => {
   const { path } = useMap();
   const { t, fps } = useClock();
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
@@ -87,6 +91,15 @@ export const Eliminate: React.FC<{
     return { name, c, d: path(c) ?? "", p };
   });
   // the holes first (gone and going countries leave sea behind), then the survivors, then the ones falling over them
+  const faceSet = faces === true ? null : new Set(faces || []);
+  const hasFace = (n: string) => faces !== false && (faceSet === null || faceSet.has(n));
+  const moodOf = (name: string, p: number): Mood => {
+    if (p >= CRACK) return "cry";
+    if (p >= 0) return "shock";
+    if (hiSet.has(name)) return "proud";
+    const at = when.get(name);
+    return at !== undefined && t >= at - fps * 1.2 ? "worried" : "neutral";
+  };
   const holes = items.filter((it) => it.p >= CRACK);
   const standing = items.filter((it) => it.p < CRACK);
   const falling = items.filter((it) => it.p >= CRACK && it.p < 1);
@@ -136,10 +149,16 @@ export const Eliminate: React.FC<{
             <g transform={`translate(${cx} ${cy + dy}) rotate(${rot}) scale(${s}) translate(${-cx} ${-cy})`}>
               <path d={it.d} fill={shade(col, -0.25)} stroke={INK} strokeWidth={STROKE * 0.6} strokeLinejoin="round" />
               {style === "crack" ? <Cracks name={it.name} c={it.c} d={it.d} p={1} uid={uid} /> : null}
+              {hasFace(it.name) ? (() => { const f = faceSpot(path as never, it.c, { max: faceMax }); return f ? <ShapeFace x={f.x} y={f.y} s={f.s} mood="cry" seed={`el-${it.name}`} /> : null; })() : null}
             </g>
           </g>
         );
       })}
+      {/* the faces of the countries still standing (cracking ones included), over every fill */}
+      {faces !== false ? standing.filter((it) => hasFace(it.name)).map((it) => {
+        const f = faceSpot(path as never, it.c, { max: faceMax });
+        return f ? <ShapeFace key={`fc${it.name}`} x={f.x} y={f.y} s={f.s} mood={moodOf(it.name, it.p)} hit={hit} seed={`el-${it.name}`} /> : null;
+      }) : null}
       {/* a ring where each loser was, as it drops */}
       {falling.map((it) => {
         const [[x0, y0], [x1, y1]] = path.bounds(it.c);

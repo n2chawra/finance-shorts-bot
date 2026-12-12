@@ -284,6 +284,36 @@ every video look the same: one skyline, floating cards, a header of text. Never 
    - **It stays on the hook's thing** and shows the next fact on it, bigger, not a cut-away to backstory, an
      archive page or a country-wide count; its place or things share a word with the hook's (a note from lint).
 
+18. **Long-video techniques** (owner, 2026-12-12, from `channels/geography-maps-geopolitical-mysteries/style-study/
+   2026-12-12-long-references.md`; landscape long videos only, never a Short). Read the beat's `params.hud` the writer
+   set; the platform draws the HUD, you keep its areas clear.
+   - **Keep the HUD areas clear of your own text and key things.** The progress HUD (`structure.progress`, drawn on
+     every landscape beat except `end`) takes the top-right corner (about x >= 1260, y <= 200 on 1920x1080); its name
+     card (`params.hud.card`) takes the bottom-left just above the captions (about x <= 760, y 750-890). Don't put
+     titles, banners, counters or the figure there; a beat that must use the area sets `params.hud.hide: true` (or
+     `card: false`) and says why in `params.shows`. Don't build a chapter bar or a round counter of your own (like
+     L-20261211-11's `ChapterBar`): the HUD is it. Its `count` and card text are placeholders from the writer.
+   - **Faces on places.** On a country or realm that something happens to, use `remotion/src/flat/faces.tsx`:
+     `<Eliminate faces />` (losers sweat in the second before their round, shock as they crack, cry as they fall;
+     survivors in `hi` are proud), `<SizedBy faces />` (growers grin, shrinkers frown), `<Realm face="shock" />` and, for
+     a mood that follows the line, `CountryFace`/`ShapeFace` with `moodAt` keyed on spoken words (`worried` as the line
+     nears, `sad` when it loses ground, `dizzy` on a split). Our own drawing; no face on a country too small to carry
+     one (`CountryFace` returns nothing).
+   - **Tiny places get an inset.** A microstate or island too small to read at the shot's scale (Vatican, Fiji across
+     the date line, Malta) goes in `Magnifier` (`flat/studied.tsx`) on its word, with its name and, from `params.fig`,
+     its figure.
+   - **Event scenes in `long_map_history`.** About every 30-40 s the writer marks a beat `role: event`: cut away from
+     the map to a directed scene built from existing places and the cast (a treaty room, a river crossing, a siege, a
+     port) with action running the whole beat (arrows fly, boats move, a crowd advances; a real moment every 3 spoken
+     words) and the two sides named on an "A x B" banner (neutral names, drawn clear of the HUD areas). Then cut back to
+     the map on the next beat. True history only; the war rules of the channel's `profile.md` hold (no gore, no
+     side, no winner).
+   - **End on the map.** The `end` beat's `params.backdrop: "last"` keeps the final map dimmed behind the end card; a
+     world-rule video may end on `params.board` (a ranked top-10, rows `{ name, text }`, `text` from placeholders). The
+     params are defined in `renderer/templates/long_story/README.md` (the end card).
+   - **Cold open**: the writer's first beats preview the 2-3 most extreme payoffs; direct them like a trailer, each on
+     its own place with its figure from `params.fig`, then the question, then the promise.
+
 ## Studied rules
 
 Read `channels/<channel>/study/rules.json` (techniques the Study page took from studied videos) and

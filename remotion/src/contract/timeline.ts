@@ -131,7 +131,11 @@ export const Timeline = z.object({
   sources: z.string().nullable().optional(),
   thumbnail: Thumbnail.nullable().optional(),
   // the story's promised steps, drawn as a level tracker by studio/hud.tsx (2026-10-26)
-  structure: z.object({ levels: z.array(z.string()).max(6).default([]) }).nullable().optional(),
+  structure: z.object({
+    levels: z.array(z.string()).max(6).default([]),
+    // a long video's progress HUD (fx/progress.tsx, 2026-12-12)
+    progress: z.object({ kind: z.enum(["rounds", "steps"]), steps: z.array(z.string()).min(2).max(30), label: z.string().optional() }).optional(),
+  }).nullable().optional(),
   // extra thumbnails for YouTube's Test & Compare (long videos), rendered as thumbnail-b.png, thumbnail-c.png
   thumbnailVariants: z.array(Thumbnail).max(2).default([]),
   // the script's currency (renderer/engine/formatting.py): count-ups format in it; rupees before 2026-10-18

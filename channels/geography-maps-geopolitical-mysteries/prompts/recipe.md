@@ -210,6 +210,19 @@ Rules for all three:
 - **Stop rule** (formats.json `longStop`): a long video under 1,000 impressions or 3% click-through at 7 days kills its
   topic and angle; if none of the first 4 reaches 2,000 views at 7 days, long videos pause and the owner is told.
 
+Rules for all three, from the 12 Dec study (`style-study/2026-12-12-long-references.md`; owner, 2026-12-12):
+- **Cold open, then the promise.** The first 5-8 s preview the 2-3 most extreme sourced payoffs of the video, then the
+  question, then the promise ("15 rounds, 1 survives" / "6 eras" / "every region, one rule"), all within ~15 s. Figures only
+  from placeholders; each preview is a result the video later computes. This replaces the "first 5 seconds" picture below
+  where they differ; the rule on a sign or the changed map is still on screen.
+- **A scoreboard that never leaves.** Set `structure.progress` (`rounds` for elimination, `steps` for the eras of map
+  history or the region checklist of a world rule) and `params.hud` on beats (step, `count` placeholder, name card when the
+  subject changes). The platform draws it top-right and bottom-left; the video has no chapter bar of its own.
+- **Countries have faces.** Eliminate, SizedBy and Realm show moods on the words (sweat, shock, cry, grin, proud, dizzy);
+  the writer says what happens to each country so a mood can land.
+- **Tiny places get an inset** (`Magnifier`); **the end stays on the map**: `params.backdrop: "last"` keeps the final map dimmed
+  behind the end card; a world-rule video may end on a ranked top-10 `params.board`.
+
 ### Elimination on real data (`long_elimination`)
 - **First 5 seconds:** the whole world map with the rule on a sign ("Fewer than 2 neighbours? Deleted.") and the first
   countries already greying out on the word; the viewer's region in view by 5 s. No figure in the first 3 s.
@@ -222,6 +235,9 @@ Rules for all three:
 - **Payoff:** the survivor and the one number that saved it, and how close the runner-up came (a computed difference).
 - **Device:** choropleth grey-out on words; the physics kit's rolling ball (renderer/physics, `remotion/src/flat/physics.tsx`)
   only as a said, visible tie-break between two real values, never to decide who survives.
+- **2026-12-12:** `progress.kind: "rounds"`, one step per round named by its rule (<= 22 characters), `label: "LEFT"`, each
+  round's `count` the survivors placeholder; losers' faces sweat, shock, cry; knocked-out countries stay greyed with their
+  sad faces; the cold open previews the biggest cut and the survivor's number.
 - **Title:** the rule as people search it ("Fewer Neighbours Than This? Your Country Is Deleted"); our own rule every
   time, never theirs (a line, a ball, a flag, a city).
 
@@ -233,6 +249,10 @@ Rules for all three:
   giant") → the surprise at ~70% → the viewer's country → the top 3 → back to the normal map, the difference named.
 - **Payoff:** the most surprising size change, computed.
 - **Device:** a cartogram on the flat map (each country scaled by its value, the real outline ghosted).
+- **2026-12-12:** the cold open is the 3 most extreme results ("Japan GIANT", "Russia gone") before any explanation, then
+  the question at ~8 s; `progress.kind: "steps"` is the region checklist (Equator, Tropics, ...) with growers grinning and
+  shrinkers frowning, each country's name card showing its factor from a placeholder; ends on `params.board` (top-10 of the
+  biggest changes) over the final map.
 - **Rule choice:** one sourced, measured value per country that nobody in the scan used this month (not McDonald's,
   TikTok, Facebook, Starbucks, YouTube, population or the same clock).
 
@@ -244,4 +264,10 @@ Rules for all three:
   change → today's outline, each era's outline ghosted over it.
 - **Payoff:** the most surprising true change (how much was lost or gained, computed from the shapes).
 - **Device:** year slider, borders erased and redrawn, pieces lifting off to the neighbour that took them.
+- **2026-12-12:** open on today's country with a face and "How did it get here?", then the 2-3 biggest changes as a cold
+  open, then the promise ("6 eras"); `progress.kind: "steps"` = the eras (a medallion row that fills) with `count` the year
+  placeholder (`label: "YEAR"`). **Every 30-40 s an off-map event scene** (`role: event`: a treaty room, a river crossing, a
+  siege) built from existing places and the cast, action all beat, an "A x B" banner of the two sides, then back to the map;
+  the country's face shows its mood (pale under occupation, dizzy on a split). Tiny or far pieces in a `Magnifier`. Ends on
+  today's map (`backdrop: "last"`) with a comment question in the name card. War rules above hold for every event scene.
 - **True to today**: where historians disagree, say so; the war years follow the war rules.

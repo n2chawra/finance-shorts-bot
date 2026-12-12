@@ -309,6 +309,23 @@ states, a moving line, a region's fill), which covers most "how X got its shape"
 historical provinces would need Natural Earth's admin-1 states (public domain; not installed here) built like
 `data/india.json`.
 
+**Faces on places (`faces.tsx`, 2026-12-12; owner, from the long-video study).** A country gets a face that reacts to what
+happens to it, our own drawing (the cast's ink, eyes and brows), never another channel's. `ShapeFace` (x, y, s, mood, look,
+k, hit, out, seed) draws a face anywhere; `CountryFace` (name, mood, size, at, ...) puts one on a country's main piece inside a
+`WorldMap` and draws nothing when the country is too small to carry it; `faceSpot` gives any feature's middle and size;
+`moodAt(t, [{at, mood}])` picks a mood from spoken-word frames; `moodForFactor(f)` maps a size factor to a mood. Moods:
+neutral, happy, grin, proud, worried, sad, cry, shock, angry, dizzy. Options on the long pieces: `<Eliminate faces />`
+(losers sweat in the second before their round, shock as they crack, cry as they fall; survivors in `hi` are proud),
+`<SizedBy faces />` (growers grin, shrinkers frown by `moodForFactor`), `<Realm face="shock" />` (the director sets the
+mood on words with `moodAt`). A face is pure and has no text, so the layout probe skips it.
+
+**Tiny places: `Magnifier` (`studied.tsx`).** A microstate or island too small to read at the shot's scale (Vatican, Fiji at
+the date line) goes in a `Magnifier` inset on its word, with its name and a figure from `params.fig`. Long videos use it.
+
+**The HUD is the platform's** (`structure.progress`, `params.hud`, `renderer/templates/long_story/README.md`): top-right
+(x >= 1260, y <= 200) and the name card bottom-left (x <= 760, y 750-890) of a 1920 x 1080 beat are not yours; keep a beat's
+own text and pieces out of them.
+
 Test reels (Root, 1920 × 1080): `EliminationSheet` (`--frame=70`, `130`, `185`, `290`, `350`), `SizedBySheet` (`55`,
 `115`, `220`), `HistorySheet` (`30`, `90`, `140`, `215`, `290`), `LongKitSheet` (above). Each draws a sample caption
 band (`sheets/longBand.tsx`) so a still shows whether labels clear the captions.

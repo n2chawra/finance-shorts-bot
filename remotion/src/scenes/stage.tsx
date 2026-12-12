@@ -8,6 +8,8 @@ import { Sikka } from "../cast/Sikka";
 import type { Expression } from "../cast/face";
 import { blinkAt, settle } from "../cast/acting";
 import { FONT } from "../design/fonts";
+import { FlagArt, hasFlag } from "../flat/flags";
+import { LONG_CAPTION_TOP } from "../fx/captionZone";
 import { Actor, type ActorSpec, at, Chip, clamp, DataSet, ease, easeOut, Kinetic, pop, type SceneProps, sec, SETS, str } from "./kit";
 
 interface SikkaSpec { x: number; at?: string; expression?: Expression; cheer?: boolean; drop?: boolean }
@@ -151,7 +153,53 @@ const PlainEnd: React.FC<SceneProps> = (p) => {
 // The end card draws no characters (owner, 2026-12-11, on L-20261211-11): the studio cast (Rohan, Priya,
 // Sharma, Sikka) belonged to the deleted finance channel and read as another channel's characters on
 // geography's long videos. Every channel's end card is its text on its own palette.
+interface BoardRow { name: string; text: string; share?: number }
+
+/** An end card over the last map (params.backdrop "last"; StoryVideo draws the previous beat dimmed underneath):
+ * the question and follow line on a translucent dark card, and, with params.board, a ranked top list beside it
+ * (rank, flag, name, the figure string Python resolved; a bar only from the row's own `share` 0..1). */
+const MapEnd: React.FC<SceneProps> = (p) => {
+  const { width: w, height: h, palette: pal } = p.tl;
+  const t = sec(p);
+  const rows = (Array.isArray(p.beat.params.board) ? (p.beat.params.board as BoardRow[]) : []).filter((r) => r && typeof r.name === "string").slice(0, 10);
+  const board = rows.length > 0;
+  const capTop = h * LONG_CAPTION_TOP;
+  const cardL = 70, cardT = 60, cardW = board ? 700 : 1000;
+  const rowH = Math.min(84, (capTop - 40 - cardT) / Math.max(rows.length, 1));
+  const boardL = cardL + cardW + 50, boardW = w - boardL - 70;
+  const assumption = str(p.beat.params.assumption);
+  return (
+    <AbsoluteFill>
+      <div style={{ position: "absolute", left: cardL, top: cardT, width: cardW, padding: "36px 44px", borderRadius: 28, boxSizing: "border-box",
+        background: "rgba(10,14,26,0.74)", opacity: clamp(t / 0.4), transform: `translateY(${(1 - easeOut(t / 0.5)) * 20}px)` }}>
+        <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: board ? 56 : 70, lineHeight: 1.1, color: pal.text }}>{str(p.beat.params.cta)}</div>
+        <div style={{ marginTop: 28, fontFamily: FONT, fontWeight: 700, fontSize: board ? 40 : 46, color: pal.accent, opacity: clamp((t - 0.7) / 0.4) }}>{str(p.beat.params.follow)}</div>
+        {assumption && <div style={{ marginTop: 22, fontFamily: FONT, fontWeight: 500, fontSize: 32, lineHeight: 1.3, color: pal.muted, opacity: clamp((t - 1.2) / 0.4) }}>{assumption}</div>}
+      </div>
+      {board && rows.map((r, i) => {
+        const k = easeOut((t - 0.4 - i * 0.22) / 0.4);
+        const top = cardT + i * rowH;
+        const fh = Math.round(rowH * 0.5), fw = Math.round(fh * 1.5);
+        const barMax = boardW * 0.36;
+        return (
+          <div key={i} style={{ position: "absolute", left: boardL, top, width: boardW, height: rowH - 8, borderRadius: 16, boxSizing: "border-box",
+            background: "rgba(10,14,26,0.74)", display: "flex", alignItems: "center", gap: 20, padding: "0 24px", opacity: k, transform: `translateX(${(1 - k) * 60}px)` }}>
+            <div style={{ width: 52, fontFamily: FONT, fontWeight: 800, fontSize: 36, color: pal.accent, textAlign: "right" }}>{i + 1}</div>
+            <svg width={fw} height={fh} style={{ flexShrink: 0 }}>{hasFlag(r.name) && <FlagArt name={r.name} w={fw} h={fh} wave={false} />}</svg>
+            <div style={{ flex: 1, fontFamily: FONT, fontWeight: 700, fontSize: 34, color: pal.text, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.name}</div>
+            {typeof r.share === "number" && <div style={{ width: barMax, height: 14, borderRadius: 7, background: "rgba(255,255,255,0.12)", overflow: "hidden" }}>
+              <div style={{ width: barMax * clamp(r.share) * k, height: 14, background: pal.accent }} />
+            </div>}
+            <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 34, color: pal.text, minWidth: 130, textAlign: "right" }}>{r.text}</div>
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
 export const EndScene: React.FC<SceneProps> = (p) => {
+  if (p.beat.params.backdrop === "last" && p.tl.width > p.tl.height) return <MapEnd {...p} />;
   if (p.tl.cast === "none") return <PlainEnd {...p} />;
   const { width: w, height: h, palette: pal } = p.tl;
   const t = sec(p);

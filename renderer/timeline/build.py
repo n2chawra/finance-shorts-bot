@@ -377,15 +377,57 @@ def _thumbnail_variants(script: dict, figures: dict[str, str], results: dict) ->
 
 
 def _structure(spec: dict | None) -> dict | None:
-    """A story's promised steps: `{"levels": ["Sell", "Borrow", "Never sell"]}`, short names, no figures."""
+    """A story's promised steps: `{"levels": ["Sell", "Borrow", "Never sell"]}`, short names, no figures; and/or a long
+    video's progress HUD (remotion/src/fx/progress.tsx, 2026-12-12): `{"progress": {"kind": "rounds" | "steps",
+    "steps": ["Equator", ...], "label": "LEFT"}}`, 2 to 30 step names without digits (the HUD numbers them)."""
     if not spec:
         return None
+    out: dict = {}
     levels = spec.get("levels") or []
-    if not isinstance(levels, list) or not 2 <= len(levels) <= 6 or not all(isinstance(x, str) and 0 < len(x) <= 18 for x in levels):
-        raise ValueError("structure.levels: 2 to 6 short names (18 characters at most), e.g. [\"Sell\", \"Borrow\", \"Never sell\"]")
-    if any(re.search(r"\d", x) for x in levels):
-        raise ValueError("structure.levels: names only, no digits (the tracker numbers them)")
-    return {"levels": levels}
+    if levels or "progress" not in spec:
+        if not isinstance(levels, list) or not 2 <= len(levels) <= 6 or not all(isinstance(x, str) and 0 < len(x) <= 18 for x in levels):
+            raise ValueError("structure.levels: 2 to 6 short names (18 characters at most), e.g. [\"Sell\", \"Borrow\", \"Never sell\"]")
+        if any(re.search(r"\d", x) for x in levels):
+            raise ValueError("structure.levels: names only, no digits (the tracker numbers them)")
+        out["levels"] = levels
+    else:
+        out["levels"] = []
+    prog = spec.get("progress")
+    if prog is not None:
+        out["progress"] = _progress(prog)
+    return out
+
+
+def _progress(prog) -> dict:
+    """The progress HUD's spec, checked: a kind, its step names (words only) and an optional one-word counter label."""
+    if not isinstance(prog, dict) or prog.get("kind") not in ("rounds", "steps"):
+        raise ValueError('structure.progress.kind: "rounds" (an elimination) or "steps" (eras, regions)')
+    steps = prog.get("steps")
+    if not isinstance(steps, list) or not 2 <= len(steps) <= 30 or not all(isinstance(x, str) and 0 < len(x) <= 22 for x in steps):
+        raise ValueError("structure.progress.steps: 2 to 30 short names (22 characters at most)")
+    if any(re.search(r"\d", x) for x in steps):
+        raise ValueError("structure.progress.steps: names only, no digits (the HUD numbers them; a year goes in a beat's hud.count)")
+    out = {"kind": prog["kind"], "steps": steps}
+    label = prog.get("label")
+    if label is not None:
+        if not isinstance(label, str) or not 0 < len(label) <= 12 or re.search(r"\d", label):
+            raise ValueError("structure.progress.label: one short word for the counter (\"LEFT\", \"YEAR\"), no digits")
+        out["label"] = label
+    return out
+
+
+def _check_hud_steps(script: dict) -> None:
+    """Each beat's `params.hud.step` names one of the progress HUD's steps."""
+    prog = (script.get("structure") or {}).get("progress")
+    for i, b in enumerate(script.get("beats") or []):
+        hud = ((b.get("params") or {}).get("hud") or {}) if isinstance(b, dict) else {}
+        if not isinstance(hud, dict) or "step" not in hud:
+            continue
+        n = len(prog["steps"]) if isinstance(prog, dict) and isinstance(prog.get("steps"), list) else 0
+        st = hud["step"]
+        if not n or not isinstance(st, int) or isinstance(st, bool) or not 1 <= st <= n:
+            raise ValueError(f"beats[{i}].params.hud.step: a step number from 1 to {n} of structure.progress.steps" if n
+                             else f"beats[{i}].params.hud.step needs structure.progress (the HUD's steps)")
 
 
 # a thumbnail's notes on what it copies (YouTube ids, view counts, the pattern in words): never shown
@@ -880,6 +922,8 @@ def check_script(script: dict) -> dict:
         raise ValueError("a script with sourced facts needs a headline, board or directed beat, which shows where they come from")
     if len({b.id for b in beats}) != len(beats):
         raise ValueError("beat ids must be unique")
+    _structure(script.get("structure"))   # the promised steps and the progress HUD (fx/progress.tsx)
+    _check_hud_steps(script)
     scenes, out, timed = scene_names(), [], []
     tempo = float(script.get("tempo", TEMPOS[fmt]))
     speed = voice_speed(script, fmt, tempo)

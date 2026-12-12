@@ -70,6 +70,13 @@ of gold, a mountain of bills, the phone exploding with EMI notifications), the c
 big, the conflict or the number in the first line. It is custom-built for each video (owner,
 2026-10-21) from the library: characters, money kit, worlds, camera.
 
+## Long videos (2026-12-12)
+
+Landscape long videos are a game with a scoreboard: the platform's progress HUD (top-right) and name card (bottom-left)
+stay clear of your own text; countries get faces that react on the words (`flat/faces.tsx`); tiny places get a `Magnifier`
+inset; map-history videos cut to an off-map event scene every 30-40 s and back; they open on a cold open of the most
+extreme payoffs and end on the dimmed final map. Rules: `generator/prompts/director.md` rule 18.
+
 ## Check a still before anything is rendered
 
 Ask of every still: Is more than half of it flat background? Is the subject small? Is a number

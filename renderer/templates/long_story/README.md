@@ -116,6 +116,36 @@ and a red tank with "It was full": only someone who already knew the story could
   feels ("NOBODY WAS WARNED", "ONE TRUCK LIT IT"), never a riddle about a detail they haven't seen ("It was full").
   The channel's recipe still decides what is off limits (no victims' faces, no gore).
 
+## A game with a scoreboard, a cold open and event scenes (owner, 2026-12-12)
+
+From the study of three geography long videos that hold viewers (`channels/geography-maps-geopolitical-mysteries/
+style-study/2026-12-12-long-references.md`). Landscape long videos; the platform draws the HUD from the script.
+
+**The progress HUD** (on every beat except `end`). A viewer should always know how far the video is and how much is left.
+- Script: `"structure": {"progress": {"kind": "rounds" | "steps", "steps": ["Equator", "Tropics", ...], "label": "LEFT"}}`.
+  `steps` are 2-30 short names (at most 22 characters, no digits; the HUD numbers them); `label` is optional, one
+  word for the counter (`LEFT`, `YEAR`). `kind: rounds` is elimination ("ROUND 6 / 15" and the countries left);
+  `kind: steps` is map history (a row of era medallions that fill) or a world-rule region checklist.
+- Beat: `params.hud` = `{"step": 3, "count": "{left_3}", "card": {"name": "Poland", "title": "POLAND", "sub": "Joined the
+  union in {fact4}"}}`. `step` is 1-based and carries to later beats until changed; `count` is a placeholder only (the
+  counter rolls to it); `card` is the name card (`name` = a Natural Earth name, for the flag, optional; `title`, `sub`
+  may hold placeholders) or `false` to hide it; `"hide": true` shows no HUD on that beat. A new `card` when the subject
+  changes; never a figure typed.
+- Layout: the HUD takes the top-right corner (about x >= 1260, y <= 200), the name card the bottom-left above the captions
+  (about x <= 760, y 750-890). Write nothing that needs those areas. No video-specific chapter bar any more.
+
+**Cold open** (every long video). The first 5-8 s preview the 2-3 most extreme, sourced payoffs ("Japan grows twenty-four
+times", "Russia disappears"), then the question, then the promise ("15 rounds, 1 survives" / "6 eras"), all within about
+15 s. Figures only from placeholders as always; the payoffs are real results the video later computes.
+
+**Event scenes in `long_map_history`.** Every 30-40 s a beat with `role: event` leaves the map: a treaty room, a river
+crossing, a siege, a port, with action all beat long, and its `params.hud.card.title` or banner naming the two sides as
+"A x B" (neutral names). The next beat returns to the map. True history only; the channel's war rules hold. Elimination
+and world-rule videos stay on the map (faces and the HUD give them their rhythm).
+
+**Faces and tiny places** are the director's (`remotion/src/flat/README.md`): write what happens to each country in plain
+clauses (who is out, who grows) so its mood can follow the words.
+
 ## The script
 
 | field | |
@@ -227,7 +257,7 @@ icon (`{icon: "!" | "?" | "$" | "idea"}`) beside the character's head for about 
 | `chart` | lines drawing themselves, with marks | `series`, `series2`, `ticks`, `xticks`, `xLabel`, `label1`, `label2`, `marks` [{x, text, at}], `drawFrom`, `drawTo`, `gap`? {text: "{name.key}", at?}: when the two lines are two paths for the same money, name the distance between them with one computed figure (a `compare` or `gains` key, e.g. "{gap.diff} more"); half the videos shade the gap and pop this chip at its end (experiment `chart-gap-fill`), so always give it on a two-line chart |
 | `towers` | **avoid** (owner, 2026-10-19: bars are basic): compare with `fork` instead | `title`, `items` [{label, text, value, at, color: danger/good}] |
 | `checklist` | steps ticking off, active one highlighted | `title`, `items` [{text, icon: autopay/emi/debit/check}], `active`, `actor` |
-| `end` | the CTA, the cast, the assumption and the disclaimer | `cta`, `follow`, `assumption` |
+| `end` | the CTA, the cast, the assumption and the disclaimer | `cta`, `follow`, `assumption`; `backdrop: "last"`? (the card plays over the previous beat's last frame, dimmed: end a long video on its map); `board`? up to 10 rows `[{name: <Natural Earth country name>, text: "<figure, from a placeholder>", share?: 0..1 (bar)}]` drawn as a ranked top-10 with flags (long videos, with `backdrop`) |
 | `prop` | **a money prop carrying the figure, in a place** | `world`, `prop`, `text` (the figure), `value`?, `label`?, `kicker`?, `sub`?, `at`, `fill`? (stack 0..1), `level`? (bucket 0..1), `presenter`? |
 | `screen` | **a chart drawing itself on a wall screen**, led by a dot, with callouts | `world` (office), `city`?, `title`, `series` (the bad news, red), `series2`? (the good, green), `label1`, `label2`, `callouts` [{x: 0..1, text, at}], `source`?, `drawFrom`, `drawTo`, `pen`?, `presenter`? |
 | `source` | **the evidence: a drawn document card**, the spoken sentence highlighted yellow as it is read, the "Data: …" line at its foot | `publisher` (words), `title`?, `lines` [{text, highlight?, underline?, at?}] (facts as `{fact1}`; `underline` draws a red marker line under the words), `pen`?, `pattern`?/`world`?, `presenter`? |

@@ -25,6 +25,7 @@ import { INK, STROKE, shade } from "./kit";
 import { life, useClock } from "./life";
 import { countries, country, useAt, useMap } from "./map";
 import { textWidth } from "../design/fit";
+import { ShapeFace, type Mood } from "./faces";
 
 type Country = Feature<Geometry, { name: string }>;
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
@@ -52,9 +53,12 @@ export const Realm: React.FC<{
   names?: string[]; add?: [number, number][][]; cut?: [number, number][][]; fill: string; k?: number; from?: [number, number];
   shift?: [number, number]; lift?: number; pattern?: "hatch"; label?: string; labelAt?: [number, number]; labelSize?: number;
   hit?: number; out?: number; opacity?: number; detail?: "110m" | "50m"; edge?: string;
+  /** the realm's face (faces.tsx), at `faceAt` ([lon, lat]) or under its label; the director sets the mood on words
+   * (moodAt): proud when it grows, shocked at a partition, crying when it is gone; `faceSize` px (default from its size) */
+  face?: Mood; faceAt?: [number, number]; faceSize?: number;
 }> = ({
   names = [], add = [], cut = [], fill, k = 1, from, shift = [0, 0], lift = 0, pattern, label, labelAt, labelSize = 60,
-  hit, out, opacity = 1, detail = "50m", edge = INK,
+  hit, out, opacity = 1, detail = "50m", edge = INK, face, faceAt, faceSize,
 }) => {
   const { path } = useMap();
   const toXY = useAt();
@@ -86,6 +90,12 @@ export const Realm: React.FC<{
     return toXY(geoCentroid(best) as [number, number]);
   })()) : null;
   const labelK = clamp01((kk - 0.5) * 2.5);
+  const faceXY = face ? (faceAt ? toXY(faceAt) : (() => {
+    let best = parts[0]!, area = -1;
+    for (const p of parts) { const a = geoArea(p); if (a > area && a < 2 * Math.PI) { area = a; best = p; } }
+    return toXY(geoCentroid(best) as [number, number]);
+  })()) : null;
+  const faceS = faceSize ?? Math.min(170, Math.max(60, Math.min(x1 - x0, y1 - y0) * 0.4));
   return (
     <g opacity={fade * opacity} transform={`translate(${shift[0]} ${shift[1]})`}>
       <defs>
@@ -131,6 +141,9 @@ export const Realm: React.FC<{
         </g>
       </g>
       {kk < 1 ? <circle cx={bx} cy={by - up} r={r} fill="none" stroke="#fff6c8" strokeWidth={STROKE * 1.4} opacity={0.7 * Math.sin(Math.PI * kk)} clipPath={`url(#rl${uid})`} data-probe="skip" /> : null}
+      {face && faceXY && labelK > 0 ? (
+        <ShapeFace x={faceXY[0]} y={faceXY[1] - up - (label && !labelAt && !faceAt ? labelSize * 1.1 + faceS * 0.35 : 0)} s={faceS} mood={face} k={labelK} hit={hit} seed={`realm-${label ?? names.join("")}`} />
+      ) : null}
       {label && xyLabel && labelK > 0 ? (
         <text x={xyLabel[0]} y={xyLabel[1] - up} fontFamily="Poppins" fontWeight={900} fontSize={labelSize} letterSpacing={labelSize * 0.06} textAnchor="middle" dominantBaseline="central"
           fill="#ffffff" stroke={INK} strokeWidth={labelSize * 0.16} paintOrder="stroke" opacity={labelK}

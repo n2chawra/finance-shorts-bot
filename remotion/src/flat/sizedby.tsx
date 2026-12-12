@@ -25,6 +25,7 @@ import { country, useMap } from "./map";
 import { shortName, type TableData } from "./choropleth";
 import { textWidth } from "../design/fit";
 import { labelZone } from "./zone";
+import { ShapeFace, moodForFactor } from "./faces";
 
 type Country = Feature<Geometry, { name: string }>;
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
@@ -96,9 +97,12 @@ export const SizedBy: React.FC<{
   data: TableData; k?: number; factors?: Record<string, number>; cap?: number; stagger?: number; only?: string[];
   color?: "change" | "fill"; fill?: string; grow?: string; shrink?: string; land?: string; sea?: string; ghost?: number;
   labels?: string[]; labelSize?: number; hit?: number; out?: number; detail?: "110m" | "50m";
+  /** faces on the resized countries (all, or these names): a grin as it grows, a frown as it shrinks (faces.tsx);
+   * none on a country too small on screen */
+  faces?: boolean | string[]; faceMax?: number;
 }> = ({
   data, k = 1, factors: given, cap = 12, stagger = 0.3, only, color = "change", fill = "#f2b544", grow = "#e8453c", shrink = "#3a7fd5",
-  land = "#e9dcc1", sea = "#8ec5e0", ghost = 0.5, labels = [], labelSize = 46, hit, out, detail = "110m",
+  land = "#e9dcc1", sea = "#8ec5e0", ghost = 0.5, labels = [], labelSize = 46, hit, out, detail = "110m", faces = false, faceMax = 150,
 }) => {
   const { proj, path } = useMap();
   const { t, fps } = useClock();
@@ -146,6 +150,16 @@ export const SizedBy: React.FC<{
           })}
         </g>
       ))}
+      {faces !== false ? order.filter((it) => faces === true || (faces as string[]).includes(it.name)).map((it) => {
+        // the face rides the main piece's middle (the point it scaled about) and grows with it
+        const main = pieces(it.c).reduce<{ poly: Position[][]; pivot: [number, number] } | null>((a, b) => (!a || geoArea({ type: "Polygon", coordinates: b.poly }) > geoArea({ type: "Polygon", coordinates: a.poly }) ? b : a), null);
+        if (!main) return null;
+        const pv = proj(main.pivot);
+        const [[x0, y0], [x1, y1]] = path.bounds({ type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: main.poly } });
+        const sz = Math.min(faceMax, Math.min(x1 - x0, y1 - y0) * 0.55 * it.s);
+        if (!pv || !isFinite(sz) || sz < 46) return null;
+        return <ShapeFace key={`fc${it.name}`} x={pv[0]} y={pv[1]} s={sz} mood={it.kk > 0.5 ? moodForFactor(it.f) : "neutral"} hit={hit} seed={`sb-${it.name}`} />;
+      }) : null}
       {(() => {
         const plates = placePlates(labels.map((n) => {
           const it = items.find((x) => x.name === n);

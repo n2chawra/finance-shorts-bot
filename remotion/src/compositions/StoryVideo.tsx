@@ -8,7 +8,7 @@
  * camera, transitions, lip-sync — speeds up together, like watching at that playback speed.
  */
 import React from "react";
-import { AbsoluteFill, type CalculateMetadataFunction, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, type CalculateMetadataFunction, Freeze, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { useMemo } from "react";
 import { isScene, SCENE_NAMES, type SceneName } from "../contract/scenes";
 import { onStoryClock } from "../contract/clock";
@@ -28,6 +28,7 @@ import { BuildScene } from "../studio/build";
 import { BoardScene } from "../studio/board";
 import { CaseScene, FrameworkScene, JourneyScene, StatsScene, TypeScene } from "../studio/docu";
 import { StoryHud } from "../studio/hud";
+import { ProgressHud } from "../fx/progress";
 import { Grain } from "../design/texture";
 import { Sikka } from "../cast/Sikka";
 import { DocScene } from "../doc/DocBeat";
@@ -128,7 +129,9 @@ export const StoryVideo: React.FC<StoryProps> = ({ timeline, probe, atFrame }) =
   if (i < 0) i = beats.length - 1;
   const cur = beats[i]!;
   const local = (frame - cur.from) * timeline.tempo;      // transitions run on the story clock too
-  const overlap = i > 0 && cur.transition !== "cut" && local < transitionFrames(cur.transition);
+  // an end card with params.backdrop "last" plays over the previous beat's last frame, dimmed (a long video ends on its map)
+  const backdrop = i > 0 && cur.scene === "end" && cur.params.backdrop === "last" ? beats[i - 1]! : null;
+  const overlap = !backdrop && i > 0 && cur.transition !== "cut" && local < transitionFrames(cur.transition);
   const groups = useMemo(() => captionGroups(captionTokens(timeline)), [timeline]);
   return (
     <AbsoluteFill style={{ background: timeline.palette.bg }}>
@@ -139,10 +142,19 @@ export const StoryVideo: React.FC<StoryProps> = ({ timeline, probe, atFrame }) =
           <BeatView beat={beats[i - 1]!} tl={timeline} frame={frame} fps={fps} />
         </AbsoluteFill>
       )}
+      {backdrop && (
+        <AbsoluteFill>
+          <Freeze frame={backdrop.from + backdrop.frames - 1}>
+            <BeatView beat={backdrop} tl={timeline} frame={backdrop.from + backdrop.frames - 1} fps={fps} />
+          </Freeze>
+          <AbsoluteFill style={{ background: "rgba(8,12,22,0.55)" }} />
+        </AbsoluteFill>
+      )}
       <AbsoluteFill style={overlap ? transitionStyle(cur.transition, local) : undefined}>
         <BeatView beat={cur} tl={timeline} frame={frame} fps={fps} />
       </AbsoluteFill>
       {!cover && <StoryHud tl={timeline} index={i} beat={cur} frame={frame} fps={fps} />}
+      {!cover && <ProgressHud tl={timeline} index={i} beat={cur} frame={frame} fps={fps} />}
       <Vignette />
       <Grain />
       {!cover && cur.scene !== "end" && cur.scene !== "doc" && <LogoBug w={timeline.width} h={timeline.height} logo={timeline.logo} />}
