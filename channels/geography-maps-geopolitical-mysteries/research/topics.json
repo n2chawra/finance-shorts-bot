@@ -4850,6 +4850,36 @@
           "source": "CIA World Factbook, United States: Land boundaries",
           "url": "https://www.cia.gov/the-world-factbook/countries/united-states/",
           "fixed": true
+        },
+        {
+          "label": "China's land border countries",
+          "value": 14,
+          "unit": "count",
+          "as_of": "2025-01-01",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/List_of_countries_and_territories_by_land_borders",
+          "fixed": true,
+          "added_by": "fact_review v-20261212-11"
+        },
+        {
+          "label": "Russia's land border countries",
+          "value": 14,
+          "unit": "count",
+          "as_of": "2025-01-01",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/List_of_countries_and_territories_by_land_borders",
+          "fixed": true,
+          "added_by": "fact_review v-20261212-11"
+        },
+        {
+          "label": "United States' land border countries",
+          "value": 2,
+          "unit": "count",
+          "as_of": "2025-01-01",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/List_of_countries_and_territories_by_land_borders",
+          "fixed": true,
+          "added_by": "fact_review v-20261212-11"
         }
       ],
       "verify": [
@@ -4860,7 +4890,8 @@
         "https://www.cia.gov/the-world-factbook/countries/china/",
         "https://www.cia.gov/the-world-factbook/countries/russia/",
         "https://www.cia.gov/the-world-factbook/countries/united-states/",
-        "https://youtube.com/shorts/jSAB71-x2Bc"
+        "https://youtube.com/shorts/jSAB71-x2Bc",
+        "https://en.wikipedia.org/wiki/List_of_countries_and_territories_by_land_borders"
       ],
       "found": "2026-12-08",
       "expires": "2027-03-08",
@@ -4878,7 +4909,10 @@
         "stakes": "world",
         "era": "now",
         "anglo": true
-      }
+      },
+      "notes": [
+        "table source added by video run v-20261212-11 (per-country land-neighbour table; Wikipedia list page, allowed by formats.json your_country rules)"
+      ]
     },
     {
       "id": "2026-12-08-find-yours-forest",
