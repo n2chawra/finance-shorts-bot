@@ -289,6 +289,7 @@ export const MachineBody: React.FC<{ screen?: React.ReactNode }> = ({ screen }) 
 /** the screen face: a pump-running dot and a gauge bar that fills to `gauge` 0..1 */
 export const MachineScreen: React.FC<{ gauge?: number; on?: number; f?: number; label?: string }> = ({ gauge = 0, on = 1, f = 0, label = "CLEANING" }) => {
   const g = q(gauge, 40);
+  on = q(on, 4);   // draw exactly what the cache key names (a parallel render reuses it)
   const tex = useMemo(() => canvasTex(`dl-screen-${g}-${label}-${q(on, 4)}`, 512, 360, (c) => {
     c.fillStyle = on > 0.3 ? "#0f2f3a" : "#1a1d20"; c.fillRect(0, 0, 512, 360);
     if (on <= 0.3) return;

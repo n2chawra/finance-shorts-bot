@@ -126,6 +126,23 @@ def voice_speed(fmt: str, slug: str | None = None, root: Path = ROOT) -> float |
     return own
 
 
+# The Parler narrator's speed over its own pace (renderer/engine/stretch.py keeps the pitch). Parler ignores voiceSpeed
+# (that is Kokoro's speed), so a Hindi channel's pace notes land here; channel.json `parlerSpeed` ({"short": x,
+# "long": y}) is the owner's own value and wins. 1.0 (Parler's own pace, ~170-190 words a minute) otherwise.
+PARLER_PACE: dict[str, dict[str, float]] = {
+    # "Improve the speed of videos to 1.25x" (v-20261212-71, owner 12 Dec): about 190 -> 240 words a minute
+    "kaise-chalta-hai": {"short": 1.25, "long": 1.25},
+}
+
+
+def parler_speed(fmt: str, slug: str | None = None, root: Path = ROOT) -> float:
+    """The speed a Parler narrator ("parler:<Speaker>") is spoken at, over Parler's own pace (0.8-1.6)."""
+    v = (load(slug, root).get("parlerSpeed") or {}).get(fmt)
+    if not isinstance(v, (int, float)):
+        v = PARLER_PACE.get(slug or current(), {}).get(fmt, 1.0)
+    return min(1.6, max(0.8, float(v)))
+
+
 def voice_ok(name: str) -> bool:
     """A Kokoro voice (am_michael, hf_alpha …) or an owner-approved Parler speaker ("parler:Rohit", Hindi only)."""
     if name.startswith("parler:"):

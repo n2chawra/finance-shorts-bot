@@ -194,6 +194,7 @@ export type ScreenMode = "home" | "nosignal" | "alert" | "lock";
 /** the phone's screen: a home screen with signal bars; "nosignal" crosses the bars red; "alert" slides a red alert
  * card in by `k`; "lock" is a lock screen with a padlock */
 export function screenTex(mode: ScreenMode, k = 1, title = "ALERT", body = "BLOCKED PHONE IN USE"): THREE.CanvasTexture {
+  k = q(k, 8);   // draw exactly what the cache key names (a parallel render reuses it)
   return canvasTex(`im-scr-${mode}-${q(k, 8)}-${title}-${body}`, 360, 720, (g) => {
     const grd = g.createLinearGradient(0, 0, 0, 720); grd.addColorStop(0, "#26315a"); grd.addColorStop(1, "#5a3d6e");
     g.fillStyle = grd; g.fillRect(0, 0, 360, 720);
@@ -334,6 +335,7 @@ export const DESK = {
 
 /** a sheet of paper texture: a complaint form with ruled lines, a header and a stamp mark (`stamped` 0..1) */
 function formTex(stamped: number): THREE.CanvasTexture {
+  stamped = q(stamped, 4);   // draw exactly what the cache key names (a parallel render reuses it)
   return canvasTex(`im-form-${q(stamped, 4)}`, 512, 700, (g) => {
     g.fillStyle = "#fbf8f0"; g.fillRect(0, 0, 512, 700);
     g.fillStyle = "#24324a"; g.textAlign = "center"; fitFont(g, "COMPLAINT", 400, 54); g.fillText("COMPLAINT", 256, 80);
@@ -353,6 +355,8 @@ function formTex(stamped: number): THREE.CanvasTexture {
 
 /** a monitor screen with the block-list form: `k` 0..1 how far the digit line has typed in */
 function deskScreenTex(k: number, alert = 0): THREE.CanvasTexture {
+  k = q(k, 10);   // draw exactly what the cache key names (a parallel render reuses it)
+  alert = q(alert, 8);   // draw exactly what the cache key names (a parallel render reuses it)
   return canvasTex(`im-dscr-${q(k, 10)}-${q(alert, 8)}`, 640, 400, (g) => {
     g.fillStyle = "#eef2f6"; g.fillRect(0, 0, 640, 400);
     g.fillStyle = "#1f4e8c"; g.fillRect(0, 0, 640, 60);
@@ -438,6 +442,7 @@ export const PoliceDesk: React.FC<{ stamp?: number; stamped?: number; typed?: nu
  * a padlock (the stolen phone's) */
 export function listTex(scroll: number, lock: number): THREE.CanvasTexture {
   const sc = Math.round(scroll * 40) / 40;
+  lock = q(lock, 8);   // draw exactly what the cache key names (a parallel render reuses it)
   return canvasTex(`im-list-${sc}-${q(lock, 8)}`, 1024, 640, (g) => {
     g.fillStyle = "#0b1622"; g.fillRect(0, 0, 1024, 640);
     g.fillStyle = "#16324d"; g.fillRect(0, 0, 1024, 70);
@@ -636,6 +641,8 @@ export const ThiefRoom: React.FC<{ tear?: number; t?: number }> = ({ tear = 0, t
 
 /** the register board on the wall: two lines, each a label and a figure (props), painted in by `k1`, `k2` */
 function registerTex(l1: string, f1: string, k1: number, l2: string, f2: string, k2: number): THREE.CanvasTexture {
+  k1 = q(k1, 8);   // draw exactly what the cache key names (a parallel render reuses it)
+  k2 = q(k2, 8);   // draw exactly what the cache key names (a parallel render reuses it)
   return canvasTex(`im-reg-${l1}-${f1}-${q(k1, 8)}-${l2}-${f2}-${q(k2, 8)}`, 1024, 640, (g) => {
     g.fillStyle = "#1f3d2e"; g.fillRect(0, 0, 1024, 640);
     g.strokeStyle = "#c9a85a"; g.lineWidth = 14; g.strokeRect(10, 10, 1004, 620);

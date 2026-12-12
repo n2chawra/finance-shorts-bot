@@ -20,3 +20,4 @@
 2026-12-09 waited: channel paused, no challenger running (doc-beat2-cut-rate starts the night it is active). Re-check when un-paused.
 2026-12-10 waited: channel paused, no challenger running (doc-beat2-cut-rate starts the night it is active). Re-check when un-paused.
 2026-12-11 waited: channel paused, no challenger running (doc-beat2-cut-rate starts the night it is active). Re-check when un-paused.
+2026-12-12 waited: channel paused, no experiment running, nothing starts while paused. Re-check when resumed.

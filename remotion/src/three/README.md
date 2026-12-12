@@ -307,8 +307,15 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    slices it from ground level down), `ThreatResponse` (a bomb, drone or gas hits the target, then the fix drops in;
    `escalation()` alternates them every 3 s when no word is given), and the camera helpers `depthZoom` (push past or
    pull back from a cross-section, parking between words) and `threatPan` (up to the threat, back down to the response).
+8j4. **Force arrows** (2026-12-12, Kaise Chalta Hai's study of the river-pillar video, rule `force-diagram-overlay`):
+   `Studied4.tsx` `ForceArrows`: bold 3D arrows grow from their tails on a word (`forces`: from, dir, len, delay),
+   pulse, and carry a bright bead tail to tip, for an invisible push (current on a pillar, water pressure, a load, wind);
+   red a load, blue water, green what resists; `label` from params. Stills in `StudyPiecesSheet4`.
 
 Rules that keep it clean:
+- A cached canvas texture (`canvasTex`/`canvasTexture`) draws only the values its key names: quantize a progress
+  value (`k = q(k, 8)`) before both, or a parallel render reuses one frame's picture for its neighbours (2026-12-12:
+  v-20261212-71's count showed 31,47,25 after it had finished, the key rounding 0.94 to 1).
 - Per-frame changes in render or `useLayoutEffect` (R3F draws in `ThreeCanvas`'s effect, after
   layout effects); `useFrame` only for camera-dependent things inside the kit.
 - Per-frame values shared with the effect pass (focus, blur) are stamped with the stage's absolute

@@ -1018,7 +1018,13 @@ def build(script: dict, out: Path, voice: str = "kokoro") -> dict:
         b_lead = lead + (FIRST_LINE_LEAD/tempo if first else 0)
         if spoken:
             who = CAST_VOICES.get(b.speaker, narrator) if b.speaker != "narrator" else narrator
-            b_speed = line_speed(speed, fmt, first)
+            # a Parler narrator (Hindi) has its own speed over Parler's pace, not Kokoro's voiceSpeed (owner, 2026-12-12)
+            # (its first line is slower too, but never under Parler's own pace, which the owner approved by ear)
+            if who.startswith("parler:"):
+                own = channel_pack.parler_speed(fmt)
+                b_speed = min(own, max(line_speed(own, fmt, first), 1.0))
+            else:
+                b_speed = line_speed(speed, fmt, first)
             line = _estimate(spoken, b_speed) if voice == "estimate" else tts.speak_timed(spoken, who, b_speed, lang, soft_start)
             dur = max(b.min_sec/tempo, b_lead + line.seconds + tail)
         else:

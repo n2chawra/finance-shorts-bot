@@ -297,6 +297,10 @@ export const Conductor: React.FC<{ peel?: number; frost?: number; shrink?: numbe
 /** the tension dial: an arc with a green band from its start to `band` 0..1, a red break mark at the end, a needle at
  * `k` 0..1 of the way, and `fig` painted under the band by `figK` */
 function dialTex(k: number, band: number, fig: string, figK: number, flash: number): THREE.CanvasTexture {
+  k = q(k, 40);   // draw exactly what the cache key names (a parallel render reuses it)
+  band = q(band, 40);   // draw exactly what the cache key names (a parallel render reuses it)
+  figK = q(figK, 6);   // draw exactly what the cache key names (a parallel render reuses it)
+  flash = q(flash, 4);   // draw exactly what the cache key names (a parallel render reuses it)
   return canvasTex(`pl-dial-${q(k, 40)}-${q(band, 40)}-${fig}-${q(figK, 6)}-${q(flash, 4)}`, 640, 640, (g) => {
     g.fillStyle = "#f6f3ea"; g.beginPath(); g.arc(320, 320, 310, 0, TAU); g.fill();
     g.strokeStyle = "#2a2d31"; g.lineWidth = 16; g.beginPath(); g.arc(320, 320, 302, 0, TAU); g.stroke();
@@ -321,6 +325,8 @@ function dialTex(k: number, band: number, fig: string, figK: number, flash: numb
 }
 
 function bookTex(page: number, stamp: number): THREE.CanvasTexture {
+  page = q(page, 2);   // draw exactly what the cache key names (a parallel render reuses it)
+  stamp = q(stamp, 4);   // draw exactly what the cache key names (a parallel render reuses it)
   return canvasTex(`pl-book-${q(page, 2)}-${q(stamp, 4)}`, 512, 360, (g) => {
     g.fillStyle = "#fbf7ea"; g.fillRect(0, 0, 512, 360);
     g.fillStyle = "#d9d2bd"; g.fillRect(253, 0, 6, 360);
