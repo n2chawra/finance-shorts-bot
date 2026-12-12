@@ -199,7 +199,7 @@ export default function CategoriesPage() {
       </Card>
 
       {d.old.length > 0 && (
-        <Card flush className="mt-5" title="Old and retired categories" icon={Ban} description="All-time Shorts in categories no longer made">
+        <Card flush className="mt-5" title="Old and retired categories" icon={Ban} description="Shorts from before the category plan, and categories no longer made">
           <Table rows={d.old} baseline={base} showPlan={false} />
         </Card>
       )}
