@@ -160,8 +160,11 @@ export const WorldMap: React.FC<{
   /** draw only these countries (a regional map at 50m detail: drawing all ~240 every frame timed renders out) */
   only?: string[];
   detail?: "110m" | "50m";
+  /** "polar"/"arctic" only: how far from the pole the map reaches, in degrees (default 75, i.e. down to 15°N on
+   * "arctic"); 86 keeps India's southern tip on an arctic map (v-20261212-61) */
+  clip?: number;
   children?: React.ReactNode;
-}> = ({ w, h, fit, pad = 80, center, scale, lon0 = 0, kind = "world", look = "flat", political = 0, names = false, land: land0, sea: sea0, border, colors = {}, hide = [], only, detail, children }) => {
+}> = ({ w, h, fit, pad = 80, center, scale, lon0 = 0, clip = 75, kind = "world", look = "flat", political = 0, names = false, land: land0, sea: sea0, border, colors = {}, hide = [], only, detail, children }) => {
   const vintage = look === "vintage";
   const land = land0 ?? (vintage ? "#e8d4a2" : "#e9dcc1");
   const sea = sea0 ?? (vintage ? "#5f9fae" : "#8ec5e0");
@@ -176,7 +179,7 @@ export const WorldMap: React.FC<{
     if (kind === "polar" || kind === "arctic") {
       // the South Pole in the middle, meridian `lon0` pointing up (arctic: the North Pole, `lon0` pointing down);
       // `center` is framed by moving the map under it
-      const q = geoAzimuthalEqualArea().rotate([-lon0, kind === "arctic" ? -90 : 90, 0]).clipAngle(75).scale(scale ?? w * 1.2).translate([w / 2, h / 2]);
+      const q = geoAzimuthalEqualArea().rotate([-lon0, kind === "arctic" ? -90 : 90, 0]).clipAngle(clip).scale(scale ?? w * 1.2).translate([w / 2, h / 2]);
       const framed = fit?.map((n) => all.find((c) => c.properties.name.toLowerCase() === n.toLowerCase())).filter((c): c is Country => !!c);
       if (framed?.length) q.fitExtent([[pad, pad], [w - pad, h - pad]], { type: "FeatureCollection", features: framed });
       else if (center) {
@@ -196,7 +199,7 @@ export const WorldMap: React.FC<{
     else if (center) p.center(lon0 ? [((center[0] - lon0 + 540) % 360) - 180, center[1]] : center).scale(scale ?? w / 6.2).translate([w / 2, h / 2]);
     else p.fitExtent([[pad, pad], [w - pad, h - pad]], { type: "Sphere" });
     return p;
-  }, [kind, fit?.join("|"), pad, center?.join(","), scale, lon0, w, h, det]);   // eslint-disable-line react-hooks/exhaustive-deps
+  }, [kind, fit?.join("|"), pad, center?.join(","), scale, lon0, clip, w, h, det]);   // eslint-disable-line react-hooks/exhaustive-deps
   const path = useMemo(() => geoPath(proj), [proj]);
   const hidden = new Set(hide.map((n) => n.toLowerCase()));
   const ink = border ?? (vintage ? "#4a3218" : INK);
