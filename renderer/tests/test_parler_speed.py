@@ -50,3 +50,12 @@ def test_parler_speed_per_channel(monkeypatch):
     assert pack.parler_speed("short", "india-maps") == 1.0          # the owner asked only Kaise Chalta Hai
     monkeypatch.setattr(pack, "load", lambda slug=None, root=None: {"parlerSpeed": {"short": 1.1}})
     assert pack.parler_speed("short", "kaise-chalta-hai") == 1.1    # channel.json is the owner's and wins
+
+
+def test_parler_speed_as_one_number_applies_to_both_formats(monkeypatch):
+    # a hand-written channel.json "parlerSpeed": 1.2 used to crash every Hindi video's build (auditor, 2026-12-14)
+    monkeypatch.setattr(pack, "load", lambda slug=None, root=None: {"parlerSpeed": 1.2})
+    assert pack.parler_speed("short", "india-maps") == 1.2
+    assert pack.parler_speed("long", "india-maps") == 1.2
+    monkeypatch.setattr(pack, "load", lambda slug=None, root=None: {"parlerSpeed": "fast"})
+    assert pack.parler_speed("short", "india-maps") == 1.0          # not a speed: Parler's own pace

@@ -274,7 +274,7 @@
       "id": "dui-008",
       "kind": "bug",
       "title": "Overview backlog days mix Shorts and long videos",
-      "detail": "Divides all queued videos by the daily Short slots; should use runway('short') from posting-plan.ts.",
+      "detail": "Divides all queued videos by the daily Short slots; should use runway('short') from posting-plan.ts. Fix written 2026-12-12 (posting-plan.ts queuedDays/backlogLine, store backlogShorts) but the merge guard blocked it: any diff line naming uploadTimes or backlogCap counts as an upload-schedule change, even a read. Needs the owner (apply it, or let the guard tell reads from writes); the fix is in commit 102a67e.",
       "files": [
         "apps/dashboard/src/app/page.tsx"
       ],
@@ -1297,6 +1297,60 @@
       "found": "2026-12-11",
       "status": "fixed",
       "fixed": "2026-12-11"
+    },
+    {
+      "id": "wrk-017",
+      "kind": "data",
+      "title": "Stats job cut off at 10 minutes; the last channels never refreshed",
+      "detail": "stats.ts read every video one at a time (~2.5 min a channel) in a fixed channel order; with six channels the 10-minute job was cancelled in 9 of 10 runs and India Maps and Kaise Chalta Hai kept 8 Dec's Analytics. Fixed: stalest channel first (lib/stats-order.ts stalestFirst), 4 videos at a time (eachLimit). Re-shipped 2026-12-13: the 12 Dec branch was blocked by the dui-008 change.",
+      "files": [
+        "workers/stats.ts",
+        "workers/lib/stats-order.ts"
+      ],
+      "severity": "high",
+      "found": "2026-12-12",
+      "status": "fixed",
+      "fixed": "2026-12-13"
+    },
+    {
+      "id": "ren-008",
+      "kind": "bug",
+      "title": "Long-video end card drew channel #1's studio trio and Sikka on other channels",
+      "detail": "EndScene draws rohan/priya/sharma and Sikka unless timeline.cast is 'none'; build.py set 'none' only for look.cast 'none', and geography's look.cast is the pack default 'studio'. Owner note on L-20261211-11. Fixed: build.end_cast gives 'none' unless the channel's logo is 'sikka' (channel #1). Re-shipped 2026-12-13: the 12 Dec branch was blocked by the dui-008 change.",
+      "files": [
+        "renderer/timeline/build.py"
+      ],
+      "severity": "medium",
+      "found": "2026-12-12",
+      "status": "fixed",
+      "fixed": "2026-12-13"
+    },
+    {
+      "id": "ren-009",
+      "kind": "bug",
+      "title": "LongThumbs and promo Channel compositions still name channel #1's cast",
+      "detail": "remotion/src/compositions/LongThumbs.tsx and promo/Channel.tsx reference rohan/priya/Sikka; check whether a current channel's long thumbnails can draw them (same rule as ren-008). Not read tonight.",
+      "files": [
+        "remotion/src/compositions/LongThumbs.tsx",
+        "remotion/src/promo/Channel.tsx"
+      ],
+      "severity": "low",
+      "found": "2026-12-12",
+      "status": "open"
+    },
+    {
+      "id": "dd-016",
+      "kind": "bug",
+      "title": "Categories page counted a live category's new Shorts again under 'Old and retired'",
+      "detail": "lib/categories.ts buildCategories gave each old-table row all-time stats. A category still in the mix with Shorts from before mixSince (Geography's why_shaped, what_if_world) appeared under 'categories no longer made' with its Shorts since the plan counted a second time. Now a live category's old row counts only its pre-plan Shorts. workers/tests/categories-old.test.ts.",
+      "files": [
+        "apps/dashboard/src/lib/categories.ts",
+        "apps/dashboard/src/app/categories/page.tsx"
+      ],
+      "severity": "low",
+      "found": "2026-12-13",
+      "status": "fixed",
+      "fixed": "2026-12-13"
     }
   ]
 }
