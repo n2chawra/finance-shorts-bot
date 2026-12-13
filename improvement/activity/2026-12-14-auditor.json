@@ -1,0 +1,61 @@
+{
+  "agent": "auditor",
+  "day": "2026-12-14",
+  "startedAt": "2026-12-13T17:14:18Z",
+  "finishedAt": "2026-12-13T17:22:32Z",
+  "summary": "Re-shipped the stats, end-card and Categories fixes that the merge guard blocked on the last two nights, fixed a Parler speed crash, and wrote 25 video analyses, six channel reviews and six picture tallies.",
+  "decision": "acted",
+  "why": "India Maps and Kaise Chalta Hai have had no Analytics refresh since 8 Dec (data audit warning stats_stale); the fix for it was written on 12 Dec and blocked twice by the guard.",
+  "findings": [
+    {
+      "title": "India Maps and Kaise Chalta Hai stats stale since 8 Dec",
+      "detail": "The 10-minute stats job reached channels in a fixed order and was cut off before these two. Fix re-shipped (wrk-017)."
+    },
+    {
+      "title": "Last two auditor branches blocked by the guard",
+      "detail": "Report text quoting setting names tripped the owner-only upload-settings rule; branches were deleted. Code fixes recovered from the blocked commit."
+    },
+    {
+      "title": "India Maps: desert set 10.2 points under the rest",
+      "detail": "7.4% held after the hook over 4 Shorts against 17.6% for the other 22: named in pictures.json for the improver to retire."
+    },
+    {
+      "title": "Disaster Desk: 3 of 4 Shorts since 9 Dec under 20 views",
+      "detail": "Golden Ray 8, Lake Peigneur 19, Hard Rock Hotel 7; the Alaska 261 Short in between reached 320."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Stats: stalest channel first, 4 videos at a time",
+      "detail": "workers/stats.ts, workers/lib/stats-order.ts, tests (re-shipped)",
+      "branch": "agent/auditor/2026-12-14"
+    },
+    {
+      "title": "End card draws channel #1's cast only on channel #1",
+      "detail": "renderer/timeline/build.py end_cast (re-shipped)",
+      "branch": "agent/auditor/2026-12-14"
+    },
+    {
+      "title": "Categories page no longer double counts a live category",
+      "detail": "apps/dashboard/src/lib/categories.ts (re-shipped)",
+      "branch": "agent/auditor/2026-12-14"
+    },
+    {
+      "title": "Parler speed accepts one number",
+      "detail": "generator/pack.py parler_speed, renderer/tests/test_parler_speed.py",
+      "branch": "agent/auditor/2026-12-14"
+    },
+    {
+      "title": "Look challenger tech-mechanism-close-first",
+      "detail": "How Tech Works' cycle backlog",
+      "branch": "agent/auditor/2026-12-14"
+    }
+  ],
+  "nextCheck": "2026-12-15",
+  "links": [
+    {
+      "label": "Report",
+      "url": "improvement/auditor/2026-12-14.md"
+    }
+  ]
+}
