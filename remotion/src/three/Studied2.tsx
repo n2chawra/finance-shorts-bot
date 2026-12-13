@@ -9,9 +9,9 @@ import * as THREE from "three";
 import type { CamKey } from "./Camera3D";
 import { TECH, type V3 } from "./core";
 import { Label3D } from "./Label3D";
-import { accentK, ductPoints, glideY } from "./studied2Geo";
+import { accentK, ductPoints, glideY, xrayOpacity } from "./studied2Geo";
 
-export { accentK, ductPoints, glideY };
+export { accentK, ductPoints, glideY, xrayOpacity };
 
 const useF = (f?: number) => { const own = useCurrentFrame(); return f ?? own; };
 
@@ -76,6 +76,11 @@ export function glidePan(f0: number, pos: V3, look: V3, dy: number, dur = 45, fo
   ];
 }
 
+/** Linear smooth pan as a named camera piece (same keys as `glidePan`): glide the camera and its look point along
+ * the vertical (y) axis at an even speed over 1.5 s to carry the eye along a long assembly. Splice the returned
+ * Camera3D keys into the shot list: `GlidePan(f0, pos, look, dy)`. */
+export const GlidePan = glidePan;
+
 /** Thermal flow particle stream: small coloured point particles travel along a duct (`path`, [x, y, z] points
  * through the casing's own vents and channels) at `speed` units a second, warming from `cold` to `hot` along the
  * way, from frame `start` (the word that says air or coolant moves). Use when the line describes cooling or air
@@ -118,6 +123,56 @@ export const DuctFlow: React.FC<{
         <sphereGeometry args={[1, 10, 8]} />
         <meshBasicMaterial toneMapped={false} />
       </instancedMesh>
+    </group>
+  );
+};
+
+type ShellBase = { opacity: number; transparent: boolean; depthWrite: boolean };
+
+/** X-ray material dissolve: on its word (`at`) the outer shell or casing (`shell`, the part's own model) fades from
+ * fully solid to 15% opacity over 0.5 s, like an x-ray, while the interior (`children`, or `inside(t)` given the
+ * frames since the dissolve began, 0 before) starts moving behind it. Use when the line says "inside it" or
+ * "under the cover" and the hidden mechanism should be seen through the casing without cutting it open;
+ * `end` brings the shell back. */
+export const XRayShell: React.FC<{
+  shell: React.ReactNode;
+  children?: React.ReactNode;
+  inside?: (t: number) => React.ReactNode;
+  at: number;
+  end?: number;
+  dur?: number;
+  floor?: number;
+  f?: number;
+}> = ({ shell, children, inside, at, end, dur = 15, floor = 0.15, f }) => {
+  const frame = useF(f);
+  const op = xrayOpacity(frame, at, dur, floor, end);
+  const root = useRef<THREE.Group>(null);
+  useLayoutEffect(() => {
+    root.current?.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh || o.userData.noFade) return;
+      const mats = (Array.isArray(mesh.material) ? mesh.material : [mesh.material]).map((m) => {
+        if (m.userData.xrayOwner === mesh.uuid) return m;
+        const c = m.clone();
+        c.userData = { ...m.userData, xrayOwner: mesh.uuid, xrayBase: { opacity: c.opacity, transparent: c.transparent, depthWrite: c.depthWrite } as ShellBase };
+        return c;
+      });
+      mesh.material = Array.isArray(mesh.material) ? mats : mats[0]!;
+      for (const m of mats) {
+        const b = m.userData.xrayBase as ShellBase;
+        const see = op < 0.999;
+        m.transparent = see || b.transparent;
+        m.opacity = b.opacity * op;
+        m.depthWrite = see ? false : b.depthWrite;
+      }
+    });
+  });
+  const t = Math.max(0, frame - at);
+  return (
+    <group>
+      <group ref={root}>{shell}</group>
+      {children}
+      {inside?.(frame >= at ? t : 0)}
     </group>
   );
 };

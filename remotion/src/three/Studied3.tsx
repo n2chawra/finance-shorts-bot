@@ -290,4 +290,9 @@ export const ThreatResponse: React.FC<{ rounds: Round[]; target: V3; size?: numb
  * and the camera of cross-section-zoom-reveal): Camera3D keys from the beat's word moments. `depthZoom` pushes past
  * the cut face down to each stop (or pulls back for a reveal); `threatPan` pans up to the threat in the sky, then
  * back down to the underground response. Both glide on the word and park between, like wordCamera. */
+/** Problem → solution vertical pan as a named camera piece (same keys as `threatPan`): frame the underground
+ * response, pan up to the threat in the sky on its word, hold, and pan back down to the response on its word.
+ * Splice the returned Camera3D keys into the shot list: `ThreatPan(up, down, under, sky, d)`. */
+export const ThreatPan = threatPan;
+
 export const SECTION_CAMERAS = { depthZoom, threatPan, escalation } as const;
