@@ -204,15 +204,6 @@
    "why": "Badream (19.8K subscribers) tells every invention as a chain of failures and fixes: typewriter 6.6M (333x), piano 507K (26x), film camera 293K (15x), steam engine 106K, clock 43K, all 118-164 s. Our invention_story runs 0.68x the median (n=4, 56% viewed) against machine_works 1.00x (66%); our worst three open on a person or an object before the mechanism. Placed after the other story tests: one channel, the 'you invented' framing is not allowed on a true-story channel, and their length is 2.5x ours, so confidence is low."
   },
   {
-   "id": "tech-figure-close-first",
-   "kind": "look",
-   "area": "camera",
-   "metric": "heldAfterHook",
-   "from": "auditor 2026-11-30",
-   "test": "a beat whose figure sits on a thing (a screen, a label, a gauge) opens close on that thing as the number is spoken, then pulls out to the machine, against the champion's wide shot with the figure already in frame",
-   "why": "Picture tally of 29 Nov (11 Shorts of the last 21 days): wide shots carrying a figure lost 17.6 points a drop (6 drops in 4 Shorts), the most of any picture; medium shots with a figure 14.1 (4 drops), medium shots without one 9.3 (5 drops)."
-  },
-  {
    "id": "tech-category-weight",
    "kind": "first-second",
    "area": "topic",
@@ -249,8 +240,8 @@
    "why": "Glass Piston (847 subscribers) builds Shorts around the machine's sound: 'Why Some V8s Have an X Under the Car' 65K (77x), 'Why a Big Cam Makes a V8 Idle Like That' 32K (38x), against 1-7K for most of its 23 Shorts; its biggest, the gearbox shift (49K), is mechanism-led. Low confidence: one small channel, and the sound-led titles promise a sound. Our sound has never been tested (every Short: music 20+ dB under the voice, n=17)."
   }
  ],
- "running": "tech-title-how-it-works",
- "cycle": 2,
+ "running": "tech-figure-close-first",
+ "cycle": 3,
  "history": [
   {
    "cycle": 1,
@@ -291,10 +282,41 @@
    "why": "In this channel's formats.json, 16 of the 19 reference videos at 500K+ views use a statement title ('How Electrical Outlets Work' 77.3M, 'How a Dam Generates Electricity' 8.7M, 'How Starlink Actually Works' 4.6M, 'How GPUs Are Printed With Light' 1.0M) and 3 a question (median 4.6M against 2.1M); the week's biggest on-profile breakout is titled 'NVIDIA's First Chip' (1.78M on 29.8K subscribers). All 8 of our Shorts so far use a question title, following the shared planner rule that came from money Shorts (13 of 20 asked). Medium confidence: reference titles, not a test inside our channel.",
    "cycle": 2,
    "started": "2026-11-29",
+   "verdict": "abandon",
+   "ended": "2026-12-13",
+   "result": {
+    "verdict": "abandon",
+    "metric": "stayed",
+    "champion": 0.596,
+    "challenger": 0.567,
+    "points": -2.8,
+    "p_on_better": 0.104,
+    "n_on": 12,
+    "n_off": 10,
+    "days": 14
+   }
+  },
+  {
+   "id": "tech-figure-close-first",
+   "kind": "look",
+   "area": "camera",
+   "metric": "heldAfterHook",
+   "from": "auditor 2026-11-30",
+   "test": "a beat whose figure sits on a thing (a screen, a label, a gauge) opens close on that thing as the number is spoken, then pulls out to the machine, against the champion's wide shot with the figure already in frame",
+   "why": "Picture tally of 29 Nov (11 Shorts of the last 21 days): wide shots carrying a figure lost 17.6 points a drop (6 drops in 4 Shorts), the most of any picture; medium shots with a figure 14.1 (4 drops), medium shots without one 9.3 (5 drops).",
+   "cycle": 3,
+   "started": "2026-12-13",
    "verdict": null
   }
  ],
- "stayedByCycle": [],
+ "stayedByCycle": [
+  {
+   "cycle": 2,
+   "champion": 0.596,
+   "challenger": 0.567,
+   "verdict": "abandon"
+  }
+ ],
  "challengers": [
   {
    "id": "study-secPerShot",

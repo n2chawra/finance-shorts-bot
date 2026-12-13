@@ -40,7 +40,7 @@
       "id": "tech-title-how-it-works",
       "area": "title",
       "format": "short",
-      "status": "running",
+      "status": "abandoned",
       "startedAt": "2026-11-29",
       "templates": [
         "short_story"
@@ -51,7 +51,19 @@
       "maxDays": 14,
       "hypothesis": "A statement title that names the thing and promises how it works keeps more of the viewers YouTube shows a tech Short to than a question title: 16 of the 19 reference videos at 500K+ in this niche use one; all of ours so far ask.",
       "proposal": "cycle/backlog.json tech-title-how-it-works",
-      "extended": true
+      "extended": true,
+      "endedAt": "2026-12-13",
+      "result": {
+        "verdict": "abandon",
+        "metric": "stayed",
+        "champion": 0.596,
+        "challenger": 0.567,
+        "points": -2.8,
+        "p_on_better": 0.104,
+        "n_on": 12,
+        "n_off": 10,
+        "days": 14
+      }
     },
     {
       "id": "tech-credit-author-doubled",
@@ -101,6 +113,22 @@
       ],
       "description": "3D kit Tag takes corner=\"topRight\" so the honesty tag stops covering top-left chapter signs.",
       "evidence": "L-20261201-21 QA round 1: the ILLUSTRATION badge sat on 'THE VACUUM' and 'MAGNETIC LENSES'; moving it top right fixed it."
+    },
+    {
+      "id": "tech-figure-close-first",
+      "area": "camera",
+      "format": "short",
+      "status": "running",
+      "startedAt": "2026-12-13",
+      "templates": [
+        "short_story"
+      ],
+      "cycle": 3,
+      "guard": "qa_failures",
+      "minPerArm": 8,
+      "maxDays": 7,
+      "proposal": "cycle/backlog.json tech-figure-close-first",
+      "hypothesis": "The auditor's picture tally names a medium shot with a figure on a thing as the biggest loss (14 drops in 9 Shorts, 12.6 points each) and wide shots carrying a figure 17.6 points a drop: opening close on the number, then pulling out to its machine, should hold more viewers after the hook."
     }
   ]
 }
