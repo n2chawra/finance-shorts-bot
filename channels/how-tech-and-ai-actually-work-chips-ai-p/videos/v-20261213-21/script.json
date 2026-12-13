@@ -1,0 +1,1031 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 38817,
+ "story": "tech_icons",
+ "shape": "reveal",
+ "currency": "USD",
+ "style": {
+  "palette": "ember",
+  "genre": "circuit",
+  "key": "G",
+  "bpm": 70,
+  "look": {
+   "stage": "desert",
+   "header": "sticky",
+   "holder": "sign",
+   "entrance": "drop"
+  }
+ },
+ "arms": {
+  "length": "45-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "secret",
+ "cta": "Ropes or legs: how would you have landed it?",
+ "feed_id": "2026-12-12-perseverance-sky-crane",
+ "facts": [
+  {
+   "label": "Spacecraft speed at entry, mph",
+   "value": 12500,
+   "unit": "count",
+   "as_of": "2021-02-22",
+   "source": "Spaceflight Now",
+   "url": "https://spaceflightnow.com/2021/02/22/nasa-releases-first-of-its-kind-high-definition-video-of-mars-rover-landing/",
+   "fixed": true
+  },
+  {
+   "label": "Touchdown speed, mph",
+   "value": 1.61,
+   "unit": "count",
+   "as_of": "2021-02-22",
+   "source": "Spaceflight Now",
+   "url": "https://spaceflightnow.com/2021/02/22/nasa-releases-first-of-its-kind-high-definition-video-of-mars-rover-landing/",
+   "fixed": true
+  },
+  {
+   "label": "Altitude when the eight descent thrusters ignited, miles (about)",
+   "value": 1.3,
+   "unit": "count",
+   "as_of": "2021-02-22",
+   "source": "Spaceflight Now",
+   "url": "https://spaceflightnow.com/2021/02/22/nasa-releases-first-of-its-kind-high-definition-video-of-mars-rover-landing/",
+   "fixed": true
+  },
+  {
+   "label": "Number of descent-stage thrusters",
+   "value": 8,
+   "unit": "count",
+   "as_of": "2021-02-22",
+   "source": "Spaceflight Now",
+   "url": "https://spaceflightnow.com/2021/02/22/nasa-releases-first-of-its-kind-high-definition-video-of-mars-rover-landing/",
+   "fixed": true
+  },
+  {
+   "label": "Number of nylon bridles that lowered the rover",
+   "value": 3,
+   "unit": "count",
+   "as_of": "2021-02-22",
+   "source": "Spaceflight Now",
+   "url": "https://spaceflightnow.com/2021/02/22/nasa-releases-first-of-its-kind-high-definition-video-of-mars-rover-landing/",
+   "fixed": true
+  },
+  {
+   "label": "Minutes from entry to touchdown (about)",
+   "value": 7,
+   "unit": "count",
+   "as_of": "2021-02-22",
+   "source": "Spaceflight Now",
+   "url": "https://spaceflightnow.com/2021/02/22/nasa-releases-first-of-its-kind-high-definition-video-of-mars-rover-landing/",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.5,
+  "words": "Landed on *ropes?*",
+  "tag": "NASA Perseverance",
+  "angle": "question",
+  "references": [
+   {
+    "id": "rzmd7RouGrM",
+    "views": 5879887,
+    "what": "NASA's animation of the sky crane lowering the rover on its bridles over Mars"
+   }
+  ],
+  "pattern": "the rover hanging under the hovering descent stage over red ground; ours shows our 3D crane, thrusters firing, and asks in three words"
+ },
+ "narrator": "am_michael",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "NASA's Perseverance landed on ropes under a rocket.",
+   "events": {
+    "nasa": {
+     "word": "NASA's"
+    },
+    "perseverance": {
+     "word": "Perseverance"
+    },
+    "ropes": {
+     "word": "ropes"
+    },
+    "rocket": {
+     "word": "rocket"
+    },
+    "landed": {
+     "word": "landed"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": [
+     "over the red Martian ground, the rover swinging on three ropes under a hovering rocket pack, dust blowing below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "hero"
+     },
+     {
+      "at": "ropes",
+      "size": "close",
+      "on": "ropes"
+     },
+     {
+      "at": "rocket",
+      "size": "medium",
+      "on": "hero"
+     }
+    ],
+    "moments": [
+     {
+      "at": "nasa",
+      "what": "the rocket pack hangs in the pink sky, its thrusters firing, NASA writes on"
+     },
+     {
+      "at": "perseverance",
+      "what": "the rover swings on its ropes, its name writing on"
+     },
+     {
+      "at": "landed",
+      "what": "the rover sways wider under the stage, wheels just above the red dust"
+     },
+     {
+      "at": "ropes",
+      "what": "the camera drops to the three ropes, each lit"
+     },
+     {
+      "at": "rocket",
+      "what": "back on the whole crane, the plumes flaring and dust blowing out"
+     }
+    ],
+    "things": [
+     "descent stage",
+     "Perseverance rover",
+     "three nylon ropes",
+     "Martian ground",
+     "dust"
+    ],
+    "fig": {},
+    "tag": "recreation",
+    "ref": "NASA Mars 2020 landing (Spaceflight Now, 22 Feb 2021): heat shield and parachute, then the descent stage drops free of the backshell, eight thrusters ignite at about 1.3 miles, the sky crane lowers the rover on three nylon bridles, cutters sever them at touchdown, the descent stage flies off to crash at a safe distance"
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "nasa"
+    }
+   ]
+  },
+  {
+   "id": "thrusters",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "cut",
+   "say": "Why not land the rocket itself? Its {fact4} thrusters are the reason, roaring at the dust below.",
+   "events": {
+    "why": {
+     "word": "Why"
+    },
+    "land": {
+     "word": "land"
+    },
+    "rocket": {
+     "word": "rocket"
+    },
+    "thrusters": {
+     "word": "thrusters"
+    },
+    "reason": {
+     "word": "reason"
+    },
+    "roaring": {
+     "word": "roaring"
+    },
+    "dust": {
+     "word": "dust"
+    },
+    "itself": {
+     "word": "itself"
+    }
+   },
+   "params": {
+    "component": "Thrusters",
+    "place": [
+     "the same hovering crane, seen from the side, its thruster ring firing down at the ground"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "hero"
+     },
+     {
+      "at": "thrusters",
+      "size": "close",
+      "on": "ring"
+     },
+     {
+      "at": "dust",
+      "size": "medium",
+      "on": "side"
+     }
+    ],
+    "moments": [
+     {
+      "at": "why",
+      "what": "the camera holds on the crane, the rover swaying"
+     },
+     {
+      "at": "land",
+      "what": "a ghost of the rocket sinks toward the ground"
+     },
+     {
+      "at": "rocket",
+      "what": "the ghost fades back up"
+     },
+     {
+      "at": "itself",
+      "what": "the ghost rocket pack lifts back up into the real one and the camera starts toward the thruster ring"
+     },
+     {
+      "at": "thrusters",
+      "what": "the thruster ring lights, a tag with the count on the stage's side"
+     },
+     {
+      "at": "reason",
+      "what": "each nozzle flares in turn round the ring"
+     },
+     {
+      "at": "roaring",
+      "what": "the flames lengthen, roaring down"
+     },
+     {
+      "at": "dust",
+      "what": "dust boils up off the ground under the plumes"
+     }
+    ],
+    "things": [
+     "descent stage",
+     "thruster ring",
+     "thruster count tag",
+     "rover",
+     "dust plume"
+    ],
+    "fig": {
+     "thrusters": "{fact4}"
+    },
+    "tag": "recreation",
+    "ref": "NASA Mars 2020 landing (Spaceflight Now, 22 Feb 2021): heat shield and parachute, then the descent stage drops free of the backshell, eight thrusters ignite at about 1.3 miles, the sky crane lowers the rover on three nylon bridles, cutters sever them at touchdown, the descent stage flies off to crash at a safe distance",
+    "shows": "The descent stage's ring of thrusters lights one nozzle after another and their plumes push down onto the ground, which boils up in dust."
+   }
+  },
+  {
+   "id": "entry",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "About {fact6} minutes before touchdown, its capsule hit the thin Martian air at {fact1} miles an hour.",
+   "events": {
+    "minutes": {
+     "word": "minutes"
+    },
+    "before": {
+     "word": "before"
+    },
+    "capsule": {
+     "word": "capsule"
+    },
+    "hit": {
+     "word": "hit"
+    },
+    "thin": {
+     "word": "thin"
+    },
+    "air": {
+     "word": "air"
+    },
+    "hour": {
+     "word": "hour"
+    },
+    "touchdown": {
+     "word": "touchdown"
+    },
+    "martian": {
+     "word": "Martian"
+    },
+    "miles": {
+     "word": "miles"
+    },
+    "at": {
+     "word": "at"
+    }
+   },
+   "params": {
+    "component": "Entry",
+    "place": [
+     "high above Mars, the capsule plunging into the thin air, its heat shield glowing"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "orbit"
+     },
+     {
+      "at": "capsule",
+      "size": "medium",
+      "on": "capsule"
+     },
+     {
+      "at": "hour",
+      "size": "close",
+      "on": "shield"
+     }
+    ],
+    "moments": [
+     {
+      "at": "minutes",
+      "what": "a clock tag counts the minutes on the capsule's side"
+     },
+     {
+      "at": "before",
+      "what": "the planet's curve turns below"
+     },
+     {
+      "at": "touchdown",
+      "what": "the clock tag's minutes settle as the capsule tips toward the planet"
+     },
+     {
+      "at": "capsule",
+      "what": "the capsule streaks in toward the planet"
+     },
+     {
+      "at": "hit",
+      "what": "its heat shield starts to glow orange"
+     },
+     {
+      "at": "martian",
+      "what": "the thin orange haze of the air brightens round the planet's rim"
+     },
+     {
+      "at": "air",
+      "what": "a sheet of hot plasma streams back off the shield"
+     },
+     {
+      "at": "at",
+      "what": "the speed tag pops onto the capsule and starts counting up"
+     },
+     {
+      "at": "miles",
+      "what": "the speed tag lands on its figure"
+     },
+     {
+      "at": "hour",
+      "what": "the capsule shudders, the plasma flaring"
+     }
+    ],
+    "things": [
+     "Mars",
+     "capsule",
+     "heat shield",
+     "plasma trail",
+     "speed tag",
+     "clock tag"
+    ],
+    "fig": {
+     "minutes": "{fact6}",
+     "speed": "{fact1}"
+    },
+    "tag": "recreation",
+    "ref": "NASA Mars 2020 landing (Spaceflight Now, 22 Feb 2021): heat shield and parachute, then the descent stage drops free of the backshell, eight thrusters ignite at about 1.3 miles, the sky crane lowers the rover on three nylon bridles, cutters sever them at touchdown, the descent stage flies off to crash at a safe distance",
+    "shows": "The capsule dives into Mars's air and its heat shield glows as the speed tag on it shows the entry speed."
+   }
+  },
+  {
+   "id": "chute",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "A heat shield and a parachute take most of that speed. So what stops the rest?",
+   "events": {
+    "heat": {
+     "word": "heat"
+    },
+    "shield": {
+     "word": "shield"
+    },
+    "parachute": {
+     "word": "parachute"
+    },
+    "speed": {
+     "word": "speed"
+    },
+    "stops": {
+     "word": "stops"
+    },
+    "rest": {
+     "word": "rest"
+    }
+   },
+   "params": {
+    "component": "Chute",
+    "place": [
+     "under the open parachute, the capsule swinging in the pink sky, the heat shield falling away below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "chute"
+     },
+     {
+      "at": "parachute",
+      "size": "wide",
+      "on": "chuteWide"
+     },
+     {
+      "at": "stops",
+      "size": "close",
+      "on": "shell"
+     }
+    ],
+    "moments": [
+     {
+      "at": "heat",
+      "what": "the heat shield cools from orange to dark"
+     },
+     {
+      "at": "shield",
+      "what": "the shield drops away and tumbles down"
+     },
+     {
+      "at": "parachute",
+      "what": "the parachute bursts out of the shell and opens wide, the capsule jerking under it"
+     },
+     {
+      "at": "speed",
+      "what": "the dust streaks rushing past slow down"
+     },
+     {
+      "at": "stops",
+      "what": "the camera settles on the shell, still falling"
+     },
+     {
+      "at": "rest",
+      "what": "the ground rushes up below"
+     }
+    ],
+    "things": [
+     "capsule",
+     "heat shield",
+     "parachute",
+     "Martian ground"
+    ],
+    "fig": {},
+    "tag": "recreation",
+    "ref": "NASA Mars 2020 landing (Spaceflight Now, 22 Feb 2021): heat shield and parachute, then the descent stage drops free of the backshell, eight thrusters ignite at about 1.3 miles, the sky crane lowers the rover on three nylon bridles, cutters sever them at touchdown, the descent stage flies off to crash at a safe distance",
+    "shows": "The glowing heat shield cools and falls away, the parachute bursts open and the capsule jerks and slows under it."
+   }
+  },
+  {
+   "id": "drop",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "At about {fact3} miles up, the rocket pack drops out of the shell with the rover tucked beneath it and fires.",
+   "events": {
+    "about": {
+     "word": "about"
+    },
+    "up": {
+     "word": "up"
+    },
+    "rocket": {
+     "word": "rocket"
+    },
+    "drops": {
+     "word": "drops"
+    },
+    "shell": {
+     "word": "shell"
+    },
+    "rover": {
+     "word": "rover"
+    },
+    "tucked": {
+     "word": "tucked"
+    },
+    "fires": {
+     "word": "fires"
+    },
+    "miles": {
+     "word": "miles"
+    }
+   },
+   "params": {
+    "component": "Drop",
+    "place": [
+     "the open bottom of the backshell under the parachute, the rocket pack and rover falling out of it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "shellLow"
+     },
+     {
+      "at": "drops",
+      "size": "medium",
+      "on": "fall"
+     },
+     {
+      "at": "fires",
+      "size": "close",
+      "on": "ring"
+     }
+    ],
+    "moments": [
+     {
+      "at": "about",
+      "what": "an altimeter tag on the shell shows the height"
+     },
+     {
+      "at": "miles",
+      "what": "the altimeter tag's figure settles and the shell rocks"
+     },
+     {
+      "at": "rocket",
+      "what": "the rocket pack lights its edge lights inside the shell"
+     },
+     {
+      "at": "drops",
+      "what": "it falls clear out of the shell"
+     },
+     {
+      "at": "shell",
+      "what": "the shell and parachute drift away above"
+     },
+     {
+      "at": "rover",
+      "what": "the rover under it lights up"
+     },
+     {
+      "at": "tucked",
+      "what": "its wheels folded close under the stage"
+     },
+     {
+      "at": "fires",
+      "what": "all the thrusters ignite at once"
+     }
+    ],
+    "things": [
+     "backshell",
+     "parachute",
+     "descent stage",
+     "rover",
+     "altimeter tag"
+    ],
+    "fig": {
+     "altitude": "{fact3}"
+    },
+    "tag": "recreation",
+    "ref": "NASA Mars 2020 landing (Spaceflight Now, 22 Feb 2021): heat shield and parachute, then the descent stage drops free of the backshell, eight thrusters ignite at about 1.3 miles, the sky crane lowers the rover on three nylon bridles, cutters sever them at touchdown, the descent stage flies off to crash at a safe distance",
+    "shows": "The rocket pack with the rover under it drops out of the bottom of the shell, falls free and lights its thrusters."
+   }
+  },
+  {
+   "id": "crane",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "cut",
+   "say": "Fired near the ground, they'd blast dust over the rover. So it hovers, and lowers it on {fact5} nylon ropes.",
+   "events": {
+    "fired": {
+     "word": "Fired"
+    },
+    "ground": {
+     "word": "ground"
+    },
+    "blast": {
+     "word": "blast"
+    },
+    "dust": {
+     "word": "dust"
+    },
+    "hovers": {
+     "word": "hovers"
+    },
+    "lowers": {
+     "word": "lowers"
+    },
+    "nylon": {
+     "word": "nylon"
+    },
+    "ropes": {
+     "word": "ropes"
+    },
+    "near": {
+     "word": "near"
+    },
+    "it": {
+     "word": "it",
+     "nth": 2
+    },
+    "so": {
+     "word": "So"
+    }
+   },
+   "params": {
+    "component": "Crane",
+    "place": [
+     "close over the landing site: the rocket pack hovering, the rover being let down beneath it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "low"
+     },
+     {
+      "at": "hovers",
+      "size": "medium",
+      "on": "hero"
+     },
+     {
+      "at": "ropes",
+      "size": "close",
+      "on": "ropes"
+     }
+    ],
+    "moments": [
+     {
+      "at": "fired",
+      "what": "a ghost stage sinks low, its plumes hitting the ground"
+     },
+     {
+      "at": "near",
+      "what": "the ghost stage drops lower, its plumes reaching the ground"
+     },
+     {
+      "at": "blast",
+      "what": "dust and stones fly up over the ghost rover"
+     },
+     {
+      "at": "dust",
+      "what": "the ghost fades out, red"
+     },
+     {
+      "at": "so",
+      "what": "the real rocket pack sinks into frame high above the ground, the rover tucked under it"
+     },
+     {
+      "at": "hovers",
+      "what": "the real stage stops in mid-air, plumes high"
+     },
+     {
+      "at": "lowers",
+      "what": "the rover drops away beneath it on its ropes"
+     },
+     {
+      "at": "it",
+      "what": "the rover swings free under the stage as the ropes take its weight"
+     },
+     {
+      "at": "nylon",
+      "what": "the ropes pay out from the stage's spool"
+     },
+     {
+      "at": "ropes",
+      "what": "the three ropes stand out, each lit, a count tag beside them"
+     }
+    ],
+    "things": [
+     "descent stage",
+     "ghost lander",
+     "dust and stones",
+     "rover",
+     "three nylon ropes",
+     "count tag"
+    ],
+    "fig": {
+     "ropes": "{fact5}"
+    },
+    "tag": "recreation",
+    "ref": "NASA Mars 2020 landing (Spaceflight Now, 22 Feb 2021): heat shield and parachute, then the descent stage drops free of the backshell, eight thrusters ignite at about 1.3 miles, the sky crane lowers the rover on three nylon bridles, cutters sever them at touchdown, the descent stage flies off to crash at a safe distance",
+    "shows": "A ghost lander sinks and its plumes blast dust over a ghost rover; then the real stage stops high and lets the rover down beneath it on three ropes paid out from a spool."
+   }
+  },
+  {
+   "id": "touch",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Its wheels touch down at just {fact2} miles an hour, and cutters snap the ropes.",
+   "events": {
+    "wheels": {
+     "word": "wheels"
+    },
+    "touch": {
+     "word": "touch"
+    },
+    "down": {
+     "word": "down"
+    },
+    "just": {
+     "word": "just"
+    },
+    "hour": {
+     "word": "hour"
+    },
+    "cutters": {
+     "word": "cutters"
+    },
+    "snap": {
+     "word": "snap"
+    },
+    "ropes": {
+     "word": "ropes"
+    },
+    "miles": {
+     "word": "miles"
+    }
+   },
+   "params": {
+    "component": "Touch",
+    "place": [
+     "at ground level beside the rover's six wheels as they meet the Martian dirt"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "wheels"
+     },
+     {
+      "at": "hour",
+      "size": "close",
+      "on": "wheelsClose"
+     },
+     {
+      "at": "cutters",
+      "size": "medium",
+      "on": "wheels"
+     }
+    ],
+    "moments": [
+     {
+      "at": "wheels",
+      "what": "the six wheels come down into frame"
+     },
+     {
+      "at": "touch",
+      "what": "they press into the dirt, a little dust puffs"
+     },
+     {
+      "at": "down",
+      "what": "the rover settles on its springs"
+     },
+     {
+      "at": "just",
+      "what": "the speed tag on the rover's side slides to its figure"
+     },
+     {
+      "at": "miles",
+      "what": "the speed tag's figure lands and the rover rocks on its legs"
+     },
+     {
+      "at": "cutters",
+      "what": "small flashes where each rope ties to the rover deck"
+     },
+     {
+      "at": "snap",
+      "what": "the ropes go slack"
+     },
+     {
+      "at": "ropes",
+      "what": "the ropes fall away onto the rover's deck"
+     }
+    ],
+    "things": [
+     "rover wheels",
+     "Martian dirt",
+     "speed tag",
+     "ropes",
+     "cutters"
+    ],
+    "fig": {
+     "speed": "{fact2}"
+    },
+    "tag": "recreation",
+    "ref": "NASA Mars 2020 landing (Spaceflight Now, 22 Feb 2021): heat shield and parachute, then the descent stage drops free of the backshell, eight thrusters ignite at about 1.3 miles, the sky crane lowers the rover on three nylon bridles, cutters sever them at touchdown, the descent stage flies off to crash at a safe distance",
+    "shows": "The wheels press into the dirt, the rover settles, the cutters flash and the ropes fall slack onto its deck.",
+    "studied": "tactile-foley-sync"
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "touch"
+    },
+    {
+     "kind": "pop",
+     "at": "snap"
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "Then the rocket pack flies off and crashes far away, so its blast never touches the rover.",
+   "events": {
+    "rocket": {
+     "word": "rocket"
+    },
+    "flies": {
+     "word": "flies"
+    },
+    "crashes": {
+     "word": "crashes"
+    },
+    "far": {
+     "word": "far"
+    },
+    "blast": {
+     "word": "blast"
+    },
+    "never": {
+     "word": "never"
+    },
+    "rover": {
+     "word": "rover"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": [
+     "the landing site from high up: the rover on the ground, the rocket pack tilting away over the plain"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "lift"
+     },
+     {
+      "at": "flies",
+      "size": "wide",
+      "on": "plain"
+     },
+     {
+      "at": "rover",
+      "size": "medium",
+      "on": "rest"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rocket",
+      "what": "the stage throttles up, rising off the rover"
+     },
+     {
+      "at": "flies",
+      "what": "it tilts and flies off across the plain"
+     },
+     {
+      "at": "crashes",
+      "what": "far away it hits the ground in a puff of dust"
+     },
+     {
+      "at": "far",
+      "what": "a dust cloud rises on the horizon"
+     },
+     {
+      "at": "blast",
+      "what": "the clean ground round the rover"
+     },
+     {
+      "at": "never",
+      "what": "the rover's wheels sit untouched in clean dust"
+     },
+     {
+      "at": "rover",
+      "what": "the rover's mast lifts and looks round"
+     }
+    ],
+    "things": [
+     "descent stage",
+     "rover",
+     "plain",
+     "crash dust"
+    ],
+    "fig": {},
+    "tag": "recreation",
+    "ref": "NASA Mars 2020 landing (Spaceflight Now, 22 Feb 2021): heat shield and parachute, then the descent stage drops free of the backshell, eight thrusters ignite at about 1.3 miles, the sky crane lowers the rover on three nylon bridles, cutters sever them at touchdown, the descent stage flies off to crash at a safe distance",
+    "shows": "The rocket pack rises, tilts away over the plain and crashes far off in a dust cloud while the rover sits on clean ground."
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "Ropes or legs: which would you trust to set a rover down on Mars?",
+   "events": {
+    "ropes": {
+     "word": "Ropes"
+    },
+    "legs": {
+     "word": "legs"
+    },
+    "trust": {
+     "word": "trust"
+    },
+    "set": {
+     "word": "set"
+    },
+    "rover": {
+     "word": "rover"
+    },
+    "down": {
+     "word": "down"
+    },
+    "mars": {
+     "word": "Mars"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": [
+     "the rover on the ground, then back up to it hanging under the hovering rocket pack"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "side"
+     },
+     {
+      "at": "trust",
+      "size": "medium",
+      "on": "low"
+     },
+     {
+      "at": "mars",
+      "size": "medium",
+      "on": "hero"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ropes",
+      "what": "the rocket pack comes back down, its three ropes swinging"
+     },
+     {
+      "at": "legs",
+      "what": "four ghost landing legs flash in under a ghost lander beside it"
+     },
+     {
+      "at": "trust",
+      "what": "the ghost lander fades"
+     },
+     {
+      "at": "set",
+      "what": "the rover rises back up on the ropes"
+     },
+     {
+      "at": "rover",
+      "what": "the rover sways on its ropes"
+     },
+     {
+      "at": "down",
+      "what": "the thrusters flare and dust blows out"
+     },
+     {
+      "at": "mars",
+      "what": "the frame settles on the whole crane as in the first frame"
+     }
+    ],
+    "things": [
+     "rover",
+     "three ropes",
+     "ghost lander",
+     "descent stage"
+    ],
+    "fig": {},
+    "tag": "recreation",
+    "ref": "NASA Mars 2020 landing (Spaceflight Now, 22 Feb 2021): heat shield and parachute, then the descent stage drops free of the backshell, eight thrusters ignite at about 1.3 miles, the sky crane lowers the rover on three nylon bridles, cutters sever them at touchdown, the descent stage flies off to crash at a safe distance"
+   }
+  }
+ ]
+}
