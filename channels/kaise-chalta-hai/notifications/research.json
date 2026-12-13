@@ -1,3 +1,11 @@
 {
-  "notifications": []
+  "notifications": [
+    {
+      "key": "kch-title-script",
+      "severity": "info",
+      "title": "Kaise Chalta Hai: Roman-Hindi titles are getting about 6x the views of Devanagari ones",
+      "detail": "Since the 9 Dec overhaul the writer titled 3 Shorts in Roman Hindi (dialysis 1,311 views, e-challan 944, power line 1,367) and 3 in Devanagari (LPG smell 203, cannula 382, IMEI phone 116), one pair in each of the danger, system and body lanes. Not a controlled test, but 3 of 3 pairs. The recipe allows either script, and the feed's title_hi starting points are mostly Devanagari. The loop's Roman-vs-Devanagari title test (kch-title-roman-hindi) is now first in line, but your topic sweep holds every test until 27 Dec.",
+      "fix": "Optional, only you can decide: 1. To act now, edit channels/kaise-chalta-hai/prompts/recipe.md, 'Titles in Hindi': change 'Devanagari or Roman Hindi' to 'Roman Hindi (Hinglish)' and note it as your decision. 2. Or leave it: the loop tests it after 27 Dec."
+    }
+  ]
 }
