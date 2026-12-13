@@ -22,6 +22,7 @@ import { glow, mat } from "./Proc";
 import { BevelGeometry } from "./Bevel";
 import { brushedAluminium, paintedMetal, rubber, steel } from "./materials";
 import { Plume } from "./daylight/rocket";
+import { punch } from "./Turbofan";
 
 const c01 = (x: number) => Math.min(1, Math.max(0, x));
 const qz = (x: number, n = 10) => Math.round(c01(x) * n) / n;
@@ -74,10 +75,10 @@ const Wheel: React.FC<{ at: V3; spin: number; side: 1 | -1 }> = ({ at, spin, sid
   );
 };
 
-export type MarsRoverProps = { wheels?: number; mast?: number; look?: number; settle?: number; fold?: number; lit?: number; ghost?: number };
+export type MarsRoverProps = { f?: number; hit?: number | number[]; wheels?: number; mast?: number; look?: number; settle?: number; fold?: number; lit?: number; ghost?: number };
 
 /** A Perseverance-style rover, nose toward +x, wheel bottoms at y = 0. */
-export const MarsRover: React.FC<MarsRoverProps> = ({ wheels = 0, mast = 1, look = 0, settle = 0, fold = 0, lit = 0, ghost = 0 }) => {
+export const MarsRover: React.FC<MarsRoverProps> = ({ f = 0, hit, wheels = 0, mast = 1, look = 0, settle = 0, fold = 0, lit = 0, ghost = 0 }) => {
   const white = useMemo(() => paintedMetal("#e7e3dc"), []);
   const grey = useMemo(() => paintedMetal("#6f7378"), []);
   const dark = useMemo(() => paintedMetal("#2a2c30"), []);
@@ -85,10 +86,11 @@ export const MarsRover: React.FC<MarsRoverProps> = ({ wheels = 0, mast = 1, look
   const edge = glow(TECH.cyan, 1.6 * qz(lit));
   const by = ROVER.bodyY - 0.08 * c01(settle) + 0.18 * c01(fold);
   const wz = ROVER.wheelZ - 0.25 * c01(fold);
-  const ghostMat = ghost > 0.02 ? mat("glass", "#9fd4ff", { transparent: true, opacity: 0.25 * qz(ghost) }) : null;
+  const ghostMat = ghost > 0.02 ? mat("clay", "#9fd4ff", { transparent: true, opacity: 0.3 * qz(ghost), depthWrite: false }) : null;
   const body = ghostMat ?? white;
+  const ps = 1 + 0.04 * punch(f, hit);
   return (
-    <group>
+    <group scale={[ps, ps, ps]}>
       {/* body: the warm box with its deck */}
       <BB args={[ROVER.bodyL, ROVER.bodyH, ROVER.bodyW]} radius={0.05} position={[0, by, 0]} material={body} />
       <BB args={[ROVER.bodyL + 0.12, 0.06, ROVER.bodyW + 0.1]} radius={0.02} position={[0, by + ROVER.bodyH / 2 + 0.03, 0]} material={ghostMat ?? grey} />
@@ -151,15 +153,15 @@ export const STAGE_THRUSTERS: { at: V3; out: V3 }[] = ([[1, 1], [1, -1], [-1, 1]
 /** The bridle spool under the stage's belly, where the ropes come out. */
 export const STAGE_ROPE_TOP: V3[] = [[0.25, -0.45, 0], [-0.12, -0.45, 0.2], [-0.12, -0.45, -0.2]];
 
-export type DescentStageProps = { fire?: number; fireAt?: (i: number) => number; f?: number; plume?: number; lit?: number; ringLit?: number; ghost?: number };
+export type DescentStageProps = { hit?: number | number[]; fire?: number; fireAt?: (i: number) => number; f?: number; plume?: number; lit?: number; ringLit?: number; ghost?: number };
 
 /** The descent stage, centre at the origin, thrusters pointing down. */
-export const DescentStage: React.FC<DescentStageProps> = ({ fire = 0, fireAt, f = 0, plume = 1.6, lit = 0, ringLit = 0, ghost = 0 }) => {
+export const DescentStage: React.FC<DescentStageProps> = ({ hit, fire = 0, fireAt, f = 0, plume = 1.6, lit = 0, ringLit = 0, ghost = 0 }) => {
   const frameMat = useMemo(() => paintedMetal("#8e8f92"), []);
   const foil = useMemo(() => mat("gold", "#c79a3e"), []);
   const tankMat = useMemo(() => steel("#c9ccd1"), []);
   const nozzleMat = useMemo(() => paintedMetal("#2b2b2e"), []);
-  const ghostMat = ghost > 0.02 ? mat("glass", "#ff9b7a", { transparent: true, opacity: 0.3 * qz(ghost) }) : null;
+  const ghostMat = ghost > 0.02 ? mat("clay", "#ff9b7a", { transparent: true, opacity: 0.35 * qz(ghost), depthWrite: false }) : null;
   const rim = glow(TECH.amber, 1.8 * qz(lit));
   const ring = glow("#ffb347", 2.2 * qz(ringLit));
   const shape = useMemo(() => {
@@ -169,8 +171,9 @@ export const DescentStage: React.FC<DescentStageProps> = ({ fire = 0, fireAt, f 
     s.closePath();
     return s;
   }, []);
+  const ps = 1 + 0.04 * punch(f, hit);
   return (
-    <group>
+    <group scale={[ps, ps, ps]}>
       {/* the octagonal deck with its foil-wrapped body */}
       <mesh rotation-x={-Math.PI / 2} position={[0, 0.1, 0]} material={ghostMat ?? frameMat} {...sh}>
         <extrudeGeometry args={[shape, { depth: 0.2, bevelEnabled: true, bevelSize: 0.04, bevelThickness: 0.04, bevelSegments: 2 }]} />
@@ -237,23 +240,24 @@ export const Ropes: React.FC<{ top: V3[]; bottom: V3[]; slack?: number; cut?: nu
 // ------------------------------------------------------------------------------------------------ the capsule
 
 /** The aeroshell, centre of the shield's face at the origin, nose (heat shield) toward -y. */
-export const Aeroshell: React.FC<{ heat?: number; shieldOff?: number; f?: number; open?: number }> = ({ heat = 0, shieldOff = 0, f = 0, open = 0 }) => {
+export const Aeroshell: React.FC<{ heat?: number; shieldOff?: number; f?: number; open?: number; hit?: number | number[] }> = ({ heat = 0, shieldOff = 0, f = 0, open = 0, hit }) => {
   const shell = useMemo(() => paintedMetal("#ecebe6"), []);
   const shieldMat = useMemo(() => paintedMetal("#5b3a26"), []);
   const hot = glow("#ff7a2a", 2.4 * qz(heat));
   const drop = c01(shieldOff);
+  const ps = 1 + 0.04 * punch(f, hit);
   return (
-    <group>
+    <group scale={[ps, ps, ps]}>
       {/* backshell: a wide cone tapering up, with its parachute canister on top */}
       <mesh position={[0, 1.15, 0]} material={shell} {...sh}><cylinderGeometry args={[0.95, 2.25, 2.1, 48, 1, true]} /></mesh>
       <mesh position={[0, 2.3, 0]} material={shell} castShadow><cylinderGeometry args={[0.7, 0.95, 0.3, 32]} /></mesh>
       <mesh position={[0, 2.55, 0]} material={paintedMetal("#9a9ca0")}><cylinderGeometry args={[0.45, 0.6, 0.25, 24]} /></mesh>
       {open < 0.98 && <mesh position={[0, 0.05, 0]} rotation-x={Math.PI / 2} material={shell}><ringGeometry args={[0, 2.25 * (1 - c01(open)), 48]} /></mesh>}
       {/* heat shield: a blunt cone under it, dropping and tumbling away */}
-      <group position={[0.4 * drop, -10 * drop * drop, 0]} rotation-z={1.6 * drop}>
+      {drop < 0.99 && <group position={[0.4 * drop, -10 * drop * drop, 0]} rotation-z={1.6 * drop}>
         <mesh position={[0, -0.35, 0]} rotation-x={Math.PI} material={shieldMat} {...sh}><coneGeometry args={[2.3, 0.7, 48]} /></mesh>
         {heat > 0.02 && <mesh position={[0, -0.38, 0]} rotation-x={Math.PI} scale={[1.02 + 0.01 * Math.sin(f * 1.3), 1.02, 1.02]} material={hot}><coneGeometry args={[2.3, 0.72, 48, 1, true]} /></mesh>}
-      </group>
+      </group>}
     </group>
   );
 };

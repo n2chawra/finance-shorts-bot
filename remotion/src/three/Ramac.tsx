@@ -130,7 +130,7 @@ export const AccessArm: React.FC<AccessArmProps> = ({ y, reach = 0, lit = 0, air
       <group position={[0, y, 0]} scale={[s, s, s]}>
         {/* the carriage */}
         <BB args={[0.12, 0.09, 0.16]} radius={0.01} position={[RAMAC.railX + 0.08, 0, 0]} material={body} />
-        {lit > 0.02 && <mesh position={[RAMAC.railX + 0.08, 0, 0]} material={hot}><boxGeometry args={[0.13, 0.095, 0.165]} /></mesh>}
+        {lit > 0.02 && <mesh position={[RAMAC.railX + 0.08, 0, 0]} material={glow(TECH.cyan, 0.3 * qz(lit))}><boxGeometry args={[0.13, 0.095, 0.165]} /></mesh>}
         {/* the fork: two thin fingers straddling the disk, a head at each tip */}
         {[1, -1].map((side) => (
           <group key={side} position={[0, side * 0.007, 0]}>
@@ -153,7 +153,7 @@ export const RamacCabinet: React.FC<{ see?: number; open?: number; f?: number; h
   const grey = useMemo(() => paintedMetal(RAMAC.grey), []);
   const glassM = useMemo(() => mat("glass", "#d8eef8"), []);
   const seeK = qz(see);
-  const ghost = seeK > 0.02 ? mat("clay", RAMAC.grey, { transparent: true, opacity: 1 - 0.85 * seeK, depthWrite: false }) : grey;
+  const ghost = seeK > 0.02 ? mat("clay", RAMAC.grey, { transparent: true, opacity: 1 - 0.95 * seeK, depthWrite: false }) : grey;
   const s = 1 + 0.02 * punch(f, hit);
   const y0 = -RAMAC.stackBase, W = RAMAC.W, H = RAMAC.H, D = RAMAC.D;
   return (
@@ -169,7 +169,7 @@ export const RamacCabinet: React.FC<{ see?: number; open?: number; f?: number; h
       <group position={[-W / 2, y0 + H / 2, D / 2]} rotation-y={-1.9 * c01(open)}>
         {c01(open) < 0.98 && <>
           <BB args={[W, 0.3, 0.025]} radius={0.01} position={[W / 2, -H / 2 + 0.26, 0]} material={grey} />
-          <mesh position={[W / 2, 0.1, 0]} material={glassM}><boxGeometry args={[W - 0.1, H - 0.75, 0.012]} /></mesh>
+          {seeK < 0.5 && <mesh position={[W / 2, 0.1, 0]} material={glassM}><boxGeometry args={[W - 0.1, H - 0.75, 0.012]} /></mesh>}
         </>}
       </group>
       {/* the IBM name plate */}
