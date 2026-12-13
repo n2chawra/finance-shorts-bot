@@ -8,13 +8,6 @@
       "fix": "Nothing to do."
     },
     {
-      "key": "guard-blocks-study-built",
-      "severity": "warning",
-      "title": "The merge guard blocks the file that hands built study pieces to the director",
-      "detail": "Since 4 Dec the improver must record each study rule it builds in channels/<slug>/study/built.json, and the guard's improver allow-list names it, but the guard's FORBID list (improvement/study/*) is checked first and rejects it. No channel has ever had the file, so 9 rules already built (How Tech: smooth-glide-pan GlidePan, x-ray-opacity-reveal XRayShell, directional-particle-flow DuctFlow, problem-solution-cadence ProblemSolutionMorph, internal-cutaway-animation InternalFluidCutaway; Kaise Chalta Hai: dimension-text-callout DimensionCallout, problem-solution-camera-pan ThreatPan; Naksha Bharat: route-path-animation MapRoute, symbolic-metaphor-icon ActionObject) still show as 'lack' after every remap, and the director isn't handed them. The improver may not edit the guard.",
-      "fix": "1. In scripts/guard.py, let the improver's improvement/study/built.json through FORBID (e.g. add it to UNLOCK['improver'], or exclude it from the improvement/study/* FORBID entry). 2. Commit to main. 3. The next improver run writes the three built.json files (the mapping above)."
-    },
-    {
       "key": "slop-queued-long",
       "severity": "info",
       "title": "The NVIDIA long video in the queue still has the 'one picture for several sentences' problem",
