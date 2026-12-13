@@ -137,8 +137,9 @@ PARLER_PACE: dict[str, dict[str, float]] = {
 
 def parler_speed(fmt: str, slug: str | None = None, root: Path = ROOT) -> float:
     """The speed a Parler narrator ("parler:<Speaker>") is spoken at, over Parler's own pace (0.8-1.6)."""
-    v = (load(slug, root).get("parlerSpeed") or {}).get(fmt)
-    if not isinstance(v, (int, float)):
+    own = load(slug, root).get("parlerSpeed")
+    v = own.get(fmt) if isinstance(own, dict) else own   # one number covers both formats
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
         v = PARLER_PACE.get(slug or current(), {}).get(fmt, 1.0)
     return min(1.6, max(0.8, float(v)))
 

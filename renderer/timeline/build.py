@@ -984,6 +984,17 @@ def check_script(script: dict) -> dict:
     return {"figures": figures, "beats": out, "warnings": first_frame(script["beats"]) + event_gaps(timed)}
 
 
+def end_cast(pack: dict, logo: str | None) -> str | None:
+    """The cast an end card draws: "none", or None for the studio trio and Sikka.
+
+    The trio and Sikka are channel #1's own (its corner logo is "sikka", generator/pack.py logo); a channel
+    with any other logo inherits nothing from another channel (owner, 2026-11-18), so its end card draws no
+    cast even when its look.cast is "studio" (the geography long video L-20261211-11, owner note 2026-12-11)."""
+    if (pack.get("look") or {}).get("cast") == "none" or logo != "sikka":
+        return "none"
+    return None
+
+
 def build(script: dict, out: Path, voice: str = "kokoro") -> dict:
     """Write out/timeline.json and out/audio.wav; return the timeline."""
     fmt = script.get("format", "long")
@@ -1153,6 +1164,7 @@ def build(script: dict, out: Path, voice: str = "kokoro") -> dict:
 
     physics_clock(timeline_beats, tempo)   # a map experiment's start frame on each beat that shows it (renderer/physics)
     p = style.palette
+    logo = channel_pack.logo()
     hexc = lambda c: "#%02x%02x%02x" % c   # noqa: E731
     timeline = {
         "version": 1, "id": script.get("id", "sample"), "format": fmt, "fps": FPS, "width": width, "height": height,
@@ -1169,10 +1181,10 @@ def build(script: dict, out: Path, voice: str = "kokoro") -> dict:
         "audio": {"file": "audio.wav", "peak_db": round(peak, 1), "mean_db": round(mean, 1), "stems": stems, "lufs": lufs,
                   **({"music_under_voice_db": under} if under is not None else {}), **({"sfx_under_voice_db": sfx_under} if sfx_under is not None else {}), **({"motif": motif} if motif else {})},
         # the channel's own corner logo (generator/pack.py logo): "sikka", a remotion/public path, or None
-        "logo": channel_pack.logo(),
+        "logo": logo,
         # the channel's cast (channel.json look.cast): "none" for a channel told without characters (the business
         # documentaries, 2026-11-19), whose end card and corner draw no cast; absent for channel #1
-        **({"cast": "none"} if (pack.get("look") or {}).get("cast") == "none" else {}),
+        **({"cast": "none"} if end_cast(pack, logo) == "none" else {}),
         "disclaimer": disclaimer, "captions": pack.get("captions", True) is not False,   # channel.json captions: false (Kaise Chalta Hai, owner 2026-11-29)
         "voiceMode": voice, "sources": sources, "currency": fm.currency,
         # A/B variants for this video ({id: "on" | "off"}, generator/experiments.py): scenes read them

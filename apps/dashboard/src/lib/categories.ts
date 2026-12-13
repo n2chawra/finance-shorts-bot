@@ -188,12 +188,14 @@ export function buildCategories(doc: CategoriesDoc | null, videos: CategoryVideo
   const sort = (a: CategoryRow, b: CategoryRow) => ORDER[a.verdict] - ORDER[b.verdict] || (b.medianViews ?? -1) - (a.medianViews ?? -1) || b.published - a.published;
   const rows = all.filter((r) => !isOld(r)).sort(sort);
 
-  // before the category plan: every older Short by its old category (all time)
+  // before the category plan: every older Short by its old category (all time); a category still in the mix keeps only
+  // its Shorts from before the plan here, since the main table already counts the rest
   const before = hasMix ? shorts.filter((v) => !inWindow(v)) : [];
   const oldIds = [...new Set([...all.filter(isOld).map((r) => r.id), ...before.map((v) => v.story!)])];
   const old = oldIds.map((id) => {
     const r = rowFor(id);
-    const st = statsOf(shorts.filter((v) => v.story === id), now);
+    const stillMade = !isOld(r);
+    const st = statsOf((stillMade ? before : shorts).filter((v) => v.story === id), now);
     const c = catalog.find((x) => x.id === id);
     return { ...r, ...st, verdict: c?.retired || !live.some((x) => x.id === id) ? "retired" as const : r.verdict,
       why: c?.retiredWhy ?? (live.some((x) => x.id === id) ? r.why : "Before the category plan"), share: null, nextRank: null,
