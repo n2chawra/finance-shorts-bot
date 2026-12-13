@@ -298,6 +298,16 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    `chop`), `Beach` (sand slope past `HOVER.shore`, concrete pad, terminal), `Spray`, `CushionAir` (air dots: intake → duct →
    under the hull → out under the skirt, `escape`), `TerminalBoard`. Hovertravel and Griffon Hoverwork's descriptions. Illustrations,
    not to scale.
+8s. **Sky crane** — `SkyCrane.tsx` (2026-12-13, for v-20261213-21): `MarsRover` (a Perseverance-style rover, nose toward +x,
+   wheel bottoms at y = 0: white body and deck, the mast with its camera head (`mast` 0 folded → 1 up, `look`), the folded arm,
+   the finned RTG off the back, six wheels on rocker-bogie legs; `wheels` spin, `settle`, `fold` tucks the wheels, `lit`, `ghost`),
+   `DescentStage` (the rocket pack: octagonal deck, four propellant tanks, eight thrusters in four canted pairs with `Plume`s;
+   `fire` or `fireAt(i)`, `plume` length, `ringLit`, `lit`, `ghost`; the bridle spool under its belly), `Ropes` (the three
+   bridles between `top` and `bottom` points: `slack`, `cut`, `lit`), `STAGE_ROPE_TOP`, `ROVER_ROPE_AT`, `STAGE_THRUSTERS`,
+   `Aeroshell` (heat shield under the backshell: `heat` glow, `shieldOff` drops it, `open`), `Parachute` (disk-gap-band canopy,
+   `open`, lines to `to`), `PlasmaTrail`, `MarsGround` (rusty plain, seeded rocks a blast pushes with `blown`/`blowAt`, far
+   ridges), `DustBlast`, `CrashPuff`, `CraneRod` (a rod between two points), `MARS_SKY`, `MARS_HIGH`. From NASA's Mars 2020 landing
+   descriptions. Illustrations, not to scale.
 9. **The cast** — `Character3D` "Byte" (poses `idle | point | pointLeft | shrug | surprised | wave |
    think`, faces, seeded blinks, `talk` ranges).
 8j3. **Study pieces** (2026-12-11, studies of the bunker-basement and train-chain videos; How Tech, Disaster Desk, Kaise

@@ -57,3 +57,4 @@ export * from "./DualSense";
 export * from "./PlaneToilet";
 export * from "./Factory";
 export * from "./Hover";
+export * from "./SkyCrane";
