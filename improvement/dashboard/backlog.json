@@ -563,7 +563,7 @@
       "id": "smoke-stat-cards-load",
       "kind": "bug",
       "title": "'stat cards in a row share one height' failed once on phone under full-run load",
-      "detail": "Failed once in a full local run on 2026-11-08, passed 8/8 alone and in the next two full runs. It already polls for 10 s; if it fails again, capture the ragged heights it reports before changing anything. 2026-11-15: passed in two full runs (desktop and phone).",
+      "detail": "Failed once in a full local run on 2026-11-08, passed 8/8 alone and in the next two full runs. It already polls for 10 s; if it fails again, capture the ragged heights it reports before changing anything. 2026-11-15: passed in two full runs (desktop and phone). 2026-12-13: passed in a full run (desktop and phone).",
       "page": "overview",
       "found": "2026-11-08",
       "status": "open"
@@ -1282,6 +1282,28 @@
       "detail": "The new 'Anim 7.2 avg' badge is one number. Monitoring guides (AWS operational dashboards; threshold bands on sparklines) say a tile should show its threshold so the reader doesn't compare in their head. A 14-Short sparkline with the red-under-6 and green-from-8 bands shows whether the animator is lifting the scores since 11 Dec.",
       "page": "overview",
       "found": "2026-12-11",
+      "status": "open"
+    },
+    {
+      "id": "notif-empty-fix-box",
+      "kind": "bug",
+      "title": "Notifications: an empty 'How to fix' box when a notice has no fix",
+      "detail": "Ingest defaults a missing fix to \"\" (workers/lib/agents-sync.ts), and the card drew the 'How to fix' heading over nothing. The box now shows only when fix has text (d5ba32d); smoke test fails without the fix.",
+      "page": "notifications",
+      "found": "2026-12-13",
+      "status": "done",
+      "done": "2026-12-13",
+      "lastTouched": {
+        "apps/dashboard/src/app/notifications/page.tsx": "2026-12-13"
+      }
+    },
+    {
+      "id": "notif-seen-no-retry",
+      "kind": "bug",
+      "title": "Notifications: a failed 'mark seen' is not retried until the page reopens",
+      "detail": "The page remembers ids it sent as seen before the PATCH answers, so if it fails they stay unread (bell count) until a remount. Not fixed: a write refetches the list, so retrying on error could loop against a failing server. Fix needs a one-retry cap. Low impact.",
+      "page": "notifications",
+      "found": "2026-12-13",
       "status": "open"
     }
   ]

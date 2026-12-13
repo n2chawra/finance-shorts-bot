@@ -1,0 +1,19 @@
+{
+  "agent": "dashboard",
+  "day": "2026-12-13",
+  "startedAt": "2026-12-13T17:14:37Z",
+  "finishedAt": "2026-12-13T17:25:36Z",
+  "summary": "Sunday bug hunt: every check passes on all pages. One fix on the Notifications page: no empty 'How to fix' box when a notice comes without a fix.",
+  "decision": "acted",
+  "why": "Ingest stores a missing fix as an empty string, and the card drew an empty 'How to fix' box for it. No owner notes were open.",
+  "findings": [
+    {"title": "Empty 'How to fix' box", "detail": "A notification with no fix showed the heading over nothing. Fixed, with a smoke test."},
+    {"title": "Failed 'mark seen' not retried", "detail": "Items stay unread until the page reopens if the seen request fails. Logged; needs a capped retry."},
+    {"title": "Live site up, slow database answer", "detail": "/api/health: us-east-2, database 3.5 s; likely a cold start."}
+  ],
+  "changes": [
+    {"title": "Notifications: hide the 'How to fix' box when there is no fix", "detail": "Shows the box only when the fix has text. Smoke test.", "branch": "agent/dashboard/2026-12-13"}
+  ],
+  "nextCheck": "2026-12-20",
+  "links": [{"label": "Report", "url": "improvement/dashboard/2026-12-13.md"}]
+}
