@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-13T17:37:44.173631+00:00",
-  "cycle": 2,
-  "running": "tech-title-how-it-works",
+  "generatedAt": "2026-12-13T17:43:38.981709+00:00",
+  "cycle": 3,
+  "running": "tech-figure-close-first",
   "thresholds": {
     "keepPoints": 5,
     "revertPoints": -5,
@@ -238,263 +238,38 @@
         "value": 0.49,
         "views": 1460
       }
-    ]
+    ],
+    "tech-figure-close-first": []
   },
   "experiment": {
-    "id": "tech-title-how-it-works",
-    "kind": "first-second",
-    "area": "title",
-    "description": "Tech Shorts: a statement title that names the thing and promises the mechanism ('How Hoover Dam Makes Electricity'), against the champion's question title (judged on stayed to watch)",
-    "on": "Title (weekly loop, cycle 2, tech-title-how-it-works, on): the title is a plain statement that names the thing and promises the mechanism, with no question mark ('How Hoover Dam Makes Electricity', 'How the First Transistor Switched', 'Inside a Crossrail Tunnel Boring Machine'); no figure and no payoff in it, the answer still waits for the end. The first spoken line names the same thing and states the surprising fact or asks, as the recipe says. Everything else as the recipe says.",
-    "off": "Title (weekly loop, cycle 2, tech-title-how-it-works, off): the champion: the title names the thing and asks a question ('Why Does Hoover Dam Need Lake Mead to Be Full?', 'How Can a Motor This Small Start a Whole Engine?'), with no figure or payoff in it; the first spoken line as the recipe says. Everything else as the recipe says.",
-    "startedAt": "2026-11-29",
+    "id": "tech-figure-close-first",
+    "kind": "look",
+    "area": "camera",
+    "description": "How Tech Shorts: a figure beat opens close on the thing the number sits on, then pulls out to the machine, against the champion's wide or medium framing with the figure already in frame (judged on held after the hook)",
+    "on": "Look (weekly loop, cycle 3, tech-figure-close-first, on): a beat whose figure sits on a thing (a screen, a label, a gauge, a sign on the part) opens close on that thing as the number is spoken (the figure fills the middle of the frame, the thing it sits on recognisable around it), then pulls out on the next spoken word to the machine at medium so the viewer sees what the number belongs to; never open such a beat wide with the figure already small in frame. Give the beat's params.camera a close step at the figure's word and a medium step after it. Everything else as the recipe says.",
+    "off": "Look (weekly loop, cycle 3, tech-figure-close-first, off): the champion: a beat with a figure frames the machine as the recipe directs (often wide or medium with the figure already in frame on its thing) and moves the camera as usual. Everything else as the recipe says.",
+    "startedAt": "2026-12-13",
     "metric": "stayed",
     "minPerArm": 8,
-    "maxDays": 14,
-    "extended": true,
+    "maxDays": 7,
+    "extended": false,
     "published": {
-      "on": 13,
-      "off": 12
+      "on": 0,
+      "off": 0
     },
     "counted": {
-      "on": 12,
-      "off": 10
+      "on": 0,
+      "off": 0
     },
     "value": {
-      "on": 0.567,
-      "off": 0.596
+      "on": null,
+      "off": null
     },
-    "points": -2.8,
-    "pOnBetter": 0.104,
-    "days": 14,
-    "verdict": "abandon",
-    "why": "no clear difference in stayed to watch after the extension; remove it and start the next challenger",
-    "videos": [
-      {
-        "id": "v-20261211-21",
-        "title": "How Did a Humanoid Robot Work a BMW Car Line?",
-        "side": "off",
-        "publishAt": "2026-12-12T22:07:00.000Z",
-        "counted": false,
-        "value": null,
-        "views": 79
-      },
-      {
-        "id": "v-20261211-22",
-        "title": "What Holds Up Hovertravel's Hovercraft?",
-        "side": "on",
-        "publishAt": "2026-12-11T23:39:00.000Z",
-        "counted": false,
-        "value": null,
-        "views": 328
-      },
-      {
-        "id": "v-20261210-22",
-        "title": "How a Boeing Jet's Toilet Flushes With Almost No Water",
-        "side": "off",
-        "publishAt": "2026-12-11T02:07:00.000Z",
-        "counted": false,
-        "value": 0.6,
-        "views": 489
-      },
-      {
-        "id": "v-20261210-21",
-        "title": "Inside the DualSense Trigger That Stops Your Finger",
-        "side": "on",
-        "publishAt": "2026-12-10T22:07:00.000Z",
-        "counted": false,
-        "value": 0.355,
-        "views": 706
-      },
-      {
-        "id": "v-20261209-22",
-        "title": "How a Steering Wheel Fires an Airbag",
-        "side": "off",
-        "publishAt": "2026-12-10T02:07:00.000Z",
-        "counted": true,
-        "value": 0.561,
-        "views": 500
-      },
-      {
-        "id": "v-20261209-21",
-        "title": "The Filter a Security Camera Pulls Off Its Own Eye at Night",
-        "side": "on",
-        "publishAt": "2026-12-09T22:07:00.000Z",
-        "counted": true,
-        "value": 0.471,
-        "views": 65
-      },
-      {
-        "id": "v-20261208-23",
-        "title": "How a Boot Spins a Royal Enfield Bullet's Engine",
-        "side": "off",
-        "publishAt": "2026-12-09T02:07:00.000Z",
-        "counted": true,
-        "value": 0.603,
-        "views": 345
-      },
-      {
-        "id": "v-20261208-22",
-        "title": "How One Stick Shifts an Eaton Truck Gearbox",
-        "side": "on",
-        "publishAt": "2026-12-08T22:07:00.000Z",
-        "counted": true,
-        "value": 0.577,
-        "views": 834
-      },
-      {
-        "id": "v-20261208-21",
-        "title": "How Does Boeing's Longest MAX Keep Its Tail Off the Runway?",
-        "side": "off",
-        "publishAt": "2026-12-08T02:07:00.000Z",
-        "counted": true,
-        "value": 0.657,
-        "views": 1144
-      },
-      {
-        "id": "v-20261207-21",
-        "title": "How Can One Swiss Train Run on Two Track Widths?",
-        "side": "off",
-        "publishAt": "2026-12-07T22:07:00.000Z",
-        "counted": true,
-        "value": 0.525,
-        "views": 349
-      },
-      {
-        "id": "v-20261206-22",
-        "title": "How Does Mazda's Rotary Engine Run With No Pistons?",
-        "side": "off",
-        "publishAt": "2026-12-07T02:07:00.000Z",
-        "counted": true,
-        "value": 0.63,
-        "views": 1233
-      },
-      {
-        "id": "v-20261206-21",
-        "title": "Inside Ducati's Desmo: The Valve Pulled Shut",
-        "side": "on",
-        "publishAt": "2026-12-06T22:07:00.000Z",
-        "counted": true,
-        "value": 0.615,
-        "views": 1505
-      },
-      {
-        "id": "v-20261205-22",
-        "title": "How a Helicopter Leans Without Wings",
-        "side": "off",
-        "publishAt": "2026-12-06T02:07:00.000Z",
-        "counted": true,
-        "value": 0.552,
-        "views": 1119
-      },
-      {
-        "id": "v-20261205-21",
-        "title": "How a Manual Gearbox Shifts Without Grinding",
-        "side": "on",
-        "publishAt": "2026-12-05T22:07:00.000Z",
-        "counted": true,
-        "value": 0.612,
-        "views": 1677
-      },
-      {
-        "id": "v-20261204-22",
-        "title": "How Does the Panama Canal Lift Ships With No Pumps?",
-        "side": "on",
-        "publishAt": "2026-12-05T02:07:00.000Z",
-        "counted": true,
-        "value": 0.442,
-        "views": 276
-      },
-      {
-        "id": "v-20261204-21",
-        "title": "Why Is the GE-Nine-X Jet Engine Mostly One Giant Fan?",
-        "side": "off",
-        "publishAt": "2026-12-04T22:07:00.000Z",
-        "counted": true,
-        "value": 0.614,
-        "views": 1191
-      },
-      {
-        "id": "v-20261203-23",
-        "title": "Inside the Glass Cable Under the Atlantic",
-        "side": "on",
-        "publishAt": "2026-12-04T02:07:00.000Z",
-        "counted": true,
-        "value": 0.6,
-        "views": 220
-      },
-      {
-        "id": "v-20261203-24",
-        "title": "Inside the Can That Powers a Tesla",
-        "side": "off",
-        "publishAt": "2026-12-03T22:07:00.000Z",
-        "counted": true,
-        "value": 0.572,
-        "views": 1250
-      },
-      {
-        "id": "v-20261203-21",
-        "title": "How the First Elevator Safety Brake Stopped a Fall",
-        "side": "on",
-        "publishAt": "2026-12-03T00:37:00.000Z",
-        "counted": true,
-        "value": 0.574,
-        "views": 1192
-      },
-      {
-        "id": "v-20261202-22",
-        "title": "How a Go Board Gave Us the QR Code",
-        "side": "off",
-        "publishAt": "2026-12-02T17:07:00.000Z",
-        "counted": true,
-        "value": 0.573,
-        "views": 178
-      },
-      {
-        "id": "v-20261202-21",
-        "title": "How a Container Ship Keeps Its Stacks From Sliding",
-        "side": "on",
-        "publishAt": "2026-12-02T00:37:00.000Z",
-        "counted": true,
-        "value": 0.543,
-        "views": 1453
-      },
-      {
-        "id": "v-20261201-23",
-        "title": "How NVIDIA's DLSS Fakes Your Frame Rate",
-        "side": "on",
-        "publishAt": "2026-12-01T17:07:00.000Z",
-        "counted": true,
-        "value": 0.522,
-        "views": 1021
-      },
-      {
-        "id": "v-20261201-21",
-        "title": "How Dyson Got Rid of the Motor's Sparks",
-        "side": "on",
-        "publishAt": "2026-12-01T00:37:00.000Z",
-        "counted": true,
-        "value": 0.646,
-        "views": 1244
-      },
-      {
-        "id": "v-20261130-22",
-        "title": "Where Does a Power Station's Electricity Come From?",
-        "side": "off",
-        "publishAt": "2026-11-30T17:07:00.000Z",
-        "counted": true,
-        "value": 0.48,
-        "views": 127
-      },
-      {
-        "id": "v-20261130-21",
-        "title": "How Japan's Maglev Train Floats Above Its Track",
-        "side": "on",
-        "publishAt": "2026-11-30T00:37:00.000Z",
-        "counted": true,
-        "value": 0.49,
-        "views": 1460
-      }
-    ]
+    "points": null,
+    "pOnBetter": 0.5,
+    "days": 0,
+    "verdict": "wait",
+    "why": "0 of 8 Shorts a side have two days of data; day 0 of 7",
+    "videos": []
   }
 }
