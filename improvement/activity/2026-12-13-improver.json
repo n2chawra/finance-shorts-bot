@@ -3,7 +3,7 @@
   "day": "2026-12-13",
   "startedAt": "2026-12-13T17:14:30Z",
   "finishedAt": "2026-12-13T17:26:20Z",
-  "summary": "How Tech Works: the title test was abandoned (no clear difference) and cycle 3 starts a look test on figure shots. Built the last missing study piece (XRayShell) and recorded nine already-built study rules in built.json so the director is handed them; fixed event-word matching before the Hindi full stop.",
+  "summary": "How Tech Works: the title test was abandoned (no clear difference) and cycle 3 starts a look test on figure shots. Built the last missing study piece (XRayShell); found the guard blocks study/built.json, so built pieces stay listed as lacking (owner fix raised). Fixed event-word matching before the Hindi full stop.",
   "decision": "acted",
   "why": "The evaluator closed tech-title-how-it-works at day 14 with -2.8 points (p 0.10), so the next challenger starts tonight; the auditor's picture tally names the medium shot with a figure as the biggest loss. Study rules with kit.lack must be built every run; 'no word' event failures hit 16 Hindi videos in 14 days.",
   "findings": [
@@ -20,8 +20,8 @@
       "detail": "Every format on every channel is pending (0 of 6 Shorts at 7+ days since 9 Dec); no early stops, no verdicts to apply."
     },
     {
-      "title": "Study rules never recorded as built",
-      "detail": "No channel had study/built.json, so 9 rules built on earlier nights (GlidePan, DuctFlow, ProblemSolutionMorph, InternalFluidCutaway, DimensionCallout, ThreatPan, MapRoute, ActionObject) stayed 'lack' after every remap."
+      "title": "The guard blocks study/built.json",
+      "detail": "scripts/guard.py FORBID has improvement/study/* (checked before the allow-lists), so the improver's allowed improvement/study/built.json can never merge. No channel has one; 9 rules built on earlier nights (GlidePan, XRayShell, DuctFlow, ProblemSolutionMorph, InternalFluidCutaway, DimensionCallout, ThreatPan, MapRoute, ActionObject) stay 'lack' after every remap. Owner notification raised."
     },
     {
       "title": "Week of 7 Dec (generator.impact)",
@@ -42,8 +42,8 @@
       "experiment": "tech-title-how-it-works"
     },
     {
-      "title": "Study pieces: XRayShell (new), GlidePan, ThreatPan; built.json on 3 channels",
-      "detail": "remotion/src/three/Studied2.tsx XRayShell (casing dissolves to 15% in 0.5 s while the inside moves; stills checked on StudyPiecesSheet5), named aliases for the glidePan/threatPan camera keys; built.json for How Tech (5), Kaise Chalta Hai (2), Naksha Bharat (2). 0e60f1c.",
+      "title": "Study pieces: XRayShell (new), GlidePan, ThreatPan",
+      "detail": "remotion/src/three/Studied2.tsx XRayShell (casing dissolves to 15% in 0.5 s while the inside moves; stills checked on StudyPiecesSheet5) and named aliases for the glidePan/threatPan camera keys, so the remap can match them. 0e60f1c (its built.json files left out: guard).",
       "branch": "agent/improver/2026-12-13"
     },
     {
