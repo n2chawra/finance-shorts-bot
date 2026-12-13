@@ -348,3 +348,15 @@ def test_the_stop_rules_in_a_formats_file_are_the_owners(repo: Path) -> None:
     change(repo, f"channels/{slug}/longform/backlog.json", json.dumps({"items": []}))
     r = guard.check("scout", "main", "HEAD", channel=slug)
     assert r["ok"], r["reasons"]
+
+
+def test_the_improver_records_built_study_pieces_but_never_the_study_results(repo: Path) -> None:
+    """Owner, 2026-12-04 and 2026-12-13: study/built.json is the improver's; the rest of study/ is workers/study.ts's."""
+    slug = "geography-maps-geopolitical-mysteries"
+    change(repo, f"channels/{slug}/study/built.json", '{"rule": "Piece"}\n')
+    r = guard.check("improver", "main", "HEAD")
+    assert r["ok"], r["reasons"]
+    assert any("protected" in x for x in guard.check("research", "main", "HEAD")["reasons"])
+    change(repo, f"channels/{slug}/study/rules.json", "[]\n")
+    reasons = guard.check("improver", "main", "HEAD")["reasons"]
+    assert any(x.startswith(f"channels/{slug}/study/rules.json: protected") for x in reasons), reasons
