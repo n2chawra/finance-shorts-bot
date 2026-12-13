@@ -81,6 +81,25 @@
    "route": "adopt",
    "priority": "normal",
    "reason": "improvement/evaluate.py is owner-only (scripts/guard.py FORBID), so no agent may change it; raised to the owner as an info notification (improver, 8 Dec)."
+  },
+  {
+   "id": "im-distance-maths-kind",
+   "date": "2026-12-14",
+   "area": "template",
+   "title": "A 'distance' maths kind: great-circle km between named places, computed by code",
+   "change": "Add a maths kind `distance` (renderer/models/maths.py KINDS/INPUTS) taking two or more places from a fixed coordinates table (lat/lon from Natural Earth or Survey of India gazetteer points, committed as data with its source) and returning straight-line km and the 'closer to' ranking as figures. Lets 'X is closer to Y than to Z' Shorts show code-computed distances instead of needing a sourced fact for every pair.",
+   "evidence": [
+    "https://youtube.com/shorts/q8gQ6eN3ttg",
+    "https://youtube.com/shorts/BEakCqdhzJw"
+   ],
+   "expectedEffect": "Opens the 'closer than' story (217K on 2.73K subs; 6+ copies this month at 0.7K-10K) to us with exact numbers; tonight's Andaman topic had to drop the Thailand distance for want of an official figure.",
+   "confidence": "medium",
+   "effort": "M",
+   "risk": "Coordinates must come from one cited dataset; straight-line km must be labelled as such ('हवाई दूरी').",
+   "metric": "views48h",
+   "status": "new",
+   "route": "template",
+   "priority": "normal"
   }
  ]
 }

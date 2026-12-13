@@ -95,6 +95,15 @@
       "why": "Our 21 Shorts with stayed data: the four whose first line overturns a school-map fact average 56.2% stayed (Kerala name 59.9%, coastline 55.4%, Greenland on the school map 55.0%, Kanyakumari 54.4%) against the channel's 49.9%; the three that open on an institution or a code average 38.4% (Vidhan Parishad 36.2%, Telangana TS to TG 39.0%, Andhra's capital 40.0%). Myth hooks run 1.54x median views (n=4), question hooks 1.02x (n=9). Low-medium confidence: n=4, and it overlaps im-claim-hook (running), so it should wait for that verdict; if claim-hook is kept, test this as its narrower form."
     },
     {
+      "id": "im-two-place-first-line",
+      "kind": "first-second",
+      "area": "hook",
+      "metric": "stayed",
+      "from": "research 2026-12-14",
+      "test": "the first spoken line sets two named places against each other ('चिली भारत से लंबा, फिर भी…', 'ऑस्ट्रेलिया बड़ा, फिर भी खाली') in every format, including every_state, borders and through-time Shorts that now open on one place, against the champion's single-subject question",
+      "why": "Our 27 Shorts with stayed data: first lines naming two places (n=14) average 52.8% stayed (median 53.8%) against 47.2% (median 49.4%) for one place (n=13), +5.6 points. Top stayed: Chile vs India 69.7%. Confounded with format (size and comparison Shorts are two-place by nature), so the test should run on one-place formats. Distinct from im-two-option-hook (candidate answers) and im-school-map-myth-hook (a contradicted school fact)."
+    },
+    {
       "id": "im-medium-gets-a-label",
       "kind": "look",
       "area": "picture",
