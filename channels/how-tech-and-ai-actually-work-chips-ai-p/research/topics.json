@@ -6122,6 +6122,125 @@
    "found": "2026-12-12",
    "expires": "2027-03-12",
    "status": "new"
+  },
+  {
+   "id": "2026-12-14-atlas-joints-spin-round",
+   "format": "short",
+   "kind": "evergreen",
+   "priority": "high",
+   "currency": "USD",
+   "reach": "global",
+   "templates": [
+    "any"
+   ],
+   "found": "2026-12-14",
+   "expires": "2027-03-14",
+   "status": "new",
+   "category": "robots",
+   "stories": [
+    "ai_robots"
+   ],
+   "subject": [
+    "Atlas",
+    "Boston Dynamics"
+   ],
+   "title": "How Boston Dynamics' electric Atlas turns around without moving its feet: joints that spin all the way round",
+   "demand": {
+    "title": "Boston Dynamics Unveils Fully Electric Atlas Humanoid Robot",
+    "views": 26000000,
+    "url": "https://youtube.com/shorts/O4uE5Tn-M6k",
+    "channel": "Boston Dynamics",
+    "channelSubs": 4110000,
+    "outlier": 6.3
+   },
+   "hook": "This robot turns around without moving its feet.",
+   "angle": "Frame 0: the electric Atlas standing at a shelf, its feet planted, its torso and head swinging round to face backwards: no human could. Its 360-degree cameras show it the shelf behind; the hip and waist joints, cut open, are electric motors with no end stop, so they keep turning instead of stopping where a human joint would. It lifts a box (a '50 kg' tag on the box, '30 kg' for all-day lifting), reaches '2.3 m' to a high shelf, and walks off. Figures on things: '56' on a joint counter on its chest, '1.9 m' on a height ruler, '90 kg' on a floor scale, '4 h' on its battery. Payoff that moves: the whole torso spinning round on its hips while the feet stay still. End on it facing the shelf again: loop into frame 0. 3D recreation, tagged 'illustration'.",
+   "angle_vs_crowd": "This week's Atlas Shorts (217 to 2.5K views) replay Boston Dynamics' own clips or news; none open the joint to show why it can turn past where a human stops.",
+   "oddity": "A humanoid whose upper body faces backwards while its feet point forwards.",
+   "facets": {
+    "visible": "motion",
+    "users": "few",
+    "scale": "room",
+    "odd": true,
+    "era": "now",
+    "anglo": true
+   },
+   "why_now": "ai_robots is 2 behind its mix; the electric Atlas Short has 26M views on 4.11M subscribers (6.3x) and Boston Dynamics posted new Atlas videos this month ('Atlas on a Roll', 919K). Scale=room is a losing value: this is tonight's one exploration topic.",
+   "facts": [
+    {
+     "label": "Degrees of freedom",
+     "value": 56,
+     "unit": "count",
+     "as_of": "2026-12-14",
+     "source": "Boston Dynamics, Atlas product page",
+     "url": "https://bostondynamics.com/products/atlas/",
+     "fixed": true
+    },
+    {
+     "label": "Weight it can lift briefly, kg",
+     "value": 50,
+     "unit": "count",
+     "as_of": "2026-12-14",
+     "source": "Boston Dynamics, Atlas product page",
+     "url": "https://bostondynamics.com/products/atlas/",
+     "fixed": true
+    },
+    {
+     "label": "Weight it can carry sustained, kg",
+     "value": 30,
+     "unit": "count",
+     "as_of": "2026-12-14",
+     "source": "Boston Dynamics, Atlas product page",
+     "url": "https://bostondynamics.com/products/atlas/",
+     "fixed": true
+    },
+    {
+     "label": "Reach, metres",
+     "value": 2.3,
+     "unit": "count",
+     "as_of": "2026-12-14",
+     "source": "Boston Dynamics, Atlas product page",
+     "url": "https://bostondynamics.com/products/atlas/",
+     "fixed": true
+    },
+    {
+     "label": "Height, metres",
+     "value": 1.9,
+     "unit": "count",
+     "as_of": "2026-12-14",
+     "source": "Boston Dynamics, Atlas product page",
+     "url": "https://bostondynamics.com/products/atlas/",
+     "fixed": true
+    },
+    {
+     "label": "Robot weight, kg",
+     "value": 90,
+     "unit": "count",
+     "as_of": "2026-12-14",
+     "source": "Boston Dynamics, Atlas product page",
+     "url": "https://bostondynamics.com/products/atlas/",
+     "fixed": true
+    },
+    {
+     "label": "Battery life, hours",
+     "value": 4,
+     "unit": "count",
+     "as_of": "2026-12-14",
+     "source": "Boston Dynamics, Atlas product page",
+     "url": "https://bostondynamics.com/products/atlas/",
+     "fixed": true
+    }
+   ],
+   "verify": [
+    "Boston Dynamics Atlas product page (read 14 Dec 2026): Battery Life 4 hours; Weight Capacity (Instant) 50 kg, (Sustained) 30 kg; DoF 56; Reach 2.3 m; Height 1.9 m; Weight 90 kg; Sensing '360° camera view'; Range of Motion 'Continuous'.",
+    "The torso or head turning round while the feet stay planted: confirm in Boston Dynamics' own Atlas videos or product page ('Range of Motion: Continuous'); if not confirmed, show the joints turning past the human limit without the full spin.",
+    "Do not say how its AI decides anything; show only the joints, cameras and the lift."
+   ],
+   "sources": [
+    "https://bostondynamics.com/products/atlas/",
+    "https://youtube.com/shorts/O4uE5Tn-M6k",
+    "https://youtube.com/watch?v=NL65Awuv8gU"
+   ]
   }
  ]
 }
