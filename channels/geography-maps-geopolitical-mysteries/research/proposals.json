@@ -184,6 +184,24 @@
       "status": "new",
       "route": "experiment",
       "priority": "normal"
+    },
+    {
+      "id": "geo-hook-drop-conflict-myth",
+      "date": "2026-12-14",
+      "area": "hook",
+      "title": "Stop using conflict and myth hooks",
+      "change": "Planner chooses hook_style from question, challenge, secret, shock_number only; queued as a first-second challenger in cycle/backlog.json.",
+      "evidence": [
+        "improvement.evaluate 2026-12-14 (45 Shorts with 48 h data)"
+      ],
+      "expectedEffect": "+3 to +8 points stayed on the challenger side if the held-after-hook gap holds",
+      "confidence": "low",
+      "effort": "S",
+      "risk": "n of 4-5 on the losing styles; may be topic mix, not the hook",
+      "metric": "avgViewPct",
+      "status": "new",
+      "route": "experiment",
+      "priority": "normal"
     }
   ]
 }
