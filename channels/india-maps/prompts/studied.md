@@ -11,9 +11,9 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 ## Rules (most-seen first)
 
 - **R-country-fill-on-mention** (map, seen in 1 study): when when narrator names a target country: Animate vector territory stroke and apply glowing color fill over 0.3s.. Our kit: TexturedTerritory
-- **R-leader-portrait-pop** (character, seen in 1 study): when when naming key historical figures: Fade in vignette cutouts of historical figures at top corners of the screen.. Build first: A character piece in remotion/src/flat/ that does "Dual portrait overlay": Fade in vignette cutouts of historical figures at top corners of the screen.
+- **R-leader-portrait-pop** (character, seen in 1 study): when when naming key historical figures: Fade in vignette cutouts of historical figures at top corners of the screen.. Our kit: PortraitPop, transition fade
 - **R-route-path-animation** (map, seen in 1 study): when when describing troop or message travel: Draw dashed/solid line path across map connecting two points with icon sliding along path.. Build first: A map piece in remotion/src/flat/ that does "Animated trajectory line": Draw dashed/solid line path across map connecting two points with icon sliding along path.
-- **R-glowing-border-draw** (map, seen in 1 study): when when region boundaries or parallel lines are introduced: Trim path stroke animation from 0% to 100% with outer bloom glow effect.. Our kit: BorderLine
+- **R-glowing-border-draw** (map, seen in 1 study): when when region boundaries or parallel lines are introduced: Trim path stroke animation from 0% to 100% with outer bloom glow effect.. Our kit: BorderLine, CoastLine
 - **R-kinetic-date-fly-in** (text, seen in 1 study): when when a historical year is spoken: Fly oversized typography from top edge into screen center with fast motion blur over 10 frames.. Our kit: DateFlyIn
 - **R-territory-color-fill** (map, seen in 1 study): when when narration mentions ownership or political change: Animate vector path fill color opacity from 0 to 100% while scaling boundary stroke.. Our kit: RegionFill
 - **R-word-triggered-icon-pop** (character, seen in 1 study): when when narration names a key topic noun or obstacle: Scale graphic element from 0% to 105% over 6 frames with overshoot spring motion.. Our kit: IconPop

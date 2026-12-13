@@ -14,10 +14,12 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A character piece in remotion/src/flat/ that does \"Character state change via overlay graphics\": Animate character asset into frame, then trigger target vector element to drop from top Y-axis with easing bounce at impact."
+      "have": [
+        "CageDrop"
+      ],
+      "lack": null
     },
-    "judged": "4xb35a"
+    "judged": "72np7s"
   },
   {
     "id": "flag-map-fill",
@@ -34,10 +36,12 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A map piece in remotion/src/flat/ that does \"Country outline flag texture reveal\": Mask country vector outline with high-res flag texture. Apply stroke draw-on over 0.2s then pop flag texture fill with subtle drop shadow."
+      "have": [
+        "FlagFill"
+      ],
+      "lack": null
     },
-    "judged": "4xb35a"
+    "judged": "72np7s"
   },
   {
     "id": "map-breakout-burst",
@@ -54,10 +58,14 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A map piece in remotion/src/flat/ that does \"Territory fragment breakout animation\": Separate multi-part vector map into distinct layers. Scale outward 110% with circular radial explosion lines and camera pull-out."
+      "have": [
+        "Breakout",
+        "camera pull",
+        "fx pull"
+      ],
+      "lack": null
     },
-    "judged": "4xb35a"
+    "judged": "72np7s"
   },
   {
     "id": "multi-icon-fill",
@@ -74,10 +82,12 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A figure piece in remotion/src/flat/ that does \"Comparative icon grid multiplication\": Spawn mini vector icons in rapid linear staggered sequence (0.02s delay per icon) until grid matches relative target scale."
+      "have": [
+        "IconGrid"
+      ],
+      "lack": null
     },
-    "judged": "4xb35a"
+    "judged": "72np7s"
   },
   {
     "id": "animated-country-counter",
@@ -100,7 +110,7 @@
       ],
       "lack": null
     },
-    "judged": "4xb35a"
+    "judged": "72np7s"
   },
   {
     "id": "geographic-comparison-overlay",
@@ -124,7 +134,7 @@
       ],
       "lack": null
     },
-    "judged": "4xb35a"
+    "judged": "72np7s"
   },
   {
     "id": "map-whip-transition",
@@ -149,7 +159,7 @@
       ],
       "lack": null
     },
-    "judged": "4xb35a"
+    "judged": "72np7s"
   },
   {
     "id": "textured-country-fill",
@@ -171,7 +181,7 @@
       ],
       "lack": null
     },
-    "judged": "4xb35a"
+    "judged": "72np7s"
   },
   {
     "id": "mechanical-cutaway-explain",
@@ -193,7 +203,7 @@
       ],
       "lack": null
     },
-    "judged": "4xb35a"
+    "judged": "72np7s"
   },
   {
     "id": "real-world-context-shift",
@@ -213,6 +223,6 @@
       "have": [],
       "lack": "A transition piece in remotion/src/flat/ that does \"Abstract schema to narrative scene\": Pan camera continuously off breadboard into textured 3D character bedroom environment."
     },
-    "judged": "4xb35a"
+    "judged": "72np7s"
   }
 ]
