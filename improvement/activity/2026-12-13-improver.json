@@ -1,0 +1,67 @@
+{
+  "agent": "improver",
+  "day": "2026-12-13",
+  "startedAt": "2026-12-13T17:14:30Z",
+  "finishedAt": "2026-12-13T17:26:20Z",
+  "summary": "How Tech Works: the title test was abandoned (no clear difference) and cycle 3 starts a look test on figure shots. Built the last missing study piece (XRayShell); found the guard blocks study/built.json, so built pieces stay listed as lacking (owner fix raised). Fixed event-word matching before the Hindi full stop.",
+  "decision": "acted",
+  "why": "The evaluator closed tech-title-how-it-works at day 14 with -2.8 points (p 0.10), so the next challenger starts tonight; the auditor's picture tally names the medium shot with a figure as the biggest loss. Study rules with kit.lack must be built every run; 'no word' event failures hit 16 Hindi videos in 14 days.",
+  "findings": [
+    {
+      "title": "How Tech: tech-title-how-it-works abandoned",
+      "detail": "Stayed to watch 56.7% (statement title, 12 Shorts) vs 59.6% (question title, 10 Shorts), -2.8 points, 10% chance the statement is better, day 14."
+    },
+    {
+      "title": "Other tests waiting",
+      "detail": "geo-figures-as-quantity-2 1 of 8 a side, day 4 of 7; dd-wide-to-medium 4 of 8, day 10 of 14; dd-long-title-3d 0 of 4 long; im-claim-hook-2 0 of 8, day 4 of 7; Kaise Chalta Hai in a topic sweep until 27 Dec; Craze & Crash paused."
+    },
+    {
+      "title": "Categories",
+      "detail": "Every format on every channel is pending (0 of 6 Shorts at 7+ days since 9 Dec); no early stops, no verdicts to apply."
+    },
+    {
+      "title": "The guard blocks study/built.json",
+      "detail": "scripts/guard.py FORBID has improvement/study/* (checked before the allow-lists), so the improver's allowed improvement/study/built.json can never merge. No channel has one; 9 rules built on earlier nights (GlidePan, XRayShell, DuctFlow, ProblemSolutionMorph, InternalFluidCutaway, DimensionCallout, ThreatPan, MapRoute, ActionObject) stay 'lack' after every remap. Owner notification raised."
+    },
+    {
+      "title": "Week of 7 Dec (generator.impact)",
+      "detail": "Stayed to watch: geography 53.6% (55.6% before), How Tech 58.0% (55.5%), Disaster Desk 51.5% (49.5%), Craze & Crash 44.3% (41.2%), Naksha Bharat 54.5% (1 Short), Kaise Chalta Hai latest week 52.3%."
+    }
+  ],
+  "changes": [
+    {
+      "title": "How Tech cycle 3: tech-figure-close-first",
+      "detail": "Look test (director prompt on/off): a figure beat opens close on the thing the number sits on, then pulls out to the machine; judged on held after the hook.",
+      "branch": "agent/improver/2026-12-13",
+      "experiment": "tech-figure-close-first"
+    },
+    {
+      "title": "Abandoned tech-title-how-it-works",
+      "detail": "Prompt-only test, nothing to remove from code; status abandoned in experiments.json, experiment-log.json and the cycle backlog (stayedByCycle cycle 2).",
+      "branch": "agent/improver/2026-12-13",
+      "experiment": "tech-title-how-it-works"
+    },
+    {
+      "title": "Study pieces: XRayShell (new), GlidePan, ThreatPan",
+      "detail": "remotion/src/three/Studied2.tsx XRayShell (casing dissolves to 15% in 0.5 s while the inside moves; stills checked on StudyPiecesSheet5) and named aliases for the glidePan/threatPan camera keys, so the remap can match them. 0e60f1c (its built.json files left out: guard).",
+      "branch": "agent/improver/2026-12-13"
+    },
+    {
+      "title": "Event words match before । and with a colon",
+      "detail": "renderer/timeline/build.py bare_word: the same punctuation set (with the Devanagari danda) on the event word and the line; test added. 8f40ec4.",
+      "branch": "agent/improver/2026-12-13"
+    },
+    {
+      "title": "study/built.json on 3 channels",
+      "detail": "After the owner's guard fix (a89109b): How Tech 5 rules (GlidePan, XRayShell, DuctFlow, ProblemSolutionMorph, InternalFluidCutaway), Kaise Chalta Hai 2 (DimensionCallout, ThreatPan), Naksha Bharat 2 (MapRoute, ActionObject); checked with remapRules, no rule left lacking.",
+      "branch": "agent/improver/2026-12-13"
+    }
+  ],
+  "nextCheck": "2026-12-15",
+  "links": [
+    {
+      "label": "How Tech weekly",
+      "url": "channels/how-tech-and-ai-actually-work-chips-ai-p/weekly/2026-W50.md"
+    }
+  ]
+}

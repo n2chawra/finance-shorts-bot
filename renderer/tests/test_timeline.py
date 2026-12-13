@@ -407,3 +407,11 @@ def test_a_one_set_channel_whooshes_only_on_a_real_jump() -> None:
     assert "match" not in one_set and "slide" not in one_set and "whip" in one_set and "zoom-through" in one_set
     assert tb.whoosh_transitions({"look": {"engine": "three"}}) == tb.WHOOSH_TRANSITIONS
     assert "match" in tb.whoosh_transitions({})
+
+
+def test_event_words_match_with_the_same_punctuation_on_both_sides(tmp_path: Path) -> None:
+    # 2026-12-13: the check stripped fewer marks from the event word than from the line ('भरिए:' failed on
+    # india-maps), and neither stripped the Devanagari danda, so 'है' never matched 'है।'.
+    assert tb.bare_word("है।") == "है" and tb.bare_word("भरिए:") == "भरिए" and tb.bare_word("“Costs”") == "costs"
+    beat = {"id": "a", "scene": "bignumber", "say": "It costs {card_amount}.", "events": {"x": {"word": "costs:"}}}
+    tb.build(script([beat]), tmp_path, voice="estimate")

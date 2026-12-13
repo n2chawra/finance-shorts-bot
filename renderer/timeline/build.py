@@ -241,6 +241,16 @@ def _one_string(raw, resolved, where: str, fm: Money) -> None:
             _one_string(r, resolved[k], f"{where}.{k}", fm)
 
 
+
+# Punctuation around a spoken word, for matching an event's `word` to the line (2026-12-13): the same set on
+# both sides, with the Devanagari danda (।, ॥) and curly quotes, so 'है' matches 'है।' and 'भरिए:' matches 'भरिए:'.
+_WORD_MARKS = ".,!?;:\"'।॥‘’“”…()"
+
+
+def bare_word(w: str) -> str:
+    """A word as events match it: lower case, without surrounding punctuation."""
+    return w.lower().strip(_WORD_MARKS)
+
 def _event_time(spec, words: list[tuple[str, float, float]], speech_start: float, duration: float, where: str,
                 tempo: float = 1.0) -> float:
     """Seconds into the beat for an event: a word (by index or by the word itself) or a time
@@ -258,10 +268,10 @@ def _event_time(spec, words: list[tuple[str, float, float]], speech_start: float
     if isinstance(w, str):
         # `nth` picks a later occurrence of the same word (doc-event-nth-word, L-20261127-31: "So why toys? ...
         # came back for toys" cut on the first 'toys')
-        target, nth = w.lower().strip(".,!?"), int(spec.get("nth", 1))
+        target, nth = bare_word(w), int(spec.get("nth", 1))
         seen = 0
         for text, a, _ in words:
-            if text.lower().strip(".,!?;:\"'") == target:
+            if bare_word(text) == target:
                 seen += 1
                 if seen == nth:
                     return speech_start + a
@@ -940,10 +950,10 @@ def check_script(script: dict) -> dict:
         _one_string(b.params, _resolve(b.params, figures, results, f"{where}.params"), f"{where}.params", fm)
         text = _fill(b.say, figures, f"{where}.say") if b.say else ""
         spoken = tts.fill_lines({"x": b.say}, ["x"], figures, 2000, fm.currency, lang)["x"] if b.say else ""
-        words = {w.lower().strip(".,!?;:\"'") for w in spoken.split()}
+        words = {bare_word(w) for w in spoken.split()}
         for name, spec in b.events.items():
             w = spec.get("word") if isinstance(spec, dict) else None
-            if isinstance(w, str) and w.lower().strip(".,!?") not in words:
+            if isinstance(w, str) and bare_word(w) not in words:
                 raise ValueError(f"{where}.events.{name}: no word {w!r} in this beat's spoken line")
             nth = spec.get("nth", 1) if isinstance(spec, dict) else 1
             if not isinstance(nth, int) or isinstance(nth, bool) or nth < 1:

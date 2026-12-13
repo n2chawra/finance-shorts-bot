@@ -24,21 +24,47 @@
       "id": "tech-title-how-it-works",
       "area": "title",
       "format": "short",
-      "status": "running",
+      "status": "abandoned",
       "startedAt": "2026-11-29",
       "templates": [
         "short_story"
       ],
       "share": 0.5,
-      "prompt": {
-        "on": "Title (weekly loop, cycle 2, tech-title-how-it-works, on): the title is a plain statement that names the thing and promises the mechanism, with no question mark ('How Hoover Dam Makes Electricity', 'How the First Transistor Switched', 'Inside a Crossrail Tunnel Boring Machine'); no figure and no payoff in it, the answer still waits for the end. The first spoken line names the same thing and states the surprising fact or asks, as the recipe says. Everything else as the recipe says.",
-        "off": "Title (weekly loop, cycle 2, tech-title-how-it-works, off): the champion: the title names the thing and asks a question ('Why Does Hoover Dam Need Lake Mead to Be Full?', 'How Can a Motor This Small Start a Whole Engine?'), with no figure or payoff in it; the first spoken line as the recipe says. Everything else as the recipe says."
-      },
       "proposal": "cycle/backlog.json tech-title-how-it-works (research 2026-11-26)",
       "description": "Tech Shorts: a statement title that names the thing and promises the mechanism ('How Hoover Dam Makes Electricity'), against the champion's question title (judged on stayed to watch)",
       "cycle": 2,
       "extended": true,
-      "maxDays": 14
+      "maxDays": 14,
+      "endedAt": "2026-12-13",
+      "result": {
+        "verdict": "abandon",
+        "metric": "stayed",
+        "champion": 0.596,
+        "challenger": 0.567,
+        "points": -2.8,
+        "p_on_better": 0.104,
+        "n_on": 12,
+        "n_off": 10,
+        "days": 14
+      }
+    },
+    {
+      "id": "tech-figure-close-first",
+      "area": "camera",
+      "format": "short",
+      "status": "running",
+      "startedAt": "2026-12-13",
+      "templates": [
+        "short_story"
+      ],
+      "share": 0.5,
+      "prompt": {
+        "on": "Look (weekly loop, cycle 3, tech-figure-close-first, on): a beat whose figure sits on a thing (a screen, a label, a gauge, a sign on the part) opens close on that thing as the number is spoken (the figure fills the middle of the frame, the thing it sits on recognisable around it), then pulls out on the next spoken word to the machine at medium so the viewer sees what the number belongs to; never open such a beat wide with the figure already small in frame. Give the beat's params.camera a close step at the figure's word and a medium step after it. Everything else as the recipe says.",
+        "off": "Look (weekly loop, cycle 3, tech-figure-close-first, off): the champion: a beat with a figure frames the machine as the recipe directs (often wide or medium with the figure already in frame on its thing) and moves the camera as usual. Everything else as the recipe says."
+      },
+      "proposal": "cycle/backlog.json tech-figure-close-first (auditor picture tally)",
+      "description": "How Tech Shorts: a figure beat opens close on the thing the number sits on, then pulls out to the machine, against the champion's wide or medium framing with the figure already in frame (judged on held after the hook)",
+      "cycle": 3
     }
   ]
 }

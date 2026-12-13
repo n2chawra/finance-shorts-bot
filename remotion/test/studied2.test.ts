@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { accentK, countState, ductPoints, glideY } from "../src/three/studied2Geo";
+import { accentK, countState, ductPoints, glideY, xrayOpacity } from "../src/three/studied2Geo";
 
 // Study-rule pieces (2026-12-09): pure functions of the frame.
 describe("accentK", () => {
@@ -43,5 +43,14 @@ describe("glideY", () => {
     expect(glideY(0, 0, 3)).toBe(0);
     expect(glideY(22.5, 0, 3)).toBeCloseTo(1.5);
     expect(glideY(90, 0, 3)).toBe(3);
+  });
+});
+
+describe("xrayOpacity", () => {
+  it("dissolves the shell from solid to 15% over 0.5 s from its word, and back from end", () => {
+    expect(xrayOpacity(9, 10)).toBe(1);
+    expect(xrayOpacity(25, 10)).toBeCloseTo(0.15);
+    expect(xrayOpacity(17.5, 10)).toBeCloseTo(0.575);
+    expect(xrayOpacity(60, 10, 15, 0.15, 40)).toBe(1);
   });
 });

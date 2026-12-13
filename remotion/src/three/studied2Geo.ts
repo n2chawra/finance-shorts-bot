@@ -47,3 +47,10 @@ export function countState(frame: number, hits: number[], peak = 1.2, settle = 8
 export function glideY(frame: number, f0: number, dy: number, dur = 45): number {
   return dy * clamp01((frame - f0) / Math.max(1, dur));
 }
+
+/** X-ray dissolve (2026-12-13): the outer shell's opacity at `frame`, 1 before `at`, falling linearly to `floor`
+ * (15% by default) over `dur` frames (0.5 s at 30 fps), and back to 1 over `dur` from `end` when given. */
+export function xrayOpacity(frame: number, at: number, dur = 15, floor = 0.15, end?: number): number {
+  const k = accentK(frame, at, dur, end);
+  return 1 - (1 - floor) * k;
+}
