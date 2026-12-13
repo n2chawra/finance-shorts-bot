@@ -53,6 +53,9 @@ ALLOW: dict[str, list[str]] = {
 # protected files an agent may still change (its fixes for data bugs live there)
 UNLOCK: dict[str, list[str]] = {
     "auditor": ["workers/*", "apps/dashboard/src/lib/live-stats.ts"],
+    # the pieces it built for study rules (owner, 2026-12-04); the rest of study/ stays workers/study.ts's
+    # (owner, 2026-12-13: FORBID was checked first, so built.json could never merge)
+    "improver": ["improvement/study/built.json"],
 }
 # never, for any agent (checked before the allow-lists)
 FORBID = [
@@ -106,6 +109,7 @@ def _channel_patterns(patterns: list[str]) -> list[str]:
 
 ALLOW = {agent: _channel_patterns(pats) for agent, pats in ALLOW.items()}
 FORBID = _channel_patterns(FORBID)
+UNLOCK = {agent: _channel_patterns(pats) for agent, pats in UNLOCK.items()}
 LOCKED = _channel_patterns(LOCKED)
 TEST_FILE = re.compile(r"(^|/)(tests?|e2e)/|(^|/)test_[^/]*\.py$|\.(test|spec)\.ts$")
 # the upload schedule is the owner's: no agent diff may add or remove a line that sets it
