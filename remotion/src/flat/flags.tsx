@@ -283,6 +283,31 @@ const FLAGS: Record<string, Draw> = {
       {star(x + hh * 0.85, y + hh / 2, hh * 0.12, W)}
     </g>
   )),
+  // Iran, Azerbaijan and Turkmenistan (for v-20261214-11, the Caspian's shores), simplified like the rest:
+  // Iran's emblem as a red tulip mark, Turkmenistan's carpet stripe as a row of rhombi
+  Iran: both(h(["#239f40", W, "#da0000"]), ({ x, y, w, h: hh }) => (
+    <g>
+      <path d={`M${x + w / 2},${y + hh * 0.38} q${-hh * 0.1},${hh * 0.06} ${-hh * 0.06},${hh * 0.24} M${x + w / 2},${y + hh * 0.38} q${hh * 0.1},${hh * 0.06} ${hh * 0.06},${hh * 0.24} M${x + w / 2},${y + hh * 0.36} v${hh * 0.28}`}
+        fill="none" stroke="#da0000" strokeWidth={hh * 0.035} strokeLinecap="round" />
+      {[0, 1].map((r) => <rect key={r} x={x} y={y + (r ? hh * 0.655 : hh * 0.315)} width={w} height={hh * 0.03} fill={r ? "#da0000" : "#239f40"} opacity={0.5} />)}
+    </g>
+  )),
+  Azerbaijan: both(h(["#0092bc", "#e4002b", "#00af66"]), ({ x, y, w, h: hh }) => (
+    <g>
+      <circle cx={x + w * 0.47} cy={y + hh / 2} r={hh * 0.12} fill={W} />
+      <circle cx={x + w * 0.49} cy={y + hh / 2} r={hh * 0.1} fill="#e4002b" />
+      {star(x + w * 0.56, y + hh / 2, hh * 0.06, W)}
+    </g>
+  )),
+  Turkmenistan: both(h(["#00843d"]), ({ x, y, w, h: hh }) => (
+    <g>
+      <rect x={x + w * 0.12} y={y} width={w * 0.14} height={hh} fill="#d22630" />
+      {[0.12, 0.31, 0.5, 0.69, 0.88].map((u) => <rect key={u} x={x + w * 0.19 - hh * 0.04} y={y + hh * u - hh * 0.04} width={hh * 0.08} height={hh * 0.08} fill="#f2b84b" transform={`rotate(45 ${x + w * 0.19} ${y + hh * u})`} />)}
+      <circle cx={x + w * 0.38} cy={y + hh * 0.27} r={hh * 0.11} fill={W} />
+      <circle cx={x + w * 0.4} cy={y + hh * 0.25} r={hh * 0.1} fill="#00843d" />
+      {[0, 1, 2, 3, 4].map((i) => star(x + w * (0.44 + 0.035 * (i % 2)), y + hh * (0.15 + 0.05 * i), hh * 0.025, W, `t${i}`))}
+    </g>
+  )),
   // Libya and Algeria (for v-20261203-14, the Sahara's neighbours), simplified like the rest
   Libya: both(h(["#e70013", K, "#239e46"], [1, 2, 1]), ({ x, y, w, h: hh }) => (
     <g>
