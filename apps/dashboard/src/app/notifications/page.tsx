@@ -70,7 +70,8 @@ function Item({ n, onResolve, onReopen, onDecide, busy }: { n: Notification; onR
           </div>
           <p className="mt-2.5 whitespace-pre-wrap text-[13.5px] leading-relaxed text-ink2">{n.detail}</p>
           {n.proposal && <Proposal p={n.proposal} fix={n.fix} decision={n.decision} onDecide={n.resolvedAt ? undefined : onDecide} busy={busy} />}
-          {!n.resolvedAt && !n.proposal && (
+          {/* ingest defaults a missing fix to "" (workers/lib/agents-sync.ts): no empty "How to fix" box */}
+          {!n.resolvedAt && !n.proposal && n.fix.trim() !== "" && (
             <div className="mt-3.5 rounded-xl border border-line bg-surface-2 p-3.5 text-[13px] leading-relaxed">
               <div className="mb-2 flex items-center gap-1.5 text-[12px] font-semibold text-ink"><Wrench aria-hidden className="size-3.5 text-muted" />How to fix</div>
               <Steps text={n.fix} />

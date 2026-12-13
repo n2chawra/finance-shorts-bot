@@ -138,6 +138,24 @@ test("notification fixes written on one line show as numbered steps", async ({ p
   await expect(page.getByText("Pick one:", { exact: true })).toBeVisible();
 });
 
+test("a notification without a fix shows no empty 'How to fix' box", async ({ page }) => {
+  await signIn(page);
+  // ingest defaults a missing fix to "" (workers/lib/agents-sync.ts); the card drew an empty box (2026-12-13)
+  await page.route("**/api/notifications", async (route) => {
+    if (route.request().method() !== "GET") return route.continue();
+    const res = await route.fetch();
+    const body = await res.json();
+    body.open = body.open.filter((x: { proposal?: unknown }) => !x.proposal).slice(0, 1);
+    body.open[0].fix = "  ";
+    body.open[0].severity = "critical";
+    await route.fulfill({ response: res, json: body });
+  });
+  await page.goto("/notifications");
+  await expect(page.getByRole("heading", { level: 1 }).first()).toHaveText(/Notifications/, { timeout: 30_000 });
+  await expect(page.getByRole("button", { name: "Mark resolved" })).toBeVisible();
+  await expect(page.getByText("How to fix")).toHaveCount(0);
+});
+
 test("notifications fold info items under the ones that need you", async ({ page }) => {
   await signIn(page);
   await page.goto("/notifications");
