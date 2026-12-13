@@ -56,9 +56,12 @@ export const Realm: React.FC<{
   /** the realm's face (faces.tsx), at `faceAt` ([lon, lat]) or under its label; the director sets the mood on words
    * (moodAt): proud when it grows, shocked at a partition, crying when it is gone; `faceSize` px (default from its size) */
   face?: Mood; faceAt?: [number, number]; faceSize?: number;
+  /** keep only the part inside this [lon, lat] ring (2026-12-14, v-20261214-12: one purchase cut out of today's
+   * country: `names={["United States of America"]} within={louisiana}`); the outline follows the cut */
+  within?: [number, number][];
 }> = ({
   names = [], add = [], cut = [], fill, k = 1, from, shift = [0, 0], lift = 0, pattern, label, labelAt, labelSize = 60,
-  hit, out, opacity = 1, detail = "50m", edge = INK, face, faceAt, faceSize,
+  hit, out, opacity = 1, detail = "50m", edge = INK, face, faceAt, faceSize, within,
 }) => {
   const { path } = useMap();
   const toXY = useAt();
@@ -69,9 +72,11 @@ export const Realm: React.FC<{
     ...add.map((r, i) => ringFeature(r, `add${i}`)),
   ], [names.join("|"), JSON.stringify(add), detail]);   // eslint-disable-line react-hooks/exhaustive-deps
   const cuts = useMemo(() => cut.map((r, i) => ringFeature(r, `cut${i}`)), [JSON.stringify(cut)]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const inside = useMemo(() => (within ? ringFeature(within, "within") : null), [JSON.stringify(within)]);   // eslint-disable-line react-hooks/exhaustive-deps
   const fade = out !== undefined ? 1 - clamp01((t - out) / (fps * 0.4)) : 1;
   const kk = clamp01(k);
   if (kk <= 0 || fade <= 0 || !parts.length) return null;
+  const insideD = inside ? path(inside) ?? undefined : undefined;
   const ds = parts.map((p) => path(p) ?? "");
   const cds = cuts.map((c) => path(c) ?? "");
   const sw = STROKE * 0.7;
@@ -97,8 +102,9 @@ export const Realm: React.FC<{
   })()) : null;
   const faceS = faceSize ?? Math.min(170, Math.max(60, Math.min(x1 - x0, y1 - y0) * 0.4));
   return (
-    <g opacity={fade * opacity} transform={`translate(${shift[0]} ${shift[1]})`}>
+    <g opacity={fade * opacity} transform={`translate(${shift[0]} ${shift[1]})`} clipPath={insideD ? `url(#rw${uid})` : undefined}>
       <defs>
+        {insideD ? <clipPath id={`rw${uid}`}><path d={insideD} /></clipPath> : null}
         {kk < 1 ? <clipPath id={`rb${uid}`}><circle cx={bx} cy={by} r={r} /></clipPath> : null}
         {/* the realm's land without its cuts */}
         <mask id={`rc${uid}`}>
