@@ -58,3 +58,4 @@ export * from "./PlaneToilet";
 export * from "./Factory";
 export * from "./Hover";
 export * from "./SkyCrane";
+export * from "./Ramac";

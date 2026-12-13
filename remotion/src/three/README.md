@@ -308,6 +308,14 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    `open`, lines to `to`), `PlasmaTrail`, `MarsGround` (rusty plain, seeded rocks a blast pushes with `blown`/`blowAt`, far
    ridges), `DustBlast`, `CrashPuff`, `CraneRod` (a rod between two points), `MARS_SKY`, `MARS_HIGH`. From NASA's Mars 2020 landing
    descriptions. Illustrations, not to scale.
+8t. **IBM disk unit** — `Ramac.tsx` (2026-12-13, for v-20261213-22): `DiskStack` (fifty 24-inch oxide-brown disks on one spindle over
+   its motor, instanced: `spin`, `hot` lights one disk, `gapOpen` widens the gap above it, `track` draws a lit ring on it, `spots`
+   streams magnetic spots round the ring, `lit`), `AccessArm` (a carriage on a vertical rail beside the stack and a two-finger fork
+   with a head on each finger: `y`, `reach` slides it in between the disks, `lit`, `air` streams the air film under the heads,
+   `f`/`hit`), `RamacCabinet` (IBM-blue plinth and cap, grey panels, glass front; `see` turns the sides to glass, `open`,
+   `hit`), `CardBoxes` (trays of punched cards on a table: `k` fills them, `riffle`), `OfficeRoom` (tiled floor, pale wall with a
+   clock, console desk with lamps), `RAMAC`, `diskY`. From the Computer History Museum's description of the IBM 350. Illustrations,
+   not to scale.
 9. **The cast** — `Character3D` "Byte" (poses `idle | point | pointLeft | shrug | surprised | wave |
    think`, faces, seeded blinks, `talk` ranges).
 8j3. **Study pieces** (2026-12-11, studies of the bunker-basement and train-chain videos; How Tech, Disaster Desk, Kaise
