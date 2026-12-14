@@ -1,0 +1,46 @@
+# Posts each channel's Shorts as Reels on its Facebook Page (config/facebook.json, workers/facebook.ts):
+# one per IST slot, newest Short already public on YouTube first; a slot missed in the last 3 hours is
+# filled. "Run workflow" with post_now posts that many Reels per page at once.
+name: Facebook
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+    inputs:
+      post_now:
+        description: "Post this many Reels per page now (0 = only fill due slots)"
+        required: false
+        default: "0"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: facebook
+
+jobs:
+  facebook:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: workers
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      DIRECT_URL: ${{ secrets.DIRECT_URL }}
+      FB_PAGE_TOKENS: ${{ secrets.FB_PAGE_TOKENS }}
+      GITHUB_TOKEN: ${{ github.token }}
+      FB_POST_NOW: ${{ inputs.post_now || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: workers/package-lock.json
+      - run: npm ci
+      - run: npm run generate
+      - name: Post Reels
+        shell: bash
+        run: npm run facebook | tee -a "$GITHUB_STEP_SUMMARY"
