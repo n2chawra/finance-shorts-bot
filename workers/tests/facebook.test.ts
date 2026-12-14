@@ -17,6 +17,9 @@ test("a hand-posted Reel matches its Short by title, in Hindi too", () => {
   assert.ok(captionMatches(`${title}\nPower lines in 3D: metal grows longer…`, title));
   assert.ok(!captionMatches("Something else entirely", title));
   assert.ok(!captionMatches("Hi", "Hi"));
+  // hand-posted: the YouTube description, not the title
+  const desc = "Bijli ke taar (बिजली के तार) हमेशा ढीले क्यों छोड़े जाते हैं, कोई इन्हें कसता क्यों नहीं? Power lines in 3D";
+  assert.ok(captionMatches(`${desc.slice(0, 80)}… See more`, "Bijli ke taar hamesha dheele kyon latakte hain? (3D)", desc));
 });
 
 test("the caption drops the Shorts tag", () => {

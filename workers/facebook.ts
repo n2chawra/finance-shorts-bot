@@ -50,7 +50,7 @@ async function syncPosted(prisma: PrismaClient, cfg: FbConfig, page: FbPage, tok
   console.log(`${page.name}: ${reels.length} Reels on the page`);
   for (const v of shorts) {
     if (isPosted(v.style)) continue;
-    const reel = reels.find((r) => captionMatches(r.description, v.title));
+    const reel = reels.find((r) => captionMatches(r.description, v.title, v.description));
     if (!reel) continue;
     await mark(prisma, v.id, v.style, { postId: reel.id, postedAt: reel.created, manual: true });
     v.style = { ...((v.style ?? {}) as object), facebook: { ...fbOf(v.style), postId: reel.id } };

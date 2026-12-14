@@ -40,10 +40,13 @@ export function dueSlots(times: string[], now: Date): string[] {
 /** Letters and digits only (any script), lower case: how a title is matched to a Reel's caption. */
 export const norm = (s: string) => s.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, "");
 
-/** Whether a Reel's caption is this video's (it starts with or holds the title). */
-export function captionMatches(caption: string, title: string): boolean {
+/** Whether a Reel's caption is this video's: it holds the title, or the description's opening (the owner's
+ * hand-posted Reels of 13 Dec 2026 carry the YouTube description, not the title). */
+export function captionMatches(caption: string, title: string, description = ""): boolean {
+  const c = norm(caption);
   const t = norm(title);
-  return t.length >= 8 && norm(caption).includes(t);
+  const d = norm(description).slice(0, 40);
+  return (t.length >= 8 && c.includes(t)) || (d.length >= 20 && c.includes(d));
 }
 
 /** The Reel's caption: title, then the YouTube description without the Shorts tag. */
