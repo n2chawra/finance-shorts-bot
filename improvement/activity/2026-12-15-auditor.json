@@ -1,0 +1,46 @@
+{
+  "agent": "auditor",
+  "day": "2026-12-15",
+  "startedAt": "2026-12-14T15:33:02Z",
+  "finishedAt": "2026-12-14T15:39:39Z",
+  "summary": "I fixed a data bug: analytics.json went days without a rebuild after the egress change. I also wrote 11 new video analyses. The data audit was 23 h old, so the dashboard-vs-YouTube check was skipped.",
+  "decision": "acted",
+  "why": "Ingest rebuilt analytics.json only on a scheduled run starting 16-22 UTC, and no run landed there from 9 to 12 Dec. The category verdicts and the AI analysis read that file. The data audit hadn't run yet today because GitHub starts it about 14 h late and this routine fires at 21:02 IST.",
+  "findings": [
+    {
+      "title": "analytics.json stale (wrk-018, fixed)",
+      "detail": "Every channel's analytics.json stops at 11 Dec. Fixed: any scheduled Ingest rebuilds it once it is 20 h old."
+    },
+    {
+      "title": "Last night's stats fix worked",
+      "detail": "Stats finished green in 6 minutes on 14 Dec 00:55 UTC; India Maps and Kaise Chalta Hai get YouTube Analytics again. Their stats-timeout notifications are closed."
+    },
+    {
+      "title": "Auditor runs before the data audit",
+      "detail": "The routine fires at 21:02 IST; schedule.ts says 23:00. Owner notification data-audit-late updated (geography channel)."
+    },
+    {
+      "title": "Facebook double post risk (wrk-019, recorded)",
+      "detail": "A failed DB write right after a successful Reel post counts as a failed try and the Short is posted again. Upload logic is owner-only."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Ingest rebuilds a day-old analytics.json on any scheduled run",
+      "detail": "workers/ingest.ts, workers/lib/agents-sync.ts (writtenAt), test workers/tests/analytics-age.test.ts",
+      "branch": "agent/auditor/2026-12-15"
+    },
+    {
+      "title": "11 video analyses",
+      "detail": "Geography 3, How Tech 2, Disaster Desk 2, India Maps 2, Kaise Chalta Hai 2",
+      "branch": "agent/auditor/2026-12-15"
+    }
+  ],
+  "nextCheck": "2026-12-16",
+  "links": [
+    {
+      "label": "Report",
+      "url": "improvement/auditor/2026-12-15.md"
+    }
+  ]
+}
