@@ -151,15 +151,6 @@
    "why": "You Built A... (12K subscribers) runs every Short this way: 'How a Stack of Bricks Becomes a Skyscraper' 2.53M views (211x its subscribers), its next 11 at 62K-508K (5-42x) in the 18 Nov niche scan. One channel only and 100-130 s long, so low confidence; placed last among first-second tests."
   },
   {
-   "id": "tech-shorts-pulse-bed",
-   "kind": "look",
-   "area": "sound",
-   "metric": "heldAfterHook",
-   "from": "research 2026-12-01",
-   "test": "Shorts always on the circuit bed (70-75 BPM half-time pulse, felt 140-150), rotating only key and tempo inside its range, against the champion's alternation of circuit and datahall (60-66 BPM slow drone). The variety rule rotates the genre only when a channel's Shorts have more than one bed, so the test side needs sound.genres split by format (Shorts: circuit; long: circuit and datahall) rather than any change to generator/variety.py",
-   "why": "improvement.evaluate on 1 Dec ranks circuit 1.01x (n=5, 63.1% viewed, kept past the hook 126%) against datahall 0.13x (n=5, 55.1%, 115%), but the two are fully confounded: all 7 machine_works Shorts got circuit and all 8 invention_story and zoom_inside Shorts got datahall (render.json style.genre, 19 Nov-30 Nov), because both alternate in lockstep (two beds, never the same twice in a row; never the same story twice in a row). The loop can never separate the bed from the story as things stand. datahall was built as 'a slow drone for long chapters' (renderer/engine/music_constants.py), and the reference sheets put the niche's Shorts on low dark beds with a pulse (style-study 2026-11-18). Low confidence (the gap may be the story alone), but this is the only way to measure the bed, and the effort is S. Placed just before tech-sfx-dense, the other sound test."
-  },
-  {
    "id": "tech-sfx-dense",
    "kind": "look",
    "area": "sound",
@@ -202,7 +193,7 @@
    "metric": "heldAfterHook",
    "from": "research 2026-11-24",
    "test": "Check why the owner's pace fix (voice speed 0.92 -> 1.0, 'about 164 words a minute', commit 8cae8f7) lands at 140-148 words a minute in the three Shorts made since (timeline.json words over duration: transistor 148, Crossrail 140, mobile phone 148; microwave at 0.92 was 130). The gap is likely the beat pads and pauses between beats (channel.json beatPad, TEMPOS short 1.2). If the owner's note meant the spoken pace, close it (shorter pads, not a faster voice); if a pace change beyond that is wanted, it is a weekly-loop test on TEMPOS.",
-   "why": "The owner's addressed pace note actually delivered; 5 of 16 reference Shorts in our sheets are 'fast' narrators. Update, research 2026-12-01: the 10 Shorts since 21 Nov speak at 152-167 words a minute while the voice is talking (render.json voice.lines: words over spoken seconds) but 138-154 over the whole Short, so the voice is on the owner's ~164 target and the 9-10% gap is the pauses between lines"
+   "why": "The owner's addressed pace note actually delivered; 5 of 16 reference Shorts in our sheets are 'fast' narrators. Update, research 2026-12-01: the 10 Shorts since 21 Nov speak at 152-167 words a minute while the voice is talking (render.json voice.lines: words over spoken seconds) but 138-154 over the whole Short, so the voice is on the owner's ~164 target and the 9-10% gap is the pauses between lines. Update, research 2026-12-15: the study page's shot sheets (study/*.json, same Gemini measure for both sides) put the 9 reference videos studied 4-11 Dec at 158-233 words a minute over the whole video, median 172 (Explainer monkee 158-176, Aviontra 172, CineGeist 172, Mister Magic 177, The Bike Anatomy 233), and our matched Shorts at 152-170, median 157: about 15 words a minute (9%) slower than the references, the same size as the pause gap measured on 1 Dec. Inside the channel, words a minute vs stayed is +0.17 and vs held -0.07 over 23 Shorts (9 Dec), so it is a gap, not yet a proven loss"
   },
   {
    "id": "tech-fix-by-fix",
@@ -238,6 +229,15 @@
    "on": "Sound (weekly loop, tech-sound-at-real-rate, on): during the beat where the mechanism moves, synthesize the machine's own sound at the rate its figures give (pulses per second from rpm, mesh rate from gear teeth), in time with the picture, instead of a generic whoosh or tick there. All sound stays synthesized in code; levels and ducking as the pack says.",
    "off": "Sound (weekly loop, tech-sound-at-real-rate, off): the pack's machine effects as now.",
    "why": "Glass Piston (847 subscribers) builds Shorts around the machine's sound: 'Why Some V8s Have an X Under the Car' 65K (77x), 'Why a Big Cam Makes a V8 Idle Like That' 32K (38x), against 1-7K for most of its 23 Shorts; its biggest, the gearbox shift (49K), is mechanism-led. Low confidence: one small channel, and the sound-led titles promise a sound. Our sound has never been tested (every Short: music 20+ dB under the voice, n=17)."
+  },
+  {
+   "id": "tech-shorts-pulse-bed",
+   "kind": "look",
+   "area": "sound",
+   "metric": "heldAfterHook",
+   "from": "research 2026-12-01",
+   "test": "Shorts always on the circuit bed (70-75 BPM half-time pulse, felt 140-150), rotating only key and tempo inside its range, against the champion's alternation of circuit and datahall (60-66 BPM slow drone). The variety rule rotates the genre only when a channel's Shorts have more than one bed, so the test side needs sound.genres split by format (Shorts: circuit; long: circuit and datahall) rather than any change to generator/variety.py",
+   "why": "improvement.evaluate on 1 Dec ranks circuit 1.01x (n=5, 63.1% viewed, kept past the hook 126%) against datahall 0.13x (n=5, 55.1%, 115%), but the two are fully confounded: all 7 machine_works Shorts got circuit and all 8 invention_story and zoom_inside Shorts got datahall (render.json style.genre, 19 Nov-30 Nov), because both alternate in lockstep (two beds, never the same twice in a row; never the same story twice in a row). The loop can never separate the bed from the story as things stand. datahall was built as 'a slow drone for long chapters' (renderer/engine/music_constants.py), and the reference sheets put the niche's Shorts on low dark beds with a pulse (style-study 2026-11-18). Low confidence (the gap may be the story alone), but this is the only way to measure the bed, and the effort is S. Placed just before tech-sfx-dense, the other sound test.. Update, research 2026-12-15: the confound has broken by itself since 3 Dec (machine_works Shorts now get both beds). Over the 34 Shorts with 48-hour data, circuit (n=17) and datahall (n=17) stay to watch 55.1% vs 56.0% and hold after the hook 0.25 vs 0.27 (median); within machine_works, circuit n=9 vs datahall n=8: stayed 56.3% vs 57.8%, held 0.21 vs 0.25. The 1.11x vs 0.33x views ranking in evaluate is format and slot, not the bed. No sign the bed matters to retention: moved below tech-sfx-dense and tech-sound-at-real-rate"
   },
   {
    "id": "tech-mechanism-close-first",
