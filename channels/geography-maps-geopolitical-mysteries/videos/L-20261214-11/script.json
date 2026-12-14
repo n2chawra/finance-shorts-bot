@@ -1475,6 +1475,9 @@
     },
     "mountain": {
      "word": "mountain"
+    },
+    "tall": {
+     "word": "tall"
     }
    },
    "params": {
@@ -1506,6 +1509,10 @@
      {
       "at": "mountain",
       "what": "a tiny climber plants a flag on the summit, its sign showing the height"
+     },
+     {
+      "at": "tall",
+      "what": "the last country's border flashes as the height lands"
      }
     ],
     "things": [
@@ -1555,6 +1562,10 @@
        27.99
       ],
       "fig": "everest"
+     },
+     {
+      "at": "tall",
+      "do": "flash"
      }
     ],
     "hud": {
@@ -3938,6 +3949,9 @@
     "nigeria": {
      "word": "Nigeria"
     },
+    "only": {
+     "word": "only"
+    },
     "shore": {
      "word": "shore"
     },
@@ -3969,6 +3983,10 @@
      {
       "at": "nigeria",
       "what": "a small boat sails Nigeria's whole coast in a few seconds"
+     },
+     {
+      "at": "only",
+      "what": "Nigeria's face drops as the boat finishes its short run"
      },
      {
       "at": "shore",
@@ -4021,6 +4039,13 @@
       "do": "crowd",
       "name": "Nigeria",
       "n": 120
+     },
+     {
+      "at": "only",
+      "do": "worry",
+      "names": [
+       "Nigeria"
+      ]
      },
      {
       "at": "under",
@@ -4397,6 +4422,9 @@
     "runs": {
      "word": "runs"
     },
+    "right": {
+     "word": "right"
+    },
     "mediterranean": {
      "word": "Mediterranean"
     }
@@ -4426,6 +4454,10 @@
      {
       "at": "runs",
       "what": "its measuring line unspools along the shore"
+     },
+     {
+      "at": "right",
+      "what": "a plate with the coast's length swings down over Algeria"
      },
      {
       "at": "mediterranean",
@@ -4464,6 +4496,13 @@
       "route": "algeria",
       "dur": 150,
       "stop": 0.6
+     },
+     {
+      "at": "right",
+      "do": "plate",
+      "name": "Algeria",
+      "text": "{cut_algeria_coast}",
+      "dy": -160
      }
     ],
     "board": {
@@ -5126,7 +5165,7 @@
    "id": "r3-egypt",
    "scene": "directed",
    "role": "level",
-   "say": "How big is that? About the size of Egypt, and Egypt itself only scrapes through, by {cut_egypt}.",
+   "say": "How big is that? About the size of Egypt, and Egypt itself only scrapes through, by {cut_egypt}. Just.",
    "events": {
     "big": {
      "word": "big"
@@ -5148,6 +5187,9 @@
     },
     "by": {
      "word": "by"
+    },
+    "just": {
+     "word": "Just"
     }
    },
    "params": {
@@ -5191,6 +5233,10 @@
      {
       "at": "by",
       "what": "a plate swings down over Egypt with its margin on it"
+     },
+     {
+      "at": "just",
+      "what": "the tape round Egypt snaps tight, closing with nothing to spare"
      }
     ],
     "things": [
@@ -5251,7 +5297,8 @@
       "do": "plate",
       "name": "Egypt",
       "text": "{cut_egypt}",
-      "dy": -150
+      "dy": -150,
+      "hit": "just"
      }
     ],
     "board": {
@@ -5467,6 +5514,12 @@
     "pakistan": {
      "word": "Pakistan"
     },
+    "fall": {
+     "word": "fall"
+    },
+    "even": {
+     "word": "Even"
+    },
     "crowd": {
      "word": "crowd"
     }
@@ -5506,8 +5559,16 @@
       "what": "Pakistan shakes"
      },
      {
+      "at": "fall",
+      "what": "Sri Lanka, Yemen and the Emirates crack and drop after them"
+     },
+     {
+      "at": "even",
+      "what": "Pakistan's crowd of dots swarms in from Karachi"
+     },
+     {
       "at": "crowd",
-      "what": "its crowd of dots can't hold it up, and Pakistan falls"
+      "what": "its crowd can't hold it up, and Pakistan falls"
      }
     ],
     "things": [
@@ -5582,10 +5643,23 @@
       ]
      },
      {
-      "at": "crowd",
+      "at": "fall",
+      "do": "crack",
+      "names": [
+       "Sri Lanka",
+       "Yemen",
+       "United Arab Emirates"
+      ]
+     },
+     {
+      "at": "even",
       "do": "crowd",
       "name": "Pakistan",
-      "n": 100
+      "n": 100,
+      "from": [
+       67.0,
+       24.9
+      ]
      },
      {
       "at": "crowd",
@@ -5787,6 +5861,9 @@
       "Thailand",
       "Myanmar",
       "Turkey",
+      "Sri Lanka",
+      "Yemen",
+      "United Arab Emirates",
       "Pakistan"
      ]
     },
@@ -5899,6 +5976,9 @@
       "Thailand",
       "Myanmar",
       "Turkey",
+      "Sri Lanka",
+      "Yemen",
+      "United Arab Emirates",
       "Pakistan",
       "Chile",
       "Venezuela",
@@ -7955,6 +8035,9 @@
     "caucasus": {
      "word": "Caucasus"
     },
+    "rock": {
+     "word": "rock"
+    },
     "ice": {
      "word": "ice"
     }
@@ -7986,6 +8069,10 @@
       "what": "clouds tear past the slopes"
      },
      {
+      "at": "rock",
+      "what": "Russia's climber scrambles up the rock toward the summit"
+     },
+     {
       "at": "ice",
       "what": "the climber hacks up the last ice wall and plants Russia's flag"
      }
@@ -8014,7 +8101,7 @@
       "do": "clouds"
      },
      {
-      "at": "ice",
+      "at": "rock",
       "do": "summit",
       "who": "ru"
      }
@@ -8253,6 +8340,9 @@
     "highest": {
      "word": "highest"
     },
+    "point": {
+     "word": "point"
+    },
     "earth": {
      "word": "earth"
     }
@@ -8288,6 +8378,10 @@
       "what": "it breaks through the rope line"
      },
      {
+      "at": "point",
+      "what": "the clouds part round the summit"
+     },
+     {
       "at": "earth",
       "what": "the climber plants China's flag on the summit, the sky turning gold"
      }
@@ -8315,6 +8409,10 @@
      {
       "at": "highest",
       "do": "snap"
+     },
+     {
+      "at": "point",
+      "do": "clouds"
      },
      {
       "at": "earth",

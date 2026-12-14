@@ -141,13 +141,14 @@ beat("open-last", "level", "And the last country standing is saved by one mounta
      [("last", "the camera pulls back over an almost empty world, one country left in Asia"),
       ("standing", "the last country breathes, proud, under a soft gold halo"),
       ("saved", "a snowy mountain pushes up out of its southern edge"),
-      ("mountain", "a tiny climber plants a flag on the summit, its sign showing the height")],
+      ("mountain", "a tiny climber plants a flag on the summit, its sign showing the height"),
+      ("tall", "the last country's border flashes as the height lands")],
      ["wide", ("mountain", "close")],
      ["last country", "snowy mountain", "climber", "height sign"],
      cams=[cam(None, c=[80, 30], s=520), cam("mountain", c=[87, 29], s=1500)],
      acts=[{"at": None, "do": "only", "names": ["China"]},
            {"at": "standing", "do": "hi", "names": ["China"]},
-           {"at": "saved", "do": "peak", "ll": [86.9, 27.99], "fig": "everest"}],
+           {"at": "saved", "do": "peak", "ll": [86.9, 27.99], "fig": "everest"}, {"at": "tall", "do": "flash"}],
      fig={"everest": "{cut_everest}"}, hud={"card": False})
 
 beat("promise", "promise", "People, coastline, land, neighbours, and the highest point. Five real numbers, measured by the CIA World Factbook.",
@@ -371,6 +372,7 @@ beat("r2-nigeria", "level", "Then the short coasts. Nigeria has only {cut_nigeri
      "Coast", "close on the Gulf of Guinea, a boat measuring Nigeria's coast",
      [("short", "the camera dives to the Gulf of Guinea"),
       ("Nigeria", "a small boat sails Nigeria's whole coast in a few seconds"),
+      ("only", "Nigeria's face drops as the boat finishes its short run"),
       ("shore", "the boat's sign comes up far short of the line"),
       ("crowd", "Nigeria's crowd huddles and shakes"),
       ("under", "Nigeria sinks through the map, its neighbours Benin and Cameroon with it")],
@@ -378,7 +380,7 @@ beat("r2-nigeria", "level", "Then the short coasts. Nigeria has only {cut_nigeri
      ["boat", "nigeria", "measuring line", "benin", "cameroon"],
      round_=2, cams=[cam(None, fit=["Nigeria", "Ghana", "Cameroon"], pad=150), cam("shore", fit=["Nigeria"], pad=220)],
      acts=[{"at": "nigeria", "do": "boat", "route": "nigeria", "dur": 40, "fig": "coast"},
-           {"at": "crowd", "do": "crowd", "name": "Nigeria", "n": 120},
+           {"at": "crowd", "do": "crowd", "name": "Nigeria", "n": 120}, {"at": "only", "do": "worry", "names": ["Nigeria"]},
            crack("under", ["Nigeria", "Benin", "Cameroon", "Ghana", "Côte d'Ivoire"], dur=20)],
      style="drop", fig={"coast": "{cut_nigeria_coast}"}, hud={"card": {"name": "Nigeria", "title": "NIGERIA", "sub": "Coast {cut_nigeria_coast}"}})
 
@@ -416,11 +418,12 @@ beat("r2-algeria", "level", "And then there's Algeria. Its coast runs for {cut_a
      [("Algeria", "the camera dives to North Africa, Algeria big and hopeful"),
       ("coast", "a boat sets off east from the Moroccan border"),
       ("runs", "its measuring line unspools along the shore"),
+      ("right", "a plate with the coast's length swings down over Algeria"),
       ("Mediterranean", "the boat passes Algiers, the Mediterranean sparkling")],
      ["medium", ("runs", "close")],
      ["algeria", "boat", "measuring line", "algiers"],
      round_=2, cams=[cam(None, fit=["Algeria", "Tunisia", "Morocco"], pad=120), cam("runs", c=[3.0, 36.6], s=4200)],
-     acts=[{"at": "coast", "do": "boat", "route": "algeria", "dur": 150, "stop": 0.6}],
+     acts=[{"at": "coast", "do": "boat", "route": "algeria", "dur": 150, "stop": 0.6}, plate("right", "Algeria", text="{cut_algeria_coast}", dy=-160)],
      fig={"coast": "{cut_algeria_coast}"}, style="drop", detail="fine",
      hud={"card": {"name": "Algeria", "title": "ALGERIA", "sub": "Coast {cut_algeria_coast}"}})
 
@@ -484,7 +487,7 @@ beat("r3-rule", "level", "Round three is land. A country needs at least {cut_min
            {"at": "land", "do": "tape", "from": [-15, 15], "to": [40, 15]}],
      fig={"min": "{cut_min_3}"}, hud={"step": 3, "card": False})
 
-beat("r3-egypt", "level", "How big is that? About the size of Egypt, and Egypt itself only scrapes through, by {cut_egypt}.",
+beat("r3-egypt", "level", "How big is that? About the size of Egypt, and Egypt itself only scrapes through, by {cut_egypt}. Just.",
      "Land", "close on Egypt, its outline lifted as the round's measuring stick",
      [("big", "a square of land the size of the rule slides across Africa"),
       ("size", "the camera dives to Egypt"),
@@ -492,13 +495,14 @@ beat("r3-egypt", "level", "How big is that? About the size of Egypt, and Egypt i
       ("itself", "Egypt drops back into place and holds its breath"),
       ("scrapes", "the tape stretches round Egypt and just closes"),
       ("through", "Egypt grins with relief"),
-      ("by", "a plate swings down over Egypt with its margin on it")],
+      ("by", "a plate swings down over Egypt with its margin on it"),
+      ("Just", "the tape round Egypt snaps tight, closing with nothing to spare")],
      ["medium", ("scrapes", "close")],
      ["egypt", "measuring tape", "egypt's outline"],
      round_=3, cams=[cam(None, fit=["Egypt", "Libya", "Sudan"], pad=150), cam("scrapes", fit=["Egypt"], pad=200)],
      acts=[{"at": "egypt", "do": "lift", "name": "Egypt", "to": [30.5, 27.5], "down": "itself"},
            {"at": "itself", "do": "flags", "names": ["Egypt"]}, {"at": "scrapes", "do": "wrap", "name": "Egypt"},
-           {"at": "through", "do": "relief", "names": ["Egypt"]}, plate("by", "Egypt", text="{cut_egypt}", dy=-150)],
+           {"at": "through", "do": "relief", "names": ["Egypt"]}, {**plate("by", "Egypt", text="{cut_egypt}", dy=-150), "hit": "just"}],
      fig={"miss": "{cut_egypt}"}, hud={"card": {"name": "Egypt", "title": "EGYPT", "sub": "Passes by {cut_egypt}"}})
 
 beat("r3-europe", "level", "Now lay Egypt over Europe. The United Kingdom, Germany, Spain and France each fit inside it.",
@@ -525,13 +529,15 @@ beat("r3-asia", "level", "In Asia, Japan, the Philippines, Turkey and Pakistan c
       ("Philippines", "the Philippines scatter into the sea"),
       ("Turkey", "Turkey drops out from between two seas"),
       ("Pakistan", "Pakistan shakes"),
-      ("crowd", "its crowd of dots can't hold it up, and Pakistan falls")],
+      ("fall", "Sri Lanka, Yemen and the Emirates crack and drop after them"),
+      ("Even", "Pakistan's crowd of dots swarms in from Karachi"),
+      ("crowd", "its crowd can't hold it up, and Pakistan falls")],
      ["medium", ("crowd", "close")],
      ["egypt's outline", "japan", "philippines", "turkey", "pakistan", "crowd"],
      round_=3, cams=[cam(None, c=[90, 30], s=500), cam("japan", c=[130, 25], s=900), cam("crowd", fit=["Pakistan"], pad=180)],
      acts=[{"at": "asia", "do": "lift", "name": "Egypt", "to": [100, 30]},
            crack("Japan", ["Japan", "South Korea", "North Korea", "Taiwan"]), crack("Philippines", ["Philippines", "Vietnam", "Malaysia", "Thailand", "Myanmar"]),
-           crack("Turkey", ["Turkey"]), {"at": "crowd", "do": "crowd", "name": "Pakistan", "n": 100},
+           crack("Turkey", ["Turkey"]), crack("fall", ["Sri Lanka", "Yemen", "United Arab Emirates"]), {"at": "even", "do": "crowd", "name": "Pakistan", "n": 100, "from": [67.0, 24.9]},
            crack("crowd", ["Pakistan"])])
 
 beat("r3-rest", "level", "Chile, Venezuela and Cuba go in the Americas, then Tanzania and Mozambique in Africa.",
@@ -767,11 +773,12 @@ beat("r5-russia", "level", "Russia goes up Mount Elbrus in the Caucasus, {cut_ru
      [("Russia", "Brazil's peak sinks away as Russia's climber sets off"),
       ("Elbrus", "Russia's mountain shoots up, snow on its two summits"),
       ("Caucasus", "clouds tear past the slopes"),
+      ("rock", "Russia's climber scrambles up the rock toward the summit"),
       ("ice", "the climber hacks up the last ice wall and plants Russia's flag")],
      ["medium", ("elbrus", "close")],
      ["russia's mountain", "climber", "flag", "snow", "clouds"],
      round_=5, acts=[{"at": "russia", "do": "sink", "who": "br"}, {"at": "elbrus", "do": "grow", "who": "ru"},
-                     {"at": "caucasus", "do": "clouds"}, {"at": "ice", "do": "summit", "who": "ru"}],
+                     {"at": "caucasus", "do": "clouds"}, {"at": "rock", "do": "summit", "who": "ru"}],
      fig={"min": "{cut_min_5}", "br": "{cut_brazil_peak}", "ru": "{cut_russia_peak}", "cn": "{cut_everest}"},
      hud={"card": {"name": "Russia", "title": "RUSSIA", "sub": "Peak {cut_russia_peak}"}})
 
@@ -796,11 +803,12 @@ beat("r5-china", "level", "Then China. On its border with Nepal stands Mount Eve
       ("border", "the mountain starts to rise, a border post on its ridge"),
       ("Everest", "Everest shoots up past the clouds"),
       ("highest", "it breaks through the rope line"),
+      ("point", "the clouds part round the summit"),
       ("Earth", "the climber plants China's flag on the summit, the sky turning gold")],
      ["medium", ("earth", "close")],
      ["china's mountain", "climber", "flag", "rope line", "border post"],
      round_=5, acts=[{"at": "border", "do": "grow", "who": "cn", "k": 0.4}, {"at": "everest", "do": "grow", "who": "cn"},
-                     {"at": "highest", "do": "snap"}, {"at": "earth", "do": "summit", "who": "cn"}],
+                     {"at": "highest", "do": "snap"}, {"at": "point", "do": "clouds"}, {"at": "earth", "do": "summit", "who": "cn"}],
      fig={"min": "{cut_min_5}", "br": "{cut_brazil_peak}", "ru": "{cut_russia_peak}", "cn": "{cut_everest}"},
      hud={"card": {"name": "China", "title": "CHINA", "sub": "Peak {cut_everest}"}})
 
