@@ -1,7 +1,9 @@
 # Posts each channel's Shorts as Reels on its Facebook Page (config/facebook.json, workers/facebook.ts):
 # one per IST slot, the newest ready Short made in the last 2 days first; a slot missed in the last 3 hours
 # is filled. Then reads each Reel's stats and the Page's followers (workers/facebook-stats.ts).
-# "Run workflow" with post_now posts that many Reels per page at once.
+# "Run workflow" with post_now posts that many Reels per page at once. Backfill: page (a slug from
+# config/facebook.json; empty = every page) and all_ages (every ready Short however old, oldest first, one
+# processing-status check per Reel instead of polling) with post_now = how many to post (~45 fit the 90 minutes).
 name: Facebook
 
 on:
@@ -18,6 +20,15 @@ on:
         type: boolean
         required: false
         default: false
+      page:
+        description: "Only this page's channel slug (config/facebook.json); empty = every page"
+        required: false
+        default: ""
+      all_ages:
+        description: "Backfill: every ready Short however old, oldest first (post_now sets how many)"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -28,7 +39,7 @@ concurrency:
 jobs:
   facebook:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 90
     defaults:
       run:
         working-directory: workers
@@ -39,6 +50,8 @@ jobs:
       GITHUB_TOKEN: ${{ github.token }}
       FB_POST_NOW: ${{ inputs.post_now || '0' }}
       FB_STATS_NOW: ${{ inputs.stats_now && '1' || '0' }}
+      FB_PAGE: ${{ inputs.page || '' }}
+      FB_ALL_AGES: ${{ inputs.all_ages && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

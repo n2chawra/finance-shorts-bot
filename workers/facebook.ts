@@ -7,7 +7,11 @@
  * Reels aren't checked (owner, 2026-12-14).
  * `FB_POST_NOW=<n>` posts n Reels per page at once (the workflow's manual input; the test). A failing video
  * is tried 3 times, then skipped. Tokens: FB_PAGE_TOKENS, JSON {pageId: never-expiring page token}
- * (npm run fb-token).
+ * (npm run fb-token). A page with no pageId or token yet is skipped with a warning.
+ *
+ * Backfill (the workflow's manual inputs): `FB_PAGE=<slug>` processes only that page; `FB_ALL_AGES=1` takes every
+ * ready Short however old (up to BACKFILL_TAKE), oldest first so the page's feed ends with the newest, and checks
+ * each Reel's processing status once instead of polling. Use it with FB_POST_NOW=<n> to post n of them.
  */
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -28,6 +32,8 @@ import { loadSettings } from "./lib/settings.ts";
 const ROOT = path.resolve(import.meta.dirname, "..");
 /** Only Shorts made this recently go to Facebook, whether or not they're on YouTube yet (owner, 2026-12-14). */
 const RECENT_DAYS = 2;
+/** How many Shorts a backfill (FB_ALL_AGES=1) looks at. */
+const BACKFILL_TAKE = 500;
 
 type Candidate = { id: string; title: string; description: string; tags: string[]; style: unknown; durationSec: number };
 
@@ -36,17 +42,19 @@ async function mark(prisma: PrismaClient, id: string, style: unknown, fb: FbStyl
   await prisma.video.update({ where: { id }, data: { style: { ...base, facebook: { ...fbOf(style), ...fb } } as Prisma.InputJsonObject } });
 }
 
-/** The channel's ready Shorts made in the last RECENT_DAYS days (YouTube status doesn't matter), newest first. */
-async function recentShorts(prisma: PrismaClient, channelId: string): Promise<Candidate[]> {
+/** The channel's ready Shorts made in the last RECENT_DAYS days (YouTube status doesn't matter), newest first;
+ * with allAges (backfill) every ready Short, oldest first. */
+async function recentShorts(prisma: PrismaClient, channelId: string, allAges = false): Promise<Candidate[]> {
   const rows = await prisma.video.findMany({
-    where: { channelId, format: "short", status: { in: ["queued", "scheduled", "published"] }, deletedAt: null, createdAt: { gte: new Date(Date.now() - RECENT_DAYS * 86_400_000) } },
-    orderBy: { createdAt: "desc" }, take: 60,
+    where: { channelId, format: "short", status: { in: ["queued", "scheduled", "published"] }, deletedAt: null,
+      ...(allAges ? {} : { createdAt: { gte: new Date(Date.now() - RECENT_DAYS * 86_400_000) } }) },
+    orderBy: { createdAt: allAges ? "asc" : "desc" }, take: allAges ? BACKFILL_TAKE : 60,
     select: { id: true, title: true, description: true, tags: true, style: true, durationSec: true },
   });
   return rows;
 }
 
-async function postOne(prisma: PrismaClient, cfg: FbConfig, page: FbPage, token: string, v: Candidate, disclaimer: string, slot: string): Promise<boolean> {
+async function postOne(prisma: PrismaClient, cfg: FbConfig, page: FbPage, token: string, v: Candidate, disclaimer: string, slot: string, pollOnce = false): Promise<boolean> {
   const dir = mkdtempSync(path.join(tmpdir(), "fb-"));
   const tries = (fbOf(v.style).tries ?? 0) + 1;
   try {
@@ -55,8 +63,9 @@ async function postOne(prisma: PrismaClient, cfg: FbConfig, page: FbPage, token:
     const postId = await postReel(cfg, page, token, file, caption(youtubeMeta(v, disclaimer, "short")));
     await mark(prisma, v.id, v.style, { postId, slot, postedAt: new Date().toISOString(), tries, error: undefined });
     console.log(`${v.id}: posted to ${page.name} as Reel ${postId} (slot ${slot})`);
-    for (let i = 0; i < 12; i++) {
-      await new Promise((r) => setTimeout(r, 10_000));
+    // a backfill checks once so ~45 Reels fit in the job; otherwise poll up to 2 minutes
+    for (let i = 0; i < (pollOnce ? 1 : 12); i++) {
+      if (!pollOnce) await new Promise((r) => setTimeout(r, 10_000));
       const s = await reelStatus(cfg, postId, token).catch((e) => `unknown (${e instanceof Error ? e.message : e})`);
       console.log(`  Facebook status: ${s}`);
       if (s === "ready" || s.startsWith("error")) break;
@@ -77,19 +86,24 @@ async function main(): Promise<void> {
   const tokens = JSON.parse(process.env.FB_PAGE_TOKENS || "{}") as Record<string, string>;
   if (!Object.keys(tokens).length) { console.log("FB_PAGE_TOKENS isn't set: nothing to post (npm run fb-token)."); return; }
   const postNow = Math.max(0, Number(process.env.FB_POST_NOW || 0) || 0);
+  const onlyPage = (process.env.FB_PAGE || "").trim();
+  const allAges = process.env.FB_ALL_AGES === "1";
+  if (onlyPage && !cfg.pages[onlyPage]) throw new Error(`FB_PAGE=${onlyPage} isn't a page in config/facebook.json`);
+  if (allAges) console.log(`Backfill: every ready Short, oldest first${postNow ? `, ${postNow} per page` : " (set post_now to post them)"}`);
   const now = new Date();
   const prisma = new PrismaClient();
   let failed = 0;
   try {
     const base = await loadSettings(prisma);
     for (const [slug, page] of Object.entries(cfg.pages)) {
+      if (onlyPage && slug !== onlyPage) continue;
       console.log(`== ${page.name} (${slug})`);
       const token = page.pageId ? tokens[page.pageId] : undefined;
       if (!token) { console.log(`::warning::${slug}: no page id or token for ${page.name}`); continue; }
       const ch = await prisma.channel.findUnique({ where: { id: slug }, select: { status: true, settings: true } });
       if (!ch || ch.status !== "active") { console.log(`${slug}: channel ${ch?.status ?? "missing"}, skipped`); continue; }
       try {
-        const shorts = await recentShorts(prisma, slug);
+        const shorts = await recentShorts(prisma, slug, allAges);
         // a slot is taken by any Short posted in it, however old the Short (not only the recent ones above)
         const slots = dueSlots(page.times, now);
         const taken = new Set(slots.length ? (await prisma.$queryRaw<{ slot: string }[]>`SELECT style->'facebook'->>'slot' AS slot FROM "Video" WHERE "channelId" = ${slug} AND style->'facebook'->>'slot' = ANY(${slots})`).map((r) => r.slot) : []);
@@ -101,7 +115,7 @@ async function main(): Promise<void> {
         for (const slot of due) {
           const v = queue.shift();
           if (!v) { console.log("Every Short is already on the page."); break; }
-          if (!(await postOne(prisma, cfg, page, token, v, disclaimer, slot))) failed++;
+          if (!(await postOne(prisma, cfg, page, token, v, disclaimer, slot, allAges))) failed++;
         }
         await resolve(prisma, `facebook:${slug}`);
       } catch (e) {
