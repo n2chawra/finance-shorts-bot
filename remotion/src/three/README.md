@@ -318,6 +318,15 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    `hit`), `CardBoxes` (trays of punched cards on a table: `k` fills them, `riffle`), `OfficeRoom` (tiled floor, pale wall with a
    clock, console desk with lamps), `RAMAC`, `diskY`. From the Computer History Museum's description of the IBM 350. Illustrations,
    not to scale.
+8u. **Formula 1** — `F1.tsx` (2026-12-14, for v-20261214-21): `F1Car` (a generic 2026-rules F1 car, nose toward +x, wheel bottoms at
+   y = 0, metres: floor, tub, tapering nose, sidepods with an accent stripe, airbox, halo, helmet (`look` turns it), suspension arms,
+   four spinning wheels (`spin`, `steer`, `brake` glows the discs); a front wing with a fixed main plane and two flaps and a rear wing
+   with one flap, hinged at their leading edges: `front` / `rear` 0 corner mode (steep) → 1 straight mode (flat), `frontLit` /
+   `rearLit` light the hinges; `old` draws a bigger pre-2026 car whose `rear` opens its DRS slot; `ghost` x-rays it; no livery),
+   `flapAngle`, `F1` (wheelbase, width, wing points), `Weighbridge` (four pads under the wheels that sink on `press`, cables, a back
+   wall with a readout panel for a `FigLabel3D`) and `WindTunnel` (a test section: floor, wall, light strips, a honeycomb at the
+   inlet, a speed dial at `TUNNEL_DIAL` whose needle sits at `speed`). From formula1.com's description of the FIA 2026 rules.
+   Illustrations, not to scale.
 9. **The cast** — `Character3D` "Byte" (poses `idle | point | pointLeft | shrug | surprised | wave |
    think`, faces, seeded blinks, `talk` ranges).
 8j3. **Study pieces** (2026-12-11, studies of the bunker-basement and train-chain videos; How Tech, Disaster Desk, Kaise
