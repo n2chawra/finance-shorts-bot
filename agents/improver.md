@@ -257,12 +257,12 @@ with `retiredWhy` ("early stop"), move its mix to the format with the best bread
 write one owner notification naming the 3 Shorts. Only the owner sets `earlyStopOverride`.
 A channel whose formats carry `mix` also tests its categories, alongside the one challenger. Per channel run
 `CHANNEL=<slug> python -m improvement.categories` (→ `channels/<slug>/analysis/categories.json`: per format,
-over Shorts 7+ days old, n, median views, stayed, vs similar length, shares per 1,000 views, breakouts, and a
-verdict after 6 Shorts against the channel's baseline). Apply each new verdict in
+over Shorts 3+ days old, n, median views, stayed, vs similar length, shares per 1,000 views, breakouts, and a
+verdict after 4 Shorts against the channel's baseline). Apply each new verdict in
 `channels/<slug>/research/formats.json`, once, and log it in `channels/<slug>/changes.json`:
 - **kill**: `"retired": true` and `"retiredWhy"` (the numbers); its `mix` moves to the best keeper.
 - **keep**: nothing, except a keeper with a breakout takes +1 `mix` from the weakest non-retired format.
-- **extend**: nothing; it is judged again after 6 more Shorts.
+- **extend**: nothing; it is judged again after 4 more Shorts (at 8).
 The mix keeps summing to 14 over non-trial formats. A format the owner marked `"adsLimited": true` is
 killed the same way (`retiredWhy`: "ads limited"). **War formats**: when the channel's first 3 `group: "war"`
 Shorts are published, raise one owner notification (key `war-ads-check`) in

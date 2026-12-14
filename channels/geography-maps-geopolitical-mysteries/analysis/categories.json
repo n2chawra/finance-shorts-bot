@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-13T17:23:56.375890+00:00",
+  "generatedAt": "2026-12-14T13:54:01.928844+00:00",
   "since": "2026-12-09",
-  "minAgeDays": 7,
-  "minN": 6,
+  "minAgeDays": 3,
+  "minN": 4,
   "breakout": 3000,
   "rules": {
     "keep": "any breakout, or median views >= 1.5x baseline, or median vsSimilarLength >= baseline + 0.1, or shares/1k >= 1.7",
-    "kill": "no breakout and median views <= baseline and median vsSimilarLength <= baseline; adsLimited; still no keep signal after 12",
-    "extend": "otherwise: 6 more Shorts"
+    "kill": "no breakout and median views <= baseline and median vsSimilarLength <= baseline; adsLimited; still no keep signal after 8",
+    "extend": "otherwise: 4 more Shorts"
   },
   "baseline": {
-    "n": 37,
-    "medianViews": 1089.0,
+    "n": 42,
+    "medianViews": 1072.5,
     "medianStayed": 0.583,
-    "medianVsSimilar": 0.57,
-    "sharesPer1k": 0.16,
+    "medianVsSimilar": 0.56,
+    "sharesPer1k": 0.15,
     "breakouts": 0,
-    "views": 37683.0
+    "views": 40973.0
   },
   "formats": {
     "map_experiment": {
@@ -33,23 +33,23 @@
       "views": 0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "0 of 4 Shorts at 3+ days"
     },
     "your_country": {
       "name": "Every country on one map: find yours",
       "tier": "core",
       "group": null,
       "mix": 2,
-      "n": 0,
-      "medianViews": null,
-      "medianStayed": null,
-      "medianVsSimilar": null,
-      "sharesPer1k": null,
+      "n": 1,
+      "medianViews": 963.0,
+      "medianStayed": 0.632,
+      "medianVsSimilar": 0.28,
+      "sharesPer1k": 0.0,
       "breakouts": 0,
-      "views": 0,
+      "views": 963.0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "1 of 4 Shorts at 3+ days"
     },
     "shape_play": {
       "name": "Shape play: what a country's outline looks like or does",
@@ -65,55 +65,55 @@
       "views": 0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "0 of 4 Shorts at 3+ days"
     },
     "why_shaped": {
       "name": "Why a place is shaped or placed like that (famous, odd places only)",
       "tier": "core",
       "group": null,
       "mix": 2,
-      "n": 0,
-      "medianViews": null,
-      "medianStayed": null,
-      "medianVsSimilar": null,
-      "sharesPer1k": null,
+      "n": 1,
+      "medianViews": 466.0,
+      "medianStayed": 0.624,
+      "medianVsSimilar": 0.46,
+      "sharesPer1k": 0.0,
       "breakouts": 0,
-      "views": 0,
+      "views": 466.0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "1 of 4 Shorts at 3+ days"
     },
     "what_if_world": {
       "name": "What if: a world that changed (one rule changes the whole world)",
       "tier": "core",
       "group": null,
       "mix": 2,
-      "n": 0,
-      "medianViews": null,
-      "medianStayed": null,
-      "medianVsSimilar": null,
-      "sharesPer1k": null,
+      "n": 1,
+      "medianViews": 1370.0,
+      "medianStayed": 0.567,
+      "medianVsSimilar": 0.52,
+      "sharesPer1k": 0.73,
       "breakouts": 0,
-      "views": 0,
+      "views": 1370.0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "1 of 4 Shorts at 3+ days"
     },
     "every_continent": {
       "name": "The biggest/most ___ of every continent (superlatives on a map)",
       "tier": "test",
       "group": null,
       "mix": 1,
-      "n": 0,
-      "medianViews": null,
-      "medianStayed": null,
-      "medianVsSimilar": null,
-      "sharesPer1k": null,
+      "n": 1,
+      "medianViews": 507.0,
+      "medianStayed": 0.61,
+      "medianVsSimilar": 0.42,
+      "sharesPer1k": 0.0,
       "breakouts": 0,
-      "views": 0,
+      "views": 507.0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "1 of 4 Shorts at 3+ days"
     },
     "maps_through_time": {
       "name": "How a map changed over time (year slider)",
@@ -129,7 +129,7 @@
       "views": 0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "0 of 4 Shorts at 3+ days"
     },
     "war_alt_history": {
       "name": "Alternate history: if a war or empire had gone the other way (thought experiment)",
@@ -145,7 +145,7 @@
       "views": 0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "0 of 4 Shorts at 3+ days"
     },
     "war_contested": {
       "name": "Why this place is fought over (each side's claim drawn and labelled as a claim)",
@@ -161,7 +161,7 @@
       "views": 0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "0 of 4 Shorts at 3+ days"
     },
     "war_map_decides": {
       "name": "If two powers that never fought did: the map decides (terrain, seas, distance; never who wins)",
@@ -177,7 +177,7 @@
       "views": 0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "0 of 4 Shorts at 3+ days"
     },
     "war_empires": {
       "name": "Empires and conquest on a map (how one grew, why nobody took all of Europe)",
@@ -193,7 +193,7 @@
       "views": 0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "0 of 4 Shorts at 3+ days"
     },
     "name_mystery": {
       "name": "Why is it called that? (Red Sea, Greenland vs Iceland, same-name countries)",
@@ -209,7 +209,7 @@
       "views": 0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "0 of 4 Shorts at 3+ days"
     },
     "scale_journey": {
       "name": "Can you walk/drive/sail from A to B? (a journey at true scale)",
@@ -225,7 +225,7 @@
       "views": 0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "0 of 4 Shorts at 3+ days"
     },
     "flag_lookalikes": {
       "name": "Flags: lookalikes, hidden meanings, flags that changed",
@@ -241,7 +241,7 @@
       "views": 0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "0 of 4 Shorts at 3+ days"
     }
   },
   "warAdsCheck": [],
@@ -435,24 +435,6 @@
       "why": ""
     },
     {
-      "id": "why_shaped",
-      "name": "Why a place is shaped or placed like that (famous, odd places only)",
-      "mix": 2,
-      "count": 1,
-      "deficit": 1.0,
-      "blocked": false,
-      "why": ""
-    },
-    {
-      "id": "maps_through_time",
-      "name": "How a map changed over time (year slider)",
-      "mix": 1,
-      "count": 0,
-      "deficit": 1.0,
-      "blocked": false,
-      "why": ""
-    },
-    {
       "id": "war_alt_history",
       "name": "Alternate history: if a war or empire had gone the other way (thought experiment)",
       "mix": 1,
@@ -534,6 +516,15 @@
       "why": "told 2 of the last 14 Shorts (quota 2)"
     },
     {
+      "id": "why_shaped",
+      "name": "Why a place is shaped or placed like that (famous, odd places only)",
+      "mix": 2,
+      "count": 2,
+      "deficit": 0.0,
+      "blocked": true,
+      "why": "told 2 of the last 14 Shorts (quota 2)"
+    },
+    {
       "id": "what_if_world",
       "name": "What if: a world that changed (one rule changes the whole world)",
       "mix": 2,
@@ -545,6 +536,15 @@
     {
       "id": "every_continent",
       "name": "The biggest/most ___ of every continent (superlatives on a map)",
+      "mix": 1,
+      "count": 1,
+      "deficit": 0.0,
+      "blocked": true,
+      "why": "told 1 of the last 14 Shorts (quota 1)"
+    },
+    {
+      "id": "maps_through_time",
+      "name": "How a map changed over time (year slider)",
       "mix": 1,
       "count": 1,
       "deficit": 0.0,

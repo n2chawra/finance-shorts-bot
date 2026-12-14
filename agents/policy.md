@@ -47,9 +47,9 @@ The Shorts improve themselves one tested change at a time, with no owner review 
   or board beats.
 - **Categories are judged too** (owner, 2026-12-08). A channel whose `research/formats.json` carries `mix`
   (a share of every 14 Shorts per format, group caps: war at most 3, trial at most 1) has each format judged
-  by code (`improvement/categories.py` → `analysis/categories.json`): after 6 Shorts `keep` (a breakout, 1.5x
+  by code (`improvement/categories.py` → `analysis/categories.json`): after 4 Shorts at least 3 days old (owner, 2026-12-14) `keep` (a breakout, 1.5x
   the baseline's median views, +0.10 vs similar length, or 1.7 shares per 1,000 views), `kill` (no breakout,
-  views and vs similar at or under the baseline) or `extend` (6 more). The improver applies verdicts to
+  views and vs similar at or under the baseline) or `extend` (4 more, judged again at 8). The improver applies verdicts to
   `formats.json` (agents/improver.md 4b); a format the owner marks `adsLimited` is killed. This runs beside
   the one Shorts challenger, not instead of it, and only the improver changes `mix`, `retired` or `length`.
 - **Escalation.** Three cycles in a row under 45% stayed to watch: the next challenger is a `format`

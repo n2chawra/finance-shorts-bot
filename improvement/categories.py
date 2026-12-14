@@ -37,8 +37,8 @@ from generator import variety  # noqa: E402
 from generator.channels import cpath  # noqa: E402
 
 SINCE = "2026-12-09"        # the new categories start; Shorts before it are the baseline
-MIN_AGE_DAYS = 7
-MIN_N = 6
+MIN_AGE_DAYS = 3            # owner 2026-12-14: 97% of a Short's views are in by 48 h; analytics needs ~3 days
+MIN_N = 4                   # owner 2026-12-14: judge after 4 Shorts, again at 8 (was 7 days, 6 Shorts)
 BREAKOUT = 3000             # views: past YouTube's first test batches
 VIEWS_KEEP = 1.5            # x the baseline's median views
 VS_KEEP = 0.10              # points over the baseline's median vsSimilarLength

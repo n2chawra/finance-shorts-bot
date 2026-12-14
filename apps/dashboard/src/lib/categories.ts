@@ -25,7 +25,7 @@ const DueSchema = z.object({ id: z.string(), mix: num, count: z.number().catch(0
 /** improvement/analysis/categories.json as the dashboard reads it; a broken or missing file reads as empty. */
 export const CategoriesDocSchema = z.object({
   generatedAt: str, since: str, mixSince: str,
-  minN: z.number().catch(6), minAgeDays: z.number().catch(7), breakout: z.number().catch(3000),
+  minN: z.number().catch(4), minAgeDays: z.number().catch(3), breakout: z.number().catch(3000),
   rules: z.object({ keep: z.string().catch(""), kill: z.string().catch(""), extend: z.string().catch("") }).nullable().catch(null),
   baseline: z.object({ n: z.number().catch(0), medianViews: num, medianStayed: num }).nullable().catch(null),
   formats: z.record(z.string(), JudgedSchema).catch({}),
@@ -125,7 +125,7 @@ export function buildCategories(doc: CategoriesDoc | null, videos: CategoryVideo
   const keepers = Object.entries(judged).filter(([id, j]) => j.verdict === "keep" && !stops[id])
     .sort((a, b) => (b[1].medianViews ?? 0) - (a[1].medianViews ?? 0));
   const bestKeeper = keepers[0] ? shortName(judged[keepers[0][0]]!.name ?? pretty(keepers[0][0])) : null;
-  const minN = doc?.minN ?? 6;
+  const minN = doc?.minN ?? 4;
 
   const rowFor = (id: string): CategoryRow => {
     const c = catalog.find((x) => x.id === id);

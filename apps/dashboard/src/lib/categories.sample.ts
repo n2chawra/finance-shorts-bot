@@ -21,13 +21,13 @@ export async function getCategories(): Promise<Categories> {
   for (let i = 0; i < 12; i++) videos.push({ id: `v-old-${i}`, title: `Old ranking Short ${i}`, story: i % 3 ? "ranking_map" : "place_resources", status: "published", publishAt: at(20 + i), youtubeId: "x", views: 900 + 40 * i });
   const f = (verdict: string, n: number, medianViews: number | null, breakouts = 0, why = "") => ({ name: null, n, medianViews, medianStayed: 0.6, medianVsSimilar: 0.6, sharesPer1k: 0.3, breakouts, verdict, why });
   const doc = parseCategoriesDoc({
-    generatedAt: at(0.3), since, mixSince: since, minN: 6, minAgeDays: 7, breakout: 3000,
+    generatedAt: at(0.3), since, mixSince: since, minN: 4, minAgeDays: 3, breakout: 3000,
     rules: { keep: "any breakout, or median views >= 1.5x baseline …", kill: "no breakout and median views <= baseline …", extend: "otherwise: 6 more Shorts" },
     baseline: { n: 31, medianViews: 1077, medianStayed: 0.583 },
     formats: {
       why_shaped: f("keep", 6, 1355, 1, "1 breakout(s) at 3,000+ views"), your_country: f("keep", 6, 2150, 0, "median views 2,150 >= 1.5x the baseline's 1,077"),
-      shape_play: f("kill", 6, 655, 0, "no breakout, median views 655 <= baseline 1,077"), what_if_world: f("pending", 2, 1000, 0, "2 of 6 Shorts at 7+ days"),
-      war_contested: f("pending", 1, 1700, 0, "1 of 6 Shorts at 7+ days"), map_experiment: f("pending", 3, 450, 0, "3 of 6 Shorts at 7+ days"),
+      shape_play: f("kill", 4, 655, 0, "no breakout, median views 655 <= baseline 1,077"), what_if_world: f("pending", 2, 1000, 0, "2 of 4 Shorts at 3+ days"),
+      war_contested: f("pending", 1, 1700, 0, "1 of 4 Shorts at 3+ days"), map_experiment: f("pending", 3, 450, 0, "3 of 4 Shorts at 3+ days"),
     },
     catalog: [
       { id: "why_shaped", name: "Why a place is shaped like that", mix: 3, group: null, tier: "core" },

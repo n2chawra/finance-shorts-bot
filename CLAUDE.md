@@ -71,7 +71,7 @@ next run. Two earlier channels were removed this way on 2026-11-23.
     (`workers/lib/sheets.ts`), writes techniques to `prompts/studied.md` and queues the biggest look
     difference as a challenger. Technique only: never their words, characters or art.
   - **Categories** (owner, 2026-12-08): on a channel whose formats carry `mix`, each format is judged too
-    (`improvement/categories.py` → `analysis/categories.json`): keep, kill or extend after 6 Shorts; the
+    (`improvement/categories.py` → `analysis/categories.json`): keep, kill or extend after 4 Shorts at least 3 days old (owner, 2026-12-14); the
     improver retires killed formats and moves their mix.
   - **Escalation**: three cycles under 45% stayed to watch, the next test is a format change; six, one
     owner notification (change niche or stop).
