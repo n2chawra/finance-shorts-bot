@@ -1,0 +1,721 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 30577,
+ "story": "what_if_swap",
+ "shape": "the-swap-squeeze",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "ocean",
+  "genre": "monsoon",
+  "key": "F",
+  "bpm": 100,
+  "look": {
+   "stage": "city",
+   "header": "neon",
+   "holder": "box",
+   "entrance": "pop"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "challenge",
+ "cta": "Seoul ya Mumbai: zyada bheed kahan lagti hai? Comment",
+ "feed_id": "2026-12-12-india-south-korea-swap",
+ "hook_names": "साउथ कोरिया",
+ "facts": [
+  {
+   "label": "India's surface area, km2",
+   "value": 3287263,
+   "unit": "count",
+   "as_of": "2024-12-31",
+   "source": "World Bank",
+   "url": "https://api.worldbank.org/v2/country/IND;KOR/indicator/AG.SRF.TOTL.K2?format=json&date=2024",
+   "fixed": true,
+   "added_by": "fact_review v-20261214-62"
+  },
+  {
+   "label": "South Korea's surface area, km2",
+   "value": 100460,
+   "unit": "count",
+   "as_of": "2024-12-31",
+   "source": "World Bank",
+   "url": "https://api.worldbank.org/v2/country/IND;KOR/indicator/AG.SRF.TOTL.K2?format=json&date=2024",
+   "fixed": true,
+   "added_by": "fact_review v-20261214-62"
+  },
+  {
+   "label": "India's population",
+   "value": 1463865525,
+   "unit": "count",
+   "as_of": "2025-12-31",
+   "source": "World Bank",
+   "url": "https://api.worldbank.org/v2/country/IND;KOR/indicator/SP.POP.TOTL?format=json&date=2025",
+   "latest": true,
+   "checked": "2026-12-12"
+  },
+  {
+   "label": "South Korea's population",
+   "value": 51684564,
+   "unit": "count",
+   "as_of": "2025-12-31",
+   "source": "World Bank",
+   "url": "https://api.worldbank.org/v2/country/IND;KOR/indicator/SP.POP.TOTL?format=json&date=2025",
+   "latest": true,
+   "checked": "2026-12-12"
+  },
+  {
+   "label": "India's land area, km2",
+   "value": 2973190,
+   "unit": "count",
+   "as_of": "2024-12-31",
+   "source": "World Bank",
+   "url": "https://api.worldbank.org/v2/country/IND;KOR/indicator/AG.LND.TOTL.K2?format=json&date=2024",
+   "fixed": true,
+   "added_by": "fact_review v-20261214-62"
+  },
+  {
+   "label": "South Korea's land area, km2",
+   "value": 97600,
+   "unit": "count",
+   "as_of": "2024-12-31",
+   "source": "World Bank",
+   "url": "https://api.worldbank.org/v2/country/IND;KOR/indicator/AG.LND.TOTL.K2?format=json&date=2024",
+   "fixed": true,
+   "added_by": "fact_review v-20261214-62"
+  }
+ ],
+ "maths": [
+  {
+   "name": "kr",
+   "kind": "rate",
+   "part": 100460,
+   "whole": 3287263,
+   "facts": {
+    "part": 2,
+    "whole": 1
+   }
+  },
+  {
+   "name": "krc",
+   "kind": "compare",
+   "a": "kr.whole",
+   "b": "kr.part"
+  },
+  {
+   "name": "ind",
+   "kind": "share",
+   "total": 1463865525,
+   "parts": 2973190,
+   "facts": {
+    "total": 3,
+    "parts": 5
+   }
+  },
+  {
+   "name": "kor",
+   "kind": "share",
+   "total": 51684564,
+   "parts": 97600,
+   "facts": {
+    "total": 4,
+    "parts": 6
+   }
+  },
+  {
+   "name": "pop",
+   "kind": "compare",
+   "a": "ind.total",
+   "b": "kor.total"
+  },
+  {
+   "name": "crowd",
+   "kind": "compare",
+   "a": "kor.per_part",
+   "b": "ind.per_part"
+  }
+ ],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "payoff",
+  "sec": 5.0,
+  "words": "Chhota Korea, *zyada* bheed?",
+  "figure": "",
+  "tag": "South Korea",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame of two equal plots of land with their flags, South Korea's packed tighter with people dots than India's"
+ },
+ "narrator": "parler:Rohit",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "साउथ कोरिया छोटा, फिर भी ज़्यादा भीड़ कैसे?",
+   "events": {
+    "south": {
+     "word": "साउथ"
+    },
+    "korea": {
+     "word": "कोरिया"
+    },
+    "chhota": {
+     "word": "छोटा,"
+    },
+    "phir": {
+     "word": "फिर"
+    },
+    "bheed": {
+     "word": "भीड़"
+    },
+    "kaise": {
+     "word": "कैसे?"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "East Asia on the world map: South Korea lit with its flag, packed with people dots, India's official outline hovering beside it at true size, a 'काल्पनिक' tag on the map",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bheed",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "south",
+      "what": "South Korea's border traces bright, its flag filling it"
+     },
+     {
+      "at": "korea",
+      "what": "India's official outline glides in beside it at true size with its shadow"
+     },
+     {
+      "at": "chhota",
+      "what": "South Korea lifts and squashes next to India, the size gap glaring"
+     },
+     {
+      "at": "bheed",
+      "what": "people dots pack tight inside South Korea"
+     },
+     {
+      "at": "kaise",
+      "what": "a question badge pops between the two"
+     }
+    ],
+    "things": [
+     "south korea with flag",
+     "india outline",
+     "people dots",
+     "hypothetical tag",
+     "question badge"
+    ],
+    "fig": {},
+    "studied": "glowing-border-draw"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": []
+  },
+  {
+   "id": "fit",
+   "role": "promise",
+   "transition": "match",
+   "say": "अगर साउथ कोरिया भारत की जगह आ जाए, तो भारत उससे पूरे {krc_ratio} बड़ा निकले।",
+   "events": {
+    "agar": {
+     "word": "अगर"
+    },
+    "south": {
+     "word": "साउथ"
+    },
+    "jagah": {
+     "word": "जगह"
+    },
+    "aa": {
+     "word": "आ"
+    },
+    "bharat": {
+     "word": "भारत",
+     "nth": 2
+    },
+    "poore": {
+     "word": "पूरे"
+    },
+    "bada": {
+     "word": "बड़ा"
+    },
+    "south_rows": {
+     "sec": 4.9
+    }
+   },
+   "params": {
+    "component": "Fit",
+    "place": "India's official map from above, South Korea's outline flown in at true size and dropped over the plains, then copies of it tiling across India while a tally sign counts",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "poore",
+      "size": "wide"
+     },
+     {
+      "sec": 5.3,
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "south",
+      "what": "South Korea lifts off the peninsula with its flag"
+     },
+     {
+      "at": "jagah",
+      "what": "it flies west across Asia toward India"
+     },
+     {
+      "at": "aa",
+      "what": "it lands on India's map with a bump, a small patch over the plains"
+     },
+     {
+      "at": "bharat",
+      "what": "India's border traces bright round the patch"
+     },
+     {
+      "at": "poore",
+      "what": "copies of South Korea drop in across India, row by row"
+     },
+     {
+      "at": "south_rows",
+      "what": "the last rows of Korea copies fill the south of India down to Kanyakumari"
+     },
+     {
+      "at": "bada",
+      "what": "the tally sign stamps on with the count"
+     }
+    ],
+    "things": [
+     "south korea copies",
+     "india official map",
+     "tally sign",
+     "hypothetical tag"
+    ],
+    "fig": {
+     "count": "{krc_ratio}"
+    },
+    "moment": "none: an outline laid at true scale, not a change of land or sea"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "aa"
+    }
+   ]
+  },
+  {
+   "id": "swap",
+   "role": "build",
+   "transition": "cut",
+   "say": "और भारत उड़कर कोरिया की जगह जाए, तो साउथ कोरिया उसके नीचे पूरा छिप जाए।",
+   "events": {
+    "bharat": {
+     "word": "भारत"
+    },
+    "udkar": {
+     "word": "उड़कर"
+    },
+    "korea": {
+     "word": "कोरिया"
+    },
+    "jagah": {
+     "word": "जगह"
+    },
+    "south": {
+     "word": "साउथ"
+    },
+    "neeche": {
+     "word": "नीचे"
+    },
+    "chhip": {
+     "word": "छिप"
+    },
+    "to": {
+     "word": "तो"
+    }
+   },
+   "params": {
+    "component": "Swap",
+    "place": "the Korean peninsula and the Sea of Japan on the world map, India's official outline flying in from the west and settling over Korea's place, South Korea's flag vanishing underneath",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "neeche",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bharat",
+      "what": "India's official outline lifts off its home with its shadow"
+     },
+     {
+      "at": "udkar",
+      "what": "India flies east across the map"
+     },
+     {
+      "at": "korea",
+      "what": "South Korea's border flashes waiting below"
+     },
+     {
+      "at": "jagah",
+      "what": "India sets down centred on Korea's place with a bump"
+     },
+     {
+      "at": "to",
+      "what": "India's shadow spreads over the peninsula as it sinks"
+     },
+     {
+      "at": "neeche",
+      "what": "South Korea's outline glows through from under India"
+     },
+     {
+      "at": "chhip",
+      "what": "South Korea's flag fades out under India's sheet"
+     }
+    ],
+    "things": [
+     "india outline",
+     "korean peninsula",
+     "south korea flag",
+     "sea of japan",
+     "hypothetical tag"
+    ],
+    "fig": {},
+    "moment": "none: an outline laid at true scale, not a change of land or sea"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "udkar"
+    }
+   ]
+  },
+  {
+   "id": "people",
+   "role": "build",
+   "transition": "cut",
+   "say": "पर लोग? भारत में साउथ कोरिया से सिर्फ़ {pop_ratio} ज़्यादा लोग हैं।",
+   "events": {
+    "log": {
+     "word": "लोग?"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "south": {
+     "word": "साउथ"
+    },
+    "sirf": {
+     "word": "सिर्फ़"
+    },
+    "zyada": {
+     "word": "ज़्यादा"
+    },
+    "count": {
+     "sec": 3.6
+    }
+   },
+   "params": {
+    "component": "People",
+    "place": "India and South Korea side by side on the map at true size, each filling with people dots, a ratio board on a post between them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "sirf",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "log",
+      "what": "people dots start popping into both outlines"
+     },
+     {
+      "at": "bharat",
+      "what": "India fills with a big crowd of dots"
+     },
+     {
+      "at": "south",
+      "what": "South Korea fills with its smaller crowd"
+     },
+     {
+      "at": "sirf",
+      "what": "the ratio board drops in between them"
+     },
+     {
+      "at": "count",
+      "what": "the board's figure rolls up while India's crowd swells and jostles"
+     },
+     {
+      "at": "zyada",
+      "what": "the board's figure counts up and India's crowd jostles"
+     }
+    ],
+    "things": [
+     "india with crowd",
+     "south korea with crowd",
+     "ratio board"
+    ],
+    "fig": {
+     "ratio": "{pop_ratio}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": []
+  },
+  {
+   "id": "turn",
+   "role": "turn",
+   "transition": "cut",
+   "say": "तो बराबर ज़मीन के टुकड़े काटिए, भारत का और कोरिया का। भीड़ कहाँ ज़्यादा?",
+   "events": {
+    "barabar": {
+     "word": "बराबर"
+    },
+    "tukde": {
+     "word": "टुकड़े"
+    },
+    "katiye": {
+     "word": "काटिए,"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "korea": {
+     "word": "कोरिया"
+    },
+    "bheed": {
+     "word": "भीड़"
+    }
+   },
+   "params": {
+    "component": "Turn",
+    "place": "a paper table over the map: two equal square plots cut out of India and of South Korea with scissors, each with its flag",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "bheed",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "barabar",
+      "what": "a dashed square draws on India and the same square on Korea"
+     },
+     {
+      "at": "tukde",
+      "what": "scissors run along both squares"
+     },
+     {
+      "at": "katiye",
+      "what": "both plots lift out of the map onto the table"
+     },
+     {
+      "at": "bharat",
+      "what": "India's plot gets its flag"
+     },
+     {
+      "at": "korea",
+      "what": "Korea's plot gets its flag"
+     },
+     {
+      "at": "bheed",
+      "what": "a question badge pops between the empty plots"
+     }
+    ],
+    "things": [
+     "two equal plots",
+     "scissors",
+     "flags",
+     "question badge"
+    ],
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": []
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "transition": "match",
+   "say": "साउथ कोरिया में! वहाँ हर वर्ग किलोमीटर पर, भारत से {crowd_pct} ज़्यादा लोग।",
+   "events": {
+    "south": {
+     "word": "साउथ"
+    },
+    "vahan": {
+     "word": "वहाँ"
+    },
+    "har": {
+     "word": "हर"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "zyada": {
+     "word": "ज़्यादा"
+    },
+    "log": {
+     "word": "लोग।"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": "the same two plots on the table filling with people dots, Korea's plot packing tighter, a big crowd sign stamped between them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "zyada",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "south",
+      "what": "Korea's plot fills fast with packed dots"
+     },
+     {
+      "at": "vahan",
+      "what": "Korea's border flashes"
+     },
+     {
+      "at": "har",
+      "what": "India's plot fills with its dots, a little looser"
+     },
+     {
+      "at": "bharat",
+      "what": "India's plot border flashes"
+     },
+     {
+      "at": "zyada",
+      "what": "the crowd sign slams down and its figure counts up"
+     },
+     {
+      "at": "log",
+      "what": "Korea's dots jostle shoulder to shoulder"
+     }
+    ],
+    "things": [
+     "two plots with people dots",
+     "crowd sign"
+    ],
+    "fig": {
+     "pct": "{crowd_pct}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "zyada",
+     "gain": 0.7
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "cut",
+   "say": "सियोल या मुंबई, आपको कहाँ ज़्यादा भीड़ लगती है? कमेंट कीजिए।",
+   "events": {
+    "seoul": {
+     "word": "सियोल"
+    },
+    "mumbai": {
+     "word": "मुंबई,"
+    },
+    "kahan": {
+     "word": "कहाँ"
+    },
+    "comment": {
+     "word": "कमेंट"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "East Asia on the world map at night with a pin on Seoul, a pin on Mumbai on India's official map, then South Korea and India hovering as in the first frame",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "comment",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "seoul",
+      "what": "a pin drops on Seoul with its name"
+     },
+     {
+      "at": "mumbai",
+      "what": "a pin drops on Mumbai with its name"
+     },
+     {
+      "at": "kahan",
+      "what": "both pins bounce, a pick badge between them"
+     },
+     {
+      "at": "comment",
+      "what": "the pins fade and the camera settles on South Korea packed with dots beside India, as in the first frame"
+     }
+    ],
+    "things": [
+     "seoul pin",
+     "mumbai pin",
+     "south korea",
+     "india outline",
+     "hypothetical tag"
+    ],
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": []
+  }
+ ]
+}

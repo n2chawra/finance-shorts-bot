@@ -1,0 +1,253 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-14T01:50:22.747810+00:00",
+    "finishedAt": "2026-12-14T01:50:22.747810+00:00",
+    "notes": [
+      "style.bpm must be 100–112 for tanpura",
+      "music genre 'tanpura' was used by the previous video",
+      "feed topic '2026-12-12-india-south-korea-swap' is a told story (10 same-story videos in 7 days, 29 in 30 (median 49721 views; crowd +0.65)): set topic.angle_vs_crowd to what ours shows that the recent ones don't (a less-told turn, a different payoff fact)",
+      "note: topic fit: facets.stakes 'global' is not one of world, powers, local"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-14T01:50:28.570494+00:00",
+    "finishedAt": "2026-12-14T01:50:28.570494+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-14T01:51:11.805904+00:00",
+    "finishedAt": "2026-12-14T01:51:11.805904+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-14T01:51:44.399688+00:00",
+    "finishedAt": "2026-12-14T01:51:44.399688+00:00",
+    "notes": [
+      "25 figures computed from inputs; 25 cross-checked against closed-form formulas.",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-14T01:51:58.808994+00:00",
+    "finishedAt": "2026-12-14T01:51:58.808994+00:00",
+    "notes": [
+      "30 figures computed from inputs; 30 cross-checked against closed-form formulas.",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-14T01:54:30.105980+00:00",
+    "finishedAt": "2026-12-14T01:54:30.105980+00:00",
+    "notes": [
+      "payoff beat ('हर वर्ग किलोमीटर पर, भारत से {crowd_pct} ज़्यादा लोग' = 16%) and the people/turn framing: density is computed on World Bank SURFACE area (AG.SRF.TOTL.K2, includes inland water: India 3,287,260 vs land 2,973,190; Korea 100,440 vs land 97,600). Population density is defined on LAND area (World Bank EN.POP.DNST uses AG.LND.TOTL.K2): India 1,463,865,525/2,973,190 = 492/km2, South Korea 51,684,564/97,600 = 530/km2, so South Korea is ~8% more crowded, not 16%. The payoff doubles the gap by counting India's lakes and rivers as room for people. Fix: add World Bank land area facts (AG.LND.TOTL.K2, 2024: IND 2,973,190, KOR 97,600; url https://api.worldbank.org/v2/country/IND;KOR/indicator/AG.LND.TOTL.K2?format=json&date=2024) and compute ind/kor per_part from them; the direction (Korea more crowded) still holds.",
+      "facts 1-2 (surface area, as_of 2022) are superseded: the same World Bank series (updated 2026-11-11) has 2024 values IND 3,287,263 and KOR 100,460 km2. Update value/as_of/url (date=2024) if surface area stays for the fit beat; the shown 32.7x is unchanged (3,287,263/100,460 = 32.72)."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-14T01:55:38.634462+00:00",
+    "finishedAt": "2026-12-14T01:55:38.634462+00:00",
+    "notes": [
+      "32 figures computed from inputs; 32 cross-checked against closed-form formulas.",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-14T01:56:04.950157+00:00",
+    "finishedAt": "2026-12-14T01:56:04.950157+00:00",
+    "notes": [
+      "Re-review after fix: all 6 facts confirmed on the World Bank API (updated 2026-11-11): surface area 2024 IND 3,287,263 / KOR 100,460 (fit 32.7x), land area 2024 IND 2,973,190 / KOR 97,600, population 2025 IND 1,463,865,525 / KOR 51,684,564 (28.3x); density now on land area (492 vs 530 per km2), so the payoff's 8% matches the World Bank's density definition; what-if premise spoken with अगर, no sides, disclaimer present. Note for director/QA: script.json still puts the काल्पनिक tag only in the hook's params, so it must also be on the map in the fit and swap beats (profile rule)."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-14T01:57:21.348891+00:00",
+    "finishedAt": "2026-12-14T02:39:59.239989+00:00",
+    "notes": [
+      "fingerprint: fa631c22939c5675.9d63edefcf8f3b15",
+      "text 'सियोल' at 39.1 s is 42.8 px, below the 44 px minimum",
+      "text 'मुंबई' at 39.1 s is 42.8 px, below the 44 px minimum",
+      "2.4 s with nothing new on screen in beat 'fit' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "the hook runs 4.7 s; keep it to 4 s or less",
+      "note: 18 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-14T02:40:18.811619+00:00",
+    "finishedAt": "2026-12-14T02:40:18.811619+00:00",
+    "notes": [
+      "32 figures computed from inputs; 32 cross-checked against closed-form formulas.",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-14T02:41:26.337688+00:00",
+    "finishedAt": "2026-12-14T02:41:26.337688+00:00",
+    "notes": [
+      "Re-review of the changed hook 'साउथ कोरिया छोटा, फिर भी ज़्यादा भीड़ कैसे?': same claim as before (South Korea is smaller: 100,460 vs 3,287,263 km2, and more crowded: 530 vs 492 per km2 of land, World Bank), worded as a question, no number. Other facts unchanged from the previous pass. Still to fix in the picture: the काल्पनिक tag must also show in the fit and swap beats."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-14T02:41:19.402073+00:00",
+    "finishedAt": "2026-12-14T02:43:46.214494+00:00",
+    "notes": [
+      "fingerprint: 47945967001e5dcf.ed1065bb55706467",
+      "2.4 s with nothing new on screen in beat 'people' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-14T02:45:12.294635+00:00",
+    "finishedAt": "2026-12-14T02:47:09.222619+00:00",
+    "notes": [
+      "fingerprint: ee12fbac44e482c0.632d50209a179e36",
+      "2.1 s with nothing new on screen in beat 'fit' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-14T02:48:28.583298+00:00",
+    "finishedAt": "2026-12-14T02:50:34.899366+00:00",
+    "notes": [
+      "fingerprint: 3c616c97b444cec5.632d50209a179e36",
+      "2.4 s with nothing new on screen in beat 'fit' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-14T02:52:00.103359+00:00",
+    "finishedAt": "2026-12-14T02:53:42.427496+00:00",
+    "notes": [
+      "fingerprint: 89c9bc143e779d96.632d50209a179e36",
+      "40 s, ocean/monsoon (preview only)",
+      "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn"
+    ]
+  },
+  {
+    "agent": "animator",
+    "status": "ok",
+    "startedAt": "2026-12-14T03:13:56.121142+00:00",
+    "finishedAt": "2026-12-14T03:13:56.121142+00:00",
+    "notes": [
+      "Reworked every beat over 2 rounds (mean 4.7 -> 7.6): hook shows Korea beside hovering India and pushes in to its crowd; people keeps both countries in frame; plots are cut from the real map; boards count with the spoken figures. Weakest: swap, people, loop (7)."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-14T03:14:13.016853+00:00",
+    "finishedAt": "2026-12-14T03:15:52.974935+00:00",
+    "notes": [
+      "fingerprint: 89c9bc143e779d96.953ef533799f5263",
+      "40 s, ocean/monsoon (preview only)",
+      "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-14T03:16:45.274295+00:00",
+    "finishedAt": "2026-12-14T03:16:45.274295+00:00",
+    "notes": [
+      "[script] thumbnail (thumbnail.at payoff, sec 2.5) is a mid-transition frame: India's plot is still empty while Korea's is full, so the cover says India has nobody on its plot against an 8% gap (and the payoff's own 50%/90% frames show both plots full). Move thumbnail.sec to after both plots have filled (about 4.5-5 s into payoff, where the 8% board and both crowds are on)",
+      "[minor] hook already states Korea is more crowded (im-claim-hook-2 claim, allowed), so turn's 'भीड़ कहाँ ज़्यादा?' and payoff's 'साउथ कोरिया में!' re-ask/repeat it; the 8% figure is still held back",
+      "[minor] 0:20 people beat: Korea and its flag tag are small beside India's crowd; 0:35 loop pins on the Asia-wide map are small",
+      "[minor] 0:30 payoff opens with India's plot empty before its dots arrive; reads fine in motion but the empty plot on 'साउथ कोरिया में!' overstates the gap for a moment",
+      "[minor] mean audio -16.2 dB, about 2 dB over the -18 target (peak -1.0 OK)"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-14T03:16:59.456027+00:00",
+    "finishedAt": "2026-12-14T03:16:59.456027+00:00",
+    "notes": [
+      "32 figures computed from inputs; 32 cross-checked against closed-form formulas.",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-14T03:17:00.229313+00:00",
+    "finishedAt": "2026-12-14T03:18:41.527886+00:00",
+    "notes": [
+      "fingerprint: 72d8b19e859da16d.953ef533799f5263",
+      "40 s, ocean/monsoon (preview only)",
+      "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-14T03:18:59.860997+00:00",
+    "finishedAt": "2026-12-14T03:18:59.860997+00:00",
+    "notes": [
+      "Thumbnail fixed: payoff frame at 5.0 s shows both equal plots filled (India and Korea crowds, flags, '=' badge); stills unchanged and directed throughout, loop returns to first frame, figures code-computed from World Bank facts, disclaimer present",
+      "[minor] hook already says Korea is more crowded (im-claim-hook-2 claim), so turn's 'भीड़ कहाँ ज़्यादा?' and payoff's 'साउथ कोरिया में!' repeat it; the 8% figure is still held back",
+      "[minor] 0:20 people beat: Korea and its tag are small beside India's crowd; 0:35 loop pins small on the Asia-wide map",
+      "[minor] 0:30 payoff opens with India's plot empty for a moment before its dots arrive",
+      "[minor] mean audio -16.2 dB, about 2 dB over the -18 target",
+      "fingerprint: 72d8b19e859da16d.953ef533799f5263"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-14T03:19:08.169351+00:00",
+    "finishedAt": "2026-12-14T03:22:27.160348+00:00",
+    "notes": [
+      "40 s, ocean/monsoon, peak -1.0 dB, mean -16.2 dB",
+      "note: 17 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-14T03:22:37.792272+00:00",
+    "finishedAt": "2026-12-14T03:22:37.792272+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
