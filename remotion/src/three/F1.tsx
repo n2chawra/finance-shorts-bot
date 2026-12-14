@@ -279,10 +279,10 @@ export const Weighbridge: React.FC<Group & { press?: number; lit?: number; old?:
         <planeGeometry args={[14, 5]} />
       </mesh>
       <mesh position={[0, 2.1, -2.35]} material={mat("blackPlastic", "#0c0d10")}>
-        <BevelGeometry args={[1.3, 0.95, 0.08]} />
+        <BevelGeometry args={[1.0, 0.92, 0.08]} />
       </mesh>
       <mesh position={[0, 2.1, -2.305]} material={glow("#123a5a", 0.7)}>
-        <planeGeometry args={[1.2, 0.85]} />
+        <planeGeometry args={[0.92, 0.84]} />
       </mesh>
     </group>
   );
