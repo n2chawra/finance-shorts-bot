@@ -1,0 +1,40 @@
+{
+  "agent": "scout",
+  "day": "2026-12-14",
+  "startedAt": "2026-12-14T04:37:51Z",
+  "finishedAt": "2026-12-14T04:42:15Z",
+  "summary": "Re-sourced three long topics (WiFi, AI noise-to-picture, Crossrail) off Wikipedia so this week's long videos aren't refused by check-plan, and found our long thumbnails are the bottleneck (0.5-1.3% click rate).",
+  "decision": "acted",
+  "why": "Since 2026-12-11 check-plan refuses Wikipedia facts on this channel; 3 of the 4 topics Studio could use this week had them, with 3 longs due in W51 and a backlog of 0. CTR on ~15,000 long impressions is 0.52-1.30%.",
+  "findings": [
+    {
+      "title": "Long thumbnails don't show what the title names",
+      "detail": "Keyboard (0.94%) shows a wire mesh, NVIDIA (0.52%) a generic package; the best (microscope 1.30%) is the only one with a zoom circle into a recognisable machine.",
+      "link": "channels/how-tech-and-ai-actually-work-chips-ai-p/longform/2026-12-14.md"
+    },
+    {
+      "title": "state shows Wikipedia-sourced long topics as usable",
+      "detail": "blocked_by is null though check-plan refuses them; routed as an adopt bug.",
+      "link": "channels/how-tech-and-ai-actually-work-chips-ai-p/longform/backlog.json"
+    }
+  ],
+  "changes": [
+    {
+      "title": "3 long topics re-sourced",
+      "detail": "WiFi (IEEE SA, Wi-Fi Alliance), AI noise-to-picture (CompVis, Hugging Face, LAION, InfoQ), Crossrail (ASCE).",
+      "branch": "agent/scout/2026-12-14/how-tech-and-ai-actually-work-chips-ai-p"
+    },
+    {
+      "title": "2 backlog items",
+      "detail": "experiment tech-long-thumb-named-object (high); adopt bug tech-long-state-hides-wikipedia (high).",
+      "branch": "agent/scout/2026-12-14/how-tech-and-ai-actually-work-chips-ai-p"
+    }
+  ],
+  "nextCheck": "2026-12-17",
+  "links": [
+    {
+      "label": "Report",
+      "url": "channels/how-tech-and-ai-actually-work-chips-ai-p/longform/2026-12-14.md"
+    }
+  ]
+}
